@@ -1,7 +1,7 @@
 *On the quaternion algebra $\mathbb{H}_R$ over any commutative ring $R$, let $\Gamma_i(p) = i\,p\,i$ be the chirality grading.*
 
 1. *Conjugation $p \mapsto \bar p$ satisfies $\overline{qp} = \bar p\,\bar q$, so it turns left multiplication by $q$ into right multiplication by $\bar q$, and it exchanges the two $\mathrm{SU}(2)$ factors of $\mathrm{Spin}(4) = \mathrm{SU}(2)\times\mathrm{SU}(2)$ acting by $p \mapsto a\,p\,\bar b$: $\overline{a\,p\,\bar b} = b\,\bar p\,\bar a$.*
-2. *In coordinates conjugation is $\mathrm{diag}(1,-1,-1,-1)$, of determinant $-1$, while left multiplication by $q$ has determinant $(\mathrm{N}q)^2$. So conjugation reverses orientation, and a unit quaternion preserves it.*
+2. *On $\mathbb{H} = \mathbb{R} \oplus \mathrm{Im}\,\mathbb{H}$, conjugation acts as $+1$ on the real line and $-1$ on the $3$-dimensional imaginary part, so its determinant is $-1$, while left multiplication by $q$ has determinant $(\mathrm{N}q)^2$. So conjugation reverses orientation, and a unit quaternion preserves it.*
 3. *Conjugation keeps $\Gamma_i$: $\overline{\Gamma_i(\bar p)} = \Gamma_i(p)$. For a general pure $u$ it sends $\Gamma_u(p) = u\,p\,i$ to $p \mapsto i\,p\,u$.*
 4. *If $w$ is a unit with $wi = -iw$, then $p \mapsto w\,\overline{\Gamma_i(\overline{\bar w p})}$ equals $-\Gamma_i(p)$. So $L_w \circ \bar{\ }$ reverses orientation and flips the chirality grading at once.*
 

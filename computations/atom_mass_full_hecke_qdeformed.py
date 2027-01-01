@@ -86,10 +86,10 @@ def main() -> int:
 
     classical = {"sym": mp.mpf(1) / 6, "std": mp.mpf(2) / 3, "alt": mp.mpf(1) / 6}
 
-    print(f"q = 111/100   q-deformed effective weights ŷ_λ = y_λ·d_λ (Σ = {float(norm):.6f}):")
-    print(f"  ŷ_sym = {float(ys):.6f}  (classical 1/6 = 0.166667)")
-    print(f"  ŷ_std = {float(yd):.6f}  (classical 2/3 = 0.666667)")
-    print(f"  ŷ_alt = {float(ya):.6f}  (classical 1/6 = 0.166667)")
+    print(f"q = 111/100   q-deformed effective weights ŷ_λ = y_λ·d_λ (Σ = {mp.nstr(norm, 7)}):")
+    print(f"  ŷ_sym = {mp.nstr(ys, 7)}  (classical 1/6 = 0.166667)")
+    print(f"  ŷ_std = {mp.nstr(yd, 7)}  (classical 2/3 = 0.666667)")
+    print(f"  ŷ_alt = {mp.nstr(ya, 7)}  (classical 1/6 = 0.166667)")
     print()
 
     results = {}
@@ -102,7 +102,7 @@ def main() -> int:
         # figures (bean qou-rj7d) and computed mpf sums via fmt() at 85->60 dps.
         results[name] = {"tr_sym": s, "tr_std": st, "tr_alt": a,
                          "tr_full_classical": fmt(cl), "tr_full_qdeformed": fmt(qd)}
-        print(f"{name:6s} {float(cl):>18.4f} {float(qd):>20.4f}")
+        print(f"{name:6s} {mp.nstr(cl, 10):>18s} {mp.nstr(qd, 10):>20s}")
 
     wb = WitnessBuilder("atom-mass-full-hecke", engine="mpmath")
     wb.data["q"] = "111/100"
@@ -151,7 +151,10 @@ def main() -> int:
                      computed=fmt(abs(ys + yd - 1)), expected="0", tolerance="1e-40",
                      source="|ŷ_(3) + ŷ_(2,1) − 1|; with ŷ_alt = 0 the two rows "
                             "carry the whole trace")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Evaluates Hecke traces at exact rational q = 111/100 rather than substrate q_0.",
+    })
     print("\n✓ Witness: atom-mass-full-hecke.witness.json")
     return 0
 

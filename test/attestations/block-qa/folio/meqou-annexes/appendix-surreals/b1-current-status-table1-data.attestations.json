@@ -223,6 +223,22 @@
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b97904592421",
+          "ts": "2ea25ade28f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352); mathematical statement and Lean equivalence unchanged."
+      }
     ]
   }
 }

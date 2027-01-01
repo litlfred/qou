@@ -1,11 +1,5 @@
 {
  "$comment": "Drain-only baseline of scripts/proved-result-axiom-audit.py. Keys are <paper>|<block label>; values the static-tier reasons. Shrink with --update; never hand-add an entry.",
- "counts": {
-  "cone-native-decide": 1,
-  "ref-is-module": 1
- },
- "baseline": {
-  "quantum-observable-universe|prop:confinement-operator-selection": "cone-native-decide",
-  "quantum-observable-universe|prop:crossing-energy-pair-cancellation": "ref-is-module"
- }
+ "counts": {},
+ "baseline": {}
 }

@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "The braid-diagram mirror (writhe sign flip) and its mirror law",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-braid-crossing-mirror-markov-shift",
-    "papers/meqou-standard-model/blocks/prop-cpt-d6-d7-d8-closure",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
     "papers/meqou-foundations/blocks/def-bar-involution",
     "papers/meqou-geometry-and-mass/blocks/prop-chirality-writhe-ribbon-derivation",
     "papers/meqou-standard-model/blocks/rem-breit-wheeler-vertex"

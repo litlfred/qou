@@ -593,7 +593,13 @@ def main():
                    "case (electron 3_1 in H_2, figure-8 4_1 in H_3, deuteron 6_2 "
                    "in H_3) equals 1 component (bean qou-k3te)",
         )
-        .save()
+        .save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure symbolic Grobner-Shirshov filtration-jet tracker over H_3 "
+                "and braid words in Z[h]; never evaluates numerical q0"
+            ),
+        })
     )
     print(f"\n→ wrote {saved_path}")
     print(f"  cases: {witness['summary']['n_cases']}")

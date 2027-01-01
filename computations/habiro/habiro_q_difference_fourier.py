@@ -434,7 +434,13 @@ def main() -> int:
         source=("tr_M Fourier-evaluated at ζ_d for d=2..M; each ζ_d keeps "
                 "only the m<d Habiro modes (the WRT truncation)."),
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates Habiro q-difference Fourier modes and u0 = sqrt(q0) at "
+            "canonical proton pin q_parameter.Q_MP"
+        ),
+    })
     print("\n  Witness: habiro-q-difference-fourier.witness.json")
     return 0
 

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T15:57:25.939165+00:00",
-  "commitSha": "0038042636a93a32762d2707b86bdb66969f2308",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T16:36:42.033741+00:00",
+  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "assertions": [
     {
       "name": "y_normalised_n3",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 46380,
+  "durationMs": 7574,
   "computation": "ales-h9-reading3-tower",
   "scriptFile": "ales_h9_reading3_tower_probe.py",
-  "scriptHash": "cae665715e50",
-  "scriptCommitSha": "0038042636a93a32762d2707b86bdb66969f2308",
+  "scriptHash": "82d13bb5d334",
+  "scriptCommitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -146,13 +146,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

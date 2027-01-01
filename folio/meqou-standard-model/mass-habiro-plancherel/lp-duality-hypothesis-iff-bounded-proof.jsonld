@@ -15,8 +15,8 @@
   "title": "Proof: the finite LP-duality hypothesis holds exactly for feasible, bounded operator-selection LPs",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-lp-duality-hypothesis-iff-bounded",
-    "papers/meqou-annexes/blocks/prop-lp-weak-duality-ordered-ring",
-    "papers/meqou-annexes/blocks/prop-lp-strong-duality"
+    "papers/meqou-foundations/blocks/prop-lp-weak-duality-ordered-ring",
+    "papers/meqou-foundations/blocks/prop-lp-strong-duality"
   ],
   "text": "lp-duality-hypothesis-iff-bounded-proof.md",
   "provenance": "authored"

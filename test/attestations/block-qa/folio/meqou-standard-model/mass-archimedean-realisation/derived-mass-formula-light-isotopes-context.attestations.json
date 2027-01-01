@@ -188,6 +188,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/derived-mass-formula-light-isotopes-context.md:11 still asserts 'The same formula systematically under-predicts nuclear binding energies by 30% to 76% across light isotopes' (contradicted by Table 2's deuteron row, which is over-predicted by +41%).",
         "notes": "Cold re-review (qou-vstf Batch 13): 'systematically under-predicts ... 30% to 76%' contradicted by deuteron +41% row remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "0a91bb375905",
+          "ts": "e0d752219ea1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated derived-mass-formula-light-isotopes-context.md:11: reconciled prose with Table 2 (deuteron over-predicted by +41%, A = 3..7 under-predicted by 32% to 76%)."
       }
     ],
     "trap-nonspeakable": [

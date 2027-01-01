@@ -179,6 +179,39 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "ec23b7a02c4a",
+          "ts": "3a51162a9259",
+          "lean": "15151c0576ef",
+          "lean_statement": "4933e6d32f89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling he4-two-row-dominance.lean :: he4_trace_eq_two_row_sum over [CommRing R] at two-row parameter z(q^2 + 1) = q^3: 12-strand Markov trace equals the Ocneanu-weighted sum restricted to Young diagrams of size 12 with at most 2 rows.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
+      },
+      {
+        "field_hash": {
+          "md": "b6be1b434921",
+          "ts": "3a51162a9259",
+          "lean": "15151c0576ef",
+          "lean_statement": "4933e6d32f89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a8f957ed08c7dbaf49451bac480cb462ed7f9d20",
+        "notes": "Standard words restored after a qou-x2v3 wave. Compared word by word with the version before the wave, whose agreement review passed: only punctuation differs (dashes to parentheses, colon or comma). Statement, hypotheses and proof steps are those of that version, and the Lean is untouched, so the earlier pass carries over."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-code-logical-dimension",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-code-logical-dimension",
+  "kind": "proposition",
+  "title": "The $\\{5,4\\}$ map of Bring's surface gives a $[[60, 8]]$ code: eight logical bits",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-code-logical-dimension"
+  ],
+  "tags": [
+    "brings-surface",
+    "homological-code",
+    "css-code",
+    "mod-2-homology",
+    "regular-map"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringCodeLogicalDimension.bring_code_logical_dimension",
+  "text": "bring-code-logical-dimension.md",
+  "provenance": "authored"
+}

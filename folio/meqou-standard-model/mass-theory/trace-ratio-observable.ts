@@ -16,7 +16,7 @@ export default proposition({
   lean: { ref: "qou:QOU.Archimedean.trace_ratio_observable_of_local",
     validation: "not_checked",
   },
-  uses: ["thm:markov-trace-factorization"],
+  uses: ["meqou-foundations:thm:markov-trace-generator-ordered-factorisation"],
   examples: [
     "meqou-empirics:ex:hadron-half-life-verification",
     "meqou-empirics:rem:hadron-half-life-regimes",

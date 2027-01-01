@@ -10,11 +10,11 @@ This reflects the intrinsic geometry of the color space rather than a deficient 
 
 In the Descartes universe, the Skein module $\mathrm{Sk}_q(\mathbf{C})$ constitutes the color space. The three color tubes $(r, g, b) = (w_2 - z, w_3 - z, w_4 - z)$ supply the primary directions. Every element of $\mathrm{Sk}_q$ expands as a formal linear combination of knot types with $q$-polynomial coefficients.
 
-The Skein relation
+The Skein relation (with $\check{q}^2 = q$)
 
 $$
   q  [L_+] - q^{-1} [L_-]
-  = (q^{1/2} - q^{-1/2}) [L_0]
+  = (\check{q} - \check{q}^{-1}) [L_0]
 $$
 
 enforces **negative coefficients** into the expansion. The term $-q^{-1}[L_-]$ introduces unavoidable negativity. This provides the $q$-deformed analogue of chromaticity negativity. At $q = 1$, the relation evaluates to $[L_+] - [L_-] = 0$ and the negativity vanishes. For physical values $q \neq 1$, negative Skein coefficients remain mandatory.

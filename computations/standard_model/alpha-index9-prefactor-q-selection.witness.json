@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "python-flint 0.9.0 + mpmath + sympy 1.14.0",
-  "computedAt": "2026-12-26T11:21:19.588693+00:00",
-  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "computedAt": "2026-12-31T23:25:33.320459+00:00",
+  "commitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "assertions": [
     {
       "name": "thm1_genus4_exact_two_element_torus_knot_double_writhe_9_10",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 12,
   "computation": "alpha-index9-prefactor-q-selection",
   "scriptFile": "alpha_index9_prefactor_q_selection_probe.py",
-  "scriptHash": "47d748765259",
-  "scriptCommitSha": "03d6d317238fbd7e7ded4bce2121857ee275fe6c",
+  "scriptHash": "e0c66262fef1",
+  "scriptCommitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -66,12 +66,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

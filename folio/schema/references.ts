@@ -2163,6 +2163,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Terwilliger 2001 (Leonard pairs: classification via two tridiagonal ops) ──
   { id: "terwilliger2001" },
+  { id: "askey-wilson1979" },
+  { id: "berenstein-zwicknagl2008" },
 
   // ── Ponsot–Teschner 2001 (non-compact 6j / modular double: b ↔ 1/b) ──
   { id: "ponsot-teschner2001" },

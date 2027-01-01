@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:y-lambda-sign-pattern",
   title:
-    "Jones–Markov block weights $y_\\lambda$ are not individually non-negative for $n \\geq 4$",
+    "Non-negativity and radical vanishing of Jones--Markov block weights $y_\\lambda$",
   interprets: "prop:alpha-k-derivation-procedure",
   uses: [
     "prop:alpha-k-derivation-procedure",
