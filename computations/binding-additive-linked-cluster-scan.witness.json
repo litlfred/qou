@@ -151,11 +151,11 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
- "scriptHash": "8390866ae5c0",
- "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
- "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+ "scriptHash": "3d352d693408",
+ "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
+ "commitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
  "engine": "python",
- "computedAt": "2026-12-15T23:58:18.631673+00:00",
+ "computedAt": "2027-01-01T23:07:57.831654+00:00",
  "durationMs": 0,
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -21,7 +21,7 @@ $$
   \Theta(t, q) = (qt; q)_\infty\, (t^{-1}; q)_\infty\, (q; q)_\infty .
 $$
 
-*Step 4 (the triple product holds).* For $t \neq 0$ and $0 < |q| < 1$ this identity is the Jacobi triple product. It comes from the finite bilateral Rothe identity of [the finite bilateral Rothe and Jacobi triple product theorem](#meqou-standard-model:thm:mtower-jacobi-triple-product-rothe), part 1 (second display, with $p = q$ and $k = r - N$):
+*Step 4 (the triple product holds).* For $t \neq 0$ and $0 < |q| < 1$ this identity is the Jacobi triple product. It comes from [the finite form of the triple product](#lem:finite-bilateral-rothe) (with $p = q$ and $k = r - N$):
 $$
   \prod_{m=0}^{N-1} (1 - q^{m+1} t)(1 - q^m t^{-1}) = \sum_{k=-N}^{N} (-1)^k q^{k(k+1)/2} \begin{bmatrix} 2N \\ N + k \end{bmatrix}_q t^{k}.
 $$

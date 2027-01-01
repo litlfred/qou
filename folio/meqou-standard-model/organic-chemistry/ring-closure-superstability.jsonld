@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Topological reorganisation, super-stability, and the spring analogy",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-ring-closure-barrier",
+    "papers/meqou-standard-model/blocks/rem-ring-closure-barrier",
     "papers/meqou-standard-model/blocks/def-molecular-hopf-ring"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-ring-closure-barrier",
+  "interprets": "papers/meqou-standard-model/blocks/rem-ring-closure-barrier",
   "tags": [
     "ring-closure",
     "super-stability",

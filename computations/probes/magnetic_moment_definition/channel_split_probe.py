@@ -99,7 +99,8 @@ hits = []
 for lab in ("q0 proton",):
     for op in ("P2a W", "P2b chiral double commutator"):
         for k, c in out[lab][op].get("candidates", {}).items():
-            if abs(float(c["rel_to_req"])) < 0.01:
+            from decimal import Decimal as _Dec
+            if abs(_Dec(str(c["rel_to_req"]))) < _Dec("0.01"):
                 hits.append((op, k, c["rel_to_req"]))
 check("no K1-K4 candidate within 1 % of kappa_req (prediction 2)", not hits, hits)
 from pathlib import Path

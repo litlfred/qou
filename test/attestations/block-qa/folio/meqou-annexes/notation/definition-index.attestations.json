@@ -1131,6 +1131,48 @@
         },
         "reviewed_tree": "774758dc351ffe07c9f43dce25063d3a98a3d517",
         "evidence": "PR #22604 merge with post-#22527 origin/main: re-verified definition-index.md after removing 4 relabelled b9cj conjecture rows."
+      },
+      {
+        "field_hash": {
+          "md": "7835dd22c6f3",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "1786414c788027f5747bba4db312e6f1fc59faee",
+        "evidence": "PR #22614 merge with origin/main: updated definition-index.md for def:coulomb-cell-fibre-steps, def:prolate-fcc-quadrupole-wkb, and 3 new propositions."
+      },
+      {
+        "field_hash": {
+          "md": "cf52c3d80ac9",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0f3e76db7a6d6a1d9c40e96b1d781db0be82af78",
+        "evidence": "PR #22592 merge with origin/main: updated definition-index.md for 6 relabelled mass/organic conjectures and 3 new propositions."
+      },
+      {
+        "field_hash": {
+          "md": "d9df54ed0302",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4d3d890c64c691d8b321732f285a9f1bb1cdf957",
+        "evidence": "PR #22408 merge with origin/main: updated definition-index.md for prop:helicity-conservation, rem:ns-obstruction-computation, rem:ns-obstruction-tower."
       }
     ]
   }
