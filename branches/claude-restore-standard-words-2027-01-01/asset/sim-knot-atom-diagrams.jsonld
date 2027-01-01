@@ -1,0 +1,21 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-knot-atom-diagrams.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/restore-standard-words-2027-01-01",
+    "sha": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
+    "pr": "claude/restore-standard-words-2027-01-01",
+    "run": "53156482263"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-knot-atom-diagrams",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-knot-atom-diagrams",
+      "path": "simulators/knot_atom_diagrams.html",
+      "assetRole": "simulator",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
+    }
+  ]
+}

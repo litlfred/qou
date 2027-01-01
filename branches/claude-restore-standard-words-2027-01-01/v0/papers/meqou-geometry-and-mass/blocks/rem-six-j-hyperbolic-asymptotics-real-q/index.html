@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:six-j-hyperbolic-asymptotics-real-q</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-six-j-hyperbolic-asymptotics-real-q",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:six-j-hyperbolic-asymptotics-real-q",
+  "kind": "remark",
+  "title": "Large-label asymptotics of the quantum $6j$ symbol for real $q$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-geometry-and-mass/blocks/prop-quantum-six-j-identities"
+  ],
+  "cites": [
+    "references/taylor-woodward2005"
+  ],
+  "tags": [
+    "6j-symbols",
+    "hyperbolic-volume",
+    "asymptotics",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.TaylorWoodward.hyperbolic_asymptotics",
+  "text": "six-j-hyperbolic-asymptotics-real-q.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/rem-six-j-hyperbolic-asymptotics-real-q/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:six-j-hyperbolic-asymptotics-real-q</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/rem-six-j-hyperbolic-asymptotics-real-q</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#rem:six-j-hyperbolic-asymptotics-real-q">en/meqou-geometry-and-mass/#rem:six-j-hyperbolic-asymptotics-real-q</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 6.56</span> <strong>Large-label asymptotics of the quantum <code class="language-math math-inline">6j</code> symbol for real <code class="language-math math-inline">q</code>.</strong> For real <code class="language-math math-inline">q</code> the quantum <code class="language-math math-inline">6j</code> symbol of large labels is governed by a hyperbolic tetrahedron, in a limit where <code class="language-math math-inline">q</code> tends to <code class="language-math math-inline">1</code> <span class="cite" data-keys="taylor-woodward2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/taylor-woodward2005/">Taylor and Woodward 2005</a>]</span>.</p>
+<p>Fix <code class="language-math math-inline">r > 2</code> and six labels <code class="language-math math-inline">n_{ab} \in \mathbb{N}</code> (twice the spins), one for each edge <code class="language-math math-inline">ab</code> of a tetrahedron with vertices <code class="language-math math-inline">a, b \in \{0,1,2,3\}</code>, such that for every three vertices <code class="language-math math-inline">a, b, c</code> the sum <code class="language-math math-inline">n_{ab} + n_{bc} + n_{ac}</code> is even and <code class="language-math math-inline">n_{ac} \leq n_{ab} + n_{bc}</code>. For <code class="language-math math-inline">k \geq 1</code> put <code class="language-math math-inline">r_k = k(r-2)+2</code> and <code class="language-math math-inline">q_k = e^{\pi/r_k}</code>, and let <code class="language-math math-inline">s_k</code> be the <code class="language-math math-inline">6j</code> symbol with labels <code class="language-math math-inline">k\,n_{ab}</code> at <code class="language-math math-inline">q = q_k</code>. So <code class="language-math math-inline">q_k > 1</code> is real, the labels grow like <code class="language-math math-inline">k</code>, and <code class="language-math math-inline">q_k \to 1</code> as <code class="language-math math-inline">k \to \infty</code>. Let <code class="language-math math-inline">\ell_{ab} = \pi n_{ab}/(r-2)</code>.</p>
+<p><em>(a) Positive volume.</em> Put <code class="language-math math-inline">\ell^{(k)}_{ab} = \pi(k\,n_{ab}+1)/r_k</code>, the shifted edge lengths of the <code class="language-math math-inline">k</code>-th step; they tend to <code class="language-math math-inline">\ell_{ab}</code>. If the Gram determinant of <code class="language-math math-inline">(-\cosh \ell_{ab})</code> is non-zero, then for all large <code class="language-math math-inline">k</code> there is a tetrahedron <code class="language-math math-inline">\tau_k</code> in hyperbolic <code class="language-math math-inline">3</code>-space with edge lengths <code class="language-math math-inline">\ell^{(k)}_{ab}</code>, and for every such choice</p>
+<pre><code class="language-math math-display">  s_k\, r_k^{3/2} \;-\; \frac{2\pi \cos\!\bigl(\phi_k + \tfrac{\pi}{4}\bigr)}{\lvert \det(-\cosh \ell_{ab}) \rvert^{1/4}} \;\longrightarrow\; 0,
+  \qquad
+  \phi_k = \frac{r_k}{2\pi}\Bigl(\sum_{a&#x3C;b} \theta^{(k)}_{ab}\,\ell^{(k)}_{ab} - 2\,\mathrm{Vol}(\tau_k)\Bigr),</code></pre>
+<p>with <code class="language-math math-inline">\theta^{(k)}_{ab}</code> the exterior dihedral angles of <code class="language-math math-inline">\tau_k</code>.</p>
+<p><em>(b) Zero volume, no degenerate face.</em> The symbol decays like <code class="language-math math-inline">r_k^{-4/3}</code>, with the constant of the Airy function at <code class="language-math math-inline">0</code>.</p>
+<p>The published theorem has no case (c).</p>
+<p><em>(d)–(g) Degenerate cases.</em> When vertices coincide or lie on a line the symbol decays like <code class="language-math math-inline">r_k^{-1}</code> or <code class="language-math math-inline">r_k^{-1/2}</code> with an explicit limit, and it is <code class="language-math math-inline">1</code> when all labels are <code class="language-math math-inline">0</code>.</p>
+<p>This is Theorem 9.0.6 of <span class="cite" data-keys="taylor-woodward2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/taylor-woodward2005/">Taylor and Woodward 2005</a>]</span>, with three places of the printed statement corrected: the sign of the volume term in the phase of (a) is <code class="language-math math-inline">-2\,\mathrm{Vol}</code>; the constant in (b) is <code class="language-math math-inline">3^{-2/3}</code>; and (f) needs three coincident vertices, the case of two opposite edges of length zero belonging to (d). The paper omits the proof; the formal proof starts from the three-term recurrence of the <code class="language-math math-inline">6j</code> symbols.</p>
+<p><em>Regime.</em> The limit is <code class="language-math math-inline">k \to \infty</code> with <code class="language-math math-inline">q_k \to 1</code>. It is not a statement at a fixed <code class="language-math math-inline">q > 1</code>, and in particular not at the <a href="../../../../../en/meqou-foundations/index.html#def:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0</code>. It concerns one <code class="language-math math-inline">6j</code> symbol, not a state sum.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/fluid-dynamics/six-j-hyperbolic-asymptotics-real-q.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/fluid-dynamics/six-j-hyperbolic-asymptotics-real-q.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:six-j-hyperbolic-asymptotics-real-q</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Large-label asymptotics of the quantum $6j$ symbol for real $q$</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/def-aether-parameter</li><li>papers/meqou-geometry-and-mass/blocks/prop-quantum-six-j-identities</li></ul></dd>
+<dt>cites</dt><dd>references/taylor-woodward2005</dd>
+<dt>tags</dt><dd><ul><li>6j-symbols</li><li>hyperbolic-volume</li><li>asymptotics</li><li>scope</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.TaylorWoodward.hyperbolic_asymptotics</dd>
+<dt>text</dt><dd>six-j-hyperbolic-asymptotics-real-q.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

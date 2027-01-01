@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/jwst-lrd-spectroscopy-data.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/restore-standard-words-2027-01-01",
+    "sha": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
+    "pr": "claude/restore-standard-words-2027-01-01",
+    "run": "53156482263"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/jwst-lrd-spectroscopy-data",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "jwst-lrd-spectroscopy-data",
+      "title": "JWST Little Red Dot (LRD) Multi-Line Spectroscopy Data & `3×3` Wronskian Harness",
+      "description": "On-demand retrieval, SHA-256 verification, sky-geometry cohort scaling (50-200+ objects across all-sky & high-density patches), systematics guardrails, and exact 3x3 Wronskian Cramer inversion for public JWST Little Red Dot (LRD) & matched normal-galaxy control spectroscopy.",
+      "instructionsPath": "skills/local/jwst-lrd-spectroscopy-data.md",
+      "instructionLines": 174,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

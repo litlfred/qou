@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Models and Empirics of Quantum Observable Universes, Volume 3: Empirics | Quantum Observable Universe</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Models and Empirics of Quantum Observable Universes, Volume 3: Empirics" />
+<meta property="og:locale" content="es" />
+<meta name="description" content="Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories" />
+<meta name="twitter:description" property="og:description" content="Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories" />
+<meta property="og:site_name" content="Quantum Observable Universe" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Models and Empirics of Quantum Observable Universes, Volume 3: Empirics" />
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "es",
+  "translationStatus": "unverified",
+  "translationSource": "Models and Empirics of Quantum Observable Universes, Volume 3: Empirics",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": ["en","ar","es","fr","ru","zh"],
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "Models and Empirics of Quantum Observable Universes, Volume 3: Empirics",
+    "src": "../../assets/qa/Models%20and%20Empirics%20of%20Quantum%20Observable%20Universes,%20Volume%203:%20Empirics/page.translation.json",
+    "index": "../../assets/qa/Models%20and%20Empirics%20of%20Quantum%20Observable%20Universes,%20Volume%203:%20Empirics/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "qou publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/qou/","jsonld":"https://litlfred.github.io/folio-assistant/qou/qou.jsonld","source":"https://github.com/litlfred/qou"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-block-work-src" content="../../assets/work-items/blocks.json"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content=""><meta name="fa-search-exclude" content="true">
+
+<meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=b7ee519fdc92">
+<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=605374b7c07e"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=41cf2a80e344"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=83bf89dcd7e3"><script type="application/json" id="fa-declared-kinds">["attestations","basic-cdn-site","beans","code","computation-witness","figure-provenance","folio","fsh-guts","glossary","lake-cache","lean","library","mn-chi-cache","processes","qa","references","schemas","simulations","todo-items","tools","trace-cache","translation-sources","typologies","uploads","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=b33363d36e84" defer></script>
+<script src="../../assets/js/docs-ui.js?v=cb36af6eb305" defer></script><script src="../../assets/js/edit-links.js?v=d7d7eaa00ebb" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../.."></head>
+
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/es/meqou-empirics/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#chap:predicted-spectra","label":"Espectros de partículas predichos","icon":"1","children":[{"href":"#sec:vol-iii-real-numbers","label":"Reading the model over the real numbers","icon":"1.1","depth":1},{"href":"#sec:fundamental-fermions","label":"Fermiones fundamentales","icon":"1.2","depth":1},{"href":"#sec:pair-production-knot-operators","label":"Producción de pares y selección de operadores de nudo","icon":"1.3","depth":1},{"href":"#sec:mesons-nucleons","label":"Mesones y nucleones","icon":"1.4","depth":1},{"href":"#sec:mesons-nucleons-categorical-proton-unique","label":"Protón y neutrón categóricos","icon":"1.5","depth":1},{"href":"#sec:stable-nucleus-torus-knots","label":"Núcleo estable y nudos tóricos","icon":"1.6","depth":1},{"href":"#sec:em-completeness-gauge-coupling","label":"Unicidad del acoplamiento de gauge y proyección de Gram de Chern--Simons","icon":"1.7","depth":1},{"href":"#sec:em-bring-zero-mode-fixed-point","label":"Modo cero infrarrojo de Bring y el punto fijo autoconsistente de \\alpha_{\\mathrm{EM}}","icon":"1.8","depth":1},{"href":"#sec:em-completeness-gauge-coupling-e-hartree-categorical","label":"Energía de Hartree categórica y radio de Bohr","icon":"1.9","depth":1},{"href":"#sec:archimedean-hartree-crystal-mass-tower-deeper","label":"Grupo de Bloch y el pentágono de Faddeev–Kashaev","icon":"1.10","depth":1},{"href":"#sec:archimedean-hartree-crystal-alpha-em-categorical","label":"Estructura fina categórica y falsabilidad del color","icon":"1.11","depth":1},{"href":"#sec:integer-stability-diophantine","label":"Estabilidad entera y el valle diofántico","icon":"1.12","depth":1},{"href":"#sec:nuclear-stability-decay","label":"Cirugía de madejas de la desintegración beta y la torre de continuantes leptónicos","icon":"1.13","depth":1},{"href":"#sec:tau-universality-parity-spin","label":"Universalidad tau-leptónica, no conservación de la paridad quiral y paridad de espín","icon":"1.14","depth":1},{"href":"#sec:nuclear-stability-decay-hadron-half-life","label":"Semivida hadrónica, pasividad KMS y autodeformación de la densidad de enlace","icon":"1.15","depth":1},{"href":"#sec:skein-coulomb-groebner-nf","label":"Realce de madejas--Coulomb y reducción a forma normal de Gröbner--Shirshov","icon":"1.16","depth":1},{"href":"#sec:atomic-shells-foundations","label":"Atomic shell eigenvalues, Rydberg scaling, and three volumes of a knot","icon":"1.17","depth":1},{"href":"#sec:reidemeister-action-normal-form","label":"Contabilidad de movimientos de Reidemeister y formas normales nucleares secuenciales","icon":"1.18","depth":1},{"href":"#sec:gs-ideals-palindromic-closure","label":"Ideales cociente I_8, I_9 e histogramas de valles palindrómicos","icon":"1.19","depth":1},{"href":"#sec:chebyshev-intershell-torus-operators","label":"Coeficientes de cruce de Chebyshev y operadores tóricos entre capas","icon":"1.20","depth":1},{"href":"#sec:atomic-shells-foundations-skein-finiteness-bound","label":"The sign of the nuclear Skein polynomial","icon":"1.21","depth":1},{"href":"#sec:spectral-qvalue-shell-rules","label":"Descomposición espectral de valores \\mathcal{Q}_q y reglas de construcción de capas","icon":"1.22","depth":1},{"href":"#sec:atomic-shells-element-instances","label":"Capas atómicas: casos por elemento","icon":"1.23","depth":1},{"href":"#sec:topological-mass-formula-transcendence","label":"Masa topológica y trascendencia de la torre de volúmenes","icon":"1.24","depth":1},{"href":"#sec:topological-mass-galois-baryons","label":"Masa topológica: órbita de Galois y periodos bariónicos","icon":"1.25","depth":1},{"href":"#sec:topological-mass-pl-sw-duality","label":"Masa topológica: dualidad algebro-geométrica PL-SW","icon":"1.26","depth":1},{"href":"#sec:jwst-aeon-initiations","label":"Colapso de fase espectraédrico, rigidez de inclinación (tilting) e invariancia conforme","icon":"1.27","depth":1},{"href":"#sec:molecular-spectra-identifiers","label":"Labelling molecular spectra by InChIKey","icon":"1.28","depth":1}],"fold":"28 sub-sections"},{"href":"#chap:observations","label":"Observaciones físicas","icon":"2","children":[{"href":"#sec:aether-consistency","label":"La ventana de consistencia del éter","icon":"2.1","depth":1},{"href":"#sec:particle-conjectures","label":"Conjeturas de identificación de partículas","icon":"2.2","depth":1},{"href":"#sec:double-slit-experiment","label":"Experimento de la doble rendija","icon":"2.3","depth":1},{"href":"#sec:aether-from-leptons","label":"Aether Deformation Parameter from Lepton Masses","icon":"2.4","depth":1},{"href":"#sec:mass-predictions-method","label":"Predicciones de masa: metodología y validación","icon":"2.5","depth":1},{"href":"#sec:conditional-prediction-hypotheses","label":"Hipótesis condicionales: escalera de pliegues de Pauli y geometría de Coulomb FCC","icon":"2.6","depth":1},{"href":"#sec:conditional-hypotheses-electroweak-nine-strand","label":"Hipótesis condicionales: puntos fijos electrodébiles y puntos de silla de BBN de nueve hebras","icon":"2.7","depth":1},{"href":"#sec:conditional-hypotheses-ports-beta-leptons","label":"Hipótesis condicionales: presupuestos de puertos, funcionales \\beta débiles y relaciones leptónicas","icon":"2.8","depth":1},{"href":"#sec:conditional-hypotheses-isospin-deuteron-radiative","label":"Hipótesis condicionales: desdoblamiento de isoespín del nucleón, enlaces del deuterón y desplazamientos radiativos","icon":"2.9","depth":1},{"href":"#sec:mass-predictions-method-feynman-qou-comparison","label":"Predicciones de masa frente a amplitudes de Feynman","icon":"2.10","depth":1},{"href":"#sec:mass-predictions-derivations","label":"Predicciones de masa: derivaciones por partícula","icon":"2.11","depth":1},{"href":"#sec:mass-predictions-derivations-terminal-resolution-proof","label":"Resolución terminal","icon":"2.12","depth":1},{"href":"#sec:beta-decay-mechanism","label":"La desintegración beta como \\operatorname{Im}\\mathfrak{V}: valores Q, semivida y tritio","icon":"2.13","depth":1},{"href":"#sec:beta-decay-mechanism-hadron-half-life","label":"Regímenes de semivida y la torre N_V","icon":"2.14","depth":1},{"href":"#sec:beta-decay-magic-shells","label":"Desintegración beta: estructura de capas mágicas y consecuencias del volumen complejo","icon":"2.15","depth":1},{"href":"#sec:beta-decay-magic-shells-k12-barrier-bypass","label":"Números mágicos y la barrera k=12","icon":"2.16","depth":1},{"href":"#sec:large-scale","label":"Observaciones a gran escala","icon":"2.17","depth":1},{"href":"#sec:nuclear-stability-observations","label":"Estabilidad nuclear","icon":"2.18","depth":1},{"href":"#sec:strangelet-stability","label":"Energía de cruce de strangelets y desconfinamiento de diquarks de Hopf","icon":"2.19","depth":1},{"href":"#sec:strangelet-cfl-eos-signatures","label":"Strangelets in neutron-star mergers","icon":"2.20","depth":1},{"href":"#sec:precision-tests","label":"Pruebas de precisión","icon":"2.21","depth":1},{"href":"#sec:proton-gravity-tests","label":"Radio del protón, pruebas de la gravedad y la masa del bosón W","icon":"2.22","depth":1},{"href":"#sec:crystal-resonance","label":"Experimentos de resonancia cristalina","icon":"2.23","depth":1},{"href":"#sec:breit-wheeler-pair-creation","label":"Creación de pares de Breit--Wheeler","icon":"2.24","depth":1},{"href":"#sec:complexity-interpretation","label":"Complejidad e interpretación","icon":"2.25","depth":1},{"href":"#sec:non-comm-probability-q-clt","label":"Subfactor GNS de la traza de Markov y varianza centrada de Hecke","icon":"2.26","depth":1},{"href":"#sec:macroscopic-washout-transcendence-signatures","label":"Atenuación gaussiana macroscópica, decaimiento de la torre de branas y firmas de trascendencia","icon":"2.27","depth":1},{"href":"#sec:simulations","label":"Simulaciones interactivas","icon":"2.28","depth":1},{"href":"#sec:comparisons-quantum-networks-and-entanglement","label":"Comparisons: Quantum Networks and Entanglement","icon":"2.29","depth":1},{"href":"#sec:comparisons-brings-surface","label":"Comparisons: Bring's Surface","icon":"2.30","depth":1},{"href":"#sec:comparisons-mass-endomorphism","label":"Comparisons: The Mass Endomorphism","icon":"2.31","depth":1},{"href":"#sec:comparisons-knots-particles-confinement","label":"Comparisons: Knots, Particles, and Confinement","icon":"2.32","depth":1},{"href":"#sec:comparisons-eightfold-way","label":"Comparisons: The Eightfold Way and Flavor Structure","icon":"2.33","depth":1},{"href":"#sec:comparisons-mass-theory","label":"Comparisons: Mass Analysis","icon":"2.34","depth":1},{"href":"#sec:comparisons-nuclear-interactions","label":"Comparisons: Nuclear Interactions and Binding","icon":"2.35","depth":1},{"href":"#sec:comparisons-molecular-construction","label":"Comparisons: Molecular Construction from Nucleon Braids","icon":"2.36","depth":1},{"href":"#sec:comparisons-organic-chemistry","label":"Comparisons: Organic Chemistry from Hopf Chains","icon":"2.37","depth":1},{"href":"#sec:comparisons-mechanics-of-the-aether","label":"Comparisons: Mechanics of the Aether","icon":"2.38","depth":1},{"href":"#sec:comparisons-fluid-dynamics","label":"Comparisons: Fluid Dynamics of the Brane","icon":"2.39","depth":1}],"fold":"39 sub-sections"},{"href":"#chap:predictions-and-falsifiers","label":"Pre-Registered Predictions and Falsifiers","icon":"3","children":[{"href":"#sec:predictions-protocol","label":"Protocol: Pre-Registered Predictions versus Post-Dictions","icon":"3.1","depth":1},{"href":"#sec:predictions-dune-hyperk","label":"Long-Baseline Neutrino Oscillations: DUNE and Hyper-Kamiokande","icon":"3.3","depth":1},{"href":"#sec:predictions-frib-exotic-masses","label":"Exotic Nuclear Masses and Drip Lines: FRIB and Penning-Trap Spectrometry","icon":"3.6","depth":1},{"href":"#sec:predictions-juno-triad","label":"Reactor Neutrinos and the Neutrino Mass Triad: JUNO, KATRIN, and Double-Beta Decay","icon":"3.9","depth":1},{"href":"#sec:predictions-th229-clock","label":"Coupled Variation of Fundamental Constants: The Thorium-229 Optical Nuclear Clock","icon":"3.12","depth":1},{"href":"#sec:predictions-n2edm-strong-cp","label":"Strong-CP Protection and the Neutron Electric Dipole Moment: n2EDM at PSI","icon":"3.15","depth":1},{"href":"#sec:predictions-additional-frontiers","label":"Additional Witness-Backed Falsifiers: Proton Decay, Rare Flavour, Dense Matter, and Gravity","icon":"3.18","depth":1},{"href":"#sec:predictions-beyond-sm","label":"Beyond the Standard Model: Evidence","icon":"3.23","depth":1},{"href":"#sec:predictions-provenance-ledger","label":"Epistemic Boundary and Falsification Summary","icon":"3.24","depth":1}],"fold":"9 sub-sections"},{"href":"../../en/folio-assistant-core/bibliography/references/","label":"Bibliography","icon":"·"},{"href":"../../how-to-build/","label":"How to build & verify","icon":"·"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-doc" href="#top" title="Models and Empirics of Quantum Observable Universes, Volume 3: Empirics">Models and Empirics of Quantum Observable Universes, Volume 3: Empirics</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search Quantum Observable Universe" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search Quantum Observable Universe</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            
+<style>
+.fa-doc :target, .fa-doc [id] { scroll-margin-top: 4rem; }
+.fa-doc .katex-display { overflow-x: auto; overflow-y: hidden; }
+.fa-doc dfn.defterm { font-style: italic; font-weight: inherit; }
+.fa-doc .cite { opacity: .72; }
+.fa-doc .fa-blk:empty { min-height: 3rem; }
+.fa-doc .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+.fa-doc .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+@media (pointer: coarse) { .fa-doc .fa-chap-open { min-height: 44px; padding-inline: .9rem; } }
+.fa-doc .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; opacity: .6; font-size: .9rem; }
+.fa-doc .fa-blk-lost { padding: .75rem 0; opacity: .75; font-size: .9rem; }
+.fa-doc .fa-one-page { font-size: .85rem; opacity: .72; }
+.fa-doc .fa-downloads { font-size: .9rem; }
+.fa-doc .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.fa-doc .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+.fa-doc .fa-contents ol > li::before { content: none; display: none; }
+.fa-doc .fa-contents ol > li { counter-increment: none; }
+.fa-doc .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+.fa-doc .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+.fa-doc .fa-contents li { margin: .05rem 0; }
+.fa-doc .fa-contents summary { cursor: pointer; }
+.fa-doc .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+.fa-doc .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+.fa-doc .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+@media (pointer: coarse) {
+.fa-doc .fa-contents summary { min-height: 44px; box-sizing: border-box; padding-block: .6rem; }
+.fa-doc .fa-contents summary.fa-contents-title { margin-block: 0; }
+}
+
+.fa-doc .pc-bar { position: static; background: none; }
+
+  .fa-doc table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  .fa-doc th, .fa-doc td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  .fa-doc thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  .fa-doc tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  .fa-doc table a { color: #0b5cad; }
+  .fa-doc table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+.fa-doc { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+.fa-doc .katex { font-size: 1em; }
+.fa-doc main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+.fa-doc p, .fa-doc li { text-align: justify; hyphens: auto; }
+.fa-doc h1, .fa-doc h2, .fa-doc h3, .fa-doc h4, .fa-doc h5, .fa-doc h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+.fa-doc h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+.fa-doc h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+.fa-doc h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+.fa-doc h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+.fa-doc h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+.fa-doc .fa-part-lead { margin: -1.5rem 0 2.5rem; font-size: 1.05em; }
+.fa-doc .fa-part-page { white-space: nowrap; font-size: .9em; }
+.fa-doc .fa-part-up { font-size: .9em; }
+.fa-doc .fa-part-kind, .fa-doc .fa-part-in { font-size: .85em; opacity: .7; }
+.fa-doc .fa-part-results > li, .fa-doc .fa-part-chapters > li { margin: .35em 0; }
+.fa-doc .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+.fa-doc h4, .fa-doc h5, .fa-doc h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+.fa-doc .fa-front { text-align: center; margin: 0 0 2rem; }
+.fa-doc .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+.fa-doc .fa-author-mail { text-decoration: none; display: inline-block; vertical-align: -.1em; margin-inline-start: .15em; }
+.fa-doc .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+.fa-doc .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+.fa-doc .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+.fa-doc .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+.fa-doc .fa-front-grid .fa-front { margin-bottom: 0; }
+.fa-doc .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+.fa-doc .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+.fa-doc .fa-front-grid + .fa-abstract { margin-inline: 0; }
+@media (max-width: 52rem) {
+.fa-doc .fa-front-grid { grid-template-columns: minmax(0, 1fr); }
+.fa-doc .fa-front-grid .fa-contents { margin-top: 0; }
+}
+.fa-doc a.fa-block-kind, .fa-doc .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+.fa-doc a.fa-block-title { color: inherit; font-weight: 700; text-decoration: none; }
+.fa-doc a.fa-block-title:hover, .fa-doc a.fa-block-title:focus-visible { text-decoration: underline; color: var(--link, #2c84fa); }
+.fa-doc .cite, .fa-doc .cite a { color: inherit; opacity: 1; }
+.fa-doc :is(p, li) a:not(.fa-block-kind, .fa-block-title, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.fa-doc :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+.fa-doc .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+.fa-doc .fa-downloads, .fa-doc .fa-one-page, .fa-doc .fa-translation-badges, .fa-doc .fa-chap-open, .fa-doc .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+.fa-doc .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+.fa-doc table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+.fa-doc th, .fa-doc td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+.fa-doc thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+.fa-doc tbody tr:nth-child(even) > td { background: none; }
+.fa-doc table a { color: inherit; }
+.fa-doc .fa-block-theorem, .fa-doc .fa-block-proposition, .fa-doc .fa-block-lemma, .fa-doc .fa-block-corollary, .fa-doc .fa-block-conjecture, .fa-doc .fa-block-claim, .fa-doc .fa-block-axiom, .fa-doc .fa-block-hypothesis, .fa-doc .fa-block-definition, .fa-doc .fa-block-proof, .fa-doc .fa-block-remark, .fa-doc .fa-block-example, .fa-doc .fa-block-notation, .fa-doc .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+.fa-doc .fa-block-theorem p, .fa-doc .fa-block-theorem li, .fa-doc .fa-block-proposition p, .fa-doc .fa-block-proposition li, .fa-doc .fa-block-lemma p, .fa-doc .fa-block-lemma li, .fa-doc .fa-block-corollary p, .fa-doc .fa-block-corollary li, .fa-doc .fa-block-conjecture p, .fa-doc .fa-block-conjecture li, .fa-doc .fa-block-claim p, .fa-doc .fa-block-claim li, .fa-doc .fa-block-axiom p, .fa-doc .fa-block-axiom li, .fa-doc .fa-block-hypothesis p, .fa-doc .fa-block-hypothesis li { font-style: italic; }
+.fa-doc .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+.fa-doc .fa-block-theorem .fa-block-kind, .fa-doc .fa-block-proposition .fa-block-kind, .fa-doc .fa-block-lemma .fa-block-kind, .fa-doc .fa-block-corollary .fa-block-kind, .fa-doc .fa-block-conjecture .fa-block-kind, .fa-doc .fa-block-claim .fa-block-kind, .fa-doc .fa-block-axiom .fa-block-kind, .fa-doc .fa-block-hypothesis .fa-block-kind, .fa-doc .fa-block-definition .fa-block-kind, .fa-doc .fa-block-proof .fa-block-kind, .fa-doc .fa-block-remark .fa-block-kind, .fa-doc .fa-block-example .fa-block-kind, .fa-doc .fa-block-notation .fa-block-kind, .fa-doc .fa-block-construction .fa-block-kind { font-size: 1.06em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+.fa-doc .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+.fa-doc .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-doc .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 700; font-size: 1.06em; }
+.fa-doc .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+.fa-doc .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+.fa-doc .fa-block pre { overflow-x: auto; max-width: 100%; }
+.fa-doc .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+.fa-doc .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; }
+.fa-doc .fa-tex .tex-ph { text-align: start; }
+.fa-doc .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+.fa-doc .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+.fa-doc .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+.fa-doc .fa-untranslated-mark, .fa-doc .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/meqou-empirics/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/meqou-empirics/index.html">
+<link rel="alternate" hreflang="es" href="../../es/meqou-empirics/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/meqou-empirics/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/meqou-empirics/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/meqou-empirics/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/meqou-empirics/index.html">
+<div class="fa-doc">
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">Each chapter loads when you reach it. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>
+  
+  
+    Models and Empirics of Quantum Observable Universes, Volume 3: Empirics
+  
+  
+</h1>
+    
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/meqou-empirics/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/meqou-empirics/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/meqou-empirics/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/meqou-empirics/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/meqou-empirics/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/meqou-empirics/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 567 of 671 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<p class="fa-downloads">Download the current version: <a href="../../en/meqou-empirics/export/meqou-empirics-public-comment-latest.pdf" download type="application/pdf">PDF</a> <a class="fa-pdf-view" href="../../en/meqou-empirics/export/meqou-empirics-public-comment-latest.pdf" target="_blank" rel="noopener" type="application/pdf" title="View the PDF in your browser" aria-label="View the PDF in your browser (opens in a new tab)"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false" style="vertical-align:-.2em"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="2"/></svg></a> · <a href="../../en/meqou-empirics/export/meqou-empirics-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/meqou-empirics/export/">all formats</a> · <a href="https://github.com/litlfred/qou/tree/main/folio/meqou-empirics">Source</a></p>
+<div class="fa-front">
+<p class="fa-authors">Frederick Leitner <a class="fa-author-mail" href="mailto:frederick.leitner@gmail.com" title="frederick.leitner@gmail.com" aria-label="Email Frederick Leitner"><svg class="fa-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg></a></p>
+<p class="fa-date">2027-01-01 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/b117a41aa56afdc3b4881e0c8ae2df4e0435c97a"><code>b117a41aa56a</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:predicted-spectra"><span class="fa-num">1</span> Espectros de partículas predichos</a></summary><ol><li><a href="#sec:vol-iii-real-numbers"><span class="fa-num">1.1</span> Reading the model over the real numbers</a></li><li><a href="#sec:fundamental-fermions"><span class="fa-num">1.2</span> Fermiones fundamentales</a></li><li><a href="#sec:pair-production-knot-operators"><span class="fa-num">1.3</span> Producción de pares y selección de operadores de nudo</a></li><li><a href="#sec:mesons-nucleons"><span class="fa-num">1.4</span> Mesones y nucleones</a></li><li><a href="#sec:mesons-nucleons-categorical-proton-unique"><span class="fa-num">1.5</span> Protón y neutrón categóricos</a></li><li><a href="#sec:stable-nucleus-torus-knots"><span class="fa-num">1.6</span> Núcleo estable y nudos tóricos</a></li><li><a href="#sec:em-completeness-gauge-coupling"><span class="fa-num">1.7</span> Unicidad del acoplamiento de gauge y proyección de Gram de Chern--Simons</a></li><li><a href="#sec:em-bring-zero-mode-fixed-point"><span class="fa-num">1.8</span> Modo cero infrarrojo de Bring y el punto fijo autoconsistente de <code class="language-math math-inline">\alpha_{\mathrm{EM}}</code></a></li><li><a href="#sec:em-completeness-gauge-coupling-e-hartree-categorical"><span class="fa-num">1.9</span> Energía de Hartree categórica y radio de Bohr</a></li><li><a href="#sec:archimedean-hartree-crystal-mass-tower-deeper"><span class="fa-num">1.10</span> Grupo de Bloch y el pentágono de Faddeev–Kashaev</a></li><li><a href="#sec:archimedean-hartree-crystal-alpha-em-categorical"><span class="fa-num">1.11</span> Estructura fina categórica y falsabilidad del color</a></li><li><a href="#sec:integer-stability-diophantine"><span class="fa-num">1.12</span> Estabilidad entera y el valle diofántico</a></li><li><a href="#sec:nuclear-stability-decay"><span class="fa-num">1.13</span> Cirugía de madejas de la desintegración beta y la torre de continuantes leptónicos</a></li><li><a href="#sec:tau-universality-parity-spin"><span class="fa-num">1.14</span> Universalidad tau-leptónica, no conservación de la paridad quiral y paridad de espín</a></li><li><a href="#sec:nuclear-stability-decay-hadron-half-life"><span class="fa-num">1.15</span> Semivida hadrónica, pasividad KMS y autodeformación de la densidad de enlace</a></li><li><a href="#sec:skein-coulomb-groebner-nf"><span class="fa-num">1.16</span> Realce de madejas--Coulomb y reducción a forma normal de Gröbner--Shirshov</a></li><li><a href="#sec:atomic-shells-foundations"><span class="fa-num">1.17</span> Atomic shell eigenvalues, Rydberg scaling, and three volumes of a knot</a></li><li><a href="#sec:reidemeister-action-normal-form"><span class="fa-num">1.18</span> Contabilidad de movimientos de Reidemeister y formas normales nucleares secuenciales</a></li><li><a href="#sec:gs-ideals-palindromic-closure"><span class="fa-num">1.19</span> Ideales cociente <code class="language-math math-inline">I_8, I_9</code> e histogramas de valles palindrómicos</a></li><li><a href="#sec:chebyshev-intershell-torus-operators"><span class="fa-num">1.20</span> Coeficientes de cruce de Chebyshev y operadores tóricos entre capas</a></li><li><a href="#sec:atomic-shells-foundations-skein-finiteness-bound"><span class="fa-num">1.21</span> The sign of the nuclear Skein polynomial</a></li><li><a href="#sec:spectral-qvalue-shell-rules"><span class="fa-num">1.22</span> Descomposición espectral de valores <code class="language-math math-inline">\mathcal{Q}_q</code> y reglas de construcción de capas</a></li><li><a href="#sec:atomic-shells-element-instances"><span class="fa-num">1.23</span> Capas atómicas: casos por elemento</a></li><li><a href="#sec:topological-mass-formula-transcendence"><span class="fa-num">1.24</span> Masa topológica y trascendencia de la torre de volúmenes</a></li><li><a href="#sec:topological-mass-galois-baryons"><span class="fa-num">1.25</span> Masa topológica: órbita de Galois y periodos bariónicos</a></li><li><a href="#sec:topological-mass-pl-sw-duality"><span class="fa-num">1.26</span> Masa topológica: dualidad algebro-geométrica PL-SW</a></li><li><a href="#sec:jwst-aeon-initiations"><span class="fa-num">1.27</span> Colapso de fase espectraédrico, rigidez de inclinación (tilting) e invariancia conforme</a></li><li><a href="#sec:molecular-spectra-identifiers"><span class="fa-num">1.28</span> Labelling molecular spectra by InChIKey</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:observations"><span class="fa-num">2</span> Observaciones físicas</a></summary><ol><li><a href="#sec:aether-consistency"><span class="fa-num">2.1</span> La ventana de consistencia del éter</a></li><li><a href="#sec:particle-conjectures"><span class="fa-num">2.2</span> Conjeturas de identificación de partículas</a></li><li><a href="#sec:double-slit-experiment"><span class="fa-num">2.3</span> Experimento de la doble rendija</a></li><li><a href="#sec:aether-from-leptons"><span class="fa-num">2.4</span> Aether Deformation Parameter from Lepton Masses</a></li><li><a href="#sec:mass-predictions-method"><span class="fa-num">2.5</span> Predicciones de masa: metodología y validación</a></li><li><a href="#sec:conditional-prediction-hypotheses"><span class="fa-num">2.6</span> Hipótesis condicionales: escalera de pliegues de Pauli y geometría de Coulomb FCC</a></li><li><a href="#sec:conditional-hypotheses-electroweak-nine-strand"><span class="fa-num">2.7</span> Hipótesis condicionales: puntos fijos electrodébiles y puntos de silla de BBN de nueve hebras</a></li><li><a href="#sec:conditional-hypotheses-ports-beta-leptons"><span class="fa-num">2.8</span> Hipótesis condicionales: presupuestos de puertos, funcionales <code class="language-math math-inline">\beta</code> débiles y relaciones leptónicas</a></li><li><a href="#sec:conditional-hypotheses-isospin-deuteron-radiative"><span class="fa-num">2.9</span> Hipótesis condicionales: desdoblamiento de isoespín del nucleón, enlaces del deuterón y desplazamientos radiativos</a></li><li><a href="#sec:mass-predictions-method-feynman-qou-comparison"><span class="fa-num">2.10</span> Predicciones de masa frente a amplitudes de Feynman</a></li><li><a href="#sec:mass-predictions-derivations"><span class="fa-num">2.11</span> Predicciones de masa: derivaciones por partícula</a></li><li><a href="#sec:mass-predictions-derivations-terminal-resolution-proof"><span class="fa-num">2.12</span> Resolución terminal</a></li><li><a href="#sec:beta-decay-mechanism"><span class="fa-num">2.13</span> La desintegración beta como <code class="language-math math-inline">\operatorname{Im}\mathfrak{V}</code>: valores <code class="language-math math-inline">Q</code>, semivida y tritio</a></li><li><a href="#sec:beta-decay-mechanism-hadron-half-life"><span class="fa-num">2.14</span> Regímenes de semivida y la torre <code class="language-math math-inline">N_V</code></a></li><li><a href="#sec:beta-decay-magic-shells"><span class="fa-num">2.15</span> Desintegración beta: estructura de capas mágicas y consecuencias del volumen complejo</a></li><li><a href="#sec:beta-decay-magic-shells-k12-barrier-bypass"><span class="fa-num">2.16</span> Números mágicos y la barrera <code class="language-math math-inline">k=12</code></a></li><li><a href="#sec:large-scale"><span class="fa-num">2.17</span> Observaciones a gran escala</a></li><li><a href="#sec:nuclear-stability-observations"><span class="fa-num">2.18</span> Estabilidad nuclear</a></li><li><a href="#sec:strangelet-stability"><span class="fa-num">2.19</span> Energía de cruce de strangelets y desconfinamiento de diquarks de Hopf</a></li><li><a href="#sec:strangelet-cfl-eos-signatures"><span class="fa-num">2.20</span> Strangelets in neutron-star mergers</a></li><li><a href="#sec:precision-tests"><span class="fa-num">2.21</span> Pruebas de precisión</a></li><li><a href="#sec:proton-gravity-tests"><span class="fa-num">2.22</span> Radio del protón, pruebas de la gravedad y la masa del bosón <code class="language-math math-inline">W</code></a></li><li><a href="#sec:crystal-resonance"><span class="fa-num">2.23</span> Experimentos de resonancia cristalina</a></li><li><a href="#sec:breit-wheeler-pair-creation"><span class="fa-num">2.24</span> Creación de pares de Breit--Wheeler</a></li><li><a href="#sec:complexity-interpretation"><span class="fa-num">2.25</span> Complejidad e interpretación</a></li><li><a href="#sec:non-comm-probability-q-clt"><span class="fa-num">2.26</span> Subfactor GNS de la traza de Markov y varianza centrada de Hecke</a></li><li><a href="#sec:macroscopic-washout-transcendence-signatures"><span class="fa-num">2.27</span> Atenuación gaussiana macroscópica, decaimiento de la torre de branas y firmas de trascendencia</a></li><li><a href="#sec:simulations"><span class="fa-num">2.28</span> Simulaciones interactivas</a></li><li><a href="#sec:comparisons-quantum-networks-and-entanglement"><span class="fa-num">2.29</span> Comparisons: Quantum Networks and Entanglement</a></li><li><a href="#sec:comparisons-brings-surface"><span class="fa-num">2.30</span> Comparisons: Bring's Surface</a></li><li><a href="#sec:comparisons-mass-endomorphism"><span class="fa-num">2.31</span> Comparisons: The Mass Endomorphism</a></li><li><a href="#sec:comparisons-knots-particles-confinement"><span class="fa-num">2.32</span> Comparisons: Knots, Particles, and Confinement</a></li><li><a href="#sec:comparisons-eightfold-way"><span class="fa-num">2.33</span> Comparisons: The Eightfold Way and Flavor Structure</a></li><li><a href="#sec:comparisons-mass-theory"><span class="fa-num">2.34</span> Comparisons: Mass Analysis</a></li><li><a href="#sec:comparisons-nuclear-interactions"><span class="fa-num">2.35</span> Comparisons: Nuclear Interactions and Binding</a></li><li><a href="#sec:comparisons-molecular-construction"><span class="fa-num">2.36</span> Comparisons: Molecular Construction from Nucleon Braids</a></li><li><a href="#sec:comparisons-organic-chemistry"><span class="fa-num">2.37</span> Comparisons: Organic Chemistry from Hopf Chains</a></li><li><a href="#sec:comparisons-mechanics-of-the-aether"><span class="fa-num">2.38</span> Comparisons: Mechanics of the Aether</a></li><li><a href="#sec:comparisons-fluid-dynamics"><span class="fa-num">2.39</span> Comparisons: Fluid Dynamics of the Brane</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:predictions-and-falsifiers"><span class="fa-num">3</span> Pre-Registered Predictions and Falsifiers</a></summary><ol><li><a href="#sec:predictions-protocol"><span class="fa-num">3.1</span> Protocol: Pre-Registered Predictions versus Post-Dictions</a></li><li><a href="#sec:predictions-dune-hyperk"><span class="fa-num">3.3</span> Long-Baseline Neutrino Oscillations: DUNE and Hyper-Kamiokande</a></li><li><a href="#sec:predictions-frib-exotic-masses"><span class="fa-num">3.6</span> Exotic Nuclear Masses and Drip Lines: FRIB and Penning-Trap Spectrometry</a></li><li><a href="#sec:predictions-juno-triad"><span class="fa-num">3.9</span> Reactor Neutrinos and the Neutrino Mass Triad: JUNO, KATRIN, and Double-Beta Decay</a></li><li><a href="#sec:predictions-th229-clock"><span class="fa-num">3.12</span> Coupled Variation of Fundamental Constants: The Thorium-229 Optical Nuclear Clock</a></li><li><a href="#sec:predictions-n2edm-strong-cp"><span class="fa-num">3.15</span> Strong-CP Protection and the Neutron Electric Dipole Moment: n2EDM at PSI</a></li><li><a href="#sec:predictions-additional-frontiers"><span class="fa-num">3.18</span> Additional Witness-Backed Falsifiers: Proton Decay, Rare Flavour, Dense Matter, and Gravity</a></li><li><a href="#sec:predictions-beyond-sm"><span class="fa-num">3.23</span> Beyond the Standard Model: Evidence</a></li><li><a href="#sec:predictions-provenance-ledger"><span class="fa-num">3.24</span> Epistemic Boundary and Falsification Summary</a></li></ol></details></li></ol>
+<details class="fa-contents-more" open><summary class="fa-contents-title"><strong>Indices</strong></summary>
+<ol class="fa-contents-indices"><li><a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/">Bibliography</a></li><li><a href="../../how-to-build/">How to build &amp; verify</a></li></ol>
+</details>
+</details>
+</nav>
+</div>
+</div>
+<section class="fa-abstract" aria-label="Resumen"><p class="fa-abstract-title">Resumen</p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Volume 3: Empirics of <em>Models and Empirics of Quantum Observable Universes</em>. The five papers are read in order: 0 Foundations, 1 Geometry and Mass, 2 The Standard Model and Matter, 3 Empirics, and the Annexes.</p>
+
+</div></section>
+
+<p><a id="chap:predicted-spectra"></a></p>
+<h2 id="h-chap:predicted-spectra">
+  
+  
+    <a href="#h-chap:predicted-spectra" class="anchor-heading" aria-labelledby="h-chap:predicted-spectra"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1</span> Espectros de partículas predichos
+  
+  
+</h2>
+    
+<div class="fa-chap" data-chap="0"><button type="button" class="fa-chap-open">Show this chapter</button></div>
+<p><a id="chap:observations"></a></p>
+<h2 id="h-chap:observations">
+  
+  
+    <a href="#h-chap:observations" class="anchor-heading" aria-labelledby="h-chap:observations"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">2</span> Observaciones físicas
+  
+  
+</h2>
+    
+<div class="fa-chap" data-chap="1"><button type="button" class="fa-chap-open">Show this chapter</button></div>
+<p><a id="chap:predictions-and-falsifiers"></a></p>
+<h2 id="h-chap:predictions-and-falsifiers">
+  
+  
+    <a href="#h-chap:predictions-and-falsifiers" class="anchor-heading" aria-labelledby="h-chap:predictions-and-falsifiers"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">3</span> Pre-Registered Predictions and Falsifiers
+  
+  
+</h2>
+    
+<div class="fa-chap" data-chap="2"><button type="button" class="fa-chap-open">Show this chapter</button></div>
+
+</div>
+<script type="application/json" id="fa-blocks">{"chunks":17,"of":{"sec:vol-iii-real-numbers-intro":0,"prose:predicted-spectra-chapter-thread":0,"sec:fundamental-particles-intro":0,"ex:electron-knot-concrete":0,"fig:electron-braid-closure":0,"rem:linking-relations-table":0,"tbl:linking-relations-table-table1-data":0,"tbl:linking-relations-table-table2-data":0,"tbl:linking-relations-table-table3-data":0,"tbl:linking-relations-table-table4-data":0,"tbl:linking-relations-table-table5-data":0,"prose:intro-pair-production-knot-operators":0,"rem:Q-value-transition-properties":0,"prop:gamma-gamma-generates-particles":0,"tbl:breit-wheeler-pair-production-table-data":0,"rem:knot-operator-selection-postulate":0,"rem:knot-operator-selection-multichannel":0,"prose:intro-mesons-nucleons":0,"rem:meson-formation-chain":0,"tbl:categorical-proton-table3-data":0,"tbl:categorical-proton-table2-data":0,"tbl:categorical-proton-table1-data":0,"sec:mesons-nucleons-categorical-proton-unique-preamble":0,"tbl:categorical-neutron-table-data":0,"rem:borromean-closure-position-symmetry":0,"rem:antiparticle-mirror-volume":0,"rem:chirality-trefoil-electron-positron":0,"rem:proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison":0,"prose:intro-stable-nucleus-torus-knots":0,"rem:stable-nucleus-valley":0,"rem:torus-hopf-stability-comparison":0,"rem:weak-vertex-left-projector-scope":0,"prose:intro-em-completeness-gauge-coupling":0,"rem:force-carrier-spectral-interpretation":0,"rem:em-completeness-interpretation":0,"tbl:em-coupling-projection-table2-data":0,"rem:em-coupling-projection-interpretation":0,"rem:em-coupling-chern-simons":0,"def:cs-gram-determinant-ratio":0,"prose:em-bring-zero-mode-fixed-point-intro":0,"conj:em-coupling-bring-zero-mode":1,"prf:em-coupling-bring-zero-mode-sketch":1,"prop:bring-harmonic-area-ratio":1,"prf:bring-harmonic-area-ratio":1,"conj:photon-ir-zero-mode-bring":1,"prf:photon-ir-zero-mode-bring-sketch":1,"rem:photon-ir-zero-mode-bring-mechanism":1,"rem:alpha-em-derivation-open-problems":1,"tbl:em-coupling-projection-table1-data":1,"rem:em-coupling-projection-discussion":1,"prop:em-coupling-fixed-point":1,"prf:em-coupling-fixed-point":1,"rem:alpha-em-form-b-c-pin-sensitivity-comparison":1,"rem:adstar-generic-homology-rhombus-and-small-t-window-comparison":1,"sec:em-completeness-gauge-coupling-e-hartree-categorical-preamble":1,"conj:e-hartree-categorical-derivation":1,"tbl:e-hartree-categorical-derivation-table1-data":1,"tbl:e-hartree-categorical-derivation-table2-data":1,"tbl:e-hartree-categorical-derivation-table3-data":1,"tbl:e-hartree-categorical-derivation-table4-data":1,"tbl:e-hartree-categorical-derivation-table5-data":1,"tbl:e-hartree-categorical-derivation-table6-data":1,"tbl:e-hartree-categorical-derivation-table7-data":1,"tbl:e-hartree-categorical-derivation-table8-data":1,"tbl:e-hartree-categorical-derivation-table9-data":1,"tbl:e-hartree-categorical-derivation-table10-data":1,"tbl:e-hartree-categorical-derivation-table11-data":1,"tbl:e-hartree-categorical-derivation-table12-data":1,"tbl:e-hartree-categorical-derivation-table13-data":1,"conj:bohr-radius-categorical":1,"rem:bohr-radius-categorical-interpretation":1,"sec:archimedean-hartree-crystal-mass-tower-deeper-preamble":1,"sec:archimedean-hartree-crystal-alpha-em-categorical-preamble":1,"prop:alpha-em-categorical-trace-ratio":1,"tbl:alpha-em-categorical-trace-ratio-table-data":1,"rem:alpha-em-categorical-trace-ratio-interpretation":1,"prop:alpha-em-shift-multiplicative-chain":1,"prf:alpha-em-shift-multiplicative-chain":1,"rem:alpha-em-shift-multiplicative-chain-comparison":1,"rem:alpha-em-shift-multiplicative-chain-significance":1,"rem:schrodinger-color-falsifiability":2,"tbl:schrodinger-color-falsifiability-table4-data":2,"tbl:schrodinger-color-falsifiability-table3-data":2,"tbl:schrodinger-color-falsifiability-table2-data":2,"tbl:schrodinger-color-falsifiability-table1-data":2,"prose:intro-integer-stability-diophantine":2,"rem:integer-stability-consequences":2,"rem:diophantine-valley":2,"tbl:diophantine-valley-table-data":2,"sim:valley-stability":2,"sec:nuclear-stability-decay-intro":2,"rem:beta-decay-skein-properties":2,"rem:lepton-number-categorical-properties":2,"rem:lepton-continuant-recurrence-comparison":2,"rem:lepton-tower-witness":2,"tbl:lepton-tower-witness-table-data":2,"prose:tau-universality-parity-spin-intro":2,"prop:tau-leptonic-universality":2,"prf:tau-leptonic-universality":2,"rem:tau-branching-ratio-witness":2,"tbl:tau-branching-ratio-witness-table2-data":2,"tbl:tau-branching-ratio-witness-table1-data":2,"rem:parity-violation-skein-interpretation":2,"tbl:nuclear-spin-parity-table-data":2,"rem:nuclear-spin-parity-comparison":2,"sec:nuclear-stability-decay-hadron-half-life-preamble":2,"rem:hadron-half-life-derivation":2,"rem:hadron-half-life-comparison":2,"rem:hadron-half-life-fermi":2,"rem:weak-kms-neutron-lifetime-comparison":2,"tbl:hadron-q-self-correction-table-data":2,"rem:hadron-q-self-correction-comparison":2,"rem:hadron-q-self-correction-interpretation":2,"prose:skein-coulomb-groebner-nf-intro":2,"rem:skein-coulomb-enhancement":2,"tbl:skein-coulomb-enhancement-table1-data":2,"tbl:skein-coulomb-enhancement-table2-data":2,"rem:skein-coulomb-enhancement-interpretation":2,"conj:annular-blob-coulomb-and-sylvester-decay":2,"prf:annular-blob-coulomb-and-sylvester-decay":2,"rem:groebner-nf-computation":3,"tbl:groebner-nf-computation-table3-data":3,"tbl:groebner-nf-computation-table2-data":3,"tbl:groebner-nf-computation-table1-data":3,"rem:kummer-shell-closure":3,"rem:nf-computation-strategy":3,"rem:skein-shell-correction":3,"tbl:skein-shell-correction-table-data":3,"sec:atomic-shells-intro":3,"prop:shell-structure-eigenvalues":3,"prf:shell-structure-eigenvalues":3,"rem:shell-structure-eigenvalues-comparison":3,"rem:shell-eigenvalue-properties":3,"rem:p-shell-term-ratio-comparison":3,"rem:quantum-dilogarithm-volume-motivation":3,"sec:bohr-model-intro":3,"prop:bohr-model-from-scale-balance":3,"prf:bohr-model-from-scale-balance":3,"prop:excitation-words-do-not-give-inverse-square":3,"prf:excitation-words-do-not-give-inverse-square":3,"cor:bohr-model-physical-scale":3,"conj:bohr-model-closure":3,"sec:zeeman-spin-factor-intro":3,"prop:zeeman-lande-spin-half":3,"prop:dirac-square-spin-factor":3,"sec:fine-structure-intro":3,"prop:dirac-coulomb-large-component":3,"prop:dirac-coulomb-first-order":3,"prop:ribbon-twist-spin-orbit-eigenvalue":3,"cor:bohr-kinetic-scale-from-dirac":3,"prose:reidemeister-action-normal-form-intro":3,"rem:reidemeister-action-table":3,"rem:reidemeister-action-table-reading":3,"ex:reidemeister-14c-decay":3,"rem:topology-geometry-boundary":3,"tbl:topology-geometry-boundary-table-data":3,"tbl:shell-closure-normal-form-table4-data":3,"prose:gs-ideals-palindromic-closure-intro":3,"rem:gs-quotient-ideals-i8-i9-remark":3,"thm:optimal-normal-form-valley":3,"prf:optimal-normal-form-valley":4,"conj:optimal-normal-form-valley-coefficients":4,"tbl:shell-closure-normal-form-table5-data":4,"rem:shell-closure-normal-form-interpretation":4,"tbl:shell-closure-normal-form-table3-data":4,"tbl:shell-closure-normal-form-table2-data":4,"tbl:shell-closure-normal-form-table1-data":4,"rem:shell-closure-palindromic-histogram":4,"prose:chebyshev-intershell-torus-operators-intro":4,"tbl:torus-knot-shell-binding-table1-data":4,"rem:chebyshev-torus-coefficients-values":4,"rem:inter-shell-operator-remark":4,"rem:torus-knot-shell-binding":4,"tbl:torus-knot-shell-binding-table2-data":4,"tbl:torus-knot-shell-binding-table3-data":4,"rem:torus-knot-shell-binding-construction":4,"rem:torus-knot-shell-binding-comparison":4,"rem:torus-knot-shell-binding-interpretation":4,"rem:hopf-link-non-magic":4,"sec:atomic-shells-foundations-skein-finiteness-bound-preamble":4,"tbl:skein-finiteness-bound-table1-data":4,"tbl:skein-finiteness-bound-table2-data":4,"tbl:skein-finiteness-bound-table3-data":4,"tbl:skein-finiteness-bound-table4-data":4,"rem:skein-finiteness-bound-interpretation":4,"prose:spectral-qvalue-shell-rules-intro":4,"tbl:spectral-decomposition-qvalue-table2-data":4,"rem:spectral-decomposition-qvalue-comparison":4,"tbl:spectral-decomposition-qvalue-table3-data":4,"tbl:spectral-decomposition-qvalue-table1-data":4,"rem:spectral-decomposition-qvalue-interpretation":4,"rem:spectral-decomposition-qvalue-geometric":4,"rem:rj-inner-product-interpretation":4,"rem:shell-construction-rules":4,"sec:atomic-shells-element-instances-preamble":4,"rem:electron-shells-hopf":4,"rem:noble-gas-ionization-affinity":4,"rem:noble-gas-characterization-sketch":4,"rem:noble-gas-characterization-interpretation":4,"tbl:noble-gas-characterization-table-data":4,"rem:metallic-character-knot-interpretation":5,"rem:francium-extremal-metal":5,"tbl:francium-extremal-metal-table-data":5,"conj:hydrogen-shell-writhe":5,"rem:hydrogen-orbitals":5,"rem:hydrogen-orbital-tables":5,"sec:topological-mass-formula-transcendence-preamble":5,"sec:hyperbolic-volumes-prose":5,"rem:knot-formula-table":5,"tbl:knot-formula-table-table1-data":5,"tbl:knot-formula-table-table2-data":5,"tbl:knot-formula-table-table3-data":5,"tbl:knot-formula-table-table4-data":5,"tbl:knot-formula-table-table5-data":5,"conj:single-volume-irrationality":5,"conj:borel-zagier-qou-volumes":5,"prop:truncated-invariants-not-independent":5,"prf:truncated-invariants-not-independent":5,"sec:topological-mass-galois-baryons-preamble":5,"rem:formal-chain-transcendence":5,"rem:yekutieli-transcendence-shadow":5,"rem:implications-algebraic-independence":5,"rem:implications-algebraic-dependence":5,"prop:baryon-product-from-alt":5,"prf:baryon-product-from-alt":5,"tbl:golden-skew-dual-node-table-data":5,"rem:golden-skew-dual-node-comparison":5,"rem:golden-skew-dual-node-interpretation":5,"rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison":5,"sec:topological-mass-pl-sw-duality-preamble":5,"rem:bar-self-dual-confinement-band-comparison":5,"rem:golden-quartet-galois-interpretation":5,"prose:jwst-aeon-initiations-intro":5,"rem:spectrahedral-phase-collapse-melt":5,"rem:spectrahedral-phase-collapse-interpretation":5,"rem:spectrahedral-phase-collapse-prior-art":5,"conj:tilting-module-rigidity":5,"rem:tilting-module-rigidity-context":5,"prose:eigenspace-invariance-intro":5,"rem:gauge-conformal-invariance-interpretation":5,"conj:three-phase-balmer-cutoff":6,"rem:gabriels-horn-differential-redshift-comparison":6,"sim:lrd-throat":6,"prose:outro-predicted-spectra":6,"rem:molecular-spectra-identifiers":6,"sec:observations-intro":6,"prose:observations-chapter-thread":6,"sec:aether-consistency-intro":6,"rem:einstein-aether":6,"rem:aether-consistency-window":6,"rem:aether-consistency-window-interpretation":6,"tbl:substrate-consistency-window-table4-data":6,"tbl:substrate-consistency-window-table3-data":6,"tbl:substrate-consistency-window-table2-data":6,"tbl:substrate-consistency-window-table1-data":6,"rem:three-calibration-discipline":6,"rem:three-calibration-discipline-discussion":6,"sec:particle-conjectures-intro":6,"conj:higgs-t28":6,"sec:double-slit-intro":6,"rem:double-slit-massive-pattern":6,"fig:q-double-slit-pattern":6,"sim:q-double-slit-pattern":6,"rem:double-slit-two-modes":6,"rem:q-deformed-double-slit":6,"sec:substrate-from-leptons-intro":6,"rem:epistemic-status-of-calibrations":6,"rem:mu-p-residual-two-readings":6,"prop:no-skein-mass-relation":6,"prf:skein-mass-relation":6,"rem:skein-mass-relation":6,"rem:knot-volumes-verification":6,"tbl:knot-volumes-verification-table2-data":6,"tbl:knot-volumes-verification-table1-data":6,"rem:building-block-knots":6,"tbl:building-block-knots-table1-data":6,"tbl:building-block-knots-table2-data":6,"tbl:building-block-knots-table3-data":6,"tbl:building-block-knots-table4-data":6,"tbl:building-block-knots-table5-data":6,"tbl:building-block-knots-table6-data":7,"tbl:building-block-knots-table7-data":7,"sec:mass-predictions-intro":7,"rem:neutron-prediction-comparison":7,"rem:elliptic-stability-locus":7,"rem:neutron-prediction-comparison-interpretation":7,"tbl:neutron-prediction-comparison-table-data":7,"rem:stability-cubic-plot":7,"tbl:stability-cubic-plot-table-data":7,"rem:q-stability-ranges":7,"tbl:q-stability-ranges-table-data":7,"rem:mass-ratio-predictions":7,"sec:mass-predictions-data":7,"rem:mass-comparison-table":7,"tbl:mass-comparison-table-table4-data":7,"tbl:mass-comparison-table-table3-data":7,"tbl:mass-comparison-table-table2-data":7,"tbl:mass-comparison-table-table1-data":7,"rem:atom-mass-full-hecke":7,"tbl:atom-mass-full-hecke-table-data":7,"sec:conditional-hypotheses-preamble":7,"conj:layer-spacing-law":7,"rem:fold-level-ladder-how-it-fits":7,"conj:edge-share-markov-power-uncapped":7,"conj:closed-edge-carries-turnback":7,"conj:bond-share-is-projector-trace":7,"prop:projector-share-port-bound":7,"prf:projector-share-port-bound":7,"conj:bond-energy-counts-both-ends":7,"prop:two-ended-share-half":7,"prf:two-ended-share-half":7,"prop:quartet-weight-not-port-share":7,"prf:quartet-weight-not-port-share":7,"conj:quartet-cell-term":7,"conj:quartet-bonds-close-loop":7,"prop:quartet-loop-half":7,"prf:quartet-loop-half":7,"conj:closes-only-on-zero-weight":7,"prop:quartet-singlet-closure":7,"prf:quartet-singlet-closure":7,"prop:pauli-ladder-vacuum-scalar":8,"prf:pauli-ladder-vacuum-scalar":8,"prop:modular-level-weight":8,"prf:modular-level-weight":8,"conj:coulomb-radius-law-h":8,"conj:coulomb-radius-law-l2":8,"conj:edge-share-unknown-mechanism":8,"conj:folded-yukawa-shell-term":8,"prop:folded-yukawa-well-volume-and-matching":8,"prf:folded-yukawa-well-volume-and-matching":8,"prop:bond-fall-off-along-a-line":8,"prf:bond-fall-off-along-a-line":8,"prop:bond-layer-and-point-response":8,"prf:bond-layer-and-point-response":8,"conj:coulomb-cell-fibre-steps":8,"rem:fcc-site-sum-ball-limit-conjectures":8,"conj:watson-fcc-thomson-blob-coulomb":8,"conj:fcc-discrete-poisson-coulomb":8,"prop:mirror-coulomb-error-cancellation":8,"prf:mirror-coulomb-error-cancellation":8,"prose:conditional-hypotheses-ew-nine-strand-intro":8,"conj:alpha-em-two-loop-bloch-schwinger":8,"ident:electroweak-vev-fixed-point":8,"rem:electroweak-vev-tree-factor-pointer":8,"ident:electroweak-unitarity-triangle-and-weinberg-rg":8,"conj:weak-axial-cabibbo-cayley":8,"conj:heavy-quark-yukawa-boundary-locks":8,"rem:heavy-quark-q-clebsch-quantum-trace":8,"conj:chiral-light-quark-mass-laws":8,"prop:chiral-mass-laws-content":8,"prf:chiral-mass-laws-content":8,"conj:neutron-lifetime-weak-bridge":8,"conj:nine-strand-saddle-factorises":8,"conj:nine-strand-hopf-quantum":8,"conj:weyl-balanced-finite-qdilog-scale":8,"conj:tritium-mirror-coulomb-closure":8,"conj:nine-strand-electron-anchor":8,"prose:conditional-hypotheses-ports-beta-leptons-intro":8,"conj:per-nucleon-port-budget":8,"conj:bond-share-is-contact-count":8,"conj:hbar-derivative-reading":9,"rem:np-split-galois-pairing":9,"rem:np-bound-electron-linking":9,"conj:weak-amplitude-weight-trace":9,"conj:gibbs-vertex-state":9,"conj:em-coupling-form-b-additive":9,"conj:muon-lepton-relation":9,"conj:lepton-equipartition":9,"prop:sign-of-q-from-lepton-relation":9,"prf:sign-of-q-from-lepton-relation":9,"prop:q-above-one-from-mass-relations":9,"prf:q-above-one-from-mass-relations":9,"prop:real-q-from-lepton-relation":9,"prf:real-q-from-lepton-relation":9,"prop:normaliser-power-from-mass-relations":9,"prf:normaliser-power-from-mass-relations":9,"prop:normaliser-at-the-two-roots":9,"prf:normaliser-at-the-two-roots":9,"prop:singlet-sum-over-orderings":9,"prf:singlet-sum-over-orderings":9,"rem:hbar-square-cone-jackson":9,"rem:cone-nonabelian-stokes":9,"prose:conditional-hypotheses-isospin-deuteron-radiative-intro":9,"ident:type-b-higgs-pole-split":9,"ident:borromean-diquark-quadrupole-split":9,"ident:cabibbo-flavor-breaking-and-exchange-moment":9,"conj:cottingham-np-split":9,"conj:baryon-number-superselection":9,"conj:ruled-trace-deuteron-bond":9,"conj:deuteron-counit-skein-binding":9,"conj:seifert-gram-jacobian":9,"conj:alpha-preformation-unity":9,"conj:neutron-outer-radiative-dressing":9,"conj:beta-transfer-matrix-per-quark-scale":9,"conj:fcc-gamow-teller-halflife-selection":9,"conj:inner-gamma-w-radiative-box-beta-shift":9,"prop:lamb-literature-cut-moment":9,"prf:lamb-literature-cut-moment":9,"conj:lamb-self-energy-real-state":9,"conj:lamb-higher-order-terms":9,"conj:substrate-parameter-locality":10,"sec:mass-predictions-method-feynman-qou-comparison-preamble":10,"rem:feynman-qou-comparison":10,"tbl:feynman-qou-comparison-table2-data":10,"tbl:feynman-qou-comparison-table1-data":10,"rem:neutron-proton-mass-splitting-comparison":10,"rem:mass-formula-validation":10,"tbl:mass-formula-validation-table1-data":10,"tbl:mass-formula-validation-table2-data":10,"tbl:mass-formula-validation-table3-data":10,"tbl:mass-formula-validation-table4-data":10,"tbl:mass-formula-validation-table6-data":10,"tbl:mass-formula-validation-table7-data":10,"tbl:mass-formula-validation-table8-data":10,"tbl:mass-formula-validation-table9-data":10,"sec:mass-predictions-derivations-preamble":10,"rem:dressed-quark-numerology-at-q0":10,"rem:m-tau-knot-prediction":10,"conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture":10,"rem:miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison":10,"rem:coupled-qou-beyond-sm-predictive-system-comparison":10,"rem:nonabelian-koszul-and-generic-strand-pullback-comparison":10,"sec:mass-predictions-derivations-terminal-resolution-proof-preamble":10,"ex:terminal-resolution-cz":10,"sec:beta-decay-observations-intro":10,"rem:qvalue-observation":10,"tbl:qvalue-observation-table-data":10,"ex:hadron-half-life-verification":10,"tbl:hadron-half-life-verification-table1-data":10,"tbl:hadron-half-life-verification-table2-data":10,"tbl:hadron-half-life-verification-table3-data":10,"tbl:hadron-half-life-verification-table4-data":10,"tbl:hadron-half-life-verification-table5-data":10,"tbl:hadron-half-life-verification-table6-data":10,"sec:beta-decay-mechanism-hadron-half-life-preamble":10,"tbl:hadron-half-life-verification-table7-data":10,"rem:hadron-half-life-regimes":10,"conj:n-v-tower-depth-ninety":10,"conj:n-v-leading-order-derivation":10,"ex:half-life-shell-worked":10,"tbl:half-life-shell-worked-table-data":11,"rem:half-life-as-q-probe":11,"ex:tritium-decay-knot-equation":11,"sec:beta-decay-magic-shells-preamble":11,"ex:nitrogen-14-threading":11,"rem:trace-ratio-interpretation":11,"tbl:trace-ratio-interpretation-table-data":11,"conj:double-magic-delta-i-bound":11,"sec:beta-decay-magic-shells-k12-barrier-bypass-preamble":11,"tbl:double-magic-delta-i-bound-table1-data":11,"conj:magic-numbers-from-q":11,"rem:magic-numbers-from-q-computation":11,"prop:spin-orbit-ladder-ribbon-exclusion":11,"prf:spin-orbit-ladder-ribbon-exclusion":11,"prop:bring-lattice-ranks":11,"prf:bring-lattice-ranks":11,"rem:k12-barrier-bypass":11,"rem:q-deformed-nuclear-models-comparison":11,"rem:shell-threading-energy":11,"rem:bw-mass-decomposition-dictionary":11,"tbl:bw-mass-decomposition-dictionary-table-data":11,"rem:strutinsky-from-graded-trace":11,"sec:large-scale-intro":11,"sec:cmb-torsion-data":11,"rem:gravity-emergent":11,"rem:gravity-spectral-prefactor-interpretation":11,"sec:gravity-emergent-data":11,"rem:topological-defects":11,"sec:topological-defects-data":11,"sec:nuclear-stability-observations-intro":11,"rem:valley-table":11,"tbl:valley-table-data":11,"ex:hydrogen-knot-structure":11,"tbl:hydrogen-knot-structure-table1-data":11,"tbl:hydrogen-knot-structure-table2-data":11,"tbl:hydrogen-knot-structure-table3-data":11,"rem:sdp-regime-switch":11,"tbl:sdp-regime-switch-table-data":11,"rem:sdp-regime-switch-interpretation":11,"rem:alpha-decay-gamow-tunneling":11,"rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison":12,"conj:surface-symmetry-skin-and-alpha-quartet-hypothesis":12,"rem:surface-symmetry-skin-and-alpha-quartet-comparison":12,"sec:strangelet-intro":12,"rem:strangelet-quark-charges":12,"rem:strangelet-witten-stability":12,"rem:hopf-diquark-remark":12,"rem:hopf-diquark-physical":12,"ex:hopf-diquark-crossing-energy":12,"prose:strangelet-cfl-eos-signatures-intro":12,"rem:strangelet-merger-signature":12,"rem:strangelet-double-beta":12,"rem:strangelet-double-beta-minimal-path":12,"rem:strangelet-double-beta-interpretation":12,"sec:precision-tests-intro":12,"sec:photonic-hall-data":12,"rem:fine-structure-observation":12,"tbl:fine-structure-observation-table2-data":12,"tbl:fine-structure-observation-table1-data":12,"sec:fine-structure-data":12,"rem:color-confinement-observation":12,"tbl:color-confinement-observation-table-data":12,"rem:physics-names-knot-operations":12,"tbl:physics-names-knot-operations-table-data":12,"rem:lepton-discrepancies":12,"sec:lepton-anomalies-data":12,"sec:proton-gravity-tests-intro":12,"rem:proton-radius-puzzle":12,"rem:charge-radius-routes-scope":12,"sec:proton-radius-data":12,"rem:entropic-gravity":12,"sec:entropic-gravity-data":12,"rem:local-aether-q-comparison":12,"rem:w-boson-mass-discrepancy":12,"tbl:w-boson-mass-discrepancy-table1-data":12,"tbl:w-boson-mass-discrepancy-table2-data":12,"tbl:w-boson-mass-discrepancy-table3-data":12,"tbl:w-boson-mass-discrepancy-table4-data":12,"tbl:w-boson-mass-discrepancy-table5-data":12,"tbl:w-boson-mass-discrepancy-table6-data":12,"tbl:w-boson-mass-discrepancy-table7-data":13,"sec:crystal-resonance-intro":13,"prop:fcc-bragg-reflection":13,"prf:fcc-bragg-reflection":13,"rem:crystal-probe-q":13,"rem:aether-telescope":13,"rem:lattice-layout":13,"rem:magnetic-friction":13,"sec:crystal-resonance-data":13,"sec:crystal-resonance-planned":13,"sec:crystal-resonance-experiments":13,"rem:bec-vortex-data":13,"rem:ns-blowup-physical-evidence":13,"sec:breit-wheeler-pair-creation-intro":13,"rem:pair-creation-energy":13,"sec:complexity-interpretation-intro":13,"rem:fermion-boson-chart-localization":13,"prop:mirror-conjugation-unit-circle":13,"prf:mirror-conjugation-unit-circle":13,"rem:crossing-energy-interpretation":13,"rem:einstein-nonsymmetric-metric-comparison":13,"rem:time-reversal-energy-barrier":13,"rem:virtual-subword-remark":13,"rem:vacuum-polarization-virtual-pairs":13,"tbl:vacuum-polarization-virtual-pairs-table-data":13,"sec:cp-violation-evidence":13,"sec:non-comm-probability-q-clt-intro":13,"rem:algebraic-gns-completion":13,"rem:algebraic-gns-embedding-interpretation":13,"tbl:non-commutative-probability-dictionary-table-data":13,"prop:q-plancherel-identities":13,"prf:q-plancherel-identities":13,"thm:q-plancherel-row-law":13,"prf:q-plancherel-row-law":13,"conj:q-plancherel-asymptotic-skeleton":13,"rem:centered-hecke-variance-positive-interpretation":13,"tbl:centered-hecke-variance-positive-table-data":13,"rem:centered-hecke-variance-positive-comparison":13,"prose:macroscopic-washout-transcendence-intro":13,"rem:archimedean-macroscopic-washout":13,"rem:brane-tower-q-laplacian-decay-interpretation":14,"rem:brane-tower-q-laplacian-decay-comparison":14,"rem:cfs-comparison-summary":14,"sec:transcendence-signatures-intro":14,"rem:observables-algebraic-independence":14,"sec:simulations-intro":14,"sim:q-double-slit":14,"sim:double-slit-analytical":14,"sim:brings-surface":14,"sim:quantum-brings-surface":14,"sim:beta-decay-halflife":14,"tbl:beta-decay-simulator-table-data":14,"prose:outro-observations":14,"sec:comparisons-quantum-networks-and-entanglement-intro":14,"rem:tetrahedral-electrical-stokes-binding-benchmark":14,"rem:tetrahedron-loop-routing-numerical-comparison":14,"sec:comparisons-brings-surface-intro":14,"rem:bring-s5-isotropy-and-lattice-greens-pole-comparison":14,"sec:comparisons-mass-endomorphism-intro":14,"rem:recomputed-low-isotope-mass-table":14,"tbl:recomputed-low-isotope-mass-table-table1-data":14,"tbl:recomputed-low-isotope-mass-table-table2-data":14,"tbl:recomputed-low-isotope-mass-table-table3-data":14,"tbl:recomputed-low-isotope-mass-table-table4-data":14,"rem:categorical-mass-markov-comparison":14,"sec:comparisons-knots-particles-confinement-intro":14,"rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison":14,"rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison":14,"rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison":14,"sec:comparisons-eightfold-way-intro":14,"rem:strange-fusion-pair-selection-and-dashen-shift-comparison":14,"rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison":14,"rem:cottingham-inelastic-breit-darwin-comparison":14,"rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison":14,"rem:nonet-annular-singlet-and-borromean-discharge-comparison":14,"rem:chiral-quark-b3-slots-and-jarlskog-cp-comparison":14,"sec:comparisons-mass-theory-intro":14,"rem:proton-muon-stokes-ahat-and-factor-two-comparison":14,"rem:flavor-split-aether-comparison":14,"rem:flavor-split-aether-codata-comparison":14,"rem:derived-mass-formula-light-isotopes-comparison":15,"tbl:derived-mass-formula-light-isotopes-table1-data":15,"rem:unified-iterative-correction-comparison":15,"rem:atomic-q-reeb-mirror-comparison":15,"rem:type-b-muon-equipartition-discharge-comparison":15,"rem:muon-n5-connector-and-frechet-comparison":15,"rem:binding-error-amplification-comparison":15,"rem:tower-pair-equality-fixed-level-comparison":15,"sec:comparisons-nuclear-interactions-intro":15,"rem:inner-gamma-w-radiative-box-beta-shift-comparison":15,"rem:cabibbo-flavor-breaking-and-exchange-moment-comparison":15,"rem:fcc-gamow-teller-halflife-benchmarks":15,"rem:electroweak-unitarity-triangle-comparison":15,"rem:borromean-diquark-quadrupole-split-comparison":15,"rem:cottingham-np-split-comparison":15,"rem:neutron-proton-cottingham-kms-comparison":15,"rem:type-b-higgs-pole-split-comparison":15,"rem:qbeta-counit-descending-comparison":15,"rem:few-body-tensor-hall-post-comparison":15,"rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison":15,"rem:triton-axial-mec-and-zerofit-h2o-lvap-comparison":15,"rem:fujita-miyazawa-3n-bbn-qvalues-comparison":15,"rem:alpha-cluster-dumbbell-and-halo-geometry-comparison":15,"rem:simplicial-jm4-topological-regime-splice-comparison":15,"rem:color-tube-extensive-channel-and-spectral-pair-weight-comparison":15,"rem:fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison":15,"rem:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark":15,"rem:unified-2548-nuclide-topological-atlas-weld-comparison":15,"rem:unified-bstarstar-comparison":15,"rem:jucys-murphy-four-row-wigner-cusp-benchmark":15,"rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison":15,"rem:nilsson-deformed-shell-and-oddodd-pairing-comparison":15,"rem:otsuka-monopole-tensor-iron-peak-comparison":15,"rem:level-3a-two-row-isobaric-parabola-benchmark":15,"rem:isobaric-perturbation-wigner-and-atomic-rearrangement-comparison":15,"rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison":15,"rem:droplet-isobaric-and-davies-nix-slope-comparison":15,"rem:seniority-alpha-preformation-and-qalpha-split-benchmark":15,"rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark":15,"rem:shared-cluster-octupole-alpha-and-spin-projected-beta-comparison":15,"rem:composite-beta-shape-and-benchmark-upgrade-comparison":16,"sec:comparisons-molecular-construction-intro":16,"rem:kutzelnigg-hybridization-and-zero-fit-lvap-comparison":16,"rem:core-valence-koszul-hybridization-and-bond-angles-comparison":16,"sec:comparisons-organic-chemistry-intro":16,"tbl:chain-ring-comparison-table1-data":16,"tbl:chain-ring-comparison-table2-data":16,"rem:chain-ring-comparison-interpretation":16,"rem:organic-gb-confinement-toolbox-comparison":16,"sec:comparisons-mechanics-of-the-aether-intro":16,"sec:planck-computation-at-q0":16,"rem:q-heat-kernel-computational-fallback":16,"sec:comparisons-fluid-dynamics-intro":16,"rem:equatorial-polar-kinetic-and-simplicial-hodge-benchmark":16,"rem:half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark":16,"sec:predictions-intro":16,"prose:dune-hyperk-octant-binary-pair":16,"prose:frib-blind-mass-table":16,"prose:juno-ordering-and-mass-triad":16,"prose:th229-coupled-drift-ratios":16,"prose:n2edm-strong-cp-falsifier":16,"prose:proton-decay-and-rare-fcnc-falsifiers":16,"prose:dense-matter-and-palatini-gravity-falsifiers":16,"rem:generic-gravity-planck-and-koszul-supertrace-comparison":16,"rem:gs-confinement-character-and-koszul-determinant-comparison":16,"rem:testing-relations":16,"rem:beyond-standard-model-evidence":16,"rem:w-r-searches":16,"rem:photon-twisted-koszul-and-generic-bsm-comparison":16,"rem:anick-koszul-homological-and-cubic-braid-comparison":16,"rem:predictions-falsification-summary":16},"ids":{"term-cs-gram-determinant-ratio":0},"iri":{"at":"../../v0/papers/meqou-empirics/blocks/","x":{}},"chap":{"n":3,"of":{"sec:vol-iii-real-numbers":0,"h-sec:vol-iii-real-numbers":0,"sec:vol-iii-real-numbers-intro":0,"prose:predicted-spectra-chapter-thread":0,"sec:fundamental-fermions":0,"h-sec:fundamental-fermions":0,"sec:fundamental-particles-intro":0,"ex:electron-knot-concrete":0,"fig:electron-braid-closure":0,"rem:linking-relations-table":0,"tbl:linking-relations-table-table1-data":0,"tbl:linking-relations-table-table2-data":0,"tbl:linking-relations-table-table3-data":0,"tbl:linking-relations-table-table4-data":0,"tbl:linking-relations-table-table5-data":0,"sec:pair-production-knot-operators":0,"h-sec:pair-production-knot-operators":0,"prose:intro-pair-production-knot-operators":0,"rem:Q-value-transition-properties":0,"prop:gamma-gamma-generates-particles":0,"tbl:breit-wheeler-pair-production-table-data":0,"rem:knot-operator-selection-postulate":0,"rem:knot-operator-selection-multichannel":0,"sec:mesons-nucleons":0,"h-sec:mesons-nucleons":0,"prose:intro-mesons-nucleons":0,"rem:meson-formation-chain":0,"tbl:categorical-proton-table3-data":0,"tbl:categorical-proton-table2-data":0,"tbl:categorical-proton-table1-data":0,"sec:mesons-nucleons-categorical-proton-unique":0,"h-sec:mesons-nucleons-categorical-proton-unique":0,"sec:mesons-nucleons-categorical-proton-unique-preamble":0,"tbl:categorical-neutron-table-data":0,"rem:borromean-closure-position-symmetry":0,"rem:antiparticle-mirror-volume":0,"rem:chirality-trefoil-electron-positron":0,"rem:proton-twelve-koszul-augmentation-and-cusp-neutrality-comparison":0,"sec:stable-nucleus-torus-knots":0,"h-sec:stable-nucleus-torus-knots":0,"prose:intro-stable-nucleus-torus-knots":0,"rem:stable-nucleus-valley":0,"rem:torus-hopf-stability-comparison":0,"rem:weak-vertex-left-projector-scope":0,"sec:em-completeness-gauge-coupling":0,"h-sec:em-completeness-gauge-coupling":0,"prose:intro-em-completeness-gauge-coupling":0,"rem:force-carrier-spectral-interpretation":0,"rem:em-completeness-interpretation":0,"tbl:em-coupling-projection-table2-data":0,"rem:em-coupling-projection-interpretation":0,"rem:em-coupling-chern-simons":0,"def:cs-gram-determinant-ratio":0,"sec:em-bring-zero-mode-fixed-point":0,"h-sec:em-bring-zero-mode-fixed-point":0,"prose:em-bring-zero-mode-fixed-point-intro":0,"conj:em-coupling-bring-zero-mode":0,"prf:em-coupling-bring-zero-mode-sketch":0,"prop:bring-harmonic-area-ratio":0,"prf:bring-harmonic-area-ratio":0,"conj:photon-ir-zero-mode-bring":0,"prf:photon-ir-zero-mode-bring-sketch":0,"rem:photon-ir-zero-mode-bring-mechanism":0,"rem:alpha-em-derivation-open-problems":0,"tbl:em-coupling-projection-table1-data":0,"rem:em-coupling-projection-discussion":0,"prop:em-coupling-fixed-point":0,"prf:em-coupling-fixed-point":0,"rem:alpha-em-form-b-c-pin-sensitivity-comparison":0,"rem:adstar-generic-homology-rhombus-and-small-t-window-comparison":0,"sec:em-completeness-gauge-coupling-e-hartree-categorical":0,"h-sec:em-completeness-gauge-coupling-e-hartree-categorical":0,"sec:em-completeness-gauge-coupling-e-hartree-categorical-preamble":0,"conj:e-hartree-categorical-derivation":0,"tbl:e-hartree-categorical-derivation-table1-data":0,"tbl:e-hartree-categorical-derivation-table2-data":0,"tbl:e-hartree-categorical-derivation-table3-data":0,"tbl:e-hartree-categorical-derivation-table4-data":0,"tbl:e-hartree-categorical-derivation-table5-data":0,"tbl:e-hartree-categorical-derivation-table6-data":0,"tbl:e-hartree-categorical-derivation-table7-data":0,"tbl:e-hartree-categorical-derivation-table8-data":0,"tbl:e-hartree-categorical-derivation-table9-data":0,"tbl:e-hartree-categorical-derivation-table10-data":0,"tbl:e-hartree-categorical-derivation-table11-data":0,"tbl:e-hartree-categorical-derivation-table12-data":0,"tbl:e-hartree-categorical-derivation-table13-data":0,"conj:bohr-radius-categorical":0,"rem:bohr-radius-categorical-interpretation":0,"sec:archimedean-hartree-crystal-mass-tower-deeper":0,"h-sec:archimedean-hartree-crystal-mass-tower-deeper":0,"sec:archimedean-hartree-crystal-mass-tower-deeper-preamble":0,"sec:archimedean-hartree-crystal-alpha-em-categorical":0,"h-sec:archimedean-hartree-crystal-alpha-em-categorical":0,"sec:archimedean-hartree-crystal-alpha-em-categorical-preamble":0,"prop:alpha-em-categorical-trace-ratio":0,"tbl:alpha-em-categorical-trace-ratio-table-data":0,"rem:alpha-em-categorical-trace-ratio-interpretation":0,"prop:alpha-em-shift-multiplicative-chain":0,"prf:alpha-em-shift-multiplicative-chain":0,"rem:alpha-em-shift-multiplicative-chain-comparison":0,"rem:alpha-em-shift-multiplicative-chain-significance":0,"rem:schrodinger-color-falsifiability":0,"tbl:schrodinger-color-falsifiability-table4-data":0,"tbl:schrodinger-color-falsifiability-table3-data":0,"tbl:schrodinger-color-falsifiability-table2-data":0,"tbl:schrodinger-color-falsifiability-table1-data":0,"sec:integer-stability-diophantine":0,"h-sec:integer-stability-diophantine":0,"prose:intro-integer-stability-diophantine":0,"rem:integer-stability-consequences":0,"rem:diophantine-valley":0,"tbl:diophantine-valley-table-data":0,"sim:valley-stability":0,"sec:nuclear-stability-decay":0,"h-sec:nuclear-stability-decay":0,"sec:nuclear-stability-decay-intro":0,"rem:beta-decay-skein-properties":0,"rem:lepton-number-categorical-properties":0,"rem:lepton-continuant-recurrence-comparison":0,"rem:lepton-tower-witness":0,"tbl:lepton-tower-witness-table-data":0,"sec:tau-universality-parity-spin":0,"h-sec:tau-universality-parity-spin":0,"prose:tau-universality-parity-spin-intro":0,"prop:tau-leptonic-universality":0,"prf:tau-leptonic-universality":0,"rem:tau-branching-ratio-witness":0,"tbl:tau-branching-ratio-witness-table2-data":0,"tbl:tau-branching-ratio-witness-table1-data":0,"rem:parity-violation-skein-interpretation":0,"tbl:nuclear-spin-parity-table-data":0,"rem:nuclear-spin-parity-comparison":0,"sec:nuclear-stability-decay-hadron-half-life":0,"h-sec:nuclear-stability-decay-hadron-half-life":0,"sec:nuclear-stability-decay-hadron-half-life-preamble":0,"rem:hadron-half-life-derivation":0,"rem:hadron-half-life-comparison":0,"rem:hadron-half-life-fermi":0,"rem:weak-kms-neutron-lifetime-comparison":0,"tbl:hadron-q-self-correction-table-data":0,"rem:hadron-q-self-correction-comparison":0,"rem:hadron-q-self-correction-interpretation":0,"sec:skein-coulomb-groebner-nf":0,"h-sec:skein-coulomb-groebner-nf":0,"prose:skein-coulomb-groebner-nf-intro":0,"rem:skein-coulomb-enhancement":0,"tbl:skein-coulomb-enhancement-table1-data":0,"tbl:skein-coulomb-enhancement-table2-data":0,"rem:skein-coulomb-enhancement-interpretation":0,"conj:annular-blob-coulomb-and-sylvester-decay":0,"prf:annular-blob-coulomb-and-sylvester-decay":0,"rem:groebner-nf-computation":0,"tbl:groebner-nf-computation-table3-data":0,"tbl:groebner-nf-computation-table2-data":0,"tbl:groebner-nf-computation-table1-data":0,"rem:kummer-shell-closure":0,"rem:nf-computation-strategy":0,"rem:skein-shell-correction":0,"tbl:skein-shell-correction-table-data":0,"sec:atomic-shells-foundations":0,"h-sec:atomic-shells-foundations":0,"sec:atomic-shells-intro":0,"prop:shell-structure-eigenvalues":0,"prf:shell-structure-eigenvalues":0,"rem:shell-structure-eigenvalues-comparison":0,"rem:shell-eigenvalue-properties":0,"rem:p-shell-term-ratio-comparison":0,"rem:quantum-dilogarithm-volume-motivation":0,"sec:bohr-model":0,"h-sec:bohr-model":0,"sec:bohr-model-intro":0,"prop:bohr-model-from-scale-balance":0,"prf:bohr-model-from-scale-balance":0,"prop:excitation-words-do-not-give-inverse-square":0,"prf:excitation-words-do-not-give-inverse-square":0,"cor:bohr-model-physical-scale":0,"conj:bohr-model-closure":0,"sec:zeeman-spin-factor":0,"h-sec:zeeman-spin-factor":0,"sec:zeeman-spin-factor-intro":0,"prop:zeeman-lande-spin-half":0,"prop:dirac-square-spin-factor":0,"sec:fine-structure":0,"h-sec:fine-structure":0,"sec:fine-structure-intro":0,"prop:dirac-coulomb-large-component":0,"prop:dirac-coulomb-first-order":0,"prop:ribbon-twist-spin-orbit-eigenvalue":0,"cor:bohr-kinetic-scale-from-dirac":0,"sec:reidemeister-action-normal-form":0,"h-sec:reidemeister-action-normal-form":0,"prose:reidemeister-action-normal-form-intro":0,"rem:reidemeister-action-table":0,"rem:reidemeister-action-table-reading":0,"ex:reidemeister-14c-decay":0,"rem:topology-geometry-boundary":0,"tbl:topology-geometry-boundary-table-data":0,"tbl:shell-closure-normal-form-table4-data":0,"sec:gs-ideals-palindromic-closure":0,"h-sec:gs-ideals-palindromic-closure":0,"prose:gs-ideals-palindromic-closure-intro":0,"rem:gs-quotient-ideals-i8-i9-remark":0,"thm:optimal-normal-form-valley":0,"prf:optimal-normal-form-valley":0,"conj:optimal-normal-form-valley-coefficients":0,"tbl:shell-closure-normal-form-table5-data":0,"rem:shell-closure-normal-form-interpretation":0,"tbl:shell-closure-normal-form-table3-data":0,"tbl:shell-closure-normal-form-table2-data":0,"tbl:shell-closure-normal-form-table1-data":0,"rem:shell-closure-palindromic-histogram":0,"sec:chebyshev-intershell-torus-operators":0,"h-sec:chebyshev-intershell-torus-operators":0,"prose:chebyshev-intershell-torus-operators-intro":0,"tbl:torus-knot-shell-binding-table1-data":0,"rem:chebyshev-torus-coefficients-values":0,"rem:inter-shell-operator-remark":0,"rem:torus-knot-shell-binding":0,"tbl:torus-knot-shell-binding-table2-data":0,"tbl:torus-knot-shell-binding-table3-data":0,"rem:torus-knot-shell-binding-construction":0,"rem:torus-knot-shell-binding-comparison":0,"rem:torus-knot-shell-binding-interpretation":0,"rem:hopf-link-non-magic":0,"sec:atomic-shells-foundations-skein-finiteness-bound":0,"h-sec:atomic-shells-foundations-skein-finiteness-bound":0,"sec:atomic-shells-foundations-skein-finiteness-bound-preamble":0,"tbl:skein-finiteness-bound-table1-data":0,"tbl:skein-finiteness-bound-table2-data":0,"tbl:skein-finiteness-bound-table3-data":0,"tbl:skein-finiteness-bound-table4-data":0,"rem:skein-finiteness-bound-interpretation":0,"sec:spectral-qvalue-shell-rules":0,"h-sec:spectral-qvalue-shell-rules":0,"prose:spectral-qvalue-shell-rules-intro":0,"tbl:spectral-decomposition-qvalue-table2-data":0,"rem:spectral-decomposition-qvalue-comparison":0,"tbl:spectral-decomposition-qvalue-table3-data":0,"tbl:spectral-decomposition-qvalue-table1-data":0,"rem:spectral-decomposition-qvalue-interpretation":0,"rem:spectral-decomposition-qvalue-geometric":0,"rem:rj-inner-product-interpretation":0,"rem:shell-construction-rules":0,"sec:atomic-shells-element-instances":0,"h-sec:atomic-shells-element-instances":0,"sec:atomic-shells-element-instances-preamble":0,"rem:electron-shells-hopf":0,"rem:noble-gas-ionization-affinity":0,"rem:noble-gas-characterization-sketch":0,"rem:noble-gas-characterization-interpretation":0,"tbl:noble-gas-characterization-table-data":0,"rem:metallic-character-knot-interpretation":0,"rem:francium-extremal-metal":0,"tbl:francium-extremal-metal-table-data":0,"conj:hydrogen-shell-writhe":0,"rem:hydrogen-orbitals":0,"rem:hydrogen-orbital-tables":0,"sec:topological-mass-formula-transcendence":0,"h-sec:topological-mass-formula-transcendence":0,"sec:topological-mass-formula-transcendence-preamble":0,"sec:hyperbolic-volumes-prose":0,"rem:knot-formula-table":0,"tbl:knot-formula-table-table1-data":0,"tbl:knot-formula-table-table2-data":0,"tbl:knot-formula-table-table3-data":0,"tbl:knot-formula-table-table4-data":0,"tbl:knot-formula-table-table5-data":0,"conj:single-volume-irrationality":0,"conj:borel-zagier-qou-volumes":0,"prop:truncated-invariants-not-independent":0,"prf:truncated-invariants-not-independent":0,"sec:topological-mass-galois-baryons":0,"h-sec:topological-mass-galois-baryons":0,"sec:topological-mass-galois-baryons-preamble":0,"rem:formal-chain-transcendence":0,"rem:yekutieli-transcendence-shadow":0,"rem:implications-algebraic-independence":0,"rem:implications-algebraic-dependence":0,"prop:baryon-product-from-alt":0,"prf:baryon-product-from-alt":0,"tbl:golden-skew-dual-node-table-data":0,"rem:golden-skew-dual-node-comparison":0,"rem:golden-skew-dual-node-interpretation":0,"rem:generic-aether-hilbert-bring-genus-and-loop-koszul-comparison":0,"sec:topological-mass-pl-sw-duality":0,"h-sec:topological-mass-pl-sw-duality":0,"sec:topological-mass-pl-sw-duality-preamble":0,"rem:bar-self-dual-confinement-band-comparison":0,"rem:golden-quartet-galois-interpretation":0,"sec:jwst-aeon-initiations":0,"h-sec:jwst-aeon-initiations":0,"prose:jwst-aeon-initiations-intro":0,"rem:spectrahedral-phase-collapse-melt":0,"rem:spectrahedral-phase-collapse-interpretation":0,"rem:spectrahedral-phase-collapse-prior-art":0,"conj:tilting-module-rigidity":0,"rem:tilting-module-rigidity-context":0,"prose:eigenspace-invariance-intro":0,"rem:gauge-conformal-invariance-interpretation":0,"conj:three-phase-balmer-cutoff":0,"rem:gabriels-horn-differential-redshift-comparison":0,"sim:lrd-throat":0,"prose:outro-predicted-spectra":0,"sec:molecular-spectra-identifiers":0,"h-sec:molecular-spectra-identifiers":0,"rem:molecular-spectra-identifiers":0,"sec:aether-consistency":1,"h-sec:aether-consistency":1,"sec:observations-intro":1,"prose:observations-chapter-thread":1,"sec:aether-consistency-intro":1,"rem:einstein-aether":1,"rem:aether-consistency-window":1,"rem:aether-consistency-window-interpretation":1,"tbl:substrate-consistency-window-table4-data":1,"tbl:substrate-consistency-window-table3-data":1,"tbl:substrate-consistency-window-table2-data":1,"tbl:substrate-consistency-window-table1-data":1,"rem:three-calibration-discipline":1,"rem:three-calibration-discipline-discussion":1,"sec:particle-conjectures":1,"h-sec:particle-conjectures":1,"sec:particle-conjectures-intro":1,"conj:higgs-t28":1,"sec:double-slit-experiment":1,"h-sec:double-slit-experiment":1,"sec:double-slit-intro":1,"rem:double-slit-massive-pattern":1,"fig:q-double-slit-pattern":1,"sim:q-double-slit-pattern":1,"rem:double-slit-two-modes":1,"rem:q-deformed-double-slit":1,"sec:aether-from-leptons":1,"h-sec:aether-from-leptons":1,"sec:substrate-from-leptons-intro":1,"rem:epistemic-status-of-calibrations":1,"rem:mu-p-residual-two-readings":1,"prop:no-skein-mass-relation":1,"prf:skein-mass-relation":1,"rem:skein-mass-relation":1,"rem:knot-volumes-verification":1,"tbl:knot-volumes-verification-table2-data":1,"tbl:knot-volumes-verification-table1-data":1,"rem:building-block-knots":1,"tbl:building-block-knots-table1-data":1,"tbl:building-block-knots-table2-data":1,"tbl:building-block-knots-table3-data":1,"tbl:building-block-knots-table4-data":1,"tbl:building-block-knots-table5-data":1,"tbl:building-block-knots-table6-data":1,"tbl:building-block-knots-table7-data":1,"sec:mass-predictions-method":1,"h-sec:mass-predictions-method":1,"sec:mass-predictions-intro":1,"rem:neutron-prediction-comparison":1,"rem:elliptic-stability-locus":1,"rem:neutron-prediction-comparison-interpretation":1,"tbl:neutron-prediction-comparison-table-data":1,"rem:stability-cubic-plot":1,"tbl:stability-cubic-plot-table-data":1,"rem:q-stability-ranges":1,"tbl:q-stability-ranges-table-data":1,"rem:mass-ratio-predictions":1,"sec:mass-predictions-data":1,"rem:mass-comparison-table":1,"tbl:mass-comparison-table-table4-data":1,"tbl:mass-comparison-table-table3-data":1,"tbl:mass-comparison-table-table2-data":1,"tbl:mass-comparison-table-table1-data":1,"rem:atom-mass-full-hecke":1,"tbl:atom-mass-full-hecke-table-data":1,"sec:conditional-prediction-hypotheses":1,"h-sec:conditional-prediction-hypotheses":1,"sec:conditional-hypotheses-preamble":1,"conj:layer-spacing-law":1,"rem:fold-level-ladder-how-it-fits":1,"conj:edge-share-markov-power-uncapped":1,"conj:closed-edge-carries-turnback":1,"conj:bond-share-is-projector-trace":1,"prop:projector-share-port-bound":1,"prf:projector-share-port-bound":1,"conj:bond-energy-counts-both-ends":1,"prop:two-ended-share-half":1,"prf:two-ended-share-half":1,"prop:quartet-weight-not-port-share":1,"prf:quartet-weight-not-port-share":1,"conj:quartet-cell-term":1,"conj:quartet-bonds-close-loop":1,"prop:quartet-loop-half":1,"prf:quartet-loop-half":1,"conj:closes-only-on-zero-weight":1,"prop:quartet-singlet-closure":1,"prf:quartet-singlet-closure":1,"prop:pauli-ladder-vacuum-scalar":1,"prf:pauli-ladder-vacuum-scalar":1,"prop:modular-level-weight":1,"prf:modular-level-weight":1,"conj:coulomb-radius-law-h":1,"conj:coulomb-radius-law-l2":1,"conj:edge-share-unknown-mechanism":1,"conj:folded-yukawa-shell-term":1,"prop:folded-yukawa-well-volume-and-matching":1,"prf:folded-yukawa-well-volume-and-matching":1,"prop:bond-fall-off-along-a-line":1,"prf:bond-fall-off-along-a-line":1,"prop:bond-layer-and-point-response":1,"prf:bond-layer-and-point-response":1,"conj:coulomb-cell-fibre-steps":1,"rem:fcc-site-sum-ball-limit-conjectures":1,"conj:watson-fcc-thomson-blob-coulomb":1,"conj:fcc-discrete-poisson-coulomb":1,"prop:mirror-coulomb-error-cancellation":1,"prf:mirror-coulomb-error-cancellation":1,"sec:conditional-hypotheses-electroweak-nine-strand":1,"h-sec:conditional-hypotheses-electroweak-nine-strand":1,"prose:conditional-hypotheses-ew-nine-strand-intro":1,"conj:alpha-em-two-loop-bloch-schwinger":1,"ident:electroweak-vev-fixed-point":1,"rem:electroweak-vev-tree-factor-pointer":1,"ident:electroweak-unitarity-triangle-and-weinberg-rg":1,"conj:weak-axial-cabibbo-cayley":1,"conj:heavy-quark-yukawa-boundary-locks":1,"rem:heavy-quark-q-clebsch-quantum-trace":1,"conj:chiral-light-quark-mass-laws":1,"prop:chiral-mass-laws-content":1,"prf:chiral-mass-laws-content":1,"conj:neutron-lifetime-weak-bridge":1,"conj:nine-strand-saddle-factorises":1,"conj:nine-strand-hopf-quantum":1,"conj:weyl-balanced-finite-qdilog-scale":1,"conj:tritium-mirror-coulomb-closure":1,"conj:nine-strand-electron-anchor":1,"sec:conditional-hypotheses-ports-beta-leptons":1,"h-sec:conditional-hypotheses-ports-beta-leptons":1,"prose:conditional-hypotheses-ports-beta-leptons-intro":1,"conj:per-nucleon-port-budget":1,"conj:bond-share-is-contact-count":1,"conj:hbar-derivative-reading":1,"rem:np-split-galois-pairing":1,"rem:np-bound-electron-linking":1,"conj:weak-amplitude-weight-trace":1,"conj:gibbs-vertex-state":1,"conj:em-coupling-form-b-additive":1,"conj:muon-lepton-relation":1,"conj:lepton-equipartition":1,"prop:sign-of-q-from-lepton-relation":1,"prf:sign-of-q-from-lepton-relation":1,"prop:q-above-one-from-mass-relations":1,"prf:q-above-one-from-mass-relations":1,"prop:real-q-from-lepton-relation":1,"prf:real-q-from-lepton-relation":1,"prop:normaliser-power-from-mass-relations":1,"prf:normaliser-power-from-mass-relations":1,"prop:normaliser-at-the-two-roots":1,"prf:normaliser-at-the-two-roots":1,"prop:singlet-sum-over-orderings":1,"prf:singlet-sum-over-orderings":1,"rem:hbar-square-cone-jackson":1,"rem:cone-nonabelian-stokes":1,"sec:conditional-hypotheses-isospin-deuteron-radiative":1,"h-sec:conditional-hypotheses-isospin-deuteron-radiative":1,"prose:conditional-hypotheses-isospin-deuteron-radiative-intro":1,"ident:type-b-higgs-pole-split":1,"ident:borromean-diquark-quadrupole-split":1,"ident:cabibbo-flavor-breaking-and-exchange-moment":1,"conj:cottingham-np-split":1,"conj:baryon-number-superselection":1,"conj:ruled-trace-deuteron-bond":1,"conj:deuteron-counit-skein-binding":1,"conj:seifert-gram-jacobian":1,"conj:alpha-preformation-unity":1,"conj:neutron-outer-radiative-dressing":1,"conj:beta-transfer-matrix-per-quark-scale":1,"conj:fcc-gamow-teller-halflife-selection":1,"conj:inner-gamma-w-radiative-box-beta-shift":1,"prop:lamb-literature-cut-moment":1,"prf:lamb-literature-cut-moment":1,"conj:lamb-self-energy-real-state":1,"conj:lamb-higher-order-terms":1,"conj:substrate-parameter-locality":1,"sec:mass-predictions-method-feynman-qou-comparison":1,"h-sec:mass-predictions-method-feynman-qou-comparison":1,"sec:mass-predictions-method-feynman-qou-comparison-preamble":1,"rem:feynman-qou-comparison":1,"tbl:feynman-qou-comparison-table2-data":1,"tbl:feynman-qou-comparison-table1-data":1,"rem:neutron-proton-mass-splitting-comparison":1,"rem:mass-formula-validation":1,"tbl:mass-formula-validation-table1-data":1,"tbl:mass-formula-validation-table2-data":1,"tbl:mass-formula-validation-table3-data":1,"tbl:mass-formula-validation-table4-data":1,"tbl:mass-formula-validation-table6-data":1,"tbl:mass-formula-validation-table7-data":1,"tbl:mass-formula-validation-table8-data":1,"tbl:mass-formula-validation-table9-data":1,"sec:mass-predictions-derivations":1,"h-sec:mass-predictions-derivations":1,"sec:mass-predictions-derivations-preamble":1,"rem:dressed-quark-numerology-at-q0":1,"rem:m-tau-knot-prediction":1,"conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture":1,"rem:miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison":1,"rem:coupled-qou-beyond-sm-predictive-system-comparison":1,"rem:nonabelian-koszul-and-generic-strand-pullback-comparison":1,"sec:mass-predictions-derivations-terminal-resolution-proof":1,"h-sec:mass-predictions-derivations-terminal-resolution-proof":1,"sec:mass-predictions-derivations-terminal-resolution-proof-preamble":1,"ex:terminal-resolution-cz":1,"sec:beta-decay-mechanism":1,"h-sec:beta-decay-mechanism":1,"sec:beta-decay-observations-intro":1,"rem:qvalue-observation":1,"tbl:qvalue-observation-table-data":1,"ex:hadron-half-life-verification":1,"tbl:hadron-half-life-verification-table1-data":1,"tbl:hadron-half-life-verification-table2-data":1,"tbl:hadron-half-life-verification-table3-data":1,"tbl:hadron-half-life-verification-table4-data":1,"tbl:hadron-half-life-verification-table5-data":1,"tbl:hadron-half-life-verification-table6-data":1,"sec:beta-decay-mechanism-hadron-half-life":1,"h-sec:beta-decay-mechanism-hadron-half-life":1,"sec:beta-decay-mechanism-hadron-half-life-preamble":1,"tbl:hadron-half-life-verification-table7-data":1,"rem:hadron-half-life-regimes":1,"conj:n-v-tower-depth-ninety":1,"conj:n-v-leading-order-derivation":1,"ex:half-life-shell-worked":1,"tbl:half-life-shell-worked-table-data":1,"rem:half-life-as-q-probe":1,"ex:tritium-decay-knot-equation":1,"sec:beta-decay-magic-shells":1,"h-sec:beta-decay-magic-shells":1,"sec:beta-decay-magic-shells-preamble":1,"ex:nitrogen-14-threading":1,"rem:trace-ratio-interpretation":1,"tbl:trace-ratio-interpretation-table-data":1,"conj:double-magic-delta-i-bound":1,"sec:beta-decay-magic-shells-k12-barrier-bypass":1,"h-sec:beta-decay-magic-shells-k12-barrier-bypass":1,"sec:beta-decay-magic-shells-k12-barrier-bypass-preamble":1,"tbl:double-magic-delta-i-bound-table1-data":1,"conj:magic-numbers-from-q":1,"rem:magic-numbers-from-q-computation":1,"prop:spin-orbit-ladder-ribbon-exclusion":1,"prf:spin-orbit-ladder-ribbon-exclusion":1,"prop:bring-lattice-ranks":1,"prf:bring-lattice-ranks":1,"rem:k12-barrier-bypass":1,"rem:q-deformed-nuclear-models-comparison":1,"rem:shell-threading-energy":1,"rem:bw-mass-decomposition-dictionary":1,"tbl:bw-mass-decomposition-dictionary-table-data":1,"rem:strutinsky-from-graded-trace":1,"sec:large-scale":1,"h-sec:large-scale":1,"sec:large-scale-intro":1,"sec:cmb-torsion-data":1,"rem:gravity-emergent":1,"rem:gravity-spectral-prefactor-interpretation":1,"sec:gravity-emergent-data":1,"rem:topological-defects":1,"sec:topological-defects-data":1,"sec:nuclear-stability-observations":1,"h-sec:nuclear-stability-observations":1,"sec:nuclear-stability-observations-intro":1,"rem:valley-table":1,"tbl:valley-table-data":1,"ex:hydrogen-knot-structure":1,"tbl:hydrogen-knot-structure-table1-data":1,"tbl:hydrogen-knot-structure-table2-data":1,"tbl:hydrogen-knot-structure-table3-data":1,"rem:sdp-regime-switch":1,"tbl:sdp-regime-switch-table-data":1,"rem:sdp-regime-switch-interpretation":1,"rem:alpha-decay-gamow-tunneling":1,"rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison":1,"conj:surface-symmetry-skin-and-alpha-quartet-hypothesis":1,"rem:surface-symmetry-skin-and-alpha-quartet-comparison":1,"sec:strangelet-stability":1,"h-sec:strangelet-stability":1,"sec:strangelet-intro":1,"rem:strangelet-quark-charges":1,"rem:strangelet-witten-stability":1,"rem:hopf-diquark-remark":1,"rem:hopf-diquark-physical":1,"ex:hopf-diquark-crossing-energy":1,"sec:strangelet-cfl-eos-signatures":1,"h-sec:strangelet-cfl-eos-signatures":1,"prose:strangelet-cfl-eos-signatures-intro":1,"rem:strangelet-merger-signature":1,"rem:strangelet-double-beta":1,"rem:strangelet-double-beta-minimal-path":1,"rem:strangelet-double-beta-interpretation":1,"sec:precision-tests":1,"h-sec:precision-tests":1,"sec:precision-tests-intro":1,"sec:photonic-hall-data":1,"rem:fine-structure-observation":1,"tbl:fine-structure-observation-table2-data":1,"tbl:fine-structure-observation-table1-data":1,"sec:fine-structure-data":1,"rem:color-confinement-observation":1,"tbl:color-confinement-observation-table-data":1,"rem:physics-names-knot-operations":1,"tbl:physics-names-knot-operations-table-data":1,"rem:lepton-discrepancies":1,"sec:lepton-anomalies-data":1,"sec:proton-gravity-tests":1,"h-sec:proton-gravity-tests":1,"sec:proton-gravity-tests-intro":1,"rem:proton-radius-puzzle":1,"rem:charge-radius-routes-scope":1,"sec:proton-radius-data":1,"rem:entropic-gravity":1,"sec:entropic-gravity-data":1,"rem:local-aether-q-comparison":1,"rem:w-boson-mass-discrepancy":1,"tbl:w-boson-mass-discrepancy-table1-data":1,"tbl:w-boson-mass-discrepancy-table2-data":1,"tbl:w-boson-mass-discrepancy-table3-data":1,"tbl:w-boson-mass-discrepancy-table4-data":1,"tbl:w-boson-mass-discrepancy-table5-data":1,"tbl:w-boson-mass-discrepancy-table6-data":1,"tbl:w-boson-mass-discrepancy-table7-data":1,"sec:crystal-resonance":1,"h-sec:crystal-resonance":1,"sec:crystal-resonance-intro":1,"prop:fcc-bragg-reflection":1,"prf:fcc-bragg-reflection":1,"rem:crystal-probe-q":1,"rem:aether-telescope":1,"rem:lattice-layout":1,"rem:magnetic-friction":1,"sec:crystal-resonance-data":1,"sec:crystal-resonance-planned":1,"sec:crystal-resonance-experiments":1,"rem:bec-vortex-data":1,"rem:ns-blowup-physical-evidence":1,"sec:breit-wheeler-pair-creation":1,"h-sec:breit-wheeler-pair-creation":1,"sec:breit-wheeler-pair-creation-intro":1,"rem:pair-creation-energy":1,"sec:complexity-interpretation":1,"h-sec:complexity-interpretation":1,"sec:complexity-interpretation-intro":1,"rem:fermion-boson-chart-localization":1,"prop:mirror-conjugation-unit-circle":1,"prf:mirror-conjugation-unit-circle":1,"rem:crossing-energy-interpretation":1,"rem:einstein-nonsymmetric-metric-comparison":1,"rem:time-reversal-energy-barrier":1,"rem:virtual-subword-remark":1,"rem:vacuum-polarization-virtual-pairs":1,"tbl:vacuum-polarization-virtual-pairs-table-data":1,"sec:cp-violation-evidence":1,"sec:non-comm-probability-q-clt":1,"h-sec:non-comm-probability-q-clt":1,"sec:non-comm-probability-q-clt-intro":1,"rem:algebraic-gns-completion":1,"rem:algebraic-gns-embedding-interpretation":1,"tbl:non-commutative-probability-dictionary-table-data":1,"prop:q-plancherel-identities":1,"prf:q-plancherel-identities":1,"thm:q-plancherel-row-law":1,"prf:q-plancherel-row-law":1,"conj:q-plancherel-asymptotic-skeleton":1,"rem:centered-hecke-variance-positive-interpretation":1,"tbl:centered-hecke-variance-positive-table-data":1,"rem:centered-hecke-variance-positive-comparison":1,"sec:macroscopic-washout-transcendence-signatures":1,"h-sec:macroscopic-washout-transcendence-signatures":1,"prose:macroscopic-washout-transcendence-intro":1,"rem:archimedean-macroscopic-washout":1,"rem:brane-tower-q-laplacian-decay-interpretation":1,"rem:brane-tower-q-laplacian-decay-comparison":1,"rem:cfs-comparison-summary":1,"sec:transcendence-signatures-intro":1,"rem:observables-algebraic-independence":1,"sec:simulations":1,"h-sec:simulations":1,"sec:simulations-intro":1,"sim:q-double-slit":1,"sim:double-slit-analytical":1,"sim:brings-surface":1,"sim:quantum-brings-surface":1,"sim:beta-decay-halflife":1,"tbl:beta-decay-simulator-table-data":1,"prose:outro-observations":1,"sec:comparisons-quantum-networks-and-entanglement":1,"h-sec:comparisons-quantum-networks-and-entanglement":1,"sec:comparisons-quantum-networks-and-entanglement-intro":1,"rem:tetrahedral-electrical-stokes-binding-benchmark":1,"rem:tetrahedron-loop-routing-numerical-comparison":1,"sec:comparisons-brings-surface":1,"h-sec:comparisons-brings-surface":1,"sec:comparisons-brings-surface-intro":1,"rem:bring-s5-isotropy-and-lattice-greens-pole-comparison":1,"sec:comparisons-mass-endomorphism":1,"h-sec:comparisons-mass-endomorphism":1,"sec:comparisons-mass-endomorphism-intro":1,"rem:recomputed-low-isotope-mass-table":1,"tbl:recomputed-low-isotope-mass-table-table1-data":1,"tbl:recomputed-low-isotope-mass-table-table2-data":1,"tbl:recomputed-low-isotope-mass-table-table3-data":1,"tbl:recomputed-low-isotope-mass-table-table4-data":1,"rem:categorical-mass-markov-comparison":1,"sec:comparisons-knots-particles-confinement":1,"h-sec:comparisons-knots-particles-confinement":1,"sec:comparisons-knots-particles-confinement-intro":1,"rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison":1,"rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison":1,"rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison":1,"sec:comparisons-eightfold-way":1,"h-sec:comparisons-eightfold-way":1,"sec:comparisons-eightfold-way-intro":1,"rem:strange-fusion-pair-selection-and-dashen-shift-comparison":1,"rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison":1,"rem:cottingham-inelastic-breit-darwin-comparison":1,"rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison":1,"rem:nonet-annular-singlet-and-borromean-discharge-comparison":1,"rem:chiral-quark-b3-slots-and-jarlskog-cp-comparison":1,"sec:comparisons-mass-theory":1,"h-sec:comparisons-mass-theory":1,"sec:comparisons-mass-theory-intro":1,"rem:proton-muon-stokes-ahat-and-factor-two-comparison":1,"rem:flavor-split-aether-comparison":1,"rem:flavor-split-aether-codata-comparison":1,"rem:derived-mass-formula-light-isotopes-comparison":1,"tbl:derived-mass-formula-light-isotopes-table1-data":1,"rem:unified-iterative-correction-comparison":1,"rem:atomic-q-reeb-mirror-comparison":1,"rem:type-b-muon-equipartition-discharge-comparison":1,"rem:muon-n5-connector-and-frechet-comparison":1,"rem:binding-error-amplification-comparison":1,"rem:tower-pair-equality-fixed-level-comparison":1,"sec:comparisons-nuclear-interactions":1,"h-sec:comparisons-nuclear-interactions":1,"sec:comparisons-nuclear-interactions-intro":1,"rem:inner-gamma-w-radiative-box-beta-shift-comparison":1,"rem:cabibbo-flavor-breaking-and-exchange-moment-comparison":1,"rem:fcc-gamow-teller-halflife-benchmarks":1,"rem:electroweak-unitarity-triangle-comparison":1,"rem:borromean-diquark-quadrupole-split-comparison":1,"rem:cottingham-np-split-comparison":1,"rem:neutron-proton-cottingham-kms-comparison":1,"rem:type-b-higgs-pole-split-comparison":1,"rem:qbeta-counit-descending-comparison":1,"rem:few-body-tensor-hall-post-comparison":1,"rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison":1,"rem:triton-axial-mec-and-zerofit-h2o-lvap-comparison":1,"rem:fujita-miyazawa-3n-bbn-qvalues-comparison":1,"rem:alpha-cluster-dumbbell-and-halo-geometry-comparison":1,"rem:simplicial-jm4-topological-regime-splice-comparison":1,"rem:color-tube-extensive-channel-and-spectral-pair-weight-comparison":1,"rem:fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison":1,"rem:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark":1,"rem:unified-2548-nuclide-topological-atlas-weld-comparison":1,"rem:unified-bstarstar-comparison":1,"rem:jucys-murphy-four-row-wigner-cusp-benchmark":1,"rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison":1,"rem:nilsson-deformed-shell-and-oddodd-pairing-comparison":1,"rem:otsuka-monopole-tensor-iron-peak-comparison":1,"rem:level-3a-two-row-isobaric-parabola-benchmark":1,"rem:isobaric-perturbation-wigner-and-atomic-rearrangement-comparison":1,"rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison":1,"rem:droplet-isobaric-and-davies-nix-slope-comparison":1,"rem:seniority-alpha-preformation-and-qalpha-split-benchmark":1,"rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark":1,"rem:shared-cluster-octupole-alpha-and-spin-projected-beta-comparison":1,"rem:composite-beta-shape-and-benchmark-upgrade-comparison":1,"sec:comparisons-molecular-construction":1,"h-sec:comparisons-molecular-construction":1,"sec:comparisons-molecular-construction-intro":1,"rem:kutzelnigg-hybridization-and-zero-fit-lvap-comparison":1,"rem:core-valence-koszul-hybridization-and-bond-angles-comparison":1,"sec:comparisons-organic-chemistry":1,"h-sec:comparisons-organic-chemistry":1,"sec:comparisons-organic-chemistry-intro":1,"tbl:chain-ring-comparison-table1-data":1,"tbl:chain-ring-comparison-table2-data":1,"rem:chain-ring-comparison-interpretation":1,"rem:organic-gb-confinement-toolbox-comparison":1,"sec:comparisons-mechanics-of-the-aether":1,"h-sec:comparisons-mechanics-of-the-aether":1,"sec:comparisons-mechanics-of-the-aether-intro":1,"sec:planck-computation-at-q0":1,"rem:q-heat-kernel-computational-fallback":1,"sec:comparisons-fluid-dynamics":1,"h-sec:comparisons-fluid-dynamics":1,"sec:comparisons-fluid-dynamics-intro":1,"rem:equatorial-polar-kinetic-and-simplicial-hodge-benchmark":1,"rem:half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark":1,"sec:predictions-protocol":2,"h-sec:predictions-protocol":2,"sec:predictions-intro":2,"sec:predictions-dune-hyperk":2,"h-sec:predictions-dune-hyperk":2,"prose:dune-hyperk-octant-binary-pair":2,"sec:predictions-frib-exotic-masses":2,"h-sec:predictions-frib-exotic-masses":2,"prose:frib-blind-mass-table":2,"sec:predictions-juno-triad":2,"h-sec:predictions-juno-triad":2,"prose:juno-ordering-and-mass-triad":2,"sec:predictions-th229-clock":2,"h-sec:predictions-th229-clock":2,"prose:th229-coupled-drift-ratios":2,"sec:predictions-n2edm-strong-cp":2,"h-sec:predictions-n2edm-strong-cp":2,"prose:n2edm-strong-cp-falsifier":2,"sec:predictions-additional-frontiers":2,"h-sec:predictions-additional-frontiers":2,"prose:proton-decay-and-rare-fcnc-falsifiers":2,"prose:dense-matter-and-palatini-gravity-falsifiers":2,"rem:generic-gravity-planck-and-koszul-supertrace-comparison":2,"rem:gs-confinement-character-and-koszul-determinant-comparison":2,"sec:predictions-beyond-sm":2,"h-sec:predictions-beyond-sm":2,"rem:testing-relations":2,"rem:beyond-standard-model-evidence":2,"rem:w-r-searches":2,"rem:photon-twisted-koszul-and-generic-bsm-comparison":2,"rem:anick-koszul-homological-and-cubic-braid-comparison":2,"sec:predictions-provenance-ledger":2,"h-sec:predictions-provenance-ledger":2,"rem:predictions-falsification-summary":2,"term-cs-gram-determinant-ratio":0}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../meqou-empirics/i18n/es/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../meqou-empirics/i18n/es/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+<!-- fa-doc:end -->
+
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">Quantum Observable Universe — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+<script src="../../simulators/lib/sim-side-panel.js" defer></script>
+</body>
+</html>
