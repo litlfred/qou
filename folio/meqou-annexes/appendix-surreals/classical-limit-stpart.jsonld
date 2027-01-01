@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/conj-classical-limit-stpart",
+  "@id": "papers/meqou-annexes/blocks/prop-classical-limit-stpart",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:classical-limit-stpart",
-  "kind": "conjecture",
-  "title": "Classical-limit functor as standard-part of evaluation at $q = 1 + \\varepsilon$",
+  "label": "prop:classical-limit-stpart",
+  "kind": "proposition",
+  "title": "The standard part of a rational structure constant at $q = 1 + \\varepsilon$ is its value at $q = 1$",
   "uses": [
     "papers/meqou-foundations/blocks/def-classical-limit-functor",
     "papers/meqou-foundations/blocks/def-aether-parameter"
@@ -21,19 +21,15 @@
     "papers/meqou-annexes/blocks/def-standard-part-functor"
   ],
   "cites": [
-    "references/robinson1966",
-    "references/berarducci-mantova2018"
+    "references/robinson1966"
   ],
   "tags": [
-    "tier:P",
     "surreal-numbers",
     "classical-limit",
     "standard-part",
-    "nonstandard-analysis",
-    "substrate-parameter",
-    "open-problem"
+    "nonstandard-analysis"
   ],
-  "leanRef": "qou:QOU.Observations.ClassicalLimitStpart",
+  "leanRef": "qou:QOU.AppendixSurreals.standardPart_rational_at_one_add_epsilon",
   "text": "classical-limit-stpart.md",
   "provenance": "authored"
 }

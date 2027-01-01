@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-casimir-epsilon-vacuum",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:casimir-epsilon-vacuum",
+  "kind": "proof",
+  "title": "Proof: the mode half-sum across a gap",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-casimir-epsilon-vacuum"
+  ],
+  "text": "casimir-epsilon-vacuum-proof.md",
+  "provenance": "authored"
+}

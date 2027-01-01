@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-casimir-first-q-correction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:casimir-first-q-correction",
+  "kind": "proof",
+  "title": "Proof: the figure-eight weight",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-casimir-first-q-correction"
+  ],
+  "text": "casimir-first-q-correction-proof.md",
+  "provenance": "authored"
+}
