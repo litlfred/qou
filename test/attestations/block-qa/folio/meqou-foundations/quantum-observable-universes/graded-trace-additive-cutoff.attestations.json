@@ -82,6 +82,20 @@
         },
         "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
         "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "93e6363f53f0",
+          "ts": "b6214efd785a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "b383a33e865e5138896db2b5caf8a26e7d600b5b",
+        "notes": "Only the symbol for the element of the closed braid K changes, T_w to x_K, in the statement and its proof page. Read against QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero, stated for an arbitrary element x and any additive map res: the image of the graded trace is zero above the level. Matches."
       }
     ]
   }

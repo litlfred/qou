@@ -85,6 +85,22 @@
         },
         "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
         "evidence": "Cold-read Move-don-t-copy verification (PR #22385): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      },
+      {
+        "field_hash": {
+          "md": "b052c6e23718",
+          "ts": "db0ec2b0dce1",
+          "lean": "8aba57851774",
+          "lean_statement": "83a8437190fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "91c87c16e64a5de94267299112ea66fe7f51cc74",
+        "evidence": "Re-attested after clean merge reconciliation with #22352 and #22385 on origin/main."
       }
     ],
     "voice-scholarly-default": [

@@ -5,5 +5,5 @@
 | Chromaticity diagram (2-simplex) | $q$-chromaticity triangle |
 | Negative coefficients needed | $-q^{-1}[L_-]$ in Skein relation |
 | No three primaries span all colors | No single :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} spans all Skein elements positively |
-| White = equal mix of all three | Color-neutral = $S_5$-invariant = :refterm[hadron]{#meqou-standard-model:hadron} |
+| White = equal mix of all three | Color-neutral = $S_3$-invariant = :refterm[hadron]{#meqou-standard-model:hadron} |
 | Visible gamut (convex hull) | Physical gamut (positive $\tau$-evaluation) |
