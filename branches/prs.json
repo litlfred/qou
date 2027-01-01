@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T11:17:50Z",
- "generatedBy": "preview-index.yml run 53130770901",
+ "generatedAt": "2027-01-01T12:23:21Z",
+ "generatedBy": "preview-index.yml run 53137739451",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,37 @@
   }
  },
  "prs": [
+  {
+   "number": 22438,
+   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 7, Z->N Batch 3): 24 statements restated coordinate-freely (24 -> 0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "45f5e6b272398f2dd9fc1d773b471e5f042aee2e",
+   "branch": "claude/x2v3-chart-in-definition-statements-w7-2027-01-01",
+   "updatedAt": "2027-01-01T12:20:52Z",
+   "createdAt": "2027-01-01T12:20:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22437,
+   "title": "refactor(lean): base-ring exception strangle wave 8 (17 core modules -> [CommRing R], -20 markers)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3d6444a154f254b5a04b66c3f08dd0729ee852ae",
+   "branch": "claude/strangle-base-ring-exceptions-w8-2027-01-01",
+   "updatedAt": "2027-01-01T12:20:35Z",
+   "createdAt": "2027-01-01T12:20:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22436,
    "title": "Strangle base-ring exceptions Wave 9 (A->M): 15 core modules to [CommRing] (19 -> 0 markers)",
