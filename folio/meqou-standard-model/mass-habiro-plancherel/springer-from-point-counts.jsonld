@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Springer's theorem for $GL_n$ from point counts",
   "uses": [
+    "papers/meqou-foundations/blocks/thm-gln-springer-point-count-correspondence",
     "papers/meqou-standard-model/blocks/prop-nilpotent-fixed-flag-count",
     "papers/meqou-standard-model/blocks/thm-specht-module-recognition"
   ],

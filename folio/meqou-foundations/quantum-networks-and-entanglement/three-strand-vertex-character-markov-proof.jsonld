@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-three-strand-vertex-character-markov",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:three-strand-vertex-character-markov",
+  "kind": "proof",
+  "text": "three-strand-vertex-character-markov-proof.md",
+  "provenance": "authored"
+}

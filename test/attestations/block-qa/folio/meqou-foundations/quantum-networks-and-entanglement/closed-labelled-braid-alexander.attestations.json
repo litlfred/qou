@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/closed-labelled-braid-alexander",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/closed-labelled-braid-alexander"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a3df617c2293",
+          "ts": "5205d72f71af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against ClosedBraid.alexander: matches [CommRing R] unique Delta with m_j = (c_j-1)Delta, E_1 = Delta*(c_0-1,...,c_n-1), Morton formula M_{00} = m_0, and domain prime unit-associate uniqueness."
+      }
+    ]
+  }
+}

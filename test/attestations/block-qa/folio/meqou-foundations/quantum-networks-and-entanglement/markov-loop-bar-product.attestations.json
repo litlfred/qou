@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/markov-loop-bar-product",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/markov-loop-bar-product"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c383056341df",
+          "ts": "d57cde9767be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square: matches z_- = 1/(q(q^2+1)), z*z_- = 1/[2]_q^2, bar involution swapping z and z_-, and 1/(2w)-1 = (q^2+q^{-2})/2 >= 1 for q>0."
+      }
+    ]
+  }
+}

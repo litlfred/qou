@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/three-strand-vertex-character-markov",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/three-strand-vertex-character-markov"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "17a965b1cfc6",
+          "ts": "7bb133793490"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against HeckeTemperleyLieb.ThreeStrandCharacters.vertex_sum_is_weighted_character_sum: matches [CommRing R] uniqueness of tr_z, [2][3] tr_z character expansion, arbitrary-N diag(k)^{otimes 3} Schur trace identity, and balanced Z_2/Z_3 formulas."
+      }
+    ]
+  }
+}

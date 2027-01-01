@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-two-strand-torus-conway-genus",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-strand-torus-conway-genus",
+  "kind": "proof",
+  "text": "two-strand-torus-conway-genus-proof.md",
+  "provenance": "authored"
+}

@@ -54,6 +54,20 @@
         },
         "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
         "notes": "Read against the Lean reference: rank count of a split algebra gives the sum of squares; same steps."
+      },
+      {
+        "field_hash": {
+          "md": "3b871d5abfc9",
+          "ts": "ec16caa69d3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.SchurWeyl.SplitTraceWeights.hecke_plancherel and Vol 0 prop:split-hecke-plancherel-weights."
       }
     ],
     "voice-scholarly-default": [

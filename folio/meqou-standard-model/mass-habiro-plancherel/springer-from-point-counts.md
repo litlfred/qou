@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* Springer's theorem for $\mathrm{GL}_n$ from flag point counts over any commutative ring with $n!$ invertible is proved in Volume 0 ([Springer's theorem from point counts](#meqou-foundations:thm:gln-springer-point-count-correspondence)).
+
 Let $k$ be a field and $C$ a non-zero commutative ring in which $n!$ is invertible. For each unipotent $x\in GL_n(k)$ let $H_x$ be a representation of $S_n$ on a non-zero free $C$-module of finite rank, and let $d_x\ge0$ be an integer. Suppose:
 
 1. the number of complete flags fixed by a nilpotent of the type of $x$ over $\mathbb{F}_q$ is $\operatorname{rank}H_x\cdot q^{d_x}+O(q^{d_x-1})$, for the finite fields of the characteristic of $k$ (of any characteristic if that is $0$), leaving out one prime $\ell$ different from the characteristic of $k$;

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/macdonald-hook-content-telescope",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/macdonald-hook-content-telescope"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f513c0d76a6f",
+          "ts": "7a65107283ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent (with ocneanuWeight_eq_hookContent, sum_dim_ocneanuWeight): matches [CommRing R] telescope (1-Q)^n sum f^mu s_{mu,X}(Q) = (1-X)^n and closed-form y_lambda."
+      }
+    ]
+  }
+}

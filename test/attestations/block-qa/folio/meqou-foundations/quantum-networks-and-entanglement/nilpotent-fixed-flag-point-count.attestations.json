@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/nilpotent-fixed-flag-point-count",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/nilpotent-fixed-flag-point-count"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ad28fa166c96",
+          "ts": "ff68de240b89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Springer.card_fullFlag: matches existence of K_lambda >= 0 with |C - f^lambda q^{n(lambda)}| <= K_lambda q^{n(lambda)-1} for nilpotent fixed complete flags over F_q."
+      }
+    ]
+  }
+}

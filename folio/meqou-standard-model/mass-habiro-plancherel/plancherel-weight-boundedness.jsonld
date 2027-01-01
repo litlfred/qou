@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Plancherel weights define a probability distribution: $\\sum_\\lambda w_\\lambda = 1$, $0 \\leq w_\\lambda \\leq 1$",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights",
     "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity",
     "papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers"
   ],

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/gln-springer-point-count-correspondence",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/gln-springer-point-count-correspondence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "26943d3bdbf4",
+          "ts": "ae3439413dc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Springer.springer_of_topCounts_ring: matches d_x = n(mu), H_x iso to Specht module S^mu over [CommRing C] with n! unit, conjugacy classification, and surjectivity onto all partitions."
+      }
+    ]
+  }
+}

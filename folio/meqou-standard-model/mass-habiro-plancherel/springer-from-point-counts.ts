@@ -5,7 +5,7 @@ export default theorem({
   title: "Springer's theorem for $GL_n$ from point counts",
   proofs: ["prf:springer-from-point-counts"],
   lean: { ref: "qou:QOU.Springer.springer_of_topCounts_ring", validation: "leanok" },
-  uses: ["prop:nilpotent-fixed-flag-count", "thm:specht-module-recognition"],
+  uses: ["meqou-foundations:thm:gln-springer-point-count-correspondence", "prop:nilpotent-fixed-flag-count", "thm:specht-module-recognition"],
   cites: ["shoji2019"],
   tags: ["springer-correspondence", "springer-fibre", "specht-module"],
   authorNotes: [

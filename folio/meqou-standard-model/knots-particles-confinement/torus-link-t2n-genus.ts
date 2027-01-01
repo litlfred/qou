@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:torus-link-t2n-genus",
   title: "The torus links $T(2,n)$: components, Conway polynomial and Seifert genus",
-  uses: ["meqou-foundations:def:braid-closure", "meqou-foundations:prop:positive-braid-genus"],
+  uses: ["meqou-foundations:prop:two-strand-torus-conway-genus", "meqou-foundations:def:braid-closure", "meqou-foundations:prop:positive-braid-genus"],
   proofs: ["prf:torus-link-t2n-genus"],
   lean: { ref: "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus_complete", validation: "leanok" },
   tags: ["torus-link", "genus-3", "conway-polynomial", "seifert-surface", "braid-closure"],

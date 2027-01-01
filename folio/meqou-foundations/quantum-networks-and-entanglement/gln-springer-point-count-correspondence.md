@@ -1,0 +1,6 @@
+Let $k$ be any field and let $C$ be a nonzero commutative ring in which $n!$ is a unit \cite{shoji2019}. Suppose that to each unipotent $x \in \mathrm{GL}_n(k)$ are assigned an integer $d_x \ge 0$ and a representation $H_x$ of $S_n$ on a nonzero free $C$-module of finite rank satisfying:
+
+1. Over finite fields $\mathbb{F}_q$ of characteristic $\mathrm{char}(k)$ (or any characteristic if $\mathrm{char}(k) = 0$, excluding at most one prime $\ell \neq \mathrm{char}(k)$), the number of complete flags fixed by a nilpotent of the Jordan type of $x$ equals $(\mathrm{rank}_C H_x)\, q^{d_x} + O(q^{d_x - 1})$.
+2. For each partition $\nu \vdash n$ with $n(\nu) \ge d_x$ and each Young subgroup $S_f$ whose orbits have the column lengths of $\nu$, the sign-isotypic submodule $\{v \in H_x : \pi v = \mathrm{sgn}(\pi) v\;\forall \pi \in S_f\}$ is free of rank equal to the number of partial flags $k^n = U_0 \supseteq U_1 \supseteq \cdots$ with $\dim(U_j / U_{j+1}) = \nu'_j$ and $(x - 1) U_j \subseteq U_{j+1}$.
+
+Then for every unipotent $x \in \mathrm{GL}_n(k)$ of Jordan type $\mu$, one has $d_x = n(\mu)$ and $H_x \cong S^\mu$ (the Specht module over $C$). Consequently $H_x \cong H_y$ if and only if $x$ and $y$ are conjugate in $\mathrm{GL}_n(k)$, and every Specht module $S^\mu$ ($\mu \vdash n$) occurs.

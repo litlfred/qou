@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-gln-springer-point-count-correspondence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gln-springer-point-count-correspondence",
+  "kind": "proof",
+  "text": "gln-springer-point-count-correspondence-proof.md",
+  "provenance": "authored"
+}

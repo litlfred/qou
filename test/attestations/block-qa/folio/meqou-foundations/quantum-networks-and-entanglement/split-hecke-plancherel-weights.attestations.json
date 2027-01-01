@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/split-hecke-plancherel-weights",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/split-hecke-plancherel-weights"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d45e26c73399",
+          "ts": "34f47bd7e645"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.SchurWeyl.SplitTraceWeights.hecke_plancherel: matches sum d_i^2 = n! and d_i^2 <= n! over [Nontrivial R] for any split Hecke algebra H_n(R,q)."
+      }
+    ]
+  }
+}

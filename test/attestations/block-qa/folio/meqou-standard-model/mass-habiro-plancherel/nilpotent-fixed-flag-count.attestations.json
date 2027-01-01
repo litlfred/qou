@@ -22,6 +22,20 @@
         "reviewed_at": "2026-12-23T02:20:40.491Z",
         "reviewed_sha": "e62fbc589afc9a01fa549dd91675575814b451f4",
         "notes": "Read against QOU.Springer.card_fullFlag 2026-12-23: same bound (Lean multiplies by q), constant depends on the diagram only, every finite field; the type is given by dim N^j V - dim N^(j+1) V."
+      },
+      {
+        "field_hash": {
+          "md": "a0681e60a919",
+          "ts": "ee3ccda56651"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Springer.card_fullFlag and Vol 0 prop:nilpotent-fixed-flag-point-count."
       }
     ]
   }

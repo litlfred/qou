@@ -17,7 +17,7 @@ export default proposition({
     ref: "qou:QOU.SchurWeyl.SplitTraceWeights.hecke_plancherel",
     validation: "leanok",
   },
-  uses: ["prop:wedderburn-trace-identity", "meqou-foundations:prop:hecke-separable-quantum-integers"],
+  uses: ["meqou-foundations:prop:split-hecke-plancherel-weights", "prop:wedderburn-trace-identity", "meqou-foundations:prop:hecke-separable-quantum-integers"],
   tags: [
     "plancherel",
     "boundedness",

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/one-variable-alexander-torus",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/one-variable-alexander-torus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "667df778b519",
+          "ts": "c7b5eab21a98"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against MathlibExt.AlexanderOneVariable.one_variable_alexander: matches [CommRing R] principal ideal E_1(w) = M(w)R, T(2,m) and mirror Delta_m(q), T(3,m) (1+q+q^2)M identity, and explicit T(3,4), T(3,5) polynomials."
+      }
+    ]
+  }
+}

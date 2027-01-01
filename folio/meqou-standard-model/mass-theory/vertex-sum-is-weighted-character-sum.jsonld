@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "On three strands the vertex-model sum, the weighted character sum and the Markov trace agree",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-three-strand-vertex-character-markov",
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn"
   ],

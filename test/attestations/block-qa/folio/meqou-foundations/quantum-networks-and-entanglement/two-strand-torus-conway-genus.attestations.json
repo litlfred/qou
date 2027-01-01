@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/two-strand-torus-conway-genus",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/two-strand-torus-conway-genus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "95e8f937d2ca",
+          "ts": "8d30c0512ff0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MathlibExt.PL.GeomBraid.two_strand_torus_complete: matches gcd(2,n) components, unique monic degree-(n-1) Conway polynomial recursion + nabla_8, Seifert genus (n-gcd(2,n))/2, and T(2,8) specialization."
+      }
+    ]
+  }
+}

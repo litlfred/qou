@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/hecke-three-strand-wedderburn",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/hecke-three-strand-wedderburn"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fe0a56118b26",
+          "ts": "f31e95cce348"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring: matches AlgEquiv H_3(K,q) -> K x End(K^2) x K over [CommRing K] with (q^2+1)(q^4+q^2+1) unit, sending sigma_i -> (q, S_i, -q^{-1}) with S_i quadratic."
+      }
+    ]
+  }
+}

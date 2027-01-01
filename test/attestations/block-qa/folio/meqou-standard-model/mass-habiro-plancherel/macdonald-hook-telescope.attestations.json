@@ -90,6 +90,21 @@
         "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
         "evidence": "sum_dim_hookContent, ocneanuWeight_eq_hookContent, sum_dim_ocneanuWeight in BraidKnotOctonion/HookContentTelescope.lean; markov_coefficient_iff; block .md and -proof.md",
         "notes": "First box: sum_dim_hookContent, same hypotheses (1-Q^h units for 1<=h<=n, any X). Second box: ocneanuWeight_eq_hookContent with markov_coefficient_iff. Same route: box-adding identity at X=Q^r, induction on n, interpolation in X, specialisation from Z[Q,X] localised."
+      },
+      {
+        "field_hash": {
+          "md": "38fb226e4f87",
+          "ts": "9d7738785748",
+          "lean": "958911aeffd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent and Vol 0 prop:macdonald-hook-content-telescope."
       }
     ],
     "milnor-amalgamated-flow": [

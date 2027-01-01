@@ -13,6 +13,9 @@
   "label": "thm:closed-braid-alexander",
   "kind": "theorem",
   "title": "The Alexander polynomial of a closed coloured braid",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-closed-labelled-braid-alexander"
+  ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-closed-braid-alexander"
   ],

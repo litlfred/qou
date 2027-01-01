@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:three-parameters-wedderburn",
   lean: { ref: "qou:QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring", validation: "leanok" },
   title: "Wedderburn-Artin decomposition of $H_3(q)$",
-  uses: ["rem:calibration-inputs"],
+  uses: ["meqou-foundations:prop:hecke-three-strand-wedderburn", "rem:calibration-inputs"],
   cites: ["geckpfeiffer2000"],
   proofs: ["prf:three-parameters-wedderburn"],
   authorNotes: [
