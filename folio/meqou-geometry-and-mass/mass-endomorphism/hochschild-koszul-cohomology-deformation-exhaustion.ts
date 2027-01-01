@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:hochschild-koszul-cohomology-deformation-exhaustion",
   title:
-    "Koszul--Hochschild cohomology exhaustion of the quantum plane, multi-sector Künneth deformation count, and Gerstenhaber all-orders integrability",
+    "Quantum-plane Koszul--Hochschild coboundary coefficients: $d^1 \\circ d^0 = 0$, zero loci for $q > 1$ versus roots of unity, and identities for $(1 + t)^{2k}$",
   lean: {
     ref: "qou:QOU.Algebra.QOUHochschildKoszulCohomologyDeformationExhaustionBridge.hochschild_koszul_cohomology_deformation_exhaustion_package",
     validation: "leanok",

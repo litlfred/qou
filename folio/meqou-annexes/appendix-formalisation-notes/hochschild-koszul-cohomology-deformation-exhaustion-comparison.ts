@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:hochschild-koszul-cohomology-deformation-exhaustion-comparison",
   title:
-    "85-dps rigidity audit and multi-sector deformation gap for quantum-plane Koszul--Hochschild cohomology",
+    "85-dps numerical audit of quantum-plane Koszul--Hochschild coboundary coefficients and multi-sector deformation gap",
   interprets:
     "meqou-geometry-and-mass:thm:hochschild-koszul-cohomology-deformation-exhaustion",
   uses: [

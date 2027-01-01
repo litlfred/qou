@@ -12,7 +12,7 @@
   ],
   "label": "rem:hochschild-koszul-cohomology-deformation-exhaustion-comparison",
   "kind": "remark",
-  "title": "85-dps rigidity audit and multi-sector deformation gap for quantum-plane Koszul--Hochschild cohomology",
+  "title": "85-dps numerical audit of quantum-plane Koszul--Hochschild coboundary coefficients and multi-sector deformation gap",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-hochschild-koszul-cohomology-deformation-exhaustion",
     "papers/meqou-annexes/blocks/rem-commring-constructivist-trust-boundary"

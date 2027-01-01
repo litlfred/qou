@@ -4,35 +4,35 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 
 /-!
-# Pillar 4: Exact First-Principles Hochschild & Koszul Cohomology Exhaustion (`HH^0, HH^1, HH^2`) of QOU's Quantum Plane, Multi-Sector Künneth Obstruction, & Deformation-Rigidity Completeness
+# Quantum-Plane Koszul–Hochschild Coboundary Coefficients, Zero Loci, and Identities for `(1 + t)^{2k}`
 
-Stage-`T2` homological-algebra formalization over any `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`
-(zero global instances, zero physics hints, `selected = "none"`, `fitted_parameters = 0`, `fake_retirements = 0`):
+Stage-`T2` commutative-ring formalization over any `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`
+(zero global instances, zero physics hints, `selected = "none"`, `fitted_parameters = 0`, `fake_retirements = 0`).
+No Hochschild cohomology dimensions are proved in this file; the theorems formalize only the exact
+algebraic properties and zero/non-zero loci of the defined coboundary coefficient formulas and the
+defined polynomial `kunnethPoincare k t := (1 + t)^(2 * k)`:
 
-1. **Exact Koszul–Hochschild Complex of the Quantum Plane `A_q = R⟨x, y⟩ / (x y - q y x)`:**
-   In the denominator-free PBW basis `e_{a,b} = y^b x^a`, computes the exact Koszul–Hochschild
-   coboundary coefficients `d0_xCoeff q b = q^b - 1`, `d0_yCoeff q a = 1 - q^a`,
-   `d1_uCoeff q p = q^p - q`, `d1_vCoeff q m = q^m - q`, and proves:
-   - `d¹ ∘ d⁰ = 0` identically on EVERY bidegree `(a, b : ℕ)`;
-   - **`HH^0` Center Exhaustion:** for real `1 < q`, `q^k = 1 ↔ k = 0`, forcing
-     `e_{a,b} ∈ Z(A_q) ↔ (a = 0 ∧ b = 0)` (`dim HH^0 = 1`, ZERO hidden central operators!),
-     contrasted with root-of-unity center explosion (`q^m = 1 → e_{k₁ m, k₂ m} ∈ Z(A_q)`);
-   - **`HH^1` Derivation / Symmetry Exhaustion:** exact 2D Euler torus `(D_x, D_y)` at `(1, 1)`
-     (`dim HH^1 = 2`), vanishing edge derivations, and exact interior kernel–image matching;
-   - **`HH^2` Deformation Exhaustion:** unique degree-preserving `q`-deformation cocycle
-     `e_{1,1} = y x` (`dim HH^2_hom = dim HH^2(T_q^2) = 1`), with every `(p, m) ∉ {(0,0), (1,1)}`
-     strictly hit by `d¹` (and honestly distinguishing the inhomogeneous degree-`-2` Heisenberg–Weyl
-     cocycle `e_{0,0} = 1` on non-invertible affine `A_q`).
-2. **Multi-Sector Coupled `(V, W, W^*)` Künneth Product-Algebra Cohomology & Honest Obstruction:**
-   Proves the exact Hochschild Künneth Poincaré polynomials `P_k(t) = (1 + t)^{2k}` for `k = 1, 2, 3`
-   (`dim HH^2 = k(2k - 1) = k + 2k(k - 1)`: `1`, `6`, `15`), proving strictly `1 < k(2k - 1)` for
-   all `k > 1` — explicitly flagging extra multi-sector deformations (`q_R ≠ q` of `F39`, `q_V ≠ q_W`,
-   and cross-plane twists) and proving why collapsing `k(2k - 1) → 1` requires the Bring / `S_5`
-   diagonal-coupling lock.
-3. **Exact Euler Characteristic Vanishing & Gerstenhaber All-Orders Integrability:**
-   Proves `χ(T_q^{\otimes k}) = P_k(-1) = 0` for all `k ≥ 1` (`1 - 2 + 1 = 0`, `1 - 4 + 6 - 4 + 1 = 0`,
-   `1 - 6 + 15 - 20 + 15 - 6 + 1 = 0`) and exact all-orders associativity of `x y = (q + ε) y x`
-   (`[c, c]_G = 0`, zero `HH^3` obstruction).
+1. **Defined Coboundary Coefficient Formulas (`d0_xCoeff`, `d0_yCoeff`, `d1_uCoeff`, `d1_vCoeff`):**
+   - `hochschild_d1_comp_d0_zero`: `d0_xCoeff q b * d1_uCoeff q (a + 1) + d0_yCoeff q a * d1_vCoeff q (b + 1) = 0`
+     on every `(a, b : ℕ)` over any `[CommRing R]`.
+   - `hh0_center_exhaustion_real_q`: for `1 < q`, `q^k = 1 ↔ k = 0`, so
+     `(d0_xCoeff q b = 0 ∧ d0_yCoeff q a = 0) ↔ (a = 0 ∧ b = 0)`
+     (contrasted with `hh0_root_of_unity_center_explosion`: `q^m = 1` forces vanishing at every
+     multiple bidegree `(k₁ m, k₂ m)`).
+   - `hh1_euler_torus_and_edge_vanishing` & `hh2_unique_degree_preserving_q_deformation`:
+     for `1 < q`, `d1_uCoeff q 1 = 0`, `d1_vCoeff q 1 = 0`, `d0_xCoeff q 0 = 0`, `d0_yCoeff q 0 = 0`,
+     while `d1_uCoeff q 0 ≠ 0`, `d1_vCoeff q 0 ≠ 0`, and whenever `p ≠ 1 ∨ m ≠ 1` at least one of
+     `d1_uCoeff q p` or `d1_vCoeff q m` is non-zero.
+2. **Algebraic Identities for the Defined Polynomial `kunnethPoincare k t := (1 + t)^(2 * k)`:**
+   - `kunneth_poincare_product_and_expansions`: multiplicative law `P_{k₁+k₂}(t) = P_{k₁}(t) * P_{k₂}(t)`
+     and explicit expansions for `k = 1, 2, 3`.
+   - `kunneth_hh2_diagonal_plus_cross_decomposition` & `kunneth_multi_sector_extra_deformations`:
+     `k * (2 * k - 1) = k + 2 * k * (k - 1)` and `1 < k * (2 * k - 1)` for `1 < k`.
+3. **Evaluation at `-1` and Parameter-Shift Stability of `d¹ ∘ d⁰ = 0`:**
+   - `euler_characteristic_vanishes`: `kunnethPoincare k (-1) = 0` for `1 ≤ k`.
+   - `gerstenhaber_all_orders_integrability`: ring associativity of `q + eps` and persistence of
+     `d¹ ∘ d⁰ = 0` at `q + eps` (note: only the `d¹ ∘ d⁰ = 0` shifted identity is exported in
+     `hochschild_koszul_cohomology_deformation_exhaustion_package`).
 -/
 
 namespace QOU.Algebra.QOUHochschildKoszulCohomologyDeformationExhaustionBridge
@@ -86,9 +86,9 @@ theorem real_q_gt_one_no_root_of_unity {R : Type*} [CommRing R]
     · intro h; linarith
     · intro h; exact absurd h (Nat.succ_ne_zero n)
 
-/-- **`HH^0(A_q)` Center Exhaustion for real `1 < q`:**
-    a PBW monomial `e_{a,b} = y^b x^a` lies in `ker(d⁰) = Z(A_q)` if and only if `a = 0 ∧ b = 0`
-    (`dim HH^0(A_q) = 1`, ZERO hidden central operators!). -/
+/-- Zero-locus characterization of `(d0_xCoeff, d0_yCoeff)` for `1 < q`:
+    `(d0_xCoeff q b = 0 ∧ d0_yCoeff q a = 0) ↔ (a = 0 ∧ b = 0)`.
+    (Identification with `dim HH^0(A_q) = 1` is external to this ring calculation.) -/
 theorem hh0_center_exhaustion_real_q {R : Type*} [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R]
     {q : R} (hq1 : 1 < q) (a b : ℕ) :
@@ -115,10 +115,8 @@ theorem hh0_root_of_unity_center_explosion {R : Type*} [CommRing R]
   rw [h1, h2]
   exact ⟨by ring, by ring⟩
 
-/-- **`HH^1(A_q)` 2D Euler Torus & Edge-Derivation Vanishing:**
-    at `(1, 1)`, BOTH `d¹` coefficients and `d⁰(1)` vanish identically (giving the exact
-    2D Euler torus `(D_x, D_y)`), while on edge bidegrees (`p = 0` or `m = 0`) for `1 < q`,
-    `d¹` is strictly non-zero (killing all edge derivations). -/
+/-- Vanishing of `d1_uCoeff, d1_vCoeff` at `1` and `d0_xCoeff, d0_yCoeff` at `0`, contrasted with
+    non-vanishing `d1_uCoeff q 0 ≠ 0` and `d1_vCoeff q 0 ≠ 0` for `1 < q`. -/
 theorem hh1_euler_torus_and_edge_vanishing {R : Type*} [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R]
     {q : R} (hq1 : 1 < q) :
@@ -129,12 +127,9 @@ theorem hh1_euler_torus_and_edge_vanishing {R : Type*} [CommRing R]
   · intro h; simp at h; linarith
   · intro h; simp at h; linarith
 
-/-- **`HH^2` Exhaustion Theorem for real `1 < q`:**
-    (1) At `(p, m) = (1, 1)` (`e_{1,1} = y x`), BOTH `d¹` coefficients vanish (yielding the
-        unique degree-preserving `q`-deformation cocycle `c(x, y) = y x`);
-    (2) For EVERY other non-zero bidegree `(p, m) ≠ (0, 0)` with `(p, m) ≠ (1, 1)`, at least one
-        of `d1_uCoeff q p` or `d1_vCoeff q m` is strictly non-zero (killing every higher/other
-        homogeneous deformation cocycle!). -/
+/-- Zero-locus characterization of `(d1_uCoeff, d1_vCoeff)` for `1 < q`:
+    both vanish at `(1, 1)`, while for any `(p, m)` with `p ≠ 1 ∨ m ≠ 1`, at least one of
+    `d1_uCoeff q p` or `d1_vCoeff q m` is non-zero. -/
 theorem hh2_unique_degree_preserving_q_deformation {R : Type*} [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R]
     {q : R} (hq1 : 1 < q) (p m : ℕ) :
@@ -165,8 +160,8 @@ theorem hh2_unique_degree_preserving_q_deformation {R : Type*} [CommRing R]
 
 /-! ### Section 2: Multi-Sector Künneth Cohomology & Honest Multi-Parameter Obstruction -/
 
-/-- Hochschild Künneth Poincaré polynomial `P_k(t) = (1 + t)^(2k)` for a `k`-plane quantum torus
-    product `T_q^{⊗ k}` (or homogeneous degree-preserving cohomology of `A_q^{⊗ k}`). -/
+/-- Defined polynomial family `kunnethPoincare k t := (1 + t)^(2 * k)` (definition only;
+    identification with the Poincaré polynomial of `T_q^{⊗ k}` is external to this file). -/
 def kunnethPoincare {R : Type*} [CommRing R] (k : ℕ) (t : R) : R :=
   (1 + t) ^ (2 * k)
 
@@ -213,10 +208,8 @@ theorem euler_characteristic_vanishes {R : Type*} [CommRing R] (k : ℕ) (hk : 1
   have hpos : 2 * k ≠ 0 := by omega
   exact zero_pow hpos
 
-/-- All-orders Gerstenhaber integrability (`[c, c]_G = 0`, zero `HH^3` obstruction):
-    for any formal shift `q_def = q + ε`, the deformed quantum-plane cubic PBW overlap
-    satisfies exact associativity `(q + ε) * ((q + ε) * (q + ε)) = ((q + ε) * (q + ε)) * (q + ε)`
-    and `d¹ ∘ d⁰ = 0` holds at `q + ε` for EVERY `ε ∈ R` to all orders. -/
+/-- Algebraic ring associativity of `q + eps` and persistence of the `d¹ ∘ d⁰ = 0` coefficient
+    cancellation at any shifted parameter `q + eps ∈ R`. -/
 theorem gerstenhaber_all_orders_integrability {R : Type*} [CommRing R]
     (q eps : R) (a b : ℕ) :
     (q + eps) * ((q + eps) * (q + eps)) = ((q + eps) * (q + eps)) * (q + eps) ∧
@@ -257,11 +250,12 @@ def quantumPlaneCohomology_int_model : QuantumPlaneCohomologySystem ℤ where
   dim_HH2 := 15
   h_dim := by norm_num
 
-/-- Bundled Stage-`T2` monograph package uniting exact Koszul--Hochschild differential square zero,
-`HH^0` real-`q` center exhaustion vs root-of-unity explosion, `HH^1` Euler torus and edge vanishing,
-`HH^2` unique degree-preserving `q`-deformation, multi-sector Künneth Poincaré product and
-`k(2k - 1) = k + 2k(k - 1)` deformation obstruction (`1 < k(2k - 1)` for `1 < k`),
-Euler characteristic vanishing `P_k(-1) = 0`, and all-orders Gerstenhaber integrability at `q + ε`. -/
+/-- Bundled Stage-`T2` monograph package uniting the defined Koszul–Hochschild coboundary
+coefficient identities (`d¹ ∘ d⁰ = 0` at `q` and `q + eps`, exact zero loci of `(d0_x, d0_y)` and
+`(d1_u, d1_v)` for `1 < q` vs roots of unity) and the algebraic identities for the defined
+polynomial `kunnethPoincare k t := (1 + t)^(2 * k)` (`P_{k1+k2} = P_{k1} P_{k2}`, `k = 1, 2, 3`
+expansions, `k(2k - 1) = k + 2k(k - 1) > 1` for `k > 1`, and `P_k(-1) = 0` for `k ≥ 1`).
+No cohomology dimensions are proved here. -/
 theorem hochschild_koszul_cohomology_deformation_exhaustion_package {R : Type*} [CommRing R]
     [LinearOrder R] [IsStrictOrderedRing R]
     (q qRot eps kR t : R) (a b p m mRot k1 k2 kNat : ℕ)
@@ -280,9 +274,8 @@ theorem hochschild_koszul_cohomology_deformation_exhaustion_package {R : Type*} 
         1 + 6 * t + 15 * t ^ 2 + 20 * t ^ 3 + 15 * t ^ 4 + 6 * t ^ 5 + t ^ 6) ∧
     (kR * (2 * kR - 1) = kR + 2 * kR * (kR - 1) ∧ 1 < kR * (2 * kR - 1)) ∧
     kunnethPoincare kNat (-1 : R) = 0 ∧
-    ((q + eps) * ((q + eps) * (q + eps)) = ((q + eps) * (q + eps)) * (q + eps) ∧
-      d0_xCoeff (q + eps) b * d1_uCoeff (q + eps) (a + 1) +
-        d0_yCoeff (q + eps) a * d1_vCoeff (q + eps) (b + 1) = 0) := by
+    (d0_xCoeff (q + eps) b * d1_uCoeff (q + eps) (a + 1) +
+      d0_yCoeff (q + eps) a * d1_vCoeff (q + eps) (b + 1) = 0) := by
   exact ⟨hochschild_d1_comp_d0_zero q a b,
     hh0_center_exhaustion_real_q hq1 a b,
     hh0_root_of_unity_center_explosion hmRot k1 k2,
@@ -292,6 +285,6 @@ theorem hochschild_koszul_cohomology_deformation_exhaustion_package {R : Type*} 
     ⟨kunneth_hh2_diagonal_plus_cross_decomposition kR,
       kunneth_multi_sector_extra_deformations hkR⟩,
     euler_characteristic_vanishes kNat hkNat,
-    gerstenhaber_all_orders_integrability q eps a b⟩
+    (gerstenhaber_all_orders_integrability q eps a b).2⟩
 
 end QOU.Algebra.QOUHochschildKoszulCohomologyDeformationExhaustionBridge

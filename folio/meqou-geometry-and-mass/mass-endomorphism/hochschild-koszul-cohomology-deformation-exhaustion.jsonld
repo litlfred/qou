@@ -12,7 +12,7 @@
   ],
   "label": "thm:hochschild-koszul-cohomology-deformation-exhaustion",
   "kind": "theorem",
-  "title": "Koszul--Hochschild cohomology exhaustion of the quantum plane, multi-sector Künneth deformation count, and Gerstenhaber all-orders integrability",
+  "title": "Quantum-plane Koszul--Hochschild coboundary coefficients: $d^1 \\circ d^0 = 0$, zero loci for $q > 1$ versus roots of unity, and identities for $(1 + t)^{2k}$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence",
     "papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification",

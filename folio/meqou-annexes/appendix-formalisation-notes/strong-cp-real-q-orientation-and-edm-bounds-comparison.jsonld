@@ -12,7 +12,7 @@
   ],
   "label": "rem:strong-cp-real-q-orientation-and-edm-bounds-comparison",
   "kind": "remark",
-  "title": "85-dps numerical audit and world EDM comparison for the strong-CP real-$q$ orientation lock",
+  "title": "85-dps numerical audit and experimental EDM comparison for real-$q$ determinant and quantum-integer identities (strong CP open)",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-strong-cp-real-q-orientation-and-edm-bounds",
     "papers/meqou-annexes/blocks/rem-commring-constructivist-trust-boundary"

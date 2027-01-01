@@ -12,7 +12,7 @@
   ],
   "label": "thm:strong-cp-real-q-orientation-and-edm-bounds",
   "kind": "theorem",
-  "title": "Strong-CP real-$q$ orientation lock, complex-$q$ phase perturbation hierarchy, and cleared electric dipole moment transfer bounds",
+  "title": "Hermitian $3 \\times 3$ determinant reality, real- and complex-$q$ balanced quantum-integer imaginary parts, reduced-mass inequalities, and Jarlskog discriminant positivity",
   "uses": [
     "papers/meqou-standard-model/blocks/def-hadron",
     "papers/meqou-foundations/blocks/def-aether-parameter"

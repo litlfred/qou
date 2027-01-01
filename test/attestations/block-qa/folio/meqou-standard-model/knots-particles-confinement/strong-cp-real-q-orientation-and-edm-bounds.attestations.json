@@ -10,18 +10,18 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "39562c4f73fc",
-          "ts": "eaa51ce6af02",
+          "md": "e3a4e282771e",
+          "ts": "550a28df750b",
           "lean": "4eb165e0f307"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:koszul-k11-cold-reviewer",
+          "id": "agent:koszul-k11-review-response",
           "version": "v1"
         },
-        "reviewed_tree": "48637ee1612517291da354b96939cb572e6aaafb",
-        "evidence": "Cold line-by-line review against QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge.strong_cp_real_q_orientation_and_edm_package: all 13 conjuncts (Hermitian 3x3 Im det=0, real-q Im([n]_q)=0, 0<m_*<m_u and m_*<m_*2, Jarlskog discriminant >0, 361 h0^2 < 4 d0^2, zero-coupling 199Hg vanishing, dBound-dCKM>0, thetaBound-epsRad>0, exact complex-q Im shifts & sPhi divisibility, hyperbolic vs unit-circle locus separation, axial U(1)_A invariance, 199Hg linear factorization, cleared nEDM transfer) match all hypotheses and conclusions verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+        "reviewed_tree": "9452686bb6ff3453b92a41769deacc4087a196cd",
+        "evidence": "Re-verified after merge-lane review edits against QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge.strong_cp_real_q_orientation_and_edm_package: retitled strictly to Hermitian 3x3 determinant reality, real/complex-q balanced quantum-integer imaginary parts, reduced-mass inequalities, and Jarlskog discriminant positivity; explicitly stated that strong CP remains open and removed the hypothesis-restating EDM/radiative margin conjuncts and trivial associativity/zero-product conjuncts from both the narrative and the Lean package theorem."
       }
     ]
   }

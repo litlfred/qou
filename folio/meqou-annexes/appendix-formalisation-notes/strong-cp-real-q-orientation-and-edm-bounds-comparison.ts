@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:strong-cp-real-q-orientation-and-edm-bounds-comparison",
   title:
-    "85-dps numerical audit and world EDM comparison for the strong-CP real-$q$ orientation lock",
+    "85-dps numerical audit and experimental EDM comparison for real-$q$ determinant and quantum-integer identities (strong CP open)",
   interprets: "meqou-standard-model:thm:strong-cp-real-q-orientation-and-edm-bounds",
   uses: [
     "meqou-standard-model:thm:strong-cp-real-q-orientation-and-edm-bounds",

@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:strong-cp-real-q-orientation-and-edm-bounds",
   title:
-    "Strong-CP real-$q$ orientation lock, complex-$q$ phase perturbation hierarchy, and cleared electric dipole moment transfer bounds",
+    "Hermitian $3 \\times 3$ determinant reality, real- and complex-$q$ balanced quantum-integer imaginary parts, reduced-mass inequalities, and Jarlskog discriminant positivity",
   lean: {
     ref: "qou:QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge.strong_cp_real_q_orientation_and_edm_package",
     validation: "leanok",
