@@ -4,7 +4,7 @@ import BraidKnotOctonion.QuantumGLNotRootOfUnity
 /-!
 # Braid evolution alone gives no β transition
 
-Ref: [leitner2026] `def:decay-functional-weight-trace`, `conj:neutron-lifetime-weak-bridge`.
+Ref: [leitner2026] `def:decay-functional-weight-trace`, `rem:neutron-lifetime-weak-bridge`.
 
 The Hecke algebra acts on words in the letters of a quantum `GL_d` by the operators `rhoGL x`. For two
 letters and three strands the words with one second letter are the proton words (`uud`) and the words

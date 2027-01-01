@@ -369,7 +369,7 @@ def trivialModelWeakAxialAndCabibbo :
       cabibbo_ud_cayley := by unfold cabibboCayleyDen qTwoUnit hSkeinUnit; norm_num
       cabibbo_us_cayley := by unfold cabibboCayleyDen qTwoUnit hSkeinUnit; norm_num }
 
-/-- **`§3b-cond` Dependent Hypothesis Class for Free-Neutron Beta-Decay Lifetime (`0` instances):**
+/-- **`§3b-cond` Dependent Hypothesis Class for Free-Neutron Beta-Decay Lifetime (`0` instances; the reading `rem:neutron-lifetime-weak-bridge`):**
 Conditioned on `ElectroweakVevFixedPointClassP p (q : K) α_v` (`G_F = α_v^2 / (√2 m_p^2)`),
 encodes the Behrens–Bühring / Feshbach Fermi golden-rule rate relation
 `gamma_n * (4 p^3 hbar m_p^4) = α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace radCorr`,
