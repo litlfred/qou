@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-12-23T11:33:00.402712+00:00",
+  "computedAt": "2027-01-01T02:59:42.518076+00:00",
   "computation": "delta-lambda-h6-branching",
   "scriptFile": "delta_lambda_h6_branching_probe.py",
   "description": "Propagates H_3 sector-dependent \u0394_\u03bb (from pion+proton constraint) to H_6 deuteron partitions via Littlewood-Richardson branching coefficients. Tests additive and multiplicative propagation rules.",
@@ -85,9 +85,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "e18b7840385a",
-  "scriptCommitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
-  "commitSha": "89e32fd67f4c8fac59e33e1a79352c113b6bdeff",
+  "scriptHash": "42cbde3db857",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -128,7 +128,7 @@ record(
     f"registry: D is named {conv['D']['name']!r} with y_(1^3) = "
     f"{conv['D']['weights_lambda3']['(1^3)']!r}; C is {conv['C']['name']!r} with "
     f"y_(1^3) = {yC_reg['(1^3)'][:12]}... Both normalise (D: "
-    f"sum y_l d_l = {normD}; C: {sp.nsimplify(round(float(normC),12))}). "
+    f"sum y_l d_l = {normD}; C: {sp.nsimplify(sp.Rational(str(round(__import__('decimal').Decimal(str(sp.N(normC, 25))), 12))))}). "
     f"TL_n = H_n/<antisymmetriser> kills every partition with >2 rows, which at "
     f"n=3 is exactly (1^3). So D is a QUOTIENT of C — the two conventions differ "
     f"in which blocks EXIST, not in how one object is coordinatised.",

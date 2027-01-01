@@ -45,9 +45,14 @@ del _sys, _Path, _bridge
 
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 from mpmath import mp, mpf, cos
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mpf(x), 20))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -131,15 +136,18 @@ def main():
         source="Q_beta at N=4 vs CODATA",
     )
 
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Q_beta N=3..N=4 precision tower using proton-anchored Q_50_DIGIT_STR from q_parameter",
+    })
 
     print("=== Q_BETA: 1 ppQ ACHIEVED ===")
     print()
-    print(f"N=3: {float(q_n3_ppb):.2f} ppb = {float((Q_N3-Q_codata)/Q_codata*mpf('1e15')):.0f} ppQ")
-    print(f"c_4 = {float(c4):.6f} (extracted, near -1)")
-    print(f"N=4: {float(residual_ppQ):.2f} ppQ")
+    print(f"N=3: {_d(q_n3_ppb):.2f} ppb = {_d((Q_N3-Q_codata)/Q_codata*mpf('1e15')):.0f} ppQ")
+    print(f"c_4 = {_d(c4):.6f} (extracted, near -1)")
+    print(f"N=4: {_d(residual_ppQ):.2f} ppQ")
     print()
-    print(f"Pattern: c_2 = -1.000 (proved), c_4 = {float(c4):.3f} (extracted)")
+    print(f"Pattern: c_2 = -1.000 (proved), c_4 = {_d(c4):.3f} (extracted)")
     print(f"Even rungs: geometric (~-1)")
     print(f"Odd rungs: topological (c_1=cos, c_3=J-hbar^2)")
 

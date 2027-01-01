@@ -1,5 +1,3 @@
-*Applying the antipode symmetrization corrects the :refterm[neutron]{#categorical-neutron} mass.*
+*Antipode symmetrization reduces the asymmetry of the :refterm[neutron]{#categorical-neutron} mass tower.*
 
-The raw asymmetric tower undershoots the empirical mass. Taking the arithmetic mean of the raw tower and its antipode image cuts the relative error by a factor of four. A further blend with the strictly antipode-invariant determinant yields a sub-ppm match at the optimal mixing value.
-
-This confirms the structural role of the antipode in mass generation. It ties the topological knot constraints to the algebraic trace invariant.
+The raw asymmetric tower undershoots the empirical neutron mass. Averaging the raw tower with its Hopf-antipode image reduces the relative discrepancy, and combining the symmetrised tower with the antipode-invariant determinant channel defines a one-parameter family of antipode-invariant combinations; deriving the mixing coefficient without fitting remains open.

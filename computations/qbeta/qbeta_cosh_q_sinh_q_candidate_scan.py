@@ -112,7 +112,7 @@ def main() -> int:
             "abs_err_pct": fmt(abs_err),
         }
         marker = " ✓" if abs_err < mpf("0.01") else ("  ←" if abs_err < 1 else "")
-        print(f"  {name:<41s} {fmt(val)[:18]:>20s} {float(err_pct):+16.4f}{marker}")
+        print(f"  {name:<41s} {fmt(val)[:18]:>20s} {mp.nstr(err_pct, 6):>16s}{marker}")
 
     # Sort by |err| ascending to identify closest candidates
     sorted_results = sorted(candidates.keys(),
@@ -122,7 +122,7 @@ def main() -> int:
     print("3 closest candidates (none < 0.01% — ALL REFUTED at compute precision):")
     for name in closest_3:
         err = err_mp[name][0]
-        print(f"  {name:<43s} err = {float(err):+.4f}%")
+        print(f"  {name:<43s} err = {mp.nstr(err, 6)}%")
     print()
 
     builder.add_data("q_proton", str(q))
@@ -139,9 +139,11 @@ def main() -> int:
     builder.add_data("candidate_scan", results)
     builder.add_data("closest_3_candidates", closest_3)
     builder.add_data("min_abs_err_pct", fmt(err_mp[closest_3[0]][1]))
+    from decimal import Decimal, ROUND_HALF_EVEN
+    _best_err_4f = f"{Decimal(mp.nstr(err_mp[closest_3[0]][0], 30)).quantize(Decimal('0.0001'), rounding=ROUND_HALF_EVEN):+.4f}"
     builder.add_data("verdict", (
         "ALL 16 CANDIDATES REFUTED at compute precision. Closest match "
-        f"{closest_3[0]} at {float(err_mp[closest_3[0]][0]):+.4f}% — far "
+        f"{closest_3[0]} at {_best_err_4f}% — far "
         "from the 10⁻⁵⁰ compute precision a Taylor-exact candidate would "
         "need to satisfy. The empirical c_3 deviation does NOT cleanly "
         "factor through any natural q-hyperbolic correction."

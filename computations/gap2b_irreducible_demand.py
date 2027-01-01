@@ -39,9 +39,7 @@ Workplan: docs/workplans/2026-07-11-mnk-derivation-gaps.md (GAP-2 → GAP-4 brid
 """
 from __future__ import annotations
 import sys
-from math import comb
 from pathlib import Path
-from statistics import mean, pstdev
 
 HERE = Path(__file__).resolve().parent
 for p in (str(HERE / "substrate"), str(HERE)):
@@ -162,7 +160,10 @@ def main() -> int:
                         "many-body term is not a nucleon-level count but the α-cluster structure "
                         "(GAP-4), so the nucleon graph→link promotion is the wrong level."
                         % (", ".join(mp.nstr(r, 4) for r in resid_li), mp.nstr(100 * resid_cv, 3), mp.nstr(100 * clique_growth, 3))))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "evaluates Li many-body binding residual vs nucleon deltahedral 3-clique counts from AME2020 and Coulomb formula; reads no q0",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")
