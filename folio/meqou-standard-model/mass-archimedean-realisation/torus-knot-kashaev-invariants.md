@@ -1,4 +1,4 @@
-Let $1 < s < t$ be coprime, and let $J_N$ be the coloured Jones polynomials of [the torus knot $T(s,t)$](#thm:torus-knot-coloured-jones), given by the closed braid $\beta_{s,t}$ or $\beta_{t,s}$. Let $K_N$ be the value of $J_N$ at $q = e^{2\pi i/N}$, taken at $u = e^{\pi i/(2N)}$.
+Let $1 < s < t$ be coprime, and let $J_N$ be the coloured Jones polynomials of [the torus knot $T(s,t)$](#meqou-geometry-and-mass:thm:torus-knot-n-dim-jones), given by the closed braid $\beta_{s,t}$ or $\beta_{t,s}$. Let $K_N$ be the value of $J_N$ at $q = e^{2\pi i/N}$, taken at $u = e^{\pi i/(2N)}$.
 
 1. $K_N$ is Kashaev's invariant: closing all strands of the braid but the first with Kashaev's $R$-matrix of dimension $N$ gives $K_N$ times the identity.
 

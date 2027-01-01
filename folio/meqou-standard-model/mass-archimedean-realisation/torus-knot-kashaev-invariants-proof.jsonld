@@ -15,7 +15,7 @@
   "title": "Proof of the expansion and the growth of the Kashaev invariants of a torus knot",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-invariants",
-    "papers/meqou-standard-model/blocks/thm-torus-knot-coloured-jones"
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
   ],
   "cites": [
     "references/murakami-murakami2001"
