@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T19:42:58.267937+00:00",
-  "commitSha": "89307ae2511d9905de811958fb1c92584c7e5499",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T21:16:35.478192+00:00",
+  "commitSha": "8d8fe26356bcc39c322c765b59c2c30ce099aa58",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 8,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8821e77f2611",
-  "scriptCommitSha": "134bca81fe8409a99679b0243249d89e3fe16d3a",
+  "scriptHash": "064d8d3927ec",
+  "scriptCommitSha": "ce9918a9132dc788d4f3fc8a94afca6ec8ec40ed",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -131,7 +133,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/MuonLawFromThreeChoices.lean",
         "basis_excerpt": "theorem relation_iff_unit",
-        "gloss": "rests on a choice of the model, def:muon-lepton-relation: m_mu/m_e = Vol(4_1)/hbar_q^2 at the proton-pinned q0. Given the two-letter dressing, the relation is equivalent to an undressed mass m_e Vol(4_1), which is not derived (prop:muon-law-and-its-unit); the classical volume and the truncation at the leading term were kept by closeness to the measured mass; the proton pin keeps ProtonKoszulAugmentationPremise (zero instances); the +211.21 ppb (+9.70 sigma) residual is open; the eta-corrected variant (m_mu_eta_screened) is an unproved assumption",
+        "gloss": "rests on a choice of the model, def:muon-lepton-relation: m_mu/m_e = Vol(4_1)/hbar_q^2 at the proton-pinned q0. Given the two-letter dressing, the relation is equivalent to an undressed mass m_e Vol(4_1), which is not derived (prop:muon-law-and-its-unit); the classical volume and the truncation at the leading term were kept by closeness to the measured mass; the proton pin keeps ProtonKoszulAugmentationPremise (zero instances); the +211.21 ppb (+9.70 sigma) residual is open",
         "depends_on": [
           {
             "row": "m_p",
@@ -144,31 +146,6 @@
           "D7"
         ],
         "name": "muon mass"
-      },
-      "m_mu_eta_screened": {
-        "status": "Selected",
-        "derivation_status": "selected",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
-        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
-        "basis_excerpt": "theorem screened_muonLeptonRelation_of_eta_dressing",
-        "gloss": "rests on the same choice as m_mu, def:muon-lepton-relation, and on an ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, and the proton law keeps the same factor uncorrected (docs/audits/2027-01-01-muon-eta-correction-is-assumed.md); it gives m_mu/m_e = 206.768282785 (+0.413 ppb, +0.0186 sigma; m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022); MuonKoszulEtaDressingPremise, which states it, has zero instances",
-        "depends_on": [
-          {
-            "row": "m_p",
-            "verified": true,
-            "note": "proton calibration fixes q0 with exact integer c = 12"
-          },
-          {
-            "row": "m_e",
-            "verified": true,
-            "note": "electron mass sets the overall MeV scale"
-          }
-        ],
-        "rests_on": [
-          "D6",
-          "D7"
-        ],
-        "name": "muon mass with an assumed eta correction (unproved)"
       },
       "m_tau_over_m_e": {
         "status": "Selected",
@@ -1772,10 +1749,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "conj:neutron-outer-radiative-dressing",
+            "label": "rem:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Outer radiative dressing of the neutron-decay electron"
+            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
@@ -1820,10 +1797,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "conj:neutron-outer-radiative-dressing",
+            "label": "rem:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Outer radiative dressing of the neutron-decay electron"
+            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
@@ -1873,10 +1850,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "conj:neutron-outer-radiative-dressing",
+            "label": "rem:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Outer radiative dressing of the neutron-decay electron"
+            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           }
         ],
         "depends_on": [
@@ -2179,7 +2156,7 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 45,
+      "Selected": 44,
       "Conditional": 52,
       "Identification": 1,
       "Unclassified": 0
@@ -2388,7 +2365,7 @@
         "D6": {
           "item": "`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (a choice of the model, `def:muon-lepton-relation`)",
           "where": "`QOU/MassTheory/MuonLawFromThreeChoices.lean`, `QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
-          "status": "Equivalent, given the two-letter dressing, to an undressed mass m_e·Vol(4₁) (`relation_iff_unit`), which is not derived; false for the ring masses of the two words (`not_muonLeptonRelation_ringMass`); the +211.21 ppb residual is open; the eta correction (screened_muonLeptonRelation_of_eta_dressing) is taken as a hypothesis, not derived; MuonKoszulEtaDressingPremise has no instance."
+          "status": "Equivalent, given the two-letter dressing, to an undressed mass m_e·Vol(4₁) (`relation_iff_unit`), which is not derived; false for the ring masses of the two words (`not_muonLeptonRelation_ringMass`); the +211.21 ppb residual is open; an eta factor on the law is not a separate choice (MuonEtaFactorForced): an additive mass forces it to be 1."
         },
         "D7": {
           "item": "Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12 (Gauss-law colour-singlet discharge of ProtonKoszulAugmentationPremise)",
@@ -2404,7 +2381,6 @@
       "rows": [
         "m_p",
         "m_mu",
-        "m_mu_eta_screened",
         "m_n",
         "delta_m_np",
         "delta_m_np_strong_type_b",

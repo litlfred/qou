@@ -165,6 +165,22 @@
           "reviewed_at": "2026-12-14T21:12:55.473Z",
           "md": "7fa0b861f3b6"
         }
+      },
+      {
+        "field_hash": {
+          "md": "98cd4a1a1681",
+          "ts": "8938fc9a0a8a",
+          "lean": "f0bb1b86c369",
+          "lean_statement": "211733cb098c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ],
     "proof-statement-integrity": [

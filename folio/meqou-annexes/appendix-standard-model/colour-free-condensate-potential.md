@@ -1,4 +1,4 @@
-[The colour-free projector](#prop:colour-free-projector) can be the value of a field at a local minimum of an $\mathrm{SO}(10)$-invariant potential of degree four. This is a computation in exact integers, not a Lean proof.
+[The colour-free projector](#meqou-foundations:prop:split-bundle-block-neutral-projector) can be the value of a field at a local minimum of an $\mathrm{SO}(10)$-invariant potential of degree four. This is a computation in exact integers, not a Lean proof.
 
 Let $\varphi$ be a four-form on $\mathbb{R}^{10}$, with $210$ components, and let $\gamma_1, \ldots, \gamma_{10}$ be the generators of the Clifford algebra, with $\gamma_a^2 = 1$. They act on the sets of strands by adding and removing strands. On the $16$ sets with an odd number of strands put
 $$

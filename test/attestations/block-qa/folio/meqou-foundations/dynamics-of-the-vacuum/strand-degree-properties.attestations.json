@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "a7bd518dd376",
+          "ts": "c0d9fd0546f5",
+          "lean": "28710779a74c",
+          "lean_statement": "a0c17af64dda"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:general-chapter-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "6440abb0f52d104798e8a213a59f6e8f4659619d",
+        "evidence": "Only the letter of the double crossing changed since the last passing review: T_{Y,X} is now M_{Y,X}, with the same definition beta_{X,Y} beta_{Y,X}. The word diff of statement and proof shows no other change, and the Lean is unchanged, so the earlier comparison with the Lean still holds."
       }
     ]
   }
