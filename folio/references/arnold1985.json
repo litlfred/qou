@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arnold1985",
+  "type": "book",
+  "title": "Singularities of Differentiable Maps",
+  "author": [
+    {
+      "family": "Arnold",
+      "given": "V. I."
+    },
+    {
+      "family": "Gusein-Zade",
+      "given": "S. M."
+    },
+    {
+      "family": "Varchenko",
+      "given": "A. N."
+    }
+  ],
+  "publisher": "Birkhäuser Boston",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4612-5154-5",
+  "note": "Checked against Crossref (doi:10.1007/978-1-4612-5154-5) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -57,6 +57,7 @@ export default paper({
     chapterRef({ dir: "sm-qcd" }), // SM guide 3: colour, gluons, confinement, QCD
     chapterRef({ dir: "sm-weak-force" }), // SM guide 4: W, Z, handedness, Higgs mechanism
     chapterRef({ dir: "sm-one-generation" }), // SM guide 5: sixteen states, hypercharge, charges balance
+    chapterRef({ dir: "sm-pieces" }), // Each section of "One strand of any degree" applied to V, W and L (owner tap 2027-01-01 20:28:30Z)
     chapterRef({ dir: "knots-particles-confinement" }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }), // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
     chapterRef({ dir: "mass-theory" }), // 12A Mass Analysis: pre-Archimedean Wedderburn, transfer and skein spine

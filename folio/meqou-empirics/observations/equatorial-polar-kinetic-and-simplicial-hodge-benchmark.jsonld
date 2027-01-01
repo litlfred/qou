@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
     "papers/meqou-standard-model/blocks/conj-star-homogenized-one-cell-kinetic-binding",
-    "papers/meqou-standard-model/blocks/conj-one-cell-edge-share-rule",
+    "papers/meqou-standard-model/blocks/def-one-cell-edge-share-rule",
     "papers/meqou-standard-model/blocks/prop-level-3a-two-row-isobaric-parabola"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",

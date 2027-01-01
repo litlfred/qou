@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "2d517aa346316d1e51c999702f41e41c8586cfe5",
         "evidence": "Independent review agent, 2027-01-01, from the Lean statements (no Lean build). Statement correct, recomputed symbolically in q; Lean names match. The proof of the type (2,1) had a gap, closed with the trace of a product of two generators; the scope sentence said wrongly that the paper does not use the expression, and the note on what is not in Lean was incomplete. All corrected; citation for 5/3 replaced. Not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "0176fbdd9d6a",
+          "ts": "fafc9ef69712",
+          "lean": "b4a2c8291026",
+          "lean_statement": "d4a124cc2ca5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "label-renewal-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c622d3e260013fc77d61531f0c89773e0c1998d",
+        "evidence": "Since the last pass only one link in the closing Scope remark changed; statement, proof steps and Lean ref are unchanged."
       }
     ]
   }

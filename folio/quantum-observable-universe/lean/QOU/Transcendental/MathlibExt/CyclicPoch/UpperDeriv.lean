@@ -29,7 +29,9 @@ theorem hasDerivAt_upperLog {N : ℕ} (hN : N ≠ 0) {z : ℂ} (hz : 0 < z.im) :
       rw [this, neg_lt_zero]; positivity
     have hq : Q N u ≠ 0 := exp_ne_zero _
     have dQ : HasDerivAt (Q N) (Q N u * (2 * Real.pi * I / N)) u := by
-      simpa [Q] using ((hasDerivAt_id u).const_mul (2 * Real.pi * I / N)).cexp
+      have h := ((hasDerivAt_id' u).const_mul (2 * Real.pi * I / N)).cexp
+      rw [mul_one] at h
+      exact h
     have hs : 1 - Q N u ∈ slitPlane := by
       refine Or.inl ?_
       have := (abs_le.1 (abs_re_le_norm (Q N u))).2

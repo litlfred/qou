@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buchdahl1959",
+  "type": "article-journal",
+  "title": "General Relativistic Fluid Spheres",
+  "author": [
+    {
+      "family": "Buchdahl",
+      "given": "H. A."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "116",
+  "issue": "4",
+  "page": "1027-1034",
+  "issued": {
+    "date-parts": [
+      [
+        1959
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrev.116.1027",
+  "note": "Checked against Crossref (doi:10.1103/physrev.116.1027) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

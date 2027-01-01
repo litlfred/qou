@@ -16,7 +16,7 @@
 | **further hyperbolic rows** ($5_2, 6_2$ chiral, $6_3$ amphichiral) | **conditional theorem** — the per-knot VC leg is discharged; what remains open is the Chern–Simons partner, which has depth 2 like the volume | [ohtsuki2016-52], [ohtsuki-yokota-6crossings]; Chern–Simons partner open |
 | **hyperbolic rows** (beyond $6_3$) | **conditional theorem** modulo per-knot VC | open knot-by-knot |
 | **Cl_3(2π/5) − Cl_3(4π/5) closed form** | **open** — single real number $\approx$ 0.955 | reflection + multiplication formulas exhausted |
-| **Strong sharpness, depth 3 over $\mathbb{Q}(\zeta_5)$** | **conditional** on Goncharov $\zeta_5$ sub-case | [Goncharov's depth-3 conjecture at $\mathbb{Q}(\zeta_5)$](#conj:qou-infra-discharges-goncharov-zeta5) (either route) |
+| **Strong sharpness, depth 3 over $\mathbb{Q}(\zeta_5)$** | **conditional** on Goncharov $\zeta_5$ sub-case | [research programme for Goncharov's depth-3 relations at $\mathbb{Q}(\zeta_5)$](#def:qou-infra-discharges-goncharov-zeta5) (either route) |
 | **Strong sharpness, depth $\ge$ 3 over arbitrary $F$** | **conjectural** | Beilinson + Goncharov (external) |
 | **Strong sharpness, depth $\ge$ 4** | **conjectural** | Beilinson + Goncharov (external) |
 | **Geometric realisation of Cl_3(2π/5)** | **open**, 2 candidates | [Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$ as a Bring-natural depth-3 invariant](#meqou-standard-model:rem:cl3-zeta5-geometric-realization) |

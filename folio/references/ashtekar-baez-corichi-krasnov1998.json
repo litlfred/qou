@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ashtekar-baez-corichi-krasnov1998",
+  "type": "article-journal",
+  "title": "Quantum Geometry and Black Hole Entropy",
+  "author": [
+    {
+      "family": "Ashtekar",
+      "given": "A."
+    },
+    {
+      "family": "Baez",
+      "given": "J."
+    },
+    {
+      "family": "Corichi",
+      "given": "A."
+    },
+    {
+      "family": "Krasnov",
+      "given": "K."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "80",
+  "issue": "5",
+  "page": "904-907",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.80.904",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.80.904) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

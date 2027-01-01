@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-math-0305113v3",
+  "type": "article",
+  "title": "6j symbols for U_q(sl_2) and non-Euclidean tetrahedra",
+  "author": [
+    {
+      "family": "Taylor",
+      "given": "Yuka U."
+    },
+    {
+      "family": "Woodward",
+      "given": "Christopher T."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "number": "arXiv:math/0305113",
+  "URL": "https://arxiv.org/abs/math/0305113",
+  "note": "Checked against the arXiv API (arXiv:math/0305113) on 2026-12-27: title, authors and year. Ingested in library/."
+}
