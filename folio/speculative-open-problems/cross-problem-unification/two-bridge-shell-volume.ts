@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:two-bridge-shell-volume",
   title: "Shell-averaged volume of two-bridge links with fixed numerator",
-  uses: ["meqou-annexes:prop:stern-brocot-lawvere-cuts"],
+  uses: ["meqou-geometry-and-mass:prop:stern-brocot-located-cuts"],
   cites: ["gueritaud2006"],
   tags: ["tier:speculative", "continued-fractions", "two-bridge-links", "hyperbolic-volume"],
   authorNotes: [
