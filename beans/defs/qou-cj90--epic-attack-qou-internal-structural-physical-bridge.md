@@ -52,3 +52,4 @@ Lot (appendix-surreals): conj:b1-hyperbolic-rows-theorem, conj:bigbang-heatdeath
 - archimedean-remainder: not well posed (objects undefined since the ladder retirement). Card: retire or restate.
 - borromean-bloch: not well posed (r₂^{(2)} undefined). Exact: V(q²)/4 = 1 + h²/4 − (3/4)h⁴ − h⁶/4. The corpus fit gives a₄ = −0.7500009817. Card: replace.
 - Next: the Cl₂ identity (depth-2 witness) and the 2-bridge test for the four nucleon links.
+- 04:25Z: canonical-closure-torus-chain: b = 3 settled for L9n10 and L11n202 (non-alternating ⇒ not 2-bridge; 3-braid ⇒ b ≤ 3). L9a21 (det 50) and L11a252 (det 124) have cyclic H₁, so they stay open. #22390 head 602ec6064e.
