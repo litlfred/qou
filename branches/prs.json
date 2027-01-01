@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:50:42Z",
- "generatedBy": "preview-index.yml run 53160983817",
+ "generatedAt": "2027-01-01T15:55:44Z",
+ "generatedBy": "preview-index.yml run 53161890374",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,6 +115,75 @@
  },
  "prs": [
   {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "draft",
+   "labels": [],
+   "head": "6dd12b08d5d1d78d3946d63ff83b003a3aecb114",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T15:55:14Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22481,
+   "title": "The strand of degree k from O_q(SL_k): N0 and N2 for every k and every unit q (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "411535941f325c2b0c2af926a4ae43ec2d77de77",
+   "branch": "claude/strand-of-degree-k-comodules-2027-01-01",
+   "updatedAt": "2027-01-01T15:54:56Z",
+   "createdAt": "2027-01-01T14:37:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22493,
+   "title": "Label the two Strutinsky nuclear probes as comparison only, not derived",
+   "stage": "ready",
+   "labels": [],
+   "head": "9e57c0b538904001c8b67a9a1ab4ff0f741d10a4",
+   "branch": "claude/strutinsky-probes-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T15:53:12Z",
+   "createdAt": "2027-01-01T15:53:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20426,
+   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0, and the Koszul identity",
+   "stage": "ready",
+   "labels": [],
+   "head": "74dcb73177cfbd6fbe9bb91985d762e327663af3",
+   "branch": "claude/braided-exterior-self-dual-2026-12-27",
+   "updatedAt": "2027-01-01T15:52:15Z",
+   "createdAt": "2026-12-27T04:10:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPfpTwPmXyX9prRgaWw"
+   }
+  },
+  {
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T15:52:10Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22488,
    "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
    "stage": "draft",
@@ -142,18 +211,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "draft",
-   "labels": [],
-   "head": "1ee496de9cdf9d3ec38f0bd0f7b8c8db1b27ecbd",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T15:47:23Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21395,
@@ -251,18 +308,6 @@
    }
   },
   {
-   "number": 20426,
-   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
-   "stage": "ready",
-   "labels": [],
-   "head": "74dcb73177cfbd6fbe9bb91985d762e327663af3",
-   "branch": "claude/braided-exterior-self-dual-2026-12-27",
-   "updatedAt": "2027-01-01T15:41:34Z",
-   "createdAt": "2026-12-27T04:10:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21499,
    "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
    "stage": "ready",
@@ -358,21 +403,6 @@
    }
   },
   {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T14:59:34Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22484,
    "title": "The crossing form of O_q(SL_k) for every k, and N1, W3 and the volume-form crossing of the strand",
    "stage": "draft",
@@ -381,18 +411,6 @@
    "branch": "claude/crossing-form-oq-sl-k-2027-01-01",
    "updatedAt": "2027-01-01T14:59:12Z",
    "createdAt": "2027-01-01T14:59:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22481,
-   "title": "The strand of degree k from O_q(SL_k): N0 and N2 for every k and every unit q (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "411535941f325c2b0c2af926a4ae43ec2d77de77",
-   "branch": "claude/strand-of-degree-k-comodules-2027-01-01",
-   "updatedAt": "2027-01-01T14:37:37Z",
-   "createdAt": "2027-01-01T14:37:37Z",
    "author": "litlfred",
    "thread": {}
   },
