@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-annexes/blocks/def-higgs-pair-scale",
     "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators",
-    "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector"
+    "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector",
+    "papers/meqou-annexes/blocks/prop-symmetric-square-on-strand-sets"
   ],
   "interprets": "papers/meqou-annexes/blocks/def-higgs-pair-scale",
   "cites": [
