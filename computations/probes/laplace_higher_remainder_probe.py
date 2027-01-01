@@ -412,7 +412,13 @@ def main() -> int:
         computed="1" if real_ok else "0", expected="1", tolerance="0.5",
         source=("doubling N shrinks |sum/int - 1| by >10x, N = 24..192, and "
                 "deviation / e^{-Vol N/2pi} stays in (1, 10) throughout"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "asymptotic Laplace-integral vs discrete-sum remainder scaling "
+            "for N=24..192; never evaluates physical q0"
+        ),
+    })
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

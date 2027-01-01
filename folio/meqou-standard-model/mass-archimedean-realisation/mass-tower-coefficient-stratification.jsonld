@@ -14,9 +14,8 @@
   "kind": "proposition",
   "title": "Each mass-tower coefficient is read off on its own stratum, and every value occurs",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-stratified-functional-stratum-probe-isolation",
-    "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula",
-    "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness"
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional",
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-mass-tower-coefficient-stratification"

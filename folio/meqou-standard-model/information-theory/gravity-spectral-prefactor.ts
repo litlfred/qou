@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.TailPrefactor.tail_prefactor_ne",
     validation: "leanok",
   },
-  uses: ["def:binding-scale-catalan", "prop:unified-curvature-rank-mass-formula", "prop:molien-weight-probability", "def:deep-block-trace-mass", "prop:plancherel-term-7-rescaling", "thm:borromean-complement"],
+  uses: ["def:binding-scale-catalan", "meqou-foundations:prop:orthogonal-idempotent-stratified-functional", "prop:molien-weight-probability", "def:deep-block-trace-mass", "prop:plancherel-term-7-rescaling", "thm:borromean-complement"],
   tags: [
     "catalan-constant",
     "borromean-volume",

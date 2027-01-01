@@ -112,16 +112,16 @@ def main() -> int:
     print()
     print("  BRING GEOMETRIC QUANTITIES (g = 4):")
     print(f"    dim H¹(M_Bring)   = 2g  = {dim_H1}")
-    print(f"    Area(M_Bring)     = 4π(g-1) = 12π ≈ {float(area_bring):.6f}")
+    print(f"    Area(M_Bring)     = 4π(g-1) = 12π ≈ {mp.nstr(area_bring, 8)}")
     print(f"    Euler χ           = 2-2g    = {2-2*g}")
-    print(f"    Vol(unit tangent) = 2π·Area  ≈ {float(2 * pi * area_bring):.6f}")
+    print(f"    Vol(unit tangent) = 2π·Area  ≈ {mp.nstr(2 * pi * area_bring, 9)}")
     print()
 
     # ── Part A: leading-shift template (proven #1444) ──────────
     print("  PART A: leading-shift template (PROVED #1444)")
     print()
     print(f"    Bring zero-mode shift  =  dim H¹ / Area")
-    print(f"                           =  {dim_H1} / ({float(area_bring):.4f})")
+    print(f"                           =  {dim_H1} / ({mp.nstr(area_bring, 6)})")
     print(f"                           =  {mp.nstr(leading_shift, 15)}")
     print(f"    Equals 2/(3π) = {mp.nstr(mpf(2)/(3*pi), 15)} ✓")
     print()
@@ -146,7 +146,7 @@ def main() -> int:
     for name, val in candidates:
         match = abs(val - target) < mpf("1e-40")
         symbol = "✓" if match else "✗"
-        print(f"  {name[:43]:45s} {float(val):>14.8f} {symbol:>16s}")
+        print(f"  {name[:43]:45s} {mp.nstr(val, 10):>14} {symbol:>16s}")
         if match:
             best = name
     print()
@@ -172,7 +172,7 @@ def main() -> int:
     print(f"                           = 1 / (4π² · 3)")
     print(f"                           = 1 / (12π²) at g=4")
     leading_times_next = leading_shift * target
-    print(f"                           ≈ {float(leading_times_next):.10f}")
+    print(f"                           ≈ {mp.nstr(leading_times_next, 11)}")
     print(f"                           cross-check: {mp.nstr(mpf(1) / (4 * pi**2 * (g - 1)), 15)}")
     print()
 

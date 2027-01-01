@@ -19,7 +19,7 @@ A function taking only the values $0$ and $1$ is visibly not Conway's birthday, 
 
 **The average bound is satisfied with the least effort**
 
-The axiom asks for the average bound only when $x$ and $y$ have finite birthdays, because Conway's birthday violates it at $x = 0$, $y = \omega$: the number $\omega/2$ is born on day $\omega \cdot 2$ ([sign expansions](#meqou-annexes:thm:conway-gonshor-sign-expansion)). The function $\beta$ satisfies it for all $x$ and $y$, and for a reason that has nothing to do with averages: the right-hand side is at least $0 + 1 = 1$ whatever $x$ and $y$ are, and the left-hand side is at most $1$ because $\beta$ is bounded by $1$. The inequality is satisfied by slack alone. Under a bounded birthday the axiom constrains nothing.
+The axiom asks for the average bound only when $x$ and $y$ have finite birthdays, because Conway's birthday violates it at $x = 0$, $y = \omega$: the number $\omega/2$ is born on day $\omega \cdot 2$ ([sign expansions](#meqou-foundations:thm:surreal-conway-gonshor-expansion)). The function $\beta$ satisfies it for all $x$ and $y$, and for a reason that has nothing to do with averages: the right-hand side is at least $0 + 1 = 1$ whatever $x$ and $y$ are, and the left-hand side is at most $1$ because $\beta$ is bounded by $1$. The inequality is satisfied by slack alone. Under a bounded birthday the axiom constrains nothing.
 
 **Consequences and non-consequences**
 

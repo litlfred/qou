@@ -15,7 +15,7 @@
   "title": "Proof: The Todd expansion of the logarithm of the infinite q-Pochhammer product",
   "uses": [
     "papers/meqou-annexes/blocks/prop-q-pochhammer-todd-expansion",
-    "papers/meqou-annexes/blocks/thm-divided-power-generating-functions"
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
   ],
   "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion",
   "text": "q-pochhammer-todd-expansion-proof.md",

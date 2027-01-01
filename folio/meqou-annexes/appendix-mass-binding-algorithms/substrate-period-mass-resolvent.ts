@@ -8,7 +8,6 @@ export default algorithm({
   uses: [
     "meqou-geometry-and-mass:def:mass-identity",
     "meqou-geometry-and-mass:prop:mass-identity-unique",
-    "meqou-standard-model:conj:knot-mass-formula-unified",
     "meqou-standard-model:def:three-calibration-discipline",
     "meqou-geometry-and-mass:prop:borromean-markov-trace-closed-form",
   ],

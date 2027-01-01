@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "The six birthday axioms admit a two-valued model, so they bound birthday only from above",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-hyperreal-limit-transfer"
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperreal-standard-part-transfer"
   ],
   "cites": [
     "references/conway1976",

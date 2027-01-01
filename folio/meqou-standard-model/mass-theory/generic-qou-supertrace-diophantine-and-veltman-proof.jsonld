@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-generic-qou-supertrace-diophantine-and-veltman",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generic-qou-supertrace-diophantine-and-veltman",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman"
+  ],
+  "text": "generic-qou-supertrace-diophantine-and-veltman-proof.md",
+  "provenance": "authored"
+}

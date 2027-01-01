@@ -47,9 +47,23 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -81,7 +95,7 @@ def main() -> int:
         nb = b_strong(B, Z, A) / bstar
         rows_mp[K] = {"bonds_implied": nb, "simplex": comb(A, 2)}
         rows[K] = {"A": A, "bonds_implied": mp.nstr(nb, 30), "chain": A - 1, "simplex": comb(A, 2)}
-        print(f"  {K:<5}{A:>3}{float(nb):>12.2f}{A - 1:>11}{comb(A, 2):>15}")
+        print(f"  {K:<5}{A:>3}{_d(nb):>12.2f}{A - 1:>11}{comb(A, 2):>15}")
     print()
     print("PRINCIPLE: edge set = binding-maximizing 3D contact graph = max-contact packing")
     print("  (between chain A−1 and complete C(A,2)). Pairwise edges ≈ simplex for A≤4;")
@@ -110,7 +124,7 @@ def main() -> int:
         # Part-7 3-body M_3 reading and is recorded, not asserted.
         at_or_above = [K for K, r in rows_mp.items()
                        if r["bonds_implied"] >= r["simplex"]]
-        margins = ", ".join(f"{K} {float(r['bonds_implied'] - r['simplex']):+.2f}"
+        margins = ", ".join(f"{K} {_d(r['bonds_implied'] - r['simplex']):+.2f}"
                             for K, r in rows_mp.items())
         wb.add_assertion(
             name="edge_set_is_max_contact_packing",
@@ -122,7 +136,10 @@ def main() -> int:
                     "the ⁴He excess is 3-body M_3, not extra edges — Part 7). A chain or any "
                     "sub-simplex edge set would drive one of these negative. Resolves #2089 "
                     "chain-vs-complete. Cluster/halo deviation open."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "evaluates 3D max-contact sphere-packing bond counts from AME2020 binding energies and Coulomb formula; reads no q0",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

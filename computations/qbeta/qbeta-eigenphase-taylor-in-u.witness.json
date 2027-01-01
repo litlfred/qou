@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T09:42:55.506613+00:00",
-  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T16:38:08.057503+00:00",
+  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "assertions": [
     {
       "name": "eigenphase_u_series_extracted",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 105714,
+  "durationMs": 10095,
   "computation": "qbeta-eigenphase-taylor-in-u",
   "scriptFile": "qbeta_eigenphase_taylor_in_u.py",
-  "scriptHash": "88f39876ceab",
-  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
+  "scriptHash": "dbd0aa1c8685",
+  "scriptCommitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,12 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -122,5 +125,8 @@
       "tier": "eigenphase: proved closed form; eigenphase=f: falsified at u^1",
       "no_fitted_form_proposed": true
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates eigenphase u-Taylor expansion anchored to canonical proton pin Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

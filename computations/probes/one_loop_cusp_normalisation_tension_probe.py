@@ -402,7 +402,10 @@ def main() -> int:
         source=("delta = c with a c-independent offset reproduces 3/2 at c = 1 "
                 "and demands 2 at c = 2, a gap of 1/2 in the exponent — so the "
                 "dictionary needs a c-dependent step that is not written down"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic 1-loop cusp-normalisation N-power asymptotics; reads no value of q0.",
+    })
     print(f"  witness -> {out.name}")
     return 0 if (p_const and tension) else 1
 

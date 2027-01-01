@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe ([Definition](#meqou-foundations:def:quantum-observable-universe)) with aether deformation parameter $q$ ([Definition](#meqou-foundations:def:aether-parameter)), categorical action $\mathfrak{S}_q$ ([Definition](#meqou-foundations:def:categorical-action)), and $q$-Hodge star $\star_q$ ([Definition](#meqou-foundations:def:q-hodge-star)).
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#meqou-foundations:def:quantum-universe-model) equipped with a Frobenius--Hopf [invariant integral](#meqou-foundations:def:quantum-universe) $\int_A \colon A \to \emptystrand$, aether deformation parameter $q$ ([Definition](#meqou-foundations:def:aether-parameter)), categorical action $\mathfrak{S}_q$ ([Definition](#meqou-foundations:def:categorical-action)), and $q$-Hodge star $\star_q$ ([Definition](#meqou-foundations:def:q-hodge-star)).
 
 Let $\varrho \colon S^1 \to \tau(A)$ be a smooth closed curve (a knot embedding) and let $\mathfrak{m}(\varrho)$ denote the categorical mass ([Definition](#def:mass-identity)).
 

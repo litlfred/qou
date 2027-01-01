@@ -10,8 +10,8 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-geometry-and-mass:prop:stratified-functional-stratum-probe-isolation", "prop:unified-curvature-rank-mass-formula",
-    "prop:plancherel-weight-boundedness",
+    "meqou-foundations:prop:orthogonal-idempotent-stratified-functional",
+    "meqou-foundations:prop:split-hecke-plancherel-weights",
   ],
   tags: [
     "mass-tower",

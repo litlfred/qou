@@ -30,6 +30,7 @@ import json
 import subprocess
 import time
 from datetime import datetime, timezone
+from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 # Path bridge — this file had NONE, which is why `from q_parameter import ...`
@@ -168,7 +169,7 @@ with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
     growing = [dq0[k] for k in blocks]
     assertions.append({
         "name": "q0_continuation_gives_growing_4class",
-        "computed": ", ".join(f"{float(v):.3f}" for v in growing),
+        "computed": ", ".join(f"{Decimal(mp.nstr(v, 30)):.3f}" for v in growing),
         "expected": "1.000, 4.110, 5.220, 6.220 (approx)",
         "passed": bool(
             abs(growing[0] - 1) < mp.mpf("1e-6")

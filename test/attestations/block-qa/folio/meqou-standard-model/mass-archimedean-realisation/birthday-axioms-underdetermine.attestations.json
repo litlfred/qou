@@ -94,17 +94,17 @@
       },
       {
         "field_hash": {
-          "md": "6a86d05fb7d7",
-          "ts": "5e80b8cb8e0d"
+          "md": "24561e2eee43",
+          "ts": "06660363c7ac"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "id": "agent:axp1-tranche-a13-repoint-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine.birthday_axioms_underdetermine. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+        "reviewed_tree": "bc0b0a3cc51260ddd8151b25d891953de167f71c",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 0 blocks in surreal-and-period-foundations (PR #22357); mathematical statement and Lean equivalence unchanged."
       }
     ]
   }

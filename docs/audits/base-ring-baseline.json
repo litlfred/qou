@@ -590,9 +590,6 @@
   "HeckeTemperleyLieb/WenzlWeightVanishing.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
-   "field-class": 1
-  },
   "MathlibExt/BoundedOrderWronskian.lean": {
    "field-class": 2
   },

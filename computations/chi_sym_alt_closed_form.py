@@ -51,7 +51,6 @@ warnings.filterwarnings("ignore", category=UserWarning)
 sys.path.insert(0, str(Path(__file__).parent))
 
 import mpmath as mp
-import numpy as np
 import sympy as sp
 
 from hecke_characters import partitions_of, dim_q, qfac
@@ -171,11 +170,11 @@ def chi_in_shape(shape, word):
 
     sigmas_num = []
     for S in sigmas:
-        S_arr = S.toarray() if hasattr(S, "toarray") else np.asarray(S)
+        S_arr = S.toarray() if hasattr(S, "toarray") else S
         M = mp.zeros(dim, dim)
         for i in range(dim):
             for j in range(dim):
-                e = S_arr[i, j]
+                e = S_arr[i][j] if isinstance(S_arr, (list, tuple)) else S_arr[i, j]
                 if hasattr(e, "subs"):
                     # sp.Float from the 50-digit STRING at working precision.
                     # Substituting the old float64 `Q0` capped every entry at

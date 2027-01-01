@@ -59,7 +59,7 @@ The :refterm[fermion--boson decomposition]{#meqou-foundations:fermion-boson-deco
 
 See [Table 3](#tbl:knot-formula-table-table3-data).
 
-The Higgs *field* (mass mechanism) is the figure-eight knot $4_1$ ($\mathrm{Vol} = 2.0299$, amphichiral: $H = H^{\sigma}$). The Higgs *boson* excitation ($\approx 125$ GeV) has the torus link $T(2,8)$ as its mass word. This link is the unique genus-$3$ link spanning all three exceptional divisors on :refterm[Bring's surface]{#meqou-foundations:brings-surface}.
+The Higgs *field* (mass mechanism) is the figure-eight knot $4_1$ ($\mathrm{Vol} = 2.0299$, amphichiral: $H = H^{\sigma}$). The Higgs *boson* excitation ($\approx 125$ GeV) has the torus link $T(2,8)$ as its mass word. This link is the unique genus-$3$ link spanning all three colour-tube sheets $(c_r, c_g, c_b)$ on :refterm[Bring's surface]{#meqou-foundations:brings-surface}.
 
 *Hadrons.*
 
