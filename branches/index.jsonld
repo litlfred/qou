@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T19:39:32Z",
+  "prov:generatedAtTime": "2027-01-01T19:42:38Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -120,23 +120,6 @@
       "newPages": 11,
       "pr": 21415,
       "title": "Volume conjecture: proofs for 5_2 and for connected sums"
-    },
-    {
-      "@id": "./claude-retire-four-settled-conjectures/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-retire-four-settled-conjectures/_build-record.json"
-      },
-      "slug": "claude-retire-four-settled-conjectures",
-      "branch": "claude/retire-four-settled-conjectures",
-      "commit": "d46197cca6ec6c261e1f49943125781e1e24cbab",
-      "builtAt": "2026-12-28T23:21:14Z",
-      "newPages": 5,
-      "pr": 21436,
-      "title": "Retire four conjectures that have nothing left to prove"
     },
     {
       "@id": "./claude-link-complement-first-homology/",

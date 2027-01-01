@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-retire-four-settled-conjectures",
+  "branch": "claude/retire-four-settled-conjectures",
+  "pr": 21436,
+  "prClosedAt": "2027-01-01T19:40:24Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T23:21:14Z",
+    "commit": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:39:32Z",
- "generatedBy": "preview-index.yml run 53189109320",
+ "generatedAt": "2027-01-01T19:42:38Z",
+ "generatedBy": "preview-index.yml run 53189421486",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -36,11 +36,6 @@
    "commit": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
    "builtAt": "2026-12-28T23:32:00Z",
    "newPages": 11
-  },
-  "claude-retire-four-settled-conjectures": {
-   "commit": "d46197cca6ec6c261e1f49943125781e1e24cbab",
-   "builtAt": "2026-12-28T23:21:14Z",
-   "newPages": 5
   },
   "claude-link-complement-first-homology": {
    "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
@@ -100,6 +95,111 @@
  },
  "prs": [
   {
+   "number": 22581,
+   "title": "One rule on seven conjectures: two definitions, one reading, one cited proposition (Carl's tap)",
+   "stage": "ready",
+   "labels": [],
+   "head": "532bd15a61d4b897811c63faea91163c79eaa898",
+   "branch": "claude/mass-loose-one-rule-2027-01-01",
+   "updatedAt": "2027-01-01T19:42:11Z",
+   "createdAt": "2027-01-01T19:42:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22567,
+   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9f960576f09f80bd5e4edebbb6fd8fe2afab5b62",
+   "branch": "claude/surreals-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:41:57Z",
+   "createdAt": "2027-01-01T19:12:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22568,
+   "title": "Predicted spectra under the one rule: annular blob to proposition + reading, Bohr closure and Hartree to remarks (owner card)",
+   "stage": "ready",
+   "labels": [],
+   "head": "10d1ede25170aae102d36b00daf203d75382002a",
+   "branch": "claude/predicted-spectra-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:41:40Z",
+   "createdAt": "2027-01-01T19:12:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
+   "stage": "draft",
+   "labels": [],
+   "head": "5618f26e5f6a3ed412d2746a929b3570b3fbbdc2",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T19:40:52Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "3a73851416f412098669b1e5d79fda07c67cb96c",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T19:40:09Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22580,
+   "title": "The mass is the coloured Jones polynomial at two colours",
+   "stage": "ready",
+   "labels": [],
+   "head": "f6423561fd877c23951aefb18bc1ea446d5d5fe1",
+   "branch": "claude/coloured-trace-ring-mass",
+   "updatedAt": "2027-01-01T19:39:54Z",
+   "createdAt": "2027-01-01T19:39:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [],
+   "head": "1dbc276942a87dbf296ff6e32fb037aabd53c2f8",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T19:39:25Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
    "number": 22579,
    "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
    "stage": "ready",
@@ -130,21 +230,6 @@
    }
   },
   {
-   "number": 22567,
-   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b0fd5acdf883b3a111969c5402fa2c10863ac74e",
-   "branch": "claude/surreals-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T19:38:00Z",
-   "createdAt": "2027-01-01T19:12:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
    "number": 22578,
    "title": "Lean: the Koszul row as a torsion, a braid with its axis, and the free crossing of a charge line",
    "stage": "ready",
@@ -157,21 +242,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGtM9zcdCLRGKszdL3UNNbn"
-   }
-  },
-  {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
-   "stage": "draft",
-   "labels": [],
-   "head": "4934a1365eed7a1ed020c615fbe0df2ea8df60bd",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T19:35:36Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
@@ -205,21 +275,6 @@
    }
   },
   {
-   "number": 22559,
-   "title": "fix(lean): seven Lean files on main that no longer compile",
-   "stage": "ready",
-   "labels": [],
-   "head": "ae563ccc84d9abfc33cc729cb8fbde5bde26d7c5",
-   "branch": "claude/lean-repair-main-2027-01-01",
-   "updatedAt": "2027-01-01T19:31:26Z",
-   "createdAt": "2027-01-01T18:59:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   }
-  },
-  {
    "number": 22564,
    "title": "Lean: chirality roots as a torsor under the idempotents, and what causal descent says about them",
    "stage": "draft",
@@ -232,21 +287,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22568,
-   "title": "Predicted spectra under the one rule: annular blob to proposition + reading, Bohr closure and Hartree to remarks (owner card)",
-   "stage": "ready",
-   "labels": [],
-   "head": "19c23e4da70db8fe6639ed7435275ad396834aa8",
-   "branch": "claude/predicted-spectra-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T19:30:21Z",
-   "createdAt": "2027-01-01T19:12:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    }
   },
   {
@@ -292,21 +332,6 @@
    }
   },
   {
-   "number": 22570,
-   "title": "Three approved sentences after #22488: conjectured positivity, and quarks over the exceptional divisor",
-   "stage": "ready",
-   "labels": [],
-   "head": "36dfe09bd7967b46ab760a463015b1b7f665fc79",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T19:29:19Z",
-   "createdAt": "2027-01-01T19:18:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
    "number": 22574,
    "title": "Regenerate the notation indices on main, not in each PR",
    "stage": "draft",
@@ -349,21 +374,6 @@
    }
   },
   {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [],
-   "head": "5fc9646bb9c42ea9c91f16ea7132d0e7ee0850f2",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T19:28:16Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
    "number": 22573,
    "title": "Nuclear spacing 3/2: not derivable from the other lattice premises (N47)",
    "stage": "ready",
@@ -397,21 +407,6 @@
    }
   },
   {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "draft",
-   "labels": [],
-   "head": "54430a90b8c48754015f85169a6a4e4efc8e239b",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T19:27:02Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
    "number": 22467,
    "title": "Proposed page text: five conjectures restated as propositions, four corrected",
    "stage": "draft",
@@ -422,21 +417,6 @@
    "createdAt": "2027-01-01T13:44:08Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22514,
-   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
-   "stage": "ready",
-   "labels": [],
-   "head": "927b803feb30901a8467bfc4860e4891c7793a0e",
-   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
-   "updatedAt": "2027-01-01T19:23:24Z",
-   "createdAt": "2027-01-01T17:05:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
-   }
   },
   {
    "number": 22551,
@@ -568,27 +548,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22542,
-   "title": "Say that the muon and tau masses are not their trace masses",
-   "stage": "ready",
-   "labels": [],
-   "head": "4fa02dec863180f66f6df152ecb25622f282d432",
-   "branch": "claude/lepton-ring-mass-order",
-   "updatedAt": "2027-01-01T19:13:51Z",
-   "createdAt": "2027-01-01T18:30:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -965,27 +924,6 @@
    }
   },
   {
-   "number": 22556,
-   "title": "Lean: coloured traces with the axis coloured, and the symmetric-colour saddle",
-   "stage": "ready",
-   "labels": [],
-   "head": "40650ddfe039af9870d43a93e26f6ab708d463c6",
-   "branch": "claude/koszul-coloured-trace-2027-01-01",
-   "updatedAt": "2027-01-01T18:52:23Z",
-   "createdAt": "2027-01-01T18:52:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22552,
    "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
    "stage": "ready",
@@ -1145,32 +1083,6 @@
    }
   },
   {
-   "number": 21436,
-   "title": "Retire four conjectures that have nothing left to prove",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "3ceb48629a79b5f4fa1e657bab69eb67b21ad15f",
-   "branch": "claude/retire-four-settled-conjectures",
-   "updatedAt": "2027-01-01T18:46:46Z",
-   "createdAt": "2026-12-28T22:17:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-retire-four-settled-conjectures",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22535,
    "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
    "stage": "ready",
@@ -1183,48 +1095,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20390,
-   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "d7266e2b2eec875b3523e9bd0e90efcb123816ea",
-   "branch": "claude/linking-charge-braid-character-2026-12-27",
-   "updatedAt": "2027-01-01T18:41:42Z",
-   "createdAt": "2026-12-27T03:14:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21487,
-   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "d5ab0b26a98391bada13621ebc07a0723a2e7ef4",
-   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
-   "updatedAt": "2027-01-01T18:41:25Z",
-   "createdAt": "2026-12-29T08:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    },
    "checks": {
     "preflight": "ok",
@@ -1306,27 +1176,6 @@
    }
   },
   {
-   "number": 22502,
-   "title": "Label the merged #21750 CKM result as selected, not derived",
-   "stage": "ready",
-   "labels": [],
-   "head": "684672b76c24853dc86cddd81abb25981537865a",
-   "branch": "claude/label-ckm-21750-selected-2027-01-01",
-   "updatedAt": "2027-01-01T18:32:35Z",
-   "createdAt": "2027-01-01T16:38:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22516,
    "title": "Im Li\u2083(\u03b6\u2085) rows in the figure-eight witness and K-theory Rosetta tables (owner card)",
    "stage": "draft",
@@ -1339,27 +1188,6 @@
    "thread": {}
   },
   {
-   "number": 22541,
-   "title": "kbr1: figure-eight coloured-Jones rank-3 companion has q-order profile (1,\u22123,\u22122,0), not (0,\u22121,\u22121,0)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9992ce911d6aa8004ad528362ee616125befe926",
-   "branch": "claude/kbr1-fig8-companion-valuations-2027-01-01",
-   "updatedAt": "2027-01-01T18:30:13Z",
-   "createdAt": "2027-01-01T18:30:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22533,
    "title": "Lean: every strand of a datum satisfies N0, N1, N2, W2 and W3 in its quantum universe",
    "stage": "draft",
@@ -1370,27 +1198,6 @@
    "createdAt": "2027-01-01T18:13:07Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22531,
-   "title": "Redefine the chirality factor a_K as the ribbon-framed writhe factor; self-pairing (\u22611) moves to a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "562cc64e0ee1b53b2178124d7c8bd7b1cb81e6a4",
-   "branch": "claude/chirality-factor-ribbon-definition-2027-01-01",
-   "updatedAt": "2027-01-01T18:10:02Z",
-   "createdAt": "2027-01-01T18:09:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22527,
@@ -2755,24 +2562,6 @@
    }
   },
   {
-   "number": 21479,
-   "title": "StandardModel KG backfill, cluster C: 24 results, 35 modules internal",
-   "stage": "ready",
-   "labels": [],
-   "head": "4c12fbd24db64693643d8e3f6384fc40336b1a13",
-   "branch": "claude/sm-kg-backfill-c-2026-12-28",
-   "updatedAt": "2026-12-29T08:39:15Z",
-   "createdAt": "2026-12-29T08:00:17Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20170,
    "title": "Retire duplicate Kohno Lean file; block for Kohno Thm 1.2.8 type A (qou-whlc)",
    "stage": "ready",
@@ -2943,27 +2732,6 @@
    }
   },
   {
-   "number": 21484,
-   "title": "MathlibExt KG backfill batch 2: 16 reference blocks (qou-9ckr)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9149f71ca2c00e94b2e39662dca665dd3bc1da82",
-   "branch": "claude/mathlibext-kg-backfill-2-2026-12-28",
-   "updatedAt": "2026-12-29T08:05:46Z",
-   "createdAt": "2026-12-29T08:05:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21360,
    "title": "The pairing of two particles, and the observation chapter",
    "stage": "draft",
@@ -3103,27 +2871,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-borromean-least-action-2026-12-28"
-  },
-  {
-   "number": 20522,
-   "title": "MathlibExt KG backfill: 16 reference blocks (qou-9ckr, batch 1)",
-   "stage": "ready",
-   "labels": [],
-   "head": "12b26966372030e62d4c54c28771820da44e4397",
-   "branch": "claude/mathlibext-kg-backfill-2026-12-27",
-   "updatedAt": "2026-12-28T21:06:53Z",
-   "createdAt": "2026-12-27T10:43:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 21352,
@@ -3582,27 +3329,6 @@
    }
   },
   {
-   "number": 20537,
-   "title": "Nuclear: mean crossings, mirror traces and colour (3 blocks); the Coulomb exclusion needs all sixteen sectors",
-   "stage": "ready",
-   "labels": [],
-   "head": "7ee9188934ea2fb296faa5d752bde653d345aa23",
-   "branch": "claude/nuclear-kg-backfill-counting-2026-12-27",
-   "updatedAt": "2026-12-27T10:49:57Z",
-   "createdAt": "2026-12-27T10:49:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20177,
    "title": "Zhang's cup-algebra Hilbert series over every field",
    "stage": "draft",
@@ -3675,60 +3401,6 @@
    "preview": "claude-project-thread-rordpb"
   },
   {
-   "number": 20423,
-   "title": "Write cluster M part 3 of the StandardModel KG backfill: 2 results, 17 modules internal",
-   "stage": "ready",
-   "labels": [],
-   "head": "733619d0783c9a38bd244f184824a5516e7fa079",
-   "branch": "claude/sm-kg-backfill-m3-2026-12-27",
-   "updatedAt": "2026-12-27T04:31:30Z",
-   "createdAt": "2026-12-27T04:08:37Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
-   }
-  },
-  {
-   "number": 20425,
-   "title": "Write cluster L part 2 of the StandardModel KG backfill: 2 results, 16 modules internal",
-   "stage": "ready",
-   "labels": [],
-   "head": "23d4e188ce4df576a1b1b931124beeff951e9f19",
-   "branch": "claude/sm-kg-backfill-l2-2026-12-27",
-   "updatedAt": "2026-12-27T04:27:42Z",
-   "createdAt": "2026-12-27T04:09:22Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
-   }
-  },
-  {
-   "number": 20424,
-   "title": "Write cluster L part 1 of the StandardModel KG backfill: 2 results, 110 modules internal",
-   "stage": "ready",
-   "labels": [],
-   "head": "cb55c386b52e00339f1760b037e6dde73d52ca10",
-   "branch": "claude/sm-kg-backfill-l1-2026-12-27",
-   "updatedAt": "2026-12-27T04:26:50Z",
-   "createdAt": "2026-12-27T04:09:21Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
-   }
-  },
-  {
    "number": 19406,
    "title": "Vassiliev/Habiro A=3: r* as a variable under an interval hypothesis (no measured value in the statements)",
    "stage": "ready",
@@ -3747,24 +3419,6 @@
    }
   },
   {
-   "number": 20384,
-   "title": "Paper blocks for Standard Model cluster M part 2 (KG backfill qou-oz1r)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b97f1645bc4214cfe5080b71ba8c1478696aebef",
-   "branch": "claude/sm-kg-backfill-m2-2026-12-27",
-   "updatedAt": "2026-12-27T03:51:30Z",
-   "createdAt": "2026-12-27T03:10:55Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
-   }
-  },
-  {
    "number": 20385,
    "title": "Bring's S5 symmetry cannot force flavour conductor 7",
    "stage": "ready",
@@ -3775,27 +3429,6 @@
    "createdAt": "2026-12-27T03:11:37Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
-   }
-  },
-  {
-   "number": 20406,
-   "title": "KG: authorNotes linking 8 blocks to the braids Lean that backs them (qou-bun3)",
-   "stage": "ready",
-   "labels": [],
-   "head": "881b871b740562ff91f3e0daa857c8dca8e861b5",
-   "branch": "claude/braids-relinks-2026-12-27",
-   "updatedAt": "2026-12-27T03:34:11Z",
-   "createdAt": "2026-12-27T03:34:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
    "checks": {
     "preflight": "fail",
     "qa": "",
