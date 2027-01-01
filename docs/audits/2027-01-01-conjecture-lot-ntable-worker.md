@@ -126,10 +126,13 @@ the inequality it rests on is (`mean_sq_rows_le`).
 *Identification.* "μ_∞ is identified with a measure on π_GNS(H_∞(q))" is not
 a defined statement. The defined statement nearest to it is that α(q) is the
 Thoma parameter of the character of the infinite symmetric group attached to
-the Markov trace on H_∞(q). I recall this from Kerov–Vershik's work on
-characters of the infinite Hecke algebra and from the introduction of
-Féray–Méliot, but I have NOT checked either source for this lot; it must be
-checked before it is cited.
+the Markov trace on H_∞(q). A web search on 2027-01-01 gave a lead and no more: the abstract of
+P.-L. Méliot, arXiv:1105.0091 (characters of the infinite symmetric group and
+of the infinite Hecke algebra), says it treats the measures attached to every
+point of the Thoma simplex, reproves the Kerov–Vershik law of large numbers
+and covers the Hecke-algebra traces. Neither that paper nor Kerov–Vershik has
+been read for this lot; the statement must be located in one of them, with
+theorem number, before it is cited.
 
 Proposed change (needs the owner's card):
 * before — clause 3 conjectural, "isolating two open problems";
