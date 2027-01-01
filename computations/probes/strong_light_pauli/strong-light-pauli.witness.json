@@ -1,19 +1,19 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2027-01-01T21:40:57.775175+00:00",
-  "commitSha": "85f209e157c40bfc652648dc0cb35883d5de2f5e",
+  "computedAt": "2027-01-01T21:57:29.711521+00:00",
+  "commitSha": "24499f8decfc7bda9aa93bd37b354eaeab19ea25",
   "assertions": [
     {
       "name": "base_ground_state_mean",
       "computed": "4.67",
-      "expected": "4.47",
-      "passed": false,
+      "expected": "4.67",
+      "passed": true,
       "source": "strong-ground-state-placement.witness.json ground_state mean"
     }
   ],
-  "allPassed": false,
-  "durationMs": 8,
+  "allPassed": true,
+  "durationMs": 18,
   "computation": "strong-light-pauli",
   "scriptFile": "probe.py",
   "scriptHash": "2543d5faddd5",

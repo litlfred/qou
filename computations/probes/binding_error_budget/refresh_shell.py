@@ -10,7 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.dirname(os.pat
 import _path_bridge  # noqa: E402, F401
 from mpmath import mp  # noqa: E402
 import nuclear_shell_term as nst  # noqa: E402
-mp.dps = 75
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(75)
 CACHE = os.path.join(HERE, "rows_cache.json")
 W = json.load(open(os.path.join(COMP, "mass-table-comprehensive.witness.json")))
 T = nst.ShellTerm(mp.mpf(W["data"]["summary"]["m_p_pred_MeV"]), mp.mpf(W["q0Value"]))
