@@ -15,7 +15,7 @@
   "title": "Geometric realisation of $\\mathrm{Cl}_3(2\\pi/5)$ as a Bring-natural depth-3 invariant",
   "uses": [
     "papers/meqou-annexes/blocks/rem-transcendental-accounting",
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume"
   ],
   "cites": [
     "references/bloch2000",

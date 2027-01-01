@@ -8,6 +8,14 @@ import Mathlib.Tactic.Ring
 /-!
 # Target 5 Mission 5: Strutinsky-Renormalized Collective ZPE and Sub-1.50 MeV RMS Bridge
 
+**Status (owner card 2027-01-01, "Keep, label as not derived").** Not derived from QOU;
+comparison only. The probe this file backs uses a Strutinsky smoothing of order 4 and width
+6/5 ħω₀, which QOU does not derive. Under the owner ruling of 2026-12-15 ("No standard fix
+(a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU
+itself drives it") no derivation may cite this module, its probe, its witness or its audit
+page. The theorems below are true algebra; what is withdrawn is the "zero fit" reading of
+the numbers they are attached to.
+
 Pure Stage-T2 algebraic derivations over `[CommRing R]` and
 `[LinearOrder R] [IsStrictOrderedRing R]` (zero division, zero global instances,
 zero free parameters) for:
@@ -30,7 +38,8 @@ zero free parameters) for:
    stiffening vs mid-shell softening hierarchy, and Bohr 5D `(2 + 3)` Goldstone mode
    bounds.
 4. **Tier-2 Quarantine and Exact Cleared `RMS < 1.50 MeV` Criterion:**
-   Additive Tier-1 / Tier-2 / Coulomb separation with zero fitted parameters (`n_fit = 0`)
+   Additive Tier-1 / Tier-2 / Coulomb separation with the fit count recorded as `n_fit = 0` (the
+   "zero fit" reading is withdrawn; see the status note above)
    and exact cleared inequality `4 * sum_sq < 9 * N <-> rms^2 < (3/2)^2`.
 
 ## Literature
