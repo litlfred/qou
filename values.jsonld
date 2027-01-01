@@ -8599,6 +8599,39 @@
    }
   },
   {
+   "key": "qou.computations.rho-k-graded-atomic-mass.data.max_abs_err_pct",
+   "reference": "qou.computations.rho-k-graded-atomic-mass.data.max_abs_err_pct | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.md"
+   ],
+   "formatted": "0.62",
+   "value": "0.620135804997",
+   "provenance": {
+    "file": "computations/rho-k-graded-atomic-mass.witness.json",
+    "path": "data.max_abs_err_pct",
+    "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+    "scriptHash": "726f88d1ac02"
+   }
+  },
+  {
+   "key": "qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct",
+   "reference": "qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md",
+    "folio/meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.md"
+   ],
+   "formatted": "0.49",
+   "value": "0.493937090686",
+   "provenance": {
+    "file": "computations/rho-k-graded-atomic-mass.witness.json",
+    "path": "data.mean_abs_err_pct",
+    "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+    "scriptHash": "726f88d1ac02"
+   }
+  },
+  {
    "key": "qou.computations.spectral-decomposition-qvalue-d.data.table1_traces.0.tr_M_D",
    "reference": "qou.computations.spectral-decomposition-qvalue-d.data.table1_traces.0.tr_M_D | precision: 5",
    "state": "resolved",

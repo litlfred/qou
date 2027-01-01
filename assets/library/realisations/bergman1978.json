@@ -32,77 +32,77 @@
     {
      "path": "folio/unital-groebner-bases/lean/UGB/GrobnerShirshov",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/unital-groebner-bases/lean/UGB/GrobnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/unital-groebner-bases/lean/UGB/GrobnerShirshov"
     },
     {
      "path": "folio/meqou-foundations/braids-and-knots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-foundations/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
     },
     {
      "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
     },
     {
      "path": "folio/meqou-annexes/appendix-transfer-matrices",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-annexes/appendix-transfer-matrices"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-annexes/appendix-transfer-matrices"
     },
     {
      "path": "folio/meqou-foundations/lifting-and-descent",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-foundations/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-foundations/lifting-and-descent"
     },
     {
      "path": "folio/meqou-standard-model/nuclear-interactions",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-standard-model/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-standard-model/nuclear-interactions"
     },
     {
      "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
     },
     {
      "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/unital-groebner-bases/unital-groebner-bases-chapter"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/unital-groebner-bases/unital-groebner-bases-chapter"
     },
     {
      "path": "folio/meqou-annexes/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-annexes/notation"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-annexes/notation"
     },
     {
      "path": "folio/meqou-empirics/predicted-spectra",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-empirics/predicted-spectra"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-empirics/predicted-spectra"
     },
     {
      "path": "folio/meqou-empirics/predictions-and-falsifiers",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-empirics/predictions-and-falsifiers"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-empirics/predictions-and-falsifiers"
     },
     {
      "path": "folio/meqou-geometry-and-mass/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-geometry-and-mass/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-geometry-and-mass/mass-endomorphism"
     },
     {
      "path": "folio/meqou-standard-model/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-standard-model/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-standard-model/knots-particles-confinement"
     },
     {
      "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic"
     }
    ]
   }

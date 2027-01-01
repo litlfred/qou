@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1660,
+      "count": 1668,
       "unit": "open beans"
     }
   },
@@ -10030,14 +10030,14 @@
     {
       "id": "qou-0nqs",
       "title": "GAP: derive nu_q = hbar_q/2 or record it as a modelling choice",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-qrrb",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T15:52:43Z",
-      "updatedAt": "2026-12-31T23:45:00Z",
+      "updatedAt": "2027-01-01T04:30:00Z",
       "preview": "q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stokes.lean has it as a default field. Searched fluid-dynamics/ and stochastic-mechanics/ for a diffusion coefficient, eta/s or horizon condition fixing nu: nothing found (negative is about those surfaces). Candidate: Nelson diffusion hbar/(2m) has the same 1/2 but governs an osmotic term of an inviscid fluid. Open; do not",
       "file": "beans/defs/qou-0nqs--gap-derive-nu-q-hbar-q2-or-record-it-as-a-modellin.md",
       "page": "qou-0nqs/"
@@ -24925,6 +24925,21 @@
       "page": "qou-63xn/"
     },
     {
+      "id": "qou-64gq",
+      "title": "Conjecture lot (holography worker): triage and P/R work on 10 b9cj conjectures",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-cj90",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T03:30:45Z",
+      "updatedAt": "2027-01-01T03:50:13Z",
+      "preview": "Lot assigned by swarm manager #2 (session_01EucfRmMzrEARLFNgZfhwsQ), owner 2027-01-01 verbatim \"then drain math conjecture backlog\". Worker session https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV, branch claude/conjecture-lot-triage-2027-01-01.\n\nLot: conj:categorical-lichnerowicz, conj:color-elliptic-monodromy, conj:klein-bring-icosahedral-bridge, conj:levi-degeneracy, conj:tetraplectic-as",
+      "file": "beans/defs/qou-64gq--conjecture-lot-holography-worker-triage.md",
+      "page": "qou-64gq/"
+    },
+    {
       "id": "qou-64jx",
       "title": "GAP: identify the 3.7e-4 branch splitting in the C1 q-Borel singularity",
       "status": "completed",
@@ -30797,7 +30812,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:10:31Z",
-      "updatedAt": "2026-10-10T07:50:19Z",
+      "updatedAt": "2027-01-01T04:07:57Z",
       "preview": "q407 converted the vacuous 'theorem (h:P):P:=h' Lean siblings of these two blocks to honest 'def : Prop' (Pattern C), clearing the self-assuming-projection flag. But the .ts block kinds are still 'proposition' (defect-legendrian-knot) and 'theorem' (topological-charge-quantization), while their claims are NOT Lean-provable at this abstraction (the docstrings admit this — the geometric content need",
       "file": "beans/defs/qou-8b0q--demote-defect-legendrian-topological-charge-blocks.md",
       "page": "qou-8b0q/"
@@ -39645,7 +39660,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T03:05:00Z",
-      "updatedAt": "2026-12-31T23:41:47Z",
+      "updatedAt": "2027-01-01T03:02:56Z",
       "preview": "Cold round-trip citation verification Sample 5 (`[420:540]` of `4,709` external `\\cite` occurrences across QOU and Speculations in deterministic `sha256` order, audited under `qou-au9r` Item 1 on `origin/main` @ `6e5cfaac6633ef78351df2c6806714e3587112ec`; zero `folio/` prose edits while PR `#21664` is open) verified **`116 / 120` (`96.7%`)** occurrences as supported and uncovered **4** citation-su",
       "file": "beans/defs/qou-au5c--citation-roundtrip-sample5-cr-levi-5d-ym-and-np-scattering-defects.md",
       "page": "qou-au5c/"
@@ -39717,14 +39732,14 @@
     {
       "id": "qou-au7c",
       "title": "Citation round-trip Sample 7 ([660:780]): fix atomic-mass-gb-nf muon-pin overclaim, 4_1 simple-vs-double-pole prose, duplicate garoufalidis2013 key, Roberts TF constant cite, and 5 ref cleanups",
-      "status": "todo",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-30T04:33:00Z",
-      "updatedAt": "2026-12-31T23:41:47Z",
+      "updatedAt": "2027-01-01T03:02:56Z",
       "preview": "Cold round-trip citation verification Sample 7 (`[660:780]` of `4,706` external `\\cite` occurrences across `folio/meqou-*` and `folio/speculative-open-problems/` on `origin/main` @ `1416b836a58edb38e00fac849ad1028ba4913e71`, audited under `qou-au9r` Item 1 with canonical `folio/meqou-<vol>/<rest> -> folio/quantum-observable-universe/<rest>` hash-key normalization preserving bit-for-bit continuity ",
       "file": "beans/defs/qou-au7c--citation-round-trip-sample-7-660-780-defects-and-duplicate-ref-keys.md",
       "page": "qou-au7c/"
@@ -43450,6 +43465,21 @@
       "page": "qou-bpgu/"
     },
     {
+      "id": "qou-bpn1",
+      "title": "b9cj lot: bond and port networks - triage and P/R work",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-cj90",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T04:10:00Z",
+      "updatedAt": "2027-01-01T04:10:00Z",
+      "preview": "CLAIMED by session_01EucfRm6QEdDzqJjxFoTDu5 (bond and port networks worker), assigned by swarm manager #2 (session_01EucfRmMzrEARLFNgZfhwsQ). Branch claude/conj-bond-networks-2027-01-01.\n\nTriage 2027-01-01 (before any new Lean; P = to be proved, not yet proved):\n- P: closes-only-on-zero-weight (read \"closes\" as: the cell's wedge vector is fixed by SL of the four-state space); per-nucleon-port-budg",
+      "file": "beans/defs/qou-bpn1--b9cj-lot-bond-and-port-networks.md",
+      "page": "qou-bpn1/"
+    },
+    {
       "id": "qou-bpyp",
       "title": "RC drain: aether-parameter-formal-group (agreement unreviewed)",
       "status": "completed",
@@ -46658,7 +46688,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-19T19:55:00Z",
-      "updatedAt": "2026-12-23T16:59:27Z",
+      "updatedAt": "2027-01-01T05:30:00Z",
       "preview": "Systematically attack all ~110 QOU-internal structural and physical bridge conjectures across Waves C1-C7: discharge and promote every algebraically/analytically provable conjecture to a sorry-free `proposition`/`theorem` (updating `.ts`, `.md`, `.lean`, and incoming `uses:`/`#conj:` cross-references), and upgrade remaining conditional bridges with non-vacuous §3b-cond Lean reductions and 80-dps z",
       "file": "beans/defs/qou-cj90--epic-attack-qou-internal-structural-physical-bridge.md",
       "page": "qou-cj90/"
@@ -46694,6 +46724,21 @@
       "page": "qou-cjkt/"
     },
     {
+      "id": "qou-cjl3",
+      "title": "Conjecture backlog: lot of the N-table worker (ten conjectures) — triage and P/R work",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T03:32:50Z",
+      "updatedAt": "2027-01-01T03:43:09Z",
+      "preview": "Claimed 2027-01-01T03:32:50Z by the N-table worker (https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1), swarm manager #2, on the owner's words of 2027-01-01 (relayed): \"then drain math conjecture backlog\".\nLot: conj:bar-parity-split, conj:averaging-resonance-rule, conj:joint-tower-sdp-confinement, conj:confinement-phase-boundaries, conj:q-plancherel-asymptotic-skeleton, conj:bring-equivarian",
+      "file": "beans/defs/qou-cjl3--conjecture-backlog-lot-of-the-n-table-worker-ten-conjectures.md",
+      "page": "qou-cjl3/"
+    },
+    {
       "id": "qou-cjqh8eo8",
       "title": "Coloured Jones function of a braid closure is q-holonomic (Garoufalidis-Le Thm 1)",
       "status": "completed",
@@ -46707,6 +46752,21 @@
       "preview": "**Goal.** Prove Garoufalidis and Lê (2005), Theorem 1, in Lean for the closure of any braid: the coloured Jones function n -> J(n) of a braid closure satisfies a nonzero linear q-difference equation. Block: prop:coloured-jones-q-holonomic (still `provedIn`). Earlier beans qou-2820 and qou-c7bo were closed with the unknot and the trefoil only.\n\n**Route.**\n- [ ] Elimination by counting: a proper q-h",
       "file": "beans/defs/qou-cjqh8eo8--coloured-jones-function-of-a-braid-closure-is-q-ho.md",
       "page": "qou-cjqh8eo8/"
+    },
+    {
+      "id": "qou-cjs1",
+      "title": "Conjecture backlog, solitons lot: triage and settle twelve conjectures",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-cj90",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T03:38:06Z",
+      "updatedAt": "2027-01-01T04:06:28Z",
+      "preview": "Claimed by the solitons worker (session_01EucfRo3QhuXjZp1qkrUXPN) for swarm manager #2, 2027-01-01. Branch: `claude/conjecture-backlog-solitons-lot-2027-01-01`.\n\nEach conjecture keeps its own tracking bean, and that bean stays open while the conjecture is open. No page changes without the owner's card.\n\n## Triage, 2027-01-01 (P provable, R false or not well posed, D done, S mixed, B blocked)\n\n| co",
+      "file": "beans/defs/qou-cjs1--conjecture-backlog-solitons-lot-of-twelve.md",
+      "page": "qou-cjs1/"
     },
     {
       "id": "qou-cjsj",
@@ -54189,6 +54249,21 @@
       "page": "qou-ef87/"
     },
     {
+      "id": "qou-ef88",
+      "title": "State \"the neutron-proton split is strong term + EM self-energy + recoil\" as an identification that names the model quantity in Lean",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-ef00",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T03:40:00Z",
+      "updatedAt": "2027-01-01T03:40:00Z",
+      "preview": "Split out of qou-y4ay (Cottingham half) on the swarm manager's instruction, 2027-01-01.\n\n**Why.** The two classes cited for the Pathway A1 rows, `CottinghamTypeBNucleonSplitClass` (`QOU/EightfoldWay/DiquarkQuadrupoleIsobaricIdentity.lean:273`) and `CottinghamInelasticBreitDarwinSplitClass` (`CottinghamInelasticAndBreitDarwin.lean:200`), only define symbols by one another; the electromagnetic terms",
+      "file": "beans/defs/qou-ef88--state-the-neutron-proton-split-as-an-identification-naming-the-model-quantity.md",
+      "page": "qou-ef88/"
+    },
+    {
       "id": "qou-efcv",
       "title": "Triage the ~20 canonical-mass guard --scan-py docstring hits, then wire it on by default",
       "status": "completed",
@@ -57821,6 +57896,21 @@
       "preview": "## The problem\n\n`c_k` denotes at least **three distinct objects**, and only one is governed by the\nsymbol registry:\n\n| `c₃` | value | units | in registry §2? |\n|---|---|---|---|\n| Q_β **precision ladder** `Q_β = Q_base·∏(1+c_k u^k)` | ≈ −2 | dimensionless | **YES** (§3) |\n| μ₃ **door / cluster** `c₃ = −E₀·Δ²g` | −1.7688 (T) / −1.4054 (³He) | MeV | **no** |\n| Borromean **H9 magnitude lift** (#4364)",
       "file": "beans/defs/qou-f7je--notation-rename-the-non-q-beta-c-i-cluster-coeffic.md",
       "page": "qou-f7je/"
+    },
+    {
+      "id": "qou-f7lt",
+      "title": "b9cj lot: q-NS conjectures (nu_q / fluid worker) - triage and P/R work",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-cj90",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T03:45:00Z",
+      "updatedAt": "2027-01-01T04:20:00Z",
+      "preview": "CLAIMED by session_01EucfRm6SxmV46zcaaJMjVb (nu_q / fluid worker), assigned by swarm manager #2 (session_01EucfRmMzrEARLFNgZfhwsQ). Owner 2027-01-01, verbatim: \"then drain math conjecture backlog\".\n\nTriage 2027-01-01, sent to the manager:\n- D: qou-obstruction-reduction (Lean proof conditional on conj:wigner-axiom); ns-kummer-specialisation (Kummer sequence + Poincare-Hopf).\n- R: ns-obstruction-com",
+      "file": "beans/defs/qou-f7lt--b9cj-lot-q-ns-conjectures-fluid-worker.md",
+      "page": "qou-f7lt/"
     },
     {
       "id": "qou-f830",
@@ -61485,6 +61575,21 @@
       "preview": "## Round 70 Update (lane-e667)\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/DyadicShellSummationCentralIdempotentFiberAdjointPlanarTransferPivotalMonoidality.lean`\n- 80-dps mpmath probe: `computations/probes/dyadic_shell_summation_central_idempotent_fiber_adjoint_planar_transfer_pivotal_monoidality_probe.py`\n- Witness: `computations/probes/dyadic-shell-summation-central-",
       "file": "beans/defs/qou-ga7i--tranche-monoidality-of-the-pivotor-and-the-tensor.md",
       "page": "qou-ga7i/"
+    },
+    {
+      "id": "qou-ga9g",
+      "title": "Conjecture lot (gauge-algebra worker): triage and P/R work on 9 b9cj conjectures",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-cj90",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T03:49:03Z",
+      "updatedAt": "2027-01-01T04:11:45Z",
+      "preview": "Lot assigned by swarm manager #2 (session_01EucfRmMzrEARLFNgZfhwsQ). Worker session session_01EucfRnCCGWZUbCXotSxFup, branch claude/conj-gauge-algebra-2027-01-01.\n\nTriage (verdict codes of the lot brief; beans on open conjectures stay open):\n\n- conj:sm-hypercharge-invariant: R. I3 is free, so the statement only says that two gauge-inequivalent states share a writhe. To prove: on the conjugation gr",
+      "file": "beans/defs/qou-ga9g--conjecture-lot-gauge-algebra-worker-triage.md",
+      "page": "qou-ga9g/"
     },
     {
       "id": "qou-gab9",
@@ -66690,7 +66795,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2027-01-01T02:52:48Z",
+      "updatedAt": "2027-01-01T04:12:31Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -76133,7 +76238,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-22T18:53:05Z",
-      "updatedAt": "2026-12-22T18:53:05Z",
+      "updatedAt": "2027-01-01T04:07:57Z",
       "preview": "The part of the conjecture that is Klein's theorem is proved in Lean (qou-kle5, thm:klein-icosahedral-quotient). Open: the pentad acts on the base ratio w = x0/x1, the colour trefoil on the spectral ratio eta (rem:braid-group-action); the conjecture is that one Moebius identification carries both into the same icosahedral action.\n\n## Done when\n\nA precise statement of the identification is written ",
       "file": "beans/defs/qou-kle6--spectral-identification-klein-coordinate.md",
       "page": "qou-kle6/"
@@ -85150,6 +85255,21 @@
       "preview": "Independent proof-narrative-lean-equiv review, 2026-12-07 (epic qou-lfe3), recorded in folio/quantum-observable-universe/brings-surface/brings-is-qou.qa.json.\n\nFinding: disagree: narrative concludes Sigma_4 determines a QOU for general q; brings-is-qou.lean:362-376 fixes q=1 ('qCasimir (1 : R) 1 0', :368), builds rank 3 into WoronowiczCotangent := Fin 3 -> R (:212) and takes Kummer as a hypothesis",
       "file": "beans/defs/qou-n79j--fix-agreement-disagree-brings-is-qou-brings-surfac.md",
       "page": "qou-n79j/"
+    },
+    {
+      "id": "qou-n7bq",
+      "title": "Notation: nu_q symbol clash, q-NS viscosity (hbar_q/2) vs conj:bohr-model-closure (hbar/(2 m_e))",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-qrrb",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T03:20:00Z",
+      "updatedAt": "2027-01-01T03:20:00Z",
+      "preview": "Opened at swarm manager #2's request (2026-12-31 brief following owner card \"a b c\"), by session_01EucfRm6SxmV46zcaaJMjVb (nu_q / fluid worker). For the notation register (skills/local/qou-notation.md §7aa).\n\nFinding: the symbol nu_q names two different quantities.\n- meqou-geometry-and-mass: nu_q = (1 - q^-1)/2 = hbar_q/2, the kinematic viscosity of def:q-navier-stokes (identification N75).\n- meqo",
+      "file": "beans/defs/qou-n7bq--notation-nu-q-symbol-clash-q-ns-viscosity-vs-bohr-closure.md",
+      "page": "qou-n7bq/"
     },
     {
       "id": "qou-n7c8",
@@ -102287,7 +102407,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-31T23:06:39Z",
-      "updatedAt": "2026-12-31T23:45:14Z",
+      "updatedAt": "2027-01-01T02:58:16Z",
       "preview": "Claimed by session_01EucfRo3QhuXjZp1qkrUXPN (research child of swarm qou-sw31). Owner, 2026-12-31, verbatim: *\"there is brings surface, but there are also the V W adn L sectors... depends where solitons are\"*; card tap *\"A By sector (Recommended)\"*.\n\n**Problem.** `ex:instanton` and `ex:self-dual-curvature` need dim_R H = 4 (a five-dimensional contact base). Every explicit model has a three-dimensi",
       "file": "beans/defs/qou-s4ld--solitons-by-sector-and-the-fourth-direction.md",
       "page": "qou-s4ld/"
@@ -105424,7 +105544,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-31T15:29:51Z",
-      "updatedAt": "2026-12-31T23:35:35Z",
+      "updatedAt": "2027-01-01T03:50:10Z",
       "preview": "Owner, 2026-12-31, in the coordinator session, verbatim: *\"work open items in milesontes.  one otehr active swarm amnager.\"* and *\"keep remtoe workitems up to date\"*. Owner, 2026-12-30, same session: *\"you are NOT the active merge manager\"*.\n\nThis is the swarm work item (handover document) of the coordinator session under `qou-swrm`. It replaces section 2d of `qou-ho13` (the 2026-12-30 fold-in), w",
       "file": "beans/defs/qou-sw31--swarm-coordinator-milestone-drain-2026-12-31.md",
       "page": "qou-sw31/"
@@ -108464,7 +108584,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-20T09:10:00Z",
-      "updatedAt": "2026-12-27T16:44:35Z",
+      "updatedAt": "2027-01-01T04:07:57Z",
       "preview": "Follow-ups to the split of `thm:topological-mass` into `conj:topological-mass` and `prop:topological-mass-upper-bound` (owner \"Y\", 2026-11-20; bean qou-27ys; PR on branch `claude/topological-mass-split-2026-11-20`).\n\n## 1. Conjecture-propagation (AGENTS.md §3b): owner decision, not done\nThree provable blocks now visibly depend on the open equality. It was always conjectural; the `theorem` label hi",
       "file": "beans/defs/qou-tm3c--follow-ups-of-the-topological-mass-split-conjecture-prop.md",
       "page": "qou-tm3c/"
@@ -117987,7 +118107,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:30:03Z",
-      "updatedAt": "2026-12-15T12:45:00Z",
+      "updatedAt": "2027-01-01T04:07:57Z",
       "preview": "Tracking bean for conj:color-elliptic-monodromy (brings-surface), required by result-completeness case (b). Added as tracking: [] on the block by claude/bring-surface-drain-2026-12-07, 2026-12-07.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since ",
       "file": "beans/defs/qou-we5y--prove-or-refute-conjcolor-elliptic-monodromy.md",
       "page": "qou-we5y/"
@@ -121132,7 +121252,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T16:27:59Z",
-      "updatedAt": "2026-12-31T22:50:00Z",
+      "updatedAt": "2027-01-01T05:10:00Z",
       "preview": "Statement: at real q > 1 the asymptotics of q-6j symbols relate to hyperbolic tetrahedron volumes (Taylor-Woodward; Costantino, 6j symbols, hyperbolic structures and the volume conjecture). Test whether a q-6j state sum at q0 DERIVES a volume the corpus assigns (e.g. Vol(4_1) = 2 Cl2(pi/3)). Do not match. Source: turaev-virelizier2010 appendix on 6j-symbols, pp. 69-70 (pre-fusion layer); Costantin",
       "file": "beans/defs/qou-xg15--route-1-q-6j-state-sums-at-real-q-and-hyperbolic-v.md",
       "page": "qou-xg15/"
@@ -123213,7 +123333,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-12-10T15:00:00Z",
-      "updatedAt": "2026-12-31T23:55:00Z",
+      "updatedAt": "2027-01-01T03:40:00Z",
       "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
       "file": "beans/defs/qou-y4ay--stage-t2-discharge-of-the-conditional-premises-und.md",
       "page": "qou-y4ay/"
@@ -123397,6 +123517,21 @@
       "preview": "## The premise of this bean was wrong — retitle it\n\nOpened on the belief that `rho-k-h3a-gg-trajectory`'s\n`y_star[2] = 999999999999998.8` showed an LP dual running to infinity because\n`det G = 0` under convention D. **It does not.**\n\n`rho_k_h3a_gg_trajectory.py` prices the LP as\n\n```python\n_yc_floor = 1e-15\nt_arr = [1.0 / (dim_q[lam] * max(y_chi_abs[lam], _yc_floor)) for lam in parts]\n# \"Guard aga",
       "file": "beans/defs/qou-y6h7--lp-degenerates-under-convention-d-dual-runs-to-sol.md",
       "page": "qou-y6h7/"
+    },
+    {
+      "id": "qou-y6z8",
+      "title": "Define the unit defect as a curve γ in the q-torsion leaf L_q, then prove or refute Θ|γ = 0",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-64gq",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2027-01-01T04:07:57Z",
+      "updatedAt": "2027-01-01T04:07:57Z",
+      "preview": "rem:defect-legendrian-knot (was conj:defect-legendrian-knot, owner card 2027-01-01 \"A Yes, one rule (Recommended)\") reads the unit defect as a Legendrian knot. The support of Li_q is not defined as a curve, so the Legendrian claim has no object. Done when: a curve γ ⊂ L_q is defined from the corpus (the q-torsion leaf and the contact form Θ of the Reeb derivation), and Θ|γ = 0 is proved or refuted",
+      "file": "beans/defs/qou-y6z8--define-the-unit-defect-curve-in-l-q.md",
+      "page": "qou-y6z8/"
     },
     {
       "id": "qou-y7ea",
@@ -135588,14 +135723,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 42,
-        "total": 1151,
+        "total": 1152,
         "closed": 608,
-        "open": 543,
+        "open": 544,
         "inProgress": 61,
-        "todo": 481,
+        "todo": 482,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5282363162467419,
+        "share": 0.5277777777777778,
         "page": "qou-10v9/"
       },
       {
@@ -135604,14 +135739,14 @@
         "file": "beans/defs/qou-lpep--exposition-and-paper.md",
         "status": "todo",
         "epics": 25,
-        "total": 1017,
+        "total": 1018,
         "closed": 869,
-        "open": 148,
-        "inProgress": 35,
+        "open": 149,
+        "inProgress": 36,
         "todo": 113,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.8544739429695182,
+        "share": 0.8536345776031434,
         "page": "qou-lpep/"
       },
       {
@@ -135636,14 +135771,14 @@
         "file": "beans/defs/b9cj--open-conjecture-class-lean-carriers-ledger-epic.md",
         "status": "in-progress",
         "epics": 32,
-        "total": 725,
+        "total": 731,
         "closed": 407,
-        "open": 318,
-        "inProgress": 38,
-        "todo": 279,
+        "open": 324,
+        "inProgress": 43,
+        "todo": 280,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5613793103448276,
+        "share": 0.5567715458276333,
         "page": "b9cj/"
       },
       {
@@ -135669,13 +135804,13 @@
         "status": "in-progress",
         "epics": 22,
         "total": 985,
-        "closed": 812,
-        "open": 173,
+        "closed": 813,
+        "open": 172,
         "inProgress": 96,
-        "todo": 71,
+        "todo": 70,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8243654822335026,
+        "share": 0.8253807106598985,
         "page": "qou-5vkl/"
       },
       {
@@ -135695,9 +135830,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 0,
-    "openTotal": 1660,
-    "coveredOpen": 1653,
+    "orphanOpen": 1,
+    "openTotal": 1668,
+    "coveredOpen": 1660,
     "duplicateIds": 0
   }
 }

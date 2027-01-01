@@ -137,62 +137,62 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/meqou-standard-model/eightfold-way",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-standard-model/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-standard-model/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/meqou-annexes/appendix-standard-model",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-annexes/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-annexes/appendix-standard-model"
     },
     {
      "path": "folio/meqou-empirics/predicted-spectra",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-empirics/predicted-spectra"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-empirics/predicted-spectra"
     },
     {
      "path": "folio/meqou-empirics/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-empirics/observations"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-empirics/observations"
     },
     {
      "path": "folio/meqou-standard-model/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-standard-model/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-standard-model/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus"
     }
    ]
   }

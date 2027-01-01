@@ -170,27 +170,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Probability",
      "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/Transcendental/Probability"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/Transcendental/Probability"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/meqou-empirics/observations",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-empirics/observations"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-empirics/observations"
     },
     {
      "path": "folio/meqou-standard-model/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-standard-model/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/meqou-standard-model/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/76f8466a9ed0dbd79b965c321547e72a2505be24/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

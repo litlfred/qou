@@ -3846,7 +3846,7 @@
         },
         {
           "path": "meqou-annexes/appendix-closed-access-index/closed-access-reference-index.md",
-          "bytes": 234096,
+          "bytes": 234098,
           "size": "228.6 KB"
         },
         {
@@ -34631,8 +34631,8 @@
         },
         {
           "path": "meqou-foundations/introduction/accuracy-dashboard.md",
-          "bytes": 33197,
-          "size": "32.4 KB"
+          "bytes": 33235,
+          "size": "32.5 KB"
         },
         {
           "path": "meqou-foundations/introduction/accuracy-dashboard.ts",
@@ -86216,13 +86216,13 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md",
-          "bytes": 8166,
-          "size": "8.0 KB"
+          "bytes": 8304,
+          "size": "8.1 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.ts",
-          "bytes": 842,
-          "size": "842 B"
+          "bytes": 1079,
+          "size": "1.1 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/atomic-q-reeb-universal-rho.jsonld",
@@ -93556,8 +93556,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.md",
-          "bytes": 2006,
-          "size": "2.0 KB"
+          "bytes": 2441,
+          "size": "2.4 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.ts",
@@ -289101,8 +289101,8 @@
         },
         {
           "path": "references/garoufalidis-kashaev2017.json",
-          "bytes": 1207,
-          "size": "1.2 KB"
+          "bytes": 1385,
+          "size": "1.4 KB"
         },
         {
           "path": "references/garoufalidis-kashaev2021.json",
@@ -289183,11 +289183,6 @@
           "path": "references/garoufalidis2012.json",
           "bytes": 880,
           "size": "880 B"
-        },
-        {
-          "path": "references/garoufalidis2013.json",
-          "bytes": 986,
-          "size": "986 B"
         },
         {
           "path": "references/garoufalidis2018.json",
@@ -299236,7 +299231,7 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 200072,
+          "bytes": 200042,
           "size": "195.4 KB"
         },
         {

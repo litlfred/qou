@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "70130f0b61c8aa5a91ae00d3a0679023576edea7f83740aa2fed2dceed843a6d",
+    "sha256": "87efaf3357e280174f13aa87854686d0127a5622be227f5f621d33b6a15e2c88",
     "entries": 14955,
-    "bytes": 103728034
+    "bytes": 103727895
   },
   "scopes": [
     {
@@ -19,7 +19,7 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 11615,
-      "bytes": 81057140
+      "bytes": 81056940
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -40,10 +40,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-annexes.json",
       "entries": 55,
-      "bytes": 3095788,
+      "bytes": 3095790,
       "index": {
         "path": "assets/js/search/doc-en-meqou-annexes.idx.json",
-        "bytes": 10523459
+        "bytes": 10523461
       }
     },
     {
@@ -62,10 +62,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-foundations.json",
       "entries": 107,
-      "bytes": 3373426,
+      "bytes": 3373476,
       "index": {
         "path": "assets/js/search/doc-en-meqou-foundations.idx.json",
-        "bytes": 8689741
+        "bytes": 8691278
       }
     },
     {
@@ -84,10 +84,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-meqou-standard-model.json",
       "entries": 215,
-      "bytes": 6303027,
+      "bytes": 6303036,
       "index": {
         "path": "assets/js/search/doc-en-meqou-standard-model.idx.json",
-        "bytes": 17338065
+        "bytes": 17338179
       }
     },
     {
@@ -119,7 +119,7 @@
       "bytes": 4706583,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 14192689
+        "bytes": 14195036
       }
     },
     {

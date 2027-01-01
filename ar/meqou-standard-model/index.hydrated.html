@@ -233,7 +233,7 @@ addEventListener("DOMContentLoaded", () => {
 <p class="fa-downloads">Download the current version: <a href="../../en/meqou-standard-model/export/meqou-standard-model-public-comment-latest.pdf" download type="application/pdf">PDF</a> <a class="fa-pdf-view" href="../../en/meqou-standard-model/export/meqou-standard-model-public-comment-latest.pdf" target="_blank" rel="noopener" type="application/pdf" title="View the PDF in your browser" aria-label="View the PDF in your browser (opens in a new tab)"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false" style="vertical-align:-.2em"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="2"/></svg></a> · <a href="../../en/meqou-standard-model/export/meqou-standard-model-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/meqou-standard-model/export/">all formats</a> · <a href="https://github.com/litlfred/qou/tree/main/folio/meqou-standard-model">Source</a></p>
 <div class="fa-front">
 <p class="fa-authors">Frederick Leitner <a class="fa-author-mail" href="mailto:frederick.leitner@gmail.com" title="frederick.leitner@gmail.com" aria-label="Email Frederick Leitner"><svg class="fa-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg></a></p>
-<p class="fa-date">2026-12-31 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/632d68ace901d57fa5f188099b2a6cef9180842c"><code>632d68ace901</code></a>)</span></p>
+<p class="fa-date">2026-12-31 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/76f8466a9ed0dbd79b965c321547e72a2505be24"><code>76f8466a9ed0</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">
@@ -39879,17 +39879,17 @@ A flavor-crossing change <code class="language-math math-inline">\mathfrak{d} \t
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:rho-k-graded-expansion-accuracy"></a>
-<span class="fa-block-kind">ملاحظة 11.254</span> <strong><a class="fa-block-title" href="../../v0/papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion-accuracy/" title="This block on its own page">Accuracy of the truncated graded <code class="language-math math-inline">\rho_K</code> expansion against measured masses.</a></strong> The truncated <a href="#rem:rho-k-graded-expansion">graded expansion</a> can be compared with measured atomic masses. Truncated at the single-generator level, the expansion reaches the empirical <code class="language-math math-inline">0.18\%</code> accuracy reported in <a href="#rem:wedderburn-functional-atomic-reading">atomic braid mass</a>.</p>
+<span class="fa-block-kind">ملاحظة 11.254</span> <strong><a class="fa-block-title" href="../../v0/papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion-accuracy/" title="This block on its own page">Accuracy of the truncated graded <code class="language-math math-inline">\rho_K</code> expansion against measured masses.</a></strong> The truncated <a href="#rem:rho-k-graded-expansion">graded expansion</a> can be compared with measured atomic masses. Truncated at the single-generator level, the expansion reaches a mean error of <code class="language-math math-inline">0.49\%</code> over <code class="language-math math-inline">Z = 1..10</code> (see <a href="#rem:wedderburn-functional-atomic-reading">atomic braid mass</a>).</p>
 <p><strong>Significance</strong></p>
 <p>The graded expansion replaces the empirical leading-order ansatz of <a href="#def:atomic-mass-gb-nf">atomic mass via GB-NF</a> with a categorical derivation:</p>
 <ul>
 <li>The leading-order piece acts as a theorem derived from Markov multiplicativity and free-constituent additivity.</li>
-<li>The single-generator piece is a binding correction whose form is chosen to match the data (<code class="language-math math-inline">0.18\%</code> mean error); it is not derived.</li>
+<li>The single-generator piece is a binding correction whose form is chosen to match the data (<code class="language-math math-inline">0.49\%</code> mean error); it is not derived.</li>
 <li>The pair-generator and higher pieces remain open work. Finding the precise Wedderburn-coupling structure closes the Kashaev limit of the conjectured unified mass formula at sub-percent accuracy.</li>
 </ul>
-<p>Combined with the Hecke branching trace decomposition (refined Sub-lemma 2.1, operator-valued <code class="language-math math-inline">A^\lambda_{\mu, \nu}(I)</code> interface), the bound atomic case receives full coverage. The leading-order and single-generator pieces give <code class="language-math math-inline">\rho_K</code> to <code class="language-math math-inline">0.18\%</code>; the higher pieces and the interface contribution close the residual.</p>
+<p>Combined with the Hecke branching trace decomposition (refined Sub-lemma 2.1, operator-valued <code class="language-math math-inline">A^\lambda_{\mu, \nu}(I)</code> interface), the bound atomic case receives full coverage. The leading-order and single-generator pieces give <code class="language-math math-inline">\rho_K</code> to <code class="language-math math-inline">0.49\%</code> mean error; the higher pieces and the interface contribution are not added, and the residual is open.</p>
 <p><strong>Production wiring</strong></p>
-<p>The graded expansion has been computed end to end. The leading-order constituents <code class="language-math math-inline">Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e</code> are the muon-anchored nucleon and electron masses. No CODATA <span class="cite" data-keys="codata2022">[<a href="../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> nucleon masses enter. The single-generator correction <code class="language-math math-inline">\alpha \sum_i \ln|\hat V_i^{\mathrm{full}}|</code> is evaluated at <code class="language-math math-inline">50</code> decimal places of precision, yielding <code class="language-math math-inline">0.19\%</code> mean error and <code class="language-math math-inline">0.30\%</code> maximum error across the published <code class="language-math math-inline">Z = 1..10</code> table. The pair-generator tier is reported as the open residual only. It is never added to the mass, as its naive log-additive form degrades accuracy (see Table 1). Per-generator volumes carry the known <code class="language-math math-inline">H_3</code>-weight convention of the published table. The dynamic <code class="language-math math-inline">H_{3A}</code> re-weighting remains a separate open correction.</p>
+<p>The graded expansion has been computed end to end. The leading-order constituents <code class="language-math math-inline">Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e</code> are the muon-anchored nucleon and electron masses. No CODATA <span class="cite" data-keys="codata2022">[<a href="../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> nucleon masses enter. The single-generator correction <code class="language-math math-inline">\alpha \sum_i \ln|\hat V_i^{\mathrm{full}}|</code> is evaluated at <code class="language-math math-inline">60</code> decimal places of precision, yielding <code class="language-math math-inline">0.49\%</code> mean error and <code class="language-math math-inline">0.62\%</code> maximum error across the published <code class="language-math math-inline">Z = 1..10</code> table. The pair-generator tier is reported as the open residual only. It is never added to the mass, as its naive log-additive form degrades accuracy (see Table 1). Per-generator volumes carry the known <code class="language-math math-inline">H_3</code>-weight convention of the published table. The dynamic <code class="language-math math-inline">H_{3A}</code> re-weighting remains a separate open correction.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 <p><a id="conj:rho-k-pair-gen-canonical-form"></a>
@@ -44019,7 +44019,7 @@ Each exposes different structure:</p>
 <tr>
 <td><strong>(constituent)</strong> <code class="language-math math-inline">\mathfrak{m} = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e + \alpha \sum_i \ln\lvert\hat{V}_i^{\mathrm{full}}\rvert</code></td>
 <td><code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">\mathcal{B}_K</code>, <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">m_\mu</code></td>
-<td><code class="language-math math-inline">0.18\%</code> mean error, <code class="language-math math-inline">Z\!=\!1\!\dots\!20</code>, utilizing the exact muon-anchored Hecke energy</td>
+<td><code class="language-math math-inline">0.49\%</code> mean error, <code class="language-math math-inline">Z\!=\!1\!\dots\!10</code>, constituent masses at the muon-anchored <code class="language-math math-inline">q_0</code></td>
 </tr>
 <tr>
 <td><strong>(muon-anchored)</strong> <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code></td>
@@ -44120,7 +44120,7 @@ plus free-constituent mass additivity:</p>
 at the archimedean specialization with real <code class="language-math math-inline">q_0</code> and real <code class="language-math math-inline">\hat V_i</code>,
 this equals <code class="language-math math-inline">\alpha \sum_i \ln|\hat V_i^{\mathrm{full}}|</code>)
 with the chosen scale <code class="language-math math-inline">\alpha = m_e \cdot 8G</code> (<a href="#def:binding-scale-catalan">Borromean energy scale</a>)
-takes <code class="language-math math-inline">\rho_K</code> to <code class="language-math math-inline">0.18\%</code> mean accuracy across <code class="language-math math-inline">Z = 1..20</code>
+takes <code class="language-math math-inline">\rho_K</code> to <code class="language-math math-inline">0.49\%</code> mean error across <code class="language-math math-inline">Z = 1..10</code>
 (<a href="#sec:atomic-braid-mass-foundations">atomic braid mass</a>). The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure
 (open work; see <a href="#rem:rho-k-graded-expansion">graded ρ_K expansion</a>).</p>
@@ -44136,7 +44136,7 @@ mirror-symmetric quantity, equal to <code class="language-math math-inline">\mat
 the nucleon-mass anchors <code class="language-math math-inline">m_{\mathfrak{p}}</code> and <code class="language-math math-inline">m_{\mathfrak{n}}</code> from <code class="language-math math-inline">H_3(q_0)</code> data alone.
 Once these anchors become categorically self-determined, the
 constituent decomposition plus binding correction recovers atomic
-mass ratios to sub-percent across the full <code class="language-math math-inline">A = 1..20</code> range
+mass ratios to sub-percent for <code class="language-math math-inline">Z = 1..10</code>
 (<a href="#rem:wedderburn-functional-atomic-reading">Wedderburn functional read as an atomic mass</a>). The identity used is
 <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)</code>. It is the calibration
 that pins <code class="language-math math-inline">q_0</code>: the proton-to-electron mass ratio is the input, the offset
@@ -44150,7 +44150,7 @@ The Habiro denominator factorisation provides the exact structure for <code clas
 <p>The three forms encode the same physical mass <code class="language-math math-inline">\mathfrak{m}(K)</code>
 parameterised by different calibration data:</p>
 <ul>
-<li><strong>(constituent)</strong> anchors at the nucleon level but evaluates the exact constituent masses through the identity <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code>, on which <code class="language-math math-inline">q_0</code> is pinned. Sub-percent for <code class="language-math math-inline">Z = 1</code>..<code class="language-math math-inline">20</code>.</li>
+<li><strong>(constituent)</strong> anchors at the nucleon level but evaluates the exact constituent masses through the identity <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code>, on which <code class="language-math math-inline">q_0</code> is pinned. Sub-percent for <code class="language-math math-inline">Z = 1</code>..<code class="language-math math-inline">10</code>.</li>
 <li><strong>(muon-anchored)</strong> is the identity on which <code class="language-math math-inline">q_0</code> is calibrated; it reproduces the proton-to-electron ratio by construction and is not a prediction of it. The MeV figure follows from the <code class="language-math math-inline">m_e</code> scale and is a rendering, not an absolute-mass claim.</li>
 <li><strong>(GB-NF)</strong> states the algebraic statement. The atomic mass is
 proportional to the Markov trace of the normal form, with the

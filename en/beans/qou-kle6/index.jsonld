@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-22T18:53:05Z",
-  "dcterms:modified": "2026-12-22T18:53:05Z",
+  "dcterms:modified": "2027-01-01T04:07:57Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kle6--spectral-identification-klein-coordinate.md"
   },
-  "dcterms:description": "The part of the conjecture that is Klein's theorem is proved in Lean (qou-kle5, thm:klein-icosahedral-quotient). Open: the pentad acts on the base ratio w = x0/x1, the colour trefoil on the spectral ratio eta (rem:braid-group-action); the conjecture is that one Moebius identification carries both into the same icosahedral action.\n\n## Done when\n\nA precise statement of the identification is written in the block, and proved or refuted in Lean over a field with a primitive 5th root of unity."
+  "dcterms:description": "The part of the conjecture that is Klein's theorem is proved in Lean (qou-kle5, thm:klein-icosahedral-quotient). Open: the pentad acts on the base ratio w = x0/x1, the colour trefoil on the spectral ratio eta (rem:braid-group-action); the conjecture is that one Moebius identification carries both into the same icosahedral action.\n\n## Done when\n\nA precise statement of the identification is written in the block, and proved or refuted in Lean over a field with a primitive 5th root of unity.\n\n## 2027-01-01 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)\n\n2027-01-01 (PR #22392, owner card relayed by swarm manager #2): conj:klein-bring-icosahedral-bridge split into prop:klein-bring-icosahedral-bridge (cited; parities in Lean) and rem:klein-bring-icosahedral-reading. The open identification w <-> eta now lives in the remark. Stays open."
 }
