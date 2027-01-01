@@ -24,6 +24,22 @@
         "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
         "evidence": "WilsonAreaLawMultiLevelRatioAndTauGrading.lean:960 (plaquette_loop_every_item) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R].",
         "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: States recursive definitions of s and W, W(T,X) = u^{TX} and side multiplicativity, cleared Creutz identity and u = 1 zero difference, strict inequality for 0 < u < 1, v > 0, c > 0, and both q > 1 plaquette weights u = 2/(q+q⁻¹) and u_a = (1+aP)⁻¹ with uninstantiated continuum lattice-spacing premise noted. RT3: Proof companion matches induction and ordered-ring positivity."
+      },
+      {
+        "field_hash": {
+          "md": "4db6302f2ce4",
+          "ts": "31c027f769d6",
+          "lean": "ffb91f80f33a",
+          "lean_statement": "23ed3152559b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Cold review post-Tranche-A2 move (renamedFrom prop:plaquette-loop-area-law): items 1-4 match QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.plaquette_loop_every_item (W(T,X) = u^{TX} and multiplicativity, division-free Creutz identity, strictly-ordered inequality for 0 < u < 1, and P = (q-1)(1-q^-1) > 0 weights u = 2/(q+q^-1) and u_a = (1+aP)^-1); Scope discloses verbatim that PhysicalStringTensionScalePremise has no instance so nothing here predicts a measured string tension."
       }
     ]
   }

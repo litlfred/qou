@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:plaquette-tiling-area-law-creutz-ratio",
+  renamedFrom: ["prop:plaquette-loop-area-law"],
   title: "Plaquette-tiled rectangular loops obey the area law and the division-free Creutz identity",
   lean: {
     ref: "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.plaquette_loop_every_item",
@@ -13,9 +14,13 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body:
-        "Pulled up to Volume 0 under bean qou-axp1 (Tranche A2) from Annex C prop:plaquette-loop-area-law. Proved sorry-free in WilsonAreaLawMultiLevelRatioAndTauGrading.lean:960.",
+      date: "2026-12-28",
+      body: "lean.ref names one theorem that states every item of the block: QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.plaquette_loop_every_item. Axioms propext, Classical.choice, Quot.sound at most.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Section 1 of `WilsonAreaLawMultiLevelRatioAndTauGrading.lean`. `PhysicalStringTensionScalePremise` is a structure with no declared instance. Sorry-free.",
     },
   ],
 });

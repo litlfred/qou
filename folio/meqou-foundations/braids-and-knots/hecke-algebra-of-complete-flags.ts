@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:hecke-algebra-of-complete-flags",
+  renamedFrom: ["prop:hecke-algebra-of-flags"],
   title: "The Hecke algebra as the relative-position operator algebra on complete flags",
   lean: { ref: "qou:QOU.FlagHecke.hecke_algebra_of_flags" },
   proofs: ["prf:hecke-algebra-of-complete-flags"],
@@ -11,9 +12,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body:
-        "Pulled up to Volume 0 under bean qou-axp1 (Tranche A2) from Annex C prop:hecke-algebra-of-flags. All seven items proved sorry-free in HeckeTemperleyLieb/FlagStatements.lean (hecke_algebra_of_flags).",
+      date: "2026-12-27",
+      body: "All seven items proved sorry-free in `HeckeTemperleyLieb/FlagStatements.lean` (`hecke_algebra_of_flags`), `FlagOperators.lean`, `FlagHeckeIso.lean`, `FlagsOfSpace.lean`, and `FlagGroupFunctions.lean`, with no axioms beyond Lean's standard three.",
     },
   ],
 });

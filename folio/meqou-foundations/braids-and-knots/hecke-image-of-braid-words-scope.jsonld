@@ -12,7 +12,7 @@
   ],
   "label": "rem:hecke-image-of-braid-words-scope",
   "kind": "remark",
-  "title": "Discrete functor laws on braid words versus open groupoid faithfulness",
+  "title": "What is proved about the Hecke image of braid words, and what the realization conjecture adds",
   "uses": [
     "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful",
     "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization"

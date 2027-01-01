@@ -13,6 +13,9 @@
   "label": "prop:two-strand-hecke-exclusion-and-symmetric-channels",
   "kind": "proposition",
   "title": "Two-strand Hecke braiding splits pair states into the exclusion channel and the symmetric channel",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square"
+  ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-two-strand-hecke-exclusion-and-symmetric-channels"
   ],

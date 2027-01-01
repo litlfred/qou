@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:hecke-braid-three-faithful",
+  renamedFrom: ["prop:gauge-hecke-braid-three-faithful"],
   title: "The Hecke representation of B₃ over ℤ[q, q⁻¹] is faithful",
   proofs: ["prf:hecke-braid-three-faithful"],
   lean: {
@@ -13,9 +14,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body:
-        "Pulled up to Volume 0 under bean qou-axp1 (Tranche A2) from Annex C prop:gauge-hecke-braid-three-faithful. Sorry-free in HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean over ℤ[q, q⁻¹] via basis-free endomorphisms (BurauTwoBlockEnd.lean, BurauTwoBlockKernelEnd.lean).",
+      date: "2026-12-25",
+      body: "Sorry-free in `HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean` over `ℤ[q, q⁻¹]` with no field and no specialized value of `q`, using basis-free endomorphisms (`BurauTwoBlockEnd.lean`, `BurauTwoBlockKernelEnd.lean`: `ker_burauNegEnd_eq_delta_four`).",
     },
   ],
 });

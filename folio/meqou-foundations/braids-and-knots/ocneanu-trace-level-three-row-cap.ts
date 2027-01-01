@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ocneanu-trace-level-three-row-cap",
+  renamedFrom: ["prop:sm-colour-homfly-level-three"],
   title: "At the level-three Ocneanu point four-row diagrams vanish and the three-row singlet has unit weight",
   proofs: ["prf:ocneanu-trace-level-three-row-cap"],
   uses: ["prop:three-strand-sl3-schur-weyl-commutant", "prop:quantum-schur-weyl-duality"],
@@ -13,9 +14,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body:
-        "Pulled up to Volume 0 under bean qou-axp1 (Tranche A2) from Annex C prop:sm-colour-homfly-level-three. Proved sorry-free over generic commutative rings in BraidKnotOctonion/OcneanuWeightColourPoint.lean:56 and BraidKnotOctonion/LevelTraceFactors.lean.",
+      date: "2026-12-23",
+      body: "Sorry-free over generic commutative rings in `BraidKnotOctonion/OcneanuWeightColourPoint.lean` (`ocneanuWeight_colourPoint_eq_zero_of_four_rows`, `ocneanuWeight_colourPoint_oneCubed_isUnit`) and `BraidKnotOctonion/LevelTraceFactors.lean` (`levelFamily`, `tr_eq_level`).",
     },
   ],
 });

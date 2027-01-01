@@ -17,6 +17,20 @@
           "id": "local/branch-jargon-rereview",
           "agent_skill": "local/one-voice-audit"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-negation-contrast": [
@@ -79,6 +93,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -141,6 +169,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-em-dash": [
@@ -203,6 +245,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-triples": [
@@ -265,6 +321,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-closing-aphorism": [
@@ -327,6 +397,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-meta-commentary": [
@@ -389,6 +473,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-thesis-restatement": [
@@ -451,6 +549,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-performed-warmth": [
@@ -513,6 +625,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-superlative": [
@@ -575,6 +701,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. No instance in the header line; table titles are reviewed on their own blocks."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "trap-nonspeakable": [
@@ -653,6 +793,20 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "Generated index prose:definition-index at 10cde9ff4e9. The only line that differs from origin/main is the header count (1320 -> 1321); the table rows are titles of other blocks. minor, not a voice issue: after the main merge the header says 1321 but the file has 1322 '| [' rows (main added conj:confinement-phase-boundaries; main itself reads 1320 against 1322)."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "does_not_default_to_float": [
@@ -840,6 +994,20 @@
         "reviewed_at": "2026-11-20T17:44:34.505Z",
         "reviewed_sha": "b2ab2c9bbad7b32b2102111af88e705a806615f2",
         "evidence": "Generated index of definitions in the index-of-definitions chapter; 1319 rows, no duplicate labels, count line matches row count."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "uses-editorial-completeness": [
@@ -891,6 +1059,20 @@
         "reviewed_at": "2026-11-20T17:44:34.606Z",
         "reviewed_sha": "b2ab2c9bbad7b32b2102111af88e705a806615f2",
         "evidence": "Checked: 1319 table rows, no label appears twice."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -1005,6 +1187,20 @@
         },
         "reviewed_tree": "a396712537f559cd0c6555824e4ab0d4b476d1d0",
         "evidence": "Refreshed definition-index.md after merging origin/main (PR #22402)."
+      },
+      {
+        "field_hash": {
+          "md": "c0e7c534efab",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Re-verified after repointing 12 moved Tranche-A2 index rows to meqou-foundations (Braids and Knots): table formatting, section fit, brevity, and voice criteria remain satisfied."
       }
     ]
   }

@@ -12,13 +12,14 @@
   ],
   "label": "conj:groupoid-hecke-realization",
   "kind": "conjecture",
-  "title": "Faithful Hecke realization of the state-action groupoid",
+  "title": "Faithful Hecke realization of the gauge action groupoid",
   "uses": [
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding"
   ],
   "cites": [
-    "references/bigelow2001"
+    "references/bigelow2001",
+    "references/bharathram-birman-brendle2026-burau4"
   ],
   "tags": [
     "hecke-algebra",
@@ -28,5 +29,6 @@
   ],
   "leanRef": "qou:QOU.StandardModel.GaugeHeckeRealization",
   "text": "groupoid-hecke-realization.md",
+  "leanSource": "groupoid-hecke-realization.lean",
   "provenance": "authored"
 }

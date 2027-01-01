@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:rank-three-octonion-and-jimbo-three-strand-commutation",
+  renamedFrom: ["prop:sm-colour-three-strand-action"],
   title: "Jimbo U_q(𝔰𝔩₃) coproducts and the octonionic 𝔰𝔲(3) derivation action commute with three-strand crossings",
   proofs: ["prf:rank-three-octonion-and-jimbo-three-strand-commutation"],
   uses: ["prop:skew-primitive-coproduct-braid-commutation"],
@@ -13,9 +14,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body:
-        "Pulled up to Volume 0 under bean qou-axp1 (Tranche A2) from Annex C prop:sm-colour-three-strand-action. Proved sorry-free in QOU/StandardModel/ColourBridge.lean (jimbo_three_strand_commutes, qDelta2_classical) and QOU/EightfoldWay/FureyIdealTowerTest.lean:1268 (colour_three_strand).",
+      date: "2026-12-13",
+      body: "Sorry-free (`QOU/StandardModel/ColourBridge.lean` Part 3: `jimbo_three_strand_commutes`, `qDelta2_classical`, `lie3End`, `lie3End_injective`, `lie3End_commutes_of_mem_slEnd`; `QOU/EightfoldWay/FureyIdealTowerTest.lean`: `colour_three_strand`). Axioms propext, Classical.choice, Quot.sound.",
     },
   ],
 });

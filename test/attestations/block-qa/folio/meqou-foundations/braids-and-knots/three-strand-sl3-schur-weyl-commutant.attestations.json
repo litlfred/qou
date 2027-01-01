@@ -24,6 +24,22 @@
         "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
         "evidence": "QOU/StandardModel/SchurWeylCommutantQ.lean:191 (schurWeyl_commutant, 2 and 3 non-zero-divisors in [CommRing K]) and SchurWeylCommutantJimbo.lean (jimbo_commutant_iff, q-1, q²-1, q³-1 non-zero-divisors in [CommRing R]).",
         "notes": "3-RT pass (qou-axp1 Tranche A2 Vol 0 pull-up). RT1/RT2: Both biconditionals (classical q = 1 over [CommRing K] with 2, 3 non-zero-divisors, and Jimbo generic q over [CommRing R] with q-1, q²-1, q³-1 non-zero-divisors) match schurWeyl_commutant and jimbo_commutant_iff. RT3: Proof companion matches Cartan weight isolation of T(e_{012}) onto the 6 S_3 permutations, matching via reduced crossing words, and root-vector propagation across all 27 basis tuples without division."
+      },
+      {
+        "field_hash": {
+          "md": "641260c0d6c3",
+          "ts": "413f4e8f4726",
+          "lean": "d2c06393eee9",
+          "lean_statement": "7dfcb8d93aef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-tranche-a2-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
+        "evidence": "Cold review post-Tranche-A2 move (renamedFrom prop:sm-colour-schur-weyl-commutant): both commutative-ring commutant equivalences (K with 2, 3 non-zero-divisors for primitive sl_3(K) vs classical swaps, and R with unit q and q-1, q^2-1, q^3-1 non-zero-divisors for Jimbo Delta^{(3)} vs R_1, R_2) match QOU.StandardModel.JimboColour.schurWeyl_commutant and jimbo_commutant_iff."
       }
     ]
   }

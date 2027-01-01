@@ -18,4 +18,4 @@ $$
    $$
    *and whenever $K$ is nontrivial and $q^4 + q^2 + 1$ is a unit in $K$, both $\mathrm{tr}_{z_2}(p_-)$ and $\mathrm{tr}_{z_2}(p_+)$ are nonzero.*
 
-> **Remark.** At $z_2 = q^3 / (q^2 + 1)$ both channels receive nonzero weight, so the two-row Markov trace alone does not select either the exclusion channel or the symmetric channel; only the one-row augmentation parameter $z = q$ kills $p_-$, and only $z = -q^{-1}$ kills $p_+$.
+> **Scope.** The two-row Markov parameter $z_2 = q^3 / (q^2 + 1)$ gives both channels nonzero weight, so it does not choose which channel a strand pair occupies. This is a negative statement about the Markov trace at $z_2 = q^3 / (q^2 + 1)$ only; the one parameter that removes the $-q^{-1}$ exclusion channel is the augmentation $z = q$ (while $z = -q^{-1}$ removes the symmetric channel).
