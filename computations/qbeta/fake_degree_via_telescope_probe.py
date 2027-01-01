@@ -150,7 +150,9 @@ def main() -> int:
           f"qou-3quc closes by the telescope route; addable-box (B) is a second proof.")
 
     try:
+        from _precision import set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps(70)
     except Exception:
         return 0 if ok else 1
     w = WitnessBuilder("fake-degree-via-telescope", engine="sympy")

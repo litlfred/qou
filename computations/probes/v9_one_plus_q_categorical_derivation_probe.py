@@ -103,7 +103,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 
 def main() -> int:
-    set_compute_dps(50)
+    set_compute_dps(70)
     DPS = 50
 
     q = mp.mpf(Q_50_DIGIT_STR)
