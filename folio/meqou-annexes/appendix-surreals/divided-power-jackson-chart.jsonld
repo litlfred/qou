@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The Jackson chart is the integral one: the $\\hat{A}^2$ factor as a Bernoulli tail in divided powers",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-divided-power-exp-log",
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm",
     "papers/meqou-empirics/blocks/rem-epistemic-status-of-calibrations"
   ],
-  "interprets": "papers/meqou-annexes/blocks/thm-divided-power-exp-log",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm",
   "cites": [
     "references/berthelot1974"
   ],

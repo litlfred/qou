@@ -15,7 +15,7 @@
   "title": "Numerical conditions for the Standard-Model truncation",
   "uses": [
     "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
-    "papers/meqou-annexes/blocks/prop-hypercharge-fermat-cubic",
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
     "papers/meqou-foundations/blocks/thm-su2-emergence"
   ],
   "interprets": "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",

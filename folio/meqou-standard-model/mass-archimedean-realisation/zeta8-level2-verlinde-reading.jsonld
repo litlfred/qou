@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Level-2 SU(2) Verlinde reading of the $\\zeta_8$ witness",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-zeta8-witness-level2-su2"
+    "papers/meqou-foundations/blocks/prop-primitive-eighth-root-hecke-order"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-zeta8-witness-level2-su2",
+  "interprets": "papers/meqou-foundations/blocks/prop-primitive-eighth-root-hecke-order",
   "cites": [
     "references/wenzl1988",
     "references/jones1987",
