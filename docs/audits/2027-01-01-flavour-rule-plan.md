@@ -90,3 +90,33 @@ But the ruling gives like pairs the letter `σ`, trace `z`.
 Changing it moves the constant step in `Q_α` from −2.535 to −1.834 MeV.
 Keep the average, or use `σ`?
 *Recommended: `σ`,* so that like pairs have one letter in all rows.
+
+## Corrected text for pages proposed to stay
+
+Not approved. The streamlining proposal (#22647) is not answered yet either.
+
+**`canonical-braid-interface-composition`, table 1.** One row changes:
+
+| | Before | After |
+|---|---|---|
+| (n, n) | `σ⁻¹`, content `(1, −h)` | `σ`, content `(1, 0)` |
+
+Page text. The counts `n_pp`, `n_pn`, `n_nn` and their sum are unchanged.
+
+> **Before:** The asymmetric counts $(n_{pp}, n_{nn})$ encode the $Z \leftrightarrow N$ asymmetry directly.
+>
+> **After:** The two like pairs carry the same generator $\sigma$, so a trace sees only $n_{pp} + n_{nn}$ and $n_{pn}$, and exchanging $Z$ and $N$ changes nothing in the interfaces.
+
+The paragraph "The interface asymmetry isolates the ${}^3$He anomaly […]" goes, because there is no asymmetry left.
+
+**`quarks-borromean-picture`.** The Hopf-link parts belong to #22664.
+
+> **Before:** Up/down flavour arises from the crossing orientation of each unknot within $\mathcal B_3$, not from distinct knot types.
+>
+> **After:** Up and down quarks are the same unknot with the same positive crossings. They differ in their [flavour weight](#def:nuclear-isospin), $+\tfrac12$ for up and $-\tfrac12$ for down.
+
+In the two bullets, "with the $2+1$ crossing-orientation partition (two up, one down)" becomes "with two up quarks and one down quark", and "with the $1+2$ partition (one up, two down)" becomes "with one up quark and two down quarks".
+
+**`pn-averaging-uniqueness`.** No change. It proves that `z − h/2` is the only constant average unchanged under `q ↦ q⁻¹`. That is a possible new reason for the average. The page itself says that requiring this invariance is an assumption.
+
+**`hoefsmit-V21-cos-symmetrization`.** No change. It uses no flavour letter.
