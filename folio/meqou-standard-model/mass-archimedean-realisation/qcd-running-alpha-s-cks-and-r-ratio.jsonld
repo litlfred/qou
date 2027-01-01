@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "Algebraic identities for entered perturbative QCD $\\beta$-coefficients, CKS matching factors, and parton $R(s)$ sums",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-markov-trace-ratio-exact",
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-jones-ratio-writhe-and-gram-invariance",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "proofs": [

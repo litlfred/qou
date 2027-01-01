@@ -15,7 +15,7 @@ export default conjecture({
     "wedderburn",
   ],
   uses: [
-    "prop:pentagon-uv-commutation",
+    "meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts",
     "meqou-foundations:rem:markov-moves-brane-tower",
     "prop:pieri-photon-shift",
   ],

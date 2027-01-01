@@ -88,7 +88,7 @@ BP_GRID_SIZE: int = 200
 BP_NEWTON_ITERS: int = 50
 
 # F3 (q→0) parameters
-F3_CIRCLE_RADIUS: float = 0.15
+F3_CIRCLE_RADIUS: float = 0.1  # below 0.117, the distance to the nearest other branch point
 F3_N_SAMPLES: int = 200
 
 # F4 (q=1/2) parameters
@@ -250,12 +250,17 @@ def render_f3_q_zero(branch_points: np.ndarray, output_dir: Path) -> dict:
     for k in range(n_samples):
         for pair, (i, j) in enumerate([(0, 1), (0, 2), (1, 2)]):
             seps[k, pair] = abs(sheets[k, i] - sheets[k, j])
-    # Identify the merging pair (smallest minimum separation)
-    min_sep_per_pair = seps.min(axis=0)
-    merging_pair = int(np.argmin(min_sep_per_pair))
-    # pair index 0 → (0,1); 1 → (0,2); 2 → (1,2)
-    pair_idx = [(0, 1), (0, 2), (1, 2)][merging_pair]
+    # The merging pair is the pair exchanged by one turn round the circle: sheet i ends where
+    # sheet end_of[i] started. Closest approach does not identify it, because the third sheet
+    # can pass near one of the two.
+    end_of = [int(np.argmin(np.abs(sheets[0] - sheets[-1, i]))) for i in range(3)]
+    pair_idx = tuple(i for i in range(3) if end_of[i] != i)
+    if len(pair_idx) != 2:
+        raise RuntimeError(f"expected one exchange of two sheets, got {end_of}")
     isolated_idx = [i for i in range(3) if i not in pair_idx][0]
+    min_sep_per_pair = seps.min(axis=0)
+    # pair index 0 → (0,1); 1 → (0,2); 2 → (1,2)
+    merging_pair = [(0, 1), (0, 2), (1, 2)].index(pair_idx)
 
     # ── Plot ──
     fig, (ax_base, ax_sheets) = plt.subplots(1, 2, figsize=(10, 5))
@@ -275,13 +280,20 @@ def render_f3_q_zero(branch_points: np.ndarray, output_dir: Path) -> dict:
     z_c_scaled = z_c / (1 + abs(z_c))
     ax_base.plot(z_c_scaled.real, z_c_scaled.imag, "ko", markersize=8,
                  fillstyle="none", markeredgewidth=1.5)
-    circle_scale = circle_radius / (1 + abs(z_c))
-    circle_patch = plt.Circle((z_c_scaled.real, z_c_scaled.imag),
-                              circle_scale, color="black",
-                              fill=False, linewidth=0.8, linestyle="--")
-    ax_base.add_patch(circle_patch)
+    path_scaled = z_path / (1 + np.abs(z_path))  # true image of the circle on the display disk
+    ax_base.plot(path_scaled.real, path_scaled.imag, "k--", linewidth=0.8)
+    # Inset in the undistorted z-plane: the circle and the nearest other branch point
+    ax_in = ax_base.inset_axes([-0.45, -2.05, 0.9, 0.9], transform=ax_base.transData)
+    ax_in.set_aspect("equal")
+    ax_in.plot(z_path.real, z_path.imag, "k--", linewidth=0.8)
+    ax_in.plot(branch_points.real, branch_points.imag, "ko", markersize=4, linestyle="none")
+    ax_in.set_xlim(z_c.real - 0.17, z_c.real + 0.17)
+    ax_in.set_ylim(z_c.imag - 0.17, z_c.imag + 0.17)
+    ax_in.set_xticks([])
+    ax_in.set_yticks([])
+    ax_in.set_title(r"near $z_c$", fontsize=8, pad=2)
     ax_base.set_xlim(-1.3, 1.3)
-    ax_base.set_ylim(-1.3, 1.3)
+    ax_base.set_ylim(-2.15, 1.15)
     ax_base.set_xlabel(r"Re $z$ (compactified)")
     ax_base.set_ylabel(r"Im $z$ (compactified)")
     ax_base.set_title(r"$\mathbb{CP}^1$ base: branch points + chosen circle")
@@ -295,9 +307,9 @@ def render_f3_q_zero(branch_points: np.ndarray, output_dir: Path) -> dict:
     line_styles[pair_idx[1]] = "--"
     line_styles[isolated_idx] = ":"
     sheet_labels = ["", "", ""]
-    sheet_labels[pair_idx[0]] = r"$X_{\rm merge,1}$"
-    sheet_labels[pair_idx[1]] = r"$X_{\rm merge,2}$"
-    sheet_labels[isolated_idx] = r"$X_{\rm isolated}$"
+    sheet_labels[pair_idx[0]] = "exchanged"
+    sheet_labels[pair_idx[1]] = "exchanged"
+    sheet_labels[isolated_idx] = "returns to itself"
 
     for k in range(3):
         ax_sheets.plot(theta, sheets[:, k].real,
@@ -306,10 +318,10 @@ def render_f3_q_zero(branch_points: np.ndarray, output_dir: Path) -> dict:
     ax_sheets.set_xlabel(r"$\theta$ (angle around branch point)")
     ax_sheets.set_ylabel(r"Re $X_k(z(\theta))$")
     ax_sheets.set_title(
-        f"Three sheets along $|z - z_c| = {circle_radius}$ circle;"
-        f" merging pair (min sep ≈ {min_sep_per_pair[merging_pair]:.3f})"
+        f"Three sheets along the circle $|z - z_c| = {circle_radius}$"
     )
-    ax_sheets.legend(loc="upper right", frameon=False, fontsize=9)
+    ax_sheets.set_ylim(-1.05, 0.4)
+    ax_sheets.legend(loc="upper center", ncol=3, frameon=False, fontsize=9)
     ax_sheets.set_xticks([0, np.pi / 2, np.pi, 3 * np.pi / 2, 2 * np.pi])
     ax_sheets.set_xticklabels([r"$0$", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$"])
     ax_sheets.axhline(0, color="lightgray", linewidth=0.5)

@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "cf91f61b10ed891a5b6c5367383919bc91c5f101",
         "notes": "Each clause matches a conjunct of the Lean theorem; the narrative proof follows the same steps (row and weight confinement, spectral theorem, positivity, Cartan formula)."
+      },
+      {
+        "field_hash": {
+          "md": "ebd42702297a",
+          "ts": "acad0badb165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

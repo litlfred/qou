@@ -1,4 +1,6 @@
-# Target 5 Mission 7 Audit: Microscopic Pauli `0s/0p/sd` Collective-Mode Threshold & Unified Sub-`1.38 MeV` / `4/4` `< 1.50 MeV` / Sub-`2.5%` Light-Nucleus Zero-Fit Global Nuclear Mass Table
+# Target 5 Mission 7 Audit: Microscopic Pauli `0s/0p/sd` Collective-Mode Threshold & Unified Sub-`1.38 MeV` / `4/4` `< 1.50 MeV` / Sub-`2.5%` Light-Nucleus Zero-Fit Global Nuclear Mass Table (comparison only)
+
+> **Status (owner card 2027-01-01 16:29:01Z, "Do both").** Not derived from QOU; comparison only. The probe behind this page builds its shell table with a Strutinsky smoothing of order 4 (Hermite–Gaussian) and width $\gamma = 6/5\,\hbar\omega_0$, which QOU does not derive. The owner ruling of 2026-12-15 says: *"No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it."* So no derivation may cite this page, its probe, its witness or its Lean bridge, and any "zero fit" wording below does not hold for numbers that pass through that table. The numbers below are kept as a record.
 
 - **Date:** 2026-12-30
 - **Branch:** `antigravity/target5-collective-threshold-unified-sub14mev-2026-12-30`

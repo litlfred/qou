@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-abel-catalan-ballot-period-bridge",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:abel-catalan-ballot-period-bridge",
+  "kind": "theorem",
+  "title": "Division-free Catalan inversion of the Abel half-integral kernel and the $X = 1/16$ period bridge",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-law-of-sines",
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-residue-holomorphic-blocks"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-abel-catalan-ballot-period-bridge"
+  ],
+  "cites": [
+    "references/huygens1673",
+    "references/abel1823",
+    "references/abel1826-mechanik",
+    "references/zagier2010",
+    "references/thurston1978"
+  ],
+  "tags": [
+    "catalan-numbers",
+    "abel-integral",
+    "temperley-lieb",
+    "figure-eight-volume"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge.huygens_abel_catalan_period_bridge",
+  "text": "abel-catalan-ballot-period-bridge.md",
+  "provenance": "authored"
+}

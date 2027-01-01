@@ -99,7 +99,11 @@ def rotS : Dart := swap 1 2 * swap 2 3 * swap 3 4
 /-- Right-action edge reversal involution `A = (0 1)` of order `2` (`60` edges). -/
 def flipA : Dart := swap 0 1
 
-/-- `+π/2` pentagonal facial boundary turn `A · S` of order `5` (`24` pentagonal faces). -/
+/-- `+π/2` pentagonal facial boundary turn `A · S` of order `5` (`24` pentagonal faces).
+
+Convention: the surface is seen from the side on which `S` turns clockwise about a vertex. After
+the edge is crossed by `A` the dart points back, so `A · S` is then a left turn and `A · S³` a right
+turn. Seen from the other side, left and right are exchanged. -/
 def faceL : Dart := flipA * rotS
 
 /-- `-π/2` opposite pentagonal facial boundary turn `A · S³` of order `5`. -/

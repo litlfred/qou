@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/nonarchimedean-reeb-squeeze",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/nonarchimedean-reeb-squeeze"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0c86cc4d2c60",
+          "ts": "52a2e417bbea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of lem:nonarchimedean-reeb-squeeze against QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean: matches epsilon^3 < iota(delta)^2 * Ring.inverse(epsilon) over any strictly ordered CommRing F with strictly monotone embedding R -> F and positive infinitesimal unit epsilon."
+      },
+      {
+        "field_hash": {
+          "md": "0c86cc4d2c60",
+          "ts": "9f6d2fc96d50",
+          "lean": "1b925d9d1924",
+          "lean_statement": "b30fa6aaf088"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
+      }
+    ]
+  }
+}
