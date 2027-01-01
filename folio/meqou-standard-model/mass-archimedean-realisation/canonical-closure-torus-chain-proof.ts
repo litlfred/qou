@@ -8,10 +8,12 @@ export default proof({
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
     "prop:canonical-closure-nucleon-chain",
+    "prop:canonical-closure-bridge-upper-bound",
     "meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number",
   ],
   cites: ["milnor1950", "schubert1954"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Step 2 (the upper bound) moved to prf:canonical-closure-bridge-upper-bound when prop:canonical-closure-bridge-upper-bound was split out (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\")." },
     { kind: "status", date: "2026-12-27", body: "Rewritten (`qou-72du`): the chain and the count of meridians are now prop:canonical-closure-nucleon-chain, so the lower bound on the bridge number no longer needs the identification of the nucleon links or additivity of the bridge number, except for protons on the $\\sigma^{-1}$ branch." },
     { kind: "status", date: "2026-12-26", body: "Step 3 no longer rests on a citation: the shared-strand decomposition is `QOU.MathlibExt.PL.GeomBraid.closed_braid_connected_sum`, for links in space. Steps 4 to 6 are unchanged." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"The Lean of the [component count](#prop:canonical-nuclear-word-components) records this shape (`block_support`, `signedWord_gens`).\"" },

@@ -52,11 +52,13 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "F10": ("Neutrinos and electroweak", "neutrino mixing version (F10)"),
     "HREAD": ("Neutrinos and electroweak", "reading of the Plancherel premise for the Higgs mass"),
     "WZSURF": ("Neutrinos and electroweak", "$W$ and $Z$ masses read on the carriers' fibre surfaces"),
+    "ORGBOND": ("Molecules", "Hartree--Wedderburn organic bond scales at $q_0$"),
 }
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
 RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
+    (r"^\$D_0\(\\mathrm\{C\{-\}C\}\)|^Homologous \$\\Delta_f H|^Cycloalkane ring strain|^Carbonyl \$D\(", "ORGBOND"),
     (r"^Muon |assumed .*eta", "MUON"),
     (r"^Tau", "MUON EQUI"),
     (r"^Free-neutron lifetime .*shared-\$G\$", "GSHARE AXCAB"),
@@ -84,7 +86,7 @@ RULES: list[tuple[str, str]] = [
     (r"Hellmann–Feynman|Hartree–Thomas|Second-Harmonic", "PAIR WIN SKEW"),
     (r"^Level-crossing-saturated|Cubic Strutinsky|^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "SKEW"),
     (r"Davies–Nix", "-"),
-    (r"^(Old version: )?(Heavy cohort|Extended 24)", "PROL"),
+    (r"^(Old version: )?(Heavy cohort|Extended 24|`?238U`? \+ Fröman Prolate|`?210Po`? \+ 30-Subshell)", "PROL"),
     (r"^Colour-tube arm|topological regime splice|^Otsuka", "TUBE EDGE HOM"),
     (r"Half-Twist Dihedral", "HOM LADDER BONUS"),
     (r"half-twist edge share", "EUNIT"),

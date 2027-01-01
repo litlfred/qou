@@ -249,7 +249,8 @@ def main() -> int:
     elif fibre_level:
         verdict = "FIBRE_LEVEL_CONFIRMED — singularity at same u across anchors"
     else:
-        delta_ppb = float(delta_u_rel * (mp.mpf(10) ** 9))
+        from decimal import Decimal as _Dec
+        delta_ppb = _Dec(mp.nstr(delta_u_rel * (mp.mpf(10) ** 9), 18))
         verdict = (f"ANCHOR_DEPENDENT — u_subst shifts by "
                    f"{delta_ppb:.1f} ppb between q_proton and q_muon")
     print(f"VERDICT: {verdict}")

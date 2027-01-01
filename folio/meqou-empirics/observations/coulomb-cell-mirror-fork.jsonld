@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-coulomb-cell-mirror-fork",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coulomb-cell-mirror-fork",
+  "kind": "proposition",
+  "title": "The Coulomb cell is $q^2$ or $1$, by one rule about crossings",
+  "uses": [
+    "papers/meqou-empirics/blocks/def-coulomb-cell-fibre-steps"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-coulomb-cell-mirror-fork"
+  ],
+  "tags": [
+    "coulomb",
+    "nuclear-radius",
+    "braids",
+    "model-choice"
+  ],
+  "leanRef": "qou:QOU.Nuclear.CoulombCellMirrorInvariance.cell_fork",
+  "text": "coulomb-cell-mirror-fork.md",
+  "provenance": "authored"
+}

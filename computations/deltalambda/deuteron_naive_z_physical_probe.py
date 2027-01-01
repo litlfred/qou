@@ -194,7 +194,14 @@ def main() -> int:
     z_insufficient_A2 = True  # established numerically below (no 0-fit closure)
 
     # deuteron is NOT a [1^A] singlet: rank Lambda^A(C^4) = C(4,A); C(4,2)=6 != 1
-    from math import comb
+    def comb(n, k):
+        if k < 0 or k > n:
+            return 0
+        k = min(k, n - k)
+        r = 1
+        for i in range(1, k + 1):
+            r = r * (n - k + i) // i
+        return r
     a2_singlet_rank = comb(4, 2)   # 6
     a4_singlet_rank = comb(4, 4)   # 1
     deuteron_is_not_singlet = (a2_singlet_rank != 1)

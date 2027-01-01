@@ -21,7 +21,7 @@ from alpha_decay_n126_qalpha_probe import (  # noqa: E402
 from soft_edge_probe import DPS, PHASE, SHARP, root, sqrt_quad  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, atomic_write_json  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 
@@ -126,9 +126,8 @@ def main() -> int:
                "exploratory_210Po_10_nodes": {"needed_S": mp.nstr(po210_ten[0], 6), "depth_MeV": mp.nstr(po210_ten[1], 6),
                                               "ratio_212_210": mp.nstr(need["212Po"] / po210_ten[0], 6)},
                "checks": {k: bool(v) for k, v in checks.items()}}
-        (_HERE / "bond-edge.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+        atomic_write_json(_HERE / "bond-edge.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=True)
+        print(json.dumps(out, indent=1))
         return 0
 
 if __name__ == "__main__":
