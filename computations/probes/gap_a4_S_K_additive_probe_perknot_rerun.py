@@ -46,11 +46,13 @@ witnesses changed.  Emits
 from __future__ import annotations
 
 import sys as _sys
+from decimal import Decimal
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
@@ -89,6 +91,10 @@ LIGHT_SERIES = [
     ("3He", "helium-3", 2, 1, M_HE3_MEV, atom_volume(2, 1)),
     ("4He", "helium-4", 2, 2, M_HE4_MEV, atom_volume(2, 2)),
 ]
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def hbar_q_sq(q_0: mp.mpf) -> mp.mpf:
@@ -133,11 +139,11 @@ def _branch(name: str, q_0: mp.mpf, lam_of: dict[str, mp.mpf],
             "S_over_m_e_vol_K": str(S / (M_E_MEV * vol_K)),
         }
         rows.append(row)
-        print(f"  {label:<4} {float(lam):>9.4f} {float(pred):>11.3f} "
-              f"{float(S):>+12.3f} {float(S/m_K):>+8.1%} "
-              f"{float(S/M_E_MEV):>+9.1f} {float(S/(A*M_E_MEV)):>+10.1f} "
-              f"{float(S/(M_E_MEV*hbar2)):>+14.1f} "
-              f"{float(S/(M_E_MEV*vol_K)):>+13.2f}")
+        print(f"  {label:<4} {_d(lam):>9.4f} {_d(pred):>11.3f} "
+              f"{_d(S):>+12.3f} {_d(S/m_K):>+8.1%} "
+              f"{_d(S/M_E_MEV):>+9.1f} {_d(S/(A*M_E_MEV)):>+10.1f} "
+              f"{_d(S/(M_E_MEV*hbar2)):>+14.1f} "
+              f"{_d(S/(M_E_MEV*vol_K)):>+13.2f}")
 
     # Uniformity metrics per normalisation column: a candidate additive
     # closure S(K) = c * base(K) exists with a single coefficient c iff
@@ -162,9 +168,9 @@ def _branch(name: str, q_0: mp.mpf, lam_of: dict[str, mp.mpf],
     metrics["max_abs_S_over_mK"] = str(sub_leading)
     print(f"  uniformity: " + ", ".join(
         f"{c}: " + ("SIGN-FLIP" if metrics[c]["sign_flip"] else
-                    f"x{float(mp.mpf(metrics[c]['max_over_min_abs'])):.2f}")
+                    f"x{_d(mp.mpf(metrics[c]['max_over_min_abs'])):.2f}")
         for c in ("S_over_A_m_e", "S_over_m_e_vol_K")) +
-        f"; max |S/m(K)| = {float(sub_leading):.1%}")
+        f"; max |S/m(K)| = {_d(sub_leading):.1%}")
     return {"rows": rows, "metrics": metrics}
 
 
@@ -229,7 +235,7 @@ def main() -> int:
         "baseline_S_emp_proton_matches_documented",
         computed=S_p_base,
         expected="-27.76",
-        tolerance=0.1,
+        tolerance="0.1",
         source=(
             "PR #1876 baseline: pred(p) = m_e*Vol(B3)/hbar_q^2*lambda_A "
             "~ 966.03 MeV; S_emp(p) = 938.27 - 966.03 ~ -27.76 MeV "

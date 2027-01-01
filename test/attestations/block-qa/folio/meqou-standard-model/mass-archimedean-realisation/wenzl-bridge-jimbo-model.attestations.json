@@ -56,6 +56,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of prop:wenzl-bridge-jimbo-model (.md, -proof.md, and co-located .lean): QOU.MassTheory.WenzlBridgeJimboModel.wenzl_bridge_jimbo_model bundles all 3 numbered clauses over [CommRing R] for d >= 1 ([NeZero d]) and q * qi = 1 — existence and uniqueness of the normalised Markov trace family jimboTraceOf at parameter z_d when [d]_{q^2} is a unit, equality of every Markov trace at z_d with Wenzl's wtraceWOf (wenzlWeightR d (q^2)) under GenericUnits q, and specialization of jimboTraceOf to the Wenzl trace."
+      },
+      {
+        "field_hash": {
+          "md": "b81b157d5be9",
+          "ts": "a74d1f6e8e98",
+          "lean": "913dd6e61d39",
+          "lean_statement": "ac8752ec5974"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against folio/meqou-standard-model/mass-archimedean-realisation/wenzl-bridge-jimbo-model.lean :: wenzl_bridge_jimbo_model over [CommRing R] with q * qi = 1 and d >= 1: (1) when [d]_{q^2} in R^x, jimboTraceOf is the unique normalised Markov trace at parameter z_d = q^{2d}/(q [d]_{q^2}); (2)-(3) under GenericUnits q (1 - q^m in R^x), every such Markov trace and jimboTraceOf equal the Wenzl seminormal trace wtraceWOf.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

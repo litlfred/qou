@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T17:49:12.896320+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-01T00:37:41.310423+00:00",
+  "commitSha": "754cf038c31e6f68ad298c5635cd3fb58e27b719",
   "assertions": [
     {
       "name": "A4_class_sizes_sum_to_group_order",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 9,
   "computation": "gap-a4-T4-schur-weyl-icosahedral-probe",
   "scriptFile": "gap_a4_T4_schur_weyl_icosahedral_probe.py",
-  "scriptHash": "f519e29d9374",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "79b0a4f4584a",
+  "scriptCommitSha": "754cf038c31e6f68ad298c5635cd3fb58e27b719",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

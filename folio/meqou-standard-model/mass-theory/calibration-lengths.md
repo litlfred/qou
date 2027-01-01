@@ -19,4 +19,4 @@ $$
 $$
   \begin{aligned} N(t) ={}& 33t^{16} + 584t^{15} + 4902t^{14} + 25916t^{13} + 96554t^{12} + 268520t^{11} \\ &+ 575864t^{10} + 970608t^9 + 1299673t^8 + 1389428t^7 + 1184958t^6 \\ &+ 799592t^5 + 419156t^4 + 165260t^3 + 46368t^2 + 8532t + 1018. \end{aligned}
 $$
-*So $f_\beta(q) > \tfrac45 - \tfrac{66}{25}(q-1)$ for every $q > 1$. The first-order coefficient is the same in the coordinate $\hbar_q = 1 - q^{-1}$ of $\widehat{\mathbb G}_m$.*
+*So $f_\beta(q) > \tfrac45 - \tfrac{66}{25}(q-1)$ for every $q > 1$. The first-order coefficient is the same in the deformation variable $\hbar_q = 1 - q^{-1}$ of $\widehat{\mathbb G}_m$.*

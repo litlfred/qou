@@ -40,6 +40,23 @@
         },
         "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
         "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): frobenius-form-variation.md matches QOU.Gravity.FrobeniusFormVariation.einstein_iff (FrobeniusFormVariation.lean:133-142) over CommRing R on finite basis ι under Σ l_i u_i = 1, Σ l_j z_j = 0, Σ r_i z_i = 1, Θ 0 = 0: on-shell R_∫ + c tr(R_∫) id = Θ(source m s 0) holds iff κ = 0; -proof.md matches source_on_shell, ricci_unit (fixing b = 0), and evaluation on z and r (0 sorry)."
+      },
+      {
+        "field_hash": {
+          "md": "af2471766701",
+          "ts": "e6fea65bfd68",
+          "lean": "09306af513d9",
+          "lean_statement": "9f02a3fece16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/Gravity/FrobeniusFormVariation.lean :: einstein_iff: given normalized linear form l with l(1_A) = 1, traceless z with l(z) = 0, and R-linear functional r with r(z) = 1, the on-shell Einstein-type variation equation holds iff kappa = 0.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

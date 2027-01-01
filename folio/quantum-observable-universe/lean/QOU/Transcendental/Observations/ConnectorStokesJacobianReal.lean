@@ -31,8 +31,7 @@ theorem hasSum_succ_mul_inv_pow_inv_hbarQ_sq {q : ℝ} (hq : 1 < q) :
     funext n; ring
   rw [hf]
   convert hsum using 1
-  simp only [hbarQ, hbarQAlg_eq_one_sub_div]
-  rw [one_div]
+  simp only [hbarQ, hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv']
   field_simp
   ring
 

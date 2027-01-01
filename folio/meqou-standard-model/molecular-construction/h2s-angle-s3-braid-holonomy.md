@@ -1,4 +1,4 @@
-*The bond-angle residual of $\mathrm{H_2S}$ — the opening $\Delta\theta \approx +2.1^\circ$ of the H–S–H angle above the pure-$p$ base $\theta_0 = 90^\circ$ — equals the $q$-deformed Chern–Simons holonomy (the monodromy phase around the singular fibre $\zeta_\ell$) of the chiral $3p_z$ lone-pair braid $\beta_{3p_z}$ on the chirality cell — the signed-content-zero standard Wedderburn block $V_{(2,1)}$ (the $q$-Dirac kernel $D_q^2(\lambda)=0$):*
+*Let $\Delta\theta_{\mathrm{H_2S}} \approx +2.1^\circ$ denote the opening of the H--S--H bond angle above the pure-$p$ base $\theta_0 = 90^\circ$. This residual is conjectured to equal the $q$-deformed Chern--Simons holonomy (the monodromy phase around the singular fibre $\zeta_\ell$) of the chiral $3p_z$ lone-pair braid $\beta_{3p_z}$ evaluated on the chirality cell $V_{(2,1)}$, the standard Wedderburn block of signed content zero (equivalently, the $q$-Dirac kernel $D_q^2(\lambda)=0$):*
 
 $$
   \Delta\theta_{\mathrm{H_2S}}
@@ -7,7 +7,7 @@ $$
         \mathrm{tr}_{M,(2,1)}\bigl(\beta_{3p_z}\bigr)\Bigr].
 $$
 
-*Equivalently, $\Delta\theta$ is the bar-anti-symmetric ($P_{\mathrm{skew}}$, odd-in-$h$) part of the chiral lone's S$^3$ braid holonomy. This is the chiral channel the framework otherwise projects away. It vanishes for the bar-symmetric (self-dual, palindromic) lone pairs of $\mathrm{H_2O}$, which is why $\mathrm{H_2O}$ carries no chiral holonomy term beyond its bar-symmetric $sp^3$ rehybridization.*
+*Equivalently, $\Delta\theta$ is the bar-anti-symmetric ($P_{\mathrm{skew}}$, odd-in-$h$) part of the chiral lone pair's $S^3$ braid holonomy. This is the chiral channel the framework otherwise projects away. It vanishes for the bar-symmetric (self-dual, palindromic) lone pairs of $\mathrm{H_2O}$, which is why $\mathrm{H_2O}$ carries no chiral holonomy term beyond its bar-symmetric $sp^3$ rehybridization.*
 
 **Concrete realisation**
 

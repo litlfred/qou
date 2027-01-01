@@ -28,7 +28,16 @@
     "papers/meqou-annexes/blocks/prop-quark-top-row-from-weight-symmetry",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
     "papers/meqou-standard-model/blocks/def-photon",
-    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger"
+    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/meqou-empirics/blocks/conj-lepton-equipartition",
+    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/conj-cottingham-np-split",
+    "papers/meqou-empirics/blocks/ident-type-b-higgs-pole-split",
+    "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point",
+    "papers/meqou-empirics/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture"
+  ],
+  "cites": [
+    "references/codata2022"
   ],
   "tags": [
     "introduction",

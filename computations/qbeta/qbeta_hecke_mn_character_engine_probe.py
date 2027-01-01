@@ -427,7 +427,13 @@ def main() -> int:
         for name, passed, detail in RESULTS:
             wb.add_assertion(name, "1" if passed else "0", "1", "0",
                              source=detail or None)
-        wb.save()
+        wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "symbolic Murnaghan-Nakayama Hecke character engine in indeterminate q; "
+                "never evaluates a numerical q0"
+            ),
+        })
         print("witness written")
     except Exception as exc:  # pragma: no cover
         print(f"witness NOT written ({exc.__class__.__name__}: {exc})")

@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:knot-mass-formula-unified",
+  interprets: "ident:mass-endomorphism-tower",
   label: "rem:np-discrepancy-resolution",
   title:
     "n/p discrepancy resolution: calibration-dependent, not structural",
@@ -13,5 +13,5 @@ export default remark({
     "beta-decay",
     "interpretation",
   ],
-  uses: ["conj:knot-mass-formula-unified"],
+  uses: ["ident:mass-endomorphism-tower"],
 });

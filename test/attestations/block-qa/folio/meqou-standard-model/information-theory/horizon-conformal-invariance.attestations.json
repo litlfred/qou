@@ -65,6 +65,21 @@
         "reviewed_at": "2026-12-11T15:36:48.133Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "horizon_conformal_invariance_statement (HorizonConformalInvarianceStatement.lean:44-66): unit-stable submodule N with lambda N = N, equal quotients, membership invariance, pointwise vanishing of unit multiples; matches statement with the O(U)-module hypothesis now stated; proof explains the lambda^-1 argument. Axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "052b604b922f",
+          "ts": "a219da9f654d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against HorizonConformalInvarianceStatement.lean :: QOU.horizon_conformal_invariance_statement: unit-stable O(U)-submodule Gamma(U, A_0) satisfies lambda Gamma(U, A_0) = Gamma(U, A_0), invariant quotients, and conformal invariance of the jet horizon locus H on U.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "proof-statement-integrity": [

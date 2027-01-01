@@ -189,22 +189,25 @@ end Ring
 
 /-! ## Field forms (`q ≠ 0`, `q⁻¹`) -/
 
-section Field
+section RingDivForms
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `brunnianW3_trace` over a field. -/
-theorem brunnianW3_trace_div (q : K) (hq : q ≠ 0) :
+local notation "ri" => Ring.inverse
+
+/-- `brunnianW3_trace` in explicit `Ring.inverse` factor form over any commutative ring. -/
+theorem brunnianW3_trace_div (q : K) (hq : IsUnit q) :
     (brunnianW3 q).trace
-      = -(q^4 - q^2 + 1) * (q^8 - 2*q^6 - 2*q^2 + 1) / q^6 := by
-  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv, inv_pow] using brunnianW3_trace q hq.isUnit
+      = -(q^4 - q^2 + 1) * (q^8 - 2*q^6 - 2*q^2 + 1) * ri (q ^ 6) := by
+  rw [← Ring.inverse_pow]
+  exact brunnianW3_trace q hq
 
-/-- `deficitA3_eq_closed_form` over a field: `D₃ = h⁴ (h²+3)/(h²+4)` for `q ≠ 0`, `q² + 1 ≠ 0`. -/
-theorem deficitA3_eq_closed_form_div (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    deficitA3 q = (hval q) ^ 4 * ((hval q) ^ 2 + 3) / ((hval q) ^ 2 + 4) := by
-  rw [div_eq_mul_inv, ← Ring.inverse_eq_inv]
-  exact deficitA3_eq_closed_form q hq.isUnit h2.isUnit
+/-- `deficitA3_eq_closed_form` over any commutative ring:
+`D₃ = h⁴ (h²+3) · (h²+4)⁻¹` for units `q`, `q² + 1`. -/
+theorem deficitA3_eq_closed_form_div (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    deficitA3 q = (hval q) ^ 4 * ((hval q) ^ 2 + 3) * ri ((hval q) ^ 2 + 4) :=
+  deficitA3_eq_closed_form q hq h2
 
-end Field
+end RingDivForms
 
 end QOU.MassTheory.BrunnianWordN3

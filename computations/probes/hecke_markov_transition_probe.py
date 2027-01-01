@@ -164,35 +164,35 @@ def main() -> int:
         .add_assertion(
             name="transition_probabilities_sum_to_one",
             computed=p_sum_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit="|p_+ + p_- − 1|",
             source="prop:hecke-markov-transition (ii).",
         )
         .add_assertion(
             name="transition_probabilities_ratio_equals_q_squared",
             computed=p_ratio_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit="|p_+/p_- − q²|",
             source="prop:hecke-markov-transition (ii).",
         )
         .add_assertion(
             name="transition_p_plus_alt_form",
             computed=p_plus_form_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit="|q/(q+q⁻¹) − q²/(q²+1)|",
             source="prop:hecke-markov-transition (ii) closed form.",
         )
         .add_assertion(
             name="transition_p_minus_alt_form",
             computed=p_minus_form_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit="|q⁻¹/(q+q⁻¹) − 1/(q²+1)|",
             source="prop:hecke-markov-transition (ii) closed form.",
         )
         .add_assertion(
             name="spectral_idempotents_satisfy_all_identities",
             computed=max_idem_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over {(3), (2,1), (1^3)} × {completeness, "
                 "idempotency e_+, idempotency e_-, orthogonality, "
@@ -210,19 +210,19 @@ def main() -> int:
     print(f"\nWitness: {out}")
     print()
     print("Transition probabilities at q_0:")
-    print(f"  p_+         = {float(p_plus):.12f}")
-    print(f"  p_-         = {float(p_minus):.12f}")
-    print(f"  p_+ + p_-   = {float(p_plus + p_minus):.12f}  (residue {float(p_sum_residue):.2e})")
-    print(f"  p_+/p_-     = {float(p_plus / p_minus):.12f}  (vs q² = {float(q*q):.12f})")
+    print(f"  p_+         = {mp.nstr(p_plus, 13)}")
+    print(f"  p_-         = {mp.nstr(p_minus, 13)}")
+    print(f"  p_+ + p_-   = {mp.nstr(p_plus + p_minus, 13)}  (residue {mp.nstr(p_sum_residue, 3)})")
+    print(f"  p_+/p_-     = {mp.nstr(p_plus / p_minus, 13)}  (vs q² = {mp.nstr(q*q, 13)})")
     print()
     print("Spectral idempotents per rep (matrix-entry residues):")
     for r in per_rep:
         print(f"  {r['shape']:<12} dim={r['dim']}:")
-        print(f"    e_+ + e_-  = I:   {float(mp.mpf(r['completeness_e_plus_plus_e_minus_minus_I'])):.2e}")
-        print(f"    e_+² = e_+:        {float(mp.mpf(r['idempotency_e_plus_sq_minus_e_plus'])):.2e}")
-        print(f"    e_-² = e_-:        {float(mp.mpf(r['idempotency_e_minus_sq_minus_e_minus'])):.2e}")
-        print(f"    e_+ · e_- = 0:     {float(mp.mpf(r['orthogonality_e_plus_times_e_minus'])):.2e}")
-        print(f"    σ = q·e_+ − q⁻¹·e_-: {float(mp.mpf(r['spectral_reconstruction_residue'])):.2e}")
+        print(f"    e_+ + e_-  = I:   {mp.nstr(mp.mpf(r['completeness_e_plus_plus_e_minus_minus_I']), 3)}")
+        print(f"    e_+² = e_+:        {mp.nstr(mp.mpf(r['idempotency_e_plus_sq_minus_e_plus']), 3)}")
+        print(f"    e_-² = e_-:        {mp.nstr(mp.mpf(r['idempotency_e_minus_sq_minus_e_minus']), 3)}")
+        print(f"    e_+ · e_- = 0:     {mp.nstr(mp.mpf(r['orthogonality_e_plus_times_e_minus']), 3)}")
+        print(f"    σ = q·e_+ − q⁻¹·e_-: {mp.nstr(mp.mpf(r['spectral_reconstruction_residue']), 3)}")
     return 0
 
 

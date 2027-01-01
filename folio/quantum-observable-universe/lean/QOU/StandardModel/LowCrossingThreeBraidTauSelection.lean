@@ -15,7 +15,7 @@ import QOU.Observations.InhomogeneousLeptonLoopResolvent
 # Complete `≤ 8`-Crossing 3-Braid Hyperbolic Census, Exact `ℤ[X]` Parabolic Spinor Polynomials, and Open Gap-2 Tau Carrier Isolation
 
 Formalizes the algebraic and combinatorial foundations for **Closing Open Gap 2 (Option 2A Primary)**
-and bean `qou-r0dn`, strictly over generic `[CommRing R]`, `[Field K]`, and `[LinearOrder K] +
+and bean `qou-r0dn`, strictly over generic `[CommRing R]` and `[CommRing K] + [LinearOrder K] +
 [IsStrictOrderedRing K]` (`§7c`: zero `ℝ`, zero empirical literals, zero `sorry`, zero custom
 axioms).
 
@@ -826,16 +826,16 @@ end ParabolicSpinorAlgebra
 
 section GenerationThreeLoopResolvent
 
-variable {ι K : Type*} [Field K]
+variable {ι K : Type*} [CommRing K]
 
 /-- Generation-3 (`k = 3`) inhomogeneous Borel-resummed loop resolvent extending
 `QOU.Observations.InhomogeneousLeptonLoopResolvent.InhomogeneousLoopResolvent` (`#9213`):
 `W₃(X; q) = W_alg(X; q) + ℏ_q⁻³ Vol(X) · (1 + c_tors(X) ℏ_q + c₂(X) ℏ_q²)`. -/
-def singPartGen3 (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
-  (hbarQ q ^ 3)⁻¹ * R.vol X * (1 + R.cTors X * hbarQ q + R.cTwo X * hbarQ q ^ 2)
+noncomputable def singPartGen3 (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
+  Ring.inverse (hbarQR q ^ 3) * R.vol X * (1 + R.cTors X * hbarQR q + R.cTwo X * hbarQR q ^ 2)
 
 /-- Full generation-3 inhomogeneous loop functional `W₃(X; q) = W_alg(X; q) + singPartGen3`. -/
-def evalGen3 (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
+noncomputable def evalGen3 (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
   R.wAlg X q + singPartGen3 R X q
 
 /-- Toroidal / zero-volume vanishing of the generation-3 singular branch (`Vol(X) = 0`, covering
@@ -846,47 +846,53 @@ theorem evalGen3_eq_wAlg_of_vol_zero (R : InhomogeneousLoopResolvent ι K) {X : 
   unfold evalGen3 singPartGen3
   rw [hv, mul_zero, zero_mul, add_zero]
 
-/-- **Generation-3 `O(ℏ_q)` Saddle Recovery Identity:** for `q ≠ 1`,
+/-- **Generation-3 `O(ℏ_q)` Saddle Recovery Identity:** whenever `ℏ_q` is a unit,
 `ℏ_q³ W₃(X; q) - Vol(X) = ℏ_q · (Vol(X) c_tors(X) + ℏ_q (Vol(X) c₂(X) + ℏ_q W_alg(X; q)))`. -/
 theorem hbar_cube_mul_evalGen3_sub_vol (R : InhomogeneousLoopResolvent ι K) (X : ι)
-    {q : K} (hq1 : q ≠ 1) :
-    hbarQ q ^ 3 * evalGen3 R X q - R.vol X =
-      hbarQ q * (R.vol X * R.cTors X + hbarQ q * (R.vol X * R.cTwo X + hbarQ q * R.wAlg X q)) := by
-  have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
-  have hh3 : hbarQ q ^ 3 ≠ 0 := pow_ne_zero 3 hh
+    {q : K} (hh : IsUnit (hbarQR q)) :
+    hbarQR q ^ 3 * evalGen3 R X q - R.vol X =
+      hbarQR q * (R.vol X * R.cTors X + hbarQR q * (R.vol X * R.cTwo X + hbarQR q * R.wAlg X q)) := by
+  have e3 := Ring.mul_inverse_cancel _ (hh.pow 3)
   unfold evalGen3 singPartGen3
   linear_combination
-    (R.vol X * (1 + R.cTors X * hbarQ q + R.cTwo X * hbarQ q ^ 2)) * mul_inv_cancel₀ hh3
+    (R.vol X * (1 + R.cTors X * hbarQR q + R.cTwo X * hbarQR q ^ 2)) * e3
 
 /-- **Exact Tau-to-Muon (`k = 3` vs `k = 2`) Saddle Hierarchy Ratio:**
-Relative to an undressed `CAL-2` muon saddle `(ℏ_q²)⁻¹ Vol(4₁)`, the generation-3 singular saddle
-branch splits identically as `(Vol(K_τ) / Vol(4₁)) · ℏ_q⁻¹ · (1 + c_tors ℏ_q + c₂ ℏ_q²)`. -/
+Relative to an undressed `CAL-2` muon saddle `Ring.inverse (ℏ_q²) * Vol(4₁)`, the generation-3
+singular saddle branch splits identically as
+`(Vol(K_τ) * Ring.inverse Vol(4₁)) · Ring.inverse ℏ_q · (1 + c_tors ℏ_q + c₂ ℏ_q²)`. -/
 theorem tau_to_muon_saddle_ratio (R : InhomogeneousLoopResolvent ι K) (tau : ι)
-    {vol41 q : K} (hq1 : q ≠ 1) (hv41 : vol41 ≠ 0) :
-    singPartGen3 R tau q / ((hbarQ q ^ 2)⁻¹ * vol41) =
-      (R.vol tau / vol41) * (hbarQ q)⁻¹ *
-        (1 + R.cTors tau * hbarQ q + R.cTwo tau * hbarQ q ^ 2) := by
-  have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
-  have hh2 : hbarQ q ^ 2 ≠ 0 := pow_ne_zero 2 hh
-  have e1 := mul_inv_cancel₀ hh
-  have e2 := mul_inv_cancel₀ hv41
+    {vol41 q : K} (hh : IsUnit (hbarQR q)) (hv41 : IsUnit vol41) :
+    singPartGen3 R tau q * Ring.inverse (Ring.inverse (hbarQR q ^ 2) * vol41) =
+      (R.vol tau * Ring.inverse vol41) * Ring.inverse (hbarQR q) *
+        (1 + R.cTors tau * hbarQR q + R.cTwo tau * hbarQR q ^ 2) := by
+  obtain ⟨uh, huh⟩ := hh
+  obtain ⟨uv, huv⟩ := hv41
   unfold singPartGen3
-  simp only [div_eq_mul_inv, mul_inv, inv_inv, ← inv_pow]
-  · linear_combination (vol41*(R.vol tau)*vol41⁻¹^2*(hbarQ q)⁻¹*((hbarQ q)*(hbarQ q)⁻¹
-      + 1)*((hbarQ q)^2*(R.cTwo tau) + (hbarQ q)*(R.cTors tau) + 1)) * e1
-      + (-(R.vol tau)*vol41⁻¹*(hbarQ q)⁻¹*((hbarQ q)*(hbarQ q)⁻¹ - 1)*((hbarQ q)*(hbarQ q)⁻¹
-      + 1)*((hbarQ q)^2*(R.cTwo tau) + (hbarQ q)*(R.cTors tau) + 1)) * e2
+  rw [← huh, ← huv]
+  have h1 : Ring.inverse ((uh : K) ^ 3) = ((uh⁻¹ ^ 3 : Kˣ) : K) := by
+    rw [← Units.val_pow_eq_pow_val, Ring.inverse_unit, inv_pow]
+  have h2 : Ring.inverse ((uh : K) ^ 2) = ((uh⁻¹ ^ 2 : Kˣ) : K) := by
+    rw [← Units.val_pow_eq_pow_val, Ring.inverse_unit, inv_pow]
+  have h3 : Ring.inverse (((uh⁻¹ ^ 2 : Kˣ) : K) * (uv : K)) = ((uh ^ 2 * uv⁻¹ : Kˣ) : K) := by
+    rw [← Units.val_mul, Ring.inverse_unit, _root_.mul_inv_rev, inv_pow, inv_inv, mul_comm]
+  rw [h1, h2, h3, Ring.inverse_unit, Ring.inverse_unit]
+  simp only [Units.val_mul, Units.val_pow_eq_pow_val]
+  have e1 : (uh : K) * (↑uh⁻¹ : K) = 1 := Units.mul_inv uh
+  linear_combination
+    R.vol tau * (↑uv⁻¹ : K) * (↑uh⁻¹ : K) * ((uh : K) * (↑uh⁻¹ : K) + 1) *
+      (1 + R.cTors tau * (uh : K) + R.cTwo tau * (uh : K) ^ 2) * e1
 
 end GenerationThreeLoopResolvent
 
 section OrderedAndRule13aCarrier
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Complex Volume Modulus Lower Bound (`Map B ≥ Map A`):**
-Over any strict ordered field, `vol² ≤ vol² + cs²`, with strict inequality iff `cs ≠ 0` (proving
-algebraically why adding a nonzero Chern–Simons invariant strictly raises any positive bare-volume
-overshoot such as `6₂⁻`, `7₃⁻`, or `7₅⁻`). -/
+Over any strict ordered commutative ring, `vol² ≤ vol² + cs²`, with strict inequality iff `cs ≠ 0`
+(proving algebraically why adding a nonzero Chern–Simons invariant strictly raises any positive
+bare-volume overshoot such as `6₂⁻`, `7₃⁻`, or `7₅⁻`). -/
 theorem complex_volume_sq_ge_real_volume_sq (vol cs : K) :
     vol ^ 2 ≤ vol ^ 2 + cs ^ 2 ∧ (vol ^ 2 < vol ^ 2 + cs ^ 2 ↔ cs ≠ 0) := by
   refine ⟨by linarith [sq_nonneg cs], ?_⟩
@@ -904,7 +910,7 @@ passes within `< 1%` of `m_τ / m_e` under the parameter-free pre-registered `Ma
 `Map B` (`|Vol + i CS|`), or `Map C` (`#9213` 1-loop Reidemeister torsion / inhomogeneous
 loop-resolvent dressings), this zero-instance typeclass isolates the unresolved tau carrier and
 loop-dressing datum without empirical fitting (`0` instances). -/
-class TauHyperbolicThreeBraidCarrierHypothesis (ι K : Type*) [Field K] [LinearOrder K]
+class TauHyperbolicThreeBraidCarrierHypothesis (ι K : Type*) [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] where
   /-- Underlying `#9213` inhomogeneous loop-resolvent datum. -/
   resolvent : InhomogeneousLoopResolvent ι K
@@ -920,25 +926,26 @@ class TauHyperbolicThreeBraidCarrierHypothesis (ι K : Type*) [Field K] [LinearO
   vol_tau_pos : 0 < resolvent.vol tauCarrier
 
 /-- **Conditional Electron-Normalized Tau Ratio Expansion:**
-Under `TauHyperbolicThreeBraidCarrierHypothesis`, for every `q > 1`, clearing `ℏ_q³` from the
-electron-normalized ratio `W₃(τ; q) / W(e; q)` recovers `Vol(τ)` up to an explicit `O(ℏ_q)`
-remainder determined by `c_tors(τ)`, `c₂(τ)`, and `W_alg(τ; q)`. -/
+Under `TauHyperbolicThreeBraidCarrierHypothesis`, for every `q > 1` with `ℏ_q` a unit, clearing
+`ℏ_q³` from the electron-normalized ratio `W₃(τ; q) * Ring.inverse (W(e; q))` recovers `Vol(τ)` up
+to an explicit `O(ℏ_q)` remainder determined by `c_tors(τ)`, `c₂(τ)`, and `W_alg(τ; q)`. -/
 theorem conditional_tau_electron_ratio_hbar_cube_decomp {ι : Type*}
-    [ctx : TauHyperbolicThreeBraidCarrierHypothesis ι K] {q : K} (hq : 1 < q) :
-    hbarQ q ^ 3 *
-        (evalGen3 ctx.resolvent ctx.tauCarrier q /
-          ctx.resolvent.eval ctx.electron q) -
+    [ctx : TauHyperbolicThreeBraidCarrierHypothesis ι K] {q : K}
+    (hq : 1 < q) (hh : IsUnit (hbarQR q)) :
+    hbarQR q ^ 3 *
+        (evalGen3 ctx.resolvent ctx.tauCarrier q *
+          Ring.inverse (ctx.resolvent.evalR ctx.electron q)) -
       ctx.resolvent.vol ctx.tauCarrier =
-      hbarQ q *
+      hbarQR q *
         (ctx.resolvent.vol ctx.tauCarrier * ctx.resolvent.cTors ctx.tauCarrier +
-          hbarQ q *
+          hbarQR q *
             (ctx.resolvent.vol ctx.tauCarrier * ctx.resolvent.cTwo ctx.tauCarrier +
-              hbarQ q * ctx.resolvent.wAlg ctx.tauCarrier q)) := by
-  have heval_e : ctx.resolvent.eval ctx.electron q = 1 := by
-    rw [ctx.resolvent.eval_eq_wAlg_of_vol_zero ctx.vol_electron_zero q,
+              hbarQR q * ctx.resolvent.wAlg ctx.tauCarrier q)) := by
+  have heval_e : ctx.resolvent.evalR ctx.electron q = 1 := by
+    rw [ctx.resolvent.evalR_eq_wAlg_of_vol_zero ctx.vol_electron_zero q,
       ctx.wAlg_electron_unit q hq]
-  rw [heval_e, div_one]
-  exact hbar_cube_mul_evalGen3_sub_vol ctx.resolvent ctx.tauCarrier hq.ne'
+  rw [heval_e, Ring.inverse_one, mul_one]
+  exact hbar_cube_mul_evalGen3_sub_vol ctx.resolvent ctx.tauCarrier hh
 
 end OrderedAndRule13aCarrier
 

@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[maximal torus]{#maximal-torus} $T$. The $T$-action extends to the non-commutative de Rham forms $\Omega^k(A)$, inducing a $\mathbb{Z}$-grading by weights. Let $\mathrm{wt}_0$ and $\mathrm{wt}_{\neq 0}$ denote the projections onto the weight-zero and non-zero-weight summands, respectively. This gives the **:defterm[weight decomposition]{#weight-decomposition}**, where every form $\alpha$ splits uniquely:
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) with [maximal torus](#def:maximal-torus) $T$. The $T$-action extends to the non-commutative de Rham forms $\Omega^k(A)$, inducing a $\mathbb{Z}$-grading by weights. Let $\mathrm{wt}_0$ and $\mathrm{wt}_{\neq 0}$ denote the projections onto the weight-zero and non-zero-weight summands, respectively. This gives the **:defterm[weight decomposition]{#weight-decomposition}**, where every form $\alpha$ splits uniquely:
 
 ```tex
 \begin{equation}\label{eq:weight-decomposition-cd}

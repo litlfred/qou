@@ -4,4 +4,4 @@
 
 - *$R = \mathbb{R}$: archimedean $|\cdot|_\infty$, image $\mathbb{R}_{\geq 0}$;*
 - *$R = \mathbb{Q}_p$: $p$-adic $|\cdot|_p$, image $\{p^{-n}\} \cup \{0\}$;*
-- *$R = \mathbb{F}_p$: the only absolute value is the trivial one, $|x| = 1$ for $x \neq 0$, image $\{0, 1\}$. Then $E(\lambda, q)$ exists and records only whether $u_\lambda(q)$ vanishes, so it induces no energy ordering beyond that dichotomy.* $\square$
+- *$R = \mathbb{F}_p$: the only absolute value is the trivial one, $|x| = 1$ for $x \neq 0$, image $\{0, 1\}$. Then $E(\lambda, q)$ exists and records only whether $u_\lambda(q)$ vanishes, so it induces no energy hierarchy beyond that dichotomy.* $\square$

@@ -1084,6 +1084,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md:5-13,42-50 still typesets the identical 1/alpha_EM display equation twice and restates the comparison table in closing prose."
+      },
+      {
+        "field_hash": {
+          "md": "9e3543d5b24b",
+          "ts": "69cdc0b828f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Deleted the duplicate 1/alpha_EM display equation (lines 42-50) and the redundant post-table restatement paragraph (line 62)."
       }
     ],
     "trap-performed-warmth": [
@@ -1169,6 +1183,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md:62 still closes 'The additive form provides the cleanest structure... Every factor maps to a known geometric or topological invariant of Bring's surface.'"
+      },
+      {
+        "field_hash": {
+          "md": "9e3543d5b24b",
+          "ts": "69cdc0b828f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Removed superlative 'cleanest structure / Every factor maps...' closer and neutralized the bold table status cell to reflect conditional items (i)-(iv)."
       }
     ],
     "trap-nonspeakable": [
