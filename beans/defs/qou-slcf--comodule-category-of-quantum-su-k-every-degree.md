@@ -9,7 +9,7 @@ tags:
     - axioms
     - coordinate-free
 created_at: 2027-01-01T14:25:00Z
-updated_at: 2027-01-01T18:45:00Z
+updated_at: 2027-01-01T17:46:00Z
 parent: qou-sdgk
 ---
 

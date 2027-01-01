@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-01T18:45:00Z
+updated_at: 2027-01-01T17:46:00Z
 parent: qou-x2v3
 ---
 
@@ -144,7 +144,7 @@ Owner, verbatim: **"unpause 29 dec hold"**. All open items above may be worked. 
 
 **2027-01-01, 17:15Z.** #22498 (product of two universes) at 6a22f6f404, recheck pending: value of a labelled closure is the product of the factors' values (also for finite families and sums of coupons); labelledMass_eq_closure: colour factor times weak mass is the closure with the colour channel inserted. Not proved there: that the channel is the three-strand singlet, and its scalar.
 
-### State of the target, 2027-01-01, 18:45Z (session_01EucfRoDDZKZe7AcLxLm1US)
+### State of the target, 2027-01-01, 17:45Z (session_01EucfRoDDZKZe7AcLxLm1US)
 
 Three stacked drafts on #22497: #22500 (W0, W1 step), #22506 (exterior powers), #22519 (independent strands), and then #22525, the assembly. All need the independent Lean check; no full QOU build was run. #22525 contains four files of #22498 unchanged, so #22498 should land first.
 
