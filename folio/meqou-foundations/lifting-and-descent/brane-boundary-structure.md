@@ -5,6 +5,6 @@ Let $n \geq 1$. The defining boundary $\partial A_n$ ([brane boundary](#def:bran
 $$
   \mathrm{codim}_{\mathbb{R}}\!\left(\partial A_n \subset \mathcal{S}_n\right) \geq 2.
 $$
-3. **Descent projection.** The :refterm[descent projection]{#descent-involution} $\hat{\tau}_{n-1} = \ell_{n-1} \circ \mathfrak{d}_{n}$ ([descent projection](#def:descent-involution)) is an idempotent endomorphism of $\mathrm{End}_{\mathbf{C}}(A_{n})$. Its fixed part is its image, the descended subalgebra of endomorphisms of the form $\ell_{n-1} \circ \beta \circ r_n$ with $\beta \in \mathrm{End}_{\mathbf{C}}(A_{n-1})$.
+3. **Descent projection.** The :refterm[descent projection]{#descent-involution} $\hat{\tau}_{n-1} = \ell_{n-1} \circ \mathfrak{d}_{n}$ ([descent projection](#def:descent-involution)) is an idempotent endomorphism of $\mathrm{End}_{\mathbf{C}}(A_{n})$. Its fixed part is its image, the descended subalgebra of endomorphisms of the form $\ell_{n-1} \circ \beta \circ r_n$ with $\beta \in \mathrm{End}_{\mathbf{C}}(A_{n-1})$. Here $\ell_{n-1}$ acts on endomorphisms by $\beta \mapsto \ell_{n-1} \circ \beta \circ r_n$.
 
 Whether the invariant degree-one generators of the boundary form a simple object is settled [separately](#prop:brane-boundary-exceptional-object), and the archimedean chirality reading is a remark.

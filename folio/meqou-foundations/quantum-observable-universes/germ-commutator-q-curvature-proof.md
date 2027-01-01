@@ -16,4 +16,4 @@ Expanding, the constant and linear terms are the same in both orders, and $F_q =
 
 *Consequence 2.* Exchanging the observers replaces $[w_1, w_2]$ by $[w_2, w_1] = -[w_1, w_2]$, so the curvature changes sign, as a $2$-form evaluated on a loop with reversed orientation should.
 
-*Remark.* Over a commutative ring every commutator is zero, so the germ curvature vanishes identically: the non-commutativity of the germ algebra is what makes a nonzero $q$-curvature possible, and it promotes the parallelogram's $\delta q(p)$ to the kinematic half of how the :refterm[aether deformation parameter]{#aether-parameter} $q$ evolves locally at a point. $\square$
+*Remark.* Over a commutative ring every commutator is zero, so the germ curvature vanishes identically: the non-commutativity of the germ algebra is what makes a nonzero $q$-curvature possible. $\square$

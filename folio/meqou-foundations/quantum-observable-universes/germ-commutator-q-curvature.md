@@ -24,9 +24,8 @@ local disagreement between two observers *is* the curvature of the
 $q$-flat connection on the infinitesimal loop they trace. Two structural
 consequences follow.
 
-1. **Agreement $\iff$ flatness.** The observers agree
-   ($[w_1, w_2] = 0$) iff the curvature vanishes,
-   $K = F_q = 0$, the boson / $q$-flat case.
+1. **Agreement $\iff$ flatness.** The observers agree on every state
+   ($[w_1, w_2] = 0$) iff $K = F_q = 0$, the $q$-flat case.
 2. **Antisymmetry.** Swapping the two observers negates the curvature,
    $F_q \mapsto -F_q$: the curvature is a genuine $2$-form on the loop.
 
