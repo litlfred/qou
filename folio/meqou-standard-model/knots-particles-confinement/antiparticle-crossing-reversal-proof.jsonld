@@ -19,8 +19,7 @@
     "papers/meqou-standard-model/blocks/def-coulomb-charge",
     "papers/meqou-standard-model/blocks/def-antiparticle",
     "papers/meqou-standard-model/blocks/def-categorical-proton",
-    "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
-    "papers/meqou-standard-model/blocks/def-vacuum-volume-scale"
+    "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity"
   ],
   "text": "antiparticle-crossing-reversal-proof.md",
   "provenance": "authored"
