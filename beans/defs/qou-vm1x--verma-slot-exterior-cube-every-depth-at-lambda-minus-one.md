@@ -63,3 +63,9 @@ Carl tapped "Paper and Lean PR" (08:00Z). PR #21499 (stacked on #20405, ready): 
 
 ## 2026-12-29 tracker hygiene (qou-w3yy)
 Re-pointed `parent` from task `qou-nyo9` to nearest legal ancestor `qou-mfx2` (`task` cannot have a `task` parent).
+
+## 2027-01-01: where the bad q lie (claimed by the mass-tower thread)
+Preregistered probe, files /mnt/project-files/verma-cube-bad-q-2027-01-01/ (RESULT.md).
+- Smallest bad real q at odd depth falls toward 1 (1.556, 1.445, 1.373, 1.126, 1.113 at depths 5 to 13), so no interval bound settles q0 ∉ Z.
+- Exact: at depths 3 to 11 each determinant numerator has leading and trailing coefficient ±1, so no rational q ≠ ±1 is in Z there. Open: prove this at every depth (the naive q → 0 argument cancels at order 0).
+- The comparison with q0 stays separate from any proof.
