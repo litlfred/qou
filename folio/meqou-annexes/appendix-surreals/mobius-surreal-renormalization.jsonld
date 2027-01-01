@@ -15,7 +15,7 @@
   "title": "Möbius energy as a difference of infinite surreals",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-mobius-energy",
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus",
     "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-mobius-energy",

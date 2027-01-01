@@ -1,4 +1,4 @@
-For $w < w_0$ the [Demazure-fiber functional](#prop:demazure-fiber-markov-trace)
+For $w < w_0$ the [Demazure-fiber functional](#meqou-foundations:prop:demazure-fiber-principal-specialisation)
 $T^{\mathrm{Dem}}(\lambda; w)$ is $y_\lambda$ times a share of the tableaux of shape $\lambda$. By
 [the formula for standard column sequences](#prop:demazure-standard-columns), $D_w(\lambda)$ is the
 sum of $x^T$ over a set $B_w$ of tableaux, and $B_w \subseteq B_{w_0}$.

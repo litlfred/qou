@@ -10,7 +10,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:eightfold-open-problems",
   title: "Open problems",
-  interprets: "prop:schur-weyl-eightfold",
+  interprets: "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
   lean: {
     ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10",
   },
@@ -31,9 +31,9 @@ export default remark({
     "prop:color-su3-from-g2",
     "prop:fano-symmetries-lift-to-octonions",
     "prop:octahedral-quartic-pencil",
-    "prop:schur-weyl-eightfold",
+    "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
     "rem:flavor-charge-assignments",
-    "prop:quantum-weight-multiplicities",
+    "meqou-foundations:prop:quantum-group-weight-multiplicities",
     "prop:quantum-modules-no-symmetry",
     "meqou-foundations:prop:quantum-schur-weyl-duality",
     "meqou-foundations:prop:weyl-module-dimension",

@@ -14,8 +14,8 @@
   "kind": "proof",
   "title": "Proof of LP dual stability of the confined optimum",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-lp-duality-ordered-ring",
-    "papers/meqou-annexes/blocks/prop-ordered-ring-farkas",
+    "papers/meqou-foundations/blocks/thm-lp-duality-ordered-ring",
+    "papers/meqou-foundations/blocks/prop-ordered-ring-farkas",
     "papers/meqou-standard-model/blocks/prop-lp-dual-stability",
     "papers/meqou-standard-model/blocks/def-lp-stable"
   ],

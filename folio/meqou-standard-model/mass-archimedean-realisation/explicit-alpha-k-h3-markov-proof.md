@@ -1,6 +1,6 @@
 A trace on $H_3(R,q)$ is fixed by three numbers: its values on $\mathbf{1}$, $\sigma_1$ and
 $\sigma_1\sigma_2$. These are the three classes that survive in the cocentre
-([explicit $H_3$ pages](#prop:spectral-sequence-h3-explicit)). The proof reduces each
+([explicit $H_3$ pages](#meqou-foundations:prop:hecke-h3-cocenter-length-filtration)). The proof reduces each
 representative $r_k$ to these classes, using only cyclicity, the braid relation and the
 Hecke relation. Those reductions give the two structural statements, which hold for every
 trace. The Markov property then fixes the three class values as $1, z, z^2$, and the

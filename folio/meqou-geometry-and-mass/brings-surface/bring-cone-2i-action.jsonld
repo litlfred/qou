@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-quaternion-conjugation-orientation",
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-reflection-parity",
-    "papers/meqou-annexes/blocks/prop-braid-chirality-blind-to-hypercharge-sign"
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign"
   ],
   "tags": [
     "brings-surface",

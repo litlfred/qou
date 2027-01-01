@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "meqou-standard-model:prop:diagram-fold-fixed-subgroup",
+    "meqou-foundations:prop:coxeter-diagram-involution-fixed-subgroup",
     "meqou-standard-model:prop:reverse-crystal-bar-image",
   ],
   cites: [

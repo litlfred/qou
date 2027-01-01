@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Birthdays as sign-sequence lengths, and properties of the grading",
   "uses": [
-    "papers/meqou-annexes/blocks/def-birthday-grading"
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-birthday-grading",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
   "text": "birthday-grading-remark.md",
   "provenance": "authored"
 }

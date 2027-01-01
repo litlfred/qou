@@ -33,7 +33,7 @@ of freedom that survive on-shell quotient by
 $\star_q F_\nabla = F_\nabla$ and gauge invariance
 $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(A)) = 0$ —
 namely the three Wedderburn blocks (sym, std, alt) of
-$H_3(R, q)$ ([three parameters from Wedderburn](#prop:three-parameters-wedderburn)).*
+$H_3(R, q)$ ([three parameters from Wedderburn](#meqou-foundations:prop:hecke-three-strand-wedderburn)).*
 
 **Allowed substitutions**
 
