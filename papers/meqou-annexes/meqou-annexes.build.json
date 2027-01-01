@@ -1,11 +1,11 @@
 {
   "$schema": "folio-paper-pdf-build/v1",
   "paper": "meqou-annexes",
-  "state": "published",
-  "reason": "",
-  "attemptedCommit": "10824ca36f500fe4c185c103add82473d4b8392d",
-  "attemptedCommitDate": "2027-01-01T15:45:35-05:00",
-  "runUrl": "https://github.com/litlfred/qou/actions/runs/53197450386",
+  "state": "failed",
+  "reason": "refusing to publish: errors=4 undefined-refs=0 (bibliography: main.bbl errors=0 undefined-citations=0, warn only)",
+  "attemptedCommit": "66fc25bc50b8eb7c48d6176837fd14cc0540b2db",
+  "attemptedCommitDate": "2027-01-01T16:47:38-05:00",
+  "runUrl": "https://github.com/litlfred/qou/actions/runs/53204600360",
   "lastGood": {
     "$schema": "folio-paper-pdf/v1",
     "paper": "meqou-annexes",

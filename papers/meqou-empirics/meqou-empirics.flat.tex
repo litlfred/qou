@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4676,7 +4676,7 @@ The third group answers three questions: how a nucleon shares its bonds, how the
 
 \textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two conjectures follow: \hyperref[conj:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[conj:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[def:em-coupling-form-b-additive]{Form B} is a definition, the zero-defect truncation for $\alpha_{\mathrm{EM}}$, and \hyperref[prop:form-b-two-loop-exclusive]{it excludes the two-loop conjecture}.
 
-\textbf{Masses.} \hyperref[def:muon-lepton-relation]{The muon relation} is a choice of the model, and \hyperref[prop:muon-law-and-its-unit]{what is proved about it} is that it amounts to a choice of unit. Its ring form, the proton assembly, the cone sum and four related identities are proved over a commutative ring. Two remarks explain the factor $1/\hbar_q^2$ through \hyperref[rem:hbar-square-cone-jackson]{a Jackson cone} and \hyperref[rem:cone-nonabelian-stokes]{non-abelian Stokes}.
+\textbf{Masses.} \hyperref[def:muon-lepton-relation]{The muon relation} is a choice of the model, and \hyperref[prop:muon-law-and-its-unit]{what is proved about it} is that it amounts to a choice of unit. The choice consists of six assumptions: \hyperref[prop:muon-dressing-not-fixed]{the dressing} fixes neither its letters nor their weight, and \hyperref[prop:muon-word-and-step-independent]{the muon's word and its step from the electron} are independent, while \hyperref[prop:muon-law-form-fixes-letters]{the form of the law} fixes the letters. \hyperref[def:lepton-equipartition]{Lepton equipartition}, which chooses the tau mass, \hyperref[prop:equipartition-not-from-symmetry]{does not follow from the symmetry of the generations}. The muon relation's ring form, the proton assembly, the cone sum and four related identities are proved over a commutative ring. Two remarks explain the factor $1/\hbar_q^2$ through \hyperref[rem:hbar-square-cone-jackson]{a Jackson cone} and \hyperref[rem:cone-nonabelian-stokes]{non-abelian Stokes}.
 
 \textbf{Custodial $\mathrm{SU}(2)_C$ Pell exhaustion, oblique $(S, T, U)$, and the $13$-observable $Z$-pole EWPO suite.} Across arbitrary scalar multiplets $(2I_k, 2Y_k) = (J_k, H_k)$, the tree-level custodial ratio obeys the exact Pell decomposition $\rho_0 =\allowbreak{} 1 +\allowbreak{} [\sum ((J_k +\allowbreak{} 1)^2 -\allowbreak{} 3 H_k^2 -\allowbreak{} 1)v_k^2]/[\sum 2 H_k^2 v_k^2]$, preserving $\rho_0 = 1$ automatically for singlets, any number of doublets, and custodial septets while proving opposite-sign violations for real triplets ($v_3^{\mathrm{real}} \le\allowbreak{} 3.215\;\mathrm{GeV}$) and complex triplets ($v_3^{\mathrm{complex}} \le\allowbreak{} 1.375\;\mathrm{GeV}$ at $95\%$ CL). For extra chiral generations, $6\pi\,\Delta S_{\mathrm{gen}} =\allowbreak{} N_{\mathrm{extra}}(r_V +\allowbreak{} 1)$ rises monotonically with color rank ($+2.52\sigma$ at $r_V = 3$ up to $+5.71\sigma$ at $r_V = 9$). Specializing downstream to $(3, 3, 1)$ with zero-fit analytic radiative formulas across $13$ LEP/SLD/LHC $Z$-pole electroweak observables gives $S = T = U = 0$ (all within $0.40\sigma$), $\sin^2\theta_{\mathrm{eff}}^\ell =\allowbreak{} 0.231540$ ($+0.24\sigma$), $A_\ell = 0.14688$ ($-0.60\sigma$), $A_b = 0.93459$ ($+0.58\sigma$), $R_\ell = 20.741$ ($-1.04\sigma$), $R_b = 0.21621$ ($-0.12\sigma$), and $R_c = 0.17125$ ($-0.28\sigma$), while recording the classic $+2.10\sigma$ $A_{\mathrm{FB}}^{0,b}$ pull and $+2.55\sigma$ $\Gamma_Z$ non-$m_t^2$ bosonic remainder.
 
@@ -4705,14 +4705,18 @@ The three ports are proved (the $(3,3)$ density web). For bonds, the minimum is 
 \begin{conjecture}[{A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)}]
   \label{conj:bond-share-is-contact-count}
   \blockannot[drafted]{conj:bond-share-is-contact-count}{QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount}{meqou-empirics/observations/bond-share-is-contact-count.md}
-  \uses{meqou-standard-model:conj:three-strand-port-cap}
-Every nuclear bond carries one share $s$, fixed by the saturated (bulk) port budget, whatever the degrees of the two nucleons it joins. A nucleon with $d$ contacts then hands out total share $d\,s$.
+  \uses{meqou-standard-model:conj:three-strand-port-cap, meqou-standard-model:prop:bond-share-closed-strands}
+Every nuclear bond carries one share $s$, the same as in the bulk, whatever the degrees of the two nucleons it joins. A nucleon with $d$ contacts then hands out total share $d\,s$.
 
 Under the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} a nucleon of degree at least three always hands out total share three, so the pair part of the binding has no surface term. Under this conjecture a fully surrounded nucleon hands out the bulk budget and every nucleon with fewer contacts hands out strictly less; both are proved.
 
-\textbf{What the trace decides.} Read as the factor a bond puts on the Markov trace, degree independence is a theorem on every forest of bonds and false on a bond that closes a cycle (\href{../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md}{tree and cycle bonds}). That a bond of the scored network, most of whose bonds close cycles, keeps the bulk share is therefore not derived from the trace.
+\textbf{What the trace decides.} Read as the factor a bond puts on the Markov trace of all the bonds together, degree independence is a theorem on every forest of bonds and false on a bond that closes a cycle (\href{../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md}{tree and cycle bonds}). Read one bond at a time, on a group of strands closed to the vacuum, it holds for every bond in groups of one size: the share depends only on the number of strands in the group, and not on $q$ or on the other bonds of the two nucleons. It is $\tfrac12$ exactly when the group has four strands.
 
-\textbf{Named choice: the bulk share is a six-port budget.} In the FCC bulk a nucleon has twelve contacts. The scored row gives every bond the share $s = 1/2$, which is a budget of six ports, one fundamental port per bond, over twelve contacts. No result in the corpus derives that budget, so the share $1/2$ is a named choice. Premises (P1) and (P2) of the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} force the budget three instead: a saturated placement with equal shares has $12\,s = 3$, so $s = 1/4$, and no such placement realises $s = 1/2$. The row's edges (budget six) and its capped cells (budget three) therefore rest on different port budgets.
+\textbf{Named choice: a bond is read on a closed tetrahedron.} The scored row gives every bond the share $s = \tfrac12$. For a bond that lies in a tetrahedron this follows from one combined choice: the bond is read on four strands, one from each corner, closed to the vacuum, by the plain trace. In the FCC bulk every bond lies in exactly two tetrahedra, and both give $\tfrac12$, so it does not matter which of the two is used. That the group is a tetrahedron, with one strand from each corner, is not derived. The same bond also lies in two octahedra, and six strands would give $\tfrac25$. The strands here carry no orientation: a bond made of one oriented strand is not colour-neutral, and this reading is not reconciled with that fact.
+
+A bond that lies in no tetrahedron is not covered: two strands alone give the share $1$. That the row gives it $\tfrac12$ as well is a second choice.
+
+\textbf{Port budgets.} In the FCC bulk a nucleon has twelve contacts, so the share $\tfrac12$ hands out six bonds' worth. Premises (P1) and (P2) of the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} force three instead: a saturated placement with equal shares has $12\,s = 3$, so $s = \tfrac14$, and no such placement realises $s = \tfrac12$. The row's edges (six) and its capped cells (three) therefore hand out different totals.
 \end{conjecture}
 
 \begin{conjecture}[{The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared}]
@@ -4805,12 +4809,27 @@ The argument uses nothing about the particular values of the shared terms: whate
 \begin{definition}[{Lepton relation for the muon mass}]
   \label{def:muon-lepton-relation}
   \blockannot[drafted]{def:muon-lepton-relation}{QOU.MassTheory.MuonRelation.MuonLeptonRelation}{meqou-empirics/observations/muon-lepton-relation.md}
-  \uses{prop:muon-law-and-its-unit}
+  \uses{prop:muon-law-and-its-unit, prop:muon-dressing-not-fixed, prop:muon-word-and-step-independent, prop:muon-law-form-fixes-letters, meqou-standard-model:def:standard-model}
 \emph{This definition records a choice of the model, not a derived statement.}
 
 The \textbf{muon mass of the model} is fixed by the lepton relation $m_\mu / m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$, with $\hbar_q = 1 - q^{-1}$ and $4_1$ the figure-eight knot, at the $q_0$ fixed by the proton calibration.
 
-The choice is this: the undressed muon has mass $m_e\,\mathrm{Vol}(4_1)$, and any number of letters of the two-letter vacuum ring $uv = q\,vu$ can be added to it, each weighing $q^{-1}$. Given the dressing, the relation is equivalent to that undressed mass (\hyperref[prop:muon-law-and-its-unit]{the muon law and its unit}). Three things in the choice are not derived: that a letter can always be added, that the undressed mass is proportional to the volume of the connector, and that the constant of proportionality is $m_e$. The same rule does not extend to the tau. The connector $\tau e^{-1}$ is also hyperbolic, and the rule would force $m_\tau \le 2\,m_\mu$ (connector monodromies), far below the measured ratio.
+The choice is this: the undressed muon has mass $m_e\,\mathrm{Vol}(4_1)$, and any number of letters of the two-letter vacuum ring $uv = q\,vu$ can be added to it, each weighing $q^{-1}$. Given the dressing, the relation is equivalent to that undressed mass (\hyperref[prop:muon-law-and-its-unit]{the muon law and its unit}). The choice consists of six assumptions, and none of them is derived:
+
+\begin{enumerate}
+  \item \emph{The step.} The muon is read by its step from the electron, whose bundle is the complement of $4_1$, and not by its own word. \hyperref[prop:muon-word-and-step-independent]{The two classes have no relation}.
+  \item \emph{No last letter.} A letter can always be added. \hyperref[prop:muon-dressing-not-fixed]{The letters could stop at any degree}.
+  \item \emph{Two letters.} Only the letters of the two-letter strand dress the muon. \hyperref[prop:muon-dressing-not-fixed]{The same undressed state can also be dressed with the three-letter strand}.
+  \item \emph{The weight.} A letter weighs $q^{-1}$. \hyperref[prop:muon-dressing-not-fixed]{Every weight $p$ with $1 - p$ invertible is possible}.
+  \item \emph{The count.} The strand counts as its two letters, and not as its loop value $q + q^{-1}$. \hyperref[prop:muon-dressing-not-fixed]{Every count that leaves the factor invertible is possible}.
+  \item \emph{The undressed mass.} It is $m_e\,\mathrm{Vol}(4_1)$. \hyperref[prop:muon-law-and-its-unit]{It can be any number}, also for \hyperref[prop:muon-word-and-step-independent]{a mass that respects the five-term relation}.
+\end{enumerate}
+
+Assumptions 2 to 5 are together one assumption: \emph{the law has the form $m(B)/\hbar_q^2$ for every $q$}, where $m(B)$ is the undressed mass. \hyperref[prop:muon-law-form-fixes-letters]{That form already fixes them}, when every letter weighs a positive whole power of $q^{-1}$. So the choice comes down to three things: the step, the form of the law, and the undressed mass.
+
+Each statement in the list says that the other conditions on the mass still hold when this one is changed. They are conditions on an additive mass of classes, and the three axioms of the Standard Model say nothing about mass.
+
+The same rule does not extend to the tau. The connector $\tau e^{-1}$ is also hyperbolic, and the rule would force $m_\tau \le 2\,m_\mu$ (connector monodromies), far below the measured ratio.
 
 The choice is compared with experiment, and with its alternatives, in \hyperref[rem:muon-lepton-relation-comparison]{the remark that follows}.
 \end{definition}
@@ -4846,15 +4865,115 @@ Dressing a state multiplies its mass by $\hbar_q^{-2}$, whatever that mass is. S
 \emph{Item 4.} The ring masses are too light. From $q^6(q^4+\allowbreak{}1) -\allowbreak{} (q^8 +\allowbreak{} q^4 -\allowbreak{} q^2 +\allowbreak{} 1) =\allowbreak{} (q^2 -\allowbreak{} 1)(q^8 +\allowbreak{} q^4 +\allowbreak{} 1) \ge\allowbreak{} 0$ we get $\rho \le 1$. From $q > 1$ we get $0 < q^{-1} < 1$, so $0 < \hbar_q^2 < 1$. Hence $\hbar_q^2\,\rho\,m_e \le\allowbreak{} \hbar_q^2\,m_e <\allowbreak{} m_e \le\allowbreak{} v\,m_e$, whereas the law would make the first and last terms equal.
 \end{proof}
 
+\begin{proposition}[{What the dressing of the muon leaves open}]
+  \label{prop:muon-dressing-not-fixed}
+  \blockannot[drafted]{prop:muon-dressing-not-fixed}{QOU.MassTheory.MuonDressingRows.dressing_not_fixed}{meqou-empirics/observations/muon-dressing-not-fixed.md}
+  \uses{meqou-foundations:def:quantum-plane-covariant-action}
+Let $R$ be a commutative ring and $m$ an additive map from a group of classes of graded states to $R$. Let $s$ be the shift by one letter, with $m(s\,x) = p\,m(x)$, so a letter weighs $p \in R$. The strand $V$ has two letters and the strand $W$ has three.
+
+\begin{enumerate}
+  \item \emph{The factors.} Suppose $A$ dresses $B$ freely with the letters of $V$, which on classes means $A - 2\,sA + s^2A = B$. Then $(1-p)^2\,m(A) = m(B)$. Suppose also that $C$ dresses $A$ freely with the letters of $W$, which means $C - 3\,sC + 3\,s^2C - s^3C = A$. Then $(1-p)^5\,m(C) = m(B)$.
+  \item \emph{Which letters, which weight, which undressed mass.} For every $p$ with $1 - p$ a unit and every $b \in R$ there are such $m$, $s$, $A$, $B$, $C$, satisfying both equations, with $m(B) = b$.
+  \item \emph{The count of a letter.} Let $t$ be tensoring with $V$, with $m(t\,x) = v\,m(x)$, so a letter of $V$ counts as $v$. For every $p, v \in R$ with $1 - v\,p + p^2$ a unit and every $b \in R$ there are such $m$, $s$, $t$, $A$, $B$ with $A - s\,t\,A + s^2A = B$ and $m(B) = b$.
+  \item \emph{Loop values give opposite signs.} Let $R$ be an ordered ring, $q \in R$ a unit with $q > 0$ and $q \ne 1$. If a letter counts as its loop value $v = q + q^{-1}$ and has no weight, $p = 1$, then an undressed mass $b > 0$ and a dressed mass $a$ with $(1 - v\,p + p^2)\,a = b$ satisfy $a < 0$.
+  \item \emph{The letters can stop.} Let $q \in R$ be a unit and let the quantum plane on the letters $u$, $v$ carry the two ladder operators with $E(u\,x) = v\,x + q\,u\,E(x)$, $E(v\,x) = q^{-1} v\,E(x)$, $F(u\,x) = q\,u\,F(x)$, $F(v\,x) = u\,x + q^{-1} v\,F(x)$ and $E(1) = F(1) = 0$. For every $k \ge 0$ it has a left ideal that is stable under $E$ and $F$, has no nonzero element of any degree below $k$, and contains every degree from $k$ on.
+\end{enumerate}
+
+\textbf{Reading.} The \hyperref[def:muon-lepton-relation]{lepton relation} takes the letters of $V$ only, $p = q^{-1}$, $v = 2$, and no last degree. None of these four follows from the others, or from additivity.
+\end{proposition}
+
+\begin{proof}[{Proof: what the dressing of the muon leaves open}]
+  \label{prf:muon-dressing-not-fixed}
+  \blockannot[drafted]{prf:muon-dressing-not-fixed}{}{meqou-empirics/observations/muon-dressing-not-fixed-proof.md}
+  \uses{prop:muon-dressing-not-fixed}
+Each dressing is an exact sequence, and an additive map turns an exact sequence into one linear equation. The equation relates the mass of the dressed state to that of the undressed one. It holds for whatever values are put in, so it cannot select them.
+
+\emph{Item 1.} A shift multiplies $m$ by $p$. Applying $m$ to the first equation gives $(1 - 2p + p^2)\,m(A) = m(B)$, and $1 - 2p + p^2 = (1-p)^2$. Applying it to the second gives $(1 - 3p + 3p^2 - p^3)\,m(C) = m(A)$, and the factor is $(1-p)^3$. Insert the second in the first.
+
+\emph{Item 2.} The ring $R$ is itself a model. Take $m$ to be the identity of $R$ and $s$ multiplication by $p$. Put $B = b$, $A = (1-p)^{-2}\,b$ and $C = (1-p)^{-5}\,b$. The two equations are then the two factorisations of item 1, divided by units. The same undressed state carries both dressings, so nothing in the equations prefers $V$ alone.
+
+\emph{Item 3.} Use the same model, with $t$ multiplication by $v$, and put $A = (1 - v\,p + p^2)^{-1}\,b$. The coefficient $v$ enters only through the middle term of the sequence. The last term does not see it, because the top exterior power of $V$ has one state whatever $V$ itself counts.
+
+\emph{Item 4.} With $p = 1$ the factor is $2 - q - q^{-1}$, and multiplying out with $q\,q^{-1} = 1$ gives $-\,q\,(1 - q^{-1})^2$. Since $q \ne 1$ the square is positive, and $q > 0$, so the factor is negative. A positive $b$ needs a negative $a$.
+
+\emph{Item 5.} Take the sum of all degrees from $k$ on. Multiplying by a letter raises the degree by one, and $E$ and $F$ keep it, since each exchanges one letter for the other. So the sum is stable. The quantum plane is the direct sum of its degrees, so the degrees below $k$ meet it in zero. The quotient is a state that carries at most $k - 1$ letters.
+\end{proof}
+
+\begin{proposition}[{The muon's word and its step from the electron are independent}]
+  \label{prop:muon-word-and-step-independent}
+  \blockannot[drafted]{prop:muon-word-and-step-independent}{QOU.Archimedean.MuonClassIndependence.classes_independent}{meqou-empirics/observations/muon-word-and-step-independent.md}
+  \uses{meqou-foundations:prop:pre-bloch-pentagon-quotient, meqou-standard-model:prop:lepton-connector-monodromy}
+Let $\bar{\mathbb{Q}}$ be the algebraic numbers and $\mathcal{P}(\bar{\mathbb{Q}})$ their pre-Bloch group, in which the symbols $[z]$ satisfy the five-term relation. Let $\omega^2 - \omega + 1 = 0$ and $s^3 - 6s^2 + 8s - 4 = 0$, and put
+\[
+  \beta_{\mathrm{step}} = 2\,[\omega], \qquad \beta_{\mathrm{word}} = 2\,[a] + [b] + 2\,[s], \qquad a = \tfrac12 + s - \tfrac14 s^2, \quad b = 2s - s^2 .
+\]
+
+\begin{enumerate}
+  \item \emph{Any two values.} For all real numbers $x$ and $y$ there is an additive map $m\colon \mathcal{P}(\bar{\mathbb{Q}}) \to\allowbreak{} \mathbb{R}$ with $m(\beta_{\mathrm{step}}) = x$ and $m(\beta_{\mathrm{word}}) = y$. It can be taken as a real combination of the Bloch–Wigner maps of two fixed embeddings of $\bar{\mathbb{Q}}$ in $\mathbb{C}$.
+  \item \emph{No relation.} If $i\,\beta_{\mathrm{step}} +\allowbreak{} j\,\beta_{\mathrm{word}} =\allowbreak{} 0$ with $i, j \in \mathbb{Z}$, then $i = j = 0$.
+\end{enumerate}
+
+\textbf{Reading.} $\beta_{\mathrm{step}}$ is the class of the figure-eight complement, the bundle of $RL$, which belongs to the step from the electron to the muon. The numbers $a$, $b$, $a$, $s$, $s$ are the shapes of the five ideal tetrahedra of the bundle of $R^4L$, which belongs to the muon's own word. So a mass that is additive and respects the five-term relation is still free on each of the two. It need not be proportional to the volume, and its value on the step says nothing about its value on the word. Whether the ratio of the two volumes is irrational is not known, and the proposition does not decide it.
+\end{proposition}
+
+\begin{proof}[{Proof: the muon's word and its step from the electron are independent}]
+  \label{prf:muon-word-and-step-independent}
+  \blockannot[drafted]{prf:muon-word-and-step-independent}{}{meqou-empirics/observations/muon-word-and-step-independent-proof.md}
+  \uses{prop:muon-word-and-step-independent}
+An embedding of $\bar{\mathbb{Q}}$ in $\mathbb{C}$ gives an additive map on $\mathcal{P}(\bar{\mathbb{Q}})$: send $[z]$ to the Bloch–Wigner value $D$ of the image of $z$, which satisfies the five-term relation. Different embeddings give different maps. Two of them are enough, because the cubic for $s$ has a real root as well as a pair of complex ones, while $\omega$ is never real.
+
+\emph{The embeddings.} The cubic has no root modulo $3$, so it is irreducible over $\mathbb{Q}$ and is the minimal polynomial of each of its roots. Hence some embedding sends $s$ to any chosen complex root. It has a real root $r$ between $87/20$ and $5$, where it changes sign. The other two roots are $\tfrac12(6 -\allowbreak{} r) \pm\allowbreak{} \tfrac{i}{2}\sqrt{3r^2 - 12r - 4}$, and the number under the root is positive there. Let $\varphi$ send $s$ to the root in the upper half plane, and let $\psi$ send $s$ to $r$. The image $\psi(\omega)$ is not real, because $\omega^2 - \omega + 1$ has no real root. If it lies in the lower half plane, replace $\psi$ by its complex conjugate, which leaves $r$ where it is. So $\psi(\omega)$ may be taken in the upper half plane.
+
+\emph{The values.} Write $D_\varphi$ and $D_\psi$ for the two additive maps. In the upper half plane $D$ is positive, and on the real line it is zero. Under $\varphi$ the three numbers $s$, $a$, $b$ all lie in the upper half plane, so $D_\varphi(\beta_{\mathrm{word}}) >\allowbreak{} 0$. Under $\psi$ they are all real, so $D_\psi(\beta_{\mathrm{word}}) = 0$, while $D_\psi(\beta_{\mathrm{step}}) =\allowbreak{} 2D(\psi(\omega)) >\allowbreak{} 0$.
+
+\emph{Item 1.} The two maps therefore have a triangular table of values with nonzero diagonal. Take $m = \lambda D_\varphi + \mu D_\psi$. The value on $\beta_{\mathrm{word}}$ fixes $\lambda =\allowbreak{} y / D_\varphi(\beta_{\mathrm{word}})$. The value on $\beta_{\mathrm{step}}$ then fixes $\mu =\allowbreak{} \bigl(x -\allowbreak{} \lambda D_\varphi(\beta_{\mathrm{step}})\bigr) / D_\psi(\beta_{\mathrm{step}})$.
+
+\emph{Item 2.} Apply the maps of item 1 to the relation. It gives $i\,x + j\,y = 0$ for all real $x$ and $y$, and the pairs $(1, 0)$ and $(0, 1)$ give $i = 0$ and $j = 0$.
+\end{proof}
+
+\begin{proposition}[{The form of the muon law fixes the letters}]
+  \label{prop:muon-law-form-fixes-letters}
+  \blockannot[drafted]{prop:muon-law-form-fixes-letters}{QOU.MassTheory.MuonLetterList.law_form_fixes_letters}{meqou-empirics/observations/muon-law-form-fixes-letters.md}
+  \uses{meqou-foundations:def:quantum-planck-constant}
+Let $m$ be an additive map from a group of classes of graded states to a commutative ring $R$, and $s$ the shift by one step, with $m(s\,x) = p\,m(x)$. A letter of weight $a \ge 1$ raises the degree by $a$ steps, so dividing it out takes the class $A$ to $A - s^a A$. Let $a_1, \dots, a_d \ge 1$, and let $B$ be what is left of $A$ when the letters of these weights are divided out one after the other.
+
+\begin{enumerate}
+  \item \emph{The factor.} $\prod_i (1 - p^{a_i})\; m(A) = m(B)$.
+  \item \emph{The form fixes the letters.} In $\mathbb{Z}[X]$, $\prod_i (1 - X^{a_i}) = (1 - X)^2$ if and only if there are exactly two letters, each of weight one.
+  \item \emph{One value can be enough.} If $p$ is a root of no nonzero polynomial with integer coefficients and $\prod_i (1 - p^{a_i}) = (1 - p)^2$, then there are exactly two letters, each of weight one.
+  \item \emph{The form excludes a last letter.} If $R \ne 0$, no polynomial $f \in R[X]$ satisfies $(1 - X)^2 f = 1$.
+  \item \emph{Loop values have another form.} Let $q$ be a unit and $n \ge 1$. If each letter of a two-letter strand weighs $q^{-n}$ and the strand counts as $q + q^{-1}$, the factor is $1 -\allowbreak{} (q +\allowbreak{} q^{-1})\,q^{-n} +\allowbreak{} q^{-2n} =\allowbreak{} (1 -\allowbreak{} q^{-(n-1)})(1 -\allowbreak{} q^{-(n+1)})$.
+\end{enumerate}
+
+\textbf{Reading.} With $p = q^{-1}$, item 2 is about the law $m(B) = \hbar_q^2\,m(A)$ of the \hyperref[def:muon-lepton-relation]{lepton relation}, read as an identity in $q$. A dressed state with finitely many states below it has a polynomial in $X$ as the sum of its weights, and item 4 says that this sum is never $(1 - X)^{-2}$. In item 5 the two exponents $n - 1$ and $n + 1$ are never both one, so by item 2 loop values never give the form of the law. The proposition does not say why the law has this form. Letters whose weight is not a positive whole power of $q^{-1}$ are outside it.
+\end{proposition}
+
+\begin{proof}[{Proof: the form of the muon law fixes the letters}]
+  \label{prf:muon-law-form-fixes-letters}
+  \blockannot[drafted]{prf:muon-law-form-fixes-letters}{}{meqou-empirics/observations/muon-law-form-fixes-letters-proof.md}
+  \uses{prop:muon-law-form-fixes-letters}
+Each letter contributes one factor that vanishes at $X = 1$, and its weight is the degree of that factor. A product remembers both the number of its factors and their total degree. For the square $(1 - X)^2$ these two numbers leave only one possibility.
+
+\emph{Item 1.} A shift by $a$ steps multiplies the mass by $p^a$, so dividing out one letter multiplies it by $1 - p^a$. Do this once for each letter.
+
+\emph{Item 2.} The factor $1 - X^{a}$ has degree $a$, and $\mathbb{Z}[X]$ has no zero divisors, so the product has degree $a_1 + \dots + a_d$. If it equals $(1 - X)^2$, the weights add up to $2$. Since each is at least $1$, there is either one letter of weight two or two letters of weight one. The first is impossible: at $X = -1$ the polynomial $1 - X^2$ is $0$ and $(1 - X)^2$ is $4$. The second gives $(1 - X)^2$.
+
+\emph{Item 3.} Both sides of the equation are values at $p$ of polynomials with integer coefficients. If $p$ is a root of no nonzero such polynomial, then equal values mean equal polynomials, and item 2 applies.
+
+\emph{Item 4.} Put $X = 1$. The left side becomes $0$ and the right side $1$, which differ in $R \ne 0$.
+
+\emph{Item 5.} Multiply out the right side. The cross terms are $q^{-(n-1)} +\allowbreak{} q^{-(n+1)} =\allowbreak{} (q +\allowbreak{} q^{-1})\,q^{-n}$, and the last term is $q^{-2n}$.
+\end{proof}
+
 \begin{definition}[{Lepton equipartition}]
   \label{def:lepton-equipartition}
   \blockannot[drafted]{def:lepton-equipartition}{QOU.MassTheory.LeptonReading.KoideBalance}{meqou-empirics/observations/lepton-equipartition.md}
-  \uses{meqou-standard-model:prop:koide-fibre-generation-weight, def:muon-lepton-relation, prop:equipartition-chooses-the-tau}
+  \uses{meqou-standard-model:prop:koide-fibre-generation-weight, def:muon-lepton-relation, prop:equipartition-chooses-the-tau, prop:equipartition-not-from-symmetry}
 \emph{This definition records a choice of the model, not a derived statement.}
 
 The \textbf{tau mass of the model} is fixed by lepton equipartition. Given the electron mass and \hyperref[def:muon-lepton-relation]{the muon mass of the model}, it is the mass above the muon's for which the charged-lepton root-mass vector $u =\allowbreak{} (\sqrt{m_e}, \sqrt{m_\mu}, \sqrt{m_\tau})$ has equal norm in the singlet and the doublet of the three-generation space: $\lVert P_{\mathbf{1}}u \rVert^2 =\allowbreak{} \lVert P_{\mathrm{std}}u \rVert^2$.
 
-There is exactly one such mass, and nothing else in the model limits the tau mass (\hyperref[prop:equipartition-chooses-the-tau]{equipartition chooses the tau}). The relation was first read off the measured masses, by Koide \cite{koide1983prd}. No derivation of it is given here.
+There is exactly one such mass, and nothing else in the model limits the tau mass (\hyperref[prop:equipartition-chooses-the-tau]{equipartition chooses the tau}). The relation was first read off the measured masses, by Koide \cite{koide1983prd}. No derivation of it is given here, and \hyperref[prop:equipartition-not-from-symmetry]{the permutation symmetry of the three generations cannot give one}.
 
 \textbf{Remark.} With the volume rule for the muon, $m_\tau/m_e$ is not a rational expression in $q$ and the volume when these are algebraically independent.
 \end{definition}
@@ -4899,6 +5018,36 @@ which is negative because $x < y$. But both factors on the left are positive. So
   9\,T p^4 - m_1 = p^4\bigl(T(8 - q^2) + q^2 + 1\bigr),
 \]
 which is positive for $q^2 \le 8$, and $9\,m_2 \ge 9\,T p^4$. So $m_1 < 9\,m_2$, a contradiction.
+\end{proof}
+
+\begin{proposition}[{The symmetry of the generations does not give equipartition}]
+  \label{prop:equipartition-not-from-symmetry}
+  \blockannot[drafted]{prop:equipartition-not-from-symmetry}{QOU.MassTheory.EquipartitionScaling.symmetry_does_not_give_equipartition}{meqou-empirics/observations/equipartition-not-from-symmetry.md}
+Let $R$ be an integral domain of characteristic $0$. For $u \in R^3$ put $S(u) = u_1 + u_2 + u_3$ and $D(u) =\allowbreak{} 3\,(u_1^2 +\allowbreak{} u_2^2 +\allowbreak{} u_3^2) -\allowbreak{} S(u)^2$. The squared norms of the singlet part and the doublet part of $u$ are $S(u)^2/3$ and $D(u)/3$, so $u$ is in equipartition if and only if $D(u) = S(u)^2$. For $a, b \in R$ let
+\[
+  T_{a,b}(u)_i = (a - b)\,S(u) + 3b\,u_i .
+\]
+
+\begin{enumerate}
+  \item \emph{It respects the symmetry.} $T_{a,b}$ is linear and commutes with every permutation of the three generations.
+  \item \emph{It stretches the two parts separately.} $S(T_{a,b}u) = 3a\,S(u)$ and $D(T_{a,b}u) = (3b)^2\,D(u)$.
+  \item \emph{It does not keep equipartition.} If $u$ is in equipartition, then $a^2\,D(T_{a,b}u) =\allowbreak{} b^2\,S(T_{a,b}u)^2$. If also $S(u) \ne 0$, then $T_{a,b}u$ is in equipartition if and only if $b = a$ or $b = -a$.
+\end{enumerate}
+
+\textbf{Reading.} With the root masses of the electron, the muon and the tau for $u$, a condition that is unchanged by every linear map commuting with the permutations of the generations cannot be \hyperref[def:lepton-equipartition]{lepton equipartition}. A derivation of equipartition therefore needs something that fixes the size of the singlet relative to the doublet. The proposition does not say that no such thing exists.
+\end{proposition}
+
+\begin{proof}[{Proof: the symmetry of the generations does not give equipartition}]
+  \label{prf:equipartition-not-from-symmetry}
+  \blockannot[drafted]{prf:equipartition-not-from-symmetry}{}{meqou-empirics/observations/equipartition-not-from-symmetry-proof.md}
+  \uses{prop:equipartition-not-from-symmetry}
+The space $R^3$ of three generations has two parts that the permutations never mix, the multiples of $(1,1,1)$ and the vectors of sum zero. A linear map may therefore stretch each of them by its own factor and still commute with all permutations. Equipartition compares the sizes of the two parts, so it changes when the factors differ.
+
+\emph{Item 1.} The sum $S$ is linear and is not changed by a permutation. So $T_{a,b}$ adds the same multiple of $S(u)$ to every entry of $3b\,u$, and permuting the entries before or after makes no difference.
+
+\emph{Item 2.} Adding the three entries gives $3(a -\allowbreak{} b)\,S(u) +\allowbreak{} 3b\,S(u) =\allowbreak{} 3a\,S(u)$. For $D$, note that $D(u)$ is the sum of the squared differences $(u_i - u_j)^2$ over the three pairs. In a difference of two entries of $T_{a,b}u$ the common term drops out, and $3b\,(u_i - u_j)$ is left.
+
+\emph{Item 3.} If $D(u) = S(u)^2$, item 2 gives $D(T_{a,b}u) = 9b^2\,S(u)^2$ and $S(T_{a,b}u)^2 = 9a^2\,S(u)^2$, which is the first claim. These two are equal exactly when $9\,(b^2 - a^2)\,S(u)^2 = 0$. In an integral domain of characteristic $0$ with $S(u) \ne 0$ this means $b^2 = a^2$, that is $b = a$ or $b = -a$.
 \end{proof}
 
 \begin{proposition}[{What distinguishes $q$ from $-q$}]
@@ -5125,7 +5274,7 @@ The last group of conditional hypotheses concerns small effects: the neutron–p
 
 Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[conj:cottingham-np-split]{The Cottingham split} is a conjecture on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Three rival statements give the deuteron binding: \hyperref[conj:ruled-trace-deuteron-bond]{the ruled-trace bond}, \hyperref[conj:deuteron-counit-skein-binding]{the counit skein}, and the colour-fidelity premise. They are not ranked by their residuals. \hyperref[conj:seifert-gram-jacobian]{The Seifert Gram Jacobian} and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
 
-The decay-rate assumptions close the group: \hyperref[def:alpha-preformation-unity]{unit α preformation} in ${}^8\mathrm{Be}$, \hyperref[conj:neutron-outer-radiative-dressing]{Sirlin's outer dressing} of the neutron-decay electron, \hyperref[conj:beta-transfer-matrix-per-quark-scale]{the transfer-matrix scale per crossing of the electron word}, \hyperref[conj:fcc-gamow-teller-halflife-selection]{Gamow–Teller selection}, and \hyperref[conj:inner-gamma-w-radiative-box-beta-shift]{the inner $\gamma W$ box}.
+The decay-rate assumptions close the group: \hyperref[def:alpha-preformation-unity]{unit α preformation} in ${}^8\mathrm{Be}$, \hyperref[rem:neutron-outer-radiative-dressing]{Sirlin's outer dressing} of the neutron-decay electron, \hyperref[conj:beta-transfer-matrix-per-quark-scale]{the transfer-matrix scale per crossing of the electron word}, \hyperref[conj:fcc-gamow-teller-halflife-selection]{Gamow–Teller selection}, and \hyperref[conj:inner-gamma-w-radiative-box-beta-shift]{the inner $\gamma W$ box}.
 
 In stellar hydrogen fusion, propagating the same zero-parameter deuteron binding and weak axial coupling into the solar $pp$--CNO luminosity sum rule locks the total active solar neutrino flux across the Sudbury Neutrino Observatory charged-current, elastic-scattering, and neutral-current triangle, matching the SNO neutral-current measurement at $+0.71\sigma$ while establishing a sharp Gamow-peak thermostat sensitivity to any shift in $q_0$.
 
@@ -5146,15 +5295,15 @@ At $q_0 \approx 1.10997858$, clause 1 gives $\Delta\mathfrak{m}_{np}^{\mathrm{st
 \begin{identification}[{Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split}]
   \label{ident:borromean-diquark-quadrupole-split}
   \blockannot[drafted]{ident:borromean-diquark-quadrupole-split}{QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass}{meqou-empirics/observations/borromean-diquark-quadrupole-split-conjecture.md}
-  \uses{meqou-standard-model:prop:borromean-diquark-quadrupole-split, meqou-standard-model:conj:decay-energy-scale, meqou-standard-model:conj:proton-borromean-assembly}
+  \uses{meqou-standard-model:prop:borromean-diquark-quadrupole-split, meqou-standard-model:def:decay-energy-scale, meqou-standard-model:conj:proton-borromean-assembly}
 On the three-strand Borromean nucleon core $V^3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3 \in H_3(q)$ and trace-free quark electric charge quadrupole of the pre-fibre Borromean diquark--quadrupole proposition ($h = q - q^{-1}$, $[2]_q = q + q^{-1}$, $[3]_q = h^2 + 3$, half-step unit $q_{1/2}^2 = q$, and $R_{\mathrm{Bor}}^{(4)}(q) :=\allowbreak{} h^4(h^2 +\allowbreak{} 2)(h^2 +\allowbreak{} 3)/[2]_q^3$):
 
 \begin{enumerate}
   \item The strong diquark isospin polarization split equals $\Delta\mathfrak{m}_{\mathrm{strong}} =\allowbreak{} R_{\mathrm{Bor}}^{(4)}(q)\,\mathfrak{m}_p$, and the trace-free quark charge quadrupole $\mathcal{R}$-framing contraction contributes the opposite-sign shift $\Delta\mathfrak{m}_{\mathrm{quad}} =\allowbreak{} (q^{-1/2} -\allowbreak{} 1)R_{\mathrm{Bor}}^{(4)}(q)\,\mathfrak{m}_p$.
-  \item Their sum defines the net nucleon mass split $\Delta\mathfrak{m}_{np} =\allowbreak{} \Delta\mathfrak{m}_{\mathrm{strong}} +\allowbreak{} \Delta\mathfrak{m}_{\mathrm{quad}} =\allowbreak{} q^{-1/2} R_{\mathrm{Bor}}^{(4)}(q)\,\mathfrak{m}_p$ (instantiating the nucleon mass-split scale conjecture at $\Lambda = \mathfrak{m}_p$ with dimensionless amplitude $\varepsilon_{\mathrm{Bor}}(q) =\allowbreak{} q^{-1/2} R_{\mathrm{Bor}}^{(4)}(q)$), yielding $\mathfrak{m}_n =\allowbreak{} \mathfrak{m}_p +\allowbreak{} \Delta\mathfrak{m}_{np}$ and the free-neutron $\beta^-$ decay energy $Q_{\beta^-}(n) =\allowbreak{} \Delta\mathfrak{m}_{np} -\allowbreak{} m_e$.
+  \item Their sum defines the net nucleon mass split $\Delta\mathfrak{m}_{np} =\allowbreak{} \Delta\mathfrak{m}_{\mathrm{strong}} +\allowbreak{} \Delta\mathfrak{m}_{\mathrm{quad}} =\allowbreak{} q^{-1/2} R_{\mathrm{Bor}}^{(4)}(q)\,\mathfrak{m}_p$ (instantiating the nucleon mass-split scale at $\Lambda = \mathfrak{m}_p$ with dimensionless amplitude $\varepsilon_{\mathrm{Bor}}(q) =\allowbreak{} q^{-1/2} R_{\mathrm{Bor}}^{(4)}(q)$), yielding $\mathfrak{m}_n =\allowbreak{} \mathfrak{m}_p +\allowbreak{} \Delta\mathfrak{m}_{np}$ and the free-neutron $\beta^-$ decay energy $Q_{\beta^-}(n) =\allowbreak{} \Delta\mathfrak{m}_{np} -\allowbreak{} m_e$.
 \end{enumerate}
 
-At the proton Borromean modulus $q_0 \approx 1.1099786$, clause 1 gives $\Delta\mathfrak{m}_{\mathrm{strong}} \approx\allowbreak{} +1.37109\;\text{MeV}$ and $\Delta\mathfrak{m}_{\mathrm{quad}} \approx\allowbreak{} -0.069697\;\text{MeV}$ (to be compared with the lattice QCD+QED strong and electromagnetic splits \cite{borsanyi-et-al-2015} and the dispersive Cottingham shift \cite{cottingham1963}), and clause 2 gives $\Delta\mathfrak{m}_{np} \approx\allowbreak{} 1.301396\;\text{MeV}$ ($+0.6235\%$), $\mathfrak{m}_n \approx\allowbreak{} 939.573486\;\text{MeV}$ ($+8.58\;\mathrm{ppm}$), and $Q_{\beta^-}(n) \approx\allowbreak{} 0.790397\;\text{MeV}$ ($+1.031\%$) against CODATA 2022 \cite{codata2022}, cutting the residual of the tower-scaled reading of the nucleon mass-split scale conjecture by $2.14\times$ without free parameters. Because the $[2]_q^{-3} q^{-1/2}\,\mathfrak{m}_p$ energy coupling is a posited physical reading rather than a derived consequence of the three-strand mass functional, this identification is recorded as a conditional hypothesis rather than a theorem.
+At the proton Borromean modulus $q_0 \approx 1.1099786$, clause 1 gives $\Delta\mathfrak{m}_{\mathrm{strong}} \approx\allowbreak{} +1.37109\;\text{MeV}$ and $\Delta\mathfrak{m}_{\mathrm{quad}} \approx\allowbreak{} -0.069697\;\text{MeV}$ (to be compared with the lattice QCD+QED strong and electromagnetic splits \cite{borsanyi-et-al-2015} and the dispersive Cottingham shift \cite{cottingham1963}), and clause 2 gives $\Delta\mathfrak{m}_{np} \approx\allowbreak{} 1.301396\;\text{MeV}$ ($+0.6235\%$), $\mathfrak{m}_n \approx\allowbreak{} 939.573486\;\text{MeV}$ ($+8.58\;\mathrm{ppm}$), and $Q_{\beta^-}(n) \approx\allowbreak{} 0.790397\;\text{MeV}$ ($+1.031\%$) against CODATA 2022 \cite{codata2022}, cutting the residual of the tower-scaled reading of the nucleon mass-split scale by $2.14\times$ without free parameters. Because the $[2]_q^{-3} q^{-1/2}\,\mathfrak{m}_p$ energy coupling is a posited physical reading rather than a derived consequence of the three-strand mass functional, this identification is recorded as a conditional hypothesis rather than a theorem.
 \end{identification}
 
 \begin{identification}[{Decoupled $(2,1)$ axial depletion, $\mathrm{SU}(3)_F$ Ademollo--Gatto $q$-octet Cayley Cabibbo dressing, and two-body Siegert--Miyazawa exchange magnetic moment}]
@@ -5252,15 +5401,33 @@ Let $\Gamma$, $\Gamma_{\mathrm{WKB}} \ge 0$ and $S$ be elements of a totally ord
 Since $1 - S \ge 0$ and $\Gamma_{\mathrm{WKB}} \ge 0$, their product is nonnegative, so $\Gamma_{\mathrm{WKB}} -\allowbreak{} \Gamma =\allowbreak{} (1 -\allowbreak{} S)\,\Gamma_{\mathrm{WKB}} \ge\allowbreak{} 0$. If $\Gamma > \Gamma_{\mathrm{WKB}}$ held together with $\Gamma = S\,\Gamma_{\mathrm{WKB}}$ for some $S \le 1$, this inequality would be contradicted.
 \end{proof}
 
-\phantomsection\label{rem:alpha-preformation-reading}\begin{conjecture}[{Outer radiative dressing of the neutron-decay electron}]
-  \label{conj:neutron-outer-radiative-dressing}
-  \blockannot[drafted]{conj:neutron-outer-radiative-dressing}{QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass}{meqou-empirics/observations/neutron-outer-radiative-dressing.md}
-To first order in $\alpha$, the photon dressing of the electron line in the model's neutron decay is Sirlin's outer function: at each fixed electron energy $E$ below the endpoint $E_m$, the decay rate is multiplied by $1 +\allowbreak{} (\alpha/2\pi)\,g(E, E_m) +\allowbreak{} O(\alpha^2)$, with the model's $\alpha$, nucleon-to-electron mass ratio and endpoint.
+\phantomsection\label{rem:alpha-preformation-reading}\phantomsection\label{rem:neutron-outer-radiative-dressing}\begin{proposition}[{Sirlin's first-order outer factor turns negative at the electron endpoint}]
+  \label{prop:sirlin-outer-dressing-endpoint}
+  \blockannot[drafted]{prop:sirlin-outer-dressing-endpoint}{QOU.StandardModel.NeutronOuterDressingEndpoint.dressed_rate_negative}{meqou-empirics/observations/sirlin-outer-dressing-endpoint.md}
+Let $g(E, E_m)$ be Sirlin's first-order outer function of the electron total energy $E$ and the endpoint $E_m > 1$ (both in units of $m_e$), for a given nucleon-to-electron mass ratio $M$.
 
-The statement cannot hold exactly at a fixed $\alpha > 0$. As $E \to E_m$ the logarithm of the energy left for photons sends $g(E, E_m) \to -\infty$, so $1 + (\alpha/2\pi)\,g$ is negative close enough to the endpoint, and a decay rate is never negative. The first-order term is therefore a statement about each energy separately, not uniformly up to the endpoint.
+\begin{enumerate}
+  \item For every $\alpha > 0$ there is an energy $E$ with $1 < E < E_m$ at which $1 + (\alpha/2\pi)\,g(E, E_m) < 0$.
+  \item Consequently no rate factor that is non-negative on the whole spectrum equals $1 + (\alpha/2\pi)\,g(E, E_m)$ at every energy $1 < E < E_m$.
+  \item For $0 < \beta < 1$, the coefficient of the endpoint logarithm is an emission integral:
+$\int_{-1}^{1} \frac{\beta^2 (1 - c^2)}{(1 - \beta c)^2}\,dc =\allowbreak{} 4\left(\frac{\operatorname{artanh}\beta}{\beta} -\allowbreak{} 1\right).$
+\end{enumerate}
+\end{proposition}
 
-The lifetime row divides by $1 + \delta_{\mathrm{out}}$, with $\delta_{\mathrm{out}}$ the spectrum average of this dressing. The inner correction $\Delta_R^V$ is not included. That the model's dressing is Sirlin's function is the hypothesis.
-\end{conjecture}
+\begin{proof}[{Proof that the first-order outer factor turns negative at the endpoint}]
+  \label{prf:sirlin-outer-dressing-endpoint}
+  \blockannot[drafted]{prf:sirlin-outer-dressing-endpoint}{}{meqou-empirics/observations/sirlin-outer-dressing-endpoint-proof.md}
+  \uses{prop:sirlin-outer-dressing-endpoint}
+The reason is the soft-photon logarithm. Close to the endpoint the electron leaves only the energy $E_m - E$ for photons, and Sirlin's function contains the term $4\,(\operatorname{artanh}\beta/\beta -\allowbreak{} 1)\,\log\bigl(2(E_m -\allowbreak{} E)\bigr)$, with $\beta = \sqrt{E^2 - 1}/E$. Its coefficient is positive for $0 < \beta < 1$, and the logarithm goes to $-\infty$ as $E \to E_m$. Every other term of $g$ stays bounded there, so $g(E, E_m) \to -\infty$ as $E$ approaches the endpoint from below.
+
+\emph{Item 1.} Multiply by the positive constant $\alpha/2\pi$: the product still goes to $-\infty$. So it falls below $-1$ at some energy in the open interval $(1, E_m)$, and there $1 + (\alpha/2\pi)\,g < 0$.
+
+\emph{Item 2.} If a non-negative factor agreed with $1 + (\alpha/2\pi)\,g$ at every energy, it would be negative at the energy of item 1, which is impossible. This is why the first-order formula describes each energy separately, to order $\alpha$, and is not an exact rate factor up to the endpoint.
+
+\emph{Item 3.} The coefficient has a direct meaning: it is the angular integral of the radiation of a charge that starts to move with speed $\beta$. On $[-1, 1]$ the denominator $1 - \beta c$ is positive, and the integrand has the antiderivative
+$\frac{\beta^2 - 1}{\beta}\,\frac{1}{1 - \beta c} -\allowbreak{} \frac{2}{\beta}\log(1 -\allowbreak{} \beta c) -\allowbreak{} c,$
+as differentiating shows. Evaluating between $c = -1$ and $c = 1$, and writing $\log\frac{1+\beta}{1-\beta} =\allowbreak{} 2\operatorname{artanh}\beta$, gives $4(\operatorname{artanh}\beta/\beta -\allowbreak{} 1)$.
+\end{proof}
 
 \begin{conjecture}[{Step scale $3c = \hbar_q m_e$ of the bare monotone transfer-matrix beta shift, one step per crossing of the electron word}]
   \label{conj:beta-transfer-matrix-per-quark-scale}
@@ -5291,8 +5458,8 @@ Under this conjecture both $t_{1/2}$ and $\Gamma_\beta$ are strictly positive, a
 \begin{conjecture}[{Bring--Schwinger Plancherel inner $\gamma W$ radiative box, $\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay}]
   \label{conj:inner-gamma-w-radiative-box-beta-shift}
   \blockannot[drafted]{conj:inner-gamma-w-radiative-box-beta-shift}{QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass}{meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md}
-  \uses{meqou-standard-model:prop:inner-gamma-w-radiative-box-beta-shift, ident:electroweak-vev-fixed-point, conj:weak-axial-cabibbo-cayley, conj:neutron-lifetime-weak-bridge, conj:neutron-outer-radiative-dressing, conj:fcc-gamow-teller-halflife-selection}
-Under \hyperref[ident:electroweak-vev-fixed-point]{the electroweak fixed-point identification}, \hyperref[conj:weak-axial-cabibbo-cayley]{the axial and Cayley Cabibbo conjecture}, \hyperref[conj:neutron-lifetime-weak-bridge]{the neutron-lifetime weak bridge}, \hyperref[conj:neutron-outer-radiative-dressing]{the outer radiative-dressing conjecture}, and \hyperref[conj:fcc-gamow-teller-halflife-selection]{the $\Lambda_{\mathrm{FCC}}$ beta-selection conjecture}, the universal inner electroweak radiative factor $(1 + \Delta_R^V)$, the effective axial radiative ratio $\lambda =\allowbreak{} g_A(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)$, and the neutral-atom beta endpoint boundary shifts of the radiative-dressed beta-decay and atomic-shift proposition are governed at zero free parameters by:
+  \uses{meqou-standard-model:prop:inner-gamma-w-radiative-box-beta-shift, ident:electroweak-vev-fixed-point, conj:weak-axial-cabibbo-cayley, conj:neutron-lifetime-weak-bridge, rem:neutron-outer-radiative-dressing, conj:fcc-gamow-teller-halflife-selection}
+Under \hyperref[ident:electroweak-vev-fixed-point]{the electroweak fixed-point identification}, \hyperref[conj:weak-axial-cabibbo-cayley]{the axial and Cayley Cabibbo conjecture}, \hyperref[conj:neutron-lifetime-weak-bridge]{the neutron-lifetime weak bridge}, \hyperref[rem:neutron-outer-radiative-dressing]{the outer radiative-dressing reading}, and \hyperref[conj:fcc-gamow-teller-halflife-selection]{the $\Lambda_{\mathrm{FCC}}$ beta-selection conjecture}, the universal inner electroweak radiative factor $(1 + \Delta_R^V)$, the effective axial radiative ratio $\lambda =\allowbreak{} g_A(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)$, and the neutral-atom beta endpoint boundary shifts of the radiative-dressed beta-decay and atomic-shift proposition are governed at zero free parameters by:
 
 \begin{enumerate}
   \item \emph{Inner $\gamma W$ radiative box from derived Plancherel electroweak and two-pion thresholds:} $\Delta_R^V(q) =\allowbreak{} (\alpha(q)/(2\pi))\bigl[3\ln(M_Z(q)/m_p(q)) +\allowbreak{} \ln(M_Z(q)/m_A(q)) +\allowbreak{} 2C_{\mathrm{Born}}^V(q)\bigr]$ with $M_Z(q)/M_W(q) =\allowbreak{} \bigl(2P_3(h)[2]_q^2\bigr)/\bigl(4\cdot 2P_2(h)\bigr)$, $m_A(q) = m_p(q) + 2m_{\pi^\pm}$, and constituent $\mathrm{SU}(6)$ vector Born constant $C_{\mathrm{Born}}^V(q) =\allowbreak{} \tfrac{3}{4}g_A^{(0)}(q)$ \cite{sirlin1978,marciano-sirlin2006}.
@@ -5707,7 +5874,7 @@ All four are positive for $q_0 > 1$. By the exchange theorem a positive shift ke
   \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-foundations:def:aether-parameter}
 Above the electroweak scale the model has a second Higgs doublet $H_2$, of Type II: one doublet couples to the up-type quarks, the other to the down-type quarks and charged leptons. It is a non-carrier Hecke $(2,1)$-hook state of $H_3(q)$ in the ultraviolet threshold sector rather than an electroweak torus-link carrier. It decouples at an integer Sweedler rung
 $M_{H_2}^{(k_H)}(q_0) =\allowbreak{} M_Z(q_0)\,(q_0^2 -\allowbreak{} 1)^{-k_H}.$
-Here $k_H$ is a free named integer with $1 \le k_H \le k_R$, where $k_R$ is the rung of the right-handed scale. The value $k_H = 0$ is excluded by the one-doublet count of N12, and no structural route fixes $k_H$ (second-doublet rung remark). The bottom-quark comparison imposes $y_b = y_\tau$ at the color–lepton threshold $M_{4C}^{(k_U)} =\allowbreak{} M_Z(q_0)\,(q_0^2 -\allowbreak{} 1)^{-k_U}$ with $k_U = 7$ \cite{chanowitz-ellis-gaillard1977,buras-ellis-gaillard-nanopoulos1978}. It takes the rungs below that threshold, $1 \le k_H \le 6$, as a scan, and no rung is selected. The endpoints $k_H = 0$ and $k_H = k_U$ are computed as limits only; for $k_H = 0$ the running stops at $v_{\mathrm{EW}}/\sqrt2$ with two doublets all the way.
+Here $k_H$ is a free named integer with $1 \le k_H \le k_R$, where $k_R$ is the rung of the right-handed scale. The value $k_H = 0$ is excluded by the one-doublet count of N12, and $k_H$ is proved independent of the premises the rows use, so it is a free integer and every rung is one row of the family (second-doublet rung remark). The bottom-quark comparison imposes $y_b = y_\tau$ at the color–lepton threshold $M_{4C}^{(k_U)} =\allowbreak{} M_Z(q_0)\,(q_0^2 -\allowbreak{} 1)^{-k_U}$ with $k_U = 7$ \cite{chanowitz-ellis-gaillard1977,buras-ellis-gaillard-nanopoulos1978}. It takes the rungs below that threshold, $1 \le k_H \le 6$, as a scan, and no rung is selected. The endpoints $k_H = 0$ and $k_H = k_U$ are computed as limits only; for $k_H = 0$ the running stops at $v_{\mathrm{EW}}/\sqrt2$ with two doublets all the way.
 
 At the rung the coefficient of $y_t^2$ in the running of $y_b/y_\tau$ changes from $+\tfrac12$ above $M_{H_2}^{(k_H)}$, with two doublets, to $-\tfrac32$ below it, with one. For a doublet of Type II this change is not a further choice: it is item 2 of the exchange theorem.
 \end{definition}
@@ -5896,7 +6063,7 @@ This section uses \emph{Knots, Particles, and Confinement}, \emph{Nuclear Intera
 
 The half-life formula contains a factor $(q - q^{-1})^5$ and a factor $(q + q^{-1})$. Which of the two dominates depends on $q$. This section sorts β emitters by that, asks what sets the electroweak number $N_v$ that enters the rate, and reads shell structure off individual transitions.
 
-After the last part of the error budget, \hyperref[rem:hadron-half-life-regimes]{the regimes remark} separates the three regimes of the formula. Two conjectures concern $N_v$: \hyperref[conj:n-v-tower-depth-ninety]{a tower depth of 90 Hecke generations}, and \hyperref[conj:n-v-leading-order-derivation]{the leading-order form} $N_v = \vert S_5\vert \,q_0^{90}$. The origin given for the number 90 is heuristic.
+After the last part of the error budget, \hyperref[rem:hadron-half-life-regimes]{the regimes remark} separates the three regimes of the formula. Two blocks concern $N_v$: \hyperref[def:n-v-tower-depth-ninety]{a tower depth of 90 Hecke generations}, a value selected by its residual and recorded as a choice, and the conjectured \hyperref[conj:n-v-leading-order-derivation]{leading-order form} $N_v = \vert S_5\vert \,q_0^{90}$, which rests on it.
 
 \hyperref[ex:half-life-shell-worked]{The worked shell example} uses \hyperref[rem:skein-shell-correction]{the skein shell correction} to explain $\log ft$ values by sub-link status. A remark reads \hyperref[rem:half-life-as-q-probe]{half-lives as probes of $q$}, with sensitivity about 48. \hyperref[ex:tritium-decay-knot-equation]{Tritium decay as a knot equation} closes the section with the simplest case written out in full.
 
@@ -5917,42 +6084,25 @@ $g_A$: $5/3$ (Hecke naive) vs $1.2754$ & $30.7\%$ & $2 \times 30.7\% = 61\%$ \\
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:hadron-half-life-regimes}\begin{conjecture}[{Brane-tower depth from $m_e$ to $v$ equals $90$}]
-  \label{conj:n-v-tower-depth-ninety}
-  \blockannot[spec]{conj:n-v-tower-depth-ninety}{QOU.Observations.tower_depth_m_e_to_v_is_ninety}{meqou-empirics/observations/n-v-tower-depth-ninety.md}
+\phantomsection\label{rem:hadron-half-life-regimes}\begin{definition}[{Brane-tower depth from $m_e$ to $v$: the selected value $90$}]
+  \label{def:n-v-tower-depth-ninety}
+  \blockannot[compiled]{def:n-v-tower-depth-ninety}{QOU.Observations.tower_depth_m_e_to_v_is_ninety}{meqou-empirics/observations/n-v-tower-depth-ninety.md}
   \uses{meqou-standard-model:def:hecke-mass-element}
-\emph{The tower depth from $\Sigma_{m_e}$ to $\Sigma_v$ is 90 Hecke generations.}
+\emph{This definition records a choice of the model, not a derived statement. The value is selected, not derived.}
 
-\textbf{Origin of the value 90}
+The \emph{tower depth} from $\Sigma_{m_e}$ to $\Sigma_v$ used in the electroweak closure is $L = 90$ Hecke generations. With the prefactor $\vert S_5\vert  = 120$ it gives the leading-order closure $N_v = 120\,q_0^{90}$ of \hyperref[conj:n-v-leading-order-derivation]{the $N_v$ derivation}.
 
-The factorisation $90 = 5 \cdot 18$ suggests:
+\textbf{Why it is a choice.} The model does not yet define brane-tower depth operationally, so no statement "the depth is $90$" can be proved or refuted. The integer $90$ was chosen because it gives the smallest residual in that closure. A value picked by its residual is a selection, so the closure that uses it is Selected, not derived.
 
-\begin{enumerate}
-  \item \textbf{Bring level $5$.} The EW closure requires five Bring cycles.
-  \item \textbf{Sub-level depth $18$.} Each cycle traverses $18 = 2 \cdot 3^2$ Hecke generations.
-\end{enumerate}
+\textbf{Reading.} The factorisations $90 = 5 \cdot 18$ (five Bring cycles of $18 = 2 \cdot 3^2$ Hecke generations each) and $90 = 6 \cdot 15$ (six generations across $15$ levels) are readings of the number. Neither has a derivation.
 
-An alternative factorisation $90 = 6 \cdot 15$ suggests six generations traversing 15 structural levels. Neither possesses a formal derivation.
-
-\textbf{Constructions required}
-
-Three components are required:
-
-\begin{enumerate}
-  \item \textbf{Operational definition} of brane-tower depth.
-  \item \textbf{Derivation of 90} from Bring combinatorics.
-  \item \textbf{Sub-leading correction} proof.
-\end{enumerate}
-
-\textbf{Empirical evidence}
-
-The integer $L=90$ closure minimizes the residual.
-\end{conjecture}
+\textbf{What would turn it into a result.} Three things: an operational definition of tower depth, a derivation of $90$ from Bring combinatorics, and a proof of the sub-leading correction.
+\end{definition}
 
 \begin{conjecture}[{Leading-order $N_v = |S_5| \cdot q_0^{90}$ ($= 120 \cdot q_0^{90}$)}]
   \label{conj:n-v-leading-order-derivation}
   \blockannot[spec]{conj:n-v-leading-order-derivation}{QOU.Observations.n_v_leading_order}{meqou-empirics/observations/n-v-leading-order-derivation.md}
-  \uses{meqou-standard-model:prop:trace-fixing-symmetric-group-action, conj:n-v-tower-depth-ninety, ex:hadron-half-life-verification}
+  \uses{meqou-standard-model:prop:trace-fixing-symmetric-group-action, def:n-v-tower-depth-ninety, ex:hadron-half-life-verification}
 \emph{The electroweak topological invariant $N_v$ admits the leading-order closed form}
 \[
   N_v \;=\; |S_5| \cdot q_0^{90}
@@ -6418,7 +6568,7 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Habiro Comp
 
 Dense quark matter can hold strange quarks that ordinary matter cannot. This section asks where such matter could be seen: in the merger of two neutron stars, and in its interaction with ordinary matter.
 
-The colour-superconductivity conjecture describes the dense phase. Strange matter that decompresses converts back into baryons, so a strangelet core stays trapped inside the star. \hyperref[rem:strangelet-merger-signature]{The merger remark} says where a signature could still escape. \hyperref[rem:strangelet-double-beta]{Double β decay}, with \hyperref[rem:strangelet-double-beta-minimal-path]{its minimal path} and \hyperref[rem:strangelet-double-beta-interpretation]{its interpretation}, describes how a strangelet interacts with ordinary matter. That the skein amplitude is close to the EM/strong ratio is recorded as an observation, not derived.
+The colour-superconductivity reading describes the dense phase. Strange matter that decompresses converts back into baryons, so a strangelet core stays trapped inside the star. \hyperref[rem:strangelet-merger-signature]{The merger remark} says where a signature could still escape. \hyperref[rem:strangelet-double-beta]{Double β decay}, with \hyperref[rem:strangelet-double-beta-minimal-path]{its minimal path} and \hyperref[rem:strangelet-double-beta-interpretation]{its interpretation}, describes how a strangelet interacts with ordinary matter. That the skein amplitude is close to the EM/strong ratio is recorded as an observation, not derived.
 
 \phantomsection\label{rem:strangelet-merger-signature}\phantomsection\label{rem:strangelet-double-beta}\phantomsection\label{rem:strangelet-double-beta-minimal-path}\phantomsection\label{rem:strangelet-double-beta-interpretation}\section{Precision Tests}
 \label{sec:precision-tests}
@@ -8541,8 +8691,10 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (12 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (13 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
+\par\medskip{\bfseries B}\par\nopagebreak
+\hangindent=1em\hyperref[def:n-v-tower-depth-ninety]{Brane-tower depth from $m_e$ to $v$: the selected value $90$}\dotfill\ref{def:n-v-tower-depth-ninety}, p.\,\pageref{def:n-v-tower-depth-ninety}\,\folioleanhref{QOU.Observations.tower_depth_m_e_to_v_is_ninety}{$\forall$}\par
 \par\medskip{\bfseries C}\par\nopagebreak
 \hangindent=1em\hyperref[def:cs-gram-determinant-ratio]{Chern--Simons Gram-determinant ratio $\kappa$}\dotfill\ref{def:cs-gram-determinant-ratio}, p.\,\pageref{def:cs-gram-determinant-ratio}\,\folioleanhref{QOU.Archimedean.csGramDetRatio}{$\forall$}\par
 \hangindent=1em\hyperref[def:coulomb-radius-law-h]{Coulomb radius law H: one density, read by its second moment}\dotfill\ref{def:coulomb-radius-law-h}, p.\,\pageref{def:coulomb-radius-law-h}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH}{$\forall$}\par

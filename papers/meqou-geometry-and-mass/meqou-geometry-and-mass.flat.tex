@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/10824ca36f500fe4c185c103add82473d4b8392d}{\texttt{10824ca36}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/66fc25bc50b8eb7c48d6176837fd14cc0540b2db}{\texttt{66fc25bc5}})}
 \end{center}
 
 \vspace{0.8em}
@@ -908,7 +908,7 @@ This section uses \emph{Lifting and Descent} and \emph{Quantum Networks and Enta
 \begin{proposition}[{Huygens $q$-geodesic stationarity, focal caustic nullity, and the Chebyshev--Regge bridge from single-hinge folds to tetrahedral belt closures}]
   \label{prop:huygens-q-geodesic-caustic-and-belt-folding}
   \blockannot[compiled]{prop:huygens-q-geodesic-caustic-and-belt-folding}{QOU.QuantumNetworks.huygens_q_geodesic_caustic_and_belt_folding}{meqou-geometry-and-mass/q-geometry/huygens-q-geodesic-caustic-and-belt-folding.md}
-  \uses{meqou-foundations:def:categorical-reeb, meqou-foundations:def:categorical-dirac-operator, meqou-foundations:def:categorical-q-reeb-flow, meqou-foundations:prop:jet-prolongation, meqou-foundations:prop:electrical-collision-rewrite-bridge, prop:electrical-network-constructive-strata}
+  \uses{meqou-foundations:def:categorical-reeb, meqou-foundations:def:categorical-dirac-operator, meqou-foundations:def:categorical-q-reeb-flow, meqou-foundations:prop:jet-prolongation, meqou-foundations:prop:electrical-collision-rewrite-bridge}
 Let $R$ be a commutative ring and let $V$ be an $R$-module.
 
 \begin{enumerate}
@@ -948,7 +948,7 @@ reproducing $[2, 8, 20, 28, 50, 82, 126]$ \cite{mayer1949,haxel-jensen-suess1949
 \begin{proof}[{Proof (Lean verified) of the Huygens $q$-geodesic, focal caustic, and tetrahedral belt-folding proposition}]
   \label{prf:huygens-q-geodesic-caustic-and-belt-folding}
   \blockannot[drafted]{prf:huygens-q-geodesic-caustic-and-belt-folding}{QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge.bring_shell_binding_and_tet_belt_magic_bridge}{meqou-geometry-and-mass/q-geometry/huygens-q-geodesic-caustic-and-belt-folding-proof.md}
-  \uses{prop:huygens-q-geodesic-caustic-and-belt-folding, meqou-foundations:def:categorical-reeb, meqou-foundations:prop:jet-prolongation, prop:electrical-network-constructive-strata}
+  \uses{prop:huygens-q-geodesic-caustic-and-belt-folding, meqou-foundations:def:categorical-reeb, meqou-foundations:prop:jet-prolongation}
 \emph{Item 1.} From $v_x = R_{\mathrm{cyc}}(1 - c)$, $v_y = R_{\mathrm{cyc}} s$, and $y = R_{\mathrm{cyc}}(1 - c)$, the equality $v_x^2 = y^2$ holds identically, while $v_x^2 +\allowbreak{} v_y^2 =\allowbreak{} R_{\mathrm{cyc}}^2(1 -\allowbreak{} 2c +\allowbreak{} c^2 +\allowbreak{} s^2) =\allowbreak{} 2 R_{\mathrm{cyc}}^2(1 -\allowbreak{} c) =\allowbreak{} 2 R_{\mathrm{cyc}} y$ follows from $c^2 + s^2 = 1$. Multiplying $v_x^2 = y^2$ by $2 R_{\mathrm{cyc}}$ and substituting $2 R_{\mathrm{cyc}} y =\allowbreak{} v_x^2 +\allowbreak{} v_y^2$ gives $2 R_{\mathrm{cyc}}\,v_x^2 =\allowbreak{} y\,(v_x^2 +\allowbreak{} v_y^2)$. Conversely, substituting $v_x^2 +\allowbreak{} v_y^2 =\allowbreak{} 2 R_{\mathrm{cyc}} y$ into $2 R_{\mathrm{cyc}}\,v_x^2 =\allowbreak{} y\,(v_x^2 +\allowbreak{} v_y^2)$ yields $2 R_{\mathrm{cyc}}\,v_x^2 =\allowbreak{} 2 R_{\mathrm{cyc}}\,y^2$, and the linear combination $2 R_{\mathrm{cyc}} y\,(v_x^2 +\allowbreak{} v_y^2 -\allowbreak{} 2 R_{\mathrm{cyc}} y) +\allowbreak{} (2 R_{\mathrm{cyc}} -\allowbreak{} 2y)\,(2 R_{\mathrm{cyc}}\,v_x^2 -\allowbreak{} 2 R_{\mathrm{cyc}}\,y^2) =\allowbreak{} 0$ simplifies to $2 R_{\mathrm{cyc}}\bigl(y\,v_y^2 -\allowbreak{} v_x^2(2 R_{\mathrm{cyc}} -\allowbreak{} y)\bigr) =\allowbreak{} 0$.
 
 \emph{Item 2.} When $L = 0$, evaluating $S(x_0 +\allowbreak{} \varepsilon\eta) =\allowbreak{} S(x_0) +\allowbreak{} L(\varepsilon\eta) +\allowbreak{} Q(\varepsilon\eta)$ with $Q(\varepsilon\eta) =\allowbreak{} \varepsilon^2 Q(\eta)$ gives $S(x_0 +\allowbreak{} \varepsilon\eta) -\allowbreak{} S(x_0) =\allowbreak{} \varepsilon^2 Q(\eta)$; in $R[\delta]/(\delta^2)$, both $\delta L(\eta)$ and $\delta^2 Q(\eta)$ vanish, leaving $S(x_0)$. Over a strict ordered ring with $Q(\eta) > 0$ for $\eta \ne 0$, $S(x_0 +\allowbreak{} \eta) =\allowbreak{} S(x_0) +\allowbreak{} Q(\eta) >\allowbreak{} S(x_0)$, so $S(x_0 + \eta) = S(x_0)$ forces $\eta = 0$. When $\eta_{\mathrm{foc}} \ne 0$ satisfies $B(\eta_{\mathrm{foc}}, v) = 0$ for all $v \in V$, setting $v = \eta_{\mathrm{foc}}$ gives $Q(\eta_{\mathrm{foc}}) =\allowbreak{} B(\eta_{\mathrm{foc}}, \eta_{\mathrm{foc}}) =\allowbreak{} 0$, whence $S(x_0 +\allowbreak{} \varepsilon\eta_{\mathrm{foc}}) =\allowbreak{} S(x_0) +\allowbreak{} \varepsilon^2 Q(\eta_{\mathrm{foc}}) =\allowbreak{} S(x_0)$ for every $\varepsilon \in R$; taking $x' :=\allowbreak{} x_0 +\allowbreak{} \eta_{\mathrm{foc}} \ne x_0$ exhibits a distinct stationary trajectory of identical action.
@@ -1503,7 +1503,7 @@ Thus $\mathcal{X}_5$ is a \textbf{\defterm{hyperelliptic-quintic}{hyperelliptic}
 \begin{proposition}[{$\mathbb{Z}_5$ automorphism of the hyperelliptic quintic}]
   \label{prop:x5-z5-automorphism}
   \blockannot[compiled]{prop:x5-z5-automorphism}{QOU.X5Z5.z5_automorphism_order_five}{meqou-geometry-and-mass/q-geometry/x5-z5-automorphism.md}
-  \uses{def:hyperelliptic-quintic, rem:lagrange-resolvents}
+  \uses{def:hyperelliptic-quintic}
 Let $\mathcal{X}_5 \colon y^2 = x^5 - 1$ be \hyperref[def:hyperelliptic-quintic]{the hyperelliptic quintic}. The map
 \[
   \phi_5 \colon \mathcal{X}_5 \longrightarrow \mathcal{X}_5,
@@ -1872,7 +1872,7 @@ The element orders of $S_5$ are therefore exactly $\{1, 2, 3, 4, 5, 6\}$.
 \begin{theorem}[{Hurwitz \{5,4\} dart-walk embedding energy and cellular Chevalley–Weil $A_5$ decomposition $H^1 = 2 W_4$}]
   \label{thm:hurwitz-dart-walk-and-chevalley-weil-a5}
   \blockannot[drafted]{thm:hurwitz-dart-walk-and-chevalley-weil-a5}{QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5.hurwitz_dart_walk_and_chevalley_weil_a5_master}{meqou-geometry-and-mass/q-geometry/hurwitz-dart-walk-and-chevalley-weil-a5.md}
-  \uses{lem:bring-map-euler-characteristic, rem:fivefold-symmetry}
+  \uses{lem:bring-map-euler-characteristic}
 \emph{Let $D = S_5$ be the $120$-element dart set of \hyperref[lem:bring-map-euler-characteristic]{the Bring map} with right-multiplication vertex rotation $S = (1\,2\,3\,4)$ of order $4$ ($30$ vertices), edge reversal $A = (0\,1)$ of order $2$ ($60$ edges), pentagonal facial turns $L = A S$ and $R = A S^3$ of order $5$ ($24$ pentagonal faces, $\chi = 30 - 60 + 24 = -6$), and straight opposite-edge geodesic continuation $G := A S^2$.}
 
 \begin{enumerate}
@@ -3991,7 +3991,7 @@ proved here for ideal tetrahedra, the tetrahedra tile $\mathbb{H}^3$ under $\Gam
 $\mathbb{H}^3/\Gamma$ is $\mathrm{V}_{5_2}$. This is proved too. The group $\Gamma$ is isomorphic to the knot group, since
 \hyperref[prop:ideal-gluing-presentation]{the representation is injective}. The quotient $\mathbb{H}^3/\Gamma$ is
 \hyperref[thm:five-two-complement]{the complement $S^3 \setminus 5_2$} with its complete hyperbolic structure, so $\mathrm{V}_{5_2}$ is its hyperbolic
-volume. The volume conjecture for $5_2$ \cite{ohtsuki2016} is cited.
+volume. \hyperref[thm:volume-conjecture-five-two]{The volume conjecture for $5_2$} is a separate theorem.
 \end{proposition}
 
 \begin{theorem}[{The complement of the knot $5_2$ is three ideal tetrahedra of one shape, with volume $3\,D(y)$}]
@@ -4393,8 +4393,8 @@ $\operatorname{Li}_2(1/(xy))$. Hence $2\pi\operatorname{Re}\zeta = 3D(y)$. The s
 $D(\bar z) = -D(z)$ and $D(1/z) = -D(z)$, and $V = 3D(\bar{y}^{-1})$ by (2). $\square$
 
 Hypothesis (1) is the leading term of Ohtsuki's asymptotic expansion of the Kashaev invariant of
-the knot $5_2$. It is cited \cite{ohtsuki2016} and not proved here. Hypothesis (2) holds when $V$ is the hyperbolic volume of the complement of
-$5_2$: that volume is $3\,D(\bar{y}^{-1})$ by \hyperref[thm:five-two-complement]{the triangulation by three ideal tetrahedra}. So the theorem is not a
+the knot $5_2$. It is cited \cite{ohtsuki2016} and not proved here. The limit itself, for the Kashaev invariant of $5_2$, is proved without it \hyperref[thm:volume-conjecture-five-two]{by another route}. Hypothesis (2) holds when $V$ is the hyperbolic volume of the complement of
+$5_2$: that volume is $3\,D(\bar{y}^{-1})$ by \hyperref[thm:five-two-complement]{the triangulation by three ideal tetrahedra}. So this theorem alone is not a
 proof of the volume conjecture for $5_2$. It shows that, given (1), the conjectured limit follows with no further input. The sequence $K_N$ is arbitrary in the statement; it is the Kashaev invariant of $5_2$ \cite{kashaev1997} only when (1) is read for that knot.
 \end{theorem}
 
@@ -5312,7 +5312,7 @@ The trace $T(V_d, V_d, V_d)$ is the first definition of the $N$-dimensional Jone
 \begin{theorem}[{Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy}]
   \label{thm:hecke-folded-walk-spectral-collapse}
   \blockannot[compiled]{thm:hecke-folded-walk-spectral-collapse}{QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package}{meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse.md}
-  \uses{meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner, prop:h3-markov-wenzl-weights, meqou-foundations:lem:feynman-eigenbasis-decomposition, meqou-foundations:def:feynman-trace-collapse, lem:feynman-markov-identification, prop:feynman-categorical-trace}
+  \uses{meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner, meqou-foundations:lem:feynman-eigenbasis-decomposition, meqou-foundations:def:feynman-trace-collapse}
 \emph{Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q q^{-1} = 1$, and set $h_A = q - q^{-1}$ and $[2]_q = q + q^{-1}$.}
 
 \begin{enumerate}
@@ -5356,7 +5356,7 @@ The trace $T(V_d, V_d, V_d)$ is the first definition of the $N$-dimensional Jone
 \begin{proof}[{Proof (Lean verified) of folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy}]
   \label{prf:hecke-folded-walk-spectral-collapse}
   \blockannot[compiled]{prf:hecke-folded-walk-spectral-collapse}{QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package}{meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse-proof.md}
-  \uses{thm:hecke-folded-walk-spectral-collapse, meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner, prop:h3-markov-wenzl-weights, lem:feynman-markov-identification}
+  \uses{thm:hecke-folded-walk-spectral-collapse, meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner}
 \textbf{Part 1 ($H_2(R, q)$ folded-history collapse).}
 Induction on $L \in \mathbb{N}$ establishes simultaneously that $f_L q + g_L = q^L$ and $f_L(-q^{-1}) + g_L = (-q^{-1})^L$. For $L = 0$, $(f_0, g_0) = (0, 1)$ gives $1 = q^0 = (-q^{-1})^0$. Assuming both equalities at $L$, the recursion $(f_{L+1}, g_{L+1}) =\allowbreak{} ((q -\allowbreak{} q^{-1}) f_L +\allowbreak{} g_L, f_L)$ and $q q^{-1} = 1$ give
 \[
@@ -5397,7 +5397,7 @@ with $\det C =\allowbreak{} -1 +\allowbreak{} (q +\allowbreak{} q^{-1})^2 =\allo
 \begin{proposition}[{Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace}]
   \label{prop:even-braid-v21-eigenvalues}
   \blockannot[compiled]{prop:even-braid-v21-eigenvalues}{QOU.BraidsAndKnots.unit_modulus_eigenvalue_package}{meqou-geometry-and-mass/q-geometry/even-braid-v21-eigenvalues.md}
-  \uses{prop:borromean-markov-trace-closed-form, meqou-foundations:prop:hoefsmit-binding-amplitude}
+  \uses{meqou-foundations:prop:hoefsmit-binding-amplitude}
 \emph{Let $R$ be a field and $q \in R$ with $q \neq 0$ and $q^2 + 1 \neq 0$, and let $\beta$ be a signed $3$-strand braid word of even length. On the standard two-dimensional representation $\rho_{(2,1)}$ of $H_3(q)$, $\det \rho_{(2,1)}(\beta) = 1$, so the characteristic polynomial is $X^2 - \chi_{(2,1)}(\beta) X + 1$ ($\lambda_1 \lambda_2 = 1$). Over a real or strictly linearly ordered base, its discriminant $\chi_{(2,1)}(\beta)^2 - 4$ is non-positive (complex-conjugate roots of unit modulus) if and only if $\vert \chi_{(2,1)}(\beta)\vert  \le\allowbreak{} 2$; this is not automatic, as witnessed by $\chi_{(2,1)}(\sigma_1^2) =\allowbreak{} q^2 +\allowbreak{} q^{-2}$. For the Borromean braid $\beta_{\mathrm{Bor}} =\allowbreak{} (\sigma_1\sigma_2^{-1})^3$,}
 \[
   \chi_{(2,1)}(\beta_{\mathrm{Bor}})
@@ -5602,7 +5602,6 @@ The discriminant identity holds over any commutative ring, and the star identity
 \begin{proposition}[{Habiro-tail star identity: the $5_2$ Masbaum cyclotomic datum equals its bar-inverted $q$-Borel transform, with the quadratic $k$-exponent collapsed to linear}]
   \label{prop:habiro-tail-star-identity}
   \blockannot[compiled]{prop:habiro-tail-star-identity}{QOU.QBeta.HabiroTailStar.star}{meqou-geometry-and-mass/knot-stokes-data/habiro-tail-star-identity.md}
-  \uses{meqou-annexes:def:ecalle-borel-resummation}
 \emph{Let $R$ be a commutative ring and $a \in R$ a unit. Write
 $\bar q = a^{2}$ and $\tilde q = a^{-2}$, let $(\,q;q)_n =\allowbreak{} \prod_{j=1}^{n}(1-\allowbreak{}q^{j})$
 denote the $q$-Pochhammer symbol, let $[n,k]_q$ denote the Gaussian binomial
@@ -9813,7 +9812,6 @@ Item 1: the seven characters satisfy both the row and the column orthogonality r
 \begin{proposition}[{Quaternion conjugation, orientation and the cone chirality}]
   \label{prop:quaternion-conjugation-orientation}
   \blockannot[drafted]{prop:quaternion-conjugation-orientation}{QOU.Tetraplectic.quaternion_conjugation_orientation_statement}{meqou-geometry-and-mass/brings-surface/quaternion-conjugation-orientation.md}
-  \uses{prop:levi-grading-sign-is-bring-orientation, prop:complex-volume-levi-sign-placement}
 \emph{On the quaternion algebra $\mathbb{H}_R$ over any commutative ring $R$, let $\Gamma_i(p) = i\,p\,i$ be the chirality grading.}
 
 \begin{enumerate}
@@ -9831,7 +9829,7 @@ Item 1: the seven characters satisfy both the row and the column orthogonality r
 \begin{proposition}[{The action of Bring's symmetries on the quaternion cone through 2I}]
   \label{prop:bring-cone-2i-action}
   \blockannot[drafted]{prop:bring-cone-2i-action}{QOU.Tetraplectic.bring_cone_twoI_action}{meqou-geometry-and-mass/brings-surface/bring-cone-2i-action.md}
-  \uses{prop:quaternion-conjugation-orientation, prop:levi-grading-sign-is-bring-orientation, prop:bring-reflection-parity, meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign}
+  \uses{prop:quaternion-conjugation-orientation, prop:bring-reflection-parity, meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign}
 \emph{Let $R \neq 0$ be a commutative ring that contains $\tfrac12$ and an element $\varphi$ with $\varphi^2 = \varphi + 1$, and let $\sigma$ be an endomorphism of $R$ with $\sigma(\varphi) = 1 - \varphi$. The main case is $R = \mathbb{Q}(\sqrt5)$ with $\sigma : \sqrt5 \mapsto -\sqrt5$. Let $\mathbb{H}$ be the quaternion algebra over $R$, and let $2I \subset \mathbb{H}^\times$ be the binary icosahedral group, generated by}
 $s =\allowbreak{} \tfrac12(1 +\allowbreak{} i +\allowbreak{} j +\allowbreak{} k), \qquad t =\allowbreak{} \tfrac12\bigl(\varphi +\allowbreak{} (\varphi -\allowbreak{} 1)\,i +\allowbreak{} j\bigr).$
 
@@ -15507,24 +15505,16 @@ A logarithmic connection $\omega =\allowbreak{} \sum_{i<j} M_{ij}\, d\log(z_i -\
   \label{prf:categorical-mass-markov}
   \blockannot[drafted]{prf:categorical-mass-markov}{}{meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov-proof.md}
   \uses{prop:categorical-mass-markov, meqou-foundations:thm:jones-markov-trace, thm:hecke-radical-is-tl-kernel}
-The displayed formula is a definition, so what has to be proved are the facts that make it a sensible one: the quotient $A$ exists and carries a non-degenerate form, $\int_A$ is not a counit, and the quotient is genuinely needed for $n \ge 3$. Throughout, $q$ is generic: it lies in a field of characteristic zero, is not a root of unity, and $q^2 + 1 \neq 0$. Then $H_n(q)$ is semisimple, a product of matrix blocks indexed by the partitions $\lambda$ of $n$, and the Jones–Markov trace is a weighted sum of block traces, $\int x =\allowbreak{} \sum_\lambda w_\lambda \, \chi_\lambda(x)$, with Ocneanu weights $w_\lambda$. Every step below reads off this decomposition.
+The displayed formula is a definition, so what has to be proved are the facts that make it a sensible one: the quotient $A$ exists and carries a non-degenerate form, $\int_A$ is not a counit, and the quotient is genuinely needed for $n \ge 3$. Throughout, $q$ is generic: it lies in a field of characteristic zero, is not a root of unity, and $q^2 + 1 \neq 0$. Then $H_n(q)$ is semisimple, a product of matrix blocks indexed by the partitions $\lambda$ of $n$, and the Jones–Markov trace is a weighted sum of block traces, $\int x =\allowbreak{} \sum_\lambda w_\lambda \, \chi_\lambda(x)$, with weights $w_\lambda$. Every step below reads off this decomposition.
 
 \emph{The radical is an ideal, and $A$ is Frobenius.} The trace is cyclic, $\int xy = \int yx$. If $x \in \mathrm{rad}$ and $a, y$ are arbitrary, then $\int (ax) y = \int x (ya) = 0$ and $\int (xa) y = \int x (ay) = 0$, so $ax$ and $xa$ lie in $\mathrm{rad}$. Thus $\mathrm{rad}$ is a two-sided ideal, $A$ is an algebra, and $\int$ descends to $\int_A$ because it vanishes on $\mathrm{rad}$ (take $y = 1$). Non-degeneracy on $A$ is built in: if $\int_A [x][y] = 0$ for every $y$, then $x \in \mathrm{rad}$ and $[x] = 0$.
 
-\emph{Which blocks survive.} Against the block decomposition, an element pairs to zero with everything exactly when it is supported on blocks with $w_\lambda = 0$: inside a block with $w_\lambda \ne 0$ the pairing is $w_\lambda$ times the matrix trace form, which is non-degenerate. So $\mathrm{rad}$ is the sum of the blocks with vanishing weight, and $A$ is the product of the others. At $z = q^3/(q^2+1)$ the weights are read off Ocneanu's content-product formula. For a shape $\lambda$,
-\[
-  w_\lambda \;=\; \frac{\prod_{(i,j) \in \lambda} \bigl(q^{2i}(q^2 - 1 - qz) + q^{2j+1} z\bigr)}{\prod_{(i,j) \in \lambda} \bigl(q^{2h(i,j)} - 1\bigr)},
-\]
-with $(i, j)$ the row and column of a cell, counted from $0$, and $h(i,j)$ its hook length. The denominator is non-zero because $q$ is not a root of unity. At $z = q^3/(q^2+1)$ the factor of the cell $(i, j)$ is
-\[
-  q^{2i}(q^2 - 1 - qz) + q^{2j+1} z \;=\; \frac{q^{2i}\bigl(q^{2(c+2)} - 1\bigr)}{q^2 + 1}, \qquad c = j - i ,
-\]
-since $(q^2 - 1)(q^2 + 1) - q^4 = -1$. It depends on the cell only through its content $c$ and the power $q^{2i}$, and, $q$ not being a root of unity, it vanishes exactly when $c = -2$. The cell $(2, 0)$ has content $-2$, and it lies in every shape with three or more rows, so all those weights vanish. A shape with at most two rows has $i \le 1$ and $j \ge 0$, so every cell has $c \ge -1$ and $c + 2 \ge 1$; no factor vanishes, and $w_\lambda \neq 0$. Hence $\mathrm{rad}$ is exactly the three-row part and $A =\allowbreak{} \prod_{k} \mathrm{Mat}(S_{(n-k,k)})$. For $n \ge 3$ the three-row shape $(n-2,1,1)$ exists, so $\mathrm{rad} \ne 0$ and the pairing on $H_n(q)$ itself is degenerate. This is why the statement passes to the quotient $H_n(q)/\mathrm{rad}$, which is the Temperley–Lieb algebra, up to the involution $\sigma_i \mapsto -\sigma_i^{-1}$ (\hyperref[thm:hecke-radical-is-tl-kernel]{the trace-radical theorem}).
+\emph{Which blocks survive.} An element pairs to zero with everything exactly when it is supported on blocks with $w_\lambda = 0$: inside a block with $w_\lambda \ne 0$ the pairing is $w_\lambda$ times the matrix trace form, which is non-degenerate. By the Jones–Markov trace theorem (the part on the blocks), $w_\lambda = 0$ for three or more rows, and $w_\lambda =\allowbreak{} [\lambda_1 -\allowbreak{} \lambda_2 +\allowbreak{} 1]_q/[2]_q^{\,n} \neq\allowbreak{} 0$ for at most two, because $q$ is not a root of unity. The vanishing can also be read off the content product for these weights, the Ocneanu weights: the factor of the cell $(i, j)$, counted from $0$, is $q^{2i}(q^{2(c+2)} - 1)/(q^2+1)$ with $c = j - i$, and it is zero at the cell $(2, 0)$, which lies in every shape with three or more rows. Hence $\mathrm{rad}$ is exactly the sum of the blocks with three or more rows, and $A =\allowbreak{} \prod_{k} \mathrm{Mat}(S_{(n-k,k)})$. For $n \ge 3$ the three-row shape $(n-2,1,1)$ exists, so $\mathrm{rad} \ne 0$ and the pairing on $H_n(q)$ itself is degenerate. This is why the statement passes to the quotient $H_n(q)/\mathrm{rad}$, which is the Temperley–Lieb algebra, up to the involution $\sigma_i \mapsto -\sigma_i^{-1}$ (\hyperref[thm:hecke-radical-is-tl-kernel]{the trace-radical theorem}).
 
 \emph{$\int_A$ is not a counit.} A bialgebra counit is an algebra homomorphism, so it suffices to show $\int_A$ is not multiplicative. Suppose it were. Then for every $x$ the element $x - (\int x)\,1$ pairs to zero with every $b$, since $\int\bigl((x -\allowbreak{} \int x)\, b\bigr) =\allowbreak{} \int x \int b -\allowbreak{} \int x \int b =\allowbreak{} 0$; by non-degeneracy $[x] = (\int x)\,1$ in $A$, so $A$ would be one-dimensional. But for $n \ge 2$ the two shapes $(n)$ and $(n-1, 1)$ both have at most two rows, so $A$ has at least two blocks. Concretely, the central idempotent $e$ that is the identity on block $(n)$ and zero on $(n-1,1)$ would have to equal $(\int e)\,1$ on both blocks, forcing $\int e = 1$ and $\int e = 0$ at once. So no algebra homomorphism $A \to K$ equals $\int_A$. The form $\int_A$ is still the counit of the Frobenius coalgebra built from its own dual basis, but that coalgebra is not part of any bialgebra on $A$.
 \end{proof}
 
-In summary: non-degeneracy is the descended pairing on the quotient, non-multiplicativity says that no algebra homomorphism equals the quotient trace, and the degenerate element for $n \ge 3$ is the Wedderburn preimage of the unit of the $(n-2, 1, 1)$ block, killed by the pairing because its block contains the cell $(2,0)$ of content $-2$, so its weight vanishes.
+In summary: non-degeneracy is the descended pairing on the quotient, non-multiplicativity says that no algebra homomorphism equals the quotient trace, and the degenerate element for $n \ge 3$ is the Wedderburn preimage of the unit of the $(n-2, 1, 1)$ block, killed by the pairing because a block with three rows has weight zero.
 
 \begin{proposition}[{The framing-corrected Markov trace on the Hecke carrier is invariant under the Markov moves}]
   \label{prop:categorical-mass-markov-framing-invariance}
@@ -21367,90 +21357,21 @@ For $n = 3$, the partitions $\{(3), (2,1), (1,1,1)\}$ carry weights $w_{(3)} = [
 \begin{proof}[{Proof of prop:two-row-schur-weyl-markov-decomposition}]
   \label{prf:two-row-schur-weyl-markov-decomposition}
   \blockannot[drafted]{prf:two-row-schur-weyl-markov-decomposition}{}{meqou-geometry-and-mass/mass-endomorphism/two-row-schur-weyl-markov-decomposition-proof.md}
-  \uses{prop:two-row-schur-weyl-markov-decomposition}
-The proof writes down a weighted sum of characters and checks that it is the Markov trace. The last part explains the weights by a normalised quantum trace on $V^{\otimes n}$, with $V$ two-dimensional, which quantum Schur–Weyl duality splits into pieces $V(\lambda) \otimes S^\lambda$.
+  \uses{prop:two-row-schur-weyl-markov-decomposition, meqou-foundations:thm:jones-markov-trace, meqou-foundations:prop:quantum-schur-weyl-duality}
+The weights of the Markov trace on the blocks of $H_n(R, q)$ are known, so what remains is to write the Schur polynomial as a product over contents and hooks.
 
-The Markov trace is determined by its defining properties, so it is enough to write down one weighted sum of characters that has them. The weights $s_\lambda(q, q^{-1})/[2]_q^n$ work because each of the two properties to check, stability under adding a strand and the Markov property, turns into an identity between consecutive $q$-integers. Throughout, $z = q^3/(q^2+1) = q^2/[2]_q$, and $\chi^\lambda$ is computed in Hoefsmit's seminormal form, whose basis is the set of standard tableaux of shape $\lambda$.
-
-\textbf{Step 1: the Schur polynomials.} A semistandard tableau with letters $1, 2$ has strictly increasing columns, so it has at most two rows; hence $s_\lambda(x, y) = 0$ when $\lambda$ has three or more. If $\lambda = (a, b)$, the first $b$ columns are forced and contribute $(xy)^b$, and the remaining $a - b$ cells of the first row hold a weakly increasing word in two letters. So
-\[
-s_{(a,b)}(x, y) = (xy)^b \sum_{i=0}^{a-b} x^{a-b-i} y^i,
-\qquad
-s_{(a,b)}(q, q^{-1}) = [a - b + 1]_q .
-\]
-
-Put $w_\lambda =\allowbreak{} s_\lambda(q, q^{-1})/[2]_q^n$ for $\lambda \vdash n$, and $\tau_n(x) =\allowbreak{} \sum_{\lambda \vdash n} w_\lambda\, \chi^\lambda(x)$ for $x \in H_n(q)$. Each $\tau_n$ is a trace function, because characters are.
-
-\textbf{Step 2: adding a strand.} Restricted to $H_n(q)$, the representation of shape $\lambda \vdash n+1$ is the direct sum of the representations of the shapes obtained by removing one cell. So $\tau_{n+1}(x) = \tau_n(x)$ for $x \in H_n(q)$ follows once $\sum_{\lambda} w_\lambda = w_\nu$, where $\lambda$ runs over the shapes obtained from $\nu \vdash n$ by adding one cell. A shape $\nu$ with three or more rows gives $0 = 0$. For $\nu = (a, b)$ put $d = a - b$. Adding a cell to row 1 or to row 2 changes $d$ to $d+1$ or $d-1$, a cell in row 3 gives weight $0$, and
-\[
-[d+2]_q + [d]_q = [2]_q\,[d+1]_q
-\]
-is the claim. When $d = 0$ no cell can be added to row 2, and the corresponding term is $[0]_q = 0$. Since $\tau_1(1) = w_{(1)} = 1$, also $\tau_n(1) = 1$ for every $n$.
-
-\textbf{Step 3: the Markov property.} Let $x \in H_n(q)$ and let $\sigma_n$ be the last generator of $H_{n+1}(q)$. In the seminormal basis, $x$ does not move the cell containing $n+1$, while the off-diagonal entries of $\sigma_n$ exchange $n$ and $n+1$ and do move it. So only the diagonal entries of $\sigma_n$ enter the trace of $x\sigma_n$. The entry at a tableau is
-\[
-a(\delta) = \frac{q - q^{-1}}{1 - q^{-2\delta}} = \frac{q^{\delta}}{[\delta]_q},
-\]
-where $\delta$ is the content of the cell of $n+1$ minus the content of the cell of $n$. Collect the terms according to the shape $\nu \vdash n$ occupied by $1, \dots, n$ and the corner $t$ of $\nu$ holding $n$. Then $\tau_{n+1}(x\sigma_n) =\allowbreak{} z\,\tau_n(x)$ follows from the identity
-\[
-\sum_{s} w_{\nu \cup s}\; a\bigl(c(s) - c(t)\bigr) = z\, w_\nu
-\qquad \text{for each corner } t \text{ of } \nu,
-\]
-with $s$ running over the cells that can be added to $\nu$. Again only $\nu = (a, b)$ matters. The cells that can be added have contents $a$ and $b - 1$. After multiplication by $[2]_q^{n+1}$, the right side is $q^2[d+1]_q$ in both cases.
-
-\begin{itemize}
-  \item \emph{Corner at the end of row 1} (content $a - 1$, so $d \geq 1$). The distances are $1$ and $-d$, with $a(1) = q$ and $a(-d) = -q^{-d}/[d]_q$. The left side is $q[d+2]_q - q^{-d}$, which equals $q^2[d+1]_q$ because $[d+2]_q = q[d+1]_q + q^{-(d+1)}$.
-  \item \emph{Corner at the end of row 2} (content $b - 2$). The distances are $d + 2$ and $1$. The left side is $q^{d+2} + q[d]_q$, which equals $q^2[d+1]_q$ because $[d+1]_q = q^{d} + q^{-1}[d]_q$. When $d = 0$ the second term is absent, and it is also $0$.
-\end{itemize}
-
-\textbf{Step 4: uniqueness.} By Steps 2 and 3 the family $\tau_n$ is a normalised trace, compatible with the inclusions, with Markov parameter $z$. By the uniqueness part of the Jones–Markov trace theorem, $\tau_n = \mathrm{tr}_M$, that is, for every $x \in H_n(q)$,
-\[
-\mathrm{tr}_M(x) = \sum_{\lambda \vdash n} \frac{s_\lambda(q, q^{-1})}{[2]_q^{\,n}}\,\chi^\lambda(x).
-\]
-
-This establishes the character decomposition for every $n \ge 1$ and every $x \in H_n(R, q)$.
-
-\textbf{Step 5: the hook form.} For $\lambda = (a, b)$ the contents are $0, \dots, a-1$ in row 1 and $-1, \dots, b-2$ in row 2, so $\prod_{x \in \lambda} [2 +\allowbreak{} c(x)]_q =\allowbreak{} [a+\allowbreak{}1]_q!\,[b]_q!$. The hook lengths in row 2 are $b, \dots, 1$. In row 1 they are $a+1, \dots, a-b+2$ over the first $b$ columns, then $a-b, \dots, 1$: every number from $1$ to $a+1$ except $a - b + 1$. So $H_q(\lambda) =\allowbreak{} [a+\allowbreak{}1]_q!\,[b]_q!/[a-\allowbreak{}b+\allowbreak{}1]_q$, and the quotient is $[a-b+1]_q = s_\lambda(q, q^{-1})$. If $\lambda$ has a third row, its first cell has content $-2$, the factor $[0]_q$ appears, and both sides are $0$. This is the case of two variables of the hook-content formula \cite{macdonald1995}.
-
-\textbf{Check at $A = 1$.} The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$. From $[2]_q^3 = [4]_q + 2[2]_q$ it follows that $\mathrm{tr}_M(1) =\allowbreak{} ([4]_q +\allowbreak{} 2[2]_q)/[2]_q^3 =\allowbreak{} 1$. Also $\mathrm{tr}_M(\sigma_1) =\allowbreak{} (q[4]_q +\allowbreak{} [2]_q(q -\allowbreak{} q^{-1}))/[2]_q^3 =\allowbreak{} (q^2+\allowbreak{}1)^2/[2]_q^3 =\allowbreak{} z$. So all three Wedderburn blocks of $H_3(q)$ are present, but the alternating block $(1,1,1)$ carries zero weight in $\mathrm{tr}_M$.
-\end{proof}
-
-\textbf{A second derivation, by quantum Schur–Weyl duality.} The weights also have a conceptual source, which explains why a Schur polynomial in the two variables $q, q^{-1}$ appears. This derivation relies on quantum Schur–Weyl duality, Jimbo's theorem \cite{jimbo1986}.
-
-Let $V = K e_1 \oplus K e_2$ with $K = \mathbb{Q}(q)$, and let $\check R$ act on $V \otimes V$ by
-\[
-\check R(e_a \otimes e_a) = q\, e_a \otimes e_a,\qquad
-\check R(e_1 \otimes e_2) = e_2 \otimes e_1,\qquad
-\check R(e_2 \otimes e_1) = e_1 \otimes e_2 + h\, e_2 \otimes e_1,
-\]
-with $h = q - q^{-1}$. On the block spanned by $e_1 \otimes e_2$ and $e_2 \otimes e_1$, $\check R$ has trace $h$ and determinant $-1$. So $\check R$ has eigenvalue $q$ on a three-dimensional space and $-q^{-1}$ on a line, and it satisfies $\check R^2 = h\check R + 1$. It also satisfies the braid relation (the action on the tensor tower, item 1). Letting $\sigma_i$ act as $\check R$ on factors $i, i+1$ therefore gives a representation $\rho_n$ of $H_n(q)$ on $V^{\otimes n}$. Put $D = \mathrm{diag}(q, q^{-1})$, so that $\mathrm{Tr}\,D = [2]_q$, and define
-\[
-\theta_n(x) = [2]_q^{-n}\,\mathrm{Tr}\bigl(D^{\otimes n}\rho_n(x)\bigr).
-\]
-
-This functional has the three properties that define the Jones–Markov trace:
-
-\begin{itemize}
-  \item \emph{Normalisation.} $\theta_n(1) =\allowbreak{} (\mathrm{Tr}\,D)^n/[2]_q^n =\allowbreak{} 1$. Also $\theta_{n+1}(x) = \theta_n(x)$ for $x \in H_n$, because the last factor contributes $\mathrm{Tr}\,D/[2]_q = 1$.
-  \item \emph{Trace property.} $\check R$ preserves the weight spaces $K e_1\otimes e_1$, $K e_2 \otimes e_2$ and $\mathrm{span}\{e_1\otimes e_2, e_2\otimes e_1\}$, and $D \otimes D$ is scalar on each of them. So $D^{\otimes n}$ commutes with $\rho_n(H_n)$, and cyclicity of $\mathrm{Tr}$ gives $\theta_n(xy) = \theta_n(yx)$.
-  \item \emph{Markov property.} The partial trace $P =\allowbreak{} (\mathrm{id} \otimes \mathrm{Tr}\,D\,\cdot)(\check R)$ is computed directly from the formulas above: $P e_1 = q \cdot q\, e_1$ and $P e_2 =\allowbreak{} (q h +\allowbreak{} q^{-1} q)\, e_2 =\allowbreak{} q^2 e_2$. So $P = q^2\,\mathrm{id}$, and
-\end{itemize}
-\[
-\theta_{n+1}(x\sigma_n) = [2]_q^{-(n+1)}\,\mathrm{Tr}\bigl(D^{\otimes n}\rho_n(x)\, q^2\bigr) = \frac{q^2}{[2]_q}\,\theta_n(x) = \frac{q^3}{q^2+1}\,\theta_n(x) = z\,\theta_n(x).
-\]
-
-By the uniqueness part of that theorem, $\theta_n = \mathrm{tr}_M$. As a check, the model reproduces $\mathrm{tr}_M(\sigma_i\sigma_j) =\allowbreak{} z^2$.
-
-By quantum Schur–Weyl duality, as a $U_q(\mathfrak{gl}_2) \otimes H_n(q)$-module,
-\[
-V^{\otimes n} \;\cong\; \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le 2} V(\lambda) \otimes S^\lambda .
-\]
-
-Here $D^{\otimes n}$ is the action of a group-like element of $U_q(\mathfrak{gl}_2)$, which acts on a vector of weight $(a, b)$ by $q^{a-b}$. Taking the trace of $D^{\otimes n}\rho_n(x)$ summand by summand gives $\mathrm{Tr}_{V(\lambda)}(D)\cdot\chi^\lambda(x)$, and $\mathrm{Tr}_{V(\lambda)}(D)$ is the character of $V(\lambda)$ at $\mathrm{diag}(q, q^{-1})$, which is $s_\lambda(q, q^{-1})$. The labels match the chapter: $\sigma_i$ acts by $q$ on $V(2) = \mathrm{Sym}^2_q V$, so $S^{(n)}$ is the symmetric block on which $\sigma_i \mapsto q$. Hence, for every $x \in H_n(q)$,
+\textbf{The decomposition.} Since every $1 - q^m$ with $m \neq 0$ is a unit, so are $[2]_q$ and the sums $1 + q^2 + \cdots + q^{2(k-1)}$ for $k \geq 2$. By the Jones–Markov trace theorem (the part on the blocks), for every $n$ and every $x \in H_n(R, q)$,
 \[
 \mathrm{tr}_M(x) = \sum_{\lambda \vdash n} \frac{s_\lambda(q, q^{-1})}{[2]_q^{\,n}}\,\chi^\lambda(x),
 \]
-where partitions with three or more rows contribute nothing, because a Schur polynomial in two variables vanishes on them.
+where $s_\lambda(q, q^{-1}) =\allowbreak{} [a -\allowbreak{} b +\allowbreak{} 1]_q$ for $\lambda = (a, b)$ and $s_\lambda(q, q^{-1}) = 0$ when $\lambda$ has three or more rows.
+
+\textbf{Why a Schur polynomial in two variables.} This paragraph explains the weights and is not needed for the proof. Let $R = \mathbb{C}$ and let $V$ be two-dimensional. The proof of that theorem builds $\mathrm{tr}_M(x)$ as the trace of $D^{\otimes n} x$ on $V^{\otimes n}$ divided by $[2]_q^{\,n}$, with $D = \mathrm{diag}(q, q^{-1})$. By quantum Schur–Weyl duality \cite{jimbo1986}, $V^{\otimes n} \cong\allowbreak{} \bigoplus_\lambda V(\lambda) \otimes S^\lambda$ over the partitions with at most two rows; $D^{\otimes n}$ acts on $V(\lambda)$ and $x$ on $S^\lambda$. So the weight of $\lambda$ is the trace of $D^{\otimes n}$ on $V(\lambda)$, the quantum dimension of that summand, which is the character $s_\lambda(q, q^{-1})$. A partition with three rows has weight zero because its module does not occur in $V^{\otimes n}$.
+
+\textbf{The hook form.} For $\lambda = (a, b)$ the contents are $0, \dots, a-1$ in row 1 and $-1, \dots, b-2$ in row 2, so $\prod_{x \in \lambda} [2 +\allowbreak{} c(x)]_q =\allowbreak{} [a+\allowbreak{}1]_q!\,[b]_q!$. The hook lengths in row 2 are $b, \dots, 1$. In row 1 they are $a+1, \dots, a-b+2$ over the first $b$ columns, then $a-b, \dots, 1$: every number from $1$ to $a+1$ except $a - b + 1$. So $H_q(\lambda) =\allowbreak{} [a+\allowbreak{}1]_q!\,[b]_q!/[a-\allowbreak{}b+\allowbreak{}1]_q$, and the quotient is $[a-b+1]_q = s_\lambda(q, q^{-1})$. If $\lambda$ has a third row, its first cell has content $-2$, the factor $[0]_q$ appears, and both sides are $0$. This is the case of two variables of the hook-content formula \cite{macdonald1995}.
+
+\textbf{Check at $n = 3$.} The weights are $w_{(3)} = [4]_q/[2]_q^3$, $w_{(2,1)} = [2]_q/[2]_q^3$ and $w_{(1,1,1)} = 0$. From $[2]_q^3 = [4]_q + 2[2]_q$ it follows that $\mathrm{tr}_M(1) =\allowbreak{} ([4]_q +\allowbreak{} 2[2]_q)/[2]_q^3 =\allowbreak{} 1$. Also $\mathrm{tr}_M(\sigma_1) =\allowbreak{} (q[4]_q +\allowbreak{} [2]_q(q -\allowbreak{} q^{-1}))/[2]_q^3 =\allowbreak{} (q^2+\allowbreak{}1)^2/[2]_q^3 =\allowbreak{} q^3/(q^2+\allowbreak{}1)$. So all three Wedderburn blocks of $H_3(q)$ are present, but the alternating block $(1,1,1)$ carries zero weight in $\mathrm{tr}_M$.
+\end{proof}
 
 \begin{theorem}[{Finite $q$-Pochhammer pole-residue factorisation and $\mathrm{SL}_2(R[[q]])$-invariant holomorphic blocks}]
   \label{thm:q-pochhammer-residue-holomorphic-blocks}
@@ -21654,39 +21575,35 @@ This deterministic process produces the exact $y_\lambda(q)$ closed form in $O(\
 whose numerators are $\Phi_6(q)\,\Phi_3(q) =\allowbreak{} q^4 +\allowbreak{} q^2 +\allowbreak{} 1$ and $q^2$, and which sum against their dimensions to $1$.
 \end{proposition}
 
-\begin{proof}[{Proof (cited) of prop:wenzl-level-two-markov-weight-formula}]
+\begin{proof}[{Proof of prop:wenzl-level-two-markov-weight-formula}]
   \label{prf:wenzl-level-two-markov-weight-formula}
   \blockannot[drafted]{prf:wenzl-level-two-markov-weight-formula}{}{meqou-geometry-and-mass/mass-endomorphism/wenzl-level-two-markov-weight-formula-proof.md}
-  \uses{prop:wenzl-level-two-markov-weight-formula}
-\textbf{Scope.} That the Jones–Markov weights are the normalised principal specialisations $s_{\lambda,r}(Q)/Z_n$ on Wenzl's lattice is proved with that theorem, and goes back to Wenzl \cite{wenzl1988}. The paragraph after the next writes them in the variable $Q = q^2$. The rest of the recipe is proved below: the level $r = 2$, the meaning of the product in step 3, the closed form of $Z_n$, the vanishing beyond two rows, the cyclotomic denominator and the worked example.
+  \uses{prop:wenzl-level-two-markov-weight-formula, meqou-foundations:thm:jones-markov-trace, prop:two-row-schur-weyl-markov-decomposition, prop:markov-branching-three-term}
+The weights of the Jones–Markov trace are known in the variable $q$, and go back to Wenzl \cite{wenzl1988}. What has to be checked is that the recipe writes the same weights in the variable $Q = q^2$. Each simplification can then be read off from the product over the cells, or from the trace of 1. Take $q$ to be an indeterminate, or a unit such that every $1 - q^m$ with $m \neq 0$ is a unit.
 
-The idea is that at level $r = 2$, the product in step 3 is the Schur polynomial $s_\lambda$ evaluated at the two points $1$ and $Q$. Each of the recipe's simplifications is then a standard property of Schur polynomials in two variables. They vanish on partitions with more than two rows. They are polynomials, so no square roots or extra denominators appear. Weighted by $f^\mu$, they sum to $(x_1 + x_2)^n$.
-
-\textbf{The weights are the recipe.} Take $q$ to be an indeterminate, or any unit that is not a root of unity. By the theorem on the Jones–Markov trace, the weight of the Markov trace on the block of $\lambda \vdash n$ is $s_\lambda(q, q^{-1})/[2]_q^{\,n}$. The Schur polynomial $s_\lambda$ is symmetric and homogeneous of degree $n$, so multiplying both letters by $q$ gives $q^n s_\lambda(q, q^{-1}) =\allowbreak{} s_\lambda(q^2, 1) =\allowbreak{} s_\lambda(1, Q)$. In the same way $q^n [2]_q^{\,n} = (q^2 + 1)^n$. So the weight is $s_\lambda(1, Q)/(1 + Q)^n$. Steps 2 to 4 identify this fraction with the recipe.
-
-\textbf{Step 2: the level.} Put $z_W = qz = q^4/(q^2+1)$ and $Q = q^2$. Then
+\textbf{Step 2: the level.} Put $z_W = qz = q^4/(q^2+1)$. Then
 \[
   1 - Q + z_W = \frac{(1 - q^2)(1 + q^2) + q^4}{q^2 + 1} = \frac{1}{q^2 + 1},
 \]
-because $(1 - q^2)(1 + q^2) = 1 - q^4$. So $z_W/(1 - Q + z_W) = q^4 = Q^2$. The lattice relation $X = Q^r$ is therefore satisfied at the integer level $r = 2$. Every quantity involved is a rational function of $q$, so no square root of $q$ enters.
+because $(1 - q^2)(1 + q^2) = 1 - q^4$. So $z_W/(1 - Q + z_W) = q^4 = Q^2$, and the relation $X = Q^r$ holds at the integer level $r = 2$. Every quantity involved is a rational function of $q$, so no square root of $q$ enters.
 
-\textbf{Step 3: the product is a Schur polynomial.} The principal specialisation of the Schur polynomial in $r$ variables is \cite{macdonald1995}
+\textbf{Steps 3 and 4: the weights are the recipe.} By \hyperref[prop:two-row-schur-weyl-markov-decomposition]{the hook form of the weights}, the weight of $\lambda \vdash n$ is
 \[
-  s_\lambda(1, Q, \ldots, Q^{r-1}) = Q^{n(\lambda)} \prod_{(i,j)\in\lambda} \frac{1 - Q^{\,r + c(i,j)}}{1 - Q^{\,h(i,j)}} .
+  y_\lambda = \frac{1}{[2]_q^{\,n}} \prod_{\square \in \lambda} \frac{[2 + c(\square)]_q}{[h(\square)]_q} .
 \]
-With $X = Q^r$, the right-hand side is exactly the boxed $s_{\lambda,r}(Q)$. At $r = 2$ this gives $s_{\lambda,2}(Q) = s_\lambda(1, Q)$, a polynomial in $Q$ with nonnegative integer coefficients. For generic $q$ the hook denominators do not vanish. Since the product equals the polynomial $s_\lambda(1, Q)$, the hook denominators cancel in the product as a whole.
-
-\textbf{More than two rows give zero.} If $\lambda$ has a third row, the cell $(3,1)$ has content $-2$, and its factor is $1 - XQ^{-2} = 1 - Q^{2}Q^{-2} = 0$. In terms of polynomials, a Schur polynomial in two variables vanishes on any partition with more than two parts. So only one- and two-row partitions contribute.
-
-\textbf{Step 4: the normaliser.} Adding one cell to a diagram in all possible ways multiplies its Schur polynomial by $x_1 + x_2$, so $\sum_{\mu\vdash n} f^\mu s_\mu(x_1, x_2) =\allowbreak{} (x_1 +\allowbreak{} x_2)^n$; the proof is by the Wedderburn trace normalisation. At $(x_1, x_2) = (1, Q)$,
+For every integer $m$ one has $[m]_q =\allowbreak{} q^{1 - m}\,(1 -\allowbreak{} Q^m)/(1 -\allowbreak{} Q)$. So the product is $\prod_{\square} (1 -\allowbreak{} Q^{2 + c(\square)})/(1 -\allowbreak{} Q^{h(\square)})$ times $q$ to the power $\sum_{\square} (h(\square) -\allowbreak{} c(\square) -\allowbreak{} 2)$. With $\lambda'$ the transposed shape, the hook lengths add up to $n(\lambda) + n(\lambda') + n$ and the contents to $n(\lambda') - n(\lambda)$, so this power is $2n(\lambda) - n$. Also $[2]_q^{\,n} = q^{-n}(1 + Q)^n$. The factors $q^{-n}$ cancel, and with $X = Q^2$,
 \[
-  Z_n = \sum_{\mu\vdash n} f^\mu\, s_{\mu,2}(Q) = (1 + Q)^n = (1 + q^2)^n = [2]_Q^{\,n} .
+  y_\lambda = \frac{s_{\lambda,2}(Q)}{(1 + Q)^n} .
 \]
-The sum over all $p(n)$ partitions therefore collapses, and $\sum_\lambda f^\lambda y_\lambda =\allowbreak{} 1$ holds by construction.
+The trace of $1$ is $1$, which says $\sum_{\mu \vdash n} f^\mu y_\mu = 1$. So $Z_n =\allowbreak{} \sum_\mu f^\mu s_{\mu,2}(Q) =\allowbreak{} (1 +\allowbreak{} Q)^n =\allowbreak{} (1 +\allowbreak{} q^2)^n$, and the sum over all $p(n)$ partitions is not needed.
 
-\textbf{Step 5: the denominator.} Since $s_\lambda(1, Q)$ is a polynomial in $q^2$ with integer coefficients, $y_\lambda =\allowbreak{} s_\lambda(1, q^2)/(1 +\allowbreak{} q^2)^n$. Its denominator divides $(1 + q^2)^n = \Phi_4(q)^n$, a power of a single cyclotomic polynomial. The numerator factors over $\mathbb{Q}$ in the usual way.
+\textbf{More than two rows give zero.} If $\lambda$ has a third row, the cell $(3,1)$ has content $-2$, and its factor is $1 - XQ^{-2} = 0$.
 
-\textbf{Two-row shapes and the worked example.} For $\lambda = (n-k, k)$, the two-variable Schur polynomial is $s_\lambda(1, Q) =\allowbreak{} Q^k(1 +\allowbreak{} Q +\allowbreak{} \cdots +\allowbreak{} Q^{n-2k})$. Writing $Q = q^2$, this is $q^n[n-2k+1]_q$, and $(1 + q^2)^n = q^n[2]_q^{\,n}$. So $y_{(n-k,k)} =\allowbreak{} [n-\allowbreak{}2k+\allowbreak{}1]_q/[2]_q^{\,n}$, the closed form whose \hyperref[prop:markov-branching-three-term]{branching coherence} is the three-term $q$-integer recursion. At $n = 2$, $s_{(2)}(1, Q) =\allowbreak{} 1 +\allowbreak{} Q +\allowbreak{} Q^2 =\allowbreak{} q^4 +\allowbreak{} q^2 +\allowbreak{} 1 =\allowbreak{} (q^2 -\allowbreak{} q +\allowbreak{} 1)(q^2 +\allowbreak{} q +\allowbreak{} 1)$ and $s_{(1,1)}(1, Q) = Q = q^2$. Dividing by $(1 + q^2)^2$ gives the two stated values, and $1\cdot y_{(2)} +\allowbreak{} 1\cdot y_{(1,1)} =\allowbreak{} (1 +\allowbreak{} q^2)^2/(1 +\allowbreak{} q^2)^2 =\allowbreak{} 1$.
+\textbf{Two-row shapes.} For $\lambda = (n-k, k)$ the weight is $[n-2k+1]_q/[2]_q^{\,n}$, so $s_{\lambda,2}(Q) =\allowbreak{} q^n[n-\allowbreak{}2k+\allowbreak{}1]_q =\allowbreak{} Q^k(1 +\allowbreak{} Q +\allowbreak{} \cdots +\allowbreak{} Q^{n-2k})$. This is the Schur polynomial $s_\lambda(1, Q)$ \cite{macdonald1995}. The \hyperref[prop:markov-branching-three-term]{branching coherence} of these weights is the three-term recursion of the $q$-integers.
+
+\textbf{Step 5: the denominator.} By the two-row formula, $s_{\lambda,2}(Q)$ is a polynomial in $q^2$ with integer coefficients. So the denominator of $y_\lambda$ divides $(1 + q^2)^n = \Phi_4(q)^n$, a power of a single cyclotomic polynomial. The numerator factors over $\mathbb{Q}$ in the usual way.
+
+\textbf{The worked example.} At $n = 2$, $s_{(2),2}(Q) =\allowbreak{} 1 +\allowbreak{} Q +\allowbreak{} Q^2 =\allowbreak{} q^4 +\allowbreak{} q^2 +\allowbreak{} 1 =\allowbreak{} (q^2 -\allowbreak{} q +\allowbreak{} 1)(q^2 +\allowbreak{} q +\allowbreak{} 1)$ and $s_{(1,1),2}(Q) = Q = q^2$. Dividing by $(1 + q^2)^2$ gives the two stated values, and they add up to $(1 + q^2)^2/(1 + q^2)^2 = 1$.
 
 \textbf{Cost.} Steps 1 and 3 take one content, one hook and one factor per cell, and step 4 is closed-form. So the cost is that of a single product over the cells of $\lambda$.
 \end{proof}
@@ -22305,7 +22222,7 @@ From the two kernel reductions, (R) with its $\varrho$-independent remainder, an
 \phantomsection\label{rem:mobius-energy-additive-constant}\begin{lemma}[{Jones polynomial as the diagonal of the categorical Möbius kernel}]
   \label{lem:jones-mobius-diagonal}
   \blockannot[compiled]{lem:jones-mobius-diagonal}{QOU.Braiding.JonesMobiusDiagonal.jones_eq_mobius_contact}{meqou-geometry-and-mass/climax-volume-mass/jones-mobius-diagonal.md}
-  \uses{prop:mobius-energy, lem:mobius-energy-frobenius-kernel, meqou-foundations:thm:jones-markov-trace, meqou-annexes:rem:mobius-surreal-renormalization}
+  \uses{prop:mobius-energy, lem:mobius-energy-frobenius-kernel, meqou-foundations:thm:jones-markov-trace}
 \emph{Let}
 \[
   K_q(s,t) \;=\; \mathrm{tr}\bigl(\Delta(\varrho(s)) \otimes \Delta(\varrho(t))\bigr)
@@ -22815,7 +22732,7 @@ The knot-operator energy of a block $\lambda \vdash k$ is the absolute value of 
 \begin{definition}[{Knot operator energy (LP-dual shadow price)}]
   \label{def:knot-operator-energy}
   \blockannot[compiled]{def:knot-operator-energy}{QOU.BraidKnot.KnotOperatorEnergy}{meqou-geometry-and-mass/climax-volume-mass/knot-operator-energy.md}
-  \uses{meqou-foundations:def:categorical-hamiltonian, meqou-standard-model:def:stable-atom}
+  \uses{meqou-foundations:def:categorical-hamiltonian}
 \emph{Let $H_n(R, q)$ be the Hecke algebra at aether deformation parameter $q$. For each Wedderburn block indexed by a partition $\lambda \vdash k$ ($k = 2, \ldots, k_{\max}(K, q)$, where $k_{\max}(K, q)$ is the per-atom truncation determined by the interaction-strand requirement of $K$; see confinement level), the \textbf{\defterm{knot-operator-energy}{knot operator energy}} of $\lambda$ at $q$ is the magnitude of its Kantorovich--Fenchel LP-dual reduced cost (shadow price) relative to the attaining minimum sector of the categorical Hamiltonian in dimensionless per-irrep units:}
 \[
   E(\lambda, q)
