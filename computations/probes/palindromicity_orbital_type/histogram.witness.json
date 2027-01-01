@@ -1,0 +1,83 @@
+{
+  "producer": "computations/probes/palindromicity_orbital_type/histogram_probe.py",
+  "arithmetic": "exact integer Laurent polynomials; no floating point",
+  "q0Anchor": "none",
+  "q0AnchorNote": "symbolic in q; no numerical value of q is used",
+  "definition": "P_Z = prod_{k=1..Z} (N s_1...s_{k-1}), N = (s_0^{-1})^Z, s^2 = h s + 1",
+  "results": {
+    "1": {
+      "terms": 2,
+      "min_length": 0,
+      "max_length": 1,
+      "histogram": [
+        1,
+        1
+      ],
+      "palindrome": true
+    },
+    "2": {
+      "terms": 2,
+      "min_length": 1,
+      "max_length": 2,
+      "histogram": [
+        1,
+        1
+      ],
+      "palindrome": true
+    },
+    "3": {
+      "terms": 6,
+      "min_length": 1,
+      "max_length": 4,
+      "histogram": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "palindrome": true
+    },
+    "4": {
+      "terms": 6,
+      "min_length": 3,
+      "max_length": 6,
+      "histogram": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "palindrome": true
+    },
+    "5": {
+      "terms": 24,
+      "min_length": 3,
+      "max_length": 9,
+      "histogram": [
+        1,
+        3,
+        5,
+        6,
+        5,
+        3,
+        1
+      ],
+      "palindrome": true
+    },
+    "6": {
+      "terms": 24,
+      "min_length": 6,
+      "max_length": 12,
+      "histogram": [
+        1,
+        3,
+        5,
+        6,
+        5,
+        3,
+        1
+      ],
+      "palindrome": true
+    }
+  }
+}
