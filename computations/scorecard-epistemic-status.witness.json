@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T22:58:37.022042+00:00",
-  "commitSha": "af2114fbca45489e3bd84159cf009b90eb2f0f25",
+  "computedAt": "2027-01-01T23:02:42.674248+00:00",
+  "commitSha": "ebb50a308e16c43ba472a138b4cdb374f8e4ce92",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 7,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b48a1586775b",
-  "scriptCommitSha": "af2114fbca45489e3bd84159cf009b90eb2f0f25",
+  "scriptHash": "b3ac82e7b873",
+  "scriptCommitSha": "4a3635204f923fd4febe460015322de66475d5f9",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1283,20 +1283,12 @@
         "name": "water enthalpy of vaporization, zero-fit Wedderburn and Koszul"
       },
       "beta_tm_rows": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
-        "basis_excerpt": "class BetaTransferMatrixPerQuarkScaleClass",
-        "gloss": "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)",
-        "conjectures": [
-          {
-            "label": "conj:beta-transfer-matrix-per-quark-scale",
-            "md": "folio/meqou-empirics/observations/beta-transfer-matrix-per-quark-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass",
-            "title": "Step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift, one step per crossing of the electron word"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/beta-transfer-matrix-per-quark-scale.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen crossing energy def:beta-transfer-matrix-per-quark-scale (owner card 2027-01-01); before that: bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)"
       },
       "beta_3d_sylvester_rows": {
         "status": "Conditional",
@@ -1847,8 +1839,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 58,
-      "Conditional": 37,
+      "Selected": 59,
+      "Conditional": 36,
       "Identification": 1,
       "Unclassified": 0
     },
