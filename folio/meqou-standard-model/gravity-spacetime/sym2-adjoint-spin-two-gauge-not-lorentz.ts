@@ -11,9 +11,9 @@ export default remark({
   label: "rem:sym2-adjoint-spin-two-gauge-not-lorentz",
   title:
     "The spin-$2$ summand of $\\mathrm{Sym}^2(V_1)$ is gauge spin, not spacetime spin",
-  interprets: "prop:sym2-adjoint-traceless-spin-two",
+  interprets: "meqou-geometry-and-mass:prop:sl2-adjoint-symmetric-square-decomposition",
   uses: [
-    "prop:sym2-adjoint-traceless-spin-two",
+    "meqou-geometry-and-mass:prop:sl2-adjoint-symmetric-square-decomposition",
     "meqou-foundations:thm:su2-emergence",
     "meqou-foundations:prop:spin-labels",
   ],

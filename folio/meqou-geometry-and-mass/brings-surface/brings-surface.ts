@@ -1,7 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter 7 — Bring's Surface (deep).
+ * Chapter 7  --  Bring's Surface (deep).
  *
  * The canonical archimedean model: the genus-4 surface $\Sigma_4$ with
  * $\chi = -6$, on which an $S_5$ action exchanges the five
@@ -16,10 +16,10 @@ import { chapter, section } from "../../schema/builders";
  * -6$ Descartes condition (statement, leptons, genus completeness),
  * cohomological defect, Descartes theorem, orbital symmetry embedding.
  *
- * Story-arc placement: Part II "Structural Mechanics" Ch 7 — the
+ * Story-arc placement: Part II "Structural Mechanics" Ch 7  --  the
  * geometric step's canonical surface. Consumes the Hecke algebra (Ch 5)
  * and the climax volume identity (Ch 6); hands off to Statistics &
- * Symmetrisation (Ch 8), Particles (Ch 9), and Mass — Theory (Ch 10).
+ * Symmetrisation (Ch 8), Particles (Ch 9), and Mass  --  Theory (Ch 10).
  */
 export default chapter({
   title: "Bring's Surface",
@@ -377,6 +377,31 @@ export default chapter({
         "colour-weighted-channel-collapse",
         "colour-weighted-channel-collapse-proof",
         "outro-brings-surface",
+      ],
+    }),
+    section({
+      title: "Bring and Klein elliptic quotients, Rosso--Jones forms, and recoupling algebra",
+      label: "sec:bring-klein-rosso-jones-and-recoupling",
+      blocks: [
+        "bring-klein-rosso-jones-recoupling-intro",
+        "rosso-jones-hecke-canonical-bilinear-form",
+        "rosso-jones-hecke-canonical-bilinear-form-proof",
+        "sl2-adjoint-symmetric-square-decomposition",
+        "sl2-adjoint-symmetric-square-decomposition-proof",
+        "oriented-closed-braid-winding-form",
+        "oriented-closed-braid-winding-form-proof",
+        "bring-zeta5-ring-and-skew-plaquette-invariant",
+        "bring-zeta5-ring-and-skew-plaquette-invariant-proof",
+        "klein-and-bring-elliptic-quotient-j-invariants",
+        "klein-and-bring-elliptic-quotient-j-invariants-proof",
+        "hecke-h3-explicit-stratum-prefactors",
+        "hecke-h3-explicit-stratum-prefactors-proof",
+        "braid-jones-ratio-writhe-and-gram-invariance",
+        "braid-jones-ratio-writhe-and-gram-invariance-proof",
+        "three-strand-mixed-cable-recoupling-defect",
+        "three-strand-mixed-cable-recoupling-defect-proof",
+        "two-channel-symmetric-vanishing-functional-uniqueness",
+        "two-channel-symmetric-vanishing-functional-uniqueness-proof",
       ],
     }),
     section({

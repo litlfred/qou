@@ -36,7 +36,7 @@ python3 -u computations/qns_amplitude_step_probe.py 2>&1 | tee /tmp/qns_sf6.log
 """
 from __future__ import annotations
 
-import math
+import math  # float64-ok: exploratory float64 RK2 shell-model amplitude-step diagnostic (no substrate q0)
 import sys
 import time
 from pathlib import Path
@@ -85,7 +85,7 @@ def run(eps: float):
     nu = eps / (2.0 * q)
     k = [(q ** n - 1.0) / (q - 1.0) for n in range(1, N + 1)]
     u = [k[n] ** (-1.0 / 3.0) if n < N_DATA else 0.0 for n in range(N)]
-    dt_visc = 0.4 / (nu * k[-1] ** 2 + 1e-30)
+    dt_visc = 0.4 / (nu * k[-1] ** 2 + 1e-30)  # float64-ok: exploratory RK2 viscous CFL timestep
     d_floor = 2.0 * nu * k[BAND] ** 2   # naive per-mode dissipation floor
 
     def rhs(v):
@@ -100,13 +100,13 @@ def run(eps: float):
     def omt(v):
         return sum(k[n] ** 2 * v[n] ** 2 for n in range(BAND, N))
 
-    min_deff, min_deff_t = float("inf"), -1.0
+    min_deff, min_deff_t = math.inf, -1.0
     viol_steps, samples = 0, 0
     t, i, t0 = 0.0, 0, time.time()
     next_rep = 0.25
     while t < T_EDDY:
         cfl = max(k[n] * abs(u[n]) for n in range(N))
-        dt = min(dt_visc, C_CFL / (cfl + 1e-30))
+        dt = min(dt_visc, C_CFL / (cfl + 1e-30))  # float64-ok: exploratory RK2 adaptive CFL timestep
         om_before = omt(u)
         r1 = rhs(u)
         mid = [u[j] + 0.5 * dt * r1[j] for j in range(N)]
@@ -144,7 +144,7 @@ def main() -> None:
     all_pos = True
     for eps in EPS_SWEEP:
         md, mt, viol, samp, dfl = run(eps)
-        ratio = md / dfl if dfl > 0 else float("inf")
+        ratio = md / dfl if dfl > 0 else math.inf
         all_pos &= (md > 0)
         w.add_data(f"eps{eps:.0e}_min_Deff", _f(md))
         w.add_data(f"eps{eps:.0e}_min_Deff_time", _f(mt))
@@ -188,7 +188,13 @@ def main() -> None:
     w.add_data("tier", "exploratory")
     w.add_data("N", N)
     w.add_data("band", BAND)
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS shell-model RK2 amplitude-step diagnostic over "
+            "q = 1 + eps ladder; no substrate q0 read"
+        ),
+    })
     print("Saved witness: qns-amplitude-step-probe.witness.json")
 
 
