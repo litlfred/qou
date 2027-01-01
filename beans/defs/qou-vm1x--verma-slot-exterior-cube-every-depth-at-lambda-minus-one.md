@@ -5,7 +5,7 @@ title: 'Verma slot: braided exterior cube vanishes at every depth at λ = −1 (
 status: todo
 type: task
 created_at: 2026-12-27T04:15:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-01T20:30:00Z
 parent: qou-mfx2
 ---
 
@@ -70,3 +70,10 @@ Preregistered probe, files /mnt/project-files/verma-cube-bad-q-2027-01-01/ (RESU
 - Exact: at depths 3 to 11 each determinant numerator has leading and trailing coefficient ±1, so no rational q ≠ ±1 is in Z there. Open: prove this at every depth (the naive q → 0 argument cancels at order 0).
 - The comparison with q0 stays separate from any proof.
 - 2027-01-01 later: PROVED (hand proof, every depth): every bad q is an algebraic unit, so no rational q ≠ ±1 and no transcendental q is bad. Audit docs/audits/2027-01-01-verma-cube-bad-q-algebraic-units.md on branch claude/verma-cube-bad-q-units-2027-01-01 (no PR yet; needs Carl's tap). Lean for the generic steps (MathlibExt.UnitEnds); entry valuations not yet in Lean. Says nothing about q0 unless q0 is taken rational.
+
+## 2027-01-01 evening: does Z accumulate at q = 1? (mass-tower thread)
+- Exact, preregistered (PR 22526, computations/probes/n18_braided_fock_levels/bad_q_units/, RESULT.md exact addendum): real bad q > 1 isolated in rational intervals for n = 4..15.
+- Smallest bad q falls on both parities (odd 1.556 → 1.102 at n = 15; even 1.220 at n = 8 → 1.085 at n = 14); counts grow; largest stays < 1.75. So no interval (1, 1 + c) is free of bad q on the data: a size condition on q cannot settle q₀ ∉ Z.
+- Correction: even depths DO have real bad q (n = 8: q ≈ 1.220191, common zero of all maximal minors, checked directly).
+- Odd n: all real roots > 1 sit on one irreducible factor of the numerator.
+- Open: prove inf(Z ∩ (1, ∞)) = 1. The algebraic-unit theorem (PR 22526) is what is proved.
