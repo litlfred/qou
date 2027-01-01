@@ -56,6 +56,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 import json
 from pathlib import Path
 
@@ -90,6 +91,10 @@ VOL_HYP_D = atom_volume(1, 1)  # mean closure volume (bean qou-a3lh)
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 M_E_MEV = +_CODATA_M_E
 B_D_MEV = mp.mpf("2.2245")
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 # ── Young diagram combinatorics ──
@@ -200,9 +205,9 @@ def main() -> int:
     print("=" * 78)
     print("GAP-A-3 P_λ bar-even (λ↔λᵀ) admissibility probe")
     print("=" * 78)
-    print(f"  A(D) at q₀            = {float(A_D):+.6f}")
-    print(f"  tr_M(β_D) = Σ y_λ χ^λ = {float(tr_M):+.8f}")
-    print(f"  P_λ target            = −B(D)/(m_e·A(D)) = {float(target_after_A):+.6f}")
+    print(f"  A(D) at q₀            = {_d(A_D):+.6f}")
+    print(f"  tr_M(β_D) = Σ y_λ χ^λ = {_d(tr_M):+.8f}")
+    print(f"  P_λ target            = −B(D)/(m_e·A(D)) = {_d(target_after_A):+.6f}")
 
     # ── (1) transpose-orbit structure ──
     seen = set()
@@ -258,7 +263,7 @@ def main() -> int:
         print(f"    {name:20} → {tag}")
         for v in violations:
             print(f"        {str(v['pair'][0]):12} vs {str(v['pair'][1]):12} : "
-                  f"P={float(mp.mpf(v['P_lambda'])):.4f}  Pᵀ={float(mp.mpf(v['P_lambdaT'])):.4f}")
+                  f"P={_d(mp.mpf(v['P_lambda'])):.4f}  Pᵀ={_d(mp.mpf(v['P_lambdaT'])):.4f}")
 
     # ── (3) bar-evenness of the flat substrate weight w_λ ──
     even_norm = mp.mpf(0)
@@ -281,9 +286,9 @@ def main() -> int:
                               "w_even_pair": str(we), "w_odd_pair": str(wo)})
     odd_frac = odd_norm / (even_norm + odd_norm) if (even_norm + odd_norm) else mp.mpf(0)
     print(f"\n  flat weight w_λ = y_λ·χ^λ(β_D) bar-decomposition:")
-    print(f"    bar-even ℓ1 mass = {float(even_norm):.6f}")
-    print(f"    bar-odd  ℓ1 mass = {float(odd_norm):.6f}")
-    print(f"    bar-odd fraction = {float(odd_frac):.4%}  "
+    print(f"    bar-even ℓ1 mass = {_d(even_norm):.6f}")
+    print(f"    bar-odd  ℓ1 mass = {_d(odd_norm):.6f}")
+    print(f"    bar-odd fraction = {_d(odd_frac):.4%}  "
           f"({'substrate ~bar-even' if odd_frac < mp.mpf('0.05') else 'substrate carries bar-odd weight'})")
 
     # bar-even reachable budget: Σ over orbits of the (signed) even orbit weight
@@ -292,7 +297,7 @@ def main() -> int:
          else wflat[o["members"][0]] + wflat[o["members"][1]])
         for o in orbits
     )
-    print(f"    bar-even reachable Σw (P-orbit=1) = {float(even_budget):.8f}  "
+    print(f"    bar-even reachable Σw (P-orbit=1) = {_d(even_budget):.8f}  "
           f"(= tr_M since P≡1 is bar-even)")
 
     # ── verdict ──
@@ -305,11 +310,11 @@ def main() -> int:
         f"invariant — rows(λᵀ) = columns(λ)). The flat substrate weight "
         f"w_λ = y_λ·χ^λ(β_D) is "
         + ("predominantly bar-even — bar-odd fraction "
-           f"{float(odd_frac):.2%}), consistent with the premise that a real "
+           f"{_d(odd_frac):.2%}), consistent with the premise that a real "
            f"bar-symmetric P_λ is the right admissibility class. "
            if odd_frac < mp.mpf("0.05") else
            f"carrying a substantial bar-odd component (fraction "
-           f"{float(odd_frac):.2%}); "
+           f"{_d(odd_frac):.2%}); "
            f"a bar-even P_λ annihilates it, so any deviation living in the "
            f"bar-odd sector is structurally unreachable. ")
         + f"Conclusion: GAP-A-3 P_λ must be a TRANSPOSE-INVARIANT functional "

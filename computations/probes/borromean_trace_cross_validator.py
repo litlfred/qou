@@ -194,7 +194,7 @@ def main():
             f"agreement_at_{res['label'].replace(' ', '_').replace('=', '').replace('→', 'to').replace('⁺', 'plus').replace('.', 'p')}",
             computed=res["abs_diff"],
             expected=0.0,
-            tolerance=float(TOL_50DPS),
+            tolerance=TOL_50DPS,
             source=(
                 f"At {res['label']}: closed form (path 1) and Frobenius "
                 f"expansion with closed-form Wenzl weights (path 2) agree "

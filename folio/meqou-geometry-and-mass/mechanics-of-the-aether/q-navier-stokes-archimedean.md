@@ -6,7 +6,6 @@ $$
   = 
   -\frac{1}{\rho}\nabla_A p
   -  \nabla_A Q_q
-  +  \nu_q\Delta_q v
   +  \frac{1}{\rho}
   \nabla_A \cdot \boldsymbol{\sigma}_q,
 $$
@@ -23,4 +22,4 @@ $$
   \bigr),
 $$
 
-joined by the continuity equation $\partial_t\rho + \nabla_A \cdot (\rho v) = 0$.
+joined by the continuity equation $\partial_t\rho + \nabla_A \cdot (\rho v) = 0$. In flat coordinates, for constant $\rho$ and $\nabla_A \cdot v = 0$, the stress term equals $\nu_q\Delta_q v$, the viscous term of the categorical system; on the curved state bundle it differs from $\nu_q\Delta_q v$ by curvature terms.

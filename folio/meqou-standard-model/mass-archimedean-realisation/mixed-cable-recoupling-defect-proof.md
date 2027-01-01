@@ -8,7 +8,7 @@ The trace through a cable factorises when the cable carries a rank-one cut. In t
 
 *Item 4.* A product of three factors vanishes in a ring without zero divisors only if one factor does, and $[2]^2 - 2 \neq 0$ by hypothesis.
 
-*Item 5.* Move $z$ past $E_{01}$ and use the trace property: $\tau(z E_{01} E_{10}) = \tau(E_{01} z E_{10}) = \tau(z E_{10} E_{01})$. The two sides are $c\,\tau(z E_{00})$ and $c\,\tau(z E_{11})$. When $c$ can be cancelled and the $E_{ij}$ are the matrix units of the hook block, so that $\tau(z E_{ii})$ are the weights of $z$, a piece central in the cable window, such as a full twist, has equal weights and passes item 4. That identification is not formalised.
+*Item 5.* Move $z$ past $E_{01}$ and use the trace property: $\tau(z E_{01} E_{10}) = \tau(E_{01} z E_{10}) = \tau(z E_{10} E_{01})$. The two sides are $c\,\tau(z E_{00})$ and $c\,\tau(z E_{11})$. When $c$ can be cancelled and the $E_{ij}$ are the units of the hook block, $E_{ij}E_{kl} = \delta_{jk}\,c\,E_{il}$, so that $\tau(z E_{ii})$ are the weights of $z$, a piece central in the cable window, such as a full twist, has equal weights and passes item 4. That identification is not formalised.
 
 *Item 6.* The weights of $\sigma_i = q - e_i$ are $q - \delta = -q^{-1}$ and $q$. Put $a_0 = b_0 = -q^{-1}$ and $a_1 = b_1 = q$ in item 3. The trace is $q^2 + q^{-2} - 2[3] = -[2]^2$, and $a_0 - a_1 = -[2]$ on both sides.
 

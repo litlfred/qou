@@ -1,6 +1,6 @@
 Let $\Delta \subset \mathbb{A}^1$ be the set of zeros of the discriminant of the [colour tube cubic](#def:color-tube-fibers), and let $U = \mathbb{A}^1(\mathbb{C}) \setminus \Delta$. For $z \in U$ the cubic has three distinct roots $\mathbf{r}_1(z), \mathbf{r}_2(z), \mathbf{r}_3(z)$, the three sheets of the colour tube over $z$.
 
-Let $\mathfrak{h}$ be the Cartan subalgebra of diagonal trace-zero matrices in $\mathfrak{sl}_3(\mathbb{C})$, with roots $\alpha_{ij}(t) = t_i - t_j$, Weyl group $W = S_3$, and regular part $\mathfrak{h}_{\mathrm{reg}} = \{t : t_i \ne t_j \text{ for } i \ne j\}$. The **sheet map** is
+Let $\mathfrak{h} \subset \mathfrak{sl}_3(\mathbb{C})$ be the standard Cartan subalgebra of trace-zero triples $t = (t_1, t_2, t_3)$, with roots $\alpha_{ij}(t) = t_i - t_j$, Weyl group $W = S_3$, and regular part $\mathfrak{h}_{\mathrm{reg}} = \{t : t_i \ne t_j \text{ for } i \ne j\}$. The **sheet map** is
 
 $$
   \varphi \colon U \to \mathfrak{h}_{\mathrm{reg}}/W, \qquad

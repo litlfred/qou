@@ -8,7 +8,7 @@
 $$
   w_nC_{npr} + w_pC_{prn} + w_rC_{rnp} = 0 .
 $$
-*For a finite set $S$ of modes and amplitudes $a_n$, the $n$-th coordinate of the advection of $u = \sum_{r \in S}a_re_r$ by $X = \sum_{p\in S}a_pX_p$ is the Galerkin transfer,*
+*For a finite set $S$ of modes and amplitudes $a_n$, the $n$-th mode coefficient of the advection of $u = \sum_{r \in S}a_re_r$ by $X = \sum_{p\in S}a_pX_p$ is the Galerkin transfer,*
 $$
   \frac{B(e_n, Xu)}{w_n} = \sum_{p,r \in S} C_{npr}\,a_p\,a_r, \qquad\text{and, if } 3 \text{ is not a zero divisor in } K, \qquad \sum_{n \in S}w_na_n\sum_{p,r\in S}C_{npr}\,a_pa_r = 0 .
 $$

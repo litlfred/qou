@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T07:04:44.952447+00:00",
-  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:14:45.622140+00:00",
+  "commitSha": "66af8c091dc657baffee6efe591927b60ea2ec90",
   "assertions": [
     {
       "name": "structural_invariants_extracted",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 6,
   "computation": "per-basis-row-invariants-probe",
   "scriptFile": "per_basis_row_invariants_probe.py",
-  "scriptHash": "e22891750447",
-  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "scriptHash": "3cf642da1371",
+  "scriptCommitSha": "66af8c091dc657baffee6efe591927b60ea2ec90",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

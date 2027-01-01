@@ -15,7 +15,8 @@
   "title": "The photon",
   "cites": [
     "references/klute2020-mit-8701",
-    "references/tong-sm-lectures"
+    "references/tong-sm-lectures",
+    "references/pdg2024"
   ],
   "text": "sm-qed-exchange.md",
   "provenance": "authored"

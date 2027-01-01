@@ -33,6 +33,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import json
+from decimal import Decimal
 import sys
 import time
 from pathlib import Path
@@ -131,7 +132,7 @@ def main() -> int:
         print(f"    vols = {[fmt(v) for v in vols]}")
         print(f"    abs:    total = {fmt(abs_result['total'])}")
         print(f"    signed: total = {fmt(signed_result['total'])}")
-        print(f"    diff:         {fmt(diff)}  (rel: {float(rel_diff):.4e})")
+        print(f"    diff:         {fmt(diff)}  (rel: {mp.nstr(rel_diff, 5)})")
         print()
 
     # SIGNED-VS-ABS verdicts
@@ -172,16 +173,17 @@ def main() -> int:
         "leading_order_signed_minus_abs_pct": fmt(diff_pct),
     })
 
-    print(f"At Δtr_M scale, Φ_q(signed) differs from Φ_q(|...|) by {float(diff_pct):.4f}% per term.")
+    diff_pct_dec = Decimal(mp.nstr(diff_pct, 20))
+    print(f"At Δtr_M scale, Φ_q(signed) differs from Φ_q(|...|) by {diff_pct_dec:.4f}% per term.")
     print()
 
     # CONCLUSION
     builder.add_data("conclusion", (
         "Φ_q(z) ≠ Φ_q(|z|) for z < 0. At Δtr_M scale (|v|=0.142, q=1.11), "
-        f"Φ_q(-v) differs from Φ_q(+v) by ~{float(diff_pct):.2f}% per term. "
+        f"Φ_q(-v) differs from Φ_q(+v) by ~{diff_pct_dec:.2f}% per term. "
         "If the framework's per-braid mass-tower uses Φ_q(|v|) but the "
         "categorical 'correct' formula should use Φ_q(v) signed, EACH "
-        f"negative-v term contributes a {abs(float(diff_pct)):.2f}% sign-correction. "
+        f"negative-v term contributes a {abs(diff_pct_dec):.2f}% sign-correction. "
         "Multiple negative terms compound. "
         "For PROTON / NEUTRON mass-tower: at the level of single-nucleon "
         "tr_M values (β_p ≈ +1.07, β_n ≈ +0.92), both POSITIVE, so |...| "

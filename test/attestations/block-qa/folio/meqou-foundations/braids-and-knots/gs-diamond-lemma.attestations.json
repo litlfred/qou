@@ -1,5 +1,6 @@
 {
-  "schema": "block-qa-attestations/v1",
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
   "subject": {
     "kind": "block",
     "id": "folio/meqou-foundations/braids-and-knots/gs-diamond-lemma",
@@ -72,6 +73,23 @@
         },
         "reviewed_tree": "7a9afe14aaa8a1cf9e44a09b76491a4b950961ae",
         "evidence": "Cold independent re-verification of prop:gs-diamond-lemma after Option C Anick-Koszul contextual sentence addition (#21882): both numbered claims and the full proof in gs-diamond-lemma.md are verbatim unchanged and match UGB.GrobnerShirshov.Diamond.diamond_lemma (DiamondLemma.lean:1100-1103, 0 sorry) over any [CommRing k] with unit leading coefficients: (1) IsGrobnerShirshovBasis <-> CompositionsTrivial, and (2) unique S-irreducible normal-form decomposition RU ord sys f. The single post-proof sentence is an interpretive pointer to Anick's n-chain resolution and alters no theorem hypothesis or conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "8fd94cf4287a",
+          "ts": "15bf401c740e",
+          "lean": "7b32fde6db14",
+          "lean_statement": "2c15d327bcf3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against UGB/GrobnerShirshov/Diamond.lean :: diamond_lemma over [CommRing k] with unit leading coefficients: equivalence of Grobner-Shirshov basis with triviality of overlap/inclusion compositions modulo their word, and uniqueness of normal forms in k<X>.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

@@ -59,7 +59,21 @@ from __future__ import annotations
 import json
 import pathlib as _pl
 import sys as _sys
-from math import comb, factorial
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 _HERE = _pl.Path(__file__).resolve()
 _COMP = _HERE.parent.parent

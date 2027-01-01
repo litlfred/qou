@@ -37,9 +37,14 @@ Run: python3 -u computations/qbeta/qbeta_c3_phib_mq_logderivative_constraint.py 
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -135,7 +140,7 @@ def main() -> int:
     loc = results["proton"]["dS_dq"]
     agree = mp.fabs(fd / loc - 1)
     print(f"\n  cross-check: anchor finite-diff dS/dq = {mp.nstr(fd, 10)} "
-          f"vs local {mp.nstr(loc, 10)}  (rel {float(agree):.2e})")
+          f"vs local {mp.nstr(loc, 10)}  (rel {_d(agree):.2e})")
     wb.add_assertion("anchor_fd_matches_local_derivative",
                      computed=mp.nstr(agree, 50), expected="0", tolerance="1e-4",
                      source="S is smooth between the anchors; the two-anchor swing "
@@ -163,7 +168,12 @@ def main() -> int:
         "1/u^3 amplification of a smooth CODATA-vs-ladder slope; the m(q0) "
         "assignment inherits a one-anchor derivative gate. Scope-(a); no "
         "fit; nothing wired." if ok else "INCONCLUSIVE — assertion failed."))
-    wb.save()
+    from qou_substrate._witness_q0 import q0_comparison
+    wb.save(extra=q0_comparison(
+        muon=anchors["muon"],
+        proton=anchors["proton"],
+        reason="verifies lever derivative law dS/dq = A'/u^3 - 3(u'/u)(S-Vol41) and cross-anchor finite difference across proton and muon anchors",
+    ))
     print("\nwitness -> computations/qbeta/qbeta-c3-phib-mq-logderivative-constraint.witness.json")
     return 0 if ok else 1
 

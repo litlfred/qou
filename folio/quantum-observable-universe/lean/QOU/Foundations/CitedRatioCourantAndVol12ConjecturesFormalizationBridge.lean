@@ -199,8 +199,9 @@ end CourantTwoNodalDomains
 section Vol1Conjectures
 
 /-- **Vol 1 (1/10) — `conj:brane-boundary-exceptional-object`:**
-kernel of boundary restriction at each degeneration locus is simple, descent fixes the exceptional
-subobject, and topological blow-up increments the Euler characteristic by `+1` (`0` global instances). -/
+kernel of boundary restriction on the span `S` of the invariant degree-one generators is simple
+(the statement is restricted to that `S`; larger boundary subobjects have non-simple kernels),
+descent fixes the exceptional subobject, and topological blow-up increments the Euler characteristic by `+1` (`0` global instances). -/
 class BraneBoundaryExceptionalObjectClass {Obj : Type*} (isSimple isFixed : Obj → Prop)
     (kerObj : Obj) (chiBase chiBlowup : ℤ) : Prop where
   kernel_simple : isSimple kerObj

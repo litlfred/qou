@@ -81,8 +81,16 @@ from __future__ import annotations
 import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
 _REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 
-import os, sys, math, time, warnings
+import os, sys, time, warnings
+from decimal import Decimal, ROUND_HALF_EVEN
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 for _p in (_os_rr.path.join(_REPO, "computations"), _os_rr.path.join(_REPO, "computations/substrate"),
            _os_rr.path.join(_REPO, "computations/hecke"), _os_rr.path.join(_REPO, "computations/deltalambda")):
@@ -133,7 +141,11 @@ CASES_N12 = [("4He", 2, 2, "Z=N"), ("4Li", 3, 1, "Z!=N"), ("4H", 1, 3, "Z!=N")]
 
 def delta_lambda(lam) -> int:
     conj = tuple(sum(1 for p in lam if p > i) for i in range(lam[0])) if lam else ()
-    return math.prod((-1) ** (p * (p - 1) // 2) for p in conj) * _f_lambda(tuple(lam))
+    sgn = 1
+    for p in conj:
+        if (p * (p - 1) // 2) % 2 == 1:
+            sgn = -sgn
+    return sgn * _f_lambda(tuple(lam))
 
 
 def F_iso(Z, N, q, min_rows=3):
@@ -156,16 +168,26 @@ def F_iso(Z, N, q, min_rows=3):
 # an isospin-correlated one. See the module docstring and the witness caveat.
 
 
+def _r9(x) -> Decimal:
+    d = Decimal(mp.nstr(mp.mpf(x), 30)).quantize(Decimal("1e-9"), rounding=ROUND_HALF_EVEN)
+    return Decimal(0) if d == 0 else d
+
+
+def _fstr(d: Decimal) -> str:
+    s = format(d.normalize(), "f")
+    return s if "." in s else s + ".0"
+
+
 def word_composition(Z, N, q):
     """Interface-type census of the braid word — the candidate structural mechanism.
 
     `atom_braid_word_3A` builds p-p interfaces from σ, n-n from σ⁻¹, and p-n from the
     color-weighted average, so a Z≠N excess is visible as an imbalance here."""
     w = atom_braid_word_3A(Z, N, include_inter=True, q=q)
-    sig = Counter((round(float(c), 9), round(float(d), 9)) for c, d, g in w)
+    sig = Counter((_r9(c), _r9(d)) for c, d, g in w)
     return {"word_length": len(w),
             "distinct_interface_types": len(sig),
-            "census": {f"c={k[0]},d={k[1]}": v for k, v in sorted(sig.items())}}
+            "census": {f"c={_fstr(k[0])},d={_fstr(k[1])}": v for k, v in sorted(sig.items())}}
 
 
 def main() -> int:
@@ -192,7 +214,7 @@ def main() -> int:
         # precision for nothing, and the raw-float64 ratchet is right to refuse it.
         # The ratio and the projection are mpf, carried from the exact integers.
         sdim = sum(_f_lambda(l) ** 2 for l in partitions_of(n) if len(l) >= 3)
-        nfact = math.factorial(n)
+        nfact = _factorial(n)
         ratio = mp.mpf(sdim) / mp.mpf(base)
         secs = mp.mpf(str(SEC_PER_POINT_N12_MEASURED)) * ratio
         cost[str(n)] = {"sum_dim_squared_l_ge_3": int(sdim),
@@ -228,7 +250,7 @@ def main() -> int:
     print("─" * 92)
     QS = [mp.mpf("1.001"), mp.mpf("1.05"), Q0, mp.mpf("1.2"), Q_STAR_C, mp.mpf("2.0")]
     print(f"   {'case':>6} {'Z,N':>7} {'class':>6} " +
-          " ".join(f"{('F(%.4g)' % float(q)):>13}" for q in QS))
+          " ".join(f"{('F(' + mp.nstr(q, 4) + ')'):>13}" for q in QS))
     results, all_below_floor = {}, True
     for nm, Z, N, cls in CASES_N6:
         vals = [F_iso(Z, N, q) for q in QS]
@@ -243,7 +265,7 @@ def main() -> int:
             "word": word_composition(Z, N, Q0),
         }
         print(f"   {nm:>6} {f'({Z},{N})':>7} {cls:>6} " +
-              " ".join(f"{float(v):>13.5e}" for v in vals))
+              " ".join(f"{mp.nstr(v, 6):>13}" for v in vals))
     print(f"\n   every |F| below the null tolerance {mp.nstr(F_NULL_TOL, 3)}: {all_below_floor}")
     print("   The object is a STRUCTURAL ZERO for every (Z,N): F_iso sums only l(lam) >= 3,")
     print("   and convention D gives y_lam = 0 there for all n (schurPrincipal_eq_zero_iff).")
@@ -259,7 +281,7 @@ def main() -> int:
                           reverse=True)
         names = [nm for _, nm in ordering]
         order_rows.append({"q": mp.nstr(q, 8), "descending_by_abs_F": names})
-        print(f"   q={float(q):.3f}: |F| descending = {' > '.join(names)}")
+        print(f"   q={mp.nstr(q, 4)}: |F| descending = {' > '.join(names)}")
     unstable = order_rows[0]["descending_by_abs_F"] != order_rows[-1]["descending_by_abs_F"]
     print(f"   ordering changes between these q: {unstable}")
     print("   This probe's own design makes the braid word the ONLY thing that varies, so")
