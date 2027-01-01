@@ -1078,17 +1078,17 @@
       },
       {
         "field_hash": {
-          "md": "236b500577e4",
+          "md": "89b376a20193",
           "ts": "cbecaf7064f6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:qou-axp1-a8-move",
+          "id": "agent:qou-axp1-a7-move",
           "version": "v1"
         },
-        "reviewed_tree": "23e082d926e910b7ccaf2e4311cf19e7f08c257e",
-        "evidence": "Verified moved Vol 1 blocks (renamedFrom, exact original validation marks, computation metadata, full scope incl. both merge-lane findings) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22342)."
+        "reviewed_tree": "4114ad0e184630492e1fee6f9760ec44b187f24a",
+        "evidence": "Refreshed merged files after syncing latest origin/main (PR #22338)."
       }
     ]
   }
