@@ -5230,6 +5230,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "huber-wildeshaus1998" },
   { id: "neukirch1988" },
   { id: "kerr-yang2018" },
+  // 2027-01-01: surreal limit transfer: initial-subfield theorem and saturated-model universality.
+  { id: "ehrlich2001" },
+  { id: "chang-keisler1990" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

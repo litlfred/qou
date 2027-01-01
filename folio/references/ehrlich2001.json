@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ehrlich2001",
+  "type": "article-journal",
+  "title": "Number systems with simplicity hierarchies: a generalization of Conway's theory of surreal numbers",
+  "author": [
+    {
+      "family": "Ehrlich",
+      "given": "Philip"
+    }
+  ],
+  "container-title": "The Journal of Symbolic Logic",
+  "volume": "66",
+  "issue": "3",
+  "page": "1231-1258",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.2307/2695104",
+  "URL": "https://doi.org/10.2307/2695104",
+  "note": "p. 1253: every real-closed ordered field is isomorphic to an initial subfield of No (quoted as 'Surreal 4' in Ehrlich, arXiv:1808.03345). Volume, issue, pages and DOI checked against the Cambridge Core page 2027-01-01; the p. 1253 locator is taken from the arXiv survey, the article body was not read."
+}

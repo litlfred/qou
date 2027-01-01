@@ -19,5 +19,7 @@
       ]
     ]
   },
-  "note": "English translation of Itogi Nauki i Tekhniki, Sovremennye Problemy Matematiki 24 (1984), 181-238. Constructs the cyclotomic elements in K_{2n-1}(Q(mu_N)) tensor Q and computes their regulator as polylogarithm values at roots of unity (§7). Bibliographic details as listed in Kerr-Yang 2018 ([Be1]) and Huber-Wildeshaus 1997 lecture abstract arXiv:1210.2358 ([B1], 7.1.5); not checked against the journal record (2027-01-01)."
+  "note": "English translation of Itogi Nauki i Tekhniki, Sovremennye Problemy Matematiki 24 (1984), 181-238. Constructs the cyclotomic elements in K_{2n-1}(Q(mu_N)) tensor Q and computes their regulator as polylogarithm values at roots of unity (§7). Title, journal, volume, pages as listed in Kerr-Yang 2018 ([Be1]). The DOI resolves to a Springer article page (checked 2027-01-01) whose metadata could not be read; not otherwise checked against the journal record.",
+  "DOI": "10.1007/BF02105861",
+  "URL": "https://doi.org/10.1007/BF02105861"
 }

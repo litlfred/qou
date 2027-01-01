@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chang-keisler1990",
+  "type": "book",
+  "title": "Model Theory",
+  "author": [
+    {
+      "family": "Chang",
+      "given": "C. C."
+    },
+    {
+      "family": "Keisler",
+      "given": "H. Jerome"
+    }
+  ],
+  "edition": "3",
+  "collection-title": "Studies in Logic and the Foundations of Mathematics",
+  "volume": "73",
+  "publisher": "North-Holland",
+  "publisher-place": "Amsterdam",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "note": "§5.1, saturated models: a kappa-saturated model is universal for models of size at most kappa of its theory, also over parameter sets of size below kappa. Edition, publisher and year as listed in Ehrlich, arXiv:1512.04001 (ref. [8], which cites Lemmas 5.1.4 and 5.1.5); the exact lemma number for the universality statement was not checked (2027-01-01). Series number from memory, not checked."
+}
