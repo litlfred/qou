@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:33:58Z",
- "generatedBy": "preview-index.yml run 53158908183",
+ "generatedAt": "2027-01-01T15:37:19Z",
+ "generatedBy": "preview-index.yml run 53159702683",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,16 +115,14 @@
  },
  "prs": [
   {
-   "number": 22363,
-   "title": "Promote 10 Vol 2 Hecke, Plancherel, Springer, and Alexander theorems to Vol 0 (Tranche V2-1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fd38300ec355cb2595b4653b963f757e46779971",
-   "branch": "claude/vol2-pullup-general-math-tranche1-2027-01-01",
-   "updatedAt": "2027-01-01T15:32:35Z",
-   "createdAt": "2027-01-01T02:13:08Z",
+   "number": 19765,
+   "title": "audit: proton 12, the unit question (docs)",
+   "stage": "ready",
+   "labels": [],
+   "head": "cf91ec94cbd456d5e1c9525a9ac90502dba09d09",
+   "branch": "claude/proton-twelve-unit-question-20261226",
+   "updatedAt": "2027-01-01T15:36:03Z",
+   "createdAt": "2026-12-26T11:11:22Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -281,21 +279,6 @@
    "thread": {}
   },
   {
-   "number": 20394,
-   "title": "N18: slot clause is a log readout of the joint factor; additivity over levels follows (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "47f07e6a6ce5dd8fef4a541a3d0570e9393ef3f2",
-   "branch": "claude/n18-log-readout-scalar-flip",
-   "updatedAt": "2027-01-01T14:17:35Z",
-   "createdAt": "2026-12-27T03:15:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
    "number": 21513,
    "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
    "stage": "ready",
@@ -353,23 +336,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 21656,
-   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8eee63430d5bf0f822f25bf10ab223c490e90b7d",
-   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
-   "updatedAt": "2027-01-01T14:04:42Z",
-   "createdAt": "2026-12-30T00:11:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
    }
   },
   {
@@ -1470,21 +1436,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
-  },
-  {
-   "number": 20405,
-   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
-   "stage": "ready",
-   "labels": [],
-   "head": "a7aea2a11f4dbca7610aa83305c266bd9cc6ac16",
-   "branch": "claude/verma-every-depth-generic",
-   "updatedAt": "2026-12-30T12:37:07Z",
-   "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
@@ -2737,18 +2688,6 @@
    }
   },
   {
-   "number": 19765,
-   "title": "audit: proton 12, the unit question (docs)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3f5e8703051476fe414642c70267c6fd42fb7677",
-   "branch": "claude/proton-twelve-unit-question-20261226",
-   "updatedAt": "2026-12-29T08:04:47Z",
-   "createdAt": "2026-12-26T11:11:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21460,
    "title": "Computation chapter closing Volume I: normal forms and confinement levels",
    "stage": "draft",
@@ -3631,27 +3570,6 @@
     "qa": "",
     "build": "",
     "anyFail": true
-   }
-  },
-  {
-   "number": 20396,
-   "title": "docs(ledger): refresh U-H, U-chi; N18 two named inputs; U-ud folds into the n\u2013p divisor",
-   "stage": "ready",
-   "labels": [],
-   "head": "a9fbbbc16583d97ac447483f6f8d51bde1d51f84",
-   "branch": "claude/mass-tower-ledger-refresh-dec27",
-   "updatedAt": "2026-12-27T04:22:20Z",
-   "createdAt": "2026-12-27T03:17:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
