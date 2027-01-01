@@ -34,6 +34,7 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "PROL": ("Shape and charge", "placement rule for the prolate deformation"),
     "LI6": ("Shape and charge", "lithium-6 geometry"),
     "CELL": ("Light nuclei", "two-nucleon start value"),
+    "NSPLIT": ("Light nuclei", "decay energy scale of the neutron–proton split"),
     "SINH": ("Light nuclei", "sinh scale of the free neutron"),
     "MUON": ("Leptons", "undressed muon mass $m_e\\,\\mathrm{Vol}(4_1)$"),
     "EQUI": ("Leptons", "lepton equipartition (tau mass)"),
@@ -47,7 +48,7 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "F2": ("Neutrinos and electroweak", "right-handed scale exponent 14 (F2)"),
     "F3": ("Neutrinos and electroweak", "neutrino mass ratio rule (F3)"),
     "F10": ("Neutrinos and electroweak", "neutrino mixing version (F10)"),
-    "KH": ("Neutrinos and electroweak", "second-doublet threshold $k_H = 2$"),
+    "HREAD": ("Neutrinos and electroweak", "reading of the Plancherel premise for the Higgs mass (tree)"),
 }
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
@@ -57,7 +58,8 @@ RULES: list[tuple[str, str]] = [
     (r"^Tau", "MUON EQUI"),
     (r"^Neutron − proton|^Neutron β-decay|^Free-neutron lifetime|^Two-sector Pathway A1|^Unified free-neutron", "-"),
     (r"^Meson ratio|^Charged kaon|^Strange |\\mathcal\{F\}t\^\\star|V_\{us\}\^\\star|\\tau_n\^\\star", "PAIR34 EM34"),
-    (r"^Higgs boson", "-"),
+    (r"^Higgs boson", "HREAD"),
+    (r"^Neutron \$m_n|^Nucleon split|^Free neutron \$n", "NSPLIT"),
     (r"^Top-quark", "F2"),
     (r"^Charm & bottom", "F19 F2"),
     (r"^Neutrino solar MSW|double-beta", "F2 F3 F10"),
@@ -65,7 +67,7 @@ RULES: list[tuple[str, str]] = [
     (r"Type-I seesaw|Gamow–Teller Giant", "F2 F10"),
     (r"^Chiral light-quark", "EPSEM"),
     (r"^Strong coupling", "ALPHAS F19 F2 MUON EQUI"),
-    (r"^Coupled 3-stage", "KH F19 F2"),
+    (r"^Coupled 3-stage", "F19 F2"),
     (r"skew-Cayley CKM", "CKMFRAME"),
     (r"magnetic-moment ratio", "-"),
     (r"G_q\^\{\\sinh\}", "SINH"),

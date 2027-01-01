@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of prop:two-row-schur-weyl-markov-decomposition",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition"
+    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
   ],
   "cites": [
     "references/jimbo1986",

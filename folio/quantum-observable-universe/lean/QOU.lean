@@ -1564,6 +1564,7 @@ import MathlibExt.InvariantTensor
 import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
+import MathlibExt.TangentAlgebraBoundary
 import MathlibExt.KLR.Grading
 import MathlibExt.KLR.LevelOneRelations
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
@@ -3394,6 +3395,8 @@ import CompactQuantumMetrics.UniversesOverHopfAlgebras
 import CompactQuantumMetrics.OqSLCosemisimple
 import CompactQuantumMetrics.OqSLGeneration
 import CompactQuantumMetrics.OqSLSector
+import CompactQuantumMetrics.OqSLTower
+import CompactQuantumMetrics.OqSLStrandSector
 import CompactQuantumMetrics.OqSLCyclicWord
 import CompactQuantumMetrics.OqSLRaising
 import CompactQuantumMetrics.OqSLEndomorphisms
@@ -3418,6 +3421,7 @@ import CompactQuantumMetrics.OqSLExterior
 import CompactQuantumMetrics.OqSLElementary
 import CompactQuantumMetrics.RibbonHopfProduct
 import CompactQuantumMetrics.DatumUniverse
+import CompactQuantumMetrics.DatumSector
 import CompactQuantumMetrics.DatumObservability
 import CompactQuantumMetrics.DatumStrand
 import CompactQuantumMetrics.DatumExteriorDuality
@@ -6067,6 +6071,7 @@ import QOU.Nuclear.EmissionPositive
 import QOU.Nuclear.FilledLevelIsospinEnergy
 import QOU.Nuclear.NativeOnSiteExclusionSpinOrbitMagicBridge
 import QOU.Nuclear.N48QuartetWignerPairingAndNativeSpinOrbit
+import QOU.Nuclear.PairingChoicesIndependent
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
@@ -7172,6 +7177,7 @@ import QOU.StandardModel.SecondCrossingInvariant
 import QOU.StandardModel.Sector5QEDRunning
 import QOU.StandardModel.SectorLeptoquarkElimination
 import QOU.StandardModel.SectorTracialStateUniqueness
+import QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence
 import QOU.StandardModel.SignBitsAreConventions
 import QOU.StandardModel.SignBitsRelativeSigns
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
@@ -18498,6 +18504,7 @@ import QOU.Nuclear.Cluster2DNuclearConjectureDischargeBridge
 import QOU.FluidDynamics.TaoAveragedNSBarrierBridge
 import QOU.Eightfold.KnutsonTaoHiveSaturationBridge
 import QOU.StandardModel.BalabanMultiscalePeierlsAndDiamagneticBridge
+import QOU.StandardModel.ElectromagneticProbesCommute
 import QOU.MassTheory.FormCTwoLoopBlochOrientationLock
 import QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge
 import QOU.Foundations.Roots245PullbackDualAndStrangulationBridge

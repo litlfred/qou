@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T21:43:18.873133+00:00",
-  "commitSha": "85f209e157c40bfc652648dc0cb35883d5de2f5e",
+  "computedAt": "2027-01-01T21:52:40.592512+00:00",
+  "commitSha": "bf6bd1d074a59de4a395412573d2c3a3c17a9b75",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f31e0f4fa504",
+  "scriptHash": "5938cde5306d",
   "scriptCommitSha": "85f209e157c40bfc652648dc0cb35883d5de2f5e",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -250,32 +250,12 @@
         "conjecture_missing": "two-stage Sweedler doublet-rung leaf in FlavorAndKaonClosureQuarantinePremise (zero global instances)"
       },
       "m_n": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/per-observable-100x-status.witness.json",
-        "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
-        "conjectures": [
-          {
-            "label": "conj:decay-energy-scale",
-            "md": "folio/meqou-standard-model/nuclear-interactions/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
-            "title": "C3: the nucleon mass-split scale"
-          },
-          {
-            "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/meqou-empirics/observations/weak-amplitude-weight-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
-            "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "Fifth of the five one-rule PRs",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
         "depends_on": [
           {
             "row": "m_p",
@@ -302,32 +282,12 @@
         "name": "neutron mass"
       },
       "delta_m_np": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/per-observable-100x-status.witness.json",
-        "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
-        "conjectures": [
-          {
-            "label": "conj:decay-energy-scale",
-            "md": "folio/meqou-standard-model/nuclear-interactions/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
-            "title": "C3: the nucleon mass-split scale"
-          },
-          {
-            "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/meqou-empirics/observations/weak-amplitude-weight-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
-            "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "Fifth of the five one-rule PRs",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
@@ -1374,32 +1334,12 @@
         ]
       },
       "q_beta_free_neutron": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/per-observable-100x-status.witness.json",
-        "basis_excerpt": "qbeta_conditional_t3_split",
-        "gloss": "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
-        "conjectures": [
-          {
-            "label": "conj:decay-energy-scale",
-            "md": "folio/meqou-standard-model/nuclear-interactions/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
-            "title": "C3: the nucleon mass-split scale"
-          },
-          {
-            "label": "conj:weak-amplitude-weight-trace",
-            "md": "folio/meqou-empirics/observations/weak-amplitude-weight-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
-            "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "Fifth of the five one-rule PRs",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
         "rests_on": [
           "D1",
           "D2",
@@ -2154,8 +2094,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 44,
-      "Conditional": 52,
+      "Selected": 47,
+      "Conditional": 49,
       "Identification": 1,
       "Unclassified": 0
     },
