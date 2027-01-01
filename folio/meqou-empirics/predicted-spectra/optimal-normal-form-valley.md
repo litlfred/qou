@@ -24,4 +24,4 @@ $$
   + c_{A-1} \cdot \sigma_{A-2}.
 $$
 
-That the Gröbner--Shirshov reduced expansion of a :refterm[nucleus]{#meqou-standard-model:stable-nucleus} in the valley of stability has such a support, and that its coefficients are the Markov-traced volumes, is stated separately as [a conjecture](#conj:optimal-normal-form-valley-coefficients).
+That the Gröbner--Shirshov reduced expansion of a :refterm[nucleus]{#meqou-standard-model:stable-nucleus} in the valley of stability has such a support, apart from two small exceptions, is stated separately as [a conjecture](#conj:optimal-normal-form-valley-coefficients).

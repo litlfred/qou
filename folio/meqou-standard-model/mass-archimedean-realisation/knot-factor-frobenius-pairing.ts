@@ -8,7 +8,6 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:nuclear-word-classification",
     "meqou-foundations:rem:fibre-functor-rigidity",
     "ident:confinement-frobenius-reciprocity",
     "meqou-foundations:def:q-casimir",

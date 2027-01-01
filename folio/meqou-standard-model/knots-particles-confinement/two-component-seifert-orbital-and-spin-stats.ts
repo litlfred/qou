@@ -3,9 +3,8 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:two-component-seifert-orbital-and-spin-stats",
   title:
-    "Direct braid-word Seifert genus and first-Betti orbital readout, " +
-    "exact Chebyshev shell eigenvalues, and Reshetikhin–Turaev $2\\pi$-ribbon " +
-    "spin–statistics on the Hopf-electron family",
+    "Two-cycle permutation, Euler-relation arithmetic, Chebyshev shell " +
+    "eigenvalues and spin parity on the Hopf-electron family",
   tags: [
     "hydrogen",
     "orbital",
@@ -45,7 +44,7 @@ export default theorem({
     {
       kind: "status",
       date: "2027-01-01",
-      body: "Items 2 and 4 narrowed to what the cited Lean proves (owner card 2027-01-01, \"A Narrow it\"): item 2 is the arithmetic of the two Euler relations, item 4 the parity of spins reached by the Clebsch-Gordan rule. The surface and the modules are cited input below the theorem, and the species list is a reading. No number changed. The 2026-12-30 and 2026-11-28 notes describe the former wording. Bean qou-cj90.",
+      body: "Items 2 and 4 narrowed to what the cited Lean proves (owner card 2027-01-01, \"A Narrow it\"): item 2 is the arithmetic of the two Euler relations, item 4 the parity of spins reached by the Clebsch-Gordan rule. The surface and the modules are cited input below the theorem, and the species list is a reading. The title and opening paragraph were narrowed to match on a second card of the same day. No number changed. The 2026-12-30 and 2026-11-28 notes describe the former wording. Bean qou-cj90.",
     },
     {
       kind: "status",

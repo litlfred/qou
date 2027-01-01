@@ -12,20 +12,19 @@
   ],
   "label": "conj:optimal-normal-form-valley-coefficients",
   "kind": "conjecture",
-  "title": "The nuclear normal form in the valley of stability has a prefix-closed support, with traced-volume coefficients",
+  "title": "The nuclear normal form has a prefix-closed support",
   "uses": [
     "papers/meqou-empirics/blocks/thm-optimal-normal-form-valley",
-    "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form",
-    "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
+    "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form"
   ],
   "interprets": "papers/meqou-empirics/blocks/thm-optimal-normal-form-valley",
   "tags": [
     "groebner-basis",
     "normal-form",
     "valley-of-stability",
-    "markov-trace",
     "nuclear-structure"
   ],
+  "leanRef": "qou:QOU.Molecular.NormalFormConjectures.NucleusPrefixClosedSupport",
   "text": "optimal-normal-form-valley-coefficients.md",
   "provenance": "authored"
 }

@@ -12,7 +12,7 @@
   ],
   "label": "tbl:shell-closure-nf-term-count-table2-data",
   "kind": "table",
-  "title": "Hecke normal-form term counts and shell-closure regimes across $Z$",
+  "title": "Hecke normal-form term counts of the quotient atom",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-shell-closure-nf-term-count"
   ],
