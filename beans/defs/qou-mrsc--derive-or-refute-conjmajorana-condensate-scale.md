@@ -2,7 +2,7 @@
 # qou-mrsc
 $schema: bean/1.0.0
 title: 'Derive or refute conj:majorana-condensate-scale (Majorana mass M_R of the full-twist condensate Δ² = σ₁²)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -45,3 +45,5 @@ PR 19920: published neutrino rows read the paper's own mass scale (exponent 14),
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.
 
 **2027-01-01 20:15Z.** Owner tap 19:55:52Z ("Yes, all twelve"). Done in PR #22606, open and ready. Close this bean when it merges.
+
+**2027-01-01 21:56Z.** PR #22606 merged. Closed.

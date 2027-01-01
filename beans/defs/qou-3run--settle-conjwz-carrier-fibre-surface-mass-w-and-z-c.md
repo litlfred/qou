@@ -2,7 +2,7 @@
 # qou-3run
 $schema: bean/1.0.0
 title: 'Settle conj:wz-carrier-fibre-surface-mass: $W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\,([2]_q/2)^2$'
-status: in-progress
+status: completed
 type: task
 tags:
     - conjecture
@@ -35,3 +35,5 @@ Balancing θ_{V⊗V} = c²(θ_V⊗θ_V) holds for every framing shift f of the t
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.
 
 **2027-01-01 20:15Z.** Owner tap 19:55:52Z ("Yes, all twelve"). Done in PR #22606, open and ready. Close this bean when it merges.
+
+**2027-01-01 21:56Z.** PR #22606 merged. Closed.

@@ -20,3 +20,5 @@ Tracking bean for the conjecture block conj:physics-sm-completeness-against-qou 
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.
 
 **2027-01-01 20:15Z.** PR #22606 restates the question as one conjecture: no balanced-writhe neutral state on n >= 4 strands (Lean `NeutralStateHigherStrands`). It follows from injectivity of B_n -> H_n(q), open for n >= 5. This bean stays open for that question.
+
+**2027-01-01 21:56Z.** PR #22606 merged. Stays open for the restated question.

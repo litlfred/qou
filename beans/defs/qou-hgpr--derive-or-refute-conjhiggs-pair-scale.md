@@ -2,7 +2,7 @@
 # qou-hgpr
 $schema: bean/1.0.0
 title: 'Derive or refute conj:higgs-pair-scale (the left-right stage begins where the Higgs self-coupling vanishes)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -40,3 +40,5 @@ The three points of the conjecture are derived, with narrative and Lean; or one 
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.
 
 **2027-01-01 20:15Z.** Owner tap 19:55:52Z ("Yes, all twelve"). Done in PR #22606, open and ready. Close this bean when it merges.
+
+**2027-01-01 21:56Z.** PR #22606 merged. Closed.

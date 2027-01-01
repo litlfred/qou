@@ -2,7 +2,7 @@
 # qou-p5b1
 $schema: bean/1.0.0
 title: 'Settle conj:bar-even-vertex-conjugate-mass: Premise B: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even'
-status: in-progress
+status: completed
 type: task
 tags:
     - conjecture
@@ -22,3 +22,5 @@ Tracking bean for the conjecture block conj:bar-even-vertex-conjugate-mass in th
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.
 
 **2027-01-01 20:15Z.** Owner tap 19:55:52Z ("Yes, all twelve"). Done in PR #22606, open and ready. Close this bean when it merges.
+
+**2027-01-01 21:56Z.** PR #22606 merged. Closed.

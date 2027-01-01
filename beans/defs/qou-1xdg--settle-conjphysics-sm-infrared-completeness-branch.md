@@ -2,7 +2,7 @@
 # qou-1xdg
 $schema: bean/1.0.0
 title: 'Settle conj:physics-sm-infrared-completeness-branch: Branch I Hypothesis: Infrared Completeness of the $27$-Term Massive-Neutrino Physics Standard Model Relative to QOU''s Flat Low-Energy Projection'
-status: in-progress
+status: completed
 type: task
 tags:
     - conjecture
@@ -20,3 +20,5 @@ Tracking bean for the conjecture block conj:physics-sm-infrared-completeness-bra
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.
 
 **2027-01-01 20:15Z.** Owner tap 19:55:52Z ("Yes, all twelve"). Done in PR #22606, open and ready. Close this bean when it merges.
+
+**2027-01-01 21:56Z.** PR #22606 merged. Closed.
