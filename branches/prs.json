@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:50:54Z",
- "generatedBy": "preview-index.yml run 53211834384",
+ "generatedAt": "2027-01-01T22:54:28Z",
+ "generatedBy": "preview-index.yml run 53211985263",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,33 +75,75 @@
  },
  "prs": [
   {
-   "number": 22681,
-   "title": "feat(lean): Stale Lean/Math Draft Rescue Train 1 (salvages #20199, #21112, #21333 + #20170 Kohno retirement)",
-   "stage": "ready",
-   "labels": [],
-   "head": "10e7e0803f4b95b04dc85b8bb4ce80dbacce0941",
-   "branch": "claude/stale-lean-rescue-train-1-2027-01-01",
-   "updatedAt": "2027-01-01T22:50:40Z",
-   "createdAt": "2027-01-01T22:50:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22680,
    "title": "Lean: Nahm's equation from a link diagram, for any model whose crossing splits into tiles",
    "stage": "ready",
    "labels": [],
    "head": "18ddd4b50b6e8bb624f0b56453a5a1b4f58a95f2",
    "branch": "claude/nahm-haar-integral-2027-01-01",
-   "updatedAt": "2027-01-01T22:50:24Z",
+   "updatedAt": "2027-01-01T22:52:53Z",
    "createdAt": "2027-01-01T22:50:20Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
+   "stage": "ready",
+   "labels": [],
+   "head": "3ddbf9b925da7dbb953514f858ce99ada37553cb",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T22:52:47Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22549,
+   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8f0af1967d76450759a2798c74f47405c12eaea6",
+   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:52:11Z",
+   "createdAt": "2027-01-01T18:40:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22527,
+   "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
+   "stage": "ready",
+   "labels": [],
+   "head": "af2114fbca45489e3bd84159cf009b90eb2f0f25",
+   "branch": "claude/h1e0-relabel-shell-conjectures",
+   "updatedAt": "2027-01-01T22:51:58Z",
+   "createdAt": "2027-01-01T17:55:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22669,
+   "title": "Braids, operators and particles as ribbons on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "770cc20beafe02142edc805b077f1f29cddbaf9a",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-01T22:51:19Z",
+   "createdAt": "2027-01-01T22:29:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
    }
   },
   {
@@ -113,18 +155,6 @@
    "branch": "claude/mass-kg-backfill-8-2027-01-01",
    "updatedAt": "2027-01-01T22:49:20Z",
    "createdAt": "2027-01-01T22:49:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22669,
-   "title": "Braids, operators and particles as ribbons on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "ef3df966d2311257c8b457700841235390ebe996",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-01T22:48:54Z",
-   "createdAt": "2027-01-01T22:29:57Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -211,21 +241,6 @@
    "createdAt": "2027-01-01T22:44:02Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22549,
-   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
-   "stage": "ready",
-   "labels": [],
-   "head": "40876fb997364e5d2a3dcc9ce3bb2e400e5df721",
-   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:43:55Z",
-   "createdAt": "2027-01-01T18:40:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 19567,
@@ -581,21 +596,6 @@
    }
   },
   {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
-   "stage": "ready",
-   "labels": [],
-   "head": "31e843f33ab3acb6d453f38a50a7771c709f0ba9",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T20:36:40Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
    "number": 22592,
    "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
    "stage": "ready",
@@ -779,24 +779,6 @@
    "createdAt": "2027-01-01T18:13:07Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22527,
-   "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
-   "stage": "ready",
-   "labels": [],
-   "head": "3b31fbdb2a810b2c898a3e31d57ccc16041a7cba",
-   "branch": "claude/h1e0-relabel-shell-conjectures",
-   "updatedAt": "2027-01-01T18:07:27Z",
-   "createdAt": "2027-01-01T17:55:22Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22525,
@@ -1303,26 +1285,6 @@
    }
   },
   {
-   "number": 21440,
-   "title": "Derive the photon pair loop in a field from a phase on the links",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "43b79ddf614902742333c4279f4e4920cf1acfdd",
-   "branch": "claude/project-thread-7slu9k",
-   "updatedAt": "2026-12-30T12:31:57Z",
-   "createdAt": "2026-12-28T22:27:10Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21448,
    "title": "Prove that the Jones polynomial is not zero at odd prime power levels",
    "stage": "merge",
@@ -1815,27 +1777,6 @@
    }
   },
   {
-   "number": 20170,
-   "title": "Retire duplicate Kohno Lean file; block for Kohno Thm 1.2.8 type A (qou-whlc)",
-   "stage": "ready",
-   "labels": [],
-   "head": "120e6c5ef1427233092ddc6bbafd422132ea09ed",
-   "branch": "claude/kohno-128-block-2026-12-26",
-   "updatedAt": "2026-12-29T08:35:15Z",
-   "createdAt": "2026-12-26T21:47:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21410,
    "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
    "stage": "draft",
@@ -1863,27 +1804,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuVBYXQHLDX9KnMgpT6eTcWu"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21166,
-   "title": "Wick-step quantum pressure between linked components in the q-ILP",
-   "stage": "ready",
-   "labels": [],
-   "head": "44cdec2da2d01b35f4d95067c18360a6da7d75e8",
-   "branch": "claude/project-thread-lptahd",
-   "updatedAt": "2026-12-29T08:22:38Z",
-   "createdAt": "2026-12-28T04:08:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
    },
    "checks": {
     "preflight": "ok",
@@ -2227,36 +2147,6 @@
    }
   },
   {
-   "number": 21333,
-   "title": "Lean: particle words as loops of Bring's hidden coordinates, and the volume of a cell over the aether ring",
-   "stage": "draft",
-   "labels": [],
-   "head": "04c0fe8c4a7eb97623aa1dd51b4e93807d2a6ffa",
-   "branch": "claude/hidden-coordinate-loops-2026-12-28",
-   "updatedAt": "2026-12-28T16:57:09Z",
-   "createdAt": "2026-12-28T16:57:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
-  },
-  {
-   "number": 21112,
-   "title": "Prove that the Whitehead link complement is one regular ideal octahedron",
-   "stage": "draft",
-   "labels": [],
-   "head": "0345ddacb2cf4a6ec9f48f507c93badc87f940ce",
-   "branch": "claude/project-thread-fe0777",
-   "updatedAt": "2026-12-28T16:49:58Z",
-   "createdAt": "2026-12-28T01:15:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
-  },
-  {
    "number": 21079,
    "title": "shell_sign_test: mpmath shell solver instead of float64",
    "stage": "ready",
@@ -2358,18 +2248,6 @@
    }
   },
   {
-   "number": 20199,
-   "title": "Natural-W search: no-go for Bring's 5 and for condensation",
-   "stage": "draft",
-   "labels": [],
-   "head": "eb2a206b7fc3418e5caddab6828a20b67815107c",
-   "branch": "claude/natural-w-search-1798301259",
-   "updatedAt": "2026-12-27T11:02:57Z",
-   "createdAt": "2026-12-26T22:16:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20549,
    "title": "Saddle audit: classify 18 non-saddle hits, clear the red paper gate",
    "stage": "ready",
@@ -2454,24 +2332,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20385,
-   "title": "Bring's S5 symmetry cannot force flavour conductor 7",
-   "stage": "ready",
-   "labels": [],
-   "head": "f0915e2bc06338975cec3be131c95e1efc897715",
-   "branch": "claude/flavour-bring-no-seven-2026-12-27",
-   "updatedAt": "2026-12-27T03:51:10Z",
-   "createdAt": "2026-12-27T03:11:37Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
    }
   },
   {
