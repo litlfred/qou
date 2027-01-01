@@ -794,6 +794,7 @@ import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import CompactQuantumMetrics.OqSU2QuantumUniverse
 import CompactQuantumMetrics.OqSU2TimeSymmetricHaar
 import QOU.Core.AlternatingSquare
+import QOU.Core.AlternatingSquareExterior
 import QOU.Core.ExtendedBlochRing
 import QOU.Core.GluingLattice
 import QOU.Core.LogDataNearOne

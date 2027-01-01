@@ -1,5 +1,6 @@
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.RingRogers
 import QOU.Transcendental.QCalculus.ExtendedBloch.ExtendedDehn
+import QOU.Core.AlternatingSquareExterior
 
 /-!
 # Neumann's classes come from the ring construction
@@ -26,22 +27,6 @@ noncomputable def Cover.toFlat (c : Cover) : Flat complexLog where
   he := isLog_complexLog_iff.2 ⟨c.isLift_dev.1, c.isLift_dev.exp_a⟩
   hf := isLog_complexLog_iff.2 ⟨sub_ne_zero.2 c.isLift_dev.2.1.symm, by
     rw [mul_neg, exp_neg, c.isLift_dev.exp_b, inv_inv]⟩
-
-/-- The homomorphism from Mathlib's second exterior power over the integers to the alternating square. -/
-noncomputable def toAltSq (E : Type*) [AddCommGroup E] : ⋀[ℤ]^2 E →+ AltSq E :=
-  (exteriorPower.alternatingMapLinearEquiv
-    { toFun := fun m : Fin 2 → E => wedge (m 0) (m 1)
-      map_update_add' := fun m i x y => by fin_cases i <;> simp
-      map_update_smul' := fun m i c x => by fin_cases i <;> simp
-      map_eq_zero_of_eq' := fun m i j h hij => by
-        have h01 : m 0 = m 1 := by
-          fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | exact h | exact h.symm
-        rw [h01]
-        exact wedge_self _ }).toAddMonoidHom
-
-theorem toAltSq_wedge {E : Type*} [AddCommGroup E] (a b : E) :
-    toAltSq E (exteriorPower.wedge a b) = wedge a b :=
-  exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ ![a, b]
 
 /-- **Every value of the Rogers dilogarithm on Neumann's extended Bloch group is a value on the extended
 Bloch group of `(ℂ, ℂ, exp)`.** -/
