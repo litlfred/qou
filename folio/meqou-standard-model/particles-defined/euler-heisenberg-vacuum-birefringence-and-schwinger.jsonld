@@ -12,7 +12,7 @@
   ],
   "label": "thm:euler-heisenberg-vacuum-birefringence-and-schwinger",
   "kind": "theorem",
-  "title": "Euler--Heisenberg $7:4$ vacuum birefringence, $973/10125$ light-by-light scaling, Schwinger critical-field identities, and $A_4^*$ quartic suppression",
+  "title": "Algebraic scaling and upper-bound consequences of cleared Euler--Heisenberg birefringence, $\\omega^6$ cross-section, and Schwinger/mass-ratio premises",
   "uses": [
     "papers/meqou-standard-model/blocks/def-photon",
     "papers/meqou-foundations/blocks/def-aether-parameter"

@@ -10,18 +10,18 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "8778d494b81a",
-          "ts": "98d11b610583",
+          "md": "176ca0839e38",
+          "ts": "79b398f8fb9a",
           "lean": "5d3d2e1bf464"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:koszul-k12-cold-reviewer",
+          "id": "agent:koszul-k12-review-response",
           "version": "v1"
         },
-        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
-        "evidence": "Cold line-by-line review against QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge.permutohedral_anstar_covering_kissing_and_voronoi_package: all 6 conjuncts (exact n=1..8 kissing and Voronoi-facet tables, dual-below-primal kissing for m>=3, deep-hole sum-of-squares 3*sum(2k-n)^2 = n(n+1)(n+2), covering-to-packing ratio 3*R_cov^2 = (n+2)*R_pack^2 with n=1, n=4, and n+2<3n for n>1, D4 vs A4* covering dominance 8*theta_D4 = 5*s5*theta_A4, 64*theta_D4^2 = 125*theta_A4^2, theta_A4 < theta_D4, and cleared integer second-moment numerators + E8 kissing hierarchy) match all hypotheses and conclusions verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+        "reviewed_tree": "aa51690dacc76e98c505ade05672b46d34fa4351",
+        "evidence": "Re-verified after merge-lane review edits against QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge.permutohedral_anstar_covering_kissing_and_voronoi_package: fixed title and text from 'D_4 covering dominance' to 'A_4^* covering advantage over D_4' (theta(A_4^*) < theta(D_4)), labeled K(A_d^*)/K(A_d)/F(A_d^*) as definitions and radius/thickness relations as premises, and removed the 4 trivial integer multiplication conjuncts from both narrative and Lean package."
       }
     ]
   }

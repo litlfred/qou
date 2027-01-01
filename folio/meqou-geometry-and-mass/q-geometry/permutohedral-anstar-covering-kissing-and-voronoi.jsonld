@@ -12,7 +12,7 @@
   ],
   "label": "thm:permutohedral-anstar-covering-kissing-and-voronoi",
   "kind": "theorem",
-  "title": "Permutohedral $A_n^*$ covering-to-packing ratio, deep-hole sum of squares, $D_4$ covering dominance, and kissing-number hierarchy across $n = 1 \\dots 8$",
+  "title": "Permutohedral $A_n^*$ covering-to-packing ratio, deep-hole sum of squares, $A_4^*$ covering advantage over $D_4$, and kissing-number inequalities across $n = 1 \\dots 8$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window",
     "papers/meqou-foundations/blocks/def-aether-parameter"

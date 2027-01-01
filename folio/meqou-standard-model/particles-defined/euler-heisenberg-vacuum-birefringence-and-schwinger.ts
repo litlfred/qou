@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:euler-heisenberg-vacuum-birefringence-and-schwinger",
   title:
-    "Euler--Heisenberg $7:4$ vacuum birefringence, $973/10125$ light-by-light scaling, Schwinger critical-field identities, and $A_4^*$ quartic suppression",
+    "Algebraic scaling and upper-bound consequences of cleared Euler--Heisenberg birefringence, $\\omega^6$ cross-section, and Schwinger/mass-ratio premises",
   lean: {
     ref: "qou:QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge.eh_vacuum_birefringence_lbl_and_schwinger_package",
     validation: "leanok",

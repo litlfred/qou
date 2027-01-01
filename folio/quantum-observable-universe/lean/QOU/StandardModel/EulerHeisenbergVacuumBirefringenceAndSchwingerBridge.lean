@@ -5,23 +5,25 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 
 /-!
-# QED Vacuum Birefringence (`PVLAS` / `IXPE` Magnetar), Euler–Heisenberg Light-by-Light
-# Scattering (`ATLAS` / `CMS` Pb–Pb `γγ → γγ`), & Schwinger Critical Field (`E_cr, B_cr`) Bridge
+# Algebraic Scaling & Upper-Bound Consequences of Cleared Euler–Heisenberg, `ω^6` Cross-Section, and Schwinger/Mass-Ratio Premises
 
 Pure Stage-`T2` (`[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`, field-free,
 linear-map-free, root-free, constructive, standard-foundations-only, zero-global-typeclass)
-algebraic formalization connecting QOU's proton-pinned electromagnetic fine-structure
-constant `α(q_0)` and 4D isotropic `A_4^*` aether scale to nonlinear QED:
-1. Exact Euler–Heisenberg `7 : 4` vacuum magnetic birefringence ratio (`4 Δn_7 = 7 Δn_4`,
-   `4 Δn_biref = 3 Δn_4 > 0`),
-2. Exact low-energy `973 / 10125` (`973 = 7 × 139`, `10125 = 3^4 × 5^3`) light-by-light
-   `ω^6` cross-section scaling and `Pb` (`Z = 82`, `Z^4 = 45,212,176`) UPC flux enhancement,
-3. Exact Schwinger critical field identities (`e ħ E_cr = m_e^2 c^3`, `c B_cr = E_cr`,
-   `LUXE` boost parameter `χ_e`), magnetar supercriticality (`B > 2 B_cr`), and exact
-   `(m_e / M_Pl)^2` / `(m_e / M_Pl)^4` suppression of 4D `A_4^*` Planck-scale photon-photon
-   dispersion relative to Euler–Heisenberg QED,
-4. Zero-global-typeclass Tier-2 quarantine premises (`PVLAS 2020`, `ATLAS/CMS` Pb–Pb `γγ → γγ`,
-   `IXPE 2022` magnetar `4U 0142+61`, `LUXE CDR 2021`, `F26` strictly OPEN, `fake_retirements = 0`).
+algebraic formalization. **Scope note:** The `7 : 4` refractive-index relations, the `973 / 10125`
+`ω^6` cross-section relation, the supercritical `2 B_cr < B_mag` inequality, and the Schwinger
+critical-field and `R_2, R_4` mass-ratio relations are **premises** (not derived from QED or from
+any `A_4^*` lattice object here; no `A_4^*` object occurs in this file, and `F26` remains OPEN).
+This module proves only the following cleared algebraic consequences:
+1. Ratio, strict positivity, and quadratic scaling consequences of the `7 : 4` birefringence premise
+   (`4 Δn_7 = 7 Δn_4`, `4 Δn_biref = 3 Δn_4`, `7 Δn_biref = 3 Δn_7`,
+   `30 π B_cr^2 Δn_biref = α B^2`, `0 < Δn_4 < Δn_7`, `Δn_2 B_1^2 = Δn_1 B_2^2`),
+2. Factorizations `973 = 7 × 139`, `10125 = 3^4 × 5^3`, `82^4 = 45,212,176 > 45,000,000`,
+   two-energy scaling `σ_2 ω_1^6 = σ_1 ω_2^6`, and sub-threshold bound
+   `10125 π m_e^2 K^6 σ ≤ 973 α^4` from the `ω^6` cross-section premise,
+3. Quadratic supercritical bound `4 B_cr^2 < B_mag^2`, elimination identities
+   `e ħ B_cr = m_e^2 c^2` and `χ_e m_e^2 c^3 = γ_e e ħ E_lab`, and quadratic/quartic mass-ratio
+   bounds `R_4 = R_2^2`, `K_Pl^2 R_2 ≤ 1`, `K_Pl^4 R_4 ≤ 1` from the Schwinger/mass-ratio premise,
+4. Zero-global-typeclass premise records with explicit integer non-vacuity (`F26` OPEN).
 
 ## Companion Artifacts
 - Dual-engine `128/120/85`-dps probe (`flint.arb` + `mpmath` + exact SymPy):
@@ -230,16 +232,10 @@ theorem schwinger_critical_field_cleared_identities
     linear_combination -chi * hEcr + e * hbar * hChi
   exact ⟨hB, hLuxe⟩
 
-/-- Theorem 8 (Exact `(m_e / M_Pl)^2` & `(m_e / M_Pl)^4` Suppression of 4D `A_4^*` Planck Dispersion):
-Let `R2` (`R2 * M_Pl^2 = m_e^2`, Schwinger-to-Planck field ratio) and `R4` (`R4 * M_Pl^4 = m_e^4`,
-dimension-8 lattice-to-Euler–Heisenberg quartic operator ratio) witness the electron-to-Planck
-hierarchy (`0 < me`, `0 < MPl`, `0 < K`, `K * me ≤ MPl`). Then:
-1. `R4 = R2^2`,
-2. `K^2 * R2 ≤ 1`,
-3. `K^4 * R4 ≤ 1`.
-In particular, at `K = 10^22` (`M_Pl / m_e ≈ 2.389 × 10^22`), 4D `A_4^*` Planck-scale photon-photon
-operators are suppressed by `< 10^(-88)` relative to Euler–Heisenberg QED (and field ratio `< 10^(-44)`),
-guaranteeing that QOU recovers exact Euler–Heisenberg QED to `> 44` (`> 85` quartic) orders of magnitude. -/
+/-- Theorem 8 (Quadratic and Quartic Mass-Ratio Upper Bounds from Cleared Ratio Premises):
+Given `0 < me`, `0 < MPl`, `0 < K`, `R2 * MPl^2 = me^2`, `R4 * MPl^4 = me^4`, and
+`K * me ≤ MPl`, proves `R4 = R2^2`, `K^2 * R2 ≤ 1`, and `K^4 * R4 ≤ 1`.
+(No `A_4^*` lattice object occurs in this theorem; only these ordered-ring ratio bounds are proved.) -/
 theorem aether_planck_quartic_eh_suppression
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (me MPl R2 R4 K : R)
@@ -482,12 +478,13 @@ theorem eh_vacuum_birefringence_and_schwinger_capstone
     hLux.hMe hLux.hMPl hLux.hKPl hLux.hR2 hLux.hR4 hLux.hHier
   exact ⟨⟨h1.1, h1.2.1, h2.2.2⟩, ⟨h5, h6.1⟩, h9, ⟨h7.1, h8.2.2, hLux.hF26Open⟩⟩
 
-/-- Bundled Stage-`T2` monograph package uniting `eh_vacuum_birefringence_and_schwinger_capstone`
-with the full `7 : 4` Cotton--Mouton identities (`7 Δn_biref = 3 Δn_7`, `30 π B_cr^2 Δn_biref = α B^2`),
-strict ordering `0 < Δn_4 < Δn_7`, quadratic `B^2` Cotton--Mouton scaling, exact `973/10125`
-factorization and `ω^6` cross-section scaling, `Pb` `Z^4 > 45,000,000`, `LUXE` boost identity
-`χ_e m_e^2 c^3 = γ_e e ħ E_lab`, and full `A_4^*` quadratic/quartic Planck suppression
-(`R_4 = R_2^2`, `K_Pl^2 R_2 ≤ 1`, `K_Pl^4 R_4 ≤ 1`). -/
+/-- Bundled Stage-`T2` monograph package uniting the algebraic consequences of the four cleared
+premise records (`7 : 4` birefringence ratios, strict ordering `0 < Δn_4 < Δn_7`, quadratic scaling;
+`973/10125` factorization, `ω^6` cross-section scaling, sub-threshold ceiling, `82^4 > 45,000,000`;
+supercritical quadratic bound `4 B_cr^2 < B_mag^2`; Schwinger elimination identities
+`e ħ B_cr = m_e^2 c^2` and `χ_e m_e^2 c^3 = γ_e e ħ E_lab`; and mass-ratio bounds
+`R_4 = R_2^2`, `K_Pl^2 R_2 ≤ 1`, `K_Pl^4 R_4 ≤ 1`). The hypothesis-restating `f26_retired = false`
+flag is omitted from the conclusions, and no `A_4^*` object occurs in this theorem. -/
 theorem eh_vacuum_birefringence_lbl_and_schwinger_package
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (hPv : PvlasBirefringencePremise R)
@@ -512,8 +509,7 @@ theorem eh_vacuum_birefringence_lbl_and_schwinger_package
       hLux.chi * hLux.me ^ 2 * hLux.c ^ 3 = hLux.gamma * hLux.e * hLux.hbar * hLux.Elab ∧
       hLux.R4 = hLux.R2 ^ 2 ∧
       hLux.KPl ^ 2 * hLux.R2 ≤ 1 ∧
-      hLux.KPl ^ 4 * hLux.R4 ≤ 1 ∧
-      hLux.f26_retired = false) := by
+      hLux.KPl ^ 4 * hLux.R4 ≤ 1) := by
   have h1 := eh_birefringence_seven_to_four_and_three_quarter_law
     hPv.pi hPv.alpha hPv.Bext hPv.Bcr hPv.dn7 hPv.dn4 hPv.dnBiref
     hPv.hPi hPv.hBcr hPv.hdn7 hPv.hdn4 hPv.hBiref
@@ -537,6 +533,6 @@ theorem eh_vacuum_birefringence_lbl_and_schwinger_package
   exact ⟨⟨h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.1, h2.2.1, h2.2.2, h3⟩,
     ⟨h4.1, h4.2.1, h4.2.2, h5, h6.1, h6.2⟩,
     h9,
-    ⟨h7.1, h7.2, h8.1, h8.2.1, h8.2.2, hLux.hF26Open⟩⟩
+    ⟨h7.1, h7.2, h8.1, h8.2.1, h8.2.2⟩⟩
 
 end QOU.StandardModel.EulerHeisenbergVacuumBirefringenceAndSchwingerBridge

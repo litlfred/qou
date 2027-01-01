@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:permutohedral-anstar-covering-kissing-and-voronoi",
   title:
-    "Permutohedral $A_n^*$ covering-to-packing ratio, deep-hole sum of squares, $D_4$ covering dominance, and kissing-number hierarchy across $n = 1 \\dots 8$",
+    "Permutohedral $A_n^*$ covering-to-packing ratio, deep-hole sum of squares, $A_4^*$ covering advantage over $D_4$, and kissing-number inequalities across $n = 1 \\dots 8$",
   lean: {
     ref: "qou:QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge.permutohedral_anstar_covering_kissing_and_voronoi_package",
     validation: "leanok",
