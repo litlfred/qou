@@ -1,4 +1,4 @@
-The two-filtration bridge conjecture ([Two-filtration bridge map](#meqou-standard-model:conj:two-filtration-bridge-general)) predicts an iterated-integral depth $d_{\mathrm{II}}(\lambda)$ for each partition $\lambda$:
+The two-filtration bridge conjecture ([Two-filtration bridge map](#meqou-standard-model:def:two-filtration-bridge-general)) predicts an iterated-integral depth $d_{\mathrm{II}}(\lambda)$ for each partition $\lambda$:
 
 $$
   d_{\mathrm{II}}(\lambda) =
