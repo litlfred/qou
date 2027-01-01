@@ -29,3 +29,5 @@ parent: qou-x2v3
 2. The general form of item 4 of `prop:fundamental-strand-degree` (any non-degenerate coform on two letters) is cited, not proved in Lean.
 3. Volume duality between levels i and k - i for 1 < i < k - 1 (first case k = 4).
 4. n = k for k >= 4 without a two-eigenvalue crossing: not known here.
+
+**Claim (2027-01-01 16:2xZ, thread "Prove the n = 2 Koszul dual ranks"):** open item 3, volume duality between levels i and k − i (first case k = 4, i = 2), in Lean on top of `MathlibExt/StrandDuality.lean` and `StrandDimension.lean`. Branch `claude/volume-duality-levels-2027-01-01`. Does not touch #22458 (`MathlibExt/KoszulPair/`).
