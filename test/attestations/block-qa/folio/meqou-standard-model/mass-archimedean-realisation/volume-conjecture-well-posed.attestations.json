@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-well-posed",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/volume-conjecture-well-posed"
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/volume-conjecture-well-posed",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/volume-conjecture-well-posed"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "84b4762be15314aa4bba889b95e85d6a27059de6",
         "evidence": "Compared with volume_conjecture_wellPosed: HasHyperbolicVolume and VolumeConjectureFor are the two definitions of the first paragraph; items 1, 2, 3 are its three conjuncts, proved by eq_of_homeomorph, volumeConjectureFor_iff and volumeConjectureFor_borromean (borromean_quotient, placed_free, volume_conjecture_borromeanBraid), the same steps as the text."
+      },
+      {
+        "field_hash": {
+          "md": "dd27aa82db5c",
+          "ts": "6be750c3a579",
+          "lean": "92fb2ee9c5ca",
+          "lean_statement": "a5609c2c24f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-ab9ea18b",
+          "version": "v1"
+        },
+        "reviewed_tree": "0423d23daeb6aa1b7cadca7448f31fd500646a5d",
+        "evidence": "volume_conjecture_wellPosed: item 1 eq_of_homeomorph, item 2 volumeConjectureFor_iff, item 3 volumeConjectureFor_borromean (borromean_quotient, borromeanTiling, placed_free, volume_conjecture_borromeanBraid), in the narrative's order; HasHyperbolicVolume and VolumeConjectureFor match the definitions."
       }
     ]
   }

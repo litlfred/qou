@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-connected-sum-volume",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-connected-sum-volume"
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/coloured-jones-connected-sum-volume",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/coloured-jones-connected-sum-volume"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "f9131eeec25947c9ce2739d678e2bb75cb07102b",
         "evidence": "Compared with volume_conjecture_connectedSums after adding 5_2: the constructor fiveTwo of VolumeSum is the closure of s1^3 s2 s1^-1 s2 with volume VOL_5_2, its case uses volume_conjecture_fiveTwoBraid (complex conjugate of the diagram value), non-vanishing from the growth. Parts 1 and 2 and the other summands are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "10dbb5c2858e",
+          "ts": "74ec5b1fbe11",
+          "lean": "32da474d7b34",
+          "lean_statement": "7920382872f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-ab9ea18b",
+          "version": "v1"
+        },
+        "reviewed_tree": "0423d23daeb6aa1b7cadca7448f31fd500646a5d",
+        "evidence": "volume_conjecture_connectedSums: colouredJonesR3_connectedSum (openInv_split), exists_connectedSum, and the limit by induction on VolumeSum (figure-eight, 5_2 braid, Borromean, torus knots, unknot), matching the narrative."
       }
     ]
   }
