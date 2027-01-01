@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/quartic-family-through-brings-curve"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4cec9dbd444e",
+          "ts": "ebe53e1c24c0",
+          "lean": "ad6bd531608d",
+          "lean_statement": "0b5ed627b8f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "222524b14373bb70a665577cf4f78e90021c5cb4",
+        "evidence": "Independent review 2027-01-01 compared the page with BringS4LegendreFamily and recomputed the discriminants, both j formulas and the values at Bring's curve. It found one false sentence in the commentary (that an isogeny of the two factors is special to Bring's curve) and a missing word (faithful); both corrected. Lean proves the formulas, the values, and the last step of (d) with the Tate curve rule as a hypothesis; the quotients, the genus and the splitting are proved on the page only. The corrections after the review were not reviewed again. Lean was read, not rebuilt."
+      }
+    ]
+  }
+}

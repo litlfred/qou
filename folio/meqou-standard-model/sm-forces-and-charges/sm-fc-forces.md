@@ -4,7 +4,7 @@ $$
   Y^* \otimes Y \;=\; \emptystrand \oplus G .
 $$
 
-The part $\emptystrand$ is the vacuum. It can only multiply a state by a number, and by a phase when there is no [force](#meqou-foundations:def:strand-force). The rest, $G$, is the *carrier*: a strand can absorb it and come out in a different state. When the strand has $k$ states, the pair has $k^2$ and the carrier has $k^2 - 1$. For the strands of [the Standard Model](#def:standard-model), the number of states equals the [degree](#meqou-foundations:def:strand-degree).
+The part $\emptystrand$ is the vacuum. It can only multiply a state by a number, and by a phase when there is no [force](#meqou-foundations:def:strand-force). The rest, $G$, is the *carrier*: a strand can absorb it and come out in a different state. When the strand has $k$ states, the pair has $k^2$ and the carrier has $k^2 - 1$. This is [the same for every strand](#meqou-foundations:sec:strand-phase-force), and [the carrier does not split further](#prop:meson-octet-decomposition). For the strands of [the Standard Model](#def:standard-model), the number of states equals the [degree](#meqou-foundations:def:strand-degree).
 
 | Sector | Strand | Degree | States of the carrier |
 |---|---|---|---|
