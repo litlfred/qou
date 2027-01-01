@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-canonical-closure-bridge-upper-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:canonical-closure-bridge-upper-bound",
+  "kind": "proof",
+  "title": "Proof that the canonical closure has bridge number at most $2A+1$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-canonical-closure-bridge-upper-bound",
+    "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain"
+  ],
+  "cites": [
+    "references/schubert1954"
+  ],
+  "text": "canonical-closure-bridge-upper-bound-proof.md",
+  "provenance": "authored"
+}
