@@ -7,7 +7,7 @@ export default theorem({
     ref: "qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots",
     validation: "leanok",
   },
-  uses: ["thm:knot-cyclotomic-expansion", "thm:torus-knot-coloured-jones"],
+  uses: ["meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion", "meqou-geometry-and-mass:thm:torus-knot-n-dim-jones"],
   cites: ["crew2023"],
   proofs: ["prf:torus-knot-kashaev-resurgence"],
   tags: ["resurgence", "median-resummation", "kashaev", "torus-knot", "partial-theta", "habiro-ring", "classical"],

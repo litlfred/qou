@@ -18,7 +18,7 @@ The two tables below list mathematical results that stand on their own, apart fr
 
 | Result | Before | What is new here |
 |---|---|---|
-| [History sums, two-row sector collapse and the Gelfand–Tsetlin dichotomy](#meqou-standard-model:thm:feynman-history-vs-spectral-collapse) | The path-sum and eigenvalue pictures of a trace computed separately | A folded-walk history sum equals the spectral sum on two-row sectors, over any commutative ring |
+| [History sums, two-row sector collapse and the Gelfand–Tsetlin dichotomy](#meqou-geometry-and-mass:thm:hecke-folded-walk-spectral-collapse) | The path-sum and eigenvalue pictures of a trace computed separately | A folded-walk history sum equals the spectral sum on two-row sectors, over any commutative ring |
 | [All-orders saddle jets and five knots told apart by their cuts](#meqou-annexes:thm:all-orders-saddle-and-knot-cut-separation) | Growth rates and saddle expansions stated with real limits | All precision tiers, to every order, made exact over $\mathbb{Q}$ with constructive uniqueness; the resulting cuts separate five knots |
 | [Classical specialisation forces fibre rank two](#prop:transcription-fibre-rank-two) | Fibre functors of every rank $n \ge 2$ exist | Under polynomial growth the rank is two, with rational unitarity and no square roots |
 | [Continued fractions as Stern–Brocot words](#meqou-annexes:prop:stern-brocot-lawvere-cuts) and [staged Lawvere cuts](#meqou-annexes:thm:staged-surreal-lawvere-cuts) | Real numbers built as limits in a field of fractions | Located cuts from finite words, and what survives when the passage to the continuum is withheld |

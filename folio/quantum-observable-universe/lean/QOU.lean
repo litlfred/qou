@@ -1480,6 +1480,7 @@ import MathlibExt.CurveDifferential.Points
 import MathlibExt.CurveDifferential.Residue
 import MathlibExt.GromovSingularChains
 import MathlibExt.GroupAlgebraCenter
+import MathlibExt.GroupRingIntertwiner
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyNaturality
 import MathlibExt.GroupCohomologyResolution
@@ -1932,6 +1933,8 @@ import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
+import MathlibExt.AskeyWilsonTridiagonal
+import MathlibExt.QRacahJacobiData
 import MathlibExt.SlotLevelLogCluster
 import MathlibExt.HeckeLineDegree
 import MathlibExt.VacuumLevelPolynomial
@@ -5029,6 +5032,7 @@ import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.LeptonBundleNahmTauSelector
 import QOU.MassTheory.LeptonTwoRuleReading
+import QOU.MassTheory.LeptonWordIntertwiner
 import QOU.MassTheory.LevelSelectionLogarithmic
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.LevelWeightOrder
@@ -5268,6 +5272,7 @@ import QOU.MassTheory.TrivialBlockWrithe
 import QOU.MassTheory.TropicalClassTransport
 import QOU.MassTheory.TwistKnotColouredJones
 import QOU.MassTheory.TwistKnotColouredJonesExamples
+import QOU.MassTheory.TwoLoopBlochC2AndAtomicColourKuboBridge
 import QOU.MassTheory.TwoRowTwoColumnCollision
 import QOU.MassTheory.TwoTermTowerCounts
 import QOU.MassTheory.TypedGarsideElement
