@@ -41,7 +41,7 @@ The knot $T_{2,9}$, the three-fold cover of the trefoil, carries the strong inte
 | Hyperbolic volume | $0$ | Massless carrier |
 | Meridional strands | $m = 2$ | Same winding family as leptons/quarks |
 
-The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. The three $S_3$ subgroups of the automorphism group $S_5$ of Bring's surface are the subgroups that leave one of the three $T_{2,3}$ periods of $T_{2,9}$ invariant.
+The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. Inside $\mathrm{Aut}(\Sigma_4) = S_5$, three $S_3$ subgroups correspond to stabilizing the three $T_{2,3}$ periods of $T_{2,9}$.
 
 This topology forces confinement. The knot $T_{2,9}$ cannot continuously deform to separate the three color copies without breaking the torus embedding. Extracting a single color strand requires cutting $T_{2,9}$ into an open arc. This is topologically forbidden. 
 
@@ -91,5 +91,3 @@ Unlike the massless $T_{2,9}$, $T_{3,5}$ gives nonzero mass to the weak bosons. 
 | **EM** | Involutive structure ($\dagger$, $J$, $\omega$) | No | Massless (no topology) | Conserved |
 | **Strong** | $T_{2,9}$: three-fold cover of trefoil | Genus $4$, vol $= 0$ | Massless (color-averaged crossings cancel) | Conserved |
 | **Weak** | $T_{3,5}$: cross-family mediator | Genus $4$, vol $= 0$ | Massive (net crossing energy $\neq 0$) | Violated ($q \neq 1$) |
-
-The genus-$4$ constraint $\chi_{\mathrm{eu}}(M_0) = -6$ specifies all three forces.

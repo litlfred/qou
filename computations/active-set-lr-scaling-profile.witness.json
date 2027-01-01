@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T13:43:38.618930+00:00",
-  "commitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:06:32.644524+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "max_block_dim_eq_2_pow_A_at_A6",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 63,
+  "durationMs": 7,
   "computation": "active-set-lr-scaling-profile",
   "scriptFile": "active_set_lr_profile.py",
-  "scriptHash": "fd0c239e49cb",
-  "scriptCommitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
+  "scriptHash": "b285103bf503",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,12 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -97,5 +100,7 @@
       }
     ],
     "nucleon_cache_size": "6 base χ^{μ⊢3}(β_{p,n}) values, computed once"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure combinatorial Littlewood-Richardson active-set tuple count and hook-length dimension scaling; never evaluates q0"
 }

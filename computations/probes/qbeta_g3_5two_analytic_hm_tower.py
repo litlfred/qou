@@ -488,7 +488,13 @@ def main() -> int:
                      tolerance=0.5,
                      source="independent mpmath towers reproduce the "
                             "derived (92) identity to < 1e-40")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies analytic Habiro-Masbaum 5_2 asymptotic tower identities "
+            "and Stokes coefficients; never evaluates physical q0"
+        ),
+    })
     return 0 if ok else 1
 
 

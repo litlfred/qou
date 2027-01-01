@@ -87,7 +87,7 @@ def main() -> int:
         gate = err < mp.mpf("1e-15")
         ok_all = ok_all and gate
         print(f"\n  {label}:  b = {mp.nstr(b, 10)},  q = {mp.nstr(q, 8)}")
-        print(f"     shift-equation gate at this b: rel.err {float(err):.1e}  {'OK' if gate else 'FAIL'}")
+        print(f"     shift-equation gate at this b: rel.err {mp.nstr(err, 2)}  {'OK' if gate else 'FAIL'}")
         # special value Φ_b(0) vs ±e^{iπ(b²+b⁻²)/24}
         v0 = phi_b(0, b)
         cand = mp.e ** (mp.mpc(0, 1) * mp.pi * (b2 + 1 / b2) / 24)
@@ -96,7 +96,7 @@ def main() -> int:
         sign = "+" if ep < em else "−"
         sp_err = min(ep, em)
         print(f"     Φ_b(0) = {mp.nstr(v0, 16)}")
-        print(f"       vs {sign}e^(iπ(b²+b⁻²)/24): rel.err {float(sp_err):.1e}"
+        print(f"       vs {sign}e^(iπ(b²+b⁻²)/24): rel.err {mp.nstr(sp_err, 2)}"
               f"  {'OK' if sp_err < mp.mpf('1e-15') else 'reported'}")
         max_shift_err = max(max_shift_err, err)
         max_special_err = max(max_special_err, sp_err)
@@ -138,7 +138,13 @@ def main() -> int:
         computed=mp.nstr(max_special_err, 50), expected="0", tolerance="1e-15",
         source="Φ_b(0) = +e^{iπ(b²+b⁻²)/24} (Hikami eq 2.3 at φ=0)",
     )
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies Faddeev quantum dilogarithm Phi_b shift equation and "
+            "special value Phi_b(0) at roots of unity; never evaluates physical q0"
+        ),
+    })
     return 0 if ok_all else 1
 
 

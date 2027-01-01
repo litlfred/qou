@@ -481,7 +481,7 @@ def main() -> int:
             "path_b_corrected_err_lt_0p5pct",
             computed=err_corr,
             expected=0,
-            tolerance=0.005,
+            tolerance="0.005",
         )
 
     # ── Step 7: Link SYT bar-pairs to eigenvalue bar-pairs ───────────

@@ -17,4 +17,4 @@ $$
 2. *The $q$-antisymmetric form $\varepsilon_q$ with $\varepsilon_q(u, v) = 1$, $\varepsilon_q(v, u) = -q^{-1}$ and $\varepsilon_q(u, u) = \varepsilon_q(v, v) = 0$ is invariant.*
 3. *The invariant forms are exactly the multiples $r\,\varepsilon_q$, $r \in R$, if and only if $q^2 - 1$ is no zero divisor in $R$.*
 
-The [Wess–Zumino derivatives](#def:wess-zumino-derivatives) $\partial_u, \partial_v$ on the quantum plane have the $K$-weights $q, q^{-1}$ of the basis $u, v$ of $V$, and their contraction with the coefficients of $\varepsilon_q$ is the operator $\partial_u\partial_v - q^{-1}\partial_v\partial_u$. Only the weights are compared here; the proposition does not say how $E$ and $F$ act on the derivatives.
+The [Wess–Zumino derivatives](#def:wess-zumino-derivatives) $\partial_u, \partial_v$ on the quantum plane have the $K$-weights $q, q^{-1}$ of the generators $u, v$ of $V$, and their contraction with the coefficients of $\varepsilon_q$ is the operator $\partial_u\partial_v - q^{-1}\partial_v\partial_u$. Only the weights are compared here; the proposition does not say how $E$ and $F$ act on the derivatives.

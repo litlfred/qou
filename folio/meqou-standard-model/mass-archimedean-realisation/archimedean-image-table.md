@@ -30,8 +30,8 @@ Wedderburn / Frobenius (rows 7--8), and optimised via LP/SDP
 at $q_0$.
 
 **The duality column.** Each algebraic structure admits a natural
-dual that pairs with it under a specific duality type. The
-physically deepest entries are:
+dual that pairs with it under a specific duality type. Three entries
+illustrate distinct duality types:
 
 - **Row 2 (Hopf antipode).** The Hecke antipode $S(T_w) = T_{w^{-1}}$
   is the algebraic expression of *crossing reversal*. Under $\tau$,
@@ -56,9 +56,9 @@ physically deepest entries are:
   same $q_0$, whereas rows 2 and 5 are dualities that pair
   *different physical states* (proton/neutron, particle/antiparticle).
 
-Row 5 (HOMFLYPT) is the highest-value open infrastructure target:
-it gives the **entire** $N$-indexed family in a single computation,
-where the current pipeline accesses only the $N = 2$ slice. The
+Row 5 (HOMFLYPT) is a key open infrastructure target:
+a single polynomial yields the $N$-indexed $\mathrm{SU}(N)$ family,
+whereas the current pipeline accesses only the $N = 2$ slice. The
 polynomial coefficients are integers ($q$-independent), so they
 sit on the *correct axis* for structural derivations: constants from
 :refterm[aether]{#meqou-annexes:aether}, not $q$-dependent coincidences.
