@@ -46,3 +46,9 @@ Beans on open conjectures stay open. No kind or wording change without an owner 
 - q-ns-nonlinear-uniqueness (a), MISSING STEP (recorded per manager): a product estimate in the q-Fourier model, ||v d_q v||_{L2} <= C ||v||_{L2} ||d_q v||_{L2}. prop:q-fourier-model-spectral-sobolev gives only sup|v| <= C_q ||v||_{H1}, which leaves a ||d_q v||^2 term. Trial counterexamples (single modes, two modes, flat spectra) stay bounded, because [k]_q grows exponentially. The stated constant C_q may be wrong. Left open.
 - The editor (session_01EucfRqm6G9mfzrAwgFGDgH) holds the qou-obstruction-reduction and ns-kummer-specialisation blocks.
 - ns-obstruction pair: exact before/after (kind to remark) sent to the manager.
+
+2027-01-01T13:50Z: #22389 (universality restriction) and #22380 (curvature) merged. #22408 (ns-obstruction pair to remarks, helicity to cited proposition) and #22395 (Kummer Lean) are up to date with main and green.
+Finite-mode propositions (Lean only, titled finite-mode, NOT the conjectures):
+- #22462 finite_mode_diagonal_extraction (+ uniform, Arzela-Ascoli): the truncated q-aubin-lions Steps 3-4. Bounded / equi-Lipschitz are kept as hypotheses; nothing as N -> infinity.
+- #22475 finiteMode_energy_le / finiteMode_unique / finiteMode_global_existence for x' = -nu Lambda x + B(x,x), <B(x,x),x> = 0.
+Finding: QOU/Transcendental/FluidDynamics/FiniteRankFlow/ on main already proves global_wellposed (stronger hypothesis) and has Bkm / BkmCriterion, unlinked from any page. A remark citing the finite-mode facts next to conj:q-ns-wellposedness / conj:q-bkm would need an owner card. The B verdicts for the full conjectures stand.
