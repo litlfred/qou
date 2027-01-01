@@ -291,6 +291,8 @@ export default chapter({
         "framing-spin-orbit-belt-scale-proof",
         "framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
         "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof",
+        "equal-occupation-mirror-law",
+        "equal-occupation-mirror-law-proof",
         "site-packed-charge",
         "strong-charge-symmetric",
         "hecke-weight-trace-charge-symmetric",
