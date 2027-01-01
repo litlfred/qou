@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof that each mass-tower coefficient is read off on its own stratum",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula"
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional"
   ],
   "leanVerified": true,
   "text": "mass-tower-coefficient-stratification-proof.md",

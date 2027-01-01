@@ -405,6 +405,34 @@ export default chapter({
       ],
     }),
 
+    // ── Exterior strand algebra, Levi gradings, and split-bundle invariance ──
+    // Promoted from Annex C (`appendix-standard-model`) under bean qou-axp1
+    // Tranche A4: pure [CommRing R] exterior chirality, cubic balance,
+    // split-bundle (3, 2) bilinear invariance, and scale-free split norm ratio
+    // before any Standard Model specialization.
+    section({
+      title: "Exterior strand algebra, Levi gradings, and split-bundle invariance",
+      label: "sec:exterior-strand-algebra-levi-grading",
+      blocks: [
+        "exterior-strand-algebra-levi-grading-intro",
+        "odd-rank-exterior-chirality",
+        "split-bundle-five-unique",
+        "exclusion-channel-exterior-square",
+        "levi-grading-fermat-cubic",
+        "levi-grading-fermat-cubic-proof",
+        "even-exterior-z16-neutral-singlet",
+        "unit-tangent-lift-blind-to-levi-sign",
+        "split-bundle-label-trading-one-factor",
+        "split-bundle-label-trading-one-factor-proof",
+        "split-bundle-cross-symmetry-single-norm",
+        "split-bundle-cross-symmetry-single-norm-proof",
+        "split-bundle-reflection-single-norm",
+        "split-bundle-reflection-single-norm-proof",
+        "two-stage-split-norm-ratio-scale-free",
+        "two-stage-split-norm-ratio-scale-free-proof",
+      ],
+    }),
+
     // ── Heisenberg commutator ────────────────────────────────────────
     // Relocated from models-of-qous/sec:categorical-differential-bridge
     // per Phase 3 of chapter-restructure-2026-05-25. The Heisenberg

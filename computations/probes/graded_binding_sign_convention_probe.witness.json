@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T14:01:04.438372+00:00",
-  "commitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T17:20:54.923793+00:00",
+  "commitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "assertions": [
     {
       "name": "b_nn = 1/(q(q^2+1))  (ChainTraceFactor.markovZ_sub_heckeH)",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 66,
+  "durationMs": 40,
   "computation": "graded_binding_sign_convention_probe",
   "scriptFile": "graded_binding_sign_convention_probe.py",
-  "scriptHash": "13433753349a",
-  "scriptCommitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
+  "scriptHash": "cd8a1dfa2d26",
+  "scriptCommitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -144,12 +144,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

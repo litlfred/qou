@@ -18,7 +18,7 @@ With $X = Q^r$, the right-hand side is exactly the boxed $s_{\lambda,r}(Q)$. At 
 
 **More than two rows give zero.** If $\lambda$ has a third row, the cell $(3,1)$ has content $-2$, and its factor is $1 - XQ^{-2} = 1 - Q^{2}Q^{-2} = 0$. In terms of polynomials, a Schur polynomial in two variables vanishes on any partition with more than two parts. So only one- and two-row partitions contribute.
 
-**Step 4: the normaliser.** Adding one cell to a diagram in all possible ways multiplies its Schur polynomial by $x_1 + x_2$, so $\sum_{\mu\vdash n} f^\mu s_\mu(x_1, x_2) = (x_1 + x_2)^n$; the proof is in the [trace identity](#prop:wedderburn-trace-identity). At $(x_1, x_2) = (1, Q)$,
+**Step 4: the normaliser.** Adding one cell to a diagram in all possible ways multiplies its Schur polynomial by $x_1 + x_2$, so $\sum_{\mu\vdash n} f^\mu s_\mu(x_1, x_2) = (x_1 + x_2)^n$; the proof is in the [trace identity](#meqou-foundations:prop:hecke-wedderburn-trace-normalisation). At $(x_1, x_2) = (1, Q)$,
 $$
   Z_n = \sum_{\mu\vdash n} f^\mu\, s_{\mu,2}(Q) = (1 + Q)^n = (1 + q^2)^n = [2]_Q^{\,n} .
 $$
