@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:06:44Z",
- "generatedBy": "preview-index.yml run 53079576025",
+ "generatedAt": "2027-01-01T03:35:51Z",
+ "generatedBy": "preview-index.yml run 53082940368",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,158 @@
  },
  "prs": [
   {
+   "number": 22387,
+   "title": "refactor(lean): strangle base-ring exceptions Wave 3 (16 EXC + 2 BASE -> 0 markers, -23 markers)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "58545a4b649cb3140287f2fe4d747a30d1aa63e3",
+   "branch": "claude/strangle-base-ring-exceptions-w3-2027-01-01",
+   "updatedAt": "2027-01-01T03:29:34Z",
+   "createdAt": "2027-01-01T03:29:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22386,
+   "title": "docs(meqou-foundations,meqou-geometry-and-mass,meqou-annexes): align 25 expository & shim-backed blocks to QuantumUniverse (qou-qdwi Wave 4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "742b9caa4d606bbb6f171e3542edf8be5c551893",
+   "branch": "claude/qdwi-hypothesis-alignment-w4-2027-01-01",
+   "updatedAt": "2027-01-01T03:27:05Z",
+   "createdAt": "2027-01-01T03:27:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22385,
+   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-6): Cocenter factorisation, Hecke branching, Markov factorisation, and formal ladders",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3353af58ff550240a1f53082ffc10177179ce2e7",
+   "branch": "claude/vol2-pullup-general-math-tranche6-2027-01-01",
+   "updatedAt": "2027-01-01T03:25:46Z",
+   "createdAt": "2027-01-01T03:25:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22384,
+   "title": "precision(wave41): drain 116 float64 hits & stamp 3 q0Anchor across 20 zero-drift witnesses (601 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ff0315185281b8a15e7971fa78e7a570bae7feab",
+   "branch": "claude/stabilize-witness-q0-wave41-2027-01-01",
+   "updatedAt": "2027-01-01T03:22:53Z",
+   "createdAt": "2027-01-01T03:22:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22374,
+   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ebc54b07527d1986235d78bc5dd715fc5611253d",
+   "branch": "claude/xg15-tv-figure-eight-convergence",
+   "updatedAt": "2027-01-01T03:13:43Z",
+   "createdAt": "2027-01-01T02:59:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22382,
+   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-5): Coxeter folding, Jucys\u2013Murphy spectra, Demazure fibers, and classical channel shares",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e784715d11a4cadf6814b04057b0a959fe02438f",
+   "branch": "claude/vol2-pullup-general-math-tranche5-2027-01-01",
+   "updatedAt": "2027-01-01T03:12:10Z",
+   "createdAt": "2027-01-01T03:12:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22381,
+   "title": "docs(folio): align final 21 unbundled-Lean statement hypotheses (qou-qdwi Wave 3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cf944842ccea1194646c4638d23a37495c635c41",
+   "branch": "claude/qdwi-hypothesis-alignment-w3-2027-01-01",
+   "updatedAt": "2027-01-01T03:10:39Z",
+   "createdAt": "2027-01-01T03:10:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22380,
+   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7d2bff4880ea6f51adc7d6aa03e595b7cdc31a67",
+   "branch": "claude/nu-q-curvature-term-2027-01-01",
+   "updatedAt": "2027-01-01T03:10:17Z",
+   "createdAt": "2027-01-01T03:10:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22379,
+   "title": "Strangle base-ring exceptions Wave 2: 16 mechanical + 1 bonus modules to [CommRing]",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "94b54d69b36b9b8fde6b5589bfd777b50f4ae560",
+   "branch": "claude/strangle-base-ring-exceptions-w2-2027-01-01",
+   "updatedAt": "2027-01-01T03:07:34Z",
+   "createdAt": "2027-01-01T03:07:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22378,
+   "title": "qou-0nqs step 2: QNS literature + exact effective-velocity check (no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c1a28ecc6f36929b8f38a22aa957d83a427fb9f0",
+   "branch": "claude/nu-q-qns-literature-velocity-check-2027-01-01",
+   "updatedAt": "2027-01-01T03:07:01Z",
+   "createdAt": "2027-01-01T03:07:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22377,
    "title": "chore(witness): Wave 40 \u2014 drain 287 float64 hits & stamp 3 q0Anchors across 20 producers (20/20 bit-exact)",
    "stage": "merge",
@@ -161,36 +313,6 @@
    "createdAt": "2027-01-01T03:00:35Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22321,
-   "title": "Accuracy page: 'Selected input' on each figure that uses the Pathway A1 split; neutron lifetime Selected",
-   "stage": "ready",
-   "labels": [],
-   "head": "69c057c535d9d94704b55fb7da58c9ccd2a9db33",
-   "branch": "claude/pathway-a1-dependent-rows-2026-12-31",
-   "updatedAt": "2027-01-01T03:00:30Z",
-   "createdAt": "2026-12-31T23:42:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
-   "number": 22374,
-   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
-   "stage": "draft",
-   "labels": [],
-   "head": "575c092a99e063aaaf518f864190067c2ac2cdf4",
-   "branch": "claude/xg15-tv-figure-eight-convergence",
-   "updatedAt": "2027-01-01T02:59:39Z",
-   "createdAt": "2027-01-01T02:59:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22325,
