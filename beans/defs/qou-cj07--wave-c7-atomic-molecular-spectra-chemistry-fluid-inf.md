@@ -32,3 +32,5 @@ Status spelling only (2026-12-23): `open` is not a status that the bean tools kn
 **2027-01-01, PR #22490 (draft):** `conj:shell-closure-nf-term-count` was false; on the owner's card its statement is now "exactly (ceil(Z/2)+1)! terms". Proved in Lean: the upper bound for every Z and every commutative ring, and equality at Z = 5 and 6. Computed for Z <= 12. Open beyond, so this bean stays open.
 
 **2027-01-01, PR #22492 (draft):** `conj:palindromicity-orbital-type` is false, disproved in Lean at Z = 5 and 6 (histogram 1,3,5,6,5,3,1 over Z[q,1/q]). The histogram is symmetric whenever the term count is the largest possible. Restate or retire waits for the owner: `docs/audits/2027-01-01-palindromicity-orbital-type-false.md` on that branch.
+
+**2027-01-01, PR #22492 (draft, head 416a8c766c):** on the owner's card the palindromicity conjecture becomes `prop:palindromicity-orbital-type`, proved in Lean; review and checks pass. Two sentences of the approved text were false and have corrected versions in the draft, which wait for the owner's yes. The term-count conjecture is still open, so this bean stays open.
