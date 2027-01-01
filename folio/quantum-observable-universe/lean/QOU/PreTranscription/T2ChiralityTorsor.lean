@@ -11,10 +11,13 @@ prefix carry the involution `u ↦ -u - δ`, which is `u ↦ u⁻¹`.
 * `mix`: an idempotent `e` of the ring sends the root `x` to `e x + (1 - e) x⁻¹`, and `mix_mix` gives the composition.
 * `exists_unique_idempotent`: where `δ² - 4` is a unit, any two roots `x`, `y` are related by exactly one idempotent `e`,
   `y = e x + (1 - e) x⁻¹`. So the roots at a prefix, if there is one, are a torsor under the idempotents of its ring, which are
-  the choices of identity or involution on each part of the prefix. If the ring has only the idempotents `0` and `1`, this is
-  a torsor under the group of order two.
-* `isJoinSheaf_iff_descent`: if the ring of the empty prefix is zero, then chirality descent (G) holds exactly when the roots
-  form a sheaf for all covers of a prefix by finitely many prefixes.
+  the choices of identity or involution on each part of the prefix. If the ring is not zero and has only the idempotents `0`
+  and `1`, this is a torsor under the group of order two.
+* `root_or_partner_iff`: every root is `x` or `x⁻¹` exactly if `0` and `1` are the only idempotents.
+* `isJoinSheaf_iff`: the roots form a sheaf for all covers of a prefix by finitely many prefixes exactly if (G) holds and there
+  is exactly one root at the empty prefix.
+* `isJoinSheaf_iff_descent`: so if the ring of the empty prefix is zero, then (G) holds exactly when the roots form
+  a sheaf for all finite covers.
 * `descent_iff_binaryGluing`: in general (G) is the sheaf condition for covers by two prefixes, and nothing else.
 
 Neither the ring presheaf nor (G) needs `δ² - 4` to be a unit.
@@ -67,8 +70,28 @@ theorem mix_mix {a : α} (e f : V.ring a) (he : IsIdempotentElem e) (hf : IsIdem
     (f * e + (1 - f) * (1 - e)) * x.1 + (1 - (f * e + (1 - f) * (1 - e))) * (-x.1 - V.δ a)
   ring
 
+/-- **Every root is `x` or its inverse exactly if `0` and `1` are the only idempotents**, where `δ² - 4` is a unit. -/
+theorem root_or_partner_iff {a : α} (hu : IsUnit (V.δ a ^ 2 - 4)) (x : V.Root a) :
+    (∀ y : V.Root a, y = x ∨ y = V.partner x) ↔ ∀ e : V.ring a, IsIdempotentElem e → e = 0 ∨ e = 1 := by
+  refine ⟨fun H e he => ?_, fun H y => ?_⟩
+  · obtain ⟨_, _, hu⟩ := V.exists_unique_idempotent hu x (V.mix e he x)
+    have h1 := hu e ⟨he, rfl⟩
+    rcases H (V.mix e he x) with h | h
+    · refine .inr (h1.trans (hu 1 ⟨.one, ?_⟩).symm)
+      rw [h]; ring
+    · refine .inl (h1.trans (hu 0 ⟨.zero, ?_⟩).symm)
+      rw [h]; ring
+  · obtain ⟨e, ⟨he, hy⟩, _⟩ := V.exists_unique_idempotent hu x y
+    rcases H e he with h | h
+    · exact .inr (Subtype.ext (by rw [hy, h]; ring))
+    · exact .inl (Subtype.ext (by rw [hy, h]; ring))
+
 /-- Chirality descent (G) is the sheaf condition for covers by two prefixes. -/
 theorem descent_iff_binaryGluing : V.ChiralityDescent ↔ V.roots.BinaryGluing := ⟨fun h => h.glue, fun h => ⟨h⟩⟩
+
+/-- **The roots are a sheaf for finite covers exactly if (G) holds and the empty prefix has exactly one root.** -/
+theorem isJoinSheaf_iff : V.roots.IsJoinSheaf ↔ V.roots.UniqueInitial ∧ V.ChiralityDescent := by
+  rw [PrefixPresheaf.isJoinSheaf_iff, descent_iff_binaryGluing]
 
 /-- **If the ring of the empty prefix is zero, (G) says that the roots are a sheaf** for finite covers. -/
 theorem isJoinSheaf_iff_descent [Subsingleton (V.ring ⊥)] : V.roots.IsJoinSheaf ↔ V.ChiralityDescent := by
