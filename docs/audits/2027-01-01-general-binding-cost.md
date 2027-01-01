@@ -8,7 +8,7 @@ Research only. No page, ruled choice or production number changes. Nothing is co
 
 The owner added, verbatim (relayed): "colors -> characters--> maybe not just one set"; "use shur-weyl on QOU pullback?"; "pullback to commring R", "or aether ring/vaccume ring". Sections 2a, 3a, 3b and 4a answer these.
 
-Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`, `StrandGeneralCost.lean`, `StrandWeightBound.lean`, and `Transcendental/…/StrandGeneralCostReal.lean` with its parts. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
+Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`, `StrandGeneralCost.lean`, `StrandWeightBound.lean`, `StrandColourNarrowing.lean`, and `Transcendental/…/StrandGeneralCostReal.lean` with its parts. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
 
 Notation: `Y` a strand of degree `k`, `L` a line, `[m]` the balanced quantum integer, `h = q − q⁻¹`, `p = q⁻¹`.
 
@@ -127,6 +127,50 @@ So it is the cost of two independent labels, minus what is counted twice. *Lean:
 5. Removing a full column changes `L_μ` by the quantum determinant, which is trivial for `U_q(sl_n)`. So the two zero-weight spaces and the Casimir elements are the same. Only the scalar changes, from `(−1)^j q^{−j}` to `(−1)^{j−1} q^{−(j−1)}`, a factor `−q⁻¹`. ∎
 
 The two inputs are quoted, not proved here: quantum Howe duality (Zhang, *Howe duality and the quantum general linear group*; Toledano Laredo 2002) and the eigenvalues of the crossing (Reshetikhin). I have not read these papers in this session, so the exact places are still to be added. It is not in Lean. It agrees with the exact checks at colours 2 and 3. It covers one-row colours; for general labels `l` no such statement is claimed.
+
+## 2c. One picture: colours are characters
+
+The owner, verbatim: *"whats maybe goign on with colors is that is in general representation, but dualitrt Shur-Weyl etc lets us turn the repn into characters = colors...."* and *"keep working on chartacers.... narrowing choices, make it consolidate picutre/orgnaization"*. This section orders sections 1 to 3b around that.
+
+**Two sides.** In `Y^{⊗n} = ⊕_μ V_μ ⊗ S_μ` the strand's symmetry acts on `V_μ` and the word on `S_μ`.
+
+| | strand side, `V` | braid side, `S` |
+|---|---|---|
+| irreducible characters | `χ_l` of the strand's symmetry | `t_μ(w)`, the trace of the word on `S_μ` |
+| what they are in the cost | the **colours** `l` and their weights `w_l` | the **channels** of the chart `x_l` |
+| enters through | dimensions, at `t = q^{2ρ}` | the word |
+| what generates them | the characters of the bound states `Λ¹Y, …, Λ^{k−1}Y`, freely | the crossings |
+
+So there are two sets of characters, one for each side. A colour tells which object the strands carry, and a channel tells how the word acts on them.
+
+**The cost in one line.** Sum over the irreducible characters of the strand; weigh each by its dimension, with every bound state at weight one; put the chart of the word, made from the characters of the braid side, into the slot.
+
+**Why there is one number for each bound state.** The characters of the strand form the polynomial ring in the characters of `Λ¹Y, …, Λ^{k−1}Y` (standard, for `q` not a root of unity). A highest weight is a monomial in these `k − 1` generators, so a colour is a list of `k − 1` numbers.
+
+**What is narrowed.**
+
+| before | now | what does it |
+|---|---|---|
+| which labels | one sentence: **a colour is an irreducible character** | the choice, in one place |
+| how often each label is counted | once | a character occurs once in the list. Counting by dimension instead has no finite total once `q + 1 ≤ q²`, at degree two (*Lean*, `repeated_total_ge`) |
+| which weight | `dim V_l / Π (dim Λ^i)^{l_i}` | multiplicative, and one on every bound state (*Lean*, `cartan_weight_unique`) |
+| are strands summed over that the word does not use | no | rule (I) below (*Lean*, `idle_total_weight`, `idle_colours_unit`) |
+| averages on flavour or on the whole quark | flavour, on the colour singlet | rule (I), the singlet, and the chart of a scalar (below) |
+| the slot from degree three on | **open**, by the owner's word | nothing here |
+
+**Rule (I).** *A strand that the word does not use does not change the cost.* Summing over its colours multiplies the cost by its total weight (`cost_spectator`). So if some cost can be cancelled, that total is one, and with positive weights only the unit colour is left. The present formula already obeys (I): the universe contains `W` and `L`, and a word on `V` is not summed over their colours.
+
+**From (I) to held colour.** On the colour singlet of three quarks the word acts as a number times its action on flavour. Scaling by a unit does not change the chart, so there the colour strand is a strand that the word does not use, up to a number. By (I) it has only its unit colour, and the average is the average on flavour. What goes in is that a hadron is a colour singlet, which is part of its definition, and that (I) is read up to a number. So "averages are taken on flavour" is not independent of the rest. It follows from (I) in this reading. The step from "up to a number" to "not used" is an argument, not a theorem.
+
+**What is left to choose.**
+
+1. *A colour is an irreducible character of the strand.* The alternative that survives is the one-row tower, the characters of `S^jY` only. It agrees at degree two. It is not closed under products, and from degree three on it is a different list for `Y` and for `Y*`.
+2. *Rule (I), read up to a number.*
+3. *The slot from degree three on.* Open.
+
+Before, these were five separate statements: labels, multiplicity, weight, held strands, averages. Nothing above uses a measured value, and no present number changes.
+
+**Not settled.** Whether the strands of `V ⊠ W` are held or coloured: (I) covers a held strand only when the word acts on it by a number. And `k = 1`: a line has no bound states, so its only character in this list is the unit.
 
 ## 3. The slot function
 

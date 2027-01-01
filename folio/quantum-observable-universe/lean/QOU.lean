@@ -5097,6 +5097,7 @@ import QOU.MassTheory.MTower.StrandColourCharacters
 import QOU.MassTheory.MTower.StrandColourFamily
 import QOU.MassTheory.MTower.StrandGeneralCost
 import QOU.MassTheory.MTower.StrandWeightBound
+import QOU.MassTheory.MTower.StrandColourNarrowing
 import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
 import QOU.MassTheory.MTower.SymmetricRunTail
