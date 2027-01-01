@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T17:37:26Z",
- "generatedBy": "preview-index.yml run 53174111183",
+ "generatedAt": "2027-01-01T17:51:30Z",
+ "generatedBy": "preview-index.yml run 53175938196",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -125,18 +125,251 @@
  },
  "prs": [
   {
+   "number": 22514,
+   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
+   "stage": "ready",
+   "labels": [],
+   "head": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
+   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
+   "updatedAt": "2027-01-01T17:50:55Z",
+   "createdAt": "2027-01-01T17:05:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
+   }
+  },
+  {
+   "number": 22521,
+   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
+   "stage": "ready",
+   "labels": [],
+   "head": "96e792c871679d6ced3b1937c700ad77ee85a37c",
+   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
+   "updatedAt": "2027-01-01T17:49:45Z",
+   "createdAt": "2027-01-01T17:32:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22517,
+   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b8228be36d5247daabe122d1644b83f3008c4041",
+   "branch": "claude/dtg4-outer-dressing-2027-01-01",
+   "updatedAt": "2027-01-01T17:48:39Z",
+   "createdAt": "2027-01-01T17:24:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
    "number": 22509,
    "title": "Lean: integral, complete reducibility and generation by the strand for O_q(SL_k), every k (qou-vwl3)",
    "stage": "draft",
    "labels": [],
-   "head": "579fc33b69b3d9be252ba5f1d938d80d2798c7ec",
+   "head": "1d42e5c371d753aa392fa12ef18d625e0c47adfa",
    "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T17:34:55Z",
+   "updatedAt": "2027-01-01T17:48:27Z",
    "createdAt": "2027-01-01T16:51:47Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "eabf71093839a2276c16af8855ea156cac18c21b",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T17:47:47Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "ready",
+   "labels": [],
+   "head": "3fe162d086b05b68f6efd5591f91e971c215b765",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T17:47:40Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22513,
+   "title": "One-rule: Form B becomes a definition plus a proved exclusivity proposition (qou-cuye)",
+   "stage": "ready",
+   "labels": [],
+   "head": "68655170bb2f6d18e7b8b72204a156a1d983a88c",
+   "branch": "claude/dtg4-form-b-definition-2027-01-01",
+   "updatedAt": "2027-01-01T17:47:39Z",
+   "createdAt": "2027-01-01T17:05:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "ready",
+   "labels": [],
+   "head": "01bb16cc1c39c48b7fc68a06520a5536187e8fa6",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T17:47:39Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22526,
+   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
+   "stage": "ready",
+   "labels": [],
+   "head": "5ae6debecb160f3708d33017db551675466d5b52",
+   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
+   "updatedAt": "2027-01-01T17:45:50Z",
+   "createdAt": "2027-01-01T17:45:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 21442,
+   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "7d30b17f3195e763b6e44b720ca9525ad9b11337",
+   "branch": "claude/volume-conjecture-statement",
+   "updatedAt": "2027-01-01T17:45:12Z",
+   "createdAt": "2026-12-28T22:27:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-statement"
+  },
+  {
+   "number": 22525,
+   "title": "Lean: the quantum universe of a datum of strands and lines, with the Standard Model axioms as an instance",
+   "stage": "draft",
+   "labels": [],
+   "head": "2b70fbf5f4d49a50dea5ed8851d6dcce64edbafa",
+   "branch": "claude/quantum-universe-of-a-datum-2027-01-01",
+   "updatedAt": "2027-01-01T17:44:58Z",
+   "createdAt": "2027-01-01T17:44:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22524,
+   "title": "Muon relation: a proved proposition and a definition that records the choice",
+   "stage": "ready",
+   "labels": [],
+   "head": "27200c2dca846ffd1ab0db65c6557cf5369ff672",
+   "branch": "claude/settle-muon-lepton-relation",
+   "updatedAt": "2027-01-01T17:43:01Z",
+   "createdAt": "2027-01-01T17:42:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "1890a7f54434ef728a204d8bbf2e411d4ba0bbe4",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T17:40:31Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
+  },
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "0dc8aae0ee9774fcdf90d6d2416888c9a3a55449",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T17:39:23Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22523,
+   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
+   "stage": "ready",
+   "labels": [],
+   "head": "01a46b5933c1b111fccfa03b8b3385413add053c",
+   "branch": "claude/bond-share-pages-2027-01-01",
+   "updatedAt": "2027-01-01T17:38:56Z",
+   "createdAt": "2027-01-01T17:38:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22508,
+   "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
+   "stage": "draft",
+   "labels": [],
+   "head": "0e1a0e7b7f5db703e13896ef3ae0ef88cdb2fbf7",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-01T17:37:30Z",
+   "createdAt": "2027-01-01T16:49:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
@@ -155,21 +388,6 @@
    }
   },
   {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "ready",
-   "labels": [],
-   "head": "01bb16cc1c39c48b7fc68a06520a5536187e8fa6",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T17:33:25Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22467,
    "title": "Proposed page text: five conjectures restated as propositions, four corrected",
    "stage": "draft",
@@ -182,21 +400,6 @@
    "thread": {}
   },
   {
-   "number": 22521,
-   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0e778dfb5300697cad7ab9a46505cb24f8bac106",
-   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
-   "updatedAt": "2027-01-01T17:32:29Z",
-   "createdAt": "2027-01-01T17:32:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22466,
    "title": "Lean for twelve conjectures: Reeb form, least action, commuting probes, instanton",
    "stage": "draft",
@@ -207,21 +410,6 @@
    "createdAt": "2027-01-01T13:44:07Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22514,
-   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
-   "stage": "ready",
-   "labels": [],
-   "head": "6205358cbd79c812787d3fde64a2e95179daffe5",
-   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
-   "updatedAt": "2027-01-01T17:30:24Z",
-   "createdAt": "2027-01-01T17:05:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
-   }
   },
   {
    "number": 22520,
@@ -257,24 +445,6 @@
    "preview": "claude-restore-standard-words-2027-01-01"
   },
   {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "1890a7f54434ef728a204d8bbf2e411d4ba0bbe4",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T17:29:08Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   },
-   "preview": "claude-bring-consistency-corrections-2027-01-01"
-  },
-  {
    "number": 22519,
    "title": "Lean: strands of different factors of a product are separated; the strand of O_q(SL_k) is elementary",
    "stage": "draft",
@@ -299,66 +469,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22517,
-   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f99cb75d37578850f3807e82678d1f65343dd2ae",
-   "branch": "claude/dtg4-outer-dressing-2027-01-01",
-   "updatedAt": "2027-01-01T17:24:11Z",
-   "createdAt": "2027-01-01T17:24:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "draft",
-   "labels": [],
-   "head": "78edf9982c4e228858b05607be233f57d007d451",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T17:23:21Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "draft",
-   "labels": [],
-   "head": "f69a6ea7fd932c3caa8f209075894c97fd241e72",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T17:23:20Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "07fd0dad37a707461fadaa683678beb10c2ea842",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T17:16:02Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
@@ -417,21 +527,6 @@
    "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
    "updatedAt": "2027-01-01T17:05:50Z",
    "createdAt": "2027-01-01T17:00:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22513,
-   "title": "One-rule: Form B becomes a definition plus a proved exclusivity proposition (qou-cuye)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c5c95709d2af9d85511a7cd9a8080dcbcc7f0f42",
-   "branch": "claude/dtg4-form-b-definition-2027-01-01",
-   "updatedAt": "2027-01-01T17:05:26Z",
-   "createdAt": "2027-01-01T17:05:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -516,18 +611,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
    }
-  },
-  {
-   "number": 22508,
-   "title": "Research note: two fundamental strands, their mixing and their two-sided Koszul complexes",
-   "stage": "draft",
-   "labels": [],
-   "head": "2f7d14afc8770387cd91420973317ffd2c1df812",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-01T16:49:33Z",
-   "createdAt": "2027-01-01T16:49:33Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22498,
@@ -758,32 +841,6 @@
    "createdAt": "2027-01-01T16:32:24Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21442,
-   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "b48d96aac6361c5d693564f3a6edd622832f12c0",
-   "branch": "claude/volume-conjecture-statement",
-   "updatedAt": "2027-01-01T16:29:49Z",
-   "createdAt": "2026-12-28T22:27:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-statement",
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 21487,
@@ -1589,26 +1646,6 @@
    }
   },
   {
-   "number": 22350,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A10): promote 10 Annex D divided-power, Borel, Lawvere-cut & transseries theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e0968fd7c27de2a9338ef7c46c5a7319d9720145",
-   "branch": "claude/axp1-tranche-a10-divided-power-borel-vol1-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T01:11:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22346,
    "title": "Strangulation pull-up (qou-axp1 Tranche A9): promote 10 Annex D/J positivity, Bloch & Hecke-NF theorems to Vol 1",
    "stage": "merge",
@@ -1982,26 +2019,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22299,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A6a): promote Annex H knot Stokes data into Volume 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1bae4cc4ddd69d2f131cbdb9ab7a7d8d0cab1709",
-   "branch": "claude/axp1-tranche-a6a-stokes-vol1-2026-12-31",
-   "updatedAt": "2026-12-31T23:14:10Z",
-   "createdAt": "2026-12-31T23:14:08Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "ok",
     "qa": "",
