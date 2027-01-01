@@ -27,6 +27,6 @@ _2027-01-01T21:54:16Z_ — Step 1 done: 35 claims and five themes for the owner,
   - mass-archimedean-realisation: 548 to 80
   - nuclear-interactions: 547 to 119
 - Points told in two ways: the owner decided; the text is in https://github.com/litlfred/qou/pull/22664, for the owner to read.
-- Before any move: check that every conjecture proposed for the speculations has its bean (12, 28 and 24 in the last three chapters).
+- Before any move: check that every conjecture proposed for the speculations has its work item (12, 28 and 24 in the last three chapters).
 - Three conjectures that the flavour audit would put in the Recycle Bin are proposed for the speculations instead: `isospin-from-canonical-bowtie`, `qbeta-trace-counit-convergence`, `periodic-table-demand`.
 - Next: Observations, because the choices of the production binding model are spread over it and nuclear-interactions.
