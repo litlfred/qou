@@ -53,6 +53,6 @@ was checked directly (even_minor_check.py: the gcd of all five 4x4 minors has th
 Q5: the exact odd-depth roots agree with the float screen to 1e-5 at n = 5..13.
 Q4: the smallest bad q decreases on each parity (odd 1.556, 1.445, 1.373, 1.126, 1.113, 1.102; even 1.220,
 1.189, 1.167, 1.085), the count grows, and the largest stays below 1.75. By the preregistered decision rule:
-on the data Z accumulates toward 1, so no interval (1, 1 + c) is free of bad q, and a size condition on q cannot
-settle whether a given q avoids Z. Not proved: that inf (Z ∩ (1, oo)) = 1.
+to depth 15 the smallest real bad q keeps moving toward 1. If that continues, no interval (1, 1 + c) is free
+of bad q and no size condition on q could exclude Z. This is not proved: inf (Z ∩ (1, oo)) = 1 is open.
 Leading and trailing coefficients are +-1 at every depth 4..15, as the theorem predicts.
