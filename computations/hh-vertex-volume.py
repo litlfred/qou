@@ -47,8 +47,14 @@ def _save_silent_witness(_wb, extra=None):
     return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math, sys
+import sys
 from pathlib import Path
 from mpmath import mp
 sys.path.insert(0, str(Path(__file__).parent))
@@ -79,8 +85,8 @@ E_mol = mp.mpf(str(_E_MOL_RAW))
 print("=" * 70)
 print("H₂ BINDING: PER-GENERATOR 3-CHANNEL WEDDERBURN VERTEX VOLUMES")
 print("=" * 70)
-print("  w_sym = {:.6f}, w_std = {:.6f}, w_alt = {:.6f}".format(float(w_sym), float(w_std), float(w_alt)))
-print("  E_mol = {:.4f} eV".format(float(E_mol)))
+print("  w_sym = {:.6f}, w_std = {:.6f}, w_alt = {:.6f}".format(_df(w_sym), _df(w_std), _df(w_alt)))
+print("  E_mol = {:.4f} eV".format(_df(E_mol)))
 print()
 
 
@@ -136,11 +142,11 @@ V0_H, sp0_H, std0_H, ap0_H = vertex_volume(H_gen0)
 V1_H, sp1_H, std1_H, ap1_H = vertex_volume(H_gen1)
 
 print("  V̂₀(H) = {:.6f}  (sym={:.6f}, std={:.6f}, alt={:.6f})".format(
-    float(V0_H), float(sp0_H), float(std0_H), float(ap0_H)))
+    _df(V0_H), _df(sp0_H), _df(std0_H), _df(ap0_H)))
 print("  V̂₁(H) = {:.6f}  (sym={:.6f}, std={:.6f}, alt={:.6f})".format(
-    float(V1_H), float(sp1_H), float(std1_H), float(ap1_H)))
+    _df(V1_H), _df(sp1_H), _df(std1_H), _df(ap1_H)))
 Phi_H = Phi1_from_volumes([V0_H, V1_H])
-print("  Φ₁(H) = ln|V̂₀| + ln|V̂₁| = {:.6f}".format(float(Phi_H)))
+print("  Φ₁(H) = ln|V̂₀| + ln|V̂₁| = {:.6f}".format(_df(Phi_H)))
 print()
 
 # ══════════════════════════════════════════════════════════════
@@ -157,8 +163,8 @@ V1_ub, _, _, _ = vertex_volume(HH_gen1)
 Phi_ub = Phi1_from_volumes([V0_ub, V1_ub])
 
 print("H × H unbonded:")
-print("  V̂₀ = {:.6f}, V̂₁ = {:.6f}".format(float(V0_ub), float(V1_ub)))
-print("  Φ₁(unbonded) = {:.6f}".format(float(Phi_ub)))
+print("  V̂₀ = {:.6f}, V̂₁ = {:.6f}".format(_df(V0_ub), _df(V1_ub)))
+print("  Φ₁(unbonded) = {:.6f}".format(_df(Phi_ub)))
 print()
 
 # ══════════════════════════════════════════════════════════════
@@ -184,11 +190,11 @@ def compute_H2_bond(bond_gen0, bond_gen1, label):
     E = bind * E_mol
 
     print("  " + label)
-    print("    Gen 0: {} crossings, V̂₀ = {:.6f}".format(len(gen0), float(V0)))
-    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(float(sp0), float(std0), float(ap0)))
-    print("    Gen 1: {} crossings, V̂₁ = {:.6f}".format(len(gen1), float(V1)))
-    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(float(sp1), float(std1), float(ap1)))
-    print("    Φ₁ = {:.6f}, binding = {:.6f}, E = {:.4f} eV".format(float(Phi), float(bind), float(E)))
+    print("    Gen 0: {} crossings, V̂₀ = {:.6f}".format(len(gen0), _df(V0)))
+    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(_df(sp0), _df(std0), _df(ap0)))
+    print("    Gen 1: {} crossings, V̂₁ = {:.6f}".format(len(gen1), _df(V1)))
+    print("      sym={:.6f}, std={:.6f}, alt={:.6f}".format(_df(sp1), _df(std1), _df(ap1)))
+    print("    Φ₁ = {:.6f}, binding = {:.6f}, E = {:.4f} eV".format(_df(Phi), _df(bind), _df(E)))
     return V0, V1, Phi, bind, E
 
 
