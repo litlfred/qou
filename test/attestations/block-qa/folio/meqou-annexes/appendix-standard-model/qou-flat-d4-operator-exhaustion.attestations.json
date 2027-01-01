@@ -91,6 +91,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (bbd2937c4e6c) is unchanged since prior pass (agent:session, md=2a87afa6492a), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "da76dc2dfc38",
+          "ts": "1854804ccfdd",
+          "lean": "f846ad308c6c",
+          "lean_statement": "bbd2937c4e6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
       }
     ]
   }

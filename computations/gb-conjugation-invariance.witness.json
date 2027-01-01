@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:05:28.079745+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-01T18:05:05.694310+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "reducer_forced_cases_all_unity",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 55,
+  "durationMs": 35,
   "computation": "gb-conjugation-invariance",
   "scriptFile": "gb_conjugation_invariance_probe.py",
-  "scriptHash": "2085a2015610",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "6e9e1d23bc0b",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -44,15 +44,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -267,5 +267,7 @@
     "result_is_reported_either_way": {
       "S_conjugation_invariant": "False"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic sympy test of conjugation invariance on Hecke/braid normal forms; no substrate q0 read"
 }

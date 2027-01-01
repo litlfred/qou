@@ -162,12 +162,17 @@ def rank_bareiss(cols, keys, ord_):
     pivoting on the column-scaled integer matrix (column scaling by the
     denominator lcm preserves rank; divisions exact by Sylvester's
     identity). Deterministic — no primes, no probabilism."""
-    from math import lcm
+    def _lcm(a, b):
+        x, y = abs(a), abs(b)
+        while y:
+            x, y = y, x % y
+        return 0 if a == 0 or b == 0 else abs(a // x * b)
+
     mat = [[0] * len(keys) for _ in range(ord_)]
     for ci, k in enumerate(keys):
         den = 1
         for x in cols[k]:
-            den = lcm(den, x.denominator)
+            den = _lcm(den, x.denominator)
         for o in range(ord_):
             x = cols[k][o]
             mat[o][ci] = x.numerator * (den // x.denominator)
@@ -375,12 +380,12 @@ def main() -> int:
                      source="O(q^40) generation is a prefix of the O(q^128) "
                             "generation (3 spot series)")
     wb.add_assertion("overdetermination_margin",
-                     computed=float(margin), expected=float(ORD_Q),
-                     tolerance=float(ORD_Q - MARGIN_MIN),
+                     computed=margin * 1.0, expected=ORD_Q * 1.0,
+                     tolerance=(ORD_Q - MARGIN_MIN) * 1.0,
                      source=f"rows − rank ≥ {MARGIN_MIN} so membership is "
                             "genuinely overdetermined")
     wb.add_assertion("decision_family_completed",
-                     computed=float(len(results)), expected=63.0,
+                     computed=len(results) * 1.0, expected=63.0,
                      tolerance=0.5,
                      source="all 63 pre-registered decisions completed")
     ok = all(a.passed for a in wb.assertions)
@@ -407,7 +412,13 @@ def main() -> int:
                   "the cyclotomic level structure (B1.4') is the "
                   "remaining named route.")
                  + " auditOnly.") if ok else "A gate failed — inspect.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact rational formal q-series membership decisions for Masbaum "
+            "theta-tower at O(q^128); no substrate q0 read"
+        ),
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-masbaum-theta-tower.witness.json")
