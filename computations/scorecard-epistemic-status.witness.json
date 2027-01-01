@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T22:16:03.055807+00:00",
-  "commitSha": "106ec0a028b0edb65e23ac29083ec55577c7aead",
+  "computedAt": "2027-01-01T22:21:28.190869+00:00",
+  "commitSha": "d04b87ad79290d2c3b11a6896c1ef59eca66c1bc",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "13a7d358554c",
-  "scriptCommitSha": "cd74a2f9c3b279c9229f1d7332a9422002b1c7bf",
+  "scriptHash": "eb7b481cf532",
+  "scriptCommitSha": "7d52763c177db9a33bc804515f1de7367d58e287",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1756,10 +1756,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1796,10 +1796,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1846,10 +1846,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
