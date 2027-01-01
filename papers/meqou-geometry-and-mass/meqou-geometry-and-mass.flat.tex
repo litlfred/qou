@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/cd940155680e991ee906122e321491471a1dbea5}{\texttt{cd9401556}})}
+\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/c618015ec22859e89180304e6706c47c24a2cb30}{\texttt{c618015ec}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/cd940155680e991ee906122e321491471a1dbea5}{\texttt{cd9401556}})}
+{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/c618015ec22859e89180304e6706c47c24a2cb30}{\texttt{c618015ec}})}
 \end{center}
 
 \vspace{0.8em}
@@ -8507,7 +8507,7 @@ It remains to see that $V_0 \oplus V_k$ is an object of the category. Both $V_0$
   \label{prop:exceptional-algebras-level-k}
   \blockannot[drafted]{prop:exceptional-algebras-level-k}{QOU.HeckeTemperleyLieb.TLPathPresheaf.exceptional_algebras}{meqou-geometry-and-mass/brings-surface/exceptional-algebras-level-k.md}
   \uses{prop:separable-algebras-level-k, prop:type-d-algebra-level-k}
-This constructs the algebras in the two exceptional rows of the \hyperref[prop:separable-algebras-level-k]{list of separable algebras}. Let $R$ be a commutative ring and let $k = 10$ or $k = 28$. Let $q, \iota \in R$ with $q$ invertible and $\iota^2 = -1$, and take the Temperley–Lieb category with the loop value $\delta = q^2 + q^{-2}$. Suppose that the quantum integers $[1], \dots, [k+1]$ and the number $2(k+2)$ are invertible, that $[k+2] = 0$, and that $(-q^2)^{k+2} = -1$. In a field these conditions hold when $-q^2$ is a primitive root of unity of order $2(k+2)$ and $2(k+2) \neq 0$. Let $V_0, \dots, V_k$ be the images of the Jones–Wenzl idempotents.
+This constructs the algebras in the two exceptional rows of the \hyperref[prop:separable-algebras-level-k]{list of separable algebras}. Let $R$ be a commutative ring and let $k = 10$ or $k = 28$. Let $q, \iota \in R$ with $q$ invertible and $\iota^2 = -1$, and take the Temperley–Lieb category with the loop value $\delta = q^2 + q^{-2}$. Suppose that the quantum integers $[1], \dots, [k+1]$ and the number $2(k+2)$ are invertible, that $[k+2] = 0$, and that $(-q^2)^{k+2} = -1$. Whenever every nonzero scalar of $R$ is invertible, these conditions hold precisely when $-q^2$ is a primitive root of unity of order $2(k+2)$ and $2(k+2) \neq 0$ (and they hold integrally over the corresponding cyclotomic ring after inverting $2(k+2)$). Let $V_0, \dots, V_k$ be the images of the Jones–Wenzl idempotents.
 
 \begin{enumerate}
   \item \textbf{Type $E_6$.} At level $k = 10$ the direct sum $V_0 \oplus V_6$ exists in the category and has the structure of a commutative separable algebra.
@@ -10785,7 +10785,7 @@ What remains is the right side for $0,1,2,3,5$, multiplied by the same unit. All
 
 Call a face \emph{good} if its half perimeter is at most $r-2$. If some face of a tetrahedron is not good, then $S = 0$. So both sums run in fact only over those $x$ for which every face with the edge $x$ is good. This is the truncated Clebsch–Gordan rule \cite{kirillov-reshetikhin1989}, and the statement says that recoupling is consistent after the truncation \cite{kauffman-lins1994}.
 
-For $\delta = q + q^{-1}$ the assumption holds when $q^{2r} = 1$ and $q^{2n} - 1$ is a unit for $0 < n < r$; in a field this means that $q^2$ is a primitive $r$-th root of unity. The assumption does not need a field. If $\delta^2 = \delta + 1$, then $[1], [2], [3], [4], [5]$ are $1, \delta, \delta, 1, 0$, so the case $r = 5$ holds over $\mathbb{Z}[\varphi]$, where $\varphi$ is the golden ratio.
+For $\delta = q + q^{-1}$ the assumption holds over any commutative ring $R$ (not only over a field) whenever $q^{2r} = 1$ and $q^{2n} - 1$ is a unit for $0 < n < r$, that is, whenever $q^2$ is an $r$-th root of unity with invertible lower cyclotomic differences. If $\delta^2 = \delta + 1$, then $[1], [2], [3], [4], [5]$ are $1, \delta, \delta, 1, 0$, so the case $r = 5$ holds over $\mathbb{Z}[\varphi]$, where $\varphi$ is the golden ratio.
 \end{proposition}
 
 \begin{proof}[{Proof of the pentagon and orthogonality at a root of unity}]
@@ -11106,7 +11106,7 @@ the sum of the diagonal coefficients of $K^{\otimes n} f$. For $f = \rho(x)$ thi
   \label{prop:markov-trace-weak-counit}
   \blockannot[drafted]{prop:markov-trace-weak-counit}{BraidKnotOctonion.QuantumTraceWeakCounit.exists_isWeakBialgebra_iff_quantumDim}{meqou-geometry-and-mass/mass-endomorphism/markov-trace-weak-counit.md}
   \uses{meqou-foundations:thm:markov-trace-ring-level, thm:mass-of-a-closed-braid}
-Over a field, the Markov trace is a Frobenius form on the quotient $A$ of the Hecke algebra by the radical of the trace. A Frobenius form is the counit of the coproduct that it induces, but this coproduct is not multiplicative in general. One can ask whether some other coproduct on $A$ has the trace as its counit and is compatible with the product. A \emph{weak bialgebra}, in the sense of Gabriella Böhm, Florian Nill and Kornél Szlachányi \cite{bohm-nill-szlachanyi1999-weak-hopf}, asks for the least: the coproduct is coassociative and multiplicative, the counit $\varepsilon$ need not be multiplicative, and
+Whenever the quotient $A$ of the Hecke algebra by the radical of the Markov trace is finitely generated projective over the commutative base ring $R$ with unimodular trace pairing, the Markov trace is a Frobenius form on $A$. A Frobenius form is the counit of the coproduct that it induces, but this coproduct is not multiplicative in general. One can ask whether some other coproduct on $A$ has the trace as its counit and is compatible with the product. A \emph{weak bialgebra}, in the sense of Gabriella Böhm, Florian Nill and Kornél Szlachányi \cite{bohm-nill-szlachanyi1999-weak-hopf}, asks for the least: the coproduct is coassociative and multiplicative, the counit $\varepsilon$ need not be multiplicative, and
 \[
   \varepsilon(xyz) = \sum \varepsilon(x y_{(1)})\,\varepsilon(y_{(2)} z) = \sum \varepsilon(x y_{(2)})\,\varepsilon(y_{(1)} z),
 \]
@@ -11121,7 +11121,7 @@ with two similar conditions on $\Delta(1)$ in place of $\Delta(1) = 1 \otimes 1$
   \item \emph{If $z\,[d] = q^{d}$ with $d \geq 1$ and $[d] =\allowbreak{} q^{1-d} +\allowbreak{} q^{3-d} +\allowbreak{} \cdots +\allowbreak{} q^{d-1}$, this condition is $[d-1]\,[d+1] = 0$.}
 \end{enumerate}
 
-For the mass, $d = 2$ and $z = q^3/(1 + q^2)$, and the condition is $q^2 + 1 + q^{-2} = 0$. So over a field in which $q^2$ is not a primitive third root of unity, and $q^2 \neq 1$ if the characteristic is $3$, the integral $\int_A$ is not the counit of a weak Hopf algebra on $A$, for any number $n \geq 2$ of strands. The compatible structure is the Frobenius algebra $V^{\otimes n} \otimes (V^{\otimes n})^*$, whose counit gives $[2]^n$ times the Markov trace (\hyperref[thm:mass-of-a-closed-braid]{the mass of a closed braid}).
+For the mass, $d = 2$ and $z = q^3/(1 + q^2)$, and the condition is $q^2 + 1 + q^{-2} = 0$. So over any commutative ring $R$ in which $q^2 + 1 + q^{-2} \neq 0$ (for example any integral domain in which $q^2$ is not a primitive third root of unity, and $q^2 \neq 1$ if $3 = 0$ in $R$), the integral $\int_A$ is not the counit of a weak Hopf algebra on $A$, for any number $n \geq 2$ of strands. The compatible structure is the Frobenius algebra $V^{\otimes n} \otimes (V^{\otimes n})^*$, whose counit gives $[2]^n$ times the Markov trace (\hyperref[thm:mass-of-a-closed-braid]{the mass of a closed braid}).
 \end{proposition}
 
 \begin{proof}[{Proof of the criterion for the Markov trace to be the counit of a weak bialgebra}]
@@ -14058,7 +14058,7 @@ When $\Phi_n$ lies in the image of $H_n(q)$ and $q$ is generic, so that $H_n(q)$
 
 \emph{On two strands more is true: in any $R$-algebra with $\sigma^2 = h\sigma + 1$ for a scalar $h \in R$ such that $h x = 0$ forces $x = 0$, the only element fixed by $\Delta_2^2 = \sigma^2$ is $0$.}
 
-For the \hyperref[conj:categorical-neutrality-saturated-shells]{saturated-shell conjecture} this means the following. At a generic $q$ over a field, $H_n(q)$ is split semisimple and is the product of the blocks $\mathrm{End}(S^\mu)$ \cite{mathas1999}. So if $\Phi_n$ lies in the image of $H_n(q)$, the conjecture says exactly that $\Phi_n$ is supported on the blocks of content sum zero, among the blocks that survive in that image. Every self-conjugate shape has content sum zero, but the converse fails from $n = 15$ on: at the magic number $n = 20$, the shapes $(6,4,4,3,3)$ and $(5,5,5,3,1,1)$ have $\kappa = 0$ and are not self-conjugate. At the magic number $n = 2$ the two shapes have $\kappa = \pm 1$, so the conjecture there says $\Phi_2 = 0$.
+For the \hyperref[conj:categorical-neutrality-saturated-shells]{saturated-shell conjecture} this means the following. Whenever $q$ and the quantum integers $[1]_q, \dots, [n]_q$ are units of $R$, $H_n(R, q)$ is split separable and decomposes as the product of the endomorphism blocks $\mathrm{End}_R(S^\mu)$ (the separability theorem; cf. \cite{mathas1999}). So if $\Phi_n$ lies in the image of $H_n(R, q)$, the conjecture says exactly that $\Phi_n$ is supported on the blocks of content sum zero, among the blocks that survive in that image. Every self-conjugate shape has content sum zero, but the converse fails from $n = 15$ on: at the magic number $n = 20$, the shapes $(6,4,4,3,3)$ and $(5,5,5,3,1,1)$ have $\kappa = 0$ and are not self-conjugate. At the magic number $n = 2$ the two shapes have $\kappa = \pm 1$, so the conjecture there says $\Phi_2 = 0$.
 \end{proposition}
 
 \begin{proof}[{Proof that full-twist-fixed elements live on the blocks of content sum zero}]
@@ -16290,15 +16290,15 @@ Sum of squared $q$-dimensions at $H_3$ & $u + 4 + u^{-1}$ \\
   \caption{Per-rung $c(K)$ brane-tower error ceilings for the $\mathfrak{Q}_\beta$ infinite product at $q_0$}
   \label{tbl:categorical-chain-convergence-mechanisms-table-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{rr>{\raggedright\arraybackslash}p{0.434\linewidth}}
+\begin{tabular}{rr>{\raggedright\arraybackslash}p{0.54\linewidth}}
 \toprule
 $N$ & c(K) ceiling at $q_0$ & physical interpretation \\
 \midrule
 0 & 9914 ppm & bare Form A (NF counit) \\
 1 & 97 ppm & Kashiwara $b$ rung \\
 2 & 0.96 ppm & Kashiwara $b^2$ rung \\
-3 & \textbf{0.0094 ppm} & \textbf{Hopf-Jones rung — clears 1 ppb on $\mathfrak{Q}_\beta$} \\
-4 & $9.2 \times 10^{-5}$ ppm & mixed rung — sub-ppb on n-p split \\
+3 & \textbf{0.0094 ppm} & \textbf{Hopf--Jones rung ($9.4\;\mathrm{ppb}$ ceiling on $\mathfrak{Q}_\beta$)} \\
+4 & $9.2 \times 10^{-5}$ ppm & mixed rung ($0.092\;\mathrm{ppb}$, sub-ppb on $n$--$p$ split) \\
 5 & $9 \times 10^{-7}$ ppm & already below 1 ppt \\
 \bottomrule
 \end{tabular}
@@ -18280,7 +18280,7 @@ This is Jones's formula for the Markov trace \cite{jones1983}, \cite{goodman-del
 
 \emph{(d) If $K = \mathbb{Z}/p_1$ for a prime $p_1$, the form on $\mathrm{TL}_M$ is nondegenerate if and only if $[3], \dots, [M+1]$ are all nonzero.}
 
-The first vanishing $q$-integer decides the matter, as over a field \cite{jones1983}, \cite{wenzl1988}; here units replace nonzero elements. Over a ring the first $[n]$ that is not a unit may be nonzero, and then (b) and (c) do not decide the levels $M \ge n - 1$. At $M = n - 1$ the argument for (b) still shows that the form is nondegenerate exactly when $[n]$ is not a zero divisor. For example, at $q = t = 1$ over $\mathbb{Z}/3$ the form is nondegenerate on one strand and degenerate on two, where $[3] = 3 = 0$ and the radical contains $p_2 = 1 - \tfrac12 e_1$. In characteristic zero with $q$ not a root of unity all $[n]$ are nonzero, and no level is degenerate over a field.
+The first non-invertible $q$-integer governs degeneracy over any commutative ring, extending the classical criterion \cite{jones1983}, \cite{wenzl1988} without working over a field by replacing nonzero scalars with units. Over a general commutative ring the first $[n]$ that is not a unit may still be nonzero, and then (b) and (c) do not decide the levels $M \ge n - 1$. At $M = n - 1$ the argument for (b) still shows that the form is nondegenerate exactly when $[n]$ is not a zero divisor. For example, at $q = t = 1$ over $\mathbb{Z}/3$ the form is nondegenerate on one strand and degenerate on two, where $[3] = 3 = 0$ and the radical contains $p_2 = 1 - \tfrac12 e_1$. Whenever every $[n]$ is a unit of $K$ (for instance over $\mathbb{Q}(q)$, or whenever every nonzero scalar is invertible in characteristic zero and $q$ is not a root of unity), no level is degenerate.
 \end{proposition}
 
 \begin{proof}[{Proof: When the Temperley–Lieb trace form is nondegenerate}]
@@ -19930,7 +19930,7 @@ so different spins have different eigenvalues. The coefficients $D^j_{mn}$ are a
   \label{prop:oq-su2-little-q-jacobi-basis}
   \blockannot[drafted]{prop:oq-su2-little-q-jacobi-basis}{QOU.AlgebraicSubstrate.OqSU2.little_q_jacobi_basis_statement}{meqou-geometry-and-mass/mechanics-of-the-aether/oq-su2-little-q-jacobi-basis.md}
   \uses{prop:quantum-peter-weyl, prop:quantum-peter-weyl-casimir, meqou-foundations:prop:oq-su2-haar-functional}
-\emph{Let $R$ be an integral domain and $q \in R^\times$ with $1 - q^{2(m+1)}$ a unit for every $m \ge 0$ (over a field: $q^2$ not a root of unity). On $A = \mathcal{O}_q(\mathrm{SU}(2))$ let $E$ and $F$ be the operators of \hyperref[prop:quantum-peter-weyl-casimir]{the Casimir proposition}, with $E(\beta) = \alpha$, $E(\delta) = \gamma$, $E(\alpha) = E(\gamma) = 0$ and $F(\alpha) = \beta$, $F(\gamma) = \delta$, $F(\beta) = F(\delta) = 0$, and put $L = EF$. Let $h$ be the Haar state, $\zeta = \beta\gamma$, and $\lambda_n = [n]_{q^{-2}}[n+1]_{q^2}$ with $[k]_x = 1 + x + \cdots + x^{k-1}$. Then $L$ maps the polynomials in $\zeta$ to themselves, and for each $n \ge 0$ there is a polynomial $p_n \in R[X]$ with:}
+\emph{Let $R$ be an integral domain and $q \in R^\times$ with $1 - q^{2(m+1)}$ a unit for every $m \ge 0$ (so in particular $q^2$ is not a root of unity). On $A = \mathcal{O}_q(\mathrm{SU}(2))$ let $E$ and $F$ be the operators of \hyperref[prop:quantum-peter-weyl-casimir]{the Casimir proposition}, with $E(\beta) = \alpha$, $E(\delta) = \gamma$, $E(\alpha) = E(\gamma) = 0$ and $F(\alpha) = \beta$, $F(\gamma) = \delta$, $F(\beta) = F(\delta) = 0$, and put $L = EF$. Let $h$ be the Haar state, $\zeta = \beta\gamma$, and $\lambda_n = [n]_{q^{-2}}[n+1]_{q^2}$ with $[k]_x = 1 + x + \cdots + x^{k-1}$. Then $L$ maps the polynomials in $\zeta$ to themselves, and for each $n \ge 0$ there is a polynomial $p_n \in R[X]$ with:}
 
 \begin{enumerate}
   \item \emph{$L\,p_n(\zeta) =\allowbreak{} \lambda_n\, p_n(\zeta)$;}
