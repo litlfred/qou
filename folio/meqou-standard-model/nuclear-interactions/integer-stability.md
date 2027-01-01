@@ -24,4 +24,4 @@ $$
 $$
 
 **Archimedean specialisation.** 
-The binding energy $E(p)$, its continuous optimum $p^*$, and the convex-minimisation argument are stated over $\mathbb{R}$. The integer-minimiser bound relies on the archimedean linear inequality structure of $\mathbb{R}$.
+The binding energy $E(p)$, its continuous optimum $p^*$, and the convex-minimisation argument are stated over $\mathbb{R}$. The integer-minimiser bound relies on the real ordering.

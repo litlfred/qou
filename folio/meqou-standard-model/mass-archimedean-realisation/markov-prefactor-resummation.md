@@ -18,6 +18,6 @@ $$
 $$
   \alpha_k = z^k \qquad (0 \leq k \leq n - 1).
 $$
-On $H_3$ these are the values $1, z, z^2$ on the three independent classes of the [explicit computation](#prop:explicit-alpha-k-h3). That computation also evaluates $\sigma_1 - \sigma_2$, a sum of commutators, with trace $0$. With this element in place of $w_\mu$ for $k = 1$ the coefficient of $x$ is $0$, and the two series in items 3 and 4 fail there as well. The word $w_\mu$ does not lie in one stratum of blocks, and $z^k$ is not the [trace of an element of the stratum of depth $k$](#prop:alpha-k-derivation-procedure) in general: for $n = 3$ and $k = 2$ every such trace is $0$.
+On $H_3$ these are the values $1, z, z^2$ on the three independent classes of the [explicit computation](#prop:explicit-alpha-k-h3). That computation also evaluates $\sigma_1 - \sigma_2$, a sum of commutators, with trace $0$. With this element in place of $w_\mu$ for $k = 1$ the coefficient of $x$ is $0$, and the two series in items 3 and 4 fail there as well. The word $w_\mu$ does not lie in one stratum of blocks, and $z^k$ is not the [trace of an element of the stratum of depth $k$](#meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values) in general: for $n = 3$ and $k = 2$ every such trace is $0$.
 
 **Example.** For $q = 1$ we have $z = \tfrac12$, and the series is $1/(1 - \tfrac12 x)$. The two other series both start with $1 + x$.
