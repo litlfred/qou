@@ -1,3 +1,4 @@
+import CompactQuantumMetrics.OqSLAntipodeSq
 import CompactQuantumMetrics.OqSLCrossingStrand
 import MathlibExt.DualQuasiBialgebra.CharacterBalancing
 
@@ -8,7 +9,7 @@ import MathlibExt.DualQuasiBialgebra.CharacterBalancing
 the generators (`antipode_sq_slx`), `S²(x_ij) = q^(2(i-j)) x_ij`, and the character `x_ij ↦ δ_ij q^(2i-(k-1))`
 (letters `0, …, k-1`) gives this rescaling. So the braided category of comodules is balanced (`slBalanced`).
 
-* `strand_twist`: a full turn of the strand is the number `r q^k`, for every `k`.
+* `strand_twist`: a full turn of the strand is the number `r q^k`, for every `k`; `turn_eq`: it is `(q r⁻¹)^(k-1)`.
 * `strandForm_antisymmetric_iff` (W2): the volume form of degree `k ≥ 2` is antisymmetric with this turn and with the
   value `-(r q⁻¹)` of a crossing, exactly if `k = 2` or `1 + r q⁻¹` is no zero divisor.
 
@@ -31,47 +32,11 @@ theorem corep_slx : Corep (R := R) (slx R q n) := ⟨sl_comul_x, sl_counit_x⟩
 theorem coefficientsSpan_sl : CoefficientsSpan R (OqSL R q n) :=
   coefficientsSpan_of_adjoin (corep_slx q) (adjoin_slx R q n)
 
-/-- `q^(2i)` times the cofactor of the array is the cofactor of the transposed array, up to `q^(2k)`. -/
-theorem cofactor_transpose (i k : Fin n) : cofactor q (fun a b => slx R q n b a) i k =
-    ((q ^ (2 * (i : ℕ)) * (q ^ (2 * (k : ℕ)))⁻¹ : Rˣ) : R) • cofactor q (slx R q n) k i := by
-  have hs : ∀ j : ℕ, signUnit q j * signUnit q j = q ^ (2 * j) := fun j => by
-    rw [signUnit, ← mul_pow, neg_mul_neg, ← pow_two, pow_mul]
-  rw [cofactor, cofactor, minor_transpose isFRT_slx, smul_smul, ← Units.val_mul]
-  congr 2
-  rw [← hs, ← hs, mul_inv]
-  generalize signUnit q (i : ℕ) = a
-  generalize signUnit q (k : ℕ) = b
-  rw [show a * a * (b⁻¹ * b⁻¹) * (b * a⁻¹) = a * b⁻¹ * ((a * a⁻¹) * (b⁻¹ * b)) by ac_rfl, mul_inv_cancel,
-    inv_mul_cancel, _root_.mul_one, _root_.mul_one]
-
-/-- **The square of the antipode rescales the generators.** -/
+/-- The square of the antipode rescales the generators: `antipode_antipode_slx`, with the weight as a quotient of two
+powers. -/
 theorem antipode_sq_slx (i j : Fin n) : HopfAlgebra.antipode R (HopfAlgebra.antipode R (slx R q n i j)) =
     ((q ^ (2 * (i : ℕ)) * (q ^ (2 * (j : ℕ)))⁻¹ : Rˣ) : R) • slx R q n i j := by
-  have h1 : ∀ a b : Fin n, ∑ k : Fin n, (((q ^ (2 * (k : ℕ)) * (q ^ (2 * (a : ℕ)))⁻¹ : Rˣ) : R) • slx R q n k a) *
-      HopfAlgebra.antipode R (slx R q n b k) = if a = b then 1 else 0 := fun a b => by
-    have h := mul_cofactor (isFRT_slx (R := R) (q := q) (n := n)).transpose a b
-    rw [minor_transpose isFRT_slx, det_slx] at h
-    have h' : ∀ k : Fin n, (((q ^ (2 * (k : ℕ)) * (q ^ (2 * (a : ℕ)))⁻¹ : Rˣ) : R) • slx R q n k a) *
-        HopfAlgebra.antipode R (slx R q n b k) = ((q ^ (2 * (b : ℕ)) * (q ^ (2 * (a : ℕ)))⁻¹ : Rˣ) : R) •
-          (slx R q n k a * cofactor q (fun a b => slx R q n b a) k b) := fun k => by
-      rw [cofactor_transpose, antipode_slx, smul_mul_assoc, mul_smul_comm, smul_smul, ← Units.val_mul]
-      congr 2
-      generalize q ^ (2 * (b : ℕ)) = y
-      rw [show y * (q ^ (2 * (a : ℕ)))⁻¹ * (q ^ (2 * (k : ℕ)) * y⁻¹) =
-        q ^ (2 * (k : ℕ)) * (q ^ (2 * (a : ℕ)))⁻¹ * (y * y⁻¹) by ac_rfl, mul_inv_cancel, _root_.mul_one]
-    simp only [h', ← Finset.smul_sum]
-    rw [h]
-    split_ifs with hab
-    · rw [hab, mul_inv_cancel, Units.val_one, one_smul]
-    · exact smul_zero _
-  have h2 : ∀ a b : Fin n, ∑ k, HopfAlgebra.antipode R (slx R q n k a) *
-      HopfAlgebra.antipode R (HopfAlgebra.antipode R (slx R q n b k)) = if a = b then 1 else 0 := fun a b => by
-    have h := congrArg (HopfAlgebra.antipode R) ((corep_slx q).antipode_mul b a)
-    simp only [map_sum, HopfAlgebra.antipode_mul_antidistrib] at h
-    rw [h]; simp only [eq_comm (a := b)]; split_ifs <;> simp [HopfAlgebra.antipode_one]
-  exact (array_inv_unique (P := fun a k => ((q ^ (2 * (k : ℕ)) * (q ^ (2 * (a : ℕ)))⁻¹ : Rˣ) : R) • slx R q n k a)
-    (X := fun k b => HopfAlgebra.antipode R (slx R q n b k))
-    (Q := fun b k => HopfAlgebra.antipode R (HopfAlgebra.antipode R (slx R q n k b))) h1 h2 j i).symm
+  rw [antipode_antipode_slx, sqWeight, mul_sub, zpow_sub]; rfl
 
 /-- The weights `q^(2i-(n-1))` of the letters. -/
 def weight (n : ℕ) (i : Fin n) : Rˣ := q ^ (2 * (i : ℕ)) * (q ^ (n - 1))⁻¹
@@ -223,6 +188,15 @@ theorem strand_twist :
     refine (congrArg (· • _) (slBalancing_slx q r hr i j)).trans ?_
     rw [ite_smul, zero_smul, Units.val_mul, Units.val_pow_eq_pow_val]
   rw [Finset.sum_congr rfl fun i _ => h i, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ j)]
+
+include hr in
+/-- The number `r q^n` of a full turn is also `(q r⁻¹)^(n-1)`, for `n ≥ 1`. -/
+theorem turn_eq (hn : 1 ≤ n) : r * q ^ n = (q * r⁻¹) ^ (n - 1) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  have h : r ^ (m + 1) * q = 1 := Units.ext (by simpa using hr)
+  rw [Nat.add_sub_cancel, mul_pow, inv_pow, eq_mul_inv_iff_mul_eq]
+  calc r * q ^ (m + 1) * r ^ m = r ^ (m + 1) * q * q ^ m := by rw [pow_succ, pow_succ]; ac_rfl
+    _ = q ^ m := by rw [h, _root_.one_mul]
 
 /-- **Antisymmetry (W2)** of the volume form of degree `k = i + 2`, with the full turn `r q^k` and the value `-(r q⁻¹)`
 of a crossing: it holds exactly if `k = 2` or `1 + r q⁻¹` is no zero divisor. -/
