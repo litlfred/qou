@@ -24,3 +24,7 @@ Claimed by thread "Prove the figure-eight's geometric tetrahedra", branch claude
 ## Related
 
 The universal gluing ring and the extended class: thread "Build Rogers dilogarithm over any ring". The Whitehead link's four tetrahedra are still cited.
+
+## Pull request (2027-01-01)
+
+https://github.com/litlfred/qou/pull/22585, opened on Carl's tap. Ready for review, preflight green. It now also proves that every complete hyperbolic structure with this gluing has two regular tetrahedra (`regular_of_complete`). Close this bean when it merges.
