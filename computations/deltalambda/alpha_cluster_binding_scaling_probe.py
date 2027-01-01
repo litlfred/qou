@@ -25,6 +25,12 @@ Read-only AME; no inversion.  Output: alpha-cluster-binding-scaling.witness.json
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import json
 import sys
 from pathlib import Path
@@ -128,19 +134,21 @@ def main() -> int:
     built = w.build()
     built.pop("allPassed", None)
     built.pop("assertions", None)
+    built["q0Anchor"] = "independent"
+    built["q0AnchorReason"] = "tests alpha-cluster scaling B/n_alpha on AME2020 nuclear binding energies; no q_0 dependence"
     atomic_write_json(HERE / "alpha-cluster-binding-scaling.witness.json", built)
 
     print("=== α-conjugate nuclei (A=4·n_α): B per α ===")
     print(f"  {'iso':<5}{'A':>3}{'n_α':>4}{'B(MeV)':>10}{'B/α':>8}{'B/A':>8}")
     for r in conj_rows:
-        print(f"  {r['iso']:<5}{r['A']:>3}{r['n_alpha']:>4}{float(r['B_MeV']):>10.2f}"
-              f"{float(r['B_per_alpha']):>8.2f}{float(r['B_per_A']):>8.2f}")
-    print(f"  CV(B/α) = {float(cv_alpha):.3f}   mean = {float(mean_alpha):.2f} MeV/α "
+        print(f"  {r['iso']:<5}{r['A']:>3}{r['n_alpha']:>4}{_df(r['B_MeV']):>10.2f}"
+              f"{_df(r['B_per_alpha']):>8.2f}{_df(r['B_per_A']):>8.2f}")
+    print(f"  CV(B/α) = {_df(cv_alpha):.3f}   mean = {_df(mean_alpha):.2f} MeV/α "
           f"(vs per-nucleon CV 0.148)")
     print("\n=== sub-α onset (partial [1^4] filling) ===")
     for r in onset_rows:
-        print(f"  {r['iso']:<5}A={r['A']}  frac-of-α={float(r['frac_of_alpha']):.2f}"
-              f"  B/A={float(r['B_per_A']):.2f}")
+        print(f"  {r['iso']:<5}A={r['A']}  frac-of-α={_df(r['frac_of_alpha']):.2f}"
+              f"  B/A={_df(r['B_per_A']):.2f}")
     return 0
 
 

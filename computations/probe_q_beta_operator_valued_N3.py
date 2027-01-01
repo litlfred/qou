@@ -31,6 +31,12 @@ Output: `q-beta-operator-valued-N3.witness.json`.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
@@ -178,8 +184,8 @@ def main() -> int:
     print()
     print(f"  Baselines:")
     print(f"    N=0 Form A bare:                       +1677.5314 ppm")
-    print(f"    N=1 cos(α-b·ℏ_q²/2):                   {float(eps_N1):+10.4f} ppm")
-    print(f"    N=2 ·(1-b²ℏ_q^4):                      {float(eps_N2):+10.4f} ppm")
+    print(f"    N=1 cos(α-b·ℏ_q²/2):                   {_df(eps_N1):+10.4f} ppm")
+    print(f"    N=2 ·(1-b²ℏ_q^4):                      {_df(eps_N2):+10.4f} ppm")
     print(f"    c(K) N=3 ceiling:                        ≤ 0.0094 ppm")
     print()
 
@@ -250,17 +256,17 @@ def main() -> int:
         if eps_abs < mp.mpf("1e-12"):
             verdict = "EXACT match (fit candidate)"
         elif eps_abs < eps_N2_abs * mp.mpf("0.3"):
-            ratio = float(eps_N2_abs / eps_abs)
+            ratio = _df(eps_N2_abs / eps_abs)
             verdict = f"BETTER ({ratio:.2f}× tighter than N=2)"
         elif eps_abs < eps_N2_abs * mp.mpf("0.8"):
-            ratio = float(eps_N2_abs / eps_abs)
+            ratio = _df(eps_N2_abs / eps_abs)
             verdict = f"better ({ratio:.2f}× tighter than N=2)"
         elif eps_abs < eps_N2_abs * mp.mpf("1.2"):
             verdict = "~same as N=2"
         else:
-            ratio = float(eps_abs / eps_N2_abs)
+            ratio = _df(eps_abs / eps_N2_abs)
             verdict = f"worse ({ratio:.2f}× looser than N=2)"
-        print(f"    {name:<70} {float(eps):>+12.4f}  {verdict}")
+        print(f"    {name:<70} {_df(eps):>+12.4f}  {verdict}")
         results.append({
             "name": name,
             "Q_pred_MeV": fmt(val),
@@ -268,15 +274,15 @@ def main() -> int:
         })
     print()
     print(f"  BEST candidate: {best_name}")
-    print(f"    ε = {float(best_eps):+.6f} ppm")
+    print(f"    ε = {_df(best_eps):+.6f} ppm")
     if mp.fabs(best_eps) < mp.mpf("0.0094"):
         print(f"    ✓ UNDER N=3 c(K) ceiling (0.0094 ppm) — N=3 closure!")
     elif mp.fabs(best_eps) < mp.mpf("0.96"):
         print(f"    UNDER N=2 ceiling (0.96 ppm) but NOT N=3 ceiling.")
     elif mp.fabs(best_eps) < eps_N2_abs:
-        # Inline the float() into the f-string so the display-context
+        # Inline the _df() into the f-string so the display-context
         # exemption applies. Was flagged by compute_no_mpf_to_float_cast.
-        print(f"    {float(eps_N2_abs / mp.fabs(best_eps)):.2f}× tighter than N=2 but above N=2 ceiling.")
+        print(f"    {_df(eps_N2_abs / mp.fabs(best_eps)):.2f}× tighter than N=2 but above N=2 ceiling.")
 
     from witness_base import WitnessBuilder
     builder = WitnessBuilder.wrap_legacy(

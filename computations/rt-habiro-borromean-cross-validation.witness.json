@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:21:48.296321+00:00",
-  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T23:00:38.643562+00:00",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "durationMs": 0,
   "computation": "rt-habiro-borromean-cross-validation",
   "scriptFile": "rt_habiro_borromean_cross_validation.py",
-  "scriptHash": "d97b47739378",
-  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
+  "scriptHash": "040915cbe30f",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

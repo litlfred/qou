@@ -37,9 +37,9 @@
     "convention_D_row_cap": "The last two forms carry the factor (A z - q^3), whose root is exactly the production convention D, z = q^3/(q^2+1) = q^3/A. So under D both vanish IDENTICALLY -- equivalently the Wenzl level is Q^r = q^4 = Q^2, r = 2, and Wenzl's row cap (s_{alpha,r} = 0 for l(alpha) > r; Orellana, Crelle 508 (1999) 157-178, p. 5) kills every lambda with three or more rows. tr_M then factors through the two-row (Temperley-Lieb) quotient and only (4,), (3,1), (2,2) carry weight. Convention C sat at r ~ 2.5995, not an integer, and capped nothing. Asserted at run time; bean qou-fq0f.",
     "notation": "A = q^2+1, B = q^4+q^2+1, C = q^4+1 (the wedderburn4 genericity factors h2, h3, h4)"
   },
-  "commitSha": "011cffd975f0d56038228e66c1b1171c73169dd9",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "compute": "h4_markov_weights_closed_form",
-  "computedAt": "2026-12-22T16:54:00.853626+00:00",
+  "computedAt": "2027-01-01T23:00:45.190465+00:00",
   "cross_check_alpha_k_jones_markov_h4": {
     "cross_check_passed": true,
     "markov_z": "0.612688037146465251595829863945899248026308391545064759724287",
@@ -90,9 +90,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "scriptFile": "h4_markov_weights_closed_form.py",
-  "scriptHash": "07d322d2854a",
+  "scriptHash": "3ada6dc949d1",
   "source_of_truth": "generator actions and TRM4 transcribed from folio/quantum-observable-universe/lean/QOU/Machinery/HeckeH4StabilizationRung.lean",
   "status": "derived",
   "verification_by_q": {

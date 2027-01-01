@@ -53,6 +53,21 @@
         },
         "reviewed_tree": "d097535c1ac76440d043cb2dad95e38155083b33",
         "evidence": "Carried forward 2027-01-01 from the review of 2026-12-29: the only change since is the label in one link and one uses entry, conj:one-nuclear-density to def:one-nuclear-density. Statement, proof and Lean are unchanged; not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "fe1cd1ae7632",
+          "ts": "e0e06f39cd57",
+          "lean": "b15598d16c96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "762108925110ca8c3ef8e5fbd3180b1827b11fd0",
+        "evidence": "PR #22527 merge with origin/main: re-verified relabelled references to def:proton-borromean-assembly, def:pauli-ladder-fermi-spacing, rem:magic-numbers-from-q."
       }
     ]
   }
