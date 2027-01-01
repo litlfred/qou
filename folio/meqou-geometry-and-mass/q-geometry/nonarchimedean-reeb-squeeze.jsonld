@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-reeb-epsilon"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-nonarchimedean-reeb-squeeze"
+  ],
   "tags": [
     "surreal",
     "ordered-ring",
@@ -24,5 +27,6 @@
   ],
   "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean",
   "text": "nonarchimedean-reeb-squeeze.md",
+  "leanSource": "nonarchimedean-reeb-squeeze.lean",
   "provenance": "authored"
 }

@@ -13,6 +13,9 @@
   "label": "prop:single-valued-polylog-zeros",
   "kind": "proposition",
   "title": "Sign law and zero locus of Zagier's single-valued polylogarithm $D_m$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-single-valued-polylog-zeros"
+  ],
   "cites": [
     "references/zagier1990"
   ],

@@ -13,6 +13,9 @@
   "label": "prop:q-pochhammer-todd-series",
   "kind": "proposition",
   "title": "Formal Bernoulli--Todd expansion of the $q$-Pochhammer logarithm over a $\\mathbb{Q}$-algebra",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-pochhammer-todd-series"
+  ],
   "cites": [
     "references/zagier-dilogarithm"
   ],

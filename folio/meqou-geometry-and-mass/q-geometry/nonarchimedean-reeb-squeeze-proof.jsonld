@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze"
   ],
+  "leanVerified": true,
   "text": "nonarchimedean-reeb-squeeze-proof.md",
   "provenance": "authored"
 }

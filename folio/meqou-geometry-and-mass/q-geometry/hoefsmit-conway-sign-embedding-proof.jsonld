@@ -22,6 +22,7 @@
     "references/conway1976",
     "references/hoefsmit1974"
   ],
+  "leanVerified": true,
   "text": "hoefsmit-conway-sign-embedding-proof.md",
   "provenance": "authored"
 }

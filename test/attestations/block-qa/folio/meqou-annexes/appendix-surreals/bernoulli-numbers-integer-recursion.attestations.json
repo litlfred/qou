@@ -69,6 +69,22 @@
         },
         "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
         "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      },
+      {
+        "field_hash": {
+          "md": "3040291a3c62",
+          "ts": "74221966d1e8",
+          "lean": "1831e3081bd4",
+          "lean_statement": "f7d6008c2140"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in q-geometry (PR #22346); mathematical statement and Lean equivalence unchanged."
       }
     ]
   }

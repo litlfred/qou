@@ -8,7 +8,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "rem:conway-normal-form",
     "rem:calculus-up-to-epsilon",
     "meqou-foundations:def:q-from-epsilon",

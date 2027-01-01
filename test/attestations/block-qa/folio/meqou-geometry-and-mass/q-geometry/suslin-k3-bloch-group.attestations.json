@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of thm:suslin-k3-bloch-group against MilnorSymbol.exists_suslinEquiv: matches the rational K_3(R)/symbols = B(R) x Q isomorphism for any commutative ring with ManyUnits and its agreement with the cross-ratio Bloch map on H_3(GL_2(R); Z)."
+      },
+      {
+        "field_hash": {
+          "md": "b8efbe67b61e",
+          "ts": "cdcfe5e76c52",
+          "lean": "a70a88ab793a",
+          "lean_statement": "b15d24ef123f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
       }
     ]
   }

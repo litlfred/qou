@@ -8,3 +8,5 @@ $$
 $$
 
 Coefficient by coefficient in $x$, the left-hand side is the formal $\hbar \to 0$ expansion of $-\hbar \log (x; e^{-\hbar})_\infty = \mathrm{Li}_2(x) - \tfrac{\hbar}{2}\log(1 - x) + \tfrac{\hbar^2}{12}\frac{x}{1-x} + \cdots$, exhibiting the dilogarithm as the leading term and the Todd series coefficients $B'_n / n!$ at every higher order.
+
+**Scope.** For fixed $x$ this is the classical asymptotic expansion as $\hbar \to 0^+$ (Chapter II, §1.D of \cite{zagier-dilogarithm}). The proposition itself is only the formal identity.

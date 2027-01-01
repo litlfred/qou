@@ -18,6 +18,9 @@
     "papers/meqou-geometry-and-mass/blocks/prop-haar-state-thermal-reflection-positivity",
     "papers/meqou-geometry-and-mass/blocks/prop-haploid-aether-q-system-uqrep"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-unitarity-leaves-frobenius-sign-open"
+  ],
   "cites": [
     "references/wenzl1988",
     "references/neshveyev-tuset2014-cqg",

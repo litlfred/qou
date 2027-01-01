@@ -18,6 +18,9 @@
     "papers/meqou-foundations/blocks/def-reeb-thermal-circle",
     "papers/meqou-foundations/blocks/def-quantum-gauge-group"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-haar-state-thermal-reflection-positivity"
+  ],
   "tags": [
     "reflection-positivity",
     "haar-state",

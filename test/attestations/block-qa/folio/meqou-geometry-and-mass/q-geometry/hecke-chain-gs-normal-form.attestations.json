@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of prop:hecke-chain-gs-normal-form against QOU.GrobnerShirshov.Diamond.tm_gs_normal_form_full: items 1-3 match all five conjuncts (Hecke-only ideal membership, every reduction path Hecke-only, existence and uniqueness of chain normal form, and C(A-1, 2) block multiplications)."
+      },
+      {
+        "field_hash": {
+          "md": "ca025361feeb",
+          "ts": "6e75ceb07233",
+          "lean": "d6c018579608",
+          "lean_statement": "ca3e225dcf28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
       }
     ]
   }

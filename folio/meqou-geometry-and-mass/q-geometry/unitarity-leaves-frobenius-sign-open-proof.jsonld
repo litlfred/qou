@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-unitarity-leaves-frobenius-sign-open"
   ],
+  "leanVerified": true,
   "text": "unitarity-leaves-frobenius-sign-open-proof.md",
   "provenance": "authored"
 }

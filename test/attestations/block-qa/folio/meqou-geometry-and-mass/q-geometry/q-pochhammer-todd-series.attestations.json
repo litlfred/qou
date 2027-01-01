@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of prop:q-pochhammer-todd-series against QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion: matches unique F_m in A[[hbar]] solving F_m(1 - e^{-m hbar}) = hbar/m with coefficients (B'_n/n!) m^{n-2} and double-series expansion sum (B'_n/n!) hbar^n Li_{2-n}(x) over any commutative Q-algebra A."
+      },
+      {
+        "field_hash": {
+          "md": "a86a2b0c201f",
+          "ts": "3e93e4951840",
+          "lean": "1831e3081bd4",
+          "lean_statement": "f7d6008c2140"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
       }
     ]
   }

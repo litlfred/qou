@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-hecke-normal-form"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hecke-chain-gs-normal-form"
+  ],
   "cites": [
     "references/jones1987",
     "references/bergman1978"

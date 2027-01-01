@@ -13,7 +13,7 @@ export default conjecture({
     "meqou-foundations:prop:categorical-laplace-unique",
     "meqou-foundations:prop:categorical-laplace-dual",
     "meqou-foundations:def:q-resolvent",
-    "meqou-annexes:lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "rem:figure-8-archimedean-illustration",
     "meqou-annexes:rem:algebraic-core-survives",
   ],

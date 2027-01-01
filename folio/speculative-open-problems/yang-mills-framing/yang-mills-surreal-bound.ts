@@ -10,7 +10,7 @@ export default remark({
     "meqou-foundations:def:q-from-epsilon",
     "meqou-foundations:thm:quantum-gap-collapse",
     "meqou-annexes:prop:surreal-rate-calculus",
-    "meqou-annexes:lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "meqou-annexes:rem:conway-normal-form",
     "meqou-annexes:rem:calculus-up-to-epsilon",
   ],

@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hoefsmit-conway-sign-embedding"
+  ],
   "cites": [
     "references/gonshor1986",
     "references/conway1976",

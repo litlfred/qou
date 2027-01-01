@@ -19,6 +19,7 @@
   "cites": [
     "references/zagier1990"
   ],
+  "leanVerified": true,
   "text": "single-valued-polylog-zeros-proof.md",
   "provenance": "authored"
 }

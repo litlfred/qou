@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of prop:unitarity-leaves-frobenius-sign-open against QOU.IndefinitePairing.unitarity_does_not_fix_positivity_every_item: items 1-2 match all conjuncts (sign-flip invariance of Frobenius form, biproduct B = 1 + 1 with idempotent multiplication and lambda = p_0 - p_1, pairings 1 and -1, and neither lambda nor -lambda positive)."
+      },
+      {
+        "field_hash": {
+          "md": "c33658c8bc22",
+          "ts": "c2a1a44f76cb",
+          "lean": "dddce3f96e48",
+          "lean_statement": "ff9239a8818e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
       }
     ]
   }

@@ -11,7 +11,7 @@ $$
 3. *Transfinite period:* $\Omega_q > \lambda$ for every standard
    real $\lambda > 0$.
 4. *Squeeze (see
-   [surreal squeeze](#lem:surreal-squeeze)):*
+   [surreal squeeze](#meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze)):*
    *for every standard real $\delta > 0$, $\delta^2 \cdot \Omega_q > \Delta_q$
    strictly in $\mathbb{R}(\varepsilon)$; hence $\Delta_q < E(\delta)$ for any
    rogue-zero cost with $E(\delta) \ge \delta^2\,\Omega_q$.*

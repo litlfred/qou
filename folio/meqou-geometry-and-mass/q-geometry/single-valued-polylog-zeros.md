@@ -9,3 +9,5 @@ $$
 2. **Odd weight on the unit circle.** *For every odd $m \ge 3$, there exists a unique angle $\theta_m \in [\arccos\tfrac14, \tfrac{\pi}{2})$ such that, for $0 \le \theta \le \pi$, $D_m(e^{i\theta}) > 0$ for $\theta < \theta_m$, $D_m(e^{i\theta}) = 0$ for $\theta = \theta_m$, and $D_m(e^{i\theta}) < 0$ for $\theta > \theta_m$.*
 
 *In particular, $D_m$ is nonzero at $\zeta_6$, $i$, and every primitive fifth root of unity for all $m \ge 2$: in odd weight $D_m$ is positive at $\zeta_6$ and $\zeta_5$, and negative at $i$ and $\zeta_5^2$.*
+
+In odd weight a non-real number can be a zero of $D_m$: $e^{i\theta_m}$ is one.

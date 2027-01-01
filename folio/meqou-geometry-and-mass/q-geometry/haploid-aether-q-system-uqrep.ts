@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:haploid-aether-q-system-uqrep",
+  renamedFrom: ["prop:haploid-aether-q-system", "conj:wenzl-positivity-implies-aether-positivity", "conj:wenzl-positivity-implies-substrate-positivity"],
   title: "Equivalence of haploid Frobenius--Hopf aethers in $\\mathrm{Rep}\\,\\mathrm{SU}_q(2)$ with standard Q-systems",
   uses: [
     "meqou-foundations:def:frobenius-hopf-aether",
@@ -13,6 +14,6 @@ export default proposition({
     "woronowicz1988",
     "wenzl1988",
   ],
-  lean: { ref: "qou:QOU.OperatorAlgebra.haploid_exists_isStandardQSystem_uqRep" },
+  lean: { ref: "qou:QOU.OperatorAlgebra.haploid_exists_isStandardQSystem_uqRep", validation: "leanok" },
   tags: ["c-star-frobenius", "q-system", "wenzl-positivity", "operator-algebra"],
 });

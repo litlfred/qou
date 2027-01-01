@@ -13,3 +13,5 @@ $$
 $$
 
 *Equivalently, this quotient equals $H_3(\mathrm{GL}(R); \mathbb{Q})$ modulo decomposables and the image of $H_3(R^\times; \mathbb{Q})$, and on the image of $H_3(\mathrm{GL}_2(R); \mathbb{Z})$ the isomorphism agrees with the cross-ratio Bloch map.*
+
+**Scope.** The product used here agrees with Loday's product on $K_*(R) \otimes \mathbb{Q}$ \cite{loday1976}. This comparison is not formalised, and the proof below does not need it. With it, the left side is the group usually written $K_3^{\mathrm{ind}}(R) \otimes \mathbb{Q}$, and for an infinite field the theorem is Suslin's \cite{suslin1991}, with rational coefficients.
