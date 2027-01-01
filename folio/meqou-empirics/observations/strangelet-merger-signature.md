@@ -32,7 +32,7 @@ The strangelet deconversion energy is two hundred times the observed kilonova lu
 
 **Three signatures.**
 1. **Post-merger thermal excess.** The deconversion energy heats the merger remnant beyond gravitational and $r$-process expectations. This thermal energy produces a brighter, longer-lasting kilonova. The luminosity excess scales with the strangelet core mass.
-2. **:refterm[Neutrino]{#meqou-standard-model:neutrino-knot} burst from CFL gap breaking.** The CFL superconductor ([color superconductivity](#meqou-standard-model:conj:color-superconductivity-borromean)) stores the gap energy $\Delta_{\mathrm{CFL}}$. When the merger disrupts the condensate, this energy releases as a prompt neutrino burst. The burst arrives on the dynamical timescale ($\sim$ milliseconds) before the kilonova.
+2. **:refterm[Neutrino]{#meqou-standard-model:neutrino-knot} burst from CFL gap breaking.** The CFL superconductor ([color superconductivity](#meqou-standard-model:rem:color-superconductivity-borromean)) stores the gap energy $\Delta_{\mathrm{CFL}}$. When the merger disrupts the condensate, this energy releases as a prompt neutrino burst. The burst arrives on the dynamical timescale ($\sim$ milliseconds) before the kilonova.
 3. **Anomalous cosmic ray nuclei.** If any strangelet fragments survive decompression (lumps large enough to be self-gravitating, $A \gtrsim 10^{40}$), they propagate as cosmic rays with anomalous charge-to-mass ratio $Z/A \approx 0$. No conventional :refterm[nucleus]{#meqou-standard-model:stable-nucleus} shares this property.
 
 **Absence of surface emission.**

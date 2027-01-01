@@ -15,7 +15,7 @@
   "title": "Setting, candidate invariants, and open problems for the $A \\ge 3$ binding extension",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-binding-alpha-shift-extension",
-    "papers/meqou-standard-model/blocks/conj-magic-A-binding-formula"
+    "papers/meqou-standard-model/blocks/rem-magic-A-binding-formula"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-binding-alpha-shift-extension",
   "tags": [

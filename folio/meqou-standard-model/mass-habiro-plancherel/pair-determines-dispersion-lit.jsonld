@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/tbl-braid-operation-dispersion-table-data",
     "papers/meqou-standard-model/blocks/lem-hahn-exton-second-order-qdifference",
-    "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
+    "papers/meqou-standard-model/blocks/rem-q-beta-c-k-recursion-from-habiro-q-difference",
     "papers/meqou-geometry-and-mass/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
     "papers/meqou-foundations/blocks/def-vertex-operator",
     "papers/meqou-foundations/blocks/prop-vertex-operator-tower-graph",

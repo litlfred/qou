@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
     "papers/meqou-standard-model/blocks/prop-confinement-sdp",
-    "papers/meqou-standard-model/blocks/conj-color-superconductivity-borromean"
+    "papers/meqou-standard-model/blocks/rem-color-superconductivity-borromean"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
   "tags": [

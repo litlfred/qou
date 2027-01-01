@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Quantum-modularity of the bar-involution (conjectural analogy)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
+    "papers/meqou-standard-model/blocks/rem-q-beta-c-k-recursion-from-habiro-q-difference"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
+  "interprets": "papers/meqou-standard-model/blocks/rem-q-beta-c-k-recursion-from-habiro-q-difference",
   "cites": [
     "references/zagier2010"
   ],

@@ -12,7 +12,7 @@ export default conjecture({
     "prop:binding-series-one-body-order",
     "meqou-geometry-and-mass:prop:sw-period-residue-sum",
     "meqou-geometry-and-mass:prop:mi-sw-abelianisation",
-    "conj:magic-A-binding-formula",
+    "rem:magic-A-binding-formula",
   ],
   tags: [
     "binding",

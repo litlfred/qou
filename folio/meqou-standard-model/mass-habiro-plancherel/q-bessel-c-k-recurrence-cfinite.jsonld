@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Evidence for the $c_k$ recursion: the Hahn–Exton $q$-Bessel coefficients",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
+    "papers/meqou-standard-model/blocks/rem-q-beta-c-k-recursion-from-habiro-q-difference"
   ],
   "leanRef": "qou:QBesselContiguityRecurrence.qbessel_coeff_closed_form",
   "text": "q-bessel-c-k-recurrence-cfinite.md",

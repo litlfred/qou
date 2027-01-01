@@ -1,20 +1,23 @@
-**Conjecture (with the [Borromean energy scale](#def:binding-scale-catalan) as the unit of energy).**
-*For a light :refterm[nucleus]{#stable-nucleus} $^A_Z\mathfrak{X}$ that is doubly magic
+*This is a reading, not a theorem.* It is an empirical closed form whose
+prefactor $\rho_F$ is set per regime, not derived. The unit of energy is the
+[Borromean energy scale](#def:binding-scale-catalan).
+
+For a light :refterm[nucleus]{#stable-nucleus} $^A_Z\mathfrak{X}$ that is doubly magic
 (both $Z \in \mathfrak{M}$ and $N \in \mathfrak{M}$, with
-$\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}$), the binding energy
-admits the closed form*
+$\mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}$), one reads the binding energy
+as the closed form
 
 $$
   \mathfrak{B}(^A_Z\mathfrak{X}) \;=\; \rho_F \cdot \mathfrak{m}_e \cdot A \cdot 8G
 $$
 
-*where $G$ is Catalan's constant, $8G = \mathrm{Vol}(L6a4) =
+where $G$ is Catalan's constant, $8G = \mathrm{Vol}(L6a4) =
 \mathrm{Vol}(\mathrm{Borromean})$ is the volume in the
 [Borromean energy scale](#def:binding-scale-catalan) $\mathfrak{m}_e \cdot 8G$,
-and $\rho_F \in \mathbb{R}$ is the aether-determined structural
-prefactor for the doubly-magic regime.*
+and $\rho_F \in \mathbb{R}$ is a structural prefactor for the doubly-magic
+regime, set for that regime and not derived.
 
-*Specialised to* $^4_2\mathrm{He}$ *with* $\rho_F = 2$:
+Specialised to $^4_2\mathrm{He}$ with $\rho_F = 2$:
 
 $$
   \mathfrak{B}(^4_2\mathrm{He})
@@ -22,12 +25,12 @@ $$
     \;\approx\; 29.956\;\mathrm{MeV}
 $$
 
-*compared to the experimental value $28.296\,\mathrm{MeV}$ — a relative
+compared to the experimental value $28.296\,\mathrm{MeV}$ — a relative
 miss of $+5.9\%$. This is dramatically tighter than the alpha-shift
 formula ([Binding A≥3 via per-rep Reeb phase at a force-carrier torus knot](binding-alpha-shift-extension.md))
 which misses $^4_2\mathrm{He}$ by $-79\%$ ($5\times$ too small) because that
 formula assumes a single hyperbolic force-carrier knot per nucleus —
-an assumption that breaks for doubly-magic nuclei.*
+an assumption that breaks for doubly-magic nuclei.
 
 The regime necessity, the derivation of the $\rho_F$ prefactor, and
 the comparison witness are collected in
