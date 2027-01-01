@@ -14,7 +14,7 @@
   "kind": "prose",
   "uses": [
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
-    "papers/meqou-annexes/blocks/prop-colour-strand-count",
+    "papers/meqou-foundations/blocks/prop-split-bundle-five-unique",
     "papers/meqou-foundations/blocks/sec-introduction-named-choices"
   ],
   "cites": [

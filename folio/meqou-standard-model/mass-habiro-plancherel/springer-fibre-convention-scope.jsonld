@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-nilpotent-fixed-flag-point-count"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-delta-lambda-dt-index-unification",
+  "interprets": "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic",
   "cites": [
     "references/shoji2019"
   ],

@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring and $q \in R$ a unit. Let $W$ be one of the two weight spaces of $(R^2)^{\otimes 3}$ of rank three, spanned by $e_1e_1e_2, e_1e_2e_1, e_2e_1e_1$ or by $e_1e_2e_2, e_2e_1e_2, e_2e_2e_1$, on which $\sigma_1, \sigma_2$ act by the braiding operators $\check R$ of [the Hecke action](#prop:hecke-weight-trace-charge-symmetric). Let $V = \sigma_1\sigma_2^{-1}$. Then on both spaces*
+*Let $R$ be a commutative ring and $q \in R$ a unit. Let $W$ be one of the two weight spaces of $(R^2)^{\otimes 3}$ of rank three, spanned by $e_1e_1e_2, e_1e_2e_1, e_2e_1e_1$ or by $e_1e_2e_2, e_2e_1e_2, e_2e_2e_1$, on which $\sigma_1, \sigma_2$ act by the matrices $\check R$ of [the Hecke action](#prop:hecke-weight-trace-charge-symmetric). Let $V = \sigma_1\sigma_2^{-1}$. Then on both spaces*
 $$
   t := \operatorname{tr}_W(V^3) = 3 - (q - q^{-1})^4\,(q^2 + 1 + q^{-2}).
 $$

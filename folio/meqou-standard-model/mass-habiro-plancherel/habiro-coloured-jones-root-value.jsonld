@@ -15,7 +15,7 @@
   "title": "The colour-$N$ cyclotomic sum at a root of $\\Phi_N$ is the value of one Habiro element",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-habiro-cyclotomic-series",
-    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion"
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-habiro-coloured-jones-root-value"

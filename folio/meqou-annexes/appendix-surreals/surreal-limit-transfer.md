@@ -15,7 +15,7 @@ $$
 
 Here $\mathfrak{m}$ is the infinitesimal ideal of the finite valuation
 ring ([valuation ring of finite surreals](#rem:valuation-ring-finite-surreals))
-and $\mathrm{st}$ the [standard-part map](#def:standard-part-functor).
+and $\mathrm{st}$ the [standard-part map](#meqou-foundations:def:surreal-standard-part-functor).
 
 This is the block-level home for the "move analytic $\to$ surreal"
 operation: an analytic *limit statement* becomes a surreal

@@ -7,7 +7,7 @@ $$
 be the $1$-loop invariant of $\mathcal{T}$, for a flattening $f$ whose weighted sum along the meridian is $0$ \cite{dimofte-garoufalidis-2013}.
 
 1. *Over every commutative ring in which $2$ is invertible, $4\tau^2 = -3$, whatever choices are made in the definition of $\tau$.*
-2. *Over $\mathbb{C}$, $|\tau| = \tfrac12\,|\cot\theta^\ast| = \tfrac{\sqrt3}{2}$, where $\theta^\ast = 5\pi/6$ is the angle $\pi k/N$ at which the summand of [$\langle 4_1\rangle_N$](#lem:figure-eight-kashaev-saddle) is largest, in the limit.*
+2. *Over $\mathbb{C}$, $|\tau| = \tfrac12\,|\cot\theta^\ast| = \tfrac{\sqrt3}{2}$, where $\theta^\ast = 5\pi/6$ is the angle $\pi k/N$ at which the summand of [$\langle 4_1\rangle_N$](#meqou-geometry-and-mass:lem:figure-eight-kashaev-saddle-analysis) is largest, in the limit.*
 3. *As $N \to \infty$,*
 $$
   \langle 4_1 \rangle_N \;\sim\; \frac{1}{\sqrt{2\,|\tau|}}\; N^{3/2}\, e^{\,N \operatorname{Vol}(4_1)/2\pi},

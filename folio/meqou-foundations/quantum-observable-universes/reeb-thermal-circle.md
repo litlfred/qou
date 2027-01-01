@@ -6,7 +6,7 @@ $$
   \sigma_q \;=\; \varphi_{q^{-2}}, \qquad \sigma_q(a) = q^{-2n}\,a \quad (a \in A_n).
 $$
 
-On $\mathcal{O}_q(\mathrm{SU}(2))$ the standard generators $\alpha, \beta, \gamma, \delta$ have $(\ell, r) = (1,1), (1,-1), (-1,1), (-1,-1)$, so $n = 1, 0, 0, -1$ and the thermal step fixes $\beta$ and $\gamma$. It is the modular automorphism of the Haar state $h$, the point $\chi_{q^{-1}}$ of the maximal torus acting on both sides, and it satisfies the twisted trace identity
+On $\mathcal{O}_q(\mathrm{SU}(2))$ the matrix generators $\alpha, \beta, \gamma, \delta$ have $(\ell, r) = (1,1), (1,-1), (-1,1), (-1,-1)$, so $n = 1, 0, 0, -1$ and the thermal step fixes $\beta$ and $\gamma$. It is the modular automorphism of the Haar state $h$, the point $\chi_{q^{-1}}$ of the maximal torus acting on both sides, and it satisfies the twisted trace identity
 
 $$
   h(xy) = h\bigl(y\,\sigma_q(x)\bigr)

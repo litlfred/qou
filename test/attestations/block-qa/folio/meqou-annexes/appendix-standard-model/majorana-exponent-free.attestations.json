@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/majorana-exponent-free",
+    "path": "folio/meqou-annexes/appendix-standard-model/majorana-exponent-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3eb4d61fe053",
+          "ts": "fd490f2846ff",
+          "lean": "4904f8ba06ec",
+          "lean_statement": "bb3963ce5a25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "majorana-exponent-free-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "ec10c1f4d2e16c604f3ef88ef126a617cfda2171",
+        "evidence": "Both items are majorana_exponent_free: item 1 from seesaw_scale_exponent_free with the same witnesses for the two masses, item 2 from exponent_eq_zero_of_specialisation by applying the homomorphism at q = 1."
+      },
+      {
+        "field_hash": {
+          "md": "26e70e049c70",
+          "ts": "fd490f2846ff",
+          "lean": "4904f8ba06ec",
+          "lean_statement": "bb3963ce5a25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41e5e33aabb7d797434a8ec5c55dc1193ec78014",
+        "evidence": "Independent review 2027-01-01 (not the author): both items match majorana_exponent_free and the proof matches; the quantifiers of the preamble and the closing sentence were then corrected to the Lean hypotheses."
+      }
+    ]
+  }
+}

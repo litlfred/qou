@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "Surreal rate calculus — infinitesimal setup and classical-limit rate table",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
     "papers/meqou-foundations/blocks/def-reeb-epsilon",
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
     "papers/meqou-foundations/blocks/thm-quantum-gap-collapse"
   ],
-  "interprets": "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
   "tags": [
     "surreal",
     "reeb-infinitesimal",

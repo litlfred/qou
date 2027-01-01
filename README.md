@@ -74,10 +74,12 @@ and shows `—` for a chapter that has not been published.
 | 2 | Quantum Universes | [`quantum-universes/`](folio/meqou-foundations/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-universes.pdf) |
 | 3 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/meqou-foundations/dynamics-of-the-vacuum/) | [dynamics-of-the-vacuum.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/dynamics-of-the-vacuum.pdf) |
 | 4 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/meqou-foundations/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-observable-universes.pdf) |
-| 5 | Models of QOUs | [`models-of-qous/`](folio/meqou-foundations/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/models-of-qous.pdf) |
-| 6 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/lifting-and-descent.pdf) |
-| 7 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
-| 8 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
+| 5 | One Strand of Any Degree | [`one-strand-of-any-degree/`](folio/meqou-foundations/one-strand-of-any-degree/) | — |
+| 6 | Models of QOUs | [`models-of-qous/`](folio/meqou-foundations/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/models-of-qous.pdf) |
+| 7 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/lifting-and-descent.pdf) |
+| 8 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
+| 9 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
+| 10 | Non-Archimedean Valuations, Surreal Gradings, and Period Algebra | [`surreal-and-period-foundations/`](folio/meqou-foundations/surreal-and-period-foundations/) | — |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass
 
@@ -86,11 +88,12 @@ and shows `—` for a chapter that has not been published.
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
 | 0 | $q$-Geometry | [`q-geometry/`](folio/meqou-geometry-and-mass/q-geometry/) | [q-geometry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/q-geometry.pdf) |
-| 1 | Bring's Surface | [`brings-surface/`](folio/meqou-geometry-and-mass/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/brings-surface.pdf) |
-| 2 | The Mass Endomorphism | [`mass-endomorphism/`](folio/meqou-geometry-and-mass/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mass-endomorphism.pdf) |
-| 3 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/climax-volume-mass.pdf) |
-| 4 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mechanics-of-the-aether.pdf) |
-| 5 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/fluid-dynamics.pdf) |
+| 1 | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`knot-stokes-data/`](folio/meqou-geometry-and-mass/knot-stokes-data/) | — |
+| 2 | Bring's Surface | [`brings-surface/`](folio/meqou-geometry-and-mass/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/brings-surface.pdf) |
+| 3 | The Mass Endomorphism | [`mass-endomorphism/`](folio/meqou-geometry-and-mass/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mass-endomorphism.pdf) |
+| 4 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/climax-volume-mass.pdf) |
+| 5 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mechanics-of-the-aether.pdf) |
+| 6 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/fluid-dynamics.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter
 
@@ -516,6 +519,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `lean-orphan-gate.yml` | lean-orphan-gate |
 | `lint-report.yml` | lint-report |
 | `lp-dual-gate.yml` | lp-dual-gate |
+| `notation-index-sync.yml` | Notation index sync |
 | `paper-builder-image.yml` | Build paper-builder Docker image |
 | `paper-pdf.yml` | Paper PDF |
 | `paper-preflight.yml` | Paper preflight |

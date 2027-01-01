@@ -9,7 +9,7 @@ export default proposition({
   title:
     "Under premise B the charm-lock coefficient is $c_{10} = [3]_q^2$, and the charm lock is the lepton-square lock",
   uses: [
-    "conj:bar-even-vertex-conjugate-mass",
+    "def:bar-even-vertex-conjugate-mass",
     "meqou-foundations:def:bar-involution",
     "prop:heavy-quark-pendleton-ross-georgi-jarlskog",
   ],

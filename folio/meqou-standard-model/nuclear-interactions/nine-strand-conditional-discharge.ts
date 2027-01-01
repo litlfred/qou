@@ -14,7 +14,7 @@ export default proposition({
     "meqou-foundations:def:braid-group",
     "def:antineutrino-knot",
     "prop:borromean-two-photon-factorisation",
-    "prop:brunnian-property-of-borromean",
+    "meqou-geometry-and-mass:prop:borromean-brunnian-unlinking",
     "prop:gamma-gamma-two-nucleon-tower-vertex",
   ],
   proofs: ["prf:nine-strand-conditional-discharge"],

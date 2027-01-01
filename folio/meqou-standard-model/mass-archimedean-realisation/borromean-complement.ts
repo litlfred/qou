@@ -5,7 +5,7 @@ export default theorem({
   title: "The complement of the Borromean rings is two regular ideal octahedra, with volume $8G$",
   lean: { ref: "qou:QOU.Core.BorromeanComplement.borromean_quotient", validation: "not_checked" },
   proofs: ["prf:borromean-complement"],
-  uses: ["prop:borromean-octahedral-tiling", "meqou-geometry-and-mass:thm:ideal-tetrahedron-volume"],
+  uses: ["meqou-geometry-and-mass:prop:borromean-ideal-octahedra-volume", "meqou-geometry-and-mass:thm:ideal-tetrahedron-volume"],
   cites: ["thurston1978"],
   tags: ["borromean", "hyperbolic-volume", "octahedron", "ideal-tetrahedron", "knot-complement", "catalan"],
   authorNotes: [

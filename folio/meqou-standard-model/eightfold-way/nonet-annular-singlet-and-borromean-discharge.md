@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring. On the three-flavour neutral quark--antiquark module spanned by $\{u\bar{u},\, d\bar{d},\, s\bar{s}\}$ of [the meson-octet decomposition](#prop:meson-octet-decomposition), let $E_{\mathbf{1}} \in \mathrm{End}_R(R^3)$ denote the cleared ($3\times$) quark--antiquark cup-cap annihilation operator with every entry equal to $1$, and let $E_{\mathbf{8}} := 3 I_3 - E_{\mathbf{1}}$ denote its complementary quasi-idempotent [@temperley-lieb1971; @martin-saleur1994]. On the two-dimensional mixed-symmetry three-strand Iwahori--Hecke representation $S^{(2,1)}$ over $R$ associated with [the baryon-octet weight diagram](#prop:baryon-octet-decomposition) and [the symmetric Borromean channel](#prop:borromean-decuplet) [@jimbo1986], write $J_2 := \rho_{(2,1)}(\sigma_1^2)$ and $J_3 := \rho_{(2,1)}(\sigma_2 \sigma_1^2 \sigma_2)$ for the Jucys--Murphy braid-twist operators:
+Let $R$ be a commutative ring. On the three-flavour neutral quark--antiquark basis $\{u\bar{u},\, d\bar{d},\, s\bar{s}\}$ of [the meson-octet decomposition](#prop:meson-octet-decomposition), let $E_{\mathbf{1}} \in \mathrm{End}_R(R^3)$ denote the cleared ($3\times$) quark--antiquark cup-cap annihilation operator with every entry equal to $1$, and let $E_{\mathbf{8}} := 3 I_3 - E_{\mathbf{1}}$ denote its complementary quasi-idempotent [@temperley-lieb1971; @martin-saleur1994]. On the two-dimensional mixed-symmetry three-strand Iwahori--Hecke representation $S^{(2,1)}$ over $R$ associated with [the baryon-octet weight diagram](#prop:baryon-octet-decomposition) and [the symmetric Borromean channel](#prop:borromean-decuplet) [@jimbo1986], write $J_2 := \rho_{(2,1)}(\sigma_1^2)$ and $J_3 := \rho_{(2,1)}(\sigma_2 \sigma_1^2 \sigma_2)$ for the Jucys--Murphy braid-twist operators:
 
 1. (Flavour-rank $\delta_F = 3$ cup-cap quasi-idempotents and exact octet annihilation.) *In $\mathrm{End}_R(R^3)$, one has*
    $$
@@ -23,7 +23,7 @@ Let $R$ be a commutative ring. On the three-flavour neutral quark--antiquark mod
        d_1(0) - d_8 = -2\Delta_s,
      $$
      *independently of $\kappa_{\mathrm{blob}}$, fixing ideal quark-flavour separation ($m_\omega^2 = m_0$, $m_\phi^2 = m_0 + 2\Delta_s$) with zero free mixing parameters.*
-   - *In the pseudoscalar channel ($g_C = 1$), the cleared trace excess, top-exterior lift above the ideal product $9 m_0(m_0 + 2\Delta_s)$, and singlet--octet diagonal difference satisfy*
+   - *In the pseudoscalar channel ($g_C = 1$), the cleared trace excess, determinant lift above the ideal product $9 m_0(m_0 + 2\Delta_s)$, and singlet--octet diagonal difference satisfy*
      $$
        \bigl(d_8 + d_1(1)\bigr) - (6 m_0 + 6 \Delta_s) = 9 \kappa_{\mathrm{blob}}, \qquad
        d_8\,d_1(1) - e_{81,\mathrm{cl}}^2 = 9 m_0(m_0 + 2\Delta_s) + 9 \kappa_{\mathrm{blob}}(3 m_0 + 4 \Delta_s), \qquad

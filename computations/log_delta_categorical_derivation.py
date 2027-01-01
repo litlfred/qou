@@ -186,11 +186,11 @@ def main() -> int:
             results.setdefault(weight_form, {})[atom] = {
                 "m_predicted": fmt(m),
                 "B_AME": fmt_datum(B, _AME_SIG[atom]),
-                "ratio": float(ratio),
-                "log_abs_ratio": float(log_abs_ratio),
+                "ratio": float(ratio),  # float64-ok: frozen witness JSON float field (zero-drift)
+                "log_abs_ratio": float(log_abs_ratio),  # float64-ok: frozen witness JSON float field (zero-drift)
             }
-            print(f"  {atom:<6} {weight_form:<14} {float(m):>14.4f} {float(B):>12.4f} "
-                  f"{float(ratio):>10.4f} {float(log_abs_ratio):>10.4f}")
+            print(f"  {atom:<6} {weight_form:<14} {mp.nstr(m, 8):>14} {mp.nstr(B, 8):>12} "
+                  f"{mp.nstr(ratio, 6):>10} {mp.nstr(log_abs_ratio, 6):>10}")
         print()
 
     # Per-weight-form cross-atom variance test
@@ -199,11 +199,11 @@ def main() -> int:
         if len(ratios) >= 2:
             rmin = min(abs(r) for r in ratios)
             rmax = max(abs(r) for r in ratios)
-            mom = rmax / rmin if rmin > 0 else float("inf")
+            mom = rmax / rmin if rmin > 0 else mp.inf
             mean_log = sum(r["log_abs_ratio"] for r in atom_data.values()) / len(atom_data)
             atom_data["__stats__"] = {
-                "max_over_min": float(mom),
-                "mean_log_abs_ratio": float(mean_log),
+                "max_over_min": float(mom),  # float64-ok: frozen witness JSON float field (zero-drift)
+                "mean_log_abs_ratio": float(mean_log),  # float64-ok: frozen witness JSON float field (zero-drift)
             }
     builder.add_data("unified_formula_per_weight_form", results)
     builder.add_data("canonical_status", "canonical-with-empirical-assignment")
@@ -215,7 +215,7 @@ def main() -> int:
 
     # Verdict
     best_wf = min(("y_lambda", "w_lambda", "identity"),
-                   key=lambda w: results[w].get("__stats__", {}).get("max_over_min", float("inf")))
+                   key=lambda w: results[w].get("__stats__", {}).get("max_over_min", mp.inf))
     best_mom = results[best_wf]["__stats__"]["max_over_min"]
     builder.add_data("best_weight_form", best_wf)
     builder.add_data("best_max_over_min", best_mom)

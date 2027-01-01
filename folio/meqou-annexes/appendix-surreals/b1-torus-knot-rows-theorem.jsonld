@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-torus-links-not-hyperbolic",
     "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume",
-    "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-invariants"
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero"
   ],
   "cites": [
     "references/kashaev-tirkkonen2014",

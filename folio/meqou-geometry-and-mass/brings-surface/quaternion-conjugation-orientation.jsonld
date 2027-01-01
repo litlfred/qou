@@ -13,10 +13,6 @@
   "label": "prop:quaternion-conjugation-orientation",
   "kind": "proposition",
   "title": "Quaternion conjugation, orientation and the cone chirality",
-  "uses": [
-    "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation",
-    "papers/meqou-annexes/blocks/prop-complex-volume-sign-placement"
-  ],
   "tags": [
     "brings-surface",
     "quaternions",

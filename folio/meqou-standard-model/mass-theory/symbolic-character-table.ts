@@ -5,7 +5,7 @@ export default proposition({
   renamedFrom: ["conj:symbolic-character-table"],
   lean: { ref: "qou:QOU.SchurWeyl.SigmaOneTrace.trace_sigmaOne_mul", validation: "not_checked" },
   title: "Symbolic single-generator character table $\\chi_\\lambda(\\sigma)$",
-  uses: ["prop:wedderburn-trace-identity"],
+  uses: ["meqou-foundations:prop:hecke-wedderburn-trace-normalisation"],
   tags: ["character", "seminormal", "symbolic", "partition", "self-conjugate"],
   authorNotes: [
     { kind: "status", date: "2026-12-18", body: "Promoted to a proposition, with the [3,1,1] pair and triple characters split off as conj:symbolic-character-table-pairs (owner card \"Split: promote \u03c31 part, keep pairs\", 2026-12-18, bean qou-skf0). The new Lean `QOU.SchurWeyl.SigmaOneTrace` (over any commutative ring, no Matrix) proves that the trace of Hoefsmit's operator for \u03c31 is the tableau count r q \u2212 k q^{-1} (`trace_sigmaOne`), closing the gap of the 2026-12-11 note. `trace_sigmaOne_mul` gives the division-free factorisation tr \u00b7 (q^2 \u2212 1) = (r q^2 \u2212 k)(q \u2212 q^{-1}) for every shape, and `trace_sigmaOne_selfConj` gives c_\u03bb = #SYT/2 for self-conjugate shapes." },

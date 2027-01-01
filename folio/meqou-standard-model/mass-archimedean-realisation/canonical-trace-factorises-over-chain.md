@@ -44,7 +44,7 @@ binding arc's bond constants (measured there in $H_6$) to all sixty digits.
 
 **Consequence for the binding gap**
 
-The [linear-chain closed form](#thm:markov-trace-factorization)
+The [linear-chain closed form](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)
 $B_{\mathrm{sym}} = a\,[(Z-1)L_{pp} + L_{pn} + (N-1)L_{nn}]$, which the proof
 of that result took as its *named structural input*, is a
 corollary of the topology: connected sum $\Rightarrow$ multiplicative trace

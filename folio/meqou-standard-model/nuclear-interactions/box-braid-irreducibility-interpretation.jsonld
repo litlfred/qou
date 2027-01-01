@@ -14,14 +14,14 @@
   "kind": "remark",
   "title": "Box-braid vertex structure and suppression of neutrino decay",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-box-braid-irreducibility",
+    "papers/meqou-foundations/blocks/prop-positive-full-twist-braid-minimality",
     "papers/meqou-standard-model/blocks/def-confined-particle",
     "papers/meqou-standard-model/blocks/ex-photon-wavefront",
     "papers/meqou-standard-model/blocks/rem-force-knot-identification",
     "papers/meqou-standard-model/blocks/rem-electron-immortality",
     "papers/meqou-standard-model/blocks/rem-unmapped-torus-knots"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-box-braid-irreducibility",
+  "interprets": "papers/meqou-foundations/blocks/prop-positive-full-twist-braid-minimality",
   "tags": [
     "neutrino",
     "stability",

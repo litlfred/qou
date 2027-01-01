@@ -17,7 +17,7 @@ $$
 
 *Tied operators enter the filtration together at the level of their common energy. The filtration is well-defined under degeneracy.*
 
-*Write the Markov trace in Wedderburn form, $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$, and let $\mathrm{lev}(\lambda)$ be the index $\ell$ with $E(\lambda, q) = E_\ell(q)$. A closed braid $K$ with Hecke algebra image $x_K \in H_n(R, q)$ is **confined at level $\ell$ at $q$** if $\ell$ is the highest index of a block on which the trace of $x_K$ has a nonzero term:*
+*Write the Markov trace in Wedderburn form, $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$, and let $\mathrm{lev}(\lambda)$ be the index $\ell$ with $E(\lambda, q) = E_\ell(q)$. A closed braid $K$ with :refterm[Hecke normal form]{#meqou-foundations:hecke-normal-form} $x_K \in H_n(R, q)$ is **confined at level $\ell$ at $q$** if $\ell$ is the highest index of a block on which the trace of $x_K$ has a nonzero term:*
 
 $$
   \ell(K, q) \;:=\; \max\{\mathrm{lev}(\lambda) : \lambda \vdash n,\; y_\lambda\, \chi^\lambda(x_K) \neq 0\},
@@ -28,10 +28,10 @@ $$
 The level is read from the trace and not from membership in the filtration, because the image of a braid is invertible and so lies in $J^\ell(q)$ only when $J^\ell(q)$ is the whole algebra ([all braids have the same membership level](#prop:confinement-level-all-braids)).
 
 **Per-atom truncation $k_{\max}(K, q)$.**
-*The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it per atom-word $K$ at $q$. It is the smallest $k$ such that the Hecke element $x_K$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:*
+*The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it per atom-word $K$ at $q$. It is the smallest $k$ such that the NF $x_K$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:*
 
-1. *Evaluate the Hecke image $x_K \in H_{n(K)}(q)$.*
+1. *Compute the NF $x_K \in H_{n(K)}(q)$.*
 2. *Determine the maximal $k \leq n(K)$ such that the operator $x_K$ has a nonzero projection on some Wedderburn block $\lambda \vdash k$ with $d_\lambda \geq 2$.*
 3. *Set $k_{\max}(K, q)$ to this value.*
 
-*Non-magic atoms typically have small $k_{\max}$. Magic configurations have larger $k_{\max}$ because shell closure forces additional operator content. One computes this once per atom-word and witnesses it as part of $K$'s reduced Hecke data.*
+*Non-magic atoms typically have small $k_{\max}$. Magic configurations have larger $k_{\max}$ because shell closure forces additional operator content. One computes this once per atom-word and witnesses it as part of $K$'s NF data.*

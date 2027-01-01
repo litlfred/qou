@@ -403,6 +403,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "8a5e1552dd37",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [

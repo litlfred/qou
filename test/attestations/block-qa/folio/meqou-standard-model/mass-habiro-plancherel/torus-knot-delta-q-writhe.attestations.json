@@ -89,6 +89,22 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Statement is q^w - q^-w = h[w]_q (balanced), torus_deltaQ_eq_h_qbracket; torus case in particular."
+      },
+      {
+        "field_hash": {
+          "md": "122fa36a38c1",
+          "ts": "929c0960a7c1",
+          "lean": "17fd4b199335",
+          "lean_statement": "c23044f0db73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

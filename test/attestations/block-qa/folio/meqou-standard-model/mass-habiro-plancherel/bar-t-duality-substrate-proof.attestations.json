@@ -569,6 +569,20 @@
         "reviewed_at": "2026-12-07T18:33:09Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "New sorry-free theorem QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_descartes in bar-t-duality-substrate.lean (ordered field K): zOf s^-1 = -zOf s, r(z)=0 iff z=-1, r(-z)=0 iff z=1, p(z)>0, -4p^3-27r^2<0; plus zOf_eq_neg_one_iff (z=-1 iff s^2+s-1=0) and weierR_factor. Matches proof steps (1) and (3) in the z variable. Not formal: the j=1728 evaluation and the band-maximality sentence. Requires lean.ref repoint from bar_t_duality_substrate."
+      },
+      {
+        "field_hash": {
+          "md": "66b790ee16f7",
+          "ts": "f14dc4daab52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

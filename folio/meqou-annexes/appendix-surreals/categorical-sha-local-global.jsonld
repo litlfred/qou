@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The monoidal localisation kernel as a local--global invariant",
   "uses": [
-    "papers/meqou-annexes/blocks/def-categorical-mordell-weil"
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-categorical-mordell-weil",
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
   "tags": [
     "localisation-kernel",
     "local-global",

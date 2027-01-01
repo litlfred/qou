@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Symbolic single-generator character table $\\chi_\\lambda(\\sigma)$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity"
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-symbolic-character-table"

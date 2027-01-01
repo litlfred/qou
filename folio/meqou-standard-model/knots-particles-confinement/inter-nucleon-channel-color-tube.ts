@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
+export default definition({
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner card tap 2027-01-01 19:27:13Z, \"Yes, seven; N46 one waits\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMPyPu1Uriaj5NtVuDurG8f2), under the one-rule relabelling of the same day; old text in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-mass-loose/`. The block defines a family of crossing weights with free colour-pair weights (audit 2026-11-28: an ansatz, not a conjecture); production uses only its uniform-flavor projection, and the accuracy row that cites it is already Selected. The Bring / S5-SO(3) derivation, the diagnostics and the open questions moved to rem:inter-nucleon-channel-color-tube-reading. Beans qou-abke, qou-4hp0. No number changed." },
     { kind: "status", date: "2026-12-15", body: "Braid side proved as prop:colour-weighted-channel-collapse: any colour-weighted crossing with weights summing to 1 is σ − w·h, w = W₋ + W₀/2, and it is fixed by σ ↔ σ⁻¹ exactly when W₊ = W₋ (h not a zero divisor). Checked against the Casimir-connection definition of the colour-tube monodromy (PR #14962, open): that definition supplies a B₃ action on colour space, not the weights W_{c₁c₂}(F₁,F₂), and it is not yet known to commute with the strand braidings, so the weights stay undefined and the block stays a conjecture (tier T3). Braid-pullback series, brief I (owner \"work newly tractable\", 2026-12-15)." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward link to a later chapter; the clause already gives the plain meaning (the trace-averaged weight of the pn crossing); original wording: \"([trace average](#lem:pn-crossing-trace-average))\"." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: NOT-A-CONJECTURE (ansatz with free weights). Class = any probability weight on 9 colour pairs; satisfied by uniform 1/9 (file says so). With 9 free weights per flavour pair, choosing W against binding data would be a fit.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
@@ -24,8 +25,9 @@ export default conjecture({
     },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([Existence of the atom-word for any (Z, N)](#prop:atom-word-exists))" },
   ],
-  label: "conj:inter-nucleon-channel-color-tube",
-  title: "Inter-nucleon Hecke channel assignment from Bring color-tube weighting",
+  label: "def:inter-nucleon-channel-color-tube",
+  renamedFrom: ["conj:inter-nucleon-channel-color-tube"],
+  title: "The colour-tube weighted inter-nucleon Hecke channel assignment",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.InterNucleonChannelColorTube",
     validation: "not_checked",

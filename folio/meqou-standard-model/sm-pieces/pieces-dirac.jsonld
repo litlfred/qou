@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-pieces-dirac",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pieces-dirac",
+  "kind": "prose",
+  "title": "The Dirac operator",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-koszul-dirac"
+  ],
+  "text": "pieces-dirac.md",
+  "provenance": "authored"
+}

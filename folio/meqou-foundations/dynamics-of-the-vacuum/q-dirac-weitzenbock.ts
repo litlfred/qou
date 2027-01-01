@@ -13,7 +13,6 @@ export default proposition({
     "prop:dq-square-varying-parameter",
     "def:odd-dirac-operator",
     "thm:odd-dirac-square-laplacian",
-    "meqou-geometry-and-mass:conj:categorical-lichnerowicz",
   ],
   proofs: ["prf:q-dirac-weitzenbock"],
   authorNotes: [

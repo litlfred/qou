@@ -37,6 +37,22 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against MathlibExt/QuantumCasimir/NotSymmetric.lean :: quantum_modules_no_symmetry over [CommRing A] [Nontrivial A] under Good A q a d: Rep_q is tensor-closed, admits no SymmetricCategory structure, admits no fully faithful monoidal functor to any symmetric monoidal category, and is never monoidally equivalent to Rep_{q=1} over any [CommRing B].",
         "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
+      },
+      {
+        "field_hash": {
+          "md": "884727b5215b",
+          "ts": "32d616f13159",
+          "lean": "5f0cc7540c50",
+          "lean_statement": "bbf401c2268b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

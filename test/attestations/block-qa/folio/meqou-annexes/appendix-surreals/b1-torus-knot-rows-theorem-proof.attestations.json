@@ -77,6 +77,20 @@
         },
         "reviewed_tree": "81e32d0151bfc08d29ab2a777052f31bb66b58a4",
         "evidence": "Read again after merging main, which only changed the sentence on hyperbolic knots to link thm:complex-volume-finite-volume. The torus-knot items, their proof and the Lean statement b1_torus_knot_rows are as reviewed before. Not compiled in this review."
+      },
+      {
+        "field_hash": {
+          "md": "7f970657eb61",
+          "ts": "dd920b78dd41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

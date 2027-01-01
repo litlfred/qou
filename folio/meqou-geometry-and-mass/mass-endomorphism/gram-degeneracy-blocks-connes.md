@@ -74,7 +74,7 @@ Vazeille Temperley and Elliott H. Lieb \cite{temperley-lieb1971}. Second, spectr
 Standard Model geometries \cite{chamseddine-connes-1997} posit a semisimple finite
 algebra $\mathbb{C} \oplus \mathbb{H} \oplus M_3(\mathbb{C})$ with a faithful trace by
 stipulation; here the derivation starts on $H_n(q)$ at real $q_0 > 1$, proves that
-the Markov parameter $z = q^3/(q^2+1)$ forces a non-trivial radical $\ker G \neq \{0\}$ of the Gram pairing for $n \ge 3$, and uses Rieffel's kernel criterion so
+the Markov parameter $z = q^3/(q^2+1)$ forces $\det G = 0$ for $n \ge 3$, and uses Rieffel's kernel criterion so
 that state-space metric finiteness dynamically forces the projection
 $H_n(q) \twoheadrightarrow TL_n(q)$.
 

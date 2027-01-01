@@ -1,4 +1,4 @@
-*Let $S$ be a ring, possibly non-commutative, such as a ring of endomorphism-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry [$q$-flat connections](#speculative-open-problems:def:q-flat-connection) $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) = \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is*
+*Let $S$ be a ring, possibly non-commutative, such as a ring of matrix-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry [$q$-flat connections](#speculative-open-problems:def:q-flat-connection) $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) = \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is*
 
 $$
   K = \sigma_2(A_1)\,A_2 - \sigma_1(A_2)\,A_1 \in S .
@@ -12,10 +12,10 @@ $$
 
 *so $K$ annihilates every section flat in both directions.*
 
-*(b) Germ commutator. At a point $p$, let two independent [observations](#def:observation) have probe increments $\delta q_1, \delta q_2 \in S$ fixed by both coefficient shifts, and take the germ connection $A_i = 1 + \delta q_i$. Then its curvature is the commutator of the observations, which is also the transport defect around the parallelogram they span:*
+*(b) Germ commutator. At a point $p$, let two independent [observations](#def:observation) have probe directions $w_1, w_2 \in S$ fixed by both coefficient shifts, and take the germ connection $A_i = 1 + w_i$. Then its curvature is the commutator of the observations, which is also the transport defect around the parallelogram they span:*
 
 $$
-  K \;=\; [\delta q_1,\, \delta q_2] \;=\; F_q, \qquad F_q = (1 + \delta q_1)(1 + \delta q_2) - (1 + \delta q_2)(1 + \delta q_1).
+  K \;=\; [w_1,\, w_2] \;=\; F_q, \qquad F_q = (1 + w_1)(1 + w_2) - (1 + w_2)(1 + w_1).
 $$
 
 This is the formal core of the two-observer parallelogram
@@ -24,10 +24,10 @@ local disagreement between two observers *is* the curvature of the
 $q$-flat connection on the infinitesimal loop they trace. Two structural
 consequences follow.
 
-1. **Agreement $\iff$ flatness.** The observers agree
-   ($[\delta q_1, \delta q_2] = 0$) iff the curvature vanishes,
-   $K = F_q = 0$, the boson / $q$-flat case.
+1. **Agreement $\iff$ flatness.** The directions commute
+   ($[w_1, w_2] = 0$) iff $K = F_q = 0$, the $q$-flat case. If $S$ acts faithfully
+   on the states, this says that the observers agree on every state.
 2. **Antisymmetry.** Swapping the two observers negates the curvature,
    $F_q \mapsto -F_q$: the curvature is a genuine $2$-form on the loop.
 
-Whether the non-cocommutativity of the Hopf structure generically forces $F_q \neq 0$ for fermionic observations is the [observer-disagreement conjecture](#conj:germ-commutator-q-curvature-conjecture).
+For probes that are combinations of two neighbouring crossings, [a determinant decides](#prop:germ-commutator-determinant) whether $F_q \neq 0$. In some larger probe spaces independence of the two directions is not enough. In the probe space $W_1$ of [electromagnetic observation](#rem:observation-photon-probe) it is: there, independent directions never commute.

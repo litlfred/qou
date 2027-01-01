@@ -150,6 +150,32 @@ export default chapter({
       ],
     }),
 
+    // ── Split-strand algebra, mixing phases, and invariant forms (qou-axp1 Tranche A7) ──
+    section({
+      title: "Split-strand algebra, mixing phases, and invariant forms",
+      label: "sec:split-strand-algebra-and-mixing",
+      blocks: [
+        "split-strand-algebra-intro",
+        "unitary-rephasing-quartet-obstruction",
+        "unitary-rephasing-quartet-obstruction-proof",
+        "q-parabolic-pair-family",
+        "q-parabolic-pair-family-proof",
+        "s3-commutant-trace-free-degeneracy",
+        "s3-commutant-trace-free-degeneracy-proof",
+        "split-bundle-levi-sign-involution",
+        "split-bundle-ladder-pair-operators",
+        "split-bundle-ladder-pair-operators-proof",
+        "split-bundle-block-neutral-projector",
+        "split-bundle-block-neutral-projector-proof",
+        "swap-symmetric-quartic-flat-direction",
+        "swap-symmetric-quartic-flat-direction-proof",
+        "braid-swap-split-bundle-ratio",
+        "braid-swap-split-bundle-ratio-proof",
+        "s5-twisted-bilinear-form-lengths",
+        "s5-twisted-bilinear-form-lengths-proof",
+      ],
+    }),
+
     section({
       title: "Задачи: geometric, $p$-adic and finite-field realisations",
       label: "sec:models-qou-zadachi",
@@ -191,5 +217,34 @@ export default chapter({
     // PART B lives in archimedean-universe/ (same chapter number 5).
     // The pipeline resolves blocks from that directory's own manifest.
     // ═══════════════════════════════════════════════════════════════════
+    section({
+      title: "Coxeter folding, Jucys--Murphy spectra, and classical channel shares",
+      label: "sec:coxeter-folding-jucys-murphy-and-classical-shares",
+      blocks: [
+        "coxeter-folding-jucys-murphy-intro",
+        "coxeter-diagram-involution-fixed-subgroup",
+        "coxeter-diagram-involution-fixed-subgroup-proof",
+        "hecke-diagram-fold-half-twist",
+        "hecke-diagram-fold-half-twist-proof",
+        "hecke-one-dimensional-exchange-channels",
+        "hecke-one-dimensional-exchange-channels-proof",
+        "hecke-braid-inversion-markov-trace-law",
+        "hecke-braid-inversion-markov-trace-law-proof",
+        "positive-full-twist-braid-minimality",
+        "positive-full-twist-braid-minimality-proof",
+        "hecke-jucys-murphy-central-spectrum",
+        "hecke-jucys-murphy-central-spectrum-proof",
+        "jucys-murphy-c2-specht-regular-trace",
+        "jucys-murphy-c2-specht-regular-trace-proof",
+        "demazure-fiber-principal-specialisation",
+        "demazure-fiber-principal-specialisation-proof",
+        "standard-channel-share-upper-bound",
+        "standard-channel-share-upper-bound-proof",
+        "channel-shares-classical-limit",
+        "channel-shares-classical-limit-proof",
+        "primitive-eighth-root-hecke-order",
+        "primitive-eighth-root-hecke-order-proof",
+      ],
+    }),
   ],
 });
