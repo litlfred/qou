@@ -19,8 +19,8 @@ two-torsion. A class that `τ` fixes cannot do that.
 * `mu_independent`, `tau_independent`: if `2[ω]` has infinite order in the pre-Bloch group of `L[ω]`, then a relation
   `n · 2[ω] = m · c` with the class `c` of `R⁴L` or `R⁶L` has `n = 0`.
 
-That `2[ω]` has infinite order is the one archimedean step. It is `nsmul_fig8Class_eq_zero` in
-`QOU.Transcendental.MassTheory.FigureEightClassIndependence`, for every ring with a map to `ℂ`.
+That `2[ω]` has infinite order is the one archimedean step. By `infinite_order_of_map` it is enough to know it at one value of `ω`.
+`QOU.Transcendental.MassTheory.FigureEightClassIndependence` takes the sixth root of unity in `ℂ`.
 -/
 
 namespace QOU.Archimedean.FigureEightClassIndependence
@@ -135,6 +135,18 @@ theorem two_nsmul_fig8Class_of_fixed (τ : F →+* F) {ω : F} (h : ω ^ 2 - ω 
   rw [mul_comm, mul_zsmul, two_zsmul, smul_add]
   nth_rewrite 1 [← e']
   exact neg_add_cancel _
+
+/-- **Infinite order passes back along a ring map.** If `φ : F → K` carries `ω` to `ζ` and no multiple of `2[ζ]` vanishes, then no
+multiple of `2[ω]` vanishes. -/
+theorem infinite_order_of_map (φ : F →+* K) {ω : F} {ζ : K} (h : ω ^ 2 - ω + 1 = 0) (hφ : φ ω = ζ)
+    (hinf : ∀ k : ℕ, k ≠ 0 → k • fig8Class ζ ≠ 0) (k : ℤ) (e : k • fig8Class ω = 0) : k = 0 := by
+  have e1 := congrArg (mapP φ) e
+  rw [map_zsmul, map_zero, mapP_fig8Class φ h, hφ] at e1
+  by_contra hk
+  refine hinf _ (Int.natAbs_ne_zero.2 hk) ?_
+  rcases Int.natAbs_eq k with h5 | h5
+  · rw [h5, natCast_zsmul] at e1; exact e1
+  · rw [h5, neg_smul, natCast_zsmul, neg_eq_zero] at e1; exact e1
 
 /-! ### The classes of `R⁴L` and `R⁶L` -/
 
