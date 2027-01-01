@@ -21,7 +21,7 @@
     "nuclear-binding",
     "edge-share"
   ],
-  "leanRef": "qou:QOU.Nuclear.EdgeShareRulesClosedQuartet.oneCell_reproduces_iff",
+  "leanRef": "qou:QOU.Nuclear.EdgeShareRulesClosedQuartet.closed_tetrahedron_share",
   "text": "edge-share-closed-tetrahedron.md",
   "provenance": "authored"
 }

@@ -76,7 +76,7 @@ After:
 > The jump from the bulk value to $z$ at one cell is a count-based choice. On a single tetrahedron it is [not compatible with the trace of the closed quartet](#prop:edge-share-closed-tetrahedron) unless $q = 1$.
 
 New block `prop:edge-share-closed-tetrahedron`, title "The trace of the closed tetrahedron forces the edge share one half",
-Lean `QOU.Nuclear.EdgeShareRulesClosedQuartet.oneCell_reproduces_iff`:
+Lean `QOU.Nuclear.EdgeShareRulesClosedQuartet.closed_tetrahedron_share`:
 
 > Work over an ordered commutative ring with a unit $q > 0$, and put $d = q + q^{-1}$. Let four strands close to the vacuum in the two-dimensional Temperley–Lieb module, with one bond for each pair of strands, where the bond of two strands that are not neighbours is a neighbouring bond carried across by the braiding. Let $T$ be the trace of the sum of the six bonds on this module. Then:
 >
@@ -86,7 +86,7 @@ Lean `QOU.Nuclear.EdgeShareRulesClosedQuartet.oneCell_reproduces_iff`:
 >
 > *Proof.* (1) In the basis of the two planar pairings the six bonds send $(x, y)$ to $(3d\,x - (q-q^{-1})^2 y,\; -(q-q^{-1})^2 x + 3d\,y)$, so $T = 6d$. Six full bonds act as $6d$, with trace $12d$. Since $d > 0$, the equation $6d = s \cdot 12d$ holds exactly when $2s = 1$. (2) $(2z - 1)(q^2+1) = 2q^3 - q^2 - 1 = (q-1)(2q^2+q+1)$, and $q^2 + 1$ and $2q^2 + q + 1$ are positive. (3) For $q \ge 1$ the same identity gives $2z \ge 1$. If $2s = 1$, then $1 = 8s^3 = 8z^2 = 2(2z)^2 \ge 2$, a contradiction. $\square$
 >
-> **Reading.** That the edge shares of a nucleus should reproduce this trace on a free tetrahedron is not derived. With that requirement both rules are excluded for $q > 1$.
+> **Reading.** Two things are not derived: that the pair weight of a bond is a full bond, and that the edge shares of a nucleus reproduce this trace on a free tetrahedron. With both requirements the two rules are excluded for $q > 1$.
 
 ### 4.2 Edge share with the exponent √2
 

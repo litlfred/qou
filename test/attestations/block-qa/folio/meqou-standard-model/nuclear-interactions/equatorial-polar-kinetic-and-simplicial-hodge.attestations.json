@@ -104,6 +104,21 @@
         "reviewed_at": "2026-12-26T08:12:06.296626Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Stale cause 7f4f32dad77: cite key woronowicz1987 -> woronowicz1987-twisted-su2 in .md and Lean comments only. Re-checked all four items against lean/QOU/FluidDynamics/EquatorialPolarKineticAndSimplicialHodge.lean: package :553 (kinetic cancellation, lock excess, jet, glued trace, one-cell jump, K4 gap 4); remaining parts in the same file: polar_twisted_leibniz_factorization :180, stationary_envelope_dirichlet_eq_laplacian :221 (r*=r, ω_U=0), simplicial_hodge_general_face_grading :285, simplicial_surface_fraction_danielewicz_cleared :334, pionSphere_vs_fccPauli_kinetic_cube_ratio :356 (2,3,m_p,m_pi nonZeroDivisors as stated), oneCellEdgeShare_disjoint_split_and_excess_cleared :395 (conj OneCellEdgeShareRule as explicit hypothesis, as stated), threeStrandPortCap_interior_deg_six_le_half :434 (ThreeStrandPortCap class = 'any port cap'), garland/k3/k4 :460-502. No hidden hypothesis. Proof md explains each item. Compiled lean-direct; #print axioms of package, cube ratio, port cap, stationary: standard only."
+      },
+      {
+        "field_hash": {
+          "md": "38cd35babf27",
+          "ts": "7b71fa7012d1",
+          "lean": "c5df52b4efca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "cold-reviewer-bond-share-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "5aa9d7f61af7b99683880e82a6fd79e601f351c5",
+        "evidence": "Only the one-cell rule's link label changed from conj to def; statement, proof narrative and Lean otherwise unchanged and still agree."
       }
     ]
   }

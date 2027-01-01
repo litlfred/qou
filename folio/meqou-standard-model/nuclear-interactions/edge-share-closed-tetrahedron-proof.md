@@ -1,8 +1,8 @@
 In a single tetrahedron every edge lies in exactly one cell, so a rule that only counts cells gives all six edges the same share, and one trace is enough to fix it.
 
-(1) In the basis of the two planar pairings the sum of the six bonds sends $(x, y)$ to
+(1) Each neighbouring bond has trace $d$: in the basis of the two planar pairings it multiplies one of them by $d$ and sends the other to a multiple of that one. A carried bond is conjugate to a neighbouring bond, so its trace is also $d$, and the six bonds together have trace $6d$. In full, in the basis of the two planar pairings the sum of the six bonds sends $(x, y)$ to
 $$\bigl(3d\,x - (q-q^{-1})^2\,y,\;\; -(q-q^{-1})^2\,x + 3d\,y\bigr).$$
-Its trace is $3d + 3d = 6d$. Six full bonds act as the scalar $6d$ on a module of rank two, with trace $12d$. The condition on the share is therefore $6d = 12d\,s$. Since $q$ and $q^{-1}$ are positive, so is $d$, and the condition is $2s = 1$.
+The braiding changes the entries of this map, but not its trace $3d + 3d = 6d$. Six full bonds act as the scalar $6d$ on a module of rank two, with trace $12d$. The condition on the share is therefore $6d = 12d\,s$. Since $q$ and $q^{-1}$ are positive, so is $d$, and the condition is $2s = 1$.
 
 (2) Every edge lies in one tetrahedron, so the one-cell rule gives $s = z$. From $z(q^2+1) = q^3$,
 $$(2z - 1)(q^2+1) = 2q^3 - q^2 - 1 = (q-1)(2q^2+q+1).$$

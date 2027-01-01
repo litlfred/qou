@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-edge-share-closed-tetrahedron"
   ],
-  "leanRef": "qou:QOU.Nuclear.EdgeShareRulesClosedQuartet.oneCell_reproduces_iff",
+  "leanRef": "qou:QOU.Nuclear.EdgeShareRulesClosedQuartet.closed_tetrahedron_share",
   "text": "edge-share-closed-tetrahedron-proof.md",
   "provenance": "authored"
 }

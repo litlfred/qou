@@ -14,6 +14,7 @@ a trace `τ` that does not change under braiding (`QuartetCellShareInvariant`).
   reproduces the trace exactly when `q = 1` (`oneCell_reproduces_iff`).
 * `uncapped_not_reproduces`: the uncapped Markov power gives `s³ = z²` (exponent `4/6`). It does not reproduce the
   trace for any `q ≥ 1`, not even at `q = 1`.
+* `closed_tetrahedron_share`: the three statements together.
 
 That a share of the binding network should reproduce this trace is a reading. What is proved is that the two
 rules are not compatible with it. No measured value enters.
@@ -96,5 +97,18 @@ theorem uncapped_not_reproduces {q qi z s : R} (hq1 : 1 ≤ q) (hq : q * qi = 1)
     have : (2 * s) ^ 3 = 1 := by rw [h2, one_pow]
     linear_combination this - 8 * hs
   nlinarith [mul_self_nonneg (2 * z - 1)]
+
+/-- **The trace of the closed tetrahedron and the edge share.** The six bonds have trace `6 d` and six full bonds
+`12 d`; equal shares reproduce it exactly when `2 s = 1`; the one-cell share does so exactly when `q = 1`; the
+uncapped Markov power does so for no `q ≥ 1`. -/
+theorem closed_tetrahedron_share {q qi : R} (hq0 : 0 < q) (hq : q * qi = 1) :
+    (tau (bondSum q qi) = 6 * d q qi ∧
+      tau (fun v : R × R => (6 * d q qi * v.1, 6 * d q qi * v.2)) = 12 * d q qi ∧
+      ∀ s : R, Reproduces q qi s ↔ 2 * s = 1) ∧
+    (∀ z half s : R, z * (q ^ 2 + 1) = q ^ 3 → OneCellEdgeShareRule z half 1 s → (Reproduces q qi s ↔ q = 1)) ∧
+    (1 ≤ q → ∀ z s : R, z * (q ^ 2 + 1) = q ^ 3 → s ^ 3 = z ^ 2 → ¬ Reproduces q qi s) :=
+  ⟨⟨tau_bondSum q qi hq, tau_full q qi, fun _ => reproduces_iff hq0 hq⟩,
+    fun _ _ _ hz h => oneCell_reproduces_iff hq0 hq hz h,
+    fun hq1 _ _ hz hs => uncapped_not_reproduces hq1 hq hz hs⟩
 
 end QOU.Nuclear.EdgeShareRulesClosedQuartet

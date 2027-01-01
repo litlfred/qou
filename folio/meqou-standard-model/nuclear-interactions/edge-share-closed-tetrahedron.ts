@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:edge-share-closed-tetrahedron",
   title: "The trace of the closed tetrahedron forces the edge share one half",
-  lean: { ref: "qou:QOU.Nuclear.EdgeShareRulesClosedQuartet.oneCell_reproduces_iff" },
+  lean: { ref: "qou:QOU.Nuclear.EdgeShareRulesClosedQuartet.closed_tetrahedron_share" },
   uses: ["def:one-cell-edge-share-rule", "meqou-empirics:conj:edge-share-markov-power-uncapped"],
   tags: ["nuclear-binding", "edge-share"],
   authorNotes: [
