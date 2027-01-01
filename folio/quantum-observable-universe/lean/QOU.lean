@@ -6247,6 +6247,10 @@ import QOU.Observations.SDPRegimeSwitch
 import QOU.Observations.SecondOrderAdditive
 import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
+import QOU.Observations.NucleusTritonMissingGenerator
+import QOU.Observations.HeckeNormalForm
+import QOU.Observations.ShellFillingNecessity
+import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
 import QOU.Observations.StandardPartOfUniverse
