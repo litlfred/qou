@@ -15,7 +15,8 @@ strands are `W ⊗ L^x` and `V ⊗ L^y`.
 * `exterior_dual_iff`: for `k + l` odd, the odd exterior object is a dual of the even one exactly if `k x + l y = 0`. This is
   the equivalence under "Immediate consequences" of `def:standard-model`, for all degrees with an odd sum. The direction from
   the duality to the charges needs that the square `u` of the crossing of `L` with itself has `u ^ m - 1` a unit for every
-  `m ≠ 0`.
+  `m ≠ 0`. Over a field this says that `u` is not a root of unity, which is the clause on lines of `def:elementary-strand`.
+* `det_unit_iff`: under the same condition, the top exterior object is the unit object exactly if `k x + l y = 0`.
 * `exists_standardModel_exterior`: **S1** and **S2** for the explicit Standard Model, with the exterior objects themselves.
 -/
 
@@ -211,6 +212,44 @@ theorem exterior_dual_iff [Nontrivial R] {k l : ℕ} (hk : (D.strand j).k = k) (
   rw [← sum_dual_iff D i j hi hj g x y hk hl hkl hu]
   exact ⟨fun ⟨_⟩ => ⟨exactPairingCongr e.symm e'.symm⟩, fun ⟨_⟩ => ⟨exactPairingCongr e e'⟩⟩
 
+/-- The top exterior power of a strand is the unit object. -/
+theorem top_unit : Nonempty ((D.strandExterior j hj (D.strand j).k).obj ≅ 𝟙_ D.Cat) := by
+  obtain ⟨E, ⟨i⟩⟩ := (D.strand_hasTrivialDet j hj).det
+  let F := D.strandExterior j hj (D.strand j).k
+  exact ⟨{ hom := F.desc E.π E.anti
+           inv := E.desc F.π F.anti
+           hom_inv_id := F.uniq _ _ (by rw [← Category.assoc, F.fac, E.fac, Category.comp_id])
+           inv_hom_id := E.uniq _ _ (by rw [← Category.assoc, E.fac, F.fac, Category.comp_id]) } ≪≫ i⟩
+
+/-- **A power of the line is the unit object only if it is the power zero.** -/
+theorem power_unit_iff [Nontrivial R] (hu : ∀ m : ℤ, m ≠ 0 → IsUnit ((((D.χ g g ^ 2) ^ m : Rˣ) : R) - 1)) (z : ℤ) :
+    Nonempty (power D g z ≅ 𝟙_ D.Cat) ↔ z = 0 := by
+  refine ⟨fun ⟨i⟩ => by_contra fun hz => ?_, fun h => ⟨eqToIso (by rw [h]; rfl)⟩⟩
+  have h0 := eq_zero_of_charge (D.line_isLine g) (turn_linePower (L' := D.line g⁻¹) (line_turn D g) z) (hu z hz) i.inv
+  have h1 : 𝟙 (𝟙_ D.Cat) = 0 := by rw [← i.inv_hom_id, h0, zero_comp]
+  exact one_ne_zero (LinearMap.congr_fun (congrArg DualQuasiBialgebra.Comod.Hom.lin h1) (1 : R))
+
+include hi hj in
+/-- **The determinant of the charged strands is trivial exactly if the charges add to zero**: the top level `k + l` of the
+exterior states of `(W ⊗ L^x) ⊕ (V ⊗ L^y)` is `L^(k x + l y)`. With `exterior_dual_iff` this is the equivalence of the
+duality in S1 with a trivial determinant. -/
+theorem det_unit_iff [Nontrivial R] {k l : ℕ} (hk : (D.strand j).k = k) (hl : (D.strand i).k = l)
+    (hu : ∀ m : ℤ, m ≠ 0 → IsUnit ((((D.χ g g ^ 2) ^ m : Rˣ) : R) - 1))
+    (E : SumStates (chargedScalar D j g x) (chargedScalar D i g y) (charged D j g x) (charged D i g y) (· = k + l)) :
+    Nonempty (E.obj ≅ 𝟙_ D.Cat) ↔ k * x + l * y = 0 := by
+  subst hk hl
+  obtain ⟨a⟩ := top_unit D j hj
+  obtain ⟨b⟩ := top_unit D i hi
+  let _ : Unique (Place (D.strand j).k (D.strand i).k (· = (D.strand j).k + (D.strand i).k)) :=
+    { default := ⟨(Fin.last _, Fin.last _), rfl⟩
+      uniq := fun p => Subtype.ext (Prod.ext (Fin.ext (by have := p.2; have := p.1.1.isLt; have := p.1.2.isLt; simp; omega))
+        (Fin.ext (by have := p.2; have := p.1.1.isLt; have := p.1.2.isLt; simp; omega))) }
+  have e : E.obj ≅ power D g ((D.strand j).k * x + (D.strand i).k * y) :=
+    E.iso (levelStates D i j hi hj g x y rfl rfl _) ≪≫ biproductUniqueIso _ ≪≫
+      whiskerRightIso ((a ⊗ᵢ b) ≪≫ λ_ _) _ ≪≫ λ_ _
+  rw [← power_unit_iff D g hu]
+  exact ⟨fun ⟨f⟩ => ⟨e.symm ≪≫ f⟩, fun ⟨f⟩ => ⟨e ≪≫ f⟩⟩
+
 /-- The states of the matter positions add to the even exterior object. -/
 noncomputable def matterIso {i j : Fin D.n} (gi : (D.strand i).Generic) (gj : (D.strand j).Generic) (g : D.G) (x y : ℤ) :
     (⨁ fun p : {p // Matter p} => generation D gi gj g x y p.1) ≅
@@ -238,7 +277,8 @@ the axioms of `Axioms`, with the charges `x = -2 k` and `y = 3 k`. In it, for th
 
 * the even and the odd exterior objects exist, and the matter and the antimatter states of a generation add to them;
 * the matter of the three generations is `G ⊞ G ⊞ G` for the even exterior object `G`;
-* for all charges `x`, `y`, the odd exterior object is a dual of the even one exactly if `3 x + 2 y = 0`. -/
+* for all charges `x`, `y`, the odd exterior object is a dual of the even one exactly if `3 x + 2 y = 0`, and so
+  is the top exterior object the unit object. -/
 theorem exists_standardModel_exterior {K : Type u} [CommRing K] (hK : IsField K) (s : Kˣ)
     (hs : ∀ m : ℕ, 0 < m → (s : K) ^ m ≠ 1) {k : ℤ} (hk : k ≠ 0) :
     ∃ D : UniverseDatum K, Observability D.model ∧
@@ -253,8 +293,9 @@ theorem exists_standardModel_exterior {K : Type u} [CommRing K] (hK : IsField K)
         (∀ E : States D i j g (-2 * k) (3 * k) (¬ Even ·), Nonempty (E.obj ≅ ⨁ fun p : {p // ¬ Matter p} => M p.1)) ∧
         (∀ E : States D i j g (-2 * k) (3 * k) Even,
           Nonempty ((⨁ fun _ : Fin 3 => ⨁ fun p : {p // Matter p} => M p.1) ≅ E.obj ⊞ E.obj ⊞ E.obj)) ∧
-        ∀ x y (E : States D i j g x y Even) (E' : States D i j g x y (¬ Even ·)),
-          Nonempty (ExactPairing E.obj E'.obj) ↔ 3 * x + 2 * y = 0 := by
+        (∀ x y (E : States D i j g x y Even) (E' : States D i j g x y (¬ Even ·)),
+          Nonempty (ExactPairing E.obj E'.obj) ↔ 3 * x + 2 * y = 0) ∧
+        ∀ x y (E : States D i j g x y (· = 3 + 2)), Nonempty (E.obj ≅ 𝟙_ D.Cat) ↔ 3 * x + 2 * y = 0 := by
   have unit_of : ∀ a : K, a ≠ 1 → IsUnit (a - 1) := fun a ha =>
     let ⟨b, hb⟩ := hK.mul_inv_cancel (sub_ne_zero.2 ha)
     .of_mul_eq_one b hb
@@ -287,10 +328,11 @@ theorem exists_standardModel_exterior {K : Type u} [CommRing K] (hK : IsField K)
     fun x y => ⟨⟨levelStates D _ _ (g _).two (g _).two c x y e3 e2 _⟩, ⟨levelStates D _ _ (g _).two (g _).two c x y e3 e2 _⟩⟩,
     fun E => ⟨E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _) ≪≫ (matterIso D (g _) (g _) c _ _).symm⟩,
     fun E => ⟨E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _) ≪≫ (antimatterIso D (g _) (g _) c _ _).symm⟩,
-    fun E => ?_, fun x y E E' => ?_⟩
+    fun E => ?_, fun x y E E' => ?_, fun x y E => ?_⟩
   · have e : (⨁ fun p : {p // Matter p} => generation D (g (0 : Fin 2)) (g (1 : Fin 2)) c (-2 * k) (3 * k) p.1) ≅ E.obj :=
       matterIso D (g _) (g _) c _ _ ≪≫ (E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _)).symm
     exact ⟨threeCopies _ ≪≫ biprod.mapIso e (biprod.mapIso e e)⟩
   · exact_mod_cast exterior_dual_iff D _ _ (g _).two (g _).two c x y e3 e2 (by decide) hg' E E'
+  · exact_mod_cast det_unit_iff D _ _ (g _).two (g _).two c x y e3 e2 hg' E
 
 end QOU.StandardModel
