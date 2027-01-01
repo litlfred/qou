@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:26:27Z",
- "generatedBy": "preview-index.yml run 53194490461",
+ "generatedAt": "2027-01-01T20:29:46Z",
+ "generatedBy": "preview-index.yml run 53195159124",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,6 +95,114 @@
  },
  "prs": [
   {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1c42cebcdc22c405c08efe30588b3e66a160a6d1",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-01T20:29:04Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22607,
+   "title": "notation-index-sync: mount the platform layers before the generator",
+   "stage": "ready",
+   "labels": [],
+   "head": "b262e793ed113f7f5d06b58db86224e170ad343a",
+   "branch": "claude/notation-index-sync-mounts-2027-01-01",
+   "updatedAt": "2027-01-01T20:29:02Z",
+   "createdAt": "2027-01-01T20:29:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "draft",
+   "labels": [],
+   "head": "a0e32899a8aaed11e7bbc4b34bf4eeef1c21517c",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T20:28:12Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 21533,
+   "title": "tnz6 b12: split the punctured-torus bundle citations (owner-approved)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e3c5a1d5db61dfc1b6bb013226d5a5cca3a85d52",
+   "branch": "claude/strangle-tnz6-b12",
+   "updatedAt": "2027-01-01T20:27:29Z",
+   "createdAt": "2026-12-29T11:03:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "a78271b2cfeeec07f497ecb1a2ee4a1228d3b0a9",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T20:27:18Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22606,
+   "title": "Settle twelve Standard Model and eightfold-way conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "5858d6df58ac70ba9ebe82a6997b3dfe7f78dcf2",
+   "branch": "claude/sm-annex-conjectures-2027-01-01",
+   "updatedAt": "2027-01-01T20:26:42Z",
+   "createdAt": "2027-01-01T20:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22605,
+   "title": "Four proofs cite the Jones\u2013Markov theorem for the trace weights",
+   "stage": "draft",
+   "labels": [],
+   "head": "75f55414850c80c4460a22e99643b389c8e8194c",
+   "branch": "claude/trace-weights-cite-jones-markov-2027-01-01",
+   "updatedAt": "2027-01-01T20:26:37Z",
+   "createdAt": "2027-01-01T20:26:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22604,
+   "title": "Relabel 4 leftover b9cj conjectures as remarks (readings and negative results)",
+   "stage": "ready",
+   "labels": [],
+   "head": "fad0e9674bc88cb57de3eb9f9441aeb7e2ab6950",
+   "branch": "claude/b9cj-cj04-cj06-remarks-2027-01-01",
+   "updatedAt": "2027-01-01T20:26:27Z",
+   "createdAt": "2027-01-01T20:26:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22557,
    "title": "Binding cost of a strand of any degree: Lean, probe and audit",
    "stage": "draft",
@@ -103,7 +211,7 @@
    ],
    "head": "e1ed6f94475dae0b936337a9ad14396e21e00bcf",
    "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T20:26:01Z",
+   "updatedAt": "2027-01-01T20:26:13Z",
    "createdAt": "2027-01-01T18:53:29Z",
    "author": "litlfred",
    "thread": {
@@ -154,21 +262,6 @@
    "createdAt": "2027-01-01T20:25:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22595,
-   "title": "The muon's eta factor is not a separate choice; drop its scorecard row",
-   "stage": "ready",
-   "labels": [],
-   "head": "f4e77a3ce6ae9681bd580af0b01cd7f901267154",
-   "branch": "claude/muon-eta-not-a-choice",
-   "updatedAt": "2027-01-01T20:24:05Z",
-   "createdAt": "2027-01-01T20:14:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
   },
   {
    "number": 22492,
@@ -277,75 +370,6 @@
    }
   },
   {
-   "number": 22598,
-   "title": "Cut three selected choices: Lean and audit (no label change)",
-   "stage": "ready",
-   "labels": [],
-   "head": "bbf40deb34d9b2dd28018a6ec527feadf311cb1c",
-   "branch": "claude/selected-choice-cuts-2027-01-01",
-   "updatedAt": "2027-01-01T20:18:31Z",
-   "createdAt": "2027-01-01T20:18:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22575,
-   "title": "Extended Bloch group over any commutative ring; Rogers relations on rational cuts",
-   "stage": "ready",
-   "labels": [],
-   "head": "dae061887ddeb5169750d050c5a55665dfbb21c6",
-   "branch": "claude/extended-bloch-any-ring-2027-01-01",
-   "updatedAt": "2027-01-01T20:18:04Z",
-   "createdAt": "2027-01-01T19:29:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
-   }
-  },
-  {
-   "number": 22597,
-   "title": "Nuclear backfill: words of photon vertices and the spin of one strand (4 results)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9d00f230a19e41e9292f6a195ae8ea72906cd340",
-   "branch": "claude/nuclear-kg-backfill-2027-01-01",
-   "updatedAt": "2027-01-01T20:16:37Z",
-   "createdAt": "2027-01-01T20:16:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
-   "number": 22596,
-   "title": "Lean: Heisenberg winding shift over any commutative ring",
-   "stage": "ready",
-   "labels": [],
-   "head": "96e42cb0be4695d87410c21c1c13a02f04342777",
-   "branch": "claude/heisenberg-winding-shift-2027-01-01",
-   "updatedAt": "2027-01-01T20:15:24Z",
-   "createdAt": "2027-01-01T20:15:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 22574,
-   "title": "Regenerate the notation indices on main, not in each PR",
-   "stage": "ready",
-   "labels": [],
-   "head": "cdb3cc3b53ef6a4820045aa54a917bfd324daf3d",
-   "branch": "claude/notation-index-sync-2027-01-01",
-   "updatedAt": "2027-01-01T20:14:30Z",
-   "createdAt": "2027-01-01T19:28:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22592,
    "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
    "stage": "ready",
@@ -445,21 +469,6 @@
    }
   },
   {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "51623d1d10fde66a70bb1cbbd64f6452ab721655",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T19:50:40Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
    "number": 22561,
    "title": "Habiro-Plancherel relabels: colour superconductivity, magic-A binding and the c_k recursion become readings (Jan 1 rule)",
    "stage": "ready",
@@ -472,21 +481,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "draft",
-   "labels": [],
-   "head": "3a73851416f412098669b1e5d79fda07c67cb96c",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T19:45:37Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
    }
   },
   {
@@ -643,21 +637,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e2b5f421df15b867f24607d0cf358b4dea6a2c6e",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T19:12:43Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
   },
   {
@@ -2018,24 +1997,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21533,
-   "title": "tnz6 b12: split the punctured-torus bundle citations (owner-approved)",
-   "stage": "ready",
-   "labels": [],
-   "head": "6a51de442b4264303e0b277f6b7dd6fe14a4e6a0",
-   "branch": "claude/strangle-tnz6-b12",
-   "updatedAt": "2026-12-29T11:03:37Z",
-   "createdAt": "2026-12-29T11:03:37Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
