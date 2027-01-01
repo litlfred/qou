@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barrett-westbury1993",
+  "type": "article",
+  "title": "Spherical Categories",
+  "author": [
+    {
+      "family": "Barrett",
+      "given": "John W."
+    },
+    {
+      "family": "Westbury",
+      "given": "Bruce W."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "number": "arXiv:hep-th/9310164",
+  "URL": "https://arxiv.org/abs/hep-th/9310164",
+  "note": "Checked against the arXiv API (arXiv:hep-th/9310164) on 2026-12-27: title, authors and year. Journal version: Adv. Math. 143 (1999) 357-375, doi:10.1006/aima.1998.1800. Not ingested into library/."
+}

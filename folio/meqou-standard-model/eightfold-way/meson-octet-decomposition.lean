@@ -182,12 +182,36 @@ theorem meson_octet_three {A : Type*} [CommRing A] [LinearOrder A] [IsStrictOrde
 
 end Quantum
 
-/-- **The meson octet (`prop:meson-octet-decomposition`).** The splitting of `V ⊗ V*` into the
-    image of coevaluation and the kernel of evaluation, in any linear category over a commutative
-    ring; the kernel has rank `8` when `V` has rank `3`; its `SL(V)`-stable submodules are given by
-    the ideals of the base ring when `3` is a unit; it is irreducible under `SU(3)`; the submodules of
-    `V ⊗ V*` under `U_q(sl₃)` are given by two ideals when `q` and `[3]_q` are units, so the kernel is
-    irreducible for every real `q ≠ 0`. -/
+/-- Over the real numbers every quantum integer `[n+1]_q` with `q ≠ 0` is nonzero. -/
+theorem qInt_succ_ne_zero_real (q : ℝˣ) (n : ℕ) : (UqSl2Mod.qInt q (n + 1) : ℝ) ≠ 0 := by
+  have hqp : (q : ℝ) * ((q⁻¹ : ℝˣ) : ℝ) = 1 := q.mul_inv
+  by_cases hd : (q : ℝ) ^ 2 = 1
+  · have hi : ((q⁻¹ : ℝˣ) : ℝ) = q := by linear_combination (q : ℝ) * hqp - ((q⁻¹ : ℝˣ) : ℝ) * hd
+    have h : ∀ m : ℕ, (UqSl2Mod.qInt q (m + 1) : ℝ) = (m + 1) * (q : ℝ) ^ m := by
+      intro m
+      induction m with
+      | zero => simp [UqSl2Mod.qInt]
+      | succ m ih =>
+        rw [UqSl2Mod.qInt, ih, hi]
+        push_cast
+        ring
+    rw [h n]
+    exact mul_ne_zero (by positivity) (pow_ne_zero _ q.ne_zero)
+  · intro h
+    have h1 := UqSl2Mod.sub_mul_qInt q (n + 1)
+    rw [h, mul_zero] at h1
+    have h2 : (q : ℝ) ^ (n + 1) * ((q⁻¹ : ℝˣ) : ℝ) ^ (n + 1) = 1 := by rw [← mul_pow, hqp, one_pow]
+    have h3 : ((q : ℝ) ^ 2) ^ (n + 1) = 1 := by
+      rw [← pow_mul, mul_comm, pow_mul]
+      linear_combination h2 - (q : ℝ) ^ (n + 1) * h1
+    exact hd ((pow_eq_one_iff_of_nonneg (sq_nonneg _) n.succ_ne_zero).1 h3)
+
+/-- **`V ⊗ V* = 1 ⊕ Ad` for every rank `n` (`prop:meson-octet-decomposition`).** The splitting of
+    `V ⊗ V*` into the image of coevaluation and the kernel of evaluation, in any linear category over
+    a commutative ring; the kernel has rank `n² − 1` when `V` has rank `n ≥ 1`; its `SL(V)`-stable
+    submodules are given by the ideals of the base ring when `n` is a unit; it is irreducible under
+    `SU(n)`; the submodules of `V ⊗ V*` under `U_q(sl_n)` are given by two ideals when `q` and `[n]_q`
+    are units, so the kernel is irreducible for every real `q ≠ 0`. The octet is `n = 3`. -/
 theorem meson_octet_decomposition :
     (∀ {k : Type} [CommRing k] {C : Type} [Category.{0} C] [Preadditive C] [Linear k C] {U W : C}
         (c : U ⟶ W) (e : W ⟶ U) (d : kˣ), c ≫ e = (d : k) • 𝟙 U →
@@ -195,38 +219,36 @@ theorem meson_octet_decomposition :
         proj c e d + coproj c e d = 𝟙 W ∧ proj c e d ≫ coproj c e d = 0 ∧
         c ≫ proj c e d = c ∧ coproj c e d ≫ e = 0) ∧
     (∀ {R V : Type} [CommRing R] [Nontrivial R] [AddCommGroup V] [Module R V] [Module.Free R V]
-        [Module.Finite R V], finrank R V = 3 →
-      finrank R (LinearMap.ker (LinearMap.trace R V)) = 8) ∧
+        [Module.Finite R V], finrank R V ≠ 0 →
+      finrank R (LinearMap.ker (LinearMap.trace R V)) = finrank R V ^ 2 - 1) ∧
     (∀ {R V : Type} [CommRing R] [AddCommGroup V] [Module R V] [Module.Free R V]
-        [Module.Finite R V], finrank R V = 3 → IsUnit (3 : R) → ∀ N : Submodule R (End R V),
+        [Module.Finite R V], IsUnit (finrank R V : R) → ∀ N : Submodule R (End R V),
       (N ≤ LinearMap.ker (LinearMap.trace R V) ∧ ∀ g g' : End R V, g * g' = 1 → g' * g = 1 →
         LinearMap.det g = 1 → ∀ x ∈ N, g * x * g' ∈ N) ↔
       ∃ I : Ideal R,
         N = I • (⊤ : Submodule R (End R V)) ⊓ LinearMap.ker (LinearMap.trace R V)) ∧
     (∀ {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V],
-      finrank ℂ V = 3 → ∀ N : Submodule ℂ (End ℂ V), N ≤ LinearMap.ker (LinearMap.trace ℂ V) →
+      ∀ N : Submodule ℂ (End ℂ V), N ≤ LinearMap.ker (LinearMap.trace ℂ V) →
         SpecialUnitaryStable N → N = ⊥ ∨ N = LinearMap.ker (LinearMap.trace ℂ V)) ∧
-    (∀ {A : Type} [CommRing A] [Nontrivial A] (q : Aˣ), IsUnit (UqSl2Mod.qInt q 3 : A) →
-      finrank A (LinearMap.ker (QuantumWeight.QWt.qtr (n := 2) (A := A) q)) = 8 ∧
-        IsCompl (LinearMap.ker (QuantumWeight.QWt.qtr q)) (Submodule.span A {QuantumWeight.QWt.cup 2 A}) ∧
-        ∀ M : Submodule A (QuantumWeight.QWt.VV 2 A),
-          (∀ i, ∀ x ∈ M, (QuantumWeight.QWt.vecVecDual 2 q).E i x ∈ M ∧
-            (QuantumWeight.QWt.vecVecDual 2 q).F i x ∈ M) ↔
+    (∀ (n : ℕ) {A : Type} [CommRing A] [Nontrivial A] (q : Aˣ), IsUnit (UqSl2Mod.qInt q (n + 1) : A) →
+      finrank A (LinearMap.ker (QuantumWeight.QWt.qtr (n := n) (A := A) q)) = (n + 1) ^ 2 - 1 ∧
+        IsCompl (LinearMap.ker (QuantumWeight.QWt.qtr q)) (Submodule.span A {QuantumWeight.QWt.cup n A}) ∧
+        ∀ M : Submodule A (QuantumWeight.QWt.VV n A),
+          (∀ i, ∀ x ∈ M, (QuantumWeight.QWt.vecVecDual n q).E i x ∈ M ∧
+            (QuantumWeight.QWt.vecVecDual n q).F i x ∈ M) ↔
           ∃ I J : Ideal A, M = I • LinearMap.ker (QuantumWeight.QWt.qtr q) ⊔
-            J • Submodule.span A {QuantumWeight.QWt.cup 2 A}) ∧
-    (∀ (q : ℝˣ) (M : Submodule ℝ (QuantumWeight.QWt.VV 2 ℝ)), M ≤ LinearMap.ker (QuantumWeight.QWt.qtr q) →
-      (∀ i, ∀ x ∈ M, (QuantumWeight.QWt.vecVecDual 2 q).E i x ∈ M ∧
-        (QuantumWeight.QWt.vecVecDual 2 q).F i x ∈ M) →
+            J • Submodule.span A {QuantumWeight.QWt.cup n A}) ∧
+    (∀ (n : ℕ) (q : ℝˣ) (M : Submodule ℝ (QuantumWeight.QWt.VV n ℝ)), M ≤ LinearMap.ker (QuantumWeight.QWt.qtr q) →
+      (∀ i, ∀ x ∈ M, (QuantumWeight.QWt.vecVecDual n q).E i x ∈ M ∧
+        (QuantumWeight.QWt.vecVecDual n q).F i x ∈ M) →
       M = ⊥ ∨ M = LinearMap.ker (QuantumWeight.QWt.qtr q)) := by
-  refine ⟨fun c e d h => ?_, fun h => ?_, fun h h3 N => ?_, fun _ N hN h =>
-    special_unitary_irreducible N hN h, fun q hq =>
-      ⟨(meson_octet 2 q hq).2.1.2.2, (meson_octet 2 q hq).2.1.1, (meson_octet 2 q hq).2.2.1⟩,
-    fun q M => (meson_octet 2 q (meson_octet_three q).2.1.isUnit).2.2.2 inferInstance M⟩
+  refine ⟨fun c e d h => ?_, fun h => ?_, fun h N => special_stable_iff N h,
+    special_unitary_irreducible, fun n _ _ _ q hq =>
+      ⟨(meson_octet n q hq).2.1.2.2, (meson_octet n q hq).2.1.1, (meson_octet n q hq).2.2.1⟩,
+    fun n q M => (meson_octet n q (qInt_succ_ne_zero_real q n).isUnit).2.2.2 inferInstance M⟩
   · obtain ⟨h1, h2, h3, h4, h5, -, h7, -⟩ := meson_octet_splitting c e d h
     exact ⟨h1, h2, h3, h4, h5, h7⟩
-  · have := finrank_ker_trace (by rw [h]; decide)
-    rw [h] at this
+  · have := finrank_ker_trace h
     omega
-  · exact special_stable_iff N (by rw [h]; exact_mod_cast h3)
 
 end QOU.Eightfold.MesonOctet

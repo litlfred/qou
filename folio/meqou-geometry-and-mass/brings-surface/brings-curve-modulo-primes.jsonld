@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-brings-curve-modulo-primes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:brings-curve-modulo-primes",
+  "kind": "proposition",
+  "title": "Bring's curve degenerates completely at the prime 2 and at no other prime",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants",
+    "papers/meqou-geometry-and-mass/blocks/prop-quartic-family-through-brings-curve"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-brings-curve-modulo-primes"
+  ],
+  "cites": [
+    "references/deligne-mumford1969",
+    "references/riera-rodriguez-1992"
+  ],
+  "tags": [
+    "bring",
+    "reduction",
+    "elliptic-curve",
+    "arithmetic"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BringTwoAdicReduction.bring_two_adic_totallyDegenerate",
+  "text": "brings-curve-modulo-primes.md",
+  "provenance": "authored"
+}

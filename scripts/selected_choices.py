@@ -17,7 +17,6 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "CONTACT": ("Bonds", "bond share 1/2 at every contact"),
     "EDGE": ("Bonds", "one-cell edge share"),
     "TURN": ("Bonds", "turnback bulk share"),
-    "SQRT": ("Bonds", "edge share with the power √2"),
     "HOM": ("Bonds", "star-homogenised binding"),
     "TUBE": ("Bonds", "colour-tube weight, four hinges"),
     "EUNIT": ("Bonds", "electron unit of the generator mode"),
@@ -36,6 +35,7 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "CELL": ("Light nuclei", "two-nucleon start value"),
     "NSPLIT": ("Light nuclei", "decay energy scale of the neutron–proton split"),
     "SINH": ("Light nuclei", "sinh scale of the free neutron"),
+    "GSHARE": ("Light nuclei", "one spin–isospin element for the magnetic and axial couplings"),
     "MUON": ("Leptons", "undressed muon mass $m_e\\,\\mathrm{Vol}(4_1)$"),
     "EQUI": ("Leptons", "lepton equipartition (tau mass)"),
     "PAIR34": ("Quarks, mesons and the strong force", "the pair (3, 4) in the kaon-to-pion ratio"),
@@ -48,7 +48,8 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "F2": ("Neutrinos and electroweak", "right-handed scale exponent 14 (F2)"),
     "F3": ("Neutrinos and electroweak", "neutrino mass ratio rule (F3)"),
     "F10": ("Neutrinos and electroweak", "neutrino mixing version (F10)"),
-    "HREAD": ("Neutrinos and electroweak", "reading of the Plancherel premise for the Higgs mass (tree)"),
+    "HREAD": ("Neutrinos and electroweak", "reading of the Plancherel premise for the Higgs mass"),
+    "WZSURF": ("Neutrinos and electroweak", "$W$ and $Z$ masses read on the carriers' fibre surfaces"),
 }
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
@@ -56,6 +57,8 @@ RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
     (r"^Muon |assumed .*eta", "MUON"),
     (r"^Tau", "MUON EQUI"),
+    (r"shared-\$G\$", "GSHARE"),
+    (r"^Electroweak mixing .*on-shell", "WZSURF HREAD ALPHAS F19 F2"),
     (r"^Neutron − proton|^Neutron β-decay|^Free-neutron lifetime|^Two-sector Pathway A1|^Unified free-neutron", "-"),
     (r"^Meson ratio|^Charged kaon|^Strange |\\mathcal\{F\}t\^\\star|V_\{us\}\^\\star|\\tau_n\^\\star", "PAIR34 EM34"),
     (r"^Higgs boson", "HREAD"),
@@ -85,7 +88,6 @@ RULES: list[tuple[str, str]] = [
     (r"Equatorial Belt", "EUNIT CONTACT LEN FIBRE"),
     (r"^Turnback", "EDGE TURN"),
     (r"^One-cell edge", "EDGE"),
-    (r"^Unknown-mechanism", "EDGE SQRT"),
     (r"^Ladder plus edge share", "EUNIT LADDER LEN"),
     (r"^Full bond share on|^Projector bond|^Two-ended", "EUNIT"),
     (r"^Quartet cell|^Closed-loop quartet", "LEN FIBRE"),
