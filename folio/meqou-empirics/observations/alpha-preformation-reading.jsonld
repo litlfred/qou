@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-alpha-preformation-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:alpha-preformation-reading",
+  "kind": "remark",
+  "title": "Reading: what the beryllium-8 width tests",
+  "uses": [
+    "papers/meqou-empirics/blocks/def-alpha-preformation-unity",
+    "papers/meqou-empirics/blocks/prop-alpha-width-below-wkb",
+    "papers/meqou-empirics/blocks/def-uniform-sphere-fcc-charge"
+  ],
+  "interprets": "papers/meqou-empirics/blocks/prop-alpha-width-below-wkb",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "alpha-decay",
+    "preformation",
+    "wkb"
+  ],
+  "text": "alpha-preformation-reading.md",
+  "provenance": "authored"
+}
