@@ -72,7 +72,12 @@ def _save_silent_witness(_wb, extra=None):
 
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
-import json, math, os, hashlib, datetime
+import json, os, hashlib, datetime
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 from mpmath import mp, mpf
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import fmt_datum, set_compute_dps  # noqa: E402
@@ -105,7 +110,7 @@ def dim_classic(part):
     n = sum(part); h = 1
     for x in hook_lengths(part):
         h *= x
-    return math.factorial(n) // h
+    return _factorial(n) // h
 
 
 def conj(part):
@@ -176,7 +181,7 @@ def main():
             for e in chi:
                 p = tuple(e["partition"])
                 net += yl[p] * mpf(e["chi_lambda"]) * sgn_w0_young(conj(list(p))) * fn(list(p), q0)
-            netrat[cname] = float(net / target)
+            netrat[cname] = float(net / target)  # float64-ok: frozen witness JSON float field
         rows.append({"atom": name, "A": A,
                      "B_AME_MeV": fmt_datum(B, _AME_SIG[name]),
                      "net_over_target": netrat})
@@ -210,7 +215,7 @@ def main():
             "#2416)."
         ),
         "scope": "(a) scope-limited — the 3 flat q-dim conventions fail the A-scaling closure test",
-        "parameters": {"q_0": float(q0), "m_e_MeV": float(M_E_MEV)},
+        "parameters": {"q_0": float(q0), "m_e_MeV": float(M_E_MEV)},  # float64-ok: frozen witness JSON float field
         "data": {
             "rows": rows,
             "per_convention_isotope_spread": spreads,
