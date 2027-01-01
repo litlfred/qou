@@ -10,7 +10,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "prop:unified-curvature-rank-mass-formula",
+    "meqou-foundations:prop:orthogonal-idempotent-stratified-functional",
     "meqou-foundations:prop:split-hecke-plancherel-weights",
   ],
   tags: [

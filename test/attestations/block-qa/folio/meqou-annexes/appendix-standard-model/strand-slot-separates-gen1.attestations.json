@@ -75,6 +75,22 @@
         },
         "reviewed_tree": "b01123c65c138fdabe088afa4110b1b828706b05",
         "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "623c0626ea71",
+          "ts": "7fbb67c772ca",
+          "lean": "4096263392a7",
+          "lean_statement": "2903e962601c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
       }
     ]
   }
