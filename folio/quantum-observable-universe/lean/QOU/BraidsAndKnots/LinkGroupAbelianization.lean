@@ -46,8 +46,7 @@ theorem lift_artinRep {A : Type*} [CommGroup A] (β : BraidGroup n) :
           funext j; simp
         rw [e] at h
         exact h.symm }
-  have hS : S = ⊤ := by
-    rw [eq_top_iff, ← PresentedGroup.closure_range_of, Subgroup.closure_le]
+  have hgen : Set.range (fun i => (σ i : BraidGroup n)) ⊆ S := by
     rintro _ ⟨i, rfl⟩ c w
     change FreeGroup.lift c (artinRep n (σ i) w) = FreeGroup.lift (c ∘ braidPerm n (σ i)) w
     rw [artinRep_σ, braidPerm_σ, aut_apply]
@@ -60,8 +59,11 @@ theorem lift_artinRep {A : Type*} [CommGroup A] (β : BraidGroup n) :
       · simp
       · rw [fwd_other i h1 h2]; simp [Equiv.swap_apply_of_ne_of_ne h1 h2]
     exact DFunLike.congr_fun h w
+  have hβ : β ∈ Subgroup.closure (Set.range fun i => (σ i : BraidGroup n)) :=
+    (PresentedGroup.closure_range_of _ :
+      Subgroup.closure (Set.range fun i => (σ i : BraidGroup n)) = ⊤) ▸ Subgroup.mem_top β
   intro c w
-  exact (hS ▸ Subgroup.mem_top β : β ∈ S) c w
+  exact ((Subgroup.closure_le S).2 hgen hβ : β ∈ S) c w
 
 /-- The cycles of the permutation of `β`: the components of its closure. -/
 abbrev Cycles (β : BraidGroup n) : Type :=
