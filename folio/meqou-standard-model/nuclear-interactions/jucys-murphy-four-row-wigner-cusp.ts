@@ -8,7 +8,7 @@ export default proposition({
   title:
     "Four-row Jucys--Murphy $[k^4]$ zero-crossing at $A = 16$, $q$-Wigner $\\mathrm{SU}(4)$ supermultiplet cusp factorisation, and light-cluster Betti filtration",
   uses: [
-    "conj:wigner-su4-from-spin-isospin",
+    "prop:spin-isospin-group-in-su4",
     "prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
   ],
   cites: [

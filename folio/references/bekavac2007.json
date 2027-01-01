@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bekavac2007",
+  "type": "article-journal",
+  "title": "Light quark mass effects in the on-shell renormalization constants",
+  "author": [
+    {
+      "family": "Bekavac",
+      "given": "Stefan"
+    },
+    {
+      "family": "Seidel",
+      "given": "Dirk"
+    },
+    {
+      "family": "Steinhauser",
+      "given": "Mathias"
+    },
+    {
+      "family": "Grozin",
+      "given": "Andrey"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2007",
+  "issue": "10",
+  "page": "006-006",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1088/1126-6708/2007/10/006",
+  "note": "Checked against Crossref (doi:10.1088/1126-6708/2007/10/006) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

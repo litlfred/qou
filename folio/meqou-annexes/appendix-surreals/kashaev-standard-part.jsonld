@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-borromean-volume-conjecture",
-    "papers/meqou-annexes/blocks/conj-surreal-limit-transfer"
+    "papers/meqou-annexes/blocks/prop-surreal-limit-transfer"
   ],
   "cites": [
     "references/kashaev1997",

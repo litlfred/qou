@@ -14,12 +14,13 @@
   "kind": "remark",
   "title": "Cosmological-cone visualization of the $q$-parameter axis",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-bigbang-heatdeath",
+    "papers/meqou-annexes/blocks/rem-bigbang-heatdeath",
+    "papers/meqou-annexes/blocks/def-surreal-endpoint-evaluations",
     "papers/meqou-foundations/blocks/def-exceptional-divisor",
     "papers/meqou-geometry-and-mass/blocks/def-color-sector-coords",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
-  "interprets": "papers/meqou-annexes/blocks/conj-bigbang-heatdeath",
+  "interprets": "papers/meqou-annexes/blocks/def-surreal-endpoint-evaluations",
   "tags": [
     "visualization",
     "cosmological-cone",

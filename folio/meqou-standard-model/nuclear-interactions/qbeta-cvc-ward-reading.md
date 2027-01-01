@@ -1,4 +1,4 @@
-**Conjecture.** Let $\varepsilon$ be the decay functional and $\Lambda > 0$ the mass unit of the [nucleon mass-split scale](#conj:decay-energy-scale), so that the scored split is $|\varepsilon|\,\Lambda$. Then there are a positive isovector scalar charge $g_S$ and a positive quark-mass splitting $\delta m_q$ with
+**Conjecture.** Let $\varepsilon$ be the decay functional and $\Lambda > 0$ the mass unit of the [nucleon mass-split scale](#def:decay-energy-scale), so that the scored split is $|\varepsilon|\,\Lambda$. Then there are a positive isovector scalar charge $g_S$ and a positive quark-mass splitting $\delta m_q$ with
 
 $$
   |\varepsilon|\,\Lambda = g_S\,\delta m_q .

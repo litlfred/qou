@@ -19,7 +19,7 @@
     "papers/meqou-empirics/blocks/conj-weak-axial-cabibbo-cayley",
     "papers/meqou-empirics/blocks/conj-neutron-lifetime-weak-bridge",
     "papers/meqou-empirics/blocks/rem-neutron-outer-radiative-dressing",
-    "papers/meqou-empirics/blocks/conj-fcc-gamow-teller-halflife-selection"
+    "papers/meqou-empirics/blocks/rem-fcc-gamow-teller-halflife-selection"
   ],
   "cites": [
     "references/sirlin1967",
