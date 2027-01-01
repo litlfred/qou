@@ -343,7 +343,7 @@ def main() -> int:
         "precision": {"compute_dps": COMPUTE_DPS, "output_sig_digits": OUTPUT_DPS},
         "constants": {
             "q_0": s(q0), "q_inv": s(qi), "eta_0": s(eta0), "E0_MeV": s(E0),
-            "Q_beta_codata_MeV": str(float(Q_NEUTRON_MEV)),
+            "Q_beta_codata_MeV": str(Q_NEUTRON_MEV),
             "ref_2cosh_10eta0": s(2 * mp.cosh(10 * eta0)),
             "ref_2cosh_668eta0": s(2 * mp.cosh(mp.mpf("6.68") * eta0)),
         },

@@ -15,7 +15,7 @@
   "title": "The even-twist triplet $T(2,4), T(2,6), T(2,8)$ has canonical Seifert genera $1, 2, 3 \\leq g(\\Sigma_4)$",
   "uses": [
     "papers/meqou-foundations/blocks/def-brings-surface",
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
     "papers/meqou-foundations/blocks/prop-positive-braid-genus",
     "papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content"
   ],

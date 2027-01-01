@@ -66,9 +66,12 @@ n = len(devs)
 median = (devs[n // 2 - 1] + devs[n // 2]) / 2
 o1 = median <= F(1, 2)
 o2 = all(r["alpha_e_positive"] for r in rows)
+from decimal import Decimal as _Dec
+def _df(x):
+    return _Dec(x.numerator) / _Dec(x.denominator)
 for r in rows:
-    print(f"{r['molecule']:4s} obs {float(F(r['ratio_obs'])):7.3f}  pred 3  dev {float(F(r['rel_dev'])):+.3f}  alpha_e>0 {r['alpha_e_positive']}")
-print(f"median |ratio/3-1| = {float(median):.4f}  O1 {'PASS' if o1 else 'FAIL'}  O2 {'PASS' if o2 else 'FAIL'}")
+    print(f"{r['molecule']:4s} obs {_df(F(r['ratio_obs'])):7.3f}  pred 3  dev {_df(F(r['rel_dev'])):+.3f}  alpha_e>0 {r['alpha_e_positive']}")
+print(f"median |ratio/3-1| = {_df(median):.4f}  O1 {'PASS' if o1 else 'FAIL'}  O2 {'PASS' if o2 else 'FAIL'}")
 out = {"bean": "qou-zf3c", "route": "Kratzer from prop:rydberg-scale-balance",
        "dunham": {"a1": -2, "a2": 3}, "prediction": "omega_e x_e / B_e = 3",
        "source": "NIST Chemistry WebBook SRD 69 (Huber & Herzberg 1979)",

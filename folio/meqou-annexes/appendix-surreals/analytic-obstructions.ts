@@ -16,7 +16,7 @@ export default remark({
   interprets: "meqou-foundations:def:quantum-observable-universe",
   uses: [
     "def:ecalle-borel-resummation",
-    "def:birthday-grading",
+    "meqou-foundations:def:surreal-birthday-grading",
     "meqou-foundations:def:classical-limit-functor",
     "meqou-standard-model:rem:kashaev-volume-density",
   ],

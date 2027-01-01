@@ -477,6 +477,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: feynman-classical-limit-interpretation.md:7 still asserts 'All knots become topologically trivial under the symmetric quotient B_n ->> S_n' (the invariant loses knot discrimination; the knots themselves do not become trivial)."
+      },
+      {
+        "field_hash": {
+          "md": "e579b150a0b8",
+          "ts": "41bbe8c4e9b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated feynman-classical-limit-interpretation.md:7: stated that the symmetric quotient B_n ->> S_n causes the representation and trace invariant to lose knot discrimination rather than claiming knots become topologically trivial."
       }
     ],
     "trap-nonspeakable": [

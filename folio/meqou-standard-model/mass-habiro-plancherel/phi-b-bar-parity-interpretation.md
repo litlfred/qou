@@ -9,7 +9,7 @@ involution ($b\mapsto b^{-1}$ maps $q=e^{2\pi i b^2}$ to its S-dual
 $\tilde q$, not to $q^{-1}$), and it is the structure the compact
 q-dilogarithm lacks. The bar parity is not: the compact form has it too.
 
-Conditional on the [complex-volume unification conjecture](#meqou-geometry-and-mass:conj:binding-qbeta-complex-volume),
+Conditional on the [complex-volume unification reading](#meqou-geometry-and-mass:rem:binding-qbeta-complex-volume),
 the two parts are the two faces of the complex volume
 $\mathfrak V=\mathrm{Vol}+i\,\mathrm{CS}$:
 

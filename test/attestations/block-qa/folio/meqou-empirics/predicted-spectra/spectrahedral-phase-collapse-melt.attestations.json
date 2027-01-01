@@ -204,6 +204,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-empirics/predicted-spectra/spectrahedral-phase-collapse-melt.md:5,7,11 still retains six stacked de-hedging intensifiers ('collapses completely', 'rely strictly on', 'projects purely into', 'scale strictly as q^n', 'remain unconditionally positive-definite', 'survive indefinitely across the entire q > 0 regime')."
+      },
+      {
+        "field_hash": {
+          "md": "2aac196d325b",
+          "ts": "a9ebdb58de78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Removed all six stacked de-hedging intensifiers ('collapses completely', 'rely strictly on', 'projects purely into', 'scale strictly as', 'unconditionally', 'indefinitely across the entire')."
       }
     ],
     "trap-nonspeakable": [

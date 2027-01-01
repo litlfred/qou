@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization",
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
     "papers/meqou-standard-model/blocks/rem-ks-multiplicativity-via-markov",
     "papers/meqou-foundations/blocks/prop-connected-sum-multiplicativity"
   ],

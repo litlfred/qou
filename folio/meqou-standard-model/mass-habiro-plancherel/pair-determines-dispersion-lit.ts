@@ -11,11 +11,11 @@ export default remark({
   uses: [
     "meqou-foundations:tbl:braid-operation-dispersion-table-data",
     "lem:hahn-exton-second-order-qdifference",
-    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
+    "rem:q-beta-c-k-recursion-from-habiro-q-difference",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "meqou-foundations:def:vertex-operator",
     "meqou-foundations:prop:vertex-operator-tower-graph",
-    "thm:torus-knot-coloured-jones",
+    "meqou-geometry-and-mass:thm:torus-knot-n-dim-jones",
   ],
   cites: [
     "koornwinder1984jacobi",

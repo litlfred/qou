@@ -250,6 +250,39 @@
         },
         "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23): narrative or remark text corrected; the formal statement and its Lean are unchanged and still match."
+      },
+      {
+        "field_hash": {
+          "md": "bba185497535",
+          "ts": "5cc9de2becc7",
+          "lean": "3270bb60c50f",
+          "lean_statement": "e2da6098620f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.Mass.BindingGenfun.qdifference_iff_recurrence: formal q-difference G(qx;q)=R(q,x)G(x;q) of depth d iff linear q-recurrence (q^n - r_0)B_n = sum_{j=1}^{min(n,d)} r_j B_{n-j}, with explicit rank-2 scope caveat.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
+      },
+      {
+        "field_hash": {
+          "md": "27ef170c6472",
+          "ts": "5cc9de2becc7",
+          "lean": "3270bb60c50f",
+          "lean_statement": "e2da6098620f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a8f957ed08c7dbaf49451bac480cb462ed7f9d20",
+        "notes": "Standard words restored after a qou-x2v3 wave. Compared word by word with the version before the wave, whose agreement review passed: only punctuation differs (dashes to parentheses, colon or comma). Statement, hypotheses and proof steps are those of that version, and the Lean is untouched, so the earlier pass carries over."
       }
     ],
     "proof-rater-strategy-clarity": [

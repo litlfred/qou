@@ -114,7 +114,7 @@ Four dimensions is tested only in L1, on boxes of side 3 and 4.
 
 ## 6. What stays open
 
-1. `|P - X| ≤ C t` uniformly in the volume, that is `ε → 0` first. Needed: control of the curvature in `ε`, for instance of the fourth derivative, uniformly in the volume. The transfer matrix gives signs of second derivatives, not sizes.
+1. `|P - X| ≤ C t` uniformly in the volume, that is `ε → 0` first. Needed: control of the curvature in `ε`, for instance of the fourth derivative, uniformly in the volume. The transfer matrix gives signs of second derivatives, not sizes. Partly settled in `2026-12-29-fine-structure-spin-half-zero-field.md`: false at `m = 0`; at a gap, with time made continuous, a floor with error `C√t` holds.
 2. The two-sided comparison at `m = 0` and `b ≠ 0`.
 3. Explicit constants. Whether `C(μ) = 0` in the stability bound around a background.
 4. Backgrounds that depend on time.

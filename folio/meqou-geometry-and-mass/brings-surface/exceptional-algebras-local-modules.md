@@ -8,4 +8,4 @@ They are local, and every local module is a direct summand of a finite direct su
 $$V_0 \oplus V_{10} \oplus V_{18} \oplus V_{28} = A, \qquad V_6 \oplus V_{12} \oplus V_{16} \oplus V_{22}.$$
 They are local, and every local module is a direct summand of a finite direct sum of these two.
 
-If $R \neq 0$, no other $M_c$ is local. Over a field, part 1 says that the $M_c$ are the simple $A$-modules, and parts 2 and 3 list the simple local ones. Over the complex numbers this is a theorem of Kirillov and Ostrik \cite{kirillov-ostrik2002}.
+If $R \neq 0$, no other $M_c$ is local. Whenever $(0)$ is a maximal ideal of $R$, part 1 says that the $M_c$ are the simple $A$-modules, and parts 2 and 3 list the simple local ones. Over the complex numbers this is a theorem of Kirillov and Ostrik \cite{kirillov-ostrik2002}.

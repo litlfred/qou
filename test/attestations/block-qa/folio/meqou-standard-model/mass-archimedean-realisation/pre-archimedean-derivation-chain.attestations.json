@@ -391,6 +391,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: pre-archimedean-derivation-chain.md still follows an imposed uniform 3-sentence template across 8 of its 11 numbered step paragraphs."
+      },
+      {
+        "field_hash": {
+          "md": "9a6555eca41e",
+          "ts": "e2442524a9c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced the uniform three-sentence step template across Steps 1-11 with varied, natural sentence cadence and removed prose em-dashes."
       }
     ],
     "trap-closing-aphorism": [
@@ -527,6 +541,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: pre-archimedean-derivation-chain.md:35 Step 10 still closes with noun-pile jargon ('The dual shadow prices explicitly recover the binding energy block saturation.')."
+      },
+      {
+        "field_hash": {
+          "md": "9a6555eca41e",
+          "ts": "e2442524a9c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Rewrote Step 10 to replace the noun pile 'binding energy block saturation' with direct clause phrasing."
       }
     ]
   }

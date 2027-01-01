@@ -658,6 +658,21 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/jet-tower-uniform-delta-max.md:8 still asserts 'The observed sequence decays geometrically by exactly hbar_q^2, maintaining strict uniformity.' (contradicted by its own witness where ratios are ~0.42x..0.50x hbar_q^2 and drift upward).",
         "notes": "Cold re-review (qou-vstf Batch 14): witness-contradicted 'decays geometrically by exactly hbar_q^2, maintaining strict uniformity' claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "8ceb5643c3f3",
+          "ts": "7f665dfb58f1",
+          "lean": "6b38e3102495"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated jet-tower-uniform-delta-max.md:8: replaced false 'decays geometrically by exactly hbar_q^2, maintaining strict uniformity' with actual witness values from computations/jet-tower-delta-max.witness.json (ratios 0.00500..0.00579 < hbar_q^2 = 0.00982)."
       }
     ],
     "trap-nonspeakable": [

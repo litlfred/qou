@@ -3,7 +3,7 @@
 
   Combines two open assumptions:
     the prefactor 120 = |S_5|
-    conj:n-v-tower-depth-ninety (depth from m_e to v = 90)
+    def:n-v-tower-depth-ninety (depth from m_e to v = 90)
 
   to derive the leading-order closure
     N_v = |S_5| · q_0^90 = 120 · q_0^90
@@ -14,7 +14,7 @@
 
   Ref: [leitner2026] `conj:n-v-leading-order-derivation`,
        [leitner2026] `prop:trace-fixing-symmetric-group-action`,
-       [leitner2026] `conj:n-v-tower-depth-ninety`.
+       [leitner2026] `def:n-v-tower-depth-ninety`.
 -/
 
 import Mathlib.Data.Real.Basic
@@ -48,7 +48,7 @@ noncomputable def N_v (v m : ℝ) : ℝ := 3 * v / m
     The factor `40 = |S_5| / 3` is assumed: it is `|S_5| = 120` divided by the
     `3` in `N_v := 3 · v / m_e`. The trace-fixing action of `S_5` on the Hecke
     algebra does not select it (`TraceFixingAction.exists_traceFixing_action`). The exponent `90` is the intended Coxeter tower
-    depth from `m_e` to `v` (`conj:n-v-tower-depth-ninety`), with each Hecke
+    depth from `m_e` to `v` (`def:n-v-tower-depth-ninety`), with each Hecke
     generation rescaling the mass scale by `q`.
 
     **Status: a named hypothesis, not a theorem** (owner card 2026-12-11,
@@ -78,7 +78,7 @@ noncomputable def N_v (v m : ℝ) : ℝ := 3 * v / m
 
     Ref: [leitner2026] `def:hecke-mass-element`,
          `prop:trace-fixing-symmetric-group-action`,
-         `conj:n-v-tower-depth-ninety`. -/
+         `def:n-v-tower-depth-ninety`. -/
 def v_over_m_e_bridge (q v m : ℝ) : Prop :=
   ∃ ε₁ : ℝ, |ε₁| ≤ 6 / 1000 ∧ v / m = 40 * q ^ (90 : ℕ) * (1 + ε₁)
 

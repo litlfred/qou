@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Bound $\\leftrightarrow$ free as a character-variety path: the deformation reading of $\\mathfrak{V}$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+    "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume",
   "cites": [
     "references/murakami-h2011",
     "references/hikami2001",

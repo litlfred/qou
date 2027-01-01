@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berman1975",
+  "type": "article-journal",
+  "title": "Measurements of the giant dipole resonance with monoenergetic photons",
+  "author": [
+    {
+      "family": "Berman",
+      "given": "B. L."
+    },
+    {
+      "family": "Fultz",
+      "given": "S. C."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "47",
+  "issue": "3",
+  "page": "713-761",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "DOI": "10.1103/revmodphys.47.713",
+  "note": "Checked against Crossref (doi:10.1103/revmodphys.47.713) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

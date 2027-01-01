@@ -803,6 +803,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): while qsb4 (2026-12-23) softened the alkali ionisation/electropositivity bullets, folio/meqou-empirics/predicted-spectra/francium-extremal-metal.md:36,44 still asserts 'makes fluorine the most electronegative element' and 'The filling fraction |R| / 2n^2 of the outermost sub-Hopf link parametrises the entire metallic-nonmetallic spectrum.'"
+      },
+      {
+        "field_hash": {
+          "md": "cdd9f4327cd0",
+          "ts": "08c99e9318c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Scoped fluorine electronegativity and the |R|/(2n^2) filling-fraction index honestly as a qualitative main-group trend omitting relativistic effects such as the Cs-Fr inversion."
       }
     ],
     "trap-nonspeakable": [

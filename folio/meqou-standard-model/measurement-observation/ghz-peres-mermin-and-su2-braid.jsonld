@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-ghz-peres-mermin-and-su2-braid",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:ghz-peres-mermin-and-su2-braid",
+  "kind": "theorem",
+  "title": "GHZ three-party deterministic nonlocality, Peres--Mermin $3 \\times 3$ state-independent contextuality, and $\\mathrm{SU}(2)$ entanglement-braid Yang--Baxter gates",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-observation-braid",
+    "papers/meqou-standard-model/blocks/prop-crystal-photon-collision-invariant"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-ghz-peres-mermin-and-su2-braid"
+  ],
+  "cites": [
+    "references/kauffman-lomonaco-2007",
+    "references/kauffman-lomonaco-2016"
+  ],
+  "tags": [
+    "ghz",
+    "peres-mermin",
+    "contextuality",
+    "yang-baxter",
+    "entanglement-braid"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GHZMerminPeresContextualityAndEntanglementBraidBridge.ghz_peres_mermin_and_su2_braid_package",
+  "text": "ghz-peres-mermin-and-su2-braid.md",
+  "leanSource": "ghz-peres-mermin-and-su2-braid.lean",
+  "provenance": "authored"
+}

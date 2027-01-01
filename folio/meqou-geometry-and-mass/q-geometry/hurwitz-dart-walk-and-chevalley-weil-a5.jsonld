@@ -14,8 +14,7 @@
   "kind": "theorem",
   "title": "Hurwitz {5,4} dart-walk embedding energy and cellular Chevalley–Weil $A_5$ decomposition $H^1 = 2 W_4$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic",
-    "papers/meqou-geometry-and-mass/blocks/rem-fivefold-symmetry"
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-hurwitz-dart-walk-and-chevalley-weil-a5"

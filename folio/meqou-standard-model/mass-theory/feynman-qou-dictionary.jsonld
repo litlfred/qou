@@ -15,7 +15,7 @@
   "title": "Dictionary: Feynman path integral $\\leftrightarrow$ QOU categorical trace",
   "uses": [
     "papers/meqou-standard-model/blocks/def-categorical-transfer-matrix",
-    "papers/meqou-standard-model/blocks/thm-feynman-history-vs-spectral-collapse",
+    "papers/meqou-geometry-and-mass/blocks/thm-hecke-folded-walk-spectral-collapse",
     "papers/meqou-standard-model/blocks/conj-feynman-classical-limit"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace",

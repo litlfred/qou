@@ -16,7 +16,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/sec-bsd-framing-intro",
     "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
-    "papers/meqou-annexes/blocks/def-categorical-mordell-weil",
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
     "papers/meqou-foundations/blocks/prop-bring-frobenius-traces"
   ],
   "cites": [

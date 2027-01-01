@@ -137,6 +137,22 @@
         "reviewed_at": "2026-12-26T09:32:41.255599Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Change since last pass: 'stability condition' -> 'crossing-stability condition' (faf364ed7f2), wording only. torus-hopf-stability.lean torus_hopf_stability: for q unit, 0<q, crossingEnergyR np nm q < 0 iff np q^2 < nm over a strict ordered comm ring; torus_hopf_stable_more_negative and torus_hopf_all_positive_unstable give the 'in particular' clauses; -proof.md multiplies by q>0 exactly as the Lean (crossingEnergyR_mul_q). Stale .ts caveat (2026-11-29) still describes the superseded volume form: cosmetic. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "fe308ce223da",
+          "ts": "4dd7ba404789",
+          "lean": "029e0fda3342",
+          "lean_statement": "60c4163da585"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Added Scope pointer to moved Vol 0 block meqou-foundations:prop:two-strand-torus-conway-genus; Lean theorem QOU.Archimedean.torus_hopf_stability unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

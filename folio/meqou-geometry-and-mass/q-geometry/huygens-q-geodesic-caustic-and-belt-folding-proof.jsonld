@@ -16,8 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding",
     "papers/meqou-foundations/blocks/def-categorical-reeb",
-    "papers/meqou-foundations/blocks/prop-jet-prolongation",
-    "papers/meqou-geometry-and-mass/blocks/prop-electrical-network-constructive-strata"
+    "papers/meqou-foundations/blocks/prop-jet-prolongation"
   ],
   "leanRef": "qou:QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge.bring_shell_binding_and_tet_belt_magic_bridge",
   "text": "huygens-q-geodesic-caustic-and-belt-folding-proof.md",

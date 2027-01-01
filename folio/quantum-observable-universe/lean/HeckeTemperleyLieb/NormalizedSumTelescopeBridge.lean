@@ -26,19 +26,18 @@ namespace QOU.MathlibExt.NormalizedSumTelescopeBridge
 
 open QOU.MathlibExt.QPartitionCombinatorics
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- **Per-cell denominator bridge.** The Macdonald per-cell denominator factor `1 − q^{2h}` (the
-`1 − Q^{h}` of `schurElement` at `Q = q²`) equals `−q^{h}·(q − q⁻¹)·[h]_q` in terms of the balanced
-hook bracket. Chained over the cells of `λ`, this converts `∏_x 1/(1 − q^{2 h_x})` into
-`(−1)^{|λ|} q^{−Σh} (q − q⁻¹)^{−|λ|} / hookProd_q(λ)`, the numerator side of the convention bridge. -/
-theorem one_sub_qsq_pow_eq (q : R) (hq0 : q ≠ 0) (hden : q - q⁻¹ ≠ 0) (h : ℕ) :
-    (1 : R) - q ^ (2 * h) = -(q ^ h) * (q - q⁻¹) * qBracket q h := by
-  have ha : q ^ h ≠ 0 := pow_ne_zero h hq0
-  have hb : qBracket q h * (q - q⁻¹) = q ^ h - (q ^ h)⁻¹ := by
-    rw [qBracket_eq_formula, zpow_neg, zpow_natCast]
-    exact div_mul_cancel₀ _ hden
-  have hcomm : -(q ^ h) * (q - q⁻¹) * qBracket q h
-      = -(q ^ h) * (qBracket q h * (q - q⁻¹)) := by ring
+/-- **Per-cell denominator bridge** over any commutative ring `R`.
+The Macdonald per-cell denominator factor `1 − q^{2h}` equals `−q^{h}·(q − q⁻¹)·[h]_q`
+whenever `q` and `q − q⁻¹` are units. -/
+theorem one_sub_qsq_pow_eq (q : R) (hq0 : IsUnit q) (hden : IsUnit (q - Ring.inverse q)) (h : ℕ) :
+    (1 : R) - q ^ (2 * h) = -(q ^ h) * (q - Ring.inverse q) * qBracket q h := by
+  have ha : q ^ h * Ring.inverse q ^ h = 1 := by
+    rw [← mul_pow, Ring.mul_inverse_cancel _ hq0, one_pow]
+  have hb : qBracket q h * (q - Ring.inverse q) = q ^ h - Ring.inverse q ^ h := by
+    rw [qBracket_eq_inverse, mul_assoc, Ring.inverse_mul_cancel _ hden, mul_one]
+  have hcomm : -(q ^ h) * (q - Ring.inverse q) * qBracket q h
+      = -(q ^ h) * (qBracket q h * (q - Ring.inverse q)) := by ring
   rw [hcomm, hb, mul_comm 2 h, pow_mul]
-  linear_combination -mul_inv_cancel₀ ha
+  linear_combination -ha

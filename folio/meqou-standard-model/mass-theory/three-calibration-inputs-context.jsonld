@@ -15,7 +15,7 @@
   "title": "Calibration observables, allowed/forbidden substitutions, and cohomological alignment",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-three-calibration-inputs",
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn"
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-three-calibration-inputs",
   "tags": [

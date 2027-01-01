@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Golden quartet $\\{1/\\varphi, -\\varphi, \\varphi, -1/\\varphi\\}$ as the root set of $x^4 - 3x^2 + 1$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node"
+    "papers/meqou-foundations/blocks/prop-bar-dual-golden-node"
   ],
   "tags": [
     "golden-ratio",

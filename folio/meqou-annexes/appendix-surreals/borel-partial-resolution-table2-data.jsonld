@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Inclusion, Borel-rank sharpness, and period generation by depth",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-borel-partial-resolution"
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-natural-field-k-ranks"
   ],
   "tags": [
     "extracted-table"

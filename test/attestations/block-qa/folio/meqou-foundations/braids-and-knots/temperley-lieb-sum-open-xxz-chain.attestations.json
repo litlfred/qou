@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
         "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "795e229b5019",
+          "ts": "79e11db96250",
+          "lean": "747b72af8205",
+          "lean_statement": "cfaec47b275f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

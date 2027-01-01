@@ -17,8 +17,8 @@
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
     "papers/meqou-foundations/blocks/def-categorical-hamiltonian",
     "papers/meqou-foundations/blocks/prop-qou-canonical-action",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
-    "papers/meqou-standard-model/blocks/conj-weinberg-angle-categorical",
+    "papers/meqou-foundations/blocks/def-writhe-character",
+    "papers/meqou-standard-model/blocks/rem-weinberg-angle-categorical",
     "papers/meqou-standard-model/blocks/rem-skein-crossing-asymmetry"
   ],
   "tags": [

@@ -1,0 +1,19 @@
+{
+ "count": 2542,
+ "eps_F_MeV": "35.0230565345",
+ "limit_ratio": "0.242578723649",
+ "ratio_A16": "0.33638939",
+ "ratio_A208": "0.28010225",
+ "ratio_A300": "0.27561113",
+ "production_mean_abs_pct": "15.922403",
+ "fermi_ladder_mean_abs_pct": "20.980711",
+ "row_S_mean_abs_pct": "17.245606",
+ "row_S_signed_mean_pct_by_band": {
+  "A_2_to_16": "-20.1273",
+  "A_17_to_56": "-14.1065",
+  "A_57_to_150": "-16.2547",
+  "A_151_plus": "-18.8399"
+ },
+ "pred1": true,
+ "pred2": true
+}

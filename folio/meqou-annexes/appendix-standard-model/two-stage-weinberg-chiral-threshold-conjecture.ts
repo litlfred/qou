@@ -8,7 +8,7 @@ export default identification({
     ref: "qou:QOU.StandardModel.TwoStageWeinbergThreeStageRG.ThreeStageWeinbergThresholdRGClass",
   },
   uses: [
-    "prop:btest-weinberg-unification-scale-free",
+    "meqou-foundations:prop:two-stage-split-norm-ratio-scale-free",
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
     "meqou-empirics:ident:electroweak-vev-fixed-point",

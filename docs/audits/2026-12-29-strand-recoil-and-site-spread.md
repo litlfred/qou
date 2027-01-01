@@ -249,3 +249,73 @@ missing Coulomb term. The real missing piece is a repulsive term in the strong p
 6 MeV at A ≈ 40 to about 29 MeV at A ≈ 200. One candidate is over-counting in the cells at heavy A (the
 other option on the step 10 card). Adding exchange to production is a content change and needs the owner;
 nothing is wired.
+
+## Step 11: do the cells over-count at heavy A? (owner choice "Look for overcounting in the cells")
+
+Preregistration: [`PREREGISTRATION_cell_overcounting_heavy.md`](../../computations/nuclear/PREREGISTRATION_cell_overcounting_heavy.md),
+pushed before the probe ran. Probe: [`cell_overcounting_heavy_probe.py`](../../computations/nuclear/cell_overcounting_heavy_probe.py).
+Witness: `computations/nuclear/cell-overcounting-heavy.witness.json`.
+
+**Literature and corpus.** A cluster's energy is the sum of its connected increments (Kikuchi's cluster
+variation; Ursell–Mayer). Adding full cell energies on top of their sub-cells counts the sub-cells twice.
+Port budgets are b-matchings. The production volume coefficient, 16.1345 MeV per nucleon, splits into
+these channels:
+
+| channel | MeV per nucleon |
+|---|---|
+| like edges | 2.389 |
+| pn edge excess | 3.685 |
+| faces | 6.475 |
+| tetrahedra | 1.976 |
+| hinges | 0.629 |
+| octahedra | 0.981 |
+
+The edges and cells already carry sharing rules, and in the bulk the face mass equals the fractional port
+bound (`2026-12-27-face-port-sharing.md`). So any over-counting in the bulk must sit in the cell weights
+themselves, or in the hinges, which are not cells of the FCC complex.
+
+**Results.** The reference is L1 with the Coulomb energy completed by the derived exchange term (step 10b).
+
+Median |error| %:
+
+| reading | A 2–16 | A 17–56 | A 57–150 | A 151–270 | all |
+|---|---|---|---|---|---|
+| reference | 7.45 | 2.117 | 2.038 | 1.885 | 1.974 |
+| K1 no hinges | 7.13 | 0.825 | 1.113 | 1.943 | 1.550 |
+| K2 face mass capped at A | 14.71 | 13.83 | 19.38 | 23.83 | 20.94 |
+| K1 + K2 | 14.38 | 15.71 | 22.49 | 27.71 | 24.30 |
+
+Mean signed residual, MeV (+ = over-bound):
+
+| reading | A 2–16 | A 17–56 | A 57–150 | A 151–270 |
+|---|---|---|---|---|
+| reference | −3.99 | +6.09 | +18.22 | +28.87 |
+| K1 | −3.94 | +0.05 | −9.97 | −30.27 |
+| K2 | −8.95 | −43.36 | −175.63 | −368.89 |
+
+**Diagnostic: needed removal fraction per channel, A ≥ 50.** Exact least squares, measured and not used as an
+arm. The rms is 24.11 MeV before any removal.
+
+| channel | fraction to remove | rms after (MeV) |
+|---|---|---|
+| like edges | 0.078 | 3.80 |
+| pn edge excess | 0.053 | 3.51 |
+| faces | 0.030 | 3.42 |
+| tetrahedra | 0.113 | 3.39 |
+| hinges | 0.512 | 3.80 |
+| octahedra | 0.263 | 4.07 |
+
+**Predictions.**
+- P1 held: dropping hinges over-corrects to −30.3 MeV at A 151–270.
+- P2 held: the whole-face port cap over-corrects to −369 MeV.
+- P3 failed: the hinge fraction (0.51) and the octahedron fraction (0.26) are above 25 %, because those channels are small.
+- P4 held: no reading meets target 5.
+
+**Reading (scope a).**
+- Every channel gives nearly the same rms after removal (3.4–4.1 MeV). The heavy over-binding is volume-shaped, so its A-dependence cannot say which channel over-counts.
+- A cut of about 3 % in faces, 11 % in tetrahedra, or about half the hinges would each close it.
+- Dropping the hinges gets the sign of the light-to-heavy trend right and gives the best A 17–56 median of the whole arc (0.825 %), but it removes about twice what is needed.
+- The whole-face port cap belongs only to light, surface-dominated nuclei; at heavy A it removes 13 times too much.
+- Choosing "half the hinges" because it closes the gap would be selection against the target. A derived reason for a factor 1/2 is needed first.
+
+Nothing is wired.

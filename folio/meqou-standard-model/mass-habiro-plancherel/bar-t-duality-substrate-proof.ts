@@ -7,7 +7,7 @@ export default proof({
   uses: [
     "prop:bar-t-duality-aether",
     "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
-    "prop:golden-skew-dual-node",
+    "meqou-foundations:prop:bar-dual-golden-node",
     "prop:bar-self-dual-confinement-band",
     "meqou-geometry-and-mass:rem:t-duality-elliptic",
   ],

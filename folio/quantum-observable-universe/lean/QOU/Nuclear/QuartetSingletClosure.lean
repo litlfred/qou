@@ -95,13 +95,17 @@ theorem vacuum_closure_needs_quartet {reaches : ℕ → Prop} [h : CentreGradedV
 `Λ^k V` by `i^k` and on the vacuum `𝟙` by `1`. An intertwiner `f : 𝟙 → Λ^k V` therefore satisfies `i^k • f = f`. For
 `k = 1, 2, 3` this forces `f = 0`: no closed diagram passes through a cell of 1, 2 or 3 distinct states.
 
-Ring-first: `M` is a module over any commutative ring `R` on which multiplication by `2` is injective. The proof
-multiplies `i^k − 1` by `−(i + 1)`, `−1`, `i − 1` (for `k = 1, 2, 3`) to get `2`. Over a field of characteristic `0`
-the hypothesis holds, so this contains the characteristic-zero statement. -/
-theorem centre_intertwiner_zero {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+Ring-first: `M` is any additive group on which a commutative ring `R` acts distributively, with the action
+additive in the scalar (`hadd`; every `R`-module satisfies this), and on which multiplication by `2` is injective. The
+proof multiplies `i^k − 1` by `−(i + 1)`, `−1`, `i − 1` (for `k = 1, 2, 3`) to get `2`. Over a field of
+characteristic `0` the hypothesis holds, so this contains the characteristic-zero statement. -/
+theorem centre_intertwiner_zero {R M : Type*} [CommRing R] [AddCommGroup M] [DistribMulAction R M]
+    (hadd : ∀ (a b : R) (x : M), (a + b) • x = a • x + b • x)
     (h2 : IsSMulRegular M (2 : R))
     {i : R} (hi : i ^ 2 = -1) {k : ℕ} (hk1 : 1 ≤ k) (hk3 : k ≤ 3) {f : M} (hf : i ^ k • f = f) : f = 0 := by
-  have h0 : (i ^ k - 1) • f = 0 := by rw [sub_smul, one_smul, hf, sub_self]
+  have hsub : ∀ (a b : R) (x : M), (a - b) • x = a • x - b • x := fun a b x => by
+    rw [eq_sub_iff_add_eq, ← hadd, sub_add_cancel]
+  have h0 : (i ^ k - 1) • f = 0 := by rw [hsub, one_smul, hf, sub_self]
   obtain ⟨c, hc⟩ : ∃ c : R, c * (i ^ k - 1) = 2 := by
     interval_cases k
     · exact ⟨-(i + 1), by linear_combination -hi⟩

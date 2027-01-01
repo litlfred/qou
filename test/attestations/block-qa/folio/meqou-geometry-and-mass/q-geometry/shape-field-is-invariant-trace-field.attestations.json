@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "44e6d8da981977896994b381d0e8475f484f6167",
         "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "d5fdc206bbdd",
+          "ts": "b0206015e10c",
+          "lean": "ea91d83aa6a1",
+          "lean_statement": "27790f522e28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

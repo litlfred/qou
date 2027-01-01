@@ -13,9 +13,6 @@
   "label": "prop:braid-prime-tests-are-frobenius-tests",
   "kind": "proposition",
   "title": "Braid prime tests are Frobenius tests, with explicit pseudoprimes",
-  "uses": [
-    "papers/meqou-annexes/blocks/prop-stern-brocot-lawvere-cuts"
-  ],
   "tags": [
     "primality",
     "frobenius-test",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+combinatorial",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T13:09:36.105422+00:00",
-  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T20:11:02.052298+00:00",
+  "commitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "assertions": [
     {
       "name": "frobenius_distinct_odd_eq_self_conjugate",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1841,
+  "durationMs": 2434,
   "computation": "qbeta-c3-barodd-tetraplectic-reduction",
   "scriptFile": "qbeta_c3_barodd_tetraplectic_reduction_probe.py",
-  "scriptHash": "d5c8b0c6c309",
-  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "scriptHash": "b440a1a04af8",
+  "scriptCommitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -167,5 +167,11 @@
       "sign_flips": false,
       "handoff": "derived argument z(q0) via z->c_k evaluation map (PR #3458)"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.109978595642739046681795129380001752700065561029",
+    "proton": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "q0AnchorReason": "compares bar-odd tetraplectic S_TARGET at both canonical muon and proton pins via s_leak_targets()"
 }

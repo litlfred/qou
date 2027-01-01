@@ -524,6 +524,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e0ba293a3f4a",
+          "ts": "fcbc41439cee",
+          "lean": "d57a503961ce",
+          "lean_statement": "042bd5b36368"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against weight-decomposition.lean :: WeightDecomposition over [Category C] [MonoidalCategory C] [Preadditive C]: complementary idempotent projections wt_0 and wt_{!= 0} splitting Omega^k(A) = Omega^k(A)_0 + Omega^k(A)_{!= 0} under the maximal torus T of a quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "c24f2c81a244",
+          "ts": "fcbc41439cee",
+          "lean": "d57a503961ce",
+          "lean_statement": "042bd5b36368"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.WeightDecomposition: model of a quantum universe (C, A, tau) with maximal torus T inducing Z-graded weight splitting Omega^k(A)_0 oplus Omega^k(A)_{!=0}.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-statement-integrity": [

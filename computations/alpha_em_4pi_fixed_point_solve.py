@@ -95,21 +95,22 @@ def main() -> int:
     print("=" * 76)
     print(" SELF-CONSISTENT FIXED-POINT SOLVE for α_EM at q_0")
     print("=" * 76)
-    print(f"  q₀ = {float(q):.14f}")
+    print(f"  q₀ = {mp.nstr(q, 16)}")
     print(f"  T = tree + zero_mode = {mp.nstr(T, 18)}")
     print(f"  H = [2]_q/(8π)       = {mp.nstr(H, 18)}")
     print(f"  h² = (q-q⁻¹)²        = {mp.nstr(h2, 18)}")
     print(f"  CODATA α_EM⁻¹        = {mp.nstr(CODATA_alpha_inv, 18)}")
-    print(f"  experimental σ_α     = {float(SIGMA_PPB)} ppb")
+    print(f"  experimental σ_α     = {mp.nstr(SIGMA_PPB, 4)} ppb")
     print()
 
     def report(label, alpha_solved, formula):
         """Compare solved α to CODATA, print residual in ppb."""
         alpha_inv = 1 / alpha_solved
-        residual_ppb = float((alpha_inv - CODATA_alpha_inv) / CODATA_alpha_inv * 1e9)
+        residual_ppb_mp = (alpha_inv - CODATA_alpha_inv) / CODATA_alpha_inv * mp.mpf("1e9")
+        residual_ppb = float(residual_ppb_mp)  # float64-ok: frozen witness JSON float residual_ppb (zero-drift)
         verdict = (
-            "DERIVED" if abs(residual_ppb) < float(SIGMA_PPB)
-            else "NEAR-DERIVED" if abs(residual_ppb) < 10*float(SIGMA_PPB)
+            "DERIVED" if abs(residual_ppb_mp) < SIGMA_PPB
+            else "NEAR-DERIVED" if abs(residual_ppb_mp) < 10 * SIGMA_PPB
             else f"OFF (~{abs(residual_ppb):.0f} ppb)"
         )
         print(f"  {label}")
@@ -117,7 +118,7 @@ def main() -> int:
         print(f"     α_solved   = {mp.nstr(alpha_solved, 18)}")
         print(f"     α⁻¹_solved = {mp.nstr(alpha_inv, 18)}")
         print(f"     residual   = {residual_ppb:+.6f} ppb vs CODATA")
-        print(f"     vs σ_α     = {abs(residual_ppb)/float(SIGMA_PPB):.2f}× experimental σ")
+        print(f"     vs σ_α     = {mp.nstr(abs(residual_ppb_mp) / SIGMA_PPB, 5)}× experimental σ")
         print(f"     verdict    = {verdict}")
         print()
         return {
@@ -125,7 +126,7 @@ def main() -> int:
             "alpha_solved": mp.nstr(alpha_solved, 30),
             "alpha_inv_solved": mp.nstr(alpha_inv, 30),
             "residual_ppb": residual_ppb,
-            "ratio_to_sigma": float(abs(residual_ppb)/float(SIGMA_PPB)),
+            "ratio_to_sigma": float(abs(residual_ppb) / float(SIGMA_PPB)),  # float64-ok: frozen witness JSON float ratio_to_sigma (zero-drift)
             "verdict": verdict,
         }
 
@@ -212,7 +213,7 @@ def main() -> int:
     builder.add_data("H_value", mp.nstr(H, 30))
     builder.add_data("h_squared", mp.nstr(h2, 30))
     builder.add_data("CODATA_alpha_inv", mp.nstr(CODATA_alpha_inv, 30))
-    builder.add_data("experimental_sigma_ppb", float(SIGMA_PPB))
+    builder.add_data("experimental_sigma_ppb", float(SIGMA_PPB))  # float64-ok: frozen witness JSON float field (zero-drift)
     builder.add_data("forms_solved", results)
     builder.add_data("best", best)
 

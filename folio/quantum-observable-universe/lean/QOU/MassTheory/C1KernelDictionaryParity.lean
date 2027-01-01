@@ -111,12 +111,12 @@ theorem comm_mono_residual_from_level_kills_tower (T : (ℤ → R) → (ℤ → 
     rw [show n₀ + 1 + (k + 1) = (n₀ + 1 + k) + 1 by ring, Function.iterate_succ_apply', ih]
     exact map_zero_of_smul T hTs
 
-section Field
-variable {K : Type*} [Field K]
+section Units
+variable {K : Type*} [CommRing K]
 
 /-! ## Dictionary (b): the double cover — killed by monodromy commutation -/
 
-theorem c1KernelOpCover_smul (u : K) (r : K) (f : ℤ → K) :
+theorem c1KernelOpCover_smul (u : Kˣ) (r : K) (f : ℤ → K) :
     c1KernelOpCover u (r • f) = r • c1KernelOpCover u f := by
   funext e
   simp only [c1KernelOpCover_apply, Pi.smul_apply, smul_eq_mul]
@@ -124,8 +124,8 @@ theorem c1KernelOpCover_smul (u : K) (r : K) (f : ℤ → K) :
 
 /-- **Under the cover dictionary the kernel cannot carry the residual**: a tower
 alternating from level `n₀` on is zero from level `n₀ + 1` on. -/
-theorem c1KernelOpCover_residual_kills_tower [CharZero K] (u : K) (X : ℤ → K) (ε : K) (hε : ε ≠ 0)
-    (n₀ : ℕ)
+theorem c1KernelOpCover_residual_kills_tower [CharZero K] [NoZeroDivisors K] (u : Kˣ) (X : ℤ → K)
+    (ε : K) (hε : ε ≠ 0) (n₀ : ℕ)
     (halt : ∀ n, n₀ ≤ n → mono ((c1KernelOpCover u)^[n] X)
       = ((-1 : K) ^ n * ε) • (c1KernelOpCover u)^[n] X) (k : ℕ) :
     (c1KernelOpCover u)^[n₀ + 1 + k] X = 0 :=
@@ -135,42 +135,42 @@ theorem c1KernelOpCover_residual_kills_tower [CharZero K] (u : K) (X : ℤ → K
 /-! ## Dictionary (a): the unit shift — killed by the `e`-dependence of the shift-2 weight -/
 
 /-- The even part of the kernel under (a): the shift-2 and zeroth-order terms. -/
-def c1E (q : K) (f : ℤ → K) : ℤ → K :=
-  shiftOp 2 (fun e => q ^ (e + 2) - 1) f + shiftOp 0 (fun _ => -(q - 1)) f
+def c1E (q : Kˣ) (f : ℤ → K) : ℤ → K :=
+  shiftOp 2 (fun e => ((q ^ (e + 2) : Kˣ) : K) - 1) f + shiftOp 0 (fun _ => -((q : K) - 1)) f
 
 /-- The odd part of the kernel under (a): the shift-1 term, constant weight `−(q − 1)`. -/
-def c1O (q : K) (f : ℤ → K) : ℤ → K :=
-  shiftOp 1 (fun _ => -(q - 1)) f
+def c1O (q : Kˣ) (f : ℤ → K) : ℤ → K :=
+  shiftOp 1 (fun _ => -((q : K) - 1)) f
 
-theorem c1E_apply (q : K) (f : ℤ → K) (e : ℤ) :
-    c1E q f e = (q ^ (e + 2) - 1) * f (e + 2) - (q - 1) * f e := by
+theorem c1E_apply (q : Kˣ) (f : ℤ → K) (e : ℤ) :
+    c1E q f e = (((q ^ (e + 2) : Kˣ) : K) - 1) * f (e + 2) - ((q : K) - 1) * f e := by
   simp only [c1E, shiftOp, Pi.add_apply, add_zero]
   ring
 
-theorem c1O_apply (q : K) (f : ℤ → K) (e : ℤ) :
-    c1O q f e = -(q - 1) * f (e + 1) := by
+theorem c1O_apply (q : Kˣ) (f : ℤ → K) (e : ℤ) :
+    c1O q f e = -((q : K) - 1) * f (e + 1) := by
   simp only [c1O, shiftOp]
 
-theorem c1KernelOp_eq_E_add_O (q : K) (f : ℤ → K) :
+theorem c1KernelOp_eq_E_add_O (q : Kˣ) (f : ℤ → K) :
     c1KernelOp q f = c1E q f + c1O q f := by
   funext e
   simp only [c1KernelOp, c1E, c1O, Pi.add_apply]
   ring
 
-theorem c1E_comm_mono (q : K) (f : ℤ → K) : c1E q (mono f) = mono (c1E q f) := by
+theorem c1E_comm_mono (q : Kˣ) (f : ℤ → K) : c1E q (mono f) = mono (c1E q f) := by
   unfold c1E
   rw [mono_add, shiftOp_comm_mono_of_even 2 even_two,
     shiftOp_comm_mono_of_even 0 ⟨0, by norm_num⟩]
 
-theorem c1O_anticomm_mono (q : K) (f : ℤ → K) : c1O q (mono f) = -mono (c1O q f) :=
+theorem c1O_anticomm_mono (q : Kˣ) (f : ℤ → K) : c1O q (mono f) = -mono (c1O q f) :=
   shiftOp_anticomm_mono_of_odd 1 odd_one _ f
 
-theorem c1E_smul (q : K) (r : K) (f : ℤ → K) : c1E q (r • f) = r • c1E q f := by
+theorem c1E_smul (q : Kˣ) (r : K) (f : ℤ → K) : c1E q (r • f) = r • c1E q f := by
   funext e
   simp only [c1E_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-theorem c1O_smul (q : K) (r : K) (f : ℤ → K) : c1O q (r • f) = r • c1O q f := by
+theorem c1O_smul (q : Kˣ) (r : K) (f : ℤ → K) : c1O q (r • f) = r • c1O q f := by
   funext e
   simp only [c1O_apply, Pi.smul_apply, smul_eq_mul]
   ring
@@ -178,9 +178,9 @@ theorem c1O_smul (q : K) (r : K) (f : ℤ → K) : c1O q (r • f) = r • c1O q
 /-- **The two even-part constraints are jointly fatal.** `E Y = 0` reads
 `(q^{e+2} − 1) Y(e+2) = (q − 1) Y(e)`; `E (O Y) = 0` reads the same with `q^{e+1}`.
 Subtracting, `q^{e+1}(q − 1) Y(e+2) = 0` for every `e`, so `Y = 0`. -/
-theorem c1E_zero_c1E_O_zero_imp (q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1) (Y : ℤ → K)
+theorem c1E_zero_c1E_O_zero_imp [IsDomain K] (q : Kˣ) (hq1 : (q : K) ≠ 1) (Y : ℤ → K)
     (h0 : c1E q Y = 0) (h1 : c1E q (c1O q Y) = 0) : Y = 0 := by
-  have hq' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
+  have hq' : (q : K) - 1 ≠ 0 := sub_ne_zero.mpr hq1
   have key : ∀ e : ℤ, Y (e + 2) = 0 := by
     intro e
     have a := congrFun h0 e
@@ -189,15 +189,15 @@ theorem c1E_zero_c1E_O_zero_imp (q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1) (Y : ℤ
     rw [c1E_apply, c1O_apply, c1O_apply, Pi.zero_apply] at b
     rw [show e - 1 + 2 + 1 = e + 2 by ring, show e - 1 + 2 = e + 1 by ring,
       show e - 1 + 1 = e by ring] at b
-    have hQ2 : q ^ (e + 2) = q ^ (e + 1) * q := by
-      rw [show e + 2 = (e + 1) + 1 by ring, zpow_add_one₀ hq0]
+    have hQ2 : ((q ^ (e + 2) : Kˣ) : K) = ((q ^ (e + 1) : Kˣ) : K) * (q : K) := by
+      rw [show e + 2 = (e + 1) + 1 by ring, zpow_add_one, Units.val_mul]
     rw [hQ2] at a
-    have h5 : (q - 1) ^ 2 * q ^ (e + 1) * Y (e + 2) = 0 := by
-      linear_combination (q - 1) * a + b
+    have h5 : ((q : K) - 1) ^ 2 * ((q ^ (e + 1) : Kˣ) : K) * Y (e + 2) = 0 := by
+      linear_combination ((q : K) - 1) * a + b
     rcases mul_eq_zero.mp h5 with h | h
     · rcases mul_eq_zero.mp h with h' | h'
       · exact absurd h' (pow_ne_zero _ hq')
-      · exact absurd h' (zpow_ne_zero _ hq0)
+      · exact absurd h' (Units.ne_zero _)
     · exact h
   funext e
   have := key (e - 2)
@@ -205,7 +205,7 @@ theorem c1E_zero_c1E_O_zero_imp (q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1) (Y : ℤ
 
 /-- **Under the unit-shift dictionary the kernel cannot carry the residual**: a tower
 alternating from level `n₀` on has a zero jet already at level `n₀`. -/
-theorem c1KernelOp_residual_kills_jet [CharZero K] (q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1)
+theorem c1KernelOp_residual_kills_jet [CharZero K] [IsDomain K] (q : Kˣ) (hq1 : (q : K) ≠ 1)
     (X : ℤ → K) (ε : K) (hε : ε ≠ 0) (n₀ : ℕ)
     (halt : ∀ n, n₀ ≤ n → mono ((c1KernelOp q)^[n] X)
       = ((-1 : K) ^ n * ε) • (c1KernelOp q)^[n] X) :
@@ -217,26 +217,26 @@ theorem c1KernelOp_residual_kills_jet [CharZero K] (q : K) (hq0 : q ≠ 0) (hq1 
   have h0 := (h 0).2
   have h1 := (h 1).2
   simp only [Function.iterate_zero, id_eq, Function.iterate_one] at h0 h1
-  exact c1E_zero_c1E_O_zero_imp q hq0 hq1 _ h0 h1
+  exact c1E_zero_c1E_O_zero_imp q hq1 _ h0 h1
 
-theorem c1KernelOp_smul (q : K) (r : K) (f : ℤ → K) :
+theorem c1KernelOp_smul (q : Kˣ) (r : K) (f : ℤ → K) :
     c1KernelOp q (r • f) = r • c1KernelOp q f := by
   funext e
   simp only [c1KernelOp_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
 /-- ... and hence the whole tower is zero from level `n₀` on. -/
-theorem c1KernelOp_residual_kills_tower [CharZero K] (q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1)
+theorem c1KernelOp_residual_kills_tower [CharZero K] [IsDomain K] (q : Kˣ) (hq1 : (q : K) ≠ 1)
     (X : ℤ → K) (ε : K) (hε : ε ≠ 0) (n₀ : ℕ)
     (halt : ∀ n, n₀ ≤ n → mono ((c1KernelOp q)^[n] X)
       = ((-1 : K) ^ n * ε) • (c1KernelOp q)^[n] X) (k : ℕ) :
     (c1KernelOp q)^[n₀ + k] X = 0 := by
   induction k with
-  | zero => simpa using c1KernelOp_residual_kills_jet q hq0 hq1 X ε hε n₀ halt
+  | zero => simpa using c1KernelOp_residual_kills_jet q hq1 X ε hε n₀ halt
   | succ k ih =>
     rw [show n₀ + (k + 1) = (n₀ + k) + 1 by ring, Function.iterate_succ_apply', ih]
     exact map_zero_of_smul _ (c1KernelOp_smul q)
 
-end Field
+end Units
 
 end QOU.Mass.C1KernelDictionaryParity

@@ -14,4 +14,4 @@ $$
 
 Each channel contributes independently. The symmetric channel provides the volume baseline. The standard channel encodes adjacent-nucleon correlation. The alternating channel captures parity structure.
 
-The analytical continuation of $\Phi_q$ bypasses the boundary $|V| = q$. This evaluation relies on zero fitted parameters. The derived values track observed $Z=1$ to $20$ data.
+Analytic continuation of $\Phi_q$ extends the sum past the boundary $|V| = q$. This remark records the three-channel ansatz; fixing the channel weights $w_\lambda$ and testing the resulting $B(Z, N)$ values against measured light-nucleus binding energies ($Z = 1$ to $20$) lie outside its scope.

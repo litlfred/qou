@@ -35,7 +35,7 @@ sequence with a single consecutive sign flip: the left side lies in the
 non-negative cone. Hence the squares cannot reproduce the alternating solution
 without a sign twist, and the twist is forced rather than fitted.
 
-**Conjectural content** is the positive half — that after the $(-1)^{m}$ twist
+**Conjectural content** is the positive half: that after the $(-1)^{m}$ twist
 the agreement is *exact*, so that the parity is the whole difference and not
 merely a difference. Items 1--3 are checked numerically; the
 exact-coefficient identity is open.
@@ -49,8 +49,8 @@ positive, and while it is positive a sign flip is always followed by a
 same-sign pair, since $y_{m+2}y_{m+1} = (2-q^{m+1})\,y_{m+1}^2 - y_m y_{m+1} > 0$
 whenever $y_m y_{m+1} < 0$
 (this holds over any
-ordered field). The recurrence *is* oscillatory there — its solutions do change
-sign inside the window — but never
+ordered field). The recurrence *is* oscillatory there (its solutions do change
+sign inside the window), yet never
 at two consecutive pairs, and that is what the argument needs. So the untwisted
 sequence has same-sign consecutive pairs in that window, the twisted sequence
 acquires flips exactly there, and the obstruction fires on it too. At the
@@ -59,7 +59,7 @@ growing solution becomes persistent only later, at an index that depends on the
 initial data ($m \approx 11$–$14$ across six generic choices, measured numerically).
 
 Consequently the residual claim must be read **at the level of modules**, up to
-a gauge transformation over the $q$-difference field — not as the assertion that
+a gauge transformation over the $q$-difference field, rather than as the assertion that
 $(-1)^{m}z$ is a non-negative combination of $f_+^{2}$ and $f_-^{2}$. That
 scalar reading is excluded by the same non-negativity invariant that supplies
 the obstruction. The module-level statement is untouched by this and remains

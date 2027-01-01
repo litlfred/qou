@@ -6,8 +6,8 @@ export default remark({
   title: "Open problems in the $q$-deformed Navier--Stokes programme",
   uses: [
     "def:qns-unit-layers",
-    "conj:ns-obstruction-tower",
-    "conj:ns-obstruction-computation",
+    "rem:ns-obstruction-tower",
+    "rem:ns-obstruction-computation",
     "conj:q-bkm",
     "rem:berry-vortex-moduli",
     "rem:vortex-reconnection",

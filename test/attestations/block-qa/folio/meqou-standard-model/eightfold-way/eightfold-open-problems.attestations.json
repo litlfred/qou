@@ -204,6 +204,24 @@
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Verified: GMO 4mK^2=3meta^2+mpi^2 deviation ~6-7 percent with PDG masses; 168 irrep sum; binom(N,3)=0 iff N<3. Ledger table is dense but each cell parses."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5d409ebdaa3a",
+          "ts": "ffb1e002dd88",
+          "lean": "b6a37bd82570",
+          "lean_statement": "19bfc66dedd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      }
     ]
   }
 }

@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/nonarchimedean-spectral-normal-form",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/nonarchimedean-spectral-normal-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7114cbcb6659",
+          "ts": "c6e98d40025c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:nonarchimedean-spectral-normal-form against QOU.AppendixSurreals.spectral_exponents: items 1-3 match archimedean-class sign characterization of infinitesimals/infinites, rational-multiple exponent (m/n) exp(epsilon) with 1 <= n <= N for polynomial roots over R(epsilon), and half-exponent witness lambda^2 = epsilon."
+      },
+      {
+        "field_hash": {
+          "md": "7114cbcb6659",
+          "ts": "a671f1392e43",
+          "lean": "4f902b07d2f4",
+          "lean_statement": "e41bd3cc5a25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (mechanics-of-the-aether) with renamedFrom, full scope/caveat and 'What is not claimed' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (8 leanok, 3 not_checked), 1 live sibling .lean file moved via git mv, and 83 superseded Annex D files retired to cat/cat-harness/fsh-guts (3e6836b535f)."
+      }
+    ]
+  }
+}

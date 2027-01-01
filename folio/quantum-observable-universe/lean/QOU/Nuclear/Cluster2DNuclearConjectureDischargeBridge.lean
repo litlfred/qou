@@ -27,13 +27,13 @@ and shell hypothesis classes listed in `ACCURACY.md` §2b in pure Stage-`T2` rin
 (`v4.35.0`, `-DautoImplicit=false -DwarningAsError=true`, zero placeholders, zero custom axioms,
 zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 
-1. `OneDensity` (`conj:one-nuclear-density`): discharged from `OneSiteDensity` over any ordered
+1. `OneDensity` (`def:one-nuclear-density`): discharged from `OneSiteDensity` over any ordered
    commutative ring (`cube_injective_ordered` + `oneDensity_of_oneSiteDensity`); otherwise reduced
    to the single shared-core leaf (`OneDensityMinimalLeaf`).
 2. `SitePackedCharge` (`conj:site-packed-charge`): `spacing` and `range` discharged algebraically
    from `IsUnit (2 : R)`; discharged unconditionally from any exchangeable `Z(Z−1)` site-energy
    table (`sitePackedCharge_of_siteEnergy`); non-exchangeable countermodel over `ℤ`.
-3. `CellFibreSteps` (`conj:coulomb-cell-fibre-steps`): unconditionally constructed for any unit
+3. `CellFibreSteps` (`def:coulomb-cell-fibre-steps`): unconditionally constructed for any unit
    `q` at `steps = 2`, `c = q^2`; **Cross-Class No-Go** proves `CellFibreSteps` (`c = q^2 > 1`)
    is mutually exclusive with `OneSiteDensity` (`c_fcc < 1`) for the same Coulomb radius.
 4. `StrongChargeSymmetric` (`conj:strong-charge-symmetric`): **discharged** for every microscopic
@@ -49,7 +49,7 @@ zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 7. `ShellTerm` (`conj:folded-yukawa-shell-term`): `range_eq` and `spinOrbit_eq_class` discharged
    from upstream ruled classes, leaving only the single additive-shell leaf (`ShellTermMinimalLeaf`);
    **Cross-Class** `ShellTerm` preserves `StrongChargeSymmetric` (`#7 → #4`).
-8. `FermiSpacing` (`conj:pauli-ladder-fermi-spacing`): `spacing_eq` discharged from 3D Weyl count
+8. `FermiSpacing` (`def:pauli-ladder-fermi-spacing`): `spacing_eq` discharged from 3D Weyl count
    (`FermiSpacingFromWeylCount.spacing_of_weyl`), leaving only `correction_eq`; **Cross-Class**
    `FermiSpacing → StrongChargeSymmetric correction` (`#8 → #4`).
 9. `PairBonus` (`conj:t1-interface-pairing`): **discharged** from Pillar 3B BCS odd–even blocking
@@ -64,7 +64,7 @@ zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 12. `UniformSphereFccCharge` (`conj:uniform-sphere-fcc-charge`): geometric fields discharged from
     FCC cell volume, isolating only `coulomb_eq`; **Cross-Class** proves linear `2 * Z` mirror
     displacement scaling matching `#2` (`SitePackedCharge`).
-13. `AlphaPreformationUnity` (`conj:alpha-preformation-unity`): **discharged** for any normalized
+13. `AlphaPreformationUnity` (`def:alpha-preformation-unity`): **discharged** for any normalized
     overlap or quasi-spin factor product `0 ≤ κ, W_p, W_n ≤ 1` (`alphaPreformationUnity_of_quasispin_factors`),
     honestly quarantining the physical WKB barrier identification (`AlphaPreformationMinimalLeaf`).
 
@@ -98,7 +98,7 @@ open QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice
 open QOU.Nuclear.FccDiscretePoissonCoulomb
 open QOU.Nuclear.NuclearBindingConjectures
 
-/-! ## §1. Class #1: `OneDensity` (`conj:one-nuclear-density`) -/
+/-! ## §1. Class #1: `OneDensity` (`def:one-nuclear-density`) -/
 
 section Class1OneDensity
 
@@ -226,7 +226,7 @@ theorem sitePackedCharge_nonexchangeable_obstruction :
 
 end Class2SitePackedCharge
 
-/-! ## §3. Class #3: `CellFibreSteps` (`conj:coulomb-cell-fibre-steps`) & Cross-Class No-Go -/
+/-! ## §3. Class #3: `CellFibreSteps` (`def:coulomb-cell-fibre-steps`) & Cross-Class No-Go -/
 
 section Class3CellFibreSteps
 
@@ -500,7 +500,7 @@ theorem strongChargeSymmetric_of_shellTerm {F : Type*} [CommRing F] [LinearOrder
 
 end Class7ShellTerm
 
-/-! ## §8. Class #8: `FermiSpacing` (`conj:pauli-ladder-fermi-spacing`) -/
+/-! ## §8. Class #8: `FermiSpacing` (`def:pauli-ladder-fermi-spacing`) -/
 
 section Class8FermiSpacing
 
@@ -709,7 +709,7 @@ theorem uniformSphere_mirror_linear_in_Z {K : Type*} [CommRing K]
 
 end Class12UniformSphereFccCharge
 
-/-! ## §13. Class #13: `AlphaPreformationUnity` (`conj:alpha-preformation-unity`) -/
+/-! ## §13. Class #13: `AlphaPreformationUnity` (`def:alpha-preformation-unity`) -/
 
 section Class13AlphaPreformationUnity
 

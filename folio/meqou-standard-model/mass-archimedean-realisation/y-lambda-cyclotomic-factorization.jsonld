@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ for small $n$ via Wenzl-bridge",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
   "cites": [
     "references/wenzl1988",

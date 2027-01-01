@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The operator-selection program: degeneracy, strong duality and complementary slackness",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-lp-duality-ordered-ring",
+    "papers/meqou-foundations/blocks/thm-lp-duality-ordered-ring",
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-operator-selection-lp",

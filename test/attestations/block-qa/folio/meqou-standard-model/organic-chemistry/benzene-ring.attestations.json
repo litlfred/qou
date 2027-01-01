@@ -352,6 +352,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: benzene-ring.md:32 still asserts 'There are no individual bonds; the threading link distributes binding uniformly', falsely denying benzene's six localised C-C sigma bonds."
+      },
+      {
+        "field_hash": {
+          "md": "a82b57447690",
+          "ts": "38e374a420af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated benzene-ring.md:32 to acknowledge the six localised C-C sigma bonds alongside uniform pi delocalisation."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -440,6 +454,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: benzene-ring.md:17 still closes its pi-component paragraph on the three-word aphorism 'Delocalisation is topological.'"
+      },
+      {
+        "field_hash": {
+          "md": "a82b57447690",
+          "ts": "38e374a420af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated benzene-ring.md:17: removed three-word closing aphorism 'Delocalisation is topological.' and stated the two-component link model plainly."
       }
     ],
     "trap-meta-commentary": [
@@ -528,6 +556,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: benzene-ring.md:38 still asserts 'Aromaticity corresponds to the existence of a threading link. For even N, the threading link is universally twice as efficient as pairwise bonding' (contradicting antiaromatic/non-aromatic N = 4, 8 and rem:chain-ring-open-problems; also .md:14 states T(2,6) has 10 crossings instead of 6)."
+      },
+      {
+        "field_hash": {
+          "md": "a82b57447690",
+          "ts": "38e374a420af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated benzene-ring.md:14,38: distinguished T(2,6) minimal crossing number 6 from its 10-crossing B_6 braid, replaced 'universally twice as efficient' with the N=6 reduced Alexander weight and explicit N=4,8 counterexamples matching rem:chain-ring-open-problems."
       }
     ],
     "trap-nonspeakable": [

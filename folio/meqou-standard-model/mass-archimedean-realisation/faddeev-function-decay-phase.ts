@@ -5,7 +5,7 @@ export default remark({
   label: "rem:faddeev-function-decay-phase",
   title: "Faddeev's function and the phase of a decay",
   tags: ["faddeev", "modular-double", "bar-odd", "decay"],
-  uses: ["prop:phi-b-unitary-bar-odd", "meqou-geometry-and-mass:conj:binding-qbeta-complex-volume"],
+  uses: ["prop:phi-b-unitary-bar-odd", "meqou-geometry-and-mass:rem:binding-qbeta-complex-volume"],
   authorNotes: [
     {
       kind: "note",

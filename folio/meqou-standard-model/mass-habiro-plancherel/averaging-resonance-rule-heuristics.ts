@@ -10,6 +10,6 @@ export default remark({
   ],
   tags: ["averaging-resonance", "half-fill-cyclicity", "reading"],
   authorNotes: [
-    { kind: "status", date: "2027-01-01", body: "Split off from the former conj:averaging-resonance-rule under the owner's one-rule card of 2027-01-01 (relayed by swarm manager #2, verbatim option: \"A Yes, one rule (Recommended)\"): the two unproved heuristics are kept here, marked as a reading. Bean qou-cjl3." },
+    { kind: "status", date: "2027-01-01", body: "Split off from the former def:averaging-resonance-rule under the owner's one-rule card of 2027-01-01 (relayed by swarm manager #2, verbatim option: \"A Yes, one rule (Recommended)\"): the two unproved heuristics are kept here, marked as a reading. Bean qou-cjl3." },
   ],
 });

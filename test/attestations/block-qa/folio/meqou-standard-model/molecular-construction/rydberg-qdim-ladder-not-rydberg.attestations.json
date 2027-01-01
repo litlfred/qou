@@ -40,6 +40,22 @@
         "reviewed_at": "2026-12-14T21:12:11.703Z",
         "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
         "notes": "PR #14400 (#14394 group C) moved the parenthetical '(Lean: knLevel_two_ne_four, kn_ratio_ne_rydberg)' after the Kibler-Negadi sentence (rydberg-qdim-ladder-not-rydberg.md:17) to a .ts author note; both lemmas exist (lean/QOU/Observations/RydbergContentLadder.lean:184, :215). The block's hypotheses q > 0, q != 1 (line 1) and every formula are unchanged; the statement and inline proof still match qdim_ladder_ne_rydberg (:147), deriving (q^2-1)^2 = 0, q^2 = 1, q = 1 as the narrative does. Lean file unchanged vs main."
+      },
+      {
+        "field_hash": {
+          "md": "e2aef35bbd69",
+          "ts": "8f3a69954e9e",
+          "lean": "75298924c88b",
+          "lean_statement": "7f0ce09f6851"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

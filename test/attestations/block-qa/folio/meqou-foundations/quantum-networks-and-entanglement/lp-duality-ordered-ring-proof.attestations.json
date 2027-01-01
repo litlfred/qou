@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/lp-duality-ordered-ring-proof",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/lp-duality-ordered-ring-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "490f76cb6f3d",
+          "ts": "afeaf9fd3c49",
+          "lean": "6532417786f1",
+          "lean_statement": "1aa37f1d4c7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "407a2b68ff57512d0400abd2c2314627ebd27546",
+        "evidence": "Step by step: tucker_one (Farkas, multipliers solve the system), tucker (sum), lpK and goldman_tucker, gap_eq, weak_duality, strong_duality (s = 0 excluded), strong_duality_of_inv, dual_feasible_of_bounded (ray x0 + k x)."
+      },
+      {
+        "field_hash": {
+          "md": "490f76cb6f3d",
+          "ts": "e3c0b9c570fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
+      }
+    ]
+  }
+}

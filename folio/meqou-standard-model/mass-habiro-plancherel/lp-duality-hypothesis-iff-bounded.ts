@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidKnot.OperatorSelectionLP.nonempty_hasFiniteLPDuality_iff",
     validation: "not_checked",
   },
-  uses: ["def:lp-duality-hypothesis-class", "meqou-annexes:prop:lp-weak-duality-ordered-ring"],
+  uses: ["def:lp-duality-hypothesis-class", "meqou-foundations:prop:lp-weak-duality-ordered-ring"],
   cites: ["schrijver1986theory"],
   proofs: ["prf:lp-duality-hypothesis-iff-bounded"],
   tags: ["linear-programming", "strong-duality", "operator-selection", "lp-dual"],

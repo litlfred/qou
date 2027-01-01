@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:crystal-reduction-readings",
+  interprets: "meqou-geometry-and-mass:prop:gs-normal-form-crystal-readings",
   label: "rem:ontological-agnosticism",
   title:
     "Crystal-limit observables transport flatly to the generic fibre",

@@ -22,6 +22,40 @@
         "reviewed_at": "2026-12-26T08:12:59.684795Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Stale cause dab7d2a6cc4: thurston1978 citation narrowed to §4.2 in the remark paragraph; items unchanged. Checked items 1-4 against lean/QOU/MassTheory/ProtonBlochRelation.lean: class ProtonBlochRelation (hbar unit, ζ²-ζ+1=0, relation) = the stated identity under the preamble hypotheses; item 1 = ProtonBlochRelation.toProtonIdentity (reg additive, K-linear, reg 1 = 1, Ring.inverse = ħ⁻²); item 2 = of_protonIdentity + toProtonIdentity with reg = id; item 3 = protonBlochRelation_of_muon and eq_two_pin (both directions); item 4 = protonBlochRelation_of_isUnit. Not vacuous: the block says explicitly it does not prove the identity and lists what stays hypothesis (class has no instance, 12 fitted, F parameter). Proof md explains the mechanism (linear in π, unit ħ², unital readout). Compiled lean-direct (overlay built MuonBlochRelation); #print axioms standard for all four."
+      },
+      {
+        "field_hash": {
+          "md": "0147cd4de76d",
+          "ts": "817fba533206",
+          "lean": "401a8ba29ee1",
+          "lean_statement": "b3933f0bd2fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-proton-bloch",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:24:45.708Z",
+        "reviewed_sha": "cee39120e1521f784a5ed4de504aa33fa0cdc71c",
+        "evidence": "Independent review against QOU/MassTheory/ProtonBlochRelation.lean (deps MuonBlochRelation, MuonLeptonRelation, PreArchimedeanBloch; sorry-free). Setup matches class ProtonBlochRelation (hbar_unit, phi6, relation via algebraMap K E with letterClass = 2 fig8Class = 4[zeta]); 4[zeta] in B(F) is letterClass_mem_blochGroup. Item 1 matches toProtonIdentity (additive reg, K-linear, reg 1 = 1). Item 2: if-direction of_protonIdentity, converse toProtonIdentity at reg = id. Item 3 matches protonBlochRelation_of_muon and ProtonBlochRelation.eq_two_pin against MuonBlochRelation.relation. Item 4 matches protonBlochRelation_of_isUnit. M_V gluing is cited context, also proved in MappingTorusLetterVolume.gluing_holds; D(4[zeta]) = 2Vol(4_1) cited (neumann-zagier1985). No measured values; F_Bor and 12 labelled parameter and fitted input.",
+        "notes": "Independent review at HEAD cee39120e152; wording nit (item 3 reduces to the muon hypothesis plus the linear relation) applied before recording"
+      },
+      {
+        "field_hash": {
+          "md": "77992eccb334",
+          "ts": "8a5e6ce64e0c",
+          "lean": "a7f2e04e1700",
+          "lean_statement": "b3933f0bd2fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
+        "evidence": "Only change since the last pass: link label conj:proton-borromean-assembly -> def:proton-borromean-assembly (owner's 2027-01-01 relabelling, PR 22527). Statement, proof and Lean unchanged."
       }
     ]
   }

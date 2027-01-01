@@ -15,7 +15,7 @@
   "title": "Dictionary between Feynman path-integral functionals and categorical Hecke–Markov traces",
   "uses": [
     "papers/meqou-foundations/blocks/lem-feynman-eigenbasis-decomposition",
-    "papers/meqou-standard-model/blocks/thm-feynman-history-vs-spectral-collapse",
+    "papers/meqou-geometry-and-mass/blocks/thm-hecke-folded-walk-spectral-collapse",
     "papers/meqou-standard-model/blocks/rem-feynman-qou-dictionary"
   ],
   "tags": [

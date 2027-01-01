@@ -26,7 +26,7 @@ $K_3(\mathbb{C})$. It would also close the loop:
 - **Bar-symmetry status**: bar-symmetric.  The Beilinson regulator
   $r_2[z] = \mathrm{Im}\,\mathrm{Li}_2(z) + \ldots$ is bar-symmetric
   under $q \mapsto q^{-1}$ because $\mathrm{Li}_2^q$ is bar-symmetric
-  (per [the bar involution](../../meqou-foundations/braids-and-knots/bar-involution.md), Table 2 — Rogers
+  (per [the bar involution](../../meqou-foundations/quantum-observable-universes/bar-involution.md), Table 2 — Rogers
   q-dilog is bar-symmetric, Faddeev's $\Phi_q$ alone is bar-anti-
   symmetric).
 
@@ -57,6 +57,6 @@ $K_3(\mathbb{C})$. It would also close the loop:
   [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau),
   [Borromean energy scale $\alpha = m_e \times 8G$](#def:binding-scale-catalan)
 - The archimedean dilog limit:
-  [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)
+  [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit)
 - The Kashaev–Murakami–Murakami volume conjecture (upstream):
   [Kashaev–Murakami–Murakami volume conjecture](kashaev-volume-conjecture.md)

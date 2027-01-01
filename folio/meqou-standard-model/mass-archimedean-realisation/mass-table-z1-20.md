@@ -7,8 +7,7 @@ volume--density reading
 1. *Extract the braid $\beta_{Z, N}$* from the knot--particle dictionary
    (independent of $q$).
 2. *Compute three Laurent polynomials*
-   $\mathrm{Vol}_{q}^{(i)}(\beta_{Z, N}) \in \mathbb{Z}[q^{1/2},
-   q^{-1/2}]$, $i = 1, 2, 3$, via the Markov trace product
+   $\mathrm{Vol}_{q}^{(i)}(\beta_{Z, N}) \in \mathbb{Z}[q^{\pm 1}]$, $i = 1, 2, 3$, via the Markov trace product
    ([Markov trace product](#meqou-geometry-and-mass:thm:markov-trace-product)) on the
    transfer-matrix chain at each Wedderburn branch
    ([algebraic quantum volume](#meqou-geometry-and-mass:def:algebraic-quantum-volume)).

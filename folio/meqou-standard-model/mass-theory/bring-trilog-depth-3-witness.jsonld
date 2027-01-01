@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Bring trilog at $\\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-two-filtration-bridge-general"
+    "papers/meqou-standard-model/blocks/def-two-filtration-bridge-general"
   ],
   "cites": [
     "references/bloch2000",

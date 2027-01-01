@@ -33,7 +33,7 @@ open Finset
 
 section Elevation
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A polynomial in the power basis: `∑_{k ≤ n} aₖ xᵏ`. -/
 def powPoly (n : ℕ) (a : ℕ → K) (x : K) : K :=
@@ -88,27 +88,42 @@ end Elevation
 
 section Ratio
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Algebra ℚ K]
+
+private theorem isUnit_natCast_of_pos {m : ℕ} (hm : 0 < m) : IsUnit (m : K) := by
+  have hq : IsUnit (m : ℚ) := isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hm.ne')
+  simpa using hq.map (algebraMap ℚ K)
+
+private theorem ring_inverse_pos_nat {m : ℕ} (hm : 0 < m) : 0 < Ring.inverse (m : K) := by
+  have hmK : (0 : K) < m := by exact_mod_cast hm
+  by_contra h
+  push_neg at h
+  have : (m : K) * Ring.inverse (m : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hmK.le h
+  rw [Ring.mul_inverse_cancel _ (isUnit_natCast_of_pos hm)] at this
+  linarith
 
 /-- The ratio `C(j, k) / C(N, k)`. -/
-def ratio (N j k : ℕ) : K := (j.choose k : K) / (N.choose k : K)
+noncomputable def ratio (N j k : ℕ) : K := (j.choose k : K) * Ring.inverse (N.choose k : K)
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
+omit [LinearOrder K] [IsStrictOrderedRing K] [Algebra ℚ K] in
 private theorem sq_cast (k : ℕ) : ((k + 1 : ℕ) : K) ^ 2 = (k : K) ^ 2 + k + (k + 1) := by
   push_cast; ring
 
-private theorem sq_step (k N : ℕ) :
-    (k : K) ^ 2 / N + (k : K) / N ≤ ((k + 1 : ℕ) : K) ^ 2 / N := by
-  rw [sq_cast, ← add_div]
+private theorem sq_step (k N : ℕ) (hN : 0 < N) :
+    (k : K) ^ 2 * Ring.inverse (N : K) + (k : K) * Ring.inverse (N : K) ≤
+      ((k + 1 : ℕ) : K) ^ 2 * Ring.inverse (N : K) := by
+  rw [sq_cast, ← add_mul]
   have hk : (0 : K) ≤ (k : K) + 1 := by positivity
-  have hN : (0 : K) ≤ (N : K) := Nat.cast_nonneg N
-  exact div_le_div_of_nonneg_right (le_add_of_nonneg_right hk) hN
+  exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hk) (ring_inverse_pos_nat hN).le
 
 /-- **The ratio is close to `(j/N)ᵏ`.** For `j ≤ N` and `k ≤ N`,
 `|C(j, k)/C(N, k) − (j/N)ᵏ| ≤ k²/N`. -/
 theorem ratio_err (N j : ℕ) (hN : 0 < N) (hj : j ≤ N) :
-    ∀ k ≤ N, |(ratio N j k : K) - ((j : K) / N) ^ k| ≤ (k : K) ^ 2 / N := by
+    ∀ k ≤ N, |(ratio N j k : K) - ((j : K) * Ring.inverse (N : K)) ^ k| ≤
+      (k : K) ^ 2 * Ring.inverse (N : K) := by
   have hNK : (0 : K) < N := by exact_mod_cast hN
+  have hNu : IsUnit (N : K) := isUnit_natCast_of_pos hN
+  have hNinv : (0 : K) < Ring.inverse (N : K) := ring_inverse_pos_nat hN
   intro k
   induction k with
   | zero => intro _; simp [ratio]
@@ -116,64 +131,118 @@ theorem ratio_err (N j : ℕ) (hN : 0 < N) (hj : j ≤ N) :
     intro hk
     have hkN : k < N := by omega
     have ih := ih (by omega)
-    set v : K := (j : K) / N
-    set u : K := ((j - k : ℕ) : K) / ((N - k : ℕ) : K)
-    have hNk : (0 : K) < ((N - k : ℕ) : K) := by exact_mod_cast (by omega : 0 < N - k)
-    have hCN : (0 : K) < (N.choose k : K) := by exact_mod_cast Nat.choose_pos (by omega)
+    set v : K := (j : K) * Ring.inverse (N : K)
+    set u : K := ((j - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K)
+    have hNk_nat : 0 < N - k := by omega
+    have hNk : (0 : K) < ((N - k : ℕ) : K) := by exact_mod_cast hNk_nat
+    have hNku : IsUnit ((N - k : ℕ) : K) := isUnit_natCast_of_pos hNk_nat
+    have hNkinv : (0 : K) < Ring.inverse ((N - k : ℕ) : K) := ring_inverse_pos_nat hNk_nat
+    have hCN_nat : 0 < N.choose k := Nat.choose_pos (by omega)
+    have hCNu : IsUnit (N.choose k : K) := isUnit_natCast_of_pos hCN_nat
+    have hCN1_nat : 0 < N.choose (k + 1) := Nat.choose_pos hk
+    have hCN1u : IsUnit (N.choose (k + 1) : K) := isUnit_natCast_of_pos hCN1_nat
+    have hk1u : IsUnit ((k + 1 : ℕ) : K) := isUnit_natCast_of_pos (Nat.succ_pos k)
     -- the recurrence `ratio (k+1) = ratio k * u`
     have hrec : (ratio N j (k + 1) : K) = ratio N j k * u := by
-      have a1 := Nat.choose_succ_right_eq j k
-      have a2 := Nat.choose_succ_right_eq N k
-      have b1 : ((j.choose (k + 1) : ℕ) : K) * (k + 1) = (j.choose k : K) * ((j - k : ℕ) : K) := by
-        exact_mod_cast a1
-      have b2 : ((N.choose (k + 1) : ℕ) : K) * (k + 1) = (N.choose k : K) * ((N - k : ℕ) : K) := by
-        exact_mod_cast a2
-      have hk1 : (0 : K) < (k : K) + 1 := by positivity
+      have b1 : ((j.choose (k + 1) : ℕ) : K) * ((k + 1 : ℕ) : K) =
+          (j.choose k : K) * ((j - k : ℕ) : K) := by exact_mod_cast Nat.choose_succ_right_eq j k
+      have b2 : ((N.choose (k + 1) : ℕ) : K) * ((k + 1 : ℕ) : K) =
+          (N.choose k : K) * ((N - k : ℕ) : K) := by exact_mod_cast Nat.choose_succ_right_eq N k
       unfold ratio
-      have hC1 : (N.choose (k + 1) : K) = (N.choose k : K) * ((N - k : ℕ) : K) / ((k : K) + 1) := by
-        rw [eq_div_iff hk1.ne']; exact b2
-      have hJ1 : (j.choose (k + 1) : K) = (j.choose k : K) * ((j - k : ℕ) : K) / ((k : K) + 1) := by
-        rw [eq_div_iff hk1.ne']; exact b1
-      rw [hC1, hJ1]; simp only [u]
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · linear_combination (-(↑(j.choose k) : K)*(↑(j - k) : K)*((↑(N
-          - k) : K))⁻¹*((↑(N.choose k) : K))⁻¹*(k*((k : K) + 1)⁻¹ + ((k : K)
-          + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hNk.ne')
-          + (-(↑(j.choose k) : K)*(↑(j - k) : K)*(↑(N - k) : K)*((↑(N
-          - k) : K))⁻¹^2*((↑(N.choose k) : K))⁻¹*(k*((k : K) + 1)⁻¹ + ((k : K)
-          + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hCN.ne')
-          + ((↑(j.choose k) : K)*(↑(j - k) : K)*(↑(N - k) : K)*(↑(N.choose k) : K)*((↑(N
-          - k) : K))⁻¹^2*((↑(N.choose k) : K))⁻¹^2) * (mul_inv_cancel₀ hk1.ne')
-    have hv0 : 0 ≤ v := by positivity
+      simp only [u]
+      have hcross : (j.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K)) =
+          ((j.choose k : K) * ((j - k : ℕ) : K)) * (N.choose (k + 1) : K) := by
+        rw [← b2, ← b1]; ring
+      have hmul : ((j.choose (k + 1) : K) * Ring.inverse (N.choose (k + 1) : K)) *
+          ((N.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K))) =
+          ((j.choose k : K) * Ring.inverse (N.choose k : K) *
+            (((j - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K))) *
+          ((N.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K))) := by
+        have e1 : (N.choose (k + 1) : K) * Ring.inverse (N.choose (k + 1) : K) = 1 :=
+          Ring.mul_inverse_cancel _ hCN1u
+        have e2 : (N.choose k : K) * Ring.inverse (N.choose k : K) = 1 :=
+          Ring.mul_inverse_cancel _ hCNu
+        have e3 : ((N - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K) = 1 :=
+          Ring.mul_inverse_cancel _ hNku
+        calc ((j.choose (k + 1) : K) * Ring.inverse (N.choose (k + 1) : K)) *
+              ((N.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K)))
+            = (j.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K)) *
+                ((N.choose (k + 1) : K) * Ring.inverse (N.choose (k + 1) : K)) := by ring
+          _ = (j.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K)) := by rw [e1, mul_one]
+          _ = ((j.choose k : K) * ((j - k : ℕ) : K)) * (N.choose (k + 1) : K) := hcross
+          _ = ((j.choose k : K) * ((j - k : ℕ) : K)) * (N.choose (k + 1) : K) *
+                ((N.choose k : K) * Ring.inverse (N.choose k : K)) *
+                (((N - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K)) := by rw [e2, e3, mul_one, mul_one]
+          _ = ((j.choose k : K) * Ring.inverse (N.choose k : K) *
+                (((j - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K))) *
+              ((N.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K))) := by ring
+      have htotU : IsUnit ((N.choose (k + 1) : K) * ((N.choose k : K) * ((N - k : ℕ) : K))) :=
+        hCN1u.mul (hCNu.mul hNku)
+      exact htotU.mul_right_cancel hmul
+    have hv0 : 0 ≤ v := mul_nonneg (Nat.cast_nonneg j) hNinv.le
     have hv1 : v ≤ 1 := by
-      rw [div_le_one hNK]; exact_mod_cast hj
-    have hu0 : 0 ≤ u := by positivity
+      have hmul : (N : K) * v ≤ (N : K) * 1 := by
+        simp only [v]
+        rw [show (N : K) * ((j : K) * Ring.inverse (N : K)) =
+            (j : K) * ((N : K) * Ring.inverse (N : K)) by ring,
+          Ring.mul_inverse_cancel _ hNu, mul_one, mul_one]
+        exact_mod_cast hj
+      exact le_of_mul_le_mul_left hmul hNK
+    have hu0 : 0 ≤ u := mul_nonneg (Nat.cast_nonneg _) hNkinv.le
     have huv : u ≤ v := by
       rcases le_or_gt k j with hkj | hjk
-      · rw [div_le_div_iff₀ hNk hNK]
-        have e1 : ((j - k : ℕ) : K) = j - k := by push_cast [Nat.cast_sub hkj]; ring
-        have e2 : ((N - k : ℕ) : K) = N - k := by push_cast [Nat.cast_sub hkN.le]; ring
-        rw [e1, e2]
-        have : (j : K) * k ≤ N * k := by
-          have : (j : K) ≤ N := by exact_mod_cast hj
-          nlinarith [(Nat.cast_nonneg k : (0 : K) ≤ k)]
-        nlinarith
+      · have hmul : ((N - k : ℕ) : K) * (N : K) * u ≤ ((N - k : ℕ) : K) * (N : K) * v := by
+          have hl : ((N - k : ℕ) : K) * (N : K) * u = ((j - k : ℕ) : K) * (N : K) := by
+            simp only [u]
+            calc ((N - k : ℕ) : K) * (N : K) * (((j - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K))
+                = ((j - k : ℕ) : K) * (N : K) *
+                    (((N - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K)) := by ring
+              _ = ((j - k : ℕ) : K) * (N : K) := by rw [Ring.mul_inverse_cancel _ hNku, mul_one]
+          have hr : ((N - k : ℕ) : K) * (N : K) * v = (j : K) * ((N - k : ℕ) : K) := by
+            simp only [v]
+            calc ((N - k : ℕ) : K) * (N : K) * ((j : K) * Ring.inverse (N : K))
+                = (j : K) * ((N - k : ℕ) : K) * ((N : K) * Ring.inverse (N : K)) := by ring
+              _ = (j : K) * ((N - k : ℕ) : K) := by rw [Ring.mul_inverse_cancel _ hNu, mul_one]
+          rw [hl, hr]
+          have e1 : ((j - k : ℕ) : K) = j - k := by push_cast [Nat.cast_sub hkj]; ring
+          have e2 : ((N - k : ℕ) : K) = N - k := by push_cast [Nat.cast_sub hkN.le]; ring
+          rw [e1, e2]
+          have : (j : K) * k ≤ N * k := by
+            have : (j : K) ≤ N := by exact_mod_cast hj
+            nlinarith [(Nat.cast_nonneg k : (0 : K) ≤ k)]
+          nlinarith
+        exact le_of_mul_le_mul_left hmul (mul_pos hNk hNK)
       · have : j - k = 0 := by omega
-        simp only [u, this, Nat.cast_zero, zero_div]; exact hv0
-    have hvu : v - u ≤ (k : K) / N := by
+        simp only [u, this, Nat.cast_zero, zero_mul]; exact hv0
+    have hvu : v - u ≤ (k : K) * Ring.inverse (N : K) := by
       rcases le_or_gt k j with hkj | hjk
       · have e1 : ((j - k : ℕ) : K) = j - k := by push_cast [Nat.cast_sub hkj]; ring
         have hNle : ((N - k : ℕ) : K) ≤ N := by exact_mod_cast Nat.sub_le N k
         have hjk0 : (0 : K) ≤ (j : K) - k := by
           rw [sub_nonneg]; exact_mod_cast hkj
-        have : ((j : K) - k) / N ≤ u := by
-          simp only [u, e1]; exact div_le_div_of_nonneg_left hjk0 hNk hNle
-        have : v - (k : K) / N = ((j : K) - k) / N := by simp only [v]; ring
+        have hle : ((j : K) - k) * Ring.inverse (N : K) ≤ u := by
+          have hmul : ((N - k : ℕ) : K) * (N : K) * (((j : K) - k) * Ring.inverse (N : K)) ≤
+              ((N - k : ℕ) : K) * (N : K) * u := by
+            have hl : ((N - k : ℕ) : K) * (N : K) * (((j : K) - k) * Ring.inverse (N : K)) =
+                ((N - k : ℕ) : K) * ((j : K) - k) := by
+              calc ((N - k : ℕ) : K) * (N : K) * (((j : K) - k) * Ring.inverse (N : K))
+                  = ((N - k : ℕ) : K) * ((j : K) - k) * ((N : K) * Ring.inverse (N : K)) := by ring
+                _ = ((N - k : ℕ) : K) * ((j : K) - k) := by rw [Ring.mul_inverse_cancel _ hNu, mul_one]
+            have hr : ((N - k : ℕ) : K) * (N : K) * u = (N : K) * ((j : K) - k) := by
+              simp only [u, e1]
+              calc ((N - k : ℕ) : K) * (N : K) * (((j : K) - k) * Ring.inverse ((N - k : ℕ) : K))
+                  = (N : K) * ((j : K) - k) *
+                      (((N - k : ℕ) : K) * Ring.inverse ((N - k : ℕ) : K)) := by ring
+                _ = (N : K) * ((j : K) - k) := by rw [Ring.mul_inverse_cancel _ hNku, mul_one]
+            rw [hl, hr]
+            exact mul_le_mul_of_nonneg_right hNle hjk0
+          exact le_of_mul_le_mul_left hmul (mul_pos hNk hNK)
+        have : v - (k : K) * Ring.inverse (N : K) = ((j : K) - k) * Ring.inverse (N : K) := by
+          simp only [v]; ring
         linarith
       · have : j - k = 0 := by omega
-        simp only [u, this, Nat.cast_zero, zero_div, sub_zero, v]
-        apply div_le_div_of_nonneg_right _ hNK.le
-        exact_mod_cast hjk.le
+        simp only [u, this, Nat.cast_zero, zero_mul, sub_zero, v]
+        exact mul_le_mul_of_nonneg_right (by exact_mod_cast hjk.le) hNinv.le
     have hp0 : 0 ≤ v ^ k := pow_nonneg hv0 k
     have hp1 : v ^ k ≤ 1 := pow_le_one₀ hv0 hv1
     rw [hrec, pow_succ]
@@ -181,7 +250,7 @@ theorem ratio_err (N j : ℕ) (hN : 0 < N) (hj : j ≤ N) :
     rw [key]
     calc |(ratio N j k - v ^ k) * u + v ^ k * (u - v)|
         ≤ |(ratio N j k - v ^ k) * u| + |v ^ k * (u - v)| := abs_add_le _ _
-      _ ≤ (k : K) ^ 2 / N + (k : K) / N := by
+      _ ≤ (k : K) ^ 2 * Ring.inverse (N : K) + (k : K) * Ring.inverse (N : K) := by
           refine add_le_add ?_ ?_
           · rw [abs_mul, abs_of_nonneg hu0]
             calc |ratio N j k - v ^ k| * u ≤ |ratio N j k - v ^ k| * 1 := by
@@ -190,22 +259,21 @@ theorem ratio_err (N j : ℕ) (hN : 0 < N) (hj : j ≤ N) :
           · rw [abs_mul, abs_of_nonneg hp0, abs_of_nonpos (by linarith)]
             calc v ^ k * -(u - v) ≤ 1 * -(u - v) := by gcongr; linarith
               _ ≤ _ := by linarith
-      _ ≤ ((k + 1 : ℕ) : K) ^ 2 / N := sq_step k N
+      _ ≤ ((k + 1 : ℕ) : K) ^ 2 * Ring.inverse (N : K) := sq_step k N hN
 
 /-- `elevate n N a j = C(N, j) · ∑ₖ aₖ C(j, k)/C(N, k)` for `n ≤ N`, `j ≤ N`. -/
 theorem elevate_eq (n N : ℕ) (hn : n ≤ N) (a : ℕ → K) (j : ℕ) (hj : j ≤ N) :
     elevate n N a j = (N.choose j : K) * ∑ k ∈ range (n + 1), a k * ratio N j k := by
   unfold elevate; rw [mul_sum]; apply sum_congr rfl; intro k hk
   simp only [mem_range] at hk
-  have hCk : (0 : K) < (N.choose k : K) := by exact_mod_cast Nat.choose_pos (by omega)
+  have hCk : IsUnit (N.choose k : K) := isUnit_natCast_of_pos (Nat.choose_pos (by omega))
   unfold ratio
   split_ifs with hkj
   · have h := Nat.choose_mul (n := N) (k := j) (s := k) hkj
     have h' : (N.choose j : K) * (j.choose k : K) = (N.choose k : K) * ((N - k).choose (j - k) : K) := by
       exact_mod_cast h
-    rw [div_eq_mul_inv]
-    linear_combination (-(a k * ((N - k).choose (j - k) : K))) * mul_inv_cancel₀ hCk.ne' -
-      a k * ((N.choose k : K))⁻¹ * h'
+    linear_combination (-(a k * ((N - k).choose (j - k) : K))) * Ring.mul_inverse_cancel _ hCk -
+      a k * Ring.inverse (N.choose k : K) * h'
   · have : j.choose k = 0 := Nat.choose_eq_zero_of_lt (by omega)
     simp [this]
 
@@ -213,7 +281,7 @@ end Ratio
 
 section Complete
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Algebra ℚ K]
 
 /-- **Bernstein completeness.** If `powPoly n a ≥ δ > 0` on `[0, 1]`, then at
 some degree `N ≥ n` every Bernstein coefficient is positive. -/
@@ -222,31 +290,40 @@ theorem bernstein_complete [Archimedean K] (n : ℕ) (a : ℕ → K) {δ : K} (h
     ∃ N, n ≤ N ∧ ∀ j ≤ N, 0 < elevate n N a j := by
   set A : K := ∑ k ∈ range (n + 1), |a k|
   have hA : 0 ≤ A := sum_nonneg (fun _ _ => abs_nonneg _)
-  obtain ⟨M, hM⟩ := exists_nat_gt (A * (n : K) ^ 2 / δ)
-  refine ⟨max (max n M) 1, by omega, ?_⟩
-  set N := max (max n M) 1
+  obtain ⟨M, hM⟩ := Archimedean.arch (A * (n : K) ^ 2) hδ
+  refine ⟨max (max n (M + 1)) 1, by omega, ?_⟩
+  set N := max (max n (M + 1)) 1
   have hN : 0 < N := by omega
   have hNK : (0 : K) < N := by exact_mod_cast hN
-  have hMN : (M : K) ≤ N := by exact_mod_cast (by omega : M ≤ N)
+  have hNu : IsUnit (N : K) := isUnit_natCast_of_pos hN
+  have hNinv : (0 : K) < Ring.inverse (N : K) := ring_inverse_pos_nat hN
+  have hMN : (M : K) + 1 ≤ N := by exact_mod_cast (by omega : M + 1 ≤ N)
   intro j hj
   rw [elevate_eq n N (by omega) a j hj]
   have hC : (0 : K) < (N.choose j : K) := by exact_mod_cast Nat.choose_pos hj
   apply mul_pos hC
-  set v : K := (j : K) / N
-  have hv0 : 0 ≤ v := by positivity
-  have hv1 : v ≤ 1 := by rw [div_le_one hNK]; exact_mod_cast hj
+  set v : K := (j : K) * Ring.inverse (N : K)
+  have hv0 : 0 ≤ v := mul_nonneg (Nat.cast_nonneg j) hNinv.le
+  have hv1 : v ≤ 1 := by
+    have hmul : (N : K) * v ≤ (N : K) * 1 := by
+      simp only [v]
+      rw [show (N : K) * ((j : K) * Ring.inverse (N : K)) =
+          (j : K) * ((N : K) * Ring.inverse (N : K)) by ring,
+        Ring.mul_inverse_cancel _ hNu, mul_one, mul_one]
+      exact_mod_cast hj
+    exact le_of_mul_le_mul_left hmul hNK
   have hfv := hf v hv0 hv1
   -- termwise: aₖ r ≥ aₖ vᵏ − |aₖ| n²/N
   have hterm : ∀ k ∈ range (n + 1),
-      a k * v ^ k - |a k| * ((n : K) ^ 2 / N) ≤ a k * ratio N j k := by
+      a k * v ^ k - |a k| * ((n : K) ^ 2 * Ring.inverse (N : K)) ≤ a k * ratio N j k := by
     intro k hk
     simp only [mem_range] at hk
     have he := ratio_err (K := K) N j hN hj k (by omega)
-    have hkn : (k : K) ^ 2 / N ≤ (n : K) ^ 2 / N := by
-      apply div_le_div_of_nonneg_right _ hNK.le
+    have hkn : (k : K) ^ 2 * Ring.inverse (N : K) ≤ (n : K) ^ 2 * Ring.inverse (N : K) := by
+      apply mul_le_mul_of_nonneg_right _ hNinv.le
       have : (k : K) ≤ n := by exact_mod_cast (by omega : k ≤ n)
       nlinarith [(Nat.cast_nonneg k : (0 : K) ≤ k)]
-    have h1 : |a k * ratio N j k - a k * v ^ k| ≤ |a k| * ((n : K) ^ 2 / N) := by
+    have h1 : |a k * ratio N j k - a k * v ^ k| ≤ |a k| * ((n : K) ^ 2 * Ring.inverse (N : K)) := by
       rw [← mul_sub, abs_mul]; gcongr; exact he.trans hkn
     have := neg_abs_le (a k * ratio N j k - a k * v ^ k)
     linarith
@@ -255,10 +332,17 @@ theorem bernstein_complete [Archimedean K] (n : ℕ) (a : ℕ → K) {δ : K} (h
   have hpow : ∑ k ∈ range (n + 1), a k * v ^ k = powPoly n a v := rfl
   rw [hpow] at hsum
   -- A n²/N < δ
-  have hsmall : A * ((n : K) ^ 2 / N) < δ := by
-    have h1 : A * (n : K) ^ 2 / δ < N := lt_of_lt_of_le hM hMN
-    rw [div_lt_iff₀ hδ] at h1
-    rw [mul_div_assoc', div_lt_iff₀ hNK]; linarith
+  have hsmall : A * ((n : K) ^ 2 * Ring.inverse (N : K)) < δ := by
+    have hlt : A * (n : K) ^ 2 < (N : K) * δ := by
+      have hM' : A * (n : K) ^ 2 ≤ (M : K) * δ := by simpa [nsmul_eq_mul] using hM
+      have hstep : (M : K) * δ < (N : K) * δ := by nlinarith
+      exact lt_of_le_of_lt hM' hstep
+    have hmul : (N : K) * (A * ((n : K) ^ 2 * Ring.inverse (N : K))) < (N : K) * δ := by
+      calc (N : K) * (A * ((n : K) ^ 2 * Ring.inverse (N : K)))
+          = A * (n : K) ^ 2 * ((N : K) * Ring.inverse (N : K)) := by ring
+        _ = A * (n : K) ^ 2 := by rw [Ring.mul_inverse_cancel _ hNu, mul_one]
+        _ < (N : K) * δ := hlt
+    exact lt_of_mul_lt_mul_left hmul hNK.le
   linarith
 
 /-- **Termination of the certificate search.** If `powPoly n a ≥ δ > 0` on

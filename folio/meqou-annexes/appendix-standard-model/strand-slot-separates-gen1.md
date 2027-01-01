@@ -19,4 +19,4 @@ states $\bar u_L, \bar d_L, u_R, d_R$ as dual, meaning they sit in $5 \oplus \La
 sign cannot separate the sector and leaves one further label open. This proposition
 takes that label to be the strand slot. The slot assignment is the Georgi–Glashow
 embedding and is an input; so are the matter content, one neutral lepton and Fermi
-exchange, through [the Fermi pair proposition](#prop:fermi-pair-wedge).
+exchange, through [the Fermi pair proposition](#meqou-foundations:prop:exclusion-channel-exterior-square).

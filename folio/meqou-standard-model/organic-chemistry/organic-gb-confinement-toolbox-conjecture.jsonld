@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-organic-gb-confinement-toolbox-hypothesis",
+  "@id": "papers/meqou-standard-model/blocks/def-organic-gb-confinement-toolbox-hypothesis",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:organic-gb-confinement-toolbox-hypothesis",
-  "kind": "conjecture",
-  "title": "Parameter-free Hartree--Wedderburn valence bond-scale and jet-weight identification for second-row organic thermochemistry and electronic excitation spectra",
+  "label": "def:organic-gb-confinement-toolbox-hypothesis",
+  "kind": "definition",
+  "title": "The model's choice of Hartree--Wedderburn valence bond scales and jet weights for second-row organic thermochemistry and electronic excitation spectra",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-organic-gb-confinement-toolbox"
   ],
@@ -29,7 +29,7 @@
     "alkane",
     "aromatic",
     "covalent-bonding",
-    "open-problem"
+    "model-choice"
   ],
   "leanRef": "qou:QOU.Molecular.OrganicConfinementAndToolbox.OrganicConfinementToolboxClass",
   "text": "organic-gb-confinement-toolbox-conjecture.md",

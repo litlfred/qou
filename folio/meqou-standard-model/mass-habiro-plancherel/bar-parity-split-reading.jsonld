@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-bar-parity-split",
     "papers/meqou-standard-model/blocks/prop-sl2-prolongation-recurrence",
     "papers/meqou-foundations/blocks/def-bar-involution",
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+    "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-bar-parity-split",
   "tags": [

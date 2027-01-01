@@ -14,7 +14,7 @@
   "kind": "identification",
   "title": "Canonical lepton-mass-tower factor $\\xi_m = [2m-1]_q \\cdot [m]_q / [2m]_q$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn",
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn",
     "papers/meqou-standard-model/blocks/prop-three-halves-structural-factor"
   ],
   "tags": [

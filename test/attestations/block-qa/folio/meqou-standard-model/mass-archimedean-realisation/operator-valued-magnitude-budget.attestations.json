@@ -676,6 +676,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: operator-valued-magnitude-budget.md:21,23 still asserts 'forces the structural conclusion. The symmetric scalar aether cannot account for...' and 'recover less than half' without specifying squared norm vs norm."
+      },
+      {
+        "field_hash": {
+          "md": "600c10c57c59",
+          "ts": "be21cc51c710"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated operator-valued-magnitude-budget.md:21,23: specified squared Frobenius norm share (48.8% < 50%) and removed 'forces the structural conclusion' overclaim."
       }
     ],
     "trap-nonspeakable": [
@@ -710,6 +724,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: operator-valued-magnitude-budget.md:23 still closes with synthetic impersonal phrasing ('One constructs these residuals to be operator-valued at the per-Wedderburn-block level.')."
+      },
+      {
+        "field_hash": {
+          "md": "600c10c57c59",
+          "ts": "be21cc51c710"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated operator-valued-magnitude-budget.md:23: replaced synthetic impersonal closing ('One constructs these residuals...') with direct QOU-voice prose."
       }
     ]
   }

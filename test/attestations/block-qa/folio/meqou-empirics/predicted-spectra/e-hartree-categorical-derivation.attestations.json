@@ -32,6 +32,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6a30d2dac804",
+          "ts": "9190fcff5c85",
+          "lean": "10bd16caf084",
+          "lean_statement": "4c9a3aa9d3b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -774,6 +790,21 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.md:83-85 still retains the self-narrating 'Honest reporting' section ('Three derivation mechanisms are recorded above...', miscounting the four mechanisms A-D)."
+      },
+      {
+        "field_hash": {
+          "md": "21fd9d12d55d",
+          "ts": "c88f9575000a",
+          "lean": "10bd16caf084"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Fixed the self-narrating 'Open gaps and status' section (which miscounted four Mechanisms A-D as three) into direct status prose."
       }
     ],
     "trap-thesis-restatement": [
@@ -863,6 +894,21 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.md:21,53,61 still opens 'Every mechanism question is resolved.' (before 'The statement is not closed.') and states 'No such involution exists.' / 'Direct calculation rules out any involution iota of R'."
+      },
+      {
+        "field_hash": {
+          "md": "21fd9d12d55d",
+          "ts": "c88f9575000a",
+          "lean": "10bd16caf084"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Removed self-contradictory 'Every mechanism question is resolved.' and scoped the non-existence of sign-flipping involutions explicitly to the four automorphisms q -> +-q^{+-1}."
       }
     ],
     "trap-nonspeakable": [
@@ -899,6 +945,21 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.md:45 (Mechanism B) still chains two consecutive long parentheticals carrying a semicolon and cross-reference back-to-back."
+      },
+      {
+        "field_hash": {
+          "md": "21fd9d12d55d",
+          "ts": "c88f9575000a",
+          "lean": "10bd16caf084"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Unpacked the two consecutive long parentheticals in Mechanism B and replaced heading em-dashes with colons."
       }
     ]
   }

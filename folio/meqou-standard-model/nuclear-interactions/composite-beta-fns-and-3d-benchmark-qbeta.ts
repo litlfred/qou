@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:composite-beta-fns-and-3d-benchmark-qbeta",
+export default definition({
+  label: "def:composite-beta-fns-and-3d-benchmark-qbeta",
+  renamedFrom: ["conj:composite-beta-fns-and-3d-benchmark-qbeta"],
   title:
     "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling",
   lean: {
@@ -11,7 +12,7 @@ export default conjecture({
     "thm:composite-beta-shape-and-benchmark-upgrade",
     "prop:fcc-gamow-teller-selection",
     "prop:borromean-diquark-quadrupole-split",
-    "conj:star-homogenized-one-cell-kinetic-binding",
+    "def:star-homogenized-one-cell-kinetic-binding",
   ],
   cites: [
     "behrens-buhring1971",
@@ -29,6 +30,7 @@ export default conjecture({
     "q-value",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     {
       kind: "status",
       date: "2026-12-09",
