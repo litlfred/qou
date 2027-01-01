@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T17:21:45Z",
- "generatedBy": "preview-index.yml run 53172310851",
+ "generatedAt": "2027-01-01T17:33:44Z",
+ "generatedBy": "preview-index.yml run 53173803341",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,15 +12,15 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-restore-standard-words-2027-01-01": {
+   "commit": "ccd67bd48d35cda679aa6250125ffafee8c9688a",
+   "builtAt": "2027-01-01T17:26:41Z",
+   "newPages": 223
+  },
   "claude-bring-consistency-corrections-2027-01-01": {
    "commit": "4b166673a9faecd30568b1af61c7e5fc7204640b",
    "builtAt": "2027-01-01T16:29:14Z",
    "newPages": 22
-  },
-  "claude-restore-standard-words-2027-01-01": {
-   "commit": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
-   "builtAt": "2027-01-01T16:09:52Z",
-   "newPages": 21
   },
   "claude-brv-quark-coframe-drafts-2027-01-01": {
    "commit": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
@@ -125,14 +125,191 @@
  },
  "prs": [
   {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "ready",
+   "labels": [],
+   "head": "01bb16cc1c39c48b7fc68a06520a5536187e8fa6",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T17:33:25Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "be0e09ae052d611a99760b6c70201d61191a5651",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T17:33:08Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22521,
+   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0e778dfb5300697cad7ab9a46505cb24f8bac106",
+   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
+   "updatedAt": "2027-01-01T17:32:29Z",
+   "createdAt": "2027-01-01T17:32:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22466,
+   "title": "Lean for twelve conjectures: Reeb form, least action, commuting probes, instanton",
+   "stage": "draft",
+   "labels": [],
+   "head": "2b26d1362a65a01778dc138808f2487cf6a531c2",
+   "branch": "claude/conjecture-backlog-solitons-lot-2027-01-01",
+   "updatedAt": "2027-01-01T17:30:33Z",
+   "createdAt": "2027-01-01T13:44:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22514,
+   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
+   "stage": "ready",
+   "labels": [],
+   "head": "6205358cbd79c812787d3fde64a2e95179daffe5",
+   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
+   "updatedAt": "2027-01-01T17:30:24Z",
+   "createdAt": "2027-01-01T17:05:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
+   }
+  },
+  {
+   "number": 22520,
+   "title": "Record the ruling on the \"Proof (in Lean, no sorry)\" heading",
+   "stage": "ready",
+   "labels": [],
+   "head": "f96f181ef3621e9e0b0db8d4d477d8a9e33c1f29",
+   "branch": "claude/ruling-proof-heading-2027-01-01",
+   "updatedAt": "2027-01-01T17:29:54Z",
+   "createdAt": "2027-01-01T17:29:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
+   }
+  },
+  {
+   "number": 22483,
+   "title": "Restore standard mathematical words after the qou-x2v3 waves",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "078770e5425678a19eecac8cfbe683aedbe40c60",
+   "branch": "claude/restore-standard-words-2027-01-01",
+   "updatedAt": "2027-01-01T17:29:44Z",
+   "createdAt": "2027-01-01T14:50:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   },
+   "preview": "claude-restore-standard-words-2027-01-01"
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "1890a7f54434ef728a204d8bbf2e411d4ba0bbe4",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T17:29:08Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
+  },
+  {
+   "number": 22519,
+   "title": "Lean: strands of different factors of a product are separated; the strand of O_q(SL_k) is elementary",
+   "stage": "draft",
+   "labels": [],
+   "head": "a0f471a18b44d097665d60b64cd001d96d3092bd",
+   "branch": "claude/elementary-strand-2027-01-01",
+   "updatedAt": "2027-01-01T17:28:38Z",
+   "createdAt": "2027-01-01T17:28:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22518,
+   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4b2e8fa7f435d3fe0e62a3852bb2b816ac825f5c",
+   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
+   "updatedAt": "2027-01-01T17:27:49Z",
+   "createdAt": "2027-01-01T17:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22517,
+   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f99cb75d37578850f3807e82678d1f65343dd2ae",
+   "branch": "claude/dtg4-outer-dressing-2027-01-01",
+   "updatedAt": "2027-01-01T17:24:11Z",
+   "createdAt": "2027-01-01T17:24:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
    "number": 22492,
    "title": "Restate the palindromicity conjecture as a proved proposition",
    "stage": "draft",
    "labels": [],
    "head": "78edf9982c4e228858b05607be233f57d007d451",
    "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T17:18:06Z",
+   "updatedAt": "2027-01-01T17:23:21Z",
    "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "draft",
+   "labels": [],
+   "head": "f69a6ea7fd932c3caa8f209075894c97fd241e72",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T17:23:20Z",
+   "createdAt": "2027-01-01T15:38:27Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -165,24 +342,6 @@
    "createdAt": "2027-01-01T17:15:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b678fc56992336eb0ca23ce764fd71c540b547ba",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T17:15:49Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   },
-   "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
    "number": 22515,
@@ -220,21 +379,6 @@
    "preview": "claude-retire-four-settled-conjectures"
   },
   {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "draft",
-   "labels": [],
-   "head": "f69a6ea7fd932c3caa8f209075894c97fd241e72",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T17:15:13Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22512,
    "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
    "stage": "ready",
@@ -248,18 +392,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 22514,
-   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
-   "stage": "ready",
-   "labels": [],
-   "head": "f23971ec18d2111f399e3b8884bface99dda1828",
-   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
-   "updatedAt": "2027-01-01T17:05:27Z",
-   "createdAt": "2027-01-01T17:05:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22513,
@@ -657,18 +789,6 @@
    }
   },
   {
-   "number": 22466,
-   "title": "Lean for twelve conjectures: Reeb form, least action, commuting probes, instanton",
-   "stage": "draft",
-   "labels": [],
-   "head": "2b26d1362a65a01778dc138808f2487cf6a531c2",
-   "branch": "claude/conjecture-backlog-solitons-lot-2027-01-01",
-   "updatedAt": "2027-01-01T16:26:52Z",
-   "createdAt": "2027-01-01T13:44:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22475,
    "title": "b9cj: finite-mode global existence of the truncated q-NS system (Lean, no page change)",
    "stage": "ready",
@@ -707,30 +827,6 @@
     "preflight": "ok",
     "qa": "",
     "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22483,
-   "title": "Restore standard mathematical words after the qou-x2v3 waves",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "ccd67bd48d35cda679aa6250125ffafee8c9688a",
-   "branch": "claude/restore-standard-words-2027-01-01",
-   "updatedAt": "2027-01-01T16:11:24Z",
-   "createdAt": "2027-01-01T14:50:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   },
-   "preview": "claude-restore-standard-words-2027-01-01",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
     "anyFail": false
    }
   },
@@ -822,27 +918,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "ready",
-   "labels": [],
-   "head": "12c5b644ed238321befe172176d2dd46f6948fff",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T16:01:09Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -1195,18 +1270,6 @@
    "branch": "claude/habiro-augmentation-filtration-2027-01-01",
    "updatedAt": "2027-01-01T13:45:04Z",
    "createdAt": "2027-01-01T13:45:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "a65895140e5a21f19cdbaddf1534615eae21ffbc",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T13:44:08Z",
-   "createdAt": "2027-01-01T13:44:08Z",
    "author": "litlfred",
    "thread": {}
   },
