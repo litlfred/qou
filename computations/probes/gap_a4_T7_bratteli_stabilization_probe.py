@@ -75,7 +75,13 @@ from _gap_a4_qsafe import (  # noqa: E402
 )
 
 from pathlib import Path  # noqa: E402
-from math import factorial as _fact  # noqa: E402
+
+
+def _fact(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 HERE = Path(__file__).resolve().parent
 
@@ -245,7 +251,7 @@ def main():
         "chi_21_recovers_dim_at_q1",
         computed=fmt(abs(mp.mpf(str(sanity["chi_21_at_q1"])) - 2)),
         expected="0",
-        tolerance=1e-30,
+        tolerance="1e-30",
         source=(
             "β_Bor projects to id ∈ S_3 under π : B_3 → S_3, so "
             "χ^{(2,1)}(β_Bor)|_q=1 = χ^{(2,1)}(id) = d_(2,1) = 2."
@@ -256,7 +262,7 @@ def main():
         computed=fmt(abs(mp.mpf(str(bratteli["chi_ratio_H_over_Borromean"]))
                          - mp.mpf(5) / 4)),
         expected="0",
-        tolerance=1e-30,
+        tolerance="1e-30",
         source=(
             "2·(y_(3,2)+y_(2,2,1)) / y_(2,1) at q=1 "
             "= 2·(5/24+5/24)/(2/3) = (5/6)/(2/3) = 5/4. "

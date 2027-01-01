@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:11:46.925736+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:59:39.783594+00:00",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "assertions": [
     {
       "name": "gate_reproduces_committed_sweep",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1135,
+  "durationMs": 1227,
   "computation": "fitted-ideal-low-isotope-calibration",
   "scriptFile": "fitted_ideal_low_isotope_calibration.py",
-  "scriptHash": "e0e2fd472564",
-  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
+  "scriptHash": "68fc63a35222",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -24,7 +24,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -32,7 +32,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -206,6 +206,22 @@
         },
         "result": "pass",
         "evidence": "Pass, by reading; I did not compile it or print axioms (a text search of the changed Lean files at 22a854b13d found no sorry, axiom or native_decide; the only change since is ReebTuringCompleteness.lean, which adds none). The four items of reeb_turing_completeness are the four items of the statement, in order and with the same hypotheses. Item 3 now also states existence and uniqueness of every orbit and invariance of the sphere, so it is not conditional on an orbit existing. Items 3 and 4 use 1-forms on C^2; d commutes with restriction, so the restriction is a smooth contact form on S^3. The narrative is the argument Lean carries out: alpha wedge d alpha on a frame starting with X; the metric alpha^2 + sum beta_i^2 glued by a partition of unity (exists_metric); the history machine (rule_separated); base-2m digits and equal-area rectangles (exists_flows); parking the box with the largest left end first, squeezing, and undoing the parking (conn_park, connected_of_area_eq); the perturbed form, time slots and scale N (exists_perturbation, exists_curve, isReeb, period); the window over the complement of the rule rectangles (exists_reeb); the halting problem (exists_reeb_reachability_not_computable). Recomputed by hand: iota_V d alpha = 0, dw/dtheta = sum b_j X_{h_j}(w), disjointness of the digit intervals."
+      },
+      {
+        "field_hash": {
+          "md": "56c8174345f1",
+          "ts": "305467376a73",
+          "lean": "721b33f2cd3c",
+          "lean_statement": "781a6a335bdf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

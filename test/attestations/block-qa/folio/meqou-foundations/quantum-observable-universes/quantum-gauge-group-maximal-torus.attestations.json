@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-16T21:52:06.295Z",
         "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
         "notes": "Independent subagent review (session 5a1c37cc, #15279): quantum-gauge-group-maximal-torus.md:1-4 and -proof.md:1-5 match OqSU2Characters.lean (charConv_diagChar, diagChar_injective, char_eq_diagChar, charEquivUnits, exists_nondiag_char_at_one) 1-to-1 over [CommRing R] (q : R^x, q^2 - 1 in R^x for Clause 1, [Nontrivial R] at q = 1 for Clause 2); Tannaka-Krein Aut^x(tau) reading and Haar invariance under [k+1]_{q^2} in R^x isolated in Remark."
+      },
+      {
+        "field_hash": {
+          "md": "d784fc11beda",
+          "ts": "fb53471ea298",
+          "lean": "01f06aac0b61",
+          "lean_statement": "6d0ead8c83d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

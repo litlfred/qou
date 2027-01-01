@@ -59,9 +59,10 @@ does not.
 
 ## Ground ring
 
-Generic `[CommRing R]`; `[CharZero R] [NoZeroDivisors R]` only for the residual
-theorem (the step `2·y = 0 ⇒ y = 0`); `[Field K]` only where q-integers are
-instantiated, with the hypothesis `q − q⁻¹ ≠ 0` that `[1]_q = 1` needs.
+Generic `[CommRing R]` throughout (including the q-integer instantiations, with
+the unit hypothesis `IsUnit (q - Ring.inverse q)` that `[1]_q = 1` needs);
+`[CharZero R] [NoZeroDivisors R]` only for the residual theorem (the step
+`2·y = 0 ⇒ y = 0`).
 
 ## References
 
@@ -190,18 +191,21 @@ theorem classicalTwo_iterate_residue (f : ℤ → R) (n : ℕ) :
   norm_num
 
 section QDeformed
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 open QOU.QInteger
 
 /-- Jackson `D_{q,t}` (shift 1, `[e+1]_q`) plus the q-deformed `d/dz` (shift 2, `[e+2]_q`). -/
 noncomputable def jacksonPlusQddz (q : K) (f : ℤ → K) : ℤ → K :=
   twoOp (fun e => qIntBalZ q (e + 1)) (fun e => qIntBalZ q (e + 2)) f
 
-theorem qIntBalZ_one_of (q : K) (hq : q - q⁻¹ ≠ 0) : qIntBalZ q 1 = 1 := by
-  simp only [qIntBalZ_def, zpow_one, zpow_neg_one]; exact div_self hq
+theorem qIntBalZ_one_of (q : K) (hq : IsUnit (q - Ring.inverse q)) : qIntBalZ q 1 = 1 := by
+  have h1 : ringZpow q (1 : ℤ) = q := by simp [ringZpow]
+  have hm1 : ringZpow q (-1 : ℤ) = Ring.inverse q := by simp [ringZpow]
+  rw [qIntBalZ, h1, hm1, Ring.mul_inverse_cancel _ hq]
 
 /-- The same `−1` weight: `[−1]_q · [1]_q = −1` whenever `[1]_q = 1`. -/
-theorem jacksonPlusQddz_iterate_residue (q : K) (hq : q - q⁻¹ ≠ 0) (f : ℤ → K) (n : ℕ) :
+theorem jacksonPlusQddz_iterate_residue (q : K) (hq : IsUnit (q - Ring.inverse q))
+    (f : ℤ → K) (n : ℕ) :
     (jacksonPlusQddz q)^[n + 2] f (-2) = -((jacksonPlusQddz q)^[n] f 1) := by
   unfold jacksonPlusQddz
   rw [twoOp_iterate_residue _ _ (by simp [AnnihilatesConstants]) (by simp [AnnihilatesConstants])]
