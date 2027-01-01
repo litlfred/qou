@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-xg15-sixj-volume-block",
+  "branch": "claude/xg15-sixj-volume-block",
+  "pr": 22317,
+  "prClosedAt": "2027-01-01T13:17:23Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2027-01-01T04:39:07Z",
+    "commit": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
+    "base": "c618015ec22859e89180304e6706c47c24a2cb30",
+    "builder": "agent"
+  }
+}

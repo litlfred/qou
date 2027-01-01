@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:17:15Z",
- "generatedBy": "preview-index.yml run 53143719325",
+ "generatedAt": "2027-01-01T13:20:38Z",
+ "generatedBy": "preview-index.yml run 53143893489",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,11 +12,6 @@
  },
  "mergeTrain": null,
  "previews": {
-  "claude-xg15-sixj-volume-block": {
-   "commit": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
-   "builtAt": "2027-01-01T04:39:07Z",
-   "newPages": 15
-  },
   "claude-project-thread-4gtp9r": {
    "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
    "builtAt": "2026-12-29T02:12:58Z",
@@ -114,6 +109,35 @@
   }
  },
  "prs": [
+  {
+   "number": 22390,
+   "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
+   "stage": "draft",
+   "labels": [],
+   "head": "b1c3fbfb40bcf7435e7c1e4fb19f36394a513421",
+   "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
+   "updatedAt": "2027-01-01T13:20:13Z",
+   "createdAt": "2027-01-01T03:37:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22448,
+   "title": "qou-x2v3 Wave 10: restate 25 disjoint A..M statement blocks in coordinate-free form (Batch 4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "47fb2aff729ab9f0be2edf2d8ed336d555b810ff",
+   "branch": "claude/x2v3-chart-in-definition-statements-w10-2027-01-01",
+   "updatedAt": "2027-01-01T13:17:33Z",
+   "createdAt": "2027-01-01T13:17:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 22447,
    "title": "Drain chart-in-definition statements (qou-x2v3 Wave 13, Z->N Batch 6): 25 statements restated coordinate-freely (59 -> 0)",
@@ -717,18 +741,6 @@
    }
   },
   {
-   "number": 22390,
-   "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
-   "stage": "draft",
-   "labels": [],
-   "head": "c6c003494132bf604674282a55ebff8f0eea0751",
-   "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
-   "updatedAt": "2027-01-01T04:03:06Z",
-   "createdAt": "2027-01-01T03:37:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22405,
    "title": "Base-Ring Strangle Wave 5: Refactor 19 core Lean modules to CommRing (-23 markers)",
    "stage": "merge",
@@ -814,25 +826,6 @@
    "createdAt": "2027-01-01T03:55:38Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22317,
-   "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
-   "branch": "claude/xg15-sixj-volume-block",
-   "updatedAt": "2027-01-01T03:53:10Z",
-   "createdAt": "2026-12-31T23:37:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   },
-   "preview": "claude-xg15-sixj-volume-block"
   },
   {
    "number": 22374,
