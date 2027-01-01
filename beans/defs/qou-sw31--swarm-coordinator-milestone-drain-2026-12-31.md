@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - handoff
 created_at: 2026-12-31T15:29:51Z
-updated_at: 2026-12-31T23:35:35Z
+updated_at: 2027-01-01T03:30:38Z
 parent: qou-swrm
 related:
     - qou-ho13
@@ -137,3 +137,9 @@ Read this bean, then `qou-ho13` and `qou-sw29`. Message each child session by id
   Milestones: qou-10v9 542 b9cj 319 qou-0uga 216 qou-rtxm 197 qou-5vkl 173 qou-lpep 148 qou-stm0 58.
 
 - **2026-12-31T23:35:35Z.** LANDED: #22264 8c8ae5da30, #22295 0c3f2fe484, #22303 ba1e30a589, #22312 953ccb8684. Waiting on checks: #22300 @2c077cd536. qou-mqag reopened (rule 13a). Owner taps: mass errors "A Correct them (Recommended)"; tower names "A Rename, show me the text (Recommended)"; 6j "A Approve, standard sum (Recommended)"; small items "Bring code page, Reference clean-up, Scaling exponents, Close β-decay item"; retirement "A I'll approve it there (Recommended)" (vacuum session's own permission prompt).
+
+- **2027-01-01T03:30:38Z heartbeat (usage limit stopped the swarm ~23:48Z to 02:51Z).** LANDED: #22300 a281ece0cd, #22315 596b64cc86, #22297 6bac874dd2, #22316 d2b0e14200, #22288 632d68ace9, #22314 71ab6d7d1d, #22318 76f8466a9e. qou-sw29 is a non-merging peer and keeps working; the merge lane stays here (grant to 05:00Z at the latest).
+  OWNER, verbatim: "then drain math conjecture backlog". 252 conjecture blocks on main. Lots, disjoint, ten or so each: filtration (GS / spectral / vertex algebra), N-table (bar parity, LP, representation theory), Bring (Bring's surface, tetraplectic), 6j (pentagon, root of unity), solitons (Reeb, fibre functor, exceptional object), ν_q (q-NS for q > 1), mass tower (Bloch, Stokes, depth), accuracy audit (surreals; then the survey of definitional carriers). External famous conjectures stay external.
+  Owner taps: viscosity, typed "a b c"; N26 "A Proof first (Recommended)"; n–p label "A Only figures that use it (Recommended)"; authors' note count "A Land (Recommended)"; residual "A Say it is open (Recommended)"; unified mass formula "A Finish it here (Recommended)". Closed unanswered: N26 page text, confinement text, instanton pages.
+  Results: no colour-by-colour bound orders Borromean and the 12-crossing word; in the full sum the longer word costs less, and the opposite chart sign reverses it (#22324). The figure-eight state sum diverges at q₀ (#22374). Closed reversible flow carries no viscous term (#22375). The cone over Bring's surface modulo colour permutations is C², degree 6 (branch claude/solitons-by-sector-2026-12-31).
+  Review of 55 PRs of qou-sw29: 23 routine, 14 wait for one owner answer (duplicate statements), 12 need changes, 6 need the owner.
