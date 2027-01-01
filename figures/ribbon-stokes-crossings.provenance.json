@@ -26,7 +26,7 @@
     "ref": "sim:tetra-ribbons",
     "title": "Braids as ribbons on tetrahedra",
     "path": "simulators/tetra_ribbons.html",
-    "commit": "3368de99ef1e072e250e3aa4e94ef96dceec0faf",
+    "commit": "324e283f18b7f6370901742076227cc0edde8d35",
     "uncommittedChanges": [],
     "files": {
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
@@ -36,7 +36,7 @@
       "simulators/lib/qou-ui.css": "aaae92999b01f75e77599991e3d658436b82b278ce154255417548bf73f516c9",
       "simulators/lib/tetra-ribbons-cards.js": "7c109b85fca7b208fea2cd76dff5e4705a455ccbea483ce30c399ff73c871467",
       "simulators/lib/tetra-ribbons.js": "c2691c32f182e006ebf0657eab7dd4ac5b004d6dbb37dbf2e2426fea39391b6e",
-      "simulators/tetra_ribbons.html": "37ea6357cf0e974696d8a616c6ceff135a8108f9c0e142fe696d710c56b8e42c"
+      "simulators/tetra_ribbons.html": "ae83efca98de76f561fb2dd317860a2c191c6166d39f7fdc7b9072b914ca58ef"
     },
     "engine": "JavaScript in the page (words and signs exact, coordinates floating point)"
   },
@@ -60,7 +60,7 @@
     "sha256": "81f63fa7580283fdbc7eb97ffb0075e19a0bb0a933b7600ad90be22e4199171c"
   },
   "sceneUrl": "simulators/tetra_ribbons.html?card=stokes-crossings",
-  "generatedAt": "2027-01-01T22:46:09Z",
+  "generatedAt": "2027-01-01T22:56:15Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
-  "generatedWith": "Generated with: Braids as ribbons on tetrahedra (sim:tetra-ribbons), view stokes-crossings, card = stokes-crossings; simulators/tetra_ribbons.html at 3368de9 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 81f63fa75802; 2027-01-01."
+  "generatedWith": "Generated with: Braids as ribbons on tetrahedra (sim:tetra-ribbons), view stokes-crossings, card = stokes-crossings; simulators/tetra_ribbons.html at 324e283 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 81f63fa75802; 2027-01-01."
 }
