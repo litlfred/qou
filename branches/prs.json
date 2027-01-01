@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T14:55:42Z",
- "generatedBy": "preview-index.yml run 53154675648",
+ "generatedAt": "2027-01-01T15:16:12Z",
+ "generatedBy": "preview-index.yml run 53157224748",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,60 +115,58 @@
  },
  "prs": [
   {
-   "number": 22258,
-   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "480696d401f9a7b8a89c54c5a3a7f00d4d1a8c6d",
-   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
-   "updatedAt": "2027-01-01T14:52:38Z",
-   "createdAt": "2026-12-31T22:03:22Z",
+   "number": 22482,
+   "title": "Draft remark: the lepton layers read on a handle of Bring's surface",
+   "stage": "draft",
+   "labels": [],
+   "head": "417756e373a5a21d9d95cd37924e65406d0fbcf5",
+   "branch": "claude/lepton-layers-on-bring-handle-2027-01-01",
+   "updatedAt": "2027-01-01T15:14:02Z",
+   "createdAt": "2027-01-01T14:43:27Z",
    "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22349,
-   "title": "feat(foundations): generic rank-k QOU fundamental strands, rank-2 collapse, & Bring dual covers (Option 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "61a27cfe9b4d6869e873354b5c2bae69c0c0dfe5",
-   "branch": "claude/generic-qou-fundamental-strands-covers-2027-01-01",
-   "updatedAt": "2027-01-01T14:51:52Z",
-   "createdAt": "2027-01-01T01:11:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
+   "thread": {}
   },
   {
    "number": 22483,
    "title": "Restore standard mathematical words after the qou-x2v3 waves",
    "stage": "draft",
-   "labels": [],
-   "head": "c470ad92ee54eb17b43db42900b173a44bf2f85c",
+   "labels": [
+    "preview"
+   ],
+   "head": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
    "branch": "claude/restore-standard-words-2027-01-01",
-   "updatedAt": "2027-01-01T14:51:10Z",
+   "updatedAt": "2027-01-01T15:12:26Z",
    "createdAt": "2027-01-01T14:50:24Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   }
   },
   {
-   "number": 22482,
-   "title": "Draft remark: the lepton layers read on a handle of Bring's surface",
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
    "stage": "draft",
    "labels": [],
-   "head": "5e4be89084565c783ade3bce9cfc3db6d10f48d0",
-   "branch": "claude/lepton-layers-on-bring-handle-2027-01-01",
-   "updatedAt": "2027-01-01T14:44:52Z",
-   "createdAt": "2027-01-01T14:43:27Z",
+   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T14:59:34Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22484,
+   "title": "The crossing form of O_q(SL_k) for every k, and N1, W3 and the volume-form crossing of the strand",
+   "stage": "draft",
+   "labels": [],
+   "head": "48d20ad010411cd6613619bc705aa462d47748ad",
+   "branch": "claude/crossing-form-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T14:59:12Z",
+   "createdAt": "2027-01-01T14:59:12Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -179,7 +177,7 @@
    "labels": [],
    "head": "a4c6894c2eaf69ec6e971734e91f6804252ba364",
    "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T14:43:39Z",
+   "updatedAt": "2027-01-01T14:55:39Z",
    "createdAt": "2027-01-01T13:41:50Z",
    "author": "litlfred",
    "thread": {
@@ -212,21 +210,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T14:24:44Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
@@ -279,23 +262,6 @@
    "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
    "updatedAt": "2027-01-01T14:16:03Z",
    "createdAt": "2027-01-01T00:02:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22347,
-   "title": "feat(foundations): [CommRing R] exceptional divisor, Kim P^1\\{0,1,inf} wiring, & Bring Cover A/B + higgs-t28 alignment",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "69477c19993db66c8964746a4edcb08fce4b5898",
-   "branch": "claude/qou-commring-ed-kim-bring-bridge-2027-01-01",
-   "updatedAt": "2027-01-01T14:12:04Z",
-   "createdAt": "2027-01-01T00:59:42Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
