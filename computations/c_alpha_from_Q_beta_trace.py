@@ -33,6 +33,12 @@ Output: c-alpha-from-Q-beta-trace.witness.json
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import warnings
@@ -75,9 +81,9 @@ def main():
     m_e_mpf = mp.mpf(str(M_E_MEV_MPF))
     vol_7_sq_1 = vol_at("7^2_1", dps=85)
     c_alpha_topo = m_e_mpf * vol_7_sq_1
-    print(f"  m_e             = {float(m_e_mpf)} MeV                    [calibration]")
-    print(f"  Vol(7²_1)       = {float(vol_7_sq_1):.10f}      [SnapPy topological invariant]")
-    print(f"  c_αα = m_e·Vol  = {float(c_alpha_topo):.6f} MeV")
+    print(f"  m_e             = {_df(m_e_mpf)} MeV                    [calibration]")
+    print(f"  Vol(7²_1)       = {_df(vol_7_sq_1):.10f}      [SnapPy topological invariant]")
+    print(f"  c_αα = m_e·Vol  = {_df(c_alpha_topo):.6f} MeV")
     print()
     print("  Inputs: m_e (allowed), Vol(7²_1) (pure topology).")
     print("  No AME input.  No β-chain.")
@@ -155,7 +161,7 @@ def main():
     print("VERDICT")
     print("=" * 90)
     print()
-    print("  Route (A) topological: c_αα_topo = {:.4f} MeV".format(float(c_alpha_topo)))
+    print("  Route (A) topological: c_αα_topo = {:.4f} MeV".format(_df(c_alpha_topo)))
     print("    uses only m_e + Vol(7²_1).  Zero extra AME input.")
     print("    VALID under the three-constant calibration rule.")
     print()

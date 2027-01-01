@@ -99,11 +99,11 @@
     "computations/qbeta/qbeta-decay-sdp-extended-ck.witness.json"
   ],
   "scriptFile": "ck_qgevrey_slope_probe.py",
-  "scriptHash": "157d61f72d25",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "041ece690927",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "engine": "python",
-  "computedAt": "2026-12-16T02:08:40.040163+00:00",
+  "computedAt": "2027-01-01T23:00:38.285900+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

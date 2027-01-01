@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/self-crossings-and-odd-cycles",
+    "path": "folio/meqou-foundations/braids-and-knots/self-crossings-and-odd-cycles"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "292d098657bc",
+          "ts": "38a5d42aeea6",
+          "lean": "f4ccae359be9",
+          "lean_statement": "a5c7a8fd051b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9368f3f7d00bd7ee5ce28d66112b1b036be8fb64",
+        "evidence": "An independent review agent compared the statement and the narrative proof with QOU/MassTheory/NeutralWordOddCycles.lean: (a), the second sentence of (b) and (c) match even_cross_iff, odd_of_mem_cycleType and perm_eq_one_of_selfNeutral_reading3, and the congruence in (b) comes from selfCross_zmod and neg_one_pow_invOn_cycleOf. It found no false statement and read every proof step. Three small wording changes after the review were not re-reviewed. Author and reviewer each checked (a) to (c) on random words by computer. The examples are not in the Lean."
+      }
+    ]
+  }
+}

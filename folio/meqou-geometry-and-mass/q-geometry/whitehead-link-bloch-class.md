@@ -39,7 +39,7 @@ $$
 $$
 A curve around an edge with four corners says $z_0 z_1 z_2 z_3 = s^2 = 1$. From the first equation, $(s-1)\,a = (a-1)^2$ is a unit, so $s - 1$ is a unit. Since $(s-1)(s+1) = 0$, we get $s = -1$. The first equation is now $a^2 = -1$, and $b = s/a = -a^{-1} = a$.
 
-Conversely, let all shapes be $z$ with $z^2 = -1$, and put $w = 1 + z$. Then $z' = z/w$ and $z'' = w$, so every parameter is a product of powers of $z$ and $w$. A curve crosses the sides of the triangles that the tetrahedra cut out around the cusps. One can give each side a product of powers of $z$ and $w$ so that the parameter of a corner is always the quotient of the values at the two sides of the corner, and glued sides have the same value. This is a finite table. It uses only $z^4 = 1$. Along a closed curve the quotients cancel, so the product is $1$.
+Conversely, let all shapes be $z$ with $z^2 = -1$, and put $w = 1 + z$. Then $z' = z/w$ and $z'' = w$, so every parameter is a product of powers of $z$ and $w$. One can give each side of each triangle around the cusps a value, a product of powers of $z$ and $w$, with this property: when a curve enters a triangle through the side $a$ and leaves it through the side $b$, the value at the side glued to $b$ is the value at $a$ times the parameter of the corner, with the exponent $\pm 1$ of the curve. This is a finite table, and it uses only $z^4 = 1$. The values at two glued sides need not be equal. They cannot all be equal, because the three parameters of a triangle have the product $z z' z'' = -1$. Along a closed curve the values return to the first one, so the product is $1$.
 
 The sum of the classes is then $4[z]$. Its boundary is $4\,(z \wedge (1-z)) = z^4 \wedge (1-z) = 1 \wedge (1 - z) = 0$, so it is in the Bloch group.
 

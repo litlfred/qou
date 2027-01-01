@@ -19,13 +19,13 @@
     "ratio_Z_over_H_pred": "0.70297061107099194146302954263696034818640003930898",
     "total_abs_deviation_pct": "7.1434618461735697329581514136677365257962397322306"
   },
-  "commitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "compute": "rt_w_sqrt_quantum_two_probe",
-  "computedAt": "2026-12-23T02:04:37.384173+00:00",
+  "computedAt": "2027-01-01T23:00:37.996190+00:00",
   "description": "Tests whether \u221a[2]_q at q_0 (quantum dim of SU_q(2) fundamental rep, coupling to W's charge \u00b11) is the structural origin of the empirical W-correction \u2248 1.43 found in rt_route_w_specific_correction_probe.py. Applies this single multiplicative factor to W's |J_N| for N = 2..6 and checks whether ratios match SM within 10%.",
   "durationMs": 0,
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "interpretation": "If \u221a[2]_q correction gives total |dev| < 10%, the categorical W-correction is identified as the quantum spinor norm. This would provide a categorical derivation matching the SM ratios (modulo the absolute mass scale, which remains an open structural question for the RT chain).",
   "parameters": {
     "N_values_tested": [
@@ -146,9 +146,9 @@
       "total_abs_deviation_pct": "251.89994886596957159500339955408754193864864607191"
     }
   ],
-  "scriptCommitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "scriptFile": "rt_w_sqrt_quantum_two_probe.py",
-  "scriptHash": "1e431adc47e4",
+  "scriptHash": "3995dbe3c527",
   "status": "exploratory",
   "tags": [
     "rt-route",

@@ -2009,6 +2009,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gunaydin-gursey1973" },
 
   { id: "bichon2003" },
+  { id: "karolinsky-pianzola-stolin2019" },
   { id: "banicavergnioux2009" },
   { id: "kyed2008" },
   { id: "walton-wang2016" },
@@ -5433,6 +5434,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "huynh-le2007" },
   { id: "kim-kim-yoon2018" },
   { id: "kim-kim-yoon2023" },
+  // 2027-01-01: Beilinson cyclotomic elements span K_5(Q(zeta_5)) tensor Q (surreal appendix relabel).
+  { id: "beilinson1985" },
+  { id: "huber-wildeshaus1998" },
+  { id: "neukirch1988" },
+  { id: "kerr-yang2018" },
+  // 2027-01-01: surreal limit transfer: initial-subfield theorem and saturated-model universality.
+  { id: "ehrlich2001" },
+  { id: "chang-keisler1990" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

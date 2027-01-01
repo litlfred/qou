@@ -13,9 +13,6 @@
   "label": "prop:bar-apply-transfer",
   "kind": "proposition",
   "title": "Bar-transfer principle: one-sided bounds on bar-invariant properties extend for free",
-  "uses": [
-    "papers/meqou-standard-model/blocks/prop-bar-t-duality-aether"
-  ],
   "tags": [
     "bar-involution",
     "skew-symmetry",

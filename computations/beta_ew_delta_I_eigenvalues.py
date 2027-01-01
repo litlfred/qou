@@ -106,12 +106,13 @@ def main() -> int:
 
     # Numerical specialization at q_0
     q_0 = sp.Rational(Q_50_DIGIT_STR)
-    eig_plus_num = float(eig_plus.subs(q, q_0))
-    eig_minus_num = float(eig_minus.subs(q, q_0))
-    print(f"At q_0 ≈ {float(q_0):.10f}:")
+    from decimal import Decimal as _Dec
+    eig_plus_num = float(eig_plus.subs(q, q_0))  # float64-ok: frozen witness JSON float field
+    eig_minus_num = float(eig_minus.subs(q, q_0))  # float64-ok: frozen witness JSON float field
+    print(f"At q_0 ≈ {_Dec(str(sp.N(q_0, 18))):.10f}:")
     print(f"  eig_+ = q_0^27          ≈ {eig_plus_num:.6e}")
     print(f"  eig_- = −q_0^{{−27}}      ≈ {eig_minus_num:.6e}")
-    print(f"  |eig_+| / |eig_-|        = q_0^54 ≈ {float(q_0**54):.6e}")
+    print(f"  |eig_+| / |eig_-|        = q_0^54 ≈ {_Dec(str(sp.N(q_0**54, 18))):.6e}")
     print()
 
     # ── Candidate Weinberg-angle reading via Δ_I-spectrum ──────
@@ -127,7 +128,7 @@ def main() -> int:
     print("  " + "-" * 80)
 
     cot_codata = sp.sqrt(1 - sp.Rational("0.23129")) / sp.sqrt(sp.Rational("0.23129"))
-    cot_codata_num = float(cot_codata)
+    cot_codata_num = float(cot_codata)  # float64-ok: frozen witness JSON float field
     print(f"  CODATA cot θ_W: {cot_codata_num:.6f}")
     print()
 
@@ -135,16 +136,16 @@ def main() -> int:
 
     # H1: |eig_+| / |eig_-|  = q^54
     h1 = q_0 ** 54
-    candidates.append(("|eig_+| / |eig_-| = q_0^54", float(h1)))
+    candidates.append(("|eig_+| / |eig_-| = q_0^54", float(h1)))  # float64-ok: frozen witness JSON float field
 
     # H2: |eig_+|^{1/27} (degree-normalized)
     h2 = q_0 ** 1
-    candidates.append(("(|eig_+|)^{1/27} = q_0", float(h2)))
+    candidates.append(("(|eig_+|)^{1/27} = q_0", float(h2)))  # float64-ok: frozen witness JSON float field
 
     # H3: log(|eig_+| / |eig_-|) / log(q_0) = 54 → not a number
     # H4: ratio via degree-1 normalization q^{27/27} = q vs q^{-1}
     h4 = q_0 / (1 / q_0)  # = q^2
-    candidates.append(("q_0 / q_0^{-1} = q_0^2", float(h4)))
+    candidates.append(("q_0 / q_0^{-1} = q_0^2", float(h4)))  # float64-ok: frozen witness JSON float field
 
     # H5: ratio of 27-th roots? = q · 1/(-q^{-1})^{1/27} ... unclear
     # H6: simpler — sqrt(q^54) = q^27, normalized
@@ -160,24 +161,24 @@ def main() -> int:
     h7 = (q_0 ** 27 + q_0 ** (-27)) / (q_0 ** 27 - q_0 ** (-27))
     candidates.append(
         ("(eig_+ − eig_-)/(eig_+ + eig_-) = coth(27 ln q_0)",
-         float(h7)))
+         float(h7)))  # float64-ok: frozen witness JSON float field
 
     # H8: tanh form
     h8 = (q_0 ** 27 - q_0 ** (-27)) / (q_0 ** 27 + q_0 ** (-27))
     candidates.append(
         ("(eig_+ + eig_-)/(eig_+ − eig_-) = tanh(27 ln q_0)",
-         float(h8)))
+         float(h8)))  # float64-ok: frozen witness JSON float field
 
     # H9: log-ratio normalized by 27
     h9 = sp.log(q_0 ** 54) / sp.log(q_0 ** 27)  # = 2
     candidates.append(("log_q_0(|eig_+|^2 /|eig_-|^2) / 27 = 2",
-                      float(h9)))
+                      float(h9)))  # float64-ok: frozen witness JSON float field
 
     # H10: scaling by [27]_q analog
     def qint(n):
         return (q_0 ** n - q_0 ** -n) / (q_0 - 1 / q_0) if n != 0 else 0
     h10 = qint(27) / qint(1)
-    candidates.append(("[27]_q / [1]_q", float(h10)))
+    candidates.append(("[27]_q / [1]_q", float(h10)))  # float64-ok: frozen witness JSON float field
 
     for name, val in candidates:
         rel_err = abs(val - cot_codata_num) / cot_codata_num

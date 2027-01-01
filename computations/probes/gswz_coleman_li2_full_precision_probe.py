@@ -157,7 +157,14 @@ def poly_to_series(coeffs_asc):
 
 
 # d(v) = v^5 - (v-1)^5 = 1 - 5v + 10v^2 - 10v^3 + 5v^4 (constant term 1)
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 
 d_coeffs = [0] * 6
 d_coeffs[5] += 1
@@ -191,7 +198,7 @@ g2 = next_g(g1)
 checks = {}
 
 # (1) 5-integrality of g_2 coefficients + proven tail bound at N
-import math
+import math  # float64-ok: p-adic tail-valuation bound inequality check
 
 from pathlib import Path as _PathW  # noqa: E402 — witness output root
 _HERE_W = _PathW(__file__).resolve().parent
