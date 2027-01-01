@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/oriented-closed-braid-winding-form-proof",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/oriented-closed-braid-winding-form-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "81216afd06cf",
+          "ts": "717e5506f20e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf91f61b10ed891a5b6c5367383919bc91c5f101",
+        "notes": "Each clause matches a conjunct of the Lean theorem; the narrative proof follows the same steps (row and weight confinement, spectral theorem, positivity, Cartan formula)."
+      },
+      {
+        "field_hash": {
+          "md": "7b023982af8b",
+          "ts": "02791fff4f10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
+      }
+    ]
+  }
+}

@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Zero-parameter $85$-dps Cabibbo--Kobayashi--Maskawa and Jarlskog benchmarks under Bring $\\zeta_5$ plaquette holonomy and remaining vertex-amplitude premise",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp",
+    "papers/meqou-geometry-and-mass/blocks/thm-bring-zeta5-ring-and-skew-plaquette-invariant",
     "papers/meqou-standard-model/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
     "papers/meqou-standard-model/blocks/thm-bring-genus-adams-cabling-three-generations"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-bring-zeta5-ring-and-skew-plaquette-invariant",
   "cites": [
     "references/cabibbo1963",
     "references/kobayashi-maskawa1973",

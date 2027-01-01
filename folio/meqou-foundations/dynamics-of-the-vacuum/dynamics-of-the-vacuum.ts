@@ -120,6 +120,10 @@ export default chapter({
         "vacuum-transfer-intro",
         "transfer-matrix-difference-equation",
         "transfer-element-identities",
+        "hecke-transfer-matrix-operator",
+        "hecke-transfer-matrix-identities",
+        "hecke-transfer-matrix-identities-proof",
+        "hecke-chebyshev-crossing-coefficients",
       ],
     }),
 
@@ -217,6 +221,18 @@ export default chapter({
         "varying-parameter-reading",
         "varying-parameter-reading-proof",
         "dirac-operator-origin-remark",
+      ],
+    }),
+
+    section({
+      title: "The Koszul pair of a strand",
+      label: "sec:vacuum-koszul",
+      blocks: [
+        "koszul-pair-intro",
+        "koszul-pair",
+        "koszul-dirac",
+        "koszul-dirac-proof",
+        "koszul-pair-two-strands",
       ],
     }),
 

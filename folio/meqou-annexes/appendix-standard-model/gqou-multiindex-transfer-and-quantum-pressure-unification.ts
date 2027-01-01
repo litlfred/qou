@@ -13,7 +13,7 @@ export default theorem({
     "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
     "thm:qou-operator-exhaustion-vs-physics-sm",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
-    "meqou-standard-model:prop:transfer-matrix-identities",
+    "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",
     "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",

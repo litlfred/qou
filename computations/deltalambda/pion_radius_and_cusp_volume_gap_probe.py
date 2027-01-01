@@ -142,7 +142,7 @@ def _bloch_wigner(z: mp.mpc) -> mp.mpf:
 
 # L6a5 (magic manifold m129) is arithmetic over Q(sqrt(-7)) with exact volume
 # 6 * Vol(PSL_2(O_{-7}) \ H^3) = 2 * (2*D((1+i*sqrt(7))/2) + D((-1+i*sqrt(7))/2)).
-_VOL_L6A5 = float(
+_VOL_L6A5 = float(  # float64-ok: frozen witness cusp_geometry float table (zero-drift)
     2 * (
         2 * _bloch_wigner((1 + 1j * mp.sqrt(7)) / 2)
         + _bloch_wigner((-1 + 1j * mp.sqrt(7)) / 2)
@@ -154,17 +154,17 @@ _VOL_L6A5 = float(
 # volume = area/2 (horoball neighborhood). Exact forms noted where recognised.
 CUSP = {
     # name: (n_cusps, complement vol, per-cusp area, corpus role, A-assignment)
-    "4_1":   (1, _NI.VOL_4_1_15DP, float(2 * mp.sqrt(3)),   # 2√3 ⇒ cusp vol √3
+    "4_1":   (1, _NI.VOL_4_1_15DP, float(2 * mp.sqrt(3)),  # float64-ok: frozen witness cusp_geometry float table (zero-drift)
               "muon anchor (figure-8)", 1),
     "L6a4":  (3, _NI.VOL_BORROMEAN_15DP, 4.0,   # EXACT 4 ⇒ cusp vol 2
               "3He binding link / B3 nucleon (Borromean)", 3),
     "8_11":  (1, _NI.VOL_8_11_15DP, 10.013094699147005,  # single cusp
               "3H binding link (knot!)", 3),
-    "L8a21": (4, float(_VOL4_CANDS["L8a21"]["volume"]), float(2 * mp.sqrt(3)),  # 2√3 per cusp
+    "L8a21": (4, float(_VOL4_CANDS["L8a21"]["volume"]), float(2 * mp.sqrt(3)),  # float64-ok: frozen witness cusp_geometry float table (zero-drift)
               "linear 4-chain (vol4 probe family)", 4),
-    "L8a20": (3, float(_VOL4_CANDS["L8a20"]["volume"]), float(2 * mp.sqrt(6)),  # 2√6 per cusp
+    "L8a20": (3, float(_VOL4_CANDS["L8a20"]["volume"]), float(2 * mp.sqrt(6)),  # float64-ok: frozen witness cusp_geometry float table (zero-drift)
               "3-component 8-crossing chain (vol4 family)", 4),
-    "L6a5":  (3, _VOL_L6A5, float(mp.sqrt(7)),   # √7 per cusp
+    "L6a5":  (3, _VOL_L6A5, float(mp.sqrt(7)),  # float64-ok: frozen witness cusp_geometry float table (zero-drift)
               "3-chain link (magic manifold)", 3),
 }
 # Hopf link L2a1: SnapPy solution type 'contains degenerate tetrahedra',
@@ -178,12 +178,12 @@ def run_live() -> None:
     for nm, (nc, vol, area, _role, _A) in CUSP.items():
         M = snappy.Manifold(nm)
         assert M.num_cusps() == nc, (nm, "cusp count")
-        assert abs(float(M.volume()) - vol) < 1e-9, (nm, "volume")
-        live_areas = [float(a) for a in M.cusp_areas(policy="unbiased")]
+        assert abs(float(M.volume()) - vol) < 1e-9, (nm, "volume")  # float64-ok: SnapPy live cross-check float64 interface
+        live_areas = [float(a) for a in M.cusp_areas(policy="unbiased")]  # float64-ok: SnapPy live cross-check float64 interface
         for a in live_areas:
             assert abs(a - area) < 1e-6, (nm, "cusp area", a, area)
     H = snappy.Manifold("L2a1")
-    assert "degenerate" in H.solution_type() or abs(float(H.volume())) < 1e-6
+    assert "degenerate" in H.solution_type() or abs(float(H.volume())) < 1e-6  # float64-ok: SnapPy live cross-check float64 interface
     print("  [--live] SnapPy 3.3.2 re-verification: all baked values match.\n")
 
 
@@ -207,9 +207,9 @@ def main() -> int:
     rms = mp.sqrt(sum((r - mean_r) ** 2 for r in ratios) / len(ratios))
     monotone = all(ratios[i] < ratios[i + 1] for i in range(len(ratios) - 1))
     print(f"measured packing coefficient (8 T_z mirror pairs, parent probe path):"
-          f" {float(mean_r):.3f} ± {float(rms):.3f}"
+          f" {mp.nstr(mean_r, 4)} ± {mp.nstr(rms, 4)}"
           f"  (A-trend monotone: {monotone}, "
-          f"{float(ratios[0]):.3f}→{float(ratios[-1]):.3f})\n")
+          f"{mp.nstr(ratios[0], 4)}→{mp.nstr(ratios[-1], 4)})\n")
 
     # ═════ GAP 1 (a): class selection — W-plane annihilation on the bond ════
     print("── GAP 1 (a): scale-CLASS selection (the Yukawa identification, "
@@ -218,7 +218,7 @@ def main() -> int:
     print(f"  (a1) bond sub-link = Hopf, Vol(Hopf) = {HOPF_VOL} "
           f"(non-hyperbolic; ledger row; SnapPy{' live' if live else ' baked'})")
     print(f"  (a2) W-plane contribution to the bond channel = m_e·Vol(Hopf) = "
-          f"{float(wplane_bond)} MeV — IDENTICALLY ZERO; q₀ is dimensionless")
+          f"{mp.nstr(wplane_bond, 4)} MeV — IDENTICALLY ZERO; q₀ is dimensionless")
     print("  (a3) CAL-3 is corpus-defined as 'the Vol(Hopf)=0 meson scale "
           "(independent of m_e, q₀)';")
     print("       meson binding channel = 'Hopf link binding' "
@@ -233,7 +233,6 @@ def main() -> int:
           "ledger identification).\n")
 
     # selection table recompute (the parent's 4-scale table, reread as (a)):
-    sel = {}
     sel_mpf = {}
     for lbl, m in [("m_e (CAL-1, W-plane)", m_e),
                    ("m_mu (CAL-2 proxy, W-plane a=1)", M_MU_MEV),
@@ -242,10 +241,9 @@ def main() -> int:
         rs = [split_ame(Z1, Z2, A) / pred_continuum(A, Z1, Z2, a_der, m)
               for _, Z1, Z2, A in PAIRS]
         sel_mpf[lbl] = sum(rs) / len(rs)
-        sel[lbl] = float(sel_mpf[lbl])
-        print(f"    {lbl:<34}: coefficient needed = {sel[lbl]:>9.3f}")
-    only_pi_near_1 = sum(1 for v in sel.values() if abs(v - 1) < 0.25) == 1 \
-        and abs(sel["m_pi (CAL-3, orthogonal class)"] - 1) < 0.25
+        print(f"    {lbl:<34}: coefficient needed = {mp.nstr(sel_mpf[lbl], 6):>9}")
+    only_pi_near_1 = sum(1 for v in sel_mpf.values() if abs(v - 1) < mp.mpf("0.25")) == 1 \
+        and abs(sel_mpf["m_pi (CAL-3, orthogonal class)"] - 1) < mp.mpf("0.25")
     print(f"    unique scale within ±25% of 1: m_π only "
           f"[{'PASS' if only_pi_near_1 else 'FAIL'}] — and it is the unique "
           f"non-W-plane class\n")
@@ -257,11 +255,11 @@ def main() -> int:
     mu0 = m_e / (3 * (q0 - 1 / q0) / 2)           # derived per-crossing scale
     len_BD = HBAR_C_MEV_FM / B_D
     len_mu0 = HBAR_C_MEV_FM / mu0
-    print(f"    λ̄_π = ℏc/m_π                = {float(lam_pi_fm):9.4f} fm")
-    print(f"    ℏc/B_D  (B_D = {float(B_D):.4f} MeV) = {float(len_BD):9.2f} fm"
-          f"  = {float(len_BD / lam_pi_fm):6.1f}× λ̄_π")
-    print(f"    ℏc/μ₀   (μ₀  = {float(mu0):.4f} MeV) = {float(len_mu0):9.2f} fm"
-          f"  = {float(len_mu0 / lam_pi_fm):6.1f}× λ̄_π")
+    print(f"    λ̄_π = ℏc/m_π                = {mp.nstr(lam_pi_fm, 6):>9} fm")
+    print(f"    ℏc/B_D  (B_D = {mp.nstr(B_D, 6)} MeV) = {mp.nstr(len_BD, 6):>9} fm"
+          f"  = {mp.nstr(len_BD / lam_pi_fm, 4):>6}× λ̄_π")
+    print(f"    ℏc/μ₀   (μ₀  = {mp.nstr(mu0, 6)} MeV) = {mp.nstr(len_mu0, 6):>9} fm"
+          f"  = {mp.nstr(len_mu0 / lam_pi_fm, 4):>6}× λ̄_π")
     two_body_neg = min(len_BD, len_mu0) / lam_pi_fm > 50
     print(f"    2-body channel ENERGIES give 60–90× λ̄_π — they are binding "
           f"scales, not range scales [scope-(a) NEGATIVE: "
@@ -285,19 +283,19 @@ def main() -> int:
     for lbl, v in cands.items():
         d = abs(v - mean_r) / rms
         n_within += int(d < mp.mpf("1.25"))
-        print(f"    Q(q0) = {lbl:<28}: value {float(v):8.5f}   "
-              f"|Q − measured|/rms = {float(d):5.2f}σ"
+        print(f"    Q(q0) = {lbl:<28}: value {mp.nstr(v, 7):>8}   "
+              f"|Q − measured|/rms = {mp.nstr(d, 4):>5}σ"
               f"{'   ← within 1.25σ' if d < mp.mpf('1.25') else ''}")
     d_one = abs(mp.mpf(1) - mean_r) / rms
     # scatter needed to separate 1 from its nearest rival at 3σ:
     gaps = sorted(abs(v - 1) for lbl, v in cands.items() if v != 1)
     scatter_needed = gaps[0] / 3
-    print(f"    coefficient 1 is consistent at {float(d_one):.2f}σ — but "
+    print(f"    coefficient 1 is consistent at {mp.nstr(d_one, 4)}σ — but "
           f"{n_within}/{len(cands)} candidates sit within 1.25σ.")
-    print(f"    Separating 1 from its nearest rival (Δ = {float(gaps[0]):.4f}) "
-          f"at 3σ needs scatter ≤ {float(100 * scatter_needed):.2f}% "
-          f"(current {float(100 * rms / mean_r):.1f}% — "
-          f"{float((rms / mean_r) / scatter_needed):.0f}× too coarse).")
+    print(f"    Separating 1 from its nearest rival (Δ = {mp.nstr(gaps[0], 5)}) "
+          f"at 3σ needs scatter ≤ {mp.nstr(100 * scatter_needed, 4)}% "
+          f"(current {mp.nstr(100 * rms / mean_r, 4)}% — "
+          f"{mp.nstr((rms / mean_r) / scatter_needed, 3)}× too coarse).")
     print("    ⇒ 'coefficient exactly 1' is UNDERIVED and currently "
           "UNDISCRIMINABLE; the class argument (a)")
     print("      fixes the unit to m_π·Q(q₀) — the residual freedom is Q, "
@@ -366,12 +364,12 @@ def main() -> int:
     print(f"\n    face-value radius coefficients (R = c·λ̄_π·A^(1/3)); "
           f"distances in the (c)-table coefficient-space metric:")
     print(f"      per-nucleon cusp vol 2.0·λ̄_π³ (Borromean) ⇒ c = "
-          f"{float(c_percusp):.4f} → miss {float(d_percusp):.1f}σ (low)")
+          f"{mp.nstr(c_percusp, 6)} → miss {mp.nstr(d_percusp, 4)}σ (low)")
     print(f"      whole-𝓑₃ cusp vol 6.0·λ̄_π³             ⇒ c = "
-          f"{float(c_b3total):.4f} → miss {float(d_b3total):.1f}σ (high; "
-          f"{float(d_b3_alt):.1f}σ in ratio-space)")
+          f"{mp.nstr(c_b3total, 6)} → miss {mp.nstr(d_b3total, 4)}σ (high; "
+          f"{mp.nstr(d_b3_alt, 4)}σ in ratio-space)")
     print(f"      measured coefficient needs per-nucleon Euclidean volume "
-          f"{float(V_required):.2f}·λ̄_π³ — between the two;")
+          f"{mp.nstr(V_required, 4)}·λ̄_π³ — between the two;")
     print(f"      available per-nucleon cusp volumes are 1.32–2.01. Neither "
           f"pinned normalization matches at 1σ;")
     print(f"      selecting one post-hoc would be the PSLQ-coincidence "
@@ -395,13 +393,14 @@ def main() -> int:
     print("    Euclidean) but fails cusp-count extensivity at ³H, shows 1.41× "
           "density spread, and its two pinned")
     print(f"    normalizations miss the measured coefficient at "
-          f"{float(d_percusp):.1f}σ / {float(d_b3total):.1f}σ "
+          f"{mp.nstr(d_percusp, 4)}σ / {mp.nstr(d_b3total, 4)}σ "
           f"(coefficient-space).")
 
     # ═════ witness ═══════════════════════════════════════════════════════════
+    from decimal import Decimal
     ok = True
     asserts = [
-        ("hopf_bond_wplane_annihilated", int(float(wplane_bond) == 0.0), 1,
+        ("hopf_bond_wplane_annihilated", int(wplane_bond == 0), 1,
          "m_e·Vol(Hopf) = 0 identically — the W-plane (CAL-1×CAL-2) classes "
          "have zero support on the 2-body inter-nucleon bond channel "
          "(Hopf non-hyperbolic; ledger identification B = m_e·Vol)"),
@@ -410,7 +409,7 @@ def main() -> int:
          "required coefficient is within 25% of 1 AND the unique non-W-plane "
          "calibration class — the 2-bit selection collapses to class selection"),
         ("coefficient_one_consistent", int(d_one < 1), 1,
-         f"|1 − measured|/rms = {float(d_one):.2f}σ < 1σ — coefficient 1 is "
+         f"|1 − measured|/rms = {Decimal(mp.nstr(d_one, 30)):.2f}σ < 1σ — coefficient 1 is "
          "consistent with the 8-pair systematics"),
         ("coefficient_not_uniquely_selected", int(n_within >= 4), 1,
          f"{n_within}/9 simple Q(q0) candidates within 1.25σ of the measured "
@@ -435,8 +434,8 @@ def main() -> int:
         ("cusp_facevalue_coefficients_miss", int(e4), 1,
          f"both pinned cusp normalizations miss the measured packing "
          f"coefficient (coefficient-space metric, same as the Q(q0) table): "
-         f"per-cusp 2.0 at {float(d_percusp):.1f} sigma, whole-B3 6.0 at "
-         f"{float(d_b3total):.1f} sigma ({float(d_b3_alt):.1f} in ratio-space) "
+         f"per-cusp 2.0 at {Decimal(mp.nstr(d_percusp, 30)):.1f} sigma, whole-B3 6.0 at "
+         f"{Decimal(mp.nstr(d_b3total, 30)):.1f} sigma ({Decimal(mp.nstr(d_b3_alt, 30)):.1f} in ratio-space) "
          f"— no post-hoc selection made"),
     ]
     if _HAVE_WB:
@@ -459,7 +458,7 @@ def main() -> int:
                 "Euclidean tori genuine, but cusp-count extensivity fails at 3H "
                 "(8_11 = knot), density spread x%.2f, and both pinned "
                 "normalizations miss at >=1.6 sigma. Scope-(a); exploratory; "
-                "nothing wired." % (float(mean_r), float(rms), float(d_one),
+                "nothing wired." % (Decimal(mp.nstr(mean_r, 30)), Decimal(mp.nstr(rms, 30)), Decimal(mp.nstr(d_one, 30)),
                                     n_within, dens_spread))
             wb.add_data("measured_coefficient_mean", fmt(mean_r))
             wb.add_data("measured_coefficient_rms", fmt(rms))
@@ -489,7 +488,10 @@ def main() -> int:
             for name, comp, exp, src in asserts:
                 wb.add_assertion(name=name, computed=str(comp),
                                  expected=str(exp), tolerance="0", source=src)
-            out = wb.save()
+            out = wb.save({
+                "q0Anchor": "proton",
+                "q0AnchorReason": "evaluates pion packing radius and cusp-volume gaps at proton-pinned substrate q0",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:  # pragma: no cover
             print(f"\n(witness skipped: {e})")
