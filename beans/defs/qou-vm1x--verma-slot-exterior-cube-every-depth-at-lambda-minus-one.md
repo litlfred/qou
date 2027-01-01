@@ -69,3 +69,4 @@ Preregistered probe, files /mnt/project-files/verma-cube-bad-q-2027-01-01/ (RESU
 - Smallest bad real q at odd depth falls toward 1 (1.556, 1.445, 1.373, 1.126, 1.113 at depths 5 to 13), so no interval bound settles q0 ∉ Z.
 - Exact: at depths 3 to 11 each determinant numerator has leading and trailing coefficient ±1, so no rational q ≠ ±1 is in Z there. Open: prove this at every depth (the naive q → 0 argument cancels at order 0).
 - The comparison with q0 stays separate from any proof.
+- 2027-01-01 later: PROVED (hand proof, every depth): every bad q is an algebraic unit, so no rational q ≠ ±1 and no transcendental q is bad. Audit docs/audits/2027-01-01-verma-cube-bad-q-algebraic-units.md on branch claude/verma-cube-bad-q-units-2027-01-01 (no PR yet; needs Carl's tap). Lean for the generic steps (MathlibExt.UnitEnds); entry valuations not yet in Lean. Says nothing about q0 unless q0 is taken rational.
