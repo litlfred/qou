@@ -66,7 +66,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sympy as sp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 # Build the exact d_k with the SAME machinery as the merged structure probe.
 # core.ORD must be set BEFORE importing the probe module (it captures ORD at

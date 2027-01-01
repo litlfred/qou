@@ -86,7 +86,9 @@ def main() -> int:
     print("     of a GIVEN graph — not the graph itself.")
 
     try:
+        from _precision import set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps(70)
         wb = WitnessBuilder("binding-sdp-bondgraph-degenerate", engine="clarabel-mpfr-lp")
         wb.set_description(
             "EXPLORATORY: the SDP-active-set route to the nuclear bond graph is degenerate "

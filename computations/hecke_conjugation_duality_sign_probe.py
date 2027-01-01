@@ -60,6 +60,9 @@ _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
 
 from qou_substrate import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(70)
 
 q = sp.Symbol("q")
 h = q - 1 / q
