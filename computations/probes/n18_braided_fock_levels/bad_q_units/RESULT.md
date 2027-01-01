@@ -80,3 +80,15 @@ Q6: the smallest bad q keeps falling through n = 23 (1.039), and the count below
 Q7: n log r_n does not settle; it drops each time a new root enters near 1 (2.85 -> 1.31, 1.45 -> 1.02, 1.09 -> 0.87).
 So on this data r_n - 1 falls at least as fast as a constant over n, and a clean scaling limit q = e^{s/n} with
 one fixed first root s* is not what the data show. Still not proved: inf (Z ∩ (1, oo)) = 1.
+
+## Structure of the bad set (2027-01-01, orthogonality_weights_check.py; exact, n = 3..7 at q = 11/10, 3/2, 3)
+
+The entry matrix R is symmetric; the weights w with R W R diagonal are all positive, and h_y w_y is one constant c.
+So M = W^{1/2} R W^{1/2} / sqrt(c) is a real symmetric involution (M^2 = I). Write M in even/odd blocks [[A, B], [B^T, D]].
+For odd n (B square), det B = 0 exactly when M has an eigenvector supported on the even indices alone (or the odd alone),
+equivalently when P M (P = parity) has eigenvalue +1 or -1. So at odd depth Z is the set of q where an eigenphase of the
+orthogonal matrix P M(q) passes 0 or pi. At q = oo, M maps even to odd (the anti-triangular end terms), so P M squares to -I
+and its phases are +-pi/2, as far from Z as possible. Lead, not proved: at q = 1 the hexagon relation makes the phases
+cube roots of unity, some at 0; if the phases move at a rate of order n^2 near q = 1 (the Casimir q^{x(x+1)}, x <= n),
+phases would return to 0 or pi within q - 1 of order 1/n^2, which would give accumulation at 1. The positivity of w and
+the constancy of h w are checked, not proved, beyond these depths.
