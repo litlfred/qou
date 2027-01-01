@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:40:33Z",
- "generatedBy": "preview-index.yml run 53159802666",
+ "generatedAt": "2027-01-01T15:44:01Z",
+ "generatedBy": "preview-index.yml run 53160221399",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,50 @@
   }
  },
  "prs": [
+  {
+   "number": 22464,
+   "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
+   "stage": "ready",
+   "labels": [],
+   "head": "2231b9e919aea3fb0b7e12288ef844276ae203dc",
+   "branch": "claude/conj-shells-words-lean-2027-01-01",
+   "updatedAt": "2027-01-01T15:43:12Z",
+   "createdAt": "2027-01-01T13:41:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22327,
+   "title": "Koszul Slice K15: Wire Riemann-Weyl-Lovelock component counts & generic-r_V chiral anomaly branches into monograph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1aa9487e278e37e54f608cd614cf2cb40aea2507",
+   "branch": "claude/koszul-slice-k15-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T15:43:03Z",
+   "createdAt": "2026-12-31T23:48:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 20426,
+   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
+   "stage": "ready",
+   "labels": [],
+   "head": "74dcb73177cfbd6fbe9bb91985d762e327663af3",
+   "branch": "claude/braided-exterior-self-dual-2026-12-27",
+   "updatedAt": "2027-01-01T15:41:34Z",
+   "createdAt": "2026-12-27T04:10:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21499,
    "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
@@ -318,21 +362,6 @@
    "createdAt": "2027-01-01T14:37:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22464,
-   "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
-   "stage": "draft",
-   "labels": [],
-   "head": "2231b9e919aea3fb0b7e12288ef844276ae203dc",
-   "branch": "claude/conj-shells-words-lean-2027-01-01",
-   "updatedAt": "2027-01-01T14:25:23Z",
-   "createdAt": "2027-01-01T13:41:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 22480,
@@ -1020,23 +1049,6 @@
    "branch": "claude/koszul-slice-k16-paper-wiring-2026-12-31",
    "updatedAt": "2027-01-01T03:46:41Z",
    "createdAt": "2026-12-31T23:59:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22327,
-   "title": "Koszul Slice K15: Wire Riemann-Weyl-Lovelock d=3 uniqueness & chiral anomaly exhaustion bridges into monograph",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1c8d2d849e2f210d8db612b100f76d768cd6daab",
-   "branch": "claude/koszul-slice-k15-paper-wiring-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2026-12-31T23:48:47Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -2456,18 +2468,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 20426,
-   "title": "Braided exterior algebra of a self-dual object: ranks 1, n, 1, 0; N20 cites it",
-   "stage": "ready",
-   "labels": [],
-   "head": "72359e2e8698229f3fbf6ac2909fbcec972f9de3",
-   "branch": "claude/braided-exterior-self-dual-2026-12-27",
-   "updatedAt": "2026-12-29T08:43:02Z",
-   "createdAt": "2026-12-27T04:10:02Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21479,
