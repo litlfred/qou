@@ -224,6 +224,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against genus-maximal-descent.lean and QOU/Transcendental/MassTheory/GenusFromEulerCharacteristic.lean :: genus_of_euler_char: compact Riemann surface M_0 with Descartes condition chi_{eu}(M_0) = -6 has genus g = 4, sharp automorphism bound |Aut(M_0)| <= 120 attained uniquely by Bring's curve with Aut ~= S_5, and chi_{eu}(Bring) = -6.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "63586261cfb0",
+          "ts": "2430587568c8",
+          "lean": "443e729dd88c",
+          "lean_statement": "861647e71907"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.Archimedean.genus_of_euler_char: model of a quantum universe (C, A, tau) whose descended compact Riemann surface M_0 has chi_eu(M_0) = -6 has genus 4 and <= 120 automorphisms (attained iff Bring's curve), with explicit dualisability note on tr(id_A).",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "milnor-amalgamated-flow": [

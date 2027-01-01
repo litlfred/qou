@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) equipped with [weight decomposition](#def:weight-decomposition) $(\pi_H, \pi_V)$ and [Reeb derivation](#def:categorical-reeb) $\xi$.
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a commutative ring $R$, equipped with [weight decomposition](#def:weight-decomposition) $(\pi_H, \pi_V)$ and [Reeb derivation](#def:categorical-reeb) $\xi$.
 
 The **:defterm[aether line bundle]{#aether-line-bundle}** is the trivial $\mathbb{G}_m$-torsor
 

@@ -282,6 +282,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against beta-stability.lean :: beta_stability_unique_minimiser_and_fixed_point: under explicit conditional SEMF Coulomb-plus-asymmetry cost E_A(Z) with a_C >= 0, a_A > 0 in a quantum universe with parameter q, unique minimiser p^*(A) = A/(2 + a_C A^{2/3}/(2 a_A)) and unique positive fixed point A^*(p) = p(2 + (a_C/(2 a_A)) (A^*)^{2/3}).",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "40fea24a7229",
+          "ts": "25e38ed62d92",
+          "lean": "a02622c8490a",
+          "lean_statement": "3bca0383c5c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.Braiding.beta_stability_unique_minimiser_and_fixed_point: model of a quantum universe (C, A, tau) with aether parameter q and conditional two-term Coulomb-plus-asymmetry minimiser p^*(A) = A / (2 + a_C A^{2/3}/(2a_A)).",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1146,6 +1163,23 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "beta-stability.lean beta_stability_complete proves strict convexity / unique global minimization of bindingCostEA at betaStabilityLine via completing the square and proves IVT existence + strict-monotonicity uniqueness (∃! A_star > 0) of fixed point A* = p(2 + (a_C/(2 a_A)) A*^(2/3)) alongside classical limits (0 sorry).",
         "notes": "Proved unique minimization and unique positive fixed point; repointed lean.ref from def betaStabilityLine to theorem beta_stability_complete."
+      },
+      {
+        "field_hash": {
+          "md": "40fea24a7229",
+          "ts": "25e38ed62d92",
+          "lean": "a02622c8490a",
+          "lean_statement": "3bca0383c5c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold substantive proof check: strictly convex quadratic isobaric minimisation and equivalent fixed-point identity A^*(p) under hypothesis (H).",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ]
   }

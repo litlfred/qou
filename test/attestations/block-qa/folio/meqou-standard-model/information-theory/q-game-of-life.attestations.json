@@ -179,6 +179,22 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against QOU/InformationTheory/QGameOfLife.lean :: qGameOfLife_reversible_and_well_defined: 3-strand q-Toffoli braid schedule (ordinary Toffoli at q = 1), reversible universality at q = 1 only, Conway survival/birth circuit, two-sided tick invertibility from sigma_i^{-1} = sigma_i - (q - q^{-1})*1 without unitarity for q != 1, bandwidth bound, and Convention-D P_{7,7}(q) > 0, P_{7,6}(q) != 0 for q > 0, q != 1.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "1055e75c4db8",
+          "ts": "da84112d3a6b",
+          "lean": "eabd0e91b6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.Information.qGameOfLife_reversible_and_well_defined: model of a quantum universe (C, A, tau) with aether parameter q, fibre state carriers tau(S_{p_i}), Hecke invertibility of Toff_q, and non-vanishing P_{7,6}(q) for q > 0, q != 1.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-statement-integrity": [

@@ -1,5 +1,5 @@
 Let $(\mathbf{C}, A, \tau)$ be a
-[quantum universe](#meqou-foundations:def:quantum-universe) with
+[model of a quantum universe](#meqou-foundations:def:quantum-universe-model) over a commutative ring $R$, equipped with a Frobenius--Hopf [invariant integral](#meqou-foundations:def:quantum-universe) $\int_A \colon A \to \emptystrand$,
 Hecke algebra $H_n(R, q)$
 ([Hecke algebra](#meqou-foundations:rem:hecke-algebra-from-braiding)) and Markov trace
 $\mathrm{tr}_M \colon H_n(R, q) \to k$

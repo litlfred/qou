@@ -541,6 +541,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against maximal-torus.lean :: MaximalTorus over [Category C] [MonoidalCategory C]: Hopf object A, object V in C, faithful fibre functor (from QuantumUniverse), weight subcategory <V>, and abelian diagonal subgroup T = Aut^{\\otimes}(tau|_{<V>}) <= G.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "bc812919623c",
+          "ts": "277df9d726d0",
+          "lean": "1ad761af592d",
+          "lean_statement": "d4b6f3e49e72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.MaximalTorus: model of a quantum universe (C, A, tau) equipped with V in C and maximal torus T = Aut^otimes(tau|_{<V>}) subset G.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-statement-integrity": [

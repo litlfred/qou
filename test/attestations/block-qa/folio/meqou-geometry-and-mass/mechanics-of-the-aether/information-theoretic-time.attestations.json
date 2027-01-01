@@ -598,6 +598,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against information-theoretic-time.lean :: InformationTheoreticTime and informationTheoreticTime: discrete Reeb step count T(q) = N advancing braiding ordering prec_c in a quantum universe with aether parameter q, and continuous rescaling (1 - q^{-1}) * N.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "6375ac485b2c",
+          "ts": "1673c2b20723",
+          "lean": "34e3eab4c704",
+          "lean_statement": "85d8eb55558a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.informationTheoreticTime: model of a quantum universe (C, A, tau) with braiding-induced ordering prec_c and step count T(q) = N.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-statement-integrity": [
