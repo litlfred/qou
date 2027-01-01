@@ -73,3 +73,4 @@ Found in review, older than this work, not fixed: in the Lean structure of def:c
 - #22467 (pages): owner approved ("A Approve (Recommended)", 18:29:53Z; "4=A", 20:13:31Z: codimension of the brane boundary becomes a remark, corrections to five older pages accepted). Head c8bf2705f6, draft. Old texts in the Recycle Bin (f09627ff9b, e92f22d2c4, 575119d51f).
 - prop:brane-boundary is now proved in `MathlibExt/TangentAlgebraBoundary.lean`. Waiting for the checker's agreement verdict on that page; it is the only ratchet crossing left.
 - Still waiting for the owner: relabelling fibre-polynomial-growth and fibre-preserves-fpdim, splitting vertex-is-exceptional-divisor, and the soliton texts (sections 7 and 11).
+- 21:36Z: #22467 merged into main (678d7957e6) after the independent verifier passed prop:brane-boundary. Only the items waiting for the owner, listed above, remain.
