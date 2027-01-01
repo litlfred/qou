@@ -120,7 +120,9 @@ theorem heckeProductF_surjective : Function.Surjective (heckeProductF q hq0 hq2 
       seminormalRep q hq0 hq2 n (partitionShape_card_succ lam) h = x lam := by
     intro lam
     have hx : x lam ∈ (seminormalRep q hq0 hq2 n (partitionShape_card_succ lam)).range := by
-      rw [seminormalRep_range_eq_top]; exact Algebra.mem_top
+      rw [show (seminormalRep q hq0 hq2 n (partitionShape_card_succ lam)).range = ⊤ from
+        seminormalRepOf_range_eq_top ..]
+      exact Algebra.mem_top
     exact hx
   choose h hh using hblk
   refine ⟨∑ lam, (∑ T : StandardYoungTableau (QOU.Mathlib.partitionShape lam),

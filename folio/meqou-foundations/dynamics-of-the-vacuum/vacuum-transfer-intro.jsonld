@@ -14,7 +14,10 @@
   "kind": "prose",
   "uses": [
     "papers/meqou-foundations/blocks/prop-transfer-matrix-difference-equation",
-    "papers/meqou-foundations/blocks/prop-transfer-element-identities"
+    "papers/meqou-foundations/blocks/prop-transfer-element-identities",
+    "papers/meqou-foundations/blocks/def-hecke-transfer-matrix-operator",
+    "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
+    "papers/meqou-foundations/blocks/def-hecke-chebyshev-crossing-coefficients"
   ],
   "text": "vacuum-transfer-intro.md",
   "provenance": "authored"

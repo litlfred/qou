@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 105/95/85-dps proton-pinned zero-fit python-flint Arb + mpmath frozen pre-registered blind mass table for unmeasured exotic rare isotopes targeted by FRIB (LEBIT / MR-ToF), partitioned strictly against AME2020 experimental vs extrapolated entries.
 """
+STATUS (owner card 2027-01-01 16:46:30Z, "Move them to comparisons"; follows the cards of
+15:48:48Z, "Keep, label as not derived", and 16:29:01Z, "Do both"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither, so every number that passes
+  through that table carries 2 selected parameters. Under the owner ruling of 2026-12-15
+  ("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") no derivation may cite this probe or its
+  witness. The FRIB blind mass table in the empirics volume is labelled the same way. Any "zero fit" or "selected = none" wording below does not hold
+  for numbers that pass through that table. No value changed with this label.
+
 frib_unmeasured_exotic_masses_blind_table_probe.py — Certified 105-dps python-flint Arb /
 95-dps mpmath / 85-dps output, zero-float64 evaluator generating a frozen, pre-registered
 blind table of unmeasured exotic rare-isotope binding energies B(Z,N), atomic mass excesses
@@ -247,6 +258,7 @@ def main() -> int:
             cn: _project_two_term_95dps(us_td, [td_vals[ac][ic] / mp.mpf(ac) for ac in heavy_td])
             for ic, cn in enumerate(chan_names)
         }
+        # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
         db_sph_mp, strut_res_mp = _build_hermite4_strutinsky_95dps(
             c_so_n43_mp, d_thomas_mp, six_m / five_m, max_m=212
         )

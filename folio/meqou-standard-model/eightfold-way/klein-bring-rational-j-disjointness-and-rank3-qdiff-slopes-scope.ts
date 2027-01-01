@@ -6,7 +6,7 @@ export default remark({
     "Refutation of rational modular $j$-pinning at local patch benchmark $q_0$ and scope of the rank-$3$ $q$-difference Stokes filtration",
   interprets: "prop:split-tate-colour-curve-negative-j-disjointness",
   uses: [
-    "thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+    "meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants",
     "prop:split-tate-colour-curve-negative-j-disjointness",
     "prop:palindromic-companion-slope-realizations",
     "prop:unipotent-stokes-commutant-dichotomy",

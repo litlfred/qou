@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.patch_variation_obstruction_and_aether_quadratic_extension",
     validation: "not_checked",
   },
-  uses: ["thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes", "meqou-foundations:def:aether-parameter"],
+  uses: ["meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants", "meqou-foundations:def:aether-parameter"],
   proofs: ["prf:patch-variation-obstruction-aether-extension"],
   tags: ["eightfold-way", "ordered-ring", "aether", "modular-equation"],
   authorNotes: [

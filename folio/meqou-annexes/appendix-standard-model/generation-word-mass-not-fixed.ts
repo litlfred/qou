@@ -16,6 +16,7 @@ export default remark({
   ],
   tags: ["standard-model", "quarks", "generations", "scope", "negative"],
   authorNotes: [
+    { kind: "note", date: "2027-01-01", body: "Owner card tap 2027-01-01 18:16Z, \"Yes, add the note and open the PR\". F and m_1 now carry the division by [2]^2 of def:mass-identity. Ratios of word masses, and so every conclusion, are unchanged." },
     {
       kind: "status",
       date: "2026-12-26",

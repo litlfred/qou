@@ -93,6 +93,23 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "1ee7adc7873b",
+          "ts": "90323e49e8e2",
+          "lean": "69f78a4fb0e7",
+          "lean_statement": "79a3222a7b54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f864754aef19e770c4ca9d5bf6d949643e289eca",
+        "evidence": "Item 4: the block says nonzero parameters in K^×; the Lean now takes them as Kˣ and the seven conclusions are the old ones with coercions. Over a field this is the same hypothesis as five ≠ 0.",
+        "notes": "independent review, thread Prove the n = 2 Koszul dual ranks, head 6ecd7942c8"
       }
     ]
   }
