@@ -50,25 +50,60 @@ theorem linearIndependent_one_V_Vsq (q : R) (hq : IsUnit q) :
 
 end Ring
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **Inside the V-only ansatz, the factorisation of the proton `V³` is forced, for every `q ≠ 0`.**
+/-- **Inside the V-only ansatz, the factorisation of the proton `V³` is forced, for every unit `q`.**
 `cd = 1` is derived; `c = d = 1` is assumed. -/
-theorem borromeanVA_photon_weights_forced (q : R) (hq : q ≠ 0) (c d e f : R)
+theorem borromeanVA_photon_weights_forced (q : R) (hq : IsUnit q) (c d e f : R)
     (hprod : (c • (1 : Matrix (Fin 3) (Fin 3) R) + e • borromeanVA q) *
         (d • (1 : Matrix (Fin 3) (Fin 3) R) + f • borromeanVA q) = borromeanV3A q) :
     c * d = 1 ∧
       (c = 1 → d = 1 →
-        ((e = q * (q - q⁻¹) ∧ f = -q⁻¹ * (q - q⁻¹)) ∨
-          (e = -q⁻¹ * (q - q⁻¹) ∧ f = q * (q - q⁻¹)))) := by
-  have hcube : borromeanVA q * borromeanVA q * borromeanVA q =
-      (1 : Matrix (Fin 3) (Fin 3) R) + (q - q⁻¹) ^ 2 • borromeanVA q +
-        (-(q - q⁻¹) ^ 2) • (borromeanVA q * borromeanVA q) := by
-    have := borromeanV3A_eq_one_add_h_sq_V_sub_V_sq q hq.isUnit
-    simp only [Ring.inverse_eq_inv'] at this
-    rw [borromeanV3A] at this
-    rw [this, neg_smul, sub_eq_add_neg]
-  exact vOnly_factorisation_forced (borromeanVA q) q hq
-    (linearIndependent_one_V_Vsq q hq.isUnit) hcube c d e f (by rw [hprod]; rfl)
+        ((e = q * (q - Ring.inverse q) ∧ f = -Ring.inverse q * (q - Ring.inverse q)) ∨
+          (e = -Ring.inverse q * (q - Ring.inverse q) ∧ f = q * (q - Ring.inverse q)))) := by
+  set I := (1 : Matrix (Fin 3) (Fin 3) R)
+  set V := borromeanVA q
+  have hcube : borromeanV3A q =
+      I + (q - Ring.inverse q) ^ 2 • V - (q - Ring.inverse q) ^ 2 • (V * V) :=
+    borromeanV3A_eq_one_add_h_sq_V_sub_V_sq q hq
+  have hcomb :
+      (c * d - 1) • I + (c * f + e * d - (q - Ring.inverse q) ^ 2) • V +
+        (e * f + (q - Ring.inverse q) ^ 2) • (V * V) = 0 := by
+    rw [hcube] at hprod
+    have hmul :
+        (c • I + e • V) * (d • I + f • V) =
+          (c * d) • I + (c * f + e * d) • V + (e * f) • (V * V) := by
+      simp only [I, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul,
+        mul_one, one_mul, add_smul]
+      rw [mul_comm d c, mul_comm f c, mul_comm d e, mul_comm f e]
+      abel
+    rw [hmul] at hprod
+    calc _ = ((c * d) • I + (c * f + e * d) • V + (e * f) • (V * V)) -
+              (I + (q - Ring.inverse q) ^ 2 • V - (q - Ring.inverse q) ^ 2 • (V * V)) := by
+            simp only [sub_smul, add_smul, one_smul]; abel
+      _ = 0 := sub_eq_zero.mpr hprod
+  have hli := Fintype.linearIndependent_iff.mp (linearIndependent_one_V_Vsq q hq)
+    ![c * d - 1, c * f + e * d - (q - Ring.inverse q) ^ 2, e * f + (q - Ring.inverse q) ^ 2]
+  have hzero : ∀ i : Fin 3,
+      (![c * d - 1, c * f + e * d - (q - Ring.inverse q) ^ 2,
+          e * f + (q - Ring.inverse q) ^ 2] : Fin 3 → R) i = 0 := by
+    apply hli
+    simpa [I, V, Fin.sum_univ_three, add_assoc] using hcomb
+  have h0 : c * d = 1 := sub_eq_zero.mp (hzero 0)
+  refine ⟨h0, fun hc hd => ?_⟩
+  have h1 : e + f = (q - Ring.inverse q) ^ 2 := by
+    have := hzero 1; simp [hc, hd] at this; linear_combination this
+  have h2 : e * f = -(q - Ring.inverse q) ^ 2 := by
+    have := hzero 2; simp at this; linear_combination this
+  have hqinv : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hfac : (e - q * (q - Ring.inverse q)) * (e - -Ring.inverse q * (q - Ring.inverse q)) = 0 := by
+    linear_combination e * h1 - h2 - (q - Ring.inverse q) ^ 2 * hqinv
+  rcases mul_eq_zero.mp hfac with he | he
+  · left
+    have he' : e = q * (q - Ring.inverse q) := sub_eq_zero.mp he
+    exact ⟨he', by linear_combination h1 - he'⟩
+  · right
+    have he' : e = -Ring.inverse q * (q - Ring.inverse q) := sub_eq_zero.mp he
+    exact ⟨he', by linear_combination h1 - he'⟩
 
 end QOU.BraidsAndKnots.PhotonWeightsForcedProton

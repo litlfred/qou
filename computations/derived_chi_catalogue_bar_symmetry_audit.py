@@ -44,7 +44,10 @@ sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 from derived_chi_catalogue import load_catalogue  # noqa: E402
 
@@ -274,7 +277,10 @@ def main() -> int:
     wb.add_data("verdict", verdict)
     wb.add_data("sign_anomalies", sign_anomaly)
 
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Symbolic bar-symmetry audit of the derived χ catalogue; independent of substrate q_0.",
+    })
     print(f"\n  ✓ Witness: {out.name}")
     return 0
 

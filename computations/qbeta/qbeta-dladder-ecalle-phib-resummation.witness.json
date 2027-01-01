@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:09:21.201528+00:00",
-  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "computedAt": "2027-01-01T12:32:17.045191+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "exact_dk_reproduced",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 16,
   "computation": "qbeta-dladder-ecalle-phib-resummation",
   "scriptFile": "qbeta_dladder_ecalle_phib_resummation.py",
-  "scriptHash": "1ef4568547d9",
-  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "scriptHash": "90ac016c02fb",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -165,5 +165,11 @@
       "perturbative_floor_h_D_opt": "-0.0034860636",
       "exact_remaining_gap": "the anchor-dependent c₃ (S sign-flip) is NOT the substrate-branch perturbative acceleration (anchor-blind, magnitude-too-small for a Stokes jump at ũ≈0.0095); it is either (i) the 1/ũ³ c₃-representational amplification (#3636) of a smooth tail, or (ii) the fibre-saddle (|q|=1, ũ~O(1)) Stokes datum A_ω = Δ_ω log Φ_b where the jump is unsuppressed (G0 branch-mismatch / G3 monodromy datum). Next session: compute the D-ladder / Φ_b expansion at the FIBRE saddle, not the substrate meridian."
     }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "Deliberate cross-anchor comparison of optimal-truncation D(ũ) across muon and proton q_0 pins.",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
   }
 }

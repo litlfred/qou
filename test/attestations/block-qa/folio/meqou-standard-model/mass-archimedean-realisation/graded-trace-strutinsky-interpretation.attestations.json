@@ -458,6 +458,20 @@
         "severity": "minor",
         "evidence": "'The categorical split maps precisely onto the Strutinsky energy decomposition' \u2014 'precisely' claims exactness for what the sibling proposition calls a mirror, with no argument in a 47-word remark.",
         "notes": "FIXED: 'maps precisely onto the Strutinsky energy decomposition' -> 'maps onto the Strutinsky energy decomposition'. RESIDUAL (not fixed, meaning at stake): 'The symbol map on the graded algebra implements the Strutinsky smoothing convolution' still asserts an identification rather than an analogy; 'plays the role of' would match the evidence."
+      },
+      {
+        "field_hash": {
+          "md": "c596ab000df8",
+          "ts": "aaf6136ee326"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced 'implements' and 'recovers' with analogy-accurate 'mirrors' and 'plays the role of' matching the sibling proposition."
       }
     ],
     "trap-nonspeakable": [

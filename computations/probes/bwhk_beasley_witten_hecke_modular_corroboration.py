@@ -32,9 +32,15 @@ No fit; zero empirical physics inputs; pure cyclotomic / modular verification.
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -160,7 +166,7 @@ def run():
     level_summaries = []
     for ell in levels:
         k = ell - 2
-        coprime_branches = [m for m in range(1, ell) if math.gcd(m, 2 * ell) == 1 or math.gcd(m, ell) == 1]
+        coprime_branches = [m for m in range(1, ell) if _gcd(m, 2 * ell) == 1 or _gcd(m, ell) == 1]
         # Primitive 4ℓ-th root ω = exp(i π m / (2ℓ)) for odd m coprime to 2ℓ;
         # ALSO test ALL m = 1..ℓ-1 for S-matrix Weyl vs Hecke qInt match!
         branch_s_err = mpf(0)

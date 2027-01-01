@@ -293,7 +293,7 @@ def main() -> int:
         name="natural_reading_is_exactly_half",
         computed=mp.nstr(diff_from_half, 12),
         expected="0",
-        tolerance=1e-25,
+        tolerance="1e-25",
         source="(1/4)·Σ_classes (κ + κ_T)/2 = 1/2 exactly via partition combinatorics.",
     )
     out = w.save()

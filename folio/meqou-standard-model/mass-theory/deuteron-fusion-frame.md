@@ -1,4 +1,4 @@
-*Let $v = \sqrt{q_0}$ and write the symmetric $q$-integers*
+*Let $v > 0$ satisfy $v^2 = q_0$ and write the symmetric $q$-integers*
 
 $$
   [2]_v = v + v^{-1}, \qquad [3]_v = v^2 + 1 + v^{-2}.

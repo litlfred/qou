@@ -136,6 +136,23 @@
         },
         "reviewed_tree": "6aa6a2a843306b9f57516260f2887a54db443237",
         "evidence": "Only the heading of item 3 and the title changed ('two proton controls' in place of 'the q-AND'). Formulas unchanged and still those of toffoli_transfer_matrix and toffoli_transfer_amplitudes_signs."
+      },
+      {
+        "field_hash": {
+          "md": "f0df50fffd53",
+          "ts": "c71c5d4346ee",
+          "lean": "a4811f10a035",
+          "lean_statement": "a3e9eb2f970f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-statement-integrity": [

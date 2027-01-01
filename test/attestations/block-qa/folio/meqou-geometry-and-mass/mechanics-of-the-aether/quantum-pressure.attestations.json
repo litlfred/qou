@@ -599,6 +599,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bc9c10077ffa",
+          "ts": "6a0667852a14",
+          "lean": "f1b13823f3f1",
+          "lean_statement": "8cd5006b2458"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against quantum-pressure.lean (boundaryPressure over ArchimedeanAetherField M) & QOU.Information.IdealGasSiteCounting: divided-power partition function Z_q(U) = gamma_N(|U| z) and quantum pressure P_q = -(dF_q/dV_q)|_{T_q} = N T_q / V_q in an archimedean quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "f671b9734649",
+          "ts": "6a0667852a14",
+          "lean": "f1b13823f3f1",
+          "lean_statement": "8cd5006b2458"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on quantum-pressure.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (3-RT cold check against quantum-pressure.lean (boundaryPressure over ArchimedeanAetherField M) & QOU.Information.IdealGasSiteCounting: divided-power partition function Z_q(U) = gam)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-statement-integrity": [
