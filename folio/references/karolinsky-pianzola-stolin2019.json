@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "karolinsky-pianzola-stolin2019",
+  "type": "article-journal",
+  "title": "Classification of Quantum Groups via Galois Cohomology",
+  "author": [
+    {
+      "family": "Karolinsky",
+      "given": "Eugene"
+    },
+    {
+      "family": "Pianzola",
+      "given": "Arturo"
+    },
+    {
+      "family": "Stolin",
+      "given": "Alexander"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "note": "Abstract read only. Classifies quantum groups by Galois cohomology, twisted and untwisted Belavin-Drinfeld classes, over a field of characteristic zero. Metadata from the arXiv record, online 2019-08-28; arXiv:1806.05640.",
+  "DOI": "10.1007/s00220-019-03597-z",
+  "URL": "https://doi.org/10.1007/s00220-019-03597-z"
+}

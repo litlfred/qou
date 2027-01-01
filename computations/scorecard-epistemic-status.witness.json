@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T23:25:45.148200+00:00",
-  "commitSha": "adb060e04fa2f615f1ee49fd34d3fa0a5b453f83",
+  "computedAt": "2027-01-01T23:28:07.970048+00:00",
+  "commitSha": "c4db0fcf5c564fb9e5a0e6d82c3f06cde9653e1d",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
   "scriptHash": "0b317ec6cb84",
-  "scriptCommitSha": "adb060e04fa2f615f1ee49fd34d3fa0a5b453f83",
+  "scriptCommitSha": "c4db0fcf5c564fb9e5a0e6d82c3f06cde9653e1d",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
