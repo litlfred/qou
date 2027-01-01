@@ -1,0 +1,46 @@
+---
+# qou-cjs1
+$schema: bean/1.0.0
+title: 'Conjecture backlog, solitons lot: triage and settle twelve conjectures'
+status: in-progress
+type: task
+priority: high
+tags:
+    - research
+    - conjecture
+created_at: 2027-01-01T03:38:06Z
+updated_at: 2027-01-01T03:38:06Z
+parent: qou-cj90
+related:
+    - qou-s4ld
+    - qou-n2un
+    - qou-vqbn
+    - qou-1zh7
+    - qou-jenr
+    - qou-a0bs
+    - qou-0fgy
+    - qou-qb7u
+    - qou-ubpl
+    - qou-0xu7
+---
+
+Claimed by the solitons worker (session_01EucfRo3QhuXjZp1qkrUXPN) for swarm manager #2, 2027-01-01. Branch: `claude/conjecture-backlog-solitons-lot-2027-01-01`.
+
+Each conjecture keeps its own tracking bean, and that bean stays open while the conjecture is open. No page changes without the owner's card.
+
+## Triage, 2027-01-01 (P provable, R false or not well posed, D done, S mixed, B blocked)
+
+| conjecture | verdict | reason |
+|---|---|---|
+| categorical-reeb-exists | R, then P | On SU(2) the Reeb form has i_xi dTheta = 0 while d has a part of non-zero weight, so constraint 1 fails on the paper's own example. |
+| categorical-reeb-unique | R, then P | Theta plus an allowed horizontal form is a second solution. |
+| categorical-instanton-bpst | B, part P | No bundle, star or descent map is fixed on the CR realisation. |
+| categorical-fourier-peter-weyl | R | Over F_2 at q = 1 every odd [2k+1] is a unit, but [2] = 0 and there is no normalised Haar integral. |
+| fibre-polynomial-growth | D | It is axiom N0; its equivalences are proved. |
+| fibre-preserves-fpdim | D | Follows from N0 and the cited Catalan count. |
+| germ-commutator-q-curvature | R | Far-apart crossings, and Jucys-Murphy elements, are independent and commute. |
+| least-action-principle | P and R | Holds on positive feasible sets; the third rule (least size of trace) disagrees with least degree. |
+| adelic-least-action | P and D | False on general positive sets (already in Lean); holds on the stabiliser set. |
+| vertex-is-exceptional-divisor | S | Item 3 is a cited theorem; "supported on" is undefined. |
+| brane-boundary-exceptional-object | R, part P | The invariant one-forms are not simple unless the Lie algebra is; item 2 applies a map on End(A) to subobjects of A. |
+| cosimplicial-crossed-groupoid | D, rest B | Proved for twisted cocycles (prop:twisted-cocycle-lift). |
