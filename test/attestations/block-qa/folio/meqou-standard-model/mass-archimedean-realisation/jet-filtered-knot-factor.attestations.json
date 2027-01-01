@@ -584,6 +584,20 @@
         },
         "reviewed_tree": "08d8c3ad531d85e9daeb7aa2960c3d72f3a32c2f",
         "notes": "pairs_do_not_determine_link states the difference s^3-s^9 over every commutative ring and that no function of (Z,N) gives both Jones polynomials. The narrative proof computes the same two traces of the reduced Burau matrix, -(x^3+1) and 0, with exponent sum 3."
+      },
+      {
+        "field_hash": {
+          "md": "dc44bbe5461d",
+          "ts": "7a227cc6a690"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.BraidKnot.PairOrderJones.pairs_do_not_determine_link. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "proof-statement-integrity": [

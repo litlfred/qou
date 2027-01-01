@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition](#meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition); here we record its Standard Model reading.
+
 *Over $K = \mathbb{Q}(q)$, the Markov trace of the :refterm[atomic braid]{#atomic-braid} $\mathcal{A} \in H_{3A}(q)$ decomposes over partitions $\lambda \vdash 3A$ as:*
 
 $$

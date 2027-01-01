@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/jonquiere-cyclotomic-bernoulli-rationality",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/jonquiere-cyclotomic-bernoulli-rationality"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8595e90d4456",
+          "ts": "a441afa38471"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.Transcendental.BraidKnotOctonion.JonquiereCyclotomicTateRationalityReal.jonquiere_tate_rationality_complex. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      }
+    ]
+  }
+}

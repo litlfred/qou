@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/hecke-stratum-ideal-markov-values",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/hecke-stratum-ideal-markov-values"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a7cca25cc36",
+          "ts": "a522b271360b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.StratumTrace.alpha_k_derivation_procedure. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      }
+    ]
+  }
+}

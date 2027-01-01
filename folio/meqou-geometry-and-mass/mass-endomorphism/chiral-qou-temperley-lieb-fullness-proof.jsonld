@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-chiral-qou-temperley-lieb-fullness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chiral-qou-temperley-lieb-fullness",
+  "kind": "proof",
+  "title": "Proof of prop:chiral-qou-temperley-lieb-fullness",
+  "tags": [
+    "temperley-lieb",
+    "wenzl-bridge",
+    "markov-trace",
+    "qou-axioms"
+  ],
+  "text": "chiral-qou-temperley-lieb-fullness-proof.md",
+  "provenance": "authored"
+}

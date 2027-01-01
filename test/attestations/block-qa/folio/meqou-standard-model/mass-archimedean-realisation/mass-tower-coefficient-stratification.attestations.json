@@ -89,6 +89,20 @@
         "reviewed_tree": "1b9a050edca17d4098db34751cb2c70494baa1e7",
         "evidence": "Cold 4-key review (qou-rlct): QOU.MassTheory.StratifiedMass.mass_tower_coefficient_stratification (promoted to QOU/MassTheory/MassTowerCoefficientStratification.lean) proves all claims of prop:mass-tower-coefficient-stratification over [CommRing R]: existence of stratum-isolating algebra probes t_k with block values c_k on stratum d(i)=k and 1 elsewhere, single-stratum evaluation alpha_k * (L(c_k) * W_k), and existence + uniqueness of alpha realising any target sequence v_k < n when L(c_k)*W_k is a unit. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound]).",
         "notes": "Cold Wave-5 review after library promotion / bundling under Lean v4.35.0."
+      },
+      {
+        "field_hash": {
+          "md": "41cf5fae4f66",
+          "ts": "a370ef2bda87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.StratifiedMass.mass_tower_coefficient_stratification. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

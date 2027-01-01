@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:cor:hecke-parabolic-tensor-character-factorisation](#meqou-geometry-and-mass:cor:hecke-parabolic-tensor-character-factorisation); here we record its Standard Model reading.
+
 *Let $R$ be a commutative ring in which $q$ and the quantum integers $[1]_q, \dots, [n]_q$ are units, and let $n = \sum_i n_i$. Let $\chi^\nu$ be the character of the free module $V_\nu$ on the standard tableaux of shape $\nu$, one factor of the [splitting of $H_n(R, q)$](#meqou-foundations:prop:hecke-separable-quantum-integers). For every partition $\nu \vdash n$ and product $\beta_1 \otimes \cdots \otimes \beta_k \in H_{n_1}(R, q) \times \cdots \times H_{n_k}(R, q)$, the tensor-product Hecke character factors exactly as:*
 
 $$

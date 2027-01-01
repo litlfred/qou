@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values](#meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values); here we record its Standard Model reading.
+
 Let $R$ be a nonzero commutative ring in which $q$ and every $1 - q^m$, $m \neq 0$, are units, and let $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi_\lambda$ be the [unique expansion](#prop:jones-markov-weights-unique) of the Jones–Markov trace with parameter $z$ on $H_n = H_n(R, q)$. The depth of $\lambda$ is $n - \lambda_1$, the number of cells below the first row, and $\Lambda_k$ is the set of $\lambda \vdash n$ of depth $k$. The *stratum ideal* $A_k \subset H_n$ consists of the elements that act as $0$ on $V_\lambda$ for every $\lambda \notin \Lambda_k$. For $r_k \in A_k$ the *stratum prefactor* is
 
 $$

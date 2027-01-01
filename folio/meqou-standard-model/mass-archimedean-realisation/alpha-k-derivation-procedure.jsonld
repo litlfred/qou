@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The values of the Jones--Markov trace on the strata of $H_n(R, q)$",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hecke-stratum-ideal-markov-values",
     "papers/meqou-standard-model/blocks/prop-jones-markov-weights-unique",
     "papers/meqou-standard-model/blocks/prop-wedderburn-bratteli-recursion"
   ],

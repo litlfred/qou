@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/abel-catalan-ballot-period-bridge",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/abel-catalan-ballot-period-bridge"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4bfcfc2658e6",
+          "ts": "44982b38e6a5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge.huygens_abel_catalan_period_bridge. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      }
+    ]
+  }
+}

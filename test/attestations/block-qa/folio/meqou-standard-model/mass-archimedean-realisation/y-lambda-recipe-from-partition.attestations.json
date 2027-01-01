@@ -126,6 +126,21 @@
         "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 5): lean.ref QOU.SchurWeyl.MarkovWeights.y_lambda_recipe (BraidKnotOctonion/SchurTwoBranching.lean:190-214, with sibling y_lambda_recipe_correct and universalX_eq_lattice in y-lambda-recipe-from-partition.lean) proves sorry-free over [CommRing R] (q*qi = 1, GenericUnits q) that every Markov trace at z = q^3/(q^2+1) is sum_nu s_{nu,2}(q^2)*(1+q^2)^{-(n+1)} tr(rho_nu(x)), normaliser sum_nu f^nu s_{nu,2}(q^2) = (1+q^2)^{n+1}, and s_{nu,2}(q^2) = 0 for >= 3 rows."
+      },
+      {
+        "field_hash": {
+          "md": "87d5cb3b7a32",
+          "ts": "75f4f28827eb",
+          "lean": "3f90ef5141fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.MarkovWeights.y_lambda_recipe. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

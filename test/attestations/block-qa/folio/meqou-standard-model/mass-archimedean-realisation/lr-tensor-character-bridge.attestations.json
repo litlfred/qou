@@ -106,6 +106,21 @@
         },
         "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
         "notes": "Read against CharTableRing.char_parabolic: identity over the fractions of the universal ring, descent to it, then base change to R on standard basis elements; same steps."
+      },
+      {
+        "field_hash": {
+          "md": "dfebe21891cd",
+          "ts": "f582487c444e",
+          "lean": "7f01cb78f330"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.CharTableRing.char_parabolic. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

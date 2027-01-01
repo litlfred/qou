@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-wenzl-level-two-markov-weight-formula",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wenzl-level-two-markov-weight-formula",
+  "kind": "proposition",
+  "title": "Principal Schur-specialisation closed formula for level-$2$ Markov weights $y_\\lambda(q)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-branching-three-term"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-wenzl-level-two-markov-weight-formula"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "wenzl-weights",
+    "schur-polynomial",
+    "markov-trace",
+    "partition"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.y_lambda_recipe",
+  "text": "wenzl-level-two-markov-weight-formula.md",
+  "provenance": "authored"
+}

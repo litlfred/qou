@@ -16,7 +16,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "def:jet-degree-operator",
+    "meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts", "def:jet-degree-operator",
     "meqou-foundations:def:descent-involution",
     "meqou-geometry-and-mass:def:quantum-bloch-group",
     "prop:faddeev-kashaev-pentagon-quantum-plane",

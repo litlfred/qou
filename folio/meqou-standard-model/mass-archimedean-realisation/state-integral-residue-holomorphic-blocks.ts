@@ -25,7 +25,7 @@ export default theorem({
       "computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json",
     status: "verified",
   },
-  uses: ["meqou-geometry-and-mass:thm:ideal-tetrahedron-law-of-sines", "meqou-geometry-and-mass:thm:figure-eight-complement"],
+  uses: ["meqou-geometry-and-mass:thm:q-pochhammer-residue-holomorphic-blocks", "meqou-geometry-and-mass:thm:ideal-tetrahedron-law-of-sines", "meqou-geometry-and-mass:thm:figure-eight-complement"],
   proofs: ["prf:state-integral-residue-holomorphic-blocks"],
   cites: [
     "andersen-kashaev2014",

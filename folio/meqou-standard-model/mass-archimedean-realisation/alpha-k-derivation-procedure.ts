@@ -11,7 +11,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "prop:jones-markov-weights-unique",
+    "meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values", "prop:jones-markov-weights-unique",
     "prop:wedderburn-bratteli-recursion",
   ],
   cites: ["jones1987"],

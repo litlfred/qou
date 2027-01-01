@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Categorical poly-jets, simultaneous non-Eisenstein obstructions, Bombieri–Siegel remainder transfer, and bi-graded $q = 1 + \\varepsilon$ perturbation jets",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-frobenius-euler-polyjets-q-perturbations",
     "papers/meqou-standard-model/blocks/thm-state-integral-residue-holomorphic-blocks",
     "papers/meqou-standard-model/blocks/thm-huygens-abel-catalan-period-bridge"
   ],

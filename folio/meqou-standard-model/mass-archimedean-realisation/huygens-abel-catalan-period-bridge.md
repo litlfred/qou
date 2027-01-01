@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:thm:abel-catalan-ballot-period-bridge](#meqou-geometry-and-mass:thm:abel-catalan-ballot-period-bridge); here we record its Standard Model reading.
+
 **Isochronous descent, ballot walks, and Temperley–Lieb inversion**
 
 Huygens discovered in 1673 that a heavy particle constrained to an inverted cycloid reaches the bottom in a time independent of its release height, and that wrapping a flexible pendulum cord against cycloidal evolute cheeks forces the bob to trace a congruent cycloid \cite{huygens1673}. A century and a half later, Abel inverted the descent-time integral by introducing the fractional one-half derivative and integral \cite{abel1823,abel1826-mechanik}. Expressed in formal power series, Abel's half-integral kernel is the central-binomial series, and its exact multiplicative inverse is governed without division by the Catalan numbers $C_n = \frac{1}{n+1}\binom{2n}{n}$ that count Temperley–Lieb planar link diagrams.

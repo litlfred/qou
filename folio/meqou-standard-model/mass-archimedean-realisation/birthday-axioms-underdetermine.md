@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:thm:birthday-field-axioms-underdetermination](#meqou-geometry-and-mass:thm:birthday-field-axioms-underdetermination); here we record its Standard Model reading.
+
 **An axiom set that admits a model it was not meant to admit**
 
 The surreal-field axioms of this corpus come in three layers. The base layer is an ordered field containing the reals and an infinite element $\omega$, with no birthday. The middle layer, the *birthday field*, adds a map $\mathrm{birthday} : K \to \mathrm{Ordinal}$ constrained by six axioms: its values at $0$ and $1$, its invariance under negation, a bound for sums, a bound for averages of numbers with finite birthdays, and a bound of $\omega$ on the birthdays of real numbers. The full surreal-field layer adds two more axioms: the natural number $n$ is born on day $n$, and Conway's simplicity axiom.

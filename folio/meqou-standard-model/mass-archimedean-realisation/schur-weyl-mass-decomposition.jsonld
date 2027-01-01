@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Schur–Weyl decomposition of the atomic mass trace",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
     "papers/meqou-standard-model/blocks/prop-markov-pair-z2",
     "papers/meqou-standard-model/blocks/prop-shell-schur-weyl-self-duality"
   ],

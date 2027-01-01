@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:stratified-functional-stratum-probe-isolation](#meqou-geometry-and-mass:prop:stratified-functional-stratum-probe-isolation); here we record its Standard Model reading.
+
 Take the setting of the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula): an $R$-algebra $A$ with orthogonal idempotents $e_\lambda$, $\lambda \in \Lambda$, a linear $\tau \colon A \to R$ with units $\tau(e_\lambda)$, an invertible $\rho(\beta_\mathcal{K}) \in A$, the block values $P_\lambda = \tau(e_\lambda \rho(\beta_\mathcal{K}) \mathcal{T})$, a depth function $\Lambda \to \{0, \dots, n-1\}$, weights $w_\lambda$, and a function $L$ with $L(1) = 0$. Let $\Lambda_k$ be the set of blocks of depth $k$, and put $W_k = \sum_{\lambda \in \Lambda_k} w_\lambda$. The mass is
 $$
   \mathfrak{m}_{q, \mathcal{K}}(\mathcal{T}) = \sum_{k = 0}^{n-1} \alpha_k \sum_{\lambda \in \Lambda_k} w_\lambda L(P_\lambda) .

@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-row-schur-weyl-markov-decomposition",
+  "kind": "proposition",
+  "title": "Two-row Schur--Weyl Markov-trace character expansion on $H_n(R, q)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-two-row-schur-weyl-markov-decomposition"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/jimbo1986",
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "schur-weyl",
+    "markov-trace",
+    "two-row-partitions",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition",
+  "text": "two-row-schur-weyl-markov-decomposition.md",
+  "provenance": "authored"
+}

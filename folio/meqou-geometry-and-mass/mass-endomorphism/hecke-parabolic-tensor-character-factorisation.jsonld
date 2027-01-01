@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/cor-hecke-parabolic-tensor-character-factorisation",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:hecke-parabolic-tensor-character-factorisation",
+  "kind": "corollary",
+  "title": "Parabolic tensor-product Hecke character factorisation over commutative rings",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hecke-parabolic-tensor-character-factorisation"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/macdonald1995",
+    "references/geckpfeiffer2000",
+    "references/ram1991"
+  ],
+  "tags": [
+    "littlewood-richardson",
+    "hecke-character",
+    "parabolic-subalgebra"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.CharTableRing.char_parabolic",
+  "text": "hecke-parabolic-tensor-character-factorisation.md",
+  "provenance": "authored"
+}

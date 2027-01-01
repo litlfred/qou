@@ -54,6 +54,20 @@
         "reviewed_at": "2026-12-22T20:27:36.952Z",
         "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
         "evidence": "K >= 2 and zeta_K = exp(2 pi i/K) named as in the Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "c9de308a2f78",
+          "ts": "e6c59e5e8ffa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.Transcendental.BraidKnotOctonion.JonquiereCyclotomicTateRationalityReal.jonquiere_tate_rationality_complex. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "voice-scholarly-default": [

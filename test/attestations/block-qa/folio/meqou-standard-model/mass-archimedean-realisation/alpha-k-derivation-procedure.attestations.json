@@ -55,6 +55,21 @@
         "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
         "evidence": "alpha_k_derivation_procedure",
         "notes": "Statement and proof agree with the Lean, with the same hypotheses."
+      },
+      {
+        "field_hash": {
+          "md": "150a43ee51cd",
+          "ts": "7af076130c87",
+          "lean": "20b2ad84f4f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.StratumTrace.alpha_k_derivation_procedure. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

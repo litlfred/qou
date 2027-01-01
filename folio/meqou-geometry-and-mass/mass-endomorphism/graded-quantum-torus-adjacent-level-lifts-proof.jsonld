@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-graded-quantum-torus-adjacent-level-lifts",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:graded-quantum-torus-adjacent-level-lifts",
+  "kind": "proof",
+  "title": "Proof of prop:graded-quantum-torus-adjacent-level-lifts",
+  "tags": [
+    "quantum-torus",
+    "quantum-dilogarithm",
+    "jet-grading"
+  ],
+  "text": "graded-quantum-torus-adjacent-level-lifts-proof.md",
+  "provenance": "authored"
+}

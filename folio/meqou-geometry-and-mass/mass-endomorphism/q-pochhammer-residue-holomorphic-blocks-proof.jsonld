@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-q-pochhammer-residue-holomorphic-blocks",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-pochhammer-residue-holomorphic-blocks",
+  "kind": "proof",
+  "title": "Proof of thm:q-pochhammer-residue-holomorphic-blocks",
+  "tags": [
+    "q-pochhammer",
+    "holomorphic-blocks",
+    "stokes-invariance",
+    "figure-eight"
+  ],
+  "text": "q-pochhammer-residue-holomorphic-blocks-proof.md",
+  "provenance": "authored"
+}

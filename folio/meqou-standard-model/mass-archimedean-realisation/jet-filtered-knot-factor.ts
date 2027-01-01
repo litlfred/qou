@@ -5,7 +5,7 @@ export default proposition({
   renamedFrom: ["conj:jet-filtered-knot-factor"],
   title: "The pairs of nucleons do not determine a link",
   lean: { ref: "qou:QOU.BraidKnot.PairOrderJones.pairs_do_not_determine_link", validation: "leanok" },
-  uses: [],
+  uses: ["meqou-geometry-and-mass:prop:pair-counts-do-not-determine-link", ],
   cites: ["jones1987"],
   tags: ["tier:S", "knot-factor", "jones-polynomial", "nuclear-quotient-braid", "counterexample"],
   authorNotes: [

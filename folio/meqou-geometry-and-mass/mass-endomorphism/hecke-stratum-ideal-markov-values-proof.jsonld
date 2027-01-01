@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hecke-stratum-ideal-markov-values",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-stratum-ideal-markov-values",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-stratum-ideal-markov-values",
+  "tags": [
+    "markov-trace",
+    "stratum-ideal",
+    "hecke-algebra"
+  ],
+  "text": "hecke-stratum-ideal-markov-values-proof.md",
+  "provenance": "authored"
+}

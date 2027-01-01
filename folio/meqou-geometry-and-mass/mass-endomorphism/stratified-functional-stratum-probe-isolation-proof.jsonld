@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-stratified-functional-stratum-probe-isolation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:stratified-functional-stratum-probe-isolation",
+  "kind": "proof",
+  "title": "Proof of prop:stratified-functional-stratum-probe-isolation",
+  "tags": [
+    "orthogonal-idempotents",
+    "stratified-functional",
+    "stratum-probe"
+  ],
+  "text": "stratified-functional-stratum-probe-isolation-proof.md",
+  "provenance": "authored"
+}

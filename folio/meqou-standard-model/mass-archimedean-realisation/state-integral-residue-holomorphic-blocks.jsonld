@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "State-integral $q$-Pochhammer pole residues, Hahn–Exton $q$-Bessel blocks for $4_1$, and unimodular Stokes bilinear invariance",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-residue-holomorphic-blocks",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-law-of-sines",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"
   ],

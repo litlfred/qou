@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-pair-counts-do-not-determine-link",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pair-counts-do-not-determine-link",
+  "kind": "proof",
+  "title": "Proof of prop:pair-counts-do-not-determine-link",
+  "tags": [
+    "jones-polynomial",
+    "braid-closure",
+    "link-obstruction"
+  ],
+  "text": "pair-counts-do-not-determine-link-proof.md",
+  "provenance": "authored"
+}
