@@ -9,7 +9,7 @@ export default remark({
     "rem:rh-surreal-bound",
     "rem:p-vs-np-surreal-bound",
     "rem:collatz-surreal-bound",
-    "meqou-annexes:lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "meqou-standard-model:conj:gb-depth-period-correspondence",
   ],
   cites: ["conway1976"],

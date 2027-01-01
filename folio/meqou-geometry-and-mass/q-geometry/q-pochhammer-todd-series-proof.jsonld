@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-q-pochhammer-todd-series",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-pochhammer-todd-series",
+  "kind": "proof",
+  "title": "Proof of the formal Bernoulli--Todd expansion for the $q$-Pochhammer logarithm",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-pochhammer-todd-series"
+  ],
+  "text": "q-pochhammer-todd-series-proof.md",
+  "provenance": "authored"
+}
