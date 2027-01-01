@@ -105,6 +105,7 @@ TYPE_B_MUON_DISCHARGE_LEAN = "folio/quantum-observable-universe/lean/QOU/Standar
 BORROMEAN_QUAD_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean"
 VSEPR_CLOSURE_LEAN = "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean"
 PROTON12_MUON_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean"
+MUON_CHOICES_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MuonLawFromThreeChoices.lean"
 KOIDE_SEESAW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/KoideBalanceDischargeAndSeesawThresholdRGBridge.lean"
 FLAVOR_CLOSURE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/FlavorVubVusKaonPionAndTwoStageMbClosureBridge.lean"
 CLUSTER2BC_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/Cluster2BCQEDKashaevAndStructuralDischargeBridge.lean"
@@ -121,22 +122,24 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-12-31 (W5 #22171): ProtonKoszulAugmentationPremise discharged via Gauss-law colour-singlet
     # projection and MuonLeptonRelation discharged via 2-letter Koszul resolution; residual minimal leaf
     # MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise) stays honestly Conditional.
-    "m_mu": ("Conditional", PROTON12_MUON_LEAN, "theorem discharge_muonLeptonRelation_of_two_letter_koszul",
-             "bare unscreened lepton carrier m_mu/m_e = Vol(4_1)/hbar_q^2 evaluated at proton-pinned q0; "
-             "ProtonKoszulAugmentationPremise (Gauss-law colour-singlet projection) and MuonLeptonRelation "
-             "(2-letter Koszul resolution) are constructively discharged in ProtonTwelveAndMuonUnconditionalClosureBridge, "
-             "leaving minimal leaf MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise); "
+    # 2027-01-01 (owner card, "Split it, mark the row Selected"): the relation is a choice of the model,
+    # stated as def:muon-lepton-relation; what is proved is prop:muon-law-and-its-unit.
+    "m_mu": ("Selected", MUON_CHOICES_LEAN, "theorem relation_iff_unit",
+             "rests on a choice of the model, def:muon-lepton-relation: m_mu/m_e = Vol(4_1)/hbar_q^2 at the proton-pinned q0. "
+             "Given the two-letter dressing, the relation is equivalent to an undressed mass m_e Vol(4_1), which is not derived "
+             "(prop:muon-law-and-its-unit); the classical volume and the truncation at the leading term were kept by closeness to the "
+             "measured mass; the proton pin keeps ProtonKoszulAugmentationPremise (zero instances); "
              "the +211.21 ppb (+9.70 sigma) residual is open; the eta-corrected variant (m_mu_eta_screened) is an unproved assumption"),
     # 2026-12-31 (W5 #22171): Route-II m_mu_type_b (Selected, 12 -> 12 - delta_k) is proved obstructed
     # by route_II_typeB_obstruction_vs_route_III_invariance (+79.47 ppb / +518.55 sigma destruction of Form-C 1/alpha)
     # and kept out of the scorecard.
     # 2027-01-01 (owner card): the eta-corrected muon mass is an unproved assumption, never a headline.
-    "m_mu_eta_screened": ("Conditional", PROTON12_MUON_LEAN, "theorem screened_muonLeptonRelation_of_eta_dressing",
-                          "ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, "
+    "m_mu_eta_screened": ("Selected", PROTON12_MUON_LEAN, "theorem screened_muonLeptonRelation_of_eta_dressing",
+                          "rests on the same choice as m_mu, def:muon-lepton-relation, and on an ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, "
                           "and the proton law keeps the same factor uncorrected (docs/audits/2027-01-01-muon-eta-correction-is-assumed.md); "
                           "it gives m_mu/m_e = 206.768282785 (+0.413 ppb, +0.0186 sigma; "
                           "m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022); "
-                          "conditional on MuonKoszulEtaDressingPremise (zero instances) inside MinimalResidualSubstrateBridge"),
+                          "MuonKoszulEtaDressingPremise, which states it, has zero instances"),
     "m_tau_over_m_e": ("Conditional", KOIDE_SEESAW_LEAN, "theorem koideBalance_iff_amplitude_lock_on_doublet",
                        "KoideBalance (conj:lepton-equipartition) is constructively discharged from the S_3 doublet amplitude lock "
                        "r^2 = 2 a_0^2 with exact SO(2) phase-rotation invariance (decoupled from the Klein j-invariant phase) and "
@@ -697,8 +700,8 @@ CONJECTURES: dict[str, list[str]] = {
     "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
-    "m_mu": ["conj:muon-lepton-relation"],
-    "m_mu_eta_screened": ["conj:muon-lepton-relation"],
+    # m_mu and m_mu_eta_screened left this map on 2027-01-01 (Selected); they named conj:muon-lepton-relation,
+    # now def:muon-lepton-relation.
     "m_tau_over_m_e": ["conj:lepton-equipartition"],
     "neutrino_seesaw_2loop_nh2": ["ident:bring-a4-seesaw-pmns-weinberg-lock"],
     "ckm_vub_vus_framed": ["conj:common-scale-skew-cayley-ckm-texture"],
@@ -912,9 +915,10 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
            "PR #10488 (merged): every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split "
            "is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."),
-    "D6": ("`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (discharged via 2-letter Koszul resolution)",
-           "`QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
-           "Algebraic carrier discharged (discharge_muonLeptonRelation_of_two_letter_koszul); "
+    "D6": ("`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (a choice of the model, `def:muon-lepton-relation`)",
+           "`QOU/MassTheory/MuonLawFromThreeChoices.lean`, `QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
+           "Equivalent, given the two-letter dressing, to an undressed mass m_e·Vol(4₁) (`relation_iff_unit`), which is not derived; "
+           "false for the ring masses of the two words (`not_muonLeptonRelation_ringMass`); "
            "the +211.21 ppb residual is open; the eta correction (screened_muonLeptonRelation_of_eta_dressing) is taken as a hypothesis, not derived; "
            "MuonKoszulEtaDressingPremise has no instance."),
     "D7": ("Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12 (Gauss-law colour-singlet discharge of ProtonKoszulAugmentationPremise)",

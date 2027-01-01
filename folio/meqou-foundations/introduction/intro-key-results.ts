@@ -27,7 +27,7 @@ export default introduction({
     "meqou-standard-model:def:photon",
     "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
     "meqou-empirics:conj:lepton-equipartition",
-    "meqou-empirics:conj:muon-lepton-relation",
+    "meqou-empirics:def:muon-lepton-relation",
     "meqou-empirics:conj:cottingham-np-split",
     "meqou-empirics:ident:type-b-higgs-pole-split",
     "meqou-empirics:ident:electroweak-vev-fixed-point",

@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:lepton-equipartition",
   title: "Lepton equipartition",
   lean: { ref: "qou:QOU.MassTheory.LeptonReading.KoideBalance" },
-  uses: ["meqou-standard-model:prop:koide-fibre-generation-weight", "conj:muon-lepton-relation"],
+  uses: ["meqou-standard-model:prop:koide-fibre-generation-weight", "def:muon-lepton-relation"],
   tags: ["koide", "tau-lepton"],
   tracking: ["qou-kbeq"],
   authorNotes: [
