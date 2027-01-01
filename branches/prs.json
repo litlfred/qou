@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:26:25Z",
- "generatedBy": "preview-index.yml run 53165565703",
+ "generatedAt": "2027-01-01T16:30:25Z",
+ "generatedBy": "preview-index.yml run 53165932243",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -120,6 +120,92 @@
  },
  "prs": [
   {
+   "number": 21513,
+   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "04dfb27324c45dc294e7d3fd442365d83c4d0705",
+   "branch": "claude/surface-constant-carriers",
+   "updatedAt": "2027-01-01T16:29:22Z",
+   "createdAt": "2026-12-29T09:06:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22498,
+   "title": "feat(lean): product of symmetries with crossing and turn; closures multiply (qou-flv1, qou-vwl3 piece 1)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b84a152f2e3f19056c3ebfed93c4c406c095387d",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T16:28:40Z",
+   "createdAt": "2027-01-01T16:28:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "3ea2926beb06d503f33add7805b879cba9ccaa45",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T16:27:28Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 21487,
+   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "b08f597f4259d978e6761d59e040250d7a6f76c6",
+   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
+   "updatedAt": "2027-01-01T16:26:57Z",
+   "createdAt": "2026-12-29T08:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22466,
+   "title": "Lean for twelve conjectures: Reeb form, least action, commuting probes, instanton",
+   "stage": "draft",
+   "labels": [],
+   "head": "2b26d1362a65a01778dc138808f2487cf6a531c2",
+   "branch": "claude/conjecture-backlog-solitons-lot-2027-01-01",
+   "updatedAt": "2027-01-01T16:26:52Z",
+   "createdAt": "2027-01-01T13:44:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22475,
+   "title": "b9cj: finite-mode global existence of the truncated q-NS system (Lean, no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6e8577ac285989f2a6102a85292f3a8affe05b67",
+   "branch": "claude/b9cj-finite-mode-qns-existence-2027-01-01",
+   "updatedAt": "2027-01-01T16:26:27Z",
+   "createdAt": "2027-01-01T14:01:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+   }
+  },
+  {
    "number": 22492,
    "title": "Restate the palindromicity conjecture as a proved proposition",
    "stage": "draft",
@@ -147,23 +233,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "542f055fd2a468042c5039ff476fc25cee724e69",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T16:25:38Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    }
   },
   {
@@ -218,21 +287,6 @@
    "thread": {}
   },
   {
-   "number": 21513,
-   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
-   "stage": "ready",
-   "labels": [],
-   "head": "c2dd79e56e05e4e972d5b80951da039d6f277efc",
-   "branch": "claude/surface-constant-carriers",
-   "updatedAt": "2027-01-01T16:23:43Z",
-   "createdAt": "2026-12-29T09:06:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 22484,
    "title": "The crossing form of O_q(SL_k) for every k, and N1, W3 and the volume-form crossing of the strand",
    "stage": "draft",
@@ -243,21 +297,6 @@
    "createdAt": "2027-01-01T14:59:12Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21486,
-   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4285544d81007dda93ae89cc5510dfd625dd0c20",
-   "branch": "claude/constant-term-response",
-   "updatedAt": "2027-01-01T16:22:30Z",
-   "createdAt": "2026-12-29T08:07:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
   },
   {
    "number": 21415,
@@ -328,21 +367,6 @@
    }
   },
   {
-   "number": 21487,
-   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "fd2490b3c422d9c48bd36460c98f9bdcca423aa3",
-   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
-   "updatedAt": "2027-01-01T16:06:16Z",
-   "createdAt": "2026-12-29T08:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 19765,
    "title": "audit: proton 12, the unit question (docs)",
    "stage": "ready",
@@ -377,21 +401,6 @@
    "createdAt": "2026-12-26T12:36:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22475,
-   "title": "b9cj: finite-mode global existence of the truncated q-NS system (Lean, no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6e8577ac285989f2a6102a85292f3a8affe05b67",
-   "branch": "claude/b9cj-finite-mode-qns-existence-2027-01-01",
-   "updatedAt": "2027-01-01T16:03:12Z",
-   "createdAt": "2027-01-01T14:01:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
-   }
   },
   {
    "number": 22463,
@@ -749,18 +758,6 @@
    "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
    "updatedAt": "2027-01-01T13:44:08Z",
    "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22466,
-   "title": "Lean for twelve conjectures: Reeb form, least action, commuting probes, instanton",
-   "stage": "draft",
-   "labels": [],
-   "head": "489b2836aff239b40cf450cc4465843c72066603",
-   "branch": "claude/conjecture-backlog-solitons-lot-2027-01-01",
-   "updatedAt": "2027-01-01T13:44:07Z",
-   "createdAt": "2027-01-01T13:44:07Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1559,6 +1556,21 @@
    }
   },
   {
+   "number": 21511,
+   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
+   "stage": "ready",
+   "labels": [],
+   "head": "28f6e846353ef539e5b75c172309988808840f6d",
+   "branch": "claude/confinement-time-layers-2026-12-29",
+   "updatedAt": "2026-12-30T12:32:07Z",
+   "createdAt": "2026-12-29T09:02:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
    "number": 21440,
    "title": "Derive the photon pair loop in a field from a phase on the links",
    "stage": "merge",
@@ -1603,26 +1615,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-jones-prime-power-levels"
-  },
-  {
-   "number": 21442,
-   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
-   "branch": "claude/volume-conjecture-statement",
-   "updatedAt": "2026-12-30T12:08:26Z",
-   "createdAt": "2026-12-28T22:27:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-statement"
   },
   {
    "number": 21436,
