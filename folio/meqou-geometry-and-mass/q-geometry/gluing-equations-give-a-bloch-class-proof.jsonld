@@ -14,6 +14,7 @@
   "kind": "proof",
   "title": "Proof: Gluing equations with symmetric $AB^{\\mathsf T}$ give an element of the Bloch group",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-charge-form-gives-a-bloch-class",
     "papers/meqou-geometry-and-mass/blocks/prop-gluing-equations-give-a-bloch-class"
   ],
   "leanRef": "qou:QOU.Archimedean.NeumannZagierBloch.det_smul_nzClass_mem_blochGroup",

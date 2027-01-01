@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:05.882077+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 6,
+  "computedAt": "2027-01-01T23:07:47.709580+00:00",
+  "commitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
+  "durationMs": 9,
   "computation": "casimir-q-factorial-probe",
   "scriptFile": "casimir_q_factorial_probe.py",
-  "scriptHash": "97b6f7653b8b",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "76dcd7f41edc",
+  "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

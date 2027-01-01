@@ -34,7 +34,7 @@ export default table({
     "meqou-standard-model:prop:categorical-proton-unique",
     "meqou-annexes:prop:neutral-lepton-fixes-charges",
     "prop:levi-grading-fermat-cubic",
-    "meqou-standard-model:conj:weinberg-angle-categorical",
+    "meqou-standard-model:rem:weinberg-angle-categorical",
     "meqou-empirics:def:weak-axial-cabibbo-cayley",
     "meqou-empirics:conj:heavy-quark-yukawa-boundary-locks",
     "meqou-empirics:conj:chiral-light-quark-mass-laws",

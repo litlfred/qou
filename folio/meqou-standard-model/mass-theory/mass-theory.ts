@@ -128,6 +128,8 @@ export default chapter({
         "borromean-two-photon-factorisation",
         "borromean-photon-factorisations",
         "photon-vertex-cube-commutator",
+        "traces-see-the-borromean-word-at-fourth-order",
+        "traces-see-the-borromean-word-at-fourth-order-proof",
         "photon-vertex-lie-invisible",
         "baxterised-hecke-ybe",
         "kz-flat-every-n",

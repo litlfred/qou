@@ -21,7 +21,6 @@ export default definition({
     "meqou-foundations:def:independent-strands",
     "meqou-foundations:def:elementary-strand",
     "meqou-foundations:def:exterior-states-of-a-sum",
-    "meqou-foundations:prop:exterior-states-of-a-sum",
   ],
   authorNotes: [
     { kind: "status", date: "2027-01-01", body: "The one-q sentence of S0 now reads \"V and W are coherent: one q, the aether deformation parameter, serves for both crossings\" by the owner tap \"Yes, call them coherent\" (21:28:27 UTC, card cmsg_01CLiYvjTLE97k3bqmy2GDQM4m34bF9gsMDS55xUrqL4U3). Same content: prop:coherent-strands, item 4. Lean: Axioms.coherent_one_q in QOU/StandardModel/CoherentStrands.lean." },

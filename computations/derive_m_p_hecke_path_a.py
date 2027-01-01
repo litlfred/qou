@@ -280,6 +280,10 @@ def _save_silent_witness(_wb):
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    from q_parameter import Q_50_DIGIT_STR as _Q50
+    _payload["q0Anchor"] = "proton"
+    _payload["q0AnchorReason"] = "derives m_p_Hecke from proton-pinned 6-term and T2/T3 mpfr witnesses"
+    _payload["q0Value"] = _Q50
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
