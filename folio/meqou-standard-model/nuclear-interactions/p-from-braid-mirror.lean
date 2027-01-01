@@ -69,7 +69,7 @@ off rather than being restated.
 
 **The `bar = P · C · T` decomposition.** The block gives it as a three-row table (P on
 Hecke-generator chirality, C on colour-sheet flavour, T on Markov-trace cyclicity). Stating
-it needs carriers for `C` and `T` as maps on the same type — `conj:c-from-color-flavor-swap`
+it needs carriers for `C` and `T` as maps on the same type — `rem:c-from-color-flavor-swap`
 and `conj:t-from-trace-cyclicity` — and a bar-involution acting on the same `B`. Composing
 three conjectural maps whose own carriers are separate blocks would encode a claim about
 all three, not about `P`. What is stated here is `P`'s own action; the composition is named

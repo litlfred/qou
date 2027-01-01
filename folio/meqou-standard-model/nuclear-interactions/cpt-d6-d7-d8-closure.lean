@@ -7,7 +7,7 @@ import HeckeTemperleyLieb.MarkovTraceSymmetries
 
 Parent conjecture for the discrete-symmetry trio: charge
 conjugation, parity, and time reversal.
-Each component (`conj:c-from-color-flavor-swap`,
+Each component (`rem:c-from-color-flavor-swap`,
 `conj:p-from-braid-mirror`, `conj:t-from-trace-cyclicity`) names
 a QOU-canonical realisation of one symmetry; the **joint**
 statement is that they compose to give CPT preservation of the
@@ -56,7 +56,7 @@ substrate→archimedean wall.
 `CommRing` is documentation of the invariant's actual home rather than
 a proof obligation: the closure statement below is an equation between
 two trace *values*, so it would type-check over a bare `Type`.  The
-component conjectures (`conj:c-from-color-flavor-swap`,
+component conjectures (`rem:c-from-color-flavor-swap`,
 `conj:p-from-braid-mirror`, `conj:t-from-trace-cyclicity`) do use the
 ring structure — the bar involution $q \mapsto q^{-1}$ and the skein
 relation — so weakening past `CommRing` would misname the object.
@@ -113,7 +113,7 @@ conjecture"*, and it is derived rather than assumed.
 What remains open is each component hypothesis — that the colour-sheet
 flavour swap, the braid-diagram mirror and Markov-trace word reversal are the
 right realisations and are individually trace-preserving. -/
--- Ref: [leitner2026] conj:c-from-color-flavor-swap
+-- Ref: [leitner2026] rem:c-from-color-flavor-swap
 -- Ref: [leitner2026] conj:p-from-braid-mirror
 -- Ref: [leitner2026] conj:t-from-trace-cyclicity
 theorem cptClosure_of_components {B R : Type*} (tr : B → R) (C P T : B → B)

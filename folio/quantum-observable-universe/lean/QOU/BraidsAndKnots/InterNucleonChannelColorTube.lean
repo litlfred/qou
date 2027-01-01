@@ -62,7 +62,7 @@ def ColorSheet.allList : List ColorSheet := [.r, .g, .b]
 
 /-- Quark flavor including the antimatter conjugates (u, d, ū, d̄).
     The matter/antimatter doubling is what the D6 charge-conjugation
-    conjecture (`conj:c-from-color-flavor-swap`) acts on. -/
+    conjecture (`rem:c-from-color-flavor-swap`) acts on. -/
 inductive QuarkFlavor
   | u | d | ubar | dbar
   deriving DecidableEq, Repr

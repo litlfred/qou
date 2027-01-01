@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-baryon-residue-ground-state",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:baryon-residue-ground-state",
+  "kind": "proof",
+  "title": "Leaving one baryon inside the residue class costs at least n - 1 baryons",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-baryon-residue-ground-state"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BaryonSector.baryonMod_of_floor",
+  "leanVerified": true,
+  "text": "baryon-residue-ground-state-proof.md",
+  "provenance": "authored"
+}

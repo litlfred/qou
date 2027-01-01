@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "At a root of unity, the truncated $U_q(\\mathfrak{sl}_2)$ category gives the non-abelian anyons",
   uses: [
-    "conj:hecke-anyonic-aether",
+    "rem:hecke-anyonic-aether",
     "meqou-geometry-and-mass:def:observable-mtc",
     "meqou-geometry-and-mass:prop:observable-mtc-modular",
     "meqou-geometry-and-mass:prop:observable-mtc-verlinde",

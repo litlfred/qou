@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "At a root of unity, the truncated $U_q(\\mathfrak{sl}_2)$ category gives the non-abelian anyons",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-hecke-anyonic-aether",
+    "papers/meqou-standard-model/blocks/rem-hecke-anyonic-aether",
     "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
     "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-modular",
     "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-verlinde",

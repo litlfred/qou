@@ -2,7 +2,7 @@ import QOU.BraidsAndKnots.CFromColorFlavorSwap
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
 
 /-!
-# What the crossing needs from `conj:c-from-color-flavor-swap`
+# What the crossing needs from `rem:c-from-color-flavor-swap`
 
 The conjecture asks that the colour-pair weights `W` be unchanged, entry by entry, when both
 nucleons' flavours are conjugated. The refined crossing `X = Σ W · g(ε)` sees less.
@@ -15,7 +15,7 @@ nucleons' flavours are conjugated. The refined crossing `X = Σ W · g(ε)` sees
 * `signedSum_invariant_not_swapStatement`: the converse fails. A non-negative weight of sum `1` has
   an unchanged signed sum on all contents and changes entries.
 
--- Ref: [leitner2026] conj:c-from-color-flavor-swap
+-- Ref: [leitner2026] rem:c-from-color-flavor-swap
 -/
 
 set_option autoImplicit false

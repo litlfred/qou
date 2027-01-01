@@ -228,6 +228,8 @@ export default chapter({
         "cabibbo-flavor-breaking-and-exchange-moment-conjecture",
         "cottingham-np-split-conjecture",
         "baryon-number-superselection",
+        "baryon-residue-ground-state",
+        "baryon-residue-ground-state-proof",
         "ruled-trace-deuteron-bond",
         "deuteron-counit-skein-binding",
         "seifert-gram-jacobian",

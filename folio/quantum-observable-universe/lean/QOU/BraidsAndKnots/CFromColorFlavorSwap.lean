@@ -4,7 +4,7 @@ import QOU.BraidsAndKnots.InterNucleonChannelColorTube
 # QOU.BraidsAndKnots.CFromColorFlavorSwap — D6 charge conjugation as color-sheet flavor swap
 
 §3b-cond class axiomatisation for content block
-`conj:c-from-color-flavor-swap` (D6 charge-conjugation closure), replacing
+`rem:c-from-color-flavor-swap` (D6 charge-conjugation closure), replacing
 the former sibling stub's vacuous `holds : Prop` placeholder.
 
 **Honest split — proved vs conjectural.**  The block's three claims separate
@@ -37,7 +37,7 @@ exist yet; it is deliberately omitted rather than encoded as a bare `Prop`.
 
 Numeric cross-check at q₀: `computations/verify_c_color_swap.py`.
 
--- Ref: [leitner2026] conj:c-from-color-flavor-swap
+-- Ref: [leitner2026] rem:c-from-color-flavor-swap
 -/
 
 namespace QOU.BraidsAndKnots
@@ -101,11 +101,11 @@ theorem chiralitySign_conj_invariant (c₁ c₂ : ColorSheet)
 /-- **CONJECTURE (§3b-cond class).**  D6 charge conjugation commutes with the
     color-tube weight tensor: `W_{c₁c₂}(F̄₁, F̄₂) = W_{c₁c₂}(F₁, F₂)` (the
     weights are flavor-conjugation invariant).  This is claim 1 of
-    `conj:c-from-color-flavor-swap`'s "conjectural content" list; it is the
+    `rem:c-from-color-flavor-swap`'s "conjectural content" list; it is the
     only claim that cannot be derived today, because the closed form of `W`
     is itself open.  Conditional on the upstream channel-assignment class;
     no global instance is provided. -/
--- Ref: [leitner2026] conj:c-from-color-flavor-swap
+-- Ref: [leitner2026] rem:c-from-color-flavor-swap
 class CFromColorFlavorSwap [BringFiberAction] [InterNucleonChannelColorTube] where
   /-- The weight tensor is flavor-conjugation invariant. -/
   weight_conj_invariant : ∀ (c₁ c₂ : ColorSheet) (F₁ F₂ : NucleonColorContent),
@@ -156,7 +156,7 @@ theorem signedWeightSum_conj_invariant
 
 The weight tensor of `conj:inter-nucleon-channel-color-tube` is not constructed in the corpus:
 that block is itself open, and `uniformColorTubeData` is a satisfiability witness, not the
-tensor. So `conj:c-from-color-flavor-swap` cannot yet be stated on *the* weight tensor. It is
+tensor. So `rem:c-from-color-flavor-swap` cannot yet be stated on *the* weight tensor. It is
 stated here as a typed predicate of a weight tensor, `CFromColorFlavorSwapStatement W`, which
 is what the class field says for the tensor its upstream instance supplies
 (`cFromColorFlavorSwapStatement_of_class`).
@@ -168,9 +168,9 @@ What must exist first, for the statement to be about the corpus object: an insta
 `InterNucleonChannelColorTube` built from the fiber data. The block's kind and prose are
 unchanged.
 
--- Ref: [leitner2026] conj:c-from-color-flavor-swap -/
+-- Ref: [leitner2026] rem:c-from-color-flavor-swap -/
 
-/-- **`conj:c-from-color-flavor-swap` for a weight tensor `W`**: `W` is unchanged when both
+/-- **`rem:c-from-color-flavor-swap` for a weight tensor `W`**: `W` is unchanged when both
 nucleons' flavor content is conjugated. -/
 def CFromColorFlavorSwapStatement
     (W : ColorSheet → ColorSheet → NucleonColorContent → NucleonColorContent → ℚ) : Prop :=

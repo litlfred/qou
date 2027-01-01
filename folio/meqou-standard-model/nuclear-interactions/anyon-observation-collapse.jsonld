@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/conj-root-of-unity-mtc-truncation",
     "papers/meqou-standard-model/blocks/prop-exchange-statistics-at-one"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-hecke-anyonic-aether",
+  "interprets": "papers/meqou-standard-model/blocks/prop-exchange-statistics-at-one",
   "tags": [
     "anyon",
     "ladder",
