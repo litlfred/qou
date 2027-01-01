@@ -210,7 +210,7 @@ def main() -> int:
             print(f"  canonical: tr_M={_s(mp.mpf(canonical['tr_M_via_rust_atlas']), 8)}, "
                   f"B_corrected={_s(mp.mpf(canonical['B_atlas_corrected_MeV']), 8)} MeV "
                   f"(Δ from prod: {_s(mp.mpf(canonical['B_atlas_corrected_MeV']) - B_prod, 6)} MeV) "
-                  f"in {mp.nstr(mp.mpf(canonical['elapsed_seconds']), 3)}s")
+                  f"in {float(mp.mpf(canonical['elapsed_seconds'])):.1f}s")
         elif canonical and "skipped" in canonical:
             print(f"  canonical: SKIPPED ({canonical['reason']})")
         elif canonical and "error" in canonical:
