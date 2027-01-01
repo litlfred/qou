@@ -285,8 +285,6 @@ export default chapter({
         "genus-filtration-ideal-table1-data",
         "genus-filtration-ideal-table2-data",
         "genus-filtration-ideal-proof",
-        "torus-embeddable-complete",
-        "torus-embeddable-complete-proof",
         "bring-trefoil-cinquefoil-channel",
         "bring-trefoil-cinquefoil-channel-proof",
         "quintic-gauss-sum-sqrt5",

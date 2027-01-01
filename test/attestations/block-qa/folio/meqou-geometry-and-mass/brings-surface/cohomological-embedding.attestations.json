@@ -214,22 +214,6 @@
         "field_hash": {
           "md": "b545aa801c15",
           "ts": "4507f2e58666",
-          "lean": "e7ac65e4ab9a",
-          "lean_statement": "dd8e4ef43551"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:qou-sw31-page-editor",
-          "version": "v1"
-        },
-        "reviewed_tree": "733f826884fcf0aaac1b6e51c1a5778b29030dad",
-        "notes": "Item (i) rests on prop:torus-knot-generators. (ii) monotonicity, (iii) rank bound now for any number of two-strand rows and at most two three-strand rows plus the list T(3,4), T(3,5) for g<=5, (iv) genus and six knots: each in cohomological_embedding_statement and in the narrative. The block support is the named input."
-      },
-      {
-        "field_hash": {
-          "md": "b545aa801c15",
-          "ts": "4507f2e58666",
           "lean": "c8288008788f",
           "lean_statement": "3be3874c9e82"
         },
@@ -239,8 +223,8 @@
           "id": "agent:qou-sw31-page-editor",
           "version": "v1"
         },
-        "reviewed_tree": "7538950d74bc3847774205743229aa6ce01ef345",
-        "notes": "Item (i) rests on prop:torus-knot-generators. (ii) monotonicity, (iii) rank bound for the evaluation map of any number of two-strand and at most two three-strand knots, and the list T(3,4), T(3,5) for g<=5, (iv) genus and six knots: each in cohomological_embedding_statement and in the narrative. The block support is the named input."
+        "reviewed_tree": "175d85d2159ef708ee6ae3e50329f5d475509c77",
+        "notes": "Item (i) rests on prop:torus-knot-generators. (ii) monotonicity, (iii) rank bound for the evaluation map for g<=5, (iv) genus and six knots: each in cohomological_embedding_statement and in the narrative. The block support is the named input."
       }
     ],
     "milnor-amalgamated-flow": [

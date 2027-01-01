@@ -4,7 +4,7 @@ export default proof({
   label: "prf:torus-knot-generators",
   title: "Proof of the embedding criterion and the list of torus knots",
   of: "prop:torus-knot-generators",
-  cites: ["hatcher2002", "martelli2016"],
+  cites: ["hatcher2002", "martelli2016", "murasugi1996"],
   tags: ["torus-knot", "generator", "genus", "finiteness"],
   uses: ["prop:torus-knot-generators", "meqou-foundations:prop:positive-braid-genus", "meqou-foundations:prop:one-variable-alexander-torus"],
   authorNotes: [

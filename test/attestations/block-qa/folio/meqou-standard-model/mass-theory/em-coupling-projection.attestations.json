@@ -268,6 +268,22 @@
         },
         "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
         "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "8ace7ec86ca1",
+          "ts": "b538b44cc496",
+          "lean": "62c75dfe2690",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "175d85d2159ef708ee6ae3e50329f5d475509c77",
+        "notes": "Lean em_coupling_projection_statement unchanged: singlet scalar and trace, crossing numbers 9 and 10, cleared relation with a unique solution, ring maps. That the two torus knots of genus 4 set the coupling is stated as an assumption in the block and the proof and is not claimed by Lean."
       }
     ],
     "voice-branch-jargon": [

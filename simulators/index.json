@@ -528,7 +528,7 @@
     },
     {
       "ref": "sim:knot-exceptional-divisor",
-      "title": "A link around the exceptional divisor",
+      "title": "A knot in the exceptional divisor",
       "page": "simulators/knot_exceptional_divisor.html",
       "block": "folio/meqou-geometry-and-mass/brings-surface/knot-exceptional-divisor-sim.ts",
       "uses": [

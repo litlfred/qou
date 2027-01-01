@@ -12,11 +12,11 @@
   ],
   "label": "rem:unmapped-torus-knots",
   "kind": "remark",
-  "title": "Torus knots open for identification",
+  "title": "Unmapped genus-$4$ torus knot generators",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete"
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "tags": [
     "torus-knot",
     "genus-4",

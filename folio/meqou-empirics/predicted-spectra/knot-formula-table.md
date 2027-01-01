@@ -14,7 +14,7 @@ $$
 
 Here $T_{2,3}^{\sigma}$ is the mirror trefoil $T_{2,-3}$; the mirror marks the down-type member of the doublet, not an antiparticle. The arrow names the lepton partner, not the quark's knot type. The heavier quarks follow a similar pattern:
 $\mathfrak{s} \leftarrow T_{2,5}^{\sigma}$, $\mathfrak{c} \leftarrow T_{2,5}$,
-$\mathfrak{b} \leftarrow T_{2,7}^{\sigma}$. The knot $T_{3,4}$ is open for identification; colour binding is proposed for it, not derived.
+$\mathfrak{b} \leftarrow T_{2,7}^{\sigma}$, and the $\mathrm{Hopf}^2$ colour carrier $\leftarrow T_{3,4}$.
 
 **Nucleon shorthand.** 
 The :refterm[proton]{#meqou-standard-model:categorical-proton} and :refterm[neutron]{#meqou-standard-model:categorical-neutron} are color-tube-linked triples bound by Hopf links:
@@ -48,7 +48,7 @@ $$
 
 **Table 1: Topological knot formulas.**
 
-This table lists each particle's knot content in the compact notation. It compares the particles with torus knots and links; it does not derive the particles from them. All entries satisfy the embeddability closure and descend to the base manifold.
+This table lists each particle's knot content in the compact notation. The content is built from $T_{m,n}$ generators via the three knot-particle generation operations. All entries satisfy the embeddability closure and descend to the base manifold.
 
 *Fundamental fermions* (knots, 1 component).
 

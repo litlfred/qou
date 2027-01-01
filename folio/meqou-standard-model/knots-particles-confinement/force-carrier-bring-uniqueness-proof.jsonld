@@ -15,7 +15,7 @@
   "title": "Proof of $(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness",
-    "papers/meqou-standard-model/blocks/prop-torus-knot-genus-four-unique"
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
   "text": "force-carrier-bring-uniqueness-proof.md",
   "provenance": "authored"

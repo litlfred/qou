@@ -272,7 +272,7 @@ called **mirror-even** / **mirror-odd**, never "bar-". Which grading is meant:
 | | Splits | Graded by | Where |
 |---|---|---|---|
 | **A** | the Laurent scalar $\mathfrak{E}_{\mathrm{cross}}$ into $\cosh\lambda$ / $\sinh\lambda$ | coefficient half | [crossing-energy decomposition](../../meqou-standard-model/knots-particles-confinement/crossing-energy-decomposition.md) |
-| **B** | the Hecke module into $e_+$ / $e_-$ by eigenvalue $q$ / $-q^{-1}$ | **neither** — the full involution *fixes* both idempotents | [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](../../meqou-standard-model/mass-theory/em-coupling-projection.md) |
+| **B** | the Hecke module into $e_+$ / $e_-$ by eigenvalue $q$ / $-q^{-1}$ | **neither** — the full involution *fixes* both idempotents | [Electromagnetic coupling from the antisymmetric braiding and the torus knots of genus $4$](../../meqou-standard-model/mass-theory/em-coupling-projection.md) |
 | **C** | the knot, by the mirror; the channel totals $E_{\mathrm{sym}}$ / $E_{\mathrm{asym}}$ | diagram half | same block as A, item 2 |
 | **D** | the algebra $A = A_+ \oplus A_-$ by the spin involution | coefficient half | [Spin involution on a Frobenius $*$-algebra](../../meqou-standard-model/knots-particles-confinement/spin-involution.md) |
 

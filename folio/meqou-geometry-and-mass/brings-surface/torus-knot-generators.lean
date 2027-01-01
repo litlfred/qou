@@ -34,11 +34,13 @@ What is proved here:
    `(m - 1)(n - 1) / 2`.  For every `G` only finitely many have genus at most `G`, and for
    `G = 4` these are `(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)`; with the unknot
    `T_{1,0} = (1, 0)` there are seven.
+4. **Genus exactly `4`.**  The pairs are `(2, 9)` and `(3, 5)`, and `min (m (n - 1)) (n (m - 1))` is
+   `9` and `10` there.
 
 What is **not** proved here, and is argued or cited in the narrative proof: that the intersection
 form of `F` is perfect (unimodular), that an inclusion preserves it, the gluing of two surfaces
-along their boundary circles together with the classification of closed surfaces, and the value of
-the Seifert genus of a torus knot.
+along their boundary circles together with the classification of closed surfaces, and the values of
+the Seifert genus and of the crossing number of a torus knot.
 
 LaTeX label: `prop:torus-knot-generators`
 -/
@@ -281,11 +283,30 @@ theorem brings_torus_knot_generators_eq :
     (fullTorusGeneratorFinset 4).card = 7 := by
   decide
 
+/-- The crossing number `min (m (n - 1)) (n (m - 1))` of a torus knot `T_{m,n}`. -/
+def torusCrossingNumber (m n : ℕ) : ℕ := min (m * (n - 1)) (n * (m - 1))
+
+/-- A coprime torus knot with `2 ≤ m < n` has Seifert genus `4` exactly for `(2, 9)` and `(3, 5)`. -/
+-- Ref: [leitner2026] Ch. 5, §torus-knot-generators
+theorem seifertGenus_eq_four_iff {m n : ℕ} (hm : 2 ≤ m) (hmn : m < n) (hcop : Nat.Coprime m n) :
+    seifertGenus m n = 4 ↔ (m = 2 ∧ n = 9) ∨ (m = 3 ∧ n = 5) := by
+  constructor
+  · intro h
+    have hmem : (m, n) ∈ bringsTorusKnotFinset := by
+      rw [← brings_torus_knot_generators_eq.1, mem_torusKnotFinset_iff]
+      exact ⟨hm, hmn, hcop, h.le⟩
+    simp only [bringsTorusKnotFinset, Finset.mem_insert, Finset.mem_singleton,
+      Prod.mk.injEq] at hmem
+    rcases hmem with h' | h' | h' | h' | h' | h' <;> obtain ⟨rfl, rfl⟩ := h' <;>
+      simp_all [seifertGenus]
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> rfl
+
 /-- **`prop:torus-knot-generators`, bundled.** Over every nontrivial commutative ring, a perfect
     form of rank `2k` that is the restriction of a form of rank `2G` has `k ≤ G`, and the standard
     alternating form of rank `2k` is such a restriction of the one of rank `2G` exactly when
     `k ≤ G`.  The coprime torus knots of Seifert genus at most `G` are finite in number, at `G = 4`
-    they are exactly the six pairs `bringsTorusKnotFinset`, and with the unknot there are seven. -/
+    they are exactly the six pairs `bringsTorusKnotFinset`, and with the unknot there are seven.
+    Genus exactly `4` holds for `(2, 9)` and `(3, 5)` only, with crossing numbers `9` and `10`. -/
 -- Ref: [leitner2026] Ch. 5, §torus-knot-generators
 theorem torus_knot_generators (R : Type*) [CommRing R] [Nontrivial R] :
     (∀ (M N : Type) [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
@@ -296,11 +317,14 @@ theorem torus_knot_generators (R : Type*) [CommRing R] [Nontrivial R] :
       ∀ x y, standardForm R G (f x) (f y) = standardForm R k x y) ↔ k ≤ G) ∧
     (∀ G : ℕ, (torusKnotPairs G).Finite) ∧
     (∀ pq : ℕ × ℕ, pq ∈ torusKnotPairs 4 ↔ pq ∈ bringsTorusKnotFinset) ∧
-    (fullTorusGeneratorFinset 4).card = 7 := by
+    (fullTorusGeneratorFinset 4).card = 7 ∧
+    (∀ m n : ℕ, 2 ≤ m → m < n → Nat.Coprime m n →
+      (seifertGenus m n = 4 ↔ (m = 2 ∧ n = 9) ∨ (m = 3 ∧ n = 5))) ∧
+    torusCrossingNumber 2 9 = 9 ∧ torusCrossingNumber 3 5 = 10 := by
   obtain ⟨hEq, -, -, h7⟩ := brings_torus_knot_generators_eq
   refine ⟨fun _ _ _ _ _ _ _ _ _ hM hN B J f hB h => genus_le_of_form_restricts hM hN B J f hB h,
     fun _ _ => standard_form_restricts_iff, fun G => (torus_knot_generators_finite G).1,
-    fun pq => ?_, h7⟩
+    fun pq => ?_, h7, fun _ _ => seifertGenus_eq_four_iff, rfl, rfl⟩
   rw [← mem_torusKnotFinset_iff, hEq]
 
 end QOU.Torsion

@@ -6,7 +6,7 @@ export default definition({
   ],
   label: "def:knot-particle-generation",
   defines: ["torus-knot-generators"],
-  title: "Torus knot generators and linking operations",
+  title: "Knot-particle generation from $T_{m,n}$ torus knot generators",
   tags: [
     "knot",
     "particle",
@@ -21,9 +21,7 @@ export default definition({
     validation: "leanok",
   },
   uses: [
-    "def:standard-model",
     "prop:skein-generation",
-    "meqou-geometry-and-mass:prop:torus-knot-generators",
     "meqou-geometry-and-mass:rem:color-tube-interpretation",
   ],
 });
