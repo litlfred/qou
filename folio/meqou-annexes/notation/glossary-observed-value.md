@@ -6,4 +6,4 @@ Let $\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z$ be the :refterm[color tube coordi
 \end{equation}
 ```
 
-This identity defines the polynomial projection $\pi_z \colon R_z \times G_z \times B_z \to \mathbb{A}^1$, $(\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z) \mapsto z$. At a branch point $z_c$ where chiral sheets merge, the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} is coordinatised by the limiting color vector. The observed pair ratio reads off $z_c$ from the color data via the identity above, providing a coordinate on the exceptional $\mathbb{P}^1(\mathbb{C})$.
+This identity defines the polynomial projection $\pi_z \colon R_z \times G_z \times B_z \to \mathbb{A}^1$, $(\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z) \mapsto z$. At a branch point $z_c$ where chiral sheets merge, the observed pair ratio reads off $z_c$ from the limiting color vector via the identity above. It is constant, equal to $z_c$, on the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} over $z_c$, so it is not a coordinate there.

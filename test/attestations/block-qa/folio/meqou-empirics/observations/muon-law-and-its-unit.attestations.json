@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/muon-law-and-its-unit",
+    "path": "folio/meqou-empirics/observations/muon-law-and-its-unit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "44791fc4d4c8",
+          "ts": "7150e1035ab4",
+          "lean": "a1a891810ae6",
+          "lean_statement": "c7e94b080881"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-law-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "4f1516cffc540c563cba29883eb3dbc7d33c9d4f",
+        "evidence": "Items 1-4 of the .md match the four conjuncts of muon_law_and_its_unit, hypothesis by hypothesis, with the same conclusions; MuonLeptonRelation unfolds to hbar_q a unit and m_mu = m_e v hbar_q^-2; the prf text follows the same eliminations. Compiled on Lean 4.35, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Reviewed by the authoring agent, not by a cold reader."
+      }
+    ]
+  }
+}

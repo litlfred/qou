@@ -1,0 +1,8 @@
+Let $R$ be a commutative ring and $q \in R$ with $\hbar_q = 1 - q^{-1}$ [a unit](#meqou-foundations:def:quantum-planck-constant), where $q^{-1}$ is read as $0$ if $q$ is not invertible. Let $m$ be an additive map from a group of classes of graded states to $R$, and $s$ the shift by one letter, with $m(s\,x) = q^{-1} m(x)$. Let $B$ be an undressed state and $A$ the state that dresses it freely with the two letters of the [quantum plane](#meqou-foundations:def:quantum-plane-covariant-action). On classes this means $A = K + B$ and $2\,sA = s^2A + K$, with $K$ the part of $A$ that has at least one letter. Let $m_e, v \in R$.
+
+1. *The law is a choice of unit.* $m(A) = m_e\,v\,\hbar_q^{-2}$ holds if and only if $m(B) = m_e\,v$.
+2. *The unit is free.* For every $b \in R$ there are such $m$, $s$, $A$, $K$, $B$ with $m(B) = b$.
+3. *Three assumptions give the law.* Let $R$ be an Archimedean ordered ring. Let $\mathrm{vol}$ and $m_0$ be additive maps from a group of geometric pieces to $R$ such that $m_0$ never falls when $\mathrm{vol}$ grows. Suppose $m_0(y) = m_e\,\mathrm{vol}(y)$ for one piece $y$ of positive volume, and $m(B) = m_0(x)$ for a piece $x$ of positive volume. Then $m(A) = m_e\,\mathrm{vol}(x)\,\hbar_q^{-2}$.
+4. *The ring masses do not satisfy the law.* Let $R$ be an ordered ring in which $q$ and $q^6(q^4+1)$ are units, with $q > 1$, $m_e > 0$ and $v \ge 1$. Let $\rho = (q^8 + q^4 - q^2 + 1)/(q^6(q^4+1))$ be the ratio of the [ring masses](#meqou-geometry-and-mass:def:mass-identity) of the muon and electron words. Then $\rho\,m_e \ne m_e\,v\,\hbar_q^{-2}$.
+
+**Reading.** With $v = \mathrm{Vol}(4_1) > 1$ and $m(A)$ read as the muon mass, this is the [lepton relation](#def:muon-lepton-relation).

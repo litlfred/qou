@@ -146,15 +146,17 @@ structure QuaternionicResolvents where
     LaTeX: `\label{rem:brings-qou-4tuple}` -/
 def num_branch_points : ℕ := 6
 
-/-- The covering degree of the projection `S → CP¹` is 4. -/
-def covering_degree : ℕ := 4
+/-- The covering degree of the projection `z = x₀/x₁ : S → CP¹` is 6. It is the quotient by the
+    `S₃` that permutes `x₂, x₃, x₄`. -/
+def covering_degree : ℕ := 6
 
 /-- Branch points, covering degree, genus, and Euler characteristic
     are related by Riemann–Hurwitz:
     `χ(S) = deg · χ(CP¹) − (number of ramification points)`.
-    Here: `−6 = 4 · 2 − 14`, using total ramification 14. -/
+    Here: `−6 = 6 · 2 − 18`, using total ramification 18: three points of index 2 over each of
+    the 6 branch points. -/
 theorem riemann_hurwitz_check :
-    eulerChar = (covering_degree : ℤ) * 2 - 14 := by
+    eulerChar = (covering_degree : ℤ) * 2 - 18 := by
   simp [eulerChar, covering_degree]
 
 /-! ## §8  MI–SW Abelianisation -/
@@ -216,13 +218,13 @@ structure BringsQOU where
   aut_order_eq : automorphism_order = 120 := by rfl
   /-- Number of branch points of the covering `S → CP¹`. -/
   branch_points_eq : num_branch_points = 6 := by rfl
-  /-- Total ramification of the covering equals 14. -/
-  total_ramification : (covering_degree : ℤ) * 2 - eulerChar = 14 := by
+  /-- Total ramification of the covering equals 18. -/
+  total_ramification : (covering_degree : ℤ) * 2 - eulerChar = 18 := by
     simp [covering_degree, eulerChar]
 
 /-- The Riemann–Hurwitz relation holds for the Bring's QOU data:
     `χ(S) = deg · χ(CP¹) − (total ramification)`. -/
-theorem is_qou (_bq : BringsQOU) : eulerChar = (covering_degree : ℤ) * 2 - 14 :=
+theorem is_qou (_bq : BringsQOU) : eulerChar = (covering_degree : ℤ) * 2 - 18 :=
   riemann_hurwitz_check
 
 /-- **Observability data** for the quantum Schur lemma argument.

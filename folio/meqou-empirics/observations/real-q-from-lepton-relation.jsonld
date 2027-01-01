@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The lepton relation makes $q$ real",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-foundations/blocks/def-quantum-planck-constant",
     "papers/meqou-foundations/blocks/prop-positive-trace-real-parameter"
   ],
