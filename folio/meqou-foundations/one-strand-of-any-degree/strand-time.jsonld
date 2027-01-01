@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-strand-time",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:strand-time",
+  "kind": "prose",
+  "title": "Time",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/thm-lantern-relation",
+    "papers/meqou-foundations/blocks/def-categorical-time"
+  ],
+  "text": "strand-time.md",
+  "provenance": "authored"
+}
