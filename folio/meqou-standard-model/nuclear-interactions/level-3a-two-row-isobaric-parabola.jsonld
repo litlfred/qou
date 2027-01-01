@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Level-$3A$ two-row $[3A - k, k]$ Casimir parabola, ballot completeness, writhe scaling, and $\\Lambda_{\\mathrm{FCC}}$ Pauli kinetic symmetry slope",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization",
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation",
     "papers/meqou-standard-model/blocks/def-skein-binding-lagrangian",
     "papers/meqou-standard-model/blocks/prop-beta-stability"
   ],

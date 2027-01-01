@@ -793,6 +793,34 @@ export default chapter({
       ],
     }),
 
+    section({
+      title: "Braid mirrors, Bratteli branching, $\\mathfrak{sl}_3$ webs, Wedderburn SDPs, and zonotope stiffness",
+      label: "sec:hecke-folding-web-zonotope-sdp",
+      blocks: [
+        "hecke-folding-web-zonotope-sdp-intro",
+        "braid-crossing-mirror-markov-shift",
+        "braid-crossing-mirror-markov-shift-proof",
+        "ordered-hecke-word-transfer-factorisation",
+        "ordered-hecke-word-transfer-factorisation-proof",
+        "hecke-h2-h3-bratteli-branching-weights",
+        "hecke-h2-h3-bratteli-branching-weights-proof",
+        "hecke-interface-band-excludes-branching-weights",
+        "hecke-interface-band-excludes-branching-weights-proof",
+        "two-row-markov-bar-covariant-cumulant-mixing",
+        "two-row-markov-bar-covariant-cumulant-mixing-proof",
+        "independent-product-single-site-flip-factorisation",
+        "independent-product-single-site-flip-factorisation-proof",
+        "sl3-web-port-budget-and-polylog-moment",
+        "sl3-web-port-budget-and-polylog-moment-proof",
+        "rational-wedderburn-sdp-semialgebraic-loci",
+        "rational-wedderburn-sdp-semialgebraic-loci-proof",
+        "quadrupole-axisymmetric-jet-shape-factors",
+        "quadrupole-axisymmetric-jet-shape-factors-proof",
+        "fcc-zonotope-shadow-quadrupole-stiffness",
+        "fcc-zonotope-shadow-quadrupole-stiffness-proof",
+      ],
+    }),
+
     // ── Elaboration: categorical and analytic foundations ──────────────
     section({
       title: "Elaboration: categorical context",

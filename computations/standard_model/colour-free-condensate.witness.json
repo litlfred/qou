@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-28T06:05:20.190839+00:00",
-  "commitSha": "282089f80afa881701b183196b7ad8f929ad3913",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T19:12:16.010004+00:00",
+  "commitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "assertions": [
     {
       "name": "M_at_phi0_is_the_colour_free_projector",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 22,
   "computation": "colour-free-condensate",
   "scriptFile": "colour_free_condensate_probe.py",
-  "scriptHash": "c6b6eda554e4",
-  "scriptCommitSha": "282089f80afa881701b183196b7ad8f929ad3913",
+  "scriptHash": "0cb7bd973dd2",
+  "scriptCommitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -60,12 +60,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
