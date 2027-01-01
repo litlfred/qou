@@ -43,6 +43,23 @@
         "severity": "major",
         "evidence": "md proof, item 2: \"In a hyperbolic manifold the product of the parameters around each edge is 1. If the manifold is complete, a closed curve around the cusp acts as a translation, so the product along the curve is 1 too.\" No Lean declaration proves this step. Surgery (QOU/Transcendental/HyperbolicVolume/Neumann/Statement.lean) has the edge equations as its field `mem`, and \"complete\" is `lam j = 0`, which by IsFilling says that the logarithmic holonomies of cuspL and cuspM are 0. shape_of_complete starts from these equations.",
         "notes": "Independent reading of the .md against figureEight_blochClass and the declarations under it. The reviewer did not write the block; Lean was read, not recompiled.\nAGREE: the face pairings (figGluing = the table of thm:figure-eight-complement, all four rows); z, z', z'' (hx forces x1 = 1/(1-z), x2 = 1-1/z); item 1, statement and proof, both directions, and R nontrivial; in item 2 the values (both shapes zeta, class 2[zeta] in B(C)) and existence (the complement is H^3 modulo Riley's group, and a complete Surgery has that group); item 3. HalfTwists is inhabited (exists_half_twists), so the hypothesis is not vacuous.\n1 (major, item 2): the page says more than the Lean. \"Form a complete hyperbolic manifold\" is, in Lean, a definition that contains the edge and cusp equations. The step from metric completeness to the equations is classical (Thurston, ch. 4) but is neither proved nor marked as cited. Fix: say that \"complete\" means that the edge products and the holonomy along the cusp curves are 1, and cite \\cite{thurston1978} for the equivalence; or prove the step.\n2 (minor, remark): that the five shapes of a 2-3 move are the five terms of the relation is cited in the Lean file (Neumann-Zagier section 2; Dupont-Sah), but the page states it with no citation. Only the algebra is proved (shapeClass_pachner23). Fix: cite it, and mark the remark as not part of the proved statement.\n3 (minor, item 2): Surgery requires Im z > 0 for the given numbering of the vertices, so the tetrahedra are positively oriented. The page says that every shape has a positive imaginary part. Fix: add \"positively oriented\".\n4 (minor, setting): the page does not say which pair of opposite edges has z, which z' and which z'', so a reader cannot check the edge equation from the face pairings.\n5 (nit, setting): over a ring the five-term relation needs x - y to be a unit too (Admissible)."
+      },
+      {
+        "field_hash": {
+          "md": "4902df1ae18d",
+          "ts": "63df50424177",
+          "lean": "7b7cfc519be1",
+          "lean_statement": "dd405996a731"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-nuclear-spacing-thread-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "c64783a2ee262a250e0d31565b8ffec25d6c5ffb",
+        "evidence": "Compared sentence by sentence at 0eb532652 with figureEight_blochClass, regular_of_complete, completenessEquations_of_cover, sq_eq_one_of_invariant and not_invariant_of_one_lt. Item 2, proof, |a| not 1: the page's \"its powers carry points far up in a tetrahedron into one compact set\" is the sequence (z0, r^n) -> (a^-n z0, 1) of not_invariant_of_one_lt. |a| = 1: fixed point plus IsCoveringMap.eq_of_comp_eq.",
+        "notes": "Second independent reading, after the warn on the version md 1d327e4c3fad. The reviewer did not write the block. The Lean was read, not recompiled.\nPoint 1 is settled by proof: the third conjunct quantifies over every atlas with IsCompleteAtlas in which both tetrahedra satisfy IsIdealTet, with any positive angles of sum pi in each tetrahedron. No gluing equation and no angle sum around an edge is assumed. \"Complete\" is defined on the page as in the Lean (a quotient of H^3 by isometries).\nPoints 2, 4, 5 are fixed in the text; point 3 no longer applies, since IsIdealTet allows every isometry and the angles define the shape.\nRechecked by hand from the table of face pairings: the edge 23 of T0 meets T1 at 01, T0 at 03, T1 at 13, T0 at 12, T1 at 23, which gives z0 (z0'')^2 z1' z1^2. The labels 01/23, 02/13, 03/12 and the shape sin(beta)/sin(gamma) e^{i alpha} agree with shape and tetFace.\nThe lemmas with the weaker hypothesis (positivity and sum pi instead of IsAngled) have all their callers updated.\nNit, not blocking: the last step of item 2 uses that z' and z'' have the arguments beta and gamma; one clause would say so."
       }
     ]
   }
