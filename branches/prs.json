@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T14:52:15Z",
- "generatedBy": "preview-index.yml run 53154455701",
+ "generatedAt": "2027-01-01T14:55:42Z",
+ "generatedBy": "preview-index.yml run 53154675648",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,23 @@
   }
  },
  "prs": [
+  {
+   "number": 22258,
+   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "480696d401f9a7b8a89c54c5a3a7f00d4d1a8c6d",
+   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T14:52:38Z",
+   "createdAt": "2026-12-31T22:03:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22349,
    "title": "feat(foundations): generic rank-k QOU fundamental strands, rank-2 collapse, & Bring dual covers (Option 1)",
@@ -375,23 +392,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
-   "number": 22348,
-   "title": "lean(base-ring): strangle Wave 1 \u2014 13 files to [CommRing R] + prune 24 stale mechanical exceptions (-37)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "402af553fc7f902df39bad08981fdacc097de10f",
-   "branch": "claude/strangle-base-ring-exceptions-w1-2027-01-01",
-   "updatedAt": "2027-01-01T14:02:06Z",
-   "createdAt": "2027-01-01T01:00:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -1077,23 +1077,6 @@
    "createdAt": "2026-12-31T23:42:40Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22258,
-   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b429e239aa8222ee7fb1d681722751dcaf0fd822",
-   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2026-12-31T22:03:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22336,
