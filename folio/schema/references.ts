@@ -2148,6 +2148,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── DLMF ch. 12 (parabolic cylinder functions D_nu: Weber equation, Gamma-pole parity selection) ──
   { id: "dlmf-ch12" },
+  { id: "olver1974" },
+  { id: "olver1975" },
 
   // ── Whipple 1917 (toroidal transformation: Legendre functions at cosh vs coth argument) ──
   { id: "whipple1917" },
@@ -2349,6 +2351,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "broda2002" },
 
+  { id: "kashaev1994" },
   { id: "kashaev1995" },
 
   { id: "dang-purcell" },

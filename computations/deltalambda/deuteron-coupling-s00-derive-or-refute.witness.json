@@ -2,9 +2,9 @@
  "computation": "deuteron-coupling-s00-derive-or-refute",
  "description": "Derive-or-refute of an independent deuteron entanglement coupling x ~ 1/sqrt(2) for the Gevrey-1/2 trans-series route. Symbolic survivor: S_00(n=2) = d_q/D = 1/sqrt(2) exact (bwS0 at n=2, all d_q = 1, Lean-witnessed). Numeric refutation: median Borel-Laplace at x=1/sqrt(2) gives <= 41% of B_D (eps-prescription-sensitive, on-singularity) and the median sum plateaus at ~21% of B_D over the whole coupling axis \u2014 the resummation never reaches B_D at any coupling. Scope-(a); no fit.",
  "audit_only": true,
- "computedAt": "2026-12-22T20:48:31.807894+00:00",
+ "computedAt": "2027-01-01T19:11:43.957030+00:00",
  "engine": "mpmath",
- "engineVersion": "mpmath 1.3.0",
+ "engineVersion": "mpmath 1.4.1",
  "target_B_D_MeV": "2.22452",
  "symbolic_candidates": {
   "C2_S00_n2": {
@@ -156,9 +156,9 @@
  ],
  "allPassed": true,
  "scriptFile": "deuteron_coupling_s00_probe.py",
- "scriptHash": "8a66cce25aa8",
- "scriptCommitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
- "commitSha": "658a23a27e08db02e4d7a75531d14d2b8edab5d5",
+ "scriptHash": "be416c0d7167",
+ "scriptCommitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
+ "commitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
  "durationMs": 0,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"

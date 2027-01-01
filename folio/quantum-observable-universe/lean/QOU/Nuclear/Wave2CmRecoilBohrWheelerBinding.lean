@@ -10,6 +10,15 @@ import Mathlib.Tactic.Positivity
 
 /-!
 # Wave-2 Zero-Fit Full-Atlas Nuclear Binding: Harmonic-Oscillator Center-of-Mass Kinetic Recoil,
+
+**Status (owner card 2027-01-01, "Move them to comparisons").** Not derived from QOU;
+comparison only. The probe this file backs builds its shell table with a Strutinsky smoothing
+of order 4 and width 6/5 ħω₀, which QOU does not derive. Under the owner ruling of 2026-12-15
+("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+derivation unless QOU itself drives it") no derivation may cite this module, its probe, its
+witness or its audit page. The theorems below are true algebra; any "zero fit" reading of the
+numbers they are attached to is withdrawn, and the scorecard shows those numbers as comparisons.
+
 Bohr–Wheeler Quadrupole Coulomb Softening, Two-Body `H_2(q)` Casimir Splitting, Neutral-Atomic
 TFSD Rearrangement, and Two-Nucleon Separation Sum Rules
 

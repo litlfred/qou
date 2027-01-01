@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:13:54.603242+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T20:10:54.758161+00:00",
+  "commitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "assertions": [
     {
       "name": "proton_neq_neutron",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 512,
+  "durationMs": 434,
   "computation": "homflypt-operator-valued-probe",
   "scriptFile": "homflypt_operator_valued_probe.py",
-  "scriptHash": "9b669462905f",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "7a2f2bde4889",
+  "scriptCommitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,7 +26,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -54,5 +54,8 @@
     "per_partition_note": "averaged crossings are not representable in chi_lambda_braid word form; per-partition character traces are omitted",
     "per_partition_proton": {},
     "per_partition_neutron": {}
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates operator-valued HOMFLY-PT Markov traces for proton and neutron at proton-pinned substrate q0",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

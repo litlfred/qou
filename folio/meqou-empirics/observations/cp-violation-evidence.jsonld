@@ -13,7 +13,7 @@
   "label": "sec:cp-violation-evidence",
   "kind": "prose",
   "uses": [
-    "papers/meqou-empirics/blocks/prop-mirror-conjugation-unit-circle",
+    "papers/meqou-geometry-and-mass/blocks/prop-laurent-mirror-conjugation-unit-circle",
     "papers/meqou-standard-model/blocks/prop-crossing-energy-decomposition",
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal"
