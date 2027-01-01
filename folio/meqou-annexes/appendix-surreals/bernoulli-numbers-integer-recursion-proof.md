@@ -1,4 +1,4 @@
-Let $T(t) = \frac{t}{1 - e^{-t}} = \sum_n B'_n\frac{t^n}{n!}$ and $E = e^{-2t}$, as power series over $\mathbb{Q}$; the second expression for $T$ is [the equation of the Todd series](#thm:divided-power-generating-functions). Then $e^{-4t} = E^2$ and
+Let $T(t) = \frac{t}{1 - e^{-t}} = \sum_n B'_n\frac{t^n}{n!}$ and $E = e^{-2t}$, as power series over $\mathbb{Q}$; the second expression for $T$ is [the equation of the Todd series](#meqou-geometry-and-mass:thm:dp-generating-functions-and-cumulants). Then $e^{-4t} = E^2$ and
 $$
   T(4t) - T(2t) = \frac{4t}{1 - E^2} - \frac{2t}{1 - E} = \frac{4t - 2t(1 + E)}{1 - E^2} = \frac{2t}{1 + E} .
 $$
