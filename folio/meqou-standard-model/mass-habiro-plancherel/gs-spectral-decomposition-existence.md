@@ -16,4 +16,4 @@ Each term $\mathrm{Res}_{q \to \zeta_\ell}[\,\cdot\,]$ is the Habiro evaluation 
 
 **Empirical witness.** Cross-pipeline validation records relative differences at or below $10^{-9}$ on every checkpoint.
 
-*Forward references (Chapter 12C).* The residue split of the graded trace on the confinement filtration is [Graded-trace residue split on the confinement filtration](#prop:graded-trace-residue-split), and the unified mass formula is [Unified mass formula: tower + Frobenius co-Casimir correction](#conj:knot-mass-formula-unified).
+*Forward references (Chapter 12C).* The residue split of the graded trace on the confinement filtration is [Graded-trace residue split on the confinement filtration](#prop:graded-trace-residue-split).
