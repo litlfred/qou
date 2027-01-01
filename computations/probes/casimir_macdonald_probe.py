@@ -378,8 +378,8 @@ def main() -> int:
     out = builder.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Substrate q = {float(q):.10f}")
-    print(f"Target π²/720 = {float(pi_sq_720):.8e}")
+    print(f"Substrate q = {mp.nstr(q, 11)}")
+    print(f"Target π²/720 = {mp.nstr(pi_sq_720, 9)}")
     print()
     print("─── Macdonald norms ⟨P_λ⟩_{q, t=q} (Schur specialization) ───")
     schur_norms = norms_table["t=q  (Schur)"]

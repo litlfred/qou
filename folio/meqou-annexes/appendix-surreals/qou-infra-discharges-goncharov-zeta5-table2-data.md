@@ -1,4 +1,4 @@
-| Discharged | Not discharged |
+| In scope of conjecture | Outside scope of conjecture |
 |---|---|
 | Goncharov's conjecture at $F = \mathbb{Q}(\zeta_5)$, depth 3 | Goncharov over arbitrary $F$ |
 | Image identification $G^{(3)}\rvert_{\mathbb{Q}(\zeta_5)} \cong K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}$ | Same identification for non-Bring-natural fields |

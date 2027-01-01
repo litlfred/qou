@@ -1,15 +1,10 @@
 In the homological formulation of shell closure,
-the categorical mass endomorphism $\Phi_n$ acts globally, not
-locally. It is not built per-vortex and combined by tensor product.
-Instead $\Phi_n$ is the global section of the categorical mass
-functor over the rigid :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} $\mathbf{C}$, in
-the strict sense of monoidal-category global sections:
-$\Phi_n \in \mathrm{End}_{\mathbf{C}}(A^{\otimes n})$ is determined
-by its compatibility with the Frobenius-Hopf :refterm[aether]{#meqou-annexes:aether} axioms across
-every sub-tensor-factor of $A^{\otimes n}$, not by an additive
-combination of local pieces.
+the categorical mass endomorphism $\Phi_n \in \mathrm{End}_{\mathbf{C}}(A^{\otimes n})$ is defined as a global section of the categorical mass
+functor over the rigid :refterm[braided monoidal category]{#meqou-annexes:braided-monoidal-category} $\mathbf{C}$, fixed
+by its compatibility with the Frobenius--Hopf :refterm[aether]{#meqou-annexes:aether} axioms across
+every sub-tensor-factor of $A^{\otimes n}$.
 
-**Necessity of dropping locality**
+**Global neutrality versus local screening**
 
 A local explanation of shell closure, "screening", would have
 something local at each vortex trivialise the full-twist action.
@@ -26,13 +21,10 @@ That picture carries two flaws:
    $\mathfrak{m}(\varrho) \in \mathbb{R}$ for every observed colour-neutral state. Finite observable mass is incompatible with
    unbounded framing flux.
 
-The only consistent reconciliation requires global topological
+Within this model, reconciling finite observable mass with the brane-tower propagation motivates global topological
 neutrality at saturation: at $n \in \mathfrak{M}$ with $n \geq 8$, the ribbon
-action on $\Phi_n$ evaluates globally to zero (in the centre-of-the-braid-group sense), not locally trivialised by some spectator structure.
-This is the
-[categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)
-statement. It provides the structural reason a non-trivial action
-cannot coexist with finite mass at saturated $n$.
+action on $\Phi_n$ is conjectured to vanish globally in the centre of the braid group
+([categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)).
 
 **The categorical-functor view**
 
@@ -52,16 +44,15 @@ $X$ to its mass endomorphism. The global section $\Phi_n$ at level
 $n$ provides the assignment of $\mathcal{F}_{\text{mass}}(A^{\otimes n})$
 that respects all the aether's monoidal-functor structure
 simultaneously, including the central full-twist action on each
-$A^{\otimes n}$. Demanding that $\Phi_n$ form a single global
-section, rather than a colimit of local pieces, enforces the
-aether-level constraint that the central action vanishes at
+$A^{\otimes n}$. Requiring $\Phi_n$ to form a global
+section enforces the aether-level constraint that the central action vanishes at
 saturated $n$.
 
 **What this asks of the mass endomorphism**
 
-In this view, to describe $\Phi_n$ is to find the categorical global
+In this view, describing $\Phi_n$ amounts to finding the categorical global
 section that satisfies the saturated-shell global-neutrality
-constraint, rather than to combine local generators by tensor product.
+constraint.
 
 This remark interprets the
 [categorical neutrality of saturated shells](#conj:categorical-neutrality-saturated-shells)

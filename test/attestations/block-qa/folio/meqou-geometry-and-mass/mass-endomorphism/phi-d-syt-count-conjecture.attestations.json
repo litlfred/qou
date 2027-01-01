@@ -700,6 +700,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/phi-d-syt-count-conjecture.md:52 still asserts 'this closes the categorical-chain derivation at every order for arbitrary typed braids built from three-strand blocks'.",
         "notes": "Cold re-review (qou-vstf Batch 12): unqualified 'closes ... at every order for arbitrary typed braids' overclaim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "6255f521af84",
+          "ts": "caeb0e795bbe",
+          "lean": "f7f914d21efc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Replaced unqualified 'closes the categorical-chain derivation at every order for arbitrary typed braids' with scoped conditional phrasing noting n >= 4 remains open."
       }
     ],
     "trap-nonspeakable": [
