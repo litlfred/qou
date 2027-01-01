@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "02847f014a66",
+          "ts": "42a3c0041403"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:38:35.527Z",
+        "reviewed_sha": "eb8b172ac84336ab35ba13d15a89c64f32d38943",
+        "evidence": "Weights match markov_trace_eq_sum_schur."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:38:35.527Z"
+}
