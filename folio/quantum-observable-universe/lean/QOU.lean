@@ -6846,6 +6846,7 @@ import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
+import QOU.StandardModel.PhotonOnNamedStrands
 import QOU.StandardModel.PrescribedCurrentEmission
 import QOU.StandardModel.QuadraticExtensionTriplet
 import QOU.StandardModel.LabelTradingOneSkein
