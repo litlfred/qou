@@ -1,19 +1,19 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:poincare-lefschetz-borromean",
-  title:
-    "Poincaré–Lefschetz duality on Borromean complement — cohomology ↔ homology of manifold-with-cusps",
-  lean: {
-    ref: "qou:QOU.BraidsAndKnots.PoincareLefschetzBorromean",
-    validation: "not_checked",
+export default proposition({
+  label: "prop:poincare-lefschetz-borromean",
+  renamedFrom: ["conj:poincare-lefschetz-borromean"],
+  proofs: ["prf:poincare-lefschetz-borromean"],
+  provedIn: {
+    cite: "thurston1978",
+    locator: "Ch. 6 (Gromov's norm: Vol = v_3 times the simplicial volume for complete finite-volume hyperbolic 3-manifolds); Lefschetz duality for compact manifolds with boundary from lefschetz1926; Alexander duality is standard",
   },
-  uses: [
-    "conj:borromean-bloch-group-element",
-  ],
+  title:
+    "Lefschetz and Alexander duality, and the simplicial volume, for the Borromean complement",
   cites: [
     "lefschetz1926",
-    "neumann-zagier1985",
+    "gromov1982",
+    "thurston1978",
   ],
   tags: [
     "tier:S",
@@ -22,10 +22,10 @@ export default conjecture({
     "borromean-complement",
     "manifold-with-cusps",
     "cohomology-homology",
-    "axiom-class",
-    "open-problem",
+    "simplicial-volume",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated by owner card (relayed by swarm manager #2), verbatim option \"A Yes, one rule (Recommended)\": a cited proposition on the compact core plus the remark rem:poincare-lefschetz-borromean-volume. Was conj:poincare-lefschetz-borromean. Lefschetz and Alexander duality are two separate displayed statements (the old display 'H²(∂B₃) ≅ H₁' was neither); the volume is the Gromov–Thurston simplicial volume, not a duality pairing. The Lean sibling (a hypothesis class whose field pairing_eq_vol encoded the ill-posed pairing) went to the Recycle Bin; the proposition is a cited result with no Lean." },
     {
       kind: "note",
       date: "2026-11-28",

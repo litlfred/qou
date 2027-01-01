@@ -245,6 +245,8 @@ export default chapter({
         "borromean-bloch-group-element",
         "borromean-bloch-group-element-significance",
         "poincare-lefschetz-borromean",
+        "poincare-lefschetz-borromean-proof",
+        "poincare-lefschetz-borromean-volume",
       ],
     }),
     section({
