@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "$W$ and $Z$ masses on the Higgs bidoublet, for every $q$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex",
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex",
     "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum"
   ],
   "tags": [

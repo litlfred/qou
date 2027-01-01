@@ -103,8 +103,8 @@ def main() -> int:
     print(f"  α(q_0)        = {mp.nstr(alpha_at_q0, 20)}")
     print(f"  α⁻¹(q_0)      = {mp.nstr(alpha_inv_at_q0, 20)}")
     print(f"  CODATA α⁻¹    = {mp.nstr(CODATA_alpha_inv, 20)}")
-    print(f"  σ_q_0         = {float(SIGMA_Q0_PPB)} ppb (CAL-2: m_μ/m_e)")
-    print(f"  residual α    = {float(RESIDUAL_PPB)} ppb (from #1484)")
+    print(f"  σ_q_0         = {mp.nstr(SIGMA_Q0_PPB, 6)} ppb (CAL-2: m_μ/m_e)")
+    print(f"  residual α    = {mp.nstr(RESIDUAL_PPB, 6)} ppb (from #1484)")
     print()
     print("  Finite-difference dα/dq_0 at several step sizes:")
     print(f"  {'step h':>15s} {'dα/dq_0':>20s} {'rel sens':>12s} {'σ_α propag (ppb)':>18s}")
@@ -126,10 +126,10 @@ def main() -> int:
             "step_h": h_str,
             "d_alpha_dq": mp.nstr(d_alpha_dq, 16),
             "relative_sensitivity": mp.nstr(rel_sens, 12),
-            "propagated_sigma_alpha_ppb": float(sigma_alpha_propag),
+            "propagated_sigma_alpha_ppb": float(sigma_alpha_propag),  # float64-ok: frozen witness JSON float field (zero-drift)
         })
-        print(f"  {h_str:>15s} {float(d_alpha_dq):>20.10e} "
-              f"{float(rel_sens):>12.4f} {float(sigma_alpha_propag):>18.3f}")
+        print(f"  {h_str:>15s} {mp.nstr(d_alpha_dq, 11):>20s} "
+              f"{mp.nstr(rel_sens, 6):>12s} {mp.nstr(sigma_alpha_propag, 6):>18s}")
 
     # Use the most stable (h = 1e-15) for the verdict
     derivatives_stable = [d for d in derivatives if d["step_h"] == "1e-15"]
@@ -141,36 +141,39 @@ def main() -> int:
     print()
     print(f"  STABLE estimate (h=1e-15):")
     print(f"    relative sensitivity (q/α)·(dα/dq) = {mp.nstr(stable_rel_sens, 12)}")
-    print(f"    propagated σ_α from 22 ppb q_0 unc = {float(stable_propag):.4f} ppb")
+    print(f"    propagated σ_α from 22 ppb q_0 unc = {mp.nstr(stable_propag, 6)} ppb")
     print()
 
     # ── Decision tree ──────────────────────────────────────────
-    threshold = float(RESIDUAL_PPB / SIGMA_Q0_PPB)  # = 0.31/22 ≈ 0.014
-    if float(stable_propag) >= float(RESIDUAL_PPB):
+    from decimal import Decimal
+    threshold = float(RESIDUAL_PPB / SIGMA_Q0_PPB)  # float64-ok: frozen witness JSON float threshold (zero-drift)
+    _sp_dec = Decimal(mp.nstr(stable_propag, 30))
+    _res_str = mp.nstr(RESIDUAL_PPB, 6)
+    if stable_propag >= RESIDUAL_PPB:
         verdict = ("RESIDUAL EXPLAINED — q_0 uncertainty propagates to "
-                   f"≥{float(RESIDUAL_PPB)} ppb on α; form IS exact")
+                   f"≥{_res_str} ppb on α; form IS exact")
         explanation = (
             f"The 22 ppb CAL-2 uncertainty on q_0 propagates to "
-            f"{float(stable_propag):.3f} ppb on α_EM⁻¹, which is "
-            f">= the observed residual {float(RESIDUAL_PPB)} ppb. "
+            f"{_sp_dec:.3f} ppb on α_EM⁻¹, which is "
+            f">= the observed residual {_res_str} ppb. "
             f"This means the empirical form α_EM⁻¹ = T + α·H·(1-h²α) "
             f"IS EXACT within precision, and the apparent 0.31 ppb "
             f"residual is upstream calibration noise from CAL-2."
         )
-    elif float(stable_propag) >= float(RESIDUAL_PPB) / 2:
+    elif stable_propag >= RESIDUAL_PPB / 2:
         verdict = ("RESIDUAL PARTLY EXPLAINED — q_0 uncertainty propagates "
-                   f"to {float(stable_propag):.3f} ppb, half-ish the 0.31 ppb")
+                   f"to {_sp_dec:.3f} ppb, half-ish the 0.31 ppb")
         explanation = (
-            f"The q_0 uncertainty contributes ~{float(stable_propag):.2f} ppb. "
+            f"The q_0 uncertainty contributes ~{_sp_dec:.2f} ppb. "
             f"This is part but not all of the 0.31 ppb residual. A small "
             f"structural correction remains."
         )
     else:
         verdict = ("RESIDUAL UNEXPLAINED — q_0 uncertainty too small "
-                   f"({float(stable_propag):.4f} ppb << {float(RESIDUAL_PPB)} ppb)")
+                   f"({_sp_dec:.4f} ppb << {_res_str} ppb)")
         explanation = (
             f"The 22 ppb q_0 uncertainty propagates to only "
-            f"{float(stable_propag):.4f} ppb on α — much less than the "
+            f"{_sp_dec:.4f} ppb on α — much less than the "
             f"0.31 ppb residual. The structural correction MUST come from "
             f"somewhere else (higher-order h^k·α^m, refinement of H, etc.)"
         )
@@ -182,11 +185,11 @@ def main() -> int:
     print()
     print(f"  Threshold: propagation factor must be ≥ "
           f"{threshold:.4f} (= 0.31 ppb / 22 ppb)")
-    print(f"  Measured:  |rel_sens| = {float(abs(stable_rel_sens)):.4f}")
+    print(f"  Measured:  |rel_sens| = {mp.nstr(abs(stable_rel_sens), 6)}")
     print()
     print(f"  {explanation}")
 
-    if float(stable_propag) >= float(RESIDUAL_PPB):
+    if stable_propag >= RESIDUAL_PPB:
         print()
         print(f"  ★ STRUCTURAL CONSEQUENCE: if confirmed, this means α_EM has")
         print(f"    been DERIVED structurally from q_0 + Bring data with no")
@@ -203,11 +206,11 @@ def main() -> int:
     builder.add_data("alpha_at_q0", mp.nstr(alpha_at_q0, 30))
     builder.add_data("alpha_inv_at_q0", mp.nstr(alpha_inv_at_q0, 30))
     builder.add_data("CODATA_alpha_inv", mp.nstr(CODATA_alpha_inv, 30))
-    builder.add_data("sigma_q0_ppb", float(SIGMA_Q0_PPB))
-    builder.add_data("residual_ppb", float(RESIDUAL_PPB))
+    builder.add_data("sigma_q0_ppb", float(SIGMA_Q0_PPB))  # float64-ok: frozen witness JSON float field (zero-drift)
+    builder.add_data("residual_ppb", float(RESIDUAL_PPB))  # float64-ok: frozen witness JSON float field (zero-drift)
     builder.add_data("derivatives", derivatives)
     builder.add_data("stable_relative_sensitivity", mp.nstr(stable_rel_sens, 20))
-    builder.add_data("stable_propagated_sigma_alpha_ppb", float(stable_propag))
+    builder.add_data("stable_propagated_sigma_alpha_ppb", float(stable_propag))  # float64-ok: frozen witness JSON float field (zero-drift)
     builder.add_data("threshold_for_residual_explanation", threshold)
     builder.add_data("verdict", verdict)
     builder.add_data("explanation", explanation)

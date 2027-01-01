@@ -6,7 +6,7 @@ import QOU.Transcendental.StandardModel.NeutronOuterRadiativeCorrection
 # Cluster 2A Transcendental Companion: Class 7 (`OuterRadiativeDressingClass`) Discharge
 
 Constructively realizes `QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass`
-(`conj:neutron-outer-radiative-dressing`) for EVERY positive fine-structure constant `α > 0`,
+(`rem:neutron-outer-radiative-dressing`) for EVERY positive fine-structure constant `α > 0`,
 every nucleon-to-electron mass ratio `M`, and every electron endpoint `E_m > 1` by defining
 the canonical Sirlin outer dressing `E ↦ (α / (2π)) · sirlinG M E_m E`, unconditionally
 discharging all `3/3` algebraic/kinematic class fields (`dressing_eq`, `alpha_pos`, `endpoint_gt_one`)

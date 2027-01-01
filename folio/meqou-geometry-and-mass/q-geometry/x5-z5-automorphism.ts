@@ -10,6 +10,5 @@ export default proposition({
   tags: ["automorphism", "z5", "roots-of-unity", "hyperelliptic"],
   uses: [
     "def:hyperelliptic-quintic",
-    "rem:lagrange-resolvents",
   ],
 });

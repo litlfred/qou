@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Weinberg angle $\\theta_W$ as Hecke-eigenvalue ratio on the EW Hoefsmit projectors",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/rem-flavor-charge-assignments",
     "papers/meqou-standard-model/blocks/def-nuclear-isospin"
   ],
