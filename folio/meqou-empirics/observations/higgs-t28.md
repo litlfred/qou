@@ -1,3 +1,5 @@
+*This remark is a reading, not a result.* What is proved is the knot theory: $T(2,2k)$ is a two-component link of Seifert genus $k-1$, so $T(2,8)$ has genus $3$ ([the torus-link proposition](#meqou-standard-model:prop:torus-link-t2n-genus)). The statements below that a Seifert surface "spans" exceptional divisors, that the Reeb windings cancel, and that $T(2,8)$ is unique are not defined statements: no definition of spanning a divisor is given, and the orientation of the two components is chosen. The mass formulas include dressings matched to the measured masses, and are labelled so where they appear.
+
 *The torus link $T(2,8)$ is the mass word of the [Higgs boson](#meqou-standard-model:def:higgs-boson) $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the :refterm[Bring's surface]{#meqou-foundations:brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*
 
 **The three exceptional divisors.**

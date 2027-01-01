@@ -71,6 +71,6 @@ Garoufalidis–Lê for torus knots; many others).
 
 For an explicit depth-2 canonical witness on the figure-8 knot
 embedded in Bring's genus-4 surface, see
-[Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)](#conj:bring-figure-eight-depth-2-witness).
+[Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)](#rem:bring-figure-eight-depth-2-witness).
 The 50-digit value $2\,\mathrm{Cl}_2(\pi/3) \approx {{ qou.computations.hyperbolic-volumes.data.vol_4_1_decimal_50 | precision: 6 }}\ldots$
 is the Bloch regulator class incarnated as a hyperbolic volume.

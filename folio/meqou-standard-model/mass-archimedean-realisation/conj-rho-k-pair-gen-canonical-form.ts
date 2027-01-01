@@ -1,17 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:rho-k-pair-gen-canonical-form",
-  lean: {
-    ref: "qou:QOU.BraidKnot.RhoKPairGenCanonicalForm.PairGenCanonical",
-    validation: "not_checked",
-  },
-  title:
-    "Conjectural canonical form of the pair-gen piece $\\rho_K^{\\text{pair-gen}}$ in the graded $\\rho_K$ expansion: there exists a closed-form Wedderburn-coupled functional form $f_2(q, \\hat V_i, \\hat V_j)$ such that $\\rho_K^{\\text{pair-gen}} = \\sum_{i<j} f_2(q, \\hat V_i^{\\text{full}}, \\hat V_j^{\\text{full}})$ recovering the Kashaev limit of the conjectured unified mass formula at sub-percent accuracy.",
+export default remark({
+  label: "rem:rho-k-pair-gen-canonical-form",
+  renamedFrom: ["conj:rho-k-pair-gen-canonical-form"],
+  title: "Reading: a closed form for the pair-generator term of $\\rho_K$",
   uses: [
     "rem:rho-k-graded-expansion",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card of 2027-01-01, option tapped \"A Yes, one rule (Recommended)\": a reading or a statement with an undefined term becomes a remark marked as a reading. Kind conjecture -> remark; no number changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-lot-two/`. The statement asks for a functional that reproduces measured masses to a tolerance, so it is a search target and not a mathematical claim (conjecture audit M2, 2026-11-28: EMPIRICAL-IN-STATEMENT). The Lean class `PairGenCanonical` (sibling file) has the measured mass `physMass` and a 1% tolerance in its statement and is no longer cited." },
     {
       kind: "deprecated",
       date: "2026-11-28",

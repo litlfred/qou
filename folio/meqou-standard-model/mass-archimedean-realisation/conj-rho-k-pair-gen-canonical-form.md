@@ -1,3 +1,5 @@
+*This remark is a reading, not a result.* It records a search target: a closed form for the pair-generator term of the [graded expansion of $\rho_K$](#rem:rho-k-graded-expansion). The target is stated by agreement with measured masses to a tolerance, so it is not a mathematical statement with a truth value, and a functional found this way would be selected, not derived. Two candidates have been tried and fail; the third has not been evaluated. The text below is the record of that search.
+
 *There exists a closed-form Wedderburn-coupled functional $f_2 : \mathbb{Q}(q) \times \mathbb{Q}(q) \times \mathbb{Q}(q) \to \mathbb{R}$ such that for every atomic Hecke word $\mathcal{B}_K \in H_{3A}(q)$:*
 
 $$
@@ -63,16 +65,16 @@ The open requirement is the functional form $f_2$. The naive logarithmic form $\
 **Dependencies**
 
 - [Canonical operator-level lepton-mass-tower formula](../mass-archimedean-realisation/lepton-mass-tower-canonical.md): The lepton-sector variant. It depends on the graded-expansion formalism but evaluates at $Z = N = 0$, nullifying the atomic LO piece. It requires its own dimensional factor $\xi_\ell(q)$.
-- [Hecke mass element](#def:hecke-mass-element): The mass element $\Phi_{\text{mass}}(W) \in H_{3A}(q)$. The present conjecture restricts this to the pair level.
+- [Hecke mass element](#def:hecke-mass-element): The mass element $\Phi_{\text{mass}}(W) \in H_{3A}(q)$. The present reading restricts this to the pair level.
 
 **Resolution path**
 
 Deriving the canonical $f_2$ yields four consequences:
-1. This conjecture elevates to a theorem.
+1. The pair-generator term becomes a derived expression.
 2. The open status of [graded expansion of $\rho_K$](rho-k-graded-expansion.md) §pair-gen resolves to proved.
 3. Downstream conjectures become reachable, specifically [Canonical operator-level lepton-mass-tower formula](../mass-archimedean-realisation/lepton-mass-tower-canonical.md).
 4. The $\mathfrak{Q}_\beta$ residual closure direction becomes tractable.
 
 **Archimedean specialization**
 
-This conjecture is stated on the archimedean side of the algebraic→archimedean wall. It asserts a real-mass sub-percent recovery bound: $\forall M \ge 0,\ \exists M_{\mathrm{rec}},\ |M_{\mathrm{rec}} - M| \le M/100$ over $\mathbb{R}$. The generic $q$-deformation functional $f_2(q, \hat V_i, \hat V_j)$ serves as input. The conjectural statement intrinsically addresses real masses; it does not constitute a separable archimedean specialization of an otherwise $\mathbb{R}$-free construction.
+This target is stated on the archimedean side of the algebraic→archimedean wall. It asserts a real-mass sub-percent recovery bound: $\forall M \ge 0,\ \exists M_{\mathrm{rec}},\ |M_{\mathrm{rec}} - M| \le M/100$ over $\mathbb{R}$. The generic $q$-deformation functional $f_2(q, \hat V_i, \hat V_j)$ serves as input. The statement intrinsically addresses real masses; it does not constitute a separable archimedean specialization of an otherwise $\mathbb{R}$-free construction.
