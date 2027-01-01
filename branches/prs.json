@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:44:36Z",
- "generatedBy": "preview-index.yml run 53083641530",
+ "generatedAt": "2027-01-01T03:52:37Z",
+ "generatedBy": "preview-index.yml run 53084593602",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,495 @@
  },
  "prs": [
   {
+   "number": 22374,
+   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "815863fcffa14462b13a85445ec15e1a2f8a7c05",
+   "branch": "claude/xg15-tv-figure-eight-convergence",
+   "updatedAt": "2027-01-01T03:51:25Z",
+   "createdAt": "2027-01-01T02:59:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22392,
+   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "74e2e32d8d540ccc904ab8a2169eb42de59f6391",
+   "branch": "claude/conjecture-lot-triage-2027-01-01",
+   "updatedAt": "2027-01-01T03:50:12Z",
+   "createdAt": "2027-01-01T03:39:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22398,
+   "title": "Owner rulings of 2027-01-01: conjecture relabelling rule, moves, strand binding",
+   "stage": "ready",
+   "labels": [],
+   "head": "ae16d4dd51bb4b0ea7db47b9357b5b3b393b0e4d",
+   "branch": "claude/owner-rulings-2027-01-01",
+   "updatedAt": "2027-01-01T03:50:08Z",
+   "createdAt": "2027-01-01T03:50:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22393,
+   "title": "Conjecture backlog (qou-cj90): triage of ten conjectures, and a ladder-product lemma (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "a896ed243f83ff874ec135c0af1b382f62383ccd",
+   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
+   "updatedAt": "2027-01-01T03:47:57Z",
+   "createdAt": "2027-01-01T03:39:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22394,
+   "title": "Conjecture lot (N-table worker): bar-parity identity-readout lemma and verdict note",
+   "stage": "draft",
+   "labels": [],
+   "head": "c92031a5370de71d035c713402498f0564946dcc",
+   "branch": "claude/conjecture-lot-ntable-2027-01-01",
+   "updatedAt": "2027-01-01T03:47:54Z",
+   "createdAt": "2027-01-01T03:40:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22372,
+   "title": "Promote 11 Vol 2 hyperbolic-tiling, dilogarithm-limit, volume-conjecture, and Milnor-bridge theorems to Vol 1 (Tranche V2-4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f470a5b1836b7e571ff386578b28aa8e16e47b3e",
+   "branch": "claude/vol2-pullup-general-math-tranche4-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T02:50:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22369,
+   "title": "Promote 11 Vol 2 Habiro, spectral-collapse, Brunnian, crystal, and skein-barrier theorems to Vol 1 (Tranche V2-3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3aa6240f83c242d231e66268d42ff2298232ccc9",
+   "branch": "claude/vol2-pullup-general-math-tranche3-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T02:34:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22367,
+   "title": "folio: align 25 monograph statement blocks to proved QU / braided-category / CommRing Lean hypotheses (qou-qdwi Wave 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eff43dabd4d8aed888295a985bc79120631e2fbd",
+   "branch": "claude/qdwi-hypothesis-alignment-w1-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T02:31:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22366,
+   "title": "Promote 11 Vol 2 Markov, graded-trace, fake-degree, q-difference, and quantum-group theorems to Vol 0 (Tranche V2-2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "857201d8b4b1fcaee1c3d9f0fce81c52dc9d300f",
+   "branch": "claude/vol2-pullup-general-math-tranche2-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T02:26:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22363,
+   "title": "Promote 10 Vol 2 Hecke, Plancherel, Springer, and Alexander theorems to Vol 0 (Tranche V2-1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "51eead96a3f1f83441000902f2c287b98118c115",
+   "branch": "claude/vol2-pullup-general-math-tranche1-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T02:13:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22360,
+   "title": "Promote final 8 Annex E/F ground-ring, polylog, and conic-duality theorems to Vol 0 (qou-axp1 Tranche A14)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1439d17f942fb14a07e1a9c8836848c3d079fdc5",
+   "branch": "claude/axp1-tranche-a14-formalisation-sdp-final-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:57:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22357,
+   "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5fabcd0bc4fec3c35df0ef1b42d667b13acdf114",
+   "branch": "claude/axp1-tranche-a13-surreals-final-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:50:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22356,
+   "title": "folio: tighten 25 monograph .md blocks to proved [CommRing R] and minimal-axiom Lean theorems (Wave 3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "683ff1a132245269d78c6e99f7b03b89f6892cb4",
+   "branch": "claude/strangle-vacuum-aether-prose-w3-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:46:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22355,
+   "title": "Promote Chern-Simons complex volume and Borel regulator theorems to Vol 1 (qou-axp1 Tranche A12)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "16834d5056da6b5eb7ad15de201a51711e23f80d",
+   "branch": "claude/axp1-tranche-a12-chern-simons-borel-vol1-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:34:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22352,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A11): promote 11 Annex D Bernoulli, saddle-torsion, polylog & non-archimedean theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "20a6b28043bb2af7be6e53623e2d50ff64bbebd0",
+   "branch": "claude/axp1-tranche-a11-surreals-calculus-torsion-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:20:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22350,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A10): promote 10 Annex D divided-power, Borel, Lawvere-cut & transseries theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e0968fd7c27de2a9338ef7c46c5a7319d9720145",
+   "branch": "claude/axp1-tranche-a10-divided-power-borel-vol1-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:11:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22349,
+   "title": "feat(foundations): generic rank-k QOU fundamental strands, rank-2 collapse, & Bring dual covers (Option 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "79a9d270cfa71d5ccf96a39a0262ce5b05c03df3",
+   "branch": "claude/generic-qou-fundamental-strands-covers-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:11:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22348,
+   "title": "lean(base-ring): strangle Wave 1 \u2014 13 files to [CommRing R] + prune 24 stale mechanical exceptions (-37)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4d7b1f1535dc0bb8431ab126a50d6cf986150f9c",
+   "branch": "claude/strangle-base-ring-exceptions-w1-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T01:00:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22347,
+   "title": "feat(foundations): [CommRing R] exceptional divisor, Kim P^1\\{0,1,inf} wiring, & Bring Cover A/B + higgs-t28 alignment",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "74aa11649bac6ad9257186f75ab970c20b8c8ff5",
+   "branch": "claude/qou-commring-ed-kim-bring-bridge-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T00:59:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22346,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A9): promote 10 Annex D/J positivity, Bloch & Hecke-NF theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7136bfe31dd2e1c65c6b7c65197291f62dadbfcf",
+   "branch": "claude/axp1-tranche-a9-surreals-bloch-haar-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T00:59:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22342,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A8): promote 9 Bring-cohomology & skew-Cayley theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6521261b737b31b92c83bb03645452bad4573ec0",
+   "branch": "claude/axp1-tranche-a8-bring-cayley-vol1-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T00:44:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22338,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A7): promote 9 split-strand algebra & mixing theorems to Vol 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "66d143d455822c24d6d2ab96253975df39ac9f21",
+   "branch": "claude/axp1-tranche-a7-split-strand-algebra-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T00:34:42Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22334,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A5a): promote 6 Annex C skew-Cayley, tetrahedral-drift, pressure, ellipse, trace-action, and full-twist cores into Volume 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6b638e314df8ef09eb75bc9230854d2bd06fdf6e",
+   "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2027-01-01T00:02:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22331,
+   "title": "Koszul Slice K16: Wire GHZ/Peres-Mermin/SU(2) braid & nuclear BCS pairing bridges into monograph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "219e3a320112f7bdc66893e47b1750d8524f5dd1",
+   "branch": "claude/koszul-slice-k16-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2026-12-31T23:59:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22327,
+   "title": "Koszul Slice K15: Wire Riemann-Weyl-Lovelock d=3 uniqueness & chiral anomaly exhaustion bridges into monograph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1c8d2d849e2f210d8db612b100f76d768cd6daab",
+   "branch": "claude/koszul-slice-k15-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2026-12-31T23:48:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22323,
+   "title": "vol0(braids-and-knots): pull up 13 Annex C Hecke, flag, Schur\u2013Weyl & exclusion-channel blocks (qou-axp1 A2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e95eb2c4af868d1cdde02beaeb0c1e67007485b2",
+   "branch": "claude/axp1-tranche-a2-hecke-flags-vol0-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2026-12-31T23:43:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22322,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A4): promote 10 Annex C exterior-algebra, Levi-grading, and split-bundle invariance theorems into Volume 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "62eccf57aaf9aeb99aefaa4af714401cef11bd38",
+   "branch": "claude/axp1-tranche-a4-exterior-anomaly-vol0-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2026-12-31T23:42:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22283,
+   "title": "stabilize(witness): drain 20 Wave-24 q0-anchor-missing probes and 9 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "73ed04921ccfb59a4d6d7d1817dae7a49c3c9fcd",
+   "branch": "claude/stabilize-witness-q0-wave24-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2026-12-31T22:44:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22258,
+   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b429e239aa8222ee7fb1d681722751dcaf0fd822",
+   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2026-12-31T22:03:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22256,
+   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "175eb094599a878f89c9916095f12a80ac4026cb",
+   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:41Z",
+   "createdAt": "2026-12-31T22:03:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22336,
+   "title": "folio(foundations): pull writhe character, adjoint triplet, and spectral quartic to Vol 0 (qou-axp1 Tranche A5-prep)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "15c3c429d4f350a358187666140077b1b879cbea",
+   "branch": "claude/axp1-tranche-a5-prep-writhe-quartic-vol0-2026-12-31",
+   "updatedAt": "2027-01-01T03:46:40Z",
+   "createdAt": "2027-01-01T00:10:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22380,
+   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b8b0f5714bec01e4eb8ae73d44bfa15f09686c29",
+   "branch": "claude/nu-q-curvature-term-2027-01-01",
+   "updatedAt": "2027-01-01T03:45:51Z",
+   "createdAt": "2027-01-01T03:10:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22378,
+   "title": "qou-0nqs step 2: QNS literature + exact effective-velocity check (no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ae4766d027b96679790c740382e6e90752dbf1f2",
+   "branch": "claude/nu-q-qns-literature-velocity-check-2027-01-01",
+   "updatedAt": "2027-01-01T03:45:19Z",
+   "createdAt": "2027-01-01T03:07:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22397,
    "title": "precision(wave42): drain 84 float64 hits & stamp 4 q0Anchor across 20 zero-drift witnesses (621 cumulative)",
    "stage": "merge",
@@ -137,18 +626,6 @@
    "branch": "claude/vol2-pullup-general-math-tranche7-2027-01-01",
    "updatedAt": "2027-01-01T03:43:09Z",
    "createdAt": "2027-01-01T03:43:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22394,
-   "title": "Conjecture lot (N-table worker): bar-parity identity-readout lemma and verdict note",
-   "stage": "draft",
-   "labels": [],
-   "head": "99eb4f56db7c0e929b8d361fdef49f6fb9a4f243",
-   "branch": "claude/conjecture-lot-ntable-2027-01-01",
-   "updatedAt": "2027-01-01T03:42:30Z",
-   "createdAt": "2027-01-01T03:40:09Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -191,81 +668,6 @@
    "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
    "updatedAt": "2027-01-01T03:40:22Z",
    "createdAt": "2027-01-01T03:37:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22393,
-   "title": "Conjecture backlog (qou-cj90): triage of ten conjectures, and a ladder-product lemma (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b9193635fcd650ac84ef94bc67df48db6571795f",
-   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
-   "updatedAt": "2027-01-01T03:39:19Z",
-   "createdAt": "2027-01-01T03:39:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22374,
-   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
-   "stage": "draft",
-   "labels": [],
-   "head": "815863fcffa14462b13a85445ec15e1a2f8a7c05",
-   "branch": "claude/xg15-tv-figure-eight-convergence",
-   "updatedAt": "2027-01-01T03:39:06Z",
-   "createdAt": "2027-01-01T02:59:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
-   "number": 22392,
-   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "74e2e32d8d540ccc904ab8a2169eb42de59f6391",
-   "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T03:39:05Z",
-   "createdAt": "2027-01-01T03:39:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22380,
-   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b89a1aabeadf5e51305ccaa6a5ad39f43b467950",
-   "branch": "claude/nu-q-curvature-term-2027-01-01",
-   "updatedAt": "2027-01-01T03:38:37Z",
-   "createdAt": "2027-01-01T03:10:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22378,
-   "title": "qou-0nqs step 2: QNS literature + exact effective-velocity check (no page change)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c1a28ecc6f36929b8f38a22aa957d83a427fb9f0",
-   "branch": "claude/nu-q-qns-literature-velocity-check-2027-01-01",
-   "updatedAt": "2027-01-01T03:38:37Z",
-   "createdAt": "2027-01-01T03:07:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22376,
-   "title": "Audit: hypothesis classes cited on the accuracy page (survey, no changes)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ff32eaa67fc4b89ff4123058f304d566f06ccab2",
-   "branch": "claude/hypothesis-class-survey-2027-01-01",
-   "updatedAt": "2027-01-01T03:38:37Z",
-   "createdAt": "2027-01-01T03:02:40Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -412,20 +814,6 @@
    }
   },
   {
-   "number": 22372,
-   "title": "Promote 11 Vol 2 hyperbolic-tiling, dilogarithm-limit, volume-conjecture, and Milnor-bridge theorems to Vol 1 (Tranche V2-4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f470a5b1836b7e571ff386578b28aa8e16e47b3e",
-   "branch": "claude/vol2-pullup-general-math-tranche4-2027-01-01",
-   "updatedAt": "2027-01-01T02:50:42Z",
-   "createdAt": "2027-01-01T02:50:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22371,
    "title": "docs(meqou-foundations,meqou-standard-model): align 25 unbundled-Lean statement hypotheses (qou-qdwi Wave 2)",
    "stage": "merge",
@@ -460,51 +848,6 @@
    }
   },
   {
-   "number": 22369,
-   "title": "Promote 11 Vol 2 Habiro, spectral-collapse, Brunnian, crystal, and skein-barrier theorems to Vol 1 (Tranche V2-3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3aa6240f83c242d231e66268d42ff2298232ccc9",
-   "branch": "claude/vol2-pullup-general-math-tranche3-2027-01-01",
-   "updatedAt": "2027-01-01T02:34:59Z",
-   "createdAt": "2027-01-01T02:34:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22367,
-   "title": "folio: align 25 monograph statement blocks to proved QU / braided-category / CommRing Lean hypotheses (qou-qdwi Wave 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "eff43dabd4d8aed888295a985bc79120631e2fbd",
-   "branch": "claude/qdwi-hypothesis-alignment-w1-2027-01-01",
-   "updatedAt": "2027-01-01T02:31:07Z",
-   "createdAt": "2027-01-01T02:31:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22366,
-   "title": "Promote 11 Vol 2 Markov, graded-trace, fake-degree, q-difference, and quantum-group theorems to Vol 0 (Tranche V2-2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "857201d8b4b1fcaee1c3d9f0fce81c52dc9d300f",
-   "branch": "claude/vol2-pullup-general-math-tranche2-2027-01-01",
-   "updatedAt": "2027-01-01T02:26:05Z",
-   "createdAt": "2027-01-01T02:26:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22365,
    "title": "precision(wave38): zero-drift float64 + q0Anchor drain across 20 witness pairs (-420 hits)",
    "stage": "merge",
@@ -520,20 +863,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22363,
-   "title": "Promote 10 Vol 2 Hecke, Plancherel, Springer, and Alexander theorems to Vol 0 (Tranche V2-1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "51eead96a3f1f83441000902f2c287b98118c115",
-   "branch": "claude/vol2-pullup-general-math-tranche1-2027-01-01",
-   "updatedAt": "2027-01-01T02:13:10Z",
-   "createdAt": "2027-01-01T02:13:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22362,
@@ -570,20 +899,6 @@
    }
   },
   {
-   "number": 22360,
-   "title": "Promote final 8 Annex E/F ground-ring, polylog, and conic-duality theorems to Vol 0 (qou-axp1 Tranche A14)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1439d17f942fb14a07e1a9c8836848c3d079fdc5",
-   "branch": "claude/axp1-tranche-a14-formalisation-sdp-final-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T01:57:48Z",
-   "createdAt": "2027-01-01T01:57:46Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22359,
    "title": "stabilize(witnesses): Wave 36 \u2014 drain 237 float64-guard hits + 20 q0Anchor stamps (501 cumulative)",
    "stage": "merge",
@@ -601,51 +916,6 @@
    }
   },
   {
-   "number": 22357,
-   "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5fabcd0bc4fec3c35df0ef1b42d667b13acdf114",
-   "branch": "claude/axp1-tranche-a13-surreals-final-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T01:50:05Z",
-   "createdAt": "2027-01-01T01:50:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22356,
-   "title": "folio: tighten 25 monograph .md blocks to proved [CommRing R] and minimal-axiom Lean theorems (Wave 3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "683ff1a132245269d78c6e99f7b03b89f6892cb4",
-   "branch": "claude/strangle-vacuum-aether-prose-w3-2027-01-01",
-   "updatedAt": "2027-01-01T01:46:15Z",
-   "createdAt": "2027-01-01T01:46:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22355,
-   "title": "Promote Chern-Simons complex volume and Borel regulator theorems to Vol 1 (qou-axp1 Tranche A12)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "16834d5056da6b5eb7ad15de201a51711e23f80d",
-   "branch": "claude/axp1-tranche-a12-chern-simons-borel-vol1-2027-01-01",
-   "updatedAt": "2027-01-01T01:34:30Z",
-   "createdAt": "2027-01-01T01:34:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22354,
    "title": "stabilize(witnesses): Wave 35 zero-drift float64-guard + q0Anchor drain (20 witnesses, -118 -> 0 hits)",
    "stage": "merge",
@@ -661,116 +931,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22352,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A11): promote 11 Annex D Bernoulli, saddle-torsion, polylog & non-archimedean theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "20a6b28043bb2af7be6e53623e2d50ff64bbebd0",
-   "branch": "claude/axp1-tranche-a11-surreals-calculus-torsion-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T01:20:03Z",
-   "createdAt": "2027-01-01T01:20:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22351,
-   "title": "folio: tighten 21 monograph .md blocks to match proved [CommRing R] and minimal-axiom Lean theorems",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5afb29fa243c3e5e479f54749ed6ca145c7d3863",
-   "branch": "claude/strangle-vacuum-aether-prose-w2-2027-01-01",
-   "updatedAt": "2027-01-01T01:15:31Z",
-   "createdAt": "2027-01-01T01:15:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22350,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A10): promote 10 Annex D divided-power, Borel, Lawvere-cut & transseries theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e0968fd7c27de2a9338ef7c46c5a7319d9720145",
-   "branch": "claude/axp1-tranche-a10-divided-power-borel-vol1-2027-01-01",
-   "updatedAt": "2027-01-01T01:11:46Z",
-   "createdAt": "2027-01-01T01:11:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22349,
-   "title": "feat(foundations): generic rank-k QOU fundamental strands, rank-2 collapse, & Bring dual covers (Option 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "79a9d270cfa71d5ccf96a39a0262ce5b05c03df3",
-   "branch": "claude/generic-qou-fundamental-strands-covers-2027-01-01",
-   "updatedAt": "2027-01-01T01:11:44Z",
-   "createdAt": "2027-01-01T01:11:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22348,
-   "title": "lean(base-ring): strangle Wave 1 \u2014 13 files to [CommRing R] + prune 24 stale mechanical exceptions (-37)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4d7b1f1535dc0bb8431ab126a50d6cf986150f9c",
-   "branch": "claude/strangle-base-ring-exceptions-w1-2027-01-01",
-   "updatedAt": "2027-01-01T01:00:53Z",
-   "createdAt": "2027-01-01T01:00:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22347,
-   "title": "feat(foundations): [CommRing R] exceptional divisor, Kim P^1\\{0,1,inf} wiring, & Bring Cover A/B + higgs-t28 alignment",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "74aa11649bac6ad9257186f75ab970c20b8c8ff5",
-   "branch": "claude/qou-commring-ed-kim-bring-bridge-2027-01-01",
-   "updatedAt": "2027-01-01T00:59:45Z",
-   "createdAt": "2027-01-01T00:59:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22346,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A9): promote 10 Annex D/J positivity, Bloch & Hecke-NF theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7136bfe31dd2e1c65c6b7c65197291f62dadbfcf",
-   "branch": "claude/axp1-tranche-a9-surreals-bloch-haar-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T00:59:09Z",
-   "createdAt": "2027-01-01T00:59:07Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22344,
@@ -807,20 +967,6 @@
    }
   },
   {
-   "number": 22342,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A8): promote 9 Bring-cohomology & skew-Cayley theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6521261b737b31b92c83bb03645452bad4573ec0",
-   "branch": "claude/axp1-tranche-a8-bring-cayley-vol1-2027-01-01",
-   "updatedAt": "2027-01-01T00:44:40Z",
-   "createdAt": "2027-01-01T00:44:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22341,
    "title": "vstf(phase2): restore final 3 destroyed stubs from git history + live witnesses",
    "stage": "merge",
@@ -848,37 +994,6 @@
    "branch": "claude/stabilize-witness-q0-wave33-2027-01-01",
    "updatedAt": "2027-01-01T00:38:54Z",
    "createdAt": "2027-01-01T00:38:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22338,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A7): promote 9 split-strand algebra & mixing theorems to Vol 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "66d143d455822c24d6d2ab96253975df39ac9f21",
-   "branch": "claude/axp1-tranche-a7-split-strand-algebra-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T00:34:44Z",
-   "createdAt": "2027-01-01T00:34:42Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22298,
-   "title": "docs(meqou-foundations): VSTF Phase-2 remediation Batch R7 (15 non-PROVABLE blocks + 16 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "55d584437de367d799c3ae9c3cfb97116ab6fb26",
-   "branch": "claude/vstf-phase2-remediate-batch-r7-2026-12-31",
-   "updatedAt": "2027-01-01T00:32:40Z",
-   "createdAt": "2026-12-31T23:13:47Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -954,57 +1069,6 @@
    }
   },
   {
-   "number": 22265,
-   "title": "docs(vstf): Phase-2 Batch R2 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "eb0fb1d77ad8288ef67004e5e579ad985beaa52a",
-   "branch": "claude/vstf-phase2-remediate-batch-r2-2026-12-31",
-   "updatedAt": "2027-01-01T00:24:40Z",
-   "createdAt": "2026-12-31T22:17:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22283,
-   "title": "stabilize(witness): drain 20 Wave-24 q0-anchor-missing probes and 9 float64 hits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "73ed04921ccfb59a4d6d7d1817dae7a49c3c9fcd",
-   "branch": "claude/stabilize-witness-q0-wave24-2026-12-31",
-   "updatedAt": "2027-01-01T00:22:49Z",
-   "createdAt": "2026-12-31T22:44:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22256,
-   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "175eb094599a878f89c9916095f12a80ac4026cb",
-   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
-   "updatedAt": "2027-01-01T00:21:47Z",
-   "createdAt": "2026-12-31T22:03:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22268,
    "title": "docs(vol0): sync intro-key-results with Train-8 accuracy dashboard and conditionals",
    "stage": "merge",
@@ -1029,40 +1093,6 @@
    "branch": "claude/stabilize-witness-q0-wave23-2026-12-31",
    "updatedAt": "2027-01-01T00:21:32Z",
    "createdAt": "2026-12-31T22:30:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22336,
-   "title": "folio(foundations): pull writhe character, adjoint triplet, and spectral quartic to Vol 0 (qou-axp1 Tranche A5-prep)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "15c3c429d4f350a358187666140077b1b879cbea",
-   "branch": "claude/axp1-tranche-a5-prep-writhe-quartic-vol0-2026-12-31",
-   "updatedAt": "2027-01-01T00:21:21Z",
-   "createdAt": "2027-01-01T00:10:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22258,
-   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b429e239aa8222ee7fb1d681722751dcaf0fd822",
-   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
-   "updatedAt": "2027-01-01T00:21:05Z",
-   "createdAt": "2026-12-31T22:03:22Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1188,20 +1218,6 @@
    }
   },
   {
-   "number": 22334,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A5a): promote 6 Annex C skew-Cayley, tetrahedral-drift, pressure, ellipse, trace-action, and full-twist cores into Volume 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6b638e314df8ef09eb75bc9230854d2bd06fdf6e",
-   "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
-   "updatedAt": "2027-01-01T00:11:47Z",
-   "createdAt": "2027-01-01T00:02:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22262,
    "title": "stabilize(witness): drain 20 Wave-22 q0-anchor-missing probes (18 post-wave + 2 baselined)",
    "stage": "merge",
@@ -1236,40 +1252,6 @@
    }
   },
   {
-   "number": 22332,
-   "title": "vstf(phase2-r12): remediate all 5 clean non-PROVABLE Annexes blocks (100% 5-volume clean drain!)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7fd24c4b24c60fe090c74f4e27a66d1ce6c63ae1",
-   "branch": "claude/vstf-phase2-remediate-batch-r12-annexes-2026-12-31",
-   "updatedAt": "2026-12-31T23:59:48Z",
-   "createdAt": "2026-12-31T23:59:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22331,
-   "title": "Koszul Slice K16: Wire GHZ/Peres-Mermin/SU(2) braid & nuclear BCS pairing bridges into monograph",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "219e3a320112f7bdc66893e47b1750d8524f5dd1",
-   "branch": "claude/koszul-slice-k16-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:59:48Z",
-   "createdAt": "2026-12-31T23:59:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22329,
    "title": "vstf(phase2-r11): remediate final 9 clean non-PROVABLE Vol II blocks (100% Vols 0\u2013III drain!)",
    "stage": "merge",
@@ -1297,23 +1279,6 @@
    "branch": "claude/stabilize-witness-q0-wave30-2026-12-31",
    "updatedAt": "2026-12-31T23:51:37Z",
    "createdAt": "2026-12-31T23:51:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22327,
-   "title": "Koszul Slice K15: Wire Riemann-Weyl-Lovelock d=3 uniqueness & chiral anomaly exhaustion bridges into monograph",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1c8d2d849e2f210d8db612b100f76d768cd6daab",
-   "branch": "claude/koszul-slice-k15-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:48:49Z",
-   "createdAt": "2026-12-31T23:48:47Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1404,37 +1369,6 @@
    }
   },
   {
-   "number": 22323,
-   "title": "vol0(braids-and-knots): pull up 13 Annex C Hecke, flag, Schur\u2013Weyl & exclusion-channel blocks (qou-axp1 A2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e95eb2c4af868d1cdde02beaeb0c1e67007485b2",
-   "branch": "claude/axp1-tranche-a2-hecke-flags-vol0-2026-12-31",
-   "updatedAt": "2026-12-31T23:43:06Z",
-   "createdAt": "2026-12-31T23:43:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22322,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A4): promote 10 Annex C exterior-algebra, Levi-grading, and split-bundle invariance theorems into Volume 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "62eccf57aaf9aeb99aefaa4af714401cef11bd38",
-   "branch": "claude/axp1-tranche-a4-exterior-anomaly-vol0-2026-12-31",
-   "updatedAt": "2026-12-31T23:42:43Z",
-   "createdAt": "2026-12-31T23:42:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22320,
    "title": "stabilize(witness): Wave-29 zero-drift float64-guard drain across 20 stamped witnesses (-31 -> 0 hits)",
    "stage": "merge",
@@ -1445,23 +1379,6 @@
    "branch": "claude/stabilize-witness-q0-wave29-2026-12-31",
    "updatedAt": "2026-12-31T23:42:03Z",
    "createdAt": "2026-12-31T23:42:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22319,
-   "title": "docs(vol0+vol1): VSTF Phase-2 remediation Batch R10 (15 remaining Vol 0 + Vol I non-PROVABLE blocks + 17 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d2bf64d013e83cc4c2c31a41334b0dbd4103bc34",
-   "branch": "claude/vstf-phase2-remediate-batch-r10-2026-12-31",
-   "updatedAt": "2026-12-31T23:41:34Z",
-   "createdAt": "2026-12-31T23:41:31Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
