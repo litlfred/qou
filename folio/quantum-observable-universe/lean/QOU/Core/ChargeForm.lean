@@ -55,9 +55,8 @@ variable {ι κ E A : Type*} [Fintype ι] [Fintype κ] [AddCommGroup E] [AddComm
 def ChargeForm.tileLog (Q : ChargeForm ι κ) (u : κ → E) (a : ι) : E := ∑ k, Q.l a k • u k
 
 /-- A symmetric form has no alternating part. -/
-theorem sum_symm_eq_zero (β : E →+ E →+ A) (hβ : ∀ a, β a a = 0) {B : κ → κ → ℤ}
+theorem sum_symm_eq_zero [DecidableEq κ] (β : E →+ E →+ A) (hβ : ∀ a, β a a = 0) {B : κ → κ → ℤ}
     (hB : ∀ j k, B j k = B k j) (u : κ → E) : ∑ k, ∑ j, B k j • β (u k) (u j) = 0 := by
-  classical
   have key : ∀ S : Finset κ, ∑ k ∈ S, ∑ j ∈ S, B k j • β (u k) (u j) = 0 := fun S => by
     induction S using Finset.induction_on with
     | empty => simp
@@ -71,7 +70,7 @@ theorem sum_symm_eq_zero (β : E →+ E →+ A) (hβ : ∀ a, β a a = 0) {B : �
 
 /-- **The pairing of a charge form.** The sum over the tiles is the sum over the lines of the pairing with
 the error `t` of the equations. -/
-theorem sum_pairing (Q : ChargeForm ι κ) (β : E →+ E →+ A) (hβ : ∀ a, β a a = 0) {u t : κ → E}
+theorem sum_pairing [DecidableEq κ] (Q : ChargeForm ι κ) (β : E →+ E →+ A) (hβ : ∀ a, β a a = 0) {u t : κ → E}
     {f : ι → E} (h : ∀ k, ∑ a, (Q.s a * Q.l a k) • f a = ∑ j, Q.B k j • u j + t k) :
     ∑ a, Q.s a • β (Q.tileLog u a) (f a) = ∑ k, β (u k) (t k) := by
   have h1 : ∀ a, Q.s a • β (Q.tileLog u a) (f a) = ∑ k, β (u k) ((Q.s a * Q.l a k) • f a) := fun a => by
@@ -109,7 +108,7 @@ def Point.flat (p : Point D Q) (a : ι) : Flat D := ⟨p.z a, Q.tileLog p.u a, p
 def Point.extClass (p : Point D Q) : ExtPre D := ∑ a, Q.s a • ExtPre.of (p.flat a)
 
 /-- **The class of every point is in the extended Bloch group.** -/
-theorem Point.extClass_mem (p : Point D Q) : p.extClass ∈ ExtBloch D := by
+theorem Point.extClass_mem [DecidableEq κ] (p : Point D Q) : p.extClass ∈ ExtBloch D := by
   rw [ExtBloch, AddMonoidHom.mem_ker, Point.extClass, map_sum]
   simp only [map_zsmul, dehn_of]
   refine (sum_pairing Q wedge wedge_self (t := 0) fun k => ?_).trans ?_
