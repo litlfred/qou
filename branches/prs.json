@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:01:56Z",
- "generatedBy": "preview-index.yml run 53198926908",
+ "generatedAt": "2027-01-01T21:05:44Z",
+ "generatedBy": "preview-index.yml run 53199213455",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -90,6 +90,53 @@
  },
  "prs": [
   {
+   "number": 22629,
+   "title": "The volume form of a sum of two strands, from the two forms and the crossing",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "b1e471632e045c282a034d5478caefbb0d17960b",
+   "branch": "claude/volume-form-of-a-sum-2027-01-01",
+   "updatedAt": "2027-01-01T21:04:42Z",
+   "createdAt": "2027-01-01T21:04:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMAosHJhSj1SPwfWcXvaD88D"
+   }
+  },
+  {
+   "number": 22621,
+   "title": "One vacuum for each connected component of a causal prefix",
+   "stage": "draft",
+   "labels": [],
+   "head": "8907dc56ce683e4793d9fe24386dda0af7740c40",
+   "branch": "claude/one-vacuum-per-component-2027-01-01",
+   "updatedAt": "2027-01-01T21:02:17Z",
+   "createdAt": "2027-01-01T20:50:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22565,
+   "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
+   "stage": "draft",
+   "labels": [],
+   "head": "7eb0034a682e796894f374a048d08978208f6a63",
+   "branch": "claude/generation-as-exterior-object-2027-01-01",
+   "updatedAt": "2027-01-01T21:02:16Z",
+   "createdAt": "2027-01-01T19:06:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22628,
    "title": "The pieces, for V, W and L: a short chapter of Volume II, and five corrections",
    "stage": "ready",
@@ -119,21 +166,6 @@
    }
   },
   {
-   "number": 22535,
-   "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
-   "stage": "ready",
-   "labels": [],
-   "head": "3bc793f59a8a5dd745f4483816a4d234c28d97c3",
-   "branch": "claude/b9cj-t2-braid-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T21:00:30Z",
-   "createdAt": "2027-01-01T18:15:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
    "number": 22602,
    "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
    "stage": "draft",
@@ -146,36 +178,6 @@
    "createdAt": "2027-01-01T20:25:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22621,
-   "title": "One vacuum for each connected component of a causal prefix",
-   "stage": "draft",
-   "labels": [],
-   "head": "8907dc56ce683e4793d9fe24386dda0af7740c40",
-   "branch": "claude/one-vacuum-per-component-2027-01-01",
-   "updatedAt": "2027-01-01T20:59:43Z",
-   "createdAt": "2027-01-01T20:50:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22565,
-   "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
-   "stage": "draft",
-   "labels": [],
-   "head": "7eb0034a682e796894f374a048d08978208f6a63",
-   "branch": "claude/generation-as-exterior-object-2027-01-01",
-   "updatedAt": "2027-01-01T20:59:17Z",
-   "createdAt": "2027-01-01T19:06:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 22618,
@@ -515,21 +517,6 @@
    "createdAt": "2027-01-01T20:26:27Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22603,
-   "title": "Shell skewness 4: proof that nothing selects it",
-   "stage": "ready",
-   "labels": [],
-   "head": "d513ff6abe30da818d18b7eaff3f83a565f2e098",
-   "branch": "claude/shell-skewness-four-2027-01-01",
-   "updatedAt": "2027-01-01T20:25:42Z",
-   "createdAt": "2027-01-01T20:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
   },
   {
    "number": 20430,
