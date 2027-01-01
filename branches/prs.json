@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:47:50Z",
- "generatedBy": "preview-index.yml run 53211205905",
+ "generatedAt": "2027-01-01T22:50:54Z",
+ "generatedBy": "preview-index.yml run 53211834384",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,6 +75,75 @@
  },
  "prs": [
   {
+   "number": 22681,
+   "title": "feat(lean): Stale Lean/Math Draft Rescue Train 1 (salvages #20199, #21112, #21333 + #20170 Kohno retirement)",
+   "stage": "ready",
+   "labels": [],
+   "head": "10e7e0803f4b95b04dc85b8bb4ce80dbacce0941",
+   "branch": "claude/stale-lean-rescue-train-1-2027-01-01",
+   "updatedAt": "2027-01-01T22:50:40Z",
+   "createdAt": "2027-01-01T22:50:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22680,
+   "title": "Lean: Nahm's equation from a link diagram, for any model whose crossing splits into tiles",
+   "stage": "ready",
+   "labels": [],
+   "head": "18ddd4b50b6e8bb624f0b56453a5a1b4f58a95f2",
+   "branch": "claude/nahm-haar-integral-2027-01-01",
+   "updatedAt": "2027-01-01T22:50:24Z",
+   "createdAt": "2027-01-01T22:50:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
+  },
+  {
+   "number": 22679,
+   "title": "Mass theory KG backfill, group 8: no trace sees the Borromean word before fourth order",
+   "stage": "ready",
+   "labels": [],
+   "head": "b715dd6ae19b901db200d11d2e0ec293816749f8",
+   "branch": "claude/mass-kg-backfill-8-2027-01-01",
+   "updatedAt": "2027-01-01T22:49:20Z",
+   "createdAt": "2027-01-01T22:49:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22669,
+   "title": "Braids, operators and particles as ribbons on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "ef3df966d2311257c8b457700841235390ebe996",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-01T22:48:54Z",
+   "createdAt": "2027-01-01T22:29:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22545,
+   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2e190766aa70b4889533800dbc484c2d4fcf9f59",
+   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
+   "updatedAt": "2027-01-01T22:48:44Z",
+   "createdAt": "2027-01-01T18:34:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
    "number": 22547,
    "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
    "stage": "ready",
@@ -144,21 +213,6 @@
    "thread": {}
   },
   {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "1ca63d2303a7809163b861a722cfc2f41a8f60a9",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:43:55Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
    "number": 22549,
    "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
    "stage": "ready",
@@ -207,21 +261,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "082744425fe11023a1dfdfd2e2e72fa325e54178",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:41:39Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
    }
   },
   {
@@ -379,33 +418,6 @@
    "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
    "updatedAt": "2027-01-01T22:33:24Z",
    "createdAt": "2027-01-01T20:57:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22545,
-   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1f3be04bc541de8584b95d07bbd68f46ad63c055",
-   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
-   "updatedAt": "2027-01-01T22:32:53Z",
-   "createdAt": "2027-01-01T18:34:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22669,
-   "title": "Braids, operators and particles as ribbons on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "82f2df0cda990e34c07edafdfa02e5117ca060ef",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-01T22:29:57Z",
-   "createdAt": "2027-01-01T22:29:57Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1606,27 +1618,6 @@
    }
   },
   {
-   "number": 21095,
-   "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1ed169fc7d617feb5ff64abc01d64209ec1bb03a",
-   "branch": "claude/project-thread-f4zssc",
-   "updatedAt": "2026-12-29T09:57:10Z",
-   "createdAt": "2026-12-28T00:36:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8PRkctqhpxLtkwexu37SZD"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20480,
    "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
    "stage": "ready",
@@ -1896,24 +1887,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20026,
-   "title": "Docstring label carriers: re-point 5 dead citations (gate back to 0)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c690f55840f856570c1f90256ce535fb86ef5c57",
-   "branch": "claude/docstring-label-carriers-2026-12-26",
-   "updatedAt": "2026-12-29T08:20:58Z",
-   "createdAt": "2026-12-26T16:09:01Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -2305,27 +2278,6 @@
    }
   },
   {
-   "number": 21063,
-   "title": "preview index: keep a preview built after its branch's PR closed",
-   "stage": "ready",
-   "labels": [],
-   "head": "b2c3adc6d3eba454d4f15e9f81248b44996c15e1",
-   "branch": "claude/project-thread-rx1cfx",
-   "updatedAt": "2026-12-27T23:08:13Z",
-   "createdAt": "2026-12-27T23:07:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20817,
    "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
    "stage": "ready",
@@ -2338,45 +2290,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21057,
-   "title": "probe-4c-li6: read the rectangle benchmark from the live Probe (4) witness",
-   "stage": "ready",
-   "labels": [],
-   "head": "3746e2d08b29fa42f9dfe7a551ad2357ab876d96",
-   "branch": "claude/probe4c-live-benchmark-2026-12-27",
-   "updatedAt": "2026-12-27T22:52:20Z",
-   "createdAt": "2026-12-27T22:52:20Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20994,
-   "title": "frobenius_repose: exact and mpmath solves instead of float64",
-   "stage": "ready",
-   "labels": [],
-   "head": "ac112899aed26fc581e57f8487f1f2343a8c8c02",
-   "branch": "claude/frobenius-repose-exact-2026-12-27",
-   "updatedAt": "2026-12-27T22:06:04Z",
-   "createdAt": "2026-12-27T20:10:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    },
    "checks": {
     "preflight": "",
@@ -2401,24 +2314,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20942,
-   "title": "fix(probe-4e): read upstream eigenvalues exactly",
-   "stage": "ready",
-   "labels": [],
-   "head": "95ca547ce23fbb4ef2ad542decf8ebdd08c79ba8",
-   "branch": "claude/ad4t-top-level-fixes-2026-12-27",
-   "updatedAt": "2026-12-27T18:42:22Z",
-   "createdAt": "2026-12-27T18:38:50Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "",
     "qa": "",
@@ -2730,27 +2625,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19753,
-   "title": "Hypercharge is a fibre derivation: axiom wording by naturality, joint \u039b\u2075 form, N37/N34",
-   "stage": "ready",
-   "labels": [],
-   "head": "384d4d377dc0dc0fa2e809349a7458c967de6734",
-   "branch": "claude/hypercharge-fibre-derivation-2026-12-26",
-   "updatedAt": "2026-12-26T10:58:28Z",
-   "createdAt": "2026-12-26T10:58:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    },
    "checks": {
     "preflight": "ok",
