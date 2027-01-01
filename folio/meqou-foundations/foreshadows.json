@@ -861,12 +861,12 @@
     },
     "prop:brane-boundary": {
       "derived": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ],
       "declared": [],
       "effective": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ]
     },
