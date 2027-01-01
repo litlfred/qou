@@ -8,7 +8,7 @@ import { definition } from "../../schema/builders";
  *   δ_q : H_n(q) → R^|Par(n)|, b → (χ_λ(b))_{λ⊢n}
  *
  * This is the missing layer identified in the round-11 investigation
- * (conj:e-hartree-categorical-derivation): α_EM lives in the q-dimension
+ * (rem:e-hartree-categorical-derivation): α_EM lives in the q-dimension
  * layer, not the Markov-trace layer, and δ_q is what carries it.
  *
  * Key application: round-18 finding that the H_2 molecular braid's δ_q

@@ -10,7 +10,7 @@ export default proof({
   uses: [
     "conj:photon-ir-zero-mode-bring",
     "meqou-foundations:def:brings-surface",
-    "prop:bring-harmonic-area-ratio",
+    "meqou-geometry-and-mass:prop:hyperbolic-surface-harmonic-area-ratio",
     "meqou-standard-model:prop:archimedean-functor-uniqueness",
   ],
   authorNotes: [
