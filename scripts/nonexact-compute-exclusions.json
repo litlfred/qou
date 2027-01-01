@@ -4,6 +4,9 @@
   "computations/probes/shell_smoothing_box/large_nucleus_expansion.py": {
    "*": "Diagnostic script: smooth part of the shell term as a large-nucleus expansion, with numerical levels, quadrature and a fit of two coefficients; feeds no predicted value or proof, only the table of a negative result. Owner card tap 2027-01-01 19:58:35Z \"Yes, admit it\", PR #22588."
   },
+  "computations/probes/shell_smoothing_box/three_powers.py": {
+   "*": "Diagnostic script: shell term with the three growing powers removed and no smoothing number, with numerical levels, quadrature and a fitted curvature coefficient; feeds no predicted value or proof. Owner card tap 2027-01-01 20:28:33Z \"Yes, add it and admit the script\", PR #22588."
+  },
   "computations/probes/shell_smoothing_box/hbar_expansion.py": {
    "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
   },
