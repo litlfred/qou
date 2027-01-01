@@ -1,5 +1,4 @@
 {
-  "scriptFile": "edge_share_unknown_mechanism_probe.py",
   "zD": "0.612688037146465",
   "x_q0": "1.41487661107",
   "sqrt2": "1.41421356237",
@@ -963,8 +962,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-27T15:15:13.648841+00:00",
+  "computedAt": "2027-01-01T19:18:34.771024+00:00",
   "scriptFile": "edge_share_unknown_mechanism_probe.py",
   "scriptHash": "317b58279371",
-  "commitSha": "878dc17aafc89f2927ca20ce4bd05d154d28f6ea"
+  "commitSha": "ea335fa6fcb1276dec020fadeef14e4e580305fa"
 }

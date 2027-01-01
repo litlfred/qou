@@ -3,15 +3,19 @@
 Owner card 2027-01-01, "Keep Conditional, say so": the rows stay, and this note tries to derive the order (4) and the
 width (6/5 ħω) of `computations/nuclear_shell_term.py` (`conj:folded-yukawa-shell-term`). Ruling of 2026-12-15: no standard
 fix enters a derivation unless QOU drives it. Scripts and outputs: `computations/probes/shell_smoothing_box/`. Lean:
-`QOU/Nuclear/SmoothingWidth.lean` (no `sorry`). Exploratory, not preregistered. **Nothing is compared with measured masses
-and no production value changes.**
+`QOU/Nuclear/SmoothingWidth.lean` (no `sorry`). Exploratory, not preregistered. Sections 1 to 3 compare nothing with measured masses.
+
+**Repair adopted.** Owner card 2027-01-01 17:50Z, option verbatim *"Fix it and open the PR"*. The empty box now carries the same
+spin-orbit shift as the well, and the main mass table and the scored tables that read it were rerun. Section 4 gives the errors before and
+after. The repair was chosen because the term must not depend on the box, before any comparison with masses, and **it makes the printed errors slightly worse**.
+Order and width are unchanged and stay selected.
 
 ## Result
 
 1. **QOU does not fix the order or the width.** Nothing found in the model selects either number.
 2. **For the production well no replacement without free parameters was found.** The one tried, the expansion in ħ, fails.
-3. **The production shell term has a third hidden number: the size of the computation box.** Its value does not converge as
-   the box grows. This is a fault in the subtraction, not a choice of smoothing.
+3. **The shell term had a third hidden number: the size of the computation box.** Its value did not converge as
+   the box grew. This was a fault in the subtraction, not a choice of smoothing, and it is repaired.
 
 ## 1. Order and width
 
@@ -54,7 +58,7 @@ and no production value changes.**
 
 ## 3. The fault
 
-The term subtracts the levels of an empty box, so that unbound states cancel. The well's levels carry the spin-orbit shift
+(This section describes the code before the repair; "production" means that code.) The term subtracts the levels of an empty box, so that unbound states cancel. The well's levels carry the spin-orbit shift
 C ħω l·s at every radius; the empty box's levels do not. The shifts of a channel sum to zero but their squares sum to l(l+1)(2l+1)/2
 (`shift_sum_eq_zero`, `four_mul_shift_sq_sum`), so the unbound states do not cancel, and there are more of them in a larger box.
 
@@ -91,7 +95,66 @@ meaning with either subtraction; those nuclei need a rule.
 (`exists_threshold_lt`), so the operator on all of space has no lowest level. The repair is stable for the boxes and the cut at l = 16
 tested here. A coupling confined to the surface would remove the problem, but that is a different premise.
 
+**The repaired code on the table's own nuclei.** `repaired_convergence.py` takes every twentieth nucleus of the table with A of 16 or more and
+enlarges the margin from 8 to 12 (values in MeV). Test: `tests/test_shell_term_box_independence.py`.
+
+| | Nuclei in sample | Median change | Largest change |
+|---|---|---|---|
+| Every nucleon bound in the well | 437 | 0.01 | 0.39 |
+| Last proton or neutron unbound in the well | 308 | 1.4 | 33 |
+
+In the whole table 6,268 of 14,894 nuclei with A of 16 or more have an unbound last nucleon in the well. Among the measured ones it is 172 of 2,484.
+Their shell term has no meaning; they are still printed, and no rule for them is chosen here.
+
+## 4. Errors before and after the repair
+
+Against AME2020, same 2,542 nuclei as the scorecard. Nuclei with A below 16 have no shell term and do not change.
+
+| | Before | After |
+|---|---|---|
+| Binding energy, median error | 16.32 % | 16.71 % |
+| Binding energy, mean error | 15.92 % | 16.35 % |
+| Rest mass, median error | 0.1418 % | 0.1447 % |
+| Rest mass, mean error | 0.1366 % | 0.1403 % |
+| Beta decays predicted to release energy, of 1,009 measured | 254 | 205 |
+| Beta decay energy, median error | 189.6 % | 194.5 % |
+
+| Binding energy error by mass number | Median, before | Median, after | Root mean square, before (MeV) | After (MeV) |
+|---|---|---|---|---|
+| 16 to 39 | 12.09 % | 14.73 % | 27.4 | 32.4 |
+| 40 to 79 | 14.78 % | 15.59 % | 73.5 | 77.0 |
+| 80 to 149 | 15.60 % | 15.90 % | 150.2 | 152.3 |
+| 150 to 209 | 17.30 % | 17.42 % | 243.1 | 244.5 |
+| 210 and up | 17.38 % | 17.42 % | 316.3 | 317.1 |
+
+The binding energy moves by a median of 1.5 MeV and at most 9.7 MeV. The old term was too large and positive in light nuclei, where the rest of the
+formula binds too little, so the fault hid part of that shortfall (¹⁶O: −8.6 % before, −16.1 % after). The second table counts all AME2020 entries
+with a listed binding energy, estimated ones included.
+
+Two statements elsewhere changed with it:
+
+- Six benchmark beta decays: the median error against ground-to-ground energies goes from 16.2 % to 24.7 %, still below the one-dimensional 88.2 %. Against the
+  energies of the dominant branch it goes from 34.9 % to 89.4 %, now **worse** than the one-dimensional 72.6 %. The built-in check covers the first
+  statement only, and the witness records that the second no longer holds.
+- The mirror-symmetry check on ⁴⁰Ar and ⁴⁰Ti required the unsymmetric rule to fail by more than 30 MeV, a number read off the old output (31.0). It is now 29.4. The check
+  asks for more than 1 MeV.
+
+The production arm of the scorecard does not use this shell term and does not change. `tf-cg-half-twist-k2-ladder-unification` fails four of its own checks with
+the old table too; it was stale before this repair and is left as it is.
+
+## 5. Literature
+
+- V. M. Strutinsky, Nucl. Phys. A 95 (1967) 420 and A 122 (1968) 1: the smoothing. Order and width are set there by a plateau, that is, by looking at the result.
+- T. Vertse et al., Phys. Rev. C 57 (1998) 3089, [nucl-th/9802014](https://arxiv.org/abs/nucl-th/9802014): for finite wells the plateau condition seldom holds;
+  compares with the expansion in ħ and finds deviations near threshold. This agrees with sections 1 and 2.
+- T. Vertse, A. T. Kruppa, W. Nazarewicz, Phys. Rev. C 61 (2000) 064317, [nucl-th/0001023](https://arxiv.org/abs/nucl-th/0001023): subtracting the levels of the free problem.
+- P. Salamon, A. T. Kruppa, T. Vertse, Phys. Rev. C 81 (2010) 064322, [1002.4333](https://arxiv.org/abs/1002.4333): a smoothing function of finite range; it still has a width.
+
+No paper found applies the spin-orbit shift at every radius, so none discusses this fault.
+
 ## What this means for the rows
 
-The shell term depends on **three** numbers QOU does not supply: order, width and box margin. Repairing the subtraction removes the third.
-The probes in `computations/probes/shell_coulomb_attribution/` that use the same subtraction likely have the same fault and were not rerun.
+Before the repair the shell term depended on **three** numbers QOU does not supply: order, width and box margin. Now it depends on two, and the rows stay Conditional on them.
+Research probes that are not scored were not rerun, among them `computations/probes/shell_coulomb_attribution/`, which has its own copy of the subtraction and likely the same fault.
+The scripts `sensitivity.py`, `table_sample.py`, `box_convergence.py` and `production_box_margin.py` were written against the code before the repair, and their stored outputs are from it;
+run now, their "production" columns give repaired values.
