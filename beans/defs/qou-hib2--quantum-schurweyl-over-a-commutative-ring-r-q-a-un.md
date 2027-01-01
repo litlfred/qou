@@ -30,3 +30,5 @@ Open:
 
 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/12846 (#12846: Schur–Weyl duality over a commutative ring (divided powers)), linked 2026-12-22 when the owner chose "File all of them".
+
+**2027-01-01 (swarm manager #2).** M5 is settled in comodule form on main (#22562): the operators on n strands that commute with the quantum group are exactly the R-combinations of the crossings, over every commutative ring and every unit q, and the kernel is the ideal of the antisymmetriser on k+1 strands. Generation of all objects with a dual from the strands and lines: #22617, being checked. Status of this bean unchanged.
