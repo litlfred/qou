@@ -202,7 +202,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-12-04 owner (thread "Wire proven and conditional results into compute"): "wire up
     # CONDOITIONAL too if improves (or w/in same scale)". Production binding minus the Pauli-ladder
     # occupation energy at the radius-law Fermi spacing. Q_beta median 167 % -> 62 %; total
-    # binding mean 30.4 % -> 33.6 % (same scale). def:pauli-ladder-fermi-spacing (a definition since 2027-01-01; the row stays Conditional on its other conjectures).
+    # binding mean 30.4 % -> 33.6 % (same scale). def:pauli-ladder-fermi-spacing (a chosen definition since 2027-01-01; named as a selected ingredient in inventory item A11).
     # 2026-12-18 Carl "wire in compute if lean" (relayed by thread "Wire last week's results into production"):
     # c1bP (bean qou-dn2m, PR 13543) as a Conditional row beside production, production unchanged. Rescored on
     # main (D_Thomas, #15352): binding 2548 median 0.528 % vs 0.557 %; Q_alpha 1051 median 20.10 % vs 17.93 %
@@ -832,8 +832,10 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
             "and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: "
             "`strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on "
             "this identification and choice."),
-    "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
-            "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
+    "A11": ("`FermiSpacing` (selected, a chosen definition, see the Pauli-ladder spacing page): Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
+            "Selected ingredient: since 2027-01-01 the spacing is a "
+            "definition whose spacing is a choice, not a derivation; the axioms leave it free "
+            "(docs/audits/2026-12-23-pauli-ladder-spacing-not-fixed.md). PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),
     "A12": ("`PairBonus`: one like-pair bonus from the T = 1 interface", "`QOU/Nuclear/T1InterfacePairing.lean`",
             "Open. As stated it had a trivial instance; restated in PR #12799 (merged)."),
