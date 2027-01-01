@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2027-01-01T18:12:00Z
+updated_at: 2027-01-01T20:52:00Z
 parent: qou-cj90
 targets:
     - 'conj:bohr-radius-categorical'
@@ -39,3 +39,5 @@ Status spelling only (2026-12-23): `open` is not a status that the bean tools kn
 
 ## 2027-01-01T18:30Z — claimed and sorted (thread "5₂ Kashaev: algebraic route and horn split")
 e-hartree-categorical-derivation → remark (reading). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.
+
+**2027-01-01, landed:** #22464, #22465, #22490 and #22492 are on main (last merge commit ce56402c5e). Still open: equality in the term-count conjecture `conj:shell-closure-nf-term-count` for every Z (proved upper bound for every Z; equality proved at Z = 5 and 6, computed for Z <= 12). This bean stays open.
