@@ -5031,6 +5031,7 @@ import QOU.MassTheory.CanonicalOrderingSaddle
 import QOU.MassTheory.CanonicalTitsIso
 import QOU.MassTheory.CategoricalMassMarkov
 import QOU.MassTheory.FigureEightConeCurve
+import QOU.MassTheory.FiveTwoOhtsukiConjugateShape
 import QOU.MassTheory.MarkovRadicalSharp
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.CentreFusionDataProcessing
@@ -18315,6 +18316,9 @@ import QOU.Gravity.A4StarHorizonEntropyAndHawkingBoundsBridge
 import QOU.StandardModel.PoissonFrickeSDualityHvpBridge
 import QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge
 import QOU.BraidsAndKnots.CupKoszul
+import QOU.BraidsAndKnots.StrandSeries.FigureEightDegree
+import QOU.BraidsAndKnots.StrandSeries.PowerSums
+import QOU.BraidsAndKnots.StrandSeries.VanishingColours
 import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree
 import QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge
