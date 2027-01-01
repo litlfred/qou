@@ -14,9 +14,9 @@ The same knot appears in this paper with different matrices, different cubic pol
 | $-\varepsilon$ | $X^3 - X^2 + 1$ | the unit with the other sign |
 | $1 - y^{-1} = -\varepsilon^{-1}$ | $X^3 - X + 1$ | the matrix of ones |
 
-**The sums of Kashaev.** There $q = e^{2\pi i/N}$ multiplies, and the largest terms sit at the inverses of the shapes. For $4_1$ the angle of the largest term is $5\pi/3$, and the shape has the angle $\pi/3$. Both are roots of $X^2 - X + 1$, since the inverse of one is the other.
+**The sums of Kashaev.** There $q = e^{2\pi i/N}$ multiplies. For $4_1$ the largest term sits at the inverse of the shape: its power of $q$ has the angle $5\pi/3$, and the shape has the angle $\pi/3$. The two numbers $e^{5\pi i/3}$ and $e^{\pi i/3}$ are the roots of $X^2 - X + 1$. For $5_2$ the shape is not on the unit circle, so no single term of the sum sits at it.
 
-**Two braid words.** The word $\sigma_0\sigma_1^{-1}$ has two meanings. As the monodromy of a bundle of punctured tori it gives [the complement of $4_1$ with one tetrahedron for each letter](#meqou-geometry-and-mass:prop:gluing-matrices-of-punctured-torus-bundles). As a closed braid it is the unknot, and $4_1$ is the closure of its square, with five tiles for each letter. Generators are numbered from $0$ here. A page that numbers them from $1$ writes $\sigma_1\sigma_2^{-1}$ for the same word.
+**Two braid words.** The word $\sigma_0\sigma_1^{-1}$ has two meanings. As the monodromy of a bundle of punctured tori it gives [the complement of $4_1$ with one tetrahedron for each letter](#meqou-standard-model:rem:vol41-from-connector). As a closed braid it is the unknot, and $4_1$ is the closure of its square, with five tiles for each letter. Generators are numbered from $0$ here. A page that numbers them from $1$ writes $\sigma_1\sigma_2^{-1}$ for the same word.
 
 **Six tetrahedra round an edge.** The condition $z^6 = 1$ at an edge holds for six equal corners. In general the product of the corner parameters round the edge is $1$, and the angles add up to $2\pi$. In $5_2$ the edges have different numbers of corners.
 

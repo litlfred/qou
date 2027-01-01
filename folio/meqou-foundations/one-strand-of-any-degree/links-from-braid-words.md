@@ -1,4 +1,4 @@
-*Let $F$ be a nontrivial commutative ring, and take classes $[z]$ in [the pre-Bloch group](#prop:pre-archimedean-figure-eight-bloch-class), for $z$ and $1 - z$ units. The class of a diagram is the sum over its crossings of $s\,\bigl([u_1] + [u_2] + [u_3] - [v_1] - [v_2]\bigr)$, with the shapes of [the region equations](#thm:region-equations-of-a-link-diagram). In each row below, let the closed braid have the regions listed in the proof, and let the element of $F$ satisfy the equation.*
+*Let $F$ be a nontrivial commutative ring, and take classes $[z]$ in [the pre-Bloch group of a ring](#prop:pre-archimedean-five-two-bloch-class), for $z$ and $1 - z$ units. The class of a diagram is the sum over its crossings of $s\,\bigl([u_1] + [u_2] + [u_3] - [v_1] - [v_2]\bigr)$, with the shapes of [the region equations](#thm:region-equations-of-a-link-diagram). In each row below, let the closed braid have the regions listed in the proof, and let the element of $F$ satisfy the equation.*
 
 | Link | Braid word | Equation | Tiles | Class | Up to | Unit |
 |---|---|---|---|---|---|---|

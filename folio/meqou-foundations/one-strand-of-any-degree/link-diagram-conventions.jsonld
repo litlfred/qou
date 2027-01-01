@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/thm-links-from-braid-words",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
-    "papers/meqou-geometry-and-mass/blocks/prop-gluing-matrices-of-punctured-torus-bundles",
+    "papers/meqou-standard-model/blocks/rem-vol41-from-connector",
     "papers/meqou-geometry-and-mass/blocks/def-algebraic-quantum-volume"
   ],
   "interprets": "papers/meqou-foundations/blocks/thm-links-from-braid-words",

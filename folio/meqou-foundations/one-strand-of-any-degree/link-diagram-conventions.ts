@@ -10,7 +10,7 @@ export default remark({
   uses: [
     "thm:links-from-braid-words",
     "prop:pre-archimedean-five-two-bloch-class",
-    "meqou-geometry-and-mass:prop:gluing-matrices-of-punctured-torus-bundles",
+    "meqou-standard-model:rem:vol41-from-connector",
     "meqou-geometry-and-mass:def:algebraic-quantum-volume",
   ],
   tags: ["conventions", "nahm-equation", "figure-eight", "five-two"],

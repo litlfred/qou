@@ -41,12 +41,14 @@ in $q^{\pm 1/2}$ and lies in the aether ring $R$.
 Apply the archimedean realization functor $\tau_{\text{arch}} =
 \pi_\infty \circ \tau$
 ([archimedean realization functor](#def:archimedean-realization-functor)).
-The image of $\mathrm{Vol}_q(4_1)$ under $\tau_{\text{arch}}$ in
-the Faddeev-Kashaev quasi-classical limit is the *hyperbolic
-volume* of the figure-8 knot complement
-$S^3 \setminus 4_1$
-([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)) \cite{kashaev1997,murakami-murakami2001},
-which evaluates as the transcendental
+In this paper's reading, the image of $\mathrm{Vol}_q(4_1)$ under
+$\tau_{\text{arch}}$ in the Faddeev-Kashaev quasi-classical limit is the
+*hyperbolic volume* of the figure-8 knot complement $S^3 \setminus 4_1$.
+This reading is not proved. For the Kashaev invariant of $4_1$ the growth rate
+[is this volume](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture),
+which is the case $4_1$ of the
+[Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture) \cite{kashaev1997,murakami-murakami2001}.
+The volume evaluates as the transcendental
 
 $$
   \boxed{\;

@@ -9,7 +9,7 @@ its equation does not change, and the equation of a new region holds too.
 
 * First move (`kink`): the new region has the value `2 w_b - w_l`.
 * Second move (`bigon_iff`, `bigon_side`, `bigon_ends`): the equation of the new region says that the two regions which
-  the move joins have the same value. The value of the new region is free.
+  the move joins have the same value. This equation does not fix the value of the new region; the equation of one end does.
 * Third move (`triangle_before`, `triangle`): the value `Y` of the new triangle is `d² Y = …`, with `d = w_l - X` and `X`
   the value of the old one. The reason is `triangle_core`: the six four-term differences satisfy
   `x₁ x₃ = -(L - X)² x₂`, `y₁ y₃ = -(R - Y)² y₂`, `x₁ y₁ = -(B₁ - B₂)² x₂`, `x₃ y₃ = -(T₁ - T₂)² x₂` and `x₂ = y₂`.

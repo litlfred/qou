@@ -20,4 +20,4 @@ The other regions are as short. These are the factors of the crossings at each r
 | 4 | $1+\omega$ | $2,\ \ \omega,\ \ \frac{1-\omega}{2}$ |
 | 5 | $1-\omega$ | $\frac{1+\omega}{2},\ \ \frac{2(2-\omega)}{3}$ |
 
-In every row the product is $1$. The twenty tiles of the four crossings have shapes such as $-1$, $2\omega - 1$ and $(1+\omega)/2$, and none of them is $\omega$. Most shapes occur twice, and some occur with their inverses. The relations for $1/z$ and $1 - z$ and one five-term relation reduce them to the class of two tetrahedra of shape $\omega$. Over the complex numbers these are the two regular ideal tetrahedra.
+In every row the product is $1$. The twenty tiles of the four crossings have shapes such as $-1$, $2\omega - 1$ and $(1+\omega)/2$, and none of them is $\omega$. Most shapes occur twice, and some occur with their inverses. The relations for $1/z$ and $1 - z$ and one five-term relation reduce them to the class $-2[\omega]$, up to $2$: two tetrahedra of shape $\omega$ with the opposite orientation. Over the complex numbers these are the two regular ideal tetrahedra.

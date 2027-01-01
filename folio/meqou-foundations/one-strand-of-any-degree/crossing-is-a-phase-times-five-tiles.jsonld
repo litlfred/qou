@@ -16,6 +16,9 @@
   "proofs": [
     "papers/meqou-foundations/blocks/prf-crossing-is-a-phase-times-five-tiles"
   ],
+  "cites": [
+    "references/kassel1995"
+  ],
   "tags": [
     "braiding",
     "quantum-dilogarithm",

@@ -12,11 +12,12 @@
   ],
   "label": "thm:links-from-braid-words",
   "kind": "theorem",
-  "title": "The ideal tetrahedra of three links come out of their braid words",
+  "title": "The Bloch classes of three links come out of their braid words",
   "uses": [
     "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
-    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class"
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-whitehead-link-bloch-class"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-links-from-braid-words"

@@ -10,7 +10,7 @@
 
 *Item 2.* The five-term relation at the pair $(x, y)$ is $[x] + \bigl[\tfrac{y}{x}\bigr] + \bigl[\tfrac{1-x}{1-y}\bigr] = [y] + \bigl[\tfrac{y(1-x)}{x(1-y)}\bigr]$, for $x$, $y$, $1-x$, $1-y$ and $x - y$ units. With enough units it implies that $2([z] + [1/z]) = 0$, that $[z] + [1-z]$ does not depend on $z$, and that $6([z] + [1-z]) = 0$. Call these the small relations. Modulo them, the class of the diagram minus the class in the table is a combination of five-term relations, at the following pairs. All denominators divide powers of the unit in the table.
 
-- $4_1$: one pair, $(\tfrac12, \tfrac{\omega}{2})$.
+- $4_1$: one pair, $(\tfrac12, \tfrac{\omega}{2})$, with the coefficient $4$ for two times the class.
 - Whitehead link: seven pairs,
 $$
   \bigl(\tfrac45, \tfrac{14+2i}{25}\bigr),\ \bigl(\tfrac45, \tfrac{3+i}{5}\bigr),\ \bigl(\tfrac{2-4i}{5}, \tfrac{2+i}{5}\bigr),\ \bigl(\tfrac{2-4i}{5}, \tfrac{3-i}{10}\bigr),\ \bigl(\tfrac{2+i}{5}, \tfrac{-3-4i}{5}\bigr),\ \bigl(\tfrac{-3-4i}{5}, -i\bigr),\ \bigl(3-i, \tfrac{1+3i}{2}\bigr),

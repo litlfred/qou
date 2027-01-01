@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "7e29cc9e107c6db0c551f9f4b333c66be3aa7968",
         "evidence": "Compared by the author of the page, not by an independent reviewer, 2027-01-01. Good, the charges jj rr nn, the shapes u v, and the factors upper/lower for both signs agree with peak_iff_regions. The text writes exponents of both signs; Lean splits them into positive and negative parts, an equivalent form because all factors are units. Comparison with geometry is cited, not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "4f9c441d17e6",
+          "ts": "f04f580d9ea1",
+          "lean": "0528a9d741d5",
+          "lean_statement": "5e509fa1bdb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6edb6ba6a3ea405b128eff1a4b8bd9631c03f623",
+        "evidence": "Compared 2027-01-01 by a second reader (a fresh agent that did not write the page); its findings on the surrounding prose were then repaired by the author. Hypotheses, shapes, both signs and all four factors agree with peak_iff_regions. Comparison with geometry is cited."
       }
     ]
   }

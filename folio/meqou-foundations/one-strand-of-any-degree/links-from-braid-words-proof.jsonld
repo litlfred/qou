@@ -12,7 +12,7 @@
   ],
   "label": "prf:links-from-braid-words",
   "kind": "proof",
-  "title": "Proof that the ideal tetrahedra of three links come out of their braid words",
+  "title": "Proof that the Bloch classes of three links come out of their braid words",
   "uses": [
     "papers/meqou-foundations/blocks/thm-links-from-braid-words",
     "papers/meqou-foundations/blocks/thm-region-equations-of-a-link-diagram"
