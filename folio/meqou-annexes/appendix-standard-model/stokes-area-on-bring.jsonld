@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-stokes-area-on-bring",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:stokes-area-on-bring",
+  "kind": "proposition",
+  "title": "Non-abelian Stokes on Bring's surface gives the pairing of periods",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+  ],
+  "cites": [
+    "references/yekutieli2015"
+  ],
+  "tags": [
+    "brings-surface",
+    "non-abelian-stokes",
+    "holonomy",
+    "electroweak"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BringStokesArea.stokes_area_on_bring",
+  "text": "stokes-area-on-bring.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,67 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0001185v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "sha256": "876778c2460e809a9c4b6d2d359aa4aeab6ed0b51cde286c6112f8554f695a7d",
+  "file": "arxiv-math-0001185v1.pdf"
+ },
+ "provenance": {
+  "title": "Claspers and finite type invariants of links",
+  "authors": "Kazuo Habiro",
+  "arxiv": {
+   "id": "math/0001185",
+   "version": "1",
+   "primary_class": "math.GT",
+   "stamp_date": "28 Jan 2000"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (arXiv assumed licence, arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-q64u, 2026-12-31.",
+ "summary": {
+  "candidates": 2,
+  "by_kind": {
+   "definition": 1,
+   "proposition": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "2.5",
+   "name": null,
+   "statement": "Definition of a clasper: a compact surface in a 3-manifold decomposed into edges, leaves, disk-leaves, nodes and boxes.",
+   "section_file": null,
+   "section_title": "§2",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Referred to by arXiv:math/0510460 §2.2. Not transcribed here; not formalised. The formalisation uses a group-level model (`QOU.BraidsAndKnots.Clasper.CTree`).",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "7.4",
+   "name": null,
+   "statement": "Milnor's link L_{n+1} is C_n-equivalent but not C_{n+1}-equivalent to the unlink, while L_{n+1} - U lies in J_{2n} (as quoted in arXiv:math/0510460 §1 and arXiv:math/0510534 §1).",
+   "section_file": null,
+   "section_title": "§7",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Statement taken from the two later papers that quote it; the proposition itself was not read. Not formalised.",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  }
+ ]
+}

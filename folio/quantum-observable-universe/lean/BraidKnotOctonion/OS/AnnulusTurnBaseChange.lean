@@ -12,7 +12,7 @@ set_option linter.unusedSectionVars false
 The change of rings respects the braiding of a strand `F` with every object (`bc_beta_FW`), so it respects closing a
 strand, and it maps the closed turn with `j` turns to the closed turn with `j` turns (`bcA_ct`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.OS

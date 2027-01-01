@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-antiparticle-mirror-volume",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:antiparticle-mirror-volume",
+  "kind": "remark",
+  "title": "The mirror complement, the topological mass and the antilepton charge",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal",
+    "papers/meqou-standard-model/blocks/def-vacuum-volume-scale",
+    "papers/meqou-standard-model/blocks/def-antiparticle",
+    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger",
+    "papers/meqou-standard-model/blocks/thm-hyperbolic-volume-topological-invariant"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal",
+  "tags": [
+    "antiparticle",
+    "mirror",
+    "hyperbolic-volume",
+    "chirality"
+  ],
+  "text": "antiparticle-mirror-volume.md",
+  "provenance": "authored"
+}

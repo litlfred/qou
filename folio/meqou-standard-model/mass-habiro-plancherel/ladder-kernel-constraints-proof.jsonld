@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-ladder-kernel-constraints",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ladder-kernel-constraints",
+  "kind": "proof",
+  "title": "Proof: what the first ladder coefficients say about its modes",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-ladder-kernel-constraints"
+  ],
+  "text": "ladder-kernel-constraints-proof.md",
+  "provenance": "authored"
+}

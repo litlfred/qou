@@ -31,7 +31,7 @@ The knowledge-graph tooling, schemas and the validation rules that content block
 
 If you are not the owner and a pull request of yours is **merged** into `main`, you will be **listed among the authors of the paper**, with the PR cited. Concretely:
 
-- your name (as you give it in the PR, or your GitHub login) is added to the author list in [`folio/quantum-observable-universe/identity.ts`](folio/quantum-observable-universe/identity.ts) and to [`CONTRIBUTORS.md`](CONTRIBUTORS.md) in the same release;
+- your name (as you give it in the PR, or your GitHub login) is added to the author list in [`folio/meqou-foundations/identity.ts`](folio/meqou-foundations/identity.ts) and to [`CONTRIBUTORS.md`](CONTRIBUTORS.md) in the same release;
 - the authors' note of the paper describes this policy;
 - a closed-unmerged PR, an issue, or a review comment does not by itself earn authorship, but issues that lead to a merged correction are acknowledged.
 
@@ -42,38 +42,36 @@ Tell us in the PR body how you want to be named and whether to include an affili
 The repository is licensed under **[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)**. By opening a pull request you agree that your contribution is released under the same license.
 
 For the deeper architecture, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+For complete step-by-step instructions to build and independently verify the Lean 4 proofs, typeset PDFs, 80-decimal-place numerical witnesses, and interactive HTML site from scratch without AI tooling, see **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at [litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)).
 
 ## TL;DR
 
 ```bash
-# 1. Clone + set up
+# 1. Clone + mount pinned Folio Assistant platform layers (verified via index.lock.json) + bun install
 git clone https://github.com/litlfred/qou.git
 cd qou
+bash scripts/setup-folio-assistant.sh
 
-# 1b. Wire up the Folio Assistant platform (separate repo litlfred/folio-assistant).
-#     Clones it as a sibling (../folio-assistant) + symlinks ./folio-assistant -> it,
-#     so the content pipeline + schema imports resolve. Idempotent; re-runnable.
-./scripts/setup-folio-assistant.sh
+# 2. Install Python arbitrary-precision scientific deps (mpmath + python-flint + local packages)
+python3 -m venv .venv && source .venv/bin/activate
+pip install mpmath python-flint scipy sympy numpy pypdf -e tools/qou-substrate -e tools/pyhecke
 
-# 2. Install content-pipeline deps (TypeScript via bun)
-cd content && bun install && cd ..
+# 3. (Optional) Install elan for Lean 4 (v4.35.0) and verify proofs
+curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+python3 scripts/gen-lean-blocks-shadow.py --write
+lake exe cache get && lake build QOU
 
-# 3. Install Python scientific deps (substrate compute)
-pip install --user numpy sympy scipy mpmath pypdf
-
-# 4. (Optional) Set up Lean if you'll touch .lean files
-# Use the lean_setup MCP tool or:
-curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh
-
-# 5. Validate the content pipeline
-cd content && bun run validate
+# 4. Validate Knowledge Graph, content blocks, and 80-dps observational scorecard
+bash scripts/kg-update-check.sh --check
+bun run scripts/run-validate.ts folio/meqou-foundations
+python3 scripts/generate-accuracy-scorecard.py --check
 ```
 
 ## Repo layout (high level)
 
 | Path | What |
 |---|---|
-| `content/` | Authoritative content objects (`.ts` + `.md` + `.lean` triples) |
+| `folio/` | Authoritative content objects across the 5 MEQOU volumes (`folio/meqou-*`) and companion papers (`.ts` + `.md` + `.lean` triples + `.jsonld` KG nodes) |
 | `folio-assistant/` | **Symlink** to the external platform repo [`litlfred/folio-assistant`](https://github.com/litlfred/folio-assistant) (pipeline, schemas, viewer, compute) — created by `scripts/setup-folio-assistant.sh`; not tracked |
 | `tools/` | Reusable libraries (see below) |
 | `chapters/` | LaTeX rendered from content (generated; do not edit) |

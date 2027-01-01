@@ -42,7 +42,7 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "`folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts`; `computations/_deprecated/hadron_knot_table.py`"
+      "ref": "`folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts`; `computations/_deprecated/hadron_knot_table.py`"
     }
   ],
   "decidedAt": "2026-11-28",

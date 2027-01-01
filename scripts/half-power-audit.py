@@ -44,6 +44,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLIO = ROOT / "folio/quantum-observable-universe"
+sys.path.insert(0, str(ROOT / "scripts/lib"))
+from paper_roots import paper_roots as _paper_roots  # noqa: E402  (the five MEQOU folders)
 BASELINE = ROOT / "docs/audits/half-power-baseline.json"
 
 _spec = importlib.util.spec_from_file_location(
@@ -102,7 +104,7 @@ def count_lean(text: str) -> int:
 
 def scan() -> dict:
     hits = {}
-    for p in sorted(FOLIO.rglob("*")):
+    for p in (q for base in _paper_roots(ROOT) for q in sorted(base.rglob("*"))):
         rel = p.relative_to(ROOT).as_posix()
         if "/.lake/" in rel or not p.is_file():
             continue

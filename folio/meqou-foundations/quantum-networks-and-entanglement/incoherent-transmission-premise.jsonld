@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-incoherent-transmission-premise",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:incoherent-transmission-premise",
+  "kind": "remark",
+  "title": "Incoherent composition is a physical premise",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-incoherent-transmission-composition"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-incoherent-transmission-composition",
+  "cites": [
+    "references/landauer1970",
+    "references/buttiker1986-series",
+    "references/datta1995"
+  ],
+  "tags": [
+    "transmission",
+    "landauer",
+    "cited-premise"
+  ],
+  "text": "incoherent-transmission-premise.md",
+  "provenance": "authored"
+}

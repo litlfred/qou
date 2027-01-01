@@ -1,0 +1,5 @@
+The coefficient bar is semilinear. It changes the scalars by $q \mapsto q^{-1}$, so it cannot commute with a linear action whose matrices involve $q$. What it does is send each generator to its inverse. This is the form in which a bar involution and a group action fit together: bar transports the action of $w$ to the action of $\bar w$, as the Kazhdan–Lusztig bar involution $T_w \mapsto T_{w^{-1}}^{-1}$, $q \mapsto q^{-1}$ does on the whole Hecke algebra.
+
+The braid group also acts by conjugation, and it fixes the central idempotent $e_{(2,2)}$. Since $(2,2)$ is self-conjugate, the sign twist $\sigma_i \mapsto -\sigma_i^{-1}$ fixes $e_{(2,2)}$ as well. Those two facts concern the idempotent. The proposition is about the action on the cell itself.
+
+The identity holds on every cell of $H_4(q)$ of dimension greater than one, not only the self-conjugate one. So self-conjugacy is not what makes bar compatible with the braid action. The figure-8 row of [the depth correspondence](#meqou-annexes:rem:b1-figure-8-row-depth-reading) is a separate question.

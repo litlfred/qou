@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-tetrahedron-mirror-invariance",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tetrahedron-mirror-invariance",
+  "kind": "remark",
+  "title": "Handed energy on the tetrahedron",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-tetrahedron-mirror-invariance"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-tetrahedron-mirror-invariance",
+  "tags": [
+    "tetrahedron",
+    "chirality",
+    "framing",
+    "isospin-tower"
+  ],
+  "text": "tetrahedron-mirror-invariance-remark.md",
+  "provenance": "authored"
+}

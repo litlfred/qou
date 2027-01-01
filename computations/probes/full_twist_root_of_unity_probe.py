@@ -83,12 +83,18 @@ def content_sum(lam: tuple[int, ...]) -> int:
     return sum(j - i for i, row in enumerate(lam) for j in range(row))
 
 
+def _factorial(n: int) -> int:
+    acc = 1
+    for k in range(2, n + 1):
+        acc *= k
+    return acc
+
+
 def dim_irrep(lam: tuple[int, ...]) -> int:
     n = sum(lam)
     if n == 0:
         return 1
-    from math import factorial
-    fact_n = factorial(n)
+    fact_n = _factorial(n)
     prod = 1
     for h in hook_lengths(lam):
         prod *= h
@@ -104,7 +110,6 @@ def main() -> int:
     ns_to_probe = sorted({2, 8} | {n for n in MAGIC if n <= 12})
     findings: dict = {}
 
-    from math import factorial
     for n in ns_to_probe:
         parts = partitions_of(n)
         # |S_n| = n! = Σ dim(V_λ)² (regular-rep dim).  Σ dim(V_λ) is
@@ -114,7 +119,7 @@ def main() -> int:
         per_n: dict = {
             "n": n,
             "n_partitions": len(parts),
-            "Sn_order_factorial": factorial(n),  # = n! = Σ dim(V_λ)²
+            "Sn_order_factorial": _factorial(n),  # = n! = Σ dim(V_λ)²
             "sum_dim_irrep": sum_dim_irrep,      # = Σ dim(V_λ)
             "is_magic": n in MAGIC,
             "by_root_of_unity": {},
@@ -161,7 +166,7 @@ def main() -> int:
             )
             if len(inv_lambdas) > 6:
                 lam_summary += ", ..."
-            print(f"  {ell:>4}{inv_sum_dim_sq:>14}{float(ratio_Sn):>14.4f}  "
+            print(f"  {ell:>4}{inv_sum_dim_sq:>14}{ratio_Sn:>14.4f}  "
                   f"{lam_summary}")
         findings[n] = per_n
 
@@ -203,7 +208,16 @@ def main() -> int:
     ])
     w.add_data("findings_by_n", findings)
     w.add_data("magic_n2_realising_ell", realising_ell)
-    out = _save_silent_witness(w)
+    out = _save_silent_witness(
+        w,
+        extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure partition content-sum c(lambda) == 0 (mod ell) "
+                "combinatorics at roots of unity zeta_ell; never evaluates q0"
+            ),
+        },
+    )
     print(f"\n  Witness: {out}")
     return 0
 

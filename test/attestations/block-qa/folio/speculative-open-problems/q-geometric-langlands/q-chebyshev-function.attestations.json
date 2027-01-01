@@ -860,6 +860,21 @@
         "severity": "minor",
         "evidence": "The definition's first sentence carried an ornamental metaphor inside a dash pair: 'across the spectral fiber - a number-theoretic accountant of matter - one deforms the classical prime-counting apparatus.' The dashes exist only to hold the flourish.",
         "notes": "fix applied: 'across the spectral fiber - a number-theoretic accountant of matter - one deforms' -> 'across the spectral fiber, one deforms'"
+      },
+      {
+        "field_hash": {
+          "md": "d33652d2d177",
+          "ts": "cf6a3fc62f41",
+          "lean": "e1000fe7e5cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the ornamental 'across the spectral fiber - a number-theoretic accountant of matter -' clause was removed; .md:1-6 is now a clean 1-sentence definition + display with 0 em-dashes."
       }
     ],
     "trap-triples": [

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T17:50:57.782967+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:39:14.748205+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "M1_uu_identity_free",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 25,
   "computation": "qbeta-isospin-barodd-mechanism",
   "scriptFile": "qbeta_isospin_barodd_mechanism_probe.py",
-  "scriptHash": "112fe9914c09",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "8ec91b355e34",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -47,15 +47,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -99,5 +99,7 @@
       "proton_uud": 1
     },
     "verdict": "NAIVE MECHANISM REFUTED (scope a); surviving structural fact + open part. TRUE: u-u is 𝟏-free while d-d,u-d carry a 𝟏-component. FALSE (the refuted hypothesis): that this 𝟏-component is bar-odd — b_dd = −q·s is bar-MIXED (q↦q⁻¹ is not fixed), and even the pure-σ u-u weight is not bar-even (σ−σ⁻¹=(q−q⁻¹)𝟏≠0). So the antisymmetry is NOT a one-line crossing-weight bar-parity count. What survives: (i) it is a full quadratic-Gram, per-conjugate-pair-block effect (A=3 exact: blocks (6,3),(5,3,1)); (ii) its SIGN is fixed by the u↔d isospin mirror (quark-content symmetry, hence antisymmetric across a mirror pair); (iii) its MAGNITUDE needs per-block Gram data and is not derived here. No derived mechanism claimed."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "symbolic quark-content mirror-symmetry and bar-odd mechanism algebra over Z[q, q^-1]; never evaluates numerical q0"
 }

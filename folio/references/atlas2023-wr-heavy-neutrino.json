@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "atlas2023-wr-heavy-neutrino",
+  "type": "article-journal",
+  "title": "Search for heavy Majorana or Dirac neutrinos and right-handed $W$ gauge bosons in final states with charged leptons and jets in $pp$ collisions at $\\sqrt{s} = 13$ TeV with the ATLAS detector",
+  "author": [
+    {
+      "literal": "ATLAS Collaboration"
+    }
+  ],
+  "container-title": "European Physical Journal C",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "volume": "83",
+  "page": "1164",
+  "DOI": "10.1140/epjc/s10052-023-12021-9",
+  "note": "arXiv:2304.09553 [hep-ex]",
+  "issue": "12"
+}

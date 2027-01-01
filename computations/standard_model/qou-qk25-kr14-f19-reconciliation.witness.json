@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:48:53.729320+00:00",
-  "commitSha": "cb89926ea8b124efdbf4b49379909d30dc00066c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-29T18:11:51.756834+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "structural_conflict_X_M7_strictly_below_M14",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 84,
+  "durationMs": 13,
   "computation": "qou-qk25-kr14-f19-reconciliation",
   "scriptFile": "qou_qk25_kr14_f19_reconciliation_probe.py",
-  "scriptHash": "9ca9c1172304",
-  "scriptCommitSha": "cb89926ea8b124efdbf4b49379909d30dc00066c",
+  "scriptHash": "889317efbce8",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -243,7 +243,7 @@
       "flint_dps": 115,
       "out_dps": 85,
       "max_flint_vs_mpmath_rel_diff": "4.22250116775e-109",
-      "elapsed_ms": 7003
+      "elapsed_ms": 216
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
@@ -251,7 +251,7 @@
       "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
       "benchmarks": {
         "M_Z_GeV": {
-          "value": "91.1876",
+          "value": "91.1880",
           "uncertainty": "0.0021",
           "unit": "GeV",
           "citation": "PDG 2024 / LEP Z-boson mass"
@@ -263,7 +263,7 @@
           "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"
         },
         "sin2_theta_W_MZ_MSbar": {
-          "value": "0.23122",
+          "value": "0.23129",
           "uncertainty": "0.00004",
           "unit": "dimensionless",
           "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)"

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-dilogarithm-heisenberg-q-version",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:dilogarithm-heisenberg-q-version",
+  "kind": "remark",
+  "title": "The q-version of the Heisenberg simplex integral",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-dilogarithm-heisenberg-simplex-integral",
+    "papers/meqou-geometry-and-mass/blocks/prop-symmetric-dilogarithm-log-product",
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-dilogarithm-heisenberg-simplex-integral",
+  "tags": [
+    "q-dilogarithm",
+    "jackson-integral",
+    "heisenberg-group"
+  ],
+  "text": "dilogarithm-heisenberg-q-version.md",
+  "provenance": "authored"
+}

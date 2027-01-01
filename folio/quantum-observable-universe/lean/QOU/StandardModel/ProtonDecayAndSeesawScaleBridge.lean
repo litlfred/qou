@@ -340,7 +340,10 @@ section LeptogenesisAndHierarchy
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Davidson–Ibarra (2002) maximal CP asymmetry `16 π v² ε_max = 3 M_1 Δm` strictly increases with `M_1`:**
-Clearing the Davidson–Ibarra floor `M_DI < M_R` strictly guarantees `ε_DI < ε_R` (`46.3×` headroom!). -/
+Clearing the Davidson–Ibarra floor `M_DI < M_R` strictly guarantees `ε_DI < ε_R`. At the doublet cell
+`M_R(1110)` the headroom `M_R / M_DI` was `46.2×` at the superseded `sin²θ_W = 0.23122` and is `44.9×` at
+PDG 2024 (`0.23129`, `M_Z = 91.1880`); the probe's `> 46×` check now fails and is recorded as a scope-(a)
+negative. The theorem itself is input-free. -/
 theorem davidson_ibarra_floor_clearance (p v Δm MDI MR εDI εR : K)
     (hp : 0 < p) (hv : 0 < v) (hΔ : 0 < Δm) (hMDI : 0 < MDI) (hlt : MDI < MR)
     (h1 : 16 * p * v ^ 2 * εDI = 3 * MDI * Δm)

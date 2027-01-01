@@ -128,6 +128,32 @@ export function qouMassVendorSyncTool(): ToolDefinition {
 }
 
 /**
+ * `Process_PrecommitContentLint` (`processes/tools/precommit-content-lint.bpmn`,
+ * activity `Task_TsManifests`; owner directive 2026-12-30 12:27-12:28Z, issue
+ * #21695): check `folio/<paper>/<chapter>/<block>.ts` block-manifest string
+ * literals for invalid JSON escapes (`\mathrm`, `\alpha`, `\{`) that crash
+ * `lean-kg-ingest.ts` `JSON.parse` or drop backslashes, and for silent JS
+ * control-character LaTeX collisions (`\tau`, `\nu`, `\frac`, `\rho`, `\beta`,
+ * `\varphi`). Read-only.
+ */
+export function tsStringEscapesCheckTool(): ToolDefinition {
+  return defineTool({
+    id: "ts-string-escapes-check",
+    title: "Check folio/**/*.ts string literals for unescaped LaTeX backslashes",
+    description:
+      "Scan string literals across `folio/**/*.ts` block manifests for invalid JSON escapes (`\\mathrm`, `\\alpha`, `\\{`) " +
+      "that crash `site-publish.yml` (`lean-kg-ingest.ts:307` `JSON.parse`, issue #21695) or drop backslashes, and for " +
+      "silent JS control-character LaTeX collisions (`\\tau`->TAB, `\\nu`->LF, `\\frac`->FF, `\\rho`->CR, `\\beta`->BS, `\\varphi`->VT). " +
+      "Activity `Task_TsManifests` of `processes/tools/precommit-content-lint.bpmn`. Exit 0 when no critical `title:` escapes exist; writes nothing.",
+    install: { none: true },
+    invoke: { shell: "python3 scripts/check-ts-string-escapes.py --all" },
+    io: { inputs: [], outputs: [] },
+    satisfies: ["precommit-content-lint"],
+    requires: { runtime: ["python3"], network: false },
+  });
+}
+
+/**
  * C9 story B2 (issue #7528): is the committed `references.bib` what the
  * CSL-JSON bibliography generates? Regenerates into a temp file and compares,
  * ignoring only the `% Generated:` timestamp. Writes nothing in the tree.
@@ -320,6 +346,7 @@ export function tools(baseUrl?: string): ToolDefinition[] {
     refreshPlanTool(baseUrl),
     leanRegenCheckTool(baseUrl),
     qouMassVendorSyncTool(),
+    tsStringEscapesCheckTool(),
     referencesBibCheckTool(),
     ...bibTools(),
     ...contentAuditTools(),

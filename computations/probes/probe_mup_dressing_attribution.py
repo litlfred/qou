@@ -196,7 +196,7 @@ def main() -> int:
                 {nm: mp.nstr(N_k / sc, 8) for nm, sc in scales.items()})
     wb.add_assertion(
         "fpin_consistency_with_amplification",
-        float(abs(dlnA / dlnF)) > 1.0, True,
+        bool(abs(dlnA / dlnF) > 1), True,
         source="the muon identity must be MORE q-sensitive than F_Bor "
                "for the attribution geometry to make sense (record)")
     path = wb.save({"q0Anchor": "comparison", "q0AnchorReason": (

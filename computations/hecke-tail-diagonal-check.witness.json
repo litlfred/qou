@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:19:43.431967+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-30T23:20:53.188596+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "assertions": [
     {
       "name": "diagonals_not_matching_the_offdiagonal_argument",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 166,
+  "durationMs": 92,
   "computation": "hecke-tail-diagonal-check",
   "scriptFile": "hecke_tail_diagonal_check.py",
-  "scriptHash": "62494e44c300",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "e379203d8f6b",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -26,15 +26,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -323,5 +323,7 @@
   "caveats": [
     "a = 3..6 on the diagonal only. a = 2 is excluded as elsewhere in this arc: the loop is empty there and the prefix head degenerates.",
     "Hypotheses read off the lemma statements and checked against the measured words, as in the off-diagonal probes. A pass says a diagonal tailChain should be the same proof with blockPassFromTwo substituted; it does not say the Lean composes."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Bokut-Shiao Grobner-Shirshov diagonal tail check over Z[h]; never evaluates a numerical q0"
 }

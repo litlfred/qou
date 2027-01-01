@@ -8,7 +8,7 @@ import Mathlib.Analysis.Complex.Basic
 
 The statements for Mathlib's group `SU(2)`, the unitary `2 × 2` matrices of determinant `1`. This
 file identifies that group with the unitary elements of `SL₂(ℂ)` (`isSU2`). The files in `SU2Group/`,
-one for each theorem below, read off the results of `MathlibExt.SL2ClebschGordan` and
+one for each theorem below, read off the results of `MathlibExt.SL2GroupClebschGordan` and
 `QOU.Transcendental.Representations.SU2Irreducibles`.
 
 * `spinRep n`: the representation `V_{n/2}` of `SU(2)`, on binary forms of degree `n`.

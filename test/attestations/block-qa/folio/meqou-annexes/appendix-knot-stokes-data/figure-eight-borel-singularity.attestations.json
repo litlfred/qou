@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-knot-stokes-data/figure-eight-borel-singularity",
+    "path": "folio/meqou-annexes/appendix-knot-stokes-data/figure-eight-borel-singularity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ffdac3f1e984",
+          "ts": "22a0e9c4e8ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "272f7584380dfe3cb2bb9facb42d248ad2a8cade",
+        "evidence": "Statement read against figureEight_borel_singularity: c0 = 3^(-1/4); asymptotics on (0,1/8]; B holomorphic on the ball of radius 2 volR = V/pi with the stated series; singular part 3/(2pi)(c0/(V/pi-z) + B(V/pi-z) log) + h for every 0<s<V/pi. J is J0 G for IsState G, equal to the integral on 0 < Re w < Re(b+1/b)/2 by state_eq_line; existence and uniqueness by exists_isState. Volume identification is cited, as the text says. Axioms: standard three."
+      },
+      {
+        "field_hash": {
+          "md": "68dc2ea2e09b",
+          "ts": "22a0e9c4e8ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab65bfed5913a6d3fc61efa4366a4ae77ab57afb",
+        "evidence": "Statement unchanged; only the Non-claims line now points to the theorem on further singularities. Same content as figureEight_borel_singularity."
+      }
+    ]
+  }
+}

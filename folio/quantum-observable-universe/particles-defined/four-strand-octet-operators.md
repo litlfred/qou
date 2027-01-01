@@ -1,5 +1,0 @@
-Let $\rho$ be the seminormal representation of $H_4(q)$ on the $(3,1)$ block, with basis the standard tableaux $T$ of shape $(3,1)$, and let $L_0,\dots,L_3$ be the Jucys--Murphy elements. A **:defterm[four-strand octet operator]{#four-strand-octet-operators}** is a nonzero traceless endomorphism $X$ of the $(3,1)$ block that is an eigenvector of $\operatorname{ad}\rho(L_k)$ for every $k$.
-
-Since $\rho(L_k)$ is diagonal with entry $q^{2c_T(k+1)}$, where $c_T(k+1)$ is the content of the cell of $T$ holding $k+1$, each matrix unit $E_{TT'}$ with $T \neq T'$ is such an operator, of eigenvalue $q^{2c_T(k+1)} - q^{2c_{T'}(k+1)}$, and each difference $E_{TT} - E_{T'T'}$ is such an operator, of eigenvalue $0$. The three tableaux of shape $(3,1)$ give six operators of the first kind and two independent ones of the second: the *four-strand octet operators*.
-
-These operators act on a block of four strands. The [gluon](#def:gluon) is a state of a strand and an antistrand. Both sets have eight independent elements, and no relation between them is proved here.
