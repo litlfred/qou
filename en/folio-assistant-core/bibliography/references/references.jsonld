@@ -27288,6 +27288,24 @@
       "dcterms:identifier": "https://gallica.bnf.fr/ark:/12148/bpt6k94887w"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/huynh-le2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the colored Jones polynomial and the Kashaev invariant",
+      "dcterms:creator": [
+        "Huynh, Vu",
+        "Lê, Thang T. Q."
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Journal of Mathematical Sciences",
+      "bibo:volume": "146",
+      "bibo:pages": "5490-5504",
+      "bibo:doi": "10.1007/s10958-007-0361-5",
+      "dcterms:identifier": "https://doi.org/10.1007/s10958-007-0361-5"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hylleraas1929",
       "@type": [
         "fabio:Work",
@@ -30587,6 +30605,45 @@
       "bibo:doi": "10.1090/S0894-0347-02-00410-1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kim-kim-yoon2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure",
+      "dcterms:creator": [
+        "Kim, Hyuk",
+        "Kim, Seonhwa",
+        "Yoon, Seokbeom"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Geometriae Dedicata",
+      "bibo:volume": "197",
+      "bibo:issue": "1",
+      "bibo:pages": "123-172",
+      "bibo:doi": "10.1007/s10711-018-0323-8",
+      "dcterms:identifier": "https://doi.org/10.1007/s10711-018-0323-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kim-kim-yoon2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Octahedral developing of knot complement II: Ptolemy coordinates and applications",
+      "dcterms:creator": [
+        "Kim, Hyuk",
+        "Kim, Seonhwa",
+        "Yoon, Seokbeom"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+      "bibo:volume": "32",
+      "bibo:issue": "9",
+      "bibo:doi": "10.1142/S0218216523500578",
+      "dcterms:identifier": "https://doi.org/10.1142/S0218216523500578"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kim-song2018",
       "@type": [
         "fabio:Work",
@@ -30608,14 +30665,17 @@
       "@id": "https://litlfred.github.io/qou/v0/references/kim2005-motivic-siegel",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
       "dcterms:creator": [
         "Kim, Minhyong"
       ],
       "dcterms:issued": "2005",
-      "dcterms:isPartOf": "Invent. Math. (UNVERIFIED)",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "161",
+      "bibo:pages": "629-656",
+      "bibo:doi": "10.1007/s00222-004-0433-9",
       "dcterms:identifier": "https://arxiv.org/abs/math/0409456"
     },
     {

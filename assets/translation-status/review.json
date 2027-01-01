@@ -642,23 +642,23 @@
       "ar": {
        "state": "machine",
        "entries": 82,
-       "translated": 16,
+       "translated": 82,
        "fuzzy": 0,
-       "hash": "37a578e617aed834"
+       "hash": "252c363f9b9f97dd"
       },
       "es": {
        "state": "machine",
        "entries": 82,
-       "translated": 16,
+       "translated": 82,
        "fuzzy": 0,
-       "hash": "b6b58b95c1abb658"
+       "hash": "f1d2efcc98ff1ba6"
       },
       "fr": {
        "state": "machine",
        "entries": 82,
-       "translated": 16,
+       "translated": 82,
        "fuzzy": 0,
-       "hash": "b6a89f671bdc0088"
+       "hash": "de2a3b9ed913c545"
       },
       "qa": {
        "state": "none",
@@ -669,16 +669,16 @@
       "ru": {
        "state": "machine",
        "entries": 82,
-       "translated": 16,
+       "translated": 82,
        "fuzzy": 0,
-       "hash": "b74372f43a3d6235"
+       "hash": "98db811b77a52704"
       },
       "zh": {
        "state": "machine",
        "entries": 82,
-       "translated": 16,
+       "translated": 82,
        "fuzzy": 0,
-       "hash": "f6c7595c6694692b"
+       "hash": "e1eb113546e7cfeb"
       }
      },
      "strings": "qou/authors-note.json"
@@ -3602,25 +3602,25 @@
      ],
      "cells": {
       "ar": {
-       "state": "empty",
+       "state": "machine",
        "entries": 2,
-       "translated": 0,
+       "translated": 2,
        "fuzzy": 0,
-       "hash": "54c76ca7e20f91ca"
+       "hash": "571835998888295b"
       },
       "es": {
-       "state": "empty",
+       "state": "machine",
        "entries": 2,
-       "translated": 0,
+       "translated": 2,
        "fuzzy": 0,
-       "hash": "36d6ce3bc2759a22"
+       "hash": "46dd8f817402aa0a"
       },
       "fr": {
-       "state": "empty",
+       "state": "machine",
        "entries": 2,
-       "translated": 0,
+       "translated": 2,
        "fuzzy": 0,
-       "hash": "2d43a9ca07ebc68f"
+       "hash": "cdbe24f587d42491"
       },
       "qa": {
        "state": "none",
@@ -3629,18 +3629,18 @@
        "fuzzy": 0
       },
       "ru": {
-       "state": "empty",
+       "state": "machine",
        "entries": 2,
-       "translated": 0,
+       "translated": 2,
        "fuzzy": 0,
-       "hash": "a06693705bf8ad30"
+       "hash": "5581e7472c08b75c"
       },
       "zh": {
-       "state": "empty",
+       "state": "machine",
        "entries": 2,
-       "translated": 0,
+       "translated": 2,
        "fuzzy": 0,
-       "hash": "75844817a8087700"
+       "hash": "1c6fac430e504068"
       }
      },
      "strings": "qou/meqou-foundations.json"

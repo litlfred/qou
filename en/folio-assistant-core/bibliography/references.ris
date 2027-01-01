@@ -8930,6 +8930,11 @@ DA  - 2017
 UR  - https://arxiv.org/abs/1712.08953
 ER  - 
 
+TY  - GEN
+ID  - arxiv-math-0510460v1
+TI  - Brunnian links, claspers and Goussarov-Vassiliev finite type invariants
+ER  - 
+
 TY  - JOUR
 ID  - bruno-etal2017
 AU  - Bruno, M.
@@ -11482,6 +11487,11 @@ VL  - 371
 IS  - 1
 DO  - 10.1090/tran/7139
 UR  - https://doi.org/10.1090/tran/7139
+ER  - 
+
+TY  - GEN
+ID  - arxiv-math-0001185v1
+TI  - Claspers and finite type invariants of links
 ER  - 
 
 TY  - JOUR
@@ -18037,6 +18047,11 @@ IS  - 25
 SP  - 253001
 DO  - 10.1103/PhysRevLett.130.253001
 UR  - https://doi.org/10.1103/PhysRevLett.130.253001
+ER  - 
+
+TY  - GEN
+ID  - arxiv-math-0510534v4
+TI  - Finite type invariants and Milnor invariants for Brunnian links
 ER  - 
 
 TY  - JOUR
@@ -26392,6 +26407,21 @@ UR  - https://gallica.bnf.fr/ark:/12148/bpt6k94887w
 ER  - 
 
 TY  - JOUR
+ID  - huynh-le2007
+AU  - Huynh, Vu
+AU  - Lê, Thang T. Q.
+TI  - On the colored Jones polynomial and the Kashaev invariant
+T2  - Journal of Mathematical Sciences
+PY  - 2007
+DA  - 2007
+VL  - 146
+SP  - 5490
+EP  - 5504
+DO  - 10.1007/s10958-007-0361-5
+UR  - https://doi.org/10.1007/s10958-007-0361-5
+ER  - 
+
+TY  - JOUR
 ID  - hylleraas1929
 AU  - Hylleraas, Egil A.
 TI  - Neue Berechnung der Energie des Heliums im Grundzustande, sowie des tiefsten Terms von Ortho-Helium
@@ -29627,6 +29657,38 @@ DO  - 10.1090/S0894-0347-02-00410-1
 ER  - 
 
 TY  - JOUR
+ID  - kim-kim-yoon2018
+AU  - Kim, Hyuk
+AU  - Kim, Seonhwa
+AU  - Yoon, Seokbeom
+TI  - Octahedral developing of knot complement I: pseudo-hyperbolic structure
+T2  - Geometriae Dedicata
+PY  - 2018
+DA  - 2018
+VL  - 197
+IS  - 1
+SP  - 123
+EP  - 172
+DO  - 10.1007/s10711-018-0323-8
+UR  - https://doi.org/10.1007/s10711-018-0323-8
+ER  - 
+
+TY  - JOUR
+ID  - kim-kim-yoon2023
+AU  - Kim, Hyuk
+AU  - Kim, Seonhwa
+AU  - Yoon, Seokbeom
+TI  - Octahedral developing of knot complement II: Ptolemy coordinates and applications
+T2  - Journal of Knot Theory and Its Ramifications
+PY  - 2023
+DA  - 2023
+VL  - 32
+IS  - 9
+DO  - 10.1142/S0218216523500578
+UR  - https://doi.org/10.1142/S0218216523500578
+ER  - 
+
+TY  - JOUR
 ID  - kim-song2018
 AU  - Kim, Jang Soo
 AU  - Song, U-Keun
@@ -29644,9 +29706,13 @@ TY  - JOUR
 ID  - kim2005-motivic-siegel
 AU  - Kim, Minhyong
 TI  - The motivic fundamental group of $\mathbb{P}^1 \setminus \{0,1,\infty\}$ and the theorem of Siegel
-T2  - Invent. Math. (UNVERIFIED)
+T2  - Inventiones Mathematicae
 PY  - 2005
 DA  - 2005
+VL  - 161
+SP  - 629
+EP  - 656
+DO  - 10.1007/s00222-004-0433-9
 UR  - https://arxiv.org/abs/math/0409456
 ER  - 
 
@@ -39389,6 +39455,18 @@ DO  - 10.1017/CBO9780511662287.008
 UR  - https://doi.org/10.1017/CBO9780511662287.008
 ER  - 
 
+TY  - GEN
+ID  - arxiv-1612.02928v3
+TI  - Octahedral developing of knot complement I: pseudo-hyperbolic structure
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1904.06622v2
+TI  - Octahedral developing of knot complement II: Ptolemy coordinates and applications
+PY  - 1904
+DA  - 1904
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-9201302v1
 AU  - October 7, 1991
@@ -39712,6 +39790,11 @@ TI  - On the asymptotic expansion of various quantum invariants III: the Resheti
 DA  - D:20241021
 UR  - https://arxiv.org/abs/2410.14661
 AB  - This is the third article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this paper, by us- ing the saddle point method developed by Ohtsuki and Yokota, we obtain an asymptotic expansion formula for the Reshetikhin-Turaev invariants of closed hyperbolic 3-manifolds obtained by doing integral q-surgery along the twist knotsKp at the root of unity e 4π√−1 r (r is odd).
+ER  - 
+
+TY  - GEN
+ID  - arxiv-math-0503296v1
+TI  - On the Colored Jones Polynomial and the Kashaev invariant
 ER  - 
 
 TY  - GEN
@@ -47954,6 +48037,11 @@ SP  - 367
 EP  - 381
 DO  - 10.1145/3372885.3373824
 UR  - https://github.com/leanprover-community/mathlib4
+ER  - 
+
+TY  - GEN
+ID  - arxiv-math-0409456v1
+TI  - The motivic fundamental group of the projective line minus three points and the theorem of Siegel
 ER  - 
 
 TY  - GEN

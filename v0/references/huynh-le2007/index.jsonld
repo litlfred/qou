@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/huynh-le2007",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the colored Jones polynomial and the Kashaev invariant",
+  "dcterms:creator": [
+    "Huynh, Vu",
+    "Lê, Thang T. Q."
+  ],
+  "dcterms:issued": "2007",
+  "dcterms:isPartOf": "Journal of Mathematical Sciences",
+  "bibo:volume": "146",
+  "bibo:pages": "5490-5504",
+  "bibo:doi": "10.1007/s10958-007-0361-5",
+  "dcterms:identifier": "https://doi.org/10.1007/s10958-007-0361-5"
+}

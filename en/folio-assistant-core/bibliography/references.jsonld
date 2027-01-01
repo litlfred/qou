@@ -12123,6 +12123,16 @@
       "dcterms:identifier": "https://arxiv.org/abs/1712.08953"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0510460v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Brunnian links, claspers and Goussarov-Vassiliev finite type invariants",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0510460v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0510460v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bruno-etal2017",
       "@type": [
         "fabio:Work",
@@ -15501,6 +15511,16 @@
       "bibo:issue": "1",
       "bibo:doi": "10.1090/tran/7139",
       "dcterms:identifier": "https://doi.org/10.1090/tran/7139"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0001185v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Claspers and finite type invariants of links",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0001185v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0001185v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bq28-r2r7",
@@ -24276,6 +24296,16 @@
       "bibo:pages": "253001",
       "bibo:doi": "10.1103/PhysRevLett.130.253001",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.130.253001"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0510534v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Finite type invariants and Milnor invariants for Brunnian links",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0510534v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0510534v4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0806.3105v3",
@@ -35392,6 +35422,24 @@
       "dcterms:identifier": "https://gallica.bnf.fr/ark:/12148/bpt6k94887w"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/huynh-le2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the colored Jones polynomial and the Kashaev invariant",
+      "dcterms:creator": [
+        "Huynh, Vu",
+        "Lê, Thang T. Q."
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Journal of Mathematical Sciences",
+      "bibo:volume": "146",
+      "bibo:pages": "5490-5504",
+      "bibo:doi": "10.1007/s10958-007-0361-5",
+      "dcterms:identifier": "https://doi.org/10.1007/s10958-007-0361-5"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hylleraas1929",
       "@type": [
         "fabio:Work",
@@ -39785,6 +39833,45 @@
       "bibo:doi": "10.1090/S0894-0347-02-00410-1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kim-kim-yoon2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure",
+      "dcterms:creator": [
+        "Kim, Hyuk",
+        "Kim, Seonhwa",
+        "Yoon, Seokbeom"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Geometriae Dedicata",
+      "bibo:volume": "197",
+      "bibo:issue": "1",
+      "bibo:pages": "123-172",
+      "bibo:doi": "10.1007/s10711-018-0323-8",
+      "dcterms:identifier": "https://doi.org/10.1007/s10711-018-0323-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kim-kim-yoon2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Octahedral developing of knot complement II: Ptolemy coordinates and applications",
+      "dcterms:creator": [
+        "Kim, Hyuk",
+        "Kim, Seonhwa",
+        "Yoon, Seokbeom"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+      "bibo:volume": "32",
+      "bibo:issue": "9",
+      "bibo:doi": "10.1142/S0218216523500578",
+      "dcterms:identifier": "https://doi.org/10.1142/S0218216523500578"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kim-song2018",
       "@type": [
         "fabio:Work",
@@ -39806,14 +39893,17 @@
       "@id": "https://litlfred.github.io/qou/v0/references/kim2005-motivic-siegel",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
       "dcterms:creator": [
         "Kim, Minhyong"
       ],
       "dcterms:issued": "2005",
-      "dcterms:isPartOf": "Invent. Math. (UNVERIFIED)",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "161",
+      "bibo:pages": "629-656",
+      "bibo:doi": "10.1007/s00222-004-0433-9",
       "dcterms:identifier": "https://arxiv.org/abs/math/0409456"
     },
     {
@@ -52969,6 +53059,27 @@
       "dcterms:identifier": "https://doi.org/10.1017/CBO9780511662287.008"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1612.02928v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1612.02928v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1612.02928v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1904.06622v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Octahedral developing of knot complement II: Ptolemy coordinates and applications",
+      "dcterms:issued": "1904",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1904.06622v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1904.06622v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9201302v1",
       "@type": [
         "fabio:Work",
@@ -53424,6 +53535,16 @@
       "dcterms:abstract": "This is the third article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this paper, by us- ing the saddle point method developed by Ohtsuki and Yokota, we obtain an asymptotic expansion formula for the Reshetikhin-Turaev invariants of closed hyperbolic 3-manifolds obtained by doing integral q-surgery along the twist knotsKp at the root of unity e 4π√−1 r (r is odd).",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2410.14661v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2410.14661v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0503296v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "On the Colored Jones Polynomial and the Kashaev invariant",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0503296v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0503296v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9405030v2",
@@ -64790,6 +64911,16 @@
       "bibo:pages": "367-381",
       "bibo:doi": "10.1145/3372885.3373824",
       "dcterms:identifier": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0409456v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The motivic fundamental group of the projective line minus three points and the theorem of Siegel",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0409456v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0409456v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/doty-giaquinto2022-partial-tl",

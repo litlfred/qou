@@ -1,0 +1,126 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0409456v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0409456v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "3"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "3"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "3"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "3"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "4"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "5"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "7"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "10"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "12"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "13"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "15"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "16"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "17"
+   },
+   {
+    "claim": "arxiv-math-0409456v1#section:3",
+    "kind": "section",
+    "status": "none",
+    "number": "3",
+    "pages": "14-19"
+   }
+  ],
+  "tally": {
+   "none": 14
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
+  "reference": "kim2005-motivic-siegel",
+  "authors": [
+   "Minhyong Kim"
+  ],
+  "issued": "2005",
+  "container": "Inventiones Mathematicae",
+  "url": "https://arxiv.org/abs/math/0409456"
+ }
+}

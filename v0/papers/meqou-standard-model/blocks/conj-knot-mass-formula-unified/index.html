@@ -26,10 +26,12 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-frobenius-codim-universal",
     "papers/meqou-standard-model/blocks/conj-knot-factor-frobenius-pairing",
-    "papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf"
+    "papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf",
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero"
   ],
   "cites": [
-    "references/kassel1995"
+    "references/kassel1995",
+    "references/codata2022"
   ],
   "tags": [
     "mass",
@@ -78,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/conj-knot-mass-formula-unified</code></p>
 <p>Read it in context: <a href="../../../../../en/meqou-standard-model/#conj:knot-mass-formula-unified">en/meqou-standard-model/#conj:knot-mass-formula-unified</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture 11.252</span> <strong>Unified mass formula: tower + Frobenius co-Casimir correction.</strong> <em>The categorical mass of the vortex <code class="language-math math-inline">\varrho</code> is exactly:</em></p>
+<p><span class="fa-block-kind">Conjecture 11.252</span> <strong>Unified mass formula: tower + Frobenius co-Casimir correction.</strong> <em>The categorical mass of the vortex <code class="language-math math-inline">\varrho</code> is:</em></p>
 <pre><code class="language-math math-display">  \boxed{
     \mathfrak{m}(\varrho)
     \;=\;
@@ -93,6 +95,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>where <code class="language-math math-inline">\mathrm{Li}_2^q(z)</code> is the symmetric q-dilogarithm. This integrates the Briggs–Klein expansion over each resolved defect.</em></p>
 <p>The descended piece evaluates the basic topological trace. The <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:brane">brane</a> tower resolves the computational cost of the braid diagram. The Frobenius co-Casimir accounts for the <a class="refterm" href="../../../../../en/meqou-standard-model/#term-meqou-annexes:aether">aether</a>'s universal algebra representation overhead.</p>
 <p>The terms <code class="language-math math-inline">-\mathrm{Li}_2^q(-|\hat V_i|)</code> contain an absolute value, so they are archimedean. The tower is <a href="../../../../../en/meqou-standard-model/#ident:mass-endomorphism-tower">not invariant under conjugation or the Markov moves</a>.</p>
+<p><strong>Comparison with measurement.</strong> For the proton the formula falls far short of the measured mass. Evaluated on the full-channel volumes, its three terms give <code class="language-math math-inline">\mathfrak{m}(\varrho_{\mathfrak{p}})/m_e \approx 4.64</code>, against <code class="language-math math-inline">m_{\mathfrak{p}}/m_e \approx 1836.15</code> <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>: too small by a factor of about <code class="language-math math-inline">396</code>. The mass used in the paper is the closed braid trace, with no geometric factor (<a href="../../../../../en/meqou-geometry-and-mass/index.html#prop:braid-trace-never-zero">the braid trace is never zero</a>); the formula above is a separate conjecture and is not that mass.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -103,8 +106,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:knot-mass-formula-unified</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Unified mass formula: tower + Frobenius co-Casimir correction</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-frobenius-codim-universal</li><li>papers/meqou-standard-model/blocks/conj-knot-factor-frobenius-pairing</li><li>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</li></ul></dd>
-<dt>cites</dt><dd>references/kassel1995</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-frobenius-codim-universal</li><li>papers/meqou-standard-model/blocks/conj-knot-factor-frobenius-pairing</li><li>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</li><li>papers/meqou-geometry-and-mass/blocks/prop-braid-trace-never-zero</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/codata2022</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>knot</li><li>vortex</li><li>frobenius</li><li>co-casimir</li><li>tower</li><li>unified-formula</li><li>universal</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.knot_mass_unified</dd>
 <dt>text</dt><dd>knot-mass-formula-unified.md</dd>

@@ -17995,6 +17995,11 @@
     "note": "arXiv:1712.08953 [math.RT]. Preprint; no journal reference or DOI added (not verified). Held at library/arxiv-1712.08953v1/. Cited by key [brundan2017] in 13 QOU/OrientedSkein Lean docstrings, which had no reference entry until now. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
   },
   {
+    "id": "arxiv-math-0510460v1",
+    "type": "document",
+    "title": "Brunnian links, claspers and Goussarov-Vassiliev finite type invariants"
+  },
+  {
     "id": "bruno-etal2017",
     "type": "article-journal",
     "title": "The strong coupling from a nonperturbative determination of the Λ parameter in three-flavor QCD",
@@ -23297,6 +23302,11 @@
     "DOI": "10.1090/tran/7139",
     "URL": "https://doi.org/10.1090/tran/7139",
     "number": "arXiv:1506.01371"
+  },
+  {
+    "id": "arxiv-math-0001185v1",
+    "type": "document",
+    "title": "Claspers and finite type invariants of links"
   },
   {
     "id": "bq28-r2r7",
@@ -36605,6 +36615,11 @@
     "page": "253001",
     "DOI": "10.1103/PhysRevLett.130.253001",
     "URL": "https://doi.org/10.1103/PhysRevLett.130.253001"
+  },
+  {
+    "id": "arxiv-math-0510534v4",
+    "type": "document",
+    "title": "Finite type invariants and Milnor invariants for Brunnian links"
   },
   {
     "id": "arxiv-0806.3105v3",
@@ -53636,6 +53651,34 @@
     "note": "Pieter van der Aa, Leiden (1690; completed 1678). Formulates Huygens's wavefront envelope construction from spherical and spheroidal secondary wavelets, including double refraction in Iceland spar; grounds the classical limit of `ex:photon-wavefront` and `rem:wavefront-propagation`."
   },
   {
+    "id": "huynh-le2007",
+    "type": "article-journal",
+    "title": "On the colored Jones polynomial and the Kashaev invariant",
+    "author": [
+      {
+        "family": "Huynh",
+        "given": "Vu"
+      },
+      {
+        "family": "Lê",
+        "given": "Thang T. Q."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Sciences",
+    "volume": "146",
+    "page": "5490-5504",
+    "DOI": "10.1007/s10958-007-0361-5",
+    "URL": "https://doi.org/10.1007/s10958-007-0361-5",
+    "note": "arXiv:math/0503296. Metadata from the Crossref record (J. Math. Sci. 146 (2007) 5490-5504) and the arXiv API record. Referenced (fair-use) entry at library/arxiv-math-0503296v1/ (arXiv v1); licence http://arxiv.org/licenses/assumed-1991-2003/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-31 for the mass-tower work (Theorem 1: colored Jones polynomial as the inverse quantum determinant of the deformed Burau matrix)."
+  },
+  {
     "id": "hylleraas1929",
     "type": "article-journal",
     "title": "Neue Berechnung der Energie des Heliums im Grundzustande, sowie des tiefsten Terms von Ortho-Helium",
@@ -60048,6 +60091,71 @@
     "note": "With Appendix 1 by Dinakar Ramakrishnan and Appendix 2 by Henry H. Kim and Peter Sarnak; the bound 975/4096 towards Selberg's eigenvalue conjecture is in Appendix 2."
   },
   {
+    "id": "kim-kim-yoon2018",
+    "type": "article-journal",
+    "title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure",
+    "author": [
+      {
+        "family": "Kim",
+        "given": "Hyuk"
+      },
+      {
+        "family": "Kim",
+        "given": "Seonhwa"
+      },
+      {
+        "family": "Yoon",
+        "given": "Seokbeom"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Geometriae Dedicata",
+    "volume": "197",
+    "issue": "1",
+    "page": "123-172",
+    "DOI": "10.1007/s10711-018-0323-8",
+    "URL": "https://doi.org/10.1007/s10711-018-0323-8",
+    "note": "arXiv:1612.02928. Metadata from the Crossref and arXiv API records. Referenced (fair-use) entry at library/arxiv-1612.02928v3/ (arXiv v3); licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-31 for the mass-tower work (Theorems 5.8 and 5.14: meridian and longitude holonomy from crossing and segment labels; cusp shape)."
+  },
+  {
+    "id": "kim-kim-yoon2023",
+    "type": "article-journal",
+    "title": "Octahedral developing of knot complement II: Ptolemy coordinates and applications",
+    "author": [
+      {
+        "family": "Kim",
+        "given": "Hyuk"
+      },
+      {
+        "family": "Kim",
+        "given": "Seonhwa"
+      },
+      {
+        "family": "Yoon",
+        "given": "Seokbeom"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Journal of Knot Theory and Its Ramifications",
+    "volume": "32",
+    "issue": "9",
+    "DOI": "10.1142/S0218216523500578",
+    "URL": "https://doi.org/10.1142/S0218216523500578",
+    "note": "arXiv:1904.06622. Article number 2350057. Metadata from the Crossref and arXiv API records. Referenced (fair-use) entry at library/arxiv-1904.06622v2/ (arXiv v2); licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-31 for the mass-tower work (Ptolemy coordinates of the octahedral triangulations)."
+  },
+  {
     "id": "kim-song2018",
     "type": "article-journal",
     "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
@@ -60077,7 +60185,7 @@
   },
   {
     "id": "kim2005-motivic-siegel",
-    "type": "article",
+    "type": "article-journal",
     "title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
     "author": [
       {
@@ -60092,10 +60200,13 @@
         ]
       ]
     },
-    "container-title": "Invent. Math. (UNVERIFIED)",
+    "container-title": "Inventiones Mathematicae",
+    "volume": "161",
+    "page": "629-656",
+    "DOI": "10.1007/s00222-004-0433-9",
     "URL": "https://arxiv.org/abs/math/0409456",
     "number": "arXiv:math/0409456",
-    "note": "ACCESS: arXiv open page; licence of the arXiv copy not checked (arxiv.org blocked from this container; the uploaded copy prints none). Read 2026-12-13 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (authors, title, year and arXiv number are from the PDF itself). Depth: introduction and statement read; proofs skimmed. Verdict: a π1 (unipotent étale/de Rham/crystalline) proof of Siegel's finiteness of S-integral points of P^1∖{0,1,∞}, i.e. finiteness of the S-unit equation; Coleman polylogarithms as functions on the fundamental group. Gives finiteness only: it does not compute X(Z[1/2]) = {−1, 2, 1/2} (that case is Dan-Cohen–Wewers) and cannot select a weight for a physical term. Supports the citation in the N43 thrice-punctured-line note; nothing wired."
+    "note": "arXiv:math/0409456. Venue, volume, pages and DOI from the Crossref record (Invent. Math. 161 (2005) 629-656), read 2026-12-31. Referenced (fair-use) entry at library/arxiv-math-0409456v1/ (arXiv v1); licence http://arxiv.org/licenses/assumed-1991-2003/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Result index records §3 (the non-abelian method of Chabauty), Proposition 4 (unipotent Albanese map = solution of the p-adic KZ equation) and Theorem 1 (linear independence of its Coleman-function coefficients). Earlier reading (2026-12-13): a π1 proof of Siegel's finiteness of S-integral points of P^1∖{0,1,∞}; gives finiteness only, does not compute X(Z[1/2]) and cannot select a weight for a physical term. Supports the citation in the N43 thrice-punctured-line note."
   },
   {
     "id": "kim2020-arith-cs1",
@@ -81081,6 +81192,23 @@
     "note": "verified 2026-12-27 on the Cambridge Core chapter page (title, author, book, editors, pages 119-172, print 1989, DOI). The Lean site says LMS Lecture Note Series 136 (1988); the series number was not on the page and is left out. The key keeps its 1987 label."
   },
   {
+    "id": "arxiv-1612.02928v3",
+    "type": "document",
+    "title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure"
+  },
+  {
+    "id": "arxiv-1904.06622v2",
+    "type": "document",
+    "title": "Octahedral developing of knot complement II: Ptolemy coordinates and applications",
+    "issued": {
+      "date-parts": [
+        [
+          1904
+        ]
+      ]
+    }
+  },
+  {
     "id": "arxiv-math-9201302v1",
     "type": "article-journal",
     "title": "The Quantum G_2 Link Invariant",
@@ -81689,6 +81817,11 @@
     "URL": "https://arxiv.org/abs/2410.14661",
     "abstract": "This is the third article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this paper, by us- ing the saddle point method developed by Ohtsuki and Yokota, we obtain an asymptotic expansion formula for the Reshetikhin-Turaev invariants of closed hyperbolic 3-manifolds obtained by doing integral q-surgery along the twist knotsKp at the root of unity e 4π√−1 r (r is odd).",
     "note": "arXiv:2410.14661"
+  },
+  {
+    "id": "arxiv-math-0503296v1",
+    "type": "document",
+    "title": "On the Colored Jones Polynomial and the Kashaev invariant"
   },
   {
     "id": "arxiv-hep-th-9405030v2",
@@ -97742,6 +97875,11 @@
     "DOI": "10.1145/3372885.3373824",
     "URL": "https://github.com/leanprover-community/mathlib4",
     "note": "Knowledge-graph source for the glossary: a glossary term whose formal definition is a Mathlib declaration links it through folio/<paper>/glossary-lean-links.json, and the link resolves at https://leanprover-community.github.io/mathlib4_docs/. Checked by scripts/glossary-coverage-qa.py."
+  },
+  {
+    "id": "arxiv-math-0409456v1",
+    "type": "document",
+    "title": "The motivic fundamental group of the projective line minus three points and the theorem of Siegel"
   },
   {
     "id": "doty-giaquinto2022-partial-tl",

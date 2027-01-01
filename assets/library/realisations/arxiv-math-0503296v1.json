@@ -1,0 +1,113 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0503296v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0503296v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "3"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "4"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#proposition:0.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "0.2",
+    "pages": "5"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#proposition:1.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1",
+    "pages": "6"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#lemma:1.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3",
+    "pages": "8"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#lemma:1.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.4",
+    "pages": "8"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#proposition:1.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.6",
+    "pages": "10"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#lemma:1.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.7",
+    "pages": "10"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#lemma:1.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.8",
+    "pages": "11"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "11"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "12"
+   },
+   {
+    "claim": "arxiv-math-0503296v1#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "12"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the colored Jones polynomial and the Kashaev invariant",
+  "reference": "huynh-le2007",
+  "authors": [
+   "Vu Huynh",
+   "Thang T. Q. Lê"
+  ],
+  "issued": "2007",
+  "container": "Journal of Mathematical Sciences",
+  "url": "https://doi.org/10.1007/s10958-007-0361-5"
+ }
+}

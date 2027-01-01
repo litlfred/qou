@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/kim-kim-yoon2018",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure",
+  "dcterms:creator": [
+    "Kim, Hyuk",
+    "Kim, Seonhwa",
+    "Yoon, Seokbeom"
+  ],
+  "dcterms:issued": "2018",
+  "dcterms:isPartOf": "Geometriae Dedicata",
+  "bibo:volume": "197",
+  "bibo:issue": "1",
+  "bibo:pages": "123-172",
+  "bibo:doi": "10.1007/s10711-018-0323-8",
+  "dcterms:identifier": "https://doi.org/10.1007/s10711-018-0323-8"
+}

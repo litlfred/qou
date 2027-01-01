@@ -21741,6 +21741,21 @@ UR  - https://gallica.bnf.fr/ark:/12148/bpt6k94887w
 ER  - 
 
 TY  - JOUR
+ID  - huynh-le2007
+AU  - Huynh, Vu
+AU  - Lê, Thang T. Q.
+TI  - On the colored Jones polynomial and the Kashaev invariant
+T2  - Journal of Mathematical Sciences
+PY  - 2007
+DA  - 2007
+VL  - 146
+SP  - 5490
+EP  - 5504
+DO  - 10.1007/s10958-007-0361-5
+UR  - https://doi.org/10.1007/s10958-007-0361-5
+ER  - 
+
+TY  - JOUR
 ID  - hylleraas1929
 AU  - Hylleraas, Egil A.
 TI  - Neue Berechnung der Energie des Heliums im Grundzustande, sowie des tiefsten Terms von Ortho-Helium
@@ -24353,6 +24368,38 @@ DO  - 10.1090/S0894-0347-02-00410-1
 ER  - 
 
 TY  - JOUR
+ID  - kim-kim-yoon2018
+AU  - Kim, Hyuk
+AU  - Kim, Seonhwa
+AU  - Yoon, Seokbeom
+TI  - Octahedral developing of knot complement I: pseudo-hyperbolic structure
+T2  - Geometriae Dedicata
+PY  - 2018
+DA  - 2018
+VL  - 197
+IS  - 1
+SP  - 123
+EP  - 172
+DO  - 10.1007/s10711-018-0323-8
+UR  - https://doi.org/10.1007/s10711-018-0323-8
+ER  - 
+
+TY  - JOUR
+ID  - kim-kim-yoon2023
+AU  - Kim, Hyuk
+AU  - Kim, Seonhwa
+AU  - Yoon, Seokbeom
+TI  - Octahedral developing of knot complement II: Ptolemy coordinates and applications
+T2  - Journal of Knot Theory and Its Ramifications
+PY  - 2023
+DA  - 2023
+VL  - 32
+IS  - 9
+DO  - 10.1142/S0218216523500578
+UR  - https://doi.org/10.1142/S0218216523500578
+ER  - 
+
+TY  - JOUR
 ID  - kim-song2018
 AU  - Kim, Jang Soo
 AU  - Song, U-Keun
@@ -24370,9 +24417,13 @@ TY  - JOUR
 ID  - kim2005-motivic-siegel
 AU  - Kim, Minhyong
 TI  - The motivic fundamental group of $\mathbb{P}^1 \setminus \{0,1,\infty\}$ and the theorem of Siegel
-T2  - Invent. Math. (UNVERIFIED)
+T2  - Inventiones Mathematicae
 PY  - 2005
 DA  - 2005
+VL  - 161
+SP  - 629
+EP  - 656
+DO  - 10.1007/s00222-004-0433-9
 UR  - https://arxiv.org/abs/math/0409456
 ER  - 
 

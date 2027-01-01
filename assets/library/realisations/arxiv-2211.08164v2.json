@@ -92,22 +92,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
+     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/quantum-observable-universe/lean/QOU/MathlibExt/RiemannHurwitz"
     },
     {
      "path": "folio/meqou-geometry-and-mass/brings-surface",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/meqou-geometry-and-mass/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/meqou-geometry-and-mass/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/9fa48f5e693ca45650963d74ff4302a08536ccee/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     }
    ]
   }

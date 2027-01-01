@@ -1,0 +1,30 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0001185v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0001185v1#definition:2.5",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.5"
+   },
+   {
+    "claim": "arxiv-math-0001185v1#proposition:7.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.4"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

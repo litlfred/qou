@@ -7221,8 +7221,8 @@
         },
         {
           "path": "meqou-annexes/appendix-standard-model/extensivity-details.md",
-          "bytes": 1954,
-          "size": "1.9 KB"
+          "bytes": 1999,
+          "size": "2.0 KB"
         },
         {
           "path": "meqou-annexes/appendix-standard-model/extensivity-details.ts",
@@ -8026,8 +8026,8 @@
         },
         {
           "path": "meqou-annexes/appendix-standard-model/lepton-ladder-details.md",
-          "bytes": 8826,
-          "size": "8.6 KB"
+          "bytes": 8976,
+          "size": "8.8 KB"
         },
         {
           "path": "meqou-annexes/appendix-standard-model/lepton-ladder-details.ts",
@@ -14211,7 +14211,7 @@
         },
         {
           "path": "meqou-annexes/notation/definition-index.md",
-          "bytes": 873693,
+          "bytes": 873695,
           "size": "853.2 KB"
         },
         {
@@ -14741,18 +14741,18 @@
         },
         {
           "path": "meqou-annexes/notation/glossary-estimate-status.jsonld",
-          "bytes": 994,
-          "size": "994 B"
+          "bytes": 1034,
+          "size": "1.0 KB"
         },
         {
           "path": "meqou-annexes/notation/glossary-estimate-status.md",
-          "bytes": 3285,
-          "size": "3.2 KB"
+          "bytes": 3640,
+          "size": "3.6 KB"
         },
         {
           "path": "meqou-annexes/notation/glossary-estimate-status.ts",
-          "bytes": 1346,
-          "size": "1.3 KB"
+          "bytes": 1785,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-annexes/notation/glossary-exact-pairing.jsonld",
@@ -16666,7 +16666,7 @@
         },
         {
           "path": "meqou-annexes/notation/volume-index-2.md",
-          "bytes": 60137,
+          "bytes": 60139,
           "size": "58.7 KB"
         },
         {
@@ -32866,8 +32866,8 @@
         },
         {
           "path": "meqou-foundations/dynamics-of-the-vacuum/covariant-q-laplacian-central.jsonld",
-          "bytes": 915,
-          "size": "915 B"
+          "bytes": 930,
+          "size": "930 B"
         },
         {
           "path": "meqou-foundations/dynamics-of-the-vacuum/covariant-q-laplacian-central.md",
@@ -32881,8 +32881,8 @@
         },
         {
           "path": "meqou-foundations/dynamics-of-the-vacuum/covariant-q-laplacian-central.ts",
-          "bytes": 796,
-          "size": "796 B"
+          "bytes": 806,
+          "size": "806 B"
         },
         {
           "path": "meqou-foundations/dynamics-of-the-vacuum/covariant-q-laplacian.jsonld",
@@ -34761,18 +34761,18 @@
         },
         {
           "path": "meqou-foundations/introduction/intro-named-choices.jsonld",
-          "bytes": 1011,
-          "size": "1011 B"
+          "bytes": 1035,
+          "size": "1.0 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-named-choices.md",
-          "bytes": 12105,
-          "size": "11.8 KB"
+          "bytes": 13338,
+          "size": "13.0 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-named-choices.ts",
-          "bytes": 86156,
-          "size": "84.1 KB"
+          "bytes": 87087,
+          "size": "85.0 KB"
         },
         {
           "path": "meqou-foundations/introduction/intro-observation-as-cut.jsonld",
@@ -35201,8 +35201,8 @@
         },
         {
           "path": "meqou-foundations/lifting-and-descent/brane-boundary-exceptional-object.md",
-          "bytes": 665,
-          "size": "665 B"
+          "bytes": 1378,
+          "size": "1.3 KB"
         },
         {
           "path": "meqou-foundations/lifting-and-descent/brane-boundary-exceptional-object.ts",
@@ -35871,7 +35871,7 @@
         },
         {
           "path": "meqou-foundations/lifting-and-descent/descent-intro.md",
-          "bytes": 1516,
+          "bytes": 1549,
           "size": "1.5 KB"
         },
         {
@@ -66011,8 +66011,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-identity-C.md",
-          "bytes": 1614,
-          "size": "1.6 KB"
+          "bytes": 1690,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-identity-C.ts",
@@ -66786,7 +66786,7 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/qbeta-per-block-chi-closed-forms.md",
-          "bytes": 4067,
+          "bytes": 4142,
           "size": "4.0 KB"
         },
         {
@@ -69631,13 +69631,13 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/madelung-fluid.md",
-          "bytes": 4095,
-          "size": "4.0 KB"
+          "bytes": 3747,
+          "size": "3.7 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/madelung-fluid.ts",
-          "bytes": 881,
-          "size": "881 B"
+          "bytes": 1301,
+          "size": "1.3 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/mechanics-of-the-aether-chapter-thread.jsonld",
@@ -81756,8 +81756,8 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.jsonld",
-          "bytes": 996,
-          "size": "996 B"
+          "bytes": 1013,
+          "size": "1013 B"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.md",
@@ -81771,7 +81771,7 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.ts",
-          "bytes": 1398,
+          "bytes": 1437,
           "size": "1.4 KB"
         },
         {
@@ -85551,8 +85551,8 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/torus-link-t2n-genus.jsonld",
-          "bytes": 920,
-          "size": "920 B"
+          "bytes": 929,
+          "size": "929 B"
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/torus-link-t2n-genus.md",
@@ -85566,7 +85566,7 @@
         },
         {
           "path": "meqou-standard-model/knots-particles-confinement/torus-link-t2n-genus.ts",
-          "bytes": 1116,
+          "bytes": 1125,
           "size": "1.1 KB"
         },
         {
@@ -86196,18 +86196,18 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.jsonld",
-          "bytes": 1563,
+          "bytes": 1568,
           "size": "1.5 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md",
-          "bytes": 8293,
-          "size": "8.1 KB"
+          "bytes": 8166,
+          "size": "8.0 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.ts",
-          "bytes": 837,
-          "size": "837 B"
+          "bytes": 842,
+          "size": "842 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/atomic-q-reeb-universal-rho.jsonld",
@@ -87216,7 +87216,7 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/conj-rho-k-pair-gen-canonical-form.jsonld",
-          "bytes": 1354,
+          "bytes": 1375,
           "size": "1.3 KB"
         },
         {
@@ -87226,12 +87226,12 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/conj-rho-k-pair-gen-canonical-form.md",
-          "bytes": 5065,
-          "size": "4.9 KB"
+          "bytes": 5174,
+          "size": "5.1 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/conj-rho-k-pair-gen-canonical-form.ts",
-          "bytes": 5590,
+          "bytes": 5611,
           "size": "5.5 KB"
         },
         {
@@ -89271,13 +89271,13 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/habiro-pochhammer-bridge.jsonld",
-          "bytes": 1004,
-          "size": "1004 B"
+          "bytes": 1015,
+          "size": "1015 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/habiro-pochhammer-bridge.lean",
-          "bytes": 1200,
-          "size": "1.2 KB"
+          "bytes": 6034,
+          "size": "5.9 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/habiro-pochhammer-bridge.md",
@@ -89291,8 +89291,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/habiro-pochhammer-bridge.ts",
-          "bytes": 571,
-          "size": "571 B"
+          "bytes": 608,
+          "size": "608 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/habiro-precision-ladder-equivalence-context.jsonld",
@@ -90546,8 +90546,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/knot-mass-formula-unified.jsonld",
-          "bytes": 1034,
-          "size": "1.0 KB"
+          "bytes": 1136,
+          "size": "1.1 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/knot-mass-formula-unified.lean",
@@ -90556,12 +90556,12 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/knot-mass-formula-unified.md",
-          "bytes": 1196,
-          "size": "1.2 KB"
+          "bytes": 1741,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/knot-mass-formula-unified.ts",
-          "bytes": 1194,
+          "bytes": 1267,
           "size": "1.2 KB"
         },
         {
@@ -91021,8 +91021,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/markov-trace-ratio-exact.lean",
-          "bytes": 2943,
-          "size": "2.9 KB"
+          "bytes": 842,
+          "size": "842 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/markov-trace-ratio-exact.md",
@@ -91036,8 +91036,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/markov-trace-ratio-exact.ts",
-          "bytes": 589,
-          "size": "589 B"
+          "bytes": 615,
+          "size": "615 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/markov-weight-vanishing-order-proof.jsonld",
@@ -91451,18 +91451,18 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mass-tower-colour-fidelity.jsonld",
-          "bytes": 867,
-          "size": "867 B"
+          "bytes": 869,
+          "size": "869 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mass-tower-colour-fidelity.md",
-          "bytes": 9106,
-          "size": "8.9 KB"
+          "bytes": 9673,
+          "size": "9.4 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mass-tower-colour-fidelity.ts",
-          "bytes": 14106,
-          "size": "13.8 KB"
+          "bytes": 15096,
+          "size": "14.7 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mass-tower-exact-chain-trace.jsonld",
@@ -91501,7 +91501,7 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mass-tower-su-q2-valued.md",
-          "bytes": 1957,
+          "bytes": 1960,
           "size": "1.9 KB"
         },
         {
@@ -91566,7 +91566,7 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect-proof.md",
-          "bytes": 2851,
+          "bytes": 2885,
           "size": "2.8 KB"
         },
         {
@@ -91671,17 +91671,17 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mtower-assumed-principles.jsonld",
-          "bytes": 877,
-          "size": "877 B"
+          "bytes": 879,
+          "size": "879 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mtower-assumed-principles.md",
-          "bytes": 9916,
-          "size": "9.7 KB"
+          "bytes": 10039,
+          "size": "9.8 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mtower-assumed-principles.ts",
-          "bytes": 8388,
+          "bytes": 8390,
           "size": "8.2 KB"
         },
         {
@@ -91706,8 +91706,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mtower-framed-colour-k0-states-intro.md",
-          "bytes": 1785,
-          "size": "1.7 KB"
+          "bytes": 1805,
+          "size": "1.8 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/mtower-framed-colour-k0-states-intro.ts",
@@ -92271,7 +92271,7 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/nucleon-colour-trace-habiro.md",
-          "bytes": 1531,
+          "bytes": 1533,
           "size": "1.5 KB"
         },
         {
@@ -93541,8 +93541,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.md",
-          "bytes": 1985,
-          "size": "1.9 KB"
+          "bytes": 2006,
+          "size": "2.0 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.ts",
@@ -93571,8 +93571,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-table2-data.md",
-          "bytes": 834,
-          "size": "834 B"
+          "bytes": 838,
+          "size": "838 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-table2-data.ts",
@@ -93591,7 +93591,7 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.md",
-          "bytes": 5411,
+          "bytes": 5442,
           "size": "5.3 KB"
         },
         {
@@ -93931,8 +93931,8 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/slot-cost.md",
-          "bytes": 910,
-          "size": "910 B"
+          "bytes": 912,
+          "size": "912 B"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/slot-cost.ts",
@@ -117261,8 +117261,8 @@
         },
         {
           "path": "meqou-standard-model/particles-defined/lepton-mass-rule-loop-form-proof.jsonld",
-          "bytes": 726,
-          "size": "726 B"
+          "bytes": 750,
+          "size": "750 B"
         },
         {
           "path": "meqou-standard-model/particles-defined/lepton-mass-rule-loop-form-proof.md",
@@ -117276,7 +117276,7 @@
         },
         {
           "path": "meqou-standard-model/particles-defined/lepton-mass-rule-loop-form.jsonld",
-          "bytes": 1107,
+          "bytes": 1116,
           "size": "1.1 KB"
         },
         {
@@ -117291,7 +117291,7 @@
         },
         {
           "path": "meqou-standard-model/particles-defined/lepton-mass-rule-loop-form.ts",
-          "bytes": 1505,
+          "bytes": 1536,
           "size": "1.5 KB"
         },
         {
@@ -125141,8 +125141,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/QuantumSl2CovariantLaplacianEnd.lean",
-          "bytes": 18338,
-          "size": "17.9 KB"
+          "bytes": 19147,
+          "size": "18.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/QuantumSl2CrossingEnd.lean",
@@ -147901,7 +147901,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1139595,
+          "bytes": 1139795,
           "size": "1.1 MB"
         },
         {
@@ -148398,6 +148398,16 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/CitedBorromeanConnectedSumAndCoendRibbon.lean",
           "bytes": 150035,
           "size": "146.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/Clasper/CommutatorTree.lean",
+          "bytes": 13512,
+          "size": "13.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/Clasper/FilteredUnits.lean",
+          "bytes": 7166,
+          "size": "7.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ClosedFormInterfaceFactors.lean",
@@ -149161,8 +149171,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GenBraid/GenusFormula.lean",
-          "bytes": 14593,
-          "size": "14.3 KB"
+          "bytes": 16868,
+          "size": "16.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GenBraid/HadronTrefoil.lean",
@@ -152190,6 +152200,11 @@
           "size": "7.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringCodeLogicalDimension.lean",
+          "bytes": 16097,
+          "size": "15.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringCone.lean",
           "bytes": 24809,
           "size": "24.2 KB"
@@ -152648,6 +152663,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ColourCubicIso50a1.lean",
           "bytes": 3815,
           "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/ColourCubicPairCoordinates.lean",
+          "bytes": 6620,
+          "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/ColourNeutralityGrading.lean",
@@ -161711,8 +161731,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Foundations/CitedRatioCourantAndVol12ConjecturesFormalizationBridge.lean",
-          "bytes": 27186,
-          "size": "26.5 KB"
+          "bytes": 27308,
+          "size": "26.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Foundations/FiveRootsPullbackDualAndStrangulationBridge.lean",
@@ -162905,6 +162925,11 @@
           "size": "367 B"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/LiftingDescent/HeisenbergIteratedIntegral.lean",
+          "bytes": 2584,
+          "size": "2.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/JetLevelTrace.lean",
           "bytes": 12135,
           "size": "11.9 KB"
@@ -163143,6 +163168,11 @@
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/TwistedEquivalence.lean",
           "bytes": 15989,
           "size": "15.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/LiftingDescent/UnifiedMassFormulaNotMass.lean",
+          "bytes": 6669,
+          "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/UqSl2Bialgebra.lean",
@@ -165100,6 +165130,11 @@
           "size": "19.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/ExtensiveSlotFunctional.lean",
+          "bytes": 2966,
+          "size": "2.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ExteriorSquarePermIrreducible.lean",
           "bytes": 32024,
           "size": "31.3 KB"
@@ -166616,8 +166651,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MassRuleVacuumLoop.lean",
-          "bytes": 6647,
-          "size": "6.5 KB"
+          "bytes": 7891,
+          "size": "7.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MassTowerCoefficientStratification.lean",
@@ -174101,8 +174136,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SpectralDualityTransferThree.lean",
-          "bytes": 11507,
-          "size": "11.2 KB"
+          "bytes": 20666,
+          "size": "20.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SpectralMeasureUnit.lean",
@@ -175016,8 +175051,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/CPWritheRatio.lean",
-          "bytes": 4620,
-          "size": "4.5 KB"
+          "bytes": 6314,
+          "size": "6.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/Calculations.lean",
@@ -290775,6 +290810,11 @@
           "size": "698 B"
         },
         {
+          "path": "references/huynh-le2007.json",
+          "bytes": 1175,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/hylleraas1929.json",
           "bytes": 483,
           "size": "483 B"
@@ -291745,6 +291785,16 @@
           "size": "898 B"
         },
         {
+          "path": "references/kim-kim-yoon2018.json",
+          "bytes": 1205,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/kim-kim-yoon2023.json",
+          "bytes": 1195,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/kim-kusner1993.json",
           "bytes": 942,
           "size": "942 B"
@@ -291761,8 +291811,8 @@
         },
         {
           "path": "references/kim2005-motivic-siegel.json",
-          "bytes": 1385,
-          "size": "1.4 KB"
+          "bytes": 1528,
+          "size": "1.5 KB"
         },
         {
           "path": "references/kim2020-arith-cs1.json",
@@ -299111,8 +299161,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 199671,
-          "size": "195.0 KB"
+          "bytes": 199837,
+          "size": "195.2 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

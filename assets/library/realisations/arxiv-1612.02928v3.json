@@ -1,0 +1,282 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1612.02928v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1612.02928v3#theorem:2.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.8",
+    "pages": "6"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "7"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:2.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.5",
+    "pages": "7"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#corollary:2.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.7",
+    "pages": "8"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "9"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#corollary:2.10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.10",
+    "pages": "9"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:2.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.12",
+    "pages": "9"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:2.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.14",
+    "pages": "10"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:2.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.17",
+    "pages": "10"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:2.18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.18",
+    "pages": "12"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:2.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.20",
+    "pages": "12"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#corollary:2.21",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.21",
+    "pages": "14"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "14"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "19"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "23"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "23"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "24"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.7",
+    "pages": "26"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.8",
+    "pages": "26"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "27"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.13",
+    "pages": "29"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.14",
+    "pages": "30"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:4.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.15",
+    "pages": "30"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "31"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "31"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#lemma:5.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.7",
+    "pages": "33"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:5.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.8",
+    "pages": "33"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:5.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.10",
+    "pages": "34"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:5.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.14",
+    "pages": "35"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#corollary:5.15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.15",
+    "pages": "36"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "37"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#lemma:6.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3",
+    "pages": "38"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:6.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.5",
+    "pages": "39"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#theorem:6.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.8",
+    "pages": "41"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:6.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.10",
+    "pages": "42"
+   },
+   {
+    "claim": "arxiv-1612.02928v3#proposition:6.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.12",
+    "pages": "45"
+   }
+  ],
+  "tally": {
+   "none": 36
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure",
+  "reference": "kim-kim-yoon2018",
+  "authors": [
+   "Hyuk Kim",
+   "Seonhwa Kim",
+   "Seokbeom Yoon"
+  ],
+  "issued": "2018",
+  "container": "Geometriae Dedicata",
+  "url": "https://doi.org/10.1007/s10711-018-0323-8"
+ }
+}

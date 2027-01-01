@@ -13,13 +13,16 @@
   "@id": "https://litlfred.github.io/qou/v0/references/kim2005-motivic-siegel",
   "@type": [
     "fabio:Work",
-    "bibo:Article"
+    "bibo:AcademicArticle"
   ],
   "dcterms:title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
   "dcterms:creator": [
     "Kim, Minhyong"
   ],
   "dcterms:issued": "2005",
-  "dcterms:isPartOf": "Invent. Math. (UNVERIFIED)",
+  "dcterms:isPartOf": "Inventiones Mathematicae",
+  "bibo:volume": "161",
+  "bibo:pages": "629-656",
+  "bibo:doi": "10.1007/s00222-004-0433-9",
   "dcterms:identifier": "https://arxiv.org/abs/math/0409456"
 }

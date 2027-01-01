@@ -32,7 +32,7 @@
     "papers/meqou-standard-model/blocks/sec-atomic-braid-mass-foundations",
     "papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity",
     "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
-    "papers/meqou-standard-model/blocks/conj-knot-mass-formula-unified"
+    "papers/meqou-standard-model/blocks/rem-proton-residual-constant-fitted"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf",
   "cites": [
@@ -108,7 +108,7 @@ Each exposes different structure:</p>
 <tr>
 <td><strong>(muon-anchored)</strong> <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code></td>
 <td><code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">q_0</code>, <code class="language-math math-inline">m_\mu</code></td>
-<td>Exact canonical derivation matching CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> (<a href="../../../../../en/meqou-standard-model/#conj:knot-mass-formula-unified">unified mass formula</a>)</td>
+<td>Reproduces CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span> by construction: <code class="language-math math-inline">q_0</code> is pinned on this identity, and the offset <code class="language-math math-inline">12 = 2 \cdot 6</code> is a <a href="../../../../../en/meqou-standard-model/#rem:proton-residual-constant-fitted">fitted integer</a></td>
 </tr>
 </tbody>
 </table>
@@ -221,21 +221,21 @@ the nucleon-mass anchors <code class="language-math math-inline">m_{\mathfrak{p}
 Once these anchors become categorically self-determined, the
 constituent decomposition plus binding correction recovers atomic
 mass ratios to sub-percent across the full <code class="language-math math-inline">A = 1..20</code> range
-(<a href="../../../../../en/meqou-standard-model/#rem:wedderburn-functional-atomic-reading">Wedderburn functional read as an atomic mass</a>). The definitive
-resolution is the <strong>muon-anchored Hecke energy</strong> identity:
-<code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)</code>, which fixes the
-nucleon-mass ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> natively (through the muon ratio
-<code class="language-math math-inline">m_\mu/m_e</code>) without empirical proton calibration fits.</p>
+(<a href="../../../../../en/meqou-standard-model/#rem:wedderburn-functional-atomic-reading">Wedderburn functional read as an atomic mass</a>). The identity used is
+<code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)</code>. It is the calibration
+that pins <code class="language-math math-inline">q_0</code>: the proton-to-electron mass ratio is the input, the offset
+<code class="language-math math-inline">12 = 2 \cdot 6</code> is a fitted integer, and the muon mass is then a conditional output
+of the muon–lepton relation, not a calibration input.</p>
 <p><strong>Connection to the <code class="language-math math-inline">\alpha_{\mathrm{shift}}</code> framework.</strong>
 The Habiro denominator factorisation provides the exact structure for <code class="language-math math-inline">D(u)</code>:</p>
 <pre><code class="language-math math-display">  D(u) \;=\; 2^{2A+1} \cdot u^{\mathrm{shift}} \cdot (1 + u^2)^{3A-1}.</code></pre>
-<p>By anchoring the mass ratio to the muon-anchored Hecke energy rather than an empirical proton fit, the formula demonstrates that <code class="language-math math-inline">\rho_K</code> is categorically self-determined and not an ad-hoc calibration scalar. The small binding correction is thus a clean JSJ/q-CLT trace extrapolation.</p>
+<p>With <code class="language-math math-inline">q_0</code> pinned on the proton identity, <code class="language-math math-inline">\rho_K</code> is a function of <code class="language-math math-inline">q_0</code> and adds no further calibration scalar. The small binding correction is a JSJ/q-CLT trace extrapolation.</p>
 <p><strong>Reading the three forms</strong></p>
 <p>The three forms encode the same physical mass <code class="language-math math-inline">\mathfrak{m}(K)</code>
 parameterised by different calibration data:</p>
 <ul>
-<li><strong>(constituent)</strong> anchors at the nucleon level but evaluates the exact constituent masses through the <strong>muon-anchored Hecke energy</strong> <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code>, rendering CODATA fits unnecessary. Sub-percent for <code class="language-math math-inline">Z = 1</code>..<code class="language-math math-inline">20</code>.</li>
-<li><strong>(muon-anchored)</strong> is the definitive structural mass form. It computes the mass ratio without any phenomenological proton calibration or empirical spectral parameter tuning, resolving the atomic mass ratio strictly from the topological aether; the MeV figure follows from the <code class="language-math math-inline">m_e</code> scale and is a rendering, not an absolute-mass claim.</li>
+<li><strong>(constituent)</strong> anchors at the nucleon level but evaluates the exact constituent masses through the identity <code class="language-math math-inline">m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)</code>, on which <code class="language-math math-inline">q_0</code> is pinned. Sub-percent for <code class="language-math math-inline">Z = 1</code>..<code class="language-math math-inline">20</code>.</li>
+<li><strong>(muon-anchored)</strong> is the identity on which <code class="language-math math-inline">q_0</code> is calibrated; it reproduces the proton-to-electron ratio by construction and is not a prediction of it. The MeV figure follows from the <code class="language-math math-inline">m_e</code> scale and is a rendering, not an absolute-mass claim.</li>
 <li><strong>(GB-NF)</strong> states the algebraic statement. The atomic mass is
 proportional to the Markov trace of the normal form, with the
 proportionality constant <code class="language-math math-inline">\rho_K</code> as the categorical density.</li>
@@ -263,7 +263,7 @@ PBW relations.</p>
 <dt>label</dt><dd>rem:atomic-mass-gb-nf-interpretation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Three equivalent forms, the density factor $\rho_K$, and Class-A discipline status</dd>
-<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</li><li>papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov</li><li>papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion</li><li>papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot</li><li>papers/meqou-standard-model/blocks/def-binding-scale-catalan</li><li>papers/meqou-standard-model/blocks/sec-atomic-braid-mass-foundations</li><li>papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity</li><li>papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading</li><li>papers/meqou-standard-model/blocks/conj-knot-mass-formula-unified</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</li><li>papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov</li><li>papers/meqou-standard-model/blocks/rem-rho-k-graded-expansion</li><li>papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot</li><li>papers/meqou-standard-model/blocks/def-binding-scale-catalan</li><li>papers/meqou-standard-model/blocks/sec-atomic-braid-mass-foundations</li><li>papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity</li><li>papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading</li><li>papers/meqou-standard-model/blocks/rem-proton-residual-constant-fitted</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf</dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/wenzl1988</li><li>references/codata2022</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>atomic-mass</li><li>markov-trace</li><li>categorical-density</li><li>three-calibration-discipline</li></ul></dd>

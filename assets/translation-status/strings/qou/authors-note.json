@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "authors-note",
  "hashes": {
-  "ar": "37a578e617aed834",
-  "es": "b6b58b95c1abb658",
-  "fr": "b6a89f671bdc0088",
-  "ru": "b74372f43a3d6235",
-  "zh": "f6c7595c6694692b"
+  "ar": "252c363f9b9f97dd",
+  "es": "f1d2efcc98ff1ba6",
+  "fr": "de2a3b9ed913c545",
+  "ru": "98db811b77a52704",
+  "zh": "e1eb113546e7cfeb"
  },
  "strings": [
   {
@@ -59,32 +59,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "26 مجموعة نشر ({code0} مع مسودة أولية على arXiv)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "26 grupos editoriales ({code0} con prepublicación en arXiv)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "26 groupes d'édition ({code0} avec prépublication arXiv)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "26 издательских групп ({code0} с препринтом на arXiv)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "26 家出版集团（{code0} 篇附有 arXiv 预印本）",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -98,32 +98,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "AAAS (Science)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "AAAS (Science)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "AAAS (Science)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "AAAS (Science)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "AAAS (Science)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -137,32 +137,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "AIP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "AIP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "AIP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "AIP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "AIP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -176,32 +176,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "American Chemical Society (ACS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "American Chemical Society (ACS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "American Chemical Society (ACS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "American Chemical Society (ACS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "American Chemical Society (ACS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -215,32 +215,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "American Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "American Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "American Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "American Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "American Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -254,32 +254,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "American Mathematical Society (AMS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "American Mathematical Society (AMS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "American Mathematical Society (AMS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "American Mathematical Society (AMS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "American Mathematical Society (AMS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -293,32 +293,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "American Physical Society (APS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "American Physical Society (APS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "American Physical Society (APS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "American Physical Society (APS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "American Physical Society (APS)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -332,32 +332,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Annales scientifiques de l'École Normale Supérieure, Astérisque, Bulletin de la Société Mathématique de France",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -371,32 +371,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Annals of Mathematics, Annals of Mathematics (2), Annals of Mathematics. Second Series",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -410,32 +410,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Cambridge University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Cambridge University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Cambridge University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Cambridge University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Cambridge University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -449,32 +449,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "المراجع مغلقة الوصول وملكية الناشرين. يتوقف هذا الانفتاح حيث تظل الأدبيات المستشهد بها خلف جدران الاشتراك أو حواجز الشراء التجاري. فنحو سبعة من كل عشرة أعمال خارجية مستشهد بها في هذه الدراسة وصياغتها الصورية في Lean تخضع نسختها المرجعية لسيطرة ناشرين تجاريين أو جمعيات علمية مغلقة الوصول — تتصدرهم Springer Nature وElsevier والجمعية الفيزيائية الأمريكية والجمعية الرياضية الأمريكية وCambridge University Press وPrinceton University Press وWiley. وعندما يقع اشتقاق أساسي أو مبرهنة أو اصطلاح خلف جدار دفع بلا مسودة أولية مفتوحة، يعجز القراء خارج الاشتراكات المؤسسية الممولة جيداً عن التحقق من الاستشهاد من مصدره، ولا تستطيع مكتبات التحقق الآلي استيعاب النص أو مطابقته أو إعادة توزيعه قانونياً. إن تسجيل القائمة الكاملة للمراجع غير مفتوحة الوصول أدناه، مجمَّعةً بحسب الناشر أو المالك الحالي لكل مجلة ودار نشر، يكشف بوضوح الحد الفاصل بين البنية التحتية المفتوحة التي مكّنت هذا العمل وترتيبات النشر المغلقة التي لا تزال تقيّد التحقق المستقل والتداول الحر للمعرفة الرياضية والفيزيائية.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Referencias de acceso cerrado y propiedad editorial. Esa apertura se detiene allí donde la bibliografía citada permanece detrás de muros de suscripción o barreras comerciales de compra. Aproximadamente siete de cada diez obras externas citadas en esta monografía y en su formalización en Lean tienen su versión de registro controlada por editoriales comerciales o sociedades científicas de acceso cerrado — encabezadas por Springer Nature, Elsevier, la American Physical Society, la American Mathematical Society, Cambridge University Press, Princeton University Press y Wiley. Cuando una derivación fundamental, un teorema o una convención queda tras un muro de pago sin prepublicación abierta, los lectores sin suscripciones institucionales bien dotadas no pueden comprobar la cita en la fuente, y las bibliotecas de verificación automatizada no pueden incorporar, cotejar ni redistribuir legalmente el texto. Registrar a continuación la lista completa de referencias sin acceso abierto, agrupadas por el editor o propietario actual de cada revista y sello, hace visible la frontera entre la infraestructura abierta que hizo posible este trabajo y los acuerdos editoriales cerrados que siguen restringiendo la verificación independiente y la libre circulación del conocimiento matemático y físico.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Références à accès restreint et propriété éditoriale. Cette ouverture s'arrête là où la littérature citée demeure derrière des péages d'abonnement ou des barrières d'achat commercial. Environ sept sur dix des travaux externes cités dans cette monographie et sa formalisation Lean ont leur version de référence contrôlée par des éditeurs commerciaux ou des sociétés savantes à accès fermé — en tête desquels Springer Nature, Elsevier, l'American Physical Society, l'American Mathematical Society, Cambridge University Press, Princeton University Press et Wiley. Lorsqu'une dérivation fondamentale, un théorème ou une convention se trouve derrière un péage sans prépublication ouverte, les lecteurs dépourvus d'abonnements institutionnels bien financés ne peuvent pas vérifier la citation à la source, et les bibliothèques de vérification automatisée ne peuvent légalement ingérer, recouper ni redistribuer le texte. Consigner ci-dessous la liste complète des références hors libre accès, regroupées selon l'éditeur ou le propriétaire actuel de chaque revue et collection, rend visible la frontière entre l'infrastructure ouverte qui a permis ce travail et les régimes d'édition fermés qui continuent de restreindre la vérification indépendante et la libre circulation des connaissances mathématiques et physiques.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Ссылки с закрытым доступом и издательские права. Эта открытость обрывается там, где цитируемая литература остаётся за платными подписками или коммерческими барьерами. Примерно у семи из десяти внешних работ, цитируемых в этой монографии и её формализации на Lean, эталонная версия контролируется коммерческими издательствами или научными обществами закрытого доступа — во главе со Springer Nature, Elsevier, Американским физическим обществом, Американским математическим обществом, Cambridge University Press, Princeton University Press и Wiley. Когда фундаментальный вывод, теорема или соглашение находятся за платным барьером без открытого препринта, читатели без богатых институциональных подписок не могут проверить ссылку по первоисточнику, а автоматизированные библиотеки верификации не вправе законно загружать, перекрёстно проверять или распространять текст. Приведение ниже полного перечня ссылок без открытого доступа, сгруппированного по текущему издателю или владельцу каждого журнала и импринта, делает видимой границу между открытой инфраструктурой, сделавшей эту работу возможной, и закрытыми издательскими практиками, которые продолжают ограничивать независимую проверку и свободное обращение математического и физического знания.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "闭源参考文献与出版商所有权。当所引文献仍处于订阅付费墙或商业购买壁垒之后时，这种开放性便戛然而止。本专著及其 Lean 形式化所引用的外部文献中，约有十分之七的正式记录版本受控于闭源商业出版商或学会出版机构——以 Springer Nature、Elsevier、美国物理学会、美国数学会、剑桥大学出版社、普林斯顿大学出版社和 Wiley 为首。当一项基础推导、定理或约定处于付费墙之后且缺乏开放预印本时，没有雄厚机构订阅支持的读者便无法在源头核查引文，自动验证文献库也无法合法导入、交叉核对或再分发文本。下文按各期刊与出版品牌的当前出版商或版权方分组列出全部非开放获取参考文献，以清晰呈现促成本工作的开放基础设施与持续限制独立验证及数理知识自由流通的封闭出版体制之间的边界。",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -488,32 +488,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Algebra, Philosophical Magazine, Communications in Partial Differential Equations",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -527,32 +527,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Communications in Mathematical Physics, Inventiones Mathematicae, Mathematische Annalen",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -605,32 +605,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "De Gruyter",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "De Gruyter",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "De Gruyter",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "De Gruyter",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "De Gruyter",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -644,32 +644,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke Mathematical Journal, Journal of Mathematics of Kyoto University",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke Mathematical Journal, Journal of Mathematics of Kyoto University",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke Mathematical Journal, Journal of Mathematics of Kyoto University",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke Mathematical Journal, Journal of Mathematics of Kyoto University",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke Mathematical Journal, Journal of Mathematics of Kyoto University",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -683,32 +683,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Duke University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -722,32 +722,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Elsevier",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Elsevier",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Elsevier",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Elsevier",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Elsevier",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -761,32 +761,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "EMS Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "EMS Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "EMS Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "EMS Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "EMS Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -839,32 +839,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "يقترن كل برهان في هذه الورقة بمقابل صوري مُتحقَّق منه آلياً في Lean 4، إلا حيث تُقتبس نتيجة سابقة كبيرة من الأدبيات؛ ويُسجَّل مدى هذا التحقق والصيغة الشرطية التي تُحمل بها الحدسيات المفتوحة في <a0>ملاحظات الصياغة الصورية</a0>. وتُحوَّل مكتبة Lean إلى HTML، بكل تصريح ومصدره، بواسطة خط توثيق Lean في <a1>folio-assistant-sci</a1>، وتُنشر مع موقع الورقة تحت المسار <a2>{code0}</a2>. وتُنفَّذ جميع الحسابات (اختزالات كلمات الضفائر، وصيغ غروبنر–شيرشوف النظامية، والبرمجة الخطية وشبه المعرّفة، والأحجام الزائدية) رمزياً بدلالة وسيط تشوّه الأثير $q$، أو بحساب ذي دقة اختيارية، وتُرفق كشواهد بالعبارات التي تدعمها.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Cada demostración de este artículo va acompañada de su contraparte formal verificada por máquina en Lean 4, salvo cuando se cita un resultado previo extenso de la bibliografía; el alcance de esa verificación y la forma condicional en que se mantienen las conjeturas abiertas quedan registrados en las <a0>notas de formalización</a0>. La biblioteca Lean se renderiza a HTML, con cada declaración y su código fuente, mediante el flujo de documentación Lean de <a1>folio-assistant-sci</a1>, y se publica junto con el sitio del artículo bajo la ruta <a2>{code0}</a2>. Todos los cálculos (reducciones de palabras de trenza, formas normales de Gröbner–Shirshov, programas lineales y semidefinidos, volúmenes hiperbólicos) se ejecutan simbólicamente en el parámetro de deformación del éter $q$, o en aritmética de precisión arbitraria, y se adjuntan como testigos a los enunciados que respaldan.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Chaque démonstration de cet article s'accompagne d'un pendant formel vérifié par machine en Lean 4, sauf lorsqu'un résultat antérieur majeur est cité de la littérature ; l'étendue de cette vérification et la forme conditionnelle sous laquelle les conjectures ouvertes sont portées sont consignées dans les <a0>notes de formalisation</a0>. La bibliothèque Lean est rendue en HTML, avec chaque déclaration et son code source, par le pipeline de documentation Lean de <a1>folio-assistant-sci</a1>, et publiée avec le site de l'article sous la route <a2>{code0}</a2>. Tous les calculs (réductions de mots de tresses, formes normales de Gröbner–Shirshov, programmes linéaires et semi-définis, volumes hyperboliques) s'exécutent symboliquement en fonction du paramètre de déformation de l'éther $q$, ou en arithmétique en précision arbitraire, et sont attachés comme témoins aux énoncés qu'ils étayent.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Каждое доказательство в этой статье сопровождается формальным машинно-проверенным аналогом на Lean 4, за исключением случаев, когда крупный предшествующий результат цитируется из литературы; степень этой проверки и условная форма, в которой ведутся открытые гипотезы, зафиксированы в <a0>примечаниях по формализации</a0>. Библиотека Lean преобразуется в HTML со всеми объявлениями и их исходным кодом с помощью конвейера документации Lean пакета <a1>folio-assistant-sci</a1> и публикуется вместе с сайтом статьи по маршруту <a2>{code0}</a2>. Все вычисления (редукции слов кос, нормальные формы Грёбнера–Ширшова, задачи линейного и полуопределённого программирования, гиперболические объёмы) выполняются символьно по параметру деформации эфира $q$ или в арифметике произвольной точности и прикрепляются в качестве свидетельств к поддерживаемым ими утверждениям.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "本文中的每条证明均配有 Lean 4 的机器验证形式化版本，除非文中直接引用文献中的大型既有结果；验证覆盖范围及开放猜想的条件化表述方式记录于<a0>形式化说明</a0>。Lean 库由 <a1>folio-assistant-sci</a1> 的 Lean 文档流水线渲染为 HTML（包含每条声明及其源码），并随论文网站发布于路径 <a2>{code0}</a2> 下。所有计算（辫词约化、Gröbner–Shirshov 范式、线性与半定规划、双曲体积）均在以太形变参数 $q$ 上以符号方式或任意精度算术执行，并作为见证附加到其所支持的命题上。",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -917,32 +917,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Geometry & Topology, Pacific Journal of Mathematics, Algebraic & Geometric Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -995,32 +995,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "International Mathematics Research Notices, The Quarterly Journal of Mathematics, Information and Inference: A Journal of the IMA",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1034,32 +1034,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "International Press of Boston",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "International Press of Boston",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "International Press of Boston",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "International Press of Boston",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "International Press of Boston",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1073,32 +1073,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "IOP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "IOP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "IOP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "IOP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "IOP Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1151,32 +1151,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Johns Hopkins University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Johns Hopkins University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Johns Hopkins University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Johns Hopkins University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Johns Hopkins University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1190,32 +1190,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal für die reine und angewandte Mathematik, Linear Inequalities and Related Systems, Journal für die reine und angewandte Mathematik (Crelle's Journal)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1229,32 +1229,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Differential Geometry, Mathematical Research Letters, Advances in Theoretical and Mathematical Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1268,32 +1268,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Knot Theory and Its Ramifications, International Journal of Mathematics, Modern Physics Letters A",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1307,32 +1307,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Mathematical Physics, The Journal of Chemical Physics, American Journal of Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1346,32 +1346,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of Physics A, Classical and Quantum Gravity, Journal of Physics G: Nuclear and Particle Physics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1385,32 +1385,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the American Chemical Society, Chemical Reviews",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the American Chemical Society, Chemical Reviews",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the American Chemical Society, Chemical Reviews",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the American Chemical Society, Chemical Reviews",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the American Chemical Society, Chemical Reviews",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1424,32 +1424,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the European Mathematical Society, Commentarii Mathematici Helvetici, Quantum Topology",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1463,32 +1463,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the Mathematical Society of Japan, MSJ Memoirs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the Mathematical Society of Japan, MSJ Memoirs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the Mathematical Society of Japan, MSJ Memoirs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the Mathematical Society of Japan, MSJ Memoirs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Journal of the Mathematical Society of Japan, MSJ Memoirs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1541,32 +1541,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Proceedings of the Cambridge Philosophical Society, Compositio Mathematica, Canadian Journal of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1580,32 +1580,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Sciences Publishers (MSP)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Sciences Publishers (MSP)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Sciences Publishers (MSP)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Sciences Publishers (MSP)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Sciences Publishers (MSP)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1619,32 +1619,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Society of Japan",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Society of Japan",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Society of Japan",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Society of Japan",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathematical Society of Japan",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1658,32 +1658,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Moscow Mathematical Journal, IBM Journal of Research and Development, Indiana University Mathematics Journal",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1697,32 +1697,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "مراجع غير مفتوحة الوصول",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Referencias sin acceso abierto",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Références hors libre accès",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Ссылки без открытого доступа",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "非开放获取参考文献",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1736,32 +1736,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "ملاحظات حول النطاق والتصحيحات. ينطبق التصنيف أدناه بدقة على النسخة المنشورة المرجعية (معرّف DOI للناشر أو الطبعة التجارية)، بينما يسجّل العمود الأخير كل حالة تتوافر فيها مسودة أولية مفتوحة على arXiv في البيانات الوصفية الببليوغرافية — وهو علاج جزئي حيث قام المؤلفون بالأرشفة الذاتية. وتُستثنى من قائمة الوصول المغلق الأعمال التاريخية السابقة لعام 1928 التي لا تحمل معرّف DOI لناشر تجاري، والأرشيفات الحكومية وأرشيفات التعاونات العلمية في الملك العام، ومنابر الوصول المفتوح الماسي والذهبي، ومقالات الوصول المفتوح في SCOAP3 (منذ 2014) وAAS (منذ 2022). وإذا كان أي عمل مدرج قد أُتيح لاحقاً برخصة وصول مفتوح، أو كان إسناد ناشر أو مسودة أولية بحاجة إلى تصحيح، يُرجى فتح بلاغ أو طلب سحب في <a0>المستودع</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Notas sobre el alcance y las correcciones. La clasificación siguiente se aplica estrictamente a la versión publicada de registro (DOI editorial o edición comercial), mientras que la última columna indica cuándo consta una prepublicación abierta en arXiv en los metadatos bibliográficos — un remedio parcial cuando los autores han autoarchivado su obra. Quedan excluidas de la lista de acceso cerrado las obras históricas anteriores a 1928 sin DOI de editorial comercial, los archivos gubernamentales y de colaboraciones de dominio público, las publicaciones de acceso abierto diamante y dorado, y los artículos en acceso abierto de SCOAP3 (desde 2014) y de la AAS (desde 2022). Si alguna obra enumerada se ha publicado posteriormente bajo una licencia de acceso abierto, o si la atribución de una editorial o prepublicación requiere corrección, abra una incidencia o una pull request en <a0>el repositorio</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Notes sur la portée et les corrections. La classification ci-dessous s'applique strictement à la version publiée de référence (DOI éditeur ou édition commerciale), tandis que la dernière colonne indique chaque fois qu'une prépublication arXiv ouverte est enregistrée dans les métadonnées bibliographiques — remède partiel lorsque les auteurs ont procédé à l'auto-archivage. Les ouvrages historiques antérieurs à 1928 dépourvus de DOI d'éditeur commercial, les archives gouvernementales et de collaborations du domaine public, les revues en libre accès diamant et doré, ainsi que les articles en libre accès SCOAP3 (à partir de 2014) et AAS (à partir de 2022) sont exclus de la liste à accès restreint. Si l'un des travaux listés a depuis été publié sous une licence de libre accès, ou si l'attribution d'un éditeur ou d'une prépublication nécessite une correction, veuillez ouvrir un ticket ou une pull request dans <a0>le dépôt</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Примечания об охвате и исправлениях. Приведённая ниже классификация относится строго к опубликованной эталонной версии (издательскому DOI или коммерческому изданию), тогда как последний столбец отмечает наличие открытого препринта arXiv в библиографических метаданных — частичное решение в случаях, когда авторы разместили работу в открытом архиве. Из списка закрытого доступа исключены исторические работы до 1928 года без коммерческого издательского DOI, государственные и коллаборационные архивы в общественном достоянии, площадки бриллиантового и золотого открытого доступа, а также статьи открытого доступа SCOAP3 (с 2014 года) и AAS (с 2022 года). Если какая-либо из указанных работ впоследствии вышла под лицензией открытого доступа либо требуется уточнить издателя или препринт, откройте задачу или pull request в <a0>репозитории</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "范围与更正说明。以下分类严格针对正式出版的记录版本（出版商 DOI 或商业版），最后一列则标明文献元数据中是否记录了开放 arXiv 预印本——这是作者自行存档所提供的部分补救。1928 年以前且不含商业出版商 DOI 的历史文献、公有领域的政府与合作组档案、钻石与金色开放获取平台，以及 SCOAP3（2014 年起）和 AAS（2022 年起）的开放获取文章均不列入闭源清单。若所列文献此后已按开放获取许可发布，或出版商与预印本归属需要更正，请在<a0>本仓库</a0>提交 issue 或 pull request。",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1775,32 +1775,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "الرياضيات والفيزياء ذات الوصول المفتوح والأرشيفات العامة. يستند المحتوى الرياضي والتجريبي للورقة بالقدر نفسه من القوة إلى الأبحاث ذات الوصول المفتوح. فخوادم المسودات الأولية مثل arXiv، والمجلات ذات الوصول المفتوح الماسي والذهبي (بما في ذلك SIGMA وSciPost وPhysical Review X وAnnales de l'Institut Fourier وBulletin of the American Mathematical Society وبرنامج SCOAP3 لفيزياء الطاقات العالية الذي ينسّقه CERN)، والأرشيفات التجريبية والمترولوجية العامة (CODATA ومجموعة بيانات الجسيمات وAME2020/NUBASE2020 وNuFIT وFLAG وNIST والفهارس الفيزيائية الفلكية العامة) تتيح قراءة النتائج السابقة والقياسات المرجعية مباشرة من المصدر. وكما أُشير أعلاه، يمكن استيعاب المقالات والكتب مفتوحة الوصول المستشهد بها في الدراسة داخل مكتبة الرسم البياني المعرفي نفسها، وتدقيقها جملةً بجملة مقابل الادعاءات المستندة إليها، وصياغتها صورياً بنظافة في Lean.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Matemáticas y física en acceso abierto y archivos públicos. El contenido matemático y empírico del artículo depende igualmente de la investigación en acceso abierto. Los servidores de prepublicaciones como arXiv, las revistas de acceso abierto diamante y dorado (incluidas SIGMA, SciPost, Physical Review X, Annales de l'Institut Fourier, Bulletin of the American Mathematical Society y el programa de física de altas energías SCOAP3 coordinado por el CERN) y los archivos experimentales y metrológicos públicos (CODATA, el Particle Data Group, AME2020/NUBASE2020, NuFIT, FLAG, el NIST y los catálogos astrofísicos públicos) permiten consultar los resultados previos y las mediciones de referencia directamente en la fuente. Como se señaló antes, los artículos y libros en acceso abierto citados por la monografía pueden incorporarse a la misma biblioteca del grafo de conocimiento, auditarse frase por frase frente a las afirmaciones que se hacen de ellos y formalizarse limpiamente en Lean.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Mathématiques, physique en libre accès et archives publiques. Le contenu mathématique et empirique de l'article repose tout aussi fortement sur la recherche en libre accès. Les serveurs de prépublications tels qu'arXiv, les revues en libre accès diamant et doré (notamment SIGMA, SciPost, Physical Review X, Annales de l'Institut Fourier, Bulletin of the American Mathematical Society et le programme de physique des hautes énergies SCOAP3 coordonné par le CERN), ainsi que les archives expérimentales et métrologiques publiques (CODATA, le Particle Data Group, AME2020/NUBASE2020, NuFIT, FLAG, le NIST et les catalogues astrophysiques publics) permettent de lire les résultats antérieurs et les mesures de référence directement à la source. Comme indiqué ci-dessus, les articles et ouvrages en libre accès cités par la monographie peuvent être ingérés dans la même bibliothèque de graphe de connaissances, vérifiés phrase par phrase au regard des affirmations qui s'en réclament, et formalisés proprement en Lean.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Математика, физика открытого доступа и публичные архивы. Математическое и эмпирическое содержание работы в равной степени опирается на научные публикации открытого доступа. Серверы препринтов, такие как arXiv, журналы бриллиантового и золотого открытого доступа (включая SIGMA, SciPost, Physical Review X, Annales de l'Institut Fourier, Bulletin of the American Mathematical Society и координируемую ЦЕРН программу по физике высоких энергий SCOAP3), а также открытые экспериментальные и метрологические архивы (CODATA, Particle Data Group, AME2020/NUBASE2020, NuFIT, FLAG, NIST и публичные астрофизические каталоги) позволяют читать предшествующие результаты и эталонные измерения непосредственно по первоисточнику. Как отмечено выше, цитируемые в монографии статьи и книги открытого доступа можно загружать в ту же библиотеку графа знаний, проверять предложение за предложением на соответствие ссылающимся на них утверждениям и чисто формализовать в Lean.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "开放获取数学、物理学与公共档案馆。本文的数学与实证内容同样高度依赖开放获取学术资源。arXiv 等预印本服务器、钻石与金色开放获取期刊（包括 SIGMA、SciPost、Physical Review X、Annales de l'Institut Fourier、Bulletin of the American Mathematical Society 以及由 CERN 协调的 SCOAP3 高能物理计划），以及公开的实验与计量档案（CODATA、Particle Data Group、AME2020/NUBASE2020、NuFIT、FLAG、NIST 与公开天体物理星表），使既有结果与基准测量值可以直接从源头核查。如上所述，本专著引用的开放获取文章与书籍可纳入同一知识图谱文献库，逐句核验其所支撑的论断，并在 Lean 中清晰地完成形式化。",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1853,32 +1853,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "البرمجيات مفتوحة المصدر. تعتمد كل طبقة من طبقات هذه الدراسة — براهينها الصورية، وحساباتها الرمزية الدقيقة وعالية الدقة، وخط نشرها — اعتماداً مباشراً على البرمجيات مفتوحة المصدر. فيرتكز التحقق الصوري على Lean 4 وMathlib؛ وترتكز الشهادات الرمزية والعددية ذات الدقة الاختيارية على Python وFLINT و{code0} وSymPy؛ وترتكز اختزالات الصيغة النظامية الدقيقة في جبور هيكي والبرمجة شبه المعرّفة الموثّقة على Rust وفرع عالي الدقة من Clarabel؛ كما يرتكز التأليف القابل للتكرار والتحكم في الإصدارات والتنضيد الطباعي على LaTeX وPandoc وGit وLinux. ولأن كل حلقة في سلسلة الأدوات هذه مرخّصة بحرية وقابلة للفحص العلني، لا تقف أي رخصة برمجية مؤسسية بين القارئ والعمل: فبإمكان أي شخص يملك حاسوباً مكتبياً عادياً جلب المستودع وقراءة كل برهان وسكربت وإعادة التحقق من كل مبرهنة وشاهد عددي بصورة مستقلة.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Software de código abierto. Cada capa de esta monografía — sus demostraciones formales, sus cálculos simbólicos exactos y de alta precisión, y su flujo de publicación — depende directamente de software de código abierto. La verificación formal se apoya en Lean 4 y Mathlib; la certificación simbólica y numérica de precisión arbitraria se apoya en Python, FLINT, {code0} y SymPy; las reducciones exactas a forma normal en álgebras de Hecke y los programas semidefinidos certificados se apoyan en Rust y en una bifurcación de mayor precisión de Clarabel; y la autoría reproducible, el control de versiones y la composición tipográfica se apoyan en LaTeX, Pandoc, Git y Linux. Puesto que cada eslabón de esta cadena de herramientas tiene licencia libre y es públicamente inspeccionable, ninguna licencia institucional de software se interpone entre un lector y la obra: cualquiera con un ordenador de escritorio común puede descargar el repositorio, leer cada demostración y cada guion, y volver a verificar de forma independiente cada teorema y cada testigo numérico.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Logiciels libres. Chaque couche de cette monographie — ses démonstrations formelles, ses calculs symboliques exacts et en haute précision, ainsi que son pipeline de publication — dépend directement de logiciels libres. La vérification formelle repose sur Lean 4 et Mathlib ; la certification symbolique et numérique en précision arbitraire repose sur Python, FLINT, {code0} et SymPy ; les réductions exactes en forme normale dans les algèbres de Hecke et les programmes semi-définis certifiés reposent sur Rust et un fork haute précision de Clarabel ; enfin, la rédaction reproductible, le suivi de versions et la composition typographique reposent sur LaTeX, Pandoc, Git et Linux. Comme chaque maillon de cette chaîne d'outils est sous licence libre et publiquement inspectable, aucune licence logicielle institutionnelle ne s'interpose entre un lecteur et l'ouvrage : quiconque dispose d'un ordinateur de bureau ordinaire peut récupérer le dépôt, lire chaque preuve et chaque script, et revérifier indépendamment chaque théorème et chaque témoin numérique.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Открытое программное обеспечение. Каждый уровень этой монографии — формальные доказательства, точные символьные и высокоточные численные вычисления, а также конвейер публикации — напрямую опирается на программное обеспечение с открытым исходным кодом. Формальная верификация основана на Lean 4 и Mathlib; символьная и численная сертификация произвольной точности — на Python, FLINT, {code0} и SymPy; точные приведения к нормальной форме в алгебрах Гекке и сертифицированное полуопределённое программирование — на Rust и высокоточном ответвлении Clarabel; а воспроизводимое авторство, контроль версий и вёрстка — на LaTeX, Pandoc, Git и Linux. Поскольку каждое звено этой цепочки инструментов распространяется под свободной лицензией и открыто для проверки, между читателем и работой не стоит ни одна институциональная программная лицензия: любой пользователь обычного настольного компьютера может загрузить репозиторий, прочитать каждое доказательство и скрипт и независимо перепроверить каждую теорему и численное свидетельство.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "开源软件。本专著的每一层——形式化证明、精确符号与高精度计算以及出版流水线——都直接依赖开源软件。形式化验证基于 Lean 4 与 Mathlib；任意精度符号与数值认证基于 Python、FLINT、{code0} 与 SymPy；精确 Hecke 代数范式约化与认证半定规划基于 Rust 及 Clarabel 的高精度分支；可复现写作、版本控制与排版则基于 LaTeX、Pandoc、Git 与 Linux。由于该工具链的每一环均采用自由许可且公开可查，读者与本著作之间不存在任何机构软件许可壁垒：任何拥有普通台式计算机的人都可以获取仓库、阅读每一条证明与脚本，并独立复核每一条定理与数值见证。",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1892,32 +1892,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "ناشرون تجاريون وأكاديميون آخرون",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Otras editoriales comerciales y académicas",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Autres éditeurs commerciaux et universitaires",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Прочие коммерческие и академические издательства",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "其他商业与学术出版商",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1931,32 +1931,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Oxford University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Oxford University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Oxford University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Oxford University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Oxford University Press",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -1970,32 +1970,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Pearson / Addison-Wesley",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Pearson / Addison-Wesley",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Pearson / Addison-Wesley",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Pearson / Addison-Wesley",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Pearson / Addison-Wesley",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2009,32 +2009,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Physical Review Letters, Physical Review D, Physical Review",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Physical Review Letters, Physical Review D, Physical Review",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Physical Review Letters, Physical Review D, Physical Review",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Physical Review Letters, Physical Review D, Physical Review",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Physical Review Letters, Physical Review D, Physical Review",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2048,32 +2048,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Physics Letters B, Nuclear Physics B, Advances in Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Physics Letters B, Nuclear Physics B, Advances in Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Physics Letters B, Nuclear Physics B, Advances in Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Physics Letters B, Nuclear Physics B, Advances in Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Physics Letters B, Nuclear Physics B, Advances in Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2087,32 +2087,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Princeton University Press / Annals of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Princeton University Press / Annals of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Princeton University Press / Annals of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Princeton University Press / Annals of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Princeton University Press / Annals of Mathematics",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2126,32 +2126,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "المجلات والدوريات الرئيسية",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Revistas y sellos principales",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Principales revues et collections",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Основные журналы и импринты",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "主要期刊与出版品牌",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2165,32 +2165,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the London Mathematical Society, Bulletin of the London Mathematical Society, Angewandte Chemie International Edition in English",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2204,32 +2204,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Proceedings of the Royal Society A, Transactions of the Royal Society of Edinburgh",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2243,32 +2243,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "الناشر / المالك",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Editorial / Propietario",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Éditeur / Propriétaire",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Издатель / Правообладатель",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "出版商 / 版权方",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2282,32 +2282,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Royal Society Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Royal Society Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Royal Society Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Royal Society Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Royal Society Publishing",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2321,32 +2321,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Science",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Science",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Science",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Science",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Science",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2360,32 +2360,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "نطاق وملخص التدقيق الببليوغرافي. من بين {code0} سجلاً ببليوغرافياً في المستودع، يستشهد هذا العمل وصياغته الصورية في Lean بـ {code1} عملاً خارجياً متميزاً ({code2} في نص الدراسة وبياناتها، بالإضافة إلى {code3} مرجعاً إضافياً في ملاحظات مصدر Lean). ومن بين هذه الأعمال المستشهد بها البالغة {code4}، يمتلك {code5} نسخة مرجعية ذات وصول مفتوح أو في أرشيف عام (مسودات arXiv، والمجلات ذات الوصول المفتوح الماسي والذهبي، ومقالات SCOAP3 منذ 2014، والأرشيفات المترولوجية والتجريبية العامة، والطبعات التاريخية في الملك العام دون جدار دفع)، في حين أن {code6} (79%) لها نسخة مرجعية مغلقة الوصول أو مقيّدة تجارياً ({code7} بمسودة أولية مفتوحة مسجّلة على arXiv؛ و{code8} دون مسودة أولية مفتوحة مسجّلة في البيانات الوصفية). ويجمع الملخص أدناه جميع المراجع غير مفتوحة الوصول البالغة {code9} حسب الناشر أو مالك المجلة الحالي (مع توحيد دور النشر التاريخية مثل Birkhäuser وKluwer وAcademic Press وNorth-Holland وPergamon تحت مالكيها المؤسسيين الحاليين).",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Alcance y resumen de la auditoría bibliográfica. De los {code0} registros bibliográficos del repositorio, esta monografía y su formalización en Lean citan {code1} obras externas distintas ({code2} en el texto y los manifiestos de la monografía, más {code3} referencias adicionales en las notas fuente de Lean). De esas {code4} obras citadas, {code5} cuentan con una versión de registro en acceso abierto o archivo público (prepublicaciones de arXiv, revistas de acceso abierto diamante y dorado, artículos SCOAP3 2014+, archivos metrológicos y experimentales públicos y ediciones históricas de dominio público sin muro de pago), mientras que {code6} (79 %) tienen una versión de registro de acceso cerrado o comercialmente restringido ({code7} con una prepublicación abierta en arXiv registrada; {code8} sin prepublicación abierta registrada en los metadatos). El resumen siguiente agrupa las {code9} referencias sin acceso abierto por editorial o propietario actual de la revista (consolidando sellos históricos como Birkhäuser, Kluwer, Academic Press, North-Holland y Pergamon bajo sus propietarios corporativos actuales).",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Portée et résumé de l'audit bibliographique. Sur les {code0} notices bibliographiques du dépôt, {code1} travaux externes distincts sont cités par cette monographie et sa formalisation Lean ({code2} dans le texte et les manifestes de la monographie, plus {code3} références supplémentaires dans les notes sources Lean). Sur ces {code4} travaux cités, {code5} disposent d'une version de référence en libre accès ou en archive publique (prépublications arXiv, revues en libre accès diamant et doré, articles SCOAP3 2014+, archives métrologiques et expérimentales publiques, et éditions historiques du domaine public sans péage), tandis que {code6} (79 %) ont une version de référence à accès restreint ou commercialement limitée ({code7} avec une prépublication arXiv ouverte enregistrée ; {code8} sans prépublication ouverte enregistrée dans les métadonnées). Le résumé ci-dessous regroupe l'ensemble des {code9} références hors libre accès par éditeur ou propriétaire de revue actuel (en consolidant les fonds historiques tels que Birkhäuser, Kluwer, Academic Press, North-Holland et Pergamon sous leurs propriétaires actuels).",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Охват и сводка библиографического аудита. Из {code0} библиографических записей репозитория в данной монографии и её формализации на Lean цитируются {code1} различных внешних работ ({code2} в тексте и манифестах монографии плюс {code3} дополнительных ссылок в примечаниях исходного кода Lean). Из этих {code4} цитируемых работ {code5} имеют эталонную версию в открытом доступе или публичном архиве (препринты arXiv, журналы бриллиантового и золотого открытого доступа, статьи SCOAP3 с 2014 года, публичные метрологические и экспериментальные архивы и исторические издания в общественном достоянии без платного доступа), тогда как {code6} (79 %) имеют эталонную версию с закрытым доступом или коммерческими ограничениями ({code7} с зафиксированным открытым препринтом на arXiv; {code8} без открытого препринта в метаданных). Приведённая ниже сводка группирует все {code9} ссылок без открытого доступа по текущему издателю или владельцу журнала (объединяя исторические импринты, такие как Birkhäuser, Kluwer, Academic Press, North-Holland и Pergamon, под их нынешними корпоративными владельцами).",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "文献审计范围与摘要。在仓库的 {code0} 条文献记录中，本专著及其 Lean 形式化共引用了 {code1} 项不同的外部文献（专著正文与清单中 {code2} 项，Lean 源码注释中另有 {code3} 项）。在这 {code4} 项被引用文献中，{code5} 项具有开放获取或公共档案正式版本（arXiv 预印本、钻石与金色开放获取期刊、2014 年及以后的 SCOAP3 文章、公开计量与实验档案，以及无付费墙的历史公版文献），而 {code6} 项（79%）的正式版本属于闭源或商业受限访问（其中 {code7} 项在元数据中记录有开放 arXiv 预印本，{code8} 项未记录开放预印本）。下表按当前出版商或期刊版权方汇总全部 {code9} 条非开放获取文献（将 Birkhäuser、Kluwer、Academic Press、North-Holland、Pergamon 等历史出版品牌归并至其现行所属集团）。",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2399,32 +2399,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2438,32 +2438,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "SIAM Journal on Optimization, SIAM Journal on Computing, SIAM Journal on Mathematical Analysis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2477,32 +2477,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Société Mathématique de France (SMF)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Société Mathématique de France (SMF)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Société Mathématique de France (SMF)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Société Mathématique de France (SMF)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Société Mathématique de France (SMF)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2516,32 +2516,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Springer Nature",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Springer Nature",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Springer Nature",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Springer Nature",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Springer Nature",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2555,32 +2555,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Taylor & Francis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Taylor & Francis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Taylor & Francis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Taylor & Francis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Taylor & Francis",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2594,32 +2594,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "يوجد الفهرس الكامل لهذه الأعمال مرجعاً بمرجع، مجمَّعاً حسب الناشر أو المالك، في <a0>فهرس المراجع مغلقة الوصول</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "El índice completo por referencia de estas obras, agrupadas por editorial o propietario, se encuentra en <a0>el índice de referencias de acceso cerrado</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "L'index complet par référence de ces travaux, regroupés par éditeur ou propriétaire, figure dans <a0>l'index des références à accès restreint</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Полный указатель этих работ по каждой ссылке, сгруппированный по издателю или правообладателю, приведён в <a0>указателе ссылок с закрытым доступом</a0>.",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "按出版商或版权方分组的完整逐条参考文献索引见<a0>闭源参考文献索引</a0>。",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2711,32 +2711,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "The Feynman Lectures on Physics, Monographs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "The Feynman Lectures on Physics, Monographs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "The Feynman Lectures on Physics, Monographs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "The Feynman Lectures on Physics, Monographs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "The Feynman Lectures on Physics, Monographs",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2908,32 +2908,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "البرمجيات مفتوحة المصدر، والوصول المفتوح، والمراجع مغلقة الوصول",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Software de código abierto, acceso abierto y referencias de acceso cerrado",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Logiciels libres, libre accès et références à accès restreint",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Открытое программное обеспечение, открытый доступ и ссылки с закрытым доступом",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "开源软件、开放获取与闭源参考文献",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -2987,32 +2987,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "إجمالي المراجع المستشهد بها غير مفتوحة الوصول",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Total de referencias citadas sin acceso abierto",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Total des références citées hors libre accès",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Всего цитируемых ссылок без открытого доступа",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "非开放获取引用文献总计",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -3026,32 +3026,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Transactions of the American Mathematical Society, Journal of the American Mathematical Society, Proceedings of the American Mathematical Society",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -3104,32 +3104,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "Wiley (incl. London Mathematical Society)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Wiley (incl. London Mathematical Society)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Wiley (incl. London Mathematical Society)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Wiley (incl. London Mathematical Society)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "Wiley (incl. London Mathematical Society)",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -3143,32 +3143,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "دون مسودة أولية مفتوحة",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "Sin prepublicación abierta",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "Sans prépublication ouverte",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "Без открытого препринта",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "无开放预印本",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
@@ -3182,32 +3182,32 @@
    ],
    "locales": {
     "ar": {
-     "text": "",
-     "status": "missing",
+     "text": "World Scientific",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "",
-     "status": "missing",
+     "text": "World Scientific",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "",
-     "status": "missing",
+     "text": "World Scientific",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "",
-     "status": "missing",
+     "text": "World Scientific",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "",
-     "status": "missing",
+     "text": "World Scientific",
+     "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     }
