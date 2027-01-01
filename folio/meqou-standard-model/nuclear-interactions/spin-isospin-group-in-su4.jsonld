@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-spin-isospin-group-in-su4",
+  "@id": "papers/meqou-standard-model/blocks/prop-spin-isospin-group-in-su4",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,10 +14,10 @@
   "kind": "proposition",
   "title": "Spin and isospin inside Wigner's $\\mathrm{SU}(4)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-wigner-spin-isospin-singlet"
+    "papers/meqou-standard-model/blocks/prop-wigner-spin-isospin-singlet"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-spin-isospin-group-in-su4"
+    "papers/meqou-standard-model/blocks/prf-spin-isospin-group-in-su4"
   ],
   "cites": [
     "references/wigner1937"

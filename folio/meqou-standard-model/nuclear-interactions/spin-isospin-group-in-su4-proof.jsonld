@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-spin-isospin-group-in-su4",
+  "@id": "papers/meqou-standard-model/blocks/prf-spin-isospin-group-in-su4",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of the position of spin and isospin inside $\\mathrm{SU}(4)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spin-isospin-group-in-su4"
+    "papers/meqou-standard-model/blocks/prop-spin-isospin-group-in-su4"
   ],
   "leanRef": "qou:MathlibExt.KroneckerSLTwo.su2_su2_in_su4",
   "leanVerified": true,
