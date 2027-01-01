@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T00:03:20Z",
- "generatedBy": "preview-index.yml run 53059170391",
+ "generatedAt": "2027-01-01T01:18:55Z",
+ "generatedBy": "preview-index.yml run 53068047070",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,20 +110,514 @@
  },
  "prs": [
   {
-   "number": 22335,
-   "title": "stabilize(witness): Wave-31 zero-drift float64-guard drain across 20 stamped witnesses (-75 -> 0 hits; 401 cumulative)",
+   "number": 22351,
+   "title": "folio: tighten 21 monograph .md blocks to match proved [CommRing R] and minimal-axiom Lean theorems",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "1b3ce80b0dd75dfb7db9f7281ce364317d442cd7",
-   "branch": "claude/stabilize-witness-q0-wave31-2026-12-31",
-   "updatedAt": "2027-01-01T00:02:18Z",
-   "createdAt": "2027-01-01T00:02:15Z",
+   "head": "5afb29fa243c3e5e479f54749ed6ca145c7d3863",
+   "branch": "claude/strangle-vacuum-aether-prose-w2-2027-01-01",
+   "updatedAt": "2027-01-01T01:15:31Z",
+   "createdAt": "2027-01-01T01:15:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22350,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A10): promote 10 Annex D divided-power, Borel, Lawvere-cut & transseries theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e0968fd7c27de2a9338ef7c46c5a7319d9720145",
+   "branch": "claude/axp1-tranche-a10-divided-power-borel-vol1-2027-01-01",
+   "updatedAt": "2027-01-01T01:11:46Z",
+   "createdAt": "2027-01-01T01:11:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22349,
+   "title": "feat(foundations): generic rank-k QOU fundamental strands, rank-2 collapse, & Bring dual covers (Option 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "79a9d270cfa71d5ccf96a39a0262ce5b05c03df3",
+   "branch": "claude/generic-qou-fundamental-strands-covers-2027-01-01",
+   "updatedAt": "2027-01-01T01:11:44Z",
+   "createdAt": "2027-01-01T01:11:41Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22348,
+   "title": "lean(base-ring): strangle Wave 1 \u2014 13 files to [CommRing R] + prune 24 stale mechanical exceptions (-37)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4d7b1f1535dc0bb8431ab126a50d6cf986150f9c",
+   "branch": "claude/strangle-base-ring-exceptions-w1-2027-01-01",
+   "updatedAt": "2027-01-01T01:00:53Z",
+   "createdAt": "2027-01-01T01:00:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22347,
+   "title": "feat(foundations): [CommRing R] exceptional divisor, Kim P^1\\{0,1,inf} wiring, & Bring Cover A/B + higgs-t28 alignment",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "74aa11649bac6ad9257186f75ab970c20b8c8ff5",
+   "branch": "claude/qou-commring-ed-kim-bring-bridge-2027-01-01",
+   "updatedAt": "2027-01-01T00:59:45Z",
+   "createdAt": "2027-01-01T00:59:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22346,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A9): promote 10 Annex D/J positivity, Bloch & Hecke-NF theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7136bfe31dd2e1c65c6b7c65197291f62dadbfcf",
+   "branch": "claude/axp1-tranche-a9-surreals-bloch-haar-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T00:59:09Z",
+   "createdAt": "2027-01-01T00:59:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22344,
+   "title": "stabilize(witnesses): Wave 34 zero-drift float64-guard drain (20 producers, -217 -> 0 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2a5e8cc1738e79e1833e69c1ca690141b549091e",
+   "branch": "claude/stabilize-witness-q0-wave34-2027-01-01",
+   "updatedAt": "2027-01-01T00:55:22Z",
+   "createdAt": "2027-01-01T00:55:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22343,
+   "title": "audit(vacuum-aether): scan folio/meqou-*, fix CommRing/Field false positives, prune 301 exceptions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e4a627633d80afe019239dc232d08a34fb69f1cc",
+   "branch": "claude/strangle-vacuum-aether-exceptions-w1-2027-01-01",
+   "updatedAt": "2027-01-01T00:51:43Z",
+   "createdAt": "2027-01-01T00:51:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22342,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A8): promote 9 Bring-cohomology & skew-Cayley theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6521261b737b31b92c83bb03645452bad4573ec0",
+   "branch": "claude/axp1-tranche-a8-bring-cayley-vol1-2027-01-01",
+   "updatedAt": "2027-01-01T00:44:40Z",
+   "createdAt": "2027-01-01T00:44:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22341,
+   "title": "vstf(phase2): restore final 3 destroyed stubs from git history + live witnesses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "51708d3a2e5470199f3f1e2e583a385d1d0c867d",
+   "branch": "claude/vstf-restore-3-stubs-2027-01-01",
+   "updatedAt": "2027-01-01T00:43:09Z",
+   "createdAt": "2027-01-01T00:43:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22339,
+   "title": "stabilize(witnesses): Wave 33 zero-drift float64-guard drain (20 producers, -126 -> 0 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "05e1351d051132b30afe769c56ba7ca17ff2a351",
+   "branch": "claude/stabilize-witness-q0-wave33-2027-01-01",
+   "updatedAt": "2027-01-01T00:38:54Z",
+   "createdAt": "2027-01-01T00:38:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22338,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A7): promote 9 split-strand algebra & mixing theorems to Vol 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "66d143d455822c24d6d2ab96253975df39ac9f21",
+   "branch": "claude/axp1-tranche-a7-split-strand-algebra-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T00:34:44Z",
+   "createdAt": "2027-01-01T00:34:42Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22298,
+   "title": "docs(meqou-foundations): VSTF Phase-2 remediation Batch R7 (15 non-PROVABLE blocks + 16 pass attestations)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "55d584437de367d799c3ae9c3cfb97116ab6fb26",
+   "branch": "claude/vstf-phase2-remediate-batch-r7-2026-12-31",
+   "updatedAt": "2027-01-01T00:32:40Z",
+   "createdAt": "2026-12-31T23:13:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22290,
+   "title": "stabilize(witness): drain 20 Wave-25 q0-anchor-missing probes and 13 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1861cf5d1d5038b35dfca92a0cf34f0f406ad0d5",
+   "branch": "claude/stabilize-witness-q0-wave25-2026-12-31",
+   "updatedAt": "2027-01-01T00:30:02Z",
+   "createdAt": "2026-12-31T22:58:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22172,
+   "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b287af1e139dd9b74b2a9f9e08bb24d63ea396fd",
+   "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
+   "updatedAt": "2027-01-01T00:28:54Z",
+   "createdAt": "2026-12-31T08:42:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22266,
+   "title": "docs(gravity-spacetime,sm-forces-and-charges,predictions-and-falsifiers): wire Koszul Slice K9 F26 dynamical hierarchy and Banks-Zaks phase bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8a77d635fb2c5546a02b5d348db6e7387b5a768a",
+   "branch": "claude/koszul-slice-k9-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T00:28:52Z",
+   "createdAt": "2026-12-31T22:18:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22337,
+   "title": "stabilize(witness): Wave-32 zero-drift float64-guard drain across 20 stamped witnesses (-79 -> 0 hits; 421 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9ca0cb5f71795f06a985f744979eea51da635450",
+   "branch": "claude/stabilize-witness-q0-wave32-2027-01-01",
+   "updatedAt": "2027-01-01T00:24:56Z",
+   "createdAt": "2027-01-01T00:24:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22265,
+   "title": "docs(vstf): Phase-2 Batch R2 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eb0fb1d77ad8288ef67004e5e579ad985beaa52a",
+   "branch": "claude/vstf-phase2-remediate-batch-r2-2026-12-31",
+   "updatedAt": "2027-01-01T00:24:40Z",
+   "createdAt": "2026-12-31T22:17:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22283,
+   "title": "stabilize(witness): drain 20 Wave-24 q0-anchor-missing probes and 9 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "73ed04921ccfb59a4d6d7d1817dae7a49c3c9fcd",
+   "branch": "claude/stabilize-witness-q0-wave24-2026-12-31",
+   "updatedAt": "2027-01-01T00:22:49Z",
+   "createdAt": "2026-12-31T22:44:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22256,
+   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "175eb094599a878f89c9916095f12a80ac4026cb",
+   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
+   "updatedAt": "2027-01-01T00:21:47Z",
+   "createdAt": "2026-12-31T22:03:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22268,
+   "title": "docs(vol0): sync intro-key-results with Train-8 accuracy dashboard and conditionals",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ea0429ce0bbe2011c8169f63261604db9c377574",
+   "branch": "claude/sync-intro-key-results-accuracy-2026-12-31",
+   "updatedAt": "2027-01-01T00:21:34Z",
+   "createdAt": "2026-12-31T22:20:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22273,
+   "title": "stabilize(witness): drain 19 Wave-23 q0-anchor-missing probes and 9 float64 hits",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "996662fb157aedded469ee9f47324e518d54d26a",
+   "branch": "claude/stabilize-witness-q0-wave23-2026-12-31",
+   "updatedAt": "2027-01-01T00:21:32Z",
+   "createdAt": "2026-12-31T22:30:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22336,
+   "title": "folio(foundations): pull writhe character, adjoint triplet, and spectral quartic to Vol 0 (qou-axp1 Tranche A5-prep)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "15c3c429d4f350a358187666140077b1b879cbea",
+   "branch": "claude/axp1-tranche-a5-prep-writhe-quartic-vol0-2026-12-31",
+   "updatedAt": "2027-01-01T00:21:21Z",
+   "createdAt": "2027-01-01T00:10:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22258,
+   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b429e239aa8222ee7fb1d681722751dcaf0fd822",
+   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T00:21:05Z",
+   "createdAt": "2026-12-31T22:03:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22296,
+   "title": "stabilize(witness): drain 20 Wave-26 probes (8 q0-anchor + 12 float64, -15 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7d65e4418905dafa0327ab4cae1a6ba8749a6ff5",
+   "branch": "claude/stabilize-witness-q0-wave26-2026-12-31",
+   "updatedAt": "2027-01-01T00:19:17Z",
+   "createdAt": "2026-12-31T23:12:23Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22306,
+   "title": "stabilize(witness): drain 23 float64 hits across 20 Wave-27 stamped probes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cc4a8e64571bb4abc62491c420daa8b599ce29a3",
+   "branch": "claude/stabilize-witness-q0-wave27-2026-12-31",
+   "updatedAt": "2027-01-01T00:18:55Z",
+   "createdAt": "2026-12-31T23:20:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 21602,
+   "title": "Bean qou-f2dd: tables merged, one check left",
+   "stage": "ready",
+   "labels": [],
+   "head": "98ea402999f6146f86f6cb5b8d41090a334c02fc",
+   "branch": "claude/bean-recast-handover-2026-12-29",
+   "updatedAt": "2027-01-01T00:12:02Z",
+   "createdAt": "2026-12-29T20:19:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
+   }
+  },
+  {
+   "number": 21585,
+   "title": "beans: qou-nurv, tick the merged neutrino page fixes",
+   "stage": "ready",
+   "labels": [],
+   "head": "c1e7d3812c2b03b3aa9bb3227f63e5e8c7de3666",
+   "branch": "claude/bean-nurv-fixes-merged-2026-12-29",
+   "updatedAt": "2027-01-01T00:12:02Z",
+   "createdAt": "2026-12-29T18:54:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
+   }
+  },
+  {
+   "number": 21408,
+   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
+   "stage": "ready",
+   "labels": [],
+   "head": "d0fd0b800e381a27e576c1a2ea73b2f9f470d29e",
+   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
+   "updatedAt": "2027-01-01T00:12:02Z",
+   "createdAt": "2026-12-28T20:58:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 19862,
+   "title": "beans: claim qou-v3oz",
+   "stage": "ready",
+   "labels": [],
+   "head": "4d11c8dd45bb5034baeac9502df2c791ac942de3",
+   "branch": "claude/claim-qou-v3oz-20261226",
+   "updatedAt": "2027-01-01T00:12:02Z",
+   "createdAt": "2026-12-26T12:32:33Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 19831,
+   "title": "beans: qou-ku91, muon-side result on the slope",
+   "stage": "ready",
+   "labels": [],
+   "head": "a7f8a632357aa01f31d8b5be3c90aeae3f301d01",
+   "branch": "claude/beans-ku91-muon-slope",
+   "updatedAt": "2027-01-01T00:12:02Z",
+   "createdAt": "2026-12-26T12:17:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -135,10 +629,44 @@
    ],
    "head": "6b638e314df8ef09eb75bc9230854d2bd06fdf6e",
    "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
-   "updatedAt": "2027-01-01T00:02:18Z",
+   "updatedAt": "2027-01-01T00:11:47Z",
    "createdAt": "2027-01-01T00:02:15Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22262,
+   "title": "stabilize(witness): drain 20 Wave-22 q0-anchor-missing probes (18 post-wave + 2 baselined)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "480752397c01bfd3e801ab32b7ccd65fa3757dda",
+   "branch": "claude/stabilize-witness-q0-wave22-2026-12-31",
+   "updatedAt": "2027-01-01T00:11:31Z",
+   "createdAt": "2026-12-31T22:12:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22335,
+   "title": "stabilize(witness): Wave-31 zero-drift float64-guard drain across 20 stamped witnesses (-75 -> 0 hits; 401 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1b3ce80b0dd75dfb7db9f7281ce364317d442cd7",
+   "branch": "claude/stabilize-witness-q0-wave31-2026-12-31",
+   "updatedAt": "2027-01-01T00:06:37Z",
+   "createdAt": "2027-01-01T00:02:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
   },
   {
    "number": 22332,
@@ -317,74 +845,6 @@
    "branch": "claude/koszul-slice-k11-paper-wiring-2026-12-31",
    "updatedAt": "2026-12-31T23:46:31Z",
    "createdAt": "2026-12-31T22:49:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22306,
-   "title": "stabilize(witness): drain 23 float64 hits across 20 Wave-27 stamped probes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0b72fba33c326f7bc21ff78d882e0d88d565d52d",
-   "branch": "claude/stabilize-witness-q0-wave27-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:30Z",
-   "createdAt": "2026-12-31T23:20:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22298,
-   "title": "docs(meqou-foundations): VSTF Phase-2 remediation Batch R7 (15 non-PROVABLE blocks + 16 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b34f67ba354c98b90fdbcb5aacd6ed6b8c5787ec",
-   "branch": "claude/vstf-phase2-remediate-batch-r7-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:30Z",
-   "createdAt": "2026-12-31T23:13:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22296,
-   "title": "stabilize(witness): drain 20 Wave-26 probes (8 q0-anchor + 12 float64, -15 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aa51c78bcc31b4be8f1e99f42b2643a6854b259a",
-   "branch": "claude/stabilize-witness-q0-wave26-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:30Z",
-   "createdAt": "2026-12-31T23:12:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22290,
-   "title": "stabilize(witness): drain 20 Wave-25 q0-anchor-missing probes and 13 float64 hits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7c32aac1dec6a9732bab5776e1b9291bdbee4751",
-   "branch": "claude/stabilize-witness-q0-wave25-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:30Z",
-   "createdAt": "2026-12-31T22:58:31Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -679,57 +1139,6 @@
    }
   },
   {
-   "number": 22172,
-   "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c4426b7ba68e0a3127eb13cede6afdf645eedf3c",
-   "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:27Z",
-   "createdAt": "2026-12-31T08:42:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22262,
-   "title": "stabilize(witness): drain 20 Wave-22 q0-anchor-missing probes (18 post-wave + 2 baselined)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "56fdef749e20893912518258c4bce6b0340ebb30",
-   "branch": "claude/stabilize-witness-q0-wave22-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:26Z",
-   "createdAt": "2026-12-31T22:12:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22266,
-   "title": "docs(gravity-spacetime,sm-forces-and-charges,predictions-and-falsifiers): wire Koszul Slice K9 F26 dynamical hierarchy and Banks-Zaks phase bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c52785501197f104e43f1d1347bf742b9129dcb7",
-   "branch": "claude/koszul-slice-k9-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:25Z",
-   "createdAt": "2026-12-31T22:18:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22236,
    "title": "feat(qou-10v9): Stage-T2 Lean bridge + 130/120-dps certification for qou-l4t2 two-loop c2 and qou-zfe1 colours (zf1g Kubo step)",
    "stage": "merge",
@@ -742,88 +1151,6 @@
    "createdAt": "2026-12-31T16:29:57Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22258,
-   "title": "docs(brings-surface,climax-volume-mass,observations,predicted-spectra): wire Koszul Slice K8 generalized Bring tower and multiscale sunset/block-spin bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8918615be90c6530f648e351bb73210fba1c3216",
-   "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:24Z",
-   "createdAt": "2026-12-31T22:03:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22265,
-   "title": "docs(vstf): Phase-2 Batch R2 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e22e0434a46761864d0289cad1b2f0b6683174d1",
-   "branch": "claude/vstf-phase2-remediate-batch-r2-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:23Z",
-   "createdAt": "2026-12-31T22:17:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22256,
-   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bc65bd44f61e2b6c9244778e03621677b238f5e9",
-   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:23Z",
-   "createdAt": "2026-12-31T22:03:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22268,
-   "title": "docs(vol0): sync intro-key-results with Train-8 accuracy dashboard and conditionals",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8af7dabc6dc05897ae4cc153f9f6ee51629a39e2",
-   "branch": "claude/sync-intro-key-results-accuracy-2026-12-31",
-   "updatedAt": "2026-12-31T22:45:22Z",
-   "createdAt": "2026-12-31T22:20:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22283,
-   "title": "stabilize(witness): drain 20 Wave-24 q0-anchor-missing probes and 9 float64 hits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b5f35165185da5790eacb7bfb533774b1e870993",
-   "branch": "claude/stabilize-witness-q0-wave24-2026-12-31",
-   "updatedAt": "2026-12-31T22:44:36Z",
-   "createdAt": "2026-12-31T22:44:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22282,
@@ -884,23 +1211,6 @@
    "branch": "claude/koszul-slice-k10-paper-wiring-2026-12-31",
    "updatedAt": "2026-12-31T22:32:10Z",
    "createdAt": "2026-12-31T22:32:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22273,
-   "title": "stabilize(witness): drain 19 Wave-23 q0-anchor-missing probes and 9 float64 hits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "32e8d035acc230d8b08081217fd9f555cd6d4e26",
-   "branch": "claude/stabilize-witness-q0-wave23-2026-12-31",
-   "updatedAt": "2026-12-31T22:30:33Z",
-   "createdAt": "2026-12-31T22:30:30Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1524,36 +1834,6 @@
    }
   },
   {
-   "number": 21602,
-   "title": "Bean qou-f2dd: tables merged, one check left",
-   "stage": "ready",
-   "labels": [],
-   "head": "98ea402999f6146f86f6cb5b8d41090a334c02fc",
-   "branch": "claude/bean-recast-handover-2026-12-29",
-   "updatedAt": "2026-12-29T21:55:11Z",
-   "createdAt": "2026-12-29T20:19:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   }
-  },
-  {
-   "number": 21585,
-   "title": "beans: qou-nurv, tick the merged neutrino page fixes",
-   "stage": "ready",
-   "labels": [],
-   "head": "c1e7d3812c2b03b3aa9bb3227f63e5e8c7de3666",
-   "branch": "claude/bean-nurv-fixes-merged-2026-12-29",
-   "updatedAt": "2026-12-29T18:54:57Z",
-   "createdAt": "2026-12-29T18:54:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   }
-  },
-  {
    "number": 21044,
    "title": "lean refs: point dangling citation keys at existing entries (comment-only, for author review)",
    "stage": "draft",
@@ -2044,21 +2324,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
-   "number": 21408,
-   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d0fd0b800e381a27e576c1a2ea73b2f9f470d29e",
-   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
-   "updatedAt": "2026-12-29T08:58:42Z",
-   "createdAt": "2026-12-28T20:58:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    }
   },
   {
@@ -4107,27 +4372,6 @@
    }
   },
   {
-   "number": 19831,
-   "title": "beans: qou-ku91, muon-side result on the slope",
-   "stage": "ready",
-   "labels": [],
-   "head": "a7f8a632357aa01f31d8b5be3c90aeae3f301d01",
-   "branch": "claude/beans-ku91-muon-slope",
-   "updatedAt": "2026-12-26T12:48:12Z",
-   "createdAt": "2026-12-26T12:17:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 19842,
    "title": "g_A: restate the axial clause around the normalised closure trace",
    "stage": "ready",
@@ -4143,24 +4387,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19862,
-   "title": "beans: claim qou-v3oz",
-   "stage": "ready",
-   "labels": [],
-   "head": "4d11c8dd45bb5034baeac9502df2c791ac942de3",
-   "branch": "claude/claim-qou-v3oz-20261226",
-   "updatedAt": "2026-12-26T12:34:50Z",
-   "createdAt": "2026-12-26T12:32:33Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
