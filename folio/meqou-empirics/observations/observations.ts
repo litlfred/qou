@@ -185,6 +185,8 @@ export default chapter({
         "nine-strand-saddle-factorises",
         "nine-strand-hopf-quantum",
         "weyl-balanced-finite-qdilog-scale",
+        "weyl-balanced-mode-bar-even",
+        "weyl-balanced-mode-bar-even-proof",
         "tritium-mirror-coulomb-closure",
         "nine-strand-electron-anchor",
       ],
