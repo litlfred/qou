@@ -117,7 +117,7 @@ I found no link from any piece to the other choices: the nuclear length, the smo
 
 ## D. What was checked
 
-- The turns in section 2 are new: no page states them. The argument is four lines. Put $\zeta = T_Y\,(r/q)^{k-1}$. On $\Lambda^i Y$ every crossing is $-r q^{-1}$, so the turn is $T_Y^i\,(r/q)^{i(i-1)} = \zeta^i\,(q/r)^{i(k-i)}$. Since $\Lambda^k Y$ is the vacuum, $\zeta^k = 1$. Since $\Lambda^{k-1} Y \cong Y^*$ has the turn of $Y$, $\zeta^{k-2} = 1$. So $\zeta^2 = 1$, and $\zeta = 1$ if $k$ is odd. This uses that the only endomorphisms of $Y$ are scalars, which act faithfully. There is no Lean for it.
-- For $k = 2$ and $k = 3$ the turns were also checked with the standard crossing, in exact fractions at one value of $q$. With $q_W = t^3$ the value $a$ is $t^8$, as on [the page of the colour twist](#prop:uqsl3-colour-ribbon-twist).
+- The turns in section 2 are new in this generality: [one page](#prop:uqsl3-colour-ribbon-twist) has the case of $W$. The argument is four lines. Put $\zeta = T_Y\,(r/q)^{k-1}$. On $\Lambda^i Y$ every crossing is $-r q^{-1}$, so the turn is $T_Y^i\,(r/q)^{i(i-1)} = \zeta^i\,(q/r)^{i(k-i)}$. Since $\Lambda^k Y$ is the vacuum, $\zeta^k = 1$. Since $\Lambda^{k-1} Y \cong Y^*$ has the turn of $Y$, $\zeta^{k-2} = 1$. So $\zeta^2 = 1$, and $\zeta = 1$ if $k$ is odd. This uses that the only endomorphisms of $Y$ are scalars, which act faithfully. There is no Lean for it.
+- For $k = 2$ and $k = 3$ the turns were also checked with the standard crossing, in exact fractions at one value of $q$. With $q_W = t^3$ the value $a$ is $t^8$, as on that page.
 - For the line: $L \otimes L^*$ is the vacuum, so $\theta^2 \lambda^{-1} = 1$.
 - The other statements are instances of the linked pages and were not proved again.
