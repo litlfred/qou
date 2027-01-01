@@ -7644,11 +7644,6 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines.SinTetAngleX
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 import QOU.Transcendental.BraidKnotOctonion.JohanssonLemma39.JohanssonLemma39
-import QOU.Transcendental.BraidKnotOctonion.Kashaev
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KashaevLimitBorromean
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KashaevLimitFourOne
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcBorromeanOfAnchors
-import QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcFourOneOfAnchors
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdLeArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax.KashaevProdSucc
@@ -18665,10 +18660,6 @@ import QOU.PreTranscription.T0PivotalTwist
 import QOU.PreTranscription.T0CharacterTwist
 import QOU.BraidsAndKnots.BorromeanCoreLeastAction
 import HeckeTemperleyLieb.CupCapClosure
-import QOU.Observations.PalindromicityOrbitalType
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealRefutable
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealSatisfiable
 import QOU.Transcendental.VolumeConjecture.Borromean
 import QOU.Transcendental.VolumeConjecture.HyperbolicVolume
 import QOU.Transcendental.VolumeConjecture.LinkInvariance
