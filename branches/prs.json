@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:44:01Z",
- "generatedBy": "preview-index.yml run 53160221399",
+ "generatedAt": "2027-01-01T15:47:30Z",
+ "generatedBy": "preview-index.yml run 53160646594",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,6 +115,86 @@
  },
  "prs": [
   {
+   "number": 21395,
+   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "3794a188b170b29b98d85ab0ba5c5295bf80cf63",
+   "branch": "claude/circle-modes-miss-shells",
+   "updatedAt": "2027-01-01T15:47:04Z",
+   "createdAt": "2026-12-28T20:03:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-circle-modes-miss-shells"
+  },
+  {
+   "number": 22486,
+   "title": "Lean: Bring's surface contains an embedded torus with one hole",
+   "stage": "ready",
+   "labels": [],
+   "head": "1edb9ee14e5bb5fb351247fee8521cf632a5c93a",
+   "branch": "claude/bring-embedded-handle-2027-01-01",
+   "updatedAt": "2027-01-01T15:46:36Z",
+   "createdAt": "2027-01-01T15:22:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpATPmS5f9QqjhyG6t"
+   }
+  },
+  {
+   "number": 22482,
+   "title": "Remark: the lepton layers read on a handle of Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "3c037afe8bceafc3667f168403bc0d376aa712c1",
+   "branch": "claude/lepton-layers-on-bring-handle-2027-01-01",
+   "updatedAt": "2027-01-01T15:46:36Z",
+   "createdAt": "2027-01-01T14:43:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRmMzrEARLFNgZfhwsQ"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "ready",
+   "labels": [],
+   "head": "a4c6894c2eaf69ec6e971734e91f6804252ba364",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T15:46:36Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 21406,
+   "title": "Quartet cell share exactly \u00bd: score and wire into the closed-loop rows",
+   "stage": "ready",
+   "labels": [],
+   "head": "20d542a159a3bc406c060f08f90287a9234c0c9e",
+   "branch": "claude/h1e0-quartet-half-score",
+   "updatedAt": "2027-01-01T15:45:50Z",
+   "createdAt": "2026-12-28T20:57:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd"
+   }
+  },
+  {
    "number": 22464,
    "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
    "stage": "ready",
@@ -127,23 +207,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22327,
-   "title": "Koszul Slice K15: Wire Riemann-Weyl-Lovelock component counts & generic-r_V chiral anomaly branches into monograph",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1aa9487e278e37e54f608cd614cf2cb40aea2507",
-   "branch": "claude/koszul-slice-k15-paper-wiring-2026-12-31",
-   "updatedAt": "2027-01-01T15:43:03Z",
-   "createdAt": "2026-12-31T23:48:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -263,21 +326,6 @@
    "thread": {}
   },
   {
-   "number": 22482,
-   "title": "Remark: the lepton layers read on a handle of Bring's surface",
-   "stage": "draft",
-   "labels": [],
-   "head": "3c037afe8bceafc3667f168403bc0d376aa712c1",
-   "branch": "claude/lepton-layers-on-bring-handle-2027-01-01",
-   "updatedAt": "2027-01-01T15:30:39Z",
-   "createdAt": "2027-01-01T14:43:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRmMzrEARLFNgZfhwsQ"
-   }
-  },
-  {
    "number": 22483,
    "title": "Restore standard mathematical words after the qou-x2v3 waves",
    "stage": "ready",
@@ -292,21 +340,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   }
-  },
-  {
-   "number": 22486,
-   "title": "Lean: Bring's surface contains an embedded torus with one hole",
-   "stage": "draft",
-   "labels": [],
-   "head": "1edb9ee14e5bb5fb351247fee8521cf632a5c93a",
-   "branch": "claude/bring-embedded-handle-2027-01-01",
-   "updatedAt": "2027-01-01T15:23:14Z",
-   "createdAt": "2027-01-01T15:22:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpATPmS5f9QqjhyG6t"
    }
   },
   {
@@ -335,21 +368,6 @@
    "createdAt": "2027-01-01T14:59:12Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "draft",
-   "labels": [],
-   "head": "a4c6894c2eaf69ec6e971734e91f6804252ba364",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T14:55:39Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 22481,
@@ -1247,23 +1265,6 @@
    }
   },
   {
-   "number": 22302,
-   "title": "feat(meqou): Koszul Slice K13 \u2014 wire Clifford/Bott mod-8 spinor & anomaly parity; Koszul UV cutoff & all-6 unwanted terms bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8750f6ac3428b2b0fd3801e30d1c4889f9c980f7",
-   "branch": "claude/koszul-slice-k13-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:31Z",
-   "createdAt": "2026-12-31T23:15:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22324,
    "title": "N26: the Borromean word is not the cheapest zero-linking body in the colour-fidelity chart (preregistered probe)",
    "stage": "draft",
@@ -1694,26 +1695,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21395,
-   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
-   "branch": "claude/circle-modes-miss-shells",
-   "updatedAt": "2026-12-30T12:08:13Z",
-   "createdAt": "2026-12-28T20:03:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-circle-modes-miss-shells"
   },
   {
    "number": 21391,
@@ -2516,21 +2497,6 @@
    "createdAt": "2026-12-29T08:00:39Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21406,
-   "title": "Quartet cell share exactly \u00bd: score and wire into the closed-loop rows",
-   "stage": "ready",
-   "labels": [],
-   "head": "1822a14a510cef53a23461019c41b941ab229708",
-   "branch": "claude/h1e0-quartet-half-score",
-   "updatedAt": "2026-12-29T08:37:53Z",
-   "createdAt": "2026-12-28T20:57:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd"
-   }
   },
   {
    "number": 19735,
