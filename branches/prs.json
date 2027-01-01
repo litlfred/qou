@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:12:52Z",
- "generatedBy": "preview-index.yml run 53193105499",
+ "generatedAt": "2027-01-01T20:16:08Z",
+ "generatedBy": "preview-index.yml run 53193496460",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -94,6 +94,90 @@
   }
  },
  "prs": [
+  {
+   "number": 22596,
+   "title": "Lean: Heisenberg winding shift over any commutative ring",
+   "stage": "ready",
+   "labels": [],
+   "head": "96e42cb0be4695d87410c21c1c13a02f04342777",
+   "branch": "claude/heisenberg-winding-shift-2027-01-01",
+   "updatedAt": "2027-01-01T20:15:24Z",
+   "createdAt": "2027-01-01T20:15:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22595,
+   "title": "The muon's eta factor is not a separate choice; drop its scorecard row",
+   "stage": "ready",
+   "labels": [],
+   "head": "5705982267ede1fe4595406f47bb7dc07a945b54",
+   "branch": "claude/muon-eta-not-a-choice",
+   "updatedAt": "2027-01-01T20:14:52Z",
+   "createdAt": "2027-01-01T20:14:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22562,
+   "title": "feat(lean): Schur-Weyl for the strand over every commutative ring (qou-vwl3, qou-hib2)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5e64dc66e0c1ee49d387257299d6ff2909585cb6",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T20:14:52Z",
+   "createdAt": "2027-01-01T19:03:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
+  {
+   "number": 22551,
+   "title": "Lean: the Standard Model in a quantum observable universe, assembled from strands",
+   "stage": "ready",
+   "labels": [],
+   "head": "9e6cfc61e85906acbe91f4fe9ec818457411069c",
+   "branch": "claude/standard-model-assembly-2027-01-01",
+   "updatedAt": "2027-01-01T20:14:51Z",
+   "createdAt": "2027-01-01T18:42:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22574,
+   "title": "Regenerate the notation indices on main, not in each PR",
+   "stage": "ready",
+   "labels": [],
+   "head": "cdb3cc3b53ef6a4820045aa54a917bfd324daf3d",
+   "branch": "claude/notation-index-sync-2027-01-01",
+   "updatedAt": "2027-01-01T20:14:30Z",
+   "createdAt": "2027-01-01T19:28:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22554,
+   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
+   "stage": "draft",
+   "labels": [],
+   "head": "2389df566ded661d82f811dc591f7e259b2f6d64",
+   "branch": "claude/port-cap-at-most-2027-01-01",
+   "updatedAt": "2027-01-01T20:13:05Z",
+   "createdAt": "2027-01-01T18:47:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22592,
    "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
@@ -303,18 +387,6 @@
    }
   },
   {
-   "number": 22554,
-   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
-   "stage": "draft",
-   "labels": [],
-   "head": "09ddb46f028b209ded24dc6b1aa43b577843bcc2",
-   "branch": "claude/port-cap-at-most-2027-01-01",
-   "updatedAt": "2027-01-01T19:54:14Z",
-   "createdAt": "2027-01-01T18:47:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22507,
    "title": "beans: claim four bond-share items of qou-dtg1",
    "stage": "ready",
@@ -462,33 +534,6 @@
    }
   },
   {
-   "number": 22574,
-   "title": "Regenerate the notation indices on main, not in each PR",
-   "stage": "draft",
-   "labels": [],
-   "head": "cdb3cc3b53ef6a4820045aa54a917bfd324daf3d",
-   "branch": "claude/notation-index-sync-2027-01-01",
-   "updatedAt": "2027-01-01T19:28:49Z",
-   "createdAt": "2027-01-01T19:28:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22562,
-   "title": "feat(lean): Schur-Weyl for the strand over every commutative ring (qou-vwl3, qou-hib2)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5e64dc66e0c1ee49d387257299d6ff2909585cb6",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T19:28:24Z",
-   "createdAt": "2027-01-01T19:03:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
-   }
-  },
-  {
    "number": 20430,
    "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
    "stage": "ready",
@@ -517,21 +562,6 @@
    "createdAt": "2027-01-01T13:44:08Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22551,
-   "title": "Lean: the Standard Model in a quantum observable universe, assembled from strands",
-   "stage": "draft",
-   "labels": [],
-   "head": "9e6cfc61e85906acbe91f4fe9ec818457411069c",
-   "branch": "claude/standard-model-assembly-2027-01-01",
-   "updatedAt": "2027-01-01T19:22:31Z",
-   "createdAt": "2027-01-01T18:42:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 21687,
