@@ -9,7 +9,7 @@ The table is in three parts by how each value was made, so an agreement that res
 | Methane bond angle $\theta(\mathrm{CH_4})$ ($T_d$ vector sum, deg) | $109.4712$ | $109.4712$ \cite{codata2022} | $0$ (exact) | :refterm[derived]{#meqou-annexes:estimate-status-derived} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Carbon dioxide bond angle $\theta(\mathrm{CO_2})$ ($D_{\infty h}$ vector sum, deg) | $180.00$ | $180.00$ \cite{codata2022} | $0$ (exact) | :refterm[derived]{#meqou-annexes:estimate-status-derived} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 
-**Part 2. Conditional on a named conjecture or identification** ($27$ rows)
+**Part 2. Conditional on a named conjecture or identification** ($25$ rows)
 
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
@@ -39,7 +39,7 @@ The table is in three parts by how each value was made, so an agreement that res
 | $\beta^-$ decays of $1{,}009$ nuclei (Mission 8 bare two-mass) | $977$ of $1{,}009$ exothermic | $1{,}009$ $Q_{\beta^-}$ \cite{ame2020} | median $13.54\%$ ($557\;\mathrm{keV}$ median) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil; Selected input: the Pathway A1 split) | :refterm[not compared]{#meqou-annexes:estimate-status-not-compared} |
 | $\alpha$-decays of $1{,}051$ nuclei (Mission 8 bare two-mass) | $1041$ of $1{,}051$ exothermic | AME2020 \cite{ame2020} | median $11.94\%$ global ($10.30\%$ actinides) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil) | :refterm[not compared]{#meqou-annexes:estimate-status-not-compared} |
 
-**Part 3. Resting on a selection (a choice or fit) or not yet classified** ($4$ rows)
+**Part 3. Resting on a selection (a choice or fit) or not yet classified** ($6$ rows)
 
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
