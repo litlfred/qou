@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/bring-and-exceptional-divisor",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/bring-and-exceptional-divisor"
+  },
+  "criteria": {
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "872cf39959f2",
+          "ts": "2c320ce845c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Added [CommRing R] paragraph contrasting A_5-equivariant degree-3 Segre ruling pi_3 against A_5-orbit of 10 degree-6 pair projections z_sigma (regular S_3-cover, e = 6(-1) = -6), explicitly leaving S_p = P(R^2_sigma) unadopted."
+      }
+    ]
+  }
+}
