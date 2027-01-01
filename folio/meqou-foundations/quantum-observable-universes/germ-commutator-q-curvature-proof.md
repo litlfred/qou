@@ -12,7 +12,7 @@ $$
 $$
 Expanding, the constant and linear terms are the same in both orders, and $F_q = w_1w_2 - w_2w_1 = [w_1, w_2]$. Only associativity and distributivity are used, so this holds in any ring, the Hecke algebra included.
 
-*Consequence 1.* Since the commutator and the curvature are equal, one vanishes exactly when the other does: the observers agree if and only if the loop is flat.
+*Consequence 1.* Since the commutator and the curvature are equal, one vanishes exactly when the other does: the directions commute if and only if the loop is flat. If $S$ acts faithfully on the states, $[w_1, w_2]$ is zero exactly when it kills every state, that is, when the observers agree on every state.
 
 *Consequence 2.* Exchanging the observers replaces $[w_1, w_2]$ by $[w_2, w_1] = -[w_1, w_2]$, so the curvature changes sign, as a $2$-form evaluated on a loop with reversed orientation should.
 

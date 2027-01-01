@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "2b81fff5561dc209dfc952faec7b9a46c5f32f72",
         "evidence": "Two-pass independent review 2027-01-01. Items 1 and 2: probes_commute_iff, jucysMurphy_commute, jucysMurphy_independent_of_hom, given the two-dimensional representation the narrative supplies. Item 3: HeckeH3Model.probes_commute_iff_dependent in the left regular representation, without the factor h."
+      },
+      {
+        "field_hash": {
+          "md": "86b845060d27",
+          "ts": "aa007d116f1d",
+          "lean": "202ce2755333",
+          "lean_statement": "66dbb1706914"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "576bdf757af59be8e31035c8e734617bcb793cda",
+        "evidence": "Third pass 2027-01-01: HeckeH3Model.germ_commutator_determinant covers all three items in the faithful left regular representation, factors h included; the narrative agrees. Lean proves the independence in item 2 without q^2+q^-2 != 0, so the page is weaker, not wrong."
       }
     ]
   }

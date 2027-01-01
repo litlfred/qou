@@ -14,8 +14,8 @@ import Mathlib.Order.Disjoint
 3. the descent projection is idempotent, with the descended endomorphisms as fixed part.
 
 `BraneBoundary.brane_boundary_structure_of_splitting` proves the linear-algebra part for a split
-pair of linear maps. It does not prove that `Ω¹ ≠ 0` makes the kernel non-zero, nor any geometry
-in item 2 (only `1 ≤ c → 2 ≤ 2 * c`), nor the form of the image in item 3.
+pair of linear maps. It does not prove that `Ω¹ ≠ 0` makes the kernel non-zero, nor that `∂A_n` is
+non-empty, nor any geometry in item 2 (only `1 ≤ c → 2 ≤ 2 * c`), nor the form of the image in item 3.
 
 An older statement with four properties (codimension, exceptional object, descent projection,
 chirality interface) is kept below, with its properties as

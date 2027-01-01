@@ -174,6 +174,22 @@
         },
         "reviewed_tree": "2b81fff5561dc209dfc952faec7b9a46c5f32f72",
         "evidence": "Two-pass independent review 2027-01-01. Statement and narrative agree; Lean is partial. Covered for split linear maps: the decomposition, kernel nonzero iff the section is not onto, idempotence and fixed part of the descent projection. Not covered: Omega^1 nonzero gives a nonzero kernel, non-emptiness of the boundary, the geometry of item 2 (only 1 <= c implies 2 <= 2c), and the form l beta r of the image."
+      },
+      {
+        "field_hash": {
+          "md": "2ece5d27c2b4",
+          "ts": "87ff5d260c22",
+          "lean": "330caadef0a2",
+          "lean_statement": "d37d1d38ab46"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "576bdf757af59be8e31035c8e734617bcb793cda",
+        "evidence": "Third pass 2027-01-01, same verdict as the merge checker: statement and narrative agree, Lean is partial. Not covered: Omega^1 nonzero gives a nonzero kernel and a non-empty boundary, the geometry of item 2, the form of the image in item 3."
       }
     ],
     "proof-statement-integrity": [
