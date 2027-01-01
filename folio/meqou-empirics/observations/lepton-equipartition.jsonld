@@ -15,7 +15,7 @@
   "title": "Lepton equipartition",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation"
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation"
   ],
   "tags": [
     "koide",
