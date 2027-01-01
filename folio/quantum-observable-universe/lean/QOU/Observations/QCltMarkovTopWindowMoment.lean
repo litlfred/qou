@@ -126,7 +126,7 @@ theorem crosses_filter {k : ℕ} (p : Fin k → Bool) (l : List (Fin k)) (a b : 
 
 section Tower
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- A word free of the top index is the inclusion of a word one level down. -/
 theorem lower_prod (n : ℕ) : ∀ l : List (Fin (n + 1)), (∀ x ∈ l, x ≠ Fin.last n) →

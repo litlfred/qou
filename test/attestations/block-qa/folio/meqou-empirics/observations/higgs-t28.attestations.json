@@ -51,6 +51,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "36d083d3a447",
+          "ts": "dfcf37be54ac",
+          "lean": "8e57029ddab3",
+          "lean_statement": "1dd548b0cd32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "proof-statement-integrity": [
@@ -854,6 +870,21 @@
         "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
         "severity": "'first and only', 'exactly one way', 'unique Higgs candidate' \u2014 mathematical uniqueness claims with stated genus argument",
         "evidence": "substantive; uniqueness is the section's content\r"
+      },
+      {
+        "field_hash": {
+          "md": "4718263c8279",
+          "ts": "01d5d71069c0",
+          "lean": "8e57029ddab3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Replaced loose 'three brane-tower exceptional divisors D_r, D_g, D_b' terminology with 'three colour-tube sheets (c_r, c_g, c_b)'; zero numbers changed, all heuristic/fitted caveats preserved."
       }
     ],
     "trap-nonspeakable": [

@@ -42,8 +42,13 @@ import _path_bridge  # noqa: E402,F401
 
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -191,7 +196,7 @@ def main() -> int:
         drift = abs(cf - sf)
         drift_pct = (drift / abs(cf) * 100) if cf != 0 else mp.inf
         drifts[ansatz] = drift_pct
-        print(f"  {ansatz:<8} {mp.nstr(cf, 10):<22} {mp.nstr(sf, 10):<22} {float(drift_pct):.5f}%")
+        print(f"  {ansatz:<8} {mp.nstr(cf, 10):<22} {mp.nstr(sf, 10):<22} {_d(drift_pct):.5f}%")
     print()
 
     # Find the BEST ansatz at full ε⁶
@@ -214,7 +219,7 @@ def main() -> int:
         msg = f"""
   ✓ BREAKTHROUGH. The {best_ans} ansatz of the multi-block fundamental-
     rep eigenphase closes Q_β to {mp.nstr(best_err, 6)} ppb (< compute
-    precision) at canonical q₀, with q₀-drift {float(drifts[best_ans]):.5f}%.
+    precision) at canonical q₀, with q₀-drift {_d(drifts[best_ans]):.5f}%.
     The Q_β bridge IS the multi-block fundamental-rep eigenphase under
     the {best_ans} ansatz. Production wiring + Lean formalisation
     follow."""
@@ -223,7 +228,7 @@ def main() -> int:
         msg = f"""
   ✗ Even at full ε⁶ none of the three ansätze (cos / exp / 1+α) reaches
     compute precision, AND the best ({best_ans}) has q₀-drift
-    {float(drifts[best_ans]):.5f}% > 0.01% — flagged as form-fitting per the
+    {_d(drifts[best_ans]):.5f}% > 0.01% — flagged as form-fitting per the
     discipline lock §4. The multi-block fundamental-rep eigenphase is
     NOT the bridge under any of these three composition rules.
 
@@ -234,7 +239,7 @@ def main() -> int:
     else:
         verdict = f"OPEN ({best_ans}: q₀-stable but residual {mp.nstr(best_err, 4)} ppb)"
         msg = f"""
-  ◐ The {best_ans} ansatz at full ε⁶ is q₀-stable ({float(drifts[best_ans]):.5f}%
+  ◐ The {best_ans} ansatz at full ε⁶ is q₀-stable ({_d(drifts[best_ans]):.5f}%
     drift across pins, well below the 0.01% form-fitting threshold) but
     its residual {mp.nstr(best_err, 6)} ppb is above compute precision.
     Still closer than 6 prior ruled-out mechanisms. Two reads:
@@ -344,7 +349,7 @@ def main() -> int:
         "all_three_ansaetze_below_form_fitting_drift_threshold",
         computed=n_stable, expected=3, tolerance=0,
         source="drift across the canonical and stale-muon pins: "
-               + ", ".join(f"{a} {float(drifts[a]):.5f}%"
+               + ", ".join(f"{a} {_d(drifts[a]):.5f}%"
                            for a in ("cos", "exp", "1+α"))
                + "; all under the 0.01% form-fitting threshold",
     )

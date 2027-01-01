@@ -37,6 +37,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 import sys
 import time
 from pathlib import Path
@@ -50,6 +51,10 @@ sys.path.insert(0, str(HERE.parent))
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
@@ -164,9 +169,9 @@ def main() -> int:
     h_val = q_val - 1/q_val
     h_val_sym = sp.Rational(0)
 
-    print(f"  Numerical at q_0 = {float(q_val):.14f}:")
-    print(f"     h_0 = q_0 - 1/q_0 = {float(h_val):.14f}")
-    print(f"     h_0² = {float(h_val**2):.14f}")
+    print(f"  Numerical at q_0 = {_d(q_val):.14f}:")
+    print(f"     h_0 = q_0 - 1/q_0 = {_d(h_val):.14f}")
+    print(f"     h_0² = {_d(h_val**2):.14f}")
     print()
 
     # Convert symbolic coefficients to numerical
@@ -192,17 +197,17 @@ def main() -> int:
         term = c_num * h_pow
         series_value += term
         cumulative.append(series_value)
-        print(f"     {n}   {float(c_num):>+18.12f}  {float(h_pow):>16.12e}  "
-              f"{float(series_value):>18.14f}")
+        print(f"     {n}   {_d(c_num):>+18.12f}  {_d(h_pow):>16.12e}  "
+              f"{_d(series_value):>18.14f}")
     print()
 
     # Compare to exact [2]_q · (1 - h²·α) at q_0
     bra2_exact = q_val + 1/q_val
     full_exact = bra2_exact * (1 - h_val**2 * alpha_val)
-    print(f"  Exact [2]_q · (1 - h²·α) at q_0      = {float(full_exact):.20f}")
-    print(f"  Habiro Taylor sum (k=0..8 truncation) = {float(series_value):.20f}")
-    print(f"  Truncation error                      = {float(abs(full_exact - series_value)):.3e}")
-    print(f"  Relative error                        = {float(abs(full_exact - series_value)/abs(full_exact)):.3e}")
+    print(f"  Exact [2]_q · (1 - h²·α) at q_0      = {_d(full_exact):.20f}")
+    print(f"  Habiro Taylor sum (k=0..8 truncation) = {_d(series_value):.20f}")
+    print(f"  Truncation error                      = {_d(abs(full_exact - series_value)):.3e}")
+    print(f"  Relative error                        = {_d(abs(full_exact - series_value)/abs(full_exact)):.3e}")
     print()
 
     # ─── HONEST READ ───────────────────────────────────────────

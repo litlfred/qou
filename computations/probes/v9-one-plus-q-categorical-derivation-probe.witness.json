@@ -1,16 +1,16 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:34:10.537214+00:00",
-  "commitSha": "b1b7a995c3728280f8dde0f6d98f285078374216",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T00:11:28.239536+00:00",
+  "commitSha": "6982bbe9f7d71c43786baecc8070448dbe587584",
   "assertions": [
     {
       "name": "mirror_pair_difference_equals_h_over_2",
-      "computed": "6.68191177523e-52",
+      "computed": "9.05567907883e-72",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
-      "source": "|[(1+q)/2 − (1+q⁻¹)/2] − h/2| = 6.68191e-52 at q_0, with h = q − q⁻¹ and both sides = 0.104530149397819658. This exact identity is what makes (1+q)/2 chirality-odd where [2]_q/2 is bar-symmetric"
+      "source": "|[(1+q)/2 − (1+q⁻¹)/2] − h/2| = 9.05568e-72 at q_0, with h = q − q⁻¹ and both sides = 0.104530149397819658. This exact identity is what makes (1+q)/2 chirality-odd where [2]_q/2 is bar-symmetric"
     },
     {
       "name": "candidates_fully_deriving_the_target",
@@ -39,11 +39,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 7,
   "computation": "v9-one-plus-q-categorical-derivation-probe",
   "scriptFile": "v9_one_plus_q_categorical_derivation_probe.py",
-  "scriptHash": "a8725c19f9e4",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "b21dec7525bf",
+  "scriptCommitSha": "6982bbe9f7d71c43786baecc8070448dbe587584",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,14 +51,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

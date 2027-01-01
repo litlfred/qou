@@ -2,7 +2,7 @@ The braiding of [the colour-singlet proposition](#prop:colour-singlet-flavour-ge
 
 ## Statement
 
-*Let $R$ be a commutative ring, $q \in R$ a unit, $d \ge 1$ and $n \ge 0$, and let $V = R^d$ with basis $e_0, \dots, e_{d-1}$. On $V \otimes V$ let $\check R(e_x \otimes e_x) = q\, e_x \otimes e_x$ and, for $x \ne y$, $\check R(e_x \otimes e_y) = e_y \otimes e_x + [x < y]\,(q - q^{-1})\, e_x \otimes e_y$, and let $\check R_k$ act on the factors $k, k+1$ of $V^{\otimes(n+1)}$. By Jimbo's theorem these define an action of $H_{n+1}(q)$ on $V^{\otimes(n+1)}$ with $\sigma_k \mapsto \check R_k$. For adjacent colours $b$ and $a = b + 1$ let $E = e_{ab}$ (so $E e_b = e_a$), $F = e_{ba}$ and $K = q^{e_{aa} - e_{bb}}$ act on $V$, and let*
+*Let $R$ be a commutative ring, $q \in R$ a unit, $d \ge 1$ and $n \ge 0$, and let $V = \bigoplus_{x=0}^{d-1} R\,e_x$ be the free $R$-module of rank $d$ on generators $e_0, \dots, e_{d-1}$. On $V \otimes V$ let $\check R(e_x \otimes e_x) = q\, e_x \otimes e_x$ and, for $x \ne y$, $\check R(e_x \otimes e_y) = e_y \otimes e_x + [x < y]\,(q - q^{-1})\, e_x \otimes e_y$, and let $\check R_k$ act on the factors $k, k+1$ of $V^{\otimes(n+1)}$. By Jimbo's theorem these define an action of $H_{n+1}(q)$ on $V^{\otimes(n+1)}$ with $\sigma_k \mapsto \check R_k$. For adjacent colours $b$ and $a = b + 1$ let $E = e_{ab}$ (so $E e_b = e_a$), $F = e_{ba}$ and $K = q^{e_{aa} - e_{bb}}$ act on $V$, and let*
 $$
 \Delta^{(n)}E = \sum_{m=0}^{n} 1^{\otimes m} \otimes E \otimes K^{\otimes(n-m)},
 \qquad

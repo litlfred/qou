@@ -549,6 +549,20 @@
         "reviewed_at": "2026-08-22T06:38:29.762Z",
         "reviewed_sha": "934ea7cd53e76f7107e79529f299ab7340fcd236",
         "evidence": "Full read (3 paragraphs). The withdrawal is honest and its three consequences are a substantive enumeration, not a reflex list."
+      },
+      {
+        "field_hash": {
+          "md": "24426f62d105",
+          "ts": "271f40695fd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated y-lambda-sign-pattern.{ts,md}: aligned .ts title with non-negative y_lambda and radical vanishing in .md:1 and replaced spaced em-dashes in .md:3 with parentheses."
       }
     ],
     "trap-triples": [
@@ -684,6 +698,20 @@
         },
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "evidence": "Cold re-review: rewritten into three clear paragraphs separating trace weights from LP dual variables; the four-clause semicolon/em-dash run-on was eliminated."
+      },
+      {
+        "field_hash": {
+          "md": "24426f62d105",
+          "ts": "271f40695fd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Cold re-review after title alignment and em-dash removal: three concise, readable paragraphs with matching .ts title."
       }
     ]
   }

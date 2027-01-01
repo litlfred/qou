@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:02:22.531596+00:00",
-  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T03:55:27.845977+00:00",
+  "commitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "assertions": [
     {
       "name": "edge_set_is_max_contact_packing",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 8,
   "computation": "binding-edge-set-selection",
   "scriptFile": "binding_edge_set_selection.py",
-  "scriptHash": "f5d0bce8b8c9",
-  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "scriptHash": "522885a5a707",
+  "scriptCommitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,12 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -69,5 +72,7 @@
         "simplex": 6
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "evaluates 3D max-contact sphere-packing bond counts from AME2020 binding energies and Coulomb formula; reads no q0"
 }

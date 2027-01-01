@@ -1,4 +1,4 @@
-Let $K$ be a commutative ring and $\delta \in K$. In the Temperley–Lieb algebra $TL_n(\delta)$, with the planar matchings as a basis, stacking two matchings $d_1, d_2$ gives a matching $d_0$ and some number $L$ of closed loops, and $d_1 d_2 = \delta^L d_0$. The *loop-weight cochain* is the bilinear map with
+Let $K$ be a commutative ring and $\delta \in K$. In the Temperley–Lieb algebra $TL_n(\delta)$, generated freely over $K$ by the planar matchings, stacking two matchings $d_1, d_2$ gives a matching $d_0$ and some number $L$ of closed loops, and $d_1 d_2 = \delta^L d_0$. The *loop-weight cochain* is the bilinear map with
 $$
 \Phi_\delta(d_1, d_2) = L\,\delta^{L-1}\, d_0 \qquad (d_1 d_2 = \delta^L d_0),
 $$

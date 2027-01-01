@@ -25,5 +25,5 @@ in Young's lattice), and $h = q - q^{-1}$.*
   always $\geq 0$.*
 
 *Verified to machine precision ($< 10^{-12}$) against explicit Hoefsmit
-seminormal matrix computation for all 191 partitions at $k = 3$ through
+seminormal representation computation for all 191 partitions at $k = 3$ through
 $k = 11$.*

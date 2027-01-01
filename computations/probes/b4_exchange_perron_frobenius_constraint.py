@@ -41,9 +41,14 @@ from __future__ import annotations
 
 import os
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 # Path bridge (moved above the set_compute_dps() call — it is what
 # puts computations/substrate on sys.path so `_precision` resolves).
@@ -140,9 +145,9 @@ def main() -> int:
     )
 
     print("=== Perron–Frobenius exclusion of the positive-factor exchange ===")
-    print(f"  g_pp=g_nn={float(g_pp):.4f}  g_pn={float(g_pn):.4f}  (all > 0)")
-    print(f"  ⁴He exchange eigenvalues: {[f'{float(x):+.4f}' for x in ev]}")
-    print(f"  dominant = {float(lam_dom):+.4f}  (needs < 0)  ⇒ EXCLUDED by Perron–Frobenius")
+    print(f"  g_pp=g_nn={_d(g_pp):.4f}  g_pn={_d(g_pn):.4f}  (all > 0)")
+    print(f"  ⁴He exchange eigenvalues: {[f'{_d(x):+.4f}' for x in ev]}")
+    print(f"  dominant = {_d(lam_dom):+.4f}  (needs < 0)  ⇒ EXCLUDED by Perron–Frobenius")
     print("  ⇒ exchange must be SIGN-CARRYING (bar-ODD / writhe), not the bar-even z factors.")
     print("  NEXT: derive the bar-odd exchange entries; read −ln det vs 9.243 (verdict, not fit).")
     print("witness ->", out)

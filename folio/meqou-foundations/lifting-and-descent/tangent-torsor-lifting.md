@@ -1,4 +1,4 @@
-Let $A_0 = \mathcal{O}(G)$ be a commutative Hopf algebra over a commutative ring $R$, the coordinate algebra of an affine group $G$, and let $A_{n+1} = T(A_n)$ be its [recursive brane tower](#def:recursive-brane-tower). By [jet prolongation](#prop:jet-prolongation), $A_n = \mathcal{O}(G_n)$ with $G_n = T^n G$ the $n$-fold tangent group. For a presheaf $\mathcal{O}$ of commutative $R$-algebras on a topological space, let $G_n(\mathcal{O})$ be the presheaf of groups $V \mapsto G_n(\mathcal{O}(V))$. Then for every $n \ge 0$:
+Let $A_0 = \mathcal{O}(G)$ be a commutative Hopf algebra over a commutative ring $R$, the Hopf algebra of regular functions on an affine group $G$, and let $A_{n+1} = T(A_n)$ be its [recursive brane tower](#def:recursive-brane-tower). By [jet prolongation](#prop:jet-prolongation), $A_n = \mathcal{O}(G_n)$ with $G_n = T^n G$ the $n$-fold tangent group. For a presheaf $\mathcal{O}$ of commutative $R$-algebras on a topological space, let $G_n(\mathcal{O})$ be the presheaf of groups $V \mapsto G_n(\mathcal{O}(V))$. Then for every $n \ge 0$:
 
 1. the projection $G_{n+1} \to G_n$ and the zero section give a split extension
 $$

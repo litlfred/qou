@@ -32,8 +32,8 @@ of the product for every sign.  Concretely, on the ring `R[h]/(h³)` of 2-jets:
   and `−log` are the same case.
 
 Base ring (§7c): the jet ring and the pair-term identities need only
-`[CommRing R]`; the formal logarithm needs `1/2` and lives over a `[Field K]`
-with `[NeZero (2 : K)]`.  Nothing here is archimedean.  The corpus's functional
+`[CommRing R]`; the formal logarithm needs `1/2` and lives over any `[CommRing K]`
+with `[Invertible (2 : K)]`.  Nothing here is archimedean.  The corpus's functional
 choice itself is stated in `QOU.Mass.MarkovBondRuleForcesPairwise.bindingOfTrace`
 (`B = −α · ln (tr_atom / tr_free)`) and in `QOU.Mass.ChainTraceFactor.L_pp/L_nn/L_pn`;
 this file says what that choice does to the type-two shape.
@@ -361,38 +361,36 @@ theorem neg_logJet_c2_census (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
 
 end Log
 
-section LogField
+section LogRingForms
 
-/-! The field forms, with `/ 2`. -/
+/-! Named corollaries over any commutative ring with `Invertible (2 : K)`. -/
 
-variable {K : Type*} [Field K] [Invertible (2 : K)]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
 
-theorem logJet_c2_div (f : Jet2 K) : (logJet f).c2 = f.c2 - f.c1 ^ 2 / 2 := by
-  rw [logJet_c2, invOf_eq_inv, div_eq_mul_inv]
+theorem logJet_c2_div (f : Jet2 K) : (logJet f).c2 = f.c2 - f.c1 ^ 2 * ⅟2 :=
+  logJet_c2 f
 
 theorem logJet_c2_prod_div (l : List (Jet2 K)) (h : ∀ f ∈ l, f.IsUnital) :
-    (logJet l.prod).c2 = (l.map fun f => f.c2 - f.c1 ^ 2 / 2).sum := by
-  simpa only [invOf_eq_inv, div_eq_mul_inv] using logJet_c2_prod l h
+    (logJet l.prod).c2 = (l.map fun f => f.c2 - f.c1 ^ 2 * ⅟2).sum :=
+  logJet_c2_prod l h
 
 theorem logJet_c2_census_div (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
     (hpp : fpp.IsUnital) (hpn : fpn.IsUnital) (hnn : fnn.IsUnital) :
     (logJet (List.replicate npp fpp ++ List.replicate npn fpn
         ++ List.replicate nnn fnn).prod).c2
-      = (npp : K) * (fpp.c2 - fpp.c1 ^ 2 / 2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 / 2)
-        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 / 2) := by
-  simpa only [invOf_eq_inv, div_eq_mul_inv] using
-    logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn
+      = (npp : K) * (fpp.c2 - fpp.c1 ^ 2 * ⅟2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 * ⅟2)
+        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 * ⅟2) :=
+  logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn
 
 theorem neg_logJet_c2_census_div (npp npn nnn : ℕ) (fpp fpn fnn : Jet2 K)
     (hpp : fpp.IsUnital) (hpn : fpn.IsUnital) (hnn : fnn.IsUnital) :
     (-logJet (List.replicate npp fpp ++ List.replicate npn fpn
         ++ List.replicate nnn fnn).prod).c2
-      = -((npp : K) * (fpp.c2 - fpp.c1 ^ 2 / 2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 / 2)
-        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 / 2)) := by
-  simpa only [invOf_eq_inv, div_eq_mul_inv] using
-    neg_logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn
+      = -((npp : K) * (fpp.c2 - fpp.c1 ^ 2 * ⅟2) + (npn : K) * (fpn.c2 - fpn.c1 ^ 2 * ⅟2)
+        + (nnn : K) * (fnn.c2 - fnn.c1 ^ 2 * ⅟2)) :=
+  neg_logJet_c2_census npp npn nnn fpp fpn fnn hpp hpn hnn
 
-end LogField
+end LogRingForms
 
 /-! ## 5. Pure order-4 (`γγ` `V³`) bond jets: vanishing lower orders and `O(h⁴)` additivity
 

@@ -15,7 +15,7 @@ export default remark({
   ],
   uses: [
     "conj:three-calibration-inputs",
-    "prop:three-parameters-wedderburn",
+    "meqou-foundations:prop:hecke-three-strand-wedderburn",
   ],
   authorNotes: [
     {

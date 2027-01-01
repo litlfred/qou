@@ -101,30 +101,35 @@ def main():
           abs(cl_p - cl_m) < mp.mpf("1e-6"),
           f"claim(proton)={mp.nstr(cl_p,9)}  claim(muon)={mp.nstr(cl_m,9)} (~equal)")
 
+    from decimal import Decimal, ROUND_HALF_EVEN
+    def _qfmt(val, places: int) -> str:
+        q = Decimal(10) ** (-places)
+        return f"{Decimal(mp.nstr(val, 30)).quantize(q, rounding=ROUND_HALF_EVEN):.{places}f}"
+
     # Actual c_3 SWINGS across anchors (the object the claim must match).
     check("actual_c3_swings_across_anchors",
           abs(swing) > 1,
-          f"c3(proton)={mp.nstr(c3_p,9)}  c3(muon)={mp.nstr(c3_m,9)}  swing={float(swing):.3f}%")
+          f"c3(proton)={mp.nstr(c3_p,9)}  c3(muon)={mp.nstr(c3_m,9)}  swing={_qfmt(swing, 3)}%")
 
     # Muon near-match, proton fail -> single-anchor near-match, not exact.
     # CODATA-2022 re-derivation (2026-12-06): the old 0.48% muon near-match
     # was a property of the AME-2020 Q dataset; on the live dataset the muon
     # miss is reported, not asserted small.  Honest statement of the new value.
     check("muon_miss_reported_not_near_match", abs(miss_m) > 1,
-          f"muon miss = {float(miss_m):.4f}% (no longer a near-match on CODATA-2022 Q)")
-    check("proton_fails", abs(miss_p) > 1, f"proton miss = {float(miss_p):.4f}% (fails)")
+          f"muon miss = {_qfmt(miss_m, 4)}% (no longer a near-match on CODATA-2022 Q)")
+    check("proton_fails", abs(miss_p) > 1, f"proton miss = {_qfmt(miss_p, 4)}% (fails)")
 
     # Fails the section-8 cross-anchor guard (< 1% both anchors).
     check("fails_section8_cross_anchor_guard",
           abs(miss_p) > 1,
-          f"max anchor miss {float(max(abs(miss_p),abs(miss_m))):.3f}% > 1% => not canonical (registry section 8)")
+          f"max anchor miss {_qfmt(max(abs(miss_p),abs(miss_m)), 3)}% > 1% => not canonical (registry section 8)")
 
     all_passed = all(a["passed"] for a in assertions)
     verdict = (
         "RE-SCOPE (scope-(a)): c_3 = -Vol(4_1) + u - (10/3)u^2 is a MUON-anchor near-match "
-        f"(muon {float(miss_m):.3f}%, proton {float(miss_p):.3f}%), NOT an exact derivation of c_3. The "
+        f"(muon {_qfmt(miss_m, 3)}%, proton {_qfmt(miss_p, 3)}%), NOT an exact derivation of c_3. The "
         f"formula is anchor-blind (~{mp.nstr(cl_p,7)} at both anchors) while the actual c_3 "
-        f"SWINGS {float(swing):.2f}% (proton {mp.nstr(c3_p,7)} vs muon {mp.nstr(c3_m,7)}). It fails "
+        f"SWINGS {_qfmt(swing, 2)}% (proton {mp.nstr(c3_p,7)} vs muon {mp.nstr(c3_m,7)}). It fails "
         "the registry section-8 cross-anchor guard (2.3% > 1%) and contradicts the live "
         "registry section 3 (c_3 EMPIRICAL, REFUTED as real-q). Structural pieces are REAL "
         "and kept: -Vol(4_1) is the solved bar-even part (#3474/#3487); 10/3 = lim [10]_q/[3]_q "

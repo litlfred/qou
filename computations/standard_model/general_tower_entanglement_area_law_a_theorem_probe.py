@@ -496,7 +496,14 @@ def run_probe(dry_run: bool = False) -> dict[str, Any]:
         tolerance="1e-120",
         source=f"135-dps FLINT arb vs 130-dps mpmath parity across {dual_check['checked_quantities']} observables",
     )
-    out_path = wb.save(payload)
+    out_path = wb.save({
+        **payload,
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates general-tower entanglement area-law and conformal a-theorem "
+            "observables at canonical proton pin q_at(WORK_DPS)"
+        ),
+    })
     print(f"Wrote certified witness: {out_path} ({elapsed_ms} ms)")
     return payload
 

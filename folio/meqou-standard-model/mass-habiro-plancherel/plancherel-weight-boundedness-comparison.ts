@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:plancherel-weight-boundedness-comparison",
-  interprets: "prop:plancherel-weight-boundedness",
+  interprets: "meqou-foundations:prop:split-hecke-plancherel-weights",
   title: "Comparison of the Plancherel weights with their values at $q_0$",
-  uses: ["prop:plancherel-weight-boundedness"],
+  uses: ["meqou-foundations:prop:split-hecke-plancherel-weights"],
 });

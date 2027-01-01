@@ -11,7 +11,7 @@ Let $\Delta_q^3 = [v_0, v_1, v_2, v_3]$ be a tetrahedral cell of a braided [elec
   \;=\; \bigl\|(c_{13}+c_{10})\psi_1 - (c_{13}T_{13}\psi_3 + c_{10}T_{10}\psi_0)\bigr\|^2
   + c_{13}c_{10}\bigl\|(I - K_L)T_{13}\psi_3\bigr\|^2,
   $$
-  and symmetrically on the right wing with $K_R$. On unit-conductance $K_4$, the folded single-facet conductances become $(1, 2, 2)$ ($1$ on hinge $e_{12}$ and $2$ on each folded wing), and for orthogonal matrix transports the Frobenius hinge-folding cost $\Delta E_{\mathrm{hinge}} = \frac{1}{2}\bigl(\|I - K_L\|_F^2 + \|I - K_R\|_F^2\bigr)$ satisfies the spine-gauge-invariant bound
+  and symmetrically on the right wing with $K_R$. On unit-conductance $K_4$, the folded single-facet conductances become $(1, 2, 2)$ ($1$ on hinge $e_{12}$ and $2$ on each folded wing), and for orthogonal parallel transports the Frobenius hinge-folding cost $\Delta E_{\mathrm{hinge}} = \frac{1}{2}\bigl(\|I - K_L\|_F^2 + \|I - K_R\|_F^2\bigr)$ satisfies the spine-gauge-invariant bound
   $$
   \Delta E_{\mathrm{hinge}} \;\ge\; \frac{1}{4}\,\|I - H_1 H_2^{\mathsf{T}}\|_F^2,
   $$
