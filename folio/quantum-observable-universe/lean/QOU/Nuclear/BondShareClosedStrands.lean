@@ -1,32 +1,21 @@
-import Mathlib.Combinatorics.Enumerative.Catalan.Basic
+import BraidKnotOctonion.CupCapTrace
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import QOU.Nuclear.SpectralMeasureUnit
 
 /-!
-# The share of one bond on strands closed to the vacuum
+# Three choices compared with the share of a bond on four closed strands
 
-`2(m + 1)` two-state strands closed to the vacuum span a free module `M` of rank `catalan (m + 1)`.
-A bond on two of them is a cap `M → M'` followed by a cup `M' → M`, where `M'`, of rank
-`catalan m`, belongs to the other `2m` strands, and cap after cup is the loop value `d`. The share
-of the bond is the ratio of its trace to the trace of a full bond `d · 1`.
+`BraidKnotOctonion/CupCapTrace.lean` proves that one bond on four two-state strands closed to the
+vacuum has share `1/2`, at every `q`. Here:
 
-The trace itself is in `BraidKnotOctonion/CupCapTrace.lean`: it is `d` times the rank of `M'`, it
-does not change when a braid carries the bond to another pair of strands, and so the share is the
-ratio of the two ranks. Here:
-
-* `share_closed`: with `2(m + 1)` strands the share satisfies `2(2m + 1) s = m + 2`, at every loop
-  value: `1` for two strands, `1/2` for four, `2/5` for six, and always more than `1/4`.
-* `share_half_iff`: it is `1/2` exactly for four strands.
-* `fcc_edge_in_two_tetrahedra`: every nearest-neighbour edge of the face-centred cubic lattice lies
-  in exactly two regular tetrahedra.
 * `turnback_excluded`, `oneCell_excluded`: for `q > 0`, `q ≠ 1`, neither `1/[2]` nor `q³/(q² + 1)`
-  is the four-strand share.
+  is that share.
 * `unit_independent`: rescaling the pair current unit keeps every resistance ratio and breaks the
   electron-unit choice, so that choice does not follow from the ratios.
 
-What is not derived: that a nuclear bond is read on a closed tetrahedron, by this trace. The ranks
-are hypotheses there (the Catalan count of planar pairings). No measured value enters.
+What is not derived: that a nuclear bond is read on a closed tetrahedron, by this trace. No measured
+value enters.
 -/
 
 set_option autoImplicit false
@@ -36,58 +25,6 @@ namespace QOU.Nuclear.BondShareClosedStrands
 section Share
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- The ratio of two consecutive Catalan numbers, without division. -/
-theorem catalan_ratio (m : ℕ) : (m + 2) * catalan (m + 1) = 2 * (2 * m + 1) * catalan m := by
-  have h1 := succ_mul_catalan_eq_centralBinom (m + 1)
-  have h2 := succ_mul_catalan_eq_centralBinom m
-  have h3 := Nat.succ_mul_centralBinom_succ m
-  have h4 : (m + 1) * ((m + 2) * catalan (m + 1)) = (m + 1) * (2 * (2 * m + 1) * catalan m) := by
-    calc (m + 1) * ((m + 2) * catalan (m + 1)) = (m + 1) * (m + 1).centralBinom := by
-          rw [← h1]
-      _ = 2 * (2 * m + 1) * m.centralBinom := h3
-      _ = (m + 1) * (2 * (2 * m + 1) * catalan m) := by rw [← h2]; ring
-  exact Nat.eq_of_mul_eq_mul_left (Nat.succ_pos m) h4
-
-/-- **The share of a bond in a closed group of `2(m + 1)` strands**: if `s` is the ratio of the ranks
-`catalan m` and `catalan (m + 1)`, then `2(2m + 1) s = m + 2`. -/
-theorem share_closed {s : K} {m : ℕ} (h1 : (catalan m : K) = s * catalan (m + 1)) :
-    2 * (2 * (m : K) + 1) * s = m + 2 := by
-  have h2 : ((m : K) + 2) * catalan (m + 1) = 2 * (2 * m + 1) * catalan m := by
-    exact_mod_cast catalan_ratio m
-  have hpos : (0 : K) < catalan (m + 1) := by
-    have hn : 0 < catalan (m + 1) := by
-      refine Nat.pos_of_ne_zero fun h0 => ?_
-      have := succ_mul_catalan_eq_centralBinom (m + 1)
-      rw [h0, mul_zero] at this
-      exact absurd this.symm (Nat.centralBinom_ne_zero _)
-    exact_mod_cast hn
-  exact mul_right_cancel₀ hpos.ne' (by linear_combination 2 * (2 * (m : K) + 1) * (-h1) - h2)
-
-/-- **The share is one half exactly for four strands.** -/
-theorem share_half_iff {s : K} {m : ℕ} (hs : 2 * (2 * (m : K) + 1) * s = m + 2) :
-    2 * s = 1 ↔ m = 1 := by
-  constructor
-  · intro h
-    have : (m : K) = 1 := by linear_combination hs - (2 * (m : K) + 1) * h
-    exact_mod_cast this
-  · rintro rfl
-    have h3 : (3 : K) * (2 * s) = 3 * 1 := by push_cast at hs; linear_combination hs
-    exact mul_left_cancel₀ three_ne_zero h3
-
-/-- The share is always more than one quarter. -/
-theorem share_gt_quarter {s : K} {m : ℕ} (hs : 2 * (2 * (m : K) + 1) * s = m + 2) :
-    1 < 4 * s := by
-  have hm : (0 : K) ≤ m := Nat.cast_nonneg m
-  by_contra hn
-  have := mul_le_mul_of_nonneg_left (not_lt.mp hn) (by linarith : (0 : K) ≤ 2 * m + 1)
-  linarith
-
-/-- Two strands, one bond: the share is `1`. Six strands: `5 s = 2`. -/
-theorem share_two_and_six {s t : K} (hs : 2 * (2 * ((0 : ℕ) : K) + 1) * s = (0 : ℕ) + 2)
-    (ht : 2 * (2 * ((2 : ℕ) : K) + 1) * t = (2 : ℕ) + 2) : s = 1 ∧ 5 * t = 2 := by
-  push_cast at hs ht
-  constructor <;> linarith
 
 /-- **The turnback share is not the four-strand share** for `q ≠ 1`. -/
 theorem turnback_excluded {q s : K} (hq : q ≠ 1) (hs : s * (q ^ 2 + 1) = q) : 2 * s ≠ 1 := by
@@ -107,23 +44,6 @@ theorem oneCell_excluded {q s : K} (h0 : 0 < q) (hq : q ≠ 1) (hs : s * (q ^ 2 
     linarith
 
 end Share
-
-section Lattice
-
-/-- The twelve nearest-neighbour vectors of the face-centred cubic lattice. -/
-def fccNN : Finset (ℤ × ℤ × ℤ) :=
-  {(1, 1, 0), (1, -1, 0), (-1, 1, 0), (-1, -1, 0), (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1),
-    (0, 1, 1), (0, 1, -1), (0, -1, 1), (0, -1, -1)}
-
-/-- **Every nearest-neighbour edge lies in exactly two tetrahedra**: for the edge from `0` to `v`
-there are exactly two pairs of further sites, each pair counted in both orders, that are
-neighbours of `0`, of `v` and of each other. -/
-theorem fcc_edge_in_two_tetrahedra : ∀ v ∈ fccNN,
-    ((fccNN ×ˢ fccNN).filter fun p =>
-      p.1 - v ∈ fccNN ∧ p.2 - v ∈ fccNN ∧ p.1 - p.2 ∈ fccNN).card = 2 * 2 := by
-  decide +kernel
-
-end Lattice
 
 section Unit
 

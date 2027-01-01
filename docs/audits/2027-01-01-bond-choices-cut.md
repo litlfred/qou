@@ -2,13 +2,14 @@
 
 Lean: [`QOU/Nuclear/BondShareClosedStrands.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/BondShareClosedStrands.lean)
 and [`BraidKnotOctonion/CupCapTrace.lean`](../../folio/quantum-observable-universe/lean/BraidKnotOctonion/CupCapTrace.lean)
-(no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`). No page, table label or number changes here. No
-measured value enters a proof, and no alternative is chosen by its miss.
+(no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`). The bond-share page
+states the smaller choice (owner card tap 20:43:24Z, "Also rewrite the bond-share page"), and the formula is
+`prop:bond-share-closed-strands`. No table label or number changes. No measured value enters a proof, and no alternative is chosen by its miss.
 
 | Choice | Result | What is left to choose |
 |---|---|---|
 | Bond share 1/2 at every contact | Cut down. The number and its independence of q and of the degree follow once the group of strands is fixed | The group: a closed tetrahedron, read by the plain trace. A bond in no tetrahedron stays open |
-| One-cell edge share | Does not follow; excluded for q ≠ 1 by that same reading | The whole rule |
+| One-cell edge share | Does not follow; on an edge in exactly one tetrahedron it is excluded for q ≠ 1 by that same reading | The whole rule |
 | Turnback share | Does not follow; excluded for q ≠ 1 by that same reading. Its open-edge half also needs a bond word that the owner ruling of 2026-12-07 does not supply | The whole rule |
 | Electron unit | Independent of the resistance ratios, by two models that differ only there | The unit |
 
@@ -39,10 +40,12 @@ In the face-centred cubic lattice every nearest-neighbour edge lies in exactly t
 (`fcc_edge_in_two_tetrahedra`). Both give 1/2, so a bulk bond that is read on a tetrahedron has share 1/2 with no rule
 for combining the two. The choice that is left is the group:
 
-* The same edge also lies in two octahedra, and six strands would give 2/5. Reading the whole nucleus as one closed
+* The same edge also lies in two octahedra, and six strands would give 2/5. Reading a large nucleus as one closed
   group would give a share close to 1/4. These readings use the same trace and differ only in the group, so the trace
   does not pick the tetrahedron.
-* One strand per nucleon at each end of a bond is the port reading already on main (`BondPortNeutrality`).
+* One strand per corner is part of the choice. `BondPortNeutrality` proves that a bond of one *oriented* strand is not
+  colour-neutral, and that the tetrahedron has no neutral orientation with one strand per bond. The strands here carry
+  no orientation, and the two readings are not reconciled.
 * A bond in no tetrahedron is not covered. Alone, it gives 1 (two strands), not 1/2. The row puts 1/2 there too, and
   that part stays a separate choice.
 
@@ -53,7 +56,10 @@ That is an observation, not a link that is proved.
 
 For q > 0 and q ≠ 1, neither 1/[2] (`turnback_excluded`) nor q³/(q² + 1) (`oneCell_excluded`) is the four-strand
 share. So the three rules are three different answers to one question: on which strands, and by which trace, is a bond
-read? They are not three independent choices, and at most one can hold on a given closed edge.
+read? They are pairwise different
+rules for q ≠ 1, though two of them can agree on some edges: the one-cell rule also gives 1/2 on an edge in two or more
+tetrahedra, and the one-cell and turnback rules agree on an edge in at most one. The exclusions concern the edges
+where a rule uses the excluded value.
 
 * *Turnback.* 1/[2] is the Markov trace of the cup–cap on an open pair of strands. By `RuledBondShareTrace`, with the
   ruled bond word (the cup–cap on every bond) that reading gives 1/[2] on **every** edge. The turnback row has

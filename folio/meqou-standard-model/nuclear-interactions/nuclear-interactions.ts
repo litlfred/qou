@@ -294,6 +294,8 @@ export default chapter({
         "inter-shell-operator",
         "bond-factor-tree-vs-cycle",
         "bond-factor-tree-vs-cycle-proof",
+        "bond-share-closed-strands",
+        "bond-share-closed-strands-proof",
         "bonded-tree-trace",
         "bonded-tree-trace-proof",
         "closed-bond-cycle-negative-trace",
