@@ -12,7 +12,7 @@ to `Unit` is the point mass, so the sequence of pushforwards is constant.
 The clause has content only once the space and the maps are fixed.
 -/
 
-namespace QOU.Foundations.OnePointLimitSpace
+namespace QOU.Transcendental.OnePointLimitSpace
 
 open MeasureTheory
 
@@ -28,4 +28,4 @@ theorem pushforwards_constant {α : ℕ → Type*} [∀ n, MeasurableSpace (α n
     (μ m).map (fun _ => ()) = (μ n).map (fun _ => ()) := by
   rw [map_unit_eq_dirac, map_unit_eq_dirac]
 
-end QOU.Foundations.OnePointLimitSpace
+end QOU.Transcendental.OnePointLimitSpace

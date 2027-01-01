@@ -137,7 +137,7 @@ argument; the three corrections it asked for (the column map for q > 1, the
 ℓ² form of the rate, the excluded q = 1) are in the text above. Weak
 convergence is not formalised in Lean; the inequality it rests on is
 (`mean_sq_rows_le`). That a one-point space satisfies the clause as written
-is proved in `QOU/Foundations/OnePointLimitSpace.lean`.
+is proved in `QOU/Transcendental/OnePointLimitSpace.lean`.
 
 *Identification.* "μ_∞ is identified with a measure on π_GNS(H_∞(q))" is not
 a defined statement. The defined statement nearest to it is that α(q) is the
