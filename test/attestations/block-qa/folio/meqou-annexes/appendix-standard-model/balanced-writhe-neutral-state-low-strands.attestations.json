@@ -88,6 +88,22 @@
         },
         "reviewed_tree": "41e5e33aabb7d797434a8ec5c55dc1193ec78014",
         "evidence": "Statement, proof and Lean unchanged since the earlier passing review (word diff against main 49eb153b): only link labels, and for the low-strand page one sentence of the conjectural reading, changed. The earlier verdict carries over."
+      },
+      {
+        "field_hash": {
+          "md": "fc75ef2e5993",
+          "ts": "ad2a3efa13b6",
+          "lean": "32072b15bcc6",
+          "lean_statement": "5fbd388db628"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "label-renewal-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c622d3e260013fc77d61531f0c89773e0c1998d",
+        "evidence": "Since the last pass only link targets changed (three-strand faithfulness and Hecke realization moved to Vol 0 under new labels); statement, proof steps and Lean ref are unchanged."
       }
     ]
   }
