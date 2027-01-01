@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:19:43Z",
- "generatedBy": "preview-index.yml run 53157274143",
+ "generatedAt": "2027-01-01T15:23:01Z",
+ "generatedBy": "preview-index.yml run 53157979016",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,35 @@
   }
  },
  "prs": [
+  {
+   "number": 22486,
+   "title": "Lean: Bring's surface contains an embedded torus with one hole",
+   "stage": "draft",
+   "labels": [],
+   "head": "1edb9ee14e5bb5fb351247fee8521cf632a5c93a",
+   "branch": "claude/bring-embedded-handle-2027-01-01",
+   "updatedAt": "2027-01-01T15:22:32Z",
+   "createdAt": "2027-01-01T15:22:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22485,
+   "title": "stabilize(witnesses): Wave 53 zero-drift float64 & q0Anchor drain (20 pairs, -55 float64 hits, +2 q0Anchor)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0aa5a9e4b43492b005fad26985b76e36367ff7c2",
+   "branch": "claude/stabilize-witness-q0-wave53-2027-01-01",
+   "updatedAt": "2027-01-01T15:22:22Z",
+   "createdAt": "2027-01-01T15:22:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22482,
    "title": "Draft remark: the lepton layers read on a handle of Bring's surface",
@@ -1121,23 +1150,6 @@
    "thread": {}
   },
   {
-   "number": 22381,
-   "title": "docs(folio): align final 21 unbundled-Lean statement hypotheses (qou-qdwi Wave 3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cf944842ccea1194646c4638d23a37495c635c41",
-   "branch": "claude/qdwi-hypothesis-alignment-w3-2027-01-01",
-   "updatedAt": "2027-01-01T03:10:39Z",
-   "createdAt": "2027-01-01T03:10:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 22266,
    "title": "docs(gravity-spacetime,sm-forces-and-charges,predictions-and-falsifiers): wire Koszul Slice K9 F26 dynamical hierarchy and Banks-Zaks phase bridges",
    "stage": "merge",
@@ -1239,23 +1251,6 @@
    }
   },
   {
-   "number": 22308,
-   "title": "Koszul Slice K14: Wire Generic-QOU CPT exhaustion & 4-loop QCD alpha_s/R(s) bridges into monograph",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a24ff62e48efb7aae931b4986db3c0ab5aa15250",
-   "branch": "claude/koszul-slice-k14-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:31Z",
-   "createdAt": "2026-12-31T23:27:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22302,
    "title": "feat(meqou): Koszul Slice K13 \u2014 wire Clifford/Bott mod-8 spinor & anomaly parity; Koszul UV cutoff & all-6 unwanted terms bridges",
    "stage": "merge",
@@ -1283,23 +1278,6 @@
    "branch": "claude/koszul-slice-k12-paper-wiring-2026-12-31",
    "updatedAt": "2026-12-31T23:46:31Z",
    "createdAt": "2026-12-31T22:59:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22284,
-   "title": "feat(meqou): Koszul Slice K11 \u2014 wire Strong-CP real-q EDM bounds & quantum-plane Hochschild-Koszul cohomology bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1ecd32e5f443394cbcfb7d49a743c5d7993d7502",
-   "branch": "claude/koszul-slice-k11-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:31Z",
-   "createdAt": "2026-12-31T22:49:22Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
