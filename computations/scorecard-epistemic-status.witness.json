@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T22:21:28.190869+00:00",
-  "commitSha": "d04b87ad79290d2c3b11a6896c1ef59eca66c1bc",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2027-01-01T22:31:53.242926+00:00",
+  "commitSha": "910abbc96f8a69121fd2ab97cf3dcafbba2fe9f7",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "eb7b481cf532",
-  "scriptCommitSha": "7d52763c177db9a33bc804515f1de7367d58e287",
+  "scriptHash": "f8bf561e59a1",
+  "scriptCommitSha": "910abbc96f8a69121fd2ab97cf3dcafbba2fe9f7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -1652,10 +1652,10 @@
             "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           },
           {
-            "label": "conj:inner-gamma-w-radiative-box-beta-shift",
+            "label": "rem:inner-gamma-w-radiative-box-beta-shift",
             "md": "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
-            "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
+            "title": "Reading: the inner $\\gamma W$ radiative box, the $\\mathrm{SU}(6)$ Born axial dressing and the neutral-atom binding shifts in beta decay"
           }
         ],
         "depends_on": [
