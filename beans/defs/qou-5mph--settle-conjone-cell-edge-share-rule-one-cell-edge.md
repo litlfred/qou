@@ -2,13 +2,13 @@
 # qou-5mph
 $schema: bean/1.0.0
 title: 'Settle conj:one-cell-edge-share-rule: One-cell-edge share rule'
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:42:21Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T17:15:00Z
 parent: qou-dtg1
 targets:
     - 'conj:one-cell-edge-share-rule'
@@ -20,3 +20,6 @@ Tracking bean for the conjecture block `folio/quantum-observable-universe/observ
 Either (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.
 
 Created by the observations result-completeness drain (epic qou-dtrs).
+
+## 2027-01-01 claim
+Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh). Branch `claude/bond-share-rules-2027-01-01`.

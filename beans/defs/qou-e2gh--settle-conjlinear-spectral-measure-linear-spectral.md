@@ -2,14 +2,14 @@
 # qou-e2gh
 $schema: bean/1.0.0
 title: 'Settle conj:linear-spectral-measure: Linear spectral measure of the production pair weight'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:39:25Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T17:15:00Z
 parent: qou-dtg1
 targets:
     - 'conj:linear-spectral-measure'
@@ -24,3 +24,6 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2027-01-01 claim
+Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh). Branch `claude/bond-share-rules-2027-01-01`.
