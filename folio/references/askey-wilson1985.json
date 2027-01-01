@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "askey-wilson1985",
+  "type": "article-journal",
+  "title": "Some basic hypergeometric orthogonal polynomials that generalize Jacobi polynomials",
+  "author": [
+    {
+      "family": "Askey",
+      "given": "Richard"
+    },
+    {
+      "family": "Wilson",
+      "given": "James"
+    }
+  ],
+  "container-title": "Memoirs of the American Mathematical Society",
+  "volume": "54",
+  "issue": "319",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1090/memo/0319",
+  "note": "Checked against Crossref (doi:10.1090/memo/0319) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

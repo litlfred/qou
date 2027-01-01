@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-brane-boundary-codimension",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:brane-boundary-codimension",
+  "kind": "remark",
+  "title": "The codimension of the defining boundary",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-brane-boundary",
+    "papers/meqou-foundations/blocks/def-brane-boundary"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-brane-boundary",
+  "tags": [
+    "brane-boundary",
+    "codimension",
+    "archimedean"
+  ],
+  "text": "brane-boundary-codimension.md",
+  "provenance": "authored"
+}

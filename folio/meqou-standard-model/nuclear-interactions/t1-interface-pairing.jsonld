@@ -5,17 +5,15 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-t1-interface-pairing",
+  "@id": "papers/meqou-standard-model/blocks/def-t1-interface-pairing",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:t1-interface-pairing",
-  "kind": "conjecture",
-  "title": "Like-pair pairing from the isospin-triplet interface",
+  "label": "def:t1-interface-pairing",
+  "kind": "definition",
+  "title": "Like-pair pairing term",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-isospin-singlet-binds-more",
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
     "papers/meqou-standard-model/blocks/conj-pauli-ladder-fermi-spacing"
   ],
   "tags": [

@@ -26,6 +26,12 @@ This probe runs the two natural next experiments, zero fit:
     top of the two adjacent interfaces s2, s5, and measure how the genuine 3-bond
     connected cluster c3 moves vs the 2-adjacent-bond value.
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys
 from pathlib import Path
 
@@ -62,7 +68,7 @@ def main():
 
 
 def _main():
-    print(f"E_0 = {float(E0):.4f} MeV   q0 = {float(q0):.6f}   (0 tuned params)\n")
+    print(f"E_0 = {_df(E0):.4f} MeV   q0 = {_df(q0):.6f}   (0 tuned params)\n")
     rows = []
     for name, (Z, N) in {"T": (1, 2), "3He": (2, 1)}.items():
         full = atom_braid_word_3A(Z, N, include_inter=True)
@@ -70,7 +76,7 @@ def _main():
         gens = sorted({x[2] for x in full if x[2] % 3 == 2})
         a, b = gens[0], gens[1]
         ame = AME[name]
-        print(f"=== {name}  (AME B = {float(ame):.3f} MeV) ===")
+        print(f"=== {name}  (AME B = {_df(ame):.3f} MeV) ===")
 
         # --- (A) structured combiner: abs pairwise + chiral 3-body correlation ---
         rec = {"atom": name}
@@ -89,11 +95,11 @@ def _main():
         e_chi = (rec["chiral"]["joint"] - ame) / ame * 100
         e_str = (b_struct - ame) / ame * 100
         print("  (A) structured combiner |chi|-pairwise + chiral-3body:")
-        print(f"      abs    joint      = {float(rec['abs']['joint']):+8.4f}  err {float(e_abs):+7.1f}%")
-        print(f"      chiral joint      = {float(rec['chiral']['joint']):+8.4f}  err {float(e_chi):+7.1f}%")
-        print(f"      pair^abs          = {float(rec['abs']['pair']):+8.4f}")
-        print(f"      c3^chiral         = {float(rec['chiral']['c3']):+8.4f}")
-        print(f"      B_struct          = {float(b_struct):+8.4f}  err {float(e_str):+7.1f}%   <-- (A)")
+        print(f"      abs    joint      = {_df(rec['abs']['joint']):+8.4f}  err {_df(e_abs):+7.1f}%")
+        print(f"      chiral joint      = {_df(rec['chiral']['joint']):+8.4f}  err {_df(e_chi):+7.1f}%")
+        print(f"      pair^abs          = {_df(rec['abs']['pair']):+8.4f}")
+        print(f"      c3^chiral         = {_df(rec['chiral']['c3']):+8.4f}")
+        print(f"      B_struct          = {_df(b_struct):+8.4f}  err {_df(e_str):+7.1f}%   <-- (A)")
 
         # --- (B) long-range 1-3 bond: genuine 3-bond connected cluster ---
         lr = band_2_6()
@@ -108,8 +114,8 @@ def _main():
             j2 = E0 * (g0 - g2)
             j3 = E0 * (g0 - g3)
             d_lr = j3 - j2  # contribution of the long-range bond to the binding
-            print(f"      {mode:7s}: joint(2-bond)={float(j2):+8.4f}  joint(triangle)={float(j3):+8.4f}"
-                  f"  Delta_LR={float(d_lr):+7.4f}")
+            print(f"      {mode:7s}: joint(2-bond)={_df(j2):+8.4f}  joint(triangle)={_df(j3):+8.4f}"
+                  f"  Delta_LR={_df(d_lr):+7.4f}")
             rec[mode]["joint_triangle"] = j3
             rec[mode]["delta_LR"] = d_lr
         rows.append({

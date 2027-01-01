@@ -7,9 +7,9 @@
     "required_factor_Z": "0.9951310418212712729105131366"
   },
   "candidates_within_0_5_percent": [],
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "commitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "compute": "h4_h2_cross_algebra_bridge_probe",
-  "computedAt": "2026-12-29T18:10:45.455420+00:00",
+  "computedAt": "2027-01-01T22:40:10.763105+00:00",
   "description": "Investigates the H_4(q) \u2194 H_2(q) cross-algebra bridge (Path D from the Higgs residual audit). Tabulates Wedderburn dimensions, branching multiplicities for S_2 \u21aa S_3 \u21aa S_4, and searches for a structural multiplicative factor that closes the ~0.5% residual without fitting.",
   "durationMs": 0,
   "engine": "sympy",
@@ -23,9 +23,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptCommitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "scriptFile": "h4_h2_cross_algebra_bridge_probe.py",
-  "scriptHash": "0e255f78ff3f",
+  "scriptHash": "ed54f46ff2f6",
   "six_fifths_identification": {
     "denominator": "|partitions(4)| = 5",
     "numerator": "|S_3| = 6",

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:13.233552+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 197,
+  "computedAt": "2027-01-01T22:46:56.808757+00:00",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "durationMs": 252,
   "computation": "chirality-topology-binding",
   "scriptFile": "chirality_topology_binding_probe.py",
-  "scriptHash": "60518b833a57",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "edd75d52b91a",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

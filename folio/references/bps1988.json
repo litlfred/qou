@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bps1988",
+  "type": "article-journal",
+  "title": "Γ(Z → bb̄): A signature of hard mass terms for a heavy top",
+  "author": [
+    {
+      "family": "Bernabéu",
+      "given": "J."
+    },
+    {
+      "family": "Pich",
+      "given": "A."
+    },
+    {
+      "family": "Santamaría",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "200",
+  "issue": "4",
+  "page": "569-574",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(88)90173-6",
+  "note": "Checked against Crossref (doi:10.1016/0370-2693(88)90173-6) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

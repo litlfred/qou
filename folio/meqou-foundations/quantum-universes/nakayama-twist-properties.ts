@@ -7,7 +7,6 @@ export default lemma({
     validation: "not_checked",
   },
   proofs: ["prf:nakayama-twist-properties"],
-  uses: ["prop:sweedler-frobenius-nakayama"],
   cites: ["nakayama1939", "lorenz2011"],
   tags: ["frobenius-form", "nakayama-automorphism", "bar-involution"],
   authorNotes: [

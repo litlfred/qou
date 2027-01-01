@@ -29,8 +29,18 @@ Output:
   option-e-v6-combined-canonical.witness.json
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -92,7 +102,7 @@ def E_rot(n):
 def dim_sn(lam):
     lam = list(lam)
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -159,13 +169,13 @@ def reeb_phase_sum(chi_free, chi_atom, y_lambda):
             rot_sum_signed += y * dth
             rot_count += 1
             blocks.append({"part": str(part), "type": "rot",
-                           "delta_theta": float(dth), "y": float(y)})
+                           "delta_theta": _df(dth), "y": _df(y)})
         else:
             growth_count += 1
             growth_y_chi_diff += y * (fabs(chi_atom[part]) - fabs(chi_free[part]))
             blocks.append({"part": str(part), "type": "growth",
-                           "chi_diff": float(fabs(chi_atom[part]) - fabs(chi_free[part])),
-                           "y": float(y)})
+                           "chi_diff": _df(fabs(chi_atom[part]) - fabs(chi_free[part])),
+                           "y": _df(y)})
     return {
         "rot_sum_abs": rot_sum_abs,
         "rot_sum_signed": rot_sum_signed,
@@ -181,11 +191,11 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
 
     print(f"DERIVED SCALES:")
-    print(f"  μ₀     = {float(MU_0):.6f} MeV")
-    print(f"  ℏ_q    = {float(HBAR_Q):.6f}")
-    print(f"  μ₀·ℏ_q = {float(MU_0 * HBAR_Q):.6f}")
-    print(f"  q_0    = {float(Q_0):.6f}")
-    print(f"  h      = {float(H):.6f}\n")
+    print(f"  μ₀     = {_df(MU_0):.6f} MeV")
+    print(f"  ℏ_q    = {_df(HBAR_Q):.6f}")
+    print(f"  μ₀·ℏ_q = {_df(MU_0 * HBAR_Q):.6f}")
+    print(f"  q_0    = {_df(Q_0):.6f}")
+    print(f"  h      = {_df(H):.6f}\n")
 
     # Part 1: Reproduce canonical q-Hamiltonian rotational result
     print(f"=== Canonical formula 1: B = μ₀ · ℏ_q · J_q²(n/2) ===")
@@ -199,14 +209,14 @@ def main() -> int:
         Erot = E_rot(n)
         Btgt = AME_MeV[atom]
         err_mp = (Erot - Btgt) / Btgt * 100
-        err = float(err_mp)
+        err = _df(err_mp)
         canonical_results[atom] = {
             "n": n, "j": fmt_datum(j, 2), "Jq2": fmt(J),
             "E_rot_MeV": fmt(Erot), "B_target_MeV": fmt_datum(Btgt, AME_SIG[atom]),
             "rel_err_pct": fmt(err_mp),
         }
-        print(f"  {atom:5s}{n:>4d}{float(j):>5.1f}{float(J):>10.4f}"
-              f"{float(Erot):>10.4f}{float(Btgt):>10.4f}{err:>+7.1f}%")
+        print(f"  {atom:5s}{n:>4d}{_df(j):>5.1f}{_df(J):>10.4f}"
+              f"{_df(Erot):>10.4f}{_df(Btgt):>10.4f}{err:>+7.1f}%")
     print()
 
     # Part 2: Reeb-phase decomposition for ³H, ³He, D
@@ -224,9 +234,9 @@ def main() -> int:
             "Σ_growth_y_(|χ_atom|-|χ_free|)": fmt(r["growth_y_chi_diff"]),
         }
         print(f"  {atom}: rot={r['rot_count']}, growth={r['growth_count']}")
-        print(f"    Σ_rot y |Δθ|     = {float(r['rot_sum_abs']):.6f}")
-        print(f"    Σ_rot y Δθ signed = {float(r['rot_sum_signed']):.6f}")
-        print(f"    Σ_growth y (|χ_a|-|χ_f|) = {float(r['growth_y_chi_diff']):.6f}")
+        print(f"    Σ_rot y |Δθ|     = {_df(r['rot_sum_abs']):.6f}")
+        print(f"    Σ_rot y Δθ signed = {_df(r['rot_sum_signed']):.6f}")
+        print(f"    Σ_growth y (|χ_a|-|χ_f|) = {_df(r['growth_y_chi_diff']):.6f}")
     print()
 
     # Part 3: Mirror pair ³H − ³He (the "2% closure" claim)
@@ -234,7 +244,7 @@ def main() -> int:
     Btgt_T = AME_MeV["T"]
     Btgt_He3 = AME_MeV["3He"]
     diff_target = Btgt_T - Btgt_He3  # +0.7638 MeV
-    print(f"  Target: B_T - B_³He = {float(diff_target):.4f} MeV")
+    print(f"  Target: B_T - B_³He = {_df(diff_target):.4f} MeV")
     # E_rot identical for T and ³He (same n=9, same j=9/2)
     # Difference must come from per-rep Reeb decomposition
     diff_rot_signed = (mpf(reeb_results["T"]["Σ_rot_y_Δθ_signed"])
@@ -243,9 +253,9 @@ def main() -> int:
                    - mpf(reeb_results["3He"]["Σ_rot_y_|Δθ|"]))
     diff_growth = (mpf(reeb_results["T"]["Σ_growth_y_(|χ_atom|-|χ_free|)"])
                   - mpf(reeb_results["3He"]["Σ_growth_y_(|χ_atom|-|χ_free|)"]))
-    print(f"  Σ y Δθ (T) - Σ y Δθ (³He) signed = {float(diff_rot_signed):.6f}")
-    print(f"  Σ y |Δθ| (T) - Σ y |Δθ| (³He)    = {float(diff_rot_abs):.6f}")
-    print(f"  growth diff (T) - growth diff (³He) = {float(diff_growth):.6f}")
+    print(f"  Σ y Δθ (T) - Σ y Δθ (³He) signed = {_df(diff_rot_signed):.6f}")
+    print(f"  Σ y |Δθ| (T) - Σ y |Δθ| (³He)    = {_df(diff_rot_abs):.6f}")
+    print(f"  growth diff (T) - growth diff (³He) = {_df(diff_growth):.6f}")
     print()
 
     # Probe a few scale candidates for the mirror-pair difference
@@ -259,9 +269,9 @@ def main() -> int:
         "m_e · growth_diff":        M_E_MEV * diff_growth,
     }
     for name, value in candidates.items():
-        err = float((value - diff_target) / diff_target * 100)
+        err = _df((value - diff_target) / diff_target * 100)
         marker = "  ✓✓" if abs(err) <= 2 else "  ✓" if abs(err) <= 10 else "   "
-        print(f"{marker} {name:35s}: {float(value):+9.5f} MeV  (target {float(diff_target):+.4f}, err {err:+7.1f}%)")
+        print(f"{marker} {name:35s}: {_df(value):+9.5f} MeV  (target {_df(diff_target):+.4f}, err {err:+7.1f}%)")
 
     witness = {
         "engine": "python",

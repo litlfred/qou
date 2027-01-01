@@ -14,7 +14,7 @@ export default identification({
   },
   uses: [
     "meqou-standard-model:prop:borromean-diquark-quadrupole-split",
-    "meqou-standard-model:conj:decay-energy-scale",
+    "meqou-standard-model:def:decay-energy-scale",
     "meqou-standard-model:conj:proton-borromean-assembly",
   ],
   cites: ["borsanyi-et-al-2015", "cottingham1963", "codata2022"],

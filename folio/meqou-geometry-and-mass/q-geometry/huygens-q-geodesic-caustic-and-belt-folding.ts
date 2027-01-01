@@ -11,7 +11,6 @@ export default proposition({
     "meqou-foundations:def:categorical-q-reeb-flow",
     "meqou-foundations:prop:jet-prolongation",
     "meqou-foundations:prop:electrical-collision-rewrite-bridge",
-    "prop:electrical-network-constructive-strata",
   ],
   cites: [
     "huygens1673",

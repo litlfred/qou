@@ -15,7 +15,7 @@
   "title": "Proton-anchored zero-parameter shared-$A$ isobaric perturbation, Cottingham $Q_n(q_0)$, Wigner $\\mathrm{SU}(4)$ linear kink, Lipkin--Nogami gap smoothing, and Thomas--Fermi--Scott $\\Delta B_e(Z)$ evaluation across $1{,}009$ composite $Q_{\\beta^-}$ transitions, $2{,}542$ bindings, and $1{,}051$ $Q_\\alpha$ emitters",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-isobaric-perturbation-wigner-and-atomic-rearrangement",
-    "papers/meqou-standard-model/blocks/conj-isobaric-qbeta-wigner-tfs",
+    "papers/meqou-standard-model/blocks/def-isobaric-qbeta-wigner-tfs",
     "papers/meqou-standard-model/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
     "papers/meqou-standard-model/blocks/prop-cottingham-np-split",
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
