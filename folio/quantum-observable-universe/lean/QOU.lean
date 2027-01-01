@@ -5966,6 +5966,8 @@ import QOU.Nuclear.QuantumTraceFamilyCoth
 import QOU.Nuclear.QuantumTwoIdentity
 import QOU.Nuclear.QuarkWeightTrace
 import QOU.Nuclear.QuartetFromRankTwo
+import QOU.Nuclear.QuartetBondSumHalf
+import QOU.Nuclear.QuartetCellShareInvariant
 import QOU.Nuclear.QuartetK4Share
 import QOU.Nuclear.QuartetLoopHalf
 import QOU.Nuclear.QuartetSingletClosure
