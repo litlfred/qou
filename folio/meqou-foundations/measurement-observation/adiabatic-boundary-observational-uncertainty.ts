@@ -5,10 +5,9 @@ export default theorem({
   title:
     "Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split",
   uses: [
-    "meqou-foundations:def:observation",
-    "meqou-foundations:rem:two-observer-parallelogram",
-    "rem:observation-intent-energy",
-    "meqou-foundations:prop:sorting-color-energy",
+    "def:observation",
+    "rem:two-observer-parallelogram",
+    "prop:sorting-color-energy",
   ],
   proofs: ["prf:adiabatic-boundary-observational-uncertainty"],
   lean: {

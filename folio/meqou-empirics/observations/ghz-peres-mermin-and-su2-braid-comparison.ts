@@ -4,10 +4,10 @@ export default remark({
   label: "rem:ghz-peres-mermin-and-su2-braid-comparison",
   title:
     "85-dps GHZ nonlocality, Peres--Mermin contextuality, and $\\mathrm{SU}(2)$ braiding certification against photon and trapped-ion experiments",
-  interprets: "thm:ghz-peres-mermin-and-su2-braid",
+  interprets: "meqou-foundations:thm:ghz-peres-mermin-and-su2-braid",
   uses: [
-    "thm:ghz-peres-mermin-and-su2-braid",
-    "rem:observation-braid",
+    "meqou-foundations:thm:ghz-peres-mermin-and-su2-braid",
+    "meqou-foundations:rem:observation-braid",
   ],
   cites: [
     "kauffman-lomonaco-2007",

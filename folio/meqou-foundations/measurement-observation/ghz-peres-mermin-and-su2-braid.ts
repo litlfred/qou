@@ -10,7 +10,6 @@ export default theorem({
   },
   uses: [
     "rem:observation-braid",
-    "meqou-standard-model:prop:crystal-photon-collision-invariant",
   ],
   cites: [
     "kauffman-lomonaco-2007",

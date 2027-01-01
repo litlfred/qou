@@ -3,5 +3,3 @@ Let $\sigma_i$ be the Hecke generator acting on $V \otimes V$, where $V$ is the 
 $$
   \Delta E_{\mathrm{colour}} = q - (-q^{-1}) = q + q^{-1}.
 $$
-
-At $q = q_0$, $\Delta E = 2.011$ action units per crossing.

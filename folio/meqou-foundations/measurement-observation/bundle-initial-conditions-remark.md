@@ -1,4 +1,4 @@
-A measurement records where each constituent sits on the fibre and leaves its momentum free; a :refterm[bundle initial condition]{#bundle-initial-conditions} encodes exactly this position-only data. The :refterm[photon]{#meqou-standard-model:photon} identity $\mathbf{1}_{B_4}$ is knot-trivial under Markov closure yet carries four internal polarisation/chirality components on the :refterm[exceptional divisor]{#exceptional-divisor}.
+A measurement records where each constituent sits on the fibre and leaves its momentum free; a :refterm[bundle initial condition]{#bundle-initial-conditions} encodes exactly this position-only data.
 
 Equivalently, $\mathcal{S}_0$ is a section of the free commutative monoid on the knot sheaf $\mathcal{K}$:
 

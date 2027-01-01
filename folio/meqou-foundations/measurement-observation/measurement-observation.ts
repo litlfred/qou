@@ -31,11 +31,10 @@ export default chapter({
         "double-slit-aharonov-bohm",
         "ghz-peres-mermin-and-su2-braid",
         "ghz-peres-mermin-and-su2-braid-proof",
-        "ghz-peres-mermin-and-su2-braid-comparison",
       ],
     }),
     section({
-      title: "Intention and the Energetic Cost of Observation",
+      title: "The Cost of Observation",
       label: "sec:observation-intention",
       blocks: [
         "observation-intention-intro",
@@ -49,6 +48,8 @@ export default chapter({
         "torsion-knot-flow",
         "torsion-knot-flow-remark",
         "bundle-category",
+        "adiabatic-boundary-observational-uncertainty",
+        "adiabatic-boundary-observational-uncertainty-proof",
       ],
     }),
     section({

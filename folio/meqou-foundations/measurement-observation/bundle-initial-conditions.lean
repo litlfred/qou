@@ -7,7 +7,7 @@ import QOU.BraidsAndKnots.KnotTheory
 # QOU.BundleInitialConditions — Bundle initial conditions over the projective line
 
 A bundle initial condition is a collection of localized knots
-(hadrons and photons) on CP¹ at a reference point in an affine chart.
+on CP¹ at a reference point in an affine chart.
 This is a "position-only" specification: positions are known exactly,
 momenta are undetermined.  The forward light cone S_1, S_2, ...
 represents successive Reeb flow iterations; the backward light cone
@@ -85,11 +85,11 @@ def BundleInitialConditions.basePoints (b : BundleInitialConditions) :
 theorem BundleInitialConditions.size_pos (b : BundleInitialConditions) :
     b.size ≥ 1 := b.nonempty
 
-/-! ## Hadron decomposition
+/-! ## Knots at one point
 
-When several localized knots share a common base point, they form a
-hadron.  A bundle initial condition decomposes as a disjoint union of
-hadrons distributed across P(V). -/
+Several localized knots may share a common base point; they form the
+cluster at that point.  A bundle initial condition decomposes as a
+disjoint union of its clusters, distributed across P(V). -/
 
 /-- Particles at a given base point. -/
 def BundleInitialConditions.particlesAt (b : BundleInitialConditions)

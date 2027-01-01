@@ -21,7 +21,6 @@ export default definition({
   ],
   cites: [
     "debroglie1925",
-    "bach2013",
   ],
   tags: ["double-slit", "phase", "q-deformation", "interference", "de-broglie"],
 });
