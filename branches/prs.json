@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T18:41:51Z",
- "generatedBy": "preview-index.yml run 53181852692",
+ "generatedAt": "2027-01-01T18:49:42Z",
+ "generatedBy": "preview-index.yml run 53183097313",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -119,6 +119,334 @@
   }
  },
  "prs": [
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "4a0e54d5ff99ffc6e5694ba24af24a03620d8581",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T18:49:02Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22517,
+   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c79f0610e9027c9be07e0506b449e2154a18deb0",
+   "branch": "claude/dtg4-outer-dressing-2027-01-01",
+   "updatedAt": "2027-01-01T18:48:48Z",
+   "createdAt": "2027-01-01T17:24:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "ready",
+   "labels": [],
+   "head": "e475544e60ae13cdc9b0cdb4bbb860709aae888a",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T18:48:18Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22554,
+   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
+   "stage": "draft",
+   "labels": [],
+   "head": "923ba2f67716a3382420d09816319ce6ae8b074a",
+   "branch": "claude/port-cap-at-most-2027-01-01",
+   "updatedAt": "2027-01-01T18:47:33Z",
+   "createdAt": "2027-01-01T18:47:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22536,
+   "title": "b9cj knot relabels: toroidal harmonics and Pachner pentagon to cited propositions, brane-tower n\u22c6 to a reading",
+   "stage": "ready",
+   "labels": [],
+   "head": "328bab7d5822d2e6ce8c4e0de5c365cc5b4ec688",
+   "branch": "claude/b9cj-knot-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T18:46:46Z",
+   "createdAt": "2027-01-01T18:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 21436,
+   "title": "Retire four conjectures that have nothing left to prove",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "3ceb48629a79b5f4fa1e657bab69eb67b21ad15f",
+   "branch": "claude/retire-four-settled-conjectures",
+   "updatedAt": "2027-01-01T18:46:46Z",
+   "createdAt": "2026-12-28T22:17:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-retire-four-settled-conjectures"
+  },
+  {
+   "number": 22538,
+   "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "dd6f5cea8a285c3f8c87e9da317d08a7497ac711",
+   "branch": "claude/nuclear-one-rule-2027-01-01",
+   "updatedAt": "2027-01-01T18:46:31Z",
+   "createdAt": "2027-01-01T18:25:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22553,
+   "title": "One-rule: axial and Cabibbo values become a definition plus a proved consequences proposition (qou-wk5c)",
+   "stage": "ready",
+   "labels": [],
+   "head": "27e8a200e3e72dc3c0323be7ed290472d233a8c3",
+   "branch": "claude/dtg4-axial-cabibbo-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:46:27Z",
+   "createdAt": "2027-01-01T18:46:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "ready",
+   "labels": [],
+   "head": "ed4021e14d349fa4fe3f3a2856ddd7a47cd6e737",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T18:46:26Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22304,
+   "title": "vol1(brings-surface): pull up 11 Annex C Bring, S\u2085, Witt-glue & Stokes theorems (qou-axp1 A3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "728172edf659e5678d7df4574fdff39ff2569727",
+   "branch": "claude/axp1-tranche-a3-bring-s5-vol1-2026-12-31",
+   "updatedAt": "2027-01-01T18:46:20Z",
+   "createdAt": "2026-12-31T23:16:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22535,
+   "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
+   "stage": "ready",
+   "labels": [],
+   "head": "21465ba53dc4dc75f5f29d251bac365b298b6223",
+   "branch": "claude/b9cj-t2-braid-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T18:46:19Z",
+   "createdAt": "2027-01-01T18:15:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 21418,
+   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "a3164ca09f68453057216da95f6814b05de60d1b",
+   "branch": "claude/spin-isospin-in-su4",
+   "updatedAt": "2027-01-01T18:46:16Z",
+   "createdAt": "2026-12-28T21:13:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-spin-isospin-in-su4"
+  },
+  {
+   "number": 21395,
+   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "4ab7f0917d14fb692b5e60f98d358736e78bfe4a",
+   "branch": "claude/circle-modes-miss-shells",
+   "updatedAt": "2027-01-01T18:45:59Z",
+   "createdAt": "2026-12-28T20:03:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-circle-modes-miss-shells"
+  },
+  {
+   "number": 22513,
+   "title": "One-rule: Form B becomes a definition plus a proved exclusivity proposition (qou-cuye)",
+   "stage": "ready",
+   "labels": [],
+   "head": "03e0ed6b0e70cb7f3f9a7ecef6f77b634ae47b00",
+   "branch": "claude/dtg4-form-b-definition-2027-01-01",
+   "updatedAt": "2027-01-01T18:45:43Z",
+   "createdAt": "2027-01-01T17:05:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22512,
+   "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
+   "stage": "ready",
+   "labels": [],
+   "head": "918e5073446d5650f1d463f3d93e58acb3fe7e8e",
+   "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
+   "updatedAt": "2027-01-01T18:45:25Z",
+   "createdAt": "2027-01-01T17:00:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22408,
+   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a3920bf7d91a9faca1e02c02502bba0577381733",
+   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
+   "updatedAt": "2027-01-01T18:44:34Z",
+   "createdAt": "2027-01-01T04:06:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+   }
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "b424745c446a8266c6536babb17575b5d94c7831",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T18:44:18Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
+  },
+  {
+   "number": 22552,
+   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b6a29effb5857750c56d376d3e4041d9f5cbf935",
+   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:43:01Z",
+   "createdAt": "2027-01-01T18:43:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22551,
+   "title": "Lean: the Standard Model in a quantum observable universe, assembled from strands",
+   "stage": "draft",
+   "labels": [],
+   "head": "2d7fbbcbba8e003177d2839697780e8defb4ad3d",
+   "branch": "claude/standard-model-assembly-2027-01-01",
+   "updatedAt": "2027-01-01T18:42:02Z",
+   "createdAt": "2027-01-01T18:42:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22542,
+   "title": "Say that the muon and tau masses are not their trace masses",
+   "stage": "ready",
+   "labels": [],
+   "head": "6fc86a8f9ab1905204428c3976d928cb7f96dc6a",
+   "branch": "claude/lepton-ring-mass-order",
+   "updatedAt": "2027-01-01T18:41:43Z",
+   "createdAt": "2027-01-01T18:30:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 20390,
+   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
+   "stage": "ready",
+   "labels": [],
+   "head": "d7266e2b2eec875b3523e9bd0e90efcb123816ea",
+   "branch": "claude/linking-charge-braid-character-2026-12-27",
+   "updatedAt": "2027-01-01T18:41:42Z",
+   "createdAt": "2026-12-27T03:14:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
   {
    "number": 21487,
    "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
@@ -269,39 +597,6 @@
    }
   },
   {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "ready",
-   "labels": [],
-   "head": "1ea99d4e4d0f6124476d5fd63032ad42e81e6010",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T18:36:32Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "b424745c446a8266c6536babb17575b5d94c7831",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T18:35:19Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   },
-   "preview": "claude-bring-consistency-corrections-2027-01-01"
-  },
-  {
    "number": 22545,
    "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
    "stage": "ready",
@@ -428,21 +723,6 @@
    }
   },
   {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "ready",
-   "labels": [],
-   "head": "8f1b66424020c5315932593ee0f4fdf8145eb429",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T18:31:15Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22516,
    "title": "Im Li\u2083(\u03b6\u2085) rows in the figure-eight witness and K-theory Rosetta tables (owner card)",
    "stage": "draft",
@@ -453,21 +733,6 @@
    "createdAt": "2027-01-01T17:15:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22542,
-   "title": "Say that the muon and tau masses are not their trace masses",
-   "stage": "ready",
-   "labels": [],
-   "head": "6fc86a8f9ab1905204428c3976d928cb7f96dc6a",
-   "branch": "claude/lepton-ring-mass-order",
-   "updatedAt": "2027-01-01T18:30:22Z",
-   "createdAt": "2027-01-01T18:30:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
   },
   {
    "number": 22541,
@@ -482,21 +747,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 22538,
-   "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "134f3549d47bdb6bdbe05588c0a605eb0023b9c7",
-   "branch": "claude/nuclear-one-rule-2027-01-01",
-   "updatedAt": "2027-01-01T18:29:32Z",
-   "createdAt": "2027-01-01T18:25:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
@@ -555,48 +805,6 @@
    "createdAt": "2027-01-01T18:27:28Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "cb62ff8da0a10bee5d1557b1b5b03dcc49c10aea",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T18:24:32Z",
-   "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22536,
-   "title": "b9cj knot relabels: toroidal harmonics and Pachner pentagon to cited propositions, brane-tower n\u22c6 to a reading",
-   "stage": "ready",
-   "labels": [],
-   "head": "a4edbab4658852c07bf2bc3e80da28aac7043924",
-   "branch": "claude/b9cj-knot-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T18:17:41Z",
-   "createdAt": "2027-01-01T18:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 22535,
-   "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
-   "stage": "ready",
-   "labels": [],
-   "head": "ede2b6910551be4b7cb8e6e48ba16f5d7fbe608e",
-   "branch": "claude/b9cj-t2-braid-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T18:15:18Z",
-   "createdAt": "2027-01-01T18:15:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
   },
   {
    "number": 22533,
@@ -683,21 +891,6 @@
    }
   },
   {
-   "number": 22529,
-   "title": "Settle the five Coulomb lattice conjectures: two results, two readings, two definitions",
-   "stage": "ready",
-   "labels": [],
-   "head": "8920cf40654351a4616409123e15d6b96ee6ce2c",
-   "branch": "claude/coulomb-lattice-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T18:00:03Z",
-   "createdAt": "2027-01-01T17:59:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
    "number": 22524,
    "title": "Muon relation: a proved proposition and a definition that records the choice",
    "stage": "ready",
@@ -721,36 +914,6 @@
    "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
    "updatedAt": "2027-01-01T17:49:45Z",
    "createdAt": "2027-01-01T17:32:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22517,
-   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b8228be36d5247daabe122d1644b83f3008c4041",
-   "branch": "claude/dtg4-outer-dressing-2027-01-01",
-   "updatedAt": "2027-01-01T17:48:39Z",
-   "createdAt": "2027-01-01T17:24:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22513,
-   "title": "One-rule: Form B becomes a definition plus a proved exclusivity proposition (qou-cuye)",
-   "stage": "ready",
-   "labels": [],
-   "head": "68655170bb2f6d18e7b8b72204a156a1d983a88c",
-   "branch": "claude/dtg4-form-b-definition-2027-01-01",
-   "updatedAt": "2027-01-01T17:47:39Z",
-   "createdAt": "2027-01-01T17:05:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -845,85 +1008,6 @@
    }
   },
   {
-   "number": 21436,
-   "title": "Retire four conjectures that have nothing left to prove",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "a310ccf653499e9be82c38ac7b556eac7bf5cbc1",
-   "branch": "claude/retire-four-settled-conjectures",
-   "updatedAt": "2027-01-01T17:15:22Z",
-   "createdAt": "2026-12-28T22:17:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-retire-four-settled-conjectures"
-  },
-  {
-   "number": 22512,
-   "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1ede2cfd555be6d69e6370ad9785c567c6ddc0ac",
-   "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
-   "updatedAt": "2027-01-01T17:05:50Z",
-   "createdAt": "2027-01-01T17:00:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 21418,
-   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "e5a619542a09957686fcb3102c55cd65acfa5983",
-   "branch": "claude/spin-isospin-in-su4",
-   "updatedAt": "2027-01-01T16:53:36Z",
-   "createdAt": "2026-12-28T21:13:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-spin-isospin-in-su4"
-  },
-  {
-   "number": 22511,
-   "title": "Volume duality at every level, retract half (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "411a5905a5c44f322a6d7d9be15b8a67628eeef4",
-   "branch": "claude/volume-duality-levels-2027-01-01",
-   "updatedAt": "2027-01-01T16:53:10Z",
-   "createdAt": "2027-01-01T16:53:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22510,
-   "title": "Refresh the canted isovector witness after #22493 (scorecard check red on main)",
-   "stage": "ready",
-   "labels": [],
-   "head": "56c0fdcaf255bdb77afce5441355171558e36b20",
-   "branch": "claude/canted-witness-refresh-2027-01-01",
-   "updatedAt": "2027-01-01T16:53:01Z",
-   "createdAt": "2027-01-01T16:53:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21425,
    "title": "Replace the Borromean duality conjecture by the first homology of link complements",
    "stage": "merge",
@@ -959,24 +1043,6 @@
    }
   },
   {
-   "number": 22504,
-   "title": "Take the measured 1836 out of the cusp-neutrality Lean witness",
-   "stage": "ready",
-   "labels": [],
-   "head": "55f5bbb594c85394deb1cf2fc07f23e192f15247",
-   "branch": "claude/proton-twelve-lean-drop-1836-2027-01-01",
-   "updatedAt": "2027-01-01T16:42:35Z",
-   "createdAt": "2027-01-01T16:42:35Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "run",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21415,
    "title": "Volume conjecture: proofs for 5_2 and for connected sums",
    "stage": "merge",
@@ -1003,45 +1069,6 @@
    }
   },
   {
-   "number": 22501,
-   "title": "Label nine more Strutinsky-table probes as comparison only, not derived",
-   "stage": "ready",
-   "labels": [],
-   "head": "b403f627b683087f24bd24974427412fa64aa84c",
-   "branch": "claude/strutinsky-importers-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T16:33:40Z",
-   "createdAt": "2027-01-01T16:33:40Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20390,
-   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "ea3ca590c22d710aeea744bf39a0ee1a542edb2e",
-   "branch": "claude/linking-charge-braid-character-2026-12-27",
-   "updatedAt": "2027-01-01T16:06:25Z",
-   "createdAt": "2026-12-27T03:14:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 19765,
    "title": "audit: proton 12, the unit question (docs)",
    "stage": "ready",
@@ -1052,68 +1079,6 @@
    "createdAt": "2026-12-26T11:11:22Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19865,
-   "title": "Name the n\u2013p mixed cell as a choice (audit + definition wording)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1cafe94ffb1f226d356fb9ea74235ec51408bb25",
-   "branch": "claude/np-density-divisor-20261226",
-   "updatedAt": "2027-01-01T16:03:56Z",
-   "createdAt": "2026-12-26T12:36:09Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19745,
-   "title": "Lean: proton constant as the classical colour theta web (named hypothesis, no instance)",
-   "stage": "ready",
-   "labels": [],
-   "head": "76881ec405cc1781a59f561b176ef73021425ea8",
-   "branch": "claude/proton-twelve-colour-theta-lean-20261226",
-   "updatedAt": "2027-01-01T15:59:05Z",
-   "createdAt": "2026-12-26T10:50:17Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21395,
-   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "3794a188b170b29b98d85ab0ba5c5295bf80cf63",
-   "branch": "claude/circle-modes-miss-shells",
-   "updatedAt": "2027-01-01T15:47:04Z",
-   "createdAt": "2026-12-28T20:03:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-circle-modes-miss-shells",
    "checks": {
     "preflight": "",
     "qa": "",
@@ -1298,29 +1263,6 @@
    "createdAt": "2027-01-01T13:36:19Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22408,
-   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a4fecb0aa01da316484445be1eb86cd3c692a05a",
-   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
-   "updatedAt": "2027-01-01T13:34:07Z",
-   "createdAt": "2027-01-01T04:06:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22453,
@@ -1745,29 +1687,6 @@
    "createdAt": "2026-12-31T23:17:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22304,
-   "title": "vol1(brings-surface): pull up 11 Annex C Bring, S\u2085, Witt-glue & Stokes theorems (qou-axp1 A3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "10f963b4d50656c3da0be6755720a8deb9095f6e",
-   "branch": "claude/axp1-tranche-a3-bring-s5-vol1-2026-12-31",
-   "updatedAt": "2026-12-31T23:16:23Z",
-   "createdAt": "2026-12-31T23:16:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22228,
