@@ -213,6 +213,7 @@ export default chapter({
         "descent-eigenspaces-proof",
         "brane-boundary",
         "brane-boundary-structure",
+        "brane-boundary-codimension",
         "brane-boundary-exceptional-object",
         "brane-boundary-exceptional-object-proof",
         "brane-boundary-chirality-interface",

@@ -7,15 +7,10 @@ import Mathlib.Order.Disjoint
 /-!
 # Structure of the defining boundary `∂A_n`
 
-**Proposition** `prop:brane-boundary`. The page states three properties:
-
-1. the kernel of `r_n` is a complement of the image of the ascent, non-zero when `Ω¹ ≠ 0`;
-2. real codimension at least `2`, for an analytic subvariety that contains no component;
-3. the descent projection is idempotent, with the descended endomorphisms as fixed part.
-
-`BraneBoundary.brane_boundary_structure_of_splitting` proves the linear-algebra part for a split
-pair of linear maps. It does not prove that `Ω¹ ≠ 0` makes the kernel non-zero, nor that `∂A_n` is
-non-empty, nor any geometry in item 2 (only `1 ≤ c → 2 ≤ 2 * c`), nor the form of the image in item 3.
+`BraneBoundary.brane_boundary_structure_of_splitting` is the linear algebra of a split pair of
+linear maps. **Proposition** `prop:brane-boundary` is proved in
+`QOU.LiftingDescent.BraneBoundaryTangent`, for the tangent algebra and for endomorphisms. The
+codimension bound is a remark of the paper; here only `1 ≤ c → 2 ≤ 2 * c` is checked.
 
 An older statement with four properties (codimension, exceptional object, descent projection,
 chirality interface) is kept below, with its properties as
