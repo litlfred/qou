@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T18:07:59.531184+00:00",
-  "commitSha": "8920cf40654351a4616409123e15d6b96ee6ce2c",
+  "computedAt": "2027-01-01T19:15:21.071736+00:00",
+  "commitSha": "422dc8ca87dc614516044a57dfb08fbc3f2a1946",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b3c2d8e9bee5",
-  "scriptCommitSha": "8920cf40654351a4616409123e15d6b96ee6ce2c",
+  "scriptHash": "17fa4dc7172a",
+  "scriptCommitSha": "422dc8ca87dc614516044a57dfb08fbc3f2a1946",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -32,7 +32,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
@@ -1841,7 +1841,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
         "basis_excerpt": "Selected, not Conditional",
-        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on the production derived Coulomb, owner card 2026-12-04",
+        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on every Coulomb energy the model computes, never on the measured mirror split, owner card 2026-12-04",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
