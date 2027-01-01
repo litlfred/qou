@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:43:45.291001+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T16:37:57.433062+00:00",
+  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "assertions": [
     {
       "name": "delta_tr_is_not_form_A_delta_net",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 602,
+  "durationMs": 677,
   "computation": "qbeta-delta-tr-vs-formA",
   "scriptFile": "qbeta_delta_tr_vs_formA.py",
-  "scriptHash": "0d70d25f6067",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptHash": "448412f2b5eb",
+  "scriptCommitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -90,12 +90,15 @@
     "upstream_witness_hashes": [
       {
         "path": "habiro-coefficients-atomic.witness.json",
-        "sha256": "f90b522202bb819694495ebc16fc44c0f09a71d73bb4be69401e153c0f28cdaf",
-        "size_bytes": 23838,
-        "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
-        "scriptCommitSha": "bc6e912e5ee26d8cfb3cbdf48205f8303a7ed06e",
-        "computedAt": "2026-11-24T17:54:14.130246+00:00"
+        "sha256": "cc364274823777f53260159cbe57a481fc3396e0f0664c4da1a9f78b39c9f935",
+        "size_bytes": 23871,
+        "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "computedAt": "2026-12-23T03:12:26.706913+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Habiro delta_tr_M vs Form-A net-winding comparison at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
