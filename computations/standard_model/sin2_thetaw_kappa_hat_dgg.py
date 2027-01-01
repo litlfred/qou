@@ -65,6 +65,7 @@ set_compute_dps(WORK_DPS)
 
 from mpmath import mp, mpc, mpf, log, pi, sqrt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 
 SM = "computations/standard_model"
 W_TWO_STAGE = f"{SM}/weinberg-two-stage-chiral-threshold.witness.json"
@@ -202,6 +203,19 @@ def run(mW, mZ, mH, mt, mb, als, ahat, mu=None, ho=True):
                 Y1f=y1[2], Yho=yh, dec=s_d - s_nd)
 
 
+def two_p(m, hv):
+    """2 P_m(h) = sum_j C(m+j, 2j) h^(2j), the two-strand Plancherel trace (exact integer binomials)."""
+    return sum(mp.binomial(m + j, 2 * j) * hv ** (2 * j) for j in range(m + 1))
+
+
+def twist_ratio(f, qv):
+    """M_Z/M_W for the carriers read with f extra full twists: 2P_(f+2) [2]_q^2 / (4 * 2P_(f+1)).
+    f = 1 is StepFromHeckeTrace (the value shown); f = 0 is the leptons' bit. The bit is free
+    (QOU.StandardModel.WZFibreSurfaceChoiceIndependence.wz_choice_independent)."""
+    hv = qv - 1 / qv
+    return two_p(f + 2, hv) * (qv + 1 / qv) ** 2 / (4 * two_p(f + 1, hv))
+
+
 def _get(d, path):
     for k in path.split("/"):
         d = d[k]
@@ -242,6 +256,16 @@ def main() -> int:
     # 1. headline
     R = run(MW, MZ, mH, mt, mb, als, ah)
     base = R["s_d"]
+
+    # 1b. both twist readings (owner tap 2027-01-01 23:46:13Z "Name it free, show both";
+    # PREREGISTRATION_sin2_kappa_hat_twist_readings.md). The f = 0 pair keeps the QOU M_Z and puts
+    # M_W = M_Z / ratio; every other input is the headline's.
+    q0 = q_at(WORK_DPS)
+    h0 = q0 - 1 / q0
+    r1, r0f = twist_ratio(1, q0), twist_ratio(0, q0)
+    ratio_check = r1 - MZ / MW
+    cassini = two_p(3, h0) * two_p(1, h0) - two_p(2, h0) ** 2 - h0 ** 2
+    R0 = run(MZ / r0f, MZ, mH, mt, mb, als, ah)
 
     # 2. sensitivities (alternatives shown, never selected)
     def shift(**kw):
@@ -286,6 +310,22 @@ def main() -> int:
                      tolerance="0.0000051", source="DGG 2015 eq. (44), fit accuracy 5.1e-6")
     wb.add_assertion("s2os_witness_equals_masses", computed=f(R["s2os"] - s2os_w), expected="0",
                      tolerance="1e-45", source=W_TWO_STAGE)
+    wb.add_assertion("twist_f1_ratio_equals_witness_MZ_over_MW", computed=f(ratio_check), expected="0",
+                     tolerance="1e-45", source=W_TWO_STAGE + "; PREREGISTRATION_sin2_kappa_hat_twist_readings.md")
+    wb.add_assertion("plancherel_cassini_h2", computed=f(cassini), expected="0", tolerance="1e-45",
+                     source="QOU.StandardModel.WZFibreSurfaceChoiceIndependence.plancherelTwoP_cassini")
+    wb.add_data("twist_readings", {
+        "status": "the twist bit is free, proved independent "
+                  "(QOU.StandardModel.WZFibreSurfaceChoiceIndependence.wz_choice_independent); both readings "
+                  "shown, f = 1 is the value shown (owner tap 2027-01-01 23:46:13Z, 'Name it free, show both')",
+        "preregistration": "computations/standard_model/PREREGISTRATION_sin2_kappa_hat_twist_readings.md",
+        "f1_shown": {"MZ_over_MW": f(r1), "s2_OS": f(1 - 1 / r1 ** 2), "s2hat_Z_MSbar_decoupled": f(base),
+                     "trace_factor": "2P_k (StepFromHeckeTrace)"},
+        "f0_leptons_bit": {"MZ_over_MW": f(r0f), "s2_OS": f(R0["s2os"]), "MW_GeV_at_QOU_MZ": f(MZ / r0f),
+                           "s2hat_Z_MSbar_decoupled": f(R0["s_d"]), "kappa_hat_Z": f(R0["k_d"]),
+                           "trace_factor": "2P_(k-1) (the leptons' bit)",
+                           "convention": "QOU M_Z fixed, M_W = M_Z / ratio; other inputs as the headline"},
+    })
     wb.add_data("conditional_on", {
         "conjectures": ["conj:wz-carrier-fibre-surface-mass", "ident:electroweak-higgs-torus-link-triplet"],
         "premises": ["CarrierMassOnFibreSurface", "StepFromHeckeTrace", "MassLinear"],
