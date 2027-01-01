@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:30:41Z",
- "generatedBy": "preview-index.yml run 53145172342",
+ "generatedAt": "2027-01-01T13:34:05Z",
+ "generatedBy": "preview-index.yml run 53145540200",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,19 +110,74 @@
  },
  "prs": [
   {
+   "number": 22453,
+   "title": "Probe: quotient-atom word-length histograms are palindromes for Z = 1..6 (counterexample at Z = 5)",
+   "stage": "draft",
+   "labels": [],
+   "head": "4143eb6d89d46f0280559c8a8e3285965faf5f68",
+   "branch": "claude/palindromicity-z5-check-2027-01-01",
+   "updatedAt": "2027-01-01T13:33:20Z",
+   "createdAt": "2027-01-01T13:33:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22452,
+   "title": "Proposed wording: quark as a W\u22a0F strand, F at the W vertex, coframe (qou-brv4, qou-brv7)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
+   "branch": "claude/brv-quark-coframe-drafts-2027-01-01",
+   "updatedAt": "2027-01-01T13:32:06Z",
+   "createdAt": "2027-01-01T13:31:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22400,
    "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
    "stage": "draft",
    "labels": [],
    "head": "6133e3f0a1eb2dea58735ff948f17ed530ecc019",
    "branch": "claude/xg15-tv-divergence-proof",
-   "updatedAt": "2027-01-01T13:29:31Z",
+   "updatedAt": "2027-01-01T13:31:33Z",
    "createdAt": "2027-01-01T03:57:13Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
+  },
+  {
+   "number": 22374,
+   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3df2fa69d63c0fc90dd9df8dbf07858e224d94c1",
+   "branch": "claude/xg15-tv-figure-eight-convergence",
+   "updatedAt": "2027-01-01T13:31:32Z",
+   "createdAt": "2027-01-01T02:59:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22403,
+   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7d0cec14302c172c5f7e68f27ff9f5f8916f7921",
+   "branch": "claude/backlog-r-card-restatements-2027-01-01",
+   "updatedAt": "2027-01-01T13:30:54Z",
+   "createdAt": "2027-01-01T03:59:35Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22451,
@@ -165,18 +220,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
-  },
-  {
-   "number": 22403,
-   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7d0cec14302c172c5f7e68f27ff9f5f8916f7921",
-   "branch": "claude/backlog-r-card-restatements-2027-01-01",
-   "updatedAt": "2027-01-01T13:26:09Z",
-   "createdAt": "2027-01-01T03:59:35Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22392,
@@ -225,23 +268,6 @@
    "createdAt": "2027-01-01T03:58:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22450,
-   "title": "computations: Wave 51 zero-drift float64 + q0Anchor drain (20 witnesses, -72 -> 0 hits, +5 q0Anchor)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2decf2c0963418e7f7a9eab90b3b7ed25396bb68",
-   "branch": "claude/stabilize-witness-q0-wave51-2027-01-01",
-   "updatedAt": "2027-01-01T13:20:49Z",
-   "createdAt": "2027-01-01T13:20:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22390,
@@ -335,23 +361,6 @@
    }
   },
   {
-   "number": 22442,
-   "title": "computations: Wave 50 zero-drift float64 + q0Anchor drain (20 witnesses, -97 -> 0 hits, +11 q0Anchor)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "937a6e621e224588c2f83f12196eabc35fbb8d86",
-   "branch": "claude/stabilize-witness-q0-wave50-2027-01-01",
-   "updatedAt": "2027-01-01T12:37:12Z",
-   "createdAt": "2027-01-01T12:37:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22441,
    "title": "Drain chart-in-definition statements (qou-x2v3 Wave 9, Z->N Batch 4): 24 statements restated coordinate-freely (33 -> 0)",
    "stage": "merge",
@@ -424,23 +433,6 @@
    "branch": "claude/strangle-base-ring-exceptions-w9-2027-01-01",
    "updatedAt": "2027-01-01T06:10:29Z",
    "createdAt": "2027-01-01T06:10:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22435,
-   "title": "computations: Wave 49 zero-drift float64 + q0Anchor drain (20 witnesses, -28 -> 0 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "53f612dbc6174bb4366595a8e2ef3c8305c764e8",
-   "branch": "claude/stabilize-witness-q0-wave49-2027-01-01",
-   "updatedAt": "2027-01-01T06:10:18Z",
-   "createdAt": "2027-01-01T06:10:15Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -524,23 +516,6 @@
    "thread": {}
   },
   {
-   "number": 22428,
-   "title": "chore(computations): Wave 48 \u2014 drain 14 float64 hits + 6 q0Anchor stamps across 20 zero-drift witnesses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2f2d3971171445a4d1b13874f2fe2da3af92bad5",
-   "branch": "claude/stabilize-witness-q0-wave48-2027-01-01",
-   "updatedAt": "2027-01-01T05:38:27Z",
-   "createdAt": "2027-01-01T05:38:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22426,
    "title": "Strangle base-ring exceptions Wave 4: 15 core modules to [CommRing] (47 -> 0 markers)",
    "stage": "merge",
@@ -587,23 +562,6 @@
    "createdAt": "2027-01-01T05:29:32Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22422,
-   "title": "chore(computations): Wave 47 \u2014 drain 18 float64 hits + 2 q0Anchor stamps across 20 zero-drift witnesses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f83c1f082505620d3103249792a37aae272946cb",
-   "branch": "claude/stabilize-witness-q0-wave47-2027-01-01",
-   "updatedAt": "2027-01-01T05:24:02Z",
-   "createdAt": "2027-01-01T05:23:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22421,
@@ -699,23 +657,6 @@
    }
   },
   {
-   "number": 22414,
-   "title": "chore(computations): Wave 45 \u2014 drain 45 float64 hits across 20 zero-drift witnesses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8dff9d6383dd4ff33bf8672984e7723d6289a33d",
-   "branch": "claude/stabilize-witness-q0-wave45-2027-01-01",
-   "updatedAt": "2027-01-01T04:43:50Z",
-   "createdAt": "2027-01-01T04:43:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22413,
    "title": "refactor(lean): base-ring strangle Wave 6 \u2014 generalize 16 core modules to [CommRing]",
    "stage": "merge",
@@ -745,23 +686,6 @@
    "createdAt": "2027-01-01T04:26:20Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22410,
-   "title": "chore(computations): Wave 44 \u2014 drain 55 float64 hits + 1 q0Anchor stamp across 20 zero-drift witnesses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e758f254b65870112a30eb71c1f8bc8aecc36910",
-   "branch": "claude/stabilize-witness-q0-wave44-2027-01-01",
-   "updatedAt": "2027-01-01T04:20:54Z",
-   "createdAt": "2027-01-01T04:20:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22406,
@@ -826,23 +750,6 @@
    }
   },
   {
-   "number": 22404,
-   "title": "precision(wave43): stamp 16 q0Anchor & drain 43 float64 hits across 20 zero-drift witnesses (641 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "43a0f2e9d8d58dd32b8969d3ca6b8f791b33d2be",
-   "branch": "claude/stabilize-witness-q0-wave43-2027-01-01",
-   "updatedAt": "2027-01-01T04:01:04Z",
-   "createdAt": "2027-01-01T04:01:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22402,
    "title": "Vol 2 -> Vol 1 pull-up (Tranche V2-9): Bring and Klein elliptic quotients, Rosso--Jones forms, and recoupling algebra",
    "stage": "merge",
@@ -867,23 +774,6 @@
    "createdAt": "2027-01-01T03:55:38Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22374,
-   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "815863fcffa14462b13a85445ec15e1a2f8a7c05",
-   "branch": "claude/xg15-tv-figure-eight-convergence",
-   "updatedAt": "2027-01-01T03:51:25Z",
-   "createdAt": "2027-01-01T02:59:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22372,
@@ -1286,23 +1176,6 @@
    }
   },
   {
-   "number": 22397,
-   "title": "precision(wave42): drain 84 float64 hits & stamp 4 q0Anchor across 20 zero-drift witnesses (621 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "74f2df19cc65f9bc9d565c270f6c698ac308e6e1",
-   "branch": "claude/stabilize-witness-q0-wave42-2027-01-01",
-   "updatedAt": "2027-01-01T03:43:59Z",
-   "createdAt": "2027-01-01T03:43:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22396,
    "title": "Vol 2 -> Vol 1 pull-up (Tranche V2-7): Stratum traces, Markov weights, polyjets, and cyclotomic period bridges",
    "stage": "merge",
@@ -1363,23 +1236,6 @@
    "createdAt": "2027-01-01T03:25:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22384,
-   "title": "precision(wave41): drain 116 float64 hits & stamp 3 q0Anchor across 20 zero-drift witnesses (601 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ff0315185281b8a15e7971fa78e7a570bae7feab",
-   "branch": "claude/stabilize-witness-q0-wave41-2027-01-01",
-   "updatedAt": "2027-01-01T03:22:53Z",
-   "createdAt": "2027-01-01T03:22:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22382,
@@ -1727,23 +1583,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
-   "number": 22311,
-   "title": "stabilize(witness): Wave-28 zero-drift float64-guard drain across 20 stamped witnesses (-43 -> 0 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b9d894e4b0fd97448fb77a1473934f238d98f59a",
-   "branch": "claude/stabilize-witness-q0-wave28-2026-12-31",
-   "updatedAt": "2026-12-31T23:30:45Z",
-   "createdAt": "2026-12-31T23:30:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
