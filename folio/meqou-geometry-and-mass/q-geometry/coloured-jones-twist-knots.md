@@ -18,7 +18,7 @@ $$
 
 **Proof.** This is Theorem 5.1 of Masbaum \cite{masbaum2003}, who proved it with skein theory; the coefficients are due to Habiro. Here is a proof from the diagram itself. The idea is that the two strands of the chain carry $V \otimes V$, which splits into irreducible summands, and that both the twists and the clasp act on each summand by a number. What remains is to rewrite the number of the clasp.
 
-Let $m = N - 1$, let $V$ be the $(m+1)$-dimensional irreducible quantum-$\mathfrak{sl}_2$ module, and write $q = s^2$. Work first where $s$ and all $\{k\}$, $k \ge 1$, are invertible.
+Let $m = N - 1$, let $V$ have the basis $v_0, \dots, v_m$, and write $q = s^2$. Work first where $s$ and all $\{k\}$, $k \ge 1$, are invertible.
 
 *The chain is a power of one operator.* The value of the diagram is a sum over labellings of its edges. Sum over the inner edges of one full twist first. Its strands run in opposite directions, so its crossings are read sideways. By crossing symmetry a crossing $\check R^{\pm 1}$ read sideways is $\check R^{\mp 1}$, up to one cup coefficient and one cap coefficient. The cap coefficient of each twist cancels the cup coefficient of the next. So the chain contributes $W^{|p|}$, with $W = \check R^{2}$ for negative crossings and $W = \check R^{-2}$ for positive ones. In the same way the clasp contributes the operator $X$ obtained from $\check R^{2}$ by a quarter turn, and closing up gives
 
