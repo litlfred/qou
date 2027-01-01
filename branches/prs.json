@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:30:39Z",
- "generatedBy": "preview-index.yml run 53209228077",
+ "generatedAt": "2027-01-01T22:33:49Z",
+ "generatedBy": "preview-index.yml run 53209672513",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,77 @@
  },
  "prs": [
   {
+   "number": 22626,
+   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
+   "stage": "ready",
+   "labels": [],
+   "head": "c0ee767430028a1a316542e82f1f1e6a9e39438a",
+   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
+   "updatedAt": "2027-01-01T22:33:24Z",
+   "createdAt": "2027-01-01T20:57:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22649,
+   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "193620859140f2151fbf3f787c21dab91abdd0b8",
+   "branch": "claude/observation-to-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T22:33:23Z",
+   "createdAt": "2027-01-01T21:58:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22545,
+   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1f3be04bc541de8584b95d07bbd68f46ad63c055",
+   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
+   "updatedAt": "2027-01-01T22:32:53Z",
+   "createdAt": "2027-01-01T18:34:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "457a6d8969238758e42437bb288d019895154f6f",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T22:31:44Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 20430,
+   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
+   "stage": "ready",
+   "labels": [],
+   "head": "c00889bca85488b8a64265b16997abe5f35bda45",
+   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
+   "updatedAt": "2027-01-01T22:31:38Z",
+   "createdAt": "2026-12-27T04:15:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22518,
    "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
    "stage": "ready",
@@ -103,18 +174,6 @@
    "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
    "updatedAt": "2027-01-01T22:29:57Z",
    "createdAt": "2027-01-01T22:29:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22626,
-   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
-   "stage": "ready",
-   "labels": [],
-   "head": "c0ee767430028a1a316542e82f1f1e6a9e39438a",
-   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
-   "updatedAt": "2027-01-01T22:29:22Z",
-   "createdAt": "2027-01-01T20:57:15Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -146,36 +205,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
-   "number": 22538,
-   "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "2a7deb66588faf9386d67c1892e751355dfe641d",
-   "branch": "claude/nuclear-one-rule-2027-01-01",
-   "updatedAt": "2027-01-01T22:27:27Z",
-   "createdAt": "2027-01-01T18:25:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "497a54f3965bb7aa042f6ba690ec2aa86628ef7d",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T22:27:18Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
@@ -381,20 +410,6 @@
    "thread": {}
   },
   {
-   "number": 22649,
-   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b1be686d4be08e12e4ff99b4ea4f3552476326b7",
-   "branch": "claude/observation-to-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T21:58:25Z",
-   "createdAt": "2027-01-01T21:58:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22623,
    "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
    "stage": "draft",
@@ -407,21 +422,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22545,
-   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2f0fb0481861050c93311769ba9445f3ca5d7998",
-   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
-   "updatedAt": "2027-01-01T21:33:01Z",
-   "createdAt": "2027-01-01T18:34:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -505,18 +505,6 @@
    "branch": "claude/strangle-tnz6-b12",
    "updatedAt": "2027-01-01T20:27:29Z",
    "createdAt": "2026-12-29T11:03:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20430,
-   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
-   "stage": "ready",
-   "labels": [],
-   "head": "bde96a7ecdc60bf2e2c72d3195b4632a79b0de54",
-   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
-   "updatedAt": "2027-01-01T20:23:09Z",
-   "createdAt": "2026-12-27T04:15:33Z",
    "author": "litlfred",
    "thread": {}
   },
