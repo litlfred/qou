@@ -126,6 +126,8 @@ export default chapter({
       label: "sec:rogers-abel-state-integral-polyjets",
       blocks: [
         "rogers-abel-state-integral-polyjets-intro",
+        "state-integral-lattice-finite-rank",
+        "state-integral-lattice-finite-rank-proof",
         "cl2-pentagon-and-faddeev-partial",
         "cl2-pentagon-and-faddeev-partial-proof",
       ],

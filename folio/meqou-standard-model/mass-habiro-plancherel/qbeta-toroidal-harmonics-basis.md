@@ -1,6 +1,13 @@
-*The continuum limit of the discrete multiblock Habiro knot trace $\Delta\tau_M(q)$ evaluated over the trefoil knot (a $(2,3)$ torus knot) is conjectured to be governed by Toroidal Harmonics of half-integer degree $P_{n-1/2}^m$. The Parabolic Cylinder (Weber) ODE is the local Liouville–Green limit of the Toroidal Harmonic ODE near its vacuum turning points. The $f$-map order gap ($O(\sqrt{u})$ cancellation) is conjectured to correspond to a mode-selective projection isolating the principal Toroidal Harmonic mode.*
+*Let $m$ and $n > 0$ be real, let $w$ be a toroidal harmonic $P^m_{n-1/2}(\cosh\eta)$ or $Q^m_{n-1/2}(\cosh\eta)$ of half-integer degree, $\eta > 0$, and put $F(\eta) = (\sinh\eta)^{1/2}\,w(\eta)$. Then*
 
-**Conjectural status.** None of the three steps below is proved: Step 1 infers that the generating function spans the toroidal harmonics from the fact that the trace is evaluated on the solid torus, Step 2 asserts the mode projection, and Step 3 invokes a Liouville--Green reduction whose constants $c_4 = 2$ and $C = -22$ are stated rather than derived.
-1.  **Topological Geometry:** The Markov trace $\Delta\tau_M$ evaluates link invariants on the solid torus. Accordingly, the conjecture posits that the analytic continuation of the generating function expands in the Toroidal Harmonic basis $P_{n-1/2}^m$ and $Q_{n-1/2}^m$, inheriting the half-integer degree representations of $\mathfrak{sl}_2$.
-2.  **Mode-Selective Projection:** The discrete trace is a superposition of cyclic harmonics. The order-gap observed in the continuum limit (the vanishing of $c_1$ linear terms in the $u$-ladder) is the effect of a projection. By mapping $w \to u$, the f-map isolates the principal Toroidal mode ($m=1/2$) and projects out the other modes, leaving the expansion $1 + c_2 u^2 + \dots$.
-3.  **Liouville–Green Local Limit:** The exact Toroidal Harmonic ODE in the longitudinal coordinate $\eta$, given by $F''(\eta) - \left(n^2 - 1/4 + \frac{m^2 - 1/4}{\sinh^2 \eta}\right)F(\eta) = 0$, reduces to the Parabolic Cylinder ODE $F''(u) + (A + Bu + Cu^2)F(u) = 0$ via the standard Liouville–Green (WKB) approximation around the regular turning points. The conjecture further sets $c_4 = 2$ and $C = -22$, neither of which is derived here.
+$$
+  F''(\eta) \;=\; Q(\eta)\,F(\eta),
+  \qquad
+  Q(\eta) \;=\; n^2 + \frac{m^2 - \tfrac14}{\sinh^2\eta}.
+$$
+
+*If $m^2 < \tfrac14$, then $Q$ increases strictly from $-\infty$ to $n^2$ on $(0, \infty)$, so it has exactly one zero $\eta_0$, given by $\sinh\eta_0 = (\tfrac14 - m^2)^{1/2}/n$, and this turning point is simple.*
+
+In $x = \cosh\eta$ the associated Legendre equation of degree $\nu = n - \tfrac12$ and order $m$ reads $(\sinh\eta\,w')'/\sinh\eta = \bigl(\nu(\nu+1) + m^2/\sinh^2\eta\bigr)\,w$. The factor $(\sinh\eta)^{1/2}$ removes the first-derivative term, adding $\tfrac14 + \tfrac14\sinh^{-2}\eta - \tfrac12\sinh^{-2}\eta$ to the coefficient, and $\nu(\nu+1) + \tfrac14 = n^2$. The derivative $Q'(\eta) = 2(\tfrac14 - m^2)\cosh\eta/\sinh^3\eta$ is positive for $m^2 < \tfrac14$, which gives the zero and its simplicity.
+
+The normal form is the starting point of the Liouville–Green method with error bounds \cite{olver1974}. At an isolated simple turning point the uniform comparison equation is Airy's equation (Chapter 11); at the double pole $\eta = 0$ of $Q$ it is of Bessel type (Chapter 12). The parabolic-cylinder (Weber) equation $W''(\zeta) = (\tfrac14\zeta^2 + a)\,W(\zeta)$ is the comparison equation when two turning points coalesce \cite{olver1974,olver1975}. [A remark](#rem:qbeta-toroidal-harmonics-reading) gives the reading that relates these functions to the Habiro trace.

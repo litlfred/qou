@@ -559,6 +559,52 @@ export default chapter({
     }),
 
     section({
+      title: "Mean Crossings, Mirror Traces and Colour",
+      label: "sec:crossings-mirrors-and-colour",
+      blocks: [
+        "intro-crossings-mirrors-and-colour",
+        "averaged-crossing-is-not-a-braid",
+        "averaged-crossing-is-not-a-braid-proof",
+        "two-nucleon-trace-mirror",
+        "two-nucleon-trace-mirror-proof",
+        "colour-factor-of-borromean-core",
+        "colour-factor-of-borromean-core-proof",
+      ],
+    }),
+
+    section({
+      title: "What Braids and Chains Allow in the Nuclear Energy",
+      label: "sec:limits-from-braids-and-chains",
+      blocks: [
+        "intro-limits-from-braids-and-chains",
+        "charge-phase-breaks-braid-relation",
+        "charge-phase-breaks-braid-relation-proof",
+        "chain-cumulants-no-surface-term",
+        "chain-cumulants-no-surface-term-proof",
+        "odd-even-difference-misses-parity-term",
+        "odd-even-difference-misses-parity-term-proof",
+        "symmetric-antisymmetric-weight-gap",
+        "symmetric-antisymmetric-weight-gap-proof",
+      ],
+    }),
+
+    section({
+      title: "Coulomb Energy, Mirror Nuclei, and the Tensor Force",
+      label: "sec:coulomb-isospin-tensor",
+      blocks: [
+        "intro-coulomb-isospin-tensor",
+        "quark-charge-pairs-isobaric-line",
+        "quark-charge-pairs-isobaric-line-proof",
+        "mirror-splitting-of-a-pair-energy",
+        "mirror-splitting-of-a-pair-energy-proof",
+        "charged-shells-shape-factor",
+        "charged-shells-shape-factor-proof",
+        "tensor-force-misses-spin-singlet",
+        "tensor-force-misses-spin-singlet-proof",
+      ],
+    }),
+
+    section({
       title: "Traces of Braid Operators and Isospin",
       label: "sec:traces-and-isospin-weights",
       blocks: [
