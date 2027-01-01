@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\boxtimes_q$: five-edge $U_q(L(\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+    "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume"
   ],
   "cites": [
     "references/hartwig-terwilliger2007",

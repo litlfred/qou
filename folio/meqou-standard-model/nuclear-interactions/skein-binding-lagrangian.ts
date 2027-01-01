@@ -21,7 +21,7 @@ export default definition({
     "meqou-foundations:def:categorical-hamiltonian",
     "meqou-foundations:prop:qou-canonical-action",
     "def:coulomb-charge",
-    "conj:weinberg-angle-categorical",
+    "rem:weinberg-angle-categorical",
     "rem:skein-crossing-asymmetry",
   ],
   authorNotes: [

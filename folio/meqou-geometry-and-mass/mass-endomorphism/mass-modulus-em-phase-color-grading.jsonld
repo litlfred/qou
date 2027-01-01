@@ -15,7 +15,7 @@
   "title": "Mass is the modulus, electromagnetism the phase, color the $S_3$ grading of one trace",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-color-pair-s5-factorization",
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+    "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-color-pair-s5-factorization",
   "cites": [
