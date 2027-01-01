@@ -105,7 +105,8 @@ def crossing_label(c: float, d: float, h: float) -> str:
     # change (PR #5745); mpf has no __format__ for ".4f". The comparisons
     # above stay in mpf — only the fallback label is coerced, which is a
     # string, not a computed quantity.
-    return f"({float(c):.4f}σ+{float(d):.4f}𝟏)"
+    from decimal import Decimal
+    return f"({Decimal(mp.nstr(c, 30)):.4f}σ+{Decimal(mp.nstr(d, 30)):.4f}𝟏)"
 
 
 def particle_braid_inventory() -> dict:
@@ -125,9 +126,9 @@ def particle_braid_inventory() -> dict:
         "n_strands": 2,
         "n_generators": 1,
         "word_cd": e_word_cd,
-        "word_str": " · ".join(crossing_label(c, d, float(h_num)) + f"_{g}"
+        "word_str": " · ".join(crossing_label(c, d, h_num) + f"_{g}"
                                  for (c, d, g) in e_word_cd),
-        "writhe": sum(1 if abs(d) < 1e-6 else (-1 if abs(d + float(h_num)) < 1e-6 else 0)
+        "writhe": sum(1 if abs(d) < mp.mpf("1e-6") else (-1 if abs(d + h_num) < mp.mpf("1e-6") else 0)
                        for (_c, d, _g) in e_word_cd),
         "n_gamma_gamma_sites": 1,    # σ₁² appears once (3 = 2+1)
     }
@@ -160,7 +161,7 @@ def particle_braid_inventory() -> dict:
 
 def _build_record(name, word_cd, h_num, gens=None):
     """Helper: build a braid-record dict from a (c, d, gen) triple list."""
-    h = float(h_num)
+    h = mp.mpf(h_num)
     labels = [crossing_label(c, d, h) for (c, d, _g) in word_cd]
     gen_counts = Counter((g, lab) for ((_, _, g), lab) in zip(word_cd, labels))
     n_strands = max((g for (_, _, g) in word_cd), default=0) + 2
@@ -429,7 +430,7 @@ def cross_check_tr_M() -> dict:
         if raw is None:
             return None
         try:
-            return float(raw)
+            return mp.nstr(mp.mpf(str(raw)), 17)
         except (TypeError, ValueError):
             return None
 

@@ -120,7 +120,7 @@ def main() -> int:
         cl = [c for c in cl if c <= 60]
         ok = cl[:4] == NOBLE[:4]
         if ok:
-            window.append(float(eps))
+            window.append(mp.nstr(eps, 10))
         print(f"  | {mp.nstr(eps,4)} | {mp.nstr(eps/EH,3)} | {cl} | {'YES' if ok else 'no'} |")
 
     print("\n  ---------------------------------------------------------------")
@@ -131,9 +131,9 @@ def main() -> int:
     print(f"   * At the PHYSICAL Hartree-pinned eps (eps/Ry={mp.nstr(EH/Ry,4)}):"
           f" closures {cl_pin[:4]} -> {'NOBLE GASES' if is_noble else 'OVERSHOOT (neither set)'}.")
     if window:
-        wmax_frac = max(window) / float(EH)
+        wmax_frac = max(mp.mpf(x) for x in window) / EH
         print(f"   * Noble gases land only for eps in ~{window} eV"
-              f" (<= {wmax_frac*100:.2g}% of E_Hartree) -- FAR below the physical scale.")
+              f" (<= {mp.nstr(wmax_frac * 100, 2)}% of E_Hartree) -- FAR below the physical scale.")
         print("     A flat [2l+1]_q term at the physical Hartree coupling OVERSHOOTS;"
               " the window that works needs eps ~ 0.2 eV (tuned tiny fraction = fit).")
     print("   => PREDICTION CONFIRMED.  Penetration = [2l+1]_q (angular, derived,"
@@ -159,10 +159,10 @@ def main() -> int:
     w.add_data("noble_gas_closures", NOBLE)
     w.add_data("pure_2n2_closures", PURE_2N2)
     w.add_assertion("markov_weight_rises_with_ell",
-                    float(qint(5, q) > qint(1, q)), 1.0,
+                    1.0 if (qint(5, q) > qint(1, q)) else 0.0, 1.0,
                     source="[5]_q > [1]_q  => correct penetration sign")
     w.add_assertion("pinned_eps_overshoots_not_noble",
-                    float(cl_pin[:4] != NOBLE[:4]), 1.0,
+                    1.0 if (cl_pin[:4] != NOBLE[:4]) else 0.0, 1.0,
                     source="flat [2l+1]_q at Hartree coupling != [2,10,18,36]")
     w.add_caveat(
         "Flat (n-independent) screening; omits the radial core-overlap envelope "

@@ -41,6 +41,22 @@
         "reviewed_tree": "cd00b8787c61ca8eb6f026fa54159cccf5e939fb",
         "evidence": "Items 1-4 and hypotheses unchanged since the last verdict; only the application paragraph changed, writing the prefactor of mu_lambda with a square root v of q",
         "notes": "Same Lean declarations as in the last verdict"
+      },
+      {
+        "field_hash": {
+          "md": "b7b387ca4c66",
+          "ts": "08858e79557e",
+          "lean": "2201d0f1f3b7",
+          "lean_statement": "2f6ffc9c08ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

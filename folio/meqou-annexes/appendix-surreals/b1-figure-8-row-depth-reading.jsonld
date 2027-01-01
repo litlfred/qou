@@ -16,9 +16,9 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-b1-figure-8-row-theorem",
     "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence",
-    "papers/meqou-annexes/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/meqou-geometry-and-mass/blocks/prop-bloch-suslin-depth-two-models",
     "papers/meqou-annexes/blocks/def-weight-two-dilogarithm-model",
-    "papers/meqou-annexes/blocks/prop-borel-partial-resolution"
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-natural-field-k-ranks"
   ],
   "cites": [
     "references/murakami-murakami2001",

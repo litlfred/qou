@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-hecke-markov-quantum-rep-foundations-intro",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-markov-quantum-rep-foundations-intro",
+  "kind": "remark",
+  "title": "Scope: Wenzl Markov coefficients, graded traces, fake-degree parity, $q$-difference recursions, and quantum-group channel bounds",
+  "tags": [
+    "markov-trace",
+    "fake-degree",
+    "q-difference",
+    "quantum-group",
+    "noetherian",
+    "ring-first"
+  ],
+  "text": "hecke-markov-quantum-rep-foundations-intro.md",
+  "provenance": "authored"
+}

@@ -5,7 +5,7 @@ export default proposition({
   title: "The Markov weight of a Young shape vanishes at $z = q^3/(q^2+1)$ at least once for every cell of content $-2$",
   lean: { ref: "qou:QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12.convDFactor_pow_dvd_wClearedNumerator" },
   proofs: ["prf:markov-weight-vanishing-order"],
-  uses: ["prop:y-lambda-closed-form-wenzl-bridge"],
+  uses: ["meqou-foundations:prop:wenzl-markov-trace-weights"],
   cites: ["wenzl1988", "geer-patureau-mirand-turaev-2009"],
   tags: ["markov-trace", "young-diagram", "hook-content", "modified-trace"],
   authorNotes: [
