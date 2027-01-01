@@ -72,7 +72,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -243,7 +242,7 @@ def main() -> int:
 
     witness = {
         "engine": "scipy+mpmath",
-        "engineVersion": f"mpmath {mp.__version__}; numpy {np.__version__}",
+        "engineVersion": f"mpmath {mp.__version__}",
         "computedAt": datetime.now(timezone.utc).isoformat(),
         "computation": "he3-pairknot-composite-lp",
         "scriptFile": self_path.name,
