@@ -5437,6 +5437,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2027-01-01: surreal limit transfer: initial-subfield theorem and saturated-model universality.
   { id: "ehrlich2001" },
   { id: "chang-keisler1990" },
+  // 2027-01-01: cited in the quark-lepton unification scale blocks; data checked against the arXiv API.
+  { id: "hall-manzari-murgui2026" },
+  { id: "volkas1995" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
