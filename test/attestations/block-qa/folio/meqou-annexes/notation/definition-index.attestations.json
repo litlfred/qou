@@ -1005,6 +1005,34 @@
         },
         "reviewed_tree": "a396712537f559cd0c6555824e4ab0d4b476d1d0",
         "evidence": "Refreshed definition-index.md after merging origin/main (PR #22402)."
+      },
+      {
+        "field_hash": {
+          "md": "dfe1a178572f",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "b0f67788cfb87cc6c325f2a87fc175dd053ff72a",
+        "evidence": "Refreshed definition-index.md after merging origin/main (PR #22409)."
+      },
+      {
+        "field_hash": {
+          "md": "a8e5d5cdd44b",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "83e0f6b39a411867aa6d6d781dacd084f40db250",
+        "evidence": "Refreshed definition-index.md after merging latest origin/main (PR #22409)."
       }
     ]
   }
