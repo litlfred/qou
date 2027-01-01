@@ -13,6 +13,9 @@
   "label": "prf:hecke-stratum-ideal-markov-values",
   "kind": "proof",
   "title": "Proof of prop:hecke-stratum-ideal-markov-values",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hecke-stratum-ideal-markov-values"
+  ],
   "tags": [
     "markov-trace",
     "stratum-ideal",

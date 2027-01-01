@@ -13,6 +13,9 @@
   "label": "prf:graded-quantum-torus-adjacent-level-lifts",
   "kind": "proof",
   "title": "Proof of prop:graded-quantum-torus-adjacent-level-lifts",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-graded-quantum-torus-adjacent-level-lifts"
+  ],
   "tags": [
     "quantum-torus",
     "quantum-dilogarithm",

@@ -6,4 +6,4 @@ $$
   -\frac{(2\pi i)^n}{n!} \cdot B_n\!\left(\tfrac{1}{K}\right).
 $$
 
-The alternating-sign part—the imaginary part for odd $n$ and real part for even $n$—evaluates as Tate-rational at every depth. It contributes zero to the Beilinson regulator image. The genuinely new period content isolates precisely to the complementary-sign part. This dictates why the depth-2 imaginary $\mathrm{Im}\,\mathrm{Li}_2$ and the depth-3 real $\mathrm{Re}\,\mathrm{Li}_3$ carry the true periods.
+The alternating-sign part--the imaginary part for odd $n$ and real part for even $n$--evaluates as Tate-rational at every depth. It contributes zero to the Beilinson regulator image. The genuinely new period content isolates precisely to the complementary-sign part. This dictates why the depth-2 imaginary $\mathrm{Im}\,\mathrm{Li}_2$ and the depth-3 real $\mathrm{Re}\,\mathrm{Li}_3$ carry the true periods.

@@ -7,7 +7,7 @@
      \boxed{\; X \;:=\; Q^{r} \;=\; q^{4}. \;}
    $$
 
-   *Equivalently $X = z_W/(1 - Q + z_W)$ for the Wenzl-normalised parameter $z_W = q\,z = q^4/(q^2+1)$ at $z = q^3/(q^2+1)$ — the relation that pins the level.*
+   *Equivalently $X = z_W/(1 - Q + z_W)$ for the Wenzl-normalised parameter $z_W = q\,z = q^4/(q^2+1)$ at $z = q^3/(q^2+1)$, the relation that pins the level.*
 3. *Form the Schur principal-specialisation:*
 
    $$
@@ -23,7 +23,7 @@
    *The closed form for $Z_n$ removes the sum over all $p(n)$ partitions.*
 5. *Factor the result over $\mathbb{Q}(q)$ to isolate the cyclotomic denominator.*
 
-This deterministic process produces the exact $y_\lambda(q)$ closed form in $O(|\lambda| \cdot \max h)$ steps — the cost of one Schur specialisation, the normaliser being closed-form.
+This deterministic process produces the exact $y_\lambda(q)$ closed form in $O(|\lambda| \cdot \max h)$ steps, the cost of one Schur specialisation, the normaliser being closed-form.
 
 **Properties at $r = 2$.** With the Markov parameter $z = q^3/(q^2+1)$, the Wenzl parameter $z_W = q\,z = q^4/(q^2+1)$ sits directly on the integer level $r = 2$ of the Wenzl lattice, yielding three structural simplifications:
 

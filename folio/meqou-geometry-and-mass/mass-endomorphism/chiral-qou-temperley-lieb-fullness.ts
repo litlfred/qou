@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:chiral-qou-temperley-lieb-fullness",
+  renamedFrom: ["prop:wenzl-bridge-applicability-qou", "conj:wenzl-bridge-applicability-qou"],
   title: "Temperley--Lieb fullness, Hecke action, and unique Markov trace for chiral QOUs",
   lean: {
     ref: "qou:QOU.MassTheory.WenzlBridgeAether.wenzl_bridge_aether",

@@ -24,13 +24,13 @@ $$
   (1 - 4X)\,B(X)^2 \;=\; 1.
 $$
 
-*Consequently, the discrete Abel half-integral $\mathcal{A}_{1/2}(f) = B(X) f$ is an $R$-linear automorphism of $R[[X]]$ with inverse $\mathcal{A}_{-1/2}(g) = (1 - 2X\,C(X)) g$ satisfying $(1 - 4X)\,\mathcal{A}_{1/2}\bigl(\mathcal{A}_{1/2}(f)\bigr) = f$, and an arc-length density jet $f \in R[[X]]$ has constant descent period $T_0 \in R$ — meaning $(1 - 4X)\,\mathcal{A}_{1/2}(f) = T_0$ — if and only if $f = T_0 B(X)$.*
+*Consequently, the discrete Abel half-integral $\mathcal{A}_{1/2}(f) = B(X) f$ is an $R$-linear automorphism of $R[[X]]$ with inverse $\mathcal{A}_{-1/2}(g) = (1 - 2X\,C(X)) g$ satisfying $(1 - 4X)\,\mathcal{A}_{1/2}\bigl(\mathcal{A}_{1/2}(f)\bigr) = f$, and an arc-length density jet $f \in R[[X]]$ has constant descent period $T_0 \in R$, meaning $(1 - 4X)\,\mathcal{A}_{1/2}(f) = T_0$, if and only if $f = T_0 B(X)$.*
 
 3. *For the algebraic cycloid $(x, y) = (R_0(\theta - s),\, R_0(1 - c))$ over $R$ with $c^2 + s^2 = 1$, the intrinsic arc-length from the vertex satisfies the exact quadratic potential law $s_{\mathrm{bot}}^2 = 8 R_0 h$, Whewell's intrinsic radius-of-curvature sum satisfies $s(\psi)^2 + \rho(\psi)^2 = 16 R_0^2$, and the evolute $E(\theta, c, s) = (R_0(\theta + s),\, -R_0(1 - c))$ is the congruent cycloid shifted by $(\pi R_0, -2 R_0)$.*
 
 **Catalan inversion without halves or denominators**
 
-Over $\mathbb{Q}[[X]]$, the binomial expansion $(1 - 4X)^{-1/2} = \sum_{n=0}^\infty \binom{2n}{n} X^n$ appears to lean on half-integer binomial coefficients. Over an arbitrary commutative ring $R$ — even in characteristic $2$, where $2 = 0$ — the identity holds directly from the Segner–Catalan quadratic recursion $C(X) = 1 + X C(X)^2$ and the step relation $\binom{2n+2}{n+1} + 2 C_n = 4\binom{2n}{n}$:
+Over $\mathbb{Q}[[X]]$, the binomial expansion $(1 - 4X)^{-1/2} = \sum_{n=0}^\infty \binom{2n}{n} X^n$ appears to lean on half-integer binomial coefficients. Over an arbitrary commutative ring $R$, even in characteristic $2$, where $2 = 0$, the identity holds directly from the Segner–Catalan quadratic recursion $C(X) = 1 + X C(X)^2$ and the step relation $\binom{2n+2}{n+1} + 2 C_n = 4\binom{2n}{n}$:
 
 $$
   (1 - 2X\,C(X))^2 \;=\; 1 - 4X\,C(X) + 4X^2 C(X)^2 \;=\; 1 - 4X\bigl(C(X) - X C(X)^2\bigr) \;=\; 1 - 4X.

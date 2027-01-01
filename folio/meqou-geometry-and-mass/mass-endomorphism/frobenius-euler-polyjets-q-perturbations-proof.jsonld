@@ -13,6 +13,9 @@
   "label": "prf:frobenius-euler-polyjets-q-perturbations",
   "kind": "proof",
   "title": "Proof of thm:frobenius-euler-polyjets-q-perturbations",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-frobenius-euler-polyjets-q-perturbations"
+  ],
   "tags": [
     "polyjets",
     "kummer-decimation",

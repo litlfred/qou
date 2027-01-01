@@ -13,6 +13,13 @@
   "label": "prf:abel-catalan-ballot-period-bridge",
   "kind": "proof",
   "title": "Proof of thm:abel-catalan-ballot-period-bridge",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-abel-catalan-ballot-period-bridge"
+  ],
+  "cites": [
+    "references/huygens1673",
+    "references/abel1823"
+  ],
   "tags": [
     "catalan-numbers",
     "abel-integral",

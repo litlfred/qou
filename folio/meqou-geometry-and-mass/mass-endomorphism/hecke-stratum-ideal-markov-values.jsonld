@@ -29,5 +29,6 @@
   ],
   "leanRef": "qou:QOU.MassTheory.StratumTrace.alpha_k_derivation_procedure",
   "text": "hecke-stratum-ideal-markov-values.md",
+  "leanSource": "hecke-stratum-ideal-markov-values.lean",
   "provenance": "authored"
 }

@@ -32,5 +32,6 @@
   ],
   "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.y_lambda_recipe",
   "text": "wenzl-level-two-markov-weight-formula.md",
+  "leanSource": "wenzl-level-two-markov-weight-formula.lean",
   "provenance": "authored"
 }

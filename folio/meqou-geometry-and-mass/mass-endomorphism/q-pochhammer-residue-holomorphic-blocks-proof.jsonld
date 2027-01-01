@@ -13,6 +13,15 @@
   "label": "prf:q-pochhammer-residue-holomorphic-blocks",
   "kind": "proof",
   "title": "Proof of thm:q-pochhammer-residue-holomorphic-blocks",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-residue-holomorphic-blocks"
+  ],
+  "cites": [
+    "references/andersen-kashaev2014",
+    "references/garoufalidis-kashaev2015",
+    "references/garoufalidis-kashaev2017",
+    "references/garoufalidis-gu-marino2023peacock"
+  ],
   "tags": [
     "q-pochhammer",
     "holomorphic-blocks",

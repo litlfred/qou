@@ -13,6 +13,13 @@
   "label": "prf:wenzl-level-two-markov-weight-formula",
   "kind": "proof",
   "title": "Proof of prop:wenzl-level-two-markov-weight-formula",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-wenzl-level-two-markov-weight-formula"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/macdonald1995"
+  ],
   "tags": [
     "wenzl-weights",
     "schur-polynomial",

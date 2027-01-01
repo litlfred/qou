@@ -34,5 +34,6 @@
   ],
   "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition",
   "text": "two-row-schur-weyl-markov-decomposition.md",
+  "leanSource": "two-row-schur-weyl-markov-decomposition.lean",
   "provenance": "authored"
 }

@@ -33,5 +33,6 @@
   ],
   "leanRef": "qou:QOU.SchurWeyl.CharTableRing.char_parabolic",
   "text": "hecke-parabolic-tensor-character-factorisation.md",
+  "leanSource": "hecke-parabolic-tensor-character-factorisation.lean",
   "provenance": "authored"
 }

@@ -13,6 +13,9 @@
   "label": "prf:stratified-functional-stratum-probe-isolation",
   "kind": "proof",
   "title": "Proof of prop:stratified-functional-stratum-probe-isolation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-stratified-functional-stratum-probe-isolation"
+  ],
   "tags": [
     "orthogonal-idempotents",
     "stratified-functional",

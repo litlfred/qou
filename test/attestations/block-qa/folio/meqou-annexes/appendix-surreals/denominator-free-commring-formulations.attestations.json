@@ -77,6 +77,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT check against QOU/Core/DenominatorFreeCommRingFormulations.lean :: denominator_free_commring_formulations over arbitrary [CommRing R]: Hurwitz divided-power product on R<<u >>, differential (2 vartheta_X + 1)^2 P_2 = B(X) clearing, and 3-unit localization identities.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
+      },
+      {
+        "field_hash": {
+          "md": "72f1530024b3",
+          "ts": "f5b911e844eb",
+          "lean": "619484b298e2",
+          "lean_statement": "aea6995ec6af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

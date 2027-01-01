@@ -2,6 +2,7 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   label: "cor:hecke-parabolic-tensor-character-factorisation",
+  renamedFrom: ["cor:lr-tensor-character-bridge"],
   title: "Parabolic tensor-product Hecke character factorisation over commutative rings",
   lean: {
     ref: "qou:QOU.SchurWeyl.CharTableRing.char_parabolic",

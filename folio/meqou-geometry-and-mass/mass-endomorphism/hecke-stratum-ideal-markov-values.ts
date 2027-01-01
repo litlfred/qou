@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:hecke-stratum-ideal-markov-values",
+  renamedFrom: ["prop:alpha-k-derivation-procedure", "conj:alpha-k-derivation-procedure"],
   title: "Image of the Jones--Markov trace on depth-$k$ stratum ideals of $H_n(R, q)$",
   lean: {
     ref: "qou:QOU.MassTheory.StratumTrace.alpha_k_derivation_procedure",

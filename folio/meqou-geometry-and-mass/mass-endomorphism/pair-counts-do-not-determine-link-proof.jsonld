@@ -13,6 +13,9 @@
   "label": "prf:pair-counts-do-not-determine-link",
   "kind": "proof",
   "title": "Proof of prop:pair-counts-do-not-determine-link",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-pair-counts-do-not-determine-link"
+  ],
   "tags": [
     "jones-polynomial",
     "braid-closure",

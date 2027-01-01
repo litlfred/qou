@@ -13,6 +13,9 @@
   "label": "prf:jonquiere-cyclotomic-bernoulli-rationality",
   "kind": "proof",
   "title": "Proof of prop:jonquiere-cyclotomic-bernoulli-rationality",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-jonquiere-cyclotomic-bernoulli-rationality"
+  ],
   "tags": [
     "polylogarithm",
     "jonquiere",

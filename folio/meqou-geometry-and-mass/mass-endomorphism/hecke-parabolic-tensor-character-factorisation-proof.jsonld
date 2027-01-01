@@ -13,6 +13,9 @@
   "label": "prf:hecke-parabolic-tensor-character-factorisation",
   "kind": "proof",
   "title": "Proof of cor:hecke-parabolic-tensor-character-factorisation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/cor-hecke-parabolic-tensor-character-factorisation"
+  ],
   "tags": [
     "littlewood-richardson",
     "hecke-character",

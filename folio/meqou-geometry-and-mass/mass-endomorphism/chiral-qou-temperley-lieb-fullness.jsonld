@@ -36,5 +36,6 @@
   ],
   "leanRef": "qou:QOU.MassTheory.WenzlBridgeAether.wenzl_bridge_aether",
   "text": "chiral-qou-temperley-lieb-fullness.md",
+  "leanSource": "chiral-qou-temperley-lieb-fullness.lean",
   "provenance": "authored"
 }

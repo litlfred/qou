@@ -2,7 +2,7 @@ Let $R$ be a linearly ordered commutative ring in which $2$ and $q > 0$ are unit
 
 *A **weighted crossing** at place $i$ is an element $a\,g_i + b\,g_i^{-1}$ with $a, b \ge 0$ and $a + b > 0$.*
 
-*A block $\lambda$ is **:defterm[trace-dominant]{#trace-dominant-block}** if its weight $|s_\lambda(q, q^{-1})|$ in the [Markov trace](#prop:schur-weyl-mass-decomposition) is at least that of every other block.*
+*A block $\lambda$ is **:defterm[trace-dominant]{#trace-dominant-block}** if its weight $|s_\lambda(q, q^{-1})|$ in the [Markov trace](#meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition) is at least that of every other block.*
 
 *A **lower bound** of $x \in H_n(q)$ on $S^\lambda$ is a pair $(a, b)$ with $b > 0$ and*
 

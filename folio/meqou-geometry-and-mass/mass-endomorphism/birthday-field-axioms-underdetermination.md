@@ -29,7 +29,7 @@ The structure on $\mathbb{R}^*$ given by $\beta$ is a birthday field and must **
 
 **The limit-transfer conjecture is unaffected**
 
-The surreal limit-transfer conjecture is stated over the base layer, which carries no birthday and of which $\mathbb{R}^*$ is an instance. Its analytic content — that limits are computed by the standard part of an $\omega$-evaluation, that eventual domination transfers to $\mathbb{R}^*$, and the resulting limit-comparison inequality — mentions no birthday at all, so the gap in the birthday axioms does not reach it.
+The surreal limit-transfer conjecture is stated over the base layer, which carries no birthday and of which $\mathbb{R}^*$ is an instance. Its analytic content, that limits are computed by the standard part of an $\omega$-evaluation, that eventual domination transfers to $\mathbb{R}^*$, and the resulting limit-comparison inequality, mentions no birthday at all, so the gap in the birthday axioms does not reach it.
 
 One limitation is worth stating because it bounds the whole approach. Convergence along the hyperfilter is strictly weaker than convergence along $\mathrm{atTop}$: only the direction $\mathrm{Tendsto\ atTop} \Rightarrow \mathrm{IsSt}$ is available, and the converse fails. Everything here therefore *pushes* real limits into $\mathbb{R}^*$. Nothing discharges an ordinary limit goal by a standard-part computation, because $\mathrm{IsSt}$ at one chosen infinite element is not the "for every infinite hypernatural" statement a genuine non-standard limit argument needs.
 

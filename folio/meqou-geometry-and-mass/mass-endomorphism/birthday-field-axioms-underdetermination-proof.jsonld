@@ -13,6 +13,12 @@
   "label": "prf:birthday-field-axioms-underdetermination",
   "kind": "proof",
   "title": "Proof of thm:birthday-field-axioms-underdetermination",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-birthday-field-axioms-underdetermination"
+  ],
+  "cites": [
+    "references/conway1976"
+  ],
   "tags": [
     "surreal-numbers",
     "hyperreals",

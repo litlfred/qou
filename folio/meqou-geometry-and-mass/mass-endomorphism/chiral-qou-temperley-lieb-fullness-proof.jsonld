@@ -13,6 +13,9 @@
   "label": "prf:chiral-qou-temperley-lieb-fullness",
   "kind": "proof",
   "title": "Proof of prop:chiral-qou-temperley-lieb-fullness",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-chiral-qou-temperley-lieb-fullness"
+  ],
   "tags": [
     "temperley-lieb",
     "wenzl-bridge",
