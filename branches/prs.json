@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:47:30Z",
- "generatedBy": "preview-index.yml run 53160646594",
+ "generatedAt": "2027-01-01T15:50:42Z",
+ "generatedBy": "preview-index.yml run 53160983817",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,47 @@
   }
  },
  "prs": [
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "46f5fae6cb2d339cec43fbc659b03f8ee46e6645",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T15:49:12Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22492,
+   "title": "Disprove the palindromicity conjecture in Lean (draft, with the owner's options)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b0067221665fef4cc7cabb7d7baab3177d7f302c",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T15:48:56Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "draft",
+   "labels": [],
+   "head": "1ee496de9cdf9d3ec38f0bd0f7b8c8db1b27ecbd",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T15:47:23Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21395,
    "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
@@ -257,32 +298,6 @@
    "branch": "claude/n64-interactions-clause-2027-01-01",
    "updatedAt": "2027-01-01T15:38:39Z",
    "createdAt": "2027-01-01T15:38:39Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "draft",
-   "labels": [],
-   "head": "b55da11632474af03530348df46d869b193e75b2",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T15:38:27Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "4b166673a9faecd30568b1af61c7e5fc7204640b",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T15:38:06Z",
-   "createdAt": "2027-01-01T15:37:43Z",
    "author": "litlfred",
    "thread": {}
   },
