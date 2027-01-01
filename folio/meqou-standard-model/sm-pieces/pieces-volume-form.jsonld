@@ -14,7 +14,8 @@
   "kind": "prose",
   "title": "Volume form, neutral composites and laws",
   "uses": [
-    "papers/meqou-foundations/blocks/thm-volume-form-root-of-q"
+    "papers/meqou-foundations/blocks/thm-volume-form-root-of-q",
+    "papers/meqou-standard-model/blocks/prop-matter-without-roots"
   ],
   "text": "pieces-volume-form.md",
   "provenance": "authored"

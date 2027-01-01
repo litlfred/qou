@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:45:36.341872+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T18:59:25.768951+00:00",
+  "commitSha": "551020b9423c41b9191212088d1af967b76365d6",
   "assertions": [
     {
       "name": "fast_integer_multiplicity_matches_direct_95dps_cell_sum",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 80,
+  "durationMs": 63,
   "computation": "state-keyed-tl46-fcc-2548-binding",
   "scriptFile": "state_keyed_tl46_fcc_2548_binding_probe.py",
   "scriptHash": "e41605305da9",
-  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
+  "scriptCommitSha": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -54,8 +54,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -68,7 +71,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 5061
+    "duration_ms": 5215
   },
   "data": {
     "anti_fit_protocol": {
@@ -102,10 +105,10 @@
     },
     "table_3_2b_baseline_2542": {
       "n_2542": 2542,
-      "binding_2542_median_pct": "16.31544482675949958520392779927986764522087081635271134853291304018696699553207846648",
-      "binding_2542_mean_pct": "15.92240270578326875527502872137739969163066973617791836959742810817945373803422721634",
-      "rest_mass_2542_median_pct": "0.1418262314541667908976342907103222636374175161213088153477442827898781772120558154296",
-      "rest_mass_2542_mean_pct": "0.1365991363135609741976100081836057883805865398621733731816960425585782988333778659712"
+      "binding_2542_median_pct": "16.70623457527450711544498473540396180338488439363982209692176656952774033361099838757",
+      "binding_2542_mean_pct": "16.34784575755330467884245662110942629092629047595750837783905914930186773177600004092",
+      "rest_mass_2542_median_pct": "0.1447248177308843540470137389472088333763955517366906133919700743822575792327038006350",
+      "rest_mass_2542_mean_pct": "0.1402508687963629113675979050403189374320747570102891225036354825536427267341067133711"
     },
     "arms": {
       "arm_A_arm2b_mirror": {
