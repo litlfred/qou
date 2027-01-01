@@ -19,7 +19,7 @@
     "papers/meqou-annexes/blocks/thm-weinberg-rg-and-strange-meson-channel",
     "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-annexes/blocks/rem-weinberg-rg-and-strange-meson-channel-comparison",
-    "papers/meqou-annexes/blocks/conj-wz-carrier-fibre-surface-mass"
+    "papers/meqou-annexes/blocks/def-wz-carrier-fibre-surface-mass"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
   "cites": [

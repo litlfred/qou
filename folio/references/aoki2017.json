@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aoki2017",
+  "type": "article-journal",
+  "title": "Improved lattice computation of proton decay matrix elements",
+  "author": [
+    {
+      "family": "Aoki",
+      "given": "Yasumichi"
+    },
+    {
+      "family": "Izubuchi",
+      "given": "Taku"
+    },
+    {
+      "family": "Shintani",
+      "given": "Eigo"
+    },
+    {
+      "family": "Soni",
+      "given": "Amarjit"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "96",
+  "issue": "1",
+  "page": "014506",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevd.96.014506",
+  "note": "Checked against Crossref (doi:10.1103/physrevd.96.014506) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:higgs-pair-bottom-tau",
   title: "Comparison: the mixing angle if the bottom and tau masses fix the partner's coupling",
-  interprets: "conj:higgs-pair-scale",
-  uses: ["conj:higgs-pair-scale", "rem:higgs-pair-fermion-masses", "rem:higgs-pair-scale-comparison"],
+  interprets: "def:higgs-pair-scale",
+  uses: ["def:higgs-pair-scale", "rem:higgs-pair-fermion-masses", "rem:higgs-pair-scale-comparison"],
   cites: ["hall-harigaya2019", "huang2021", "pdg2024"],
   computation: {
     engine: "python",

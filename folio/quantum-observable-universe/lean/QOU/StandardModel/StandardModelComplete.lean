@@ -9,7 +9,8 @@ import QOU.StandardModel.StandardModelCharges
 Standard Model (`def:standard-model`):
 
 * **S0 (Strands)**: `L`, `V` (degree two) and `W` (degree three) form `SplitStrands`, and the
-  crossings of `V` and `W` with themselves each have two eigenvalues (`HasTwoEigenvalues`).
+  crossings of `V` and `W` with themselves each have two eigenvalues (`HasTwoEigenvalues`), with the
+  same `q` (`HasTwoEigenvaluesAt`).
 * **S1 (Matter, after Furey)**: strand charges `x` on `W` and `y` on `V`, not both zero, with each
   generation realizing the split exterior constituents `Λⁱ W ⊗ Λʲ V ⊗ L^{⊗ (i x + j y)}` whose odd
   half holds the antiparticles of the even half.
@@ -158,6 +159,14 @@ structure HasTwoEigenvalues (c : R) (Y : C) (k : ℕ) : Prop where
       (∀ i : ℕ, 2 ≤ i → i ≤ k → IsUnit (qnum (q : R) ((q⁻¹ : Rˣ) : R) i)) ∧
       c = -((r : R) * ((q⁻¹ : Rˣ) : R))
 
+/-- **Two-eigenvalue crossing with a given `q`**: the relation of `HasTwoEigenvalues`, where `q` is named
+and only the scalar `r` is left open. Axiom **S0** asks for it on `V` and on `W` with the same `q`. -/
+def HasTwoEigenvaluesAt (q : Rˣ) (c : R) (Y : C) (k : ℕ) : Prop :=
+  ∃ r : Rˣ,
+    TwoEigenvalues ((r : R) * (q : R)) ((r : R) * ((q⁻¹ : Rˣ) : R)) Y ∧
+    (∀ i : ℕ, 2 ≤ i → i ≤ k → IsUnit (qnum (q : R) ((q⁻¹ : Rˣ) : R) i)) ∧
+    c = -((r : R) * ((q⁻¹ : Rˣ) : R))
+
 namespace HasTwoEigenvalues
 
 omit [MonoidalPreadditive C] [MonoidalLinear R C] in
@@ -201,6 +210,12 @@ theorem iff_twoEigenvalues {c : R} {Y : C} {k : ℕ} :
         linear_combination ((q : R) * ((q⁻¹ : Rˣ) : R) * (1 + (r : R) * ((r⁻¹ : Rˣ) : R))) * hrr
       rw [h1, h2]
       module
+
+omit [MonoidalPreadditive C] [MonoidalLinear R C] in
+/-- A strand has a two-eigenvalue crossing exactly when it has one for some `q`. -/
+theorem iff_exists_at {c : R} {Y : C} {k : ℕ} :
+    HasTwoEigenvalues c Y k ↔ ∃ q : Rˣ, HasTwoEigenvaluesAt q c Y k :=
+  iff_twoEigenvalues.trans ⟨fun ⟨r, q, h⟩ => ⟨q, r, h⟩, fun ⟨q, r, h⟩ => ⟨r, q, h⟩⟩
 
 /-- Under `HasTwoEigenvalues c Y k`, every `qnum (r q) (r q⁻¹) i` for `1 ≤ i ≤ k` is a unit. -/
 theorem qnum_units {r q : Rˣ} {k : ℕ}
@@ -316,10 +331,8 @@ structure Axioms (a b : R) (L L' V V' W W' : C) [ExactPairing L L'] [ExactPairin
     [ExactPairing W W'] (x y : ℤ) (nGen : ℕ) (generations : Fin nGen → Position → C) : Prop where
   /-- **S0**: three independent elementary strands `L`, `V` (degree 2), `W` (degree 3). -/
   strands : SplitStrands a b L L' V V' W W'
-  /-- **S0**: the crossing of `V` with itself has two eigenvalues. -/
-  twoEigenvalues_two : HasTwoEigenvalues a V 2
-  /-- **S0**: the crossing of `W` with itself has two eigenvalues. -/
-  twoEigenvalues_three : HasTwoEigenvalues b W 3
+  /-- **S0**: the crossings of `V` and of `W` with themselves have two eigenvalues, with the same `q`. -/
+  one_q : ∃ q : Rˣ, HasTwoEigenvaluesAt q a V 2 ∧ HasTwoEigenvaluesAt q b W 3
   /-- **S1**: the strand charges `x` and `y` are not both zero. -/
   charged : x ≠ 0 ∨ y ≠ 0
   /-- **S1**: the odd half of the grid holds the antiparticles of the even half. -/
@@ -328,6 +341,22 @@ structure Axioms (a b : R) (L L' V V' W W' : C) [ExactPairing L L'] [ExactPairin
   matter_generations : ∀ g : Fin nGen, IsGeneration a b L L' V W x y (generations g)
   /-- **S2**: there are three generations. -/
   three_generations : nGen = 3
+
+omit [MonoidalPreadditive C] in
+/-- The crossing of `V` with itself has two eigenvalues. -/
+theorem Axioms.twoEigenvalues_two {a b : R} {L L' V V' W W' : C} [ExactPairing L L'] [ExactPairing V V']
+    [ExactPairing W W'] {x y : ℤ} {nGen : ℕ} {generations : Fin nGen → Position → C}
+    (h : Axioms a b L L' V V' W W' x y nGen generations) : HasTwoEigenvalues a V 2 :=
+  let ⟨q, hV, _⟩ := h.one_q
+  HasTwoEigenvalues.iff_exists_at.2 ⟨q, hV⟩
+
+omit [MonoidalPreadditive C] in
+/-- The crossing of `W` with itself has two eigenvalues. -/
+theorem Axioms.twoEigenvalues_three {a b : R} {L L' V V' W W' : C} [ExactPairing L L'] [ExactPairing V V']
+    [ExactPairing W W'] {x y : ℤ} {nGen : ℕ} {generations : Fin nGen → Position → C}
+    (h : Axioms a b L L' V V' W W' x y nGen generations) : HasTwoEigenvalues b W 3 :=
+  let ⟨q, _, hW⟩ := h.one_q
+  HasTwoEigenvalues.iff_exists_at.2 ⟨q, hW⟩
 
 /-- With charges `-2 k` and `3 k` a position has charge `k` times six times its hypercharge. -/
 theorem charge_eq (k : ℤ) (p : Position) : charge (-2 * k) (3 * k) p = k * y6 p := by
