@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-borromean-gluon-content",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:borromean-gluon-content",
+  "kind": "remark",
+  "title": "Coxeter-step content and color neutrality of the Borromean braid $B_3$",
+  "uses": [
+    "papers/meqou-annexes/blocks/rem-particle-nf-table",
+    "papers/meqou-annexes/blocks/rem-hecke-operations"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary",
+  "tags": [
+    "hecke",
+    "borromean",
+    "gluon",
+    "color-singlet",
+    "appendix"
+  ],
+  "text": "borromean-gluon-content.md",
+  "provenance": "authored"
+}

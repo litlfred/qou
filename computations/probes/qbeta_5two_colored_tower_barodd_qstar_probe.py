@@ -241,15 +241,19 @@ def main() -> int:
 
     # ---- G4a: 4₁ VC control — validates the assembly machinery ----
     print("\n[G4a] 4₁ VC control: (2π/N)log|J'_N(4₁)| − 3π·logN/N → Vol(4₁)=2.0299:")
+    from decimal import Decimal
+    import re as _re
+    _dec = lambda x: Decimal(mp.nstr(x, 20))
+    _fe = lambda x, spec: _re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(_dec(x), spec))
     ctrl = []
     for N in (20, 40, 80):
         qk = mp.e ** (2j * mp.pi / N)
         v = 2 * mp.pi * mp.log(abs(J_twist(N, -1, qk))) / N - \
             3 * mp.pi * mp.log(N) / N
-        ctrl.append(float(v))
-        print(f"    N={N:>3}: {float(v):.4f}")
+        ctrl.append(v)
+        print(f"    N={N:>3}: {_dec(v):.4f}")
     g4a_ok = all(ctrl[i + 1] > ctrl[i] for i in range(len(ctrl) - 1)) and \
-        abs(ctrl[-1] - _NI.VOL_4_1_4DP) < 0.05
+        abs(ctrl[-1] - _NI.VOL_4_1_4DP) < mp.mpf("0.05")
     print(f"    increasing toward 2.0299: {'PASS' if g4a_ok else 'FAIL'}")
 
     # ---- G4b: THE DISCREPANCY — K₂ tower vs GZ (7.9) at Kashaev points ----
@@ -261,22 +265,22 @@ def main() -> int:
         qk = mp.e ** (2j * mp.pi / N)
         jk = J_twist(N, 2, qk)
         v = 2 * mp.pi * mp.log(abs(jk)) / N
-        growth.append(float(v))
+        growth.append(v)
         if N <= 80:
             g = gz79(N)
-            vg = float(2 * mp.pi * mp.log(abs(g)) / N - 3 * mp.pi * mp.log(N) / N)
-            ratio = float(abs(g) / abs(jk))
+            vg = 2 * mp.pi * mp.log(abs(g)) / N - 3 * mp.pi * mp.log(N) / N
+            ratio = abs(g) / abs(jk)
             disc[N] = {"gz_growth_sub": vg, "ratio_gz_over_tower": ratio}
             print(f"    N={N:>3}: tower−3πlogN/N = "
-                  f"{float(v)-float(3*mp.pi*mp.log(N)/N):.4f}   GZ−3πlogN/N = {vg:.4f}"
-                  f"   |GZ|/|tower| = {ratio:.4g}")
-    tower_sub_150 = growth[-1] - float(3 * mp.pi * mp.log(150) / 150)
+                  f"{_dec(v - 3*mp.pi*mp.log(N)/N):.4f}   GZ−3πlogN/N = {_dec(vg):.4f}"
+                  f"   |GZ|/|tower| = {_fe(ratio, '.4g')}")
+    tower_sub_150 = growth[-1] - 3 * mp.pi * mp.log(150) / 150
     # the discrepancy is CONFIRMED when GZ tracks Vol(5₂) while the tower does
     # not, and the ratio diverges
-    g4b_disc = (abs(disc[80]["gz_growth_sub"] - float(VOL_5_2)) < 0.1
-                and tower_sub_150 < 2.2
+    g4b_disc = (abs(disc[80]["gz_growth_sub"] - VOL_5_2) < mp.mpf("0.1")
+                and tower_sub_150 < mp.mpf("2.2")
                 and disc[80]["ratio_gz_over_tower"] > 100)
-    print(f"    tower(N=150)−3πlogN/N = {tower_sub_150:.4f} (≈2.03, NOT 2.828); "
+    print(f"    tower(N=150)−3πlogN/N = {_dec(tower_sub_150):.4f} (≈2.03, NOT 2.828); "
           f"discrepancy {'CONFIRMED' if g4b_disc else 'not confirmed — inspect'}")
 
     # ---- UNCERTIFIED DIAGNOSTIC: B_N zero-scan at q* (see docstring) ----
@@ -295,16 +299,16 @@ def main() -> int:
                  if mp.sign(x) != mp.sign(y))
         B_mu = (J_twist(N, 2, Q_MUON) - J_twist(N, 2, 1 / Q_MUON)) / 2
         B_pr = (J_twist(N, 2, Q_PROTON) - J_twist(N, 2, 1 / Q_PROTON)) / 2
-        rel_slope = float(abs(B_mu - B_pr) / abs(B_mu) / (Q_MUON - Q_PROTON))
+        rel_slope = abs(B_mu - B_pr) / abs(B_mu) / (Q_MUON - Q_PROTON)
         t_res[N] = {"B_qstar": vals[npts // 2], "sign_changes": sc,
                     "rel_slope": rel_slope}
         no_zero_all &= (sc == 0 and abs(vals[npts // 2]) > 0)
         print(f"    N={N:>2}: B(q*) = {mp.nstr(vals[npts//2], 6):>14}  "
-              f"sign changes = {sc}  |d ln B/dq| ≈ {rel_slope:.3e}")
+              f"sign changes = {sc}  |d ln B/dq| ≈ {_fe(rel_slope, '.3e')}")
     max_rel_slope = max(r["rel_slope"] for r in t_res.values())
-    smooth = max_rel_slope < 1e5
+    smooth = max_rel_slope < mp.mpf("1e5")
     print(f"\n    diagnostic only: {'no zero found' if no_zero_all else 'zero found'}"
-          f"; max rel slope {max_rel_slope:.3e} — NOT attributable to 5₂ until the "
+          f"; max rel slope {_fe(max_rel_slope, '.3e')} — NOT attributable to 5₂ until the "
           "tower discrepancy is resolved")
 
     print("\n  VERDICT: the gate battery + the GZ-(7.9) arbiter CONFIRM a discrepancy")
@@ -358,10 +362,10 @@ def main() -> int:
 
     wb.add_data("source", "Masbaum math/0306345 (library/0306345v1/0306345v1.pdf) Thm 5.1, "
                           "Rmk 5.2, §5 Example (p=2); arbiter: GZ 2111.06645 eq (7.9)")
-    wb.add_data("kashaev_growth_tower", {str(N): f"{v:.6f}"
+    wb.add_data("kashaev_growth_tower", {str(N): f"{_dec(v):.6f}"
                                          for N, v in zip(Ns, growth)})
-    wb.add_data("gz79_discrepancy", {str(N): {"gz_growth_sub3pilogN": f"{d['gz_growth_sub']:.4f}",
-                                              "ratio_gz_over_tower": f"{d['ratio_gz_over_tower']:.4g}"}
+    wb.add_data("gz79_discrepancy", {str(N): {"gz_growth_sub3pilogN": f"{_dec(d['gz_growth_sub']):.4f}",
+                                              "ratio_gz_over_tower": _fe(d['ratio_gz_over_tower'], '.4g')}
                                      for N, d in disc.items()})
     wb.add_data("eliminated", ["c'_{n,2} transcription (Example = skein composition, 1e-31)",
                                "mirror variants a->1/a in c' and/or f",
@@ -370,7 +374,7 @@ def main() -> int:
     wb.add_data("qstar_scan_UNCERTIFIED_diagnostic",
                 {str(N): {"B_qstar": mp.nstr(r["B_qstar"], 10),
                           "sign_changes": r["sign_changes"],
-                          "rel_slope": f"{r['rel_slope']:.4e}"}
+                          "rel_slope": _fe(r["rel_slope"], ".4e")}
                  for N, r in t_res.items()})
     wb.add_data("verdict",
                 ("DISCREPANCY CERTIFIED, TOWER NOT: the Masbaum Thm-5.1 p=2 "

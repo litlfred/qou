@@ -212,7 +212,7 @@ def main() -> int:
             name=f"branching_decomposition_lambda_{r['lambda'].replace(' ', '').replace('(', '').replace(')', '').replace(',', '_').rstrip('_')}",
             computed=r["residue"],
             expected=0.0,
-            tolerance=1e-40,
+            tolerance="1e-40",
             unit=(
                 f"|tr_H6 ρ_{r['lambda']}(β_Bor_2) − "
                 f"Σ_(μ,ν) c^{r['lambda']}_{{μν}} χ_μ χ_ν|"

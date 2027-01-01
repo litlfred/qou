@@ -271,7 +271,7 @@ theorem Adm.fg : ∃ s : Set (ℕ × A), s.Finite ∧ (∀ p ∈ s, p.2 ∈ K p.
   have low : ∀ i ≤ k₀, ∀ n, ∀ b ∈ colonFam (F := F) K (k₀ - i) n, b ∈ genSpan (F := F) (V i) n := by
     intro i
     induction i with
-    | zero => intro _ n b hb; simpa using high n k₀ le_rfl b (by simpa using hb)
+    | zero => intro _ n b hb; rw [hV0]; exact high n k₀ le_rfl b (by simpa using hb)
     | succ i ih =>
       intro hi n b hb
       obtain ⟨b', hb', hrK, hr⟩ := step (k₀ - (i + 1)) (k₀ - (i + 1)) le_rfl le_rfl n b hb
@@ -369,7 +369,8 @@ theorem cf_mon_mul (m : ℕ) (a : Φ.F m) (x : Φ.Rees) (k : ℕ) :
 theorem cf_T_mul (x : Φ.Rees) (k : ℕ) :
     Φ.cf (Φ.T * x) k = if 1 ≤ k then Φ.cf x (k - 1) else 0 := by
   have := Φ.cf_mon_mul 1 ⟨1, Φ.mono zero_le_one Φ.one_mem⟩ x k
-  simpa using this
+  rw [one_mul] at this
+  exact this
 
 theorem LT_adm (I : Ideal Φ.Rees) : Adm Φ.toAdd (Φ.LT I) where
   le n := by rintro _ ⟨x, -, -, rfl⟩; exact Φ.cf_mem x n
@@ -459,7 +460,7 @@ theorem tauA_mul (a b : A) : tauA τ (a * b) = tauA τ b * tauA τ a := by
 theorem tauA_one : tauA τ 1 = 1 := by simp [tauA_apply]
 
 /-- Apply `τ` to every coefficient of a polynomial. -/
-noncomputable def mapPoly (p : A[X]) : A[X] := ⟨p.toFinsupp.mapRange (tauA τ) (map_zero _)⟩
+noncomputable def mapPoly (p : A[X]) : A[X] := ⟨⟨p.toFinsupp.coeff.mapRange (tauA τ) (map_zero _)⟩⟩
 
 theorem coeff_mapPoly (p : A[X]) (n : ℕ) : (mapPoly τ p).coeff n = tauA τ (p.coeff n) := rfl
 

@@ -172,7 +172,7 @@ def main() -> int:
         "CAL-2 proxy: free-neutron β-decay Q-value Q_β(n), derived from "
         "the CODATA-2022 registry as (m_n − m_p) − m_e. Per the QOU "
         "three-calibration discipline "
-        "(folio/quantum-observable-universe/braids-and-knots/"
+        "(folio/meqou-foundations/braids-and-knots/"
         "three-calibration-inputs.md), Q_β(n) is the numerical proxy for "
         "CAL-2, the neutron β-decay width 𝔇_β with Q_β = ℏ/𝔇_β — NOT "
         "CAL-3, which is the pion decay width 𝔇_π with proxy m_π (owner "

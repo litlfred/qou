@@ -26,7 +26,7 @@ theorem through_qseries {G : ℂ → ℂ} {c : ℕ → ℂ} (hc : QCoeff c)
     rw [show (1 : ℂ) + s = ((1 + s : ℝ) : ℂ) by push_cast; rfl, im_ofReal_mul]
   have hmaj : IntegrableOn (fun s : ℝ => s ^ p * Real.exp (-(2 * Real.pi * w.im) * s)) (Ioi 0) :=
     integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := p)
-      (b := 2 * Real.pi * w.im) (by linarith) le_rfl (by positivity) |>.congr_fun
+      (b := 2 * Real.pi * w.im) (by linarith) zero_lt_one (by positivity) |>.congr_fun
       (fun s _ => by simp) measurableSet_Ioi
   have hbd : ∀ n : ℕ, ∀ s ∈ Ioi (0 : ℝ), ‖F n s‖ ≤
       ‖c n‖ * Real.exp (-(2 * Real.pi * w.im * n)) *

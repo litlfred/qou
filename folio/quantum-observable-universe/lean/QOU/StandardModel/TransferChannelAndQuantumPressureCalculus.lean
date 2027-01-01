@@ -179,14 +179,16 @@ open LaurentPolynomial
 `a T n` goes to `(n a) T n`, extended additively. It is a ring-level additive map (`→+`), not a
 module map: `R`-linearity is the special case `euler_C_mul` of the Leibniz rule. -/
 noncomputable def euler (R : Type*) [CommRing R] : R[T;T⁻¹] →+ R[T;T⁻¹] :=
-  Finsupp.liftAddHom fun n : ℤ =>
+  (Finsupp.liftAddHom fun n : ℤ =>
     (AddMonoidHom.mulRight (T n : R[T;T⁻¹])).comp
-      ((C : R →+* R[T;T⁻¹]).toAddMonoidHom.comp (AddMonoidHom.mulLeft (n : R)))
+      ((C : R →+* R[T;T⁻¹]).toAddMonoidHom.comp (AddMonoidHom.mulLeft (n : R)))).comp
+    AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom
 
 theorem euler_C_mul_T (a : R) (n : ℤ) :
     euler R (C a * T n) = (n : R) • (C a * T n) := by
-  rw [← single_eq_C_mul_T]
-  erw [euler, Finsupp.liftAddHom_apply_single]
+  rw [← single_eq_C_mul_T, euler, AddMonoidHom.comp_apply]
+  rw [show AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom (AddMonoidAlgebra.single n a) =
+    Finsupp.single n a from rfl, Finsupp.liftAddHom_apply_single]
   simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft,
     RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, AddMonoidHom.coe_mulRight, map_mul]
   rw [single_eq_C_mul_T, smul_eq_C_mul, mul_assoc]
@@ -286,8 +288,8 @@ theorem two_port_transfer_channel_package :
     fun p M u1 u2 v1 v2 => (kron_elim_skew p M u1 u2 v1 v2).1⟩
 
 /-- `prop:tetrahedral-drift-sweedler-mean-and-euler-operator`: tetrahedral drift cancellation
-with isotropic second moment, the unique positive Sweedler geometric mean, and the Euler
-derivation identities of Rows 33–35 in `R[q, q⁻¹]`. -/
+with isotropic second moment and unimodular uniaxial cometric, the positive Sweedler geometric
+mean and its uniqueness, and the Euler derivation identities of Rows 33–35 in `R[q, q⁻¹]`. -/
 theorem tetrahedral_sweedler_euler_package
     {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] :
     (∀ w w' : R × R × R,
@@ -295,16 +297,24 @@ theorem tetrahedral_sweedler_euler_package
       dot3 w (tetBond 0) * dot3 w' (tetBond 0) + dot3 w (tetBond 1) * dot3 w' (tetBond 1) +
         dot3 w (tetBond 2) * dot3 w' (tetBond 2) + dot3 w (tetBond 3) * dot3 w' (tetBond 3)
         = 4 * dot3 w w') ∧
-    (∀ MZ s MR x : S, 0 < MZ → 0 < s → MR = MZ * s ^ 14 → 0 < x → x ^ 2 = MZ * MR →
-      x = MZ * s ^ 7) ∧
-    (∀ f g : R[T;T⁻¹], euler R (f * g) = euler R f * g + f * euler R g) ∧
-    (hbarL R * hbarBarL R = qPressureBulkL R ∧ euler R (-qPressureBulkL R) = hL R ∧
-      euler R (hL R) = dL R ∧ euler R (hbarL R) = T (-1)) :=
+    (∀ t tInv : R, t * tInv = 1 → tInv ^ 2 * tInv ^ 2 * t ^ 4 = 1 ∧ ((-2 : ℤ) + (-2) + 4 = 0)) ∧
+    (∀ MZ s MR : S, 0 < MZ → 0 < s → MR = MZ * s ^ 14 →
+      (MZ * s ^ 7) ^ 2 = MZ * MR ∧ (∀ x : S, 0 < x → x ^ 2 = MZ * MR → x = MZ * s ^ 7)) ∧
+    ((∀ n : ℤ, euler R (T n) = (n : R) • T n) ∧
+      (∀ (a : R) (f : R[T;T⁻¹]), euler R (C a * f) = C a * euler R f) ∧
+      (∀ f g : R[T;T⁻¹], euler R (f * g) = euler R f * g + f * euler R g)) ∧
+    (hbarL R * hbarBarL R = qPressureBulkL R ∧
+      qPressureBulkL R = -(T 1 * hbarL R ^ 2) ∧
+      euler R (-qPressureBulkL R) = hL R ∧
+      euler R (hL R) = dL R ∧
+      euler R (hbarL R) = T (-1) ∧
+      -qPressureBulkL R * T (-2) = (T 1 - 1) ^ 2 * T (-3)) :=
   ⟨tetrahedral_drift_cancels_and_isotropic,
-    fun MZ s MR x hMZ hs hMR hx hx2 =>
-      (sweedler_geometric_mean_unique MZ s MR x hMZ hs hMR).2 hx hx2,
-    euler_leibniz,
-    ⟨euler_quantum_pressure_identities.1, euler_quantum_pressure_identities.2.2.1,
-      euler_quantum_pressure_identities.2.2.2.1, euler_quantum_pressure_identities.2.2.2.2.1⟩⟩
+    unimodular_uniaxial_cometric,
+    fun MZ s MR hMZ hs hMR =>
+      ⟨(sweedler_geometric_mean_unique MZ s MR (MZ * s ^ 7) hMZ hs hMR).1,
+        fun x hx hx2 => (sweedler_geometric_mean_unique MZ s MR x hMZ hs hMR).2 hx hx2⟩,
+    ⟨euler_T, euler_C_mul, euler_leibniz⟩,
+    euler_quantum_pressure_identities⟩
 
 end QOU.StandardModel.TransferChannelCalculus

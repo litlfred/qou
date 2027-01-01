@@ -39,8 +39,23 @@ expansion; scoping note §3 Lever 1.
 from __future__ import annotations
 
 import sys as _sys
+from decimal import Decimal
 from itertools import combinations
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -153,12 +168,11 @@ def main() -> int:
     print(f"q0={mp.nstr(q,12)}  z={mp.nstr(z,8)}  h={mp.nstr(h,8)}  f_pn={mp.nstr(fpn,8)}")
     print(f"f_pp=z={mp.nstr(z,8)}  f_nn=z-h={mp.nstr(z-h,8)}\n")
 
-    import math
     rows = []
     for atom, (Z, N) in {"D": (1, 1), "4He": (2, 2), "6Li": (3, 3)}.items():
         A = Z + N
         order = nodes(Z, N)
-        gate = math.comb(4, A)                       # SU(4) [1^A] dim = C(4,A)
+        gate = _comb(4, A)                           # SU(4) [1^A] dim = C(4,A)
         b_conn = connected_kbody(order, z, h, fpn) if A >= 2 else mpf(0)
         b_pair = pairwise_2body_sum(order, z, h, fpn)
         gated_conn = gate * fabs(b_conn)
@@ -194,10 +208,10 @@ def main() -> int:
     # to reach AME; the enhancement it actually delivers is 1 + |b4c|/Σg (the
     # irreducible 4-body lift over the 2-body scale).
     delivered = mpf(1) + he4["conn_over_pair"]
-    print(f"\n  ⁴He: need super-pairwise ×{float(need):.3f};  connected [1^4] delivers "
-          f"×{float(delivered):.3f} (1 + |b4c|/Σg)")
+    print(f"\n  ⁴He: need super-pairwise ×{_d(need):.3f};  connected [1^4] delivers "
+          f"×{_d(delivered):.3f} (1 + |b4c|/Σg)")
     print(f"  ⁴He: gated connected magnitude |b4c|·C(4,4) = "
-          f"{mp.nstr(he4['gated_conn_abs'],6)}  vs target excess {float(need):.3f}")
+          f"{mp.nstr(he4['gated_conn_abs'],6)}  vs target excess {_d(need):.3f}")
     print(f"  ⁶Li: SU(4) gate C(4,6)=0 ⟹ gated connected [1^4] = "
           f"{mp.nstr(li6['gated_conn_abs'],4)} (VANISHES — locality ✓)")
 
@@ -206,15 +220,15 @@ def main() -> int:
     verdict = ("SUPPLIES" if supplies else
                "PARTIAL" if partial else "DOES-NOT")
     print(f"\n  VERDICT (magnitude leg): {verdict}")
-    print(f"    delivered/need = {float(delivered/need):.3f}  "
+    print(f"    delivered/need = {_d(delivered/need):.3f}  "
           f"(SUPPLIES if |Δ|<5%, PARTIAL if 0.5–2×, else DOES-NOT)")
     print(f"    A=6 vanishing: {'✓' if li6['gated_conn_abs']==0 else '✗'} "
           f"(SU(4) gate C(4,6)=0)")
-    _b4c = float(he4["b_conn_abs"])
-    _direct_gap = abs(_b4c - float(need)) / float(need)
+    _b4c = he4["b_conn_abs"]
+    _direct_gap = fabs(_b4c - need) / need
     print(f"    CAVEAT: `delivered` uses a Σg-normalization convention (hidden DOF, "
-          f"Rule 14); the direct |b4c|={_b4c:.4g} vs {float(need):.4g} "
-          f"({_direct_gap * 100:.0f}%) is UNITS-MISMATCHED — a dimensionless Mayer "
+          f"Rule 14); the direct |b4c|={_d(_b4c):.4g} vs {_d(need):.4g} "
+          f"({_d(_direct_gap * 100):.0f}%) is UNITS-MISMATCHED — a dimensionless Mayer "
           f"sum vs a binding-ratio ratio — NOT a derivation.")
 
     # ── durable witness ──────────────────────────────────────────────
@@ -230,7 +244,7 @@ def main() -> int:
             "irreducible connected (Ursell/Mayer) A-body cluster b_A^c of the "
             "canonical zero-fit interface graph (g_ij=1−f_ij; f_pp=z, f_nn=z−h, "
             "f_pn=z−h(½−δ/4)), gated by SU(4) dim C(4,A). Tests whether it "
-            f"supplies the measured {float(need):.4g}× super-pairwise excess at ⁴He and "
+            f"supplies the measured {_d(need):.4g}× super-pairwise excess at ⁴He and "
             "vanishes at ⁶Li (C(4,6)=0). Audit-only, no fit, single operator."),
         "tier": "structural (zero-fit canonical bond factors + proved SU(4) gate)",
         "data": {
@@ -252,23 +266,23 @@ def main() -> int:
                 f"{verdict} / scope-(a): the connected [1^4] cluster is right-KIND "
                 "(irreducible 4-body), right-LOCALITY (A=6 vanishing supplied by "
                 "the PROVED gate C(4,6)=0 — the ungated cluster overshoots to "
-                f"{float(li6['b_conn_abs']):.4g}, so the gate is load-bearing), "
-                f"and right-ORDER at A=4 (×{float(delivered):.4g} delivered vs "
-                f"×{float(need):.4g} needed, {float(delivered / need) * 100:.0f}%). It does NOT "
+                f"{_d(li6['b_conn_abs']):.4g}, so the gate is load-bearing), "
+                f"and right-ORDER at A=4 (×{_d(delivered):.4g} delivered vs "
+                f"×{_d(need):.4g} needed, {_d(delivered / need * 100):.0f}%). It does NOT "
                 "close the magnitude parameter-free: the exact value is convention-"
                 "dependent (Σg-normalization hidden DOF). Does NOT exclude the "
                 f"ingredient; constrains the magnitude. The DIRECT (un-normalized) "
-                f"reading is |b4c|={_b4c:.4g} vs {float(need):.4g}, i.e. {_direct_gap * 100:.0f}% "
+                f"reading is |b4c|={_d(_b4c):.4g} vs {_d(need):.4g}, i.e. {_d(_direct_gap * 100):.0f}% "
                 "off, reported because the normalized figure flatters it."),
         },
         "assertions": [
             {"name": "a6_vanishes_via_gate",
-             "computed": str(float(li6["gated_conn_abs"]) == 0.0), "expected": "True",
-             "passed": float(li6["gated_conn_abs"]) == 0.0},
+             "computed": str(li6["gated_conn_abs"] == 0), "expected": "True",
+             "passed": bool(li6["gated_conn_abs"] == 0)},
             {"name": "a4_right_order_of_magnitude",
              "computed": str(partial), "expected": "True", "passed": bool(partial)},
         ],
-        "allPassed": bool(float(li6["gated_conn_abs"]) == 0.0 and partial),
+        "allPassed": bool(li6["gated_conn_abs"] == 0 and partial),
         "auditOnly": True,
         "context": {
             "axis": "GAP-A-4 class-D — A=4 interface operator (Δ_λ magnitude leg)",
@@ -279,10 +293,10 @@ def main() -> int:
     }
     out = _HERE / "su4-connected-1111-magnitude.witness.json"
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-        _d = _os.path.dirname(_d)
-    _sys.path.insert(0, _os.path.join(_d, "substrate"))
+    _dir = _os.path.dirname(_os.path.abspath(__file__))
+    while _dir != _os.path.dirname(_dir) and not _os.path.isdir(_os.path.join(_dir, "substrate")):
+        _dir = _os.path.dirname(_dir)
+    _sys.path.insert(0, _os.path.join(_dir, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = _os.path.basename(__file__)

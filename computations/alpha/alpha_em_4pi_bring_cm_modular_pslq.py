@@ -207,10 +207,10 @@ def main() -> int:
     print("  Bring-natural B_3 points and their Goncharov D_3 values:")
     for i, (name, z) in enumerate(z_values):
         d3 = d3_values[i][1]
-        z_disp = complex(z) if isinstance(z, mpc) else float(z)
+        z_disp = mp.nstr(z, 12)
         print(f"    {name:30s}  z = {z_disp}")
-        print(f"       |z| = {float(abs(z)):.6f}   log|z| = {float(log(abs(z))):.4f}   "
-              f"D_3 = {float(d3):.6e}")
+        print(f"       |z| = {mp.nstr(abs(z), 7)}   log|z| = {mp.nstr(log(abs(z)), 6)}   "
+              f"D_3 = {mp.nstr(d3, 7)}")
     print()
     print(f"  basis size (after pruning near-zero): {len(basis_real)}")
 
@@ -276,7 +276,10 @@ def main() -> int:
         source="PSLQ sweep at maxcoeff = {50, 200, 1000} on Bring CM "
                "modular τ basis (D_3 regulator off unit circle).",
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure Bring/CM modular PSLQ at algebraic moduli; does not depend on substrate q_0.",
+    })
     return 0
 
 

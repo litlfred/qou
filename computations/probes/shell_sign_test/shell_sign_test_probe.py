@@ -101,8 +101,9 @@ def main():
     w.add_data("scores", fmt)
     w.add_data("beats_zero_on_M", beats)
     w.add_data("predictions", preds)
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md" + (" addendum R" if EXTENDED else ""))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md" + (" addendum R" if EXTENDED else ""))
     w.save()
 
 

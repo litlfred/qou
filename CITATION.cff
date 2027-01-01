@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. It is a work in progress; cite the commit or release you used."
-title: "On the Mechanics of Quantum Observable Universes"
+title: "Models and Empirics of Quantum Observable Universes"
 type: software
 authors:
   - family-names: Leitner
@@ -17,7 +17,7 @@ keywords:
   - Bring's surface
 preferred-citation:
   type: article
-  title: "On the Mechanics of Quantum Observable Universes"
+  title: "Models and Empirics of Quantum Observable Universes"
   authors:
     - family-names: Leitner
       given-names: Frederick

@@ -40,6 +40,8 @@ Results, for the Georgi–Jarlskog `45`-type double ratio `g = -q⁴ [3]_q`, `[3
 * `charm_lock_norm_iff_lepton_square_lock` — with P2 and P3 in norm form, the norm-form charm
   lock `N(y_b) y_c = [3]_q² N(y_s) y_t` is equivalent to the lepton-square lock
   `N(y_τ) y_c = N(y_μ) y_t`, where `N(y) = y · y'` (vertex coupling times conjugate-block coupling);
+* `charm_lock_bar_even_vertex_package` — single bundled package combining items 1–3 of
+  `prop:charm-lock-coefficient-from-bar-even-mass` with each item's exact hypotheses;
 * `barEvenVertexConjugateMass_consistent` — a model over `ℚ × ℚ` with `bar` the swap,
   `q = (2, 1/2)`, in which the nondegeneracy hypothesis holds.
 
@@ -192,6 +194,53 @@ theorem norm_forms_of_blocks (g gC yb yb' ytau ytau' ys ys' ymu ymu' : R)
   constructor
   · linear_combination yb' * hb + ytau * hb'
   · linear_combination ymu' * hmu + g * ys * hmu'
+
+/-- **Bundled package for `prop:charm-lock-coefficient-from-bar-even-mass`**: combines all three
+numbered items of the proposition with each item's exact hypotheses:
+
+1. **Norm of the vertex:** `bar g = -qinv⁴ [3]_q`, `g · bar g = [3]_q²`, `g · bar g` and `[3]_q²`
+   are bar-even, and `g² - (bar g)² = (q⁸ - qinv⁸) [3]_q²`.
+2. **The coefficient:** under premise B (`BarEvenVertexConjugateMass`) and
+   `(q⁸ - qinv⁸) [3]_q² ≠ 0`, `gC = gjVertexBar q qinv` and `N = [3]_q²`.
+3. **Charm lock and lepton-square lock:** under the hypotheses of item 2, if `y_b y_b' = y_τ y_τ'`
+   and `y_μ y_μ' = g gC (y_s y_s')`, then
+   `y_b y_b' y_c = [3]_q² (y_s y_s') y_t ↔ y_τ y_τ' y_c = y_μ y_μ' y_t`; moreover, the per-block
+   relations `y_b = y_τ`, `y_b' = y_τ'`, `y_μ = g y_s`, `y_μ' = gC y_s'` imply their norm forms. -/
+theorem charm_lock_bar_even_vertex_package
+    (q qinv : R) (bar : R →+* R)
+    (hq_inv : q * qinv = 1) (hbar_q : bar q = qinv) (hbar_inv : ∀ x, bar (bar x) = x) :
+    (bar (gjVertex q qinv) = gjVertexBar q qinv ∧
+      gjVertex q qinv * gjVertexBar q qinv = three q qinv ^ 2 ∧
+      bar (gjVertex q qinv * gjVertexBar q qinv) = gjVertex q qinv * gjVertexBar q qinv ∧
+      bar (three q qinv ^ 2) = three q qinv ^ 2 ∧
+      gjVertex q qinv ^ 2 - gjVertexBar q qinv ^ 2 = (q ^ 8 - qinv ^ 8) * three q qinv ^ 2) ∧
+    (∀ (g gC N : R) [BarEvenVertexConjugateMass R q qinv bar g gC N],
+      g = gjVertex q qinv → (q ^ 8 - qinv ^ 8) * three q qinv ^ 2 ≠ 0 →
+        gC = gjVertexBar q qinv ∧ N = three q qinv ^ 2) ∧
+    (∀ (g gC N : R) [BarEvenVertexConjugateMass R q qinv bar g gC N],
+      g = gjVertex q qinv → (q ^ 8 - qinv ^ 8) * three q qinv ^ 2 ≠ 0 →
+      ∀ (yb yb' ytau ytau' ys ys' ymu ymu' yc yt : R),
+        ((yb * yb' = ytau * ytau' → ymu * ymu' = g * gC * (ys * ys') →
+          ((yb * yb' * yc = three q qinv ^ 2 * (ys * ys') * yt) ↔
+            (ytau * ytau' * yc = ymu * ymu' * yt))) ∧
+         (yb = ytau → yb' = ytau' → ymu = g * ys → ymu' = gC * ys' →
+          yb * yb' = ytau * ytau' ∧ ymu * ymu' = g * gC * (ys * ys')))) := by
+  have hbar_qi : bar qinv = q := by
+    rw [← hbar_q, hbar_inv]
+  have hbar_gj : bar (gjVertex q qinv) = gjVertexBar q qinv :=
+    bar_gjVertex bar hbar_q hbar_qi
+  refine ⟨⟨hbar_gj, gj_norm q qinv hq_inv, ?_, bar_three_sq bar hbar_q hbar_qi,
+    gj_sq_bar_defect q qinv⟩, ?_, ?_⟩
+  · rw [← hbar_gj]
+    exact norm_bar_even bar hbar_inv (gjVertex q qinv)
+  · intro g gC N inst hg hreg
+    exact ⟨conj_coupling_eq_bar (inst := inst) hg hreg,
+      c10_eq_three_sq (inst := inst) hg hreg⟩
+  · intro g gC N inst hg hreg yb yb' ytau ytau' ys ys' ymu ymu' yc yt
+    refine ⟨fun hP2 hP3 => charm_lock_norm_iff_lepton_square_lock (inst := inst) hg hreg
+        yb yb' ytau ytau' ys ys' ymu ymu' yc yt hP2 hP3,
+      fun hb hb' hmu hmu' => norm_forms_of_blocks g gC yb yb' ytau ytau' ys ys' ymu ymu'
+        hb hb' hmu hmu'⟩
 
 /-! ## Consistency: a model with `q ≠ qinv` -/
 

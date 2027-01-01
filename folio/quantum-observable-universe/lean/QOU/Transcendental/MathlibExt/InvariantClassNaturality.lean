@@ -36,7 +36,7 @@ theorem Cutoff.invariantFormsIso_res [CompleteSpace F] {p : E} (c : Cutoff (A.co
         groupCohomology.map α (SmoothAction.coeffMap σ h) n := by
   unfold Cutoff.invariantFormsIso
   refine groupCohomology.augmentedResolutionIso_res (A.resMap σ h) _ _ _ _ _ _ _ ?_ _ _ _ _ _ _ n
-  exact Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext fun v =>
+  exact Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun v =>
     (A.formsρ_const σ g v).symm))
 
 end MathlibExt.SmoothForms

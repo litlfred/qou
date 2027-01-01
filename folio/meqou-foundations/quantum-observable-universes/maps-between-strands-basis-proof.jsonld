@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-maps-between-strands-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:maps-between-strands-basis",
+  "kind": "proof",
+  "title": "Proof that the noncrossing diagrams are a basis of the maps between strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-maps-between-strands-basis",
+    "papers/meqou-foundations/blocks/thm-crossing-from-loop-value",
+    "papers/meqou-foundations/blocks/thm-strands-are-planar",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.maps_between_strands_items",
+  "text": "maps-between-strands-basis-proof.md",
+  "provenance": "authored"
+}

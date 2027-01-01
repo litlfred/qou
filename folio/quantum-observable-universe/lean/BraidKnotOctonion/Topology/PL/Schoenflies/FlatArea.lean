@@ -253,8 +253,8 @@ lemma exists_flat_coords {φ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} {e : Fin 3 → �
     fin_cases i
     · simpa using h1
     · simpa using h2
-  have h4 := congrArg Subtype.val h3
-  simpa [π, h0] using h4
+  have h4 : z - φ z • e = 0 := congrArg Subtype.val h3
+  simpa [h0] using h4
 
 /-- Three points of a plane at which two coordinates satisfy a linear relation do not form a triangle. -/
 lemma not_frame {φ X Y : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} (hXY : ∀ z, φ z = 0 → X z = 0 → Y z = 0 → z = 0)

@@ -41,7 +41,7 @@ Stokes matrices / A-polynomial / `5₂` slopes against the source PDFs*):
    and checks GGM eq (17)/(60) `S⁺(0)ᵀ S⁻(0) = I₂` for `4₁`.
 
 ## Base ring (§7c)
-Purely algebraic (`[CommRing K]`, `[IsDomain K]`, `[Field F]`, `Int`); no `ℝ`, no archimedean order.
+Purely algebraic (`[CommRing K]`, `[IsDomain K]`, `Int`); no `ℝ`, no archimedean order.
 -/
 
 namespace QOU.Mass.FourOneAPolynomialFromGluing
@@ -193,32 +193,34 @@ theorem A41_involutionR (L M : K) (hL : IsUnit L) (hM : IsUnit M) :
 
 end RingSymmetries
 
-section Field
+section RingNamedSymmetries
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
+
+local notation "ri" => Ring.inverse
 
 /-- Exact agreement with `AJFigureEight.aPolyFigureEight` (the `q = 1` specialization of the
-sorry-free `4₁` colored-Jones operator). -/
+sorry-free `4₁` colored-Jones operator) over any commutative ring. -/
 theorem A41_eq_AJ (L M : F) :
     A41 L M = QOU.BraidKnot.AJFigureEight.aPolyFigureEight L M := rfl
 
-/-- Boundary-orientation involution: `L² M⁸ · A41(L⁻¹, M⁻¹) = A41(L, M)`. -/
-theorem A41_involution (L M : F) (hL : L ≠ 0) (hM : M ≠ 0) :
-    L ^ 2 * M ^ 8 * A41 L⁻¹ M⁻¹ = A41 L M := by
-  simpa only [Ring.inverse_eq_inv] using
-    A41_involutionR L M (isUnit_iff_ne_zero.mpr hL) (isUnit_iff_ne_zero.mpr hM)
+/-- Boundary-orientation involution over any commutative ring:
+`L² M⁸ · A41(L⁻¹, M⁻¹) = A41(L, M)`. -/
+theorem A41_involution (L M : F) (hL : IsUnit L) (hM : IsUnit M) :
+    L ^ 2 * M ^ 8 * A41 (ri L) (ri M) = A41 L M :=
+  A41_involutionR L M hL hM
 
-/-- **Amphichirality of `4₁`**, field form: `L² · A41(L⁻¹, M) = A41(L, M)`. -/
-theorem A41_amphichiral_L (L M : F) (hL : L ≠ 0) :
-    L ^ 2 * A41 L⁻¹ M = A41 L M := by
-  simpa only [Ring.inverse_eq_inv] using A41_amphichiral_LR L M (isUnit_iff_ne_zero.mpr hL)
+/-- **Amphichirality of `4₁`** over any commutative ring: `L² · A41(L⁻¹, M) = A41(L, M)`. -/
+theorem A41_amphichiral_L (L M : F) (hL : IsUnit L) :
+    L ^ 2 * A41 (ri L) M = A41 L M :=
+  A41_amphichiral_LR L M hL
 
-/-- Mirror invariance in `M`, field form: `M⁸ · A41(L, M⁻¹) = A41(L, M)`. -/
-theorem A41_amphichiral_M (L M : F) (hM : M ≠ 0) :
-    M ^ 8 * A41 L M⁻¹ = A41 L M := by
-  simpa only [Ring.inverse_eq_inv] using A41_amphichiral_MR L M (isUnit_iff_ne_zero.mpr hM)
+/-- Mirror invariance in `M` over any commutative ring: `M⁸ · A41(L, M⁻¹) = A41(L, M)`. -/
+theorem A41_amphichiral_M (L M : F) (hM : IsUnit M) :
+    M ^ 8 * A41 L (ri M) = A41 L M :=
+  A41_amphichiral_MR L M hM
 
-end Field
+end RingNamedSymmetries
 
 /-! ## 3. Exact monomial-support bridge to `RouteANewtonPolygonDT` and GGM Stokes cross-checks -/
 

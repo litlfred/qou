@@ -16,7 +16,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
     "papers/speculative-open-problems/blocks/rem-bsd-surreal-bound",
-    "papers/quantum-observable-universe/blocks/rem-adelic-tate-squeeze"
+    "papers/meqou-foundations/blocks/rem-adelic-tate-squeeze"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
   "cites": [

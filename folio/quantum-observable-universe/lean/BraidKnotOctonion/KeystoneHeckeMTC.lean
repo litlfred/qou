@@ -187,7 +187,7 @@ actually *is* this category (`bwse` / bean `bwhk`); that owner-gated identificat
 residual. -/
 noncomputable def heckeMTC
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
-    (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
+    (hsorted : ∀ l ∈ P, l.Pairwise (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
     (hnil : [] ∈ P) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2) :
     HeckeMTC ℝ where
@@ -220,7 +220,7 @@ conditional-on-`False`. The genuinely open content is the *physical* instance wh
 localization gauge datum (`bwse` / bean `bwhk`), not the Hecke `d_q/D` assembled here. -/
 noncomputable example : HeckeMTC ℝ :=
   heckeMTC (3 / 2) (by norm_num) {[]}
-    (fun l hl => by rw [Finset.mem_singleton] at hl; subst hl; exact List.sorted_nil)
+    (fun l hl => by rw [Finset.mem_singleton] at hl; subst hl; exact List.Pairwise.nil)
     (fun l hl => by
       rw [Finset.mem_singleton] at hl; subst hl
       rw [Finset.mem_singleton, conjugate_nil])

@@ -35,6 +35,9 @@ mass and the measured G_F, M_W, M_Z and m_H. They are external estimates of the 
 effect, not predictions from q_0 alone.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -102,7 +105,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
             "m_tau_unc_MeV": "0.12",
             "G_F_GeV_m2": "1.1663788e-5",
             "M_W_exCDF_GeV": "80.3692",
-            "M_Z_GeV": "91.1876",
+            "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
             "m_H_GeV": "125.20",
         },
     },

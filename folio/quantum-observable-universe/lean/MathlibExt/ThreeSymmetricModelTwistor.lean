@@ -18,6 +18,8 @@ namespace MathlibExt.ThreeSymmetric.TwistorModel
 
 open Module Quaternion MulOpposite
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 theorem quat_neg_mul_neg (a b : ℍ[ℝ]) : -a * -b = a * b := neg_mul_neg a b
 
 theorem quat_smul_mul (c : ℝ) (a b : ℍ[ℝ]) : c • a * b = c • (a * b) := by
@@ -192,17 +194,19 @@ noncomputable def unit : Arrˣ where
   val := (![![root s, 0], ![0, 1]] : Fin 2 → Fin 2 → ℍ[ℝ])
   inv := (![![star (root s), 0], ![0, 1]] : Fin 2 → Fin 2 → ℍ[ℝ])
   val_inv := Arr.ext fun i j => by
-    rw [Arr.mul_apply, Arr.one_apply]
+    refine (Arr.mul_apply _ _ i j).trans (Eq.trans ?_ (Arr.one_apply i j).symm)
     fin_cases i <;> fin_cases j <;> simp [root_mul_star hs]
   inv_val := Arr.ext fun i j => by
-    rw [Arr.mul_apply, Arr.one_apply]
+    refine (Arr.mul_apply _ _ i j).trans (Eq.trans ?_ (Arr.one_apply i j).symm)
     fin_cases i <;> fin_cases j <;> simp [star_mul_root hs]
 
 theorem conj_unit (x : Arr) : conj ℝ (unit hs) x =
     (![![root s * x 0 0 * star (root s), root s * x 0 1], ![x 1 0 * star (root s), x 1 1]] :
       Fin 2 → Fin 2 → ℍ[ℝ]) := Arr.ext fun i j => by
-  rw [conj_apply, Arr.mul_apply, Arr.mul_apply, Arr.mul_apply]
-  fin_cases i <;> fin_cases j <;> simp [unit]
+  have h1 : (unit hs).val = (![![root s, 0], ![0, 1]] : Fin 2 → Fin 2 → ℍ[ℝ]) := rfl
+  have h2 : ((unit hs)⁻¹).val = (![![star (root s), 0], ![0, 1]] : Fin 2 → Fin 2 → ℍ[ℝ]) := rfl
+  rw [conj_apply, Arr.mul_apply, Arr.mul_apply, Arr.mul_apply, h1, h2]
+  fin_cases i <;> fin_cases j <;> simp
 
 /-- The conjugation by `diag(ω, 1)` on `𝔰𝔭(2)`. -/
 noncomputable def shift : Sp2 →ₗ⁅ℝ⁆ Sp2 where
@@ -216,8 +220,8 @@ noncomputable def shift : Sp2 →ₗ⁅ℝ⁆ Sp2 where
     · change star (root s * x.1 0 1) = -(x.1 1 0 * star (root s))
       rw [star_mul, x.2]; ext <;> simp <;> ring
     · exact x.2 1 1⟩
-  map_add' x y := Subtype.ext (LieHom.map_add _ x.1 y.1)
-  map_smul' c x := Subtype.ext (LieHom.map_smul _ c x.1)
+  map_add' x y := Subtype.ext (map_add _ x.1 y.1)
+  map_smul' c x := Subtype.ext (map_smul _ c x.1)
   map_lie' {x y} := Subtype.ext (LieHom.map_lie _ x.1 y.1)
 
 theorem shift_zero (x : Sp2) : (shift hs x).1 0 0 = root s * x.1 0 0 * star (root s) :=

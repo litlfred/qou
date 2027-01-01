@@ -1,0 +1,76 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/organic-chemistry/organic-gb-confinement-toolbox",
+    "path": "folio/meqou-standard-model/organic-chemistry/organic-gb-confinement-toolbox"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80dd58f0bbf1",
+          "ts": "8ee992cc09e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:organic-toolbox-oc1-oc6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T18:06:41.220Z",
+        "reviewed_sha": "92f90a4bce9f5fd76a43f64fe5f7adf319b26060",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-5 of thm:organic-gb-confinement-toolbox (and prf:organic-gb-confinement-toolbox) and all five conjuncts of QOU.Molecular.OrganicConfinementAndToolbox.organic_confinement_and_toolbox_package over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 LinearMap, 0 [Field], 0 R/C/Q)."
+      },
+      {
+        "field_hash": {
+          "md": "4cf73e5cf2ca",
+          "ts": "db7621ae751a",
+          "lean": "c07472571da0",
+          "lean_statement": "56df28415f8c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:credit-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
+        "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      },
+      {
+        "field_hash": {
+          "md": "02b85a32cea9",
+          "ts": "5c4c804a7a55",
+          "lean": "c07472571da0",
+          "lean_statement": "56df28415f8c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (56df28415f8c) is unchanged since prior pass (agent:credit-review-2026-12-29, md=4cf73e5cf2ca), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "6ac2ef72db07",
+          "ts": "5c4c804a7a55",
+          "lean": "c07472571da0",
+          "lean_statement": "56df28415f8c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

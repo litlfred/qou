@@ -42,10 +42,12 @@ theorem chainsIso_natural (f : C(X, Y)) :
     (sing k f).toHom ≫ (chainsIso k Y).hom =
       (chainsIso k X).hom ≫ ((singularChainComplexFunctor _).obj (ModuleCat.of k k)).map
         (TopCat.ofHom f) := by
-  simp only [chainsIso, Iso.trans_hom, Functor.mapIso_hom]
+  let C := (SSet.chainComplexFunctor (ModuleCat.{u} k)).obj (ModuleCat.of k k)
+  change (sing k f).toHom ≫ (fullCpxIsoSigma (singular Y) k).hom ≫ C.map (toSSetIso Y).hom =
+    ((fullCpxIsoSigma (singular X) k).hom ≫ C.map (toSSetIso X).hom) ≫
+      C.map (TopCat.toSSet.map (TopCat.ofHom f))
   rw [← Category.assoc, fullCpxIsoSigma_natural, Category.assoc, ← Functor.map_comp,
     toSSetIso_natural, Functor.map_comp, Category.assoc]
-  rfl
 
 /-- **A homotopy equivalence induces a quasi-isomorphism of singular chains**, with any
 coefficients. -/

@@ -1,0 +1,19 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.211Z\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-annexes/appendix-finite-duality/appendix-finite-duality.ts:4
+msgctxt "title"
+msgid "Finite Duality over Ordered Rings"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-finite-duality/appendix-finite-duality.ts:14
+msgctxt "title"
+msgid "Finite duality: Farkas' lemma, linear and semidefinite programs"
+msgstr ""

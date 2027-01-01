@@ -59,7 +59,7 @@
   -- Ref: [morrison-peters-snyder2017] https://arxiv.org/abs/1501.06869 (trivalent categories).
 -/
 import QOU.BraidsAndKnots.FibreRankGrowth
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Data.Nat.Choose.Central
 

@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.HyperbolicGeodesicZAxis.Single2CLMApply
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `HyperbolicGeodesicZAxis`, step 2 of 25: `zpt_height`
 
@@ -18,6 +21,6 @@ open scoped ENNReal
 noncomputable def zpt (a : ℝ) : E := EuclideanSpace.single 2 a
 
 @[simp] theorem zpt_height (a : ℝ) : (zpt a) 2 = a := by
-  simp [zpt, EuclideanSpace.single_apply]
+  simp [zpt, PiLp.single_apply]
 
 end QOU.Archimedean

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "ruled_atom_word_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "integer braid combinatorics only; no q, no trace, no q0 read",
  "A": 14,

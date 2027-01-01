@@ -151,7 +151,7 @@ theorem octWord_mem_reach {H : Type*} [Group H] (a b c : H) (i : Fin 8) (k : Fin
     octWord a b c i k ∈ Subgroup.closure {h | Reach octGluing (octWord a b c) 0 0 h} := by
   have h0 : Reach octGluing (octWord a b c) 0 0 1 := .base
   have hr := octReach (Reach.step k (octReach h0 i)) 0
-  simpa using Subgroup.inv_mem _ (Subgroup.subset_closure hr)
+  have := Subgroup.inv_mem _ (Subgroup.subset_closure hr); simp only [inv_inv, one_mul] at this; exact this
 
 theorem octWord_map {H K : Type*} [Group H] [Group K] (f : H →* K) (a b c : H) (i : Fin 8) (k : Fin 4) :
     octWord (f a) (f b) (f c) i k = f (octWord a b c i k) := by

@@ -277,12 +277,12 @@ def _main() -> int:
         wb.add_data("qhankel_orthogonality_at_q0", ortho)
         wb.add_data("q_scan_primary_context_only", scan)
         wb.add_assertion(name="qhankel_norm_at_q0", computed=mp.nstr(ortho[0], 30), expected="1",
-                         tolerance=1e-25, source="Koelink–Swarttouw q-Hankel orthogonality, m = 0")
+                         tolerance="1e-25", source="Koelink–Swarttouw q-Hankel orthogonality, m = 0")
         wb.add_assertion(name="qhankel_overlap_m1_at_q0", computed=mp.nstr(ortho[1], 5), expected="0",
-                         tolerance=1e-25, source="Koelink–Swarttouw q-Hankel orthogonality, m = 1")
+                         tolerance="1e-25", source="Koelink–Swarttouw q-Hankel orthogonality, m = 1")
         wb.add_data("primary_f_lean_double_sum", f_double)
         wb.add_assertion(name="cumulative_sum_equals_lean_double_sum",
-                         computed=mp.nstr(abs(f_double - fp), 5), expected="0", tolerance=1e-40,
+                         computed=mp.nstr(abs(f_double - fp), 5), expected="0", tolerance="1e-40",
                          source="shell_f (sorted cumulative form) vs the literal double sum of "
                                 "QOU.Nuclear.CoulombShell.shapeFactorSq")
         wb.add_assertion(name="primary_f_positive_finite", computed=str(int(0 < fp < 10)),

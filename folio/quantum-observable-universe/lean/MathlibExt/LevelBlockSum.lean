@@ -122,7 +122,7 @@ theorem inclusion_levelSum : (Subgroup.inclusion (levelGL_le_stableGL R (a + b))
   generalize (fun i => u (finSumFinEquiv (.inl i))) = v
   generalize (fun i => u (finSumFinEquiv (.inr i))) = w
   have hin (k : Fin 2) (v : ℕ →₀ R) (i : ℕ) : blockIn R (levelSeq a b k) v (levelSeq a b k i) = v i :=
-    Finsupp.mapDomain_apply (injective_block he k) v i
+    Finsupp.mapDomain_apply_of_injective (injective_block he k) v i
   have hin' {k l : Fin 2} (h : ∀ i j, levelSeq a b k i ≠ levelSeq a b l j) (v : ℕ →₀ R) (i : ℕ) :
       blockIn R (levelSeq a b l) v (levelSeq a b k i) = 0 :=
     Finsupp.mapDomain_notin_range v _ fun ⟨j, hj⟩ => h i j hj.symm

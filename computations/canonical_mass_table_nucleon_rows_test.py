@@ -38,7 +38,7 @@ from codata_constants import (  # noqa: E402
 TOLERANCE_PPB = 1_000.0
 
 #: The values the deprecated Vol·ρ route returned, asserted absent.
-DEPRECATED_MEV = {(1, 0): 965.38447552523690767, (0, 1): 966.71477359056614042}
+DEPRECATED_MEV = {(1, 0): float("965.38447552523690767"), (0, 1): float("966.71477359056614042")}
 
 
 def main() -> int:

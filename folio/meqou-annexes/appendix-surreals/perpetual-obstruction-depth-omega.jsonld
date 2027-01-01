@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-perpetual-obstruction-depth-omega",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:perpetual-obstruction-depth-omega",
+  "kind": "remark",
+  "title": "The perpetual obstruction as a single surreal grade",
+  "uses": [
+    "papers/meqou-foundations/blocks/conj-motivic-perpetual-obstruction-euler",
+    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
+    "papers/meqou-annexes/blocks/rem-conway-normal-form",
+    "papers/meqou-geometry-and-mass/blocks/rem-tangent-tower-evaluation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/conj-motivic-perpetual-obstruction-euler",
+  "text": "perpetual-obstruction-depth-omega.md",
+  "provenance": "authored"
+}

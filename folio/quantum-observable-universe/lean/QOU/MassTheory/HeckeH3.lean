@@ -49,7 +49,7 @@ open Matrix
 
     Eigenvalues: q (top-left) and −q⁻¹ (bottom-right). -/
 noncomputable def stdRep3_gen0 : TMatrix :=
-  Matrix.of !![q_from_t, 1; 0, -q_inv_from_t]
+  !![q_from_t, 1; 0, -q_inv_from_t]
 
 /-- Generator σ₁ in the standard (2,1) representation of H₃(q).
 
@@ -60,7 +60,7 @@ noncomputable def stdRep3_gen0 : TMatrix :=
 
     Eigenvalues: q (bottom-right) and −q⁻¹ (top-left). -/
 noncomputable def stdRep3_gen1 : TMatrix :=
-  Matrix.of !![-q_inv_from_t, 0; 1, q_from_t]
+  !![-q_inv_from_t, 0; 1, q_from_t]
 
 /-- Generator inverse σ₀⁻¹ in the standard (2,1) representation.
 

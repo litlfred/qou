@@ -40,7 +40,9 @@ theorem exists_so3_map {I : Submodule ℝ V} (e : OrthonormalBasis (Fin 3) ℝ I
     (h1 : br (e 1) (e 2) = l • (e 0 : V)) (h2 : br (e 2) (e 0) = l • (e 1 : V)) :
     ∃ ψ : So3 ℝ →ₗ[ℝ] V, (∀ x, ψ x ∈ I) ∧ Function.Injective ψ ∧
       ∀ x y, ψ ⁅x, y⁆ = br (ψ x) (ψ y) := by
-  have z : ∀ x, br x x = 0 := fun x => (self_eq_neg ℝ V).1 (anti x x)
+  have z : ∀ x, br x x = 0 := fun x => by
+    have h2 : (2 : ℝ) • br x x = 0 := by rw [two_smul]; nth_rw 1 [anti x x]; exact neg_add_cancel _
+    exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
   have h0' := (anti (e 1) (e 0)).trans (congrArg _ h0)
   have h1' := (anti (e 2) (e 1)).trans (congrArg _ h1)
   have h2' := (anti (e 0) (e 2)).trans (congrArg _ h2)

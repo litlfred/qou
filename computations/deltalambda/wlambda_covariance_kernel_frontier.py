@@ -62,10 +62,24 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _dec_str(fr: Fraction, places: int) -> str:
+    with localcontext() as ctx:
+        ctx.prec = 30
+        q = Decimal(10) ** (-places)
+        return str((Decimal(fr.numerator) / Decimal(fr.denominator)).quantize(q))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -95,7 +109,7 @@ def hook_dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // d
+    return _fact(n) // d
 
 
 def C2(l):
@@ -155,7 +169,7 @@ def main() -> int:
         margin = -4 * Fraction(3 * cov, k * (k - 1) * (k - 2)) / T1
         margins.append((k, margin))
     print(f"   T₃ < 0 for all k=3..{NMAX_COV}: {cov_ok};  "
-          f"margin −4T₃/T₁: {float(margins[0][1]):.4f} (k=3) → {float(margins[-1][1]):.5f} (k={NMAX_COV})")
+          f"margin −4T₃/T₁: {_dec_str(margins[0][1], 4)} (k=3) → {_dec_str(margins[-1][1], 5)} (k={NMAX_COV})")
 
     # B. Kerov-polynomial framing
     print(f"\nB. free-cumulant framing (k=3..{NMAX_KEROV}):")
@@ -164,7 +178,7 @@ def main() -> int:
     covR4_ok = True
     for k in range(3, NMAX_KEROV + 1):
         Ck2 = k * (k - 1) // 2
-        kf = math.factorial(k)
+        kf = _fact(k)
         T1 = 0
         ER4_num = Fraction(0)
         covR4_num = Fraction(0)
@@ -230,7 +244,10 @@ def main() -> int:
             source=("T₃<0 verified k≤30; Kerov polynomial Σ̂₃=R₄+R₂ and E_Planch[R₄]=−k exact (k≤14) "
                     "⇒ kernel ⇔ Cov(f^λ,R₄)≤0; elementary approaches recorded-excluded. OPEN "
                     "(Biane-Sniady / Kerov-CLT). No fit; no c_k."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact S_k Plancherel 3-cycle character and Kerov free-cumulant covariance test; never reads q0",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

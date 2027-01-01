@@ -164,7 +164,7 @@ theorem heckeProduct_jmPowSum (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.Gener
           ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, (q ^ (2 * cellContent c)) ^ m) := by
   have h := heckeProductOf_jmPowSum q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n m
-  simpa only [contentPowSumR, GenericParameter.rzpow_eq_zpow] using h
+  simpa only [heckeProduct, contentPowSumR, GenericParameter.rzpow_eq_zpow] using h
 
 
 /-- **The block scalars separate the partitions.**  Contrapositive of

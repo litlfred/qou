@@ -379,7 +379,7 @@ theorem IsHermitianPair.exists_complement_of_so3 (hp : IsHermitianPair g J Λ ι
       have r10 := hX.x10
       have r21 := hX.x21
       have r02 := hX.x02
-      simp only at s0 s1 s2 r01 r12 r20 r10 r21 r02
+      try simp only at s0 s1 s2 r01 r12 r20 r10 r21 r02
       fin_cases i <;> fin_cases j <;>
         simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, s0, s1, s2, r01, r12, r20, r10, r21,
           r02, map_zero, map_neg, LinearMap.zero_apply, LinearMap.neg_apply, h.orthonormal] <;>
@@ -395,7 +395,7 @@ theorem IsHermitianPair.exists_complement_of_so3 (hp : IsHermitianPair g J Λ ι
       have r10 := hX.x10
       have r21 := hX.x21
       have r02 := hX.x02
-      simp only at s0 s1 s2 r01 r12 r20 r10 r21 r02
+      try simp only at s0 s1 s2 r01 r12 r20 r10 r21 r02
       rw [← h.inr]
       fin_cases i <;> fin_cases j <;>
         simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, s0, s1, s2, r01, r12, r20, r10, r21,

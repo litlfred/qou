@@ -196,7 +196,7 @@ def main() -> int:
         ginv_drift = mp.fabs((ginv_c - ginv_s) / ginv_c) * 100 if ginv_c != 0 else mp.nan
         print(f"  {i:<2} {r:<4} {knot_type[r]:<18} {block:<9} "
               f"{mp.nstr(tau_c, 8):<13} {mp.nstr(ginv_c, 10):<22} "
-              f"τ:{float(tau_drift):.2e}% G⁻¹:{float(ginv_drift):.2e}%")
+              f"τ:{mp.nstr(tau_drift, 3)}% G⁻¹:{mp.nstr(ginv_drift, 3)}%")
         table_rows.append({
             "row_index": i,
             "nf_symbol": r,
@@ -252,7 +252,7 @@ def main() -> int:
                 if resid < best_resid:
                     best_resid = resid; best_name = cname
             print(f"  {r:<4} {inv_name:<26} {mp.nstr(inv_val, 12):<16}  "
-                  f"{best_name} ({float(best_resid):.2f}%)")
+                  f"{best_name} ({mp.nstr(best_resid, 4)}%)")
             sweep_resids_mp.append(best_resid)
             sweep_results.append({
                 "row": r, "invariant_kind": inv_name,

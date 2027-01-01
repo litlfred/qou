@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-transfer-matrix-identities-context",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:transfer-matrix-identities-context",
+  "kind": "remark",
+  "title": "Corollaries: nuclear binding from mixed crossings and scalar pairing",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-transfer-matrix-identities"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-transfer-matrix-identities",
+  "tags": [
+    "transfer-matrix",
+    "binding",
+    "mixed-crossings",
+    "pn"
+  ],
+  "text": "transfer-matrix-identities-context.md",
+  "provenance": "authored"
+}

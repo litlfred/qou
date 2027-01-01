@@ -523,31 +523,30 @@ end Generic
 
 section Rep
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- `ρ(σ₀)` in the reduced-Burau `(2,1)` representation of the probe. -/
-def rA (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, -q⁻¹; 0, -q⁻¹]
+noncomputable def rA (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, -ri q; 0, -ri q]
 /-- `ρ(σ₁)`. -/
-def rB (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q⁻¹, 0; -q, q]
+noncomputable def rB (q : R) : Matrix (Fin 2) (Fin 2) R := !![-ri q, 0; -q, q]
 
 /-- `ρ` on the NF module, basis images `1, A, B, BA, AB, ABA`. -/
-def rho (q : R) (v : Fin 6 → R) : Matrix (Fin 2) (Fin 2) R :=
+noncomputable def rho (q : R) (v : Fin 6 → R) : Matrix (Fin 2) (Fin 2) R :=
   v 0 • 1 + v 1 • rA q + v 2 • rB q + v 3 • (rB q * rA q) + v 4 • (rA q * rB q)
     + v 5 • (rA q * rB q * rA q)
 
 set_option maxHeartbeats 1600000 in
 /-- **`ρ` is multiplicative** on the NF algebra at `h = q − q⁻¹`, so the
 `(2,1)` projection of a normal form is well defined. -/
-theorem rho_mul (q : R) (hq : q ≠ 0) (u v : Fin 6 → R) :
-    rho q (mulNF (q - q⁻¹) u v) = rho q u * rho q v := by
+theorem rho_mul (q : R) (hq : IsUnit q) (u v : Fin 6 → R) :
+    rho q (mulNF (q - ri q) u v) = rho q u * rho q v := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [rho, rA, rB, mulNF, mulσ₀, mulσ₁, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first | ring1 |
-      linear_combination (-q*(q*u 3*v 3 + q*u 4*v 3 - q⁻¹*u 4*v 3 - q⁻¹*u 4*v 4 + u 1*v 3 - u 1*v 4 + u 2*v 4 - u 3*v 1 + u 3*v 2 + u 4*v 1 - u 4*v 5 - u 5*v 3)) * mul_inv_cancel₀ hq |
-      linear_combination (q^2*q⁻¹*u 3*v 5 - q^2*u 3*v 4 - q^2*u 5*v 5 - q*q⁻¹^2*u 4*v 5 + q*q⁻¹*u 2*v 5 + q*q⁻¹*u 3*v 3 + q*q⁻¹*u 5*v 5 - q*u 1*v 4 - q*u 3*v 1 - q*u 4*v 5 - q*u 5*v 3 - q⁻¹^2*u 4*v 3 - q⁻¹^2*u 5*v 5 + q⁻¹*u 2*v 3 + q⁻¹*u 3*v 5 + q⁻¹*u 4*v 2 + q⁻¹*u 5*v 4 - u 1*v 1 - u 2*v 2 - u 3*v 4 - u 4*v 3 - u 5*v 5) * mul_inv_cancel₀ hq |
-      linear_combination (q^2*q⁻¹*u 5*v 3 - q^2*u 4*v 3 - q^2*u 5*v 5 - q*q⁻¹^2*u 5*v 4 + q*q⁻¹*u 4*v 4 + q*q⁻¹*u 5*v 2 + q*q⁻¹*u 5*v 5 - q*u 2*v 3 - q*u 3*v 5 - q*u 4*v 2 - q*u 5*v 4 - q⁻¹^2*u 3*v 4 - q⁻¹^2*u 5*v 5 + q⁻¹*u 1*v 4 + q⁻¹*u 3*v 1 + q⁻¹*u 4*v 5 + q⁻¹*u 5*v 3 - u 1*v 1 - u 2*v 2 - u 3*v 4 - u 4*v 3 - u 5*v 5) * mul_inv_cancel₀ hq |
-      linear_combination (q⁻¹*(q^3*u 5*v 5 - 3*q^2*q⁻¹*u 5*v 5 + q^2*u 3*v 5 + q^2*u 4*v 5 + q^2*u 5*v 3 + q^2*u 5*v 4 + 3*q*q⁻¹^2*u 5*v 5 - q*q⁻¹*u 3*v 5 - 2*q*q⁻¹*u 4*v 5 - 2*q*q⁻¹*u 5*v 3 - q*q⁻¹*u 5*v 4 + q*u 2*v 5 + q*u 3*v 3 + q*u 4*v 3 + q*u 5*v 1 + q*u 5*v 5 - q⁻¹^3*u 5*v 5 + q⁻¹^2*u 3*v 5 + q⁻¹^2*u 4*v 5 + q⁻¹^2*u 5*v 3 + q⁻¹^2*u 5*v 4 - q⁻¹*u 1*v 5 - q⁻¹*u 4*v 3 - q⁻¹*u 4*v 4 - q⁻¹*u 5*v 2 - q⁻¹*u 5*v 5 + u 2*v 3 + u 3*v 5 + u 4*v 2 + u 5*v 4)) * mul_inv_cancel₀ hq
+    grind
 
 theorem rho_unit (q : R) : rho q e0 = 1 := by simp [rho, e0]
 
@@ -556,15 +555,15 @@ This was the agent's original "quark state" hypothesis. The owner RETIRED it as
 the quark state on 2026-11-15 (D1/D2): at level 2 the `(2,1)` channel is a
 three-strand, isospin-½, nucleon-type channel. It is kept under a neutral name
 because the theorems about it still hold. -/
-def pairChannelState (q a0 a1 a2 b0 b1 b2 : R) : Matrix (Fin 2) (Fin 2) R :=
-  rho q (degPos (pairNF (q - q⁻¹) a0 a1 a2 b0 b1 b2))
+noncomputable def pairChannelState (q a0 a1 a2 b0 b1 b2 : R) : Matrix (Fin 2) (Fin 2) R :=
+  rho q (degPos (pairNF (q - ri q) a0 a1 a2 b0 b1 b2))
 
 /-- The γγ product's `(2,1)` image splits as the degree-0 scalar plus the
 quark state. -/
 theorem rho_pairNF_split (q a0 a1 a2 b0 b1 b2 : R) :
-    rho q (pairNF (q - q⁻¹) a0 a1 a2 b0 b1 b2) =
+    rho q (pairNF (q - ri q) a0 a1 a2 b0 b1 b2) =
       (1 + a0 * b0 + a1 * b1) • 1 + pairChannelState q a0 a1 a2 b0 b1 b2 := by
-  have : pairNF (q - q⁻¹) a0 a1 a2 b0 b1 b2 0 = 1 + a0 * b0 + a1 * b1 := by
+  have : pairNF (q - ri q) a0 a1 a2 b0 b1 b2 0 = 1 + a0 * b0 + a1 * b1 := by
     simp [pairNF_eq]
   simp only [pairChannelState, degPos, this]
   ext i j; fin_cases i <;> fin_cases j <;> simp [rho, e0] <;> ring
@@ -577,14 +576,14 @@ is of this form, since `σ⁻¹ = σ − h`). The nucleon word is the Borromean 
 
 /-- Template letters, written out entrywise: `ρ(σ₀) + c·h·1` and
 `ρ(σ₁) + c·h·1` with `h = q − q⁻¹`. -/
-def lA (q c : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![q + c * (q - q⁻¹), -q⁻¹; 0, -q⁻¹ + c * (q - q⁻¹)]
-def lB (q c : R) : Matrix (Fin 2) (Fin 2) R :=
-  !![-q⁻¹ + c * (q - q⁻¹), 0; -q, q + c * (q - q⁻¹)]
+noncomputable def lA (q c : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![q + c * (q - ri q), -ri q; 0, -ri q + c * (q - ri q)]
+noncomputable def lB (q c : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![-ri q + c * (q - ri q), 0; -q, q + c * (q - ri q)]
 
-theorem lA_eq (q c : R) : lA q c = rA q + (c * (q - q⁻¹)) • 1 := by
+theorem lA_eq (q c : R) : lA q c = rA q + (c * (q - ri q)) • 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [lA, rA]
-theorem lB_eq (q c : R) : lB q c = rB q + (c * (q - q⁻¹)) • 1 := by
+theorem lB_eq (q c : R) : lB q c = rB q + (c * (q - ri q)) • 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [lB, rB]
 
 /-- **The nucleon state** (owner decision D2, 2026-11-15): the `(2,1)` image of
@@ -592,19 +591,19 @@ the core-plus-quarks word `(σ₀σ₁⁻¹)³ · ℓ₀(c₁) ℓ₀(c₂) ℓ�
 `cᵢ = flavourShift εᵢ` it is built from three single-letter quark states
 (`nucleonStateOfQuarks`). The corpus `AVG` pair rule gives `c = −½`, which is
 a pair AVERAGE and NOT a single letter. -/
-def nucleonState (q c1 c2 c3 : R) : Matrix (Fin 2) (Fin 2) R :=
+noncomputable def nucleonState (q c1 c2 c3 : R) : Matrix (Fin 2) (Fin 2) R :=
   lA q 0 * lB q (-1) * lA q 0 * lB q (-1) * lA q 0 * lB q (-1)
     * lA q c1 * lA q c2 * lB q c3
 
 /-- The nucleon state built from three single-letter quark states. -/
-def nucleonStateOfQuarks (q : R) (ε₁ ε₂ ε₃ : Bool) : Matrix (Fin 2) (Fin 2) R :=
+noncomputable def nucleonStateOfQuarks (q : R) (ε₁ ε₂ ε₃ : Bool) : Matrix (Fin 2) (Fin 2) R :=
   nucleonState q (flavourShift ε₁) (flavourShift ε₂) (flavourShift ε₃)
 
 /-- A letter's `(2,1)` image IS the nucleon-word factor: evaluating `h` at
 `q − q⁻¹` and applying `ρ` to `σ_g + c·h·1` gives `lA`/`lB`. -/
 theorem rho_letter (q c : R) :
-    rho q (s0 + (c * (q - q⁻¹)) • e0) = lA q c ∧
-    rho q (s1 + (c * (q - q⁻¹)) • e0) = lB q c := by
+    rho q (s0 + (c * (q - ri q)) • e0) = lA q c ∧
+    rho q (s1 + (c * (q - ri q)) • e0) = lB q c := by
   constructor <;>
     (ext i j; fin_cases i <;> fin_cases j <;> simp [rho, rA, rB, lA, lB, s0, s1, e0] <;> ring)
 
@@ -615,64 +614,66 @@ theorem template_order_zero (c1 c2 c3 : R) :
   simp only [nucleonState, lA, lB, Matrix.mul_fin_two, Matrix.trace_fin_two,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
-    inv_one]
+    Ring.inverse_one]
   ring
 
 set_option maxHeartbeats 4000000 in
 /-- The flavour-blind template `S0` (all quark letters `σ`): character
 identically `0`. -/
-theorem template_S0_zero (q : R) (hq : q ≠ 0) :
+theorem template_S0_zero (q : R) :
     (nucleonState q 0 0 0).trace = 0 := by
   simp only [nucleonState, lA, lB, Matrix.mul_fin_two, Matrix.trace_fin_two,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
   ring
 
-/-- The cofactor `g(q) = (q+1)(q⁴+1)P(q)/(4q⁹)` of the corpus template. -/
+/-- The cofactor `g(q) = (q+1)(q⁴+1)P(q) · (4q⁹)⁻¹` of the corpus template. -/
 noncomputable def gSplus (q : R) : R :=
   (q + 1) * (q ^ 4 + 1)
     * (q ^ 12 - 2 * q ^ 10 + 2 * q ^ 8 - 3 * q ^ 6 + 2 * q ^ 4 - 2 * q ^ 2 + 1)
-    / (4 * q ^ 9)
+    * ri (4 * q ^ 9)
 
 set_option maxHeartbeats 4000000 in
 /-- **Order `t¹`: flavour is decided.** For the corpus template `S+ AVG` on the
 proton (shifts `0, −½, −½`) the `(2,1)` character is `(q − 1)·g(q)`. -/
-theorem template_SplusAVG_proton (q : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) :
-    (nucleonState q 0 (-1 / 2) (-1 / 2)).trace = (q - 1) * gSplus q := by
-  have h4 : (4 : R) ≠ 0 := by
+theorem template_SplusAVG_proton (q : R) (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    (nucleonState q 0 (-ri 2) (-ri 2)).trace = (q - 1) * gSplus q := by
+  have h4 : IsUnit (4 : R) := by
     have : (4 : R) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
+    rw [this]; exact h2.mul h2
   simp only [nucleonState, lA, lB, gSplus, Matrix.mul_fin_two, Matrix.trace_fin_two,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-  linear_combination (-4*(2)⁻¹^2*(4)⁻¹*q*(q⁻¹^8*q^16 - 3*q⁻¹^8*q^14 + 5*q⁻¹^8*q^12 - 8*q⁻¹^8*q^10 + 9*q⁻¹^8*q^8 - 9*q⁻¹^8*q^6 + 8*q⁻¹^8*q^4 - 5*q⁻¹^8*q^2 + 3*q⁻¹^8 + q⁻¹^7*q^15 - 3*q⁻¹^7*q^13 + 5*q⁻¹^7*q^11 - 8*q⁻¹^7*q^9 + 9*q⁻¹^7*q^7 - 9*q⁻¹^7*q^5 + 8*q⁻¹^7*q^3 - 5*q⁻¹^7*q + q⁻¹^6*q^14 - 3*q⁻¹^6*q^12 + 5*q⁻¹^6*q^10 - 8*q⁻¹^6*q^8 + 9*q⁻¹^6*q^6 - 9*q⁻¹^6*q^4 + 8*q⁻¹^6*q^2 + q⁻¹^5*q^13 - 3*q⁻¹^5*q^11 + 5*q⁻¹^5*q^9 - 8*q⁻¹^5*q^7 + 9*q⁻¹^5*q^5 - 9*q⁻¹^5*q^3 + q⁻¹^4*q^12 - 3*q⁻¹^4*q^10 + 5*q⁻¹^4*q^8 - 8*q⁻¹^4*q^6 + 9*q⁻¹^4*q^4 + q⁻¹^3*q^11 - 3*q⁻¹^3*q^9 + 5*q⁻¹^3*q^7 - 8*q⁻¹^3*q^5 + q⁻¹^2*q^10 - 3*q⁻¹^2*q^8 + 5*q⁻¹^2*q^6 + q⁻¹*q^9 - 3*q⁻¹*q^7 + q^8)) * mul_inv_cancel₀ hq + ((4)⁻¹*(2*q⁻¹^9*(2)⁻¹*q^18 - 6*q⁻¹^9*(2)⁻¹*q^16 + 10*q⁻¹^9*(2)⁻¹*q^14 - 16*q⁻¹^9*(2)⁻¹*q^12 + 18*q⁻¹^9*(2)⁻¹*q^10 - 18*q⁻¹^9*(2)⁻¹*q^8 + 16*q⁻¹^9*(2)⁻¹*q^6 - 10*q⁻¹^9*(2)⁻¹*q^4 + 6*q⁻¹^9*(2)⁻¹*q^2 + 2*q⁻¹^9*(2)⁻¹ + q⁻¹^9*q^18 - 3*q⁻¹^9*q^16 + 5*q⁻¹^9*q^14 - 8*q⁻¹^9*q^12 + 9*q⁻¹^9*q^10 - 9*q⁻¹^9*q^8 + 8*q⁻¹^9*q^6 - 5*q⁻¹^9*q^4 + 3*q⁻¹^9*q^2 - q⁻¹^9 - 16*q⁻¹^8*(2)⁻¹*q + 32*q⁻¹^7*(2)⁻¹*q^2 - 48*q⁻¹^6*(2)⁻¹*q^3 + 56*q⁻¹^5*(2)⁻¹*q^4 - 56*q⁻¹^4*(2)⁻¹*q^5 + 48*q⁻¹^3*(2)⁻¹*q^6 - 32*q⁻¹^2*(2)⁻¹*q^7 + 16*q⁻¹*(2)⁻¹*q^8 - 4*(2)⁻¹*q^9)) * mul_inv_cancel₀ h2 + ((2)⁻¹*(-q⁻¹ + q)*(q⁻¹^2*(2)⁻¹ - q⁻¹^2 - 2*q⁻¹*(2)⁻¹*q + q⁻¹*q + (2)⁻¹*q^2 - q^2)*(q⁻¹^6 - 2*q⁻¹^5*q + 2*q⁻¹^4*q^2 - 3*q⁻¹^3*q^3 + 2*q⁻¹^2*q^4 - 2*q⁻¹*q^5 + q^6)) * mul_inv_cancel₀ h4
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination (-4*(ri 2)^2*(ri 4)*q*(ri q^8*q^16 - 3*ri q^8*q^14 + 5*ri q^8*q^12 - 8*ri q^8*q^10 + 9*ri q^8*q^8 - 9*ri q^8*q^6 + 8*ri q^8*q^4 - 5*ri q^8*q^2 + 3*ri q^8 + ri q^7*q^15 - 3*ri q^7*q^13 + 5*ri q^7*q^11 - 8*ri q^7*q^9 + 9*ri q^7*q^7 - 9*ri q^7*q^5 + 8*ri q^7*q^3 - 5*ri q^7*q + ri q^6*q^14 - 3*ri q^6*q^12 + 5*ri q^6*q^10 - 8*ri q^6*q^8 + 9*ri q^6*q^6 - 9*ri q^6*q^4 + 8*ri q^6*q^2 + ri q^5*q^13 - 3*ri q^5*q^11 + 5*ri q^5*q^9 - 8*ri q^5*q^7 + 9*ri q^5*q^5 - 9*ri q^5*q^3 + ri q^4*q^12 - 3*ri q^4*q^10 + 5*ri q^4*q^8 - 8*ri q^4*q^6 + 9*ri q^4*q^4 + ri q^3*q^11 - 3*ri q^3*q^9 + 5*ri q^3*q^7 - 8*ri q^3*q^5 + ri q^2*q^10 - 3*ri q^2*q^8 + 5*ri q^2*q^6 + ri q*q^9 - 3*ri q*q^7 + q^8)) * Ring.mul_inverse_cancel q hq + ((ri 4)*(2*ri q^9*(ri 2)*q^18 - 6*ri q^9*(ri 2)*q^16 + 10*ri q^9*(ri 2)*q^14 - 16*ri q^9*(ri 2)*q^12 + 18*ri q^9*(ri 2)*q^10 - 18*ri q^9*(ri 2)*q^8 + 16*ri q^9*(ri 2)*q^6 - 10*ri q^9*(ri 2)*q^4 + 6*ri q^9*(ri 2)*q^2 + 2*ri q^9*(ri 2) + ri q^9*q^18 - 3*ri q^9*q^16 + 5*ri q^9*q^14 - 8*ri q^9*q^12 + 9*ri q^9*q^10 - 9*ri q^9*q^8 + 8*ri q^9*q^6 - 5*ri q^9*q^4 + 3*ri q^9*q^2 - ri q^9 - 16*ri q^8*(ri 2)*q + 32*ri q^7*(ri 2)*q^2 - 48*ri q^6*(ri 2)*q^3 + 56*ri q^5*(ri 2)*q^4 - 56*ri q^4*(ri 2)*q^5 + 48*ri q^3*(ri 2)*q^6 - 32*ri q^2*(ri 2)*q^7 + 16*ri q*(ri 2)*q^8 - 4*(ri 2)*q^9)) * Ring.mul_inverse_cancel (2 : R) h2 + ((ri 2)*(-ri q + q)*(ri q^2*(ri 2) - ri q^2 - 2*ri q*(ri 2)*q + ri q*q + (ri 2)*q^2 - q^2)*(ri q^6 - 2*ri q^5*q + 2*ri q^4*q^2 - 3*ri q^3*q^3 + 2*ri q^2*q^4 - 2*ri q*q^5 + q^6)) * Ring.mul_inverse_cancel (4 : R) h4
 
 /-- …and the `t¹` coefficient is nonzero: `g(1) = −1`. -/
-theorem gSplus_one (h2 : (2 : R) ≠ 0) : gSplus (1 : R) = -1 := by
-  have h4 : (4 : R) ≠ 0 := by
+theorem gSplus_one (h2 : IsUnit (2 : R)) : gSplus (1 : R) = -1 := by
+  have h4 : IsUnit (4 : R) := by
     have : (4 : R) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  simp [gSplus]
-  rw [div_eq_iff h4]; ring
+    rw [this]; exact h2.mul h2
+  unfold gSplus
+  have hnum : ((1 : R) + 1) * (1 ^ 4 + 1) *
+      (1 ^ 12 - 2 * 1 ^ 10 + 2 * 1 ^ 8 - 3 * 1 ^ 6 + 2 * 1 ^ 4 - 2 * 1 ^ 2 + 1) = -4 := by ring
+  rw [hnum, one_pow, mul_one, neg_mul, Ring.mul_inverse_cancel (4 : R) h4]
 
 /-- **The `(2,1)` channel cannot see a global flavour flip of `Δ = σ₀σ₁σ₀`.**
 `ρ(Δ⁻¹) = ρ(Δ)`, equivalently the full twist `Δ²` acts as `1` on `(2,1)`. So on
 the alternating word, `uuu` and `ddd` have the same nucleon state, although the
 full normal forms differ (`word010_hPart_one`). -/
-theorem rho_delta_inv (q : R) (hq : q ≠ 0) :
+theorem rho_delta_inv (q : R) (hq : IsUnit q) :
     lA q (-1) * lB q (-1) * lA q (-1) = rA q * rB q * rA q := by
+  have _ := hq
   simp only [lA, lB, rA, rB, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;>
-    first | ring1 | linear_combination q * mul_inv_cancel₀ hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp <;> ring1
 
-theorem rho_delta_sq (q : R) (hq : q ≠ 0) :
+theorem rho_delta_sq (q : R) (hq : IsUnit q) :
     rA q * rB q * rA q * (rA q * rB q * rA q) = 1 := by
   simp only [rA, rB, Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp
-  all_goals first | ring1 | linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq |
-    linear_combination q * mul_inv_cancel₀ hq | linear_combination mul_inv_cancel₀ hq |
-    (left; left; ring1) | (right; left; ring1) | (left; ring1) | (right; ring1)
+  all_goals first
+    | ring1
+    | linear_combination ((q * ri q) ^ 2 + q * ri q + 1) * Ring.mul_inverse_cancel q hq
 
 end Rep
 

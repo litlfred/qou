@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-sm-axioms-account",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-axioms-account",
+  "kind": "remark",
+  "title": "What follows, and what the axioms leave out",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/cor-letters-of-degree-three",
+    "papers/meqou-foundations/blocks/prop-strand-dimension-duality",
+    "papers/meqou-foundations/blocks/thm-crossing-from-loop-value",
+    "papers/meqou-standard-model/blocks/prop-sm-charge",
+    "papers/meqou-standard-model/blocks/prop-sm-anomalies",
+    "papers/meqou-standard-model/blocks/prop-sm-handedness",
+    "papers/meqou-standard-model/blocks/prop-sm-three-generations-complete",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/prop-independent-strands-meet",
+    "papers/meqou-foundations/blocks/prop-elementary-strand-force",
+    "papers/meqou-foundations/blocks/rem-elementary-strand-scope",
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-standard-model",
+  "tags": [
+    "assumptions",
+    "scope",
+    "axioms"
+  ],
+  "text": "sm-axioms-account.md",
+  "provenance": "authored"
+}

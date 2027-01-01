@@ -15,8 +15,8 @@
   "title": "The two-axis Hochschild obstruction: $HH_0$ cocenter trace blindness versus $HH^1$ root-of-unity outer derivations",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
-    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
-    "papers/quantum-observable-universe/blocks/prop-cocenter-trace-and-outer-derivation-wall"
+    "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity",
+    "papers/meqou-standard-model/blocks/prop-cocenter-trace-and-outer-derivation-wall"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
   "cites": [

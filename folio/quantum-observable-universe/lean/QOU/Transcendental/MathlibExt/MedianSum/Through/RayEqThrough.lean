@@ -78,7 +78,7 @@ theorem ray_eq_through {G : ℂ → ℂ} (hG : RayDecay G) (a : ℝ) {p : ℝ} (
       have := (Real.sin_pos_of_pos_of_lt_pi hδ.1 (hδ.2.trans_lt hdpi)).ne'
       rcases hσ with rfl | rfl <;> simpa using this
     exact ((continuous_intg hG a p (hsin δ ⟨hδ.1.le, hδ.2⟩) (neg_factor_mem hw0 e1)).comp
-      (continuous_add_right (Real.log ‖w‖))).aestronglyMeasurable
+      (continuous_id.add (continuous_const (y := Real.log ‖w‖)))).aestronglyMeasurable
   have hlim : ∀ x, Tendsto (fun δ => F δ x) (𝓝[>] 0)
       (𝓝 (G (exp x * w) * exp (a * (x + log w)) * kern p σ x)) := fun x => by
     simp only [hF]

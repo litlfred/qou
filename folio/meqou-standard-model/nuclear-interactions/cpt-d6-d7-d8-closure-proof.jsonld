@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-cpt-d6-d7-d8-closure",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cpt-d6-d7-d8-closure",
+  "kind": "proof",
+  "title": "Proof of the qCPT law",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-cpt-d6-d7-d8-closure",
+    "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
+    "papers/meqou-standard-model/blocks/prop-p-from-braid-mirror"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel1995"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law",
+  "leanVerified": true,
+  "text": "cpt-d6-d7-d8-closure-proof.md",
+  "provenance": "authored"
+}

@@ -36,6 +36,7 @@ Verdict structure:
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +46,10 @@ sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 from mpmath import mp, mpf, cos, sqrt  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mpf(x), 20))
 
 from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 set_compute_dps(85)
@@ -96,7 +101,7 @@ def main() -> int:
     print(" Family γ — S(q) · Q_A combinator cross-check at u_substrate")
     print("=" * 72)
     print(f"  q₀         = {mp.nstr(q, 14)}")
-    print(f"  u_substrate = {mp.nstr(u, 14)}  (≈ {float(u):.6e})")
+    print(f"  u_substrate = {mp.nstr(u, 14)}  (≈ {_d(u):.6e})")
     print(f"  1/u_sub    = {mp.nstr(1/u, 8)}  (predicted c_{{k+1}}/c_k → 1/u_sub)")
     print()
     print(f"  Q_A(q₀)            = {mp.nstr(Q_A, 14)} MeV")
@@ -130,12 +135,11 @@ def main() -> int:
     print(" Step 2: Q_N(N) = Q_A · cos · Π_k(N) vs Q_codata")
     print("─" * 72)
     for k in sorted(Q_partial.keys()):
-        err_ppb = float((Q_partial[k] - Q_codata) / Q_codata * 1e9)
+        err_ppb = (Q_partial[k] - Q_codata) / Q_codata * mpf(10) ** 9
         print(f"  Q_N{k} = {mp.nstr(Q_partial[k], 14):>22} MeV  "
-              f"err = {err_ppb:+12.4f} ppb")
+              f"err = {_d(err_ppb):+12.4f} ppb")
     final_k = max(Q_partial.keys())
     final_err_ppb_mp = (Q_partial[final_k] - Q_codata) / Q_codata * mpf(10) ** 9
-    final_err_ppb = float(final_err_ppb_mp)
 
     # Step 3: c_{k+1}/c_k trend
     print()
@@ -159,7 +163,7 @@ def main() -> int:
             "c_{k+1}/c_k / (1/u)": fmt(ratio_normalized),
         })
         print(f"  k={k}: c_{k_next}/c_{k} = {mp.nstr(ratio, 12):>18}  "
-              f"normalized: {float(ratio_normalized):.4f} "
+              f"normalized: {_d(ratio_normalized):.4f} "
               f"(1.0 ⇒ simple pole at u_sub)")
 
     # Step 4: Q_A and cos finite check (no pole at q₀)
@@ -180,12 +184,12 @@ def main() -> int:
     print(" VERDICT")
     print("─" * 72)
     print(f"  ASSERT 1: Q_N{final_k} matches Q_codata "
-          f"({abs(final_err_ppb):.4f} ppb): "
-          f"{'PASS' if abs(final_err_ppb) < 1.0 else 'NEEDS REVIEW'}")
+          f"({_d(abs(final_err_ppb_mp)):.4f} ppb): "
+          f"{'PASS' if abs(final_err_ppb_mp) < 1 else 'NEEDS REVIEW'}")
     print(f"  ASSERT 2: Q_A and cos finite at q₀ ⇒ structural pole NOT in"
           f" these factors: {'PASS' if pole_NOT_in_qa_cos else 'FAIL'}")
     print(f"  ASSERT 3: c_{{k+1}}/c_k ratio trend reported above; if approaches"
-          f" 1/u_sub ≈ {float(one_over_u):.1f}, confirms PR #1713 (simple pole"
+          f" 1/u_sub ≈ {_d(one_over_u):.1f}, confirms PR #1713 (simple pole"
           f" lives in Π_k tower)")
     print()
     print(" Interpretation:")

@@ -23,6 +23,8 @@ Tier: proved.
 
 namespace QOU.Atomicity.LieRankSlEnd
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 open Module LieAlgebra LieSubalgebra
@@ -31,7 +33,7 @@ variable {K V : Type u} [Field K] [AddCommGroup V] [Module K V] [FiniteDimension
 
 variable (K V) in
 /-- `𝔰𝔩(V)`: the trace-zero endomorphisms, a Lie subalgebra of `End(V)`. -/
-def slEnd : LieSubalgebra K (Module.End K V) :=
+noncomputable def slEnd : LieSubalgebra K (Module.End K V) :=
   { LinearMap.ker (LinearMap.trace K V) with
     lie_mem' := by
       intro a b _ _
@@ -47,7 +49,7 @@ instance : Module.Finite K (slEnd K V) :=
 /-! ## Lower bound -/
 
 /-- Trace-zero part of the commutant of `x`. -/
-def slCommutant (x : Module.End K V) : Submodule K (Module.End K V) :=
+noncomputable def slCommutant (x : Module.End K V) : Submodule K (Module.End K V) :=
   (LinearMap.ker ((LinearMap.trace K V).comp (Commutant.commutant x).subtype)).map
     (Commutant.commutant x).subtype
 

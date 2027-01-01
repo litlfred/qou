@@ -108,11 +108,11 @@ def zAxis : Set E := {p : E | p 0 = 0 ∧ p 1 = 0 ∧ 0 < p 2}
 
 /-- The `0`-coordinate of a z-axis point `zpt a = (0,0,a)` vanishes. -/
 @[simp] theorem zpt_coord0 (a : ℝ) : (zpt a) 0 = 0 := by
-  rw [zpt, EuclideanSpace.single_apply, if_neg (by decide)]
+  rw [zpt, PiLp.single_apply, if_neg (by decide)]
 
 /-- The `1`-coordinate of a z-axis point `zpt a = (0,0,a)` vanishes. -/
 @[simp] theorem zpt_coord1 (a : ℝ) : (zpt a) 1 = 0 := by
-  rw [zpt, EuclideanSpace.single_apply, if_neg (by decide)]
+  rw [zpt, PiLp.single_apply, if_neg (by decide)]
 
 /-- **`zpt a` is on the z-axis** for `a > 0`: its horizontal coordinates vanish and
 its height is `a > 0`. -/

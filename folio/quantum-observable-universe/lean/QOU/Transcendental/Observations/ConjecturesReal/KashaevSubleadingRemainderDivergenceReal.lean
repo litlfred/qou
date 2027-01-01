@@ -29,8 +29,8 @@ theorem kashaev_subleading_remainder_divergence_real
     (hlog_inf_large : ∀ n : ℕ, (n : K) < logOmega)
     (hlog_over_omega_small : SurrealField.IsInfinitesimal (logOmega / omegaSurreal K)) :
     let δ : K :=
-      (3 * SurrealField.ofReal Real.pi * logOmega -
-        SurrealField.ofReal Real.pi * SurrealField.ofReal (Real.log 3) / 2) / omegaSurreal K
+      (3 * SurrealField.ofReal (K := K) Real.pi * logOmega -
+        SurrealField.ofReal (K := K) Real.pi * SurrealField.ofReal (K := K) (Real.log 3) / 2) / omegaSurreal K
     SurrealField.IsInfinitesimal δ ∧
     standardPart (SurrealField.ofReal (K := K) vol41 + δ) = vol41 ∧
     (∀ n : ℕ, (n : K) < omegaSurreal K * δ) ∧

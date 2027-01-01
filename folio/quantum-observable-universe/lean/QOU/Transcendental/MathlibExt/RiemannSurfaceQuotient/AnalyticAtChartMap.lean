@@ -23,7 +23,7 @@ variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [TopologicalSpa
   [IsManifold 𝓘(ℂ) 1 X] [IsManifold 𝓘(ℂ) 1 Y] {π : X → Y}
 
 /-- A holomorphic map, read in the charts at `p` and `π p`. -/
-def chartMap (π : X → Y) (p : X) (z : ℂ) : ℂ := chartAt ℂ (π p) (π ((chartAt ℂ p).symm z))
+noncomputable def chartMap (π : X → Y) (p : X) (z : ℂ) : ℂ := chartAt ℂ (π p) (π ((chartAt ℂ p).symm z))
 
 theorem analyticAt_chartMap (hπ : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) π) (p : X) :
     AnalyticAt ℂ (chartMap π p) (chartAt ℂ p p) ∧ chartMap π p (chartAt ℂ p p) = chartAt ℂ (π p) (π p) := by

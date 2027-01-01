@@ -7,9 +7,9 @@ import Mathlib.Tactic.Group
 
 Choose an arrow `r x : b ⟶ x` for each object of a groupoid. Then each arrow `g : x ⟶ y` gives a loop at
 `b`, written `loop r g`, and composition of arrows becomes the product of loops (`loop_comp`). A
-multiplicative function on all arrows gives a homomorphism on the automorphism group of `b` (`homOf`).
+multiplicative function on all arrows gives a homomorphism on the endomorphism group of `b` (`homOf`).
 
-In `Aut b` the product `f * g` is `g` followed by `f`, so inverses are taken in both definitions.
+In `End b` the product `f * g` is `g` followed by `f`, so inverses are taken in both definitions.
 -/
 
 set_option autoImplicit false
@@ -23,22 +23,19 @@ universe v u
 variable {C : Type u} [Groupoid.{v} C] {b : C}
 
 /-- **The loop at `b` of an arrow**, inverted. -/
-def loop (r : ∀ x, b ⟶ x) {x y : C} (g : x ⟶ y) : Aut b where
-  hom := r y ≫ Groupoid.inv g ≫ Groupoid.inv (r x)
-  inv := r x ≫ g ≫ Groupoid.inv (r y)
-  hom_inv_id := by simp
-  inv_hom_id := by simp
+def loop (r : ∀ x, b ⟶ x) {x y : C} (g : x ⟶ y) : End b :=
+  .of (r y ≫ Groupoid.inv g ≫ Groupoid.inv (r x))
 
 theorem loop_comp (r : ∀ x, b ⟶ x) {x y z : C} (g : x ⟶ y) (h : y ⟶ z) :
     loop r (g ≫ h) = loop r g * loop r h := by
-  apply Iso.ext
+  refine congrArg End.of ?_
   change _ = (r z ≫ Groupoid.inv h ≫ Groupoid.inv (r y)) ≫ r y ≫ Groupoid.inv g ≫ Groupoid.inv (r x)
-  simp [loop]
+  simp
 
-/-- Every automorphism of `b` is a loop. -/
-theorem loop_inv (r : ∀ x, b ⟶ x) (hr : r b = 𝟙 b) (f : Aut b) : loop r f.inv = f := by
-  apply Iso.ext
-  change r b ≫ Groupoid.inv f.inv ≫ Groupoid.inv (r b) = f.hom
+/-- Every endomorphism of `b` is a loop. -/
+theorem loop_inv (r : ∀ x, b ⟶ x) (hr : r b = 𝟙 b) (f : End b) :
+    loop r (Groupoid.inv f.asHom) = f := by
+  refine congrArg End.of (?_ : r b ≫ Groupoid.inv (Groupoid.inv f.asHom) ≫ Groupoid.inv (r b) = f.asHom)
   rw [hr]
   simp [Groupoid.inv_eq_inv]
 
@@ -46,9 +43,9 @@ variable {Γ : Type*} [Group Γ]
 
 /-- **The homomorphism of a multiplicative function on arrows.** -/
 def homOf (τ : ∀ {x y : C}, (x ⟶ y) → Γ) (hτ : ∀ {x y z : C} (g : x ⟶ y) (h : y ⟶ z),
-    τ (g ≫ h) = τ g * τ h) (b : C) : Aut b →* Γ :=
-  MonoidHom.mk' (fun f => (τ f.hom)⁻¹) fun f g => by
-    change (τ (g.hom ≫ f.hom))⁻¹ = _
+    τ (g ≫ h) = τ g * τ h) (b : C) : End b →* Γ :=
+  MonoidHom.mk' (fun f => (τ f.asHom)⁻¹) fun f g => by
+    change (τ (g.asHom ≫ f.asHom))⁻¹ = _
     rw [hτ, mul_inv_rev]
 
 theorem homOf_loop (τ : ∀ {x y : C}, (x ⟶ y) → Γ) (hτ : ∀ {x y z : C} (g : x ⟶ y) (h : y ⟶ z),

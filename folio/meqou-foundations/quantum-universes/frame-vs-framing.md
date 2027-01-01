@@ -1,0 +1,8 @@
+Two similar words name different structures.
+
+- The **frame** is the coaction $\delta_X \colon X \to A \otimes X$ that a quantum universe carries: one fixed object $A$ coacting on every object $X$, naturally in $X$. Here $A$ is the aether object, modelled on the coend $\int^{Y} Y^{*} \otimes Y$. The frame records how a system is seen from the aether, and [closed diagrams are coinvariant under it](#cor:closed-diagram-frame-coinvariant).
+- The **framing** is the time operator $T$, the ribbon twist of the literature: a natural automorphism of the identity functor. On a simple strand it is a scalar in the vacuum ring. On the channels $j$ of $V^{\otimes n}$ it is Casimir-valued, as the [full twist](#prop:full-twist-twists) shows.
+
+The two meet in exactly one way. By the [ribbon-functional proposition](#prop:coend-ribbon-functional), the framing is the frame read against one functional, $T_X = (\mathrm{id}_X \otimes \tau_T) \circ \delta_X$, where $\tau_T$ is a central (cocentral) functional, the ribbon element. The time operator on channel $j$ is the value of the central ribbon element there: in a ribbon enveloping algebra it is determined by the quadratic Casimir of $j$ in the normalisation of the chosen ribbon element \cite{kassel1995, turaev1994}. It does **not** come from the Cartan $U(1)$ weight $m$: a weight functional is not cocentral, so it does not define a natural endomorphism of the identity.
+
+The vacuum ring and the aether object should also be kept apart. $E_0 = \mathrm{End}_{\mathbf{C}}(\emptystrand)$ is the [vacuum ring](#cor:vacuum-ring). Its elements are closed scalars, and the time operator on a simple object takes values there. $A$ is an object of $\mathbf{C}$, not a ring of scalars, and the frame takes values in $A \otimes X$.

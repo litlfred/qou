@@ -407,6 +407,56 @@ It depends on the sign, and in neither case may the paper keep both terms.
 | D | ℏ_q/(2m) | M, time asymmetry | M | med | later |
 | B′ | 1/(2qd) physical layer | dimension d | S | — | inside B |
 
+## 3b. Reversibility no-go (2027-01-01; owner card "a b c", step 1)
+
+**Corpus grep first.** Paths 0–7 found no time-reversal statement for the q-NS or Madelung system. The corpus's "time reversal" surfaces are all braid-level: word reversal 𝖳 in `rem:braiding-induced-ordering-interpretation`, `lem:full-turn-reversal`, and the bar involution as damping sign in `braid-mechanics-reading`. None of them concerns a flow equation.
+
+**Statement** (Lean `QOU.FluidDynamics.ReversibleViscosityNoGo.viscous_term_vanishes`; axioms `propext` only; no ring, no module, no analysis). Take additive groups M (states) and G (times), an involution θ : M →+ M, and a time derivative D on trajectories G → M such that D of the reversed trajectory t ↦ θ(x(−t)) at t is −θ(D x(−t)). Consider an equation D x = F(x) + N(L(x)) with F odd under θ and L, N commuting with θ. If M has no 2-torsion, and both a trajectory and its reversal solve the equation, then N(L(x(t))) = 0 at every time. The contrapositive (`reversal_not_solution`): wherever the viscous term of a solution is nonzero, its reversal is not a solution.
+
+**Why it is not a restatement of "reversible".** The hypotheses fix the parity of each part separately: F odd, L even. The conclusion is that one specific term vanishes. It is falsifiable: any equation set with an even term N L that is nonzero on some solution, and whose solution set is still closed under θ, would contradict it. `madelung_reversal_odd` and `laplacian_reversal_even` check the parities for the Madelung shape. There θ(ρ, v) = (ρ, −v); continuity is additive in v, advection biadditive in v, and the pressure/potential term depends on ρ only, so the inviscid field is odd. The viscous term (0, Δv) is even.
+
+**Consequence for N75.** A closed real-time Madelung system cannot produce ν_q Δ_q v by itself. The term has to come from an input that breaks reversal: an open system, a bath, coarse-graining, or an averaged equation. The theorem does not exclude any of these, because there the reversed trajectory need not solve the same equation (hypothesis `hxr`). This fixes the question for step 2: in each quantum Navier–Stokes paper, identify which irreversible input is assumed.
+## 3c. Quantum Navier–Stokes literature and the effective-velocity check (2027-01-01; owner card "a b c", step 2)
+
+**Literature status.** arxiv.org is blocked in this container (ENOTFOUND); export.arxiv.org works.
+
+| Source | Verified here | Irreversible input | Ratio ν : ħ/(2m) |
+|---|---|---|---|
+| Antonelli–Spirito, *Global existence of finite energy weak solutions of quantum Navier–Stokes equations*, arXiv:1605.03510, DOI 10.1007/s00205-017-1124-1 | yes: id, DOI and abstract, via the export API | viscosity given as a parameter; no derivation | free. The abstract says only that the construction is "consistent with the effective velocity transformation". |
+| Antonelli–Spirito, *On the compactness of finite energy weak solutions to the quantum Navier–Stokes equations*, arXiv:1512.07496 | yes: id and abstract | viscosity given | free. The effective velocity is used to remove the third-order terms. |
+| Chen–Zhao, arXiv:2204.06196 | yes: abstract | viscosity given | free. The abstract treats the case "ν ≠ ε" and calls ν = ε the earlier case, which is therefore a special point and not forced. |
+| Jüngel, SIAM J. Math. Anal. 42 (2010) 1025 (memo row L4) | **no**: no arXiv id found via the export API | viscosity added as a model term | unverified. The memo's L4 summary came from the abstract only. |
+| Brull–Méhats, ZAMM 90 (2010) 219 | **no**: 0 hits via the export API | a Chapman–Enskog expansion of a quantum BGK (relaxation) model, with relaxation time τ. This is the irreversible input, **from memory, unverified**. | unverified |
+
+The citations are not yet in the bibliography: ingestion needs arxiv.org or another source, and the qou library process. No PDFs were fetched.
+
+**Exact check** (pre-registered; `computations/probes/qns_effective_velocity/`).
+- *Main probe, 1D, target in velocity form:* **Q1–Q3 FAIL, Q4–Q5 PASS.** The predictions came from the L4 summary: a = ν, κ′ = κ − ν²/2 for the viscous term (ν/n)∂ₓ(n uₓ). They are wrong. With a = ν the ν² terms cancel, and the Bohm coefficient does not move: w_t + w wₓ + hₓ = κB + ν φₓ wₓ. The Laplacian form ν u_xx of `def:q-navier-stokes` closes for no a ≠ 0 (Q4).
+- *Exploratory scan, pre-registered after that failure; both sides conservative; viscous forms ∂ₓ(n fₓ), ∂ₓₓ(n f), n f_xx:* exactly **one** pair closes. The original ν∂ₓ(n uₓ) maps to a target with density diffusion (ν/2) n_xx and viscous term (ν/2)∂ₓₓ(n w), under w = u + (ν/2)∂ₓ log n, with **κ′ = κ − ν²/2**. S1 PASS. S2 FAIL: the predicted shifts were ±ν and ±2ν; the actual shift is ν/2.
+
+**What the check says about N75.**
+- At the Madelung value κ = 2D², D = ħ/(2m), the Bohm term cancels (κ′ = 0) exactly at ν = 2D = ħ/m.
+- At that point the new density diffusion and the new viscosity are both ν/2 = D = ħ/(2m), which is the N75 value.
+- So the effective-velocity map is one exact mechanism by which "viscosity = Nelson's D" appears: it is the special point where the map removes the dispersive third-order term and turns the Madelung system into a viscous Euler system with diffusive continuity.
+- It does **not** derive N75. In every verified source κ and ν are independent parameters, and κ′ = 0 is a point chosen in that plane, not forced. The irreversibility also enters by hypothesis: the viscous term is given, or comes from a relaxation model in the unverified Brull–Méhats source. This agrees with §3b.
+
+**m = 1 warning (owner's standing rule).** The special point lands on D = ħ/(2m), which is ν_q = ħ_q/2 in the owner chart. Anti-fit audit: the point is located by κ′ = 0, a condition imposed on the parameter pair, and which coefficient equals D depends on which term is read as "the viscosity" (2D in the original, D after the map). Nothing here forces the ratio. This is the same identity as the Euclidean Cole–Hopf route (§0a, `prop:euclidean-cole-hopf-viscosity`), now in the compressible, real-time-viscous setting.
+## 3d. The curvature term on the state bundle (2027-01-01; owner card "a b c", step 3)
+
+**Normalisation.** `categorical-reeb-derivation-su2` identifies SU(2) with the **unit** three-sphere in ℂ². Its left-invariant orthonormal frame has [eᵢ, eⱼ] = 2 εᵢⱼₖ eₖ, so Ric = 2g. (Ric = ½g belongs to radius 2, where [eᵢ, eⱼ] = εᵢⱼₖ eₖ; that was a slip in an earlier message, corrected by swarm manager #2.) Δ_q in `def:q-navier-stokes` is d_qδ_q + δ_q d_q with the owner sign, that is, the vector Laplacian grad div − curl curl, which is minus the Hodge Laplacian.
+
+**Exact check** (pre-registered; `computations/probes/qns_curvature_term/`). It uses generic component functions in a left-invariant frame on ℝ⁴, with general structure constant c.
+- **v1 FAIL.** Its quaternionic fields had the opposite orientation, [Xᵢ, Xⱼ] = −2εᵢⱼₖXₖ. The frame self-check C0 failed, and C1–C3 failed as a consequence.
+- **v2 PASS C0–C4.** It changes only the frame sign, with the predictions unchanged.
+- C1 (Weitzenböck): Δ_q v = Δ_rough v − Ric(v), with Ric = (c²/2) g.
+- C2: ∇·(∇v + ∇vᵀ − ⅔(div v) g) = Δ_rough v + Ric(v) + ⅓ grad div v = Δ_q v + 2 Ric(v) + ⅓ grad div v.
+- C3, unit sphere and div v = 0: ρ⁻¹∇·σ_q at constant ρ equals **ν_q(Δ_q v + 2Ric(v)) = ν_q Δ_q v + 4ν_q v** against the Hodge (owner-sign) Laplacian, and ν_q Δ_rough v + 2ν_q v against the rough Laplacian.
+- C4: if "SU(2) covariant derivative" is read as the flat left-trivialised connection, the extra term has first order: a torsion term c·εᵢⱼₖ eₖvᵢ, not a curvature term. Then the sentence "differs by curvature terms" would misname it.
+
+**Which connection ∇_A is (checked 2027-01-01, at swarm manager #2's request).** In the corpus ∇_A is the covariant derivative of an SU(2) gauge connection A: `brane-fluid` says "The SU(2) connection A defines the velocity field v = ∇_A S", and the mass-endomorphism blocks give ∇_A curvature F_A (`topological-mass-holonomy`, `mi-sw-abelianisation-cartan`). It is not the flat left-trivialisation, so the torsion reading (C4) does not apply, and "curvature terms" is the right name. Commuting ∇_{A,i} past ∇_{A,j} in the stress divergence gives the base Ricci term plus gauge-curvature terms in F_A acting on v. The exact 2ν_q Ric(v) = 4ν_q v above is the special case in which A is the Levi-Civita connection of the unit S³. For a general A the extra terms also contain F_A.
+
+**Open for the owner (no page text without a card).** The remark's sentence is correct for the Levi-Civita reading, and the difference is exactly 2ν_q Ric(v) = 4ν_q v. Possible follow-ups, each needing a card: name the term; state which connection ∇_A is; or leave the sentence as it is.
+
 ## 4. Side observations (no edits made; owner-gated)
 
 1. **Sign of the viscous term.** `def:q-navier-stokes` writes `+½(1−q⁻¹)Δ_q v`

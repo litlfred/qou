@@ -1,5 +1,8 @@
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Every subgroup of order 24 in `S₅` is a point stabiliser
 
@@ -71,7 +74,8 @@ theorem fixes_point_of_card (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈
       exact ⟨g * k, H.mul_mem hg hk, rfl⟩
     · rintro ⟨k, hk, hkj⟩
       refine ⟨g⁻¹ * k, H.mul_mem (H.inv_mem hg) hk, ?_⟩
-      rw [Perm.mul_apply, hkj, Perm.inv_apply_self]
+      rw [Perm.mul_apply, hkj]
+      exact Equiv.symm_apply_apply g _
   have hsub : ∀ g ∈ H, g ∈ setStab O := fun g hg => by
     simp only [setStab, mem_filter, mem_univ, true_and]; exact hpres g hg
   have h0 : (0 : Fin 5) ∈ O := by

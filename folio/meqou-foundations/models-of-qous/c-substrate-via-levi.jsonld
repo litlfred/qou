@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-c-aether-via-levi",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:c-aether-via-levi",
+  "kind": "remark",
+  "title": "Archimedean aether via the Levi form",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-instanton",
+    "papers/meqou-foundations/blocks/ex-self-dual-curvature"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-aether-parameter",
+  "tags": [
+    "substrate",
+    "levi-form",
+    "archimedean"
+  ],
+  "text": "c-substrate-via-levi.md",
+  "provenance": "authored"
+}

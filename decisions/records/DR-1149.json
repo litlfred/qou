@@ -4,9 +4,9 @@
   "status": "raised",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N48: Reopened: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows f…",
+  "title": "N48: Reopened: in the endless close packing, the contacts of a nucleon are kept by the point reflection of its Borromean rings.",
   "decides": "Can named choice N48 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N48: Reopened: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows four different spin–isospin states on every tetrahedron](#prop:four-states-on-every-close-packing). It is [equivalent to a simpler choice](#prop:straight-contacts-force-fcc): in the endless close packing, every contact is matched by the opposite one.",
+  "statement": "N48: Reopened: in the endless close packing, the contacts of a nucleon are kept by the point reflection of its Borromean rings. This is a choice. The reflection [takes each of the three rings to itself and keeps its direction](#prop:borromean-point-reflection-fcc), so every contact is matched by the opposite one, and [the nucleon sites lie on the FCC lattice](#prop:straight-contacts-force-fcc). That contacts respect the shape of the nucleon is not derived: every close-packed stacking has the same density \\cite{hales2017} and [allows four different spin–isospin states on every tetrahedron](#prop:four-states-on-every-close-packing).",
   "topics": [
     "named-choices",
     "reopened"
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L51",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L51"
+      "ref": "folio/meqou-foundations/introduction/intro-named-choices.md#L51",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/meqou-foundations/introduction/intro-named-choices.md#L51"
     }
   ],
   "history": [
@@ -46,15 +46,22 @@
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Raise",
       "note": "DR-3470; issue #21015"
+    },
+    {
+      "at": "2026-12-28",
+      "transition": "clean",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "reworded, DR-3644; issue #21336"
     }
   ],
   "extensions": {
-    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "register": "folio/meqou-foundations/introduction/intro-named-choices.md",
     "order": 46,
     "groupCell": "",
     "group": "Reopened",
     "idCell": ":defterm[N48]{#named-choice-n48}",
-    "statementCell": "**Reopened**: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows four different spin–isospin states on every tetrahedron](#prop:four-states-on-every-close-packing). It is [equivalent to a simpler choice](#prop:straight-contacts-force-fcc): in the endless close packing, every contact is matched by the opposite one.",
+    "statementCell": "**Reopened**: in the endless close packing, the contacts of a nucleon are kept by the point reflection of its Borromean rings. This is a choice. The reflection [takes each of the three rings to itself and keeps its direction](#prop:borromean-point-reflection-fcc), so every contact is matched by the opposite one, and [the nucleon sites lie on the FCC lattice](#prop:straight-contacts-force-fcc). That contacts respect the shape of the nucleon is not derived: every close-packed stacking has the same density \\cite{hales2017} and [allows four different spin–isospin states on every tetrahedron](#prop:four-states-on-every-close-packing).",
     "restsOnCell": "—",
     "ids": [
       "N48"
@@ -63,11 +70,11 @@
     "epic": "qou-nt00"
   },
   "context": "Reopened by DR-3470: the earlier closure used an argument that holds for every close packing.",
-  "summary": "N48: Reopened: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows f…",
+  "summary": "N48: Reopened: in the endless close packing, the contacts of a nucleon are kept by the point reflection of its Borromean rings.",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L51",
+  "targetLabel": "folio/meqou-foundations/introduction/intro-named-choices.md#L51",
   "tags": {
     "roles": [
       "adjudicator",

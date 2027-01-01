@@ -3,26 +3,14 @@
  "owner": "2026-12-13 add QA to check for open audit dodging",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "alias": 25,
+  "alias": 23,
   "export": 0,
-  "open-hide": 567,
-  "location": 940
+  "open-hide": 384,
+  "location": 932
  },
  "files": {
-  "lean/BraidKnotOctonion/BondChiralitySixStrand/Core.lean": {
-   "open-hide": 4
-  },
-  "lean/BraidKnotOctonion/ClosureUnseen.lean": {
-   "open-hide": 2
-  },
   "lean/BraidKnotOctonion/JimboImageTower.lean": {
    "alias": 1
-  },
-  "lean/BraidKnotOctonion/KirbyLinkingMatrix.lean": {
-   "open-hide": 3
-  },
-  "lean/BraidKnotOctonion/KirbyModularChainSurgery.lean": {
-   "open-hide": 7
   },
   "lean/BraidKnotOctonion/KirbyPlumbingTree.lean": {
    "open-hide": 2
@@ -51,29 +39,14 @@
   "lean/BraidKnotOctonion/TLKernelThresholdThree.lean": {
    "alias": 1
   },
-  "lean/BraidKnotOctonion/Topology/Surface/SeifertMatrix.lean": {
-   "alias": 1
-  },
   "lean/BraidKnotOctonion/WtraceTwistedPositivity.lean": {
    "open-hide": 8
-  },
-  "lean/HeckeTemperleyLieb/Bialternant.lean": {
-   "open-hide": 5
-  },
-  "lean/MathlibExt/BlockSchurDirichlet.lean": {
-   "open-hide": 4
   },
   "lean/MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean": {
    "open-hide": 17
   },
   "lean/MathlibExt/RegTraceMatrix.lean": {
    "open-hide": 2
-  },
-  "lean/MathlibExt/RepresentationTheory/SymFiveStandard.lean": {
-   "open-hide": 16
-  },
-  "lean/QCalculus/GaroufalidisWheelerSlash.lean": {
-   "open-hide": 22
   },
   "lean/QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
    "open-hide": 4
@@ -86,10 +59,6 @@
   },
   "lean/QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
    "alias": 1
-  },
-  "lean/QOU/BraidsAndKnots/GLnResidues.lean": {
-   "alias": 1,
-   "open-hide": 15
   },
   "lean/QOU/BraidsAndKnots/HeckeS3BringBridge.lean": {
    "alias": 1
@@ -115,9 +84,6 @@
   "lean/QOU/BringsSurface/HermitianSquarePositivity.lean": {
    "open-hide": 9
   },
-  "lean/QOU/BringsSurface/PatchLocality.lean": {
-   "open-hide": 2
-  },
   "lean/QOU/BringsSurface/SeminormalHermitian.lean": {
    "open-hide": 13
   },
@@ -137,7 +103,7 @@
    "open-hide": 3
   },
   "lean/QOU/Confinement/PimsnerPopaGap.lean": {
-   "open-hide": 5
+   "open-hide": 3
   },
   "lean/QOU/Confinement/QBetaChiralityReduction.lean": {
    "open-hide": 3
@@ -151,35 +117,14 @@
   "lean/QOU/Core/FeffermanFibreSourceObstruction.lean": {
    "open-hide": 2
   },
-  "lean/QOU/Core/FormalPeriods.lean": {
-   "open-hide": 2
-  },
   "lean/QOU/Core/KohnoAssemblyGL.lean": {
    "alias": 1
   },
   "lean/QOU/Core/KohnoThm128Tq.lean": {
    "open-hide": 2
   },
-  "lean/QOU/Core/MatrixPolynomialConj.lean": {
-   "open-hide": 5
-  },
-  "lean/QOU/Core/MobiusDivisionRing.lean": {
-   "open-hide": 14
-  },
-  "lean/QOU/Core/NSymSlotDerivation.lean": {
-   "open-hide": 14
-  },
   "lean/QOU/Core/SDPStrongDuality.lean": {
    "open-hide": 10
-  },
-  "lean/QOU/FluidDynamics/KMOThreeDRGauge.lean": {
-   "open-hide": 16
-  },
-  "lean/QOU/FluidDynamics/q_ns_lagrange_square.lean": {
-   "open-hide": 11
-  },
-  "lean/QOU/GrobnerShirshov/FlagPanelQuadratic.lean": {
-   "open-hide": 5
   },
   "lean/QOU/MassTheory/Backing/BorromeanH4CategoricalDerivation.lean": {
    "open-hide": 6
@@ -202,26 +147,14 @@
   "lean/QOU/MassTheory/KohnoComparison.lean": {
    "open-hide": 1
   },
-  "lean/QOU/MassTheory/MTower/ContactSpectralFunctional.lean": {
-   "open-hide": 4
-  },
-  "lean/QOU/MassTheory/MTower/GluedModes.lean": {
-   "open-hide": 10
-  },
   "lean/QOU/MassTheory/MTower/HalfRatioState.lean": {
    "open-hide": 1
-  },
-  "lean/QOU/MassTheory/MTower/LogDetSubmodular.lean": {
-   "open-hide": 2
   },
   "lean/QOU/MassTheory/RaLDeterminant.lean": {
    "open-hide": 4
   },
   "lean/QOU/MassTheory/RaLSymplectic.lean": {
    "open-hide": 3
-  },
-  "lean/QOU/MassTheory/TensorPictureGenerator.lean": {
-   "open-hide": 13
   },
   "lean/QOU/MassTheory/TetraplecticNahmQuadraticClassification.lean": {
    "open-hide": 4
@@ -243,9 +176,6 @@
   },
   "lean/QOU/Nuclear/NPHookProjection.lean": {
    "open-hide": 4
-  },
-  "lean/QOU/Nuclear/NucleonFlavourTypedLetters.lean": {
-   "open-hide": 1
   },
   "lean/QOU/Nuclear/NucleonSpectralVariety.lean": {
    "open-hide": 2
@@ -297,9 +227,6 @@
   },
   "lean/QOU/StandardModel/QuarkWordMassDeterminant.lean": {
    "open-hide": 2
-  },
-  "lean/QOU/StandardModel/SpinorMinkowski.lean": {
-   "open-hide": 1
   },
   "lean/QOU/Transcendental/Audit/OldVolumeCarriersRefuted/NotIrrationalVol41.lean": {
    "location": 1
@@ -719,12 +646,6 @@
    "location": 1
   },
   "lean/QOU/Transcendental/BringsSurface/OhtsukiKappaDependence.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/BringsSurface/ScratchZeta5/GaussSum5Reduced.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/BringsSurface/ScratchZeta5/Zeta5Reductions.lean": {
    "location": 1
   },
   "lean/QOU/Transcendental/BringsSurface/WeilZeta/CastelnuovoSeveriBound.lean": {
@@ -1522,9 +1443,6 @@
   "lean/QOU/Transcendental/MassTheory/HyperbolicManifoldVolume.lean": {
    "location": 1
   },
-  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeIndependence.lean": {
-   "location": 1
-  },
   "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeMeasure/HypVolumeComplEqZero.lean": {
    "location": 1
   },
@@ -1700,9 +1618,6 @@
    "location": 1
   },
   "lean/QOU/Transcendental/MassTheory/VolumeIndependenceAudit/NotSingleVolumeIrrational.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/MassTheory/VolumeTranscendental/VolTranscendentalImpIrrational.lean": {
    "location": 1
   },
   "lean/QOU/Transcendental/MassTheory/ZagierCaseCDifferentialEquation/IsCompactSQ.lean": {
@@ -1939,9 +1854,6 @@
   "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/ExistsPoint.lean": {
    "location": 1
   },
-  "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HeightCyl.lean": {
-   "location": 1
-  },
   "lean/QOU/Transcendental/MathlibExt/DoubleCylinderHomology/HeightIncl.lean": {
    "location": 1
   },
@@ -2024,9 +1936,6 @@
    "location": 1
   },
   "lean/QOU/Transcendental/MathlibExt/EdgeLoops/PointOfVertices.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/MathlibExt/EdgeLoops/PushVertices.lean": {
    "location": 1
   },
   "lean/QOU/Transcendental/MathlibExt/EdgeLoops/SimplexSectionMap.lean": {
@@ -2474,12 +2383,6 @@
    "location": 1
   },
   "lean/QOU/Transcendental/MathlibExt/RealizationAttach/PreHomotopyMem.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialApply.lean": {
-   "location": 1
-  },
-  "lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialBoundary.lean": {
    "location": 1
   },
   "lean/QOU/Transcendental/MathlibExt/RealizationAttach/RadialZero.lean": {
@@ -3147,9 +3050,6 @@
   },
   "lean/QOU/Transcendental/Zeta/WeilPositivity/RhOfWeilPositivity.lean": {
    "location": 1
-  },
-  "lean/ToricConicOpt/SDPDuality.lean": {
-   "open-hide": 3
   },
   "mass-endomorphism/hecke-branching-trace-decomposition.lean": {
    "open-hide": 3

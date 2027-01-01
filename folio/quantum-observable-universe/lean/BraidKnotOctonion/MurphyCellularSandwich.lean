@@ -1,5 +1,8 @@
 import BraidKnotOctonion.MurphyCellularGramRef
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The sandwich rule and the generation of the cell module
 
@@ -206,7 +209,9 @@ theorem action_formula_cell (p : Nat.Partition (n + 1)) (w y x : cellModule K q 
   rw [Submodule.coe_smul, Submodule.coe_smul_of_tower, hx, hw, gram_apply K q p y x hy hx,
     ← Submodule.Quotient.mk_smul, ← Submodule.Quotient.mk_smul, smul_eq_mul]
   refine (Submodule.Quotient.eq (idealAboveL K q p)).2 ?_
-  simpa [mul_assoc] using action_formula K q p a b c
+  have h := action_formula K q p a b c
+  simp only [mul_assoc] at h ⊢
+  exact h
 
 /-- **Generation.** An `H`-submodule of `S^λ` containing an `x` with `⟨y, x⟩` a unit for some
 `y` is all of `S^λ`. -/

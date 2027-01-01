@@ -1,0 +1,6 @@
+Let $\beta$ be a braid on $m$ strands, orient each component of its closure, and give each strand the sign $\pm 1$ of its component. The *total winding* of the closure around the braid axis is the sum $w$ of these signs. Let $\mathcal{A} = \bigoplus_{k \in \mathbb{Z}} \mathcal{A}_k$ be a ring graded by torus weight, and let $\alpha_{\neq 0}$ be the part of $\alpha$ of non-zero weight, as in the :refterm[weight decomposition]{#meqou-foundations:weight-decomposition}.
+
+1. The winding $w$ has the parity of $m$. So for odd $m$ it is non-zero, for every braid and every orientation.
+2. Attach to each strand an element of $\mathcal{A}$ whose weight is the sign of the strand, and let $\alpha$ be their product. If $\alpha \neq 0$, then $\alpha_{\neq 0} = 0$ if and only if $w = 0$.
+3. For the closure $T(2,n)$ of $\sigma_0^n \in B_2$, an orientation with $w = 0$ exists if and only if $n$ is even, that is, if and only if $T(2,n)$ is a [link and not a knot](#prop:fermion-boson-knot-link). It is then one of the two antiparallel orientations.
+4. Let $\pi$ be the permutation of the strands, and let $t_{ij} \in \mathcal{A}$ have weight $w_i - w_j$, as representative functions have under the adjoint action of the torus. Then for every labelling $c$ of the strands the product of the $t_{c(k)\,c(\pi k)}$ over all strands $k$ has weight zero.

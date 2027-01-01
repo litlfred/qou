@@ -19,6 +19,8 @@ noncomputable def circ (z : ℂ) : Circle :=
   if h : z = 0 then 1 else ⟨z * (‖z‖ : ℂ)⁻¹, mem_sphere_zero_iff_norm.2 (by
     rw [norm_mul, norm_inv, Complex.norm_real, norm_norm, mul_inv_cancel₀ (norm_ne_zero_iff.2 h)])⟩
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 theorem coe_circ {z : ℂ} (h : z ≠ 0) : (circ z : ℂ) = z * (‖z‖ : ℂ)⁻¹ := by
   rw [circ, dif_neg h]
 
