@@ -493,6 +493,20 @@
         },
         "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
         "evidence": "Remediated weight-identification-consequences.md:5: fixed cinquefoil torus knot T_{2,5} (genus 2, not Solomon's-seal link T_{2,4}) and framed the 2g homology rank alignment without claiming an unconstructed isomorphism."
+      },
+      {
+        "field_hash": {
+          "md": "58db01bbf59e",
+          "ts": "aed34ea32004"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1-review-fix",
+          "version": "v1"
+        },
+        "reviewed_tree": "a6766f016123cc67196ea0711f4726f20c0c5f78",
+        "evidence": "Corrected Z_5 representation statement: faithful rational irrep has dimension 4 over Q and splits into two 2D real irreducibles over R (or Q(sqrt(5))); no superlatives."
       }
     ],
     "trap-nonspeakable": [

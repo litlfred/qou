@@ -582,6 +582,20 @@
         },
         "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
         "evidence": "Remediated gram-matrix-spectral-connection.md: eliminated all ~15 spaced em-dashes across the block."
+      },
+      {
+        "field_hash": {
+          "md": "1548acbfee62",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1-review-fix",
+          "version": "v1"
+        },
+        "reviewed_tree": "a6766f016123cc67196ea0711f4726f20c0c5f78",
+        "evidence": "Reconciled G_{lambda,mu} = delta_{lambda,mu} y_lambda d_lambda and C^circ_{dim_q} consistently with thm:frobenius-codim-universal; no em-dashes, superlatives, meta-commentary, or closing aphorism."
       }
     ],
     "trap-triples": [
@@ -647,6 +661,20 @@
         },
         "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
         "evidence": "Remediated gram-matrix-spectral-connection.md: replaced the closing slogan with an accurate statement of how the filtered Gram blocks organise E_0^{p,*} pairings and off-diagonal couplings."
+      },
+      {
+        "field_hash": {
+          "md": "1548acbfee62",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1-review-fix",
+          "version": "v1"
+        },
+        "reviewed_tree": "a6766f016123cc67196ea0711f4726f20c0c5f78",
+        "evidence": "Reconciled G_{lambda,mu} = delta_{lambda,mu} y_lambda d_lambda and C^circ_{dim_q} consistently with thm:frobenius-codim-universal; no em-dashes, superlatives, meta-commentary, or closing aphorism."
       }
     ],
     "trap-meta-commentary": [
@@ -695,6 +723,20 @@
         },
         "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
         "evidence": "Remediated gram-matrix-spectral-connection.md: removed all in-place self-corrections and meta-commentary; put hz^2 + z directly into the H_3 Gram matrix with G_{ij} = tau(b_i b_j) and stated quotient inversion cleanly."
+      },
+      {
+        "field_hash": {
+          "md": "1548acbfee62",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1-review-fix",
+          "version": "v1"
+        },
+        "reviewed_tree": "a6766f016123cc67196ea0711f4726f20c0c5f78",
+        "evidence": "Reconciled G_{lambda,mu} = delta_{lambda,mu} y_lambda d_lambda and C^circ_{dim_q} consistently with thm:frobenius-codim-universal; no em-dashes, superlatives, meta-commentary, or closing aphorism."
       }
     ],
     "trap-thesis-restatement": [
@@ -777,6 +819,20 @@
         },
         "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
         "evidence": "Remediated gram-matrix-spectral-connection.md: removed unproved superlatives ('sharpest statement in this remark', 'every statement above stands unchanged', 'single algebraic object', 'equivalent to computing all pages')."
+      },
+      {
+        "field_hash": {
+          "md": "1548acbfee62",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1-review-fix",
+          "version": "v1"
+        },
+        "reviewed_tree": "a6766f016123cc67196ea0711f4726f20c0c5f78",
+        "evidence": "Reconciled G_{lambda,mu} = delta_{lambda,mu} y_lambda d_lambda and C^circ_{dim_q} consistently with thm:frobenius-codim-universal; no em-dashes, superlatives, meta-commentary, or closing aphorism."
       }
     ],
     "trap-nonspeakable": [
