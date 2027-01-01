@@ -46,7 +46,6 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import time
-from math import factorial
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -92,7 +91,7 @@ def _y_lambda_numeric(n: int) -> dict[tuple, mp.mpf]:
         prod = 1
         for h in hs:
             prod *= h
-        f_lam = factorial(n) // prod
+        f_lam = int(sp.factorial(n)) // prod
         Z = Z + s_vals_num[sh] * f_lam
     return {sh: mp.mpf(str((s_vals_num[sh] / Z).evalf(50))) for sh in shapes}
 
@@ -246,14 +245,14 @@ def main() -> int:
         },
     )
 
-    out_path = builder.save()
+    out_path = builder.save({"q0Anchor": "proton"})
 
     print(f"\n✓ {len(rows)} atomic rows checked", file=sys.stderr)
     for row, total_y, div_pct in row_divs:
         print(f"  {row['atom']} (n={row['n_strands']}): "
               f"H_n partitions={row['h_3a_partition_count']}, "
-              f"Σ y={float(total_y):.6f}, "
-              f"div vs H_3={float(div_pct):+.4f}%",
+              f"Σ y={mp.nstr(total_y, 7)}, "
+              f"div vs H_3={mp.nstr(div_pct, 6)}%",
               file=sys.stderr)
     print(f"  Wrote {out_path}", file=sys.stderr)
 

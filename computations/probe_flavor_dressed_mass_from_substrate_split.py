@@ -144,7 +144,7 @@ def main() -> int:
             name="mu_d_minus_mu_u_identity_form",
             computed=mu_d_minus_u,
             expected=M_N / 3 * hbar_q ** 2 * h_q * two_q * skein,
-            tolerance=1e-40,
+            tolerance="1e-40",
             unit="MeV",
             source=(
                 "μ_d − μ_u = (M_N/3)·ℏ²·h·[2]·q(q²+1)/(q⁴+1), the "
@@ -155,7 +155,7 @@ def main() -> int:
             name="substrate_identity_holds",
             computed=sub_factor,
             expected=sub_factor_identity,
-            tolerance=1e-40,
+            tolerance="1e-40",
             source=(
                 "(q−1)²(1−q⁻⁴)/3 = (1/3)·ℏ_q²·h_q·[2]_q "
                 "(algebraic identity, prop statement)"
@@ -165,7 +165,7 @@ def main() -> int:
             name="substrate_bound_MeV",
             computed=bound,
             expected="3.88",
-            tolerance=1e-2,
+            tolerance="1e-2",
             unit="MeV",
             source=(
                 "thm:flavor-mass-splitting-bound upper bound "
@@ -176,7 +176,7 @@ def main() -> int:
             name="slack_ratio_one_third_times_skein",
             computed=slack_ratio,
             expected=slack_closed,
-            tolerance=1e-40,
+            tolerance="1e-40",
             source=(
                 "slack ratio = (μ_d−μ_u)/(M_N·ℏ²·h·[2]) = "
                 "(1/3)·(q^½+q^−½)/(q+q⁻¹) (slack-ratio identity)"

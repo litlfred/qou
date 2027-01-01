@@ -183,8 +183,9 @@ def main() -> int:
         })
         sign_str = "POS" if int(sign_u2) > 0 else ("NEG" if int(sign_u2) < 0 else "ZERO")
         match_str = "MISMATCH" if not sign_matches_c2 else "match"
-        print(f"  {name:<8}{float(qq_2):>14.6e}{int(sign_qq2):>8}{float(sum_Dw_2):>18.10f}"
-              f"{float(u2_coef):>16.6e}{sign_str+' '+match_str:>18}")
+        from mpmath import nstr as _nstr
+        print(f"  {name:<8}{_nstr(qq_2, 7):>14s}{int(sign_qq2):>8}{_nstr(sum_Dw_2, 11):>18s}"
+              f"{_nstr(u2_coef, 7):>16s}{sign_str+' '+match_str:>18}")
 
     print()
     print("=" * 88)
