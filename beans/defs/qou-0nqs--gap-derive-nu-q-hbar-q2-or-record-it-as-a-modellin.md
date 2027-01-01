@@ -2,11 +2,11 @@
 # qou-0nqs
 $schema: bean/1.0.0
 title: 'GAP: derive nu_q = hbar_q/2 or record it as a modelling choice'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T15:52:43Z
-updated_at: 2026-12-31T23:45:00Z
+updated_at: 2027-01-01T04:30:00Z
 parent: qou-qrrb
 targets:
     - 'rem:schrodinger-jet-coaction'
@@ -40,3 +40,9 @@ q-navier-stokes.md introduces nu_q = (1 - q^-1)/2 in the equation; q-navier-stok
 2026-12-31T22:50Z (session_01EucfRm6SxmV46zcaaJMjVb): COMPLETED. PR #22245 merged, merge commit 1cf403b2ef3686305949beee0e39a619be8fdfdf. Result: folio/meqou-foundations/introduction/intro-named-choices.md row N75 "Viscosity reading" (uncounted identification; exact in the Euclidean sign, an identification in real time; q-NS results with nu_q > 0 cite it as a hypothesis), owner taps "A Uncounted identification (Recommended)" then "A Uncounted, scoped (Recommended)". The derivation status is in rem:q-navier-stokes-viscosity, prop:viscosity-half-not-forced and prop:euclidean-cole-hopf-viscosity. Follow-ups: the hypothesis wording in the q-NS result blocks, and the double viscous term (qou-ep3y item 2, awaiting the owner card).
 
 2026-12-31T23:45Z (session_01EucfRm6SxmV46zcaaJMjVb): REOPENED (status todo) on the swarm manager's AGENTS.md rule 13a check: N75 is an adopted identification, so a bean whose subject is deriving nu_q may not be closed because the value was recorded. Results on main: PR #22315 (merge 596b64cc863eb0d9803c17f5c11300cbfc1e1767), owner tap "A Those six (Recommended)": conj:q-ns-wellposedness, conj:q-ns-nonlinear-uniqueness, conj:critical-exponent, conj:regularity-breakdown and def:qns-unit-layers carry the sentence "Here nu_q is read as a viscosity through the identification N75, which this statement uses as a hypothesis."; prop:kelvin-dispersion-derivation carries a variant. PR #22295 (merge 0c3f2fe4849309c5519530800e4cdcbfc828fa51) leaves one viscous term nu_q Delta_q v in def:q-navier-stokes. STILL MISSING to close by derivation: (a) a real-time mechanism that makes Nelson's D dissipative (the Madelung fluid is dispersive; only the Euclidean sign gives nu = D exactly, prop:euclidean-cole-hopf-viscosity); (b) an intrinsic reason for the chart factor hbar_q (one Reeb step, c_q = 1) that is not a unit convention. If either is derived, N75 moves from identification to proposition. Literature leads in docs/audits/2026-11-30-qns-nu-q-derivation-options.md (Nelson, Kirkwood, KMO). Not claimed.
+
+2027-01-01 (session_01EucfRm6SxmV46zcaaJMjVb): CLAIMED for owner card "a b c" (relayed by swarm manager #2), three steps, each a DRAFT PR with no page change:
+1. #22375: Lean QOU.FluidDynamics.ReversibleViscosityNoGo (additive groups, axioms propext only). A trajectory whose reversal solves the same equation has a zero viscous term (no 2-torsion). The Madelung parities are checked. Scope: closed systems only (no bath, coarse-graining or averaging). Memo section 3b.
+2. #22378: effective-velocity probe. Pre-registered Q1-Q3 FAIL: the prediction from memory of Juengel was wrong. The exploratory scan finds one closing pair: nu d_x(n u_x) maps to (nu/2) d_xx(n w), with diffusion nu/2 and kappa' = kappa - nu^2/2. At the Madelung kappa = 2D^2 the Bohm term cancels at nu = 2D, where the new diffusion and viscosity equal D (m=1 WARNING: a special point in a free (kappa, nu) plane, so it does not derive N75). Literature: Antonelli-Spirito 1605.03510 and 1512.07496, and Chen-Zhao 2204.06196, verified (nu free). Juengel 2010 and Brull-Mehats 2010 unverified (arxiv.org blocked). Memo section 3c.
+3. #22380: curvature term. Unit S^3, Ric = 2g. The stress divergence is Delta_q v + 2 Ric(v) + (1/3) grad div v, so the difference is 4 nu_q v against the owner-sign Laplacian (probe v2 PASS; v1 FAIL on frame orientation, kept). Flat-connection reading: a torsion term. Memo section 3d.
+Still missing to close: see the 2026-12-31T23:45Z entry. Step 1 shows the real-time term needs an irreversible input, and step 2 shows the literature supplies one only by hypothesis.
