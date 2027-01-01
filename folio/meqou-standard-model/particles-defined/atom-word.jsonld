@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "Atom word via Gröbner normal form, and its branch links",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-confinement-level",
     "papers/meqou-standard-model/blocks/lem-pn-crossing-trace-average",
     "papers/meqou-standard-model/blocks/def-borromean-baryon"
   ],
