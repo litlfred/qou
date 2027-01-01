@@ -397,6 +397,7 @@ export default chapter({
         "atom-word-remark",
         "atom-word-exists",
         "inter-nucleon-channel-color-tube",
+        "inter-nucleon-channel-color-tube-reading",
         "atom-word-exists-proof",
         "atom-word-unique",
         "atom-word-unique-proof",

@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Cyclotomic depth-3 dimension synthesis: $(K - 3)/2$ at every prime $K \\geq 5$",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-two-filtration-bridge-general",
+    "papers/meqou-standard-model/blocks/def-two-filtration-bridge-general",
     "papers/meqou-standard-model/blocks/prop-cyclotomic-dimension-upper-bound"
   ],
   "proofs": [

@@ -141,7 +141,7 @@
         "tbl:palindromicity-orbital-type-table2-data"
       ]
     },
-    "conj:phi-q-aj-machinery-identification": {
+    "rem:phi-q-aj-machinery-identification": {
       "derived": [
         "rem:phi-q-aj-machinery-identification-details"
       ],

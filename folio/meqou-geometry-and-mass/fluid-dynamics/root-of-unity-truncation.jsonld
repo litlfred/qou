@@ -5,21 +5,25 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-root-of-unity-truncation",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:root-of-unity-truncation",
-  "kind": "conjecture",
-  "title": "Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation",
+  "label": "prop:root-of-unity-truncation",
+  "kind": "proposition",
+  "title": "Truncation of the representation category at roots of unity",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-vorticity-lower-bound",
     "papers/meqou-foundations/blocks/prop-q-laplacian-spectral-tower",
-    "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-verlinde"
+    "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-modular",
+    "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-verlinde",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "cites": [
-    "references/verlinde1988"
+    "references/verlinde1988",
+    "references/reshetikhin-turaev1990",
+    "references/kirbymelvin1991",
+    "references/bakalovkirillov2001"
   ],
   "tags": [
     "root-of-unity",
@@ -29,7 +33,6 @@
     "regularity",
     "accumulation-point"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.root_of_unity_truncation_conditional",
   "text": "root-of-unity-truncation.md",
   "provenance": "authored"
 }

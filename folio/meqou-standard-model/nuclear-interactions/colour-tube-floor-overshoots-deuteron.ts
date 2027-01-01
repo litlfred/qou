@@ -4,9 +4,9 @@ export default remark({
   label: "rem:colour-tube-floor-overshoots-deuteron",
   title:
     "The colour-tube selection rule cannot supply the interface tilt: a category error, corroborated by a family floor above the deuteron",
-  interprets: "conj:inter-nucleon-channel-color-tube",
+  interprets: "def:inter-nucleon-channel-color-tube",
   uses: [
-    "conj:inter-nucleon-channel-color-tube",
+    "def:inter-nucleon-channel-color-tube",
     "prop:interface-band-between-isospin-weights",
   ],
   tags: [

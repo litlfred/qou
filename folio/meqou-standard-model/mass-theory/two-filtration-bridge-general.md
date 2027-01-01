@@ -1,8 +1,4 @@
-*This conjecture assigns a depth $d_{\mathrm{II}}(\lambda)$ to every partition $\lambda$ of any $n$.
-It is conditional: it rests on an unproved matching of the transposing involution
-$\#$ on $H_n(q)$ with orientation reversal on periods. The :refterm[bar involution]{#meqou-foundations:bar-involution}
-itself fixes every $e_\lambda$ and does not separate $\lambda$ from
-$\lambda'$.*
+*This definition records a choice of the model, not a derived statement: it assigns a depth $d_{\mathrm{II}}(\lambda)$ to every partition $\lambda$ of any $n$ by the bar class of $\lambda$. The :refterm[bar involution]{#meqou-foundations:bar-involution} itself fixes every $e_\lambda$ and does not separate $\lambda$ from $\lambda'$; the transposing involution $\#$ on $H_n(q)$ does.*
 
 *What is proved.* [Cell-depth filtration of $Z(H_n(q))$](#prop:cellular-depth-filtration),
 item 4, is the provable core: under two named hypotheses (H-match: $\#$ is
@@ -11,13 +7,11 @@ orientation reversal acts on depth-$d$ periods by $(-1)^d$), odd-depth
 components vanish on self-conjugate cells and are antisymmetric under
 $\lambda\leftrightarrow\lambda'$. It does not give the values $2$ and $3$,
 which need a further non-vanishing.
-The boxed formula below is a definition by cases. The content of this
-conjecture is the existence of a realisation for which it is non-degenerate.
+That this depth is the iterated-integral depth of matching periods, through some realisation, is a reading, discussed in [the argument](#rem:two-filtration-bridge-general-argument).
 
-**Statement**
+**Definition**
 
-For every partition $\lambda$ (of any $n \geq 1$), the iterated-integral depth
-depends only on the **bar-class** of $\lambda$:
+For every partition $\lambda$ (of any $n \geq 1$), the depth depends only on the **bar class** of $\lambda$:
 
 $$
   \boxed{\;
@@ -30,7 +24,7 @@ $$
   \;}
 $$
 
-**Corollaries**
+**Consequences**
 
 **Scope**: the small-cases table at $n \leq 4$ is a comparison (the
 cell-to-knot assignment there is chosen, not derived), so it does not
@@ -38,8 +32,8 @@ cell-to-knot assignment there is chosen, not derived), so it does not
 [Cell-depth filtration of $Z(H_n(q))$](#prop:cellular-depth-filtration).
 
 **Corollary for the depth correspondence**:
-- For each self-conjugate cell, its depth-2 row is conditional on this
- conjecture (with Bloch–Suslin and the per-knot volume conjecture
+- For each self-conjugate cell, its depth-2 row uses this definition
+ together with the reading above (and Bloch–Suslin and the per-knot volume conjecture
  where available).
 - For each chiral pair, its depth-3 row has no known witness. The
  Chern–Simons invariant is [odd under orientation reversal](#meqou-geometry-and-mass:prop:hyperbolic-cs-orientation-sign) but has [depth 2](#meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume), so it does not fill the row, and (H-parity) fails on it.

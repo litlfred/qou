@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
     "papers/meqou-standard-model/blocks/rem-hoefsmit-scattering-pipeline",
     "papers/meqou-foundations/blocks/def-quantum-planck-constant",
-    "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",
+    "papers/meqou-geometry-and-mass/blocks/prop-root-of-unity-truncation",
     "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure"
   ],
   "cites": [

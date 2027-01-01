@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The colour-tube selection rule cannot supply the interface tilt: a category error, corroborated by a family floor above the deuteron",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-inter-nucleon-channel-color-tube",
+    "papers/meqou-standard-model/blocks/def-inter-nucleon-channel-color-tube",
     "papers/meqou-standard-model/blocks/prop-interface-band-between-isospin-weights"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-inter-nucleon-channel-color-tube",
+  "interprets": "papers/meqou-standard-model/blocks/def-inter-nucleon-channel-color-tube",
   "tags": [
     "colour-tube",
     "deuteron",

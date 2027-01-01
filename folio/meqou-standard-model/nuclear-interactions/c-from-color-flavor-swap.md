@@ -1,4 +1,4 @@
-**Conditional on [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube).**
+**Conditional on [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#def:inter-nucleon-channel-color-tube).**
 *Within the QOU framework, charge conjugation $C$ acts as the **flavor swap on color sheets** that exchanges each quark flavor with its antimatter-conjugate:*
 
 $$
@@ -9,7 +9,7 @@ $$
   \end{cases}
 $$
 
-*applied independently to each of the three color sheets of every nucleon-coloured braid strand. The :refterm[proton]{#categorical-proton} flavor triple $(u, u, d)$ maps to $(\bar u, \bar u, \bar d)$ (the antiproton); the :refterm[neutron]{#categorical-neutron} flavor triple $(u, d, d)$ maps to $(\bar u, \bar d, \bar d)$ (the antineutron). $C$ is an involution ($C^2 = \mathrm{id}$) and commutes with the color-tube weighted averaging of [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube).*
+*applied independently to each of the three color sheets of every nucleon-coloured braid strand. The :refterm[proton]{#categorical-proton} flavor triple $(u, u, d)$ maps to $(\bar u, \bar u, \bar d)$ (the antiproton); the :refterm[neutron]{#categorical-neutron} flavor triple $(u, d, d)$ maps to $(\bar u, \bar d, \bar d)$ (the antineutron). $C$ is an involution ($C^2 = \mathrm{id}$) and commutes with the color-tube weighted averaging of [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#def:inter-nucleon-channel-color-tube).*
 
 **Separating $C$ from the CPT composite**
 
@@ -25,7 +25,7 @@ On Markov traces, the bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigm
 
 **The conjectural content**
 
-The proposition relies on the color-sheet flavor structure posited in the conjecture [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube). Specifically:
+The proposition relies on the color-sheet flavor structure posited in the conjecture [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#def:inter-nucleon-channel-color-tube). Specifically:
 
 1. **C is well-defined.** The flavor-content map $(F_1, F_2) \mapsto (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) = W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
 2. **C is an involution.** Each color sheet flips back to its original flavor under two applications.
@@ -41,7 +41,7 @@ When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry o
 
 **The hypothesis in summary**
 
-The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) = W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the Markov trace of the bar-involution factoring as $\mathrm{tr} \circ (C \circ P \circ T)$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube) is established.
+The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) = W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the Markov trace of the bar-involution factoring as $\mathrm{tr} \circ (C \circ P \circ T)$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#def:inter-nucleon-channel-color-tube) is established.
 
 **Downstream consequence**
 
@@ -51,9 +51,9 @@ The matter/antimatter sheet structure on Bring's surface ([Color tube fibers](..
 
 At the 50-digit aether deformation parameter $q_0$, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant across all sixteen nucleon pairs in $\{p, n, \bar p, \bar n\}$, in both the diagonal two-dimensional Hecke representation and a non-diagonal conjugate of it, with the $\epsilon$ and $W$ tensors invariant entry by entry under the uniform specialization $W = 1/9$ while the closed form of $W$ remains open.
 
-The statement is conjectural only for as long as [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube) and the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber-action conjecture remain open; establishing both makes it unconditional.
+The statement is conjectural only for as long as [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#def:inter-nucleon-channel-color-tube) and the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber-action conjecture remain open; establishing both makes it unconditional.
 
 **Cross-references**
 
-- Upstream class: [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube)
+- Upstream class: [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#def:inter-nucleon-channel-color-tube)
 - [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/braids-and-knots/bar-involution.md)—the bar-involution = CPT composite identification on Markov traces

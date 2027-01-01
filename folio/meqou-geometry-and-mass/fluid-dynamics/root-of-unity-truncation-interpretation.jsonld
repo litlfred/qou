@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Vortex-core aspect ratio versus contact twist at collision",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",
+    "papers/meqou-geometry-and-mass/blocks/rem-root-of-unity-truncation-fluid-reading",
     "papers/meqou-geometry-and-mass/blocks/prop-core-levi-form"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-root-of-unity-truncation-fluid-reading",
   "text": "root-of-unity-truncation-interpretation.md",
   "provenance": "authored"
 }
