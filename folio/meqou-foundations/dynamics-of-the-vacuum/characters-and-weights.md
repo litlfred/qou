@@ -1,0 +1,13 @@
+*Let $R$ be a commutative ring and $q$ a unit of $R$.*
+
+1. *(Characters) Suppose $q^2 - 1$ is not a zero divisor. For every $k \ge 1$, the algebra maps $\mathcal{O}_q(SL_k) \to R$ are the diagonal tuples $(t_1, \dots, t_k)$ with $t_1 \cdots t_k = 1$, and convolution is the product of tuples. For $k = 1$ there is only one. For $k \ge 2$ and $R \neq 0$ the statement fails at $q = 1$ and at $q = -1$.*
+2. *(Weights) The tuple $t$ acts on the fundamental comodule by $e_a \mapsto t_a e_a$.*
+
+*For items 3 and 4, let $Y_1, \dots, Y_r$ have [degrees](#def:strand-degree) $k_1, \dots, k_r$, let $L$ be a [line](#def:strand-degree), and let $x_1, \dots, x_r$ be integers. A* weight *consists of integer exponents of $t_1, \dots, t_{k_i}$ for each $i$, up to adding one number to all exponents of the same $i$, together with an integer, the charge. The basis state $a$ of $Y_i \otimes L^{\otimes x_i}$ has the weight of $t_a$ and the charge $x_i$. Assume that the exterior states of $Y_1 \otimes L^{\otimes x_1} \oplus \dots \oplus Y_r \otimes L^{\otimes x_r}$ have a basis indexed by the subsets of the $k_1 + \dots + k_r$ basis states, and that the weight of a subset is the sum of the weights of its elements. A state is even or odd as its subset has an even or an odd number of elements.*
+
+3. *(Duality of weights) A subset with $j_i$ states of $Y_i$ has charge $\sum x_i j_i$. Suppose $x_i \neq 0$ whenever $k_i = 1$. Then the weights of the even states are, with multiplicity, the negatives of those of the odd states if and only if $\sum k_i$ is odd and $\sum k_i x_i = 0$. If $\sum k_i$ is even and positive, the weights of the even states are, with multiplicity, their own negatives if and only if $\sum k_i x_i = 0$, and the same holds for the odd states.*
+4. *(Empty and full) The empty state has weight zero. The full state has charge $\sum k_i x_i$ and no other weight. The two weights agree if and only if $\sum k_i x_i = 0$.*
+
+For two strands the exterior states [split](#prop:exterior-states-of-a-sum) into products of the exterior powers of each, so the assumption is about one strand at a time. Weights that are negatives of each other, with multiplicity, are necessary for a duality of comodules. They are not claimed to be sufficient.
+
+**Reading.** The definite states of a [fundamental strand](#def:fundamental-object) are labelled by its weights: the $k$ coordinate characters $t \mapsto t_a$ of the torus of tuples. These are characters of the symmetry of the strand. Nothing is claimed about characters of the aether, which has the same coalgebra and another product. A crossing of two strands keeps the total character; it need not keep the characters of the two strands apart.

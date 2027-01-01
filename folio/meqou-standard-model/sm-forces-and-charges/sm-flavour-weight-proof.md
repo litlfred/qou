@@ -1,0 +1,3 @@
+*The duality.* Both $V$ and $W$ have degree at least two, so the [duality of weights](#meqou-foundations:prop:characters-and-weights) applies to all $x$ and $y$. The total degree $3 + 2 = 5$ is odd, and the condition that remains is $3x + 2y = 0$.
+
+*The formula.* The number of filled states of $V$ is $n_0 + n_1$, so the charge of the state is $-2m\,i + 3m\,(n_0 + n_1)$. In units of $6m$ this is $Y = -\tfrac{i}{3} + \tfrac12 (n_0 + n_1)$. Adding $T_3 = \tfrac12 (n_0 - n_1)$ cancels $n_1$ and leaves $n_0 - \tfrac{i}{3}$. This is $(n_0 - \tfrac12) + (\tfrac12 - \tfrac{i}{3})$, which is the claim. The cancellation is special to degree two: $V$ has one state besides the up state, and $T_3$ counts it with the opposite sign. $\square$

@@ -100,4 +100,13 @@ theorem rest_values : (3 - 2 * 0 = (3 : ℤ)) ∧ (3 - 2 * 1 = (1 : ℤ)) ∧ (3
 theorem flavour_odd {A : Type*} [Ring A] {c d : Fin 2 → A} (h : MathlibExt.FillEmpty.Fermi c d) :
     MathlibExt.FillEmpty.weight c d = c 0 * d 0 + c 1 * d 1 - 1 := h.weight_two
 
+/-- **The flavour weight of the sixteen states** (`cor:sm-flavour-weight`). The second part is multiplied by `12 m`: with
+`Y = charge / (6 m)` and `T₃ = (n₀ - n₁) / 2` it says `Y + T₃ = (n₀ - 1/2) + (1 - 2 i / 3) / 2`. -/
+theorem flavour_weight_from_strands :
+    (∀ x y : ℤ, (evens (single deg (chg x y))).map Neg.neg = odds (single deg (chg x y)) ↔ 3 * x + 2 * y = 0) ∧
+    ∀ (m : ℤ) (s : Finset (Single deg)),
+      2 * ((wt (single deg (chg (-2 * m) (3 * m))) s).2 + 3 * m * (occ deg s up - occ deg s down)) =
+        6 * m * (2 * occ deg s up - 1) + 2 * m * (3 - 2 * level deg s 0) :=
+  ⟨matter_dual_antimatter_iff, charge_eq_flavour_add⟩
+
 end QOU.StandardModel.FlavourWeightFromStrands

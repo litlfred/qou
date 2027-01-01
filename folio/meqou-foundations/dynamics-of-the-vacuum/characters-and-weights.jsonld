@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-characters-and-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:characters-and-weights",
+  "kind": "proposition",
+  "title": "Characters and weights of charged strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-exterior-states-of-a-sum",
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-characters-and-weights"
+  ],
+  "cites": [
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "exterior-power",
+    "charge",
+    "character",
+    "weight"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqMat.characters_and_weights",
+  "text": "characters-and-weights.md",
+  "provenance": "authored"
+}
