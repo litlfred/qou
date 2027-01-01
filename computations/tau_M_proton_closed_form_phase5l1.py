@@ -293,6 +293,9 @@ def _save_silent_witness(_wb):
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0AnchorReason"] = "evaluates closed-form proton Markov trace T(B_p, q_0) at proton-pinned Q_50_DIGIT_STR"
+    _payload["q0Value"] = Q_50_DIGIT_STR
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

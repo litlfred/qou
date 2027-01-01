@@ -86,7 +86,7 @@ RULES: list[tuple[str, str]] = [
     (r"Hellmann–Feynman|Hartree–Thomas|Second-Harmonic", "PAIR WIN SKEW"),
     (r"^Level-crossing-saturated|Cubic Strutinsky|^Shared-\$\(A-4\)|Landé–Nordheim|[Aa]tlas [Ww]eld", "SKEW"),
     (r"Davies–Nix", "-"),
-    (r"^(Old version: )?(Heavy cohort|Extended 24)", "PROL"),
+    (r"^(Old version: )?(Heavy cohort|Extended 24|`?238U`? \+ Fröman Prolate|`?210Po`? \+ 30-Subshell)", "PROL"),
     (r"^Colour-tube arm|topological regime splice|^Otsuka", "TUBE EDGE HOM"),
     (r"Half-Twist Dihedral", "HOM LADDER BONUS"),
     (r"half-twist edge share", "EUNIT"),
