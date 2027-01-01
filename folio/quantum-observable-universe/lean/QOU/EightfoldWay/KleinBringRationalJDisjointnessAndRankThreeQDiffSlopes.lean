@@ -25,9 +25,11 @@ formalisation attacking Standard Model Wall 6 (`#15335`, extending `#15275`, `#1
      Tate invariants `(b₂, b₄, b₆, b₈, c₄, c₆, Δ)` and the universal syzygy `c₄³ - c₆² = 1728 Δ`.
    - Computes exact cleared `c₄`, `c₆`, `Δ`, and negative rational `j = c₄³ / Δ < 0` (`j_den * c₄³ = j_num * Δ`)
      for Klein's genus-3 quartic Complex-Multiplication elliptic quotient `49a1`
-     (`Jac(Σ₃) ~ E_Klein³`, `j = -3375 = -15³`) and Bring's genus-4 curve conductor-50 elliptic
-     quotients (`Jac(Σ₄) ~ E_{50a}³ × E_{50b}`): `50a1` (`j = -25/2`), Riera–Rodríguez `50b`
-     (`y² = (x + 2)(x² + 1)`, `j = -64/25`), and `50a3` (`j = -121945/32`).
+     (`Jac(Σ₃) ~ E_Klein³`, `j = -3375 = -15³`) and three further curves
+     (Bring's genus-4 curve has, over ℚ, `Jac(Σ₄) ~ E_{50a}⁴` for the P4 model, Braden–Disney-Hogg
+     Prop. 4.5): `50a1` (`j = -25/2`), the
+     conductor-320 curve `y² = (x + 2)(x² + 1)` (`j = -64/25`), and a conductor-50 curve in class `50b`,
+     the twist of class `50a` by `ℚ(√5)` (`j = -121945/32`).
    - **Obstruction 1A (Sign & `1728` Interval Obstruction):** Over `[IsStrictOrderedRing R]`, every
      Weierstrass / real split-nome Tate curve with `Δ > 0` (`0 < q_T < 1`) satisfies
      `c₄³ ≥ 1728 Δ > 0` (and truncated positive-nome Tate products `Δ_M(q_T) = q_T ∏_{m=1}^M (1 - q_T^m)^{24} > 0`
@@ -35,7 +37,7 @@ formalisation attacking Standard Model Wall 6 (`#15335`, extending `#15275`, `#1
      colour spectral elliptic curve `E_q(s)` (`j = 256 P₄(s)³ / N₁₂(s)`) satisfies
      `32 P₄(s) = (8 s² + 2 s - 5)² + 3 (2 s - 1)² + 36 > 0` and `N₁₂(s) > 0` for **all** `s : R`.
      Hence both `j(E_{q_T}) ≥ 1728 > 0` and `j(E_q(s)) > 0` are strictly disjoint from every
-     negative rational `j = nJ / dJ < 0` (including all four Klein and Bring quotients).
+     negative rational `j = nJ / dJ < 0` (including all four Klein, Bring, conductor-320 and class-`50b` curves).
    - **Obstruction 1B (Local Cosmic Patch-Variation Obstruction vs Quadratic Aether Extension):**
      Across locally varying cosmic patches `q(x) > 1`, any constant `q`-independent rational
      `j(E_Σ) = nJ / dJ` can intersect the cleared Laurent modular locus `dJ (q² + 744 q + 196884) = nJ q`
@@ -77,10 +79,10 @@ Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` e
 companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 
 -- Ref: [klein1879] F. Klein, Math. Ann. 14 (1879), 428–471
--- Ref: [riera-rodriguez1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992), 179–200
--- Ref: [braden-northover2012] H. W. Braden & T. P. Northover, SIGMA 8 (2012), 065
+-- Ref: [riera-rodriguez-1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992), 179–200
+-- Ref: [braden-northover-2012] H. W. Braden & T. P. Northover, SIGMA 8 (2012), 065
 -- Ref: [rsz2013] J.-P. Ramis, J. Sauloy & C. Zhang, Astérisque 355 (2013)
--- Ref: [garoufalidis-le2005] S. Garoufalidis & T. T. Q. Lê, Invent. Math. 161 (2005), 579–615
+-- Ref: [garoufalidis-le-2005] S. Garoufalidis & T. T. Q. Lê, Geom. Topol. 9 (2005), 1253–1293
 -/
 
 namespace QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes
@@ -130,22 +132,23 @@ def kleinQuartic49a1 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, -1, 0, -2, -1⟩
 
 /-- Bring's genus-4 curve (`S₅`) conductor-50 elliptic quotient `50a1`
-(`y² + x y + y = x³ - x - 2`, multiplicity-3 factor in `Jac(Σ₄) ~ E_{50a}³ × E_{50b}`). -/
+(`y² + x y + y = x³ - x - 2`, over ℚ, `Jac(Σ₄) ~ E_{50a}⁴`). -/
 def bringQuotient50a1 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, 0, 1, -1, -2⟩
 
-/-- Bring's genus-4 curve Riera–Rodríguez conductor-`50b` elliptic quotient
-(`y² = (x + 2)(x² + 1) = x³ + 2 x² + x + 2`, Riera–Rodríguez 1992). -/
+/-- Conductor-320 elliptic curve (the declaration name keeps its historical `50b`)
+(`y² = (x + 2)(x² + 1) = x³ + 2 x² + x + 2`); it is not a quotient of Bring's curve. -/
 def bringRieraRodriguez50b {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨0, 2, 0, 1, 2⟩
 
-/-- Bring's genus-4 curve conductor-50 elliptic quotient `50a3`
+/-- Conductor-50 elliptic curve in isogeny class `50b` (twist of class `50a` by `ℚ(√5)`; the
+declaration name keeps its historical `50a3`)
 (`y² + x y + y = x³ + x² - 3 x + 1`). -/
 def bringQuotient50a3 {R : Type*} [CommRing R] : WeierstrassCurve R :=
   ⟨1, 1, 1, -3, 1⟩
 
 /-- **Exact Cleared Weierstrass Invariants & Negative Rational `j`-Invariants of Klein (`Σ₃`) and
-Bring (`Σ₄`) Elliptic Quotients (`#15335`).**
+Bring (`Σ₄`) Elliptic Quotients and Two Further Curves (`#15335`).**
 Over every `[CommRing R]`:
 1. `kleinQuartic49a1`: `c₄ = 105`, `c₆ = 1323`, `Δ = -343 = -7³`, `1 · c₄³ = (-3375) · Δ` (`j = -3375 = -15³`);
 2. `bringQuotient50a1`: `c₄ = 25`, `c₆ = 1475`, `Δ = -1250 = -2 · 5⁴`, `2 · c₄³ = (-25) · Δ` (`j = -25/2`);
@@ -258,10 +261,10 @@ private theorem wall6ColourDisc12_pos
   linarith
 
 /-- **Obstruction 1A (`#15335`): Real Split-Tate (`j ≥ 1728 > 0`) and Colour Spectral Curve (`E_q`,
-`j > 0`) Disjointness from Every Negative Rational `j = nJ / dJ < 0` (Klein `49a1` & Bring `50a/50b`).**
+`j > 0`) Disjointness from Every Negative Rational `j = nJ / dJ < 0` (Klein `49a1`, Bring `50a`, conductor-320 and class-`50b` curves).**
 Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for every negative rational target
-`(nJ, dJ)` with `nJ < 0 < dJ` (instantiating immediately to Klein `49a1` `(-3375, 1)` and Bring
-`50a1` `(-25, 2)`, `50b/RR` `(-64, 25)`, `50a3` `(-121945, 32)`):
+`(nJ, dJ)` with `nJ < 0 < dJ` (instantiating immediately to Klein `49a1` `(-3375, 1)`, Bring
+`50a1` `(-25, 2)`, the conductor-320 curve `(-64, 25)` and the class-`50b` curve `(-121945, 32)`):
 1. Every Weierstrass / real split-nome Tate curve `W` with `0 < W.disc` satisfies
    `1728 * W.disc ≤ W.c4 ^ 3` and `dJ * W.c4 ^ 3 ≠ nJ * W.disc`;
 2. For every real split nome `0 < qT < 1` and truncation depth `M : ℕ`,
@@ -271,52 +274,18 @@ Over any `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for every negat
    `0 < wall6ColourDisc12 s`, and `dJ * (256 * (wall6ColourP4 s) ^ 3) ≠ nJ * wall6ColourDisc12 s`. -/
 theorem split_tate_and_colour_curve_disjoint_from_negative_rational_j
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {nJ dJ qT : R} (hnJ : nJ < 0) (hdJ : 0 < dJ)
-    (hqT_pos : 0 < qT) (hqT_lt1 : qT < 1) (M : Nat) (s : R) :
+    {nJ dJ : R} (hnJ : nJ < 0) (hdJ : 0 < dJ) :
     (∀ W : WeierstrassCurve R, 0 < W.disc →
       1728 * W.disc ≤ W.c4 ^ 3 ∧ dJ * W.c4 ^ 3 ≠ nJ * W.disc) ∧
-    (0 < tateDiscPartial qT M ∧
+    (∀ (qT : R), 0 < qT → qT < 1 → ∀ (M : Nat),
+      0 < tateDiscPartial qT M ∧
       1 ≤ tateE4Partial qT M ∧
       dJ * (tateE4Partial qT M) ^ 3 ≠ nJ * tateDiscPartial qT M) ∧
-    (0 < wall6ColourP4 s ∧
+    (∀ s : R,
+      0 < wall6ColourP4 s ∧
       0 < wall6ColourDisc12 s ∧
       dJ * (256 * (wall6ColourP4 s) ^ 3) ≠ nJ * wall6ColourDisc12 s) := by
   have h1 : (0 : R) < 1 := zero_lt_one
-  have hpow_bounds : ∀ k : Nat, 0 < qT ^ (k + 1) ∧ qT ^ (k + 1) < 1 := by
-    intro k
-    induction k with
-    | zero => simpa using ⟨hqT_pos, hqT_lt1⟩
-    | succ r ih =>
-      rw [pow_succ]
-      refine ⟨mul_pos ih.1 hqT_pos, ?_⟩
-      have hm : qT ^ (r + 1) * qT < 1 * 1 :=
-        mul_lt_mul ih.2 (le_of_lt hqT_lt1) hqT_pos (le_of_lt h1)
-      simpa only [mul_one] using hm
-  have htate_disc_pos : ∀ k : Nat, 0 < tateDiscPartial qT k := by
-    intro k
-    induction k with
-    | zero => simpa [tateDiscPartial] using hqT_pos
-    | succ r ih =>
-      simp only [tateDiscPartial]
-      have hsub : 0 < 1 - qT ^ (r + 1) := sub_pos.mpr (hpow_bounds r).2
-      exact mul_pos ih (pow_pos hsub 24)
-  have htate_e4_ge1 : ∀ k : Nat, 1 ≤ tateE4Partial qT k := by
-    intro k
-    induction k with
-    | zero => simp [tateE4Partial]
-    | succ r ih =>
-      simp only [tateE4Partial]
-      have hnat_nn : (0 : R) ≤ ((r + 1 : Nat) : R) := Nat.cast_nonneg (r + 1)
-      have hterm_nn : 0 ≤ 240 * ((r + 1 : Nat) : R) ^ 3 * qT ^ (r + 1) :=
-        mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hnat_nn 3))
-          (le_of_lt (hpow_bounds r).1)
-      linarith
-  have hp4_pos : 0 < wall6ColourP4 s := by
-    have h32 := wall6ColourP4_times_32_sum_of_squares s
-    have hsq1 : 0 ≤ (8 * s ^ 2 + 2 * s - 5) ^ 2 := sq_nonneg _
-    have hsq2 : 0 ≤ (2 * s - 1) ^ 2 := sq_nonneg _
-    linarith
-  have hn12_pos : 0 < wall6ColourDisc12 s := wall6ColourDisc12_pos s
   refine ⟨?_, ?_, ?_⟩
   · intro W hW
     have hsyz : W.c4 ^ 3 - W.c6 ^ 2 = 1728 * W.disc := W.c4_cubed_sub_c6_sq
@@ -326,16 +295,73 @@ theorem split_tate_and_colour_curve_disjoint_from_negative_rational_j
     have hlhs_pos : 0 < dJ * W.c4 ^ 3 := mul_pos hdJ hc4_pos
     have hrhs_neg : nJ * W.disc < 0 := mul_neg_of_neg_of_pos hnJ hW
     exact ⟨hge, ne_of_gt (lt_trans hrhs_neg hlhs_pos)⟩
-  · have hdp := htate_disc_pos M
+  · intro qT hqT_pos hqT_lt1 M
+    have hpow_bounds : ∀ k : Nat, 0 < qT ^ (k + 1) ∧ qT ^ (k + 1) < 1 := by
+      intro k
+      induction k with
+      | zero => simpa using ⟨hqT_pos, hqT_lt1⟩
+      | succ r ih =>
+        rw [pow_succ]
+        refine ⟨mul_pos ih.1 hqT_pos, ?_⟩
+        have hm : qT ^ (r + 1) * qT < 1 * 1 :=
+          mul_lt_mul ih.2 (le_of_lt hqT_lt1) hqT_pos (le_of_lt h1)
+        simpa only [mul_one] using hm
+    have htate_disc_pos : ∀ k : Nat, 0 < tateDiscPartial qT k := by
+      intro k
+      induction k with
+      | zero => simpa [tateDiscPartial] using hqT_pos
+      | succ r ih =>
+        simp only [tateDiscPartial]
+        have hsub : 0 < 1 - qT ^ (r + 1) := sub_pos.mpr (hpow_bounds r).2
+        exact mul_pos ih (pow_pos hsub 24)
+    have htate_e4_ge1 : ∀ k : Nat, 1 ≤ tateE4Partial qT k := by
+      intro k
+      induction k with
+      | zero => simp [tateE4Partial]
+      | succ r ih =>
+        simp only [tateE4Partial]
+        have hnat_nn : (0 : R) ≤ ((r + 1 : Nat) : R) := Nat.cast_nonneg (r + 1)
+        have hterm_nn : 0 ≤ 240 * ((r + 1 : Nat) : R) ^ 3 * qT ^ (r + 1) :=
+          mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hnat_nn 3))
+            (le_of_lt (hpow_bounds r).1)
+        linarith
+    have hdp := htate_disc_pos M
     have he4 := htate_e4_ge1 M
     have he4_pos : 0 < (tateE4Partial qT M) ^ 3 := pow_pos (lt_of_lt_of_le h1 he4) 3
     have hlhs_pos : 0 < dJ * (tateE4Partial qT M) ^ 3 := mul_pos hdJ he4_pos
     have hrhs_neg : nJ * tateDiscPartial qT M < 0 := mul_neg_of_neg_of_pos hnJ hdp
     exact ⟨hdp, he4, ne_of_gt (lt_trans hrhs_neg hlhs_pos)⟩
-  · have hlhs_pos : 0 < dJ * (256 * (wall6ColourP4 s) ^ 3) :=
+  · intro s
+    have hp4_pos : 0 < wall6ColourP4 s := by
+      have h32 := wall6ColourP4_times_32_sum_of_squares s
+      have hsq1 : 0 ≤ (8 * s ^ 2 + 2 * s - 5) ^ 2 := sq_nonneg _
+      have hsq2 : 0 ≤ (2 * s - 1) ^ 2 := sq_nonneg _
+      linarith
+    have hn12_pos : 0 < wall6ColourDisc12 s := wall6ColourDisc12_pos s
+    have hlhs_pos : 0 < dJ * (256 * (wall6ColourP4 s) ^ 3) :=
       mul_pos hdJ (mul_pos (by norm_num) (pow_pos hp4_pos 3))
     have hrhs_neg : nJ * wall6ColourDisc12 s < 0 := mul_neg_of_neg_of_pos hnJ hn12_pos
     exact ⟨hp4_pos, hn12_pos, ne_of_gt (lt_trans hrhs_neg hlhs_pos)⟩
+
+/-- **Non-vacuity witness over discrete `R = ℤ` (`qou-ub6z`).** Instantiating
+`split_tate_and_colour_curve_disjoint_from_negative_rational_j` on `R = ℤ` at Klein `49a1`'s
+negative target `(nJ, dJ) = (-3375, 1)` applies directly to `W = ⟨0, 0, 0, -1, 0⟩`
+(`y² = x³ - x`, `disc = 64 > 0`, `c₄ = 48`) in Item 1 and to every `s : ℤ` in Item 3. -/
+theorem split_tate_and_colour_curve_disjoint_int_nonvacuous :
+    let W : WeierstrassCurve ℤ := ⟨0, 0, 0, -1, 0⟩
+    0 < W.disc ∧
+    (1728 * W.disc ≤ W.c4 ^ 3 ∧ (1 : ℤ) * W.c4 ^ 3 ≠ (-3375 : ℤ) * W.disc) ∧
+    (∀ s : ℤ,
+      0 < wall6ColourP4 s ∧
+      0 < wall6ColourDisc12 s ∧
+      (1 : ℤ) * (256 * (wall6ColourP4 s) ^ 3) ≠ (-3375 : ℤ) * wall6ColourDisc12 s) := by
+  have h := split_tate_and_colour_curve_disjoint_from_negative_rational_j
+    (R := ℤ) (nJ := -3375) (dJ := 1) (by decide) (by decide)
+  have hW : (0 : ℤ) < (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve ℤ).disc := by
+    dsimp [WeierstrassCurve.disc, WeierstrassCurve.b2, WeierstrassCurve.b4,
+      WeierstrassCurve.b6, WeierstrassCurve.b8]
+    decide
+  exact ⟨hW, h.1 ⟨0, 0, 0, -1, 0⟩ hW, h.2.2⟩
 
 /-- Quadratic aether extension polynomial `X² - δ X + 1` (`k_{q(x)} = k[X]/(X² - δ(x) X + 1)`,
 `δ(x) = q(x) + q(x)⁻¹`). -/
@@ -1040,7 +1066,7 @@ class RankThreeQDiffStokesSlopePremise (R : Type*) [CommRing R] where
 
 /-- **Statement bundle for `thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes`.**
 1. Universal syzygy `c₄³ - c₆² = 1728 Δ` and the exact `(c₄, Δ)` with cleared negative `j` of the
-   Klein `49a1` and Bring `50a1`, `50b`, `50a3` quotients over every `[CommRing R]`;
+   Klein `49a1` and Bring `50a1` quotients, the conductor-320 curve and the class-`50b` curve over every `[CommRing R]`;
 2. over every strict linearly ordered commutative ring: `c₄³ ≥ 1728 Δ > 0` and disjointness for
    `Δ > 0` Weierstrass models and truncated split-nome Tate products; the sum-of-squares identity
    `32 P₄(s) = (8s² + 2s - 5)² + 3(2s - 1)² + 36`, `P₄ > 0`, `N₁₂ > 0` and colour-curve disjointness;
@@ -1147,7 +1173,8 @@ theorem klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement :
       klein_and_bring_elliptic_quotients_negative_rational_j R
     exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
   · intro R _ _ _ nJ dJ qT hnJ hdJ hqT0 hqT1 M s
-    exact split_tate_and_colour_curve_disjoint_from_negative_rational_j hnJ hdJ hqT0 hqT1 M s
+    have h := split_tate_and_colour_curve_disjoint_from_negative_rational_j hnJ hdJ
+    exact ⟨h.1, h.2.1 qT hqT0 hqT1 M, h.2.2 s⟩
   · intro R _ _ _ q1 qi1 q2 qi2 q3 nJ dJ hq1 hq12 hq23 hinv1 hinv2 hdJ
     obtain ⟨hA, -, -, -, hD, hP, -⟩ :=
       patch_variation_obstruction_and_aether_quadratic_extension (nJ := nJ)

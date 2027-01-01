@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "englert-brout1964",
+  "type": "article-journal",
+  "title": "Broken Symmetry and the Mass of Gauge Vector Mesons",
+  "author": [
+    {
+      "family": "Englert",
+      "given": "F."
+    },
+    {
+      "family": "Brout",
+      "given": "R."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "13",
+  "issue": "9",
+  "page": "321-323",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.13.321",
+  "URL": "https://doi.org/10.1103/PhysRevLett.13.321",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

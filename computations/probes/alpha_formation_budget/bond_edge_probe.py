@@ -17,11 +17,12 @@ for _p in ("tools/qou-substrate/python", "computations", "computations/probes/al
 import mpmath as mp  # noqa: E402
 from alpha_decay_n126_qalpha_probe import (  # noqa: E402
     AME_JSON_PATH, M_PI_CHARGED_MEV, NUBASE2020_ALPHA_EMITTERS, gamow_wkb_half_life_s,
-    load_ame2020_by_za, solve_form_b_alpha_inv)
+    load_ame2020_by_za, solve_form_c_alpha_inv)
 from soft_edge_probe import DPS, PHASE, SHARP, root, sqrt_quad  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 
 
@@ -51,7 +52,7 @@ def shape(x: mp.mpf, ball: mp.mpf, d: mp.mpf) -> mp.mpf:
 
 def main() -> int:
     with mp.workdps(DPS):
-        alpha = 1 / solve_form_b_alpha_inv(q_at(dps=DPS))
+        alpha = 1 / solve_form_c_alpha_inv(q_at(dps=DPS))
         c = codata("speed of light in vacuum").value
         hc = codata("Planck constant").value / (2 * mp.pi) * c / codata("elementary charge").value * mp.mpf(10) ** 9
         c_fm = c * mp.mpf(10) ** 15
@@ -126,8 +127,8 @@ def main() -> int:
                                               "ratio_212_210": mp.nstr(need["212Po"] / po210_ten[0], 6)},
                "checks": {k: bool(v) for k, v in checks.items()}}
         (_HERE / "bond-edge.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1))
+            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
         return 0
 
 if __name__ == "__main__":

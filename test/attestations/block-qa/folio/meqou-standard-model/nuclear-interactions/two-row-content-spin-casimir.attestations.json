@@ -1,0 +1,78 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/two-row-content-spin-casimir",
+    "path": "folio/meqou-standard-model/nuclear-interactions/two-row-content-spin-casimir"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4b1777eee387",
+          "ts": "eac3dfe11f18",
+          "lean": "80dd6b720974",
+          "lean_statement": "165bf0e31748"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0fc58f9ecc7529aa195ce494c9461980099937d0",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `TwoRowSpinDuality.jm_spectral` (b), `casimir_eq_smul` with `K_E`, `K_F`, `commutator` (a), `jm_injective` (c); the sum over the boxes of a Young diagram is `TwoRowContentSum.sum_cells_qp_eq_jm`. The duality is a hypothesis in Lean (`TwoRowJimboData`), and is used in the text only."
+      },
+      {
+        "field_hash": {
+          "md": "130175bfa96f",
+          "ts": "eac3dfe11f18",
+          "lean": "80dd6b720974",
+          "lean_statement": "165bf0e31748"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.Nuclear.TwoRowSpinDuality.jm_spectral) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "84787e655a27",
+          "ts": "58ade78b7c26",
+          "lean": "80dd6b720974",
+          "lean_statement": "165bf0e31748"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fee2da2b9a5de3bae92550cba17e7b334a9257f3",
+        "evidence": "Compared statement, proof and Lean again after this change, which only links the paper's own proof of quantum Schur-Weyl duality in an explanatory sentence outside the statement.  Lean jm_spectral is identity (b) for b <= a over a commutative ring with q a unit; casimir_eq_smul is (a) and jm_injective is (c), as stated."
+      },
+      {
+        "field_hash": {
+          "md": "d5171d51060a",
+          "ts": "8032876f0b96",
+          "lean": "80dd6b720974",
+          "lean_statement": "165bf0e31748"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

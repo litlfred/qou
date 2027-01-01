@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-nonabelian-koszul-and-generic-strand-pullback",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nonabelian-koszul-and-generic-strand-pullback",
+  "kind": "proof",
+  "title": "List-polynomial shift induction, natural-number cover cancellation, non-commutative Hecke expansion, and cleared beta-slope inequalities",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-nonabelian-koszul-and-generic-strand-pullback"
+  ],
+  "leanRef": "qou:QOU.Core.NonAbelianKoszulAsymptoticFreedomAndDarkBaryonBridge.nonabelian_koszul_and_generic_strand_pullback_package",
+  "leanVerified": true,
+  "text": "nonabelian-koszul-and-generic-strand-pullback-proof.md",
+  "provenance": "authored"
+}

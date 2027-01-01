@@ -19,6 +19,7 @@ theorem kzGen3_braid (c : ℂ) (t : ℝ) :
     kzGen3 c t 0 * kzGen3 c t 1 * kzGen3 c t 0 = kzGen3 c t 1 * kzGen3 c t 0 * kzGen3 c t 1 := by
   have h := Hecke.σ_braid (K := ℂ) (q := qOf t) (qi := (qOf t)⁻¹) (n := 2) 0 (by norm_num)
   have h' := congrArg (kzHeckeRep 2 c t) h
-  simpa only [kzGen3, map_mul] using h'
+  simp only [map_mul] at h'
+  exact h'
 
 end QOU.Mass.KZPullbackKZ

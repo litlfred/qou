@@ -25,7 +25,7 @@ there (the store is append-only). Serialisation matches the platform's
 ASCII-escaped only when the existing file already was.
 
 A block root is the repository-relative path of the block without extension,
-e.g. `folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content`.
+e.g. `folio/meqou-foundations/braids-and-knots/hoefsmit-ew-cell-content`.
 """
 
 from __future__ import annotations

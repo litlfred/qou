@@ -1,13 +1,13 @@
 {
   "baseline_p_only": {
     "deviation_W_percent": "-0.56780272868995189413407518662756692303227588204973",
-    "deviation_Z_percent": "0.48883729199491180341327890439556207013336941008326",
+    "deviation_Z_percent": "0.48927809244274460046815659951597052725723332741154",
     "m_H_from_W": "124.38967878640887018043827194152891377928662287156",
-    "m_H_from_Z": "125.71153545228563466607001190939884814973684513201"
+    "m_H_from_Z": "125.71208689364587349518566390599447912959879889259"
   },
-  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "compute": "qm_channel_contribution_probe",
-  "computedAt": "2026-12-23T02:21:45.739307+00:00",
+  "computedAt": "2026-12-29T18:10:46.559522+00:00",
   "description": "Tests whether augmenting the Higgs categorical mass formula (PR #1159) with a Q_m channel contribution (the bar-anti-symmetric companion of P_m) closes the ~0.5% residual. Tests three structural hypotheses (Pythagorean modulus, linear sum P+Q, geometric mean) at substrate \u03b7_0.",
   "durationMs": 0,
   "engine": "sympy",
@@ -15,24 +15,24 @@
   "hypotheses": {
     "H1_pythagorean_modulus": {
       "deviation_W_percent": "11.28075290708750280006872204427238524892220469575",
-      "deviation_Z_percent": "5.8262622925150838881293806271741556578895223585792",
+      "deviation_Z_percent": "5.8267265059050295170696669353152940326495023976299",
       "formula": "m_H = m_anchor \u00b7 sqrt(P_4\u00b2+Q_4\u00b2) / sqrt(P_anchor\u00b2+Q_anchor\u00b2) \u00b7 6/5 \u00b7 (1 - h^4\u00b72G)",
       "m_H_from_W": "139.21222188676646600288597127738475394640167807438",
-      "m_H_from_Z": "132.38865412793636994404985516459486872801979247058"
+      "m_H_from_Z": "132.38923485888719192585415333607943283484452749944"
     },
     "H2_linear_sum_P_plus_Q": {
       "deviation_W_percent": "16.627909059016840296924935515875706487293028694699",
-      "deviation_Z_percent": "7.3906517447207056872983101507308155355282116073513",
+      "deviation_Z_percent": "7.3911228204009285277094506931297852674458650085226",
       "formula": "m_H = m_anchor \u00b7 (P_4+Q_4) / (P_anchor+Q_anchor) \u00b7 6/5 \u00b7 (1 - h^4\u00b72G)",
       "m_H_from_W": "145.90151423283006721145309433036050881560357889707",
-      "m_H_from_Z": "134.3457053326456028148101859985642502349457927208"
+      "m_H_from_Z": "134.34629464832156158816452281710536136957477712566"
     },
     "H3_geometric_mean": {
       "deviation_W_percent": "7.6873681584640209745814753516122945565455691561894",
-      "deviation_Z_percent": "3.8824418747293814740798922120622190107684205272788",
+      "deviation_Z_percent": "3.8828975614318486050559200048419919720877699494394",
       "formula": "m_H = m_anchor \u00b7 sqrt(P_4\u00b7(P_4+Q_4)) / sqrt(P_anchor\u00b7(P_anchor+Q_anchor)) \u00b7 6/5 \u00b7 (1 - h^4\u00b72G)",
       "m_H_from_W": "134.71689756623849023920142566486698049023850701439",
-      "m_H_from_Z": "129.95693478528645622407394515728983598247129407963"
+      "m_H_from_Z": "129.95750484935124260492495592605733195708180020675"
     }
   },
   "implication": "If no Q_m augmentation closes the residual, the residual lives elsewhere \u2014 most plausibly the W/Z anchor asymmetry (Path A: substrate-derivation of v) or Yekutieli MI k=3 tessellation (Path B). See docs/audits/2026-05-24-higgs-residual-research-path.md.",
@@ -60,9 +60,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "scriptFile": "qm_channel_contribution_probe.py",
-  "scriptHash": "346e2eead2c3",
+  "scriptHash": "7c2a262f96de",
   "status": "exploratory",
   "substrate": {
     "bracket_2_q": "2.010896866707122299752491978091862815889240748484136921744785303658322",

@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "polishchuk-positselski2005",
+  "type": "book",
+  "title": "Quadratic Algebras",
+  "author": [
+    {
+      "family": "Polishchuk",
+      "given": "Alexander"
+    },
+    {
+      "family": "Positselski",
+      "given": "Leonid"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence, RI",
+  "collection-title": "University Lecture Series",
+  "collection-number": "37",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "number-of-pages": "159",
+  "URL": "https://bookstore.ams.org/ULECT/37",
+  "note": "University Lecture Series 37, American Mathematical Society, Providence, RI, 2005, 159 pp., ISBN 978-0-8218-3834-1, DOI 10.1090/ulect/037 (verified 2026-12-30 via doi.org CSL-JSON).",
+  "DOI": "10.1090/ulect/037",
+  "ISBN": "978-0-8218-3834-1"
+}

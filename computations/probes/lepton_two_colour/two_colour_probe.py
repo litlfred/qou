@@ -9,6 +9,13 @@ Expand log C in h = log q (the G_m logarithm).
 Words: e = s0 s1 s0, mu = s0^4 s1^-1, tau = s0^2 s1^-1 s0 s1^-1.
 Exact arithmetic only; q0 is used only for the displayed values (mpmath, 40 dps).
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys, os
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))

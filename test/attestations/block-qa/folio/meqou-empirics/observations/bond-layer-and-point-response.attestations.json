@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/bond-layer-and-point-response",
+    "path": "folio/meqou-empirics/observations/bond-layer-and-point-response"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d47b931c9158",
+          "ts": "8850a2a0602d",
+          "lean": "8d654ae1c132"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T21:04:58Z",
+        "reviewed_tree": "fd873444f1a57bc2ce595d484746a3da69f46b6b",
+        "evidence": "Items 1 to 4 are the conjuncts of bond_layer_response in order. The FCC lattice is Z^3 in the basis (0,1,1), (1,0,1), (1,1,0) with its twelve neighbours listed; tri and sq number the triangular and square layers. The proof uses the same steps as the Lean. The section on two readings, with the continuum kernel and its plane integral, is classical, is not in the Lean and stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      }
+    ]
+  }
+}

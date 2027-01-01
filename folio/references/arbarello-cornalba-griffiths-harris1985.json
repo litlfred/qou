@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arbarello-cornalba-griffiths-harris1985",
+  "type": "book",
+  "title": "Geometry of Algebraic Curves",
+  "author": [
+    {
+      "family": "Arbarello",
+      "given": "E."
+    },
+    {
+      "family": "Cornalba",
+      "given": "M."
+    },
+    {
+      "family": "Griffiths",
+      "given": "P. A."
+    },
+    {
+      "family": "Harris",
+      "given": "J."
+    }
+  ],
+  "publisher": "Springer New York",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "ISBN": "9781441928252",
+  "DOI": "10.1007/978-1-4757-5323-3",
+  "collection-title": "Grundlehren der mathematischen Wissenschaften",
+  "publisher-place": "New York, NY",
+  "note": "Volume I (the 1985 volume). Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

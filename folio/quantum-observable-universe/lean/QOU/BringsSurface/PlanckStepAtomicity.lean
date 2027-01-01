@@ -13,7 +13,8 @@ link of the merged reduction chain
 
 ## The prose → formal extraction
 
-`rem:discrete-planck-step` (information-theory chapter) claims, in prose:
+`rem:discrete-planck-step` (chapter "Mechanics of the Aether") claimed, in the wording this file
+was written against (reworded 2026-12-28; the current text says "A step has no parts"):
 
 * "This limit defines a **Planck step** — the minimal dynamical time unit
   of the QOU. Time is discrete at the origin."
@@ -97,8 +98,8 @@ the concrete monoid `ℕ × ℕ` (no field needed).
 
 -- @conjecture: primary
 
--- Ref: [leitner2026] information-theory, rem:discrete-planck-step
---      ("There is no sub-step resolution"); information-theory,
+-- Ref: [leitner2026] mechanics-of-the-aether, rem:discrete-planck-step
+--      ("A step has no parts"); information-theory,
 --      def:information-theoretic-time; lifting-and-descent,
 --      prop:ordering-jet-compatibility;
 --      docs/audits/2026-07-25-planck-step-atomicity-formalization.md;
@@ -109,12 +110,12 @@ import QOU.BringsSurface.SubstrateClockUniqueness
 
 namespace QOU.AlgebraicSubstrate.SubstrateClock
 
-variable {M : Type*} [AddCommMonoid M] {K : Type*} [Field K]
+variable {M : Type*} [AddCommMonoid M] {K : Type*} [CommRing K]
 
 /-- **Primary conjecture (open — NO instance; §3b-tax).** ATOMICITY of
 the substrate's computation monoid — the formal content of
 `rem:discrete-planck-step`'s "there is no sub-step resolution": there is
-a single step `g` (one full Reeb circuit, the Planck step) such that
+a single step `g` (the Planck step, a share `1 - 1/q` of a Reeb circuit) such that
 
 * every computation segment is an iterate `n • g` of it (`generates` —
   nothing exists between the iterates, no sub-step), and
@@ -131,7 +132,7 @@ restriction — FALSE for the rank-two step monoid `ℕ × ℕ`
 conjecture (a modeling choice), not a proof of it; an instance may only
 be created from a genuine derivation of the computation order's
 rank-one/ℕ-shape (open). -/
--- Ref: [leitner2026] information-theory, rem:discrete-planck-step;
+-- Ref: [leitner2026] mechanics-of-the-aether, rem:discrete-planck-step;
 --      docs/audits/2026-07-25-planck-step-atomicity-formalization.md
 class PlanckStepAtomicity (M : Type*) [AddCommMonoid M] : Prop where
   /-- There is one Planck step generating every computation segment,
@@ -270,7 +271,7 @@ NOT supplied (unchanged honest residual): the analytic fields
 (`positive`, `integrable`) of the (REP) class and the classical
 Carleman–Stieltjes determinacy theorem. -/
 theorem borel_identification_core_of_atomicity
-    [CharZero K] [PlanckStepAtomicity M]
+    [IsDomain K] [CharZero K] [PlanckStepAtomicity M]
     (Tb Ts : M → K) (hb : IsClock Tb) (hs : IsClock Ts)
     (N : ℕ → K) (ς : K)
     (hrep : ∀ lam : K, (∀ a : M, Tb a = lam * Ts a) →

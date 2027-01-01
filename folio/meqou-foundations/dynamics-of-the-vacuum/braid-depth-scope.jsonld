@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-braid-depth-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-depth-scope",
+  "kind": "remark",
+  "title": "What the depth of a braid says",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-depth"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-braid-depth",
+  "tags": [
+    "braid",
+    "pure-braid",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.RingAround.step_cube",
+  "text": "braid-depth-scope.md",
+  "provenance": "authored"
+}

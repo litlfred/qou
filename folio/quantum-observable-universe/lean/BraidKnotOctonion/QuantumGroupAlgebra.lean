@@ -3,6 +3,9 @@ import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Algebra.RingQuot
 import Mathlib.RingTheory.Bialgebra.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `U_q(𝔤)` by generators and relations, and its coproduct
 
@@ -87,20 +90,20 @@ noncomputable def gen (x : UqGen ι) : Uq K s C :=
 /-- The generators satisfy the relations. -/
 theorem isUq : IsUq s C (fun i => gen (.e i) : ι → Uq K s C) (fun i => gen (.f i))
     (fun i => gen (.k i)) (fun i => gen (.k' i)) := by
-  let φ : FreeAlgebra K (UqGen ι) →ₐ[K] Uq K s C := RingQuot.mkAlgHom K (UqRel K s C)
-  have h {x y : FreeAlgebra K (UqGen ι)} (hxy : UqRel K s C x y) : φ x = φ y :=
-    RingQuot.mkAlgHom_rel K hxy
+  obtain ⟨φ, hφ, h⟩ : ∃ φ : FreeAlgebra K (UqGen ι) →ₐ[K] Uq K s C,
+      (∀ x, φ (FreeAlgebra.ι K x) = gen x) ∧ ∀ {x y}, UqRel K s C x y → φ x = φ y :=
+    ⟨RingQuot.mkAlgHom K (UqRel K s C), fun _ => rfl, fun hxy => RingQuot.mkAlgHom_rel K hxy⟩
   refine ⟨fun i => ?_, fun i => ?_, fun i j => ?_, fun i j => ?_, fun i j => ?_, fun i => ?_,
     fun i j hij => ?_, fun i j hij => ?_, fun i j hij => ?_⟩
-  · simpa only [map_mul, map_one] using h (.kk' i)
-  · simpa only [map_mul, map_one] using h (.k'k i)
-  · simpa only [map_mul] using h (.kk i j)
-  · simpa only [map_mul, map_smul] using h (.ke i j)
-  · simpa only [map_mul, map_smul] using h (.kf i j)
-  · simpa only [map_mul, map_smul, map_sub] using h (.ef i)
-  · simpa only [map_mul] using h (.ef_ne i j hij)
-  · simpa only [map_qSerre, map_zero] using h (.serre_e i j hij)
-  · simpa only [map_qSerre, map_zero] using h (.serre_f i j hij)
+  · simpa only [hφ, map_mul, map_one] using h (.kk' i)
+  · simpa only [hφ, map_mul, map_one] using h (.k'k i)
+  · simpa only [hφ, map_mul] using h (.kk i j)
+  · simpa only [hφ, map_mul, map_smul] using h (.ke i j)
+  · simpa only [hφ, map_mul, map_smul] using h (.kf i j)
+  · simpa only [hφ, map_mul, map_smul, map_sub] using h (.ef i)
+  · simpa only [hφ, map_mul] using h (.ef_ne i j hij)
+  · simpa only [hφ, map_qSerre, map_zero] using h (.serre_e i j hij)
+  · simpa only [hφ, map_qSerre, map_zero] using h (.serre_f i j hij)
 
 variable {A : Type*} [Ring A] [Algebra K A]
 

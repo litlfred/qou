@@ -1,0 +1,51 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-intro-key-results",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-key-results",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/prose-accuracy-dashboard",
+    "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
+    "papers/meqou-foundations/blocks/sec-introduction-named-choices",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-foundations/blocks/prose-intro-sm-completeness-synopsis",
+    "papers/meqou-annexes/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/meqou-annexes/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/meqou-annexes/blocks/conj-physics-sm-completeness-against-qou",
+    "papers/meqou-annexes/blocks/prop-colour-strand-count",
+    "papers/meqou-annexes/blocks/prop-even-strand-generation",
+    "papers/meqou-annexes/blocks/prop-hypercharge-fermat-cubic",
+    "papers/meqou-standard-model/blocks/prop-three-generations-even-ladder",
+    "papers/meqou-annexes/blocks/prop-quark-top-row-from-weight-symmetry",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/meqou-empirics/blocks/conj-lepton-equipartition",
+    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/conj-cottingham-np-split",
+    "papers/meqou-empirics/blocks/ident-type-b-higgs-pole-split",
+    "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point",
+    "papers/meqou-empirics/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture"
+  ],
+  "cites": [
+    "references/codata2022"
+  ],
+  "tags": [
+    "introduction",
+    "plain-voice"
+  ],
+  "text": "intro-key-results.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}

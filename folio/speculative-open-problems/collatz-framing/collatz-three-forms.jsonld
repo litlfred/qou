@@ -15,7 +15,7 @@
   "title": "Proposed braid, Laurent, and residue faces of $q$-Collatz, and what remains unconstructed",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
-    "papers/speculative-open-problems/blocks/conj-collatz-contact-boundary"
+    "papers/speculative-open-problems/blocks/rem-collatz-contact-boundary"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
   "tags": [

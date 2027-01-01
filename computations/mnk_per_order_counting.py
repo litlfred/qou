@@ -29,9 +29,25 @@ EXPLORATORY — scope-limited (a). w_2 pinned by ONE datum (deuteron); no per-is
 fit; no production wiring. Not a closure — a parameter-lean test of the per-order count.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 HERE = Path(__file__).resolve().parent
 for p in (str(HERE), str(HERE / "substrate")):
@@ -133,7 +149,10 @@ def main() -> int:
                         "³H/³He and cancels; verified to <1e-6 in mpmath) ⇒ M_n=C(A,n) inherits the "
                         "Coulomb charge structure; the pairwise "
                         "2-body count holds with zero extra parameters. M_3/M_4 weights open."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "evaluates M_n(K)=C(A,n) pairwise backbone at canonical proton anchor q_parameter.Q_MP",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:37:58.117481+00:00",
-  "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T12:32:14.076547+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "local_qpRatio_anchor_blind",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 7,
   "computation": "qbeta-c3-two-route-cross-pin",
   "scriptFile": "qbeta_c3_two_route_cross_pin_probe.py",
-  "scriptHash": "eb05bea68529",
-  "scriptCommitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
+  "scriptHash": "80cbf080aeba",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 40,
     "output_dps": 40,
@@ -36,12 +36,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -86,5 +89,11 @@
       "note": "assembly of A_ω from the 3d-index (flux-sum gluing) is sibling-owned (#3805/#3826); NOT touched here"
     },
     "verdict": "SCOPE-(a) NEGATIVE (local monodromy excluded as swing carrier). The local scale-invariant Φ_b quasi-period readout is anchor-blind (ratio 1 - 3e-9), reproducing neither the S swing (-4.0751) nor any pre-named integer/count. The c₃ bar-odd A_ω swing is therefore in the DUAL/large-argument (Stokes) monodromy — the 3d-index/GGM face (siblings #3805/#3826), NOT the local quasi-period. This is the empirical companion of MonodromyDatumRigidity (local readout solution-independent) + the non-perturbative phase law. It does NOT compute A_ω (sibling-owned assembly); it excludes the one datum computable fit-free with in-repo Φ_b infra. No fit; no c_k."
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "Two-route cross-pin comparison across both proton and muon q_0 anchors.",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
   }
 }

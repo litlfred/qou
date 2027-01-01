@@ -1,0 +1,5 @@
+Both words of the ladder have the form $\sigma_0^n v$ with $v = \sigma_1^{-1}$, with $n = 2g$ for $\beta_g$ and $n = 2g+1$ for $\kappa_g$. The proof works for every word $v$: it shows that $\sigma_0^{m+2k}v$ and $\sigma_0^m v$ are exactly $k$ steps apart.
+
+*Item 1.* If $k \geq 1$, the word $\sigma_0^{m+2k}v$ begins with $\sigma_0\sigma_0$. Changing the second letter gives $\sigma_0\sigma_0^{-1}$, which cancels, so one step takes it to $\sigma_0^{m+2(k-1)}v$. Repeating this $k$ times gives the chain. Steps can be reversed, so it also runs upwards.
+
+*Item 2.* Let $E(w)$ be the exponent sum of $\sigma_0$ in a word $w$. Inserting or deleting a cancelling pair does not change $E$. Replacing a letter by its inverse changes $E$ by $\pm 2$ if the letter is $\sigma_0^{\pm1}$ and not at all otherwise. So each step changes $E$ by at most $2$. The two words differ in $E$ by $2k$, and at least $k$ steps are needed, in either direction. For the closure of $\beta_g$ the number $E/2$ is the linking number of its two components.

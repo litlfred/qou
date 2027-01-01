@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "white1969",
+  "type": "article-journal",
+  "title": "Self-Linking and the Gauss Integral in Higher Dimensions",
+  "author": [
+    {
+      "family": "White",
+      "given": "James H."
+    }
+  ],
+  "container-title": "American Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "volume": "91",
+  "issue": "3",
+  "page": "693-728",
+  "DOI": "10.2307/2373348",
+  "URL": "https://doi.org/10.2307/2373348",
+  "note": "verified 2026-12-27 on the MaRDI portal record (title, author, year, DOI 10.2307/2373348) and the scan's JSTOR footer hosted by the University of Edinburgh (Vol. 91, No. 3, July 1969, pp. 693-728)."
+}

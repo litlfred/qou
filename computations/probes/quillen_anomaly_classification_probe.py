@@ -357,7 +357,7 @@ def main() -> None:
             f"curvature_numeric_{r['tau']}",
             computed=r["quarter_laplacian"],
             expected=r["expected_-1/(2y^2)"],
-            tolerance=1e-10,
+            tolerance="1e-10",
             source="mpmath finite-difference quarter-Laplacian of "
                    "log[(Im tau)^2 |eta|^4]",
         )
@@ -369,7 +369,7 @@ def main() -> None:
     _ok.append(bool(dev_eta_i < mpf('1e-40')))
     assert _ok[-1], f'eta(i) anchor off: {dev_eta_i}'
     wb.add_assertion("eta_i_closed_form", computed=mp.nstr(eta_i, 30),
-                     expected=mp.nstr(eta_i_exact, 30), tolerance=1e-40,
+                     expected=mp.nstr(eta_i_exact, 30), tolerance="1e-40",
                      source="|eta(i)| = Gamma(1/4)/(2 pi^{3/4})")
 
     # ── Task B: cancellation identity ──────────────────────────────────────
@@ -391,7 +391,7 @@ def main() -> None:
         "anomaly_cancellation_t5_max_dev",
         computed=max(d[0] for d in all_devs),
         expected=0.0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="|t5(tau)| = 5^(3/2) * (N(tau)/N(5 tau))^6, N = (Im tau)^(1/4) "
                "|eta| SL(2,Z)-invariant (T/S invariance asserted < 1e-40): "
                "the (Im tau)^{1/4} anomaly factors cancel exactly up to "
@@ -401,7 +401,7 @@ def main() -> None:
         "fricke_125_is_square_of_cancellation_constant_max_dev",
         computed=max(max(d[1], d[2]) for d in all_devs),
         expected=0.0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="R(W5 tau) = 1/R(tau) and |t5(tau) * t5(W5 tau)| = 125 = "
                "(5^(3/2))^2 via S-invariance of N: the Fricke constant is "
                "exactly the square of the anomaly-cancellation constant",
@@ -413,7 +413,7 @@ def main() -> None:
     _ok.append(bool(dev_fp < mpf('1e-40')))
     assert _ok[-1], f'fixed-point value off: {dev_fp}'
     wb.add_assertion("w5_fixed_point_value_dev", computed=dev_fp,
-                     expected=0.0, tolerance=1e-40,
+                     expected=0.0, tolerance="1e-40",
                      source="t5(i/sqrt5) = 5 sqrt(5); R = 1 at the W5 fixed "
                             "point => |t5| = 5^(3/2): the 2026-07-24 "
                             "Fricke-circle invariant re-derived from anomaly "
@@ -434,13 +434,13 @@ def main() -> None:
     _ok.append(bool(abs(prod_8226 - mpf('8.226')) < mpf('5e-3')))
     assert _ok[-1], f'8.226 product drifted from corpus print: {prod_8226}'
     wb.add_assertion("naive_product_m5t0_mt0", computed=prod_naive,
-                     expected="2.922", tolerance=5e-3,
+                     expected="2.922", tolerance="0.005",
                      source="m(5 tau_0)*m(tau_0), m(tau) = 1/(sqrt(Im tau) "
                             "|eta|^2): corpus print 2.922 (2026-07-18 "
                             "retraction audit) — product of genus-1 Quillen "
                             "norms, class (b)")
     wb.add_assertion("retracted_8226_product", computed=prod_8226,
-                     expected="8.226", tolerance=5e-3,
+                     expected="8.226", tolerance="0.005",
                      source="m(5 tau_0)^3*m(tau_0): the retracted 8.226 is a "
                             "product of genus-1 Quillen norms — class (b), "
                             "frame data, not a candidate distinguished "
@@ -505,7 +505,13 @@ def main() -> None:
                        "(5.1)-(5.4)",
         },
     })
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies Quillen holomorphic-anomaly curvature, Dedekind eta(i), "
+            "and Fricke/anomaly-cancellation modular identities; never evaluates q0"
+        ),
+    })
     print("\nwitness saved; all assertions passed.")
 
 

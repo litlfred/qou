@@ -2,6 +2,9 @@ import MathlibExt.GroupCohomologyResolution
 import MathlibExt.HomologicalStability
 import MathlibExt.ListComplex
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Maps out of group homology given by configurations
 
@@ -46,9 +49,9 @@ theorem listRep_single (g : G) (l : List V) (c : k) :
 
 variable {k} in
 /-- A submodule of chains that is stable under `G`, as a representation. -/
-def subRep (W : Submodule k (List V →₀ k)) (h : ∀ g : G, ∀ z ∈ W, listRep k G V g z ∈ W) :
+abbrev subRep (W : Submodule k (List V →₀ k)) (h : ∀ g : G, ∀ z ∈ W, listRep k G V g z ∈ W) :
     Rep k G :=
-  Rep.of (V := W)
+  Rep.of (X := W)
     { toFun g := (listRep k G V g).restrict (h g)
       map_one' := LinearMap.ext fun z => Subtype.ext (by
         rw [LinearMap.restrict_coe_apply, map_one]; rfl)
@@ -82,9 +85,8 @@ abbrev chainRep (n : ℕ) : Rep k G := subRep _ (listRep_mem k hG n)
 abbrev cycRep (n : ℕ) : Rep k G := subRep _ (listRep_mem_cyc k hG n)
 
 /-- The inclusion of the cycles. -/
-def cycIncl (n : ℕ) : cycRep k hG n ⟶ chainRep k hG n where
-  hom := ModuleCat.ofHom (Submodule.inclusion inf_le_left)
-  comm _ := rfl
+def cycIncl (n : ℕ) : cycRep k hG n ⟶ chainRep k hG n :=
+  Rep.ofHom ⟨(Submodule.inclusion inf_le_left), fun _ => rfl⟩
 
 include hT in
 theorem bdry_mem_cyc {n : ℕ} {z : List V →₀ k} (hz : z ∈ supported k k (lev T (n + 1))) :
@@ -92,15 +94,15 @@ theorem bdry_mem_cyc {n : ℕ} {z : List V →₀ k} (hz : z ∈ supported k k (
   ⟨bdry_mem (fun _ hl _ => lev_sublist hT hl) hz, bdry_bdry z⟩
 
 /-- The boundary map to the cycles. -/
-def toCyc (n : ℕ) : chainRep k hG (n + 1) ⟶ cycRep k hG n where
-  hom := ModuleCat.ofHom ((bdry k V).restrict fun _ => bdry_mem_cyc k hT)
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext
-    (bdry_mapDomain (k := k) g z.1))
+def toCyc (n : ℕ) : chainRep k hG (n + 1) ⟶ cycRep k hG n :=
+  Rep.ofHom ⟨(bdry k V).restrict fun _ => bdry_mem_cyc k hT,
+    fun g => (LinearMap.ext fun z => Subtype.ext
+    (bdry_mapDomain (k := k) g z.1))⟩
 
 /-- `0 → Z_{n+1} → C_{n+1} → Z_n → 0`. -/
 abbrev cycSequence (n : ℕ) : ShortComplex (Rep k G) :=
   ShortComplex.mk (cycIncl k hG (n + 1)) (toCyc k hT hG n)
-    (Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext z.2.2)))
+    (Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => Subtype.ext z.2.2)))
 
 theorem cycSequence_shortExact {n : ℕ} (h : Acyc k T n) : (cycSequence k hT hG n).ShortExact where
   exact := (Rep.exact_iff _).2 fun x hx => ⟨⟨x.1, x.2, congrArg Subtype.val hx⟩, rfl⟩
@@ -124,10 +126,9 @@ theorem iterCon_incl {n : ℕ} (h : ∀ i < n + 1, Acyc k T i) (m p : ℕ) (hp :
   exact (congrArg (_ ≫ ·) this).trans Limits.comp_zero
 
 /-- `k → Z_0`, the empty list. -/
-def nilHom (h : [] ∈ T) : Rep.trivial k G k ⟶ cycRep k hG 0 where
-  hom := ModuleCat.ofHom ((lsingle []).codRestrict (cyc k T 0) fun c =>
-    ⟨single_mem_supported k c ⟨h, rfl⟩, bdry_single_nil c⟩)
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun c => Subtype.ext (listRep_single k g [] c).symm)
+def nilHom (h : [] ∈ T) : Rep.trivial k G k ⟶ cycRep k hG 0 :=
+  Rep.ofHom ⟨((lsingle []).codRestrict (cyc k T 0) fun c =>
+    ⟨single_mem_supported k c ⟨h, rfl⟩, bdry_single_nil c⟩), fun g => (LinearMap.ext fun c => Subtype.ext (listRep_single k g [] c).symm)⟩
 
 section Value
 
@@ -141,14 +142,14 @@ def coinv (A : Rep k G) (φ : A ⟶ Rep.trivial k G M) : groupHomology A 0 →�
   ((functor k G 0).map φ ≫ (H0IsoOfIsTrivial (Rep.trivial k G M)).hom).hom
 
 theorem coinv_π (A : Rep k G) (φ : A ⟶ Rep.trivial k G M) (a : A) :
-    coinv k A φ ((H0π A).hom a) = φ.hom.hom a := by
+    coinv k A φ ((H0π A).hom a) = φ.hom a := by
   let B : Rep k G := Rep.trivial k G M
-  have h₁ : H0π A ≫ (functor k G 0).map φ = φ.hom ≫ H0π B :=
+  have h₁ : H0π A ≫ (functor k G 0).map φ = Rep.Hom.toModuleCatHom φ ≫ H0π B :=
     H0π_comp_map (A := A) (B := B) (MonoidHom.id G) φ
   have h₂ : H0π B ≫ (H0IsoOfIsTrivial B).hom = 𝟙 _ := (H0IsoOfIsTrivial B).inv_hom_id
   have h₃ := congrArg (fun F => F.hom a) h₁
   exact (congrArg (H0IsoOfIsTrivial B).hom.hom h₃).trans
-    (congrArg (fun F => F.hom (φ.hom.hom a)) h₂)
+    (congrArg (fun F => F.hom (φ.hom a)) h₂)
 
 theorem coinv_comp {A B : Rep k G} (i : A ⟶ B) (φ : B ⟶ Rep.trivial k G M) (x) :
     coinv k A (i ≫ φ) x = coinv k B φ (((functor k G 0).map i).hom x) := by
@@ -157,7 +158,7 @@ theorem coinv_comp {A B : Rep k G} (i : A ⟶ B) (φ : B ⟶ Rep.trivial k G M) 
 
 theorem map_coinv {N : Type u} [AddCommGroup N] [Module k N] (δ : M →ₗ[k] N) {A : Rep k G}
     (φ : A ⟶ Rep.trivial k G M) (φ' : A ⟶ Rep.trivial k G N)
-    (h : ∀ a : A, δ (φ.hom.hom a) = φ'.hom.hom a) (x) : δ (coinv k A φ x) = coinv k A φ' x := by
+    (h : ∀ a : A, δ (φ.hom a) = φ'.hom a) (x) : δ (coinv k A φ x) = coinv k A φ' x := by
   obtain ⟨a, rfl⟩ := (ModuleCat.epi_iff_surjective (H0π A)).1 inferInstance x
   exact (congrArg δ (coinv_π k A φ a)).trans ((h a).trans (coinv_π k A φ' a).symm)
 
@@ -187,9 +188,9 @@ theorem value_smul (h : ∀ (g : G), ∀ l ∈ lev T n, ψ (l.map (g • ·)) = 
 
 /-- An invariant function on lists of length `n`, on the chains. -/
 def chainValue (ψ : List V → M) (h : ∀ (g : G), ∀ l ∈ lev T n, ψ (l.map (g • ·)) = ψ l) :
-    chainRep k hG n ⟶ Rep.trivial k G M where
-  hom := ModuleCat.ofHom (value k ψ ∘ₗ Submodule.subtype _)
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => value_smul h g z.2)
+    chainRep k hG n ⟶ Rep.trivial k G M :=
+  Rep.ofHom ⟨value k ψ ∘ₗ Submodule.subtype _,
+    fun g => LinearMap.ext fun z => value_smul h g z.2⟩
 
 include hT hG in
 theorem exists_cycValue (h : IsCocycle k G T n ψ) (h₁ : Acyc k T n) (h₂ : Acyc k T (n + 1)) :
@@ -203,7 +204,7 @@ theorem exists_cycValue (h : IsCocycle k G T n ψ) (h₁ : Acyc k T n) (h₂ : A
   have hS := cycSequence_shortExact k hT hG h₁
   have := hS.mono_f
   refine ⟨hS.exact.desc (chainValue hG ψ h.smul) ?_, hS.exact.g_desc _ _⟩
-  exact Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => hz z.1 z.2.1 z.2.2))
+  exact Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => hz z.1 z.2.1 z.2.2))
 
 /-- **The map given by a cocycle on configurations**: an invariant function on lists of length `n + 1`
 with values in `M` that is zero on boundaries gives a linear map `H_n(G; k) → M`. -/
@@ -229,9 +230,9 @@ theorem map_classMap {N : Type u} [AddCommGroup N] [Module k N] (δ : M →ₗ[k
   have hφ := (exists_cycValue hT hG h (hA (n + 1) (by omega)) (hA (n + 1 + 1) le_rfl)).choose_spec
   refine (map_coinv k δ _ (cycIncl k hG (n + 1) ≫ chainValue hG f hf) (fun z => ?_) _).trans ?_
   · obtain ⟨w, hw, hwz⟩ := hA (n + 1) (by omega) z.1 z.2.1 z.2.2
-    have h₁ : (toCyc k hT hG (n + 1)).hom.hom ⟨w, hw⟩ = z := Subtype.ext hwz
+    have h₁ : (toCyc k hT hG (n + 1)).hom ⟨w, hw⟩ = z := Subtype.ext hwz
     rw [← h₁]
-    refine (congrArg δ (congrArg (fun F => F.hom.hom ⟨w, hw⟩) hφ)).trans ?_
+    refine (congrArg δ (congrArg (fun F => F.hom ⟨w, hw⟩) hφ)).trans ?_
     change δ (value k ψ w) = value k f (bdry k V w)
     exact sub_eq_zero.1 (eq_zero_of_single (δ ∘ₗ value k ψ - value k f ∘ₗ bdry k V) (fun l hl => by
       rw [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.comp_apply, bdry_single, one_smul,

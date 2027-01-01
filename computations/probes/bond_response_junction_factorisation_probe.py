@@ -9,7 +9,7 @@ r_nn = r_pn at a right-borrowing vertex, mirrored at a left-borrowing one). Four
 combinations cannot distinguish a mechanism from a coincidence. This probe does.
 
 THE MECHANISM, which is the corpus's own and is cited rather than discovered here.
-`folio/quantum-observable-universe/mass-archimedean-realisation/canonical-trace-factorises-over-chain.md`:
+`folio/meqou-standard-model/mass-archimedean-realisation/canonical-trace-factorises-over-chain.md`:
 
     "a closed braid whose word is a product of sub-words on strand sets overlapping in one
      strand is a connected sum, and the Markov trace -- like every multiplicative link
@@ -51,6 +51,13 @@ reads AME2020, a CODATA binding value, or a census.
 ~5 min wall (24 symbolic H_6 characters).
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 import time

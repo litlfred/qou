@@ -9,7 +9,13 @@ lowest eigenvalue E_omega when count(lo) = 0 and count(hi) >= 1. No floating poi
 the decimal in the witness only proposes the interval.
 """
 import json
+import sys
 from fractions import Fraction as F
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
 import hylleraas as h
 
@@ -37,7 +43,7 @@ def negcount(S, H, E):
 
 
 def main():
-    wit = json.load(open("helium-hylleraas.witness.json"))
+    wit = json.loads((_HERE / "helium-hylleraas.witness.json").read_text(encoding="utf-8"))
     certs = []
     for rec in wit["results"]:
         omega, zeta = rec["omega"], F(rec["zeta"])
@@ -53,7 +59,12 @@ def main():
         certs.append(cert)
     wit["exact_certificates"] = {"method": "Sylvester inertia of H - E S by exact LDL^T",
                                  "width": str(WIDTH), "intervals": certs}
-    json.dump(wit, open("helium-hylleraas.witness.json", "w"), indent=1)
+    # The certificate is exact rational arithmetic on the helium Hylleraas matrices and reads no q0;
+    # it rewrites the witness in place, so keep the producer's stamp (bean qou-po7i).
+    if wit.get("q0Anchor") != "independent":
+        raise SystemExit("helium-hylleraas.witness.json lost its q0Anchor 'independent' stamp; re-run hylleraas.py first")
+    with (_HERE / "helium-hylleraas.witness.json").open("w", encoding="utf-8") as _wf:
+        json.dump(wit, _wf, indent=1)
 
 
 if __name__ == "__main__":

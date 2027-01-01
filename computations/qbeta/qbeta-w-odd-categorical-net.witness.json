@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:53:29.106825+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:39:11.461545+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "net_odd_is_h_over_4_times_C",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 5,
   "computation": "qbeta-w-odd-categorical-net",
   "scriptFile": "qbeta_w_odd_categorical_net_probe.py",
-  "scriptHash": "77ba1cfcb44d",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "bcb4d45a000b",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -47,15 +47,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -68,5 +68,7 @@
     "match_total": true,
     "match_Hopf": true,
     "match_unknot": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact Q-Laurent arithmetic verification of W_odd categorical net identities; never evaluates numerical q0"
 }

@@ -30,6 +30,7 @@ It is a concrete instance of [`integration-watcher`](integration-watcher.md).
 | Skill or command | When |
 |---|---|
 | `proof-pullback-audit` | `.lean` proofs changed (`--changed`: can they be pulled back or made simpler) |
+| `lean-mathlib-qa-audit` | `.lean` proofs changed (`--changed`: could they reuse Mathlib, or should they go upstream) |
 | [`lean-build-hygiene`](lean-build-hygiene.md) | `.lean` changed: `nice -n 15 python3 scripts/lean-best-practices-lint.py --diff` (`BP001`–`BP009` zero errors, zero `QOU.*` leaks in community `lean_lib` cones) |
 | `proof-no-decide-masking` | qou flags non-trivial goals closed via `decide`, not only `native_decide` |
 | `lean-vacuity-axiom-audit` | `nice -n 15 bun run folio/pipeline/lean-vacuity-axiom-audit.ts` reports no regression against `main` |

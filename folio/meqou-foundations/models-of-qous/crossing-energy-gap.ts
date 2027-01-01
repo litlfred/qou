@@ -1,0 +1,12 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:crossing-energy-gap",
+  title: "Crossing-energy gap positivity and $\\mu_2$-vanishing",
+  lean: {
+    ref: "qou:QOU.Torsion.crossing_energy_gap",
+    validation: "leanok",
+  },
+  uses: [],
+  tags: ["crossing-energy", "positivity", "gm-torsion", "symmetric-point"],
+});

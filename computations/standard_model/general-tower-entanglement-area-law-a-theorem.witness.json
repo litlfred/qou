@@ -1,0 +1,355 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:02.618709+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of Hofman-Maldacena bounds & generic SU(r_V) QCD a-theorem (8/8)"
+    },
+    {
+      "name": "all_spectra_satisfy_hofman_maldacena_bounds",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 8 SM, QCD, and QOU SU(7)_dark spectra satisfy 1/3 <= a/c <= 31/18"
+    },
+    {
+      "name": "all_rg_flows_and_af_window_satisfy_a_UV_gt_a_IR",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All SM, 3-flavor QCD, SU(7)_dark, and 92 generic SU(r_V) AF-window flows satisfy a_UV > a_IR"
+    },
+    {
+      "name": "d3_F_theorem_positivity_F_scalar_gt_0",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact closed-form D=3 sphere free energy F_scalar = (ln 2)/8 - 3 zeta(3)/(16 pi^2) > 0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "2.62752e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 24 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 17,
+  "computation": "general-tower-entanglement-area-law-a-theorem",
+  "scriptFile": "general_tower_entanglement_area_law_a_theorem_probe.py",
+  "scriptHash": "f88eb6a88b0b",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_entanglement_area_law_a_theorem_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_entanglement_area_law_a_theorem_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/Foundations/GeneralTowerEntanglementAreaLawAndConformalATheoremBridge.lean",
+    "pillar": "General Tower Pillar T21 — Entanglement Area Law & Conformal RG Monotonicity (c/F/a-Theorem)",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 8,
+    "defects": {
+      "hofman_maldacena_lower_slack": "0",
+      "hofman_maldacena_upper_slack": "0",
+      "pure_scalar_a_over_c_1_3": "0",
+      "pure_weyl_a_over_c_11_18": "0",
+      "pure_vector_a_over_c_31_18": "0",
+      "generic_qcd_af_window_factorization": "0",
+      "sm_uv_720a_eq_2024": "0",
+      "su7_dark_uv_720a_eq_6106": "0"
+    }
+  },
+  "entanglement_and_rg_monotonicity": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "pillar1_entanglement_area_law_tower": [
+      {
+        "d_spatial": 1,
+        "D_spacetime": 2,
+        "boundary_power": 0,
+        "bulk_power": 1,
+        "scaling_regime": "Calabrese-Cardy logarithmic S(L) = (c/3) ln(L/eps)",
+        "area_over_vol_at_L_eq_100": "log(100)/100"
+      },
+      {
+        "d_spatial": 2,
+        "D_spacetime": 3,
+        "boundary_power": 1,
+        "bulk_power": 2,
+        "scaling_regime": "Holographic area law S_EE ~ (L/eps)^1 << (L T)^2",
+        "area_over_vol_at_L_eq_100": "10^(-2)"
+      },
+      {
+        "d_spatial": 3,
+        "D_spacetime": 4,
+        "boundary_power": 2,
+        "bulk_power": 3,
+        "scaling_regime": "Holographic area law S_EE ~ (L/eps)^2 << (L T)^3",
+        "area_over_vol_at_L_eq_100": "10^(-2)"
+      },
+      {
+        "d_spatial": 4,
+        "D_spacetime": 5,
+        "boundary_power": 3,
+        "bulk_power": 4,
+        "scaling_regime": "Holographic area law S_EE ~ (L/eps)^3 << (L T)^4",
+        "area_over_vol_at_L_eq_100": "10^(-2)"
+      },
+      {
+        "d_spatial": 5,
+        "D_spacetime": 6,
+        "boundary_power": 4,
+        "bulk_power": 5,
+        "scaling_regime": "Holographic area law S_EE ~ (L/eps)^4 << (L T)^5",
+        "area_over_vol_at_L_eq_100": "10^(-2)"
+      },
+      {
+        "d_spatial": 6,
+        "D_spacetime": 7,
+        "boundary_power": 5,
+        "bulk_power": 6,
+        "scaling_regime": "Holographic area law S_EE ~ (L/eps)^5 << (L T)^6",
+        "area_over_vol_at_L_eq_100": "10^(-2)"
+      },
+      {
+        "d_spatial": 7,
+        "D_spacetime": 8,
+        "boundary_power": 6,
+        "bulk_power": 7,
+        "scaling_regime": "Holographic area law S_EE ~ (L/eps)^6 << (L T)^7",
+        "area_over_vol_at_L_eq_100": "10^(-2)"
+      }
+    ],
+    "pillar2_d4_anomalies_and_a_theorem": {
+      "spectra": {
+        "SM_UV_with_3nuR": {
+          "label": "SM_UV_with_3nuR",
+          "N_s": 4,
+          "N_W": 48,
+          "N_v": 12,
+          "720_a": 2024,
+          "120_c": 292,
+          "a": "2.811111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "c": "2.433333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "a_over_c": "1.155251141552511415525114155251141552511415525114155251141552511415525114155251141553",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        },
+        "SM_UV_no_nuR": {
+          "label": "SM_UV_no_nuR",
+          "N_s": 4,
+          "N_W": 45,
+          "N_v": 12,
+          "720_a": 1991,
+          "120_c": 283,
+          "a": "2.765277777777777777777777777777777777777777777777777777777777777777777777777777777778",
+          "c": "2.358333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "a_over_c": "1.172555948174322732626619552414605418138987043580683156654888103651354534746760895171",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        },
+        "SM_IR_gamma_e_3nuL": {
+          "label": "SM_IR_gamma_e_3nuL",
+          "N_s": 0,
+          "N_W": 5,
+          "N_v": 1,
+          "720_a": 179,
+          "120_c": 27,
+          "a": "0.2486111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "c": "0.2250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_c": "1.104938271604938271604938271604938271604938271604938271604938271604938271604938271605",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        },
+        "SM_IR_gamma_e_3DiracNu": {
+          "label": "SM_IR_gamma_e_3DiracNu",
+          "N_s": 0,
+          "N_W": 8,
+          "N_v": 1,
+          "720_a": 212,
+          "120_c": 36,
+          "a": "0.2944444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+          "c": "0.3000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_c": "0.9814814814814814814814814814814814814814814814814814814814814814814814814814814814815",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        },
+        "SM_IR_deep_gamma_only": {
+          "label": "SM_IR_deep_gamma_only",
+          "N_s": 0,
+          "N_W": 0,
+          "N_v": 1,
+          "720_a": 124,
+          "120_c": 12,
+          "a": "0.1722222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "c": "0.1000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_c": "1.722222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        },
+        "QCD_SU3_Nf3_UV": {
+          "label": "QCD_SU3_Nf3_UV",
+          "N_s": 0,
+          "N_W": 18,
+          "N_v": 8,
+          "720_a": 1190,
+          "120_c": 150,
+          "a": "1.652777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+          "c": "1.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_c": "1.322222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        },
+        "QCD_SU3_Nf3_IR_8Goldstones": {
+          "label": "QCD_SU3_Nf3_IR_8Goldstones",
+          "N_s": 8,
+          "N_W": 0,
+          "N_v": 0,
+          "720_a": 16,
+          "120_c": 8,
+          "a": "0.02222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "c": "0.06666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "a_over_c": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        },
+        "QOU_SU7_dark_nf1_UV": {
+          "label": "QOU_SU7_dark_nf1_UV",
+          "N_s": 0,
+          "N_W": 14,
+          "N_v": 48,
+          "720_a": 6106,
+          "120_c": 618,
+          "a": "8.480555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+          "c": "5.150000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_c": "1.646709816612729234088457389428263214670981661272923408845738942826321467098166127292",
+          "satisfies_hofman_maldacena_1_3_to_31_18": true
+        }
+      },
+      "rg_flows_a_UV_minus_a_IR": {
+        "SM_to_gamma_e_3nuL": "2.562500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "SM_to_gamma_e_3DiracNu": "2.516666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "SM_to_deep_gamma_only": "2.638888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+        "QCD_SU3_Nf3_UV_to_8Goldstones": "1.630555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+        "QOU_SU7_dark_nf1_UV_to_gapped_IR": "8.480555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+        "all_flows_strictly_positive": true
+      },
+      "generic_SU_rV_AF_window_sweep": {
+        "ranks_checked": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "total_rV_Nf_pairs_checked": 92,
+        "min_720_Delta_a": 416,
+        "all_strictly_positive": true
+      }
+    },
+    "pillar3_rg_monotonicity_atlas_D2_3_4_6": {
+      "D2_Zamolodchikov_c_theorem": {
+        "status": "PROVED non-perturbatively (Zamolodchikov 1986; Casini-Huerta 2004)",
+        "monotone_quantity": "central charge c (c_scalar = 1, c_Majorana = 1/2, c_Dirac = 1)",
+        "entanglement_link": "S_EE(L) = (c/3) ln(L/eps)"
+      },
+      "D3_Jafferis_Casini_Huerta_F_theorem": {
+        "status": "PROVED non-perturbatively via strong subadditivity (Casini-Huerta 2012)",
+        "monotone_quantity": "sphere free energy F = -ln|Z_{S^3}|",
+        "F_scalar_conformally_coupled": "0.06380705477619821059196536732890598852418715413630145457535608379239583928750916544239",
+        "F_Majorana_fermion": "0.1094797403637881167623426630356381534946878794537623589548139185809525662049145134591",
+        "F_Dirac_fermion": "0.2189594807275762335246853260712763069893757589075247179096278371619051324098290269182",
+        "F_Dirac_over_F_scalar": "3.431587329889643370375378718914023002980374061203307281519714901719351064897449900568",
+        "F_scalar_strictly_positive": true
+      },
+      "D4_Cardy_Komargodski_Schwimmer_a_theorem": {
+        "status": "PROVED non-perturbatively via dilaton dispersion relation (Komargodski-Schwimmer 2011)",
+        "monotone_quantity": "Euler Weyl anomaly a (720 a = 2 N_s + 11 N_W + 124 N_v)",
+        "hofman_maldacena_window": "[1/3, 31/18]"
+      },
+      "D6_Euler_a6_theorem": {
+        "status": "OPEN non-perturbatively (perturbatively verified along weak flows, Elvang et al. 2012 / CDI 2015; fake_retirements = 0)",
+        "monotone_quantity": "6D Euler anomaly a_6 (no general non-perturbative proof for arbitrary interacting RG flows)"
+      }
+    }
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 24,
+    "max_abs_diff": "9.01658e-131",
+    "max_rel_diff": "2.62752e-131",
+    "all_below_1e120": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "a_sm_uv_nuR": "0.0",
+      "c_sm_uv_nuR": "0.0",
+      "r_sm_uv_nuR": "0.0",
+      "a_sm_uv_noNuR": "0.0",
+      "c_sm_uv_noNuR": "0.0",
+      "r_sm_uv_noNuR": "0.0",
+      "a_sm_ir_5": "0.0",
+      "a_sm_ir_8": "0.0",
+      "a_sm_ir_gam": "0.0",
+      "a_qcd3_uv": "0.0",
+      "a_qcd3_ir": "0.0",
+      "a_su7_uv": "0.0",
+      "c_su7_uv": "0.0",
+      "r_su7_uv": "0.0",
+      "da_sm_5": "0.0",
+      "da_sm_8": "0.0",
+      "da_sm_gam": "0.0",
+      "da_qcd3": "0.0",
+      "da_su7": "0.0",
+      "F_scalar_3d": "1.40884e-132",
+      "F_majorana_3d": "1.40884e-132",
+      "F_dirac_3d": "2.81768e-132",
+      "F_dirac_over_scalar": "9.01658e-131"
+    }
+  },
+  "literature_boundary": {
+    "sources": "Zamolodchikov 1986 JETP Lett. 43 730, Cardy 1988 PLB 215 749, Calabrese & Cardy 2004 JSTAT P06002, Hofman & Maldacena 2008 JHEP 05 012, Komargodski & Schwimmer 2011 JHEP 12 099, Jafferis-Klebanov-Pufu-Safdi 2011 JHEP 06 102, Casini & Huerta 2012 PRD 85 125016, Elvang et al. 2012 JHEP 10 011, Cordova-Dumitrescu-Intriligator 2015 JHEP 10 080, QOU Pillar T12 (#22141)",
+    "note": "Exact conformal-anomaly and entanglement scaling invariants; zero fitted parameters."
+  },
+  "honest_quarantine_verdict": {
+    "exact_proved_results": "Proved holographic area-law sub-extensivity L^{d-1} < L^d (d >= 1), exact Hofman-Maldacena bounds 1/3 <= a/c <= 31/18 for all unitary free 4D CFTs, exact a_UV > a_IR across the ENTIRE asymptotically free window (0 <= 2 N_f <= 11 r_V) of every SU(r_V) (r_V >= 2), exact SM UV->IR irreversibility (a_UV = 253/90 = 2.8111 -> a_IR = 179/720..31/180, Delta a = +2.5625..+2.6389 > 0), and QOU SU(7)_dark confinement (a_UV = 3053/360 = 8.4806 -> a_IR = 0, Delta a = +8.4806 > 0), plus 135-dps D=3 sphere free energies F_scalar = 0.06380705 > 0 and F_Dirac = 0.21895948 > F_scalar.",
+    "honest_quarantine": "Non-perturbative interacting RG-monotonicity proofs in D = 2, 3, 4 are imported external theorems (Zamolodchikov, Casini-Huerta, Komargodski-Schwimmer), while the general non-perturbative D = 6 a_6-theorem remains OPEN (fake_retirements = 0)."
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates general-tower entanglement area-law and conformal a-theorem observables at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

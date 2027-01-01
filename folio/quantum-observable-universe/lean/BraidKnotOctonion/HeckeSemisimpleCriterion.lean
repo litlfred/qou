@@ -8,6 +8,9 @@ import MathlibExt.EndSemisimpleGeneral
 import MathlibExt.PNeqNpEquivalence
 import Mathlib.RepresentationTheory.Maschke
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `H_n(q)` is semisimple exactly when `[2]_Q, …, [n]_Q` are invertible, `Q = q²`
 
@@ -481,10 +484,13 @@ theorem isSemisimpleRing_monoidAlgebra_aux {R G : Type u} [CommRing R] [IsSemisi
     [Fintype G] (hG : IsUnit (Fintype.card G : R)) : IsSemisimpleRing (MonoidAlgebra R G) := by
   refine { exists_isCompl := fun I => ?_ }
   obtain ⟨J, hJ⟩ := exists_isCompl (I.restrictScalars R)
-  set pr := Submodule.linearProjOfIsCompl (I.restrictScalars R) J hJ
+  set pr := Submodule.projectionOnto (I.restrictScalars R) J hJ
   have hpr : ∀ v : I, pr (I.subtype v) = v := fun v =>
-    Submodule.linearProjOfIsCompl_apply_left hJ v
-  have := LinearMap.equivariantProjection_condition (G := G) pr I.subtype hG hpr
+    Submodule.projectionOnto_apply_left hJ v
+  haveI : IsScalarTower R (MonoidAlgebra R G) ↥(I.restrictScalars R) :=
+    inferInstanceAs (IsScalarTower R (MonoidAlgebra R G) I)
+  have := LinearMap.equivariantProjection_condition (G := G) pr I.subtype
+    (by rwa [Nat.card_eq_fintype_card]) hpr
   exact ⟨_, LinearMap.isCompl_of_proj this⟩
 
 /-- **Maschke's theorem** for `R[G]`, `R` a semisimple commutative ring in which `|G|` is
@@ -640,16 +646,41 @@ theorem isSemisimpleRing_hecke_iff_of_isField (hR : IsField R) (q : Rˣ) :
   simp only [isUnit_iff_ne_zero]
   exact ⟨fun h => h.2, fun h => ⟨inferInstance, h⟩⟩
 
-/-- **Wenzl's criterion is a theorem.**  The class `WenzlCriterion`, stated with an arbitrary
-predicate and carried as a citation, holds over any field for the predicate it was written for:
-semisimplicity of `H_n(q)`, at the parameter `Q = q²`. -/
-theorem wenzlCriterion_hecke (hR : IsField R) (q : Rˣ) :
-    PNeqNpEquivalence.WenzlCriterion ((q : R) ^ 2)
-      (fun n => IsSemisimpleRing (Hecke R (q : R) ((q⁻¹ : Rˣ) : R) (n - 1))) :=
-  ⟨fun n h => (isSemisimpleRing_hecke_iff_of_isField (n - 1) hR q).mpr fun k h2 hk h0 => by
+/-- **Wenzl's criterion over a commutative ring.** If `R` is semisimple and `q^{2k} - 1` is a unit for
+`1 ≤ k ≤ m + 1`, then `H_{m+1}(q)` is semisimple. -/
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 (over a field)
+theorem isSemisimpleRing_hecke_of_isUnit [IsSemisimpleRing R] (q : Rˣ)
+    (h : ∀ k : ℕ, 1 ≤ k → k ≤ m + 1 → IsUnit (((q : R) ^ 2) ^ k - 1)) :
+    IsSemisimpleRing (Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) := by
+  have h1 : IsUnit ((q : R) ^ 2 - 1) := by simpa using h 1 le_rfl (Nat.le_add_left 1 m)
+  refine (isSemisimpleRing_hecke_iff m q (Or.inr h1)).mpr ⟨inferInstance, fun k h2 hk => ?_⟩
+  have := h k (by omega) hk
+  rw [← mul_geom_sum] at this
+  exact isUnit_of_mul_isUnit_right this
+
+/-- **Wenzl's criterion over a field**, of any characteristic: if `q²` satisfies the genericity condition
+`q^{2k} ≠ 1` for `2 ≤ k ≤ m + 1`, then `H_{m+1}(q)` is semisimple. -/
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
+theorem isSemisimpleRing_hecke_of_wenzlGeneric (hR : IsField R) (q : Rˣ)
+    (h : PNeqNpEquivalence.WenzlGeneric ((q : R) ^ 2) (m + 1)) :
+    IsSemisimpleRing (Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) :=
+  (isSemisimpleRing_hecke_iff_of_isField m hR q).mpr fun k h2 hk h0 => by
     have hg := mul_geom_sum ((q : R) ^ 2) k
     rw [h0, mul_zero] at hg
-    exact h k h2 (by omega) (sub_eq_zero.mp hg.symm)⟩
+    exact h k h2 hk (sub_eq_zero.mp hg.symm)
+
+/-- **Exact Jones evaluation is not polynomial-time, if `FP ≠ #P`.** Let `R` be a semisimple commutative
+ring and `q` a unit such that `q^{2k} - 1` is a unit for every `k ≥ 1`. Then all Hecke algebras `H_{m+1}(q)`
+are semisimple, which is the hypothesis `semisimple` of `PNeqNpEquivalence.JonesComplexityCitations`. That
+class and `FP ≠ #P` stay hypotheses. The class is the theorem of Jaeger, Vertigan and Welsh when `R` is a
+field of algebraic numbers. For other `R` it is a further assumption. -/
+theorem counting_faithfulness_hecke [IsSemisimpleRing R] (q : Rˣ)
+    (h : ∀ k : ℕ, 1 ≤ k → IsUnit (((q : R) ^ 2) ^ k - 1)) {JonesInFP FPeqSharpP PeqNP : Prop}
+    [C : PNeqNpEquivalence.JonesComplexityCitations
+      (∀ m, IsSemisimpleRing (Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m)) JonesInFP FPeqSharpP PeqNP]
+    (hFP : ¬FPeqSharpP) : ¬JonesInFP :=
+  fun hJ => hFP (C.jvw_sharp_p_hard
+    (fun m => isSemisimpleRing_hecke_of_isUnit m q fun k h1 _ => h k h1) hJ)
 
 end Criterion
 

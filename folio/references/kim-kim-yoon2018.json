@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kim-kim-yoon2018",
+  "library": {
+    "docId": "arxiv-1612.02928v3",
+    "dir": "library/arxiv-1612.02928v3",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "Octahedral developing of knot complement I: pseudo-hyperbolic structure",
+  "author": [
+    {
+      "family": "Kim",
+      "given": "Hyuk"
+    },
+    {
+      "family": "Kim",
+      "given": "Seonhwa"
+    },
+    {
+      "family": "Yoon",
+      "given": "Seokbeom"
+    }
+  ],
+  "container-title": "Geometriae Dedicata",
+  "volume": "197",
+  "issue": "1",
+  "page": "123-172",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10711-018-0323-8",
+  "URL": "https://doi.org/10.1007/s10711-018-0323-8",
+  "note": "arXiv:1612.02928. Metadata from the Crossref and arXiv API records. Referenced (fair-use) entry at library/arxiv-1612.02928v3/ (arXiv v3); licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-31 for the mass-tower work (Theorems 5.8 and 5.14: meridian and longitude holonomy from crossing and segment labels; cusp shape)."
+}

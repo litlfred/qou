@@ -14,7 +14,7 @@ Strict precision and anti-fit invariants:
   - Rigorous interval-arithmetic cross-verification via python-flint arb balls at 95 dps (< 1e-88 radius).
   - Anchor: proton pin q_0 = q_at(95) (q0Anchor = "proton").
   - Zero float64 entry points, zero inline float literals, zero numeric quadrature or library root-finder
-    calls (closed-form elementary Cottingham kernels, exact analytic Newton-Raphson for Form-B cubic
+    calls (closed-form elementary Cottingham kernels, exact analytic Newton-Raphson for Form-C cubic
     alpha_EM^-1 with residual < 1e-90, and exact SymPy symbolic verification of all Stage-T2 identities).
   - Zero fitted parameters (`fitted_parameters = 0`). Pathway A1 is uniquely singled out by three
     exact structural laws proved in NPTwoSectorPathwayA.lean:
@@ -192,29 +192,19 @@ def _verify_symbolic_stage_t2() -> dict[str, Any]:
     }
 
 
-def _solve_form_b_alpha_inv(q_val: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
-    """Exact 95-dps Newton-Raphson cubic root for Form-B alpha_EM^-1(q) and certified residual."""
-    one = mp.mpf(1)
-    two = mp.mpf(2)
-    three = mp.mpf(3)
-    eight = mp.mpf(8)
-
-    qi = one / q_val
-    hv = q_val - qi
-    q2 = q_val + qi
-    q9 = (q_val**9 - q_val ** (-9)) / hv
-    q10 = (q_val**10 - q_val ** (-10)) / hv
-
-    t0 = q_val * q9 * q10 + two / (three * mp.pi)
-    hab = q2 / (eight * mp.pi)
-
-    a_inv = t0
-    for _ in range(45):
-        fv = a_inv**3 - t0 * (a_inv**2) - hab * a_inv + (hv**2) * hab
-        dfv = three * (a_inv**2) - two * t0 * a_inv - hab
-        a_inv = a_inv - fv / dfv
-    resid = abs(a_inv**3 - t0 * (a_inv**2) - hab * a_inv + (hv**2) * hab)
-    return a_inv, resid
+def _solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 95 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c_and_residual
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 95)):
+        return alpha_inv_form_c_and_residual(q_val)
 
 
 def _cottingham_kernels_mp(kap: mp.mpf) -> dict[str, mp.mpf]:
@@ -396,8 +386,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         qb_exp_mev = dm_np_exp_mev - m_e_mev
         qb_sig_exp_mev = mp.sqrt(dm_np_sig_mev**2 + m_e_sig_mev**2)
 
-        alpha_inv_form_b, form_b_cubic_resid = _solve_form_b_alpha_inv(q0)
-        alpha_form_b = one / alpha_inv_form_b
+        alpha_inv_form_c, form_c_cubic_resid = _solve_form_c_alpha_inv(q0)
+        alpha_form_c = one / alpha_inv_form_c
 
         # ── 2. Single-scale R2 T^3 baseline (#18900 closed) ──
         # Scored R2 cell: m_e * q^2 * [2]_q * (tr_{W_n}(V^3)/3) / (1 - hbar_q^2)
@@ -437,12 +427,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         mu_p_reeb = three * qi0
         mu_n_reeb = -two * qi0
         dmu2_reeb = (mu_n_reeb**2) - (mu_p_reeb**2)
-        pref_form_b = (alpha_form_b / (two * mp.pi)) * m_p_cal_mev
+        pref_form_c = (alpha_form_c / (two * mp.pi)) * m_p_cal_mev
 
-        dm_em_wl_mev = pref_form_b * (-ck["I_E_WL"] + dmu2_reeb * ck["I_M_WL"])
-        dm_em_gl_mev = pref_form_b * (-ck["I_E_GL"] + dmu2_reeb * ck["I_M_GL"])
+        dm_em_wl_mev = pref_form_c * (-ck["I_E_WL"] + dmu2_reeb * ck["I_M_WL"])
+        dm_em_gl_mev = pref_form_c * (-ck["I_E_GL"] + dmu2_reeb * ck["I_M_GL"])
         dm_em_sub_shift_mev = dm_em_wl_mev - dm_em_gl_mev
-        dm_em_sub_shift_law_mev = pref_form_b * ((q0**2 - five) / (q0**2)) * ck["Delta_sub"]
+        dm_em_sub_shift_law_mev = pref_form_c * ((q0**2 - five) / (q0**2)) * ck["Delta_sub"]
         su6_shift_resid = abs(dm_em_sub_shift_mev - dm_em_sub_shift_law_mev)
 
         # ── 5. Static Two-Sector Sum & Radius-Self-Consistent Reeb Foldy-Darwin Recoil (A1) ──
@@ -464,7 +454,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
         improvement_vs_r2 = abs(dm_r2_rel_pct / dm_a1_rel_pct)
 
-        # Form B vs CODATA alpha_EM stability check
+        # Form C vs CODATA alpha_EM stability check
         pref_codata = (alpha_codata / (two * mp.pi)) * m_p_cal_mev
         dm_em_wl_codata_mev = pref_codata * (-ck["I_E_WL"] + dmu2_reeb * ck["I_M_WL"])
         dm_a1_codata_mev = (dm_strong_typeb_mev + dm_em_wl_codata_mev) * (one - one / d_fd_reeb)
@@ -497,20 +487,20 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
         # ── 7. Rigorous python-flint arb ball-arithmetic certification ──
         arb_cert = _flint_arb_certify_pathway_a1(
-            fmt(q0, WORK_DPS), fmt(m_p_cal_mev, WORK_DPS), fmt(alpha_inv_form_b, WORK_DPS)
+            fmt(q0, WORK_DPS), fmt(m_p_cal_mev, WORK_DPS), fmt(alpha_inv_form_c, WORK_DPS)
         )
         arb_mid_work = arb_cert.pop("_dm_np_A1_arb_mid_work")
         arb_mp_diff_mev = abs(mp.mpf(arb_mid_work) - dm_a1_mev)
 
         data: dict[str, Any] = {
             "fitted_parameters": 0,
-            "selection_status": "uniquely_selected_by_structural_laws_zero_fit",
+            "selection_status": "selected_closest_of_five_pathways_scored_2026_12_09",  # owner card 2026-12-31; audit docs/audits/2026-12-31-pathway-a1-obstruction-check.md
             "calibration_inputs": {
                 "q0_proton_85dps": fmt(q0, OUT_DPS),
                 "vol_4_1_85dps": fmt(vol_41, OUT_DPS),
-                "alpha_EM_inv_FormB_85dps": fmt(alpha_inv_form_b, OUT_DPS),
-                "alpha_EM_FormB_85dps": fmt(alpha_form_b, OUT_DPS),
-                "form_b_cubic_residual": fmt(form_b_cubic_resid, 12),
+                "alpha_EM_inv_FormC_85dps": fmt(alpha_inv_form_c, OUT_DPS),
+                "alpha_EM_FormC_85dps": fmt(alpha_form_c, OUT_DPS),
+                "form_c_cubic_residual": fmt(form_c_cubic_resid, 12),
                 "m_p_calibrated_MeV": fmt(m_p_cal_mev, OUT_DPS),
                 "m_e_MeV": fmt(m_e_mev, 25),
             },

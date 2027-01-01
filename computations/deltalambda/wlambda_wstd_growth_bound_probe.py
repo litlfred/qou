@@ -37,6 +37,13 @@ the missing normalization, not the deformation.
 Usage:
     python3 wlambda_wstd_growth_bound_probe.py
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -47,7 +54,6 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import hashlib
 import json
-import math
 import os
 import platform
 import subprocess
@@ -73,6 +79,13 @@ def contains(lam, mu):
     return all(i < len(lam) and lam[i] >= mu[i] for i in range(len(mu)))
 
 
+def _ifac(n):
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
 def dim_int(lam):
     lam = list(lam); n = sum(lam)
     conj = [sum(1 for p in lam if p > j) for j in range(lam[0])]
@@ -80,7 +93,7 @@ def dim_int(lam):
     for i, row in enumerate(lam):
         for j in range(row):
             den *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // den
+    return _ifac(n) // den
 
 
 def skew(lam, mu):
@@ -104,7 +117,7 @@ def skew(lam, mu):
 
 
 def w_std_q1(k):
-    kf = math.factorial(k)
+    kf = _ifac(k)
     return sum(dim_int(l) ** 2 * skew(l, (2, 1))
                for l in partitions_of(k) if contains(l, (2, 1))) / kf
 
@@ -171,10 +184,10 @@ def main() -> int:
     print(f"{'k':<4}{'w_std(q=1)=E[f_skew]':<24}{'w_std(q0)':<14}{'ratio q=1':<12}{'poly k^3 ratio':<14}")
     r1 = [None] + [w1[i] / w1[i - 1] for i in range(1, len(w1))]
     for i, k in enumerate(ks):
-        poly = (k / (k - 1)) ** 3 if k > 3 else float('nan')
+        poly = (mp.mpf(k) / (k - 1)) ** 3 if k > 3 else None
         rr = f"{r1[i]:.4f}" if r1[i] else "-"
-        pr = f"{poly:.4f}" if not math.isnan(poly) else "-"
-        print(f"{k:<4}{w1[i]:<24.6f}{float(w0[i]):<14.6f}{rr:<12}{pr:<14}")
+        pr = mp.nstr(poly, 5) if poly is not None else "-"
+        print(f"{k:<4}{w1[i]:<24.6f}{mp.nstr(w0[i], 8):<14}{rr:<12}{pr:<14}")
 
     # 1. successive ratios strictly increasing -> super-geometric.
     ratios = r1[1:]

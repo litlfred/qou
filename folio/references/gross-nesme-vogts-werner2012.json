@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gross-nesme-vogts-werner2012",
+  "type": "article-journal",
+  "title": "Index theory of one dimensional quantum walks and cellular automata",
+  "author": [
+    {
+      "family": "Gross",
+      "given": "D."
+    },
+    {
+      "family": "Nesme",
+      "given": "V."
+    },
+    {
+      "family": "Vogts",
+      "given": "H."
+    },
+    {
+      "family": "Werner",
+      "given": "R. F."
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "310",
+  "page": "419-454",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-012-1423-1",
+  "note": "arXiv:0910.3675; title, authors, journal reference and DOI checked against the arXiv record 2026-12-27."
+}

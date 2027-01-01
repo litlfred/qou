@@ -124,7 +124,7 @@
       "anchors": "binding-reeb-phase-decomposition.witness.json θ vectors + chi-*-h*-at-q0-50dps.witness.json y_λ (80 dps proton pin)",
       "li5_li6_atom": "chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json (cached canonical; NOT recomputed)",
       "li5_li6_free": "chi_free_via_frobenius (validated vs the ⁴He MPFR free witness via chi_free_lr in-run)",
-      "normalization_prop": "folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.md (prop:wedderburn-trace-identity)",
+      "normalization_prop": "folio/meqou-standard-model/mass-theory/wedderburn-trace-identity.md (prop:wedderburn-trace-identity)",
       "B_AME_role": "numerators of reported diagnostic quotients only"
     },
     "per_atom": {

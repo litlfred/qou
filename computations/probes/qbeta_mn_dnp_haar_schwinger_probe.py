@@ -348,7 +348,9 @@ def run_probe() -> dict[str, object]:
     alpha_form_c = solve_cubic_mp(
         c2_bloch - big_h_em * (h_a ** 2), big_h_em, t_tree_em, -mp.mpf(1), alpha_form_b
     )
-    schwinger_anom_b = mp.mpf(1) + alpha_form_b / (mp.mpf(2) * mp.pi)
+    # Live alpha is Form C (owner tap "Move them all to Form C", 2026-12-27); Form B is kept
+    # only as the comparison arm in form_B_alpha_inv.
+    schwinger_anom_c = mp.mpf(1) + alpha_form_c / (mp.mpf(2) * mp.pi)
 
     # Woronowicz O_q(SU(2)) 3-quark spinor Left-GNS KMS ratio & Right-GNS symmetry
     q2_2 = mp.mpf(1) + q0 ** 2
@@ -372,7 +374,7 @@ def run_probe() -> dict[str, object]:
     alpha_bind = me * vol_b3_exact
     bc_log_kms = alpha_bind * (mp.mpf(2) * ln_q0)
     bc_alg_ha = alpha_bind * h_a
-    bc_log_kms_schwinger = bc_log_kms * schwinger_anom_b
+    bc_log_kms_schwinger = bc_log_kms * schwinger_anom_c
 
     f_hankel = mp.mpf("0.520011")
     q_np = -mp.mpf(1) / mp.mpf(3)
@@ -395,7 +397,7 @@ def run_probe() -> dict[str, object]:
         for op_name, op_val in (("beta_gap", d_beta), ("Casimir_C", dc), ("Casimir_h2C", dc_h2)):
             gap_me = u_val * op_val
             d_rad = mp.sqrt(q0 / mp.mpf(2)) / mp.sqrt(gap_me / m_pe)
-            em_mev = (f_hankel * alpha_form_b * q_np * m_pe / d_rad) * me
+            em_mev = (f_hankel * alpha_form_c * q_np * m_pe / d_rad) * me
             tot_mev = flav_mev + em_mev
             two_scale_table.append(
                 {
@@ -403,7 +405,7 @@ def run_probe() -> dict[str, object]:
                     "gap_op": op_name,
                     "D_radius": fmt(d_rad, 16),
                     "flavour_MeV": fmt(flav_mev, 16),
-                    "EM_FormB_MeV": fmt(em_mev, 16),
+                    "EM_FormC_MeV": fmt(em_mev, 16),
                     "flavour_over_abs_EM": fmt(flav_mev / abs(em_mev), 12),
                     "total_MeV": fmt(tot_mev, 16),
                     "vs_Delta_m_np_err_pct": fmt((tot_mev / dnp_exp - 1) * 100, 8),
@@ -468,7 +470,7 @@ def run_probe() -> dict[str, object]:
             "form_B_alpha_inv": fmt(mp.mpf(1) / alpha_form_b, OUT_DPS),
             "form_C_alpha_inv": fmt(mp.mpf(1) / alpha_form_c, OUT_DPS),
             "codata_alpha_inv": fmt(alpha_inv_exp, 15),
-            "schwinger_1_plus_alpha_over_2pi": fmt(schwinger_anom_b, OUT_DPS),
+            "schwinger_1_plus_alpha_over_2pi": fmt(schwinger_anom_c, OUT_DPS),
             "haar_left_uud_over_udd": fmt(haar_left_uud / haar_left_udd, OUT_DPS),
             "q0_squared": fmt(q0 ** 2, OUT_DPS),
             "two_scale_table": two_scale_table,

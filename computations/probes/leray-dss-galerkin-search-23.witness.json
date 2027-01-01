@@ -1,4 +1,5 @@
 {
+ "scriptFile": "leray_dss_galerkin_search.py",
  "description": "Leray DSS Galerkin search -- mpmath verification stage (numerical exploration, NOT a proof).",
  "q0Anchor": "independent",
  "q0AnchorReason": "Numerical Galerkin search for Leray self-similar Navier-Stokes profiles over exact rational harmonics in mpmath; no substrate q is read or evaluated anywhere.",

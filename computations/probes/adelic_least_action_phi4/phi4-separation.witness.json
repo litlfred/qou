@@ -1,0 +1,1131 @@
+{
+ "preregistration": "computations/probes/adelic_least_action_phi4/PREREGISTRATION.md",
+ "sets": {
+  "S(n=3,c=1)": {
+   "size": 54,
+   "selected": [
+    "12",
+    "21"
+   ],
+   "selected_count": 2,
+   "min_crossings": 2,
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "actions": [
+      2,
+      4,
+      6
+     ],
+     "selected_actions": [
+      2
+     ],
+     "argmin_count": 2
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi2": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi4": {
+     "status": "cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      2
+     ],
+     "selected_actions": [
+      2
+     ],
+     "argmin_count": 54
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi8": {
+     "status": "cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 54
+    }
+   }
+  },
+  "S(n=3,c=2)": {
+   "size": 170,
+   "selected": [
+    "1",
+    "2"
+   ],
+   "selected_count": 2,
+   "min_crossings": 1,
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "actions": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "selected_actions": [
+      1
+     ],
+     "argmin_count": 2
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi2": {
+     "status": "non-cancelling (up to the unit -1)",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "agrees (cone undetermined)",
+     "actions": [
+      1,
+      2
+     ],
+     "selected_actions": [
+      1
+     ],
+     "argmin_count": 8
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees (cone undetermined)",
+     "actions": [
+      -1,
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 170
+    }
+   }
+  },
+  "S(n=3,c=3)": {
+   "size": 30,
+   "selected": [
+    "11",
+    "22"
+   ],
+   "selected_count": 2,
+   "min_crossings": 2,
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "actions": [
+      2,
+      4,
+      6
+     ],
+     "selected_actions": [
+      2
+     ],
+     "argmin_count": 2
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi2": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi4": {
+     "status": "cancelling",
+     "verdict": "agrees (cancelling)",
+     "actions": [
+      1,
+      2
+     ],
+     "selected_actions": [
+      1
+     ],
+     "argmin_count": 6
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees (cone undetermined)",
+     "actions": [
+      -2,
+      -1,
+      0
+     ],
+     "selected_actions": [
+      -1
+     ],
+     "argmin_count": 4
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 30
+    }
+   }
+  },
+  "S(n=4,c=1)": {
+   "size": 86,
+   "selected": [
+    "123",
+    "132",
+    "213",
+    "231",
+    "312",
+    "321"
+   ],
+   "selected_count": 6,
+   "min_crossings": 3,
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "actions": [
+      3,
+      5
+     ],
+     "selected_actions": [
+      3
+     ],
+     "argmin_count": 6
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi2": {
+     "status": "non-cancelling (up to the unit -1)",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      3
+     ],
+     "selected_actions": [
+      3
+     ],
+     "argmin_count": 86
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 86
+    }
+   }
+  },
+  "S(n=4,c=2)": {
+   "size": 70,
+   "selected": [
+    "12",
+    "13",
+    "21",
+    "23",
+    "31",
+    "32"
+   ],
+   "selected_count": 6,
+   "min_crossings": 2,
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "actions": [
+      2,
+      4
+     ],
+     "selected_actions": [
+      2
+     ],
+     "argmin_count": 6
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi2": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi4": {
+     "status": "cancelling",
+     "verdict": "agrees (cancelling)",
+     "actions": [
+      2,
+      3
+     ],
+     "selected_actions": [
+      2
+     ],
+     "argmin_count": 34
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees (cone undetermined)",
+     "actions": [
+      -1,
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 36
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    }
+   }
+  },
+  "S(n=4,c=3)": {
+   "size": 187,
+   "selected": [
+    "1",
+    "2",
+    "3"
+   ],
+   "selected_count": 3,
+   "min_crossings": 1,
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "actions": [
+      1,
+      3,
+      5
+     ],
+     "selected_actions": [
+      1
+     ],
+     "argmin_count": 3
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi2": {
+     "status": "non-cancelling (up to the unit -1)",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "agrees (cone undetermined)",
+     "actions": [
+      1,
+      2,
+      3
+     ],
+     "selected_actions": [
+      1
+     ],
+     "argmin_count": 9
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees (cone undetermined)",
+     "actions": [
+      -2,
+      -1,
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 70
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 187
+    }
+   }
+  },
+  "S(n=4,c=4)": {
+   "size": 20,
+   "selected": [
+    "11",
+    "22",
+    "33"
+   ],
+   "selected_count": 3,
+   "min_crossings": 2,
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "actions": [
+      2,
+      4
+     ],
+     "selected_actions": [
+      2
+     ],
+     "argmin_count": 3
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi2": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi4": {
+     "status": "cancelling",
+     "verdict": "agrees (cancelling)",
+     "actions": [
+      1,
+      2
+     ],
+     "selected_actions": [
+      1
+     ],
+     "argmin_count": 6
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees (cone undetermined)",
+     "actions": [
+      -2,
+      -1,
+      0
+     ],
+     "selected_actions": [
+      -1
+     ],
+     "argmin_count": 14
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "actions": [
+      0
+     ],
+     "selected_actions": [
+      0
+     ],
+     "argmin_count": 20
+    }
+   }
+  }
+ },
+ "claims": {
+  "phi4_tests": [],
+  "T2": "no test available"
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808",
+ "engine": "python",
+ "computedAt": "2026-12-29T23:53:37.402609+00:00",
+ "scriptFile": "phi4_separation_probe.py",
+ "scriptHash": "a842dd08b085",
+ "commitSha": "356121098a64bca2881fdf3a043984ed0366884a",
+ "q0AnchorReason": "q symbolic; no q0 evaluation"
+}

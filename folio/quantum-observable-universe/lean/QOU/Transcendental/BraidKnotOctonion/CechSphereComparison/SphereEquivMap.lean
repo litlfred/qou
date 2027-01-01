@@ -2,6 +2,9 @@ import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivEqOn
 import QOU.Transcendental.BraidKnotOctonion.CechSphereHemispheres
 import MathlibExt.CechGoodRefinement
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CechSphereComparison`, step 7 of 7: `sphereEquiv_map`
 
@@ -35,7 +38,9 @@ theorem sphereEquiv_map [HemiComputesCech G] [HemiComputesCech H] (φ : G →* H
       (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi) hemi_isOpenCover c)) =
       φ (sphereEquiv (cechClass (Cov := SupForm.IsOpenCover (X := S2)) (tetCover hemi)
         hemi_isOpenCover c))
-    rw [CechH2.map_cechClass, sphereEquiv_cechClass, sphereEquiv_cechClass, deg_map]
+    rw [CechH2.map_cechClass]
+    erw [sphereEquiv_cechClass, sphereEquiv_cechClass]
+    rw [deg_map]
 
 end Conditional
 

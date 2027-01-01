@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3380",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The Lean proof of the self-duality of the q-hypergeometric equation is opened and merged.",
+  "decides": "Open and merge the proof of the q-hypergeometric self-duality?",
+  "statement": "The Lean proof of Garoufalidis and Wheeler's Proposition 3.1 is opened as a pull request and merged when its checks pass. The approval covers this one only.",
+  "topics": [
+    "decision-cards",
+    "citations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it, I review first",
+      "chosen": false
+    },
+    {
+      "label": "Keep it saved",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2256",
+      "quote": "Open it, merge when checks pass"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTrAzyghUgkQ6mGf6R6mpUQ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-gw31"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The Lean proof of the self-duality of the q-hypergeometric equation is opened and merged.",
+  "createdAt": "2026-12-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2256",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

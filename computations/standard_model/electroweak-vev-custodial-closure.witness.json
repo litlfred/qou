@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:13:55.785385+00:00",
-  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-29T18:10:54.129243+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_cartan_hypercharge_eps_defect",
@@ -142,11 +142,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 281,
+  "durationMs": 12,
   "computation": "electroweak-vev-custodial-closure",
   "scriptFile": "electroweak_vev_custodial_closure_probe.py",
-  "scriptHash": "ccd9e4ef7058",
-  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "scriptHash": "38dcef44323b",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -154,7 +154,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -241,7 +241,7 @@
       "pdg2024_G_F_gev_inv2": "1.1663787e-5",
       "pdg2024_G_F_unc_gev_inv2": "0.0000006e-5",
       "pdg2024_m_W_gev": "80.3692",
-      "pdg2024_m_Z_gev": "91.1876",
+      "pdg2024_m_Z_gev": "91.1880",
       "pdg2024_m_H_gev": "125.20",
       "pdg2024_tau_n_bottle_s": "878.4",
       "pdg2024_tau_n_bottle_unc_s": "0.5"
@@ -292,7 +292,7 @@
           "role": "experimental_comparison_target_only"
         },
         "m_Z_gev": {
-          "value": "91.1876",
+          "value": "91.1880",
           "uncertainty": "0.0021",
           "units": "GeV",
           "dataset": "PDG 2024",

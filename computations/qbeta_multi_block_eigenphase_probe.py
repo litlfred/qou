@@ -29,11 +29,23 @@ DISCIPLINE: per the bridge-narrowing addendum §4, q₀-dependent
 residuals = form-fitting. No identification claimed unless q₀-stable.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -166,7 +178,7 @@ def main() -> int:
     print(f"  {'pin':<25} {'err_ppb':<22}")
     print(f"  {'canonical (m_p-pin)':<25} {mp.nstr(err_canon, 10):<22}")
     print(f"  {'stale (muon-pin)':<25} {mp.nstr(err_stale, 10):<22}")
-    print(f"  q₀-drift between pins: {float(drift_pct):.4f}%")
+    print(f"  q₀-drift between pins: {_d(drift_pct):.4f}%")
     print()
 
     # Verdict
@@ -181,14 +193,14 @@ def main() -> int:
         msg = f"""
   ✓ BREAKTHROUGH. Q_β closes to {mp.nstr(err_canon, 6)} ppb (< compute precision).
     The multi-block fundamental-rep eigenphase IS the bridge.
-    Next: q₀-stability check across pins ⟹ drift = {float(drift_pct):.4f}%.
+    Next: q₀-stability check across pins ⟹ drift = {_d(drift_pct):.4f}%.
     Higher-order corrections + Lean formalisation follow."""
     elif drift_pct > _drift_thresh:
         verdict = "ruled-OUT (q₀-drift > 0.01%, form-fitting signature)"
         msg = f"""
   ✗ The multi-block fundamental-rep eigenphase candidate has the same
     failure mode as mechanisms 1–6 in the bridge-narrowing doc:
-    q₀-drift of {float(drift_pct):.4f}% across pins flags it as form-fitting at
+    q₀-drift of {_d(drift_pct):.4f}% across pins flags it as form-fitting at
     one specific q₀. Discipline lock §4 rules it out.
 
     Honest reading: even the fundamental-rep lesson from #1521 doesn't
@@ -201,7 +213,7 @@ def main() -> int:
     else:
         verdict = "open (q₀-stable but not Taylor-exact)"
         msg = f"""
-  ◐ The eigenphase candidate is q₀-stable (drift {float(drift_pct):.4f}%) but
+  ◐ The eigenphase candidate is q₀-stable (drift {_d(drift_pct):.4f}%) but
     its residual {mp.nstr(err_canon, 6)} ppb is above compute precision.
     This is closer than the 6 prior mechanisms but not closing the bridge.
     Suggests the LO-only treatment is incomplete — higher-order ε

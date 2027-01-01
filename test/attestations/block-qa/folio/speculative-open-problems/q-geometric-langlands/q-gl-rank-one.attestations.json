@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/q-geometric-langlands/q-gl-rank-one",
+    "path": "folio/speculative-open-problems/q-geometric-langlands/q-gl-rank-one"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9fda76710d5d",
+          "ts": "b093e6884422",
+          "lean": "8e6943c6c7a5",
+          "lean_statement": "e1c50d0dd65c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "94ae61b782648c6469c15cf6ec32b2c4e34287f1",
+        "evidence": "lean/MathlibExt/QMellin/Basic.lean rank_one_correspondence, map_x, map_polyHom, line_x_smul_x, D_mul_x_one",
+        "notes": "Items 1-4 are rank_one_correspondence, item 5 is map_x and map_polyHom. The narrative follows the Lean proof step by step. The two explanatory paragraphs after the items are not in Lean and say so in the notes."
+      }
+    ]
+  }
+}

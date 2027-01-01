@@ -40,9 +40,9 @@ universe u
 def partitionEquiv (n : ℕ) : Partition n ≃ Nat.Partition n where
   toFun l := ⟨l.parts, fun h => l.positive _ h, by simpa using l.sum_eq⟩
   invFun p := ⟨p.parts.sort (· ≥ ·), by rw [← Multiset.sum_coe, Multiset.sort_eq, p.parts_sum],
-    fun _ h => p.parts_pos ((Multiset.mem_sort _).1 h), Multiset.sort_sorted _ _⟩
+    fun _ h => p.parts_pos ((Multiset.mem_sort _).1 h), Multiset.pairwise_sort _ _⟩
   left_inv l := Partition.ext (by
-    show (Multiset.sort (· ≥ ·) (l.parts : Multiset ℕ)) = l.parts
+    show (Multiset.sort (l.parts : Multiset ℕ) (· ≥ ·)) = l.parts
     rw [Multiset.coe_sort]
     exact List.mergeSort_eq_self _ (by simpa using l.decreasing))
   right_inv p := Nat.Partition.ext (Multiset.sort_eq _ _)
@@ -72,7 +72,7 @@ standard tableaux of shape `λ` numbered from `0` to `f^λ - 1`. -/
 noncomputable def blockRep (l : Partition (m + 1)) :
     Hecke K q q⁻¹ m →ₐ[K] Module.End K (Fin (blockDim l) → K) :=
   ((LinearMap.toMatrixAlgEquiv' (R := K) (n := StandardYoungTableau (shape l))).symm.trans
-      (LinearEquiv.algConj K (LinearEquiv.funCongrLeft K K
+      (LinearEquiv.conjAlgEquiv K (LinearEquiv.funCongrLeft K K
         (Finite.equivFinOfCardEq (card_tableaux l)).symm))).toAlgHom.comp
     (seminormalRep q hq0 hq2 m (shape_card l))
 
@@ -106,7 +106,12 @@ theorem seminormalRep_blockIdempotent (l : Partition (m + 1))
   · subst h
     rw [Pi.single_eq_same]; exact (if_pos rfl).symm
   · rw [Pi.single_eq_of_ne h, if_neg]
-    exact fun e => h (partitionShape_injective (congrArg Subtype.val e))
+    · rfl
+    intro e
+    apply h
+    apply partitionShape_injective
+    have := congrArg Subtype.val e
+    exact this
 
 /-- The trace of an endomorphism of `K^d` is the trace of its table of entries. -/
 theorem trace_toMatrix {d : ℕ} (f : Module.End K (Fin d → K)) :

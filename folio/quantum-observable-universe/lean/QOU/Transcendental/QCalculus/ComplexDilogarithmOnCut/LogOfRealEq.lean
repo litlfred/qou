@@ -1,6 +1,7 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
+import Mathlib.Analysis.SpecialFunctions.Integrability.Log
+import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
 import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
 import QOU.Transcendental.MathlibExt.ConstantOffOnePoint

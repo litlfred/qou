@@ -93,7 +93,7 @@ theorem finite_comap {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDed
     {v : HeightOneSpectrum B | v.asIdeal.comap (algebraMap A B) = p}.Finite := by
   refine Set.Finite.of_finite_image (f := HeightOneSpectrum.asIdeal) ?_
     fun v _ w _ h => HeightOneSpectrum.ext h
-  refine (primesOver_finite p B).subset ?_
+  refine (_root_.primesOver_finite p B).subset ?_
   rintro _ ⟨v, hv, rfl⟩
   exact ⟨v.isPrime, ⟨hv.symm⟩⟩
 

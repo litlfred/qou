@@ -32,8 +32,8 @@ theorem cross_first_moment (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℝ, ∀ P : F
   have cross_moments : (∀ v : E3, ∫ x, @inner ℝ E3 _ v x ∂crossMeasure = 0) ∧ (∀ v : E3, ∫ x, (@inner ℝ E3 _ v x) ^ 2 ∂crossMeasure = 1 / 4 * ‖v‖ ^ 2) ∧ ∫ x, ‖x‖ ^ 2 ∂crossMeasure = 3 * (1 / 4) := by
     have integral_cube_prod : ∀ (c : Fin 3 → ℝ) (f : Fin 3 → ℝ → ℝ), ∫ x in unitCube c, ∏ i, f i (x i) = ∏ i, ∫ t in (c i - 1 / 2)..(c i + 1 / 2), f i t := by
       intro c f
-      have hmp := EuclideanSpace.volume_preserving_measurableEquiv (Fin 3)
-      have h := hmp.setIntegral_preimage_emb (EuclideanSpace.measurableEquiv (Fin 3)).measurableEmbedding
+      have hmp := EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)
+      have h := hmp.setIntegral_preimage_emb (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm.measurableEmbedding
         (fun y : Fin 3 → ℝ => ∏ i, f i (y i)) (Set.univ.pi fun i => Ico (c i - 1 / 2) (c i + 1 / 2))
       rw [unitCube]
       refine h.trans ?_
@@ -60,12 +60,12 @@ theorem cross_first_moment (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℝ, ∀ P : F
         first | (rw [this]; ring) | ((conv_lhs => arg 2; ext x; rw [mul_comm]); rw [this]; ring)
     have volume_unitCube : ∀ (c : Fin 3 → ℝ), volume (unitCube c) = 1 := by
       intro c
-      rw [unitCube, (EuclideanSpace.volume_preserving_measurableEquiv (Fin 3)).measure_preimage
+      rw [unitCube, (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)).measure_preimage
         (MeasurableSet.univ_pi fun _ => measurableSet_Ico).nullMeasurableSet, volume_pi_pi]
       simp [show (2⁻¹ + 2⁻¹ : ℝ) = 1 by norm_num]
     have measurableSet_unitCube : ∀ (c : Fin 3 → ℝ), MeasurableSet (unitCube c) := by
       intro c
-      exact (EuclideanSpace.measurableEquiv (Fin 3)).measurable (MeasurableSet.univ_pi fun _ => measurableSet_Ico)
+      exact (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm.measurable (MeasurableSet.univ_pi fun _ => measurableSet_Ico)
     have norm_sq_le_of_mem_unitCube : ∀ (c : Fin 3 → ℝ) (x : E3) (hx : x ∈ unitCube c), ‖x‖ ^ 2 ≤ (|c 0| + 1 / 2) ^ 2 + (|c 1| + 1 / 2) ^ 2 + (|c 2| + 1 / 2) ^ 2 := by
       intro c x hx
       simp only [unitCube, mem_preimage, Set.mem_univ_pi, mem_Ico] at hx
@@ -380,8 +380,8 @@ theorem cross_first_moment (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℝ, ∀ P : F
     nlinarith
   calc _ ≤ |∑ a ∈ P, g a - ρ * P.card + π * ρ ^ 4 / 6| + |∑ a ∈ P, (D a - J a / 4)| +
         |(I - π * N) / 4| + |π / 4 * ((N : ℝ) - ρ ^ 2)| := by
-        refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
-        refine (abs_add_le _ _).trans (add_le_add_right ?_ _)
+        refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
+        refine (abs_add_le _ _).trans (add_le_add_left ?_ _)
         exact abs_add_le _ _
     _ ≤ ε / 4 * ρ ^ 2 + (3 * C + 130 / T * I) + ε / 4 * ρ ^ 2 + 2 * ρ := by
         gcongr

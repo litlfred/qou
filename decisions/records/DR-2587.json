@@ -48,7 +48,7 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/information-theory/photon-threading-mass-interpretation.md"
+      "ref": "folio/meqou-standard-model/information-theory/photon-threading-mass-interpretation.md"
     },
     {
       "kind": "file",
@@ -56,59 +56,59 @@
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/brane-boundary-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/brane-boundary-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/direct-limit-algebra.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/direct-limit-lusztig.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/direct-limit-lusztig.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/lifting-zadachi-intro.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/lifting-zadachi-intro.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/qu-to-qou-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/qu-to-qou-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state-proof.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state-proof.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state.lean"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state.lean"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/vacuum-state.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/weak-equiv-gns-vectors.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/weak-equiv-gns-vectors.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-condition-su2.md"
+      "ref": "folio/meqou-foundations/lifting-and-descent/yekutieli-lifting-condition-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity-su2.md"
+      "ref": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-identity-su2.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity.md"
+      "ref": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-identity.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/notation/glossary-descent.md"
+      "ref": "folio/meqou-annexes/notation/glossary-descent.md"
     }
   ],
   "decidedAt": "2026-12-24",

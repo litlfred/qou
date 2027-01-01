@@ -16,7 +16,7 @@ the largest submodule that does not contain `∅`.
 * `radical_le_sN`: the radical of Lusztig's form is contained in `N`. So the Serre relations hold in `V / N`
   (`app_serreW_mem`).
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §3.4–3.5
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §3.4–3.5
 -/
 
 namespace QuantumWeight

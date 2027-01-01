@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T21:08:40.167176+00:00",
-  "commitSha": "81deecf7aadf89d43e20b121b4d40780b89f482d",
+  "computedAt": "2027-01-01T02:01:24.563553+00:00",
+  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "assertions": [
     {
       "name": "data_loaded",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 145,
+  "durationMs": 138,
   "computation": "log-delta-full-mass-subtract",
   "scriptFile": "log_delta_full_mass_subtract.py",
-  "scriptHash": "1a280de00b44",
-  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
+  "scriptHash": "a073464d0ade",
+  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -199,5 +199,8 @@
     "best_form": "dq2_selfnorm",
     "best_max_over_min": "1.48405474757705583668513448487475838032640495218559039335181",
     "verdict": "STRONG — dq2_selfnorm max/min = 1.484 (under 1.5×, much better than direct 5.22×)"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates unified mass differences using proton-anchored Q0 from q_parameter and Hoefsmit chi caches",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

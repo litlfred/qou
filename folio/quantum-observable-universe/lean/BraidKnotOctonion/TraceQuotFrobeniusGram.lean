@@ -62,7 +62,7 @@ basis has determinant `∏_λ ± y_λ^{(f^λ)²} ≠ 0`.
 * Convention D only, generic `q` only (as `TraceQuotGeneric`).
 * This is the **Frobenius algebra** structure. It is not a Hopf or bialgebra structure, and
   `MarkovQuotientCounit.no_algHom_eq_quotTrace` proves the descended trace is not a bialgebra
-  counit. Mass `= |tr|` remains a definition (`MarkovQuotientCounit.singleLevelMass`).
+  counit. The single-level mass is this trace (`MarkovQuotientCounit.singleLevelMass`).
 * No measured value, no order, no `ℝ`: the statement is over any `CharZero` field.
 
 Human-readable equivalent: `docs/audits/2026-12-04-gg-derivation-chain-red-team.md` §6.
@@ -455,7 +455,15 @@ omit [CharZero K] in
 theorem blockCentreWeight_pos {q : K} (hq : 0 < q) (hq1 : q ≠ 1) (n : ℕ)
     (i : Fin ((n + 1) / 2 + 1)) : 0 < blockCentreWeight q n i := by
   refine mul_pos ?_ ?_
-  · exact ocneanuWeight_conventionD_pos_of_two_rows q hq hq1 _ ((twoRowIdxEquiv n).symm i).2
+  · unfold twoRowWeight
+    set μ := partitionShape ((twoRowIdxEquiv n).symm i).1
+    have hpos := ocneanuWeight_conventionD_pos_of_two_rows q hq hq1 μ
+      ((twoRowIdxEquiv n).symm i).2 (by positivity : (q ^ 2 + 1 : K) ≠ 0).isUnit
+      (fun c hc => (sub_ne_zero.mpr (by
+        rcases lt_or_gt_of_ne hq1 with hlt1 | hgt1
+        · exact ne_of_lt (pow_lt_one₀ hq.le hlt1 (by have := hookLength_pos hc; omega))
+        · exact ne_of_gt (one_lt_pow₀ hgt1 (by have := hookLength_pos hc; omega)))).isUnit)
+    simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using hpos
   · exact_mod_cast Fintype.card_pos
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in

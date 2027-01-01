@@ -2,8 +2,8 @@
   "schema": "witness/v1",
   "engine": "sympy",
   "scriptFile": "c3_w2_c1_inf_recursion_derivation.py",
-  "scriptSha256": "08b8baadaea09e684e149c912d5d139fa1990dec450b8456f5c207388f55c4fc",
-  "commitSha": "d10c601506d68c6aa61afee6e306d8189ffeefc3",
+  "scriptSha256": "c057a6be0977ac887da3d13407d1f175966075b7f64139d3319258ed6b4840be",
+  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
   "description": "Bean qou-slpd item 4 (remainder). Derives the C1 inf-side recursion c_{m+1} = c_m (1 + (q-1)q^m + (q-1)q^{2m}) from the operator L1 = (q^2 x - 1) sigma^2 - (q-1) sigma - (q-1), replacing the witness-sourced assertion that QOU.Mass.C1FormalSolutionGrowth built its growth chain on. Applies L1 symbolically to a truncated ansatz f = sum c_k x^{-k} with symbolic coefficients and checks that the coefficient of x^{-n} is exactly the four-term collection q^2 q^{-2(n+1)} c_{n+1} - q^{-2n} c_n - (q-1)q^{-n} c_n - (q-1) c_n for every n = 0..8 \u2014 the term-by-term reading that Lean's l1CoeffAt encodes and that would otherwise be inspection. Solving those coefficients for c_{n+1} returns the recursion. Also records the single leftover at x^{+1}, equal to q^2 c_0 and hence nonzero for c_0 = 1: the ansatz does not satisfy L1 f = 0 outright, which is the expected signature of a nonzero Newton slope, and every power above x^{+1} vanishes.",
   "computation": {
     "operator": "(q^2 x - 1) sigma^2 - (q-1) sigma - (q-1), sigma: x -> q x",
@@ -40,5 +40,11 @@
     }
   ],
   "verdict": "The recursion is derived, not asserted. Coefficient of x^-n in L1 f = the four-term collection (symbolic, all n = 0..8), and Lean's l1CoeffAt_eq_zero_iff proves that collection vanishes iff the recursion holds \u2014 so recursion <=> L1 kills every x^{-n} coefficient. The one honest caveat, now recorded in both the script and Lean (l1Obstruction): the ansatz leaves q^2 c_0 at x^{+1}, so it is not a solution of L1 f = 0 outright. That is what a nonzero Newton slope forces, and it does not affect the growth chain, which only ever used the recursion. Nothing wired to production.",
-  "durationMs": 1626
+  "durationMs": 823,
+  "scriptHash": "c057a6be0977",
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "computedAt": "2026-12-30T17:29:24.423331+00:00",
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

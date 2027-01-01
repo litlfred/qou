@@ -390,7 +390,7 @@ lemma nr_sq : NR sq := by
   have hT : ∀ m n : ℤ, sq ^ m = sq ^ n → m = n := fun m n h => by
     rw [← algebraMap_T, ← algebraMap_T] at h
     have h1 := IsFractionRing.injective Zq Qs h
-    exact Finsupp.single_left_injective (one_ne_zero (α := ℤ)) h1
+    exact AddMonoidAlgebra.single_left_injective (one_ne_zero (α := ℤ)) h1
   refine ⟨fun h0 => ?_, fun m hm h1 => hm (hT m 0 (by rw [h1, zpow_zero]))⟩
   have := hT 1 2 (by rw [h0, zero_zpow _ one_ne_zero, zero_zpow _ two_ne_zero])
   omega
@@ -402,10 +402,10 @@ noncomputable def qToS : Zq →+* Qs :=
 lemma qToS_T (n : ℤ) : qToS (T n) = sq ^ (2 * n) := by
   rw [← algebraMap_T, qToS, RingHom.comp_apply]
   congr 1
-  exact Finsupp.mapDomain_single
+  exact AddMonoidAlgebra.mapDomain_single
 
 lemma qToS_injective : Function.Injective qToS :=
-  (IsFractionRing.injective Zq Qs).comp (Finsupp.mapDomain_injective fun a b h => by
+  (IsFractionRing.injective Zq Qs).comp (AddMonoidAlgebra.mapDomain_injective fun a b h => by
     have : (2 : ℤ) * a = 2 * b := h
     omega)
 
@@ -450,7 +450,8 @@ theorem cj_unknot (d : ℕ) :
   have h2 : ∏ e, uf (rModelOf sq sq⁻¹ sq_mul_inv d) unknotDiagram.{u}.code e L = 1 :=
     Finset.prod_eq_one fun e _ => if_pos
       (Or.inr ⟨_, Multiset.mem_singleton_self _, Or.inl (by cases e; rfl)⟩)
-  rw [weight, h2, mul_one]
+  unfold weight
+  rw [h2, mul_one]
   simp only [xw, jw, unknotDiagram, Multiset.map_zero, Multiset.prod_zero, one_mul,
     Multiset.map_singleton, Multiset.prod_singleton, if_true]
   refine h1.trans ?_

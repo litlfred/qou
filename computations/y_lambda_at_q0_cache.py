@@ -175,7 +175,7 @@ def _main() -> int:
                     continue
                 # take the first non-zero contribution
                 for entry in ad[key]:
-                    if abs(float(entry.get(yfield, "0"))) > 1e-30:
+                    if abs(mp.mpf(str(entry.get(yfield, "0")))) > mp.mpf("1e-30"):
                         ref = (tuple(entry["partition"]),
                                mp.mpf(entry[yfield]))
                         break

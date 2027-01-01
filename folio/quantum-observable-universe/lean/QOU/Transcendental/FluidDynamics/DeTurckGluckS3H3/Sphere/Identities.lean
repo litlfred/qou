@@ -15,5 +15,5 @@ Up to the factor `1/(4π²)`, the kernel at `y = 1` is `v ↦ kP c • (c • Z 
 identities say that the integrands for the divergence, for a gradient, for the curl and for the comparison with left translation are sums of
 derivatives along the flows.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6 (Key Lemma).
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6 (Key Lemma).
 -/

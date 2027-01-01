@@ -1,6 +1,9 @@
 import QOU.Core.AetherPositivityNotForced
 import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # An aether whose Frobenius pairing is indefinite for either sign of the form
 
@@ -393,6 +396,42 @@ theorem neither_sign_positive (Pos : ((𝟙_ C) ⟶ (𝟙_ C)) → Prop) (hneg :
     rwa [reflected_a₁] at this
   · have := h a₀
     rwa [QOU.FrobeniusHopfData.reflected_negForm, reflected_a₀] at this
+
+omit [BraidedCategory C] [MonoidalPreadditive C] in
+/-- The product of two states of `B`. -/
+lemma state_mul (x y : 𝟙_ C ⟶ B C) : (λ_ (𝟙_ C)).inv ≫ (x ⊗ₘ y) ≫ mulB =
+    (λ_ (𝟙_ C)).inv ≫ ((x ≫ p₀) ⊗ₘ (y ≫ p₀)) ≫ (λ_ _).hom ≫ a₀ +
+      (λ_ (𝟙_ C)).inv ≫ ((x ≫ p₁) ⊗ₘ (y ≫ p₁)) ≫ (λ_ _).hom ≫ a₁ := by
+  rw [mulB, Preadditive.comp_add, Preadditive.comp_add, mulP, mulP, tensorHom_comp_tensorHom_assoc,
+    tensorHom_comp_tensorHom_assoc]
+
+variable (C) in
+/-- **Every item of `prop:unitarity-does-not-fix-frobenius-positivity`.** (1) For every Frobenius–Hopf aether `F`, `F.negForm` has
+the same object, product, unit, coproduct, counit and antipode, and the Frobenius form `-λ`. (2) The biproduct `𝟙 ⊞ 𝟙` with the
+inclusions `a₀`, `a₁` as orthogonal idempotents, the identity as antipode and the form `p₀ - p₁` is a Frobenius–Hopf aether; the
+pairings of `a₀` and `a₁` with themselves are `1` and `-1`, and for the form `-λ` they are `-1` and `1`. So for any notion of positive
+scalar that excludes `-1`, neither `λ` nor `-λ` has a positive pairing. -/
+theorem unitarity_does_not_fix_positivity_every_item :
+    (∀ F : QOU.FrobeniusHopfData C, ∃ (G : QOU.FrobeniusHopfData C) (h : G.obj = F.obj), h ▸ G.mul = F.mul ∧
+      h ▸ G.unit = F.unit ∧ h ▸ G.comul = F.comul ∧ h ▸ G.counit = F.counit ∧ h ▸ G.antipode = F.antipode ∧
+      h ▸ G.frobeniusForm = -F.frobeniusForm) ∧
+    ((indefAether C).obj = (𝟙_ C ⊞ 𝟙_ C) ∧ (indefAether C).antipode = 𝟙 _ ∧
+      (indefAether C).frobeniusForm = (p₀ : B C ⟶ 𝟙_ C) - p₁) ∧
+    ((λ_ (𝟙_ C)).inv ≫ (a₀ ⊗ₘ a₀) ≫ (indefAether C).mul = a₀ ∧ (λ_ (𝟙_ C)).inv ≫ (a₁ ⊗ₘ a₁) ≫ (indefAether C).mul = a₁ ∧
+      (λ_ (𝟙_ C)).inv ≫ (a₀ ⊗ₘ a₁) ≫ (indefAether C).mul = 0 ∧ (λ_ (𝟙_ C)).inv ≫ (a₁ ⊗ₘ a₀) ≫ (indefAether C).mul = 0) ∧
+    ((indefAether C).reflected id a₀ = 𝟙 (𝟙_ C) ∧ (indefAether C).reflected id a₁ = -𝟙 (𝟙_ C)) ∧
+    ((indefAether C).negForm.reflected id a₀ = -𝟙 (𝟙_ C) ∧ (indefAether C).negForm.reflected id a₁ = 𝟙 (𝟙_ C)) ∧
+    ∀ Pos : ((𝟙_ C) ⟶ (𝟙_ C)) → Prop, ¬ Pos (-𝟙 (𝟙_ C)) →
+      (¬ ∀ φ, Pos ((indefAether C).reflected id φ)) ∧ ¬ ∀ φ, Pos ((indefAether C).negForm.reflected id φ) := by
+  refine ⟨fun F => ⟨F.negForm, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl, (sub_eq_add_neg _ _).symm⟩, ⟨?_, ?_, ?_, ?_⟩,
+    ⟨reflected_a₀, reflected_a₁⟩, ⟨?_, ?_⟩, neither_sign_positive⟩
+  · exact (state_mul _ _).trans (by rw [h00, h01]; simp [tensorHom_def])
+  · exact (state_mul _ _).trans (by rw [h10, h11]; simp [tensorHom_def])
+  · exact (state_mul _ _).trans (by rw [h00, h01, h10, h11]; simp [tensorHom_def])
+  · exact (state_mul _ _).trans (by rw [h00, h01, h10, h11]; simp [tensorHom_def])
+  · rw [QOU.FrobeniusHopfData.reflected_negForm]; exact congrArg Neg.neg reflected_a₀
+  · rw [QOU.FrobeniusHopfData.reflected_negForm, ← neg_neg (𝟙 (𝟙_ C))]; exact congrArg Neg.neg reflected_a₁
+
 
 end Aether
 

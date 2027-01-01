@@ -360,9 +360,8 @@ private lemma eq_of_mul_pos_left {c a b : R} (hc : 0 < c) (h : c * (a - b) = 0) 
   have h0 := eq_zero_of_mul_pos_left hc h
   linarith
 
-private lemma sq_pos_of_pos {x : R} (hx : 0 < x) : 0 < x ^ 2 := by
-  rw [sq]
-  exact mul_pos hx hx
+private lemma sq_pos_of_pos {x : R} (hx : 0 < x) : 0 < x ^ 2 :=
+  _root_.sq_pos_of_pos hx
 
 private lemma pow4_pos_of_pos {x : R} (hx : 0 < x) : 0 < x ^ 4 := by
   have h2 := sq_pos_of_pos hx

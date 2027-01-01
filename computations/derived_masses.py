@@ -100,7 +100,7 @@ asymptotic states.
 
 The proton and neutron rest masses in the FULL form require the
 multi-term unified knot mass formula
-([`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)):
+([`prop:atom-word-mass-derivation`](../../folio/meqou-foundations/braids-and-knots/atom-knot-mass-derivation.md)):
 
     M(𝔥) = ρ · [|tr_M(T_w)| + tower(T_w) + tr_M(C_dim_q)]
     m_𝔥 = m_e · M(𝔥)|_{q = q_0}
@@ -117,7 +117,7 @@ is the framework's FULL prediction.
 So `proton_mass_mev()` and `neutron_mass_mev()` raise
 `NotImplementedError` until either (a) the multiplicative-T1 bug
 is fixed via the LP-dual shadow-price scheme of
-[`prop:operator-selection-lp`](../../folio/quantum-observable-universe/braids-and-knots/operator-selection-lp.md),
+[`prop:operator-selection-lp`](../../folio/meqou-foundations/braids-and-knots/operator-selection-lp.md),
 or (b) a separate brane-tower-clean derivation is wired (Workplan 2
 Phase 2 50-dps m_e_Hecke).
 
@@ -290,7 +290,7 @@ def li2q_symmetric(z, q, terms: int | None = None):
     """Symmetric q-dilogarithm Li_2^q(z) = Σ_{n≥1} z^n / (n · [n]_q).
 
     With symmetric q-integer [n]_q = (q^n − q^{-n})/(q − q^{-1}).
-    Per [`ident:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`ident:mass-endomorphism-tower`](../../folio/meqou-foundations/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183 (the bounded Kashaev specialisation, distinct from
     the divergent compact q-dilog Φ_q). Series converges for |z| < 1.
 
@@ -356,11 +356,11 @@ def e_0_full_mev() -> mp.mpf:
     resummation $\\sum_k \\alpha_k \\cdot \\hbar_q^{2k}$ admits at least
     two candidate closed forms — the (unbounded) geometric series
     wired here, and the **bounded** symmetric q-dilogarithm form
-    `e_0_full_li2q_mev()`. The categorical question of which is the
-    correct resummation of the $\\alpha_k$ stratum prefactors
-    ([`prop:alpha-k-derivation-procedure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-derivation-procedure.md))
-    is open — see
-    [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md).
+    `e_0_full_li2q_mev()`. Neither is
+    the sum of the Markov-trace prefactors: on products of distinct
+    generators $\\alpha_k = z^k$, which sums to $1/(1 - z x)$
+    ([`prop:markov-prefactor-resummation`](../../folio/meqou-standard-model/mass-archimedean-realisation/markov-prefactor-resummation.md)).
+    Both forms are therefore posited.
     The empirical $\\alpha_k$ values at $H_3$ (1, 0, $z^2$,
     $z(1+q^{1/2}-q^{-1/2})$) do **not** match the naive geometric
     recursion $\\alpha_k = \\hbar_q^{2(k-1)}\\alpha_{k-1}$.
@@ -371,8 +371,8 @@ def e_0_full_mev() -> mp.mpf:
     smaller. The N=0 derived overshoots by +0.75%; the geometric
     tower form overshoots by ≈ +1.75%. The Li_2^q candidate (see
     `e_0_full_li2q_mev`) gives a numerically close value — the two
-    candidates differ at higher correction orders, and the
-    categorical resolution awaits the conjecture above.
+    forms differ at higher correction orders, and neither is
+    derived (see the proposition above).
 
     **Owner ruling 2026-12-04 (U-1 on the braid class).** The scale is now m_e/f with
     f = q²(q²−1)/(q⁴+1) the rewrite share of the electron's class mass, tower-summed:
@@ -391,7 +391,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
 
     E_0^{full,Li2q} := E_0^{(N=0)} · (1 + (−Li_2^q(−ℏ_q²)))
 
-    Per [`ident:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`ident:mass-endomorphism-tower`](../../folio/meqou-foundations/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183, the **bounded** Kashaev specialisation of the
     brane-tower integral is $-\\mathrm{Li}_2^q(-V)$, not the
     divergent $\\Phi_q(V)$ — the 2026-05-03 audit verified the
@@ -416,9 +416,8 @@ def e_0_full_li2q_mev() -> mp.mpf:
     from `ident:mass-endomorphism-tower` (summing
     $-\\mathrm{Li}_2^q(-|\\hat V_i|)$ over generators with proper
     $|\\hat V_i|$ values) requires atomic-braid input; see
-    [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md)
-    for the open question of which categorical resummation closes
-    CAL-3 in the correct direction.
+    [`prop:markov-prefactor-resummation`](../../folio/meqou-standard-model/mass-archimedean-realisation/markov-prefactor-resummation.md)
+    for the sum of the Markov prefactors, which is neither form.
     """
     q0 = _q_0()
     hbar_q = (q0 - 1) / q0

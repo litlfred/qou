@@ -1,4 +1,5 @@
 {
+ "scriptFile": "ground_state_check.py",
  "schema": "averaged-strong-readout-ground-state/v1",
  "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 2)",
  "G1_bruteforce_A_le_16": [

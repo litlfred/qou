@@ -136,8 +136,10 @@ def main() -> int:
 
     # (4) extension to high order — the point: NO new input needed
     print("  Extension via recursion (NO fitting, NO q_0) — c_k for k≫10:")
+    from decimal import Decimal
     for n in [12, 15, 20, 25, 30]:
-        print(f"    a_{n:>2d} = {rec_coeffs[n]}  = {float(rec_coeffs[n]):.6e}")
+        _rc_dec = Decimal(rec_coeffs[n].numerator) / Decimal(rec_coeffs[n].denominator)
+        print(f"    a_{n:>2d} = {rec_coeffs[n]}  = {_rc_dec:.6e}")
     print()
     print("  All a_n are EXACT rationals (pre-archimedean). The recursion")
     print("  IS the discrete shadow of z's q-difference equation; it")
@@ -203,7 +205,13 @@ def main() -> int:
         tolerance=0,
         source="z^k recursion family vs sympy series for k=1,2,3 (τ_M powers)",
     )
-    out = wn.save()
+    out = wn.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact rational pre-archimedean z^k recursion coefficients over Q "
+            "vs SymPy series; never evaluates q0"
+        ),
+    })
     print(f"\n  Witness: {out.name}")
     return 0
 

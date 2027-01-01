@@ -287,7 +287,7 @@ theorem q_add_inv_mul_eq_one (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
 /-- `[2]_q = q + q⁻¹` is a unit. -/
 theorem q_add_inv_isUnit (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) :
     IsUnit (q + Ring.inverse q) :=
-  isUnit_of_mul_eq_one _ _ (q_add_inv_mul_eq_one hq hq21)
+  IsUnit.of_mul_eq_one _ (q_add_inv_mul_eq_one hq hq21)
 
 /-- `((q + q⁻¹)^N)⁻¹ = (q (q² + 1)⁻¹)^N`. -/
 theorem inverse_q_add_inv_pow (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1)) (N : ℕ) :

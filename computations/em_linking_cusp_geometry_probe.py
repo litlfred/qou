@@ -37,6 +37,13 @@ supply). NO fit. Baked SnapPy 3.3.2 constants; `--live` re-verifies.
 EXPLORATORY — asserts the honest negative, no production wiring.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -56,7 +63,7 @@ from decimal import Decimal  # noqa: E402
 # Target length ratio (docs/audits/2026-06-03-em-linking-invariant.md):
 #   r_strong = 6.06 fm (dHe=0.2377 MeV), r_charge = 1.885 fm (AME split 0.7638)
 R_STRONG_FM = 6.06
-R_CHARGE_FM = float(Decimal("1.885"))
+R_CHARGE_FM = float(Decimal("1.885"))  # float64-ok: SnapPy 3.3.2 binary64 cusp-geometry ratio benchmark (bean qou-nok3)
 TARGET = R_STRONG_FM / R_CHARGE_FM        # ≈ 3.2149 (audit cites 3.213)
 GATE = 0.01                                # <1% = a real match; else no-fit negative
 
@@ -79,19 +86,19 @@ CUSP = {
     "L6a4": {  # 3He — fully S3-symmetric: 3 identical cusps
         "vol": _NI.VOL_BORROMEAN_15DP, "n_cusps": 3,
         "cusp_shapes": [
-            complex("-3.3306690738754706e-16+1.999999999999999j"),
-            complex("2.2204460492503086e-16+2.0000000000000004j"),
-            complex("-9.992007221626405e-16+2j"),
+            complex("-3.3306690738754706e-16+1.999999999999999j"),  # float64-ok: baked SnapPy 3.3.2 binary64 cusp shape (bean qou-nok3)
+            complex("2.2204460492503086e-16+2.0000000000000004j"),  # float64-ok: baked SnapPy 3.3.2 binary64 cusp shape (bean qou-nok3)
+            complex("-9.992007221626405e-16+2j"),  # float64-ok: baked SnapPy 3.3.2 binary64 cusp shape (bean qou-nok3)
         ],
-        "meridian": _NI.SQRT2, "longitude": float(Decimal("2.8284271247461885")),
-        "shape_mod": float(Decimal("1.999999999999999")),
+        "meridian": _NI.SQRT2, "longitude": float(Decimal("2.8284271247461885")),  # float64-ok: baked SnapPy 3.3.2 binary64 longitude (bean qou-nok3)
+        "shape_mod": float(Decimal("1.999999999999999")),  # float64-ok: baked SnapPy 3.3.2 binary64 shape modulus (bean qou-nok3)
     },
     "8_11": {  # 3H — 1 cusp
         "vol": _NI.VOL_8_11_15DP, "n_cusps": 1,
-        "cusp_shapes": [complex("4.175600179439673+6.148812917045749j")],
-        "meridian": float(Decimal("1.276111204983299")),
-        "longitude": float(Decimal("9.484823660339165")),
-        "shape_mod": float(Decimal("7.432599622431258")),
+        "cusp_shapes": [complex("4.175600179439673+6.148812917045749j")],  # float64-ok: baked SnapPy 3.3.2 binary64 cusp shape (bean qou-nok3)
+        "meridian": float(Decimal("1.276111204983299")),  # float64-ok: baked SnapPy 3.3.2 binary64 meridian (bean qou-nok3)
+        "longitude": float(Decimal("9.484823660339165")),  # float64-ok: baked SnapPy 3.3.2 binary64 longitude (bean qou-nok3)
+        "shape_mod": float(Decimal("7.432599622431258")),  # float64-ok: baked SnapPy 3.3.2 binary64 shape modulus (bean qou-nok3)
     },
 }
 
@@ -103,11 +110,11 @@ def run_live():
     for nm in ("L6a4", "8_11"):
         M = snappy.Manifold(nm)
         ci = M.cusp_info()
-        shapes = [complex(c["shape"]) for c in ci]
-        d = {"vol": float(M.volume()), "n_cusps": M.num_cusps(),
+        shapes = [complex(c["shape"]) for c in ci]  # float64-ok: SnapPy Manifold.cusp_info() returns binary64 complex
+        d = {"vol": float(M.volume()), "n_cusps": M.num_cusps(),  # float64-ok: SnapPy Manifold.volume() returns binary64
              "cusp_shapes": shapes, "shape_mod": abs(shapes[0])}
         tr = M.cusp_translations()[0]
-        d["meridian"], d["longitude"] = abs(complex(tr[0])), abs(complex(tr[1]))
+        d["meridian"], d["longitude"] = abs(complex(tr[0])), abs(complex(tr[1]))  # float64-ok: SnapPy cusp_translations() binary64
         out[nm] = d
     return out
 
@@ -172,20 +179,23 @@ def main() -> int:
         "cusp/horoball lever is closed; magnitude stays open/owner-gated. No fit.")
     wb.add_data("target_ratio", TARGET)
     wb.add_data("borromean_symmetric", bool(sym))
-    wb.add_data("cross_link_ratios", {k: float(v) for k, v in ratios.items()})
+    wb.add_data("cross_link_ratios", {k: float(v) for k, v in ratios.items()})  # float64-ok: preserve SnapPy binary64 witness data
     wb.add_assertion(
         name="borromean_cusps_identical_S3_symmetric",
-        computed=float(1 if sym else 0), expected=1.0, tolerance=0,
+        computed=1.0 if sym else 0.0, expected=1.0, tolerance=0,
         source=("³He L6a4=Borromean has 3 geometrically identical cusps (shape 2i) — "
                 "S₃-symmetric complement, so within-link cusp separations carry no "
                 "pp-vs-pn distinction (structural exclusion of the within-link route)."))
     wb.add_assertion(
         name="none_match",  # honest-negative: no cusp ratio hits the <1% gate (=1 means "confirmed no match")
-        computed=float(1 if none_match else 0), expected=1.0, tolerance=0,
+        computed=1.0 if none_match else 0.0, expected=1.0, tolerance=0,
         source=(f"no natural cross-link cusp-geometry ratio matches 3.2149 to <1% "
                 f"(best {best[0]} = {best[2]:.4f}, {best[1]*100:.1f}% off); the "
                 "cusp/horoball length-scale lever is closed, gap stays owner-gated."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "SnapPy 3.3.2 hyperbolic cusp geometry of L6a4 and 8_11 complements; never reads q0",
+    })
     print(f"\nWitness: {out}")
     return 0
 

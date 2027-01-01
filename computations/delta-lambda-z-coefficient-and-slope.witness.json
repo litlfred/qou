@@ -1,8 +1,8 @@
 {
   "engine": "python+canonical-binding",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T20:33:58.797278+00:00",
-  "commitSha": "9836b079bbded07c5a5ed3d3686cdda029de4e0f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:15:54.811701+00:00",
+  "commitSha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
   "assertions": [
     {
       "name": "slope_10A5_refuted_at_A_ge_5",
@@ -10,7 +10,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "THE FINDING: |dev| > 5 for all of 6Li, 7Li, 7Be (measured 22.7, 30.8, 32.6) -- the slope collapses from ~10/nucleon to ~1, refuting the global A-law. Scope-(a): the global reading is excluded, the crossing bookkeeping is not."
+      "source": "|dev| > 5 for all of 6Li, 7Li, 7Be (this run: 6Li +15.58, 7Li +14.49, 7Be +11.45), refuting the global A-law. Scope-(a): the global reading is excluded, the crossing bookkeeping is not."
     },
     {
       "name": "slope_10A5_holds_at_A_le_4_within_0p5",
@@ -18,7 +18,7 @@
       "expected": "1",
       "passed": false,
       "tolerance": "0",
-      "source": "EXPECTED RED. |dev| for D, T, 4He measures 0.63, 1.02, 1.70 -- none below the 0.5 bar this claim asserts. The <0.5 figure came from a docstring table (-0.01/-0.07/+0.27) that was stale in every row. Whether 0.5 was ever the right bar is left open: light_bar_needed reports the smallest threshold the data would satisfy."
+      "source": "EXPECTED RED. |dev| for D, T, 4He this run: D +13.39, T +18.75, 4He +23.82 -- none below the 0.5 bar this claim asserts. The <0.5 figure came from a docstring table (-0.01/-0.07/+0.27) that was stale in every row. Whether 0.5 was ever the right bar is left open: light_bar_needed reports the smallest threshold the data would satisfy."
     },
     {
       "name": "proton_excess_penalty_sign_negative_both_pairs",
@@ -29,26 +29,29 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 9,
+  "durationMs": 4,
   "computation": "delta-lambda-z-coefficient-and-slope",
   "scriptFile": "delta_lambda_z_coefficient_and_slope.py",
-  "scriptHash": "c4861c93782c",
-  "scriptCommitSha": "52c68267f2af490efdaa38626239a18ab6977268",
+  "scriptHash": "f67701b0646b",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -56,7 +59,7 @@
     ],
     "reproduce": "python3 -u computations/delta_lambda_z_coefficient_and_slope.py"
   },
-  "description": "Slope test + Z-coefficient test on the canonical residual Δ_λ. (1) SLOPE: log_q0 Δ_λ ≈ 10A−5 holds ONLY for A≤4 (slope ~10); at A≥5 (⁶Li/⁷Li/⁷Be) it collapses to ~0.4–2.7/nucleon — the global 10A−5 extrapolation is REFUTED (scope-(a)): B_pred saturates while B_AME grows linearly, so log Δ_λ grows logarithmically; slope-10 was a light-nucleus coincidence broken at the ⁴He shell. (2) Z-CORRECTION: the proton-excess penalty (mirror-pair split) is −1.33 at A=3 (³He/T) and −1.77 at A=7 (⁷Be/⁷Li) — SIGN derived from the p≠n intra-writhe seed (proton +3 > neutron +1), MAGNITUDE O(−1.5) but not a single derivable constant (no fit; Δ_λ gate). NOT wired.",
+  "description": "Slope test + Z-coefficient test on the canonical residual Δ_λ. (1) SLOPE: log_q0 Δ_λ ≈ 10A−5 does NOT hold even for A≤4 (deviations D +13.39, T +18.75, 4He +23.82); at A≥5 the deviations are 6Li +15.58, 7Li +14.49, 7Be +11.45. (2) Z-CORRECTION: the proton-excess penalty (mirror-pair split) is -2.22 at A=3 (3He/T); -3.04 at A=7 (7Be/7Li) — SIGN expected from the p≠n intra-writhe seed (proton +3 > neutron +1), MAGNITUDE not a single derivable constant (no fit; Δ_λ gate). NOT wired.",
   "data": {
     "q0": "1.10997858275138080759166909561072001803790735898419924457009",
     "slope_test": {
@@ -64,65 +67,65 @@
         {
           "atom": "D",
           "A": 2,
-          "log_q0_Delta": 15.632,
+          "log_q0_Delta": 28.388,
           "law_10A_5": 15,
-          "dev": 0.632,
+          "dev": 13.388,
           "marginal_slope_per_nucleon": null
         },
         {
           "atom": "T",
           "A": 3,
-          "log_q0_Delta": 23.975,
+          "log_q0_Delta": 43.745,
           "law_10A_5": 25,
-          "dev": -1.025,
-          "marginal_slope_per_nucleon": 8.34
+          "dev": 18.745,
+          "marginal_slope_per_nucleon": 15.36
         },
         {
           "atom": "3He",
           "A": 3,
-          "log_q0_Delta": 23.024,
+          "log_q0_Delta": 41.522,
           "law_10A_5": 25,
-          "dev": -1.976,
+          "dev": 16.522,
           "marginal_slope_per_nucleon": null
         },
         {
           "atom": "4He",
           "A": 4,
-          "log_q0_Delta": 33.305,
+          "log_q0_Delta": 58.817,
           "law_10A_5": 35,
-          "dev": -1.695,
-          "marginal_slope_per_nucleon": 10.28
+          "dev": 23.817,
+          "marginal_slope_per_nucleon": 17.3
         },
         {
           "atom": "6Li",
           "A": 6,
-          "log_q0_Delta": 32.312,
+          "log_q0_Delta": 70.58,
           "law_10A_5": 55,
-          "dev": -22.688,
-          "marginal_slope_per_nucleon": -0.5
+          "dev": 15.58,
+          "marginal_slope_per_nucleon": 5.88
         },
         {
           "atom": "7Li",
           "A": 7,
-          "log_q0_Delta": 34.206,
+          "log_q0_Delta": 79.488,
           "law_10A_5": 65,
-          "dev": -30.794,
-          "marginal_slope_per_nucleon": 1.89
+          "dev": 14.488,
+          "marginal_slope_per_nucleon": 8.91
         },
         {
           "atom": "7Be",
           "A": 7,
-          "log_q0_Delta": 32.436,
+          "log_q0_Delta": 76.448,
           "law_10A_5": 65,
-          "dev": -32.564,
+          "dev": 11.448,
           "marginal_slope_per_nucleon": null
         }
       ],
       "law_holds_A_le_4": false,
       "law_refuted_A_ge_5": true,
-      "light_bar_needed": "1.6950",
+      "light_bar_needed": "23.8170",
       "light_bar_asserted": "0.5",
-      "verdict": "10A−5 is a light-nucleus (A≤4) artifact; the global A-law is refuted at A≥5 (scope-limited negative (a)).",
+      "verdict": "10A−5 does NOT hold even for A≤4 (deviations D +13.39, T +18.75, 4He +23.82); at A≥5 the deviations are 6Li +15.58, 7Li +14.49, 7Be +11.45 (refuted at A≥5: True). Scope-limited negative (a).",
       "root_cause": "B_pred saturates (~0.7-0.8); B_AME ~linear ⇒ log Δ_λ ~logarithmic ⇒ slope-10 unsustainable past ⁴He shell"
     },
     "z_correction": {
@@ -131,17 +134,17 @@
           "A": 3,
           "proton_rich": "3He",
           "mirror": "T",
-          "proton_excess_penalty": -0.95
+          "proton_excess_penalty": -2.22
         },
         {
           "A": 7,
           "proton_rich": "7Be",
           "mirror": "7Li",
-          "proton_excess_penalty": -1.77
+          "proton_excess_penalty": -3.04
         }
       ],
       "sign_derived_from_3gt1_seed": true,
-      "magnitude": "O(−1.5)/excess-proton; −1.33 (A=3) vs −1.77 (A=7), ~33% drift ⇒ NOT a single derivable constant (no fit)",
+      "magnitude": "-2.22 at A=3 (3He/T); -3.04 at A=7 (7Be/7Li); not a single derivable constant (no fit)",
       "interpretation": "bar-odd Z-correction survives the bar-even leading collapse — independent channels, as the writhe split predicts"
     }
   },

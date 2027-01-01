@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T10:07:57.537831+00:00",
-  "commitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
+  "computedAt": "2026-12-31T23:05:49.466074+00:00",
+  "commitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "assertions": [
     {
       "name": "ladder_generators_sigma_fixed",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 756,
+  "durationMs": 337,
   "computation": "qbeta-zeta4-faithful-odd",
   "scriptFile": "qbeta_zeta4_faithful_odd_probe.py",
-  "scriptHash": "11c2b799975f",
-  "scriptCommitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
+  "scriptHash": "0aa860c699c5",
+  "scriptCommitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -45,12 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -94,5 +97,8 @@
     },
     "c0_equals_zero": true,
     "verdict": "VACUITY + ARTIFACT: (i) Fix(sigma) = Q(sqrt3)[[u~]] = Q(sqrt3)[[h^2]] (one ord-2 generator), so ladder-MEMBERSHIP of the bar-even/odd parts is an identity — the 08ds E(u~) margin-9 persistence and any h-ladder margin are NOT structural findings; (ii) the 08ds 'h·D(u~)+h^3·F(u~) exactly refuted' verdict is a truncation artifact (shifted division corrupts G[ORD]; the direct solve is exact); (iii) real content: the exact rungs and O[1] = 0 (the odd sector starts at the h^3 rung). Genuine zeta4-faithfulness must be imposed at the Laurent/Habiro level where odd-degree support is a real constraint."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates faithful odd zeta_4 net sign at canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

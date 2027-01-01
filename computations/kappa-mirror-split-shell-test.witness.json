@@ -1,6 +1,6 @@
 {
   "engine": "python-stdlib+mpmath(via coulomb_energy)",
-  "computedAt": "2026-12-16T02:08:22.005195+00:00",
+  "computedAt": "2027-01-01T04:38:17.879041+00:00",
   "computation": "kappa-mirror-split-shell-test",
   "scriptFile": "probe_kappa_mirror_split_shell_test.py",
   "contentBlock": "conj:magic-shell-coupling-kappa",
@@ -144,9 +144,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "5be38a200670",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "d56ece9e9295",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

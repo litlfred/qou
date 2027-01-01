@@ -5,7 +5,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 /-!
 # QOU.Torsion.TopologicalMassEquality — when the topological mass decomposition is an equality
 
-Content block `conj:topological-mass` asserts
+For the trace value of a cycle, consider the equality
 
   `‖t‖ = ‖d‖ + Σ_{i ∈ s} ‖τ_i‖`,   where `t = d + Σ_{i ∈ s} τ_i`
 
@@ -13,15 +13,16 @@ Content block `conj:topological-mass` asserts
 part localised at the `i`-th blow-up centre). The split `t = d + Σ τ_i` and the
 inequality `‖t‖ ≤ ‖d‖ + Σ ‖τ_i‖` are proved
 (`prop:topological-mass-upper-bound`, `QOU.Torsion.mass_upper_bound_localised`).
-So the conjecture is exactly the statement that the triangle inequality is an
-equality for this particular family.
+So the equality says that the triangle inequality is an equality for this family.
+It concerns the trace value. The mass itself is not given by these traces
+(`prop:topological-mass`).
 
 This file proves, sorry-free, what that equality is equivalent to.
 
 * `norm_sum_eq_sum_norm_iff` — in a strictly convex real normed space,
   `‖Σ_{i ∈ s} f i‖ = Σ_{i ∈ s} ‖f i‖` holds **iff** every two summands lie on a
   common ray (`SameRay ℝ (f i) (f j)` for all `i, j ∈ s`).
-* `mass_decomposition_eq_iff` — the conjecture's equality, for one cycle, holds
+* `mass_decomposition_eq_iff` — this equality, for one cycle, holds
   **iff** the descended part is on a common ray with every transient part, and
   the transient parts are pairwise on a common ray.
 * `mass_decomposition_eq_of_nonneg` / `mass_decomposition_lt_of_anti_aligned` —
@@ -35,7 +36,7 @@ This file proves, sorry-free, what that equality is equivalent to.
 ## What this does and does not settle
 
 It settles nothing about the sign or phase of the corpus's actual pieces. It
-reduces the conjecture to a single, checkable condition (a common ray), and it
+reduces the equality to a single, checkable condition (a common ray), and it
 proves that condition is also necessary.
 
 The condition is *not* a consequence of the idempotent splitting. Nor does

@@ -6,6 +6,8 @@ import QOU.BraidsAndKnots.GenBraid.BandSurface
 import QOU.BraidsAndKnots.GenBraid.GenusFormula
 import QOU.BringsSurface.EmbeddabilityClosure
 
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

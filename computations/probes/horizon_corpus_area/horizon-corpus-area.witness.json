@@ -1,0 +1,120 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-27T18:21:06.456558+00:00",
+  "commitSha": "bafa157ac41d0bbd57386539e70b09b99481157d",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "horizon-corpus-area",
+  "scriptFile": "horizon_corpus_area_probe.py",
+  "scriptHash": "64db9dcc1a05",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 80,
+    "output_dps": 70,
+    "guard_digits": 10,
+    "truncation_bound": "1e-70"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/horizon_corpus_area/horizon_corpus_area_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/horizon_corpus_area/horizon_corpus_area_probe.py"
+  },
+  "description": "Pre-registered check of corpus horizon areas against S = A/4 for the restated class LCQHorizonCorpusAreaConjecture (bean qou-slfm). Planck area hbar_q G_q/c_q^3 = q; puncture entropy ln 2 (Catalan) with ln[2]_q as comparison. Scope-(a) negative.",
+  "parameters": {
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+    "q0_pin": "proton (qou_substrate.constants.q_at)",
+    "work_dps": 80,
+    "preregistration_commit": "bafa157ac4"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "s_cat_ln2": "0.6931471805599453094172321214581765680755001343602552541206800094933936",
+  "s_tl_ln_q2": "0.6985808248941738760383627274407667423379225295185856737829477835963536",
+  "corpus_candidates": {
+    "C1_cone_radius_squared": {
+      "a0": "0.811653754365758058132214822142",
+      "s_required": "0.182808426887358418510338195274",
+      "ratio_to_ln2": "0.263736810903104631147002912725",
+      "ratio_to_ln_q2": "0.261685434774210376830352776438",
+      "root_q_for_ln2": null
+    },
+    "C2_null_step_radius_times_time": {
+      "a0": "0.0892645295899834340286080603393",
+      "s_required": "0.0201050117040810960227155102617",
+      "ratio_to_ln2": "0.0290054006824923646992064908343",
+      "ratio_to_ln_q2": "0.0287797932431465607291110931703",
+      "root_q_for_ln2": null
+    },
+    "C3_unit_reeb_circuit_squared": {
+      "a0": "1.00000000000000000000000000000",
+      "s_required": "0.225229570988935373040205720620",
+      "ratio_to_ln2": "0.324937585127285804430192543730",
+      "ratio_to_ln_q2": "0.322410182133262522545096211186",
+      "root_q_for_ln2": null
+    },
+    "C4_cone_radius_times_unit_width": {
+      "a0": "0.900918283955741492160822882481",
+      "s_required": "0.202913438591439514533053705535",
+      "ratio_to_ln2": "0.292742211585596995846209403559",
+      "ratio_to_ln_q2": "0.290465228017356937559463869608",
+      "root_q_for_ln2": null
+    },
+    "C5_one_corpus_planck_area": {
+      "a0": "1.10997858275138080759166909561",
+      "s_required": "0.250000000000000000000000000000",
+      "ratio_to_ln2": "0.360673760222240851839981170250",
+      "ratio_to_ln_q2": "0.357868397028893292835416840157",
+      "root_q_for_ln2": null
+    }
+  },
+  "comparison_candidates": {
+    "X1_solid_angle_pi": {
+      "a0": "3.14159265358979323846264338328",
+      "s_required": "0.707579565590020190306040592084",
+      "ratio_to_ln2": "1.02082153031108914365954050724",
+      "root_q_for_ln2": "1.13309003545679845240692073643",
+      "root_relative_offset_from_q0": "0.0208215303111"
+    },
+    "X2_solid_angle_2pi": {
+      "a0": "6.28318530717958647692528676656",
+      "s_required": "1.41515913118004038061208118417",
+      "ratio_to_ln2": "2.04164306062217828731908101448",
+      "root_q_for_ln2": "2.26618007091359690481384147286",
+      "root_relative_offset_from_q0": "1.04164306062"
+    },
+    "X3_solid_angle_4pi": {
+      "a0": "12.5663706143591729538505735331",
+      "s_required": "2.83031826236008076122416236834",
+      "ratio_to_ln2": "4.08328612124435657463816202896",
+      "root_q_for_ln2": "4.53236014182719380962768294572",
+      "root_relative_offset_from_q0": "3.08328612124"
+    },
+    "X4_lqg_spin_half_gamma_hbar": {
+      "a0": "2.15657224281973660722416994985",
+      "s_required": "0.485723841056935438999448025932",
+      "ratio_to_ln2": "0.700751376734379836226650037129",
+      "root_q_for_ln2": "1.17624137057684075736355729563",
+      "root_relative_offset_from_q0": "0.0596973570978"
+    },
+    "X5_lqg_spin_half_gamma_q_minus_1": {
+      "a0": "2.39374900168601791433984591306",
+      "s_required": "0.539143060704934151806042487464",
+      "ratio_to_ln2": "0.777819020008705856635901518132",
+      "root_q_for_ln2": "1.14597947610294964019820868966",
+      "root_relative_offset_from_q0": "0.0324338630592"
+    }
+  },
+  "predictions": {
+    "P2_no_root_q_gt_1_for_C1_C5": true,
+    "P4_ratios_in_0_to_0p40": true
+  }
+}

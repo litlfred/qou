@@ -13,22 +13,36 @@
     "live": 11
   },
   "live": [
+    "QOU.AlgebraicSubstrate.AdelicBaseRing",
+    "QOU.AlgebraicSubstrate.MotivicBaseRing",
+    "QOU.AlgebraicSubstrate.ReebEpsilon",
+    "QOU.Archimedean.BorromeanBaryon",
+    "QOU.BraidsKnots.MotivicMassMeasure",
+    "QOU.CMBBoundaryDatum",
+    "QOU.CQuantumObservableUniverse",
+    "QOU.CRManifoldData",
+    "QOU.CategoricalDiracOperatorWithContraction",
+    "QOU.CategoricalLaplace",
+    "QOU.Fermion",
     "QOU.Information.gravitationalConstant",
     "QOU.Information.operationalEntropy",
     "QOU.Information.speedOfLight",
     "QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime",
-    "QOU.LiftingDescent.ccg_cosimplicial_identities",
+    "QOU.InvolutiveStructure",
+    "QOU.LiftingDescent.ArcSpace",
+    "QOU.LiftingDescent.MotivicGaloisCharacter",
+    "QOU.Molecular.PalindromicityOrbitalType",
+    "QOU.Molecular.ShellClosureNFTermCount",
+    "QOU.ProjectiveLineObject",
+    "QOU.QDilogarithm",
+    "QOU.QHodgeStar",
+    "QOU.QResolvent",
+    "QOU.ReebDecomposition",
     "QOU.qConnection",
     "QOU.qExtDeriv",
     "QOU.qLieBracket",
     "QOU.qReebVectorField"
   ],
-  "live_drifted": [
-    "QOU.Information.gravitationalConstant",
-    "QOU.Information.informationBandwidth",
-    "QOU.Information.operationalEntropy",
-    "QOU.Information.speedOfLight",
-    "QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime",
-    "QOU.qReebVectorField"
-  ]
+  "live_drifted": [],
+  "2026-12-27_types_added": "The audit began reading structure/class/inductive on 2026-12-27 (it had read def/abbrev only). These 45 structure/class live names, plus 2 sibling defs whose library twin is a structure (QOU.Archimedean.QuarkAntiquarkProduction, TypedGarsideElement), were present before then and only became visible, so they are admitted as pre-existing, not new. PR 20639 drains 12 of them. QOU.Interactions.binding_energy_bw (a def) is NOT admitted: it is a new live shadow already on main and stays red until fixed."
 }

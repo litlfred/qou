@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T12:37:07.263089+00:00",
-  "commitSha": "9f14dabfd568157f32fc6a15012894e0f2873faa",
+  "computedAt": "2026-12-29T18:11:14.347800+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "reeb_fibre_einstein_exact_factorizations_and_scell_link",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 136,
+  "durationMs": 16,
   "computation": "f26-n28-palatini-fefferman-hierarchy",
   "scriptFile": "f26_n28_palatini_fefferman_hierarchy_probe.py",
-  "scriptHash": "bbf74ab7c032",
-  "scriptCommitSha": "9f14dabfd568157f32fc6a15012894e0f2873faa",
+  "scriptHash": "2756a3512785",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -127,7 +127,7 @@
     "work_dps": 115,
     "output_dps": 85,
     "flint_dps": 115,
-    "elapsed_ms": 1968,
+    "elapsed_ms": 449,
     "max_rel_diff_flint_vs_mpmath": "1.3221120416146359e-113",
     "per_observable_rel_diff": {
       "G_th_Pal": "1.651351344e-115",
@@ -250,7 +250,7 @@
       "si2019_c_m_s": "299792458",
       "si2019_e_C": "1.602176634e-19",
       "pdg2024_m_p_GeV": "0.93827208943",
-      "pdg2024_M_Z_GeV": "91.1876"
+      "pdg2024_M_Z_GeV": "91.1880"
     },
     "post_hoc_38_decade_hierarchy_comparison": {
       "M_Pl_GeV_CODATA2022": "1.22089012858389547e+19",
@@ -259,7 +259,7 @@
       "N_q0_needed_ln_alphaGinv_over_ln_q0": "843.628683728",
       "N_H0_needed_ln_alphaGinv_over_ln_H0inv": "28.1205652877",
       "N_Q0_needed_ln_alphaGinv_over_ln_Q0inv": "19.4776213809",
-      "k_Sweedler_needed_MPl_over_MZ": "26.9961653965",
+      "k_Sweedler_needed_MPl_over_MZ": "26.9961623936",
       "S_instanton_needed_ln_alphaGinv": "88.0248245424",
       "S_instanton_over_2pi": "14.0095859407",
       "ratio_alphaG_over_exp_neg_invQ": "42.2952423628",

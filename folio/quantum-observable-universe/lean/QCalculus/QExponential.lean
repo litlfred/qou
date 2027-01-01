@@ -225,28 +225,28 @@ noncomputable def logDerivSeries (q : A) : A⟦X⟧ :=
   mk fun n => if n = 0 then 0 else (-q) ^ n * Ring.inverse (1 - q ^ (2 * n))
 
 theorem coeff_X_mul_derivative (f : A⟦X⟧) (n : ℕ) :
-    coeff n (X * d⁄dX A f) = n * coeff n f := by
+    coeff n (X * (PowerSeries.derivative (R := A)) f) = n * coeff n f := by
   cases n with
   | zero => simp
   | succ n => rw [coeff_succ_X_mul, coeff_derivative]; push_cast; ring
 
 theorem theta_mul (f g : A⟦X⟧) :
-    X * d⁄dX A (f * g) = X * d⁄dX A f * g + f * (X * d⁄dX A g) := by
+    X * (PowerSeries.derivative (R := A)) (f * g) = X * (PowerSeries.derivative (R := A)) f * g + f * (X * (PowerSeries.derivative (R := A)) g) := by
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
   ring
 
 /-- **The logarithmic derivative of `Ψ_q`:** `x Ψ_q'(x) = Ψ_q(x) Σ_{n≥1} (-q)ⁿ/(1 - q^{2n}) xⁿ`.
 Cited result: arxiv-math-0311245v7#equation:51 -/
 theorem theta_psi {q : A} (h : Generic q) :
-    X * d⁄dX A (psi q) = psi q * logDerivSeries q := by
+    X * (PowerSeries.derivative (R := A)) (psi q) = psi q * logDerivSeries q := by
   -- `u = (x Ψ') Ψ⁻¹` satisfies `(1 + qx)(u(q²x) - u(x)) = qx`
-  set u : A⟦X⟧ := X * d⁄dX A (psi q) * psiInv q with hu
+  set u : A⟦X⟧ := X * (PowerSeries.derivative (R := A)) (psi q) * psiInv q with hu
   have hinv := psi_mul_psiInv h
-  have hσθ : rescale (q ^ 2) (X * d⁄dX A (psi q)) = X * d⁄dX A (rescale (q ^ 2) (psi q)) := by
+  have hσθ : rescale (q ^ 2) (X * (PowerSeries.derivative (R := A)) (psi q)) = X * (PowerSeries.derivative (R := A)) (rescale (q ^ 2) (psi q)) := by
     ext n
     rw [coeff_rescale, coeff_X_mul_derivative, coeff_X_mul_derivative, coeff_rescale]
     ring
-  have hθl : X * d⁄dX A (1 + C q * X : A⟦X⟧) = C q * X := by
+  have hθl : X * (PowerSeries.derivative (R := A)) (1 + C q * X : A⟦X⟧) = C q * X := by
     ext n
     rw [coeff_X_mul_derivative, map_add, coeff_C_mul, coeff_one, coeff_X]
     split_ifs with h1 h2 h2
@@ -255,11 +255,11 @@ theorem theta_psi {q : A} (h : Generic q) :
     · simp [h2]
     · simp
   have key : (1 + C q * X) * (rescale (q ^ 2) u - u) = C q * X := by
-    have e1 : rescale (q ^ 2) u = X * d⁄dX A (rescale (q ^ 2) (psi q)) *
+    have e1 : rescale (q ^ 2) u = X * (PowerSeries.derivative (R := A)) (rescale (q ^ 2) (psi q)) *
         rescale (q ^ 2) (psiInv q) := by rw [hu, map_mul, hσθ]
     rw [e1, rescale_psi h, theta_mul, hθl, hu]
     have e2 := rescale_psiInv h
-    linear_combination (C q * X * psi q + (1 + C q * X) * (X * d⁄dX A (psi q))) * e2 +
+    linear_combination (C q * X * psi q + (1 + C q * X) * (X * (PowerSeries.derivative (R := A)) (psi q))) * e2 +
       C q * X * hinv
   have hcoef : ∀ n, coeff n u = coeff n (logDerivSeries q) := by
     -- `v = u(q²x) - u(x)` is `qx/(1 + qx)`
@@ -292,23 +292,23 @@ theorem theta_psi {q : A} (h : Generic q) :
       linear_combination -e - (-q) ^ (n + 1) * hi
   have hul : u = logDerivSeries q := PowerSeries.ext hcoef
   rw [← hul, hu]
-  linear_combination -(X * d⁄dX A (psi q)) * hinv
+  linear_combination -(X * (PowerSeries.derivative (R := A)) (psi q)) * hinv
 
 /-- Over a ring without additive torsion, `Ψ_q` is the only power series with constant term `1` and
 logarithmic derivative `Σ_{n≥1} (-q)ⁿ/(1 - q^{2n}) xⁿ⁻¹`. -/
 theorem eq_psi_of_logDeriv {q : A} (h : Generic q)
     (ht : ∀ (n : ℕ) (a : A), ((n + 1 : ℕ) : A) * a = 0 → a = 0) {f : A⟦X⟧}
-    (h0 : constantCoeff f = 1) (hf : X * d⁄dX A f = f * logDerivSeries q) : f = psi q := by
-  have hd : X * d⁄dX A (f * psiInv q) = 0 := by
-    have h1 := congrArg (fun g => X * d⁄dX A g) (psi_mul_psiInv h)
+    (h0 : constantCoeff f = 1) (hf : X * (PowerSeries.derivative (R := A)) f = f * logDerivSeries q) : f = psi q := by
+  have hd : X * (PowerSeries.derivative (R := A)) (f * psiInv q) = 0 := by
+    have h1 := congrArg (fun g => X * (PowerSeries.derivative (R := A)) g) (psi_mul_psiInv h)
     simp only [theta_mul, theta_psi h] at h1
-    have h2 : d⁄dX A (1 : A⟦X⟧) = 0 := by simp
+    have h2 : (PowerSeries.derivative (R := A)) (1 : A⟦X⟧) = 0 := by simp
     rw [h2, mul_zero] at h1
-    have h3 : psi q * (X * d⁄dX A (psiInv q) + logDerivSeries q * psiInv q) = 0 := by
+    have h3 : psi q * (X * (PowerSeries.derivative (R := A)) (psiInv q) + logDerivSeries q * psiInv q) = 0 := by
       linear_combination h1
-    have h4 : X * d⁄dX A (psiInv q) + logDerivSeries q * psiInv q = 0 := by
+    have h4 : X * (PowerSeries.derivative (R := A)) (psiInv q) + logDerivSeries q * psiInv q = 0 := by
       linear_combination psiInv q * h3 -
-        (X * d⁄dX A (psiInv q) + logDerivSeries q * psiInv q) * psi_mul_psiInv h
+        (X * (PowerSeries.derivative (R := A)) (psiInv q) + logDerivSeries q * psiInv q) * psi_mul_psiInv h
     rw [theta_mul, hf]
     linear_combination f * h4
   have hone : f * psiInv q = 1 := by
@@ -444,5 +444,39 @@ theorem qDilogInv_eq_psi :
   rfl
 
 end Formal
+
+/-- **The series `Ψ_q`, all parts**: the difference equation and its uniqueness, the inverse, the
+finite products, the inversion of `q`, the logarithmic derivative, and the case `q = X`. -/
+theorem formal_q_exponential_psi (A : Type*) [CommRing A] :
+    (∀ q : A, Generic q →
+      (rescale (q ^ 2) (psi q) = (1 + C q * X) * psi q ∧
+        ∀ f : A⟦X⟧, rescale (q ^ 2) f = (1 + C q * X) * f ↔ f = C (constantCoeff f) * psi q) ∧
+      psi q * psiInv q = 1 ∧
+      (∀ N : ℕ, (∏ a ∈ range N, (1 + C q ^ (2 * a + 1) * X)) * psi q =
+          rescale (q ^ (2 * N)) (psi q) ∧
+        C (q ^ (2 * N)) ∣ (∏ a ∈ range N, (1 + C q ^ (2 * a + 1) * X)) - psiInv q) ∧
+      X * d⁄dX (psi q) = psi q * logDerivSeries q ∧
+      ((∀ m : ℕ, 1 ≤ m → ∀ a : A, (m : A) * a = 0 → a = 0) →
+        ∀ f : A⟦X⟧, constantCoeff f = 1 → X * d⁄dX f = f * logDerivSeries q → f = psi q)) ∧
+    (∀ q : A, (∀ k : ℕ, IsLeftRegular (1 - q ^ (2 * (k + 1)))) → ∀ f g : A⟦X⟧,
+      rescale (q ^ 2) f = (1 + C q * X) * f → rescale (q ^ 2) g = (1 + C q * X) * g →
+        constantCoeff f = constantCoeff g → f = g) ∧
+    (∀ q : Aˣ, Generic (q : A) →
+      (Generic ((q⁻¹ : Aˣ) : A) ∧ psi ((q⁻¹ : Aˣ) : A) = psiInv (q : A) ∧
+        psi (q : A) * psi ((q⁻¹ : Aˣ) : A) = 1) ∧
+      ∀ n : ℕ, (∏ k ∈ range n, ((q : A) ^ (k + 1) - ((q⁻¹ : Aˣ) : A) ^ (k + 1))) *
+        ((-(q : A)) ^ n * invFac (q : A) n) = ((q⁻¹ : Aˣ) : A) ^ (n.choose 2)) ∧
+    (Generic (X : A⟦X⟧) ∧ ∀ n m N : ℕ, m < 2 * N →
+      coeff m (coeff n (∏ a ∈ range N, (1 + C (X : A⟦X⟧) ^ (2 * a + 1) * X))) =
+        coeff m (coeff n (psiInv (X : A⟦X⟧)))) := by
+  refine ⟨fun q h => ⟨⟨rescale_psi h, eq_const_mul_psi h⟩, psi_mul_psiInv h, fun N =>
+      ⟨prod_mul_psi h N, dvd_prod_sub_psiInv h N⟩, theta_psi h, fun ht f h0 hf =>
+        eq_psi_of_logDeriv h (fun n a ha => ht (n + 1) (Nat.succ_pos n) a ha) h0 hf⟩,
+    fun q h f g hf hg h0 => eq_of_rescale h hf hg h0,
+    fun q h => ⟨⟨generic_inv h, psi_inv h, by rw [psi_inv h]; exact psi_mul_psiInv h⟩,
+      fun n => ?_⟩,
+    generic_X A, fun n m N hm => coeff_prod_eq n m N hm⟩
+  have := prod_mul_coeff_psi h n
+  rwa [psi, coeff_mk] at this
 
 end QCalculus.QExponential

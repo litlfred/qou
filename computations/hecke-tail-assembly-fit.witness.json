@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:19:35.152153+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-30T23:20:52.138385+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "assertions": [
     {
       "name": "block_transitions_blockPass_does_not_fit",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 137,
+  "durationMs": 107,
   "computation": "hecke-tail-assembly-fit",
   "scriptFile": "hecke_tail_assembly_fit.py",
-  "scriptHash": "34c4a67a9c6b",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "cef166145c2d",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -26,15 +26,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -379,5 +379,7 @@
   "caveats": [
     "A pass means blockPass is APPLICABLE at the transition the engine performs, with the contexts it actually has -- more than the inventory claimed. It does NOT mean the tail assembles: the hpark collision hypotheses are properties of the OTHER term and are not tested here, and the Lean chain may order its steps differently from the engine.",
     "Off-diagonal only (b > a). blockPass itself does not cover b = a -- that is what blockPassFromTwo is for -- so the diagonal needs its own fit check, not yet written."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Bokut-Shiao Grobner-Shirshov blockPass context-fit check over Z[h]; never evaluates a numerical q0"
 }

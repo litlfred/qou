@@ -1,0 +1,41 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "hatcher2002-algebraic-topology",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "Hatcher_Allen_-_Algebraic_Topology.pdf",
+  "sha256": "6807776e7ba6d864aa5415592702e0ecfb9fba3765005882b46b32fc5131e6be"
+ },
+ "provenance": {
+  "title": "Algebraic Topology",
+  "year": 2002
+ },
+ "disposition": "result index only: the results that the folio cites",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "proposition": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "1.12",
+   "name": null,
+   "statement": "If X and Y are path-connected, then the fundamental group of X x Y is isomorphic to the product of the fundamental groups of X and Y.",
+   "section_file": null,
+   "section_title": null,
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved: `MathlibExt/FundamentalGroupProd.lean`, `fundamentalGroupProd` (any base point) and `fundamentalGroup_prod`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; read the source for the full statement"
+  }
+ ]
+}

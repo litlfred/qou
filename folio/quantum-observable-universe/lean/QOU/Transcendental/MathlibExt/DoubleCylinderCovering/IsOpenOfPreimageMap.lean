@@ -18,7 +18,7 @@ namespace TopCat.doubleCylinder
 variable {X Y V X' Y' V' : TopCat.{u}} {f : X ⟶ Y} {g : X ⟶ V} {f' : X' ⟶ Y'} {g' : X' ⟶ V'}
 
 variable {G : Type v} [Group G] (ρX : G →* End X) (ρY : G →* End Y) (ρV : G →* End V)
-  (hf : ∀ s, ρX s ≫ f = f ≫ ρY s) (hg : ∀ s, ρX s ≫ g = g ≫ ρV s)
+  (hf : ∀ s, (ρX s).asHom ≫ f = f ≫ (ρY s).asHom) (hg : ∀ s, (ρX s).asHom ≫ g = g ≫ (ρV s).asHom)
 
 variable {ρX ρY ρV} {a : X ⟶ X'} {b : Y ⟶ Y'} {c : V ⟶ V'} (h : a ≫ f' = f ≫ b)
   (h' : a ≫ g' = g ≫ c)
@@ -34,16 +34,14 @@ theorem isOpen_of_preimage_map (sa : Function.Surjective a) (qa : IsOpenMap a) (
       (qa.prodMap IsOpenMap.id).isQuotientMap (a.hom.continuous.prodMap continuous_id)
         (sa.prodMap Function.surjective_id)
     refine q.isOpen_preimage.mp ?_
-    convert h₁ using 1
-    ext ⟨x, t⟩
+    refine (congrArg IsOpen (Set.ext ?_)).mpr h₁
+    rintro ⟨x, t⟩
     exact iff_of_eq (congrArg (· ∈ U) (map_cyl_apply a b c h h' x t).symm)
   · refine qb.isOpen_preimage.mp ?_
-    convert h₂ using 1
-    ext y
+    refine (congrArg IsOpen (Set.ext fun y => ?_)).mpr h₂
     exact iff_of_eq (congrArg (· ∈ U) (map_incl_apply a b c h h' y).symm)
   · refine qc.isOpen_preimage.mp ?_
-    convert h₃ using 1
-    ext v
+    refine (congrArg IsOpen (Set.ext fun v => ?_)).mpr h₃
     exact iff_of_eq (congrArg (· ∈ U) (map_inr_apply a b c h h' v).symm)
 
 end TopCat.doubleCylinder

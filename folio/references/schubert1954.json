@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schubert1954",
+  "type": "article-journal",
+  "title": "Über eine numerische Knoteninvariante",
+  "author": [
+    {
+      "family": "Schubert",
+      "given": "Horst"
+    }
+  ],
+  "container-title": "Mathematische Zeitschrift",
+  "volume": "61",
+  "issue": "1",
+  "page": "245-288",
+  "issued": {
+    "date-parts": [
+      [
+        1954
+      ]
+    ]
+  },
+  "DOI": "10.1007/bf01181346",
+  "note": "Title diacritic taken from OpenAlex (the Crossref record has a mis-encoded Ü). Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T20:17:20.479787+00:00",
-  "commitSha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:15:00.778013+00:00",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "assertions": [
     {
       "name": "fpin_consistency_with_amplification",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 34,
   "computation": "probe-mup-dressing-attribution",
   "scriptFile": "probe_mup_dressing_attribution.py",
-  "scriptHash": "71ebf6733001",
-  "scriptCommitSha": "8764babbd1c6488c7fde9b32507e7a0d5c81d06a",
+  "scriptHash": "e6abc650697a",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -25,15 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -67,12 +67,14 @@
     "upstream_witness_hashes": [
       {
         "path": "qbeta-bar-split-ord17.witness.json",
-        "sha256": "9599d2f96e094c55b593e959d6a98c7382407c6e64327f23a42486a5daccc766",
-        "size_bytes": 3033,
-        "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
-        "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-        "computedAt": "2026-11-20T15:49:44.039278+00:00"
+        "sha256": "6393657e89807e2cb3a388b7c596d068fd35462391f410259ca017d7bbcd6ebc",
+        "size_bytes": 3252,
+        "commitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
+        "scriptCommitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
+        "computedAt": "2026-12-31T23:05:47.943267+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "attributes the muon-proton gap across three pins (muon, proton, F); bean qou-6irj: the witness carries several q values, so the payload-first resolver cannot pick one; declared here"
 }

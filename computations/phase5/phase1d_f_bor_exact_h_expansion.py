@@ -147,7 +147,7 @@ def main():
     for k in range(min(order + 1, 10)):
         ck = f_coeffs.get(k, 0)
         if ck != 0:
-            running += mp.mpf(str(float(ck))) * h0**k
+            running += mp.mpf(str(ck.evalf(50))) * h0**k
         f_partial_sums.append(running)
 
     # Exact F_Bor
@@ -163,7 +163,7 @@ def main():
     for k in range(min(8, order + 1)):
         ck = f_coeffs.get(k, 0)
         if ck != 0:
-            contrib = 2 * m_mu * mp.mpf(str(float(ck))) * h0**k
+            contrib = 2 * m_mu * mp.mpf(str(ck.evalf(50))) * h0**k
             print(f"    h^{k} (c={ck}): {mp.nstr(contrib, 12)} MeV")
 
     print(f"\n  −12·m_e = {mp.nstr(-12 * m_e, 12)} MeV")

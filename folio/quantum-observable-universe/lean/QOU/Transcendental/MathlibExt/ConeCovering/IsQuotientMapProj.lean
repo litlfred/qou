@@ -28,8 +28,8 @@ theorem isQuotientMap_proj : IsQuotientMap (proj a h) := by
   have : Subsingleton (⊤_ TopCat.{u} : TopCat.{u}) :=
     ⟨fun _ _ => (homeoOfIso terminalIsoPUnit).injective rfl⟩
   have : DiscreteTopology (⊤_ TopCat.{u} : TopCat.{u}) := Subsingleton.discreteTopology
-  refine isQuotientMap_iff.mpr ⟨fun p => ?_, fun U => ⟨fun hU => hU.preimage
-    (terminal.from (toTop.obj (copies Q Δ[0]))).hom.continuous, fun _ => isOpen_discrete U⟩⟩
+  refine ⟨isCoinducing_iff.mpr fun U => ⟨fun _ => isOpen_discrete U, fun hU => hU.preimage
+    (terminal.from (toTop.obj (copies Q Δ[0]))).hom.continuous⟩, fun p => ?_⟩
   obtain ⟨x⟩ : Nonempty (toTop.obj (copies Q (Δ[0] : SSet.{u}))) :=
     ⟨vertex _ ((1 : Q), stdSimplex.const 0 0 _)⟩
   exact ⟨x, Subsingleton.elim _ _⟩
