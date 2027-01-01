@@ -28,7 +28,7 @@ export default prose({
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
-    "meqou-standard-model:prop:transfer-matrix-identities",
+    "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",
     "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",

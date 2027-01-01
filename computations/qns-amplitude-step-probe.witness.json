@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:14:32.961277+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T19:28:42.110216+00:00",
+  "commitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "assertions": [
     {
       "name": "SCOPE-(a) REFUTATION for small eps: the amplitude-form step FAILS along the DN tail evolution during the cascade-front transient — D_eff goes strongly negative at eps <= 1e-2 (interior tail production beats dissipation + boundary accounting), while holding at eps = 1e-1",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10317,
+  "durationMs": 14527,
   "computation": "qns-amplitude-step-probe",
   "scriptFile": "qns_amplitude_step_probe.py",
-  "scriptHash": "4b9149419049",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "08ea9b92acd0",
+  "scriptCommitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -27,15 +27,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -66,5 +66,7 @@
     "tier": "exploratory",
     "N": 32,
     "band": 8
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exploratory q-NS shell-model RK2 amplitude-step diagnostic over q = 1 + eps ladder; no substrate q0 read"
 }

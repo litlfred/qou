@@ -14,14 +14,14 @@
   "kind": "remark",
   "title": "The factor $1/\\hbar_q^2$ as a double Jackson sum of angular momentum over the connector's cone",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-standard-model/blocks/rem-vol41-from-connector",
     "papers/meqou-standard-model/blocks/rem-cal2-carrier-stokes-relation",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/prop-cone-sum-figure-eight-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+  "interprets": "papers/meqou-empirics/blocks/def-muon-lepton-relation",
   "tags": [
     "cal-q",
     "muon",

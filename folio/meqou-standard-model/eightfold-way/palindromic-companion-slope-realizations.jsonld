@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-rsz-three-slope-splitting",
     "papers/meqou-foundations/blocks/rem-colour-tower-ladder",
-    "papers/meqou-standard-model/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp"
+    "papers/meqou-geometry-and-mass/blocks/thm-bring-zeta5-ring-and-skew-plaquette-invariant"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-palindromic-companion-slope-realizations"

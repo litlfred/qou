@@ -13,6 +13,9 @@
   "label": "def:chebyshev-torus-coefficients",
   "kind": "definition",
   "title": "Chebyshev crossing coefficients of $T_{2,n}$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-hecke-chebyshev-crossing-coefficients"
+  ],
   "tags": [
     "torus-knot",
     "chebyshev",

@@ -47,7 +47,7 @@ It is conjectured that $\tau$ is positive on the $S_3$-invariant submodule. Indi
 
 **The role of $T_{2,9}$.**
 
-The three-fold cover $T_{2,9}$ ([force identification](#rem:force-knot-identification)) enforces this positivity. By interpolating all three color tubes along a single closed curve, $T_{2,9}$ binds the components into an $S_3$-invariant whole. Unbound trefoils permit isolated, potentially negative evaluations. The $T_{2,9}$ binding is conjectured to yield a positive $S_3$-invariant configuration.
+The three-fold cover $T_{2,9}$ ([force identification](#rem:force-knot-identification)) is conjectured to enforce this positivity. By interpolating all three color tubes along a single closed curve, $T_{2,9}$ binds the components into an $S_3$-invariant whole. Unbound trefoils permit isolated, potentially negative evaluations. The $T_{2,9}$ binding is conjectured to yield a positive $S_3$-invariant configuration.
 
 Confinement emerges structurally from this torus knot architecture. A physical color-mixing apparatus requires all three primaries to synthesize a visible result. Similarly, $T_{2,9}$ wraps the three primary quarks into a closed, observable system.
 

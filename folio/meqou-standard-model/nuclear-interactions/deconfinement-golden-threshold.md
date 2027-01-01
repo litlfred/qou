@@ -6,7 +6,7 @@ Color confinement in QOU is enforced by the $S_3$-invariance of the Skein module
 At $q_{\mathrm{gold}} = 1/\varphi^2 \approx 0.382$, the constant Weierstrass coefficient $r$ of the elliptic fiber vanishes and changes sign. The fiber stays smooth: it is $y^2 = x^3 + x$, with $j = 1728$ and an extra symmetry of order $4$ that fixes the real root and exchanges the two complex roots. At this point:
 1. The $S_3$ symmetry that enforces color neutrality **breaks**.
 2. The $q$-chromaticity gamut **expands to fill the entire triangle**.
-3. Individual quarks acquire **positive probability**. They are no longer confined.
+3. On this picture, individual quarks acquire **positive probability**. They are no longer confined.
 
 This is deconfinement. It is a phase transition at the point where the coefficient $r$ of the fiber that enforces confinement changes sign.
 

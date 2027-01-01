@@ -7,7 +7,7 @@ The Gram matrix $G$ of the Markov pairing enters four parts of the construction:
 1. **Frobenius algebra structure on the quotient** $H_n(R, q)/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$: the pairing $\langle x, y \rangle_\tau := \tau(x \cdot y)$ is non-degenerate if and only if $\det G \neq 0$ ([Frobenius Gram matrix](#meqou-geometry-and-mass:prop:frobenius-gram-matrix)). At $z = q^3/(q^2+1)$, non-degeneracy holds on the quotient $\mathrm{TL}_n$ and fails on $H_n$ itself, where $\det G = 0$.
 2. **Frobenius co-Casimir** ([Frobenius universal](#thm:frobenius-codim-universal)): the inverse $G^{-1}$ on the quotient $\mathrm{TL}_n$ yields the surviving co-dimension element $C^{\circ}_{\dim_q} = \sum_{\ell(\lambda) \le 2} (G^{-1})_{\lambda\lambda}\,\dim_q(\lambda)^{-1}\,e_\lambda = \sum_{\ell(\lambda) \le 2} (\dim_q(\lambda)\,y_\lambda\,d_\lambda)^{-1}\,e_\lambda$ supported on the :refterm[two-row stratum]{#two-row-stratum} only.
 3. **Spectral-sequence pairing**: each $E_\infty^{p, *}$ is paired with $\mathrm{tr}_M$ via the Gram matrix restricted to the corresponding stratum, so the evaluation $E_\infty^{p, *}(T_w) \to R$ is given by projecting $T_w \mapsto G_{T_w, *}$ onto that stratum.
-4. **Knot-factor :refterm[Frobenius pairing]{#meqou-foundations:frobenius-pairing}** ([knot factor Frobenius pairing](#conj:knot-factor-frobenius-pairing)): the pairing evaluates $G_{\beta, \beta^*}$ for braid-mirror pairs, so the :refterm[chirality factor]{#meqou-geometry-and-mass:frobenius-self-pairing-chirality} $a_K$ of Term 5 is a normalised Gram-matrix entry.
+4. **Knot-factor :refterm[Frobenius pairing]{#meqou-foundations:frobenius-pairing}** ([knot factor Frobenius pairing](#conj:knot-factor-frobenius-pairing)): the pairing evaluates $G_{\beta, \beta^*}$ for braid-mirror pairs; with the antipode reading the normalised entry $G_{\beta, \beta^*}/G_{\mathbf{1}, \mathbf{1}}$ is $1$ for every braid ([the antipode self-pairing](#meqou-geometry-and-mass:rem:antipode-self-pairing-is-one)). The :refterm[chirality factor]{#meqou-geometry-and-mass:frobenius-self-pairing-chirality} $a_K$ of Term 5 is the ribbon-framed writhe factor, a ratio of two first-column entries, $a_K = G_{\beta\Delta_n^{2w}, \mathbf{1}}/G_{\beta, \mathbf{1}}$ with $w$ the writhe of $\beta$.
 
 **Gram matrix in the six terms.**
 
@@ -16,7 +16,7 @@ The Gram matrix $G$ of the Markov pairing enters four parts of the construction:
 | Term 1 (descended) | $G_{T_w, \mathbf{1}} = \tau(T_w)$ (single matrix entry) |
 | Term 2, 3 (:refterm[brane]{#meqou-annexes:brane} tower) | $G_{\sigma_i, \sigma_i} = \tau(\sigma_i^2) = hz + 1$; pair $G_{\sigma_i \sigma_j, \sigma_j \sigma_i}$ |
 | Term 4 (Frobenius co-Casimir) | $\tau(C^{\circ}_{\dim_q}) = \sum_{\ell(\lambda) \le 2} (G^{-1})_{\lambda\lambda}\,\tau(e_\lambda)/\dim_q(\lambda) = \sum_{\ell(\lambda) \le 2} 1/\dim_q(\lambda)$ on the non-degenerate quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong \mathrm{TL}_n$ |
-| Term 5 (chirality) | $a_K = G_{\beta, \beta^*} / G_{\mathbf{1}, \mathbf{1}}$ |
+| Term 5 (chirality) | $a_K = G_{\beta\Delta_n^{2w}, \mathbf{1}} / G_{\beta, \mathbf{1}}$, $w = w(\beta)$ (ribbon-framed writhe factor) |
 | Term 6 (jet-prefix) | $G$ restricted to higher filtration strata |
 
 **Gram matrix for $H_3(R, q)$ over $R$.**

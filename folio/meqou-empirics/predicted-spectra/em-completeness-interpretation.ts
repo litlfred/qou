@@ -6,7 +6,7 @@ export default remark({
     "Spectral completeness interpretation: nothing is missing from $\\alpha_{\\mathrm{EM}}$",
   interprets: "meqou-standard-model:thm:em-spectral-completeness",
   uses: [
-    "meqou-standard-model:cor:gauge-coupling-uniqueness",
+    "meqou-geometry-and-mass:cor:two-channel-symmetric-vanishing-functional-uniqueness",
     "meqou-standard-model:prop:confinement-categorical",
     "meqou-standard-model:prop:em-coupling-projection",
   ],

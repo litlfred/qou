@@ -10,7 +10,7 @@ export default conjecture({
   uses: [
     "thm:color-tube-extensive-channel-and-spectral-pair-weight",
     "def:inter-nucleon-channel-color-tube",
-    "prop:ckm-web-port-cap-and-mode-sum",
+    "meqou-foundations:prop:sl3-web-port-budget-and-polylog-moment",
     "prop:level-3a-two-row-isobaric-parabola",
   ],
   cites: ["wigner1937", "turaev-viro1992", "balsam2010", "danielewicz-lee2009"],

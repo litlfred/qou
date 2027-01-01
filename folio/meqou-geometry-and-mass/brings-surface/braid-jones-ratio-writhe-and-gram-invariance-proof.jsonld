@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-braid-jones-ratio-writhe-and-gram-invariance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:braid-jones-ratio-writhe-and-gram-invariance",
+  "kind": "proof",
+  "title": "Proof of prop:braid-jones-ratio-writhe-and-gram-invariance",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-jones-ratio-writhe-and-gram-invariance"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "markov-trace",
+    "writhe",
+    "linear-programming"
+  ],
+  "text": "braid-jones-ratio-writhe-and-gram-invariance-proof.md",
+  "provenance": "authored"
+}

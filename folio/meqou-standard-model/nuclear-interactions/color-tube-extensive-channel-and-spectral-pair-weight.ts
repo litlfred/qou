@@ -13,7 +13,7 @@ export default theorem({
     "meqou-foundations:def:aether-parameter",
     "meqou-foundations:prop:spectral-loop-current-scale-bridge",
     "def:inter-nucleon-channel-color-tube",
-    "prop:ckm-web-port-cap-and-mode-sum",
+    "meqou-foundations:prop:sl3-web-port-budget-and-polylog-moment",
   ],
   cites: [
     "woronowicz1987",

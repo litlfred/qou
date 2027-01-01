@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-foundations:def:brings-surface",
   uses: [
     "rem:hecke-quandle",
-    "prop:markov-trace-ratio-exact",
+    "meqou-geometry-and-mass:prop:braid-jones-ratio-writhe-and-gram-invariance",
   ],
   cites: [
     "jones1987",
