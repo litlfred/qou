@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/prop-coxeter-diagram-involution-fixed-subgroup",
     "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist",
     "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
-    "papers/meqou-standard-model/blocks/prop-p-from-braid-mirror",
+    "papers/meqou-foundations/blocks/prop-braid-crossing-mirror-markov-shift",
     "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
     "papers/meqou-standard-model/blocks/rem-breit-wheeler-vertex"
   ],

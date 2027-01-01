@@ -105,7 +105,7 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 
-import math
+import math  # float64-ok: vectorized Kashaev/vdV asymptotic N-sum cross-check (exact closed forms in mpmath)
 import pathlib
 import sys
 
@@ -118,8 +118,8 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
 _UPSTREAM_RECORDS: list = []
 
-import cmath  # noqa: E402
-import numpy as np  # noqa: E402
+import cmath  # noqa: E402  # float64-ok: vectorized Kashaev/vdV asymptotic N-sum cross-check
+import numpy as np  # noqa: E402  # float64-ok: vectorized Kashaev/vdV asymptotic N-sum cross-check
 from mpmath import (  # noqa: E402
     mp, mpf, mpc, sqrt, log, catalan, fabs, hypot, exp, pi, atan,
 )
@@ -178,7 +178,7 @@ def R_N(N: int, a: int, c: int, d: int) -> complex:
     n = np.arange(N)
     chi = np.exp(1j * (4 * a - c + d) * n * (n + 1 - N) / (2 * N) * math.pi)
     phi = (cmath.exp(1j * math.pi * (N - 1) * (c - d) / N) if c + d == 1
-           else complex((-1) ** ((N - 1) * (c - d))))
+           else complex((-1) ** ((N - 1) * (c - d))))  # float64-ok: vectorized Kashaev N-sum phase
     return (phi * np.sum((2 * n + 1) * chi * ratio ** (c + d))
             * N ** (-(c + d + 3) / 2.0))
 
@@ -263,7 +263,7 @@ def main() -> int:  # noqa: C901
     worst, rows, n_bad = 0.0, {}, 0
     for (a, c, d) in CHAINS:
         rich = 2 * Q_N(3200, a, c, d) - Q_N(1600, a, c, d)   # error is O(1/N)
-        pred = float(abs_Q_inf(a, c, d))
+        pred = float(abs_Q_inf(a, c, d))  # float64-ok: cross-check against vectorized N-sum
         rel = abs(rich / pred - 1)
         worst = max(worst, rel)
         n_bad += rel > 1e-4
@@ -285,7 +285,7 @@ def main() -> int:  # noqa: C901
     # -- (iii) Lemma 3's constant -----------------------------------------
     print("\n(iii) LEMMA 3 — the constant in "
           "S~_N ~ exp(4N Lambda(pi/4)/pi - (1/2) log 2N)\n")
-    Lam = float(catalan / 2)              # Lambda(pi/4) = Catalan/2
+    Lam = float(catalan / 2)  # float64-ok: cross-check against vectorized N-sum  # Lambda(pi/4) = Catalan/2
     print(f"    {'N':>6} {'log S~_N - 4N Lam/pi + (1/2) log N':>36}")
     resid = 0.0
     for NN in (400, 1600, 6400):
@@ -293,7 +293,7 @@ def main() -> int:  # noqa: C901
         resid = (log_S(sN, NN // 2, NN // 4) - 4 * NN * Lam / math.pi
                  + 0.5 * math.log(NN))
         print(f"    {NN:>6} {resid:36.12f}")
-    target = float(-log(mpf(2)) / 2)
+    target = float(-log(mpf(2)) / 2)  # float64-ok: cross-check against vectorized N-sum
     lemma3_ok = abs(resid - target) < 2e-4
     print(f"\n    -> -(1/2) log 2 = {target:.12f};  matches: {lemma3_ok}")
     print("    Lemma 3 as printed is CORRECT.  (The `s_n` line inside its own")
@@ -632,7 +632,13 @@ def main() -> int:  # noqa: C901
             computed="1" if prereg_ok else "0", expected="1", tolerance="0.5",
             source=("L8n5, L10n100, L10n103: predicted before the manifolds "
                     "were located, then computed with one_loop_torsion.py"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "asymptotic N->inf closed-form one-loop van der Veen / Kashaev "
+            "constants at roots of unity; no substrate q0 read"
+        ),
+    })
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

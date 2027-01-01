@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 
 /-!
-# Folio Block Lean Witness — `conj:annular-blob-coulomb-and-sylvester-decay`
+# Folio Block Lean Witness — `prop:annular-blob-coulomb-and-sylvester-decay`
 
 Bundles the commutative-ring theorems of `QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay`:
 * `AnnularBlobAlgebra` idempotent and cyclic Markov reduction, `B_{9,1}` spectator factorization,
@@ -25,7 +25,7 @@ namespace QOU.PredictedSpectra.AnnularBlobCoulombAndSylvesterDecayWitness
 open Matrix QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 
 /-- Bundled `[CommRing R]` statement and consistency witness for
-`conj:annular-blob-coulomb-and-sylvester-decay`. -/
+`prop:annular-blob-coulomb-and-sylvester-decay`. -/
 theorem annular_blob_coulomb_and_sylvester_decay_bundle :
     (∀ {R : Type} [CommRing R] (q : Rˣ),
       q_two q ^ 2 - 1 = q_three q ∧

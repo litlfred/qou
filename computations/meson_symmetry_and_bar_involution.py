@@ -300,7 +300,7 @@ def main():
                     source="the bar involution's even and odd sectors give "
                            "different nets (ratio != 1) — the observable "
                            "consequence of bar acting differently from C")
-    print(f"\n  Witness: {w.save()}")
+    print(f"\n  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'Evaluates meson symmetry and bar-involution sectors at proton-pinned Q_MP.'})}")
 
 
 if __name__ == "__main__":

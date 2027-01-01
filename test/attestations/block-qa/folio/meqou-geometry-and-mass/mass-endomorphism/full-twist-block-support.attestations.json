@@ -58,6 +58,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against QOU/BraidsAndKnots/FullTwistBlockSupport.lean :: fullTwist_block_support_complete over {R : Type*} [CommRing R]: full-twist invariance iff support on kappa_mu = 0 blocks under invertible q^{2x}-1 over nontrivial R, plus vanishing of two-strand fixed points when h acts regularly.",
         "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      },
+      {
+        "field_hash": {
+          "md": "e4b38cf800b6",
+          "ts": "b1f3ff5c72d7",
+          "lean": "932f1ca90e9b",
+          "lean_statement": "4cc55d161f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "14ea04811cd65adb5890ad355eaf99e8482502b6",
+        "evidence": "QOU.BraidKnot.FullTwistBlockSupport.fullTwist_block_support_complete conjoins both claims. (1) R nontrivial commutative, q a unit, inverses d of q^{2x} - 1 for every x != 0: the squared half twist on a product of seminormal modules fixes Phi iff Phi_i = 0 whenever kappa(sh i) != 0, with kappa the sum of column minus row. (2) In any R-algebra with s^2 = h s + 1 and h cancelling, s^2 Phi = Phi forces Phi = 0. Hypotheses and both directions match the statement. Narrative steps 1-4 follow the Lean route (Jucys-Murphy product, scalar q^{2 kappa}, regular c - 1, inverse s - h) and are correct. Non-vacuous: the hypotheses hold over Q(q), and the twist is the actual product of seminormal generators.",
+        "notes": "Source read, not rebuilt. Only a link and the word 'reading' changed in the surrounding prose; the italic statement is unchanged. Its combinatorial remarks were recomputed: first non-self-conjugate shape of content sum zero at n = 15, both n = 20 shapes correct."
       }
     ]
   }

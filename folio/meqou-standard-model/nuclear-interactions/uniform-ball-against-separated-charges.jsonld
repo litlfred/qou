@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "A uniformly charged ball against separated point charges",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-uniform-sphere-fcc-charge"
+    "papers/meqou-standard-model/blocks/def-uniform-sphere-fcc-charge"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-uniform-ball-against-separated-charges"

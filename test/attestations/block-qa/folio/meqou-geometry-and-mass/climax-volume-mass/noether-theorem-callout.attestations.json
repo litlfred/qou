@@ -474,6 +474,22 @@
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Agent full-block read; no non-speakable-syntax construction present in context."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6bb8b3415f2d",
+          "ts": "b18fbba78a4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      }
     ]
   }
 }

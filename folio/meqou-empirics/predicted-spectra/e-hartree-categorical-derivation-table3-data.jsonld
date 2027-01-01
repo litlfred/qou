@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Comparison of full numerical and truncated $\\theta$-series evaluations of the molecular binding functional",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-e-hartree-categorical-derivation"
+    "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation"
   ],
   "tags": [
     "extracted-table"

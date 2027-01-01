@@ -22,15 +22,6 @@ $$
     \mathrm{Vol}(\mathcal{B}_3)\bigr) = 0.
 $$
 
-If the conjecture holds, the physical coefficient ring of the Descartes
-universe forms $\mathbb{Q}[q, q^{-1}][\mathrm{Vol}(4_1),\allowbreak \mathrm{Vol}(5_2),\allowbreak
-\mathrm{Vol}(\mathcal{B}_3)]$. This defines a polynomial ring in three
-transcendentals over the ground ring. The specialisation map
-$\iota \colon \mathbb{Z}[q, q^{-1}] \to \mathbb{R}$ sending
-$q \mapsto q_0$ extends to an embedding of this ring into $\mathbb{R}$.
-The three volumes remain algebraically independent over
-$\mathbb{Q}(q_0)$.
-
 *Remark.* The irrationality of a single hyperbolic 3-manifold volume remains an open problem. The Borel--Zagier conjecture concerns only
 $\mathbb{Q}$-linear independence of volumes of non-commensurable
 manifolds. This presents a strictly weaker, yet unresolved, claim.

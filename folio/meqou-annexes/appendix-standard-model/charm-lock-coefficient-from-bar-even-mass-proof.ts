@@ -7,7 +7,7 @@ export default proof({
     "Proof that premise B gives $c_{10} = [3]_q^2$ and turns the charm lock into the lepton-square lock",
   uses: [
     "prop:charm-lock-coefficient-from-bar-even-mass",
-    "conj:bar-even-vertex-conjugate-mass",
+    "def:bar-even-vertex-conjugate-mass",
     "meqou-foundations:def:bar-involution",
   ],
   lean: {

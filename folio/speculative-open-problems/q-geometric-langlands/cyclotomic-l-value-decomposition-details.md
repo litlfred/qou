@@ -55,5 +55,5 @@ dim 1 = $\mathrm{Cl}_2(2\pi/3)$ (Gieseking).
 
 **Cross-references**
 
-- Theorem A: [General Jonquière Tate-rationality](#meqou-standard-model:prop:jonquiere-cyclotomic-tate-rationality)
+- Theorem A: [General Jonquière Tate-rationality](#meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality)
 - Theorem G: [Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even](#meqou-standard-model:conj:cyclotomic-dimension-synthesis-all-depths)

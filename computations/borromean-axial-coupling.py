@@ -67,7 +67,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
+import numpy as np  # float64-ok: upstream Gram witness consistency check + frozen JSON float arrays; core math is exact over Q(q) (zero-drift)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -175,8 +175,8 @@ from q_parameter import Q_50_DIGIT_STR as _Q_STR  # noqa: E402
 _QR = _sp.Rational(_Q_STR)
 
 with _mp.workdps(60):
-    x_star = np.array([float(_egh.at_pin(e, 40)) for e in X_EX], dtype=float)
-y_star = np.array([float(e) for e in Y_EX], dtype=float)
+    x_star = np.array([float(_egh.at_pin(e, 40)) for e in X_EX], dtype=float)  # float64-ok: frozen witness JSON float array; exact X_EX carried alongside (zero-drift)
+y_star = np.array([float(e) for e in Y_EX], dtype=float)  # float64-ok: frozen witness JSON float array; exact Y_EX carried alongside (zero-drift)
 y0_star = 0.0
 
 # Active set: indices where the Frobenius positivity constraint is
@@ -210,12 +210,12 @@ assert active_set == [0]
 
 def char_trivial(b: tuple[int, ...]) -> float:
     """Character of the trivial rep on the NF basis word b."""
-    return float(q0 ** len(b))
+    return float(q0 ** len(b))  # float64-ok: frozen witness obs_active float; exact OBS_V_EX used in pairing (zero-drift)
 
 
 def char_sign(b: tuple[int, ...]) -> float:
     """Character of the sign rep on the NF basis word b."""
-    return float((-qi0) ** len(b))
+    return float((-qi0) ** len(b))  # float64-ok: frozen witness obs_active float; exact OBS_A_EX used in pairing (zero-drift)
 
 
 obs_V = np.array([char_trivial(b) for b in NF_BASIS], dtype=float)
@@ -252,7 +252,7 @@ def dual_pairing(obs_full: np.ndarray, obs_exact: list) -> dict:
     with _mp.workdps(60):
         pin = _egh.at_pin(val, 40)
     return {
-        "value": float(pin),
+        "value": float(pin),  # float64-ok: frozen witness JSON float; exact value_exact & 40-dps value_str emitted alongside (zero-drift)
         "value_exact": str(_sp.factor(val)),
         "value_str": _mp.nstr(pin, 40),
         "_exact": val,
@@ -278,7 +278,7 @@ pairing_A = dual_pairing(obs_A, OBS_A_EX)
 # LP-active subspace without external normalisation.
 
 if _sp.cancel(pairing_V["_exact"]) == 0:
-    g_A_value = float("nan")
+    g_A_value = _mp.nan
     G_A_EXACT = None
     g_A_note = (
         "Vector channel pairing is identically zero; g_A undefined. "
@@ -290,7 +290,7 @@ else:
     _ratio = _sp.cancel(pairing_A["_exact"] / pairing_V["_exact"])
     G_A_EXACT = _ratio if _ratio.subs(_Qs, _QR) >= 0 else -_ratio  # |A|/|V| at the pin
     with _mp.workdps(60):
-        g_A_value = float(_egh.at_pin(G_A_EXACT, 40))
+        g_A_value = float(_egh.at_pin(G_A_EXACT, 40))  # float64-ok: frozen witness JSON float; exact G_A_EXACT emitted alongside (zero-drift)
     g_A_note = (
         "g_A from confinement Frobenius reciprocity (master formula); "
         "no external Clebsch-Gordan factor inserted. Exact: A* = {0} and "

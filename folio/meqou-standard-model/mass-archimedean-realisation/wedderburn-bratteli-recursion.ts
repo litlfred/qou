@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:explicit-alpha-k-h3",
+    "meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors",
     "meqou-foundations:thm:jones-markov-trace",
   ],
   proofs: ["prf:wedderburn-bratteli-recursion"],
