@@ -2,13 +2,13 @@
 # qou-vwl3
 $schema: bean/1.0.0
 title: 'One model with V, W and L: the axioms are consistent'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2026-12-29T18:20:00Z
+updated_at: 2027-01-01T16:00:00Z
 parent: qou-x2v3
 ---
 
@@ -104,3 +104,18 @@ Taking all of ker ε is impossible even without L: the character of V minus its 
 | 5. Integral and complete reducibility for O_q(SL_3) | W1, "every object" in S0 | large, but part exists: PR 21480 proves that the Haar state of SU_q(3) exists and is unique, for every real q except 0, in a *-algebra form. Not checked: how it carries over to O_q(SL_3), and complete reducibility |
 
 Piece 3 avoids piece 5: independence needs only that the invariants of a product are the product of the invariants, which is linear algebra.
+
+---
+
+## 2027-01-01: hold lifted
+
+Owner, verbatim: **"unpause 29 dec hold"**. All open items above may be worked. Also his, the same day: "pull back all you can to QOU/inpput datum to a QOU.... so SM is just an instance", so every piece is stated for a general datum (fundamental strands of degrees k_i, lines, charges) and V, W, L is the instance (2, 3, 1).
+
+| Piece | Session |
+|---|---|
+| 1. Product of Hopf algebras with crossing and time; lines | session_01EucfRnEmnZw1188mv9C5Em (bean qou-flv1, items g1, g2) |
+| 2. Crossing form of O_q(SL_k), every k | done, drafts #22481, #22484; twist #22489 (session_01EucfRoDDZKZe7AcLxLm1US) |
+| 4. Frame and duals for O_q(SL_k), then for the product | session_01EucfRoDDZKZe7AcLxLm1US |
+| 3. Model of SplitStrands; N0, N2, W2, W3 | session_01EucfRoDDZKZe7AcLxLm1US, after 4 |
+| 5. Integral and complete reducibility for O_q(SL_k) (W1, "every object" in S0) | session "Lean: integral and complete reducibility for O_q(SL_k)", 2027-01-01 |
+| Assembly: one quantum universe with V, W and L | after 1 to 5 |
