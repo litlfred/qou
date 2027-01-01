@@ -58,6 +58,22 @@
         },
         "reviewed_tree": "a59145a9d42920146d9b71a1e86aecd771cee3d0",
         "evidence": "Read the Lean statement fiveTwo_complement and its cone against the page; compiled with lean-direct, standard axioms; the pairings of the four and three tetrahedra checked by a program and by hand"
+      },
+      {
+        "field_hash": {
+          "md": "589fcc4d1bb6",
+          "ts": "5067287ec543",
+          "lean": "e9846cbea921",
+          "lean_statement": "3c99e62d6b0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c5cb80cae4b1902087984a2f2c9c802b5d3c342",
+        "evidence": "Only the closing remark changed: it now says that the limit for the Kashaev invariant of 5_2 is proved without hypothesis (1) in thm:volume-conjecture-five-two. The statement and the proof are unchanged and agree with the Lean declaration as before."
       }
     ]
   }

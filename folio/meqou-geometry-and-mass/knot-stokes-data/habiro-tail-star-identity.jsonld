@@ -13,9 +13,6 @@
   "label": "prop:habiro-tail-star-identity",
   "kind": "proposition",
   "title": "Habiro-tail star identity: the $5_2$ Masbaum cyclotomic datum equals its bar-inverted $q$-Borel transform, with the quadratic $k$-exponent collapsed to linear",
-  "uses": [
-    "papers/meqou-annexes/blocks/def-ecalle-borel-resummation"
-  ],
   "tags": [
     "habiro-tail",
     "masbaum",

@@ -513,6 +513,8 @@ def run_probe(dry_run: bool = False) -> dict[str, Any]:
     r3 = p2["route_III_dedekind_eta_koszul_screening_CLOSED"]
 
     payload: dict[str, Any] = {
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates W5 proton-12 Gauss-law discharge and muon S-modular Dedekind-eta closure at proton-pinned substrate q0",
         "meta": {
             "lean_file": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
             "pillar": "W5 Gap Closure — Proton Integer 12 Gauss-Law Discharge & Muon +211.21 ppb / MuonLeptonRelation Closure",

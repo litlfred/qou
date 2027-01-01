@@ -63,15 +63,14 @@ A row can be built on another row: an inherited value, a pin, or a product of tw
 |---|---|---|---|
 | :defterm[muon mass]{#row-m-mu} | `m_mu` | Selected | :refterm[proton-to-electron mass ratio]{#row-m-p} (the proton calibration fixes the base point q0) |
 | :defterm[proton-to-electron mass ratio]{#row-m-p} | `m_p` | Calibration | no other row |
-| :defterm[muon mass with an assumed eta correction (unproved)]{#row-m-mu-eta-screened} | `m_mu_eta_screened` | Selected | :refterm[proton-to-electron mass ratio]{#row-m-p} (proton calibration fixes q0 with exact integer c = 12); :refterm[electron mass]{#row-m-e} (electron mass sets the overall MeV scale) |
-| :defterm[electron mass]{#row-m-e} | `m_e` | Calibration | no other row |
 | :defterm[tau-to-electron mass ratio]{#row-m-tau-over-m-e} | `m_tau_over_m_e` | Selected | :refterm[electron mass]{#row-m-e} (welded to the electron mass); :refterm[muon mass]{#row-m-mu} (welded to the model muon mass) |
+| :defterm[electron mass]{#row-m-e} | `m_e` | Calibration | no other row |
 | :defterm[charged-kaon mass]{#row-m-k} | `m_k` | Selected | :refterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} (kaon mass is the kaon-to-pion ratio times the pion mass); :refterm[charged-pion mass]{#row-m-pi} (the pion mass is the multiplier) |
 | :defterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} | `mk_over_mpi` | Selected | no other row |
 | :defterm[charged-pion mass]{#row-m-pi} | `m_pi` | Calibration | no other row |
-| :defterm[neutron mass]{#row-m-n} | `m_n` | Conditional | :refterm[proton-to-electron mass ratio]{#row-m-p} (proton mass plus electron mass plus the beta-decay Q-value); :refterm[electron mass]{#row-m-e} (proton mass plus electron mass plus the beta-decay Q-value); :refterm[neutron beta-decay Q-value]{#row-q-beta-free-neutron} (inherits the conditional beta-decay Q-value) |
-| :defterm[neutron beta-decay Q-value]{#row-q-beta-free-neutron} | `q_beta_free_neutron` | Conditional | no other row |
-| :defterm[neutron-proton mass difference]{#row-delta-m-np} | `delta_m_np` | Conditional | :refterm[neutron beta-decay Q-value]{#row-q-beta-free-neutron} (inherits the conditional beta-decay Q-value) |
+| :defterm[neutron mass]{#row-m-n} | `m_n` | Selected | :refterm[proton-to-electron mass ratio]{#row-m-p} (proton mass plus electron mass plus the beta-decay Q-value); :refterm[electron mass]{#row-m-e} (proton mass plus electron mass plus the beta-decay Q-value); :refterm[neutron beta-decay Q-value]{#row-q-beta-free-neutron} (inherits the conditional beta-decay Q-value) |
+| :defterm[neutron beta-decay Q-value]{#row-q-beta-free-neutron} | `q_beta_free_neutron` | Selected | no other row |
+| :defterm[neutron-proton mass difference]{#row-delta-m-np} | `delta_m_np` | Selected | :refterm[neutron beta-decay Q-value]{#row-q-beta-free-neutron} (inherits the conditional beta-decay Q-value) |
 | :defterm[strong neutron-proton mass split, Type-B boundary pole]{#row-delta-m-np-strong-type-b} | `delta_m_np_strong_type_b` | Conditional | :refterm[proton-to-electron mass ratio]{#row-m-p} (proton mass multiplies the fourth-order (3,1) pole character) |
 | :defterm[neutron mass, Borromean diquark-quadrupole split]{#row-m-n-borromean-quadrupole} | `m_n_borromean_quadrupole` | Conditional | :refterm[proton-to-electron mass ratio]{#row-m-p} (neutron mass is proton mass plus the Borromean diquark-quadrupole split); :refterm[neutron-proton mass difference, Borromean diquark-quadrupole split]{#row-delta-m-np-borromean-quadrupole} (adds the Borromean diquark-quadrupole nucleon mass split) |
 | :defterm[neutron-proton mass difference, Borromean diquark-quadrupole split]{#row-delta-m-np-borromean-quadrupole} | `delta_m_np_borromean_quadrupole` | Conditional | :refterm[proton-to-electron mass ratio]{#row-m-p} (proton calibration fixes q0 and sets the hadronic rest-mass scale) |

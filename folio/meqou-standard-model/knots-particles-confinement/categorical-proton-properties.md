@@ -1,4 +1,4 @@
-The :refterm[proton]{#categorical-proton} definition establishes the $\mathcal{B}_3(\mathfrak{u},\mathfrak{u},\mathfrak{d})$ baryon, determining its normal form, mass, and :refterm[Coulomb charge]{#coulomb-charge}.
+The :refterm[proton]{#categorical-proton} definition establishes the $\mathcal{B}_3(\mathfrak{u},\mathfrak{u},\mathfrak{d})$ baryon, determining its normal form, mass, and :refterm[Coulomb charge]{#meqou-foundations:writhe-character}.
 
 **Step 1: Borromean braid NF.**
 The inverse relation $\sigma_1^{-1} = \sigma_1 - h_{\mathrm{A}} \mathbf{1}$ yields $\mathcal{B}_3 = (\sigma_0(\sigma_1 - h_{\mathrm{A}}))^3$. Expanding and reducing within $H_3(q)$ gives its normal form. Its class invariants are exact: since $\mathcal{B}_3$ has writhe $0$, the one-dimensional characters give $\chi_{(3)}(\mathcal{B}_3) = \chi_{(1,1,1)}(\mathcal{B}_3) = 1$, and the two-dimensional character is

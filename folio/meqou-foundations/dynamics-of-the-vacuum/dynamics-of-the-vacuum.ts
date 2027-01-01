@@ -107,6 +107,8 @@ export default chapter({
         "exterior-states-of-a-sum",
         "exterior-states-of-a-sum-splitting",
         "exterior-states-of-a-sum-splitting-proof",
+        "volume-form-of-a-sum",
+        "volume-form-of-a-sum-proof",
         "characters-and-weights",
         "characters-and-weights-proof",
         "strand-forces-scope",

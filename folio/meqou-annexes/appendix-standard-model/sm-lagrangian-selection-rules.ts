@@ -7,7 +7,7 @@ export default remark({
   tags: ["appendix", "standard-model", "selection-rules", "conservation-laws", "2-group"],
   uses: [
     "meqou-foundations:def:gauge-action-groupoid",
-    "meqou-standard-model:def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
     "meqou-foundations:rem:self-dual-2group",
     "meqou-foundations:def:categorical-action",
   ],

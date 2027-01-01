@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-root-of-unity-anyon-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:root-of-unity-anyon-reading",
+  "kind": "remark",
+  "title": "Reading: the truncated category's simple objects as the aether's non-abelian anyons",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-root-of-unity-mtc-truncation",
+    "papers/meqou-standard-model/blocks/conj-hecke-anyonic-aether"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-root-of-unity-mtc-truncation",
+  "cites": [
+    "references/kitaev2006",
+    "references/nayak2008"
+  ],
+  "tags": [
+    "anyon",
+    "non-abelian-anyon",
+    "root-of-unity",
+    "reading"
+  ],
+  "text": "root-of-unity-anyon-reading.md",
+  "provenance": "authored"
+}
