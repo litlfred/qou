@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:mixing-phase-three-generations",
   title: "A phase in the mixing matrix needs three generations",
   lean: { ref: "qou:QOU.MixingPhase.mixing_phase_three_generations" },
-  uses: ["meqou-foundations:prop:unitary-rephasing-quartet-obstruction"],
+  uses: [],
   cites: ["kobayashi-maskawa1973"],
   tags: ["appendix", "standard-model", "ckm", "cp-violation", "rephasing", "unitary-matrix"],
   authorNotes: [
