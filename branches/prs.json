@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:44:24Z",
- "generatedBy": "preview-index.yml run 53217815112",
+ "generatedAt": "2027-01-01T23:47:32Z",
+ "generatedBy": "preview-index.yml run 53218340268",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -70,20 +70,79 @@
  },
  "prs": [
   {
-   "number": 22408,
-   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
+   "number": 22703,
+   "title": "Lean: the organic bond scales are a free choice (scaling lemma)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b0082d840c897e5855cb0060db6fba9d19e03c68",
+   "branch": "claude/orgbond-scales-free-2027-01-01",
+   "updatedAt": "2027-01-01T23:46:40Z",
+   "createdAt": "2027-01-01T23:46:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22590,
+   "title": "Label choices fixed by the Standard Model axioms as \"SM axioms\"",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "cf2fca64cb156d8076b8ec0dbea35c14717e313a",
-   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
-   "updatedAt": "2027-01-01T23:43:11Z",
-   "createdAt": "2027-01-01T04:06:36Z",
+   "head": "87b6edba432ddc4431185fe978bd4fa19f0a1207",
+   "branch": "claude/sm-axioms-label-2027-01-01",
+   "updatedAt": "2027-01-01T23:46:18Z",
+   "createdAt": "2027-01-01T20:11:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8AQvvFaTWi7uZa6tHXy1Cv"
+   }
+  },
+  {
+   "number": 22696,
+   "title": "From a link diagram to Nahm's equation: a section, two figures, 13 mismatches settled",
+   "stage": "ready",
+   "labels": [],
+   "head": "68c7b5511076b949ee286fe630ad388fa338ae28",
+   "branch": "claude/nahm-page-2027-01-01",
+   "updatedAt": "2027-01-01T23:46:09Z",
+   "createdAt": "2027-01-01T23:28:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
+  },
+  {
+   "number": 22701,
+   "title": "The Standard Model axioms allow a Majorana neutrino mass",
+   "stage": "draft",
+   "labels": [],
+   "head": "40d5abd4cde671e16ee00845cefd221fb74c2db6",
+   "branch": "claude/majorana-from-axioms-2027-01-01",
+   "updatedAt": "2027-01-01T23:45:43Z",
+   "createdAt": "2027-01-01T23:42:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
+   }
+  },
+  {
+   "number": 22702,
+   "title": "Merge Train 18f: salvage #22451 (3 reading remarks), #22374 (TV figure-8 probe), and #20084 (3 remaining prose files)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7d5b81bb9d22710c2641f4283b8a7dd89c082a9f",
+   "branch": "claude/stale-cleanup-train-18f-2027-01-01",
+   "updatedAt": "2027-01-01T23:45:32Z",
+   "createdAt": "2027-01-01T23:45:29Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -102,36 +161,6 @@
    }
   },
   {
-   "number": 22610,
-   "title": "Surfaces inside Bring's surface: one theorem; the assumption behind the fine-structure constant",
-   "stage": "ready",
-   "labels": [],
-   "head": "83aced8398e2b584b79ade70f7ea65bdba7e033f",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T23:42:41Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
-   "number": 22701,
-   "title": "The Standard Model axioms allow a Majorana neutrino mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "8f37d51ff9fa564a086bef1c237badbc200ea23d",
-   "branch": "claude/majorana-from-axioms-2027-01-01",
-   "updatedAt": "2027-01-01T23:42:03Z",
-   "createdAt": "2027-01-01T23:42:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
-   }
-  },
-  {
    "number": 22652,
    "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
    "stage": "draft",
@@ -140,18 +169,6 @@
    "branch": "claude/growth-and-vertex-2027-01-01",
    "updatedAt": "2027-01-01T23:40:27Z",
    "createdAt": "2027-01-01T22:03:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22699,
-   "title": "KG backfill, mass theory group 10: families of shapes that multiply; labels for the rest of the topic",
-   "stage": "ready",
-   "labels": [],
-   "head": "8d6bd2e3d93c28c52353fee956341e9d4c3bde28",
-   "branch": "claude/mass-kg-backfill-10-2027-01-01",
-   "updatedAt": "2027-01-01T23:38:59Z",
-   "createdAt": "2027-01-01T23:38:59Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -185,21 +202,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22696,
-   "title": "From a link diagram to Nahm's equation: a section, two figures, 13 mismatches settled",
-   "stage": "draft",
-   "labels": [],
-   "head": "3c5ab740164675c9a94339a9f86259898821d6ac",
-   "branch": "claude/nahm-page-2027-01-01",
-   "updatedAt": "2027-01-01T23:33:28Z",
-   "createdAt": "2027-01-01T23:28:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
   },
   {
@@ -412,21 +414,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 22590,
-   "title": "Label choices fixed by the Standard Model axioms as \"SM axioms\"",
-   "stage": "ready",
-   "labels": [],
-   "head": "03fb3e3ea7e19770e24f07be05e930bf3c54b955",
-   "branch": "claude/sm-axioms-label-2027-01-01",
-   "updatedAt": "2027-01-01T20:11:55Z",
-   "createdAt": "2027-01-01T20:11:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8AQvvFaTWi7uZa6tHXy1Cv"
    }
   },
   {
