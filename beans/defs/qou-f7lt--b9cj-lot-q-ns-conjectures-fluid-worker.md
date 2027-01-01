@@ -40,3 +40,9 @@ Beans on open conjectures stay open. No kind or wording change without an owner 
 - ns-obstruction-tower / computation R, qou-obstruction-reduction D, helicity-conservation S: owner questions sent via the manager (kind and wording options). No page edits until carded.
 - q-ns-nonlinear-uniqueness (a): still B. The Sobolev prop gives C_q ||v||_{H1} ||dv||, not C_q ||v|| ||dv||; the missing step is a product estimate in the q-Fourier model.
 - The existing Lean for q-bkm, q-ns-nonlinear-uniqueness, universality, ns-obstruction-tower, ns-obstruction-computation and ns-kummer-specialisation puts the conclusion in class fields (vacuous). Helicity's Lean ref is broken.
+
+2027-01-01T04:00Z: Owner taps approved #22375 (merged), #22378 and #22380 (queued to land). Manager directions (owner: "dispatch agents. work tractable conjectures. restate if needed"):
+- Two agents dispatched, Lean only, titled finite-mode and NOT the conjectures: (i) global existence of the Galerkin-truncated q-NS system (energy inequality, uniqueness, existence); (ii) fixed-N diagonal extraction (q-aubin-lions Steps 3-4).
+- q-ns-nonlinear-uniqueness (a), MISSING STEP (recorded per manager): a product estimate in the q-Fourier model, ||v d_q v||_{L2} <= C ||v||_{L2} ||d_q v||_{L2}. prop:q-fourier-model-spectral-sobolev gives only sup|v| <= C_q ||v||_{H1}, which leaves a ||d_q v||^2 term. Trial counterexamples (single modes, two modes, flat spectra) stay bounded, because [k]_q grows exponentially. The stated constant C_q may be wrong. Left open.
+- The editor (session_01EucfRqm6G9mfzrAwgFGDgH) holds the qou-obstruction-reduction and ns-kummer-specialisation blocks.
+- ns-obstruction pair: exact before/after (kind to remark) sent to the manager.
