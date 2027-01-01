@@ -136,7 +136,7 @@ These numbers replace those of the first version of this page (271 for the claim
 
 Outside the needs of the claims, 261 results already have their Lean in `MathlibContrib`. They are listed in [`lean-already-general.md`](lean-already-general.md).
 
-The four chapters to be read first. The first proposal is [`chapter-knots-particles-confinement.md`](chapter-knots-particles-confinement.md).
+The four chapters to be read first. The first proposal is [`chapter-knots-particles-confinement.md`](chapter-knots-particles-confinement.md), the second [`chapter-mass-habiro-plancherel.md`](chapter-mass-habiro-plancherel.md).
 
 | Chapter | Results | Needed | Reused | To be read |
 |---|---|---|---|---|

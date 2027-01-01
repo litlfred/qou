@@ -1,0 +1,236 @@
+intro-hoefsmit-convergence-atomic|S|150|one opening for the shorter chapter, in place of a dozen
+operator-selection-lp|S|420|claim 1 needs it; the program and its dual stay, the numerical case leaves
+operator-selection-lp-degeneracy|S|250|it says the program does not select anything, which the reader must know
+confinement-sdp|S|450|the program behind the confinement level; six results use it
+confinement-sdp-remarks|I|40|prop:confinement-sdp; the source of the duality theorem
+eigenvalue-product-expansion|V||a product formula for one channel of a nuclear braid; no result uses it
+full-pole-structure-mass-trace|S|450|where the trace has poles; five results on masses use it
+habiro-expansion-atomic|I|120|prop:full-pole-structure-mass-trace; the expansion of the same cleared trace
+z-habiro-ring|V||a second completion, used only by the brane-tower sum
+quantum-dilog-convergence|M||convergence of an infinite product for real q; one page uses it
+brane-tower-z-habiro|V||conjecture, stays open there
+brane-tower-level-selection-reading|V||goes with its conjecture
+brane-tower-z-habiro-table1-data|V||goes with its conjecture
+hoefsmit-convergence-construction-per-partition-k-preamble|R||introduces only the three tables below
+brane-tower-z-habiro-table2-data|V||goes with its conjecture
+brane-tower-z-habiro-table7-data|V||goes with its conjecture
+brane-tower-z-habiro-table8-data|V||goes with its conjecture
+intro-gs-axiomatic-backing|R||section opening; the section goes
+gs-residue-at-root-existence|V||conjecture, stays open there; two results on residues link it
+gs-spectral-decomposition-existence|V||conjecture, stays open there
+shell-closure-normal-form|S|550|six results use it: words that a normal form can absorb
+gs-quotient-ideals-I8-I9|V||used only by the normal-form valley, which fits the speculations too
+koszul-uv-cutoff-and-all-six-unwanted-terms|V||alternating binomial sums read as a cutoff; no result uses it
+hoefsmit-convergence-magic-shells-preamble|S|100|section opening
+y-lambda-closed-form-wenzl-bridge-table2-data|R||numerical check of a proved formula
+y-lambda-closed-form-agreement|R||numerical check of a proved formula
+y-lambda-closed-form-wenzl-bridge-table1-data|I|50|rem:two-row-stratum-scope; how our crossing and Wenzl's are related
+y-lambda-closed-form-wenzl-bridge-table3-data|R||computing times
+two-row-stratum|K||the blocks on which the Markov trace lives
+two-row-stratum-scope|S|200|why no other block contributes
+two-row-projection|I|20|def:two-row-stratum; the projection onto it
+he4-two-row-dominance|S|350|the trace on twelve strands, block by block; the plain example of the two-row statement
+active-set-trace-concentration|V||conjecture, stays open there
+trace-ledger|S|350|which of the four operations called a trace is meant where
+categorical-trace-is-the-markov-trace|K||the quantum trace on strands is the Markov trace; the mass chapter uses it
+diagonal-insertion-trace-expansion|V||an expansion of the trace that no result uses
+frobenius-norm-collapse-magic-shell-resolvent-intro|R||section opening; the section goes
+pn-averaging-uniqueness|S|350|why one half is the average that treats q and its inverse alike; it supports the corrected rule for a proton next to a neutron
+pn-weight-least-action|M||the least square with fixed sum, over an ordered ring
+averaging-resonance-rule|V||conjecture, stays open there
+meson-color-tube-uniqueness|V||a reading of the kaon ratio, without a user
+bring-resolvent|V||a geometric series in q, used only by the two pages after it
+bring-resolvent-not-average-weight|V||goes with the Bring resolvent
+bring-residue-resolvent-context|V||goes with the Bring resolvent
+magic-A-binding-formula|V||a reading whose prefactor is set by hand
+magic-A-binding-formula-context|V||goes with that reading
+hoefsmit-binding-genfun-closure-intro|R||section opening; the section goes
+jet-prefix-block-idempotent|V||one algorithm of an annex uses it and can name it there
+cluster-n-body-term|V||the terms of the body-order series; goes with its conjecture
+binding-series-one-body-order|V||goes with the body-order conjecture
+binding-manybody-eq-jet-filtration|V||conjecture, stays open there; the whole binding series hangs on it
+binding-genfun-qdifference|V||starts from an assumed equation for the body-order series
+binding-lift-series-at-infinity-degree|V||goes with that equation
+q-difference-rational-obstruction-and-hypertranscendence|M||when a first-order q-difference equation has no rational solution
+habiro-tail-keystone-extensive-tower-intro|R||section opening; the section goes
+habiro-tail-cyclotomic-iff-n-le-5|V||goes with the conjecture after it
+cyclotomic-boundary-at-keystone|V||conjecture, stays open there; 3,191 words for one statement
+brunnian-binding-channel|S|350|binding when no two bodies are linked; this is the Borromean idea for nuclei
+jet-filtration-binding-extensive|V||goes with the body-order conjecture
+linear-chain-bond-count-palindromic-closure-intro|R||section opening; the section goes
+linear-chain-bond-count|V||goes with the body-order conjecture
+alpha-cluster-activation-gate|V||no result uses it; the Milnor number it needs is in Volume 0
+binding-closure-conditional|V||goes with the body-order conjecture
+hoefsmit-qdifference-prolongation-intro|R||section opening; the section goes
+c1-ggm-bar-parity-faces|V||conjecture, stays open there
+c1-theta-zero-locus-and-pole-divisor|V||goes with that conjecture
+prolonged-periods-fixed-depth|V||goes with the period recurrence
+binding-terms-not-prolonged-periods|V||the periods are not the binding terms; worth a short home
+sl2-prolongation-recurrence|V||starts from an assumed recurrence of periods
+sl2-period-conserved-quantity|V||goes with the period recurrence
+aether-cohomology-calibration-story|S|120|section opening for the three parameters
+electron-period-base|V||goes with the period recurrence
+equivariant-polarised-hodge-datum|K||what is counted in the next theorem
+equivariant-hodge-moduli-three-parameters|K||the symmetric geometry of Bring's surface leaves three free numbers
+calibration-cohomology-alignment|V||conjecture, stays open there: that the three numbers are the three calibrations
+equivariant-hodge-moduli-calibration-reading|S|150|what the count of three does and does not say about calibrations; the calibrations link it
+bar-parity-split|V||conjecture, stays open there
+wenzl-A-operator|V||a definition that no page uses
+hecke-1d-irrep-closed-form-character|V||used by one conjecture that leaves too
+hoefsmit-V21-cos-symmetrization|S|200|the average of a crossing and its inverse on the two-dimensional block
+hoefsmit-V21-cos-ansatz|R||rests on the old rule for a proton next to a neutron (flavour audit)
+moduli-symmetry-d4|V||no result uses it; symmetries of the line of q
+golden-quartet-galois|V||goes with the page before it
+complex-volume-ladder-intro|R||section opening; the section goes
+phi-b-unitary-bar-odd|V||a phase is odd under inversion; no result uses it
+qbeta-toroidal-harmonics-basis|V||goes with its reading
+qbeta-toroidal-harmonics-reading|V||a reading whose objects are not defined
+qbeta-toroidal-classical-vanishing-silver-intro|R||section opening; the section goes
+toroidal-harmonics-comparison|V||goes with its reading
+q-beta-over-e0-classical-vanishing|R||rests on the old rule for a proton next to a neutron (flavour audit)
+q-beta-over-e0-classical-vanishing-ladder-reading|R||goes with the page before it
+habiro-cyclotomic-series|M||every element of the Habiro ring is a series; a general theorem, and the base of the next seven pages
+habiro-bar-involution|M||general theorem on the Habiro ring
+habiro-ohtsuki-expansion|M||general theorem on the Habiro ring
+habiro-coloured-jones-root-value|M||general theorem on coloured Jones polynomials
+habiro-double-twist-kashaev|M||general theorem on coloured Jones polynomials
+habiro-trefoil-cyclotomic-expansion|M||general theorem on coloured Jones polynomials
+masbaum-twist-coefficients|M||general theorem on twist knots
+cyclotomic-expansion-criterion|M||general theorem on coloured Jones polynomials
+q-beta-c-k-recursion-from-habiro-q-difference|V||a reading about a series that is not defined
+q-bessel-contiguity-faddeev-uniqueness-intro|R||section opening; the section goes
+q-bessel-c-k-recurrence-cfinite|V||goes with the recursion reading
+hahn-exton-second-order-qdifference|M||the equation of a q-Bessel function
+pair-determines-dispersion-lit|V||a literature note without a user
+qbeta-z-recursion-to-ck-recursion-bridge|V||goes with the recursion reading
+faddeev-phib-uniqueness|M||when the shift equations determine Faddeev's function
+faddeev-phi-elliptic-freedom|M||what the shift equations leave free
+q-beta-c-2-eq-neg-one-structural|R||rests on the old rule for a proton next to a neutron (flavour audit)
+qbeta-bar-even-kernel-magnitude-gates-intro|R||section opening; the section goes
+q-beta-bar-even-kernel-invariant|V||a ladder of corrections that no definition needs
+bar-even-ladder-variable|V||goes with that ladder
+order-of-magnitude-screen|R||a rule of thumb for rejecting candidates; it names no mathematics of the model
+infinite-ladder-screen|M||bounds for an infinite product
+qbeta-formalize-first-gates-intro|R||section opening; the section goes
+intro-kashiwara-jones-quantum-dilog|R||section opening; the section goes
+canonical-braid-interface-composition|S|180|which neighbours meet in the atom word; five results use it, and it needs the corrected rule (flavour audit)
+canonical-braid-interface-composition-table3-data|I|20|def:canonical-braid-interface-composition; one example line
+canonical-braid-interface-composition-table2-data|I|30|def:canonical-braid-interface-composition; three nuclei are enough
+canonical-braid-interface-composition-table1-data|S|40|the three cases, with the corrected rule
+cell-depth-truncation|K||cutting the Hecke algebra by depth
+dilogarithm-truncation-fails|I|80|prop:cell-depth-truncation; the product for the quantum dilogarithm cannot be cut in the same way
+qz-bicompletion|V||goes with the brane-tower sum
+q-pochhammer-partial-product|I|25|prop:cell-depth-truncation; two results of the next chapter use the notation
+faddeev-kashaev-pentagon-quantum-plane|M||the pentagon identity as formal power series
+quantum-pentagon-one-parameter|M||which series satisfy a pentagon identity
+q-rogers-pentagon-archimedean|M||a pentagon identity for real q
+pachner-pentagon-borromean|V||one conjecture uses it, which leaves too
+intro-spectral-sequence-chirality-confinement|S|120|section opening
+delta-q-decoration|K||the list of characters of a braid
+q-dimension-layer|I|15|def:delta-q-decoration; the name of its target
+torus-knot-top-channel-decoration|S|70|the one-dimensional channel; the coupling formula uses it
+alpha-basis-knot-delta-q|I|30|prop:torus-knot-delta-q-writhe; its case of two strands
+torus-knot-delta-q-writhe|S|250|in one channel a torus knot only counts its crossings; the coupling formula rests on this
+force-carrier-channels-generic-q|S|120|a torus knot does not select one channel, which limits the coupling formula
+alpha-shift-torus-knot|S|450|the order of the pole of a torus braid
+alpha-shift-torus-knot-table-data|I|30|prop:alpha-shift-torus-knot; two rows as an example
+positive-word-pole-order|I|150|prop:alpha-shift-torus-knot; the same bound for every positive word, so the general statement comes first
+crystal-r-matrix-sub-lemma|I|200|prop:alpha-shift-torus-knot; the lemma about orders of matrix entries
+operator-valued-combiner-convergence|V||a product over nucleons that no result uses
+spectral-sequence-chirality-confinement-per-nucleon-shift-preamble|R||section opening; the section goes
+per-nucleon-shift-additive-linearity|V||one result on volumes uses it
+confinement-nf-structure-forcing|V||conjecture, stays open there
+lp-duality-hypothesis-class|M||linear programs with equal primal and dual value
+lp-duality-hypothesis-iff-bounded|M||when that equality holds; general duality for linear programs
+confinement-nf-partial-proof|V||partial proof of that conjecture
+confinement-categorical|S|250|only central elements survive; the algebraic side of confinement
+eigenbasis-structural-lemmas|I|80|prop:confinement-categorical; the trace as a sum over blocks
+exterior-square-borromean|V||the number 45 read as pairs; one conjecture uses it
+alpha-em-categorical-trace|I|40|prop:torus-knot-delta-q-writhe; the same formula for the coupling
+borromean-baryon-interpretation|R||repeats the definition of a baryon
+exterior-square-borromean-remarks|V||goes with the number 45
+intro-plancherel-alpha-ribbon|S|120|section opening
+molien-weight-probability|K||the weights of the blocks add up to one
+deep-block-trace-mass|K||the part of the trace in deep blocks
+plancherel-term-7-rescaling|S|500|how that part changes with the scale
+unified-curvature-rank-mass-formula-table-data|V||table of a mass formula with free coefficients
+curvature-rank-mass-free-data|V||says that the formula can give any number; worth a short home with the table
+plancherel-weight-boundedness-table-data|I|40|prop:molien-weight-probability; the case of three strands as its example
+hochschild-e-infinity-chirality-lp-selection-intro|S|80|section opening
+e-infinity-page-identifications|V||conjecture, stays open there
+frobenius-codim-universal|M||general, for a Frobenius algebra; for the trace of the model its hypothesis fails from three strands on
+e-infinity-page-identifications-table-data|V||goes with its conjecture
+bar-self-dual-confinement-band|K||the values of q between the two golden limits
+bar-t-duality-aether|S|350|inverting q on the elliptic curves of the Descartes family
+weak-spectral-completeness|S|650|the eight joint projectors of three separate pairs of strands
+weak-spectral-completeness-ranks|S|250|their ranks
+weak-symmetric-normalization|V||a polynomial that no result uses
+knot-operator-lp-selection|V||a second selection program; no result uses it
+mass-complements-habiro-intro|R||section opening; the section goes
+adelic-base-ring-integration|V||an outlook without a statement
+motivic-base-ring-canonicity|V||an outlook without a statement
+q-clt-jsj-mass-scaling|V||a proposal for heavy atoms
+waist-pairing-bridge|I|120|rem:trace-ledger; the pairing of two halves of a closed braid
+operator-selection-lp-interpretation|I|80|rem:operator-selection-lp-degeneracy; the case of three strands
+color-superconductivity-borromean|V||marked as a reading, not a theorem
+sdp-degeneracy-at-metallic-coincidence|V||numerical observation
+universal-braid-branching-comparison|R||numbers at one value of q
+hecke-convergence-bound|R||an estimate stated without a proof
+volume-perturbation-formula|V||a proposed formula without a source or a user
+z-habiro-ring-remark|V||goes with the second completion
+two-row-projection-remark|R||says that a projection is a projection
+he4-channel-active-set|V||goes with the conjecture on active blocks
+diagonal-insertion-cycle-factorization-convergence|V||goes with the expansion of the trace
+jet-prefix-gb-filtration-evidence|V||goes with the body-order series
+nuclear-body-order-tjon-band-prior-art|V||sources for the body-order series
+q-difference-hypertranscendence-galois-remark|V||sources for the theorem on q-difference equations
+springer-fibre-convention-scope|M||goes with the theorems on Springer fibres
+nilpotent-jordan-form-over-a-ring|M||Jordan form over any ring; no page uses it
+specht-module-recognition|M||how to recognise a Specht module; general
+springer-from-point-counts-scope|M||goes with the theorems on Springer fibres
+garsia-procesi-springer|M||the Springer representation over any ring; general
+bring-curve-weyl-e8-prior-art|V||a source on tritangent planes; belongs with Bring's surface or nowhere
+milnor-triple-linking-seifert-prior-art|I|50|prop:brunnian-binding-channel; its source
+braid-third-order-winding-scope|V||a source for a third-order winding that is not used
+alpha-cluster-model-g-closure|V||a cluster model with measured inputs
+bk-coordination-multiplicity|V||goes with the body-order series
+binding-period-statistic-reading|V||goes with the body-order series
+ramanujan-equation-connection-prior-art|V||sources for the q-difference equation
+birkhoff-qdifference-riemann-problem-prior-art|V||sources for the q-difference equation
+square-series-multisummability-prior-art|V||sources for the q-difference equation
+electron-period-base-cohomology|V||goes with the period recurrence
+wenzl-A-operator-remark|V||goes with its definition
+mass-complements-dilogarithm-intro|R||section opening; the section goes
+phi-b-bar-parity-interpretation|V||goes with the page on phases
+q-beta-c-k-recursion-from-habiro-q-difference-interpretation|V||goes with the recursion reading
+hahn-exton-connection-prior-art|V||sources for the q-Bessel equation
+reeb-exceptional-divisor|V||a picture of the Reeb flow; nothing here uses it
+vertex-operator-remark|V||the same picture for vertex operators
+hecke-charge-mass-duality|V||no page uses it
+q-reeb-flow-on-color-coords-remark|V||goes with the picture of the Reeb flow
+breit-wheeler-vertex-literature|V||sources on photons and knotted light; belongs with pair production
+categorical-transfer-matrix-properties|V||no page uses it
+hecke-markov-interpretation|S|150|the Hecke algebra as a Markov chain, a useful picture
+hecke-markov-interpretation-table-data|I|60|rem:hecke-markov-interpretation; its dictionary
+markov-lambda-knot-operations|V||no page uses it
+q-gaussian-obstruction-at-q0-comparison|R||numbers at one value of q
+feynman-classical-limit-interpretation|S|150|what the trace becomes at q = 1
+qz-bicompletion-properties|V||goes with the brane-tower sum
+q-pochhammer-partial-product-remark|R||repeats the definition
+mass-complements-plancherel-intro|R||section opening; the section goes
+chirality-from-frobenius-self-pairing-scope|V||about a statement of another chapter; nothing here uses it
+ks-finiteness-via-diamond-lemma|V||a source note without a user
+q-dimension-layer-remark|R||repeats the definition
+torus-knot-top-channel-decoration-remark|I|40|def:torus-knot-top-channel-decoration; why the smaller number of strands is taken
+binding-alpha-shift-extension|V||a proposed formula for light nuclei
+binding-alpha-shift-extension-context|V||goes with that formula
+bound-state-frobenius-self-dual-channel|V||a proposal for the hydrogen molecule
+exterior-square-borromean-comparison|V||goes with the number 45
+plancherel-weight-boundedness-comparison|R||numbers for small cases
+plancherel-weight-boundedness-interpretation|R||numbers for small cases
+spectral-sequence-collapse-centre-projection|I|80|prop:confinement-categorical; the mass is a sum over the centre
+spectral-sequence-collapse-strata|V||a duality that fails on the centre; worth a short home
+confinement-curvature-rank|V||goes with the mass formula with free coefficients
+chirality-residue-mass-term-interpretation|V||the term is in another chapter
+gram-matrix-spectral-connection|S|250|where the trace form is degenerate and where it is not
+knot-factor-amphicheiral-comparison|V||numbers for one knot

@@ -1,5 +1,9 @@
 # Points the paper tells in two ways
 
+**Decided 2027-01-01, 22:10Z (owner card, as relayed by the swarm manager):** generations, "Axiom, with a reason"; 3+2, "Axiom, with a remark"; baryon, "The Borromean word alone"; fitted, "Name both everywhere". The page edits, with every passage before and after, are in draft #22664 and wait for the owner's reading.
+
+**Correction to the point on fitted things.** The sentence names two choices, but the accuracy dashboard marks ten rows *selected*, and the glossary calls a selected value a fit. Proposed addition: "Other rows of the accuracy table also rest on a choice made after a comparison; they are marked as selected."
+
 Status: proposals for the owner. No page is changed by this document.
 
 Each point has one proposed wording. Where the choice belongs to the owner, options follow, the recommended one first. Points 1 to 4 need an answer; 5 and 6 only need a sentence.
