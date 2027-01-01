@@ -77,9 +77,10 @@ def main():
         "P5_O16_unchanged": GL["O16_pct"] == G["O16_pct"]}
     out["light_pass"] = out["predictions"]["P1_light_below_10"] and out["predictions"]["P2_far_light_halves"]
     print(json.dumps({k: out[k] for k in ("predictions", "light_pass", "eps_F_fcc_MeV")}), flush=True)
+    g_ref = json.loads((HERE.parent / "strong_ground_state_placement" / "strong-ground-state-placement.witness.json").read_text())["variants"]["ground_state"]["mean_abs_pct"]
     wb = WitnessBuilder("strong-light-pauli", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("base_ground_state_mean", computed=G["mean_abs_pct"][:4], expected="4.47",
-                     source="strong-ground-state-placement.witness.json ground_state mean 4.4772 %")
+    wb.add_assertion("base_ground_state_mean", computed=G["mean_abs_pct"][:4], expected=g_ref[:4],
+                     source="strong-ground-state-placement.witness.json ground_state mean")
     print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
                    "description": "PROBE scope (a): derived Pauli ladder (eps_F at the FCC core, Yukawa fold g(A)) subtracted from the "
                                   "strong ground-state base and the p_pref row; nothing wired.", **out}))
