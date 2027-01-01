@@ -1932,6 +1932,8 @@ import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
+import MathlibExt.AskeyWilsonTridiagonal
+import MathlibExt.QRacahJacobiData
 import MathlibExt.SlotLevelLogCluster
 import MathlibExt.HeckeLineDegree
 import MathlibExt.VacuumLevelPolynomial
