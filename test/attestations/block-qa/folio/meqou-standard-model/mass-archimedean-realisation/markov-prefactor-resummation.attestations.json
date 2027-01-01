@@ -40,6 +40,22 @@
         "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
         "evidence": "markov_prefactor_resummation",
         "notes": "Items 1 to 4 are the four parts of the Lean theorem. Only the remark on the prefactors changed."
+      },
+      {
+        "field_hash": {
+          "md": "566efd8ad32c",
+          "ts": "2cd9e81570d9",
+          "lean": "845c101964fe",
+          "lean_statement": "d6cb0c4fa657"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-substantive": [

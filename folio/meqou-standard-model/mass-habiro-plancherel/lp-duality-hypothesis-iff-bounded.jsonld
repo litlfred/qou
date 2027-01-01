@@ -15,7 +15,7 @@
   "title": "An operator-selection LP has a zero-gap optimal pair exactly when it is feasible and bounded below",
   "uses": [
     "papers/meqou-standard-model/blocks/def-lp-duality-hypothesis-class",
-    "papers/meqou-annexes/blocks/prop-lp-weak-duality-ordered-ring"
+    "papers/meqou-foundations/blocks/prop-lp-weak-duality-ordered-ring"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-lp-duality-hypothesis-iff-bounded"

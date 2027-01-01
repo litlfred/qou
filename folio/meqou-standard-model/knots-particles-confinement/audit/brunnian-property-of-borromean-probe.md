@@ -22,4 +22,4 @@ With these components, the proof of `borromean_brunnian` reduces to finite compu
 
 The energetic cost of the unlinking move defines the bare topological mass. This distinguishes a confined Borromean baryon from three free unknots. We compute this hyperbolic-volume contribution in the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula). The corresponding Bloch-group element appears in [Borromean Bloch-group element](#conj:borromean-bloch-group-element). 
 
-The formal statement is [Brunnian property of $\mathcal{B}_3$](#prop:brunnian-property-of-borromean), proving that every two-component sub-link of the Borromean rings is Reidemeister–Markov equivalent to the two-component unlink $U_2$ while $\mathcal{B}_3$ itself is nontrivial.
+The formal statement is [Brunnian property of $\mathcal{B}_3$](#meqou-geometry-and-mass:prop:borromean-brunnian-unlinking), proving that every two-component sub-link of the Borromean rings is Reidemeister–Markov equivalent to the two-component unlink $U_2$ while $\mathcal{B}_3$ itself is nontrivial.

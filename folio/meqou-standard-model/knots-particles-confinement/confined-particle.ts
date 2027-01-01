@@ -14,7 +14,7 @@ export default definition({
     "meqou-foundations:def:q-step",
     "tbl:knot-particle-dictionary-table1-data",
     "def:borromean-baryon",
-    "prop:brunnian-property-of-borromean",
+    "meqou-geometry-and-mass:prop:borromean-brunnian-unlinking",
     "def:confinement-level",
   ],
   tags: [

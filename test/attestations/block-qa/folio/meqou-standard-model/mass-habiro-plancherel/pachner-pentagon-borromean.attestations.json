@@ -86,6 +86,21 @@
         },
         "reviewed_tree": "c8a3dac72f325c11be6a019352561f049d9442f7",
         "evidence": "Step 2 and step 3 reworded after the second reading: segments occur twice on each cut-open part; statement and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "e7fe92ffe56a",
+          "ts": "75e389b2f41f",
+          "lean": "7cbde74ad163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [

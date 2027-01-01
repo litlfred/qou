@@ -139,6 +139,8 @@ export default chapter({
         "quartet-bonds-close-loop",
         "quartet-loop-half",
         "quartet-loop-half-proof",
+        "invariant-cell-empty-or-full",
+        "invariant-cell-empty-or-full-proof",
         "closes-only-on-zero-weight",
         "quartet-singlet-closure",
         "quartet-singlet-closure-proof",
@@ -192,6 +194,8 @@ export default chapter({
       label: "sec:conditional-hypotheses-ports-beta-leptons",
       blocks: [
         "conditional-hypotheses-ports-beta-leptons-intro",
+        "min-rule-largest-local-budget",
+        "min-rule-largest-local-budget-proof",
         "per-nucleon-port-budget",
         "bond-share-is-contact-count",
         "hbar-derivative-reading",
