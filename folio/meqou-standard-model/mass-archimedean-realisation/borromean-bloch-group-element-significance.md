@@ -57,6 +57,6 @@ $K_3(\mathbb{C})$. It would also close the loop:
   [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau),
   [Borromean energy scale $\alpha = m_e \times 8G$](#def:binding-scale-catalan)
 - The archimedean dilog limit:
-  [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)
+  [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit)
 - The Kashaev–Murakami–Murakami volume conjecture (upstream):
   [Kashaev–Murakami–Murakami volume conjecture](kashaev-volume-conjecture.md)
