@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-31T22:53:19.501119+00:00",
-  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
+  "computedAt": "2027-01-01T00:07:56.593566+00:00",
+  "commitSha": "28deed7a356117e277070159b20da1d9e9c2d035",
   "assertions": [
     {
       "name": "delta_tau_M_rational_in_q",
@@ -24,18 +24,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 19,
   "computation": "qbeta-c3-multiblock-recursion-attack",
   "scriptFile": "qbeta_c3_multiblock_recursion_attack.py",
-  "scriptHash": "bcf885633e3f",
-  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
+  "scriptHash": "2ea36bb4a5f9",
+  "scriptCommitSha": "28deed7a356117e277070159b20da1d9e9c2d035",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",
@@ -92,8 +90,8 @@
       "note": "All-σ₀-then-all-σ₁ intra-nucleon word, canonical until the qou-hu1f ruling of 2026-09-05. Only the 2-dimensional (2,1) block differs; (3) and (1,1,1) are 1-dimensional, so their generators commute and the ordering cannot reach them. The two frames agree at orders 0-2 (asserted above) and diverge from order 3."
     },
     "delta_tau_M_q_proton": "-0.0842021172184397188296379942517477565316661313494175556184013",
-    "delta_tau_M_q_muon": "-0.0842021264225152155486990224581772519979074402583716575517262",
-    "cross_anchor_swing": "0.00000000920407549671906102820642949546624130890895410193332493454757",
+    "delta_tau_M_q_muon": "-0.0842021264225145349057555210843450197282739254907275076149380",
+    "cross_anchor_swing": "0.00000000920407481607611752683259726319660779414130995199653666016925",
     "c_3_value": "NOT_DERIVED",
     "c_3_status": "NEAR-MATCH (open). The Δτ_M closed form computed here does NOT yield c_3 directly. The f-map transform between Δτ_M's w = q-1 expansion and the Q_β ladder's u = b·ℏ_q² expansion is the missing keystone (open). Per the 1ppQ-Q_β ledger, c_3 = -2 remains a NEAR-MATCH (flip-flop history #1-5) — NOT wired as Taylor-exact. Also note: the y_λ used here is a NON-CANONICAL rational surrogate (canonical y_λ involves √q).",
     "structural_note": "Δτ_M(q) is a rational function of q (no √ — symbolic in q²). The symmetric (3) ↔ (1,1,1) ↔ q ↔ 1/q pairing under antipode is exact at the rational-function level. NOTE (2026-09-07): the earlier claim here that (2,1) is 'linear in h' described the grouped frame, where χ_(2,1) = −h³/4 − h/2; in the canonical borromean frame it is h⁹/2 + 11h⁷/4 + 17h⁵/4 + 5h³/4 − h/2. Both are odd in h — bar-parity survives the reordering — and both have the same −h/2 leading term, which is why the classical point and the (q²−1) factor are frame-independent. The cross-anchor swing IS the order-of-magnitude diagnostic for whether c_3 derives from this object exactly or is a near-match."

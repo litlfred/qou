@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "1.14.0",
-  "computedAt": "2026-12-31T22:52:38.328657+00:00",
-  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
+  "computedAt": "2027-01-01T00:07:49.657840+00:00",
+  "commitSha": "28deed7a356117e277070159b20da1d9e9c2d035",
   "assertions": [
     {
       "name": "star_identity_a2r2_a1r1_a0_eq_telescoped_cert",
@@ -20,18 +20,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1029,
+  "durationMs": 935,
   "computation": "aj-figure-eight-certificate",
   "scriptFile": "aj_figure_eight_certificate.py",
-  "scriptHash": "1a9bc17d5762",
-  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
+  "scriptHash": "a9a2451ff553",
+  "scriptCommitSha": "28deed7a356117e277070159b20da1d9e9c2d035",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",

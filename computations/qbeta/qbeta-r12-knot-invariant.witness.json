@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-31T22:53:18.386204+00:00",
-  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
+  "computedAt": "2027-01-01T00:07:58.299879+00:00",
+  "commitSha": "28deed7a356117e277070159b20da1d9e9c2d035",
   "assertions": [
     {
       "name": "C_galois_nonabelian_S3_structural_fact",
@@ -33,18 +33,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 14,
   "computation": "qbeta-r12-knot-invariant",
   "scriptFile": "qbeta_r12_knot_invariant_probe.py",
-  "scriptHash": "6e3703439f49",
-  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
+  "scriptHash": "bb1d8daa208f",
+  "scriptCommitSha": "28deed7a356117e277070159b20da1d9e9c2d035",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",
