@@ -24,6 +24,9 @@ STATUS (owner card 2027-01-01 17:26:52Z, "Keep Conditional, say so"): the smooth
 (Laguerre order 2, i.e. the degree-4 correction 15/8 - 5/2 x^2 + 1/2 x^4, "order 4") and the
 width GAMMA_HW = 1.2 = 6/5 hbar*omega are two selected parameters, not derived from QOU. Every row
 that rests on this term stays Conditional and names them; no value changed.
+The present values also depend on the size of the computation box (R + 8 lambda_bar_pi), a known
+fault under repair: docs/audits/2027-01-01-shell-smoothing-not-derived.md on branch
+claude/shell-smoothing-not-derived-2027-01-01.
 
 PRECISION (float64-intentional): the radial levels come from a finite-difference
 Hamiltonian in a box R + 8 lambda_bar_pi (LAPACK tridiagonal eigensolver), and the smoothing
