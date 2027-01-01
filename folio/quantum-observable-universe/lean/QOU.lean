@@ -18681,3 +18681,5 @@ import QOU.Transcendental.AetherVolume.RealShape
 import QOU.Transcendental.AetherVolume.LoopValue
 import QOU.Transcendental.AetherVolume.NotVacuum
 import QOU.Transcendental.AetherVolume.RegularShape
+import QOU.Core.RileyMappingTorusLetterGluing
+import QOU.StandardModel.HiggsGaugeEmbeddingPremise
