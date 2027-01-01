@@ -28,7 +28,9 @@ of freedom of the first cohomology of the genus-four state space
 
 Two further things were chosen to match a measurement: the whole number
 $12$ in the proton relation, and the channel of the kaon ratio. They are
-marked as fitted wherever they are used. Any other object (a knot, a
+marked as fitted wherever they are used. Other rows of the accuracy
+table also rest on a choice made after a comparison; they are marked as
+selected. Any other object (a knot, a
 partition, a truncation order) chosen because it reproduces a measured
 value would be a fourth calibration in disguise
 ([calibration discipline](#meqou-standard-model:def:three-calibration-discipline);

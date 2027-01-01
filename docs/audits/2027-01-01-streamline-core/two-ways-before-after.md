@@ -346,6 +346,8 @@ After:
 
 ## The two fitted things, named everywhere
 
+The last sentence, on rows marked as selected, was added after a further decision of 2027-01-01 (*"A Add it (Recommended)"*, relayed by the swarm manager).
+
 ### [`intro-sm-26-parameters.md`](https://github.com/litlfred/qou/blob/claude/two-ways-one-wording-2027-01-01/folio/meqou-foundations/introduction/intro-sm-26-parameters.md)
 
 Before:
@@ -354,7 +356,7 @@ Before:
 
 After:
 
-> Three measured numbers calibrate the model: the electron mass ($\mathrm{Cal}_e$), the proton-to-electron mass ratio ($\mathrm{Cal}_q$, which fixes $q_0^{(p)}$) and the pion mass ($\mathrm{Cal}_\pi$). Two further things were chosen to match a measurement: the whole number $12$ in the proton relation, and the channel of the kaon ratio. They are marked as fitted wherever they are used (
+> Three measured numbers calibrate the model: the electron mass ($\mathrm{Cal}_e$), the proton-to-electron mass ratio ($\mathrm{Cal}_q$, which fixes $q_0^{(p)}$) and the pion mass ($\mathrm{Cal}_\pi$). Two further things were chosen to match a measurement: the whole number $12$ in the proton relation, and the channel of the kaon ratio. They are marked as fitted wherever they are used (…). Other rows of the accuracy table also rest on a choice made after a comparison; they are marked as selected.
 
 - before: `\mathrm{Cal}_\pi$), $0$ fitted parameters**`
 - after: `\mathrm{Cal}_\pi$), $2$ fitted choices (the $12$ of the proton relation, the kaon channel)**`
@@ -372,7 +374,7 @@ After:
 
 > Two further things were chosen to match a measurement: the whole number
 > $12$ in the proton relation, and the channel of the kaon ratio. They are
-> marked as fitted wherever they are used. Any other object (a knot, a
+> marked as fitted wherever they are used. Other rows of the accuracy table also rest on a choice made after a comparison; they are marked as selected. Any other object (a knot, a
 > partition, a truncation order) chosen because it reproduces a measured
 > value would be a fourth calibration in disguise
 > (
@@ -385,7 +387,7 @@ Before:
 
 After:
 
-> Two further things were chosen to match a measurement: the whole number $12$ in the proton relation, and the channel of the kaon ratio. They are marked as fitted wherever they are used (
+> Two further things were chosen to match a measurement: the whole number $12$ in the proton relation, and the channel of the kaon ratio. They are marked as fitted wherever they are used (…). Other rows of the accuracy table also rest on a choice made after a comparison; they are marked as selected.
 
 ### [`intro-opening.md`](https://github.com/litlfred/qou/blob/claude/two-ways-one-wording-2027-01-01/folio/meqou-foundations/introduction/intro-opening.md)
 
@@ -395,7 +397,7 @@ Before:
 
 After:
 
-> **Two further things were chosen to match a measurement**: the whole number $12$ in the proton relation, and the channel of the kaon ratio. They are marked as fitted wherever they are used.
+> **Two further things were chosen to match a measurement**: the whole number $12$ in the proton relation, and the channel of the kaon ratio. They are marked as fitted wherever they are used. Other rows of the accuracy table also rest on a choice made after a comparison; they are marked as selected.
 
 ## The muon mass, one sentence
 
