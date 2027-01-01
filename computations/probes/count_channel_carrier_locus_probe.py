@@ -40,6 +40,12 @@ cancel. The exploratory table at the end IS a fit and is labelled as one.
 PRECISION.  Exact rational arithmetic for the ratios (Fraction); mpmath only for
 the substrate factor h, which cancels from every verdict.
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -49,7 +55,6 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
-import math
 import sys
 from fractions import Fraction as F
 from pathlib import Path
@@ -114,12 +119,12 @@ def main():
     print(f"\n  mu_triple / mu_pair = {mu_t}/{mu_p} = {mu_t / mu_p}"
           f"   -> exactly 3, the pair-local locus")
     print(f"  model  b3/b2 = mu_t/mu_p - 3 = {model_ratio}")
-    print(f"  MEASURED b3/b2               = {float(measured_ratio):.10f}")
+    print(f"  MEASURED b3/b2               = {_df(measured_ratio):.10f}")
     print(f"  => the model supplies NONE of the measured b3 (miss = 100%)")
 
     # Exact-match counts: an artifact of the quoted AME digits, shown to be dismissed.
     need = bbar3 / b2
-    print(f"\n  required mu_triple/mu_pair = {need} = {float(need):.10f}")
+    print(f"\n  required mu_triple/mu_pair = {need} = {_df(need):.10f}")
     print(f"  exact-match crossing counts n(pair)={need.denominator},"
           f" n(triple)={need.numerator} -- ABSURD, and an artifact of the")
     print("  quoted AME digits, so it proves nothing. The real question is how")
@@ -130,7 +135,7 @@ def main():
     for twop in range(1, 25):
         mp_ = F(twop, 2)
         ideal = mp_ * need
-        for twot in {math.floor(2 * ideal), math.ceil(2 * ideal)}:
+        for twot in {int(_mp_fmt.floor(2 * ideal)), int(_mp_fmt.ceil(2 * ideal))}:
             if twot < 1:
                 continue
             mt_ = F(twot, 2)
@@ -146,9 +151,9 @@ def main():
     for rel, twop, twot, mp_, mt_, pred in cands[:5]:
         fits.append({"n_pair": twop, "n_triple": twot,
                      "mu_pair": str(mp_), "mu_triple": str(mt_),
-                     "b3_over_b2": f"{float(pred):.8f}",
-                     "rel_err": f"{float(rel):.6f}"})
-        print(f"  {twop:>8} {twot:>10} {float(pred):>10.6f} {float(rel)*100:>9.3f}%")
+                     "b3_over_b2": f"{_df(pred):.8f}",
+                     "rel_err": f"{_df(rel):.6f}"})
+        print(f"  {twop:>8} {twot:>10} {_df(pred):>10.6f} {_df(rel)*100:>9.3f}%")
 
     best_rel = cands[0][0] if cands else None
 
@@ -177,7 +182,7 @@ def main():
     print(f"\n  So the two readings BRACKET the measurement from below:")
     print(f"    (a) count-only  =  0")
     print(f"    (b) full energy = {mp.nstr(full_ratio, 10)}")
-    print(f"    measured        = +{float(measured_ratio):.10f}")
+    print(f"    measured        = +{_df(measured_ratio):.10f}")
 
     assertions = [
         {"name": "the canonical carriers land EXACTLY on the pair-local locus "
@@ -243,8 +248,8 @@ def main():
         "model_b3_over_b2_reading_a_count_only": str(model_ratio),
         "model_b3_over_b2_reading_b_full_energy": mp.nstr(full_ratio, 14),
         "reading_b_closed_form": "-3(q+1/q)/(2q), negative for every q>0",
-        "measured_b3_over_b2": f"{float(measured_ratio):.12f}",
-        "required_multiplicity_ratio": f"{float(need):.12f}",
+        "measured_b3_over_b2": f"{_df(measured_ratio):.12f}",
+        "required_multiplicity_ratio": f"{_df(need):.12f}",
         "exact_match_counts": {"n_pair": need.denominator,
                                "n_triple": need.numerator,
                                "note": "artifact of the quoted AME digits; "
