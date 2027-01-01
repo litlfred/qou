@@ -12,7 +12,7 @@
   ],
   "label": "def:borromean-quark",
   "kind": "definition",
-  "title": "Quarks as Borromean-linked unknots in the exceptional divisor",
+  "title": "Quarks as Borromean-linked unknots over the exceptional divisor",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-skein-generation",
     "papers/meqou-standard-model/blocks/rem-skein-generation-hadron-reading",

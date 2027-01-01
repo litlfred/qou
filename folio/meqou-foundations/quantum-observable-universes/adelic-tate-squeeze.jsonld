@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-adelic-reeb-restricted-product",
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
-    "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze",
     "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-adelic-reeb-restricted-product",

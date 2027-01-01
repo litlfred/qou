@@ -5,7 +5,7 @@ export default remark({
   title:
     "Restricted-product surreal valuations: local $\\varepsilon_v$ orders across places",
   interprets: "prop:adelic-reeb-restricted-product",
-  uses: ["prop:adelic-reeb-restricted-product", "def:q-from-epsilon", "meqou-annexes:lem:surreal-squeeze", "meqou-annexes:rem:conway-normal-form"],
+  uses: ["prop:adelic-reeb-restricted-product", "def:q-from-epsilon", "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze", "meqou-annexes:rem:conway-normal-form"],
   tags: [
     "adeles",
     "tate-thesis",

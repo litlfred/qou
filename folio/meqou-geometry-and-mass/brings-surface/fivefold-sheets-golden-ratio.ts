@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:fivefold-sheets-golden-ratio",
-  title: "Five sheets of $\\Sigma_4$ and the golden-ratio phase transition",
+  title: "Five coordinates of $\\Sigma_4$ and the golden-ratio phase transition",
   tags: [
     "five-fold",
     "bring-surface",
