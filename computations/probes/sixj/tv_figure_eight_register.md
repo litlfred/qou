@@ -1,0 +1,68 @@
+# Pre-registration: convergence of the Turaev–Viro-type state sum on the figure-eight complement at real q (bean qou-xg15)
+
+Written 2027-01-01 before any run. Session https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo.
+Owner ruling 2026-12-31 (cards, relayed by swarm manager #2): "B Show, and test q₀" and "A Approve, standard
+sum (Recommended)": the Turaev–Viro sum on the two-tetrahedron figure-eight complement, over all allowed colours,
+convergence ONLY, a proof first. No comparison with a volume is made anywhere in this probe.
+
+## The sum (every choice is the one on the owner's card; nothing is chosen here)
+
+- Triangulation: the two-tetrahedron ideal triangulation of S³ ∖ 4₁, read from SnapPy (`Manifold('4_1')`,
+  gluing permutations 0132 1302 1023 2031 on both tetrahedra). Computing the edge classes from that gluing gives
+  two classes a, b, each of valence 6; in each tetrahedron the opposite edge pairs are (a,a), (a,b), (b,b) and
+  the faces are (a,a,b) twice and (a,b,b) twice. The probe recomputes this and stops if it differs.
+- Colours a, b ∈ ℕ are twice the spins. Admissibility of (a,a,b) and (a,b,b) forces a and b even and
+  a/2 ≤ b ≤ 2a. Write a = 2m, b = 2n.
+- Weights: one quantum dimension [c+1] per edge class; per tetrahedron the unitary (Racah–Wigner) 6j symbol
+  {a a b; a b b} = Δ(a,a,b)² Δ(a,b,b)² · R(a,b), with Δ(x,y,z)² = [(−x+y+z)/2]! [(x−y+z)/2]! [(x+y−z)/2]! /
+  [(x+y+z)/2 + 1]! and R the Racah sum Σ_z (−1)^z [z+1]! / (Π_faces [z − F]! · Π_pairs [P − z]!). No vertex
+  factor (one ideal vertex). The two tetrahedra carry the same labels, so the summand is
+  T(a,b) = [a+1][b+1] · {a a b; a b b}² ≥ 0 for real q > 0.
+- [n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹), q > 1 real. q₀ is `qou_substrate.constants.q_at(dps)` (the repo's proton pin),
+  never typed in.
+
+Because T ≥ 0, the sum over the cone converges if and only if its partial sums are bounded, and it diverges as
+soon as T does not tend to 0 along some sequence of colours.
+
+## Analysis done before any run (this is the claim the run checks)
+
+With [k]! = q^{k(k+1)/2} (q − q⁻¹)^{−k} (p;p)_k, p = q⁻²:
+
+1. Leading order. For n ≥ m the Racah summand's q-exponent is concave in z with its maximum at the top of the
+   range, and the leading quadratic exponent of T(2m, 2n) is −4(n − m)². It is negative off the diagonal and
+   ZERO on the diagonal a = b.
+2. Diagonal, exactly. T(2m,2m) = [2m+1]² ([m]!³/[3m+1]!)⁴ (Σ_{j=0}^{m} (−1)^j [4m−j+1]! / ([m−j]!⁴ [j]!³))².
+   All powers of q and of (q − q⁻¹) cancel, and the j-th term is p^{j(3j+1)/2} times Pochhammer factors. So
+
+   **D.** lim_{m→∞} T(2m,2m) = L(q) := ((p;p)_∞ · K(p))², K(p) = Σ_{j≥0} (−1)^j p^{j(3j+1)/2} / (p;p)_j³.
+
+   (Term by term the Pochhammer ratios tend to 1/((p;p)_∞³ … ) limits and are bounded by a summable sequence,
+   so the limit passes under the sum.)
+3. Consequence. If K(p) ≠ 0 then T(2m,2m) → L(q) > 0, the terms do not tend to 0, and the sum DIVERGES.
+
+## What is run, and the verdict rules (fixed now)
+
+- I0 instrument check: orthogonality of the implemented unitary 6j, Σ_x [x+1][y+1] {j₁ j₂ x; j₄ j₅ y}² = 1,
+  exact rationals at q = 2, all labels ≤ 6. A failure voids the run.
+- I1 the triangulation check above.
+- C1 exact rational arithmetic at q = 2 and q = 3/2: T(2m,2m) from the definition (not from the formula in
+  item 2) for 1 ≤ m ≤ 30, against L(q) evaluated with mpmath at 80 digits. PASS iff |T(2m,2m)/L − 1| < p^{m/2}
+  for every 10 ≤ m ≤ 30 at both q. A failure refutes D as derived.
+- C2 at q₀, mpmath at 60 digits: K(p₀) with a certified tail (the terms are eventually decreasing in absolute
+  value and alternate, so the tail is bounded by the first omitted term once that holds), hence an interval for
+  L(q₀); and T(2m,2m) from the definition for m up to the largest value that runs in under a minute.
+- Verdict "DIVERGES at q₀" iff I0, I1, C1 pass and the certified interval for |K(p₀)| excludes 0. Verdict
+  "undecided" if the interval contains 0. If C1 fails: D is wrong, reported as such, and nothing further is
+  tried without a new entry here.
+- Off-diagonal: nothing is tested; item 1 is stated as an analysis, not as a checked claim.
+
+No normalisation, weight or range is changed after seeing output. No floating point (exact rationals and
+mpmath at stated precision only). No measured value, no fitting, no comparison with Vol(4₁).
+
+## Literature
+
+Turaev, Viro, Topology 31 (1992) (state sum at a root of unity). Chen, Yang, "Volume conjectures for the
+Reshetikhin–Turaev and the Turaev–Viro invariants", Quantum Topol. 9 (2018) (the two-tetrahedron formula for
+4₁ at roots of unity; not consulted for the gluing, which is taken from SnapPy). Kauffman, Lins (1994), Ch. 6–9
+(theta, tetrahedron, 6j). Turaev–Virelizier (2010) as in `rem:tv-rt-string-net-root-of-unity-only`: the state
+sum is defined for a fusion category, so nothing in the literature asserts convergence at real q.
