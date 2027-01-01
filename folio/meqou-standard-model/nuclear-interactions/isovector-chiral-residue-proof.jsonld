@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-isovector-chiral-residue",
     "papers/meqou-standard-model/blocks/prop-mirror-baseline-cancellation",
-    "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term"
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split"
   ],
   "text": "isovector-chiral-residue-proof.md",
   "provenance": "authored"

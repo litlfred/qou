@@ -6,7 +6,7 @@ Write $V(a,b,c) = (a-b)(a-c)(b-c)$.
 
 **Proposition.**
 
-1. *(Differentials.)* On the principal open locus $D_+(x_4)$ ($x_4 = 1$) the sheaf $\omega$ is free of rank one. It has a generator $\eta$ with
+1. *(Differentials.)* On the chart $x_4 = 1$ the sheaf $\omega$ is free of rank one. It has a generator $\eta$ with
 $$
 dx_0 = V(x_1,x_2,x_3)\,\eta, \quad dx_1 = -V(x_0,x_2,x_3)\,\eta, \quad dx_2 = V(x_0,x_1,x_3)\,\eta, \quad dx_3 = -V(x_0,x_1,x_2)\,\eta .
 $$

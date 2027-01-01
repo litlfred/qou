@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
-    "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity",
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation",
     "papers/meqou-foundations/blocks/thm-jones-markov-trace",
     "papers/meqou-standard-model/blocks/prop-transfer-matrix-level-independence"
   ],

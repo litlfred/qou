@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Correspondence between Bethe–Weizsäcker coefficients and curvature-rank Wedderburn strata $\\Lambda_k$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-mass-tower-coefficient-stratification",
+    "papers/meqou-geometry-and-mass/blocks/prop-stratified-functional-stratum-probe-isolation",
     "papers/meqou-standard-model/blocks/def-deep-block-trace-mass",
     "papers/meqou-standard-model/blocks/prop-plancherel-term-7-rescaling"
   ],

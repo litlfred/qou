@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, $q, u \in R^\times$, and let $A = \mathcal{O}_q(\mathrm{SU}(2))$ be the function algebra of the [quantum gauge group](#def:quantum-gauge-group), with counit $\varepsilon$ and diagonal character $\chi_u \colon (\alpha, \beta, \gamma, \delta) \mapsto (u, 0, 0, u^{-1})$. Let $\varphi \colon A \to R$ be an $R$-linear map with*
+*Let $R$ be a commutative ring, $q, u \in R^\times$, and let $A = \mathcal{O}_q(\mathrm{SU}(2))$ be the coordinate algebra of the [quantum gauge group](#def:quantum-gauge-group), with counit $\varepsilon$ and diagonal character $\chi_u \colon (\alpha, \beta, \gamma, \delta) \mapsto (u, 0, 0, u^{-1})$. Let $\varphi \colon A \to R$ be an $R$-linear map with*
 
 $$
   \varphi(xy) = \varphi(x)\,\chi_u(y) + \varepsilon(x)\,\varphi(y) \qquad (x, y \in A).
