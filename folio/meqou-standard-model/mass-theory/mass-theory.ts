@@ -34,12 +34,6 @@ export default chapter({
         "no-volume-mass-element",
         "no-volume-mass-element-proof",
         "hecke-mass-trace",
-<<<<<<< HEAD
-        "hecke-generator-poly-reduction",
-        "hecke-generator-poly-reduction-proof",
-=======
-        "nuclear-word-classification",
->>>>>>> claude/conj-shells-words-2027-01-01
         "hoefsmit-scattering-pipeline",
         "gauge-conformal-invariance",
         "gauge-conformal-invariance-proof",
