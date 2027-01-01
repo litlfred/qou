@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/def-cemetery-group",
     "papers/meqou-foundations/blocks/def-exceptional-divisor"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-crystal-reduction-readings",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-gs-normal-form-crystal-readings",
   "cites": [
     "references/kashiwara1991",
     "references/khovanovlauda2009",

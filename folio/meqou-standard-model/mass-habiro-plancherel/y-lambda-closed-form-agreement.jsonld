@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Agreement of the two closed forms for $y_\\lambda$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+  "interprets": "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
   "text": "y-lambda-closed-form-agreement.md",
   "provenance": "authored"
 }

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-surreal-and-period-foundations-intro",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:surreal-and-period-foundations-intro",
+  "kind": "remark",
+  "title": "Scope: non-archimedean valuations, surreal gradings, and period algebra",
+  "tags": [
+    "surreal-numbers",
+    "adic-valuation",
+    "period-weight",
+    "transcendental-accounting"
+  ],
+  "text": "surreal-and-period-foundations-intro.md",
+  "provenance": "authored"
+}

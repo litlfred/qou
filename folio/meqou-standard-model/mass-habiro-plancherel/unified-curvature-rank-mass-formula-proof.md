@@ -6,4 +6,4 @@ A logarithm turns the value $1$ into $0$, while a trace adds the values up. An a
 
 **Item 2.** Let $\mathrm{depth}(\lambda) = k$, and let $c$ be such that $w_\lambda L(c)$ is not a zero divisor. Choose $\mathcal{T}$ with $P_\lambda = c$ and all other block values $1$. Only the term of $\lambda$ survives, so the two masses are $\alpha_k w_\lambda L(c)$ and $\alpha'_k w_\lambda L(c)$. They are equal, and the common factor can be cancelled. $\square$
 
-The seven terms by which the parts of this sum are named are listed in the [table of strata](#tbl:unified-curvature-rank-mass-formula-table-data). The [curvature rank of words](#prop:curvature-rank-no-gb-stratification) does not supply a depth function, because every standard basis word has rank $\infty$.
+The seven terms by which the parts of this sum are named are listed in the [table of strata](#tbl:unified-curvature-rank-mass-formula-table-data). The [curvature rank of words](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank) does not supply a depth function, because every standard basis word has rank $\infty$.

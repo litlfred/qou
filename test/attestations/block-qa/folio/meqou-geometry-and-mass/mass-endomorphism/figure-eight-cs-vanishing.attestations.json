@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/figure-eight-cs-vanishing",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/figure-eight-cs-vanishing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e253d6a83daa",
+          "ts": "919ed5ae81b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons: matches vanishing of Chern-Simons invariant modulo pi^2/2 for amphicheiral figure-eight knot complement."
+      },
+      {
+        "field_hash": {
+          "md": "e253d6a83daa",
+          "ts": "d92a4765b02e",
+          "lean": "dece3daea292",
+          "lean_statement": "dfb6d39839a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cb69ed8068e1b46ae923a1c61aa28bd4f0e9d99",
+        "evidence": "Moved verbatim from Annex D (appendix-surreals) to Vol 1 (mass-endomorphism) with renamedFrom, full scope sentences preserved, original kind and lean.validation preserved, and Annex D originals retired to cat/cat-harness/fsh-guts (b7a7ecac8df)."
+      }
+    ]
+  }
+}

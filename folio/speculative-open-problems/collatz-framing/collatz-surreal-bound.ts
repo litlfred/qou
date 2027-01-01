@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "sec:collatz-intro",
     "conj:q-collatz",
-    "meqou-annexes:prop:balanced-holonomy-exclusion",
+    "meqou-foundations:prop:q-affine-balanced-holonomy",
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",
     "meqou-annexes:lem:surreal-squeeze",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:21:38.401890+00:00",
-  "commitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T16:36:57.985230+00:00",
+  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "assertions": [
     {
       "name": "stage5_ring_cross_check",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 17,
   "computation": "nstrand-connected-stage6",
   "scriptFile": "nstrand_connected_probe.py",
-  "scriptHash": "9d182a4ad866",
-  "scriptCommitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
+  "scriptHash": "e8b538029216",
+  "scriptCommitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,12 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

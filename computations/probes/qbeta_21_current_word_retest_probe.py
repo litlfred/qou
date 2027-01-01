@@ -23,8 +23,14 @@ from __future__ import annotations
 
 import sys
 from fractions import Fraction as Fr
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: E402, F401

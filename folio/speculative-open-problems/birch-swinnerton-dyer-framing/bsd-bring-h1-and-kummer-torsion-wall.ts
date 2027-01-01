@@ -17,7 +17,7 @@ export default remark({
   uses: [
     "sec:bsd-framing-intro",
     "rem:rh-cech-patching",
-    "meqou-annexes:def:categorical-mordell-weil",
+    "meqou-foundations:def:categorical-invariant-hom-group",
     "meqou-foundations:prop:bring-frobenius-traces",
   ],
   cites: ["tate1974"],
