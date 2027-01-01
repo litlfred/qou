@@ -338,3 +338,15 @@ The owner sees the final texts for the fine-structure, growth, vertex and solito
 - Sentence on selected rows: "A Add it (Recommended)", goes into litlfred/qou#22664.
 - litlfred/mathlib4 for the shells session: "A I'll approve it there (Recommended)"; waits for the owner's yes in that session.
 - Ribbon look: Figure 6 of the page in beans/notes/qou-brv0-folded-ribbons-2027-01-01/; see qou-brv1.
+
+## Owner card answers, 2027-01-01 about 23:10Z (coordinator session)
+
+- Fine structure: "A Keep it as an assumption (Recommended)". The page also says that consistent use of the axioms gives q^3 [9][10] = 168.57. Independent reading first.
+- Chapters mass-habiro-plancherel, mass-archimedean-realisation, nuclear-interactions: "A Accept all three (Recommended)". The binding model in use is decided with Observations.
+- Shorter definitions litlfred/qou#22676: "A Yes, and clean the five (Recommended)".
+- litlfred/qou#22610: "A Yes, with follow-up (Recommended)"; register of choices 12 to 13.
+- litlfred/qou#22652 and litlfred/qou#22658: "A Yes, both (Recommended)", after the independent check.
+- litlfred/qou#22664: "A Yes, after a second reader (Recommended)"; reader is the exposition session.
+- W, Z, Higgs and beta decay: "A Keep, name assumptions (Recommended)".
+- litlfred/qou#22662: "A Wait for the cuts (Recommended)", stays a draft.
+- Main does not compile since commit 3d6444a154f (three files use removed lemmas). Repair: integral session.
