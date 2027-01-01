@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T04:10:00Z
-updated_at: 2027-01-01T16:41:26Z
+updated_at: 2027-01-01T18:25:50Z
 parent: qou-cj90
 targets:
     - 'conj:bond-share-is-projector-trace'
@@ -35,3 +35,5 @@ _2027-01-01T13:39:19Z_ — 2027-01-01: Lean and audit in draft PR 22459; page wo
 _2027-01-01T13:52:20Z_ — PR 22468 relabels both bond-share pages, closed-edge-carries-turnback and coulomb-cell-fibre-steps as definitions. After PRs 22459 and 22468 have both landed: add to the projector-share page that it contradicts the cup-cap share on a closed edge, and drop the cup-cap entry from its uses (owner approval of the sentence needed). New text uses the def: labels.
 
 _2027-01-01T16:41:26Z_ — PR 22460 approved by the owner 2027-01-01; old page in the Recycle Bin, index and rulings row done, head b4216d3ecfb46ec25f15964fd59b8f89cafe9331 ready for the steward after 22459.
+
+_2027-01-01T18:25:50Z_ — PRs 22459 and 22460 merged 2027-01-01 18:24Z. Left: clash sentence and uses change on the projector-share page, after PR 22468 lands, with the owner's approval. Conjectures stay open.
