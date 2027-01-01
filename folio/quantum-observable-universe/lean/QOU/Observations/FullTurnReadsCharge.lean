@@ -17,10 +17,9 @@ open CategoryTheory MonoidalCategory
 /-- A body of charge `∑ m i` turned round a line of charge `n`: the product of the turns of its parts. -/
 theorem line_turn_adds {R ι : Type*} [CommRing R] (lam : Rˣ) (n : ℤ) (s : Finset ι) (m : ι → ℤ) :
     lam ^ (2 * n * ∑ i ∈ s, m i) = ∏ i ∈ s, lam ^ (2 * n * m i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s h ih => rw [Finset.sum_insert h, Finset.prod_insert h, mul_add, zpow_add, ih]
+  | cons a s h ih => rw [Finset.sum_cons, Finset.prod_cons, mul_add, zpow_add, ih]
 
 /-- One number on a doublet: both members get the same value. -/
 theorem doublet_one_value {R : Type*} [CommRing R] (c : R) (a : Fin 2 → R)
