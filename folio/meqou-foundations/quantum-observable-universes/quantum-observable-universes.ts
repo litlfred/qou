@@ -213,6 +213,8 @@ export default chapter({
         "component-chirality-gluing-proof",
         "causal-chirality-sheaf",
         "causal-chirality-sheaf-proof",
+        "chirality-roots-torsor",
+        "chirality-roots-torsor-proof",
         "chirality-pullback",
         "chirality-pullback-proof",
         "q-gaussian-obstruction-at-q0",

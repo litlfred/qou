@@ -129,17 +129,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "Given the two-letter dressing, the relation is equivalent to an undressed mass m_e Vol(4_1), which is not derived "
              "(prop:muon-law-and-its-unit); the classical volume and the truncation at the leading term were kept by closeness to the "
              "measured mass; the proton pin keeps ProtonKoszulAugmentationPremise (zero instances); "
-             "the +211.21 ppb (+9.70 sigma) residual is open; the eta-corrected variant (m_mu_eta_screened) is an unproved assumption"),
+             "the +211.21 ppb (+9.70 sigma) residual is open"),
     # 2026-12-31 (W5 #22171): Route-II m_mu_type_b (Selected, 12 -> 12 - delta_k) is proved obstructed
     # by route_II_typeB_obstruction_vs_route_III_invariance (+79.47 ppb / +518.55 sigma destruction of Form-C 1/alpha)
     # and kept out of the scorecard.
-    # 2027-01-01 (owner card): the eta-corrected muon mass is an unproved assumption, never a headline.
-    "m_mu_eta_screened": ("Selected", PROTON12_MUON_LEAN, "theorem screened_muonLeptonRelation_of_eta_dressing",
-                          "rests on the same choice as m_mu, def:muon-lepton-relation, and on an ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, "
-                          "and the proton law keeps the same factor uncorrected (docs/audits/2027-01-01-muon-eta-correction-is-assumed.md); "
-                          "it gives m_mu/m_e = 206.768282785 (+0.413 ppb, +0.0186 sigma; "
-                          "m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022); "
-                          "MuonKoszulEtaDressingPremise, which states it, has zero instances"),
+    # 2027-01-01 (owner card, "Yes, drop the row and open the PR"): m_mu_eta_screened retired. The factor is not a separate
+    # choice (QOU/MassTheory/MuonEtaFactorForced.lean); the row's record is in fsh-guts/retired-rows/accuracy.
     # 2027-01-01 (owner card, "Yes, mark the tau Selected"): the row takes the model muon mass, which rests on
     # the choice def:muon-lepton-relation (rule of 2026-12-10: one selected ingredient makes the estimate selected).
     "m_tau_over_m_e": ("Selected", KOIDE_SEESAW_LEAN, "theorem koideBalance_iff_amplitude_lock_on_doublet",
@@ -703,7 +698,7 @@ CONJECTURES: dict[str, list[str]] = {
     "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
-    # m_mu and m_mu_eta_screened left this map on 2027-01-01 (Selected); they named conj:muon-lepton-relation,
+    # m_mu left this map on 2027-01-01 (Selected); it named conj:muon-lepton-relation,
     # now def:muon-lepton-relation.
     # m_tau_over_m_e left this map on 2027-01-01 (Selected); it named conj:lepton-equipartition, now def:lepton-equipartition.
     "neutrino_seesaw_2loop_nh2": ["ident:bring-a4-seesaw-pmns-weinberg-lock"],
@@ -716,13 +711,13 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_inner_sym3": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
+                    "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
-                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
+                    "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_outer": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
+                    "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond", "conj:bridge-a-factorizable-action"],
     "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "conj:bridge-a-factorizable-action"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
@@ -766,7 +761,6 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
-    "m_mu_eta_screened": "minimal substrate leaf MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise, zero global instances)",
     "neutrino_seesaw_2loop_nh2": "minimal N_H = 2 vacuum-ratio leaf SeesawTwoLoopThresholdRGQuarantinePremise (zero global instances)",
     "mk_over_mpi_charged_core": "minimal h = 5 ladder premise A_K1 in FlavorAndKaonClosureQuarantinePremise (zero global instances)",
     "mb_twostage_sweedler": "two-stage Sweedler doublet-rung leaf in FlavorAndKaonClosureQuarantinePremise (zero global instances)",
@@ -922,8 +916,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "`QOU/MassTheory/MuonLawFromThreeChoices.lean`, `QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
            "Equivalent, given the two-letter dressing, to an undressed mass m_e·Vol(4₁) (`relation_iff_unit`), which is not derived; "
            "false for the ring masses of the two words (`not_muonLeptonRelation_ringMass`); "
-           "the +211.21 ppb residual is open; the eta correction (screened_muonLeptonRelation_of_eta_dressing) is taken as a hypothesis, not derived; "
-           "MuonKoszulEtaDressingPremise has no instance."),
+           "the +211.21 ppb residual is open; an eta factor on the law is not a separate choice (MuonEtaFactorForced): an additive mass forces it to be 1."),
     "D7": ("Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12 (Gauss-law colour-singlet discharge of ProtonKoszulAugmentationPremise)",
            "`QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`, `QOU/MassTheory/ProtonTwelveKoszulAugmentationBridge.lean`",
            "Subtractive -12, (1-p)^2 cancellation, q_0-independence, r_W in {0,3} uniqueness, and Gauss-law colour-singlet projection are proved; "
@@ -1003,7 +996,6 @@ _PROD = ["A1", "A2", "A3", "A4", "A10", "A17"]
 RESTS_ON: dict[str, list[str]] = {
     "m_p": ["D7"],
     "m_mu": ["D6", "D7"],
-    "m_mu_eta_screened": ["D6", "D7"],
     "m_n": ["D1", "D2", "D5", "D7"],
     "delta_m_np": ["D1", "D2", "D5"],
     "delta_m_np_strong_type_b": ["D7"],
@@ -1052,8 +1044,6 @@ RESTS_ON: dict[str, list[str]] = {
 # are in the register (intro-named-choices).
 DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "m_mu": [("m_p", True, "the proton calibration fixes the base point q0")],
-    "m_mu_eta_screened": [("m_p", True, "proton calibration fixes q0 with exact integer c = 12"),
-                          ("m_e", True, "electron mass sets the overall MeV scale")],
     "delta_m_np_strong_type_b": [("m_p", True, "proton mass multiplies the fourth-order (3,1) pole character")],
     "delta_m_np_borromean_quadrupole": [("m_p", True, "proton calibration fixes q0 and sets the hadronic rest-mass scale")],
     "m_n_borromean_quadrupole": [("m_p", True, "neutron mass is proton mass plus the Borromean diquark-quadrupole split"),
@@ -1117,7 +1107,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
 # Plain names for the rows that appear in DEPENDS_ON (no math: they become glossary terms in the paper).
 NAMES: dict[str, str] = {
     "m_e": "electron mass", "m_p": "proton-to-electron mass ratio", "m_pi": "charged-pion mass",
-    "m_mu": "muon mass", "m_mu_eta_screened": "muon mass with an assumed eta correction (unproved)", "m_tau_over_m_e": "tau-to-electron mass ratio",
+    "m_mu": "muon mass", "m_tau_over_m_e": "tau-to-electron mass ratio",
     "lvap_h2o_zerofit": "water enthalpy of vaporization, zero-fit Wedderburn and Koszul",
     "mk_over_mpi": "kaon-to-pion mass ratio", "m_k": "charged-kaon mass", "m_n": "neutron mass",
     "delta_m_np": "neutron-proton mass difference", "delta_m_np_strong_type_b": "strong neutron-proton mass split, Type-B boundary pole", "q_beta_free_neutron": "neutron beta-decay Q-value",
@@ -1159,7 +1149,9 @@ _MEQOU_PAPERS = (
 
 
 def _conjecture_index() -> dict[str, dict[str, str]]:
-    """conj:/ident: label -> {md, lean_ref, title} for every conjecture or identification block."""
+    """conj:/ident:/rem: label -> {md, lean_ref, title} for every conjecture or identification block,
+    and every remark that records a reading with a Lean class (one-rule ruling, owner card 2027-01-01:
+    a physical reading becomes a remark marked as a reading; a row that rests on it stays Conditional)."""
     import re
     out: dict[str, dict[str, str]] = {}
     ts_files = []
@@ -1169,9 +1161,9 @@ def _conjecture_index() -> dict[str, dict[str, str]]:
             ts_files.extend(sorted(pdir.glob("*/*.ts")))
     for ts in ts_files:
         txt = ts.read_text(encoding="utf-8")
-        if "conjecture(" not in txt and "identification(" not in txt:
+        if "conjecture(" not in txt and "identification(" not in txt and "remark(" not in txt:
             continue
-        lab = re.search(r'label:\s*"((?:conj|ident):[^"]+)"', txt)
+        lab = re.search(r'label:\s*"((?:conj|ident|rem):[^"]+)"', txt)
         if not lab:
             continue
         ref = re.search(r'ref:\s*"([^"]+)"', txt)
@@ -1231,7 +1223,7 @@ def main() -> int:
         for lab in CONJECTURES.get(rid, []):
             c = conj_index.get(lab)
             if c is None:
-                failures.append(f"{rid}: {lab} is not a conjecture or identification block in the folio")
+                failures.append(f"{rid}: {lab} is not a conjecture, identification or reading block in the folio")
             elif not c["lean_ref"]:
                 failures.append(f"{rid}: {lab} has no lean.ref (a Conditional row needs a Lean class)")
             else:

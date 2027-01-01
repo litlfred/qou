@@ -15,7 +15,7 @@
   "title": "$\\mathrm{SU}(5)$ is rung five of the level tower the fibre stands on",
   "uses": [
     "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
-    "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant"
+    "papers/meqou-foundations/blocks/conj-framed-braid-levi-grading-invariant"
   ],
   "interprets": "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
   "cites": [

@@ -19,7 +19,7 @@ $$
   \tag{S}
 $$
 
-Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (the pair ratio) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (:refterm[Coulomb charge]{#meqou-standard-model:coulomb-charge}) and variable $t$ (cube root of mass number).
+Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (the pair ratio) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (:refterm[Coulomb charge]{#meqou-foundations:writhe-character}) and variable $t$ (cube root of mass number).
 
 **Genus comparison.**
 

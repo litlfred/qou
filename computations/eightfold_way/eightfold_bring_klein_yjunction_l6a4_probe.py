@@ -21,8 +21,14 @@ from __future__ import annotations
 
 import argparse
 import itertools
-import math
 import sys
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 import time
 from pathlib import Path
 from typing import Any
@@ -59,7 +65,7 @@ def _audit_bring_klein_obstruction() -> dict[str, Any]:
     aut_bring = 120
     aut_klein = 168
     aut_fermat = 96
-    gcd_bk = math.gcd(aut_bring, aut_klein)
+    gcd_bk = _gcd(aut_bring, aut_klein)
     hurwitz_g3 = 84 * (3 - 1)
     hurwitz_g4 = 84 * (4 - 1)
     nodal_pa = 3 + 1
