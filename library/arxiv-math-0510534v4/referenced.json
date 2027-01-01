@@ -1,0 +1,125 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Finite type invariants and Milnor invariants for Brunnian links",
+    "version": "v4",
+    "document_number": "arXiv:math/0510534v4",
+    "date": "2007-04-04",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-math-0510534v4.pdf",
+    "sha256": "0497642766edfad4cf9d13abd4b26124b48a2be6790f545b70a5dcfe6281bfe0",
+    "bytes": 311258,
+    "mtime": "2026-12-31T22:00:07Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2. Claspers",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "3. Cak-equivalence",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "4. The group BSLn+1",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "4.1. The monoids BSLn+1 and BSLn+1",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "4.2. The group BSLn+1 and the surgery map n2mu-:6muplus1muTn+1BSLn+1",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "5. The group Bn+1",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "5.1. The set Bn+1",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "5.2. The isomorphism n+12mu-:6muplus1muBSLn+1Bn+1",
+      "page": 8
+    },
+    {
+      "level": 2,
+      "title": "5.3. Trees and the Milnor invariants",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "6. The Goussarov-Vassiliev filtration for links",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "6.1. Forest schemes and Goussarov-Vassiliev filtration",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "6.2. Crossed edge notation",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "7. Goussarov-Vassiliev invariants of Brunnian links",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "7.1. The map n+12mu-:6muplus1muBn+12n(n+1)",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "7.2. Quadraticity of n+1",
+      "page": 11
+    },
+    {
+      "level": 2,
+      "title": "7.3. Proof of Theorem ??",
+      "page": 13
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 14
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0510534"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
+}

@@ -1,26 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Mul
+import MathlibContrib.ArithmeticGeometry.UpperPrimitive.HasDerivAtCurve
 
 /-!
-# The derivative of `conj u · v` along a curve
+# `QOU.Transcendental.MathlibExt.UpperPrimitive.HasDerivAtCurve` (import shim)
 
-Step of Haberland's formula, `QOU.Transcendental.Zeta.HaberlandPairing.HaberlandFormula`.
-
-Archimedean step: T3 hasDerivAt_curve
+This module moved to `MathlibContrib.ArithmeticGeometry.UpperPrimitive.HasDerivAtCurve` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.UpperPrimitive.HasDerivAtCurve` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace UpperPrimitive
-open Complex MeasureTheory Set Filter Topology ComplexConjugate
-
-/-- The derivative of `conj u · v` along a curve. -/
-theorem hasDerivAt_curve {u v : ℂ → ℂ} {γ : ℝ → ℂ} {γ' u' v' : ℂ} {s : ℝ}
-    (hγ : HasDerivAt γ γ' s) (hu : HasDerivAt u u' (γ s)) (hv : HasDerivAt v v' (γ s)) :
-    HasDerivAt (fun s => conj (u (γ s)) * v (γ s))
-      (conj (u' * γ') * v (γ s) + conj (u (γ s)) * (v' * γ')) s :=
-  (conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt s (hu.comp s hγ)).mul (hv.comp s hγ)
-
-end UpperPrimitive

@@ -319,6 +319,17 @@ def train_html(train: dict | None) -> str:
             f'<th>Blockers</th></tr></thead><tbody>{"".join(out)}</tbody></table></details>')
 
 
+# The shared boards-and-visualizers stylesheet, inlined into the board.
+UI_CSS_PATH = pathlib.Path(__file__).resolve().parent.parent / "simulators" / "lib" / "qou-ui.css"
+
+
+def ui_css():
+    try:
+        return UI_CSS_PATH.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+
 def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str, by: str,
                    claim: dict | None = None, train: dict | None = None,
                    chrome: tuple[str, str] = ("", "")) -> str:
@@ -374,34 +385,39 @@ def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str
     else:
         mm = '<p class="mm" id="mm">No merge manager has claimed this board yet.</p>'
     mm += train_html(train)
+    UI_CSS = ui_css()
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" class="qu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pull requests and previews</title>
 <link rel="alternate" type="application/ld+json" href="index.jsonld">
 <link rel="alternate" type="application/json" href="prs.json">
-<style>body{{font:15px/1.45 system-ui,sans-serif;color:#1a1a1a}}
+<script>(function(){{var d=document.documentElement,s=null;try{{s=localStorage.getItem("fa-color-scheme")}}catch(e){{}}if(s!=="light"&&s!=="dark")s=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-fa-scheme",s);addEventListener("storage",function(e){{if(e.key==="fa-color-scheme"&&(e.newValue==="light"||e.newValue==="dark"))d.setAttribute("data-fa-scheme",e.newValue)}})}})();</script>
+<style>{UI_CSS}
+/* Board layout on the shared tokens (simulators/lib/qou-ui.css, inlined above
+   so the board does not depend on a site rebuild). Dark follows the site
+   switch: data-fa-scheme on <html>, set by the head script. */
+body{{font:15px/1.45 var(--qu-font)}}
 main.fa-board{{max-width:76rem;margin:1rem auto;padding:0 1rem}}
-h1{{font-size:1.4rem;margin:.2rem 0}} .sub{{color:#555;font-size:.85rem}}
-.tiles{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}} .tile{{flex:1 1 9rem;border:1px solid #ccc;border-radius:8px;padding:.6rem .8rem}}
-.tile b{{font-size:1.6rem;display:block}} .tile.owner{{border-color:#d33}} .tile.merge{{border-color:#2a8}} .tile.ready{{border-color:#d90}}
-.mm{{border-left:4px solid #2a8;padding:.3rem .7rem;margin:.6rem 0}}
+h1{{font-size:1.4rem;margin:.2rem 0}} .sub{{color:var(--qu-mute);font-size:.85rem}}
+.tiles{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}}
+.tile{{flex:1 1 9rem;background:var(--qu-surf);border-radius:var(--qu-radius);padding:.7rem .9rem;box-shadow:var(--qu-shadow);border-top:3px solid var(--qu-line)}}
+.tile b{{font-size:1.6rem;display:block}} .tile.owner{{border-top-color:var(--qu-owner)}} .tile.merge{{border-top-color:var(--qu-merge)}} .tile.ready{{border-top-color:var(--qu-ready)}}
+.mm{{background:var(--qu-surf);border-radius:var(--qu-radius);border-left:4px solid var(--qu-merge);padding:.5rem .8rem;margin:.6rem 0}}
 #train summary,#filters summary{{cursor:pointer;min-height:44px;padding:.6rem 0;box-sizing:border-box;font-weight:600}}
-.controls{{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.5rem 0}} .controls label{{display:flex;flex-direction:column;font-size:.8rem;color:inherit}}
-.controls select,.controls input{{font:inherit;min-height:44px;padding:0 .4rem;border:1px solid #999;border-radius:6px;background:none;color:inherit;max-width:14rem}}
-.chips button{{font:inherit;border:1px solid #999;border-radius:1rem;padding:.25rem .8rem;margin:.2rem .3rem .2rem 0;background:none;color:inherit;min-height:44px}}
-.chips button[aria-pressed=true]{{background:#1a1a1a;color:#fff}}
-table{{border-collapse:collapse;width:100%;font-size:.9rem}} th{{text-align:left;border-bottom:2px solid #333;padding:.4rem}}
-td{{border-bottom:1px solid #e4e4e4;padding:.4rem;vertical-align:top;overflow-wrap:anywhere}}
-.gh td{{background:#f4f4f4;font-weight:600;padding-top:.7rem}} .n{{color:#666;font-weight:400}}
-.dot{{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.4rem;background:#999}}
-.dot.owner{{background:#d33}} .dot.merge{{background:#2a8}} .dot.ready{{background:#d90}}
-.b{{display:inline-block;border-radius:4px;padding:0 .35rem;margin:1px 3px 1px 0;font-size:.78rem;color:#fff;background:#888;white-space:nowrap}}
-.b.ok{{background:#1f8a4c}} .b.fail{{background:#c62828}} .b.run{{background:#b8860b}}
-.miss{{color:#b00;font-size:.8rem}} .pv{{font-weight:600}} #live{{font-weight:600}}
-@media (max-width:760px){{thead{{display:none}} tr,td{{display:block}} td{{border:0;padding:.15rem .4rem}} tr{{border-bottom:1px solid #ddd;padding:.4rem 0}} .train td:first-child{{display:inline-block;font-weight:600}} .train td:nth-child(2){{display:inline}} .train td:empty{{display:none}}}}
-@media (prefers-color-scheme: dark){{body{{background:#111;color:#eee}} .sub,.n{{color:#aaa}} a{{color:#8bf}}
- .gh td{{background:#222}} td{{border-color:#333}} th{{border-color:#ccc}} .chips button[aria-pressed=true]{{background:#eee;color:#111}} .miss{{color:#f88}}}}</style>
+.controls{{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.5rem 0}} .controls label{{display:flex;flex-direction:column;gap:.2rem;font-size:.8rem;color:var(--qu-mute)}}
+.controls select,.controls input{{min-height:44px;max-width:14rem}}
+.chips button{{margin:.2rem .3rem .2rem 0;min-height:44px}}
+table{{width:100%;font-size:.9rem}} th{{padding:.45rem .4rem}}
+td{{padding:.45rem .4rem;vertical-align:top;overflow-wrap:anywhere}}
+.gh td{{background:var(--qu-surf2);font-weight:600;padding-top:.7rem}} .n{{color:var(--qu-mute);font-weight:400}}
+.dot{{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.4rem;background:var(--qu-mute)}}
+.dot.owner{{background:var(--qu-owner)}} .dot.merge{{background:var(--qu-merge)}} .dot.ready{{background:var(--qu-ready)}}
+.b{{display:inline-block;border-radius:var(--qu-pill);padding:0 .5rem;margin:1px 3px 1px 0;font-size:.78rem;color:var(--qu-mute);background:var(--qu-surf2);white-space:nowrap}}
+.b.ok{{color:var(--qu-ok);background:var(--qu-ok-bg)}} .b.fail{{color:var(--qu-bad);background:var(--qu-bad-bg)}} .b.run{{color:var(--qu-warn);background:var(--qu-warn-bg)}}
+.miss{{color:var(--qu-bad);font-size:.8rem}} .pv{{font-weight:600}} #live{{font-weight:600}}
+@media (max-width:760px){{thead{{display:none}} tr,td{{display:block}} td{{border:0;padding:.15rem .4rem}} tr{{border-bottom:1px solid var(--qu-line);padding:.4rem 0}} .train td:first-child{{display:inline-block;font-weight:600}} .train td:nth-child(2){{display:inline}} .train td:empty{{display:none}}}}
+</style>
 {chrome[0]}</head><body>{chrome[1]}<main class="fa-board">
 <p><a href="../">← Main site</a> · <a href="../en/review/">Review page</a> · <a href="prs.json">data</a></p>
 <h1>Pull requests and previews</h1>

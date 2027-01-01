@@ -321,7 +321,7 @@ def main() -> int:
     q_0 = Q_MP
 
     print("α_5 derivation via Jucys–Murphy central elements")
-    print(f"  q_0 ≈ {float(q_0):.10f}")
+    print(f"  q_0 ≈ {mp.nstr(q_0, 11)}")
     print()
 
     wb = (
@@ -353,10 +353,10 @@ def main() -> int:
         norm_q1, _ = alpha_5_at_A_normalized(A, q_eps)
 
         print(f"  # height-6 partitions of {3*A}: {len(contribs_q0)}")
-        print(f"  α_5(A={A}) raw at q_0 ≈ {float(raw_q0):+.6e}")
-        print(f"  α_5(A={A}) /[3A]_q! at q_0 ≈ {float(norm_q0):+.6e}")
-        print(f"  α_5(A={A}) raw at q→1  ≈ {float(raw_q1):+.6e}")
-        print(f"  α_5(A={A}) /[3A]_q! at q→1  ≈ {float(norm_q1):+.6e}")
+        print(f"  α_5(A={A}) raw at q_0 ≈ {mp.nstr(raw_q0, 7)}")
+        print(f"  α_5(A={A}) /[3A]_q! at q_0 ≈ {mp.nstr(norm_q0, 7)}")
+        print(f"  α_5(A={A}) raw at q→1  ≈ {mp.nstr(raw_q1, 7)}")
+        print(f"  α_5(A={A}) /[3A]_q! at q→1  ≈ {mp.nstr(norm_q1, 7)}")
 
         for c in contribs_q0[:3]:
             print(
@@ -406,7 +406,7 @@ def main() -> int:
     wb.add_assertion(
         "naive_jm_central_form_refuted_at_q0",
         # passes iff spread > threshold
-        float(rel_spread_n > REFUTATION_THRESHOLD),
+        1.0 if (rel_spread_n > REFUTATION_THRESHOLD) else 0.0,
         1.0,
         tolerance=0.0,
     )
@@ -414,7 +414,7 @@ def main() -> int:
         "alpha_5_normalized_finite",
         1.0 if all(abs(v) < 1e30 for v in vals_q0_norm) else 0.0,
         1.0,
-        tolerance=1e-6,
+        tolerance="1e-06",
     )
 
     if rel_spread_n < 0.01:
@@ -459,7 +459,7 @@ def main() -> int:
     # form is refuted uniformly across the physical regime.
     wb.add_assertion(
         "naive_form_refuted_uniformly_in_q",
-        float(best["rel_spread_partial"] > REFUTATION_THRESHOLD),
+        1.0 if (best["rel_spread_partial"] > REFUTATION_THRESHOLD) else 0.0,
         1.0,
         tolerance=0.0,
     )

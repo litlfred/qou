@@ -1,0 +1,87 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley",
+    "path": "folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "36d283429127",
+          "ts": "c15f15b00bce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1-generic-strands",
+          "version": "v1"
+        },
+        "reviewed_tree": "868276e1115f777be56451727d0145b42a9840bc",
+        "notes": "Cold verify: all 3 layers match QOU.Core.GenericQOUFundamentalStrandsAndCovers (497 lines, pure [CommRing R], 0 sorry, 0 axioms, 0 Matrix/Field, compiled EXIT 0)."
+      },
+      {
+        "field_hash": {
+          "md": "56d1ff6accfd",
+          "ts": "3aab4b6a1837"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "cb22c4d3e5f741917f3e0de6e07939a393287082",
+        "notes": "Lean ref generic_fundamental_strand_incidence_and_cayley_package compiles (EXIT 0, 0 sorry) and bundles every polynomial/finite-sum identity of items 1-2 over [CommRing R] plus every Z/N arithmetic identity of item 3; localized unit-norm corollaries sit in cayley_*_unit in the same module."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "36d283429127",
+          "ts": "c15f15b00bce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1-generic-strands",
+          "version": "v1"
+        },
+        "reviewed_tree": "868276e1115f777be56451727d0145b42a9840bc",
+        "notes": "Clean algebraic statement + 3-layer tikzcd cascade; zero particle/SM vocabulary, explicit non-adoption of spacetime readings."
+      },
+      {
+        "field_hash": {
+          "md": "56d1ff6accfd",
+          "ts": "3aab4b6a1837"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "cb22c4d3e5f741917f3e0de6e07939a393287082",
+        "notes": "Honest integer-arithmetic title for item 3, explicit Lean coverage scope, accurate g^1_3 + (g^1_3)' = K_B remark, zero overclaims."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "56d1ff6accfd",
+          "ts": "3aab4b6a1837"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "cb22c4d3e5f741917f3e0de6e07939a393287082",
+        "notes": "Retitled item 3 honestly as integer-arithmetic degree and jet-class identities at g=4, stated explicitly which identities generic_fundamental_strand_incidence_and_cayley_package covers, and clarified g^1_3 + (g^1_3)' = K_B (not 2 g^1_3 = K_B, so e = -3 is not K_B^{-1/2})."
+      }
+    ]
+  }
+}

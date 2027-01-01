@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-depth-n-polylog-regulator-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:depth-n-polylog-regulator-limit",
+  "kind": "proof",
+  "title": "Proof of the weight-$n$ $q$-polylogarithm limit and smoothness uniqueness of $D_n$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-depth-n-polylog-regulator-limit"
+  ],
+  "cites": [
+    "references/zagier1990",
+    "references/hain1994"
+  ],
+  "leanVerified": true,
+  "text": "depth-n-polylog-regulator-limit-proof.md",
+  "provenance": "authored"
+}

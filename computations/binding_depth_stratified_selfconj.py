@@ -31,12 +31,17 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 from _precision import set_compute_dps, fmt, fmt_datum
 set_compute_dps(85)
@@ -212,12 +217,12 @@ def main() -> int:
             ratio_mpfs.append(abs(ratio))
             results[atom] = r
             print(f"  {atom:<6} {r['A']:>3} "
-                  f"{float(B_pred):>10.4f} {float(B_emp):>10.4f} "
-                  f"{float(ratio):>8.4f}")
+                  f"{_d(B_pred):>10.4f} {_d(B_emp):>10.4f} "
+                  f"{_d(ratio):>8.4f}")
         rmin, rmax = (min(ratio_mpfs), max(ratio_mpfs)) if ratio_mpfs else (mp.mpf(0), mp.mpf(0))
         mom = rmax / rmin if rmin > 0 else mp.mpf("inf")
         signs_correct = all(r["B_pred_sign"] == "+" for r in results.values())
-        print(f"  max/min = {float(mom):.4f}, signs +: {signs_correct}")
+        print(f"  max/min = {_d(mom):.4f}, signs +: {signs_correct}")
         all_results[label] = {"per_atom": results,
                                 "max_over_min": fmt(mom) if mp.isfinite(mom) else "inf",
                                 "all_signs_correct": signs_correct}
@@ -229,7 +234,10 @@ def main() -> int:
         expected=fmt_datum(mp.mpf(str(_NI.AME2020_B_H2_MEV)), 8),
         tolerance="1e-10", unit="B(D) MeV", source="AME 2020",
     )
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates self-conjugate low-k Wedderburn binding weights at canonical proton anchor q_parameter.Q_MP",
+    })
     return 0
 
 

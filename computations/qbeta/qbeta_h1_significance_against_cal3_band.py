@@ -306,7 +306,7 @@ def _main() -> int:
                 "the error bar."),
             "sites_to_rescope": [
                 "docs/coordination/ck-dk-canonical-registry.md (the surviving-fact line)",
-                "folio/quantum-observable-universe/mass-theory/"
+                "folio/meqou-standard-model/mass-theory/"
                 "rem-qstar-decay-sector-q0.md (same phrasing)",
             ],
         },

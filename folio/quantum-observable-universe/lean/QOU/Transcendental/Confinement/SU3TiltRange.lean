@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
-import QOU.Transcendental.Confinement.ExpQuadraticBounds
+import QOU.Transcendental.Confinement.ExpQuadraticBoundsOf
 
 set_option autoImplicit false
 
@@ -47,10 +47,10 @@ theorem tiltRange {β : ℝ} (hβ : 0 ≤ β) :
   · intro h
     have q : β ^ 2 ≤ (1 / 5) ^ 2 := pow_le_pow_left₀ hβ h 2
     refine ⟨hβ, by positivity, 2 / 5, 27 / 20, 34 / 25, by norm_num, by norm_num,
-      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds x).2 _ (3 / 5) (by norm_num) (by norm_num)
+      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds_of x).2 _ (3 / 5) (by norm_num) (by norm_num)
         (lo _ _ (by norm_num) (rt _ _ 5 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)))
         (by linarith),
-      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds x).1 _ (12 / 5) (by norm_num)
+      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds_of x).1 _ (12 / 5) (by norm_num)
         (rt _ _ 5 12 (by norm_num) (by norm_num) (by norm_num) (by norm_num)) (by linarith),
       fun v h0 h1 => by nlinarith [sq_nonneg v], ?_⟩
     have h7 : 306 / 125 ≤ √6 := le_sqrt_of_sq_le (by norm_num)
@@ -59,10 +59,10 @@ theorem tiltRange {β : ℝ} (hβ : 0 ≤ β) :
   · intro h
     have q : β ^ 2 ≤ (3 / 10) ^ 2 := pow_le_pow_left₀ hβ h 2
     refine ⟨hβ, by positivity, 3 / 8, 247 / 100, 61 / 25, by norm_num, by norm_num,
-      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds x).2 _ (9 / 10) (by norm_num) (by norm_num)
+      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds_of x).2 _ (9 / 10) (by norm_num) (by norm_num)
         (lo _ _ (by norm_num) (rt _ _ 10 9 (by norm_num) (by norm_num) (by norm_num) (by norm_num)))
         (by linarith),
-      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds x).1 _ (18 / 5) (by norm_num)
+      fun x hx => (ExpQuadraticBounds.exp_quadratic_bounds_of x).1 _ (18 / 5) (by norm_num)
         (rt _ _ 5 18 (by norm_num) (by norm_num) (by norm_num) (by norm_num)) (by linarith),
       fun v h0 h1 => by nlinarith [sq_nonneg (v - 9 / 50)], ?_⟩
     have h7 : 61 / 25 ≤ √6 := le_sqrt_of_sq_le (by norm_num)

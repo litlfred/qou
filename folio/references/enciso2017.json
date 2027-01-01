@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "enciso2017",
+  "type": "article-journal",
+  "title": "Vortex reconnection in the three dimensional Navier–Stokes equations",
+  "author": [
+    {
+      "family": "Enciso",
+      "given": "Alberto"
+    },
+    {
+      "family": "Lucà",
+      "given": "Renato"
+    },
+    {
+      "family": "Peralta-Salas",
+      "given": "Daniel"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "309",
+  "page": "452-486",
+  "publisher": "Elsevier",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.aim.2017.01.025",
+  "URL": "https://arxiv.org/abs/1606.06176"
+}

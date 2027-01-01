@@ -1,0 +1,1 @@
+Let $\Gamma$, $\Gamma_{\mathrm{WKB}} \ge 0$ and $S$ be elements of a totally ordered commutative ring with $\Gamma = S\,\Gamma_{\mathrm{WKB}}$ and $S \le 1$. Then $\Gamma \le \Gamma_{\mathrm{WKB}}$. Equivalently, if $\Gamma > \Gamma_{\mathrm{WKB}} \ge 0$, no $S \le 1$ satisfies $\Gamma = S\,\Gamma_{\mathrm{WKB}}$.

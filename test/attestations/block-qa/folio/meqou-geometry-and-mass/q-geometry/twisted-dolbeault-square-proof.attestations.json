@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/twisted-dolbeault-square-proof",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/twisted-dolbeault-square-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62b5ef8e7d41",
+          "ts": "b5e8bc77d4a6",
+          "lean": "babd3592534e",
+          "lean_statement": "b99fa747454a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3aca479b23d388c6a498a81af578d6879018a8a",
+        "evidence": "The narrative follows the Lean: commutator (conn_commutator), both orders with logD_comm, additivity logD_mul, the metric conditions metric_E and metric_EKbar with roughLap_adjoint, and the half-plane computation."
+      }
+    ]
+  }
+}

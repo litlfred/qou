@@ -1,6 +1,6 @@
 # Confinement (S6): the area law for SU(3) up to β = 3/10, from the time links alone
 
-Date: 2026-12-29. Lean: `QOU/StandardModel/CubicalTimeLayers.lean`, `QOU/Transcendental/Confinement/{LayerAverage,LayerDecay,LayersBound,TimeLayerAreaLaw,SU3TiltRange,SU3TimeLayerAreaLaw}.lean`, and more general versions of `ExpQuadraticBounds`, `ExponentialTilt`, `SU3OneNeighbour`, `SU3OneLink` and `SU3Coupling`. No `sorry`, standard axioms only.
+Date: 2026-12-29. Lean: `QOU/StandardModel/CubicalTimeLayers.lean`, `QOU/Transcendental/Confinement/{ExpQuadraticBoundsOf,LayerAverage,LayerDecay,LayersBound,TimeLayerAreaLaw,SU3TiltRange,SU3TimeLayerAreaLaw}.lean`, and more general versions of `ExponentialTilt`, `SU3OneNeighbour`, `SU3OneLink` and `SU3Coupling`. No `sorry`, standard axioms only.
 
 It follows `2026-12-26-confinement-volume-uniform-area-law.md`, which has the area law for β ≤ 1/12.
 
@@ -26,7 +26,7 @@ Call the direction of the side Rt of the loop time. Fix all spatial links and lo
 4. **So the average over one layer is small.** The average of the loop over the twists is zero, because 1 + z + z² = 0. The twist changes the weight only at distance Rx − 1 or more. By Dobrushin's comparison the mean over the layer changes by at most 2α^{Rx−1}/(1 − α) times the size of the loop (`layer_decay`). This holds whatever the spatial links are.
 5. **The layers multiply.** Average over the layers one after the other. Each of the Rt layers gives one factor (`layers_bound`), and |Re tr| ≤ 3.
 
-**The strength of one plaquette.** The first note has c = 5β/18 for β ≤ 1/5. The proof compares exp with a quadratic polynomial from above and below on the range [−3β, 12β] of the exponents (`exp_quadratic_bounds`, now for any coefficients). For β ≤ 3/10 one can take the coefficients 3/8 and 247/100, which gives c = β/2 (`tiltRange`). Then α = 3β ≤ 9/10. Slightly above 3/10, at about 0.31, these estimates give α ≥ 1 and the proof stops.
+**The strength of one plaquette.** The first note has c = 5β/18 for β ≤ 1/5. The proof compares exp with a quadratic polynomial from above and below on the range [−3β, 12β] of the exponents (`exp_quadratic_bounds_of`, for any coefficients). For β ≤ 3/10 one can take the coefficients 3/8 and 247/100, which gives c = β/2 (`tiltRange`). Then α = 3β ≤ 9/10. Slightly above 3/10, at about 0.31, these estimates give α ≥ 1 and the proof stops.
 
 ## Literature
 

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-frobenius-codim-universal-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frobenius-codim-universal-interpretation",
+  "kind": "remark",
+  "title": "What the co-dimension trace $\\tau(C_{\\dim_q})$ says",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-frobenius-codim-universal",
+    "papers/meqou-standard-model/blocks/prop-proton-residual-not-partition-sum",
+    "papers/meqou-foundations/blocks/def-quantum-universe"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-frobenius-codim-universal",
+  "tags": [
+    "frobenius",
+    "tower-residual",
+    "fibre-functor",
+    "m_e",
+    "universality"
+  ],
+  "text": "frobenius-codim-universal-interpretation.md",
+  "provenance": "authored"
+}

@@ -37,7 +37,7 @@ For the Garsia–Procesi rings, the algebraic model of the cohomology of the Spr
 holds with no counting hypothesis (`springer_gp` in `SpringerGarsiaProcesi.lean`). Theorem 2.1 itself, about
 étale cohomology, stays cited.
 
--- Ref: [borho1983partial] W. Borho, R. MacPherson, *Partial resolutions of nilpotent varieties*.
+-- Ref: [borho-macpherson1983] W. Borho, R. MacPherson, *Partial resolutions of nilpotent varieties*.
 -/
 
 open scoped BigOperators

@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-knot-stokes-data/knot-stokes-data-signpost",
+    "path": "folio/meqou-annexes/appendix-knot-stokes-data/knot-stokes-data-signpost"
+  },
+  "criteria": {
+    "voice-status-leak": [
+      {
+        "field_hash": {
+          "md": "516db81fac79",
+          "ts": "89a5928f365a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold review: timeless scholarly signpost prose citing Volume 1 chapter, sections, and all 28 moved results; zero status or migration narration."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "516db81fac79",
+          "ts": "89a5928f365a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold review: zero bean IDs, branch names, tranche labels, or agent jargon in .md or .ts."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "516db81fac79",
+          "ts": "89a5928f365a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold review: scholarly monograph register indexing the q-series Stokes data of 4_1 and 5_2 in Volume 1."
+      }
+    ]
+  }
+}

@@ -140,7 +140,15 @@ def ss_eigenvalues(S):
 
 def c4A(A: int) -> int:
     """[1^A] antisymmetrizer rank = C(4,A) (He4-locality; 0 for A>4)."""
-    from math import comb
+    def comb(n: int, k: int) -> int:
+        if k < 0 or k > n:
+            return 0
+        k = min(k, n - k)
+        num = den = 1
+        for i in range(1, k + 1):
+            num *= n - k + i
+            den *= i
+        return num // den
     return comb(4, A) if A <= 4 else 0
 
 

@@ -1,0 +1,11 @@
+The Reeb vector field $\xi_q$ provides the dynamical complement to the static topology of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. The surface supplies the genus-$4$ handles. The Reeb vector supplies the flow through them. The :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$ sets the flow's pitch.
+
+In the :refterm[classical limit]{#meqou-foundations:classical-limit-functor} $q\to 1$, the torsion coupling vanishes. The phase rotation $w_k\mapsto\zeta^kw_k$ loses its temporal component. The chiral tubes freeze in the configuration defined by the power-sum equations. This yields a conical metric limit: curvature concentrates at the blow-up points without a circulating torsion field to smooth it. The Reeb field $\xi_q$ becomes the classical Reeb field $\xi_1$. The Heisenberg commutator $[\hat{X},\hat{P}]_q\to 0$. The Bring variety collapses to a non-rotating algebraic surface.
+
+At a branch value $z_c$ of the pair ratio, where chiral sheets merge, blowing up the plane of the colour cubic attaches an :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} $\mathcal{S}_c\cong\mathbb{P}^1(\mathbb{C})\cong S^2$. Bring's surface is smooth there, so the blow-up resolves no singularity of it, and the cubic meets the sphere in one point.
+
+**Reading.** The sphere separates the pair coordinates $(x_0,x_1)$ from the internal chiral modes $(w_1,w_2,w_3)$, and the $C_5$ phase rotation circulates around it.
+
+On the blown-up surface, $\xi_q$ generates the $U(1)$ action rotating the chiral fibre. The total space of this $U(1)$ fibration is the :refterm[Reeb bundle]{#meqou-foundations:reeb-bundle} $\mathcal{R}_c$. The $q$-deformed Reeb flow $\phi_t^q$ on $\mathcal{S}_c$ generates the Hopf fibration, with $q$ controlling the rotation's pitch. The vector field $\xi_q$ points along the [time loop](#meqou-foundations:def:reeb-time-loop), the shadow of the [clock](#meqou-foundations:def:categorical-time) after transcription, driving the spectral modes to execute the phase rotation $w_k\mapsto\zeta^kw_k$. All braiding occurs within this Reeb bundle.
+
+As $q\to\infty$, the spinning maximizes and $[\hat{X},\hat{P}]_q\to J$. As $q\to 1$, the spinning stops, the Reeb field trivialises, and the topology reduces to a static cone.

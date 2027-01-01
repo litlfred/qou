@@ -155,11 +155,14 @@ def main() -> int:
             v_sign = (-1) ** nlam
             if sp.I ** (2 * nlam) != v_sign:
                 route_v_ok = False
-            Ri = complex(R.subs(q, sp.I))
-            real = abs(Ri.imag) < 1e-9
+            from decimal import Decimal
+            Ri_sym = sp.expand(R.subs(q, sp.I))
+            re_i = int(sp.re(Ri_sym))
+            im_i = int(sp.im(Ri_sym))
+            real = (im_i == 0)
             c_sign = None
             if real:
-                c_sign = 1 if Ri.real > 1e-9 else (-1 if Ri.real < -1e-9 else 0)
+                c_sign = 1 if re_i > 0 else (-1 if re_i < 0 else 0)
             else:
                 route_c_real = False
             if c_sign != v_sign:
@@ -168,7 +171,7 @@ def main() -> int:
                    ("ZERO" if (real and c_sign == 0) else
                     ("NONREAL" if not real else "SIGN-MISMATCH")))
             rows.append({"lam": str(lam), "n_lam": nlam,
-                         "R": str(R), "R_at_i": f"{Ri.real:+.2f}{Ri.imag:+.2f}i",
+                         "R": str(R), "R_at_i": f"{Decimal(re_i):+.2f}{Decimal(im_i):+.2f}i",
                          "route_V": int(v_sign), "route_C": c_sign, "tag": tag})
 
     # print a few illustrative rows

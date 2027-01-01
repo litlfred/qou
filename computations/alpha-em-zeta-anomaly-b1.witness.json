@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:26:40.459664+00:00",
-  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T22:52:59.254246+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "scalar_epstein_Z0_is_minus_one",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23009,
+  "durationMs": 10587,
   "computation": "alpha-em-zeta-anomaly-b1",
   "scriptFile": "alpha_em_zeta_anomaly_b1_probe.py",
-  "scriptHash": "6de25b89f55a",
-  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "scriptHash": "b459b557f5d2",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -73,5 +76,7 @@
     "area_form_reference": "2/(3π) = b₁/Area, Area = 12π (metric-dependent)",
     "open_next_piece": "the 1/π per-mode weight (analog of the proved 1/(12π) template's geometric identity) — NOT derived here",
     "verdict": "STRUCTURAL LEAD CONFIRMED (scope-(a) partial-positive). The α_EM loop-measure target 1/(π·b₁)=1/(8π) has its b₁ COUNT canonically located: the ζ-regularized scale anomaly ζ_Λ(0) = −b₁ (= −8 on the genus-4 Bring Jacobian T⁸), and this is METRIC-INDEPENDENT — Z_Λ(0)=−1 to <1e-4 for every tested lattice/covolume (n∈1,2,3,8), so it needs neither the tool-limited Bring period matrix nor any area. The covolume, by contrast, lives only in the leading t^{-n/2} heat term (π^{n/2}/V, the μ-scale-absorbable det' magnitude). This answers the spec-§3 lead exactly: a bare b₁ count DOES appear canonically in a ζ-determinant (ζ(0)), NOT as an area — the topological home for the loop measure's 1/b₁ factor, cleaner than the merged metric-dependent area form 2/(3π)=b₁/Area (Area=12π). NOT closed: this forces the b₁-count factor only; the remaining 1/π per-mode weight (analog of the proved 1/(12π) template's geometric π) is the next piece and is not derived here. No fit; nothing wired; not reverse-engineered to 8π."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "verifies metric-independent scalar Epstein zeta identity Z_Lambda(0) = -1 across generic torus moduli; never evaluates physical q0"
 }

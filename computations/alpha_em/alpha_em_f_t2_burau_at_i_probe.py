@@ -52,8 +52,15 @@ nothing wired; 1/(8 pi) stays phase-4. Self-contained (sympy).
 import datetime
 import hashlib
 import os
+import pathlib as _qou_pl
 import subprocess
 import sys
+
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 import sympy as sp
 
@@ -176,8 +183,8 @@ def main():
         },
         "context": {
             "bean": "qou-yuff (T2) of milestone qou-a46k; T1 merged #4039",
-            "literature": "library/mcmullen-braids-hodge-2013/mcmullen-braids-hodge-2013.pdf; library/squier-burau-unitary-"
-                          "1984.pdf; library/gambaudo-ghys-braids-signatures-2005/gambaudo-ghys-braids-signatures-2005.pdf; "
+            "literature": "library/mcmullen-braids-hodge-2013/mcmullen-braids-hodge-2013.pdf; library/squier-burau-unitary-1984/"
+                          "squier-burau-unitary-1984.pdf; library/gambaudo-ghys-braids-signatures-2005/gambaudo-ghys-braids-signatures-2005.pdf; "
                           "library/deligne-mostow-1986/deligne-mostow-1986.pdf",
             "scope_guard": "local model only (disk around the two branch points); global "
                            "monodromy = T3/T5; no fit; nothing wired; 1/(8pi) stays phase-4",

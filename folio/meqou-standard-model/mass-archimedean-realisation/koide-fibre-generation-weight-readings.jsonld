@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-koide-fibre-generation-weight-readings",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:koide-fibre-generation-weight-readings",
+  "kind": "remark",
+  "title": "Readings of the Koide fibre weight that the proposition does not prove",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
+  "text": "koide-fibre-generation-weight-readings.md",
+  "provenance": "authored"
+}

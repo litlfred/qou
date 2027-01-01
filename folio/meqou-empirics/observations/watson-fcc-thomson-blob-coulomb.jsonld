@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-watson-fcc-thomson-blob-coulomb",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:watson-fcc-thomson-blob-coulomb",
+  "kind": "remark",
+  "title": "Reading: the helium-3 Coulomb energy as one Watson pair with the annular blob",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-fcc-charge-pair-energy"
+  ],
+  "interprets": "papers/meqou-empirics/blocks/prop-fcc-charge-pair-energy",
+  "tags": [
+    "coulomb",
+    "fcc-lattice",
+    "mirror-nuclei"
+  ],
+  "text": "watson-fcc-thomson-blob-coulomb.md",
+  "provenance": "authored"
+}

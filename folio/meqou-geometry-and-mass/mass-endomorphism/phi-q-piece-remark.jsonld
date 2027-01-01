@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-phi-q-piece-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:phi-q-piece-remark",
+  "kind": "remark",
+  "title": "Properties and motivic interpretation of the Φ_q-pieces",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-phi-q-piece",
+    "papers/meqou-standard-model/blocks/prop-short-smoothings-volume-zero"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-phi-q-piece",
+  "text": "phi-q-piece-remark.md",
+  "provenance": "authored"
+}

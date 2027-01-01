@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route34_landen_closed_probe.py",
   "probe": "qbeta_5two_route34_landen_closed",
   "bean": "qou-rstq",
   "cross_ref": "qou-trns",
@@ -139,5 +138,14 @@
     "still_open": "the INVERSION leg (x > 1), unchanged and still the sharper of the two. Exactly one of the six arguments needs it, w_1 = 2.24698, and it cannot be avoided. Also unchanged: identifying the corpus's PIECEWISE `extend` with Re of the analytic Rogers L still needs the real-part bookkeeping on top of these identities.",
     "not_claimed": "this does NOT close qou-rstq item 4, and does not touch the sum rule. It closes one of the two analytic legs that item rests on.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route34_landen_closed_probe.py",
+  "scriptHash": "bf769a994059",
+  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "engine": "python",
+  "computedAt": "2026-12-30T18:04:07.610541+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure complex dilogarithm Landen identity on negative reals; never reads q0"
 }

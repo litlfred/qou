@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route22_deformed_saddle_probe.py",
   "probe": "qbeta_5two_route22_deformed_saddle",
   "bean": "qou-trns",
   "parent_bean": "qou-0yqu",
@@ -92,5 +91,15 @@
     "second_use_of_the_pinning_lemma": "exp_branchSum_eq_one is exactly the hexp input of eq_zero_of_continuousOn_of_exp_eq_one, so the same lemma that pins the transport's branch integer also pins the sum of the saddle branch integers -- given continuity, still open there.",
     "still_not_proved": "the envelope derivative dS/dphi = 2 phi. Li2 outside the unit disc is needed for it and the corpus's cLiTwo is analytic only on ||z|| < 1, while the arc's roots reach |y| = 2.247. That is the qou-clx8 continuation, untouched.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route22_deformed_saddle_probe.py",
+  "scriptHash": "1d40c851f762",
+  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:44:19.079725+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

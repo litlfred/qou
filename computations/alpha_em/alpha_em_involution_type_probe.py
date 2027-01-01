@@ -54,9 +54,15 @@ ANTI-LAUNDERING: exact algebra, machine-checked; no CODATA read; no nome assumed
 from __future__ import annotations
 
 import hashlib
-import json
 import subprocess
+import sys
 from pathlib import Path
+
+for _qou_anc in Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 import sympy as sp
 
@@ -166,15 +172,13 @@ def main() -> int:
         "antiLaundering": "exact ℚ(q)/ℂ algebra, machine-checked; no CODATA read; no nome assumed; unification stated open",
     }
     out = REPO / "computations" / "alpha_em" / "alpha-em-involution-type.witness.json"
-    import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-        _d = _os.path.dirname(_d)
-    _sys.path.insert(0, _os.path.join(_d, "substrate"))
-    from witness_base import WitnessBuilder  # noqa: E402
-    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
+    import os as _os  # noqa: E402 — P30 rollup (bean cmiy)
+    from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
+    WitnessBuilder.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy", q0_anchor=False
+    )
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
     print("=" * 78)
     print("α_EM per-loop '2' — nome-independent involution-type obstruction")

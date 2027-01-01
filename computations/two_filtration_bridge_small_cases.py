@@ -114,18 +114,21 @@ def main() -> None:
         "vol_4_1_equals_2_Cl2_pi3",
         computed=VOL_4_1,
         expected=str(_NI.VOL_4_1_10DP),
-        tolerance=1e-9,
+        tolerance="1e-09",
         source="Vol(4₁) = 2·Cl₂(π/3) (thurston1978); anchors m_μ/m_e = Vol(4₁)/ℏ_q²",
     )
     wb.add_assertion(
         "trefoil_CS_equals_neg_pi2_over_6",
         computed=CS_3_1 / (pi ** 2),
         expected=mpf(-1) / 6,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source="CS(3₁) = −π²/6 (standard trefoil Chern–Simons invariant)",
     )
 
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "classical figure-8 Cl_2(pi/3) volume and trefoil Chern-Simons depth comparison; never reads q0",
+    })
     print("two-filtration bridge (n≤4): prediction beside knot periods.")
     for row in rows:
         print(f"  {row['knot']}: Vol={'≠0' if row['vol_nonzero'] else '0'} "

@@ -36,9 +36,15 @@ open. scope-(a); no fit; nothing wired; no c_k; L2 unchanged.
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -65,7 +71,7 @@ def dim(l):
     for i, row in enumerate(l2):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def corners(l):
@@ -136,7 +142,7 @@ def main() -> int:
     var_ok = orth_ok = m1_ok = True
     print("\n n | Var(R_4)=9|C₃|? | Var(R_3)=4C(n,2)? | Cov(R_3,R_4)=0? | Cov(Σh,R_3)=0? | M_1=(1/3)Cov(Σh,R_4)?")
     for n in range(5, 16):
-        fact = math.factorial(n)
+        fact = _factorial(n)
         E = {k: Fr(0) for k in
              ['R3', 'R4', 'Sh', 'c2', 'R3R3', 'R4R4', 'R3R4', 'ShR4', 'ShR3', 'Shc2']}
         for l in partitions_of(n):

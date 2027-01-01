@@ -1,0 +1,75 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/fcc-zonotope-shadow-quadrupole-stiffness",
+    "path": "folio/meqou-foundations/quantum-observable-universes/fcc-zonotope-shadow-quadrupole-stiffness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d7bcf4f341f0",
+          "ts": "58371e499e73",
+          "lean": "d1c2ebb9dc9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14626",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T12:40:49.372Z",
+        "reviewed_sha": "dad10205282a97ac97663ea613d784beaa80b93b",
+        "evidence": "Checked against QOU/Nuclear/FCCMissingBondStiffness.lean and QOU/Transcendental/Nuclear/FCCMissingBondStiffness.lean; no sorry or axiom. Item 1: shadow_jet, shadow_b0/b1/b2, shadow_P2_content, shadow_P4_content, six_axis_linear/quadratic/P4, stiffness_closed_form; conventions agree (b = alpha/2, c = -4/5, e4 = 2e, so (39-70e)/64 = (39-35 e4)/64); circle moments 1, 1/2, 3/8 proved by circle_quartic_integral / realCircleMean. Item 2 (now narrowed to the Lebedev-26 average, for every e4): stiffness_axes, lebedev26_average, lebedev26_average_P4_free (the narrative e4-term check -840*240*36 + 840*384*9 + 5040*216*4 = 0 is the Lean one); spheroid e4 = 27/35 = 2 * 27/70 via spheroid_P4_content, spheroid_coefficient; isotropy at e4 = 39/35 is read off the closed form. Item 3: wulff_sphere_value 96, wulff_smooth_part 0, wulff_cusp 72/96/144; T^-1 g_d = g_d + (alpha/2n) M g_d and slopes 3/8, 1/4, 1/4 check. Cited premises (i)-(v), including the Wulff shape of a support function, the zonotope shadow formula [schneider2014] and the one-sided slope of |.|, are hypotheses in the statement, invoked as such in the proof, and listed as cited in the Lean docstring and the .ts note; none is claimed proved.",
+        "notes": "Independent review, head dad10205282a97ac97663ea613d784beaa80b93b. First pass at 0926765c found two unmarked premises (Wulff/zonotope facts; general degree-4 average claim); both fixed at this head."
+      },
+      {
+        "field_hash": {
+          "md": "5e1376502ce9",
+          "ts": "58371e499e73",
+          "lean": "d1c2ebb9dc9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "06f3cab2bd9a9aca50aaf47633ce7f493915c665",
+        "evidence": "Only assumed fact (ii) changed: the covariogram identity now has its exact remainder, the integral of S(t) over [0,|e|], instead of O(|e|^3/R). Its use is the same (relative error O(R^-2)). Items 1-3, the narrative proof and the Lean target stiffness_closed_form (item 1's closed form, with the other items in the companion theorems the author note lists) are unchanged and still agree. The identity itself is proved in volume_diff_translate_eq_lintegral_min and lintegral_min_eq_lintegral_layers, the ball value in volume_ball_diff_translate.",
+        "notes": "Compared by the authoring agent."
+      },
+      {
+        "field_hash": {
+          "md": "daeaa7a83437",
+          "ts": "62c75b9b445d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vol2-pullup-v2-8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5ef6d90c6ad4be079daeb4c3df8994bac2a51c3",
+        "evidence": "Cold 3-RT review PASS (Vol 0 general pull-up): QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form (+ companion theorems): RT1/RT2 items 1-3 under stated Cauchy/Matheron/Wulff-zonotope premises (kappa(u) = 4/5 + ((39-35 e_4)/64) K_4(u), principal axes (167/160, 473/640, 51/80) & Lebedev-26 mean 4/5 & spheroid e_4=27/35, Wulff stretch cusp slopes (3/8, 1/4, 1/4)) match 1-to-1; RT3 CircleMean, 6-axis sums, and 90-triple determinants match Lean proof."
+      },
+      {
+        "field_hash": {
+          "md": "ccc285cc4634",
+          "ts": "deba4d8e4e29",
+          "lean": "a79f25689cb4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "323ab6e92951442258166f6402dc319086c18244",
+        "evidence": "Verified moved Vol 0 statements/proofs (renamedFrom, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22406)."
+      }
+    ]
+  }
+}

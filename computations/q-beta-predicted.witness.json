@@ -160,5 +160,12 @@
     "handoff_doc": "docs/audits/2026-05-10-workplan-0b-script-rewire-handoff.md"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "producerRetiredToFshGuts": {
+    "retiredInCommit": "461b86ad4dbf2457d6c9e230ab084aa03eda4c37",
+    "lastLiveCommit": "3e70e67889d89cbbc3826aea6f7b5fa68817477e",
+    "originalPath": "computations/q_beta_predicted.py",
+    "reason": "producer retired to fsh-guts in 461b86ad4dbf (qou-b7wd owner card W, 2026-12-15); frozen witness kept for historical block citation",
+    "fshGutsLocation": "fsh-guts/retired-producers/beta-decay-readers-2026-12-15"
+  }
 }

@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/half-twist-dihedral-framing-and-pion-sphere-ladder",
+    "path": "folio/meqou-standard-model/nuclear-interactions/half-twist-dihedral-framing-and-pion-sphere-ladder"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c1fc465c4cef",
+          "ts": "d23631a4a7d8",
+          "lean": "54ef4249bc3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:08:55.766Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:half-twist-dihedral-framing-and-pion-sphere-ladder / prf:half-twist-dihedral-framing-and-pion-sphere-ladder and halfTwist_dihedral_framing_and_pionSphere_ladder_package in QOU/Nuclear/HalfTwistDihedralFramingAndPionSphereLadder.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      },
+      {
+        "field_hash": {
+          "md": "b422988f8680",
+          "ts": "9ab4bebe5ec7",
+          "lean": "54ef4249bc3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Conditional banner on conj:pauli-ladder-fermi-spacing; Lean item 4 takes the FermiSpacing instance."
+      },
+      {
+        "field_hash": {
+          "md": "61e6b7a295d6",
+          "ts": "939d3a8ad7d0",
+          "lean": "b15598d16c96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d097535c1ac76440d043cb2dad95e38155083b33",
+        "evidence": "Carried forward 2027-01-01 from the review of 2026-12-29: the only change since is the label in one link and one uses entry, conj:one-nuclear-density to def:one-nuclear-density. Statement, proof and Lean are unchanged; not re-reviewed."
+      }
+    ]
+  }
+}

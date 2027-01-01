@@ -5,9 +5,9 @@ published headline's SIGN.
 
 Bean `qou-54g5`, blockers (A) sign convention and (B) no producer reaches N=5.
 
-# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.md
-# Ref: folio/quantum-observable-universe/observations/q-beta-categorical-precision-ladder-table2-data.md
-# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder-table3-data.md
+# Ref: folio/meqou-standard-model/mass-habiro-plancherel/q-beta-categorical-precision-ladder.md
+# Ref: folio/meqou-empirics/observations/q-beta-categorical-precision-ladder-table2-data.md
+# Ref: folio/meqou-standard-model/mass-habiro-plancherel/q-beta-categorical-precision-ladder-table3-data.md
 
 EVERYTHING HERE IS CONVENTION C (z = sqrt(q)/(q+1)), the frame the block was
 written in.  The D-frame ladder does not exist (bean `qou-cds1`); nothing here
@@ -144,7 +144,7 @@ from qou_substrate.constants import (  # noqa: E402
 # energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
 # 2022 since the owner ruling of 2026-12-22.
 from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
-Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
+Q_NEUTRON_MEV = _Q_AME_DERIVED
 
 set_compute_dps()
 

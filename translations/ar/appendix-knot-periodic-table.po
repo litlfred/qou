@@ -1,35 +1,46 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.967Z\n"
 "Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
-msgctxt "title"
-msgid "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas"
-msgstr "الأطلس المرجعي الرئيس لمؤثرات الضفائر والجسيمات والنوى والجزيئات"
-
-#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
-msgctxt "title"
-msgid "Pre-Archimedean braid and Hecke operator dictionary"
-msgstr "قاموس مؤثرات الضفائر وهيكه قبل الأرخميدي"
-
-#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:42
 msgctxt "title"
 msgid "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5"
 msgstr "بروتوكول المعايرة، وانتشار الخطأ وفق فريشيه–جاكوبي، والجداول الرئيسة A.1--A.5"
 
-#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:72
+msgctxt "title"
+msgid "Knot-centric periodic table and interactive visualisations"
+msgstr "الجدول الدوري المتمحور حول العقد والتصويرات التفاعلية"
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:4
+msgctxt "title"
+msgid "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas"
+msgstr "الأطلس المرجعي الرئيس لمؤثرات الضفائر والجسيمات والنوى والجزيئات"
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:84
+msgctxt "title"
+msgid "Molecular identifiers and database links"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:59
 msgctxt "title"
 msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
 msgstr "سجلّ النويدات ($Z = 0\\ldots 118$) ومخططات كلمات الذرات الخفيفة"
 
-#: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:17
 msgctxt "title"
-msgid "Knot-centric periodic table and interactive visualisations"
-msgstr "الجدول الدوري المتمحور حول العقد والتصويرات التفاعلية"
+msgid "Pre-Archimedean braid and Hecke operator dictionary"
+msgstr "قاموس مؤثرات الضفائر وهيكه قبل الأرخميدي"
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:36
+msgctxt "title"
+msgid "The particle dictionary, drawn"
+msgstr ""
 
 #~ msgctxt "title"
 #~ msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"

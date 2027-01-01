@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shaw1956thesis",
+  "type": "thesis",
+  "title": "The problem of particle types and other contributions to the theory of elementary particles",
+  "author": [
+    {
+      "family": "Shaw",
+      "given": "Ronald"
+    }
+  ],
+  "publisher": "University of Cambridge",
+  "genre": "PhD thesis",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  },
+  "URL": "https://en.wikipedia.org/wiki/Ronald_Shaw_(physicist)",
+  "note": "Title, university and year checked 2026-12-29 against the EThOS-derived library record and the biography at the URL, which gives September 1956 for the thesis and 1955 for the doctorate. Never published as a paper; full text not read."
+}
