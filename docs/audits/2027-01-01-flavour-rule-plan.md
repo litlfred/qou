@@ -2,18 +2,18 @@
 
 Companion to [the audit](2027-01-01-flavour-rule-audit.md). **Nothing here is applied.** The owner sees every text and number before it lands (card, 2027-01-01). Nothing is chosen by its error.
 
+**The letters.** Like pairs cross by `σ`. Mixed pairs carry the average `½(σ + σ⁻¹)`. The average is a named choice, kept by the owner's rulings of 2026-12-07 and 2026-12-15. The reason the page gives for it, "one positive and one negative orientation", went with the ruling of 2026-12-03, so the choice needs a new reason or has to be stated as bare.
+
+**Only pages that stay get new text.** The owner's test for content (2027-01-01) is whether it is a core point of the narrative and has broad reuse. So the 127 pages of class (ii) have advice and no before/after text, in [the page list](2027-01-01-flavour-rule-pages.md): 4 keep and correct, 33 shorten, 90 Recycle Bin. The advice was sorted by family, not from a full reading of each page. The streamlining work decides.
+
 ## Order
 
-| Batch | Content | Needs |
-|---|---|---|
-| 1 | The definition of the letters, its motivation, and the "universal beta decay matrix" with proof, comparison and interpretation. No number in ACCURACY.md | approval of the text below |
-| 2 | The nucleon words: `nucleon-hecke-element`, its examples, `categorical-proton-properties`, `categorical-neutron-properties`, interface census | answer e |
-| 3 | The `Q_β` from letters: `neutron-qvalue-symbolic`, the counit, cos-resummation, eigenphase and colour-tube pages, `calibration-lengths`; fault a | answer e |
-| 4 | ACCURACY.md rows with their producers and witnesses, recomputed in one run: six β baselines, `Q_α`, F10o; fault b | answers d, e |
-| 5 | The other pages of class (i): one reading sentence each | batch 1 |
-| 6 | Lean: names and docstrings that say proton or neutron. No statement changes | batch 1 |
+1. One card for the owner: the new text of `def:typed-crossing-operator`, and the retirement of `prop:beta-decay-transfer-matrix` (below).
+2. The streamlining session decides which pages stay.
+3. Corrected text for those pages. ACCURACY.md rows that stay are recomputed in one run, values in the audit, column M.
+4. Lean: names and docstrings that say proton or neutron. No statement changes.
 
-## Batch 1
+## For the card
 
 ### 1.1 `def:typed-crossing-operator`
 
@@ -49,7 +49,7 @@ The last paragraph is removed. Its claim, that the letters encode flavour, is th
 
 ### 1.3 `prop:beta-decay-transfer-matrix`
 
-**This page loses its content.** Its algebra is true: `T(1,0)`, `T(1,−h/2)` and `T(1,−h)` are equally spaced by `(h/2)·I`. Its claim is that the step is what beta decay does to a nucleus. That needs the letters of proton and neutron pairs to be equally spaced, which is the old rule. Under the ruled reading pp and nn have the same matrix, so nn → mixed and mixed → pp are opposite steps (M) or both 0 (S). There is no universal decay matrix in either case.
+**This page loses its content.** Its algebra is true: `T(1,0)`, `T(1,−h/2)` and `T(1,−h)` are equally spaced by `(h/2)·I`. Its claim is that the step is what beta decay does to a nucleus. That needs the letters of proton and neutron pairs to be equally spaced, which is the old rule. Under the ruled reading pp and nn have the same matrix, so nn → mixed and mixed → pp are opposite steps, `−h/2` and `+h/2`. There is no universal decay matrix.
 
 **Proposal: retire it to the Recycle Bin**, with its proof, its comparison (the value 0.1045) and the first four parts of `beta-decay-interpretation`. Nothing is rescued. The identities on `T₊, T₋, T₀` stay in the book in `prop:hecke-transfer-matrix-identities`. The equal spacing is one line from the definition and can be added there as a remark if the owner wants it:
 
@@ -57,31 +57,23 @@ The last paragraph is removed. Its claim, that the letters encode flavour, is th
 
 - The last part of `beta-decay-interpretation` (neutron stars, SN 1987A) does not use the letters. It needs its own block.
 - The sentence "$T_{3,5}$ mediates beta decay" is already in `def:beta-decay-skein`.
-- The Lean file stays. It is matrix algebra; its docstring is changed in batch 6.
-- Blocks that cite the proposition and need a new reference or a retirement: `spectral-decomposition-qvalue` and its proof, `ground-state-ordering` and its proof, `transfer-matrix-operator-properties`, `beta-decay-energy-scale`, `q-beta-cos-resummation` and its proof, `q-beta-transfer-eigenphase`, `groebner-nf-computation`. Batch 1 lands only together with these references.
+- The Lean file stays. It is matrix algebra; its docstring is changed in step 4.
+- Blocks that cite the proposition and need a new reference or a retirement: `spectral-decomposition-qvalue` and its proof, `ground-state-ordering` and its proof, `transfer-matrix-operator-properties`, `beta-decay-energy-scale`, `q-beta-cos-resummation` and its proof, `q-beta-transfer-eigenphase`, `groebner-nf-computation`. The change lands only together with these references.
 
-### 1.4 Numbers in batch 1
+### 1.4 Numbers
 
 | Number | Old | New | Reason |
 |---|---|---|---|
 | `Δ_β(q₀)` diagonal entry | 0.1045 | retired | it is `h/2`, a difference of letters; no decay has it |
 | tritium `ln(P_He/P_H)`, and "σ₁ contributes 78 %" | −0.1021, 78 % | retired | computed from the old letters |
 
-## Later batches: what is old, new or retired
-
-The values are in the audit, section 2, in the columns S and M.
-
-- **Batch 2.** Recomputed: the nucleon traces and the census. Retired: every sentence that gives the down quark a weaker or negative crossing. `prop:colour-factor-nucleon-blind` already states the correct difference, the pivot.
-- **Batch 3.** Under S, and for the single wrap also under M, the content of `neutron-qvalue-symbolic` is 0. I propose retirement, not a new formula. `Q_β(n)` stays in ACCURACY.md through its two scored rows, which do not use these pages. In `calibration-lengths`, the polynomial `S₁₆` is true algebra; the length built on it goes under S. `no-free-scale` cites it and must be read with it.
-- **Batch 4.** Under S the six baselines are 0 and the rows are retired, because a row that always gives 0 predicts nothing. Under M they are recomputed. The `Q_α` rows are recomputed under both.
-
 ## Faults that are not the flavour rule (marked separately)
 
-- **a.** `prop:neutron-qvalue-symbolic` prints 0.4491 MeV; the code that cites it computes another functional, 0.78365 MeV. Both are the old letters. If batch 3 retires the page, the code path retires with it. If not, the citation is corrected first. The value closer to measurement is not a reason to keep the second functional.
-- **b.** The six baselines use the readout named `first_column_RETIRED`. Batch 4 uses the current one. If batch 4 is delayed, this can be corrected alone: 0.04553, 0.30174, 0.16081, 0.08928, 0.29727, 0.44652 MeV.
-- **f, g, h** of the audit are text corrections and can go with batches 2, 5 and 5.
+- **a.** `prop:neutron-qvalue-symbolic` prints 0.4491 MeV; the code that cites it computes another functional, 0.78365 MeV. Both use the old letters, and with the present ones both are 0. The page and the code path go together. The value closer to measurement is not a reason to keep the second functional.
+- **b.** The six baselines use the readout named `first_column_RETIRED`. If the rows stay, they need the current readout and the present letters: 0.02197, 0.06365, 0.01868, 0.26933, 0.47731, 0.62656 MeV. With the old letters the current readout gives 0.04553, 0.30174, 0.16081, 0.08928, 0.29727, 0.44652.
+- **f, g, h** of the audit are text corrections, needed only on pages that stay.
 
-## Questions for the owner
+## Open questions (no change for now)
 
 **c. The pair mass with an inverse letter.**
 The pair mass (2026-11-27) is $\mathcal S_{ab} = \mathrm{tr}(\mu_a\sigma + \mu_b\sigma^{-1}) = (q^3\mu_a + q^{-1}\mu_b)/(q^2+1)$.
@@ -97,11 +89,4 @@ So they already treat protons and neutrons alike and do not break the ruling.
 But the ruling gives like pairs the letter `σ`, trace `z`.
 Changing it moves the constant step in `Q_α` from −2.535 to −1.834 MeV.
 Keep the average, or use `σ`?
-*Recommended: the same answer as in e,* so that one rule holds in all rows.
-
-**e. The letter of a mixed pair.** (New; batches 2 to 4 wait for it.)
-The ruling of 2026-12-03 gives up and down the same positive crossing. The ruling of 2026-12-07 keeps the average `½(σ + σ⁻¹)` as the weight of a proton-neutron pair.
-**S:** every pair crosses by `σ`. All differences made by letters are 0. The 1D chain no longer binds ²H (−0.25 MeV).
-**M:** like pairs `σ`, mixed pairs averaged. Some differences remain, but they come from the place of the like pair in the word, not from up against down. ²H is 1.89 MeV.
-S makes errors larger in the mixed `Q_α` rows than M does, and removes six rows.
-*Recommended: S.* The reason the page gives for the average is "one positive and one negative orientation", and the 2026-12-03 ruling removed it.
+*Recommended: `σ`,* so that like pairs have one letter in all rows.

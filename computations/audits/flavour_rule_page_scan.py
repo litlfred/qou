@@ -92,8 +92,12 @@ def main() -> int:
                "`computations/audits/flavour_rule_pages.json`.", ""]
         for c in ("i", "ii", "iii"):
             rows = sorted((f, v) for f, v in table.items() if v[0] == c)
-            out += [f"## ({c}) {head[c]}: {len(rows)} pages", "", "| Page | What |", "|---|---|"]
-            out += [f"| [{f.removeprefix('folio/meqou-').removesuffix('.md')}](../../{f}) | {v[1]} |" for f, v in rows]
+            full = c == "ii"
+            out += [f"## ({c}) {head[c]}: {len(rows)} pages", "",
+                    "| Page | What | Left if like pairs are equal and mixed pairs averaged | Advice |" if full
+                    else "| Page | What |", "|---|---|---|---|" if full else "|---|---|"]
+            out += [f"| [{f.removeprefix('folio/meqou-').removesuffix('.md')}](../../{f}) | "
+                    + " | ".join(v[1:] if full else v[1:2]) + " |" for f, v in rows]
             out.append("")
         REPORT.write_text("\n".join(out))
     return 1 if missing or gone else 0

@@ -13,7 +13,7 @@ The proposed changes are in [the plan](2027-01-01-flavour-rule-plan.md), the pag
 2. The ruling fixes the like pairs. It leaves one thing open: the letter of a **mixed** pair. A later ruling (2026-12-07, *"Braid plus trace average"*) keeps the average `½(σ + σ⁻¹)` as the weight of a proton-neutron pair. So there are two readings, and both are computed here:
    - **S, same letter:** every pair crosses by `σ`. Then every proton-neutron difference made by these letters is exactly 0.
    - **M, average kept:** like pairs `σ`, mixed pairs `σ − h/2`. Then some differences are 0 and others are not.
-3. No number can be replaced until the owner has chosen S or M (question e in the plan). The text changes of the first batch do not need the choice.
+3. **M applies.** The average for a proton-neutron pair stands by rulings later than 2026-12-03: 2026-12-07, and 2026-12-15 (*"that row's trace-average rule stands"*). It is a named choice. S is kept in the tables for comparison.
 4. The theorems on given letters stay true. No Lean statement becomes false; some names and docstrings do.
 5. Not affected under either reading: `m_n`, `Δm_np` and `Q_β(n)` as scored in ACCURACY.md (the weight split 0.3254 MeV and pathway A1), the production binding with like and unlike letters, and the trace ratios 2.944 and 5.775.
 
@@ -103,7 +103,7 @@ Ten pages already follow the ruling and contradict the old rule, for example `up
 | g | `per-block-hopf-jones-absorption-pattern` and `phi-d-syt-count-conjecture` use a `(2,1)` difference computed without the confinement core. `chi-per-irrep-cyclotomic-closed-forms` has the one with the core, which has an extra non-cyclotomic factor. So "all three match" is not true of the present words | symbolic recomputation in `H₃(q)` |
 | h | `calibration-inputs` still says "6 benchmarks at 4.4 % MAE" and `mass-formula-validation` "MAE is 4.4 % across all benchmarks"; the β baselines miss by far more | ACCURACY.md |
 
-c, d and e are the questions for the owner, in the plan.
+c and d are open questions, in the plan.
 
 ## 6. Literature
 
