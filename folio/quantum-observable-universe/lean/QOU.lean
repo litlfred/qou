@@ -17804,6 +17804,7 @@ import TwistedFrobeniusHopf.frobenius_relation
 
 import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
 import QOU.MassTheory.LeptonEquipartitionIndependence
+import QOU.MassTheory.LeptonEquipartitionIsAChoice
 import QOU.MassTheory.Backing.KoideHecke
 import QOU.MassTheory.Backing.KoideRationalNoGo
 import QOU.MassTheory.BorelVariableLoopModes

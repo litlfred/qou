@@ -205,6 +205,8 @@ export default chapter({
         "muon-law-and-its-unit",
         "muon-law-and-its-unit-proof",
         "lepton-equipartition",
+        "equipartition-chooses-the-tau",
+        "equipartition-chooses-the-tau-proof",
         "sign-of-q-from-lepton-relation",
         "sign-of-q-from-lepton-relation-proof",
         "q-above-one-from-mass-relations",

@@ -144,7 +144,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # the choice def:muon-lepton-relation (rule of 2026-12-10: one selected ingredient makes the estimate selected).
     "m_tau_over_m_e": ("Selected", KOIDE_SEESAW_LEAN, "theorem koideBalance_iff_amplitude_lock_on_doublet",
                        "takes the model muon mass as an input, which rests on a choice of the model, def:muon-lepton-relation; "
-                       "the Koide step still rests on the open conj:lepton-equipartition; KoideBalance (conj:lepton-equipartition) is constructively discharged from the S_3 doublet amplitude lock "
+                       "the Koide step is a second choice, def:lepton-equipartition (prop:equipartition-chooses-the-tau); KoideBalance is equivalent to the S_3 doublet amplitude lock "
                        "r^2 = 2 a_0^2 with exact SO(2) phase-rotation invariance (decoupled from the Klein j-invariant phase) and "
                        "LeptonTwoRuleReading constructed unconditionally in KoideBalanceDischargeAndSeesawThresholdRGBridge; "
                        "pivotal q > 1 weights d = [2]_{q_0} are strictly excluded at -1352.24 sigma, isolating the single minimal "
@@ -705,7 +705,7 @@ CONJECTURES: dict[str, list[str]] = {
     # row tests the lepton relation.
     # m_mu and m_mu_eta_screened left this map on 2027-01-01 (Selected); they named conj:muon-lepton-relation,
     # now def:muon-lepton-relation.
-    # m_tau_over_m_e left this map on 2027-01-01 (Selected); it named conj:lepton-equipartition, which stays open.
+    # m_tau_over_m_e left this map on 2027-01-01 (Selected); it named conj:lepton-equipartition, now def:lepton-equipartition.
     "neutrino_seesaw_2loop_nh2": ["ident:bring-a4-seesaw-pmns-weinberg-lock"],
     "ckm_vub_vus_framed": ["conj:common-scale-skew-cayley-ckm-texture"],
     "theta_h2s": ["conj:h2s-angle-s3-braid-holonomy"],

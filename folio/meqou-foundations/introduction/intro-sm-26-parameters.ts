@@ -47,6 +47,7 @@ export default table({
     "meqou-empirics:ident:electroweak-vev-fixed-point",
     "meqou-standard-model:prop:koide-fibre-generation-weight",
     "meqou-empirics:def:muon-lepton-relation",
+    "meqou-empirics:def:lepton-equipartition",
     "meqou-standard-model:thm:muon-n5-connector-and-frechet",
     "meqou-empirics:ident:type-b-higgs-pole-split",
     "meqou-standard-model:conj:decay-energy-scale",

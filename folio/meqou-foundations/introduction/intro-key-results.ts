@@ -26,7 +26,7 @@ export default introduction({
     "prop:transcription-fibre-rank-two",
     "meqou-standard-model:def:photon",
     "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
-    "meqou-empirics:conj:lepton-equipartition",
+    "meqou-empirics:def:lepton-equipartition",
     "meqou-empirics:def:muon-lepton-relation",
     "meqou-empirics:conj:cottingham-np-split",
     "meqou-empirics:ident:type-b-higgs-pole-split",
