@@ -2,11 +2,11 @@
 # qou-kbeq
 $schema: bean/1.0.0
 title: 'Tau mass: derive the equipartition of the lepton root-mass vector (Koide K-b), or keep it as a named conjecture'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-23T14:55:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-01T19:22:00Z
 targets:
     - 'conj:lepton-equipartition'
 parent: b9cj
@@ -58,7 +58,7 @@ docs/audits/2026-12-26-operators-that-see-the-lepton-generation.md, Lean `QOU/Ma
 
 - [x] Owner decides on the PR and on the conjecture block.
 - [x] K-b is stated as a conjecture that the tau row links to (PR #18441).
-- [ ] K-b is derived or refuted.
+- [x] K-b is settled: it is recorded as a choice of the model (neither derived nor refuted), 2027-01-01.
 
 ### 2026-12-26: the volume rule route
 
@@ -69,3 +69,7 @@ The muon's volume rule does not follow from the lepton classes (N5). Two words o
 Claimed at the coordinator's request; the earlier thread is no longer active and no open PR names this bean. Result: not an open question inside the model. Given the electron and the muon, exactly one tau above the muon satisfies K-b and every other premise holds for all of them (already on main). New: K-b makes the largest root more than three times the sum of the other two, so the ring masses of the lepton words are not in equipartition for q > 1, q^2 <= 8. Lean `LeptonEquipartitionIsAChoice.lean` (local branch `claude/settle-lepton-equipartition`). Proposal: a proposition plus a definition. Page changes and the PR wait for the owner's card.
 
 2027-01-01 18:04Z: owner tapped "Split it and open the PR". PR #22532 (on top of #22524 and #22503). The target is now def:lepton-equipartition with prop:equipartition-chooses-the-tau. Close when it merges.
+
+## 2027-01-01: closed
+
+PR #22532 merged 19:20Z. Equipartition is a definition (a choice), with what is proved about it in prop:equipartition-chooses-the-tau. It was neither derived nor refuted. Closed as settled by definition.

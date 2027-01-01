@@ -2,13 +2,13 @@
 # qou-sd9s
 $schema: bean/1.0.0
 title: 'Settle conj:muon-lepton-relation: Lepton relation for the muon mass'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:40:14Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T19:22:00Z
 parent: qou-dtg4
 targets:
     - 'conj:muon-lepton-relation'
@@ -29,3 +29,7 @@ Owner card 19:37Z "Label as derived leading order". Vol(4_1) comes from the conn
 Claimed 16:55Z at the coordinator's request; no earlier claim found in open PRs or on this bean. Working branch `claude/settle-muon-lepton-relation`. Plan: sort the block under the relabelling rule of 2027-01-01 (proved part as a proposition with Lean, the rest as a choice or a reading). PR #22468 left this block out. Page and status changes wait for the owner's card.
 
 2027-01-01 17:26Z: owner tapped "Split it, mark the row Selected"; 17:50Z "Yes, mark the tau Selected". PR #22524 (on top of #22503). The target is now def:muon-lepton-relation with prop:muon-law-and-its-unit. Close when it merges.
+
+## 2027-01-01: closed
+
+PR #22524 merged 19:20Z. The muon relation is a definition (a choice), with what is proved about it in prop:muon-law-and-its-unit. The 211 ppb residual and the three underived parts of the choice stay open; thread "Resolve the muon's mass choice" works on them. Closed as settled by definition, not as derived.
