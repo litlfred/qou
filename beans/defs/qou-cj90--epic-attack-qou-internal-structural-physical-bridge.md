@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2027-01-01T03:34:01Z
+updated_at: 2027-01-01T04:10:00Z
 parent: b9cj
 ---
 
@@ -42,3 +42,7 @@ Owner 2027-01-01, relayed by swarm manager #2: "then drain math conjecture backl
 - vertex-algebra-presentation R (QUO-1 and QUO-2 are not relations in a free algebra; with only the Hecke, braid and far-commutation relations among the sigma's the action on tensor powers of a rank-2 fundamental object is not faithful for n >= 3: the q-antisymmetriser on three strands acts as zero). True statement: the Temperley–Lieb quotient acts faithfully at generic q (cited).
 - vertex-algebra-jet-presentation R (same obstruction at each level) + B on the plain presentation.
 No P in this lot. Working the R items cheapest first; no wording, kind or retirement changes without an owner card. Beans on these conjectures stay open.
+
+## 2027-01-01 04:10Z — lot claimed by the accuracy-audit session (session_01EucfRoPjLK5N2ghvXT4GRo), on the swarm manager's assignment
+
+Lot (appendix-surreals): conj:b1-hyperbolic-rows-theorem, conj:bigbang-heatdeath, conj:casimir-epsilon-vacuum, conj:casimir-first-q-correction, conj:classical-limit-stpart, conj:surreal-limit-transfer, conj:vacuum-epsilon, conj:os-reflection-positivity-from-reeb. Triage first (verdict P/R/D/S/B/X with evidence, sent to the swarm manager); no kind, wording or retirement change without the owner's card. Then a read-only survey of the Lean carriers of all conjecture blocks under folio/meqou-*.
