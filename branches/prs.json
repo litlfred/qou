@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:57:10Z",
- "generatedBy": "preview-index.yml run 53169292974",
+ "generatedAt": "2027-01-01T17:01:17Z",
+ "generatedBy": "preview-index.yml run 53169778071",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -124,6 +124,21 @@
   }
  },
  "prs": [
+  {
+   "number": 22512,
+   "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8748a401530bb53f144808e11ca85c71049bccbb",
+   "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
+   "updatedAt": "2027-01-01T17:00:02Z",
+   "createdAt": "2027-01-01T17:00:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
   {
    "number": 22357,
    "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
@@ -1902,26 +1917,6 @@
    "branch": "claude/axp1-tranche-a1-finite-duality-vol0-2026-12-31",
    "updatedAt": "2026-12-31T22:58:09Z",
    "createdAt": "2026-12-31T22:58:07Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22236,
-   "title": "feat(qou-10v9): Stage-T2 Lean bridge + 130/120-dps certification for qou-l4t2 two-loop c2 and qou-zfe1 colours (zf1g Kubo step)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a69f8b86a617a8b2153180014bd132b368807949",
-   "branch": "antigravity/w8-10v9-alpha-c2-and-colours",
-   "updatedAt": "2026-12-31T22:45:25Z",
-   "createdAt": "2026-12-31T16:29:57Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
