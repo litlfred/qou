@@ -921,6 +921,20 @@
         },
         "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
         "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      },
+      {
+        "field_hash": {
+          "md": "3a7b856d6bdc",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-merge-22385-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "c138de1f0b2b5d4b71dea49ce49489adc0da8046",
+        "evidence": "Re-attested definition-index.md after clean merge of origin/main (#22385)."
       }
     ]
   }
