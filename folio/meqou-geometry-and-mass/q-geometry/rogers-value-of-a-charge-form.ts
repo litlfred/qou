@@ -9,6 +9,6 @@ export default proposition({
   cites: ["neumann2004", "nahm2007"],
   tags: ["bloch-group", "rogers-dilogarithm", "nahm-equation", "hyperbolic-volume"],
   authorNotes: [
-    { kind: "status", date: "2027-01-01", body: "Owner card 2027-01-01 (\"One general section, plus two fixes\"). Lean, sorry-free, standard axioms, in `QOU/Transcendental/QCalculus/ExtendedBloch/RingForm/`: (a) `potential_critical_iff`, (b) `critical_value_eq_rogers`, from `value_eq_potential`. The target is the extended pre-Bloch group of the ring C with the logarithms given by exp up to sign (`complexLog`, `ringRogers`); it has the lifted five-term relations and no transfer relation. `RingForm/Compare.lean` shows that each Rogers value on Neumann's group is a value on it; an isomorphism with Neumann's group is not proved." },
+    { kind: "status", date: "2027-01-01", body: "Owner card 2027-01-01 (\"One general section, plus two fixes\"). Lean, sorry-free, standard axioms, in `QOU/Transcendental/QCalculus/ExtendedBloch/RingForm/`: (a) `potential_critical_iff`, (b) `critical_value_eq_rogers` (`ChargeCriticalValue.lean`), from `value_eq_potential`. The target is the extended pre-Bloch group of the ring C with the logarithms given by exp up to sign (`complexLog`, `ringRogers`); it has the lifted five-term relations and no transfer relation. `RingForm/Compare.lean` shows that each Rogers value on Neumann's group is a value on it; an isomorphism with Neumann's group is not proved." },
   ],
 });

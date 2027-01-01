@@ -8612,6 +8612,7 @@ import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.DilogConj
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.FlatConj
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Mirror
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Volume
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ChargeCriticalValue
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ChargePeak
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ChargeValue
 import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.Value

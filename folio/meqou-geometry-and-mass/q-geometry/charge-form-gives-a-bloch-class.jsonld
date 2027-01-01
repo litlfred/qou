@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
-    "papers/meqou-geometry-and-mass/blocks/prop-pre-archimedean-pretzel-237-bloch-class"
+    "papers/meqou-geometry-and-mass/blocks/prop-pre-archimedean-pretzel-237-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/prop-bloch-class-of-twist-knots"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-charge-form-gives-a-bloch-class"

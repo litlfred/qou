@@ -9,6 +9,7 @@ export default proposition({
     "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class",
     "meqou-foundations:prop:pre-archimedean-five-two-bloch-class",
     "prop:pre-archimedean-pretzel-237-bloch-class",
+    "prop:bloch-class-of-twist-knots",
   ],
   cites: ["nahm2007"],
   tags: ["bloch-group", "nahm-equation", "gluing-equations", "figure-eight-knot", "five-two-knot", "pretzel-knot"],

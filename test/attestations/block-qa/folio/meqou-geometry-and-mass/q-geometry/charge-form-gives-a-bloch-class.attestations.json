@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "485cf3555e55746b44e1177129e3343cf2862d7c",
         "evidence": "The authoring agent on 2027-01-01 compared statement and proof with charge_form_bloch_statement after it compiled (standard axioms only). Parts a, b, c are its conjuncts smul_chargeClass_mem, wedge_eq_zero_iff and fig8_case, fiveTwo_case, pretzel_case; the charges and forms in the table are those of one and pretzel. Lean shows b through the pairing identity and the minors, the text through a basis. There was no independent review."
+      },
+      {
+        "field_hash": {
+          "md": "195637c1cf45",
+          "ts": "5d40a2c8ac9b",
+          "lean": "1a752cdbe36c",
+          "lean_statement": "fbd5e45cd8f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7b160e1202e7457fe7391ade1597f4d3f4ddd7f2",
+        "evidence": "The authoring agent on 2027-01-01 compared statement and proof with charge_form_bloch_statement after it compiled (standard axioms only). Parts a, b, c are its conjuncts smul_chargeClass_mem, wedge_eq_zero_iff and fig8_case, fiveTwo_case, pretzel_case; the charges and forms in the table are those of one and pretzel. Lean shows b through the pairing identity and the minors, the text through a basis. The twist-knot example in the commentary was checked by hand against prop:bloch-class-of-twist-knots and is not in the Lean statement. There was no independent review."
       }
     ]
   }
