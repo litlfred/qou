@@ -158,3 +158,7 @@ Re-read after a stop of about 8 h. The owner interrupted landing at 04:04Z and t
 
 ## 2027-01-01T13:18:01Z heartbeat
 Owner "y" to landing four; "keep workgin siblings (another another swarm amanger acive)". Landed: #22389 (3f8019ca65), #22380 (377ffae897), #22317 (e0b39097cc; text approved on the 2026-12-31 6j card). #22290 held: the coordinator had described it to the owner wrongly, so it goes back on a card. 14 sessions restarted with instructions: Koszul, binding cost, shells, audit, bond networks, gauge algebra, mass tower, N-table, filtration, 6j, nu_q, editor, solitons, Bring. Peer swarm qou-sw29 is live (heartbeat 13:04Z; PRs #22422-#22446). No standing merge grant.
+
+
+## 2027-01-01T14:17:44Z MERGE LANE HANDED OVER to qou-sw29
+qou-sw29 records the owner at 13:30:49Z: "merge" / "you are active merge manager". This session stops landing. Last landing: #22476 (84aca990ef, owner-approved). Owner taps ~14:00Z: wording waves "A Send back (Recommended)"; Bring code "A Approve (Recommended)"; quark "A Approve (Recommended)"; coframe: "search commit archieology.  was a coframe action". The 12 waves were already merged 13:41-13:43Z, before the answer, plus waves 12 and 15 (#22470, #22454): restoring the standard terms on main is open. Lean PRs waiting for a second check: 22395 22455 22458 22459 22462 22463 22464 22466.
