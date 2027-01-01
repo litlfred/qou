@@ -419,6 +419,8 @@ It depends on the sign, and in neither case may the paper keep both terms.
 - C3, unit sphere and div v = 0: ρ⁻¹∇·σ_q at constant ρ equals **ν_q(Δ_q v + 2Ric(v)) = ν_q Δ_q v + 4ν_q v** against the Hodge (owner-sign) Laplacian, and ν_q Δ_rough v + 2ν_q v against the rough Laplacian.
 - C4: if "SU(2) covariant derivative" is read as the flat left-trivialised connection, the extra term has first order: a torsion term c·εᵢⱼₖ eₖvᵢ, not a curvature term. Then the sentence "differs by curvature terms" would misname it.
 
+**Which connection ∇_A is (checked 2027-01-01, at swarm manager #2's request).** In the corpus ∇_A is the covariant derivative of an SU(2) gauge connection A: `brane-fluid` says "The SU(2) connection A defines the velocity field v = ∇_A S", and the mass-endomorphism blocks give ∇_A curvature F_A (`topological-mass-holonomy`, `mi-sw-abelianisation-cartan`). It is not the flat left-trivialisation, so the torsion reading (C4) does not apply, and "curvature terms" is the right name. Commuting ∇_{A,i} past ∇_{A,j} in the stress divergence gives the base Ricci term plus gauge-curvature terms in F_A acting on v. The exact 2ν_q Ric(v) = 4ν_q v above is the special case in which A is the Levi-Civita connection of the unit S³. For a general A the extra terms also contain F_A.
+
 **Open for the owner (no page text without a card).** The remark's sentence is correct for the Levi-Civita reading, and the difference is exactly 2ν_q Ric(v) = 4ν_q v. Possible follow-ups, each needing a card: name the term; state which connection ∇_A is; or leave the sentence as it is.
 
 ## 4. Side observations (no edits made; owner-gated)
