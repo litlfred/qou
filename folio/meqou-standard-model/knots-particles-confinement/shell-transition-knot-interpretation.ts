@@ -1,9 +1,9 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:shell-transition-knot",
+  interprets: "prop:shell-transition-knot",
   label: "rem:shell-transition-knot-interpretation",
-  title: "Shell-transition threshold at $N = 3$",
+  title: "Nuclear shells and the strand count behind the threshold $N = 3$",
   tags: [
     "nuclear-shell",
     "borromean",
@@ -11,5 +11,5 @@ export default remark({
     "strand-count",
     "spin-orbit",
   ],
-  uses: ["conj:shell-transition-knot", "def:borromean-baryon"],
+  uses: ["prop:shell-transition-knot", "def:borromean-baryon"],
 });
