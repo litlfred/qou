@@ -14,7 +14,7 @@ export default conjecture({
     "def:one-nuclear-density",
     "conj:t1-interface-pairing",
     "conj:three-strand-port-cap",
-    "conj:linear-spectral-measure",
+    "def:linear-spectral-measure",
   ],
   cites: ["turaev-viro1992", "jones1987", "wigner1937", "danielewicz-lee2009"],
   tags: [

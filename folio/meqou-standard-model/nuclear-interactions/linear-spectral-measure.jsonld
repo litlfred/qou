@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-linear-spectral-measure",
+  "@id": "papers/meqou-standard-model/blocks/def-linear-spectral-measure",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:linear-spectral-measure",
-  "kind": "conjecture",
+  "label": "def:linear-spectral-measure",
+  "kind": "definition",
   "title": "The generator mode carries the electron unit",
   "tags": [
     "nuclear-binding"
