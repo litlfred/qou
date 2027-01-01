@@ -7,6 +7,23 @@
     "path": "folio/speculative-open-problems/solitons-framing/circle-bundle-field"
   },
   "criteria": {
-    "proof-narrative-lean-equiv": []
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "553ddd222162",
+          "ts": "60177d3705ac",
+          "lean": "c6fbf1a58531",
+          "lean_statement": "9df63593f963"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "738e622a55ec351c956f8f6f63396d321b7d17d5",
+        "evidence": "Independent check at 1ed8f599ca: true, Lean WEAKER. It starts from the already differentiated form and assumes star exchanges the two planes. Since then: validation set to not_checked and the note says so; the page is unchanged."
+      }
+    ]
   }
 }
