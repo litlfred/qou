@@ -8,7 +8,7 @@ export default proposition({
     "meqou-foundations:lem:feynman-eigenbasis-decomposition",
     "prop:convention-d-kills-antisymmetriser",
     "prop:markov-trace-hecke-functional",
-    "meqou-standard-model:prop:y-lambda-closed-form-wenzl-bridge",
+    "meqou-foundations:prop:wenzl-markov-trace-weights",
     "thm:hecke-radical-is-tl-kernel",
   ],
   defines: [],
