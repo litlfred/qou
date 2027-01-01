@@ -3424,6 +3424,8 @@ import CompactQuantumMetrics.OqSLVacuumForm
 import CompactQuantumMetrics.OqSLVacuumHopf
 import CompactQuantumMetrics.OqSLVacuumStrand
 import CompactQuantumMetrics.OqSLVacuumRing
+import CompactQuantumMetrics.SchurWeylTableaux
+import CompactQuantumMetrics.QuantumSchurWeyl
 import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import CompactQuantumMetrics.OqSLStrand
