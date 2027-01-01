@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T19:07:12.357042+00:00",
-  "commitSha": "ce9918a9132dc788d4f3fc8a94afca6ec8ec40ed",
+  "computedAt": "2027-01-01T19:17:38.649626+00:00",
+  "commitSha": "17c20f8069a54ffbdc673634b9b24889a0142090",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "e2935f50bde5",
-  "scriptCommitSha": "ce9918a9132dc788d4f3fc8a94afca6ec8ec40ed",
+  "scriptHash": "6afc3b9a6f94",
+  "scriptCommitSha": "17c20f8069a54ffbdc673634b9b24889a0142090",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -2009,10 +2009,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:neutron-lifetime-weak-bridge",
+            "label": "rem:neutron-lifetime-weak-bridge",
             "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
           }
         ],
         "depends_on": [
@@ -2055,10 +2055,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:neutron-lifetime-weak-bridge",
+            "label": "rem:neutron-lifetime-weak-bridge",
             "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
           }
         ],
         "depends_on": [
@@ -2101,10 +2101,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:neutron-lifetime-weak-bridge",
+            "label": "rem:neutron-lifetime-weak-bridge",
             "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
           },
           {
             "label": "rem:neutron-outer-radiative-dressing",
@@ -2149,10 +2149,10 @@
             "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
           },
           {
-            "label": "conj:neutron-lifetime-weak-bridge",
+            "label": "rem:neutron-lifetime-weak-bridge",
             "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
           },
           {
             "label": "rem:neutron-outer-radiative-dressing",
@@ -2202,10 +2202,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:neutron-lifetime-weak-bridge",
+            "label": "rem:neutron-lifetime-weak-bridge",
             "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
+            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
           },
           {
             "label": "rem:neutron-outer-radiative-dressing",
