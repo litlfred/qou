@@ -1,0 +1,7 @@
+First, Form B with its period share $2\mu_1 = a_0$ and heat-kernel coefficient $a_0 = 1/(4\pi)$ can be rewritten as the two-loop fixed point with the added term $c_2 = 0$. After that, both statements are fixed-point equations for $1/\alpha$ with the same tree term, the same Bring zero-mode term and the same one-loop ladder terms. They differ only in the added two-loop term $c_2\alpha^2$: Form B puts $c_2 = 0$, and the two-loop conjecture puts $H(q)\,\Delta(q)/(\pi\, b_1)$, where $H(q)$ is the Habiro norm, $\Delta(q) = \zeta(3) - \mathrm{Li}_3(q^{-2})$ is the Bloch defect and $b_1 = 4$ is the first Betti number of the Bring surface.
+
+Suppose one $(q, \alpha)$ satisfied both. Subtracting the two equations leaves the difference of the two values of $c_2$ times $\alpha^2$. Since $\alpha \neq 0$, the two coefficients must be equal, so $0 = H(q)\,\Delta(q)/(\pi\, b_1)$.
+
+The right-hand side is strictly positive for $q > 1$. The Habiro norm is a positive expression in $q$. The defect is positive because $\mathrm{Li}_3(x) = \sum_{n \ge 1} x^n/n^3$ is strictly increasing on $[0, 1]$ with $\mathrm{Li}_3(1) = \zeta(3)$, and $q^{-2} < 1$. And $\pi\, b_1 > 0$. So the equality $0 = H\,\Delta/(\pi b_1)$ is impossible, and no common solution exists.
+
+The argument uses nothing about the particular values of the shared terms: whatever the tree, zero-mode and ladder terms are, the single nonzero defect term separates the two equations.

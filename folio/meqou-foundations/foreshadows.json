@@ -21,12 +21,12 @@
     },
     "conj:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
-        "conj:em-coupling-form-b-additive",
+        "def:em-coupling-form-b-additive",
         "conj:proton-borromean-assembly"
       ],
       "declared": [],
       "effective": [
-        "conj:em-coupling-form-b-additive",
+        "def:em-coupling-form-b-additive",
         "conj:proton-borromean-assembly"
       ]
     },

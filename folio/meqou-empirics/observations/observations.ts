@@ -200,6 +200,8 @@ export default chapter({
         "weak-amplitude-weight-trace",
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
+        "form-b-two-loop-exclusive",
+        "form-b-two-loop-exclusive-proof",
         "muon-lepton-relation",
         "lepton-equipartition",
         "sign-of-q-from-lepton-relation",
