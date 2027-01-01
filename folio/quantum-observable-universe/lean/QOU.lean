@@ -2899,6 +2899,7 @@ import QOU.BraidsAndKnots.DegreeThreeReason
 import QOU.BraidsAndKnots.ColourTubeMirrorReading
 import QOU.BraidsAndKnots.ColourVacuumRingGrowth
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
+import QOU.BraidsAndKnots.ColourSwapOnGenerator
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.ConfinementLevelFiltration
@@ -5915,6 +5916,7 @@ import QOU.Nuclear.NucleonSplitTwoScale
 import QOU.Nuclear.NucleusFlavourRankOneLedger
 import QOU.Nuclear.NucleusFlavourTerm
 import QOU.Nuclear.OctahedralCellTerm
+import QOU.Nuclear.OctahedralCavityAtSix
 import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
@@ -6437,6 +6439,7 @@ import QOU.StandardModel.BTestWeinbergRG
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 import QOU.StandardModel.BarEvenVertexConjugateMass
 import QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge
+import QOU.StandardModel.BaryonModGroundHalfMassFloor
 import QOU.StandardModel.BekensteinKSSLandauerAndMargolusLevitinBridge
 import QOU.StandardModel.BetaTwoSectorMassAndFirstForbiddenUniqueBridge
 import QOU.StandardModel.BetaWordTraceSeparation
@@ -6714,6 +6717,7 @@ import QOU.StandardModel.HyperchargeBatteryReduction
 import QOU.StandardModel.HyperchargeCkmOneOrientationBit
 import QOU.StandardModel.HyperchargeClassInstances
 import QOU.StandardModel.HyperchargeFermatCubic
+import QOU.StandardModel.HyperchargeIsWritheDegeneracy
 import QOU.StandardModel.HyperchargeScaleNotAnomalyFixed
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.HyperchargeWittClass
@@ -6879,12 +6883,14 @@ import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PeskinTakeuchiSTUObliqueAnd4thGenBridge
 import QOU.StandardModel.PhotonBraidedConjecture
+import QOU.StandardModel.PhotonChargeCouplingObstruction
 import QOU.StandardModel.PhotonClass
 import QOU.StandardModel.PhotonElectronDuality
 import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
+import QOU.StandardModel.PhotonOnNamedStrands
 import QOU.StandardModel.PrescribedCurrentEmission
 import QOU.StandardModel.QuadraticExtensionTriplet
 import QOU.StandardModel.LabelTradingOneSkein
