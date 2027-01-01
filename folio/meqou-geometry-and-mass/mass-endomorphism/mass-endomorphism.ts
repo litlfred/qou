@@ -193,6 +193,8 @@ export default chapter({
         "convention-d-kills-antisymmetriser-proof",
         "hecke-radical-is-tl-kernel",
         "hecke-radical-is-tl-kernel-proof",
+        "trace-radical-and-zero-divisors",
+        "trace-radical-and-zero-divisors-proof",
         "hecke-radical-is-temperley-lieb",
         "markov-branching-three-term",
         "markov-branching-three-term-proof",
