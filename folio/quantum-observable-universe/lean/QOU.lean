@@ -4851,6 +4851,8 @@ import QOU.LiftingDescent.FormalGroupInverse
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
+import QOU.LiftingDescent.HeisenbergIteratedIntegral
+import QOU.LiftingDescent.HeisenbergWindingShift
 import QOU.LiftingDescent.JetLevelTrace
 import QOU.LiftingDescent.TransientTraceNotDilog
 import QOU.LiftingDescent.MassNotHolonomyPlusDilog
