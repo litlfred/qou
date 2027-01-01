@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2026-12-31T23:53:23Z
+updated_at: 2027-01-01T00:00:02Z
 parent: qou-5vkl
 ---
 
@@ -369,3 +369,10 @@ Key findings:
   - Vol 0 / Vol I (outside active `qou-axp1` dirs `braids-and-knots/`, `quantum-networks-and-entanglement/`, `brings-surface/`, `climax-volume-mass/`): **0**.
   - Vol II (**7**): `observation-braid`, `observation-intent-energy` (`[qsb4 triage]` author-choice holds); `magic-A-binding-formula` (`qou-mabf` / `qou-5vkl`), `three-calibration-inputs` (`qou-ro86` / `qou-5vkl`); `rho-k-graded-expansion-table1-data`, `tau-M-asymptotic-rep-theory-interpretation` (destroyed stubs requiring content restoration); `transfer-matrix-operator-properties` (identically zero algebraic defect, sibling in open PR).
   - Vol III (**2**): `recomputed-low-isotope-mass-table-table4-data` (destroyed 1-line stub requiring data restoration); `n-v-tower-depth-ninety` (empirical fragility tracked by `qou-aw45`).
+### Phase-2 Remediation Batch R12 — Annexes 5th & Final Volume! (2026-12-31, PR #22332)
+- **PR:** `litlfred/qou#22332` (branch `claude/vstf-phase2-remediate-batch-r12-annexes-2026-12-31`, HEAD `7fd24c4b24c60fe090c74f4e27a66d1ce6c63ae1`, `ready-to-merge`, `10/10 merge-guard PASS`).
+- **Scope:** ALL **5 remaining clean strictly non-`PROVABLE` blocks** (+5 fresh-hash `pass` attestations via `agent:vstf-phase2-r12`) across the 5 allowed `folio/meqou-annexes/` dirs (`appendix-formalisation-notes`, `appendix-surreals`, `appendix-knot-periodic-table`, `appendix-mass-binding-algorithms`, `notation`): `bloch-wigner-mathlib-filler`, `clausen-function-mathlib-filler`, `three-substantive-mathlib-fillers`, `qou-infra-discharges-goncharov-zeta5-table2-data`, `notation-register`.
+- **MILESTONE — 100% CLEAN NON-`PROVABLE` DRAIN ACROSS ALL FIVE VOLUMES (Vols 0–III + Annexes allowed dirs):** **159 cumulative blocks / 207 fresh-hash `pass` attestations** across R1–R12 (`#22256`, `#22265`, `#22272`, `#22280`, `#22287`, `#22292`, `#22298`, `#22307`, `#22310`, `#22319`, `#22329`, `#22332`; 12/12 first-try `10/10 merge-guard PASS`).
+- **Remaining `meqou-annexes` VSTF Fail Inventory (after R12):**
+  - Allowed 5 dirs (`appendix-surreals`, `appendix-formalisation-notes`, `appendix-knot-periodic-table`, `appendix-mass-binding-algorithms`, `notation`): **0 non-`PROVABLE` remaining** (2 Lean-backed `PROVABLE` theorems skipped in `appendix-surreals`: `birthday-axioms-do-not-pin-the-birthday`, `diophantine-birthday-trajectory`).
+  - Excluded dirs: `appendix-standard-model/` (`0`), `appendix-finite-duality/` (`0`), `appendix-knot-stokes-data/` (`2` `PROVABLE` propositions: `fivetwo-envelope-transport`, `fivetwo-saddle-sum-rule`), `appendix-transfer-matrices/` (`2` non-`PROVABLE` tables avoided per coordination scope: `tm-heavy-atom-examples-table7-data`, `tm-notation-table1-data`).
