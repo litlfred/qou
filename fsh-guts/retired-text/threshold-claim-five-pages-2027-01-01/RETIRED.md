@@ -1,0 +1,11 @@
+# Retired to the Recycle Bin: retired-text/threshold-claim-five-pages-2027-01-01
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/qou-axioms-notes.md` | 6f9b512e2f20 | The claim that a fundamental strand is the exact threshold for Tannaka-Krein reconstruction; no theorem states it | A Yes, and clean the five (Recommended): The texts land, and the claim is deleted on the five other pages too. (relayed by swarm manager #2) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/quantum-observable-universe.md` | 6f9b512e2f20 | The claim that a fundamental strand is the exact threshold for Tannaka-Krein reconstruction; no theorem states it | A Yes, and clean the five (Recommended): The texts land, and the claim is deleted on the five other pages too. (relayed by swarm manager #2) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/su2-emergence.md` | 6f9b512e2f20 | The claim that a fundamental strand is the exact threshold for Tannaka-Krein reconstruction; no theorem states it | A Yes, and clean the five (Recommended): The texts land, and the claim is deleted on the five other pages too. (relayed by swarm manager #2) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-universes/fundamental-object-remark.md` | 6f9b512e2f20 | The claim that a fundamental strand is the exact threshold for Tannaka-Krein reconstruction; no theorem states it | A Yes, and clean the five (Recommended): The texts land, and the claim is deleted on the five other pages too. (relayed by swarm manager #2) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-universes/quantum-universe-model.md` | 6f9b512e2f20 | The claim that a fundamental strand is the exact threshold for Tannaka-Krein reconstruction; no theorem states it | A Yes, and clean the five (Recommended): The texts land, and the claim is deleted on the five other pages too. (relayed by swarm manager #2) | kept |
