@@ -1,6 +1,12 @@
 {
-  "step2": "f012 f023 = f123 f013 = walk (free group on the edges)",
-  "step3": "three lids = base, for both tetrahedra (free group on the edges)",
+  "step2": "three lids = base = walk a c b a (free group on the edges)",
+  "line": [
+    "-3/10",
+    "-1/10"
+  ],
+  "leaves_by": "lid a c t",
+  "exit_height_over_apex": "9/10 - 3*sqrt(3)/10",
+  "step3": "the same for both tetrahedra",
   "step4": {
     "R": [
       [

@@ -19,9 +19,16 @@ def g(path):
         k = "".join(sorted(a + b)); i = IDX.setdefault(k, len(IDX) + 1); w.append(i if a + b == k else -i)
     return reduce(w)
 mul = lambda *w: reduce(sum(w, ()))
-assert mul(g("0120"), g("0230")) == mul(g("012310"), g("0130")) == g("01230")                  # step 2
-for apex in "TS":                                                                             # step 3
-    assert mul(g("ab" + apex + "a"), g("a" + apex + "bc" + apex + "a"), g("a" + apex + "ca")) == g("abca")
+for apex in "ts":                                          # steps 2, 3: base = three lids, for the walk a c b a
+    assert mul(g("ac" + apex + "a"), g("a" + apex + "cb" + apex + "a"), g("a" + apex + "ba")) == g("acba")
+Q = sp.Rational
+BASE = {"a": (-sp.sqrt(3) / 2, Q(1, 2)), "b": (sp.sqrt(3) / 2, Q(1, 2)), "c": (0, -1)}      # c is nearest the viewer
+LINE, TOPZ = (-Q(3, 10), -Q(1, 10)), sp.sqrt(2)                                             # the vertical line; regular height
+_u = sp.symbols("u_a u_b u_c")
+_b = sp.solve([sum(_u) - 1, sum(u * BASE[k][0] for u, k in zip(_u, "abc")) - LINE[0], sum(u * BASE[k][1] for u, k in zip(_u, "abc")) - LINE[1]], _u)
+_b = {k: sp.nsimplify(_b[u]) for u, k in zip(_u, "abc")}
+assert all(v > 0 for v in _b.values()) and min(_b, key=lambda k: _b[k]) == "b"              # leaves by the front lid a c t
+EXIT = 3 * _b["b"] * TOPZ
 assert turns(NEAR)["m*n1"] == 1
 R, L = sp.Matrix([[1, 1], [0, 1]]), sp.Matrix([[1, 0], [1, 1]])                               # step 4
 T0 = {(1, 0), (0, 1), (1, 1)}
@@ -53,10 +60,34 @@ def walk(ax, pts, z=7, halo=None, at=.5):
     for p, q in zip(pts, pts[1:]):
         p, q = np.array(p), np.array(q); ln(ax, p, q, ACC, 3.4, z); d = (q - p) / np.linalg.norm(q - p); m = p + at * (q - p); tip(ax, m - .1 * d, m + .2 * d)
 def dot(ax, p, full=True): ax.plot(*p, "o", mfc=INK if full else "white", mec=INK, ms=7, zorder=10)
-EL, AZ = np.radians(50), np.radians(-9)
-def P(x, y, z, S=1.75):
+EL, AZ = np.radians(24), np.radians(-13)
+def P(x, y, z, S=1.5):
     u, v = x * np.cos(AZ) + y * np.sin(AZ), -x * np.sin(AZ) + y * np.cos(AZ)
     return S * np.array([u, z * np.cos(EL) + v * np.sin(EL)])
+
+def tetra(ax, o, face=None, down=False, line=True, label=True, faint=False, S=1.5, lo=1.5, hi=1.1):
+    """A regular tetrahedron on the walk a-c-b-a. face: "cap" (three lids), "cup" (base) or None."""
+    pt = lambda p, z=0: o + P(float(p[0]), float(p[1]), float(z), S); v = {k: pt(p) for k, p in BASE.items()}
+    sg = -1 if down else 1; t = pt((0, 0), sg * TOPZ); col = "#c3c7cc" if face == "cup" else GREY
+    if face == "cap": ax.fill(*np.array([v["a"], v["c"], v["b"], t]).T, color=TINT, lw=0, zorder=1)
+    if face == "cup": ax.fill(*np.array([v[k] for k in "abc"]).T, color=TINT, lw=0, zorder=1)
+    for k in "abc": ln(ax, v[k], t, col, 2, 6)
+    for p, q, hid in (("a", "c", 0), ("c", "b", 0), ("b", "a", not down)):
+        p, q = v[p], v[q]; ln(ax, p, q, ACC, 3.4 if not hid else 2.6, 7 if not hid else 3, (0, (3, 2)) if hid and face != "cup" else "-")
+        d = (q - p) / np.linalg.norm(q - p); m = p + .62 * (q - p); tip(ax, m - .1 * d, m + .2 * d)
+    at = lambda z: pt(LINE, z); x, e = at(0)[0], sg * float(EXIT)
+    rim = (v["a"] + (v["c"] - v["a"]) * ((x - v["a"][0]) / (v["c"][0] - v["a"][0])))[1]
+    if line:
+        top = t[1] + hi if not down else v["b"][1] + hi
+        if not down: pcs = [(v["c"][1] - lo, rim - .1, False, 1), (rim + .1, at(e)[1], True, 5), (at(e)[1], top, False, 8)]
+        else: pcs = [(t[1] - lo, at(e)[1], False, 8), (at(e)[1], rim - .1, True, 5), (rim + .1, at(0)[1], True, 5), (at(0)[1], top, False, 8)]
+        if face == "cup": pcs[1] = (rim + .1, at(0)[1], True, 5); pcs[2] = (at(0)[1], top, False, 8)
+        for a, b, hid, z in pcs: ln(ax, (x, a), (x, b), GREY, 2.3 if hid else 3.2, z, (0, (2, 1.5)) if hid else "-")
+        tip(ax, (x, top - .05), (x, top + .35), GREY)
+        if label: ax.text(x - .42, top, "$L^{n}$", fontsize=17, **T)
+        if face != "cap": dot(ax, at(0)) if face else None
+        if face == "cap": dot(ax, at(e), False)
+    return v, t, at
 
 def step1(ax):
     c = np.array([1.7, 2.3]); t = np.linspace(0, 2 * np.pi, 200); X, Y = c[0] + 1.5 * np.cos(t), c[1] + .55 * np.sin(t)
@@ -72,91 +103,45 @@ def step1(ax):
     for k, s in ((0, "in front"), (1, "behind")): ax.text(6.3, .6 + 1.75 * (k + .5), s, fontsize=12.5, ha="left", va="center", color=INK)
     ax.text(3.7, -.5, r"two crossings, one full turn: $\lambda^{mn}$", fontsize=14.5, **T)
 
-def line_up(ax, x, parts, top, label=True):
-    """The charge line as visible and hidden pieces, with its direction."""
-    for a, b, hid, z in parts: ln(ax, (x, a), (x, b), GREY, 2.3 if hid else 3.2, z, (0, (2, 1.5)) if hid else "-")
-    tip(ax, (x, top - .05), (x, top + .35), GREY)
-    if label: ax.text(x - .42, top, "$L^{n}$", fontsize=17, **T)
-
-def smooth(ax, o, kind):
-    """A round rim with nothing, a cap or a cup on it."""
-    rx, ry, h = 1.35, .46, 1.25; t = np.linspace(0, np.pi, 80); x = o[0] + .15
-    up, lo = o + np.c_[rx * np.cos(t), ry * np.sin(t)], o + np.c_[rx * np.cos(t), -ry * np.sin(t)]
-    if kind == "cap":
-        dome = o + np.c_[rx * np.cos(t), h * np.sin(t)]; ax.fill(*np.r_[dome, lo[::-1]].T, color=TINT, lw=0, zorder=2); ax.plot(*dome.T, color=GREY, lw=1.8, zorder=3)
-        ax.plot(*up.T, color=ACC, lw=1.8, ls=(0, (3, 2)), zorder=3); ax.plot(*lo.T, color=ACC, lw=3.4, zorder=7)
-        p = o[1] + .8; line_up(ax, x, [(o[1] - 2, o[1] - ry - .1, False, 1), (o[1] - ry + .1, p, True, 4), (p, o[1] + 1.95, False, 8)], o[1] + 1.95); dot(ax, (x, p), False)
-    elif kind == "cup":
-        bowl = o + np.c_[rx * np.cos(t), -h * np.sin(t)]; ax.fill(*np.r_[bowl, up[::-1]].T, color=TINT, lw=0, zorder=2); ax.fill(*np.r_[up, lo[::-1]].T, color="#f5f6f7", lw=0, zorder=3)
-        ax.plot(*bowl.T, color=GREY, lw=1.8, zorder=3); ax.plot(*up.T, color=ACC, lw=3.4, zorder=4); ax.plot(*lo.T, color=ACC, lw=3.4, zorder=9)
-        p = o[1] - .95; line_up(ax, x, [(o[1] - 2, p, False, 1), (p, o[1] - ry - .1, True, 5), (o[1] - ry + .1, o[1] + 1.95, False, 8)], o[1] + 1.95); dot(ax, (x, p))
-    else:
-        ax.plot(*up.T, color=ACC, lw=3.4, zorder=2); ln(ax, (x, o[1] + .2), (x, o[1] + .7), "white", 9, 3); ax.plot(*lo.T, color="white", lw=9, zorder=5); ax.plot(*lo.T, color=ACC, lw=3.4, zorder=6)
-        line_up(ax, x, [(o[1] - 2, o[1] + 1.95, False, 4)], o[1] + 1.95)
-        ax.text(o[0] - 1.6, o[1] - .45, "$L^{m}$", fontsize=17, ha="center", va="center", color=ACC)
-    a, b = o + [.62 * rx, -ry * .785], o + [.80 * rx, -ry * .6]; tip(ax, a, b)
-    if kind != "cap": tip(ax, o + [-.62 * rx, ry * .785], o + [-.80 * rx, ry * .6])
-
-def flat(ax, o, kind):
-    """The same with flat faces: rim 0-1-2-3 of a tetrahedron."""
-    V = {0: (-1, 0, .36), 1: (0, -1, -.36), 2: (1, 0, .36), 3: (0, 1, -.36)}; N = (-.36, -.24)
-    v = {i: o + P(*V[i], S=1.45) for i in V}; x = (o + P(*N, 0, S=1.45))[0]
-    rim = (v[0] + (v[1] - v[0]) * ((x - v[0][0]) / (v[1][0] - v[0][0])))[1]
-    for f, c in {"cap": (((0, 2, 3), PALE), ((0, 1, 2), TINT)), "cup": (((1, 2, 3), PALE), ((0, 1, 3), TINT)), "": ()}[kind]:
-        ax.fill(*np.array([v[i] for i in f]).T, color=c, lw=0, zorder=2)
-    hi, low = o[1] + 2.05, o[1] - 2
-    if kind:
-        a, b = (0, 2) if kind == "cap" else (1, 3); ln(ax, v[a], v[b], GREY, 2.2, 4)
-        p = (o + P(*N, .36 + .72 * N[1] if kind == "cap" else -.36 - .72 * N[0], S=1.45))[1]
-        line_up(ax, x, [(low, rim - .1, False, 1), (rim + .1, p, True, 5), (p, hi, False, 8)], hi); dot(ax, (x, p), kind == "cup")
-    else:
-        line_up(ax, x, [(low, rim - .12, False, 1), (rim + .12, hi, False, 8)], hi); ax.text(v[0][0] - .35, v[0][1] - .3, "$L^{m}$", fontsize=17, ha="center", va="center", color=ACC)
-    walk(ax, [v[i] for i in (0, 1, 2, 3, 0)], at=.45)
-
 def step2(ax):
-    flat(ax, np.array([1.6, 2.4]), "cap"); flat(ax, np.array([5.6, 2.4]), "cup")
-    ax.text(3.6, 2.4, "$=$", fontsize=26, **T)
-    for x, s in ((1.6, "cap: the two upper faces"), (5.6, "cup: the two lower faces")): ax.text(x, -.1, s, fontsize=13, **T)
-    ax.text(3.6, -.75, r"$f_{012}\,f_{023}\;=\;f_{123}\,f_{013}\;=\;\lambda^{mn}$", fontsize=15, **T)
+    for x, k, s in ((1.5, "cap", "cap: three faces"), (5.6, "cup", "cup: the base")):
+        tetra(ax, np.array([x, 1.7]), k, lo=.9, hi=.8); ax.text(x, -.95, s, fontsize=14, **T)
+    ax.text(3.55, 2.2, "$=$", fontsize=26, **T); ax.text(3.55, -1.6, r"both give $\lambda^{mn}$", fontsize=14.5, **T)
 
 def capcup(out, png):
-    fig, ax = plt.subplots(figsize=(12, 9)); ax.set_aspect("equal"); ax.axis("off")
-    for y, draw in ((7.3, smooth), (2.2, flat)):
-        for x, k in ((1.9, ""), (6.3, "cap"), (10.7, "cup")): draw(ax, np.array([x, y]), k)
-        ax.text(8.5, y, "$=$", fontsize=30, **T)
-    for x, s in ((1.9, "walk and line"), (6.3, "cap: over the top"), (10.7, "cup: underneath")): ax.text(x, 10.15, s, fontsize=15, **T)
-    ax.text(-.55, 7.3, "round", fontsize=14, rotation=90, **T); ax.text(-.55, 2.2, "flat faces: a tetrahedron", fontsize=14, rotation=90, **T)
-    ax.text(6.3, -.45, r"Same rim. The line goes once through the cap and once through the cup, so both give $\lambda^{mn}$.", fontsize=15, **T)
-    ax.set_xlim(-.9, 12.6); ax.set_ylim(-.8, 10.5); save(fig, out, "fig-cap-and-cup", png)
+    fig, ax = plt.subplots(figsize=(12, 5.6)); ax.set_aspect("equal"); ax.axis("off")
+    for x, k, s in ((1.6, None, "walk and line"), (6.1, "cap", "cap: three faces"), (10.6, "cup", "cup: the base")):
+        v, _, _ = tetra(ax, np.array([x, 1.8]), k); ax.text(x, 6.2, s, fontsize=15, **T)
+        if k is None: ax.text(v["a"][0] - .25, v["a"][1] - .4, "$L^{m}$", fontsize=17, ha="center", va="center", color=ACC)
+    ax.text(8.35, 2.5, "$=$", fontsize=30, **T)
+    ax.text(6.1, -1.5, r"The line goes once through the cap and once through the cup, so both give $\lambda^{mn}$.", fontsize=15, **T)
+    ax.set_xlim(-.6, 12.6); ax.set_ylim(-1.9, 6.6); save(fig, out, "fig-cap-and-cup", png)
 
 def step3(ax):
-    B = {"a": (-.87, -.5, 0), "b": (.87, -.5, 0), "c": (0, 1, 0)}; N = (-.12, -.1); O = np.array([2.1, 2.3]); gap = 1.55
-    up = {k: O + [0, gap] + P(*v) for k, v in B.items()}; dn = {k: O - [0, gap] + P(*v) for k, v in B.items()}
-    A, Z = O + [0, gap] + P(0, 0, 1.25), O - [0, gap] + P(0, 0, -1.25)
-    for v, X, hid in ((up, A, ("c",)), (dn, Z, ("c",))):
-        ax.fill(*np.array([v[k] for k in "abc"]).T, color=TINT, lw=0, zorder=2)
-        pass
-        for k in "abc": ln(ax, v[k], X, GREY, 1.8, 4, (0, (4, 3)) if k in hid else "-")
-        walk(ax, [v[k] for k in "abca"], at=.3)
-        for k, o in (("a", (-.25, 0)), ("b", (.25, 0)), ("c", (.25, .15))): ax.text(*(v[k] + o), f"${k}$", fontsize=14, **T)
-    x = (O + P(*N, 0))[0]; u, d = O + [0, gap] + P(*N, 0), O - [0, gap] + P(*N, 0)
-    ln(ax, (x, Z[1] - .75), (x, d[1] - 1.05), GREY, 3, 1); ln(ax, (x, d[1] - 1.05), d, GREY, 2.2, 3, (0, (2, 1.5))); ln(ax, d, u, GREY, 3, 6)
-    ln(ax, u, (x, u[1] + .95), GREY, 2.2, 6, (0, (2, 1.5))); ln(ax, (x, u[1] + .95), (x, A[1] + .6), GREY, 3, 8); tip(ax, (x, A[1] + .55), (x, A[1] + .95), GREY)
-    dot(ax, d); dot(ax, u, False); ax.text(x - .5, A[1] + .6, "$L^{n}$", fontsize=17, **T)
-    for y, s in ((u[1] + 1.15, "three lids of the upper one: $\\lambda^{mn}$"), (O[1], "shared face, left and entered:\n$\\lambda^{mn}\\cdot\\lambda^{-mn}=1$"), (d[1] - 1.15, "three lids of the lower one: $\\lambda^{mn}$")):
-        ax.text(4.1, y, s, fontsize=13, ha="left", va="center", color=INK, linespacing=1.5)
+    o, gap = np.array([1.7, 2.2]), 1.15
+    tetra(ax, o - [0, gap], None, down=True, line=False); tetra(ax, o + [0, gap], None, line=False)
+    for s in (-1, 1):
+        ax.fill(*np.array([o + [0, s * gap] + P(float(BASE[k][0]), float(BASE[k][1]), 0) for k in "abc"]).T, color=TINT, lw=0, zorder=0)
+    at = lambda s, z: o + [0, s * gap] + P(float(LINE[0]), float(LINE[1]), float(z)); x = at(1, 0)[0]
+    rim = lambda s: (lambda a, c: (a + (c - a) * ((x - a[0]) / (c[0] - a[0])))[1])(*(o + [0, s * gap] + P(float(BASE[k][0]), float(BASE[k][1]), 0) for k in "ac"))
+    for a, b, hid, z in ((-2.3, at(-1, -EXIT)[1], 0, 8), (at(-1, -EXIT)[1], rim(-1) - .1, 1, 5), (rim(-1) + .1, at(-1, 0)[1], 1, 5), (at(-1, 0)[1], rim(1) - .1, 0, 8), (rim(1) + .1, at(1, EXIT)[1], 1, 5), (at(1, EXIT)[1], 6.3, 0, 8)):
+        ln(ax, (x, a), (x, b), GREY, 2.3 if hid else 3.2, z, (0, (2, 1.5)) if hid else "-")
+    tip(ax, (x, 6.25), (x, 6.65), GREY); ax.text(x - .45, 6.3, "$L^{n}$", fontsize=17, **T)
+    for p, full in ((at(-1, -EXIT), True), (at(1, EXIT), False)): dot(ax, p, full)
+    for y, s in ((4.6, "upper tetrahedron"), (o[1], "shared triangle (pulled apart):\nleft and entered, so it cancels"), (-.3, "lower tetrahedron")):
+        ax.text(3.7, y, s, fontsize=13, ha="left", va="center", color=INK, linespacing=1.5)
 
 def step4(ax):
-    braid(ax, [(0, 1), (1, -1)], 0, .8, 1.5, red=None)
-    for k, s in enumerate((r"$\sigma_0\to R$", r"$\sigma_1^{-1}\to L$")): ax.text(2.35, .8 + 1.5 * (k + .5), s, fontsize=14, ha="left", va="center", color=INK)
-    for (s1, s2, old, new, nm), o, sc in zip(FLIPS, (np.array([4.5, 2.95]), np.array([4.5, .2])), (1.25, 1.0)):
-        q = lambda v: o + sc * np.array([float(v[0]), float(v[1])]); a, b, n = s1, s2, next(iter(new))
-        ax.fill(*np.array([q((0, 0)), q(a), q(n), q(b)]).T, color=TINT, lw=0, zorder=1)
-        for p, r in (((0, 0), a), (a, n), (n, b), (b, (0, 0))): ln(ax, q(p), q(r), GREY, 2, 3)
-        ln(ax, q(a), q(b), GREY, 2, 3, (0, (4, 3))); ln(ax, q((0, 0)), q(n), INK, 3.2, 4)
-        for v in ((0, 0), a, b, n): ax.plot(*q(v), "o", color=INK, ms=5, zorder=6)
-        ax.text(*(q(n) + [.3, 0]), f"${nm}$", fontsize=17, ha="left", va="center", color=INK)
-    ax.text(4.1, -.55, "from above: fold of the cup dashed, fold of the cap black", fontsize=12.5, **T)
+    braid(ax, [(0, 1), (1, -1)], 0, .8, 1.9, red=None)
+    for k, s in enumerate((r"$\sigma_0\to R$", r"$\sigma_1^{-1}\to L$")): ax.text(2.35, .8 + 1.9 * (k + .5), s, fontsize=14, ha="left", va="center", color=INK)
+    for (s1, s2, old, new, nm), y in zip(FLIPS, (.75, 3.55)):
+        o, S = np.array([6.2, y]), 1.15; n = next(iter(new)); pt = lambda p, z=0: o + P(float(p[0]), float(p[1]), float(z), S)
+        v = {k: pt(p) for k, p in BASE.items()}; v["t"] = pt((0, 0), TOPZ)
+        ax.fill(*np.array([v[k] for k in "acbt"]).T, color=TINT, lw=0, zorder=1)
+        for p, q in ("ac", "cb", "at", "bt"): ln(ax, v[p], v[q], GREY, 2, 4)
+        ln(ax, v["a"], v["b"], INK, 2.4, 3, (0, (4, 3))); ln(ax, v["c"], v["t"], INK, 3.6, 6)
+        ax.text(v["b"][0] + .5, y + .6, f"${nm}$", fontsize=18, ha="left", va="center", color=INK)
+    ax.text(4.2, -.75, "each letter: the dashed edge goes, the thick edge comes", fontsize=12.5, **T)
 
 def step5(ax):
     for o, z, title in ((np.array([1.8, 2.3]), complex(.5, 3 ** .5 / 2), r"$z^{6}=1$: closes"), (np.array([6.0, 2.3]), complex(.8, .6), r"$z^{6}\neq 1$: a gap")):
@@ -178,8 +163,8 @@ def step6(ax):
     for s in ("top", "right"): ax.spines[s].set_visible(False)
     ax.tick_params(labelsize=11, colors=INK)
 
-STEPS = [(step1, "1. A crossing is a step past a charge", (-.5, 8), (-.9, 5.1)), (step2, "2. Stokes round one tetrahedron", (-.4, 7.8), (-1.2, 5.4)),
-         (step3, "3. Two tetrahedra: the shared face cancels", (-.4, 8.4), (-2.3, 7.4)), (step4, "4. Each letter of the word is one tetrahedron", (-.6, 8.8), (-.9, 5.8)),
+STEPS = [(step1, "1. A crossing is a step past a charge", (-.5, 8), (-.9, 5.1)), (step2, "2. Stokes round one tetrahedron", (-.4, 7.6), (-2, 5.6)),
+         (step3, "3. Two tetrahedra: the shared face cancels", (-.3, 8.2), (-2.5, 7)), (step4, "4. Each letter of the word is one tetrahedron", (-.6, 8.6), (-1.1, 5.8)),
          (step5, "5. Round an edge the shapes must close up", (-.1, 8), (-.9, 4.3)), (step6, "6. Figure-eight knot: growth of the colours and volume", None, None)]
 
 def put(ax, k):
@@ -199,7 +184,7 @@ def main(out, png=None):
     fig, axs = plt.subplots(2, 3, figsize=(22, 13), gridspec_kw=dict(wspace=.12, hspace=.2))
     for k, ax in enumerate(axs.flat): put(ax, k)
     save(fig, out, "fig-stokes-to-volume", png)
-    json.dump({"step2": "f012 f023 = f123 f013 = walk (free group on the edges)", "step3": "three lids = base, for both tetrahedra (free group on the edges)",
+    json.dump({"step2": "three lids = base = walk a c b a (free group on the edges)", "line": [str(c) for c in LINE], "leaves_by": "lid a c t", "exit_height_over_apex": str(sp.nsimplify(EXIT / TOPZ)), "step3": "the same for both tetrahedra",
                "step4": {"R": R.tolist(), "L": L.tolist(), "triangulations": [sorted(map(list, t)) for t in (T0, T1, T2)]},
                "step5": {"closed_shape": "exp(i pi/3)", "illustrative_open_shape": str(OPEN), "open_product": str(sp.expand(OPEN ** 6))},
                "step6": {"knot": "figure-eight", "N": NS, "growth": [mp.nstr(x, 15) for x in GROW], "volume": mp.nstr(VOL, 20), "digits": mp.mp.dps}},
