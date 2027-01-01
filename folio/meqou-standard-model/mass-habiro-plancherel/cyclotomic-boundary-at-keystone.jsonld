@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/conj-binding-manybody-eq-jet-filtration",
     "papers/meqou-geometry-and-mass/blocks/prop-sw-period-residue-sum",
-    "papers/meqou-standard-model/blocks/conj-calibration-cohomology-alignment",
+    "papers/meqou-standard-model/blocks/rem-calibration-cohomology-alignment",
     "papers/meqou-standard-model/blocks/prop-habiro-tail-cyclotomic-iff-n-le-5"
   ],
   "tags": [

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-klein-bring-icosahedral-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:klein-bring-icosahedral-bridge",
+  "kind": "proof",
+  "title": "Proof of the icosahedral action, its quotient and the parity of Bring's coordinate symmetries",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-klein-bring-icosahedral-bridge",
+    "papers/meqou-geometry-and-mass/blocks/thm-klein-icosahedral-quotient"
+  ],
+  "cites": [
+    "references/klein1888"
+  ],
+  "text": "klein-bring-icosahedral-bridge-proof.md",
+  "provenance": "authored"
+}

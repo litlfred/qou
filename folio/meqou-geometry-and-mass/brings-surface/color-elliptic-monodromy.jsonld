@@ -17,13 +17,17 @@
     "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic",
     "papers/meqou-foundations/blocks/rem-holonomy-trefoil"
   ],
+  "cites": [
+    "references/silverman1994",
+    "references/kassel2008"
+  ],
   "tags": [
     "bring-surface",
     "elliptic-curve",
     "monodromy",
     "conjectural-framing"
   ],
-  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.ColorEllipticMonodromyClass",
+  "leanRef": "qou:QOU.BringsSurface.ColorEllipticDiscriminant.sextic_no_double_root",
   "text": "color-elliptic-monodromy.md",
   "provenance": "authored"
 }

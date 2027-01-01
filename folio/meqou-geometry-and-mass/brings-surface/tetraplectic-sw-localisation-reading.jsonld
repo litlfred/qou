@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-tetraplectic-sw-localisation-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tetraplectic-sw-localisation-reading",
+  "kind": "remark",
+  "title": "Reading the $S_5$ labels as Seiberg–Witten localisation labels",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-tetraplectic-sw-localisation-bridge"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-tetraplectic-sw-localisation-bridge",
+  "cites": [
+    "references/seiberg-witten1994b",
+    "references/nekrasov2002"
+  ],
+  "tags": [
+    "tetraplectic",
+    "seiberg-witten",
+    "localization",
+    "identification",
+    "bring-cone"
+  ],
+  "text": "tetraplectic-sw-localisation-reading.md",
+  "provenance": "authored"
+}

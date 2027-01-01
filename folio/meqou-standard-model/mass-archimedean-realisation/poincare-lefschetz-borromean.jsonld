@@ -5,20 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-poincare-lefschetz-borromean",
+  "@id": "papers/meqou-standard-model/blocks/prop-poincare-lefschetz-borromean",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:poincare-lefschetz-borromean",
-  "kind": "conjecture",
-  "title": "Poincaré–Lefschetz duality on Borromean complement — cohomology ↔ homology of manifold-with-cusps",
-  "uses": [
-    "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element"
+  "label": "prop:poincare-lefschetz-borromean",
+  "kind": "proposition",
+  "title": "Lefschetz and Alexander duality, and the simplicial volume, for the Borromean complement",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-poincare-lefschetz-borromean"
   ],
   "cites": [
     "references/lefschetz1926",
-    "references/neumann-zagier1985"
+    "references/gromov1982",
+    "references/thurston1978"
   ],
   "tags": [
     "tier:S",
@@ -27,11 +28,8 @@
     "borromean-complement",
     "manifold-with-cusps",
     "cohomology-homology",
-    "axiom-class",
-    "open-problem"
+    "simplicial-volume"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PoincareLefschetzBorromean",
   "text": "poincare-lefschetz-borromean.md",
-  "leanSource": "poincare-lefschetz-borromean.lean",
   "provenance": "authored"
 }

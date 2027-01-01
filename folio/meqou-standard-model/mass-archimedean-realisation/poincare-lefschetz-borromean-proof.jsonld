@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-poincare-lefschetz-borromean",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:poincare-lefschetz-borromean",
+  "kind": "proof",
+  "title": "Proof of Lefschetz duality, Alexander duality and the simplicial volume for the Borromean complement",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-poincare-lefschetz-borromean"
+  ],
+  "cites": [
+    "references/lefschetz1926",
+    "references/gromov1982",
+    "references/thurston1978"
+  ],
+  "text": "poincare-lefschetz-borromean-proof.md",
+  "provenance": "authored"
+}

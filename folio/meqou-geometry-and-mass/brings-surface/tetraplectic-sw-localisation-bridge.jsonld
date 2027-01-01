@@ -5,21 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-geometry-and-mass/blocks/conj-tetraplectic-sw-localisation-bridge",
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-tetraplectic-sw-localisation-bridge",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "conj:tetraplectic-sw-localisation-bridge",
-  "kind": "conjecture",
-  "title": "Combinatorial evaluation of tetraplectic matrix elements by $S_5$ localization",
+  "label": "rem:tetraplectic-sw-localisation-bridge",
+  "kind": "remark",
+  "title": "Isotypic reduction of $S_5$-equivariant operators on the tetraplectic space",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-bring-cone-tetraplectic-structure"
   ],
-  "cites": [
-    "references/seiberg-witten1994b",
-    "references/nekrasov2002"
-  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-bring-cone-tetraplectic-structure",
   "tags": [
     "tetraplectic",
     "seiberg-witten",
@@ -30,7 +27,7 @@
     "open-problem",
     "conjectural-framing"
   ],
-  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.TetraplecticSWLocalisationBridgeClass",
+  "leanRef": "qou:QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge.schur_isotypic_selection_and_multiplicity_obstruction",
   "text": "tetraplectic-sw-localisation-bridge.md",
   "provenance": "authored"
 }
