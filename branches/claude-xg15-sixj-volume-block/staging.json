@@ -1,0 +1,32 @@
+{
+  "branch": "claude/xg15-sixj-volume-block",
+  "sha": "4f49cbc",
+  "built": "2027-01-01T04:38:58Z (built locally by an agent)",
+  "pr": "22317",
+  "prUrl": "https://github.com/litlfred/qou/pull/22317",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/xg15-sixj-volume-block",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-64gq/index.html",
+    "en/beans/qou-bpn1/index.html",
+    "en/beans/qou-cjl3/index.html",
+    "en/beans/qou-cjs1/index.html",
+    "en/beans/qou-ef88/index.html",
+    "en/beans/qou-f7lt/index.html",
+    "en/beans/qou-ga9g/index.html",
+    "en/beans/qou-n7bq/index.html",
+    "papers/meqou-annexes/index.html",
+    "papers/meqou-empirics/index.html",
+    "papers/meqou-foundations/index.html",
+    "papers/meqou-geometry-and-mass/index.html",
+    "papers/meqou-standard-model/index.html",
+    "v0/papers/meqou-geometry-and-mass/blocks/rem-six-j-hyperbolic-asymptotics-real-q/index.html",
+    "v0/papers/meqou-geometry-and-mass/blocks/rem-six-j-volume-root-of-unity/index.html"
+  ]
+}
