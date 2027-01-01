@@ -15,7 +15,7 @@
   "title": "Like-pair pairing from the isospin-triplet interface",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-isospin-singlet-binds-more",
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale",
     "papers/meqou-standard-model/blocks/conj-pauli-ladder-fermi-spacing"
   ],
   "tags": [

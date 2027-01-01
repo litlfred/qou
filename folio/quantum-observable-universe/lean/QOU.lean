@@ -1564,6 +1564,7 @@ import MathlibExt.InvariantTensor
 import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
+import MathlibExt.TangentAlgebraBoundary
 import MathlibExt.KLR.Grading
 import MathlibExt.KLR.LevelOneRelations
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
@@ -1746,6 +1747,9 @@ import MathlibExt.PairTerms
 import MathlibExt.StrandsSplit
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
+import MathlibExt.ChargeOfADual
+import MathlibExt.ChargedExteriorPower
+import MathlibExt.DualQuasiBialgebra.CrossingUnit
 import MathlibExt.StrandsSplitSimple
 import MathlibExt.MultilinearBundleCore
 import MathlibExt.MultilinearValues
@@ -3391,6 +3395,8 @@ import CompactQuantumMetrics.UniversesOverHopfAlgebras
 import CompactQuantumMetrics.OqSLCosemisimple
 import CompactQuantumMetrics.OqSLGeneration
 import CompactQuantumMetrics.OqSLSector
+import CompactQuantumMetrics.OqSLTower
+import CompactQuantumMetrics.OqSLStrandSector
 import CompactQuantumMetrics.OqSLCyclicWord
 import CompactQuantumMetrics.OqSLRaising
 import CompactQuantumMetrics.OqSLEndomorphisms
@@ -3415,9 +3421,11 @@ import CompactQuantumMetrics.OqSLExterior
 import CompactQuantumMetrics.OqSLElementary
 import CompactQuantumMetrics.RibbonHopfProduct
 import CompactQuantumMetrics.DatumUniverse
+import CompactQuantumMetrics.DatumSector
 import CompactQuantumMetrics.DatumObservability
 import CompactQuantumMetrics.DatumStrand
 import CompactQuantumMetrics.DatumExteriorDuality
+import CompactQuantumMetrics.DatumCharges
 import CompactQuantumMetrics.UniverseModelDescent
 import CompactQuantumMetrics.UniverseModelComponents
 import MathlibExt.FundamentalComoduleMaps
@@ -7169,6 +7177,7 @@ import QOU.StandardModel.SecondCrossingInvariant
 import QOU.StandardModel.Sector5QEDRunning
 import QOU.StandardModel.SectorLeptoquarkElimination
 import QOU.StandardModel.SectorTracialStateUniqueness
+import QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence
 import QOU.StandardModel.SignBitsAreConventions
 import QOU.StandardModel.SignBitsRelativeSigns
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
@@ -7215,6 +7224,7 @@ import QOU.StandardModel.StandardModelObservable
 import QOU.StandardModel.StandardModelStrands
 import QOU.StandardModel.GenerationDuality
 import QOU.StandardModel.StandardModelObjects
+import QOU.StandardModel.GenerationExterior
 import QOU.StandardModel.TermAddresses
 import QOU.StandardModel.TermLists
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
@@ -8392,9 +8402,6 @@ import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormTpowHalfSubOne
 import QOU.Transcendental.BraidsAndKnots.TorusKnotKashaev
 import QOU.Transcendental.BraidsAndKnots.TwoRoutesProtonMass
 import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimedean
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealRefutable
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealSatisfiable
 import QOU.Transcendental.BraidsAndKnots.WindingParticles
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton.MomentsDoNotImplyA2
@@ -17000,6 +17007,7 @@ import MathlibExt.BringSchottkyLine
 import MathlibExt.BringSchottkyPolynomial
 import MathlibExt.BringTessellationCentres
 import MathlibExt.KleinLinInjective
+import MathlibExt.KroneckerSLTwo
 import MathlibExt.FormChannels
 import MathlibExt.BraidedExteriorSelfDual
 import MathlibExt.NormalizerQuotient
@@ -18496,6 +18504,7 @@ import QOU.Nuclear.Cluster2DNuclearConjectureDischargeBridge
 import QOU.FluidDynamics.TaoAveragedNSBarrierBridge
 import QOU.Eightfold.KnutsonTaoHiveSaturationBridge
 import QOU.StandardModel.BalabanMultiscalePeierlsAndDiamagneticBridge
+import QOU.StandardModel.ElectromagneticProbesCommute
 import QOU.MassTheory.FormCTwoLoopBlochOrientationLock
 import QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge
 import QOU.Foundations.Roots245PullbackDualAndStrangulationBridge
@@ -18560,3 +18569,7 @@ import QOU.Transcendental.MathlibExt.CyclicPoch.UpperShift
 import QOU.Transcendental.MathlibExt.LaplaceSequence
 import QOU.Transcendental.MathlibExt.QuadraticMax
 import QOU.Transcendental.MathlibExt.SecondOrder
+import QOU.PreTranscription.T0PivotalTwist
+import QOU.PreTranscription.T0CharacterTwist
+import QOU.BraidsAndKnots.BorromeanCoreLeastAction
+import HeckeTemperleyLieb.CupCapClosure
