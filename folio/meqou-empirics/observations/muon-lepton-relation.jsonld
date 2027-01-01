@@ -14,7 +14,10 @@
   "kind": "definition",
   "title": "Lepton relation for the muon mass",
   "uses": [
-    "papers/meqou-empirics/blocks/prop-muon-law-and-its-unit"
+    "papers/meqou-empirics/blocks/prop-muon-law-and-its-unit",
+    "papers/meqou-empirics/blocks/prop-muon-dressing-not-fixed",
+    "papers/meqou-empirics/blocks/prop-muon-word-and-step-independent",
+    "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "tags": [
     "muon-mass",
