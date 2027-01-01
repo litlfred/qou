@@ -15,7 +15,7 @@
   "title": "Mirror symmetry of the traces over two nucleon labels, and their range",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-two-block-full-twist-mirror",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/prop-nucleon-word-sector-trace"
   ],
   "proofs": [

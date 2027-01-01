@@ -13,7 +13,7 @@ export default remark({
   uses: [
     "prop:neutral-lepton-fixes-charges",
     "meqou-foundations:prop:split-bundle-levi-sign-involution",
-    "meqou-standard-model:def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
     "meqou-geometry-and-mass:def:mass-identity",
     "meqou-standard-model:def:electron-knot",
     "meqou-standard-model:def:antiparticle-mass-readout",

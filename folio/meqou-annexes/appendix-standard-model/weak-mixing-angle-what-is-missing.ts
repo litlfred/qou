@@ -23,7 +23,7 @@ export default remark({
     "conj:higgs-pair-scale",
     "meqou-foundations:prop:split-bundle-block-neutral-projector",
     "meqou-geometry-and-mass:prop:flat-nonabelian-stokes-on-bring",
-    "prop:weak-triplet-quadratic-extension",
+    "meqou-foundations:prop:adjoint-triplet-quadratic-extension",
     "meqou-foundations:prop:qou-canonical-action",
     "conj:wz-carrier-fibre-surface-mass",
     "ident:two-stage-weinberg-chiral-threshold-rg",

@@ -1036,7 +1036,49 @@
       },
       {
         "field_hash": {
-          "md": "b11e3d529ec2",
+          "md": "4c11993a9b1e",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "59d0c248f35f",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "e919f44f9460514e71a1f230e1e12b4aeb33a37d",
+        "evidence": "Refreshed definition-index.md and volume indices after merging origin/main (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "7391d88f9d60",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5314a5b57e15728fa7cfdafe872e2d7b73ba69f",
+        "evidence": "Refreshed merged files after syncing latest origin/main (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "89b376a20193",
           "ts": "cbecaf7064f6"
         },
         "result": "pass",
@@ -1045,8 +1087,8 @@
           "id": "agent:qou-axp1-a7-move",
           "version": "v1"
         },
-        "reviewed_tree": "9fa6b804c4218b8a49562aab411e53c62fb113fb",
-        "evidence": "Verified moved Vol 0 blocks (renamedFrom, exact original validation marks, full scope incl. 'The index N is selected, not derived') and repointed inbound references under 5-point move-do-not-copy conversion (PR #22338)."
+        "reviewed_tree": "4114ad0e184630492e1fee6f9760ec44b187f24a",
+        "evidence": "Refreshed merged files after syncing latest origin/main (PR #22338)."
       }
     ]
   }
