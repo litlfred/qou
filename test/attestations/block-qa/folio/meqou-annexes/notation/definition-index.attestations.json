@@ -935,6 +935,34 @@
         },
         "reviewed_tree": "c138de1f0b2b5d4b71dea49ce49489adc0da8046",
         "evidence": "Re-attested definition-index.md after clean merge of origin/main (#22385)."
+      },
+      {
+        "field_hash": {
+          "md": "b0d6af9cba9e",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "13b5ecb8293f09245d989ad49ee99a22ddeaac7c",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location after syncing origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "57406e7bb4a6",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f3362f6f8f7ea6554de83440435b038ff5862ad",
+        "evidence": "Refreshed QA hashes after clean merge of origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
       }
     ]
   }

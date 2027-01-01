@@ -22,7 +22,7 @@ The transition features:
 Continuous interpolation between $\bar{\mu} = 1$ and $\bar{\mu} = 0$ is impossible. The Milnor invariant is a concordance invariant and jumps discontinuously. This forces a first-order topological phase transition.
 
 **Color-tube overlap.**
-The three color tubes of :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([color tube parametrisations](#meqou-geometry-and-mass:def:color-tube-coordinates)) possess a transverse scale set by the resolvent separation $|w_k - w_l| \sim |c_r|$. At low density, color tubes of adjacent baryons remain isolated. At density $\rho$, inter-baryon spacing scales as $\rho^{-1/3}$.
+The three color tubes of :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)) possess a transverse scale set by the resolvent separation $|w_k - w_l| \sim |c_r|$. At low density, color tubes of adjacent baryons remain isolated. At density $\rho$, inter-baryon spacing scales as $\rho^{-1/3}$.
 
 When $\rho^{-1/3} \lesssim |c_r|$, adjacent color tubes overlap. A quark in :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} $a$ of baryon $1$ forms a Hopf link with a quark in color tube $b$ of baryon $2$, yielding a [Hopf diquark](#def:hopf-diquark). This inter-baryon Hopf linking disrupts the intra-baryon Borromean structure. Once a quark Hopf-links externally, its internal Borromean triple breaks.
 
