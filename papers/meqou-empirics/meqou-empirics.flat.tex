@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4501,7 +4501,7 @@ where $e_i$ are the levels of the well and $\widetilde E_V$ is their Strutinsky 
 
 Two pieces enter as explicit model premises: the bond range $\bar\lambda_\pi/k$ for a bond of $k$ strands, with $k = 2$ for the production strand pair, and the spin–orbit coupling $C = -(q-1)$. What is assumed beyond them is the shape of the energy itself: a single shared mean-field well, the radius law, the Fermi-gas depth and the Strutinsky average. Why radial placement and not the tetrahedral layer fold: the layer fold already builds shell closures into the placement, so a shell energy on top of it counts the shell twice; radial placement has none of its own, so the shell enters once. With no fitted parameter the well gives shell minima at $28, 50, 82, 126$ at $A = 208$, not at $40$, and $\delta B({}^{208}\mathrm{Pb}) =\allowbreak{} 10.2$ MeV, inside the literature range of $10$ to $14$ MeV. The levels are computed in floating point on a $1/12$ fm grid, an error far below the model's own.
 
-This conjecture is a model premise, not a statement about the algebra: the pion length, $\hbar^2/m$, the Fermi depth and the Strutinsky width enter as physical inputs, so it cannot be proved inside the corpus. The level degeneracies it uses are integer ranks, as occupation numbers must be.
+The Strutinsky average has two selected parameters, its order $4$ (the correction polynomial $\tfrac{15}{8} -\allowbreak{} \tfrac52 x^2 +\allowbreak{} \tfrac12 x^4$) and its width $6/5\,\hbar\omega$; neither is derived from QOU, so every row that rests on this conjecture stays Conditional and names them. The present values also depend on the size of the computation box, a known fault under repair (note \texttt{docs/\allowbreak{}audits/\allowbreak{}2027-\allowbreak{}01-\allowbreak{}01-\allowbreak{}shell-\allowbreak{}smoothing-\allowbreak{}not-\allowbreak{}derived.\allowbreak{}md}, branch \texttt{claude/\allowbreak{}shell-\allowbreak{}smoothing-\allowbreak{}not-\allowbreak{}derived-\allowbreak{}2027-\allowbreak{}01-\allowbreak{}01}). This conjecture is a model premise, not a statement about the algebra: the pion length, $\hbar^2/m$, the Fermi depth and the Strutinsky width enter as physical inputs, so it cannot be proved inside the corpus. The level degeneracies it uses are integer ranks, as occupation numbers must be.
 \end{conjecture}
 
 \begin{proposition}[{The folded Yukawa profile is continuously differentiable and keeps the volume of the ball}]
@@ -6207,8 +6207,6 @@ Binding is $\operatorname{Re}\mathfrak{V}$ and the decay endpoint is $\operatorn
 
 \hyperref[ex:nitrogen-14-threading]{The ${}^{14}\mathrm{N}$/${}^{14}\mathrm{C}$ example} compares two nuclei that share a braid skeleton but decay very differently, and finds the difference in how the strands thread. \hyperref[rem:trace-ratio-interpretation]{The trace-ratio remark} tabulates parent-to-daughter trace ratios for the six verification nuclei.
 
-\hyperref[conj:double-magic-delta-i-bound]{The $\Delta I$ bound} restricts the shell indices of doubly magic isotopes. It is an empirical statement, compared with the known doubly magic nuclei in a \hyperref[tbl:double-magic-delta-i-bound-table1-data]{table}.
-
 \phantomsection\label{ex:nitrogen-14-threading}\phantomsection\label{rem:trace-ratio-interpretation}\begin{table}[htbp]
   \centering
   \caption{Computational results for the trace ratio $\hat{V}^{\mathrm{par}} / \hat{V}^{\mathrm{dau}}$ across the six verification nuclei (${}^{3}\mathrm{H}$, ${}^{14}\mathrm{C}$, ${}^{60}\mathrm{Co}$, ${}^{90}\mathrm{Sr}$, ${}^{137}\mathrm{Cs}$, ${}^{210}\mathrm{Bi}$), showing that the squared ratio spans 10 orders of magnitude.}
@@ -6229,34 +6227,6 @@ ${}^{210}\mathrm{Bi}$ & $\sigma_0$--$\sigma_{83}$ & $271{,}454$ & $6.2 \times 10
 \end{adjustbox}
 \end{table}
 
-\begin{conjecture}[{Empirical double-magic isotopes satisfy $|\Delta i| \leq 1$ across Bring shell indices}]
-  \label{conj:double-magic-delta-i-bound}
-  \blockannot[drafted]{conj:double-magic-delta-i-bound}{QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture}{meqou-empirics/observations/double-magic-delta-i-bound.md}
-  \uses{rem:torus-knot-shell-binding}
-\emph{Let $(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}$ be the Bring shell indices of an isotope's proton and neutron magic numbers. Define $\Delta i := i_N - i_Z$. Then every empirically observed doubly-magic isotope has}
-\[
-  \Delta i \;\in\; \{-1, 0, 1\}.
-\]
-
-\emph{No isotope with $\vert \Delta i\vert  \geq 2$ is doubly-magic.}
-
-The shell indices are those of the \hyperref[rem:torus-knot-shell-binding]{withdrawn torus-knot shell-binding proposal}, whose shell-size rule has no derivation.
-
-\textbf{Empirical data}
-
-See \hyperref[tbl:double-magic-delta-i-bound-table1-data]{Table 1}.
-
-The ten observed doubly-magic isotopes in the table have $\Delta i \in \{-1, 0, 1\}$, and only the proton-rich ${}^{48}\mathrm{Ni}$ has $\Delta i = -1$. No empirical isotope with $\vert \Delta i\vert  \geq 2$ is doubly-magic.
-
-\textbf{Predictions}
-
-\begin{enumerate}
-  \item \textbf{No doubly-magic isotope with $\vert \Delta i\vert  \geq 2$}: Isotopes like $(Z, N) = (20, 50)$ or $(28, 82)$ are not doubly-magic. Empirically, these are far from the valley of stability and decay rapidly.
-  \item \textbf{Heaviest doubly-magic is $(i, j) = (6, 7)$}: Predicts ${}^{208}\mathrm{Pb}$ as the terminus. Empirically confirmed.
-  \item \textbf{The rule allows the symmetric pairs $(6, 6)$ and $(7, 7)$} ($\Delta i = 0$): Excluded by the valley-of-stability dynamical input. These correspond to $A = 164$ and $A = 252$ superheavies, both unstable.
-\end{enumerate}
-\end{conjecture}
-
 \section{Magic numbers and the $k=12$ barrier}
 \label{sec:beta-decay-magic-shells-k12-barrier-bypass}
 \sectionannot{sec:beta-decay-magic-shells-k12-barrier-bypass}
@@ -6265,33 +6235,9 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Post-Wall A
 
 Direct diagonalisation of $H_A(q)$ grows factorially with $A$ and stalls near $k = 12$ strands. This section shows how the magic numbers can be reached anyway, and compares the result with other accounts of nuclear shells.
 
-The section first checks the $\Delta I$ bound of the previous section against data (\hyperref[tbl:double-magic-delta-i-bound-table1-data]{table}). \hyperref[conj:magic-numbers-from-q]{The magic-numbers conjecture} proposes that a Wedderburn-weighted character signal, computed from $q_0$ alone, carries nuclear shell structure. \hyperref[rem:magic-numbers-from-q-computation]{The computation remark} records how the signal was evaluated and how it depends on $q$. A geometric reading as ranks of symmetric lattices in the homology of Bring's surface is not possible: \hyperref[prop:bring-lattice-ranks]{such ranks are divisible by four}, and four of the seven magic numbers are not. \hyperref[rem:k12-barrier-bypass]{The barrier-bypass remark} explains why the matrix computation stops before $k = 12$, and why a homological statement would not meet that limit.
+\hyperref[conj:magic-numbers-from-q]{The magic-numbers conjecture} proposes that a Wedderburn-weighted character signal, computed from $q_0$ alone, carries nuclear shell structure. \hyperref[rem:magic-numbers-from-q-computation]{The computation remark} records how the signal was evaluated and how it depends on $q$. A geometric reading as ranks of symmetric lattices in the homology of Bring's surface is not possible: \hyperref[prop:bring-lattice-ranks]{such ranks are divisible by four}, and four of the seven magic numbers are not. \hyperref[rem:k12-barrier-bypass]{The barrier-bypass remark} explains why the matrix computation stops before $k = 12$, and why a homological statement would not meet that limit.
 
 The rest of the section places the result in context. It covers \hyperref[rem:q-deformed-nuclear-models-comparison]{other $q$-deformed nuclear models}, \hyperref[rem:shell-threading-energy]{the shell threading energy}, and two dictionaries to classical nuclear physics, \hyperref[rem:bw-mass-decomposition-dictionary]{Bethe–Weizsäcker} and \hyperref[rem:strutinsky-from-graded-trace]{Strutinsky}. The claims here are conjectures with their evidence. Nothing new is proved.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Bring shell-index pairs $(i_Z, i_N)$ and shell-gap differences $\Delta i$ of empirical doubly magic isotopes}
-  \label{tbl:double-magic-delta-i-bound-table1-data}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l c c c c}
-\toprule
-Isotope & $Z$ & $N$ & $(i_Z, i_N)$ & $\Delta i$ \\
-\midrule
-${}^{4}\mathrm{He}$ & 2 & 2 & $(1, 1)$ & $0$ \\
-${}^{16}\mathrm{O}$ & 8 & 8 & $(2, 2)$ & $0$ \\
-${}^{40}\mathrm{Ca}$ & 20 & 20 & $(3, 3)$ & $0$ \\
-${}^{48}\mathrm{Ca}$ & 20 & 28 & $(3, 4)$ & $1$ \\
-${}^{48}\mathrm{Ni}$ & 28 & 20 & $(4, 3)$ & $-1$ \\
-${}^{56}\mathrm{Ni}$ & 28 & 28 & $(4, 4)$ & $0$ \\
-${}^{78}\mathrm{Ni}$ & 28 & 50 & $(4, 5)$ & $1$ \\
-${}^{100}\mathrm{Sn}$ & 50 & 50 & $(5, 5)$ & $0$ \\
-${}^{132}\mathrm{Sn}$ & 50 & 82 & $(5, 6)$ & $1$ \\
-${}^{208}\mathrm{Pb}$ & 82 & 126 & $(6, 7)$ & $1$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
 
 \begin{conjecture}[{Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure}]
   \label{conj:magic-numbers-from-q}
@@ -8048,7 +7994,7 @@ Each entry in the registry below carries one of three epistemic tags:
 Experimental Frontier & Target Observable(s) & Epistemic Status & Core Zero-Fit Commitment & Decisive Referees \\
 \midrule
 Long-baseline oscillations & $(\theta_{23}\text{-octant},\;\delta_{\mathrm{CP}})$, $\nu_e$ appearance & Blind prediction & Rigid anti-correlated binary pair with $\sin\delta_{\mathrm{CP}} < 0$ and $+22.5\%$ appearance split & DUNE \cite{abi-dune2020}, Hyper-K \cite{abe-hyperk2018} \\
-Exotic nuclear masses & $B(Z,N)$, $\Delta(Z,N)$, $S_{2n}$, $S_{2p}$, drip lines & Blind ($64$ unmeasured isotopes) & Frozen mass table across $Z=20$–$82$; drip lines ${}^{60}\mathrm{Ca}$, ${}^{88}\mathrm{Ni}$, ${}^{174}\mathrm{Sn}$, ${}^{262}\mathrm{Pb}$; $N=126$ peak & FRIB / LEBIT \cite{ringle2013-lebit}, RIKEN \cite{tarasov2018-60ca} \\
+Exotic nuclear masses & $B(Z,N)$, $\Delta(Z,N)$, $S_{2n}$, $S_{2p}$, drip lines & Blind ($64$ unmeasured isotopes; comparison only, imported Strutinsky smoothing) & Frozen mass table across $Z=20$–$82$; drip lines ${}^{60}\mathrm{Ca}$, ${}^{88}\mathrm{Ni}$, ${}^{174}\mathrm{Sn}$, ${}^{262}\mathrm{Pb}$; $N=126$ peak & FRIB / LEBIT \cite{ringle2013-lebit}, RIKEN \cite{tarasov2018-60ca} \\
 Reactor neutrinos and mass triad & Mass ordering, $r_{\mathrm{inv}}$, $\sin^2\theta_{12}$, $\sum m_\nu$, $\vert m_{\beta\beta}\vert $ & Assumed ordering; conditional ratio; selected mixing branches & Normal ordering (assumed); $\Delta m_{21}^2/\Delta m_{31}^2 =\allowbreak{} r_{\mathrm{inv}}^2 =\allowbreak{} \bigl(16\tanh^2(\ln q_0)\bigr)^2 =\allowbreak{} 0.029907$; $\sin^2\theta_{12} \in \{0.2991, 0.2963\}$ & JUNO \cite{an-juno2016}, KATRIN \cite{katrin2024} \\
 Optical nuclear clock & Coupled $\delta\alpha/\alpha$, $\delta\mu/\mu$, $\delta X_q/X_q$ drift & Blind / active precision test & Locked ratios $R_{\mu/\alpha} = +3.0599$ and $R_{X_q/\alpha} = -3.0293$ & ${}^{229}\mathrm{Th}$ \cite{zhang2024-th229,tiedau2024-th229}, $\mathrm{Yb}^+$ \cite{filzinger2023-yb-clock} \\
 Strong-CP and neutron EDM & $\bar\theta_{\mathrm{QCD}}$, $\vert d_n\vert $ & Blind (null prediction) & Tree-level $\bar\theta_{\mathrm{QCD}} = 0$ without an axion; radiative floor $\vert d_n\vert  \le\allowbreak{} 5.4 \times 10^{-31}\;e\cdot\mathrm{cm}$ & n2EDM at PSI \cite{ayres2021-n2edm,abel2020-nedm} \\
@@ -8103,6 +8049,8 @@ Across terrestrial and solar matter environments, the exact Naumov--Harrison--Sc
 The Facility for Rare Isotope Beams (FRIB) and its Low-Energy Beam and Ion Trap (LEBIT) Penning-trap mass spectrometer \cite{ringle2013-lebit}, together with multi-reflection time-of-flight devices and RIKEN BigRIPS, where new neutron-rich isotopes such as ${}^{60}\mathrm{Ca}$ were discovered \cite{tarasov2018-60ca}, are actively measuring previously unmeasured, short-lived rare isotopes toward the neutron and proton drip lines and along the rapid neutron-capture ($r$-process) waiting-point corridors \cite{sneden2008-rprocess}. Because the zero-fit closed-$T_d$ tetrahedral-network binding engine reproduces the $2{,}542$ experimentally measured nuclides in AME2020 \cite{ame2020,ame2020tables} to a median binding-energy error of $0.434\%$ (median rest-mass error $48.2\;\mathrm{ppm}$) with zero fitted nuclear parameters, extending the same evaluator to unmeasured nuclides gives a blind test on a one-to-three-year experimental cycle.
 
 \subparagraph{Frozen Blind Catalog Against AME2020}
+
+\textbf{Status: comparison only, not derived.} Every mass in this catalog passes through a Strutinsky shell correction of order $4$ with width $6/5\,\hbar\omega_0$. Both numbers are imported from the standard Strutinsky method, not derived from QOU, so each value carries two selected parameters and no derivation may cite it. The catalog is kept frozen as a comparison against future measurements; a hit or a miss tests that imported smoothing together with the model.
 
 Every nuclide listed below is partitioned strictly against AME2020 \cite{ame2020,ame2020tables} into either \textbf{absent from AME2020} (neither measured nor systematically extrapolated) or \textbf{extrapolated only (\texttt{\#})} (never directly measured in AME2020). Across eleven target isotopic chains ($Z = 20$ through $Z = 82$), the frozen catalog locks $64$ unmeasured isotopes ($33$ absent from AME2020 and $31$ systematic \texttt{\#} extrapolations), evaluated using the self-consistent model atomic mass unit $u_{\mathrm{QOU}} =\allowbreak{} M_{\mathrm{QOU}}({}^{12}\mathrm{C})/12 =\allowbreak{} 931.8266\;\mathrm{MeV}$ so that no AME2020 mass enters any prediction.
 

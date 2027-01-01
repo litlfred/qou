@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/89307ae2511d9905de811958fb1c92584c7e5499}{\texttt{89307ae25}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1332,7 +1332,7 @@ This section uses \emph{The Mass Endomorphism} and \emph{Mechanics of the Aether
 
 Leptons are the matter particles that feel no strong force. There are three charged leptons, the electron, the muon and the tau, which are copies of one another differing in mass, and the neutrinos, which carry no electric charge. The three copies belong to the three \emph{generations} of matter. In this paper a charged lepton is a three-strand braid word whose closure is a two-component link, and the generation is its linking number: 1, 2 or 3.
 
-Below, the definitions give the lepton words and say how a mass is read from them: \hyperref[def:labelled-mass-trace]{the labelled mass} carries colour and weak labels on each strand, \hyperref[def:sector-labelled-mass]{the sector mass} splits it by the $u$/$d$ weights, and \hyperref[def:antiparticle-mass-readout]{the antiparticle readout} reads the mass of an antiparticle from its mirror picture at $q^{-1}$. \hyperref[rem:archimedean-leptons]{A remark} separates electrons from muons by the Reeb degree, and \hyperref[prop:electron-anomalous-moment-sum-rule]{a proposition} proves the Compton sum-rule integral used for the electron's anomalous moment.
+Below, the definitions give the lepton words and say how a mass is read from the trace of a word: \hyperref[def:labelled-mass-trace]{the labelled mass} carries colour and weak labels on each strand, \hyperref[def:sector-labelled-mass]{the sector mass} splits it by the $u$/$d$ weights, and \hyperref[def:antiparticle-mass-readout]{the antiparticle readout} reads the mass of an antiparticle from its mirror picture at $q^{-1}$. \hyperref[rem:archimedean-leptons]{A remark} separates electrons from muons by the Reeb degree, and \hyperref[prop:electron-anomalous-moment-sum-rule]{a proposition} proves the Compton sum-rule integral used for the electron's anomalous moment.
 
 \begin{definition}[{Lepton}]
   \label{def:lepton}
@@ -1439,7 +1439,7 @@ where $\mathfrak m$ is the mass. Both equalities are proved over every commutati
 \end{definition}
 
 \phantomsection\label{prose:pd-muon-tau-guide}
-The muon and the tau are the heavier copies of the electron: the same charge, more mass, and they decay quickly. Their words close to torus links that wind twice and three times, so their linking numbers are 2 and 3, the second and third generations. Each word is one stabilisation of a two-strand word, the $W$ word for the muon and the $Z$ word for the tau, so each shares its link with a weak boson.
+The muon and the tau are the heavier copies of the electron: the same charge, more mass, and they decay quickly. Their words close to torus links that wind twice and three times, so their linking numbers are 2 and 3, the second and third generations. Each word is one stabilisation of a two-strand word, the $W$ word for the muon and the $Z$ word for the tau, so each shares its link with a weak boson. The larger masses are not read from the trace of these words, which for $q > 1$ gets smaller from the electron to the muon to the tau. They are read by two separate rules, N5 of the named choices.
 
 \begin{definition}[{Muon}]
   \label{def:muon}
@@ -4522,121 +4522,10 @@ The confinement word $\mathcal{B}_3 \cdot C(f_1, f_2; \sigma_0) \cdot C(f_1, f_3
 \end{enumerate}
 \end{definition}
 
-\phantomsection\label{rem:confinement-layer-operator-selection}\phantomsection\label{rem:nucleon-from-photons-summary}\begin{proposition}[{Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality}]
-  \label{prop:rj-canonical-inner-product}
-  \blockannot[compiled]{prop:rj-canonical-inner-product}{QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form}{meqou-standard-model/knots-particles-confinement/rj-canonical-inner-product.md}
-  \uses{meqou-geometry-and-mass:prop:cohomological-embedding}
-The Markov trace on the Iwahori–Hecke algebra $H_r(q)$ induces a canonical bilinear form on the representation ring $R(H_r(q))$ via Schur orthogonality. The form is degenerate, and it is non-degenerate on the span of the classes with at most two rows.
-
-\textbf{Statement}
-
-\emph{Let $H_r(q)$ be the Iwahori–Hecke algebra on $r$ strands with parameter $q \neq 0$ not a root of unity. Let $R(H_r(q)) =\allowbreak{} \bigoplus_{\lambda \vdash r} \mathbb{Z} \cdot [\lambda]$ be its representation ring.}
-
-\textbf{(i)} \emph{The Markov trace $\mathrm{tr}_M \colon H_r(q) \to\allowbreak{} \mathbb{Q}(q)$ uses the canonical Markov parameter $z = q^3/(q^2+1) = q^2/[2]_q$. It descends to a bilinear form on $R(H_r(q))$:}
-\[
-  \langle [\lambda], [\mu] \rangle_{\mathrm{RJ}}
-  = 
-  d_\lambda(q) \cdot \delta_{\lambda\mu},
-\]
-
-\emph{where $d_\lambda(q) =\allowbreak{} \prod_{\Box \in \lambda} \frac{[2 + c(\Box)]_q}{[h(\Box)]_q}$ is the $U_q(\mathfrak{sl}_2)$ quantum dimension of $V_\lambda$. Here $c(\Box)$ is the content and $h(\Box)$ the hook length (arm $+$ leg $+ 1$) of cell $\Box$ in the Young diagram $\lambda$, and $[n]_q = (q^n - q^{-n})/(q - q^{-1})$. The Markov block weights are $w_\lambda =\allowbreak{} \mathrm{tr}_M(p_\lambda) =\allowbreak{} d_\lambda(q)/[2]_q^{\,r}$ for a minimal idempotent $p_\lambda$. Because $d_\lambda = 0$ whenever $\lambda$ has more than two rows, the form is degenerate: its radical is spanned by the classes $[\lambda]$ with more than two rows, and it is non-degenerate on the span of the classes with at most two rows.}
-
-\textbf{(ii)} \emph{The form is the one induced by the Markov trace on minimal idempotents:}
-\[
-  \langle [\lambda], [\mu] \rangle_{\mathrm{RJ}}
-  =
-  [2]_q^{\,r} \, \mathrm{tr}_M\!\bigl(p_\lambda \, p_\mu\bigr)
-  =
-  d_\lambda(q) \cdot \delta_{\lambda\mu},
-\]
-
-\emph{which does not depend on the choice of minimal idempotents, since conjugate idempotents have equal trace and $p_\lambda p_\mu = 0$ for $\lambda \neq \mu$. Equivalently $[2]_q^{\,r}\,\mathrm{tr}_M(x) =\allowbreak{} \sum_{\lambda \vdash r} d_\lambda(q)\, \chi_\lambda(x)$ for $x \in H_r(q)$. The Markov trace with $\mathrm{tr}_M(1) = 1$ is unique for a given $z$, so the form is determined by $z$ alone. Diagonality in the irrep basis does not by itself determine the form: a diagonal form that vanishes on the classes with more than two rows still has one free entry for each class with at most two rows, and the normalisation $\mathrm{tr}_M(1) = 1$ fixes only one combination of them.}
-
-\textbf{(iii)} \emph{Let $\gamma =\allowbreak{} \sigma_1 \cdots \sigma_{r-1}$, so that $\gamma^r = \Delta^2$ is the full twist, which acts on $V_\lambda$ by $\theta_\lambda = q^{2 c_\lambda}$, where $c_\lambda$ is the content sum of $\lambda$. For $s \geq 1$ with $\gcd(r,s) = 1$ the torus knot $\tau(r,s)$ is the closure of $\gamma^s$, and its trace is given by the Rosso–Jones formula:}
-\[
-  [2]_q^{\,r} \, \mathrm{tr}_M\!\bigl(\gamma^{s}\bigr)
-  =
-  \sum_{j=0}^{r-1} (-1)^{j} \, d_{(r-j,1^j)}(q) \, \theta_{(r-j,1^j)}^{\,s/r}
-  =
-  [r+1]_q \, q^{s(r-1)} - [r-1]_q \, q^{s(r-3)}.
-\]
-
-\emph{The sum runs over the hooks $(r-j, 1^j)$, and the signs $(-1)^j$ are the coefficients of the Adams operation $\psi^r$ applied to the fundamental representation. Since $c_{(r-j,1^j)} = r(r-1-2j)/2$, each exponent $2 s c_\lambda / r = s(r-1-2j)$ is an integer. Only $j = 0, 1$ contribute, because $d_\lambda = 0$ for every hook with more than two rows. The unknot-normalised invariant $[2]_q^{\,r-1} \, q^{-2s(r-1)} \, \mathrm{tr}_M(\gamma^s)$ is the Jones polynomial of $\tau(r,s)$ at $t = q^{-2}$.}
-\end{proposition}
-
-\begin{proof}[{Proof of Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality}]
-  \label{prf:rj-canonical-inner-product}
-  \blockannot[drafted]{prf:rj-canonical-inner-product}{}{meqou-standard-model/knots-particles-confinement/rj-canonical-inner-product-proof.md}
-  \uses{prop:rj-canonical-inner-product, meqou-geometry-and-mass:rem:markov-z-reconciliation, meqou-foundations:thm:jones-markov-trace, meqou-geometry-and-mass:prop:markov-trace-recursive-reducer}
-The idea is that a trace on a semisimple algebra is nothing more than a choice of one weight per block. For generic $q$ (not a root of unity) the Hecke algebra $H_r(q)$ splits into matrix blocks indexed by partitions $\lambda \vdash r$, so the Markov trace is a weighted sum of the irreducible characters. All three parts read off those weights. Part (i) computes them, part (ii) says the form they define is intrinsic but is not pinned down by diagonality alone, and part (iii) evaluates the trace on the powers of $\gamma$, in a model where $\gamma$ is almost a rotation.
-
-\textbf{(i) The weights and the radical.} The form is defined by its values $d_\lambda\,\delta_{\lambda\mu}$ on classes; what has to be proved is that the Markov trace produces these values. In a matrix block every linear functional that vanishes on commutators is a multiple of the matrix trace, so $\mathrm{tr}_M =\allowbreak{} \sum_\lambda w_\lambda\,\chi_\lambda$ with $w_\lambda =\allowbreak{} \mathrm{tr}_M(p_\lambda)$ for a minimal idempotent $p_\lambda$ of the block. The weights depend on $z$ through Ocneanu's formula (Markov trace, Markov parameter reconciliation). At $z = q^3/(q^2+1)$ the framing ratio $z/(z - (q - q^{-1}))$ equals $q^4$, and the formula becomes a product over the cells $(i, j)$ of $\lambda$, rows and columns counted from $0$, with $c = j - i$ and $h$ the hook length:
-\[
-  w_\lambda = \prod_{(i,j) \in \lambda} \frac{q^{2i}\,(q^{4 + 2c} - 1)}{(q^2 + 1)\,(q^{2h} - 1)}
-  = \prod_{(i,j) \in \lambda} \frac{q^{\,i + j + 1 - h}}{[2]_q}\,\frac{[2 + c]_q}{[h]_q} .
-\]
-The powers $q^{\,i+j+1-h}$ multiply to $1$, because the hook lengths of $\lambda$ and the numbers $i + j + 1$ have the same sum over the cells. So $w_\lambda =\allowbreak{} d_\lambda(q)/[2]_q^{\,r}$.
-
-The hook--content formula explains the radical. In a partition with at least three rows, the first cell of the third row has content $-2$, so its factor $[2 + c(\Box)]_q = [0]_q = 0$ and $d_\lambda = 0$. In a partition with at most two rows every content is at least $-1$, so every factor $[2 + c(\Box)]_q$ and every hook $[h(\Box)]_q$ is a nonzero quantum integer for $q$ not a root of unity, and $d_\lambda \neq 0$. Hence the form $\langle[\lambda], [\mu]\rangle =\allowbreak{} d_\lambda\,\delta_{\lambda\mu}$ has radical spanned by the classes with more than two rows and is non-degenerate on the classes with at most two rows. This is the Schur--Weyl picture: the fibre is the two-dimensional fundamental of $U_q(\mathfrak{sl}_2)$, so only partitions with at most two rows occur in its tensor powers.
-
-\textbf{(ii) The form from idempotents, and what fixes it.} Minimal idempotents in different blocks multiply to zero, and $p_\lambda^2 = p_\lambda$, so $[2]_q^{\,r}\,\mathrm{tr}_M(p_\lambda p_\mu) =\allowbreak{} [2]_q^{\,r}\,w_\lambda\,\delta_{\lambda\mu} =\allowbreak{} d_\lambda\,\delta_{\lambda\mu}$. Any two minimal idempotents in the same block are conjugate, and a trace is constant on conjugacy classes, so the value does not depend on the choice. Writing $x$ block by block gives the equivalent form $[2]_q^{\,r}\,\mathrm{tr}_M(x) =\allowbreak{} \sum_\lambda d_\lambda(q)\,\chi_\lambda(x)$.
-
-For a fixed $z$ the Markov trace with $\mathrm{tr}_M(1) = 1$ is unique (recursive reducer): every element of $H_r(q)$ is a combination of words containing $\sigma_{r-1}$ at most once, and the Markov property $\mathrm{tr}_M(x\,\sigma_{r-1}) =\allowbreak{} z\,\mathrm{tr}_M(x)$ then determines it inductively on $r$. So the form is determined by $z$. Diagonality is a much weaker condition. A form that is diagonal in the irreducible classes, and zero on those with more than two rows, still has one free entry for each remaining class, and the normalisation $\mathrm{tr}_M(1) = 1$ is a single linear condition. At $r = 4$ there are three such classes, $(4)$, $(3,1)$ and $(2,2)$, so the normalised diagonal forms make a two-parameter family. The same happens for every $r \geq 2$: if $\lambda \neq \mu$ are classes with at most two rows, of dimensions $f^\lambda$ and $f^\mu$, adding $f^\mu$ to the entry of $\lambda$ and subtracting $f^\lambda$ from the entry of $\mu$ keeps the value at $1$. Diagonality and normalisation therefore do not single out the Rosso--Jones form; the Markov property does.
-
-\textbf{(iii) Torus knots.} The torus knot $\tau(r, s)$, $\gcd(r, s) = 1$, is the closure of $\gamma^s$, that is, $r$ strands turned $s$ times by the angle $2\pi/r$, and $\gamma^r$ is the full twist $\Delta^2$. The rest is a computation of traces. The element $\gamma^r$ is the product of the Jucys--Murphy elements $J_1 = 1$, $J_{k+1} =\allowbreak{} \sigma_k J_k \sigma_k =\allowbreak{} \sigma_k \cdots \sigma_1 \sigma_1 \cdots \sigma_k$ of $H_r(q)$. To see this, write $\gamma_r$ for $\gamma$ and $\gamma_{r-1} =\allowbreak{} \sigma_1 \cdots \sigma_{r-2}$. The braid relations give $\sigma_{i+1} \gamma_r =\allowbreak{} \gamma_r \sigma_i$ for $i \leq r - 2$. By induction on $j \leq r - 1$ it follows that $\gamma_r^{\,j} =\allowbreak{} \gamma_{r-1}^{\,j}\, \sigma_{r-1} \sigma_{r-2} \cdots \sigma_{r-j}$, since $\sigma_{r-1} \cdots \sigma_{r-j}\, \gamma_r =\allowbreak{} \gamma_r\, \sigma_{r-2} \cdots \sigma_{r-j-1}$ and $\gamma_r =\allowbreak{} \gamma_{r-1} \sigma_{r-1}$. For $j = r - 1$ one more factor $\gamma_r$ gives $\gamma_r^{\,r} =\allowbreak{} \gamma_{r-1}^{\,r-1}\, J_r$, and induction on $r$ finishes the proof. In the seminormal basis of $V_\lambda$, indexed by standard tableaux, the $k$-th of them is diagonal with entry $q^{2c}$, where $c$ is the content of the cell holding $k$. The product runs over every cell once, so $\gamma^r$ acts by the scalar $\theta_\lambda = q^{2c_\lambda}$.
-
-For the trace of $\gamma^s$, part (ii) lets us choose the model. The $R$-matrix representation of $H_r(q)$ on $V^{\otimes r}$, with $V$ two-dimensional, carries the quantum trace, the trace weighted by $q^{-1}$ for each $0$ and $q$ for each $1$. The weighted partial trace of the $R$-matrix over the last factor is the scalar $q^2$, and that of the identity is $[2]_q$, so after normalisation the quantum trace has the Markov property with $z = q^2/[2]_q$. By uniqueness it is the Markov trace. Splitting $V^{\otimes r}$ by the number $m$ of ones in a basis state, and writing $T_m(x)$ for the plain trace of $x$ on that weight space, this says
-\[
-  [2]_q^{\,r}\,\mathrm{tr}_M(x) = \sum_{m=0}^{r} q^{2m - r}\, T_m(x).
-\]
-
-On the two extreme weight spaces each generator acts by $q$, so $T_0(\gamma^s) =\allowbreak{} T_r(\gamma^s) =\allowbreak{} q^{s(r-1)}$. The other weight spaces are compared through the raising operator $E$ of $U_q(\mathfrak{sl}_2)$. The braid $\gamma$ moves the last letter to the front, so it is close to a cyclic rotation of the letters. Write a basis state as $c \cdot x$, with $x$ its last letter, and let $c$ have $a$ zeros and $b$ ones. Since each generator either passes a letter or exchanges a $1$ for a $0$,
-\[
-  \gamma(c \cdot 0) = q^{a}\,(0 \cdot c), \qquad
-  \gamma(c \cdot 1) = q^{b}\,(1 \cdot c) + (q - q^{-1}) \sum_{j :\, c_j = 0} q^{\,u_j + v_j}\,(0 \cdot c^{(j)}),
-\]
-where $c^{(j)}$ is $c$ with its $j$-th letter changed to $1$, $u_j$ is the number of ones to the right of $j$ in $c$, and $v_j$ the number of zeros to its left. Define two weighted rotations and an operator that lowers the weight by one:
-\[
-\begin{aligned}
-  \rho(c \cdot 0) &= q^{a}\,(0 \cdot c), & \rho(c \cdot 1) &= q^{b-2}\,(1 \cdot c), \\
-  \rho'(c \cdot 0) &= q^{a-2}\,(0 \cdot c), & \rho'(c \cdot 1) &= q^{b}\,(1 \cdot c), \\
-  K(c \cdot 0) &= 0, & K(c \cdot 1) &= (q - q^{-1})\,q^{a-1}\,(0 \cdot c).
-\end{aligned}
-\]
-The raising operator $E$ changes one $0$ to a $1$ in all possible ways, with a factor $q$ for each $1$ and $q^{-1}$ for each $0$ to its right. Then
-\[
-  \gamma = \rho + E K, \qquad \rho E = E \rho', \qquad K E = \gamma - \rho'.
-\]
-Each identity is checked on $c \cdot 0$ and $c \cdot 1$. For the first, $E$ applied to $0 \cdot c$ either changes the new front letter, which adds $(q - q^{-1})q^{b-1}$ to $q^{b-2}$ and gives $q^b$, or changes a zero of $c$, which gives the sum over $j$. The third is the same count in the other order. For the second, take first a letter of $c$ that is raised: moving $x$ from its right to its left changes the factor in $E$ by $q$ or $q^{-1}$, and the changed count $a$ or $b$ gives the same factor once more, which together is the ratio $q^{\pm 2}$ between $\rho$ and $\rho'$. If instead a final $0$ is raised, both sides give $q^{b-2}\,(1 \cdot c)$.
-
-The three identities give $\gamma E =\allowbreak{} E\rho' +\allowbreak{} E(\gamma -\allowbreak{} \rho') =\allowbreak{} E\gamma$ and $\rho^s E = E\rho'^s$. Put $K_0 = 0$ and $K_{s+1} = K\rho^s + \gamma K_s$. Then, by induction on $s$,
-\[
-  \gamma^s = \rho^s + E K_s, \qquad K_s E = \gamma^s - \rho'^s .
-\]
-Since $E K_s$ on weight $m + 1$ and $K_s E$ on weight $m$ have the same trace,
-\[
-  T_{m+1}(\gamma^s) - T_{m+1}(\rho^s) = T_m(\gamma^s) - T_m(\rho'^s).
-\]
-A weighted rotation raised to the power $s$ has a nonzero diagonal entry only at a state fixed by rotation through $s$ places. When $\gcd(r, s) = 1$ such a state is constant, so $\rho^s$ and $\rho'^s$ have trace zero on every weight $0 < m < r$. Hence $T_m(\gamma^s)$ is the same for all these $m$, and the step from $m = 0$ gives its value. On the state with all letters $0$, $a = r - 1$ and $\rho'$ acts by $q^{r-3}$, so the value is $q^{s(r-1)} -\allowbreak{} T_0(\rho'^s) =\allowbreak{} q^{s(r-1)} -\allowbreak{} q^{s(r-3)}$. Summing over $m$, with $\sum_{m=0}^{r} q^{2m-r} = [r+1]_q$ and $\sum_{m=1}^{r-1} q^{2m-r} = [r-1]_q$,
-\[
-  [2]_q^{\,r}\,\mathrm{tr}_M(\gamma^s) = [r+1]_q\,q^{s(r-1)} - [r-1]_q\,q^{s(r-3)}.
-\]
-
-This is the signed sum over hooks. The hook $(r-j, 1^j)$ has $2c_\lambda = r(r-1-2j)$, so $\theta_\lambda^{s/r} =\allowbreak{} q^{s(r-1-2j)}$ has an integer exponent. By part (i) only the hooks with at most two rows have $d_\lambda \neq 0$. For $j = 0$ the partition $(r)$ has $d = [r+1]_q$ and exponent $s(r-1)$. For $j = 1$ the partition $(r-1, 1)$ has $d = [r-1]_q$, sign $-1$ and exponent $s(r-3)$. These are the two terms above. In this form the result is the theorem of Rosso and Jones \cite{rosso-jones1993}, whose signs come from the $r$-th Adams operation on the fundamental representation.
-
-The signs can be seen on characters. Let $s_\lambda$ be the Schur function of $\lambda$ in $N$ variables, the character of the irreducible representation $\lambda$ of $\mathrm{GL}_N$. The Adams operation $\psi^r$ replaces each variable by its $r$-th power, so it takes the fundamental character $x_1 + \dots + x_N$ to $x_1^r + \dots + x_N^r$, and
-\[
-  x_1^r + \dots + x_N^r = \sum_{j=0}^{r-1} (-1)^j\, s_{(r-j,1^j)}(x_1, \dots, x_N).
-\]
-To prove this, multiply the left side by the alternant $a_\delta = \det(x_i^{N-k})_{i,k}$. Each power $x_i^r$ raises the exponent of $x_i$ by $r$, so the product is the sum of the alternants in which one exponent of $\delta = (N-1, \dots, 1, 0)$ is raised by $r$. If the raised exponent equals another one, two columns agree and the alternant is $0$. Otherwise it has moved past $j$ others, and sorting the columns gives the sign $(-1)^j$. The sorted exponents are $\delta + (r-j, 1^j)$, so the alternant is $(-1)^j a_\delta\, s_{(r-j,1^j)}$, and $a_\delta$ cancels. The hooks are therefore the only partitions that occur, each with coefficient $\pm 1$.
-
-Multiplying by the unknot and framing normalisation $[2]_q^{-1}\,q^{-2s(r-1)}$ gives $t^{(r-1)(s-1)/2}\,(1 -\allowbreak{} t^{r+1} -\allowbreak{} t^{s+1} +\allowbreak{} t^{r+s})/(1 -\allowbreak{} t^2)$ at $t = q^{-2}$, which is the Jones polynomial of $\tau(r, s)$ \cite{jones1987}. As a check, $r = 2$, $s = 3$ gives the trefoil polynomial $t + t^3 - t^4$.
-\end{proof}
-
-\begin{proposition}[{Knot operator selection via Frobenius dual (the demand–supply pairing)}]
+\phantomsection\label{rem:confinement-layer-operator-selection}\phantomsection\label{rem:nucleon-from-photons-summary}\begin{proposition}[{Knot operator selection via Frobenius dual (the demand–supply pairing)}]
   \label{prop:knot-operator-selection}
   \blockannot[compiled]{prop:knot-operator-selection}{QOU.Archimedean.KnotOperatorSelection.knot_operator_selection_iii}{meqou-standard-model/knots-particles-confinement/knot-operator-selection.md}
-  \uses{prop:rj-canonical-inner-product, def:breit-wheeler-pair-production}
+  \uses{meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form, def:breit-wheeler-pair-production}
 \emph{Let $H_3(q)$ be the Hecke algebra on three strands at a real parameter $q$, with the canonical Markov trace $\mathrm{tr}_M$ at $z = q^3/(q^2+1)$ and the normal-form basis $\{b_i\} =\allowbreak{} \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}$, whose elements are read as the channels $\gamma, \sigma_0, \sigma_1, L_+\allowbreak{}, L_-\allowbreak{}, e^-\allowbreak{}$. For a state $K = \sum_i c_i b_i$, positive coefficients $c_i > 0$ are supply (channels the state provides) and negative coefficients $c_i < 0$ are demand (channels the state requires from its partner). Let $G_{ij} = \mathrm{tr}_M(b_i b_j)$ be the Gram matrix of the Frobenius pairing $\langle K_1, K_2 \rangle_F =\allowbreak{} \mathrm{tr}_M(K_1 \cdot K_2)$. Then:}
 
 \begin{enumerate}
@@ -4652,7 +4541,7 @@ The channel decomposition of the mediating endomorphism and the multi-channel re
 \begin{proof}[{Proof of Knot operator selection via Frobenius dual}]
   \label{prf:knot-operator-selection}
   \blockannot[drafted]{prf:knot-operator-selection}{}{meqou-standard-model/knots-particles-confinement/knot-operator-selection-proof.md}
-  \uses{prop:knot-operator-selection, prop:rj-canonical-inner-product, meqou-foundations:def:frobenius-pairing, meqou-geometry-and-mass:def:frobenius-dual-h3, def:demand-profile}
+  \uses{prop:knot-operator-selection, meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form, meqou-foundations:def:frobenius-pairing, meqou-geometry-and-mass:def:frobenius-dual-h3, def:demand-profile}
 The statement is linear algebra for a symmetric pairing with a one-dimensional kernel. The structural reason for the kernel is that, for generic $q$, the Hecke algebra is a direct sum of matrix blocks and the Markov trace is a weighted sum of their characters; the kernel is the block whose Markov weight is zero.
 
 The Frobenius pairing $\langle a, b\rangle_F =\allowbreak{} \mathrm{tr}_M(ab)$ has Gram matrix $G_{ij} = \mathrm{tr}_M(b_i b_j)$ on the normal-form basis of $H_3(q)$. Its kernel is the set of elements $x$ with $\mathrm{tr}_M(xy) = 0$ for all $y$. In a semisimple algebra this is the sum of the blocks on which the trace weight vanishes. At $z = q^3/(q^2+1)$ the only such block for $H_3(q)$ is the one-dimensional sign block $(1^3)$, because $d_{(1^3)} = 0$, and it is spanned by the $q$-antisymmetriser $v = (-q^3, q^2, q^2, -q, -q, 1)$. So $\det G = 0$ for every $q$, and the kernel is exactly the line through $v$. The same conclusion can be read off the matrix directly: $Gv = 0$, and the leading $5 \times 5$ minor of $G$ has determinant $-(q^4+\allowbreak{}1)(q^2-\allowbreak{}q+\allowbreak{}1)^4(q^2+\allowbreak{}q+\allowbreak{}1)^4/(q^2+\allowbreak{}1)^{10}$, which has no real zero, so $G$ has rank exactly $5$. The rank count also gives the kernel directly: a kernel vector with last coordinate $0$ would be a kernel vector of the invertible $5 \times 5$ minor, hence zero, so every kernel vector is its last coordinate times $v$.
@@ -5604,7 +5493,7 @@ The nucleon derivation confines three quarks with the Borromean word $\mathcal{B
 
 The Brunnian proposition proves that removing any one component of the Borromean rings leaves the two-component unlink, through Reidemeister and Markov moves on the closed braid; \hyperref[rem:borromean-topological-confinement]{the inseparability remark} reads this as three-body binding without pairwise linking. The \hyperref[def:typed-crossing-operator]{typed crossing operator} attaches quark flavours to the crossings, and the \hyperref[def:nucleon-hecke-element]{nucleon Hecke element} multiplies $\mathcal{B}_3$ by the typed crossings of the three quark pairs. Two propositions then bound what an observable of this element can see. \hyperref[prop:colour-factor-nucleon-blind]{Colour blindness} proves that adding a colour factor to the strands cannot separate neutron from proton, since their weighted traces differ only by $q^2$. \hyperref[prop:nucleon-block-spectral-coordinates]{The spectral-coordinates proposition} proves that a nucleus trace depends on each nucleon block only through a scalar and the trace and determinant of a $2 \times 2$ matrix, and derives linear relations among the block traces.
 
-The last part concerns statistics and shells. \hyperref[prop:fermion-boson-knot-link]{The component count} proves that $T(2,n)$ is a knot for odd $n$ and a two-component link for even $n$; the \hyperref[prop:winding-form]{winding form} attaches to an oriented closed braid a matrix coefficient whose torus weight is the winding, and the \hyperref[prop:winding-eigenforms]{eigenform proposition} proves that it is a sum of particles of that weight. \hyperref[rem:fermion-boson-weight]{So} knots give fermions and antiparallel links give bosons in this family. \hyperref[conj:shell-transition-knot]{The shell-transition conjecture} obtains the nuclear magic numbers from oscillator shells with one lowered sub-shell from level $N = 3$ on; the conjecture is that the three strands of the Borromean baryon set this threshold.
+The last part concerns statistics and shells. \hyperref[prop:fermion-boson-knot-link]{The component count} proves that $T(2,n)$ is a knot for odd $n$ and a two-component link for even $n$; the winding form attaches to an oriented closed braid a matrix coefficient whose torus weight is the winding, and the \hyperref[prop:winding-eigenforms]{eigenform proposition} proves that it is a sum of particles of that weight. \hyperref[rem:fermion-boson-weight]{So} knots give fermions and antiparallel links give bosons in this family. \hyperref[conj:shell-transition-knot]{The shell-transition conjecture} obtains the nuclear magic numbers from oscillator shells with one lowered sub-shell from level $N = 3$ on; the conjecture is that the three strands of the Borromean baryon set this threshold.
 
 Two blocks concern the proton itself. \hyperref[conj:proton-borromean-assembly]{The Borromean assembly conjecture} writes the proton mass from the muon-dressed Borromean term and the electron binding, and \hyperref[rem:proton-normaliser-colour-closure]{a remark} reads the normaliser $[3]_q!/q^3$ of the Borromean observable as the colour closure of the monic colour singlet. On the braid-word side, the exclusion-to-symmetric character ratio in Volume 1 records that the ratio $\chi_{(1^n)}(\beta)/\chi_{(n)}(\beta) =\allowbreak{} (-1)^{\ell} q^{-2w}$ depends solely on word length and writhe rather than on the closure link type.
 
@@ -5803,44 +5692,11 @@ Let $\beta$ be a braid on $m$ strands, orient each component of its closure, and
 \emph{The adjoint action.} The weight of the product is $\sum_k \bigl(w_{c(k)} -\allowbreak{} w_{c(\pi k)}\bigr)$. As $k$ runs over the strands so does $\pi k$, so the two sums are equal and the weight is zero.
 \end{proof}
 
-\begin{proposition}[{The winding form of a closed braid}]
-  \label{prop:winding-form}
-  \blockannot[compiled]{prop:winding-form}{QOU.BraidsAndKnots.WindingForm.winding_form}{meqou-standard-model/knots-particles-confinement/winding-form.md}
-  \uses{prop:closure-winding-weight, meqou-foundations:def:fermion-boson-decomposition, meqou-foundations:def:reeb-time-loop, meqou-foundations:def:reeb-thermal-circle}
-Let $R$ be a non-trivial commutative ring and $q \in R$ a unit. Let a circle act on $\mathcal{O}_q(\mathrm{SL}_2)$ with weight $r\,\ell' + s\,r'$, where $\ell'$ and $r'$ are the left and the right torus weight and $r, s \in \mathbb{Z}$. Let $\beta$ be a braid on $m$ strands with strand permutation $\pi$, and orient each component of its closure. Let $c(k)$ be the first weight vector of $V$ if the component of the strand $k$ has sign $+1$, and the second if it has sign $-1$. The \textbf{\defterm{winding-form}{winding form}} of the oriented closed braid is the product of matrix coefficients
-\[
-  \alpha = \prod_{k=1}^{m} t_{c(k)\,c(\pi k)} \in \mathcal{O}_q(\mathrm{SL}_2).
-\]
-
-\begin{enumerate}
-  \item $\alpha \neq 0$, and the weight of $\alpha$ is $(r+s)\,w$, where $w$ is the \hyperref[prop:closure-winding-weight]{total winding} of the oriented closure.
-  \item Let $r + s \neq 0$. For odd $n$ the winding form of $T(2,n)$ has $\alpha_{\neq 0} \neq 0$, for either orientation. For even $n$ it has $\alpha_{\neq 0} = 0$ exactly for the two antiparallel orientations.
-  \item Let $r + s \neq 0$ and $m \ge 1$, and let $B$ be an operator on $V^{\otimes m}$ that preserves the weight and does not kill the highest weight vector. Then the trace over all labels $\sum_{c,d} B_{c,d} \prod_k t_{c(k)\,d(k)}$ has a part of non-zero weight.
-\end{enumerate}
-
-The time loop has $(r,s) = (0,1)$, so there the weight of $\alpha$ is the winding. The thermal weight is half the weight with $(r,s) = (1,1)$, and gives the winding too. By the third clause the orientation cannot be left out: a sum over all labels is never of weight zero.
-\end{proposition}
-
-\begin{proof}[{Proof of the weight of the winding form}]
-  \label{prf:winding-form}
-  \blockannot[drafted]{prf:winding-form}{}{meqou-standard-model/knots-particles-confinement/winding-form-proof.md}
-  \uses{prop:winding-form}
-\emph{Every factor is a diagonal generator.} The strand $k$ ends where the strand $\pi k$ begins, and both lie on the same component of the closure. So they have the same label, $c(\pi k) = c(k)$, and $\alpha$ is a product of the generators $t_{11}$ and $t_{22}$.
-
-\emph{The weight.} The left and the right weight of $t_{11}$ are both $+1$, and those of $t_{22}$ are both $-1$. So the factor of the strand $k$ has weight $r + s$ times the sign of its component. The weights grade the algebra, because the defining relations are homogeneous and the quantum determinant has weight zero. Weights therefore add in the product, and the sum of the signs is the winding $w$.
-
-\emph{The form is not zero.} Restriction to the torus is an algebra map from $\mathcal{O}_q(\mathrm{SL}_2)$ to the Laurent polynomials in one variable $T$. It sends $t_{11}$ to $T$, $t_{22}$ to $T^{-1}$ and the other generators to $0$. So it sends $\alpha$ to a power of $T$, which is not zero.
-
-\emph{Two strands.} A non-zero homogeneous element has $\alpha_{\neq 0} = 0$ exactly when its weight is zero. As $r + s \neq 0$, this means $w = 0$. The \hyperref[prop:closure-winding-weight]{count of windings} says when this happens for $T(2,n)$: never for odd $n$, and exactly for the antiparallel orientations when $n$ is even.
-
-\emph{The trace over all labels.} Give the torus restriction the variable $T$ of weight one. It keeps only the terms with $c = d$, and the term with label $c$ becomes a power of $T$ with exponent the sum of the signs of $c$. The largest exponent, $m$, occurs for one label only, the highest weight vector, and its coefficient is $B_{\mathrm{top},\mathrm{top}}$. This entry is not zero, because $B$ preserves the weight and does not kill that vector. The term has weight $(r+s)m \neq 0$, so the part of non-zero weight is not zero.
-\end{proof}
-
 \begin{proposition}[{The winding form is a sum of particles of its own weight}]
   \label{prop:winding-eigenforms}
   \blockannot[compiled]{prop:winding-eigenforms}{QOU.BraidsAndKnots.WindingForm.winding_particles}{meqou-standard-model/knots-particles-confinement/winding-eigenforms.md}
-  \uses{prop:winding-form, meqou-foundations:def:q-harmonic-form, meqou-foundations:def:fermion-boson-decomposition}
-Let the ground field be $\mathbb{R}$ or $\mathbb{C}$, and let $\Delta$ be a linear operator on $\mathcal{O}_q(\mathrm{SL}_2)$ that commutes with the left coaction, preserves the right torus weights, and is self-adjoint for an inner product. Let the circle have weight $r\,\ell' + s\,r'$ as in the \hyperref[prop:winding-form]{winding form}.
+  \uses{meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form, meqou-foundations:def:q-harmonic-form, meqou-foundations:def:fermion-boson-decomposition}
+Let the ground field be $\mathbb{R}$ or $\mathbb{C}$, and let $\Delta$ be a linear operator on $\mathcal{O}_q(\mathrm{SL}_2)$ that commutes with the left coaction, preserves the right torus weights, and is self-adjoint for an inner product. Let the circle have weight $r\,\ell' + s\,r'$ as in the winding form.
 
 \begin{enumerate}
   \item The winding form of every oriented closed braid is a finite sum of eigenforms of $\Delta$ with real eigenvalues. Each of them has the weight of the winding form, $(r+s)\,w$.
@@ -5866,7 +5722,7 @@ The winding form is a matrix coefficient of $V^{\otimes m}$, with row label $c$ 
 
 \emph{Knots.} For a knot all strands carry the same sign, so the column label is constant. A column label with $m$ entries has the extreme weight $\pm m$ only if all its entries agree. So the constant label is the only column with its weight, the sum above has one term, and $\Delta$ multiplies the winding form by a scalar. This step uses no inner product and holds over every commutative ring.
 
-\emph{Fermions and bosons.} For odd $n$ the closure $T(2,n)$ is a knot, so its winding form is an eigenform, and it has \hyperref[prop:winding-form]{non-zero weight}. For antiparallel strands the winding $w$ is zero, so by the first clause every eigenform in the sum has weight zero.
+\emph{Fermions and bosons.} For odd $n$ the closure $T(2,n)$ is a knot, so its winding form is an eigenform, and it has non-zero weight. For antiparallel strands the winding $w$ is zero, so by the first clause every eigenform in the sum has weight zero.
 \end{proof}
 
 \phantomsection\label{rem:fermion-boson-weight}\begin{proposition}[{Nuclear spin is integral for even $A$ and half-integral for odd $A$}]
@@ -6929,7 +6785,7 @@ With the triplet $T(2,4), T(2,6), T(2,8)$ selected, the spin involution of the p
 
 The scalar side is algebraic. \hyperref[prop:higgs-vacuum-residual-idempotent]{The vacuum idempotent proposition} builds the idempotent $e$ from a point and copoint and splits the two-vacuum residual into symmetric and antisymmetric parts. \hyperref[prop:higgs-doublet-one-strand]{The strand proposition} shows that weak isospin acts on one strand of the bidoublet, and that no power of the crossing of the two strands commutes with it. On $V \otimes V^{*}$ the section proves \hyperref[prop:higgs-singlet-adjoint-channels]{the singlet and adjoint channels}, \hyperref[prop:higgs-frobenius-nakayama]{the Frobenius structure with its Nakayama twist}, \hyperref[prop:higgs-chiral-difference]{the factorisation of chiral differences} through $q - q^{-1}$, and \hyperref[prop:ew-trace-ladder-order]{the strict order of the bare trace ladder}; \hyperref[rem:higgs-field-boson-frobenius-reading]{the reading remark} matches these channels to the Higgs field and boson as an interpretation. \hyperref[conj:g-action-on-aether]{The gauge-action conjecture} proposes an $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ structure on the aether, and \hyperref[rem:unmapped-torus-knots]{the closing remark} records that the genus-four generators $T_{2,9}$ and $T_{3,5}$ remain unassigned.
 
-Two blocks look toward gravity. On the representation side, the traceless part of $\mathrm{Sym}^2$ of the adjoint is the spin-two object $V_2$ (\hyperref[prop:sym2-adjoint-traceless-spin-two]{Proposition}); \hyperref[rem:higgs-vacuum-residual-graviton]{a remark} reads the symmetric square of the Higgs-vacuum residual as a graviton candidate, as an interpretation only.
+Two blocks look toward gravity. On the representation side, the traceless part of $\mathrm{Sym}^2$ of the adjoint is the spin-two object $V_2$ (Proposition); \hyperref[rem:higgs-vacuum-residual-graviton]{a remark} reads the symmetric square of the Higgs-vacuum residual as a graviton candidate, as an interpretation only.
 
 \begin{theorem}[{Sector label and charge of the electroweak triplet computed through the spin involution}]
   \label{thm:ew-triplet-charge-spin-from-involution}
@@ -6962,22 +6818,6 @@ Two blocks look toward gravity. On the representation side, the traceless part o
 
 \textbf{Comparison with the Standard Model.} In the Standard Model, $W^3$ and $B$ both carry zero electric charge, so $Z$ and $\gamma$ are neutral before and after mixing. In addition, the model value $T_3(H) = 0$ differs from the Standard Model value $T_3 = -\tfrac{1}{2}$ for the neutral component of the Higgs doublet.
 \end{theorem}
-
-\begin{proposition}[{The traceless part of $\mathrm{Sym}^2(V_1)$ is the spin-$2$ object $V_2$}]
-  \label{prop:sym2-adjoint-traceless-spin-two}
-  \blockannot[compiled]{prop:sym2-adjoint-traceless-spin-two}{SL2.unitary_sym2_adjoint}{meqou-standard-model/knots-particles-confinement/sym2-adjoint-traceless-spin-two.md}
-  \uses{meqou-foundations:thm:su2-emergence, meqou-foundations:prop:spin-labels, meqou-foundations:ex:spin-labels-su2, thm:ew-triplet-charge-spin-from-involution, meqou-foundations:prop:su2-clebsch-gordan}
-\emph{Let $G =\allowbreak{} \mathrm{Aut}^{\otimes}(\tau) \cong\allowbreak{} \mathrm{SU}(2)$ be the gauge group of the emergence theorem, with simple objects $V_j$ labelled by spin and adjoint $V_1 \cong \mathrm{Ad}(A)$. Then}
-\[
-  \mathrm{Sym}^2(V_1) \;\cong\; V_0 \oplus V_2,
-  \qquad
-  \dim:\; 6 = 1 + 5 ,
-\]
-
-\emph{so the traceless part $\mathrm{Sym}^2(V_1) \ominus V_0$ is the single simple object $V_2$, of spin $2$ and dimension $5$.}
-
-\textbf{Proof.} By the Clebsch–Gordan decomposition, $V_1 \otimes V_1 \cong\allowbreak{} V_0 \oplus\allowbreak{} V_1 \oplus\allowbreak{} V_2$, with $V_0$ and $V_2$ in $\mathrm{Sym}^2(V_1)$ and $V_1$ in $\Lambda^2(V_1)$. The summand $V_0$ is spanned by the invariant symmetric form on $V_1$, and removing it leaves $V_2$. Its dimension is $2 \cdot 2 + 1 = 5$, the spin-$2$ entry of the dimension table, and $1 + 5 = 6 = \binom{4}{2}$. $\square$
-\end{proposition}
 
 \begin{proof}[{Proof: Bar-parity of the even-twist carriers and the forced quantum numbers}]
   \label{prf:ew-triplet-charge-spin-from-involution}
@@ -8727,7 +8567,8 @@ At $q = 1$ the Hecke relation becomes $\sigma_i^2 = 1$, a braid word becomes a p
 \begin{definition}[{Chebyshev crossing coefficients of $T_{2,n}$}]
   \label{def:chebyshev-torus-coefficients}
   \blockannot[compiled]{def:chebyshev-torus-coefficients}{QOU.Archimedean.chebyshevTorusCoefficients}{meqou-standard-model/knots-particles-confinement/chebyshev-torus-coefficients.md}
-The torus knot $T_{2,n}$ is the closure of $\sigma^n$ in $H_2(q)$.
+  \uses{meqou-foundations:def:hecke-chebyshev-crossing-coefficients}
+The torus knot $T_{2,n}$ is the closure of $\sigma^n$ in $H_2(q)$ (see the ring-first Hecke--Chebyshev crossing coefficients in Volume 0 for the universal power sequence $T_+^n = T(h; a_n, a_{n-1})$ over any commutative ring).
 Its \textbf{\defterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c_n, d_n)$ in the $2 \times 2$ transfer matrix of a crossing,
 \[
   T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d & c \\ c & d \end{pmatrix},
@@ -12434,7 +12275,7 @@ This section uses \emph{Braids and Knots}, \emph{Bring's Surface} and \hyperref[
 
 The previous sections place mesons and baryons in flavour multiplets, conditional on the rank-three object $W$. This closing section collects what that placement adds to the knot–particle dictionary, proves the structural statements about generations, CP and the electromagnetic mass difference that the flavour layer needs, and ends with an inventory of what remains open.
 
-\hyperref[rem:dictionary-flavor-layer]{The flavour supplement} records the flavour column of the dictionary, and \hyperref[rem:torus-knot-flavour-labels-prior-art]{the prior-art remark} notes Gavrilik's observation that differences of $q$-integers are Alexander polynomials of two-strand torus knots. Three theorems then concern the torus-link and three-strand structure behind the flavour labels. \hyperref[thm:bring-genus-adams-cabling-three-generations]{The cabling theorem} proves that indecomposability under Chebyshev–Adams cabling singles out the crossing numbers $3, 5, 7$ among the two-strand torus knots, which bears on the count of three generations. \hyperref[thm:chiral-quark-b3-slots-and-jarlskog-cp]{The chiral-slot theorem} splits the Borromean step into chiral half-slots and proves the determinant and rephasing identities behind a Jarlskog-type CP invariant. \hyperref[thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes]{The Klein–Bring theorem} computes the $j$-invariants of the elliptic quotients of the two curves; six propositions after it separate those curves from the real split-nome Tate curves and the colour curve and give \hyperref[prop:rsz-three-slope-splitting]{the slope splitting of a rank-three $q$-difference law}. \hyperref[prop:cottingham-inelastic-breit-darwin]{The Cottingham proposition} assembles the inelastic polarizability and recoil terms of the neutron–proton mass difference. Four propositions then treat three-dimensional braid representations and the two levels of $\mathrm{SU}(2)$ whose integer-spin part has rank three. \hyperref[prop:primitive-braid-rep-conductor-seven]{The conductor proposition} proves that a primitive irreducible three-dimensional representation of $B_3$ with finite image modulo scalars has conductor $7$, unless it is dual to itself up to a character. \hyperref[prop:integer-spin-rank-three-levels]{The rank-three proposition} shows that rank three occurs only at levels $4$ and $5$, and that only level $5$ has no nontrivial invertible simple. \hyperref[prop:su2-level-four-local-modules]{The local-module proposition} builds a non-self-dual pair at level $4$, and \hyperref[prop:su2-level-four-conformal-embedding]{the conformal-embedding proposition} explains why level $4$ and why there is no real-$q$ analogue. \hyperref[prop:flavour-colour-object-gates-blind]{The discriminator proposition} shows that no test reading only object data separates the colour triple, which the level-four condensate supplies, from the flavour triple at level five. Each result carries a scope or comparison remark, and numerical comparisons belong to Volume III.
+\hyperref[rem:dictionary-flavor-layer]{The flavour supplement} records the flavour column of the dictionary, and \hyperref[rem:torus-knot-flavour-labels-prior-art]{the prior-art remark} notes Gavrilik's observation that differences of $q$-integers are Alexander polynomials of two-strand torus knots. Three theorems then concern the torus-link and three-strand structure behind the flavour labels. \hyperref[thm:bring-genus-adams-cabling-three-generations]{The cabling theorem} proves that indecomposability under Chebyshev–Adams cabling singles out the crossing numbers $3, 5, 7$ among the two-strand torus knots, which bears on the count of three generations. The chiral-slot theorem splits the Borromean step into chiral half-slots and proves the determinant and rephasing identities behind a Jarlskog-type CP invariant. The Klein–Bring theorem computes the $j$-invariants of the elliptic quotients of the two curves; six propositions after it separate those curves from the real split-nome Tate curves and the colour curve and give \hyperref[prop:rsz-three-slope-splitting]{the slope splitting of a rank-three $q$-difference law}. \hyperref[prop:cottingham-inelastic-breit-darwin]{The Cottingham proposition} assembles the inelastic polarizability and recoil terms of the neutron–proton mass difference. Four propositions then treat three-dimensional braid representations and the two levels of $\mathrm{SU}(2)$ whose integer-spin part has rank three. \hyperref[prop:primitive-braid-rep-conductor-seven]{The conductor proposition} proves that a primitive irreducible three-dimensional representation of $B_3$ with finite image modulo scalars has conductor $7$, unless it is dual to itself up to a character. \hyperref[prop:integer-spin-rank-three-levels]{The rank-three proposition} shows that rank three occurs only at levels $4$ and $5$, and that only level $5$ has no nontrivial invertible simple. \hyperref[prop:su2-level-four-local-modules]{The local-module proposition} builds a non-self-dual pair at level $4$, and \hyperref[prop:su2-level-four-conformal-embedding]{the conformal-embedding proposition} explains why level $4$ and why there is no real-$q$ analogue. \hyperref[prop:flavour-colour-object-gates-blind]{The discriminator proposition} shows that no test reading only object data separates the colour triple, which the level-four condensate supplies, from the flavour triple at level five. Each result carries a scope or comparison remark, and numerical comparisons belong to Volume III.
 
 In the heavy-quark regime, the same rank-three Koszul--braid flavour structure obeys heavy-quark spin--flavour symmetry and exact sum rules. Across all six heavy-meson spin doublets, the quadratic hyperfine splittings $M_{H^*}^2 - M_H^2$ match PDG 2024 \cite{pdg2024} measurements within $0.11\%$ to $1.59\%$ ($D^{*0}/D^0$ at $+0.43\%$, $B^*/B^+$ at $-0.59\%$), with one-loop chromomagnetic renormalisation-group running $R_{bc}^{(1L)} = 0.86610$ accounting for the $\sim 13\%$ bottom-to-charm shift to $-0.32\%$, while the heavy-baryon sextet hyperfine ratio evaluates to $0.3015$ within $\pm 1.9\%$. The Bjorken ($\rho^2 \ge 1/4$) and Uraltsev ($4\rho^2 = 3 + 12 S_{1/2} \ge 3$, hence $\rho^2 \ge 3/4$) bounds hold algebraically over any commutative ring, ruling out a naive monopole form factor ($\rho^2 = 1/2$) while accommodating the canonical dipole slope ($\rho^2 = 1$). On Bring's curve, the arm-six extraction of $\vert V_{cb}\vert $ aligns with the PDG global average at $-0.006\sigma$ (decisively favouring the HFLAV inclusive determination), whereas $\vert V_{ub}\vert $ sits cleanly at the exclusive--inclusive midpoint ($+0.34\sigma$ to $+0.41\sigma$ relative to the PDG global average).
 
@@ -12521,95 +12362,10 @@ Fixing $b \in \mathbb{N}$, induction on $a$ then gives $V_0(V_b) = 2 = V_0$, $V_
 \emph{Item 4.} Telescoping $(X + 1)\sum_{k=0}^{2g}(-1)^k X^k$ cancels interior pairs to leave $X^{2g+1} + 1$, and substituting $X = -q^2$ gives $(-1)^k(-q^2)^k = q^{2k}$. Multiplying $(X^2 - X + 1)(X^6 - X^3 + 1)$ expands to $\sum_{k=0}^{8}(-1)^k X^k =\allowbreak{} \widetilde{\Delta}_{T(2, 9)}(X)$. Finally, for prime $p \in \{3, 5, 7\}$, $(-(1 +\allowbreak{} U) +\allowbreak{} 1)\,\widetilde{\Delta}_{T(2, p)}(-(1 +\allowbreak{} U)) =\allowbreak{} -(1 +\allowbreak{} U)^p +\allowbreak{} 1 =\allowbreak{} -\sum_{j=1}^{p}\binom{p}{j}U^j$ in $\mathbb{Z}[U]$; dividing by $-U$ gives $U^{p-1} +\allowbreak{} \sum_{j=0}^{p-2}\binom{p}{j+1}U^j$, which is monic with every lower coefficient divisible by $p$ and constant term $p$ not divisible by $p^2$.
 \end{proof}
 
-\phantomsection\label{rem:bring-genus-adams-cabling-three-generations-scope}\begin{theorem}[{Non-commuting three-strand chiral quark half-slots on $V_{(2,1)}$, odd-winding commutator positivity breaking the shared-word determinant-square lock, orthogonal Jarlskog vanishing, and Bring $R[\zeta_5]$ plaquette holonomy}]
-  \label{thm:chiral-quark-b3-slots-and-jarlskog-cp}
-  \blockannot[compiled]{thm:chiral-quark-b3-slots-and-jarlskog-cp}{QOU.EightfoldWay.bring_zeta5_ring_and_357_plaquette_nonzero_jarlskog}{meqou-standard-model/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp.md}
-  \uses{meqou-foundations:def:aether-parameter, thm:garside-amphichirality-and-strong-cp-vanishing, thm:bring-genus-adams-cabling-three-generations}
-Let $R$ be a commutative ring with invertible aether deformation parameter $q \in R^\times$ (aether deformation parameter). Split the zero-writhe three-strand Borromean step $g = \sigma_0\sigma_1^{-1} \in B_3$ (\hyperref[thm:garside-amphichirality-and-strong-cp-vanishing]{three-strand Garside amphichirality}) into its positive-writhe left chiral half-slot $\sigma_0$ (writhe $+1$) and negative-writhe right chiral half-slot $\sigma_1^{-1}$ (writhe $-1$), and let $\rho \colon B_3 \to\allowbreak{} \mathrm{End}_R(R^2)$ be the division-free two-dimensional hook Specht representation $V_{(2,1)}$ of $H_3(R, q)$ defined by $\rho(\sigma_0)(e_1, e_2) =\allowbreak{} (q e_1 +\allowbreak{} e_2, -q^{-1} e_2)$, $\rho(\sigma_1)(e_1, e_2) =\allowbreak{} (-q^{-1} e_1, e_1 +\allowbreak{} q e_2)$, and, on the Garside element $\Delta_3$ \cite{garside1969}, $\rho(\Delta_3)(e_1, e_2) =\allowbreak{} (-e_2, -e_1)$:
-
-\begin{enumerate}
-  \item \emph{Garside slot exchange, odd-winding commutator determinant, and determinant-square lock breaking.} Each $\rho(\sigma_i)$ satisfies $(\rho(\sigma_i) -\allowbreak{} q\,\mathrm{id})(\rho(\sigma_i) +\allowbreak{} q^{-1}\mathrm{id}) =\allowbreak{} 0$, while $\rho(\Delta_3)^2 = \mathrm{id}$ exchanges the two chiral half-slots via $\rho(\Delta_3)\rho(\sigma_0)\rho(\Delta_3) =\allowbreak{} \rho(\sigma_1)$ and $\rho(\Delta_3)\rho(\sigma_1^{-1})\rho(\Delta_3) =\allowbreak{} \rho(\sigma_0^{-1})$. Defining $f_0 := 0$ and $f_{n+1} := q^n - q^{-1} f_n$ in $R$ (so $(q + q^{-1})f_n = q^n - (-q^{-1})^n$), every pair of odd generation windings $(2j + 1, 2k + 1)$ (\hyperref[thm:bring-genus-adams-cabling-three-generations]{three cabling-indecomposable generations}) satisfies
-\end{enumerate}
-\[
-  \det\nolimits_2\!\bigl[\rho(\sigma_0^{2j+1}),\,\rho(\sigma_1^{-(2k+1)})\bigr]
-  \;=\;
-  (q^2 + 1 + q^{-2})\,f_{2j+1}^2\,f_{2k+1}^2.
-\]
-
-Whenever $R$ is strict linearly ordered with $q > 1$, this commutator determinant is strictly positive across all $(2j + 1, 2k + 1) \in \{3, 5, 7\}^2$, and it is strictly increasing in $q$: for $1 < q_1 < q_2$ its value at $q_1$ is strictly smaller than its value at $q_2$. Furthermore, for $q > 1$ and third-generation scalars $c_u, c_d > 0$, the block operators $M_u := \rho(\sigma_0)^3 \oplus c_u$ and $M_d :=\allowbreak{} \rho(\sigma_1^{-1})^2 \oplus\allowbreak{} c_d$ on $R^3$ do not commute and break the shared-word determinant-square lock: $\det\nolimits_3 M_u\cdot\det\nolimits_3 M_d =\allowbreak{} -c_u c_d <\allowbreak{} 0$.
-
-\begin{enumerate}
-  \item \emph{Orthogonal reality vanishing and coboundary rephasing invariance.} Over any commutative ring $R$, every purely real $3 \times 3$ mixing operator $V \in \mathrm{End}_R(R^3)$ has vanishing Jarlskog plaquette imaginary part $\mathrm{Im}(V_{12}V_{23}V_{13}^* V_{22}^*) =\allowbreak{} 0$ \cite{cabibbo1963, kobayashi-maskawa1973, jarlskog1985}, and every pair of real symmetric $3 \times 3$ mass-squared operators $(H_u, H_d)$ satisfies $\det\nolimits_3[H_u, H_d] = 0$. In the Gaussian ring $R[i] = R[T]/(T^2 + 1)$, for diagonal $H_d = \mathrm{diag}(d_1, d_2, d_3)$ and Hermitian $H_u$ with off-diagonal entries $(h_{12}, h_{23}, h_{13})$,
-\end{enumerate}
-\[
-  \det\nolimits_3[H_u, H_d]
-  \;=\;
-  -2i\,(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,\mathrm{Im}\bigl(h_{12}\,h_{23}\,h_{13}^*\bigr),
-\]
-which vanishes under any diagonal coboundary phase rephasing $h_{rs}' = \eta_r a_{rs}\eta_s^*$ ($a_{rs} \in R$, $\vert \eta_r\vert ^2 = 1$).
-
-\begin{enumerate}
-  \item \emph{Bring $R[\zeta_5]$ pentagon plaquette holonomy.} In the cyclotomic ring $R[\zeta_5] :=\allowbreak{} R[\zeta]/(1 +\allowbreak{} \zeta +\allowbreak{} \zeta^2 +\allowbreak{} \zeta^3 +\allowbreak{} \zeta^4)$ of Bring's five-fold cyclic homology symmetry \cite{edge1978, braden-disney-hogg-2022} with conjugation $\overline{\zeta_5^r} =\allowbreak{} \zeta_5^{5 - r}$, the odd generation triple $\{3, 5, 7\}$ maps modulo $5$ to $(\zeta_5^3, \zeta_5^5, \zeta_5^7) =\allowbreak{} (\zeta_5^3, 1, \zeta_5^2 =\allowbreak{} \overline{\zeta_5^3})$, with $\zeta_5^r -\allowbreak{} \overline{\zeta_5^r} \neq\allowbreak{} 0$ for every nontrivial flux $r \in \{1, 2, 3, 4\}$ over nontrivial $R$. Over any strict linearly ordered ring $R$ with $q > 1$, distinct ordered eigenvalues $d_1 < d_2 < d_3$, and Bring pentagon coordinates $(c_5, s_5) \in R^2$ ($c_5^2 + s_5^2 = 1$, $4c_5^2 + 2c_5 - 1 = 0$, $s_5 > 0$), twisting the $\{3, 5, 7\}$ Specht couplings $(f_3, f_5, f_7)$ by $(c_5 + i s_5)$ yields strictly non-zero Jarlskog commutator determinant:
-\end{enumerate}
-\[
-  \mathrm{Im}\!\bigl(\det\nolimits_3[H_u, H_d]\bigr)
-  \;=\;
-  -2\,(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,f_3\,f_5\,f_7\,s_5 \;<\; 0.
-\]
-\end{theorem}
-
-\begin{proof}[{Proof (Lean verified): Two-dimensional Specht hook power induction, $3 \times 3$ Gaussian Hermitian commutator determinant expansion, and $R[\zeta_5]$ cyclotomic residue arithmetic}]
-  \label{prf:chiral-quark-b3-slots-and-jarlskog-cp}
-  \blockannot[compiled]{prf:chiral-quark-b3-slots-and-jarlskog-cp}{QOU.EightfoldWay.specht21_odd_winding_positivity_and_local_patch_monotonicity}{meqou-standard-model/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp-proof.md}
-  \uses{thm:chiral-quark-b3-slots-and-jarlskog-cp, thm:garside-amphichirality-and-strong-cp-vanishing, thm:bring-genus-adams-cabling-three-generations}
-\emph{Item 1.} Direct $2 \times 2$ coordinate multiplication over $R$ using $q\,q^{-1} = 1$ verifies the quadratic relation $\rho(\sigma_i)^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\rho(\sigma_i) +\allowbreak{} \mathrm{id}$, the involution $\rho(\Delta_3)^2 = \mathrm{id}$, and $\rho(\Delta_3)\rho(\sigma_0)\rho(\Delta_3) =\allowbreak{} \rho(\sigma_1)$. By induction on $n$, $\rho(\sigma_0)^n$ is lower-triangular with diagonal $(q^n, (-q^{-1})^n)$ and lower-left entry $f_n$, while $\rho(\sigma_1)^n$ is upper-triangular with diagonal $((-q^{-1})^n, q^n)$ and upper-right entry $f_n$. At odd exponents $2j + 1$ and $2k + 1$, $(-q^{-1})^{2j+1} = -q^{-(2j+1)}$ and $\det\nolimits_2\rho(\sigma_i^{2j+1}) =\allowbreak{} -1$. Inverting $\rho(\sigma_1^{2k+1})$ via $\det\nolimits_2 = -1$ and taking the commutator $[\rho(\sigma_0^{2j+1}), \rho(\sigma_1^{-(2k+1)})]$ factors out $f_{2j+1} f_{2k+1}$, reducing its $2 \times 2$ determinant in $R$ to $(q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})f_{2j+1}^2 f_{2k+1}^2$. When $q > 1$, $(q +\allowbreak{} q^{-1})f_{2m+1} =\allowbreak{} q^{2m+1} +\allowbreak{} q^{-(2m+1)} >\allowbreak{} 0$ with $q + q^{-1} > 0$, forcing $f_{2m+1} > 0$ and $(q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})f_{2j+1}^2 f_{2k+1}^2 >\allowbreak{} 0$.
-
-Monotonicity in $q$ comes from rewriting everything in the single quantity $s := (q - q^{-1})^2$. Using $q\,q^{-1} = 1$ to clear the cross terms, the three generation couplings and the prefactor become polynomials in $s$ with positive coefficients: $f_3 = s + 1$, $f_5 = s^2 + 3s + 1$, $f_7 = s^3 + 5s^2 + 6s + 1$, and $q^2 + 1 + q^{-2} = s + 3$. On $q > 1$ the map $q \mapsto q - q^{-1}$ is positive and strictly increasing (as $q$ grows, $q^{-1}$ shrinks), so $s$ is positive and strictly increasing too. A positive-coefficient polynomial in a positive increasing quantity is positive and strictly increasing, and a product of positive strictly increasing factors is strictly increasing; hence $1 < q_1 < q_2$ gives $(s_1 +\allowbreak{} 3)f_{2j+1}(q_1)^2 f_{2k+1}(q_1)^2 <\allowbreak{} (s_2 +\allowbreak{} 3)f_{2j+1}(q_2)^2 f_{2k+1}(q_2)^2$ for every pair of windings in $\{3, 5, 7\}$.
-
-For the lock, take the up-type block $\rho(\sigma_0)^3$, lower-triangular with diagonal $(q^3, -q^{-3})$ and $\det\nolimits_2 = -1$, and the down-type block $\rho(\sigma_1^{-1})^2$, upper-triangular with diagonal $(q^2, q^{-2})$, upper-right entry $-(q - q^{-1})$ and $\det\nolimits_2 = +1$. Appending the third diagonal entries gives $\det\nolimits_3 M_u = -c_u$ and $\det\nolimits_3 M_d = +c_d$, so $(\det\nolimits_3 M_u)(\det\nolimits_3 M_d) =\allowbreak{} -c_u c_d <\allowbreak{} 0$: the opposite crossing parities of the two slots, odd for $\sigma_0^3$ and even for $\sigma_1^{-2}$, are what flip the sign that a shared word would force to be non-negative. The two operators do not commute because their $(1,1)$ entries differ: $(M_u M_d)_{11} = q^5$ while $(M_d M_u)_{11} =\allowbreak{} q^5 -\allowbreak{} (q -\allowbreak{} q^{-1})f_3$, and $(q - q^{-1})f_3 > 0$ when $q > 1$.
-
-\emph{Item 2.} When every entry of $V$ has zero imaginary part in $R[i]$, the four-fold product $V_{12}V_{23}V_{13}^* V_{22}^*$ lies in $R$, so its imaginary part is $0$. For $H_d = \mathrm{diag}(d_1, d_2, d_3)$ and Hermitian $H_u$, the commutator $C := [H_u, H_d]$ has zero diagonal and skew-entries $C_{rs} = (d_s - d_r)h_{rs}$ ($r < s$), $C_{sr} = -(d_s - d_r)h_{rs}^*$. Expanding $\det\nolimits_3 C =\allowbreak{} C_{12}C_{23}C_{31} +\allowbreak{} C_{13}C_{32}C_{21}$ in $R[i]$ gives
-\[
-  \det\nolimits_3[H_u, H_d]
-  \;=\;
-  -(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,\bigl(h_{12}h_{23}h_{13}^* - h_{12}^* h_{23}^* h_{13}\bigr)
-  \;=\;
-  -2i\,(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,\mathrm{Im}\bigl(h_{12}h_{23}h_{13}^*\bigr).
-\]
-
-If $H_u$ is real symmetric ($h_{rs} \in R$), $\mathrm{Im}(h_{12}h_{23}h_{13}^*) =\allowbreak{} 0$. Likewise, for $h_{rs}' = \eta_r a_{rs}\eta_s^*$ with $a_{rs} \in R$ and $\eta_r\eta_r^* = 1$, $h_{12}' h_{23}' (h_{13}')^* =\allowbreak{} a_{12}a_{23}a_{13}(\eta_1\eta_1^*)(\eta_2\eta_2^*)(\eta_3\eta_3^*) =\allowbreak{} a_{12}a_{23}a_{13} \in R$, whose imaginary part vanishes.
-
-\emph{Item 3.} In $R[\zeta_5] =\allowbreak{} R \cdot 1 \oplus\allowbreak{} R \cdot \zeta_5 \oplus\allowbreak{} R \cdot \zeta_5^2 \oplus\allowbreak{} R \cdot \zeta_5^3$ with $\zeta_5^4 =\allowbreak{} -1 -\allowbreak{} \zeta_5 -\allowbreak{} \zeta_5^2 -\allowbreak{} \zeta_5^3$, one has $\zeta_5^5 = 1$ and $\zeta_5^7 =\allowbreak{} \zeta_5^2 =\allowbreak{} \overline{\zeta_5^3}$. Subtracting $\overline{\zeta_5^r}$ from $\zeta_5^r$ yields non-zero basis coefficients $\pm 1$ for every $r \in \{1, 2, 3, 4\}$. Substituting $h_{12} = f_3(c_5 + i s_5)$, $h_{23} = f_5$, and $h_{13} = f_7$ into Item 2 gives $\mathrm{Im}(h_{12}h_{23}h_{13}^*) =\allowbreak{} f_3 f_5 f_7 s_5 >\allowbreak{} 0$, whence $\mathrm{Im}(\det\nolimits_3[H_u, H_d]) =\allowbreak{} -2(d_2 -\allowbreak{} d_1)(d_3 -\allowbreak{} d_2)(d_3 -\allowbreak{} d_1)f_3 f_5 f_7 s_5 <\allowbreak{} 0$.
-\end{proof}
-
-\begin{theorem}[{Negative rational $j$-invariants of the Klein and Bring elliptic quotients}]
-  \label{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}
-  \blockannot[compiled]{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_and_bring_elliptic_quotients_negative_rational_j}{meqou-standard-model/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md}
-  \uses{thm:bring-genus-adams-cabling-three-generations}
-Let $R$ be a commutative ring. Recall that for any Weierstrass elliptic model $W = (a_1, a_2, a_3, a_4, a_6)$ over $R$ the Tate invariants $(c_4, c_6, \Delta)$ satisfy the universal syzygy $c_4^3 - c_6^2 = 1728\,\Delta$ \cite{tate1974}. Over $R$, the conductor-$49$ elliptic factor $E_{\mathrm{Klein}} \colon y^2 +\allowbreak{} xy =\allowbreak{} x^3 -\allowbreak{} x^2 -\allowbreak{} 2x -\allowbreak{} 1$ of Klein's genus-$3$ quartic ($\mathrm{Jac}(\Sigma_3) \sim\allowbreak{} E_{\mathrm{Klein}}^3$) \cite{klein1879, elkies1999} and the elliptic curves $E_{50a}$ (conductor $50$), $E_{320}$ (conductor $320$) and $E_{50b}$ (conductor $50$, in the isogeny class $50b$, the quadratic twist of class $50a$ by $\mathbb{Q}(\sqrt{5})$) below \cite{cremona1997}, the first of which has the $j$-invariant $-\tfrac{25}{2}$ of the curve $E$ with $\mathrm{Jac}(\Sigma_4) \sim E^4$ over $\mathbb{C}$ for Bring's genus-$4$ curve \cite{riera-rodriguez-1992}, have strictly negative discriminants and negative rational $j$-invariants $j =\allowbreak{} c_4^3 / \Delta \in \mathbb{Q}_{< 0}$:
-\[
-  (c_4, \Delta, j)\bigl(E_{\mathrm{Klein}}\bigr) = (105, -343, -3375),
-  \qquad
-  (c_4, \Delta, j)\bigl(E_{50a}\bigr) = \bigl(25, -1250, -\tfrac{25}{2}\bigr),
-\]
-\[
-  (c_4, \Delta, j)\bigl(E_{320}\bigr) = \bigl(16, -1600, -\tfrac{64}{25}\bigr),
-  \qquad
-  (c_4, \Delta, j)\bigl(E_{50b}\bigr) = \bigl(145, -800, -\tfrac{121945}{32}\bigr).
-\]
-\end{theorem}
-
-\begin{proof}[{Proof (Lean verified): Division-free Tate Weierstrass syzygy and the four Klein and Bring invariants}]
-  \label{prf:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}
-  \blockannot[compiled]{prf:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_and_bring_elliptic_quotients_negative_rational_j}{meqou-standard-model/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof.md}
-  \uses{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes, thm:bring-genus-adams-cabling-three-generations}
-Expanding Tate's polynomial formulas for $b_2, b_4, b_6, b_8, c_4, c_6, \Delta$ over arbitrary $R$ verifies $c_4^3 - c_6^2 = 1728\Delta$ identically. Evaluating on $(1, -1, 0, -2, -1)$, $(1, 0, 1, -1, -2)$, $(0, 2, 0, 1, 2)$, and $(1, 1, 1, -3, 1)$ gives the four stated $(c_4, \Delta)$ pairs in $R$, whose cleared cross-products confirm $j =\allowbreak{} -3375, -\tfrac{25}{2}, -\tfrac{64}{25}, -\tfrac{121945}{32}$.
-\end{proof}
-
-\begin{proposition}[{Real split-nome Tate curves and the colour spectral curve are disjoint from every negative rational $j$-invariant}]
+\phantomsection\label{rem:bring-genus-adams-cabling-three-generations-scope}\begin{proposition}[{Real split-nome Tate curves and the colour spectral curve are disjoint from every negative rational $j$-invariant}]
   \label{prop:split-tate-colour-curve-negative-j-disjointness}
   \blockannot[drafted]{prop:split-tate-colour-curve-negative-j-disjointness}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j}{meqou-standard-model/eightfold-way/split-tate-colour-curve-negative-j-disjointness.md}
-  \uses{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes, prop:color-su3-from-g2}
+  \uses{meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants, prop:color-su3-from-g2}
 \emph{Let $R$ be a strict linearly ordered commutative ring and let $N_\Sigma, D_\Sigma \in R$ with $N_\Sigma < 0 < D_\Sigma$ (a negative rational target $j_\Sigma = N_\Sigma / D_\Sigma$). For $s \in R$ write $P_4(s) = 2s^4 + s^3 - 2s^2 - s + 2$ for the colour spectral quartic and}
 \[
   N_{12}(s) \;=\; 16s^{12} + 24s^{11} - 61s^{10} - 70s^9 + 135s^8 + 114s^7 - 164s^6 - 114s^5 + 135s^4 + 70s^3 - 61s^2 - 24s + 16
@@ -12623,7 +12379,7 @@ Expanding Tate's polynomial formulas for $b_2, b_4, b_6, b_8, c_4, c_6, \Delta$ 
   \item \emph{For every $s \in R$, $P_4(s) > 0$, $N_{12}(s) > 0$ and $256\,D_\Sigma P_4(s)^3 \ne N_\Sigma N_{12}(s)$.}
 \end{enumerate}
 
-In particular none of these curves has the $j$-invariant of \hyperref[thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes]{the Klein or Bring elliptic quotients}.
+In particular none of these curves has the $j$-invariant of the Klein or Bring elliptic quotients.
 \end{proposition}
 
 \begin{proof}[{Proof of real split-nome Tate curves and the colour spectral curve are disjoint from every negative rational $j$-invariant}]
@@ -12649,7 +12405,7 @@ In each case the left side of the cleared equation is positive and the right sid
 \begin{proposition}[{No constant rational target pins the cleared modular equation on three patches, while the quadratic aether extension splits at every patch $q > 1$}]
   \label{prop:patch-variation-obstruction-aether-extension}
   \blockannot[drafted]{prop:patch-variation-obstruction-aether-extension}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.patch_variation_obstruction_and_aether_quadratic_extension}{meqou-standard-model/eightfold-way/patch-variation-obstruction-aether-extension.md}
-  \uses{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes, meqou-foundations:def:aether-parameter}
+  \uses{meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants, meqou-foundations:def:aether-parameter}
 \emph{Let $R$ be a strict linearly ordered commutative ring, let $1 < q_1 < q_2 < q_3$ in $R$ with $q_1$ and $q_2$ invertible, and let $N_\Sigma, D_\Sigma \in R$ with $D_\Sigma > 0$. Then:}
 
 \begin{enumerate}
@@ -12673,7 +12429,7 @@ In each case the left side of the cleared equation is positive and the right sid
 \begin{proposition}[{Characteristic polynomial and Cayley--Hamilton law of the rank-$3$ companion $q$-difference operator}]
   \label{prop:rank3-companion-cayley-hamilton}
   \blockannot[drafted]{prop:rank3-companion-cayley-hamilton}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.companion3_char_poly_and_cayley_hamilton}{meqou-standard-model/eightfold-way/rank3-companion-cayley-hamilton.md}
-  \uses{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}
+  \uses{meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants}
 \emph{Let $R$ be a commutative ring and $a_2, a_1, a_0 \in R$. The companion endomorphism $C = C(a_2, a_1, a_0)$ of $R^3$, which advances $(\psi_n, \psi_{n+1}, \psi_{n+2})$ to $(\psi_{n+1}, \psi_{n+2}, -a_0\psi_n -\allowbreak{} a_1\psi_{n+1} -\allowbreak{} a_2\psi_{n+2})$, satisfies}
 \[
   \det(\lambda I_3 - C) = \lambda^3 + a_2\lambda^2 + a_1\lambda + a_0,
@@ -12700,7 +12456,7 @@ The trace is the bottom-right entry $-a_2$. Expanding the determinant along the 
 \begin{proposition}[{Slope sum rule, scalar degeneracy and the symmetric $(-r, 0, +r)$ splitting of a palindromic rank-$3$ profile}]
   \label{prop:rsz-three-slope-splitting}
   \blockannot[drafted]{prop:rsz-three-slope-splitting}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting}{meqou-standard-model/eightfold-way/rsz-three-slope-splitting.md}
-  \uses{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}
+  \uses{meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants}
 \emph{For integer coefficient valuations $(v_0, v_1, v_2, v_3)$ put $s_k = v_k - v_{k-1}$ for $k = 1, 2, 3$ (the consecutive Ramis--Sauloy--Zhang slopes \cite{ramis-sauloy-zhang2013}). Then:}
 
 \begin{enumerate}
@@ -12722,7 +12478,7 @@ The sum telescopes: $(v_1 -\allowbreak{} v_0) +\allowbreak{} (v_2 -\allowbreak{}
 \begin{proposition}[{The palindromic profile $(0, -r, -r, 0)$ is realised at $r = 1, 2, 4$ by the unknot colour-shift, Borromean-step and figure-eight companions}]
   \label{prop:palindromic-companion-slope-realizations}
   \blockannot[drafted]{prop:palindromic-companion-slope-realizations}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.palindromic_companion_slope_realizations_r1_r2_r4}{meqou-standard-model/eightfold-way/palindromic-companion-slope-realizations.md}
-  \uses{prop:rsz-three-slope-splitting, meqou-foundations:rem:colour-tower-ladder, thm:chiral-quark-b3-slots-and-jarlskog-cp}
+  \uses{prop:rsz-three-slope-splitting, meqou-foundations:rem:colour-tower-ladder, meqou-geometry-and-mass:thm:bring-zeta5-ring-and-skew-plaquette-invariant}
 \emph{Let $R$ be a commutative ring and $q \in R$ a unit, and put $u = 1 - q^2 - q^{-2}$. Consider the three monic companions whose characteristic polynomials are}
 \[
   (\lambda - 1)\bigl(\lambda^2 - (q + q^{-1})\lambda + 1\bigr),
@@ -14633,44 +14389,31 @@ The reinterpretation of $E_{\text{unit}}$ in the statement's second section is a
 \begin{definition}[{Transfer Matrix Operator for Nuclear Braid Interactions}]
   \label{def:transfer-matrix-operator}
   \blockannot[compiled]{def:transfer-matrix-operator}{QOU.Archimedean.TransferMatrixOperator}{meqou-standard-model/mass-theory/transfer-matrix-operator.md}
-Every particle interaction in the Descartes universe encodes as a \defterm{transfer-matrix-operator}{transfer matrix} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in $q$.
+  \uses{meqou-foundations:def:hecke-transfer-matrix-operator}
+Every particle interaction in the Descartes universe encodes as a \defterm{transfer-matrix-operator}{transfer matrix} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner--Shirshov ideal of the Iwahori--Hecke algebra, specializing the ring-first Hecke transfer matrix operator $T(h; c, d)$ at $h = q - q^{-1}$ to knot-pair crossings.
 
-Let $K_1, K_2$ be two building block knots meeting at a
-crossing in a braid word $\beta \in B_n$.  The \textbf{transfer
-matrix} of the crossing is:
-\[
-  T_{K_1, K_2}(q)
-  = 
-  \begin{pmatrix}
-    c(q - q^{-1}) + d & c \\
-    c & d
-  \end{pmatrix}
-\]
-where the \textbf{\refterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2$
-are determined by the knot types:
+Let $K_1, K_2$ be two building-block knots meeting at a crossing in a braid word $\beta \in B_n$. The knot-pair transfer matrix is $T_{K_1, K_2}(q) :=\allowbreak{} T(q -\allowbreak{} q^{-1}; c_{K_1, K_2}, d_{K_1, K_2})$, where the \textbf{\refterm{chebyshev-torus-coefficients}{crossing coefficients}} $(c_{K_1, K_2}, d_{K_1, K_2}) \in \mathbb{Z}[q^{\pm 1/2}]^2$ are assigned from the knot types by
 \[
   c_{K_1, K_2}
-  = 
+  =
   \frac{J_{K_1}(q) \cdot J_{K_2}(q)}{J_{K_1 \# K_2}(q)},
   \qquad
   d_{K_1, K_2}
-  = 
-  -c \cdot \frac{q  s}{1 + J_{K_1}(q) \cdot J_{K_2}(q)}
+  =
+  -c_{K_1, K_2} \cdot \frac{q\,s}{1 + J_{K_1}(q) \cdot J_{K_2}(q)},
 \]
-where $J_K(q)$ is the Jones polynomial of knot $K$ and
-$s = q^{1/2} - q^{-1/2}$ is the Skein amplitude.
+with $J_K(q)$ the Jones polynomial of knot $K$ and $s = q^{1/2} - q^{-1/2}$ the Skein amplitude.
 
-For the three nuclear crossing types (quarks as Borromean
-unknot components), this specializes to:
+For the three nuclear crossing types (quarks as Borromean unknot components), $(T_+, T_-, T_0)$ specializes to:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l l l l}
 \toprule
 Crossing & $K_1$ & $K_2$ & $c$ & $d$ & Hecke element \\
 \midrule
-$\mathfrak{p}$-$\mathfrak{p}$ & $u$ & $u$ & $1$ & $0$ & $\sigma$ \\
-$\mathfrak{n}$-$\mathfrak{n}$ & $d$ & $d$ & $1$ & $-(q - q^{-1})$ & $\sigma^{-1}$ \\
-mixed & $u$ & $d$ & $1$ & $-\frac{1}{2}(q - q^{-1})$ & $\frac{1}{2}(\sigma + \sigma^{-1})$ \\
+$\mathfrak{p}$-$\mathfrak{p}$ ($T_{pp} = T_+$) & $u$ & $u$ & $1$ & $0$ & $\sigma$ \\
+$\mathfrak{n}$-$\mathfrak{n}$ ($T_{nn} = T_-$) & $d$ & $d$ & $1$ & $-(q - q^{-1})$ & $\sigma^{-1}$ \\
+mixed ($T_{pn} = T_0$) & $u$ & $d$ & $1$ & $-\frac{1}{2}(q - q^{-1})$ & $\frac{1}{2}(\sigma + \sigma^{-1})$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -15786,88 +15529,11 @@ This section uses \emph{Braids and Knots} and \hyperref[chap:knots-particles-con
 
 The trace factorization of the previous section reduces a nuclear word to a chain of typed $2 \times 2$ transfer matrices, one for each crossing type $pp$, $nn$ or $pn$. This section asks what the chain actually depends on, and carries the answer from matrix chains to the skein module, where masses of links are computed.
 
-The \hyperref[prop:transfer-matrix-identities]{transfer-matrix identities} give the answer for the matrices: $T_{pp}T_{nn} = I$, and $T_{pn}$ squares to a scalar. All three matrices are polynomials in one fixed matrix, so they commute, and like-nucleon crossings cancel in pairs; the accompanying remark draws the consequence that binding comes from mixed crossings. Because the factors commute, the \hyperref[prop:ground-state-ordering]{ground-state ordering} result can compare arrangements exactly: the interleaved proton–neutron arrangement does not minimise the dilogarithm volume $\Phi_q$, with an explicit inequality at $A = 5$ that holds for every $q > 1$ and every Markov parameter between the two eigenvalues. The table lists the eigenvalues, determinants and traces used in that proof.
+The ring-first Hecke transfer-matrix identities give the answer for the matrices: $T_{pp}T_{nn} = I$, and $T_{pn}$ squares to a scalar. All three matrices are polynomials in one fixed matrix, so they commute, and like-nucleon crossings cancel in pairs; the accompanying remark draws the consequence that binding comes from mixed crossings. Because the factors commute, the \hyperref[prop:ground-state-ordering]{ground-state ordering} result can compare arrangements exactly: the interleaved proton–neutron arrangement does not minimise the dilogarithm volume $\Phi_q$, with an explicit inequality at $A = 5$ that holds for every $q > 1$ and every Markov parameter between the two eigenvalues. The table lists the eigenvalues, determinants and traces used in that proof.
 
 The second half moves to $S^3$. \hyperref[prop:skein-generation]{Skein generation} shows that the HOMFLYPT skein module is free of rank one on the unknot. Under three named hypotheses (the resolution terminates in Hopf pairs and the constituents, the mass is linear, and a constituent has mass $\mathrm{Vol}(K_i)/\hbar_q^2$), the \hyperref[lem:skein-mass-from-linking]{skein-mass lemma} writes the mass of a hadron as a linking term $Q(q)$ times the Hopf-link mass plus the constituent volumes. The closing remarks show that $Q(q)$ is a Laurent polynomial and read skein generation in the particle dictionary.
 
-\begin{proposition}[{Transfer matrix identities: $T_{pp}T_{nn} = I$ and $T_{pn}^2 = [2]_q^2/4 \cdot I$}]
-  \label{prop:transfer-matrix-identities}
-  \blockannot[compiled]{prop:transfer-matrix-identities}{QOU.Confinement.RingFirst.transfer_matrix_identities}{meqou-standard-model/mass-theory/transfer-matrix-identities.md}
-  \uses{prop:beta-decay-transfer-matrix, meqou-foundations:prop:transfer-element-identities, def:typed-crossing-operator}
-The three typed transfer matrices satisfy two exact identities. Write
-$h = q - q^{-1}$ and $[2]_q = q + q^{-1}$, so that
-$T_{pp} =\allowbreak{} \begin{pmatrix} h & 1 \\ 1 & 0 \end{pmatrix}$,
-$T_{nn} =\allowbreak{} \begin{pmatrix} 0 & 1 \\ 1 & -h \end{pmatrix}$ and
-$T_{pn} =\allowbreak{} \begin{pmatrix} h/2 & 1 \\ 1 & -h/2 \end{pmatrix}$.
-
-\textbf{Statement}
-
-\textbf{(i)} In $\mathrm{M}_2(\mathbb{Z}[q^{\pm 1}])$,
-$T_{pp} \cdot T_{nn} =\allowbreak{} T_{nn} \cdot T_{pp} =\allowbreak{} I$.
-
-\textbf{(ii)} The mixed crossing has half-integer entries, so its identity is
-stated in cleared form. In $\mathrm{M}_2(\mathbb{Z}[q^{\pm 1}])$,
-$(2T_{pn})^2 = [2]_q^2 \cdot I$; equivalently, in
-$\mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])$,
-$T_{pn}^2 =\allowbreak{} \dfrac{[2]_q^2}{4} \cdot I$.
-
-Both identities are the images, in the regular representation on the basis $(\sigma, 1)$, of the transfer-element identities $\sigma(\sigma - h) = 1$ and $(2\sigma - h)^2 = [2]_q^2$ in the Hecke algebra.
-
-The corollaries — nuclear binding from mixed crossings and the scalar
-pairing per mixed-crossing pair — are collected in
-\hyperref[rem:transfer-matrix-identities-context]{the transfer-matrix-identity corollaries}.
-\end{proposition}
-
-\phantomsection\label{rem:transfer-matrix-identities-context}\begin{proof}[{Proof of Transfer matrix identities: $T_{pp}T_{nn} = I$ and $T_{pn}^2 = [2]_q^2/4 \cdot I$}]
-  \label{prf:transfer-matrix-identities}
-  \blockannot[drafted]{prf:transfer-matrix-identities}{}{meqou-standard-model/mass-theory/transfer-matrix-identities-proof.md}
-  \uses{prop:transfer-matrix-identities}
-Both identities are the Hecke relation written in \refterm{transfer-matrix-operator}{transfer matrix} form. $T_{pp}$ encodes the crossing $\sigma$ (crossing coefficient $d = 0$) and $T_{nn}$ encodes $\sigma^{-1} = \sigma - h$ (coefficient $d = -h$), so (i) is $\sigma \cdot \sigma^{-1} =\allowbreak{} \mathbf{1}$. $T_{pn}$ encodes the average $\tfrac12(\sigma + \sigma^{-1})$, which is traceless, so its square is a scalar; (ii) computes that scalar. Only the ring operations and $q \cdot q^{-1} = 1$ are used, so both identities hold over any commutative ring in which $q$ is a unit.
-
-\textbf{(i)} Direct multiplication.  With $h = q - q^{-1}$:
-\[
-  \begin{pmatrix} h & 1 \\ 1 & 0 \end{pmatrix}
-  \begin{pmatrix} 0 & 1 \\ 1 & -h \end{pmatrix}
-  =
-  \begin{pmatrix} h \cdot 0 + 1 \cdot 1 & h \cdot 1 + 1 \cdot (-h) \\
-  1 \cdot 0 + 0 \cdot 1 & 1 \cdot 1 + 0 \cdot (-h) \end{pmatrix}
-  =
-  \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
-\]
-
-The $(0,1)$ entry vanishes: $h + (-h) = 0$.
-The reverse product $T_{nn} \cdot T_{pp}$ is identical by
-the same computation.
-
-\textbf{(ii)} Multiply the cleared matrix $2T_{pn}$, whose entries lie in $\mathbb{Z}[q^{\pm1}]$:
-\[
-  \begin{pmatrix} h & 2 \\ 2 & -h \end{pmatrix}^2
-  =
-  \begin{pmatrix} h^2 + 4 & 0 \\ 0 & 4 + h^2 \end{pmatrix}.
-\]
-
-The off-diagonal entries cancel, $2h - 2h = 0$, and the diagonal entry is
-$h^2 +\allowbreak{} 4 =\allowbreak{} q^2 -\allowbreak{} 2 +\allowbreak{} q^{-2} +\allowbreak{} 4 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 =\allowbreak{} [2]_q^2$, where the middle
-term $-2$ is $-2\,q\,q^{-1}$. This is $(2T_{pn})^2 = [2]_q^2\,I$. Where $2$ is
-invertible, dividing by $4$ gives the same computation for $T_{pn}$ itself:
-\[
-  \begin{pmatrix} h/2 & 1 \\ 1 & -h/2 \end{pmatrix}^2
-  =
-  \begin{pmatrix} h^2/4 + 1 & 0 \\ 0 & 1 + h^2/4 \end{pmatrix}.
-\]
-
-The diagonal entries are $(h/2)(h/2) + 1 \cdot 1 = h^2/4 + 1$,
-and the off-diagonals vanish: $(h/2)(1) + 1(-h/2) = 0$.  Then
-\[
-  1 + \frac{h^2}{4}
-  = 1 + \frac{(q - q^{-1})^2}{4}
-  = \frac{4 + q^2 - 2 + q^{-2}}{4}
-  = \frac{(q + q^{-1})^2}{4}
-  = \frac{[2]_q^2}{4}.
-\]
-\end{proof}
-
-\begin{proposition}[{The interleaved ordering does not minimise the dilogarithm volume}]
+\phantomsection\label{rem:transfer-matrix-identities-context}\begin{proposition}[{The interleaved ordering does not minimise the dilogarithm volume}]
   \label{prop:ground-state-ordering}
   \blockannot[compiled]{prop:ground-state-ordering}{QOU.Transcendental.MassTheory.Backing.GroundStateOrdering.ground_state_ordering}{meqou-standard-model/mass-theory/ground-state-ordering.md}
   \uses{def:typed-crossing-operator, prop:beta-decay-transfer-matrix}
@@ -16546,7 +16212,7 @@ This section uses \emph{Braids and Knots} and \emph{The Mass Endomorphism}.
 
 Every trace computed so far is a sum over Wedderburn blocks. This section proves that, on two strands, that block decomposition holds over a commutative ring and not only over a field, and records what a cyclic trace cannot detect on three strands.
 
-The central result is \hyperref[thm:em-spectral-completeness]{two-strand spectral completeness}: over $R =\allowbreak{} \mathbb{Z}[s^{\pm 1}, (q -\allowbreak{} q^{-1})^{-1}]$ with $s^2 = q$, if $\mathrm{End}(A \otimes A)$ is free on the identity and the braiding, then it has exactly one pair of complementary central idempotents $e_\pm$, each corner has rank one, the braiding is $s\,e_+ - s^{-1}e_-$, and the normalised traces of $e_\pm$ sum to $1$. No nilpotent residue survives. The singlet remark explains the expected identification of the antisymmetric summand with the unit object, which the paper does not prove for an abstract category. Assuming that identification, the \hyperref[cor:gauge-coupling-uniqueness]{gauge-coupling uniqueness} corollary shows that a scalar coupling vanishing on the symmetric summand is unique up to one scalar.
+The central result is \hyperref[thm:em-spectral-completeness]{two-strand spectral completeness}: over $R =\allowbreak{} \mathbb{Z}[s^{\pm 1}, (q -\allowbreak{} q^{-1})^{-1}]$ with $s^2 = q$, if $\mathrm{End}(A \otimes A)$ is free on the identity and the braiding, then it has exactly one pair of complementary central idempotents $e_\pm$, each corner has rank one, the braiding is $s\,e_+ - s^{-1}e_-$, and the normalised traces of $e_\pm$ sum to $1$. No nilpotent residue survives. The singlet remark explains the expected identification of the antisymmetric summand with the unit object, which the paper does not prove for an abstract category. Assuming that identification, the gauge-coupling uniqueness corollary shows that a scalar coupling vanishing on the symmetric summand is unique up to one scalar.
 
 The section ends with a limit on trace methods. The \hyperref[prop:trace-flavour-no-go]{trace flavour no-go} proves that a cyclic trace on $H_3(q)$ takes the same value on a product of crossing factors and on its flip–reversal, because the exchange $\sigma_0 \leftrightarrow \sigma_1$ is inner. A nucleon word and its flipped partner therefore cannot be separated by any Markov trace; separating them requires data beyond a cyclic trace.
 
@@ -16654,20 +16320,6 @@ $[2]_v^{\,2} =\allowbreak{} v^2 +\allowbreak{} 2 +\allowbreak{} v^{-2} =\allowbr
 when $\mathrm{tr}_q(e_+) = [3]_q$.
 
 The hypothesis is a two-strand algebra with basis $\{1, c\}$, the Hecke relation, and an inverse $d$ of $\lambda_+ - \lambda_-$; under it items 1–4 hold over any integral domain.
-\end{proof}
-
-\begin{corollary}[{Uniqueness of the scalar gauge coupling on $A \otimes A$}]
-  \label{cor:gauge-coupling-uniqueness}
-  \blockannot[compiled]{cor:gauge-coupling-uniqueness}{QOU.Archimedean.gauge_coupling_uniqueness}{meqou-standard-model/mass-theory/gauge-coupling-uniqueness.md}
-  \uses{thm:em-spectral-completeness, meqou-geometry-and-mass:rem:two-strand-singlet-unit-trace}
-\emph{Assume that the singlet summand $V_-$ of \hyperref[thm:em-spectral-completeness]{two-strand spectral completeness} is isomorphic to the unit object $\emptystrand$ (which holds when the self-duality pairing of $A$ is the volume pairing of axiom W2; see the singlet remark), so that $\mathrm{tr}_\tau(e_-)$ is a unit of $R$. Let $\phi \colon E \to R$ be a scalar coupling on the two-strand sector, that is an $R$-linear map from the two-strand algebra $E =\allowbreak{} \mathrm{End}_{\mathbf{C}}(A \otimes A)$ of that theorem to $R$, that vanishes on the symmetric summand $V_+$: $\phi(e_+) = 0$. Then there is exactly one $\lambda \in R$ with $\phi = \lambda\, \psi$, where $\psi$ is the reference coupling $\psi(\alpha e_+\allowbreak{} + \beta e_-\allowbreak{}) =\allowbreak{} \beta\, \mathrm{tr}_\tau(e_-\allowbreak{})$, i.e. $\phi$ is a multiple of $\mathrm{tr}_\tau(e_-) \cdot e_-$. Up to the global normalisation $\lambda$, exactly one non-trivial scalar coupling vanishing on $V_+$ exists on the two-strand sector of $\mathbf{C}$.}
-\end{corollary}
-
-\begin{proof}[{Proof of Uniqueness of the scalar gauge coupling on $A \otimes A$}]
-  \label{prf:gauge-coupling-uniqueness}
-  \blockannot[drafted]{prf:gauge-coupling-uniqueness}{}{meqou-standard-model/mass-theory/gauge-coupling-uniqueness-proof.md}
-  \uses{cor:gauge-coupling-uniqueness}
-By \hyperref[thm:em-spectral-completeness]{two-strand spectral completeness}, $e_+$ and $e_-$ span $E$ over $R$: every $x \in E$ is $\alpha e_+ + \beta e_-$ with $\alpha, \beta \in R$. A coupling $\phi$ is $R$-linear, so $\phi(x) =\allowbreak{} \alpha\,\phi(e_+\allowbreak{}) +\allowbreak{} \beta\,\phi(e_-\allowbreak{})$. The hypothesis that $\phi$ vanishes on $V_+$ removes the first term, so $\phi(x) = \beta\,\phi(e_-)$: the coupling is fixed by its single value on the singlet idempotent. The reference coupling has the same form, $\psi(x) =\allowbreak{} \beta\,\mathrm{tr}_\tau(e_-\allowbreak{})$, and $\mathrm{tr}_\tau(e_-)$ is a unit because $V_- \cong \emptystrand$ (assumed, see the singlet remark). Put $\lambda =\allowbreak{} \phi(e_-\allowbreak{})\,\mathrm{tr}_\tau(e_-\allowbreak{})^{-1}$; then $\phi(x) =\allowbreak{} \beta\,\phi(e_-\allowbreak{}) =\allowbreak{} \lambda\,\beta\,\mathrm{tr}_\tau(e_-\allowbreak{}) =\allowbreak{} \lambda\,\psi(x)$ for every $x$. It is the only such scalar: evaluating $\phi = \lambda'\psi$ at $e_-$ gives $\phi(e_-\allowbreak{}) =\allowbreak{} \lambda'\,\mathrm{tr}_\tau(e_-\allowbreak{})$, hence $\lambda' = \lambda$. Braid invariance of $\phi$ is not needed for this step. Without the vanishing hypothesis the conclusion fails: the categorical trace is $R$-linear and braid-invariant but does not vanish on $e_+$.
 \end{proof}
 
 \begin{proposition}[{A cyclic trace on $H_3(q)$ cannot separate a nucleon word from its flip–reversal}]
@@ -25885,66 +25537,7 @@ With the inverse fidelity ratios $x_k(W)$ and the weights $w_k$ of the \hyperref
 For $\lambda = q - q^{-1}$ this is the binding cost $\mathcal M(W)$ of that chart. This only names two numbers. That $\lambda$ is positive, that levels are independent, and that the rule applies to each piece of a link are assumptions, N18 of the named choices.
 \end{definition}
 
-\phantomsection\label{rem:mtower-assumed-principles}\begin{proposition}[{Recoupling through the hook cable: forced weights and the exact defect of the scalar cut}]
-  \label{prop:mixed-cable-recoupling-defect}
-  \blockannot[compiled]{prop:mixed-cable-recoupling-defect}{QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff}{meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect.md}
-  \uses{meqou-foundations:def:aether-parameter, rem:mtower-assumed-principles}
-Let $R$ be a commutative ring, $\delta \in R$, and write $[2] = \delta$, $[3] = \delta^2 - 1$.
-
-\emph{Setting.} The items below are identities about the following coefficient expressions; that they describe pieces glued through a cable is the reading, and is not part of what is proved. On three strands the hook shape $(2,1)$ is read as having a multiplicity space of rank two. A piece acting on strands $1, 2$ is taken diagonal in one basis of it, with weights $a_0, a_1$; a piece acting on strands $2, 3$ is taken diagonal in a second basis, with weights $b_0, b_1$. The two bases are taken to be related by the recoupling matrix, with denominators cleared,
-\[
-  F = \begin{pmatrix} -1 & [3] \\ 1 & 1 \end{pmatrix}.
-\]
-
-\begin{enumerate}
-  \item \emph{The weights come from the Temperley–Lieb relations.} In any ring containing a central $\delta$ and elements $e_1, e_2$ with $e_1^2 = \delta e_1$ and $e_1 e_2 e_1 = e_1$,
-\end{enumerate}
-\[
-  e_1 (\delta - e_2)\, e_1 = (\delta^2 - 1)\, e_1 .
-\]
-When $\delta$ is invertible, with $p_i = e_i/\delta$, this and $e_1 e_2 e_1 = e_1$ read $p_1 p_2 p_1 = [2]^{-2}\, p_1$ and $p_1 (1 -\allowbreak{} p_2)\, p_1 =\allowbreak{} [3][2]^{-2}\, p_1$. Cleared of denominators the two weights are $1$ and $[3]$, and they sum to $[2]^2$.
-2. \emph{Recoupling squares to a scalar.} $F^2 = [2]^2 \cdot 1$.
-3. \emph{Glued trace and its defect.} With $A = \mathrm{diag}(a_0, a_1)$ and $B = \mathrm{diag}(b_0, b_1)$,
-\[
-  \operatorname{Tr}(A\,F B F) = a_0 (b_0 + [3]\, b_1) + a_1 ([3]\, b_0 + b_1),
-\]
-\[
-  2 \operatorname{Tr}(A\,F B F) - [2]^2 \operatorname{Tr} A \,\operatorname{Tr} B = -\bigl([2]^2 - 2\bigr)(a_0 - a_1)(b_0 - b_1).
-\]
-
-\begin{enumerate}
-  \item \emph{When the trace factorises.} If $R$ has no zero divisors and $[2]^2 \neq 2$, the left side of the last identity vanishes if and only if $a_0 = a_1$ or $b_0 = b_1$: one of the two pieces is a scalar on the multiplicity space.
-  \item \emph{Central pieces.} Let $H$ be a ring, $\tau \colon H \to R$ a map with $\tau(xy) = \tau(yx)$, $c \in R$, and $z, E_{00}, E_{01}, E_{10}, E_{11}$ elements of $H$ with $\tau(z E_{01} E_{10}) =\allowbreak{} c\,\tau(z E_{00})$ and $\tau(z E_{10} E_{01}) =\allowbreak{} c\,\tau(z E_{11})$. If $z$ commutes with $E_{01}$, then $c\,\tau(z E_{00}) =\allowbreak{} c\,\tau(z E_{11})$.
-  \item \emph{Two crossings.} Let $q \in R$ be invertible with $\delta = q + q^{-1}$, and take as the crossing $\sigma_i = q - e_i$, which has weight $q - \delta = -q^{-1}$ where $e_i$ acts by $\delta$ and weight $q$ where $e_i$ acts by $0$. With the weights $(-q^{-1}, q)$ for a crossing on strands $1, 2$ and the same pair for a crossing on strands $2, 3$ in its own basis, the glued trace is $-[2]^2$, and the defect of item 3 is $-([2]^2 - 2)[2]^2$.
-  \item \emph{Reaction coefficients.} For pieces $\alpha + \beta\sigma_1$ and $\alpha' + \beta'\sigma_2$, with $q$, $\delta$ and $\sigma_i$ as in item 6, the weights are $(\alpha -\allowbreak{} \beta q^{-1}, \alpha +\allowbreak{} \beta q)$ and $(\alpha' -\allowbreak{} \beta' q^{-1}, \alpha' +\allowbreak{} \beta' q)$, and the defect is $-([2]^2 - 2)[2]^2\,\beta\beta'$. With $Q = [2] - 2$ and $h = q - q^{-1}$,
-\end{enumerate}
-\[
-  [2]^2 - 2 = Q(Q + 4) + 2 = h^2 + 2 .
-\]
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified): Temperley–Lieb sandwich, the squared recoupling matrix, and the four transition weights}]
-  \label{prf:mixed-cable-recoupling-defect}
-  \blockannot[compiled]{prf:mixed-cable-recoupling-defect}{QOU.StandardModel.N18Recoupling.mixed_cable_defect}{meqou-standard-model/mass-archimedean-realisation/mixed-cable-recoupling-defect-proof.md}
-  \uses{prop:mixed-cable-recoupling-defect}
-The trace through a cable factorises when the cable carries a rank-one cut. In the setting of the statement the hook has a rank-two multiplicity space and the two pieces are diagonal in different bases of it. The proof computes how far apart those bases are.
-
-\emph{Item 1.} Since $\delta$ is central, $e_1 \delta e_1 =\allowbreak{} \delta e_1^2 =\allowbreak{} \delta^2 e_1$. Subtracting $e_1 e_2 e_1 = e_1$ gives the claim. When $\delta$ is invertible, dividing by the three normalisations of the elements $p_i = e_i/\delta$ gives $p_1 p_2 p_1 = [2]^{-2} p_1$ and $p_1(1 -\allowbreak{} p_2)p_1 =\allowbreak{} ([2]^2 -\allowbreak{} 1)[2]^{-2} p_1$. In the setting this is read as: a state in the first channel of one basis is found in the first channel of the other with weight $1/[2]^2$.
-
-\emph{Item 2.} Multiply out: the diagonal entries of $F^2$ are $1 + [3]$ and the off-diagonal entries are $-[3] + [3]$ and $-1 + 1$. Since $1 + [3] = \delta^2$, $F^2 = [2]^2$.
-
-\emph{Item 3.} Because $F^2 = [2]^2$, so that $F^{-1} = F/[2]^2$ where $[2]$ is invertible, $F B F$ is then $[2]^2$ times the matrix of $B$ in the first basis; the computation of its entries needs no inverse. Its diagonal entries are $b_0 + [3] b_1$ and $[3] b_0 + b_1$: each is $b$ averaged against the two transition weights of item 1. Pairing with $a_0, a_1$ gives the trace. For the defect, expand $[2]^2 (a_0 + a_1)(b_0 + b_1)$ with $[2]^2 = [3] + 1$ and subtract. The terms $a_i b_i$ carry the coefficient $2 - [2]^2$ and the terms $a_i b_j$, $i \neq j$, carry $2[3] - [2]^2 = [2]^2 - 2$, so the difference is $-([2]^2 -\allowbreak{} 2)(a_0 b_0 +\allowbreak{} a_1 b_1 -\allowbreak{} a_0 b_1 -\allowbreak{} a_1 b_0)$. The trace would factorise if all four transition weights were $\tfrac12$; the defect measures their distance from that.
-
-\emph{Item 4.} A product of three factors vanishes in a ring without zero divisors only if one factor does, and $[2]^2 - 2 \neq 0$ by hypothesis.
-
-\emph{Item 5.} Move $z$ past $E_{01}$ and use the trace property: $\tau(z E_{01} E_{10}) =\allowbreak{} \tau(E_{01} z E_{10}) =\allowbreak{} \tau(z E_{10} E_{01})$. The two sides are $c\,\tau(z E_{00})$ and $c\,\tau(z E_{11})$. When $c$ can be cancelled and the $E_{ij}$ are the units of the hook block, $E_{ij}E_{kl} =\allowbreak{} \delta_{jk}\,c\,E_{il}$, so that $\tau(z E_{ii})$ are the weights of $z$, a piece central in the cable window, such as a full twist, has equal weights and passes item 4. That identification is not formalised.
-
-\emph{Item 6.} The weights of $\sigma_i = q - e_i$ are $q - \delta = -q^{-1}$ and $q$. Put $a_0 = b_0 = -q^{-1}$ and $a_1 = b_1 = q$ in item 3. The trace is $q^2 + q^{-2} - 2[3] = -[2]^2$, and $a_0 - a_1 = -[2]$ on both sides.
-
-\emph{Item 7.} The piece $\alpha + \beta\sigma_1$ has weights $\alpha - \beta q^{-1}$ and $\alpha + \beta q$, whose difference is $-\beta[2]$; the scalar part $\alpha$ cancels. Substituting in item 3 gives the defect. The two forms of the coefficient follow from $[2] = Q + 2$ and $[2]^2 - h^2 = 4$. At $q = 1$ the coefficient $[2]^2 - 2$ is $2$.
-\end{proof}
-
-\begin{definition}[{The binding cost as an element of $K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))$}]
+\phantomsection\label{rem:mtower-assumed-principles}\begin{definition}[{The binding cost as an element of $K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))$}]
   \label{def:mass-tower-su-q2-valued}
   \blockannot[compiled]{def:mass-tower-su-q2-valued}{QOU.MTower.SuqStates.massK0}{meqou-standard-model/mass-archimedean-realisation/mass-tower-su-q2-valued.md}
   \uses{def:mass-tower-colour-fidelity}
@@ -27510,7 +27103,7 @@ This section uses \emph{Braids and Knots}, \emph{The Mass Endomorphism}, \hyperr
 
 The non-commutative Fourier reading of the mass sum raises the question of what multiplication by low-degree Hecke elements does to the spectrum and to the volume. Degree one is settled here. \hyperref[lem:degree-one-braid-trivial-volume]{Braid words of a degree-one element have non-hyperbolic closures} and so carry zero volume, while \hyperref[prop:pieri-photon-shift]{multiplication by a degree-one element} acts on two-row Wedderburn characters by the Pieri single-box shift. A single \refterm{photon} insertion therefore moves representation weight without producing hyperbolic volume. The first terms of the mass tower do not measure volume either: for a non-zero norm in the range of convergence \hyperref[prop:short-smoothings-volume-zero]{they are positive, while the links of their one or two crossings have volume zero}.
 
-Beyond degree one the section relates the $q$-Pochhammer partial product $\Phi_n(x;q)$ to hyperbolic geometry. One link is a theorem, one proposed link fails, and the rest is a programme of conjectures. Under Faddeev scaling, $(1-q)\log\Phi_n$ tends to $\mathrm{Li}_2$ with an explicit two-sided finite-$q$ error bound, and it is conjectured to have \hyperref[conj:phi-q-wkb-greens-function]{next-order term $-\tfrac12\log\det$} of the categorical Dirac operator. The zeros of the denominator $(x;q)_n$ are \hyperref[prop:q-product-zeros-not-cusps]{not cusp conditions}, and at a fixed $q > 1$ the limit of $\Phi_n$ is $0$ and not a volume. \hyperref[rem:faddeev-function-decay-phase]{A remark} collects what is known of Faddeev's non-compact function as the carrier of a decay phase. At degree two the \hyperref[def:degree-two-baryon-weight]{baryon weight} $\beta_2 = -2[3]_q$ is fixed by definition, and the Borromean complement enters through two conjectures: its \hyperref[conj:borromean-bloch-group-element]{Bloch-group class and next-order regulator shadow}, and the \hyperref[conj:poincare-lefschetz-borromean]{Poincaré–Lefschetz duality} of a manifold with cusps.
+Beyond degree one the section relates the $q$-Pochhammer partial product $\Phi_n(x;q)$ to hyperbolic geometry. One link is a theorem, one proposed link fails, and one is a conjecture. Under Faddeev scaling, $(1-q)\log\Phi_n$ tends to $\mathrm{Li}_2$, and for the infinite product with $0 < q < 1$ the next term of $\log\Phi_\infty$ after $\mathrm{Li}_2(x)/\log(1/q)$ is $-\tfrac12\log(1-x)$, with an explicit bound on the error. The zeros of the denominator $(x;q)_n$ are \hyperref[prop:q-product-zeros-not-cusps]{not cusp conditions}, and at a fixed $q > 1$ the limit of $\Phi_n$ is $0$ and not a volume. \hyperref[rem:faddeev-function-decay-phase]{A remark} collects what is known of Faddeev's non-compact function as the carrier of a decay phase. At degree two the \hyperref[def:degree-two-baryon-weight]{baryon weight} $\beta_2 = -2[3]_q$ is fixed by definition, and the Borromean complement enters through a conjecture on its \hyperref[conj:borromean-bloch-group-element]{Bloch-group class and next-order regulator shadow}. The first homology of the complement does not see the linking: \hyperref[prop:link-complement-first-homology]{it is $\mathbb{Z}^3$, as for three separate circles}, although the two fundamental groups differ.
 
 \begin{lemma}[{Braid words of a degree-one element have non-hyperbolic closures}]
   \label{lem:degree-one-braid-trivial-volume}
@@ -27738,21 +27331,7 @@ So each factor after the first $N$ at least halves the absolute value of the rec
 The right side tends to $0$ as $m \to \infty$.
 \end{proof}
 
-\phantomsection\label{rem:faddeev-function-decay-phase}\begin{conjecture}[{Next Faddeev-WKB order: $S_1 = -\tfrac{1}{2}\log\det \mathfrak{D}_\nabla$ is the categorical Green's function}]
-  \label{conj:phi-q-wkb-greens-function}
-  \blockannot[spec]{conj:phi-q-wkb-greens-function}{QOU.QPochhammer.WKBGreensFunction}{meqou-standard-model/mass-archimedean-realisation/phi-q-wkb-greens-function.md}
-  \uses{def:q-pochhammer-partial-product, meqou-foundations:def:categorical-dirac-operator, meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit, def:archimedean-realization-functor, rem:kashaev-as-archimedean-realization, meqou-foundations:def:categorical-instanton, meqou-foundations:def:adelic-base-ring, rem:chern-simons-as-knot-invariant, meqou-geometry-and-mass:def:phi-q-piece, meqou-foundations:prop:reeb-u1-chart-swap}
-\emph{Under joint Faddeev scaling, the partial product admits a stationary-phase expansion where the sub-leading term represents the half-log-determinant of the categorical Dirac operator:}
-\[
-  S_1(x_0)
-  \;=\;
-  -\tfrac{1}{2} \log \det\!\bigl(\mathfrak{D}_\nabla\big|_{x_0}\bigr).
-\]
-
-\emph{The archimedean realization of this one-loop fluctuation factor equals the hyperbolic Green's function at the corresponding cusp.}
-\end{conjecture}
-
-\begin{definition}[{Degree-2 weight $\beta_2 = -2[3]_q$ from baryon quantum number}]
+\phantomsection\label{rem:faddeev-function-decay-phase}\begin{definition}[{Degree-2 weight $\beta_2 = -2[3]_q$ from baryon quantum number}]
   \label{def:degree-two-baryon-weight}
   \blockannot[compiled]{def:degree-two-baryon-weight}{QOU.BaryonWeight.beta2_approx}{meqou-standard-model/mass-archimedean-realisation/degree-two-baryon-weight.md}
   \uses{thm:wedderburn-mass-formula}
@@ -27864,73 +27443,33 @@ where $r_2^{(2)}$ is the order-$h^2$ correction to the leading
 $r_2$ regulator.  Equivalently: $r_2^{(2)}[\mathcal{B}_3] = -6G$.
 \end{conjecture}
 
-\phantomsection\label{rem:borromean-bloch-group-element-significance}\begin{conjecture}[{Poincaré–Lefschetz duality on Borromean complement — cohomology ↔ homology of manifold-with-cusps}]
-  \label{conj:poincare-lefschetz-borromean}
-  \blockannot[spec]{conj:poincare-lefschetz-borromean}{QOU.BraidsAndKnots.PoincareLefschetzBorromean}{meqou-standard-model/mass-archimedean-realisation/poincare-lefschetz-borromean.md}
-  \uses{conj:borromean-bloch-group-element}
-\emph{The Borromean complement $\mathbf{S}^3 \setminus \mathcal{B}_3$
-is a 3-manifold with cusps (boundary = 3 disjoint tori).
-Poincaré–Lefschetz duality gives a canonical isomorphism:}
-\[
-  H^k(\mathbf{S}^3 \setminus \mathcal{B}_3, \partial) \;\cong\;
-  H_{3-k}(\mathbf{S}^3 \setminus \mathcal{B}_3),
-\]
-
-\emph{relating cohomology with boundary support to homology.  In
-particular $H^2(\partial \mathcal{B}_3) \cong\allowbreak{} H_1(\mathbf{S}^3
-\setminus \mathcal{B}_3) \cong\allowbreak{} \mathbb{Z}^3$ (the three meridian
-classes around the three Borromean components).  The duality
-pairs the volume form (top cohomology) with the fundamental
-class (top homology), giving the natural categorical home for
-$\mathrm{Vol}(\mathcal{B}_3) = 8G$ as a Poincaré–Lefschetz
-pairing.}
-
-\textbf{Relationship to the Bloch-group route}
-
-The K-theoretic Bloch-group element
-(\hyperref[conj:borromean-bloch-group-element]{Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$})
-provides the \textbf{regulator} side of the Borromean structure
-($r_2[\mathcal{B}_3] = 8G$).  Poincaré–Lefschetz provides the
-\textbf{topological} side: the volume form $\in$ $H^3$ pairs with the
-fundamental class $\in$ $H_3$ to give the volume integral $8G$.
-
-The two are the same number ($8G = \mathrm{Vol}(\mathcal{B}_3)$),
-but expressed through distinct dualities: Poincaré–Lefschetz is the
-topological-cohomological route, the Bloch group the K-theoretic one.
-
-\textbf{Structural invariants}
-
-\begin{itemize}
-  \item \textbf{GB filtration}: N/A — manifold-with-boundary duality is at the
-topological level, not at the Hecke-element level.
-  \item \textbf{Jet order}: $h^0$ — Poincaré–Lefschetz acts on the leading-
-order topological volume.
-  \item \textbf{Bar-symmetry}: bar-symmetric (the duality is independent of
-q-parameter; both sides are classical-topology constructions).
-\end{itemize}
-
-\textbf{Open questions}
+\phantomsection\label{rem:borromean-bloch-group-element-significance}\begin{proposition}[{First homology of the complement of a closed braid}]
+  \label{prop:link-complement-first-homology}
+  \blockannot[compiled]{prop:link-complement-first-homology}{BraidKnotOctonion.ClosedBraidPlane.link_complement_first_homology}{meqou-standard-model/mass-archimedean-realisation/link-complement-first-homology.md}
+  \uses{prop:artin-faithful-action}
+Let $b$ be a braid and let $L \subset \mathbb{R}^3$ be its closure, a link with $c$ components. The first homology group of the complement is the abelianised fundamental group, $H_1(\mathbb{R}^3 \setminus L) =\allowbreak{} \pi_1(\mathbb{R}^3 \setminus L)^{\mathrm{ab}}$.
 
 \begin{enumerate}
-  \item Verify that the Borromean volume $8G$ arises as a Poincaré–
-Lefschetz pairing.
-  \item Connect to the Bloch-group route: show the regulator $r_2$ and the
-Poincaré–Lefschetz pairing both produce $8G$ via the
-\texttt{vol-\allowbreak{}as-\allowbreak{}motivic-\allowbreak{}period} framing.
-  \item Closing the conjecture needs Poincaré–Lefschetz duality for
-manifolds with cusps, in the form used above.
+  \item \emph{$H_1(\mathbb{R}^3 \setminus L)$ is free abelian of rank $c$. In Artin's presentation, with one generator $x_j$ for each strand and the relations $b(x_j) = x_j$, two generators have the same class exactly when their strands belong to the same component. One class for each component gives a basis.}
+  \item \emph{For the Borromean rings, the closure of $(\sigma_0\sigma_1^{-1})^3$, this group is $\mathbb{Z}^3$. For three separate circles, the closure of the trivial braid on three strands, it is $\mathbb{Z}^3$ as well.}
+  \item \emph{The fundamental groups of these two complements are not isomorphic.}
 \end{enumerate}
 
-\textbf{Cross-references}
+\textbf{What this says about the Borromean rings.} By item 2 the first homology of the complement counts the rings and nothing more. It cannot tell that they are linked. By item 3 the fundamental group can, so the complement of the rings is not homeomorphic to the complement of three separate circles. A numerical measure of the linking is the \hyperref[prop:milnor-triple-number]{triple linking number}, and the \hyperref[prop:borromean-octahedral-tiling]{hyperbolic volume $8G$} of the complement is another invariant that homology does not see.
+\end{proposition}
 
-\begin{itemize}
-  \item \href{borromean-bloch-group-element.md}{Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$}
-— K-theoretic regulator route to the same $8G$
-  \item \hyperref[rem:vol-as-motivic-period]{$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$}
-— motivic framing tying the two routes together
-  \item [Lefschetz 1926; Neumann–Zagier 1985 for cusped 3-manifolds]
-\end{itemize}
-\end{conjecture}
+\begin{proof}[{Proof (Lean verified) of the first homology of the complement of a closed braid}]
+  \label{prf:link-complement-first-homology}
+  \blockannot[drafted]{prf:link-complement-first-homology}{BraidKnotOctonion.ClosedBraidPlane.link_complement_first_homology}{meqou-standard-model/mass-archimedean-realisation/link-complement-first-homology-proof.md}
+  \uses{prop:link-complement-first-homology, prop:artin-faithful-action}
+The idea is that a crossing of a braid replaces a generator by a conjugate of another one. In an abelian group a conjugate of an element is the element itself, so all that remains of the braid is the way in which it permutes the strands.
+
+\textbf{Item 1.} By Artin's theorem, proved in Lean as \texttt{nonempty\_\allowbreak{}fundamental\allowbreak{}Group\_\allowbreak{}equiv}, the fundamental group of the complement has the presentation in the statement, where $b$ acts on the free group on $x_0, \dots, x_N$ by \hyperref[prop:artin-faithful-action]{Artin's automorphisms}. The automorphism of $\sigma_i$ sends $x_i$ to $x_i x_{i+1} x_i^{-1}$ and $x_{i+1}$ to $x_i$, and fixes the other generators. After abelianising, this is the exchange of $x_i$ and $x_{i+1}$. So $b$ acts on the abelianised free group $\mathbb{Z}^{N+1}$ by its permutation $\pi$ of the strands, and the relation $b(x_j) = x_j$ becomes $x_{\pi(j)} = x_j$. The quotient of $\mathbb{Z}^{N+1}$ by these relations is free abelian on the cycles of $\pi$. The closure joins the end of strand $j$ to the start of strand $\pi(j)$ or $\pi^{-1}(j)$, so the cycles of $\pi$ are the components of $L$.
+
+\textbf{Item 2.} Both braids are pure: each strand ends where it began. Their permutation is the identity, which has three cycles on three strands.
+
+\textbf{Item 3.} Count the homomorphisms to the group $S_3$ of permutations of three letters. For the trivial braid there are no relations, so every triple of elements of $S_3$ gives a homomorphism, and there are $6^3 = 216$. For the Borromean rings a homomorphism is a triple $(a_0, a_1, a_2)$ that the braid $(\sigma_0\sigma_1^{-1})^3$ fixes. The triple $\bigl((0\,1), (0\,1), (1\,2)\bigr)$ is not fixed, as one checks by applying the six crossings one after the other. So there are fewer than $216$ homomorphisms. Isomorphic groups have the same number of homomorphisms to $S_3$.
+\end{proof}
 
 \section{Markov-Trace Ratio Resummation and Recursive Ascent}
 \label{sec:phi-q-markov-resummation}
@@ -27940,47 +27479,7 @@ This section uses \emph{The Mass Endomorphism}.
 
 Summing the Markov trace along the Schur–Weyl tower $H_2(q) \subset H_3(q) \subset \cdots$ of Hecke algebras needs two things before any resummation: an invariant that does not depend on how the trace is normalised, and a rule that computes the trace of a long word from shorter ones. This short section supplies both and states the conjecture they serve.
 
-\hyperref[prop:markov-trace-ratio-exact]{Ratios of Markov traces are normalisation-independent}: for two braids on the same number of strands the strand-count constant cancels, and the framing factor cancels when the writhes agree; otherwise a known power of one framing factor is left over. \hyperref[def:markov-axiom-recursive-ascent]{Markov-axiom recursive ascent} computes the trace of a Gröbner–Shirshov normal-form word by peeling one generator at a time with the Markov axiom. Both are needed to make sense of the \hyperref[conj:per-braid-mass-tower]{per-braid mass tower}, which conjecturally writes the mass of a nuclear Hecke word as the modulus of its Markov trace plus singlet and pair corrections over the jet levels, with the descended term entering only at level zero.
-
-\begin{proposition}[{Ratios of Markov traces are normalization-independent}]
-  \label{prop:markov-trace-ratio-exact}
-  \blockannot[compiled]{prop:markov-trace-ratio-exact}{QOU.MassTheory.Backing.MarkovTraceRatioExact.markov_trace_ratio_exact}{meqou-standard-model/mass-archimedean-realisation/markov-trace-ratio-exact.md}
-  \uses{prop:operator-selection-lp, meqou-geometry-and-mass:prop:markov-trace-axiomatic-closed-form, def:archimedean-realization-functor}
-\emph{Let $q > 0$ be real, let $\beta_1, \beta_2 \in B_n$ with $\mathrm{tr}_M(\beta_2) \neq 0$, and for a braid $\beta \in B_n$ write $J_{\beta}(q) =\allowbreak{} C(n, q)\,(-q^{-3/2})^{-w(\beta)}\,\mathrm{tr}_M(\beta)$ with $C(n, q) =\allowbreak{} (-q^{1/2} -\allowbreak{} q^{-1/2})^{n-1}$ and $w(\beta)$ the writhe. Then}
-\[
-  \frac{J_{\beta_1}(q)}{J_{\beta_2}(q)}
-  \;=\;
-  (-q^{-3/2})^{\,w(\beta_2) - w(\beta_1)}\,
-  \frac{\mathrm{tr}_M(\beta_1)}{\mathrm{tr}_M(\beta_2)},
-\]
-
-\emph{and in particular $J_{\beta_1}/J_{\beta_2} =\allowbreak{} \mathrm{tr}_M(\beta_1)/\mathrm{tr}_M(\beta_2)$ when $w(\beta_1) = w(\beta_2)$. The identity holds whatever the value of the Markov parameter of $\mathrm{tr}_M$. The number $J_{\beta}(q)$ is attached to the braid $\beta$: it is not in general an invariant of the closure of $\beta$.}
-
-\emph{Replacing $\mathrm{tr}_M$ by $c\,\mathrm{tr}_M$ with $c > 0$ multiplies the Gram matrix $G_{ij} =\allowbreak{} \mathrm{tr}_M(b_i \cdot b_j)$ and the cost vector $t_k = \mathrm{tr}_M(b_k)$ by $c$, so the ratios among the entries of $G$ and $t$ do not change. In the \hyperref[prop:operator-selection-lp]{operator-selection linear programme} the feasible points and the minimisers do not change either, and $(y_0, y, w)$ is dual-optimal before the change exactly when $(c\,y_0,\, y,\, c\,w)$ is dual-optimal after it: the prices of the net constraint and of the box are multiplied by $c$, and the prices $y$ of the positivity constraints stay the same.}
-\end{proposition}
-
-\begin{proof}[{Proof of Ratios of Markov traces are normalization-independent}]
-  \label{prf:markov-trace-ratio-exact}
-  \blockannot[drafted]{prf:markov-trace-ratio-exact}{}{meqou-standard-model/mass-archimedean-realisation/markov-trace-ratio-exact-proof.md}
-  \uses{prop:markov-trace-ratio-exact}
-The value $J_\beta(q)$ is the Markov trace of the braid $\beta$ times two correction factors: $C(n, q)$, which depends only on the strand count, and the framing factor $(-q^{-3/2})^{-w(\beta)}$, which depends only on the writhe. No property of the Markov parameter is used. In a ratio the first cancels outright and the second leaves a power of $-q^{-3/2}$ measured by the difference of writhes; this is the whole content of the first claim.
-
-For $q > 0$ the base $-q^{1/2} - q^{-1/2}$ is strictly negative, so $C(n, q) \neq 0$; together with $\mathrm{tr}_M(\beta_2) \neq 0$ this makes $J_{\beta_2} \neq 0$ and the ratio defined. Writing both values out,
-\[
-  \frac{J_{\beta_1}}{J_{\beta_2}}
-  = \frac{C\,(-q^{-3/2})^{-w(\beta_1)}\,\mathrm{tr}_M(\beta_1)}{C\,(-q^{-3/2})^{-w(\beta_2)}\,\mathrm{tr}_M(\beta_2)}
-  = (-q^{-3/2})^{\,w(\beta_2) - w(\beta_1)}\,\frac{\mathrm{tr}_M(\beta_1)}{\mathrm{tr}_M(\beta_2)},
-\]
-since the common factor $C$ cancels and the two framing powers combine into one. When the writhes agree the remaining power is $(-q^{-3/2})^0 = 1$.
-
-For the second claim, $G$ and $t$ are defined from $\mathrm{tr}_M$ alone, so neither $C(n, q)$ nor any writhe factor enters them. Multiplying $\mathrm{tr}_M$ by $c > 0$ multiplies every $G_{ij}$ and every $t_k$ by $c$, and a common factor cancels in every ratio.
-
-In the linear programme the trace enters twice, through the cost $t \cdot x$ and through the positivity constraints $Gx \ge 0$; the net constraint and the box do not involve it. The inequalities $cGx \ge 0$ and $Gx \ge 0$ have the same solutions, so the feasible points are the same, and $c\,(t\cdot x)$ is smallest where $t \cdot x$ is. On the dual side the equation $y_0 + \sum_i G_{ij} y_i + w_j = t_j$ multiplied by $c$ reads
-\[
-  c\,y_0 + \sum_i (c\,G_{ij})\, y_i + c\,w_j = c\,t_j ,
-\]
-which is the dual equation of the rescaled programme at the point $(c\,y_0, y, c\,w)$. The factor $c$ is absorbed by the matrix in the middle term, which is why $y$ does not move while $y_0$ and $w$ do. The sign conditions are kept because $c > 0$, and the dual value $n_{\mathrm{target}}\,y_0 -\allowbreak{} M\sum_j w_j$ is multiplied by $c$, so optimal points correspond to optimal points.
-\end{proof}
+Ratios of Markov traces are normalisation-independent: for two braids on the same number of strands the strand-count constant cancels, and the framing factor cancels when the writhes agree; otherwise a known power of one framing factor is left over. \hyperref[def:markov-axiom-recursive-ascent]{Markov-axiom recursive ascent} computes the trace of a Gröbner–Shirshov normal-form word by peeling one generator at a time with the Markov axiom. Both are needed to make sense of the \hyperref[conj:per-braid-mass-tower]{per-braid mass tower}, which conjecturally writes the mass of a nuclear Hecke word as the modulus of its Markov trace plus singlet and pair corrections over the jet levels, with the descended term entering only at level zero.
 
 \begin{definition}[{Markov-axiom recursive ascent for atomic $\mathrm{tr}_M$}]
   \label{def:markov-axiom-recursive-ascent}
@@ -28022,8 +27521,8 @@ which is the dual equation of the rescaled programme at the point $(c\,y_0, y, c
 \begin{theorem}[{Algebraic identities for entered perturbative QCD $\beta$-coefficients, CKS matching factors, and parton $R(s)$ sums}]
   \label{thm:qcd-running-alpha-s-cks-and-r-ratio}
   \blockannot[compiled]{thm:qcd-running-alpha-s-cks-and-r-ratio}{QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge.qcd_running_alpha_s_cks_and_r_ratio_package}{meqou-standard-model/mass-archimedean-realisation/qcd-running-alpha-s-cks-and-r-ratio.md}
-  \uses{prop:markov-trace-ratio-exact, meqou-foundations:def:aether-parameter}
-Let $R$ be a strict linearly ordered \refterm{commutative-ring}{commutative ring} (hereafter the base \refterm{ring} $R$). Enter as definitions the three-colour perturbative QCD $\beta$-function polynomials $B_0(n) := 33 - 2n$ and $B_1(n) := 153 - 19n$ over $\mathbb{Z}$ and $B_2(n) := 77139 - 15099n + 325n^2$ over $R$ \cite{gross-wilczek1973,politzer1973}, the cleared \refterm{quark} electric charges $(3 Q_u, 3 Q_d, 3 Q_s, 3 Q_c, 3 Q_b) :=\allowbreak{} (2, -1, -1, 2, -1)$, the colour-scaled product $R(N) :=\allowbreak{} N Q_{\mathrm{sum}} K_{\mathrm{qcd}}$, and the $432\times$-cleared Minkowskian coefficient $r_3^{(432)} :=\allowbreak{} 432 d_3 -\allowbreak{} \pi_{\mathrm{sq}}(33 -\allowbreak{} 2 n_f)^2$ \cite{chetyrkin-kniehl-steinhauser1997,broadhurst-kataev-tarasov1993} (accompanying \hyperref[prop:markov-trace-ratio-exact]{exact Markov-trace ratio resummation} at the aether deformation parameter; none of these perturbative $\beta$-coefficients, matching polynomials, or charge assignments are derived here). Let $n_{f,\mathbb{Z}}, n_1, n_2 \in \mathbb{Z}$, and let $b_0, L, a_{\mathrm{lo}}, a_{\mathrm{hi}}, c_2, c_3, d_3, \pi_{\mathrm{sq}}, n_f, N_1, N_2, Q_{\mathrm{sum}}, K_{\mathrm{qcd}} \in R$ satisfy $b_0, L, a_{\mathrm{lo}}, a_{\mathrm{hi}}, Q_{\mathrm{sum}}, K_{\mathrm{qcd}}, \pi_{\mathrm{sq}} >\allowbreak{} 0$ and $33 - 2 n_f \neq 0$, and \textbf{assume as a hypothesis} the cleared one-loop running relation $a_{\mathrm{lo}} -\allowbreak{} a_{\mathrm{hi}} =\allowbreak{} b_0 L a_{\mathrm{lo}} a_{\mathrm{hi}}$. Then:
+  \uses{meqou-geometry-and-mass:prop:braid-jones-ratio-writhe-and-gram-invariance, meqou-foundations:def:aether-parameter}
+Let $R$ be a strict linearly ordered \refterm{commutative-ring}{commutative ring} (hereafter the base \refterm{ring} $R$). Enter as definitions the three-colour perturbative QCD $\beta$-function polynomials $B_0(n) := 33 - 2n$ and $B_1(n) := 153 - 19n$ over $\mathbb{Z}$ and $B_2(n) := 77139 - 15099n + 325n^2$ over $R$ \cite{gross-wilczek1973,politzer1973}, the cleared \refterm{quark} electric charges $(3 Q_u, 3 Q_d, 3 Q_s, 3 Q_c, 3 Q_b) :=\allowbreak{} (2, -1, -1, 2, -1)$, the colour-scaled product $R(N) :=\allowbreak{} N Q_{\mathrm{sum}} K_{\mathrm{qcd}}$, and the $432\times$-cleared Minkowskian coefficient $r_3^{(432)} :=\allowbreak{} 432 d_3 -\allowbreak{} \pi_{\mathrm{sq}}(33 -\allowbreak{} 2 n_f)^2$ \cite{chetyrkin-kniehl-steinhauser1997,broadhurst-kataev-tarasov1993} (accompanying exact Markov-trace ratio resummation at the aether deformation parameter; none of these perturbative $\beta$-coefficients, matching polynomials, or charge assignments are derived here). Let $n_{f,\mathbb{Z}}, n_1, n_2 \in \mathbb{Z}$, and let $b_0, L, a_{\mathrm{lo}}, a_{\mathrm{hi}}, c_2, c_3, d_3, \pi_{\mathrm{sq}}, n_f, N_1, N_2, Q_{\mathrm{sum}}, K_{\mathrm{qcd}} \in R$ satisfy $b_0, L, a_{\mathrm{lo}}, a_{\mathrm{hi}}, Q_{\mathrm{sum}}, K_{\mathrm{qcd}}, \pi_{\mathrm{sq}} >\allowbreak{} 0$ and $33 - 2 n_f \neq 0$, and \textbf{assume as a hypothesis} the cleared one-loop running relation $a_{\mathrm{lo}} -\allowbreak{} a_{\mathrm{hi}} =\allowbreak{} b_0 L a_{\mathrm{lo}} a_{\mathrm{hi}}$. Then:
 
 \begin{enumerate}
   \item \emph{Entered $\beta$-function sign boundaries and conditional one-loop monotonicity.} Over $\mathbb{Z}$, $B_0(n_{f,\mathbb{Z}}) >\allowbreak{} 0 \iff n_{f,\mathbb{Z}} \le\allowbreak{} 16$, $B_0(3, 4, 5, 6) = (27, 25, 23, 21)$, and $n_1 <\allowbreak{} n_2 \implies B_0(n_2) <\allowbreak{} B_0(n_1)$. Similarly $B_1(n_{f,\mathbb{Z}}) >\allowbreak{} 0 \iff n_{f,\mathbb{Z}} \le\allowbreak{} 8$, $B_0(n_{f,\mathbb{Z}}) >\allowbreak{} 0 \land B_1(n_{f,\mathbb{Z}}) <\allowbreak{} 0 \iff 9 \le\allowbreak{} n_{f,\mathbb{Z}} \le\allowbreak{} 16$, and $B_1(3, 4, 5, 6) = (96, 77, 58, 39)$. Over $R$, $B_2(3, 4, 5, 6) =\allowbreak{} (34767, 21943, 9769, -1755)$. Under the assumed one-loop running hypothesis $a_{\mathrm{lo}} -\allowbreak{} a_{\mathrm{hi}} =\allowbreak{} b_0 L a_{\mathrm{lo}} a_{\mathrm{hi}}$, one has $a_{\mathrm{hi}} < a_{\mathrm{lo}}$.
@@ -32410,7 +31909,7 @@ This is the type $A$ case of the theorem of Geck and Pfeiffer that traces on an 
 \begin{proposition}[{The Markov trace of a product of distinct generators, and the resummation of its values}]
   \label{prop:markov-prefactor-resummation}
   \blockannot[drafted]{prop:markov-prefactor-resummation}{HeckeTemperleyLieb.MarkovPrefactorResummation.markov_prefactor_resummation}{meqou-standard-model/mass-archimedean-realisation/markov-prefactor-resummation.md}
-  \uses{meqou-foundations:thm:markov-trace-ring-level, prop:jones-markov-weights-unique, prop:explicit-alpha-k-h3}
+  \uses{meqou-foundations:thm:markov-trace-ring-level, prop:jones-markov-weights-unique, meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors}
 Let $R \neq 0$ be a commutative ring that contains $\mathbb{Q}$. Let $q \in R$ be a unit such that $q^2 + 1$ is a unit, and let $\mathrm{tr}_M$ be the Markov trace on the algebras $H_n(R, q)$, with parameter
 \[
   z = \frac{q^3}{q^2 + 1} .
@@ -32439,7 +31938,7 @@ Let $R \neq 0$ be a commutative ring that contains $\mathbb{Q}$. Let $q \in R$ b
 \[
   \alpha_k = z^k \qquad (0 \leq k \leq n - 1).
 \]
-On $H_3$ these are the values $1, z, z^2$ on the three independent classes of the \hyperref[prop:explicit-alpha-k-h3]{explicit computation}. That computation also evaluates $\sigma_1 - \sigma_2$, a sum of commutators, with trace $0$. With this element in place of $w_\mu$ for $k = 1$ the coefficient of $x$ is $0$, and the two series in items 3 and 4 fail there as well. The word $w_\mu$ does not lie in one stratum of blocks, and $z^k$ is not the trace of an element of the stratum of depth $k$ in general: for $n = 3$ and $k = 2$ every such trace is $0$.
+On $H_3$ these are the values $1, z, z^2$ on the three independent classes of the explicit computation. That computation also evaluates $\sigma_1 - \sigma_2$, a sum of commutators, with trace $0$. With this element in place of $w_\mu$ for $k = 1$ the coefficient of $x$ is $0$, and the two series in items 3 and 4 fail there as well. The word $w_\mu$ does not lie in one stratum of blocks, and $z^k$ is not the trace of an element of the stratum of depth $k$ in general: for $n = 3$ and $k = 2$ every such trace is $0$.
 
 \textbf{Example.} For $q = 1$ we have $z = \tfrac12$, and the series is $1/(1 - \tfrac12 x)$. The two other series both start with $1 + x$.
 \end{proposition}
@@ -33227,7 +32726,7 @@ This section uses \emph{Braids and Knots}, \emph{The Mass Endomorphism} and \hyp
 
 Fusing two nuclear sub-braids on $m$ and $n$ strands produces an element of $H_{m+n}(q)$, and its Markov trace must be computable from the pieces. The LR comultiplication bridge proves this for tensor-product braids with trivial interface: the character on each $\nu \vdash m+n$ expands through the Littlewood–Richardson coefficients.
 
-For a single word, the \hyperref[prop:wenzl-qmn-synergy]{Wenzl and $q$-Murnaghan–Nakayama proposition} expands $\mathrm{tr}_M$ in irreducible characters with the Wenzl weights as coefficients, since the traces on a split semisimple algebra form a space with the characters as basis. Because a trace on $H_3$ is fixed by its values on three cocentre classes, this yields the \hyperref[prop:explicit-alpha-k-h3]{explicit $\alpha_k$ on $H_3$} as closed rational functions of $q$. The \hyperref[prop:wedderburn-bratteli-recursion]{Wedderburn–Bratteli recursion} proves, at $z = q^3/(q^2+1)$ and generic $q$, that the weight of every shape with three or more rows vanishes, and gives the two-row weights in closed form with restriction and single-edge rules along the branching graph. The closing \hyperref[conj:terms-2-6-higher-operations]{conjecture on terms 2 and 6} of the mass formula reads them as an infinite Wedderburn sum and a root-of-unity residue sum; its tables compare traces with Pochhammer factors and list the excluded cohomological candidates.
+For a single word, the \hyperref[prop:wenzl-qmn-synergy]{Wenzl and $q$-Murnaghan–Nakayama proposition} expands $\mathrm{tr}_M$ in irreducible characters with the Wenzl weights as coefficients, since the traces on a split semisimple algebra form a space with the characters as basis. Because a trace on $H_3$ is fixed by its values on three cocentre classes, this yields the explicit $\alpha_k$ on $H_3$ as closed rational functions of $q$. The \hyperref[prop:wedderburn-bratteli-recursion]{Wedderburn–Bratteli recursion} proves, at $z = q^3/(q^2+1)$ and generic $q$, that the weight of every shape with three or more rows vanishes, and gives the two-row weights in closed form with restriction and single-edge rules along the branching graph. The closing \hyperref[conj:terms-2-6-higher-operations]{conjecture on terms 2 and 6} of the mass formula reads them as an infinite Wedderburn sum and a root-of-unity residue sum; its tables compare traces with Pochhammer factors and list the excluded cohomological candidates.
 
 \begin{proposition}[{Wenzl-bridge + q-Murnaghan-Nakayama synergy: the character expansion of $\mathrm{tr}_M$}]
   \label{prop:wenzl-qmn-synergy}
@@ -33272,98 +32771,10 @@ y_\lambda(q) = \frac{Q^{n(\lambda)}}{(1 + q^2)^n}\prod_{x \in \lambda}\frac{1 - 
 This is one product over the cells of $\lambda$, and it vanishes when $\lambda$ has more than two rows. Substituting it into Step 3 expresses $\mathrm{tr}_M(T_w)$ through the characters alone, which is the formula the proposition evaluates.
 \end{proof}
 
-\begin{proposition}[{Explicit $\alpha_k$ at $H_3(R, q)$: closed-form structural prefactors}]
-  \label{prop:explicit-alpha-k-h3}
-  \blockannot[compiled]{prop:explicit-alpha-k-h3}{QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3}{meqou-standard-model/mass-archimedean-realisation/explicit-alpha-k-h3.md}
-  \uses{meqou-foundations:prop:hecke-h3-cocenter-length-filtration}
-\emph{Let $\mathrm{tr}$ be a Markov trace on $H_3(R, q)$ with parameter $z = q^{3}/(q^{2}+1)$, and let $h = q - q^{-1}$. On the representatives $r_0 = \mathbf{1}$, $r_1 = \sigma_1 - \sigma_2$, $r_2 = \sigma_1\sigma_2$, $r_3 = \sigma_1\sigma_2\sigma_1$, the prefactors $\alpha_k = \mathrm{tr}(r_k)$ are}
-\[
-  \boxed{\;
-    \alpha_0 \,=\, 1, \qquad
-    \alpha_1 \,=\, 0, \qquad
-    \alpha_2 \,=\, z^2, \qquad
-    \alpha_3 \,=\, h\,z^2 + z \,=\, z\,(h\,z + 1) \,=\, \frac{q^{3}(q^{4}+1)}{(q^{2}+1)^{2}}.
-  \;}
-\]
-
-\emph{Two of these values are structural and hold for every trace, not only the Markov one. $r_1$ is a sum of commutators, so $\alpha_1 = 0$. $r_3 \equiv h\,r_2 + \sigma_2$ modulo commutators, so $\alpha_3 =\allowbreak{} h\,\alpha_2 +\allowbreak{} \mathrm{tr}(\sigma_1)$.}
-
-In the length-filtered cocentre (explicit $H_3$ pages), $r_1$ and $r_3$ are not new classes: $r_1$ is killed in length $1$, and $r_3$ drops to lengths $2$ and $1$. The $E_\infty$ classes are $[\mathbf{1}], [\sigma_1], [\sigma_1\sigma_2]$, with traces $1, z, z^2$. The values are $q$-algebraic, and no transcendental constants or fitted numbers appear.
-\end{proposition}
-
-\begin{proof}[{Proof of the explicit $\alpha_k$ at $H_3(R, q)$}]
-  \label{prf:explicit-alpha-k-h3}
-  \blockannot[drafted]{prf:explicit-alpha-k-h3}{}{meqou-standard-model/mass-archimedean-realisation/explicit-alpha-k-h3-markov-proof.md}
-  \uses{prop:explicit-alpha-k-h3, meqou-foundations:prop:hecke-h3-cocenter-length-filtration}
-A trace on $H_3(R,q)$ is fixed by three numbers: its values on $\mathbf{1}$, $\sigma_1$ and
-$\sigma_1\sigma_2$. These are the three classes that survive in the cocentre
-(explicit $H_3$ pages). The proof reduces each
-representative $r_k$ to these classes, using only cyclicity, the braid relation and the
-Hecke relation. Those reductions give the two structural statements, which hold for every
-trace. The Markov property then fixes the three class values as $1, z, z^2$, and the
-boxed values follow.
-
-\textbf{The structural reductions.} Let $\tau$ be any trace, that is, any linear map with
-$\tau(xy) = \tau(yx)$.
-
-\emph{$r_1$ is a commutator.} The braid relation $\sigma_1\sigma_2\sigma_1 =\allowbreak{} \sigma_2\sigma_1\sigma_2$
-can be read as $(\sigma_1\sigma_2)\,\sigma_1 =\allowbreak{} \sigma_2\,(\sigma_1\sigma_2)$. Since
-$g = \sigma_1\sigma_2$ is invertible, this says $\sigma_2 = g\sigma_1 g^{-1}$: the two
-generators are conjugate. For any $x$ and invertible $g$,
-$gxg^{-1} - x = [g, xg^{-1}]$, so
-\[
-  r_1 \;=\; \sigma_1 - \sigma_2 \;=\; -\,[\,\sigma_1\sigma_2,\ \sigma_1(\sigma_1\sigma_2)^{-1}\,].
-\]
-
-Every trace vanishes on commutators, so $\tau(r_1) = 0$. This is why $\alpha_1 = 0$
-holds whatever the trace. The two length-one words give the same class, so $r_1$ is
-the element the length-one differential kills.
-
-\emph{$r_3$ reduces to shorter words.} Cyclicity moves the last $\sigma_1$ to the front, and
-the Hecke relation $\sigma_1^2 = h\sigma_1 + 1$ then shortens the word:
-\[
-  \tau(\sigma_1\sigma_2\sigma_1) \;=\; \tau(\sigma_1^2\sigma_2)
-  \;=\; h\,\tau(\sigma_1\sigma_2) + \tau(\sigma_2).
-\]
-
-By the previous paragraph $\tau(\sigma_2) = \tau(\sigma_1)$, so
-$\tau(r_3) =\allowbreak{} h\,\tau(r_2) +\allowbreak{} \tau(\sigma_1)$. The longest word therefore carries no
-class of its own. Its value is determined by the length-two and length-one classes, and
-this is exactly the statement's $\alpha_3 =\allowbreak{} h\,\alpha_2 +\allowbreak{} \mathrm{tr}(\sigma_1)$.
-
-\textbf{The Markov values.} Now take $\tau = \mathrm{tr}$, the Markov trace with
-$\mathrm{tr}(\mathbf{1}) = 1$ and $\mathrm{tr}(x\,\sigma_{j}) =\allowbreak{} z\,\mathrm{tr}(x)$ for
-every $x$ in the subalgebra generated by $\sigma_1, \dots, \sigma_{j-1}$. Taking
-$x = \mathbf{1}$ gives $\mathrm{tr}(\sigma_1) =\allowbreak{} \mathrm{tr}(\sigma_2) =\allowbreak{} z$. Taking
-$x = \sigma_1$ and $j = 2$ gives $\mathrm{tr}(\sigma_1\sigma_2) =\allowbreak{} z\,\mathrm{tr}(\sigma_1) =\allowbreak{} z^2$.
-So the three class values are $1, z, z^2$. Therefore
-\[
-  \alpha_0 = \mathrm{tr}(\mathbf{1}) = 1, \qquad
-  \alpha_1 = z - z = 0, \qquad
-  \alpha_2 = z^2, \qquad
-  \alpha_3 = h z^2 + z = z\,(hz + 1).
-\]
-
-The last step can also be done without the structural reduction. The Markov property
-applies directly to $\mathrm{tr}(\sigma_1^2\sigma_2) =\allowbreak{} z\,\mathrm{tr}(\sigma_1^2)$, and
-$\mathrm{tr}(\sigma_1^2) =\allowbreak{} h\,\mathrm{tr}(\sigma_1) +\allowbreak{} 1 =\allowbreak{} hz +\allowbreak{} 1$. Both routes give the
-same value.
-
-\textbf{The closed form.} With $z = q^3/(q^2+1)$ and $h = q - q^{-1}$,
-\[
-  hz + 1 \;=\; \frac{(q^2 - 1)\,q^2}{q^2+1} + 1 \;=\; \frac{q^4 + 1}{q^2 + 1},
-  \qquad\text{so}\qquad
-  \alpha_3 \;=\; \frac{q^3\,(q^4+1)}{(q^2+1)^2}.
-\]
-
-Every step is an identity in $R$, or in its localisation at $q^2 + 1$ for the closed
-form. No numerical value of $q$ enters.
-\end{proof}
-
 \begin{proposition}[{Wedderburn--Bratteli recursion for Jones--Markov weights $y_\lambda$ at $H_n(R, q)$}]
   \label{prop:wedderburn-bratteli-recursion}
   \blockannot[compiled]{prop:wedderburn-bratteli-recursion}{QOU.MassTheory.Backing.WedderburnBratteliRecursion.markov_weights_bratteli}{meqou-standard-model/mass-archimedean-realisation/wedderburn-bratteli-recursion.md}
-  \uses{prop:explicit-alpha-k-h3, meqou-foundations:thm:jones-markov-trace}
+  \uses{meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors, meqou-foundations:thm:jones-markov-trace}
 \emph{Let $q \in \mathbb{C}^{\times}$ not be a root of unity. At the Markov parameter $z = q^3/(q^2+1)$, the Jones–Markov weight of every shape with three or more rows is $0$, and on the two-row shape $(a, b)$, $a \geq b$, it is}
 \[
   y_{(a,b)}
@@ -34749,7 +34160,7 @@ under $q \leftrightarrow q^{-1}$ while $h \mapsto -h$, no odd power of $h$ occur
 \phantomsection\label{ex:topological-mass-trefoil}\phantomsection\label{ex:crossing-energy-trefoil}\begin{corollary}[{Spectral decomposition of the $\mathcal{Q}_q$-value over the torus knot basis of $\Sigma_4$}]
   \label{cor:spectral-decomposition-qvalue}
   \blockannot[compiled]{cor:spectral-decomposition-qvalue}{QOU.Archimedean.spectral_decomposition_qvalue_genus_four}{meqou-standard-model/mass-archimedean-realisation/spectral-decomposition-qvalue.md}
-  \uses{prop:rj-canonical-inner-product, prop:beta-decay-transfer-matrix}
+  \uses{meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form, prop:beta-decay-transfer-matrix}
 \emph{This is a direct consequence of the cohomological embedding (the torus knot labels on $\Sigma_g$) applied to the beta decay \hyperref[prop:beta-decay-transfer-matrix]{transfer matrix}.}
 
 \emph{Let $\Sigma_g$ be a genus-$g$ surface and $\mathcal{E}_g =\allowbreak{} \{\tau(r,s) : \tfrac{(r-1)(s-1)}{2} \leq\allowbreak{} g\}$ the set of torus knot labels embeddable on $\Sigma_g$. For $\beta^-$ decay $\mathcal{N}_{Z,N} \to\allowbreak{} \mathcal{N}_{Z+1,N-1}$, the $Q$-value admits the spectral decomposition:}
@@ -49042,7 +48453,7 @@ projector form.
 \phantomsection\label{rem:hopf-link-symmetric-decomposition-van-der-waals-reading}\begin{proposition}[{Van der Waals as the bar-odd ($P_{\mathrm{skew}}$, sinh) channel}]
   \label{prop:vdw-pskew-isolation}
   \blockannot[compiled]{prop:vdw-pskew-isolation}{QOU.VdwPskew.hopf_bar_even_odd_decomposition}{meqou-standard-model/information-theory/vdw-pskew-isolation.md}
-  \uses{prop:hopf-link-symmetric-decomposition, def:van-der-waals-hopf-channel, prop:crossing-energy-decomposition, meqou-foundations:def:bar-involution, rem:im-q-vs-p-skew, meqou-foundations:prop:alpha-em-habiro-bar-involution, thm:em-spectral-completeness, cor:gauge-coupling-uniqueness}
+  \uses{prop:hopf-link-symmetric-decomposition, def:van-der-waals-hopf-channel, prop:crossing-energy-decomposition, meqou-foundations:def:bar-involution, rem:im-q-vs-p-skew, meqou-foundations:prop:alpha-em-habiro-bar-involution, thm:em-spectral-completeness, meqou-geometry-and-mass:cor:two-channel-symmetric-vanishing-functional-uniqueness}
 \emph{Under the bar involution $q \mapsto q^{-1}$, the Hopf weighting identically splits into a bar-even and a bar-odd part. With rapidity $\lambda = \ln q$:}
 \[
   2\,\sigma_1^2 = \underbrace{2\cosh(2\lambda)\,\mathbf 1}_{\text{bar-even (retained)}} + \underbrace{2\sinh(2\lambda)\,(e_+ - e_-)}_{\text{bar-odd } (P_{\mathrm{skew}})}.
@@ -49165,6 +48576,8 @@ This is the coefficient $m$ that a braid class carries in the worldline Lagrangi
   = \mathfrak{m}(\beta) \cdot c_q^2
   = \frac{\mathfrak{m}(\beta)}{(q - 1)^2}.
 \]
+
+\textbf{The muon and the tau.} Here $\mathfrak{m}(\beta)$ is the mass of a braid class, read from its trace. For $q > 1$ it falls along the \hyperref[def:charged-lepton-braids]{charged lepton braids}: the class of the muon has less of it than the class of the electron, and the class of the tau has less still (equipartition chooses the tau, item 3). This is the reverse of the order of the measured masses. So the trace mass of these two classes is not compared with the measured mass of the muon or the tau. Those are read by the two rules of N5.
 \end{corollary}
 
 \begin{proof}[{Proof of the rest energy of a braid class}]
@@ -50777,11 +50190,6 @@ Gheorghe Craciun, Alicia Dickenstein, Anne Shiu, and Bernd Sturmfels.
 \newblock {Toric dynamical systems}.
 \newblock {\em Journal of Symbolic Computation}, 44(11):1551--1565, 2009.
 
-\bibitem{cremona1997}
-J.~E. Cremona.
-\newblock {\em {Algorithms for Modular Elliptic Curves}}.
-\newblock Cambridge University Press, 2nd edition, 1997.
-
 \bibitem{culler1986}
 Marc Culler.
 \newblock {Lifting representations to covering groups}.
@@ -50965,12 +50373,6 @@ W.~Ehrenberg and R.~E. Siday.
 Michael~I. Eides, Howard Grotch, and Valery~A. Shelyuto.
 \newblock {Theory of light hydrogenlike atoms}.
 \newblock {\em Physics Reports}, 342(2-3):63--261, 2001.
-
-\bibitem{elkies1999}
-Noam~D. Elkies.
-\newblock {The Klein Quartic in Number Theory}.
-\newblock In {\em The Eightfold Way}, pages 51--102. Cambridge University
-  Press, 1999.
 
 \bibitem{ellis-gaillard1979}
 John Ellis and Mary~K. Gaillard.
@@ -51761,12 +51163,6 @@ Dustin Kleckner and William T.~M. Irvine.
 \newblock {Creation and dynamics of knotted vortices}.
 \newblock {\em Nature Physics}, 9(4):253--258, 2013.
 
-\bibitem{klein1879}
-Felix Klein.
-\newblock {Ueber die Transformation siebenter Ordnung der elliptischen
-  Functionen}.
-\newblock {\em Mathematische Annalen}, 14:428--471, 1879.
-
 \bibitem{klein1884ikosaeder}
 Felix Klein.
 \newblock {\em {Vorlesungen ueber das Ikosaeder und die Aufloesung der
@@ -52349,11 +51745,6 @@ Marc~A. Rieffel.
 \newblock {Metrics on state spaces}.
 \newblock {\em Documenta Mathematica}, 4:559--600, 1999.
 
-\bibitem{riera-rodriguez-1992}
-Gonzalo Riera and Rubí~E. Rodríguez.
-\newblock {The period matrix of Bring's curve}.
-\newblock {\em Pacific Journal of Mathematics}, 154(1):179--200, 1992.
-
 \bibitem{riley1972}
 Robert Riley.
 \newblock {Parabolic Representations of Knot Groups, I}.
@@ -52617,11 +52008,6 @@ T.~Tanisaki.
 \newblock {Defining ideals of the closures of the conjugacy classes and
   representations of the Weyl groups}.
 \newblock {\em T{\^{o}}hoku Mathematical Journal}, 34(4):575--585, 1982.
-
-\bibitem{tate1974}
-John Tate.
-\newblock {The Arithmetic of Elliptic Curves}.
-\newblock {\em Inventiones Mathematicae}, 23:179--206, 1974.
 
 \bibitem{temperley-lieb1971}
 Harold Neville~Vazeille Temperley and Elliott~H. Lieb.
