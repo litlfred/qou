@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/c618015ec22859e89180304e6706c47c24a2cb30}{\texttt{c618015ec}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/c618015ec22859e89180304e6706c47c24a2cb30}{\texttt{c618015ec}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1017,22 +1017,9 @@ obstruction or works within that locus. The construction is abstract,
 but the next section makes it concrete by instantiating the
 correspondence as $q$-opers.
 
-The section opens with the Definition: $q$-Langlands dual group, the deformation
-of the classical dual that carries the aether deformation parameter on the
-spectral side. The Conjecture: $q$-Geometric Langlands correspondence
-then states the equivalence itself — between $q$-$\mathcal{D}$-modules
-on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on
-$\mathrm{LocSys}_{\check{G}_q}$, well-defined on the non-torsion locus.
-The Proposition: Obstruction to $q$-flatness and its proof calibrate
-the conjecture: they compute the Yekutieli obstruction classes and
-exhibit them as the precise aether-theoretic measure of the failure
-of $d_q^2 = 0$.
+The section opens by defining the \hyperref[def:q-langlands-dual]{$q$-Langlands dual group}, the deformation of the classical dual that carries the aether deformation parameter on the spectral side. The \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture} then states the equivalence between $q$-$\mathcal{D}$-modules on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on $\mathrm{LocSys}_{\check{G}_q}$ over the non-torsion locus. Next, the \hyperref[prop:q-gl-obstruction-calc]{rank-one obstruction proposition} and its proof compute the Yekutieli obstruction classes that measure the failure of $d_q^2 = 0$.
 
-The section then turns to the levels organised by this
-obstruction. The Proposition: Kummer filtration on $q$-local systems
-reads the Kummer reduction as the level-$n$ lifting obstruction of
-$q$-local systems through the brane tower, pinning the correspondence
-to the arithmetic locus where the quantum integer $[n]_q$ is nonzero.
+The section then turns to the levels organised by this obstruction. The \hyperref[prop:q-gl-kummer-filtration]{Kummer filtration proposition} identifies the Kummer reduction with the level-$n$ lifting obstruction of rank-one $q$-local systems through the brane tower over the locus where $[n]_q \neq 0$.
 Three propositions on the normalisation close the section. A normalised
 equivalence is unique, the fibre functor alone does not normalise it,
 and the last one names the datum that does: the functor that the
@@ -2049,11 +2036,11 @@ The Iwahori–Hecke algebra $H_n(q)$ admits a quantum Langlands dual $H_n(q^{-1}
 
 \begin{enumerate}
   \item It is distinct from the bar involution $\bar q = q^{-1}$. Langlands duality acts on the Hecke algebra structure at fixed generators, whereas the bar involution acts on the generator action at fixed root data.
-  \item It coincides with the reverse-limit $q \to \infty$ for non-classical specialisations.
-  \item For non-simply-laced types, it yields a genuinely distinct dual algebra.
+  \item For $q \notin \{0, \pm 1\}$, parameter inversion $q \mapsto q^{-1}$ interchanges the small-$q$ regime $\vert q\vert  < 1$ with the large-$q$ regime $\vert q\vert  > 1$ ($q \to \infty$).
+  \item Under Cartan folding to non-simply-laced types, exchanging long and short root parameters relates the unequal-parameter Hecke algebra to that of the Langlands-dual root system.
 \end{enumerate}
 
-For Type $A_{n-1}$, the Langlands dual is self-dual at the algebra level. The parameter inversion $q \to q^{-1}$ produces a non-trivial $\mathbb{Z}/2$ duality. The $H_n(q)$ algebra possesses a natural Langlands-dual perspective at $q^{-1}$ that connects to the reverse-limit at $q \to \infty$ and to Type-B folding for non-simply-laced extensions. It supplies a categorical origin for the symmetric/antisymmetric mass-tower decomposition, equating matter with Langlands-dual antimatter.
+For Type $A_{n-1}$, the root system is self-dual, and parameter inversion $q \mapsto q^{-1}$ induces a non-trivial $\mathbb{Z}/2$ involution exchanging the symmetric and antisymmetric one-dimensional characters.
 
 \textbf{What is proved for Type $A_{n-1}$, for every $n$.} Present $H_n(q)$ over a commutative ring in which $q$ is a unit by generators $T_1, \dots, T_{n-1}$ with $(T_i - q)(T_i + 1) = 0$, the braid relations and far commutation. Two algebra isomorphisms $H_n(q^{-1}) \xrightarrow{\sim} H_n(q)$, both linear over the ground ring, exist for every $n$:
 \[

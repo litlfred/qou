@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/c618015ec22859e89180304e6706c47c24a2cb30}{\texttt{c618015ec}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-31 (commit \href{https://github.com/litlfred/qou/commit/c618015ec22859e89180304e6706c47c24a2cb30}{\texttt{c618015ec}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -814,18 +814,7 @@ The second additive term $\alpha/(4\pi) \approx\allowbreak{} 5.81 \times 10^{-4}
 
 \textbf{Conjectural physical interpretation}
 
-The numerical match supports a structural decomposition:
-\[
-  \frac{1}{\alpha_{EM}}
-  \;=\;
-  q\cdot[9]_q\cdot[10]_q
-  \;+\;
-  \frac{2g}{4\pi(g-1)}
-  \;+\;
-  \mathcal{O}(\alpha).
-\]
-
-The $g = 4$ structure of Bring's surface appears in both main terms. The tree-level coefficient $[9]_q[10]_q$ derives from the unique pair of genus-$4$ torus knots $\{T_{2,9}, T_{3,5}\}$ (force-carrier uniqueness). The infrared shift $2g/(4\pi(g-1))$ emerges from the Hodge data of the same Bring's surface. This double appearance of $g = 4$ is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.
+In the additive decomposition above, the $g = 4$ structure of Bring's surface appears in both main terms. The tree-level coefficient $[9]_q[10]_q$ derives from the unique pair of genus-$4$ torus knots $\{T_{2,9}, T_{3,5}\}$ (force-carrier uniqueness). The infrared shift $2g/(4\pi(g-1))$ emerges from the Hodge data of the same Bring's surface. This double appearance of $g = 4$ is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.
 
 \begin{quote}
 \textbf{Conditional theorem.} The constant $2/(3\pi) = b_1/\mathrm{Area}$ is proved at $g = 4$ without further hypotheses. What is assumed is the following. (i) The additive postulate itself: that the zero-mode density is added to $1/\alpha_{EM}$. (ii) The $[10]_q$ tree coefficient of $T_{3,5}$, which holds only for one choice of character weights. (iii) The normalisation $[2]_q/(8\pi)$ of the one-loop term. (iv) The coefficient $c$ of the next-order term $\alpha\,[2]_q/(8\pi)\,(1 -\allowbreak{} c\,h^2\alpha)$, $h = q - q^{-1}$. The archimedean dilogarithm limit holds on $[0,1)$, which covers every argument used here. Bloch-Suslin pentagon uniqueness holds only for the zero functor on the reals and carries no content. A Bloch-group class realising $2/(3\pi)$ is not needed. At $q = 1$ the additive form keeps $2/(3\pi) + \alpha/(4\pi)$, while the \hyperref[rem:em-coupling-chern-simons]{Chern-Simons correction form} reduces to the tree term. Neither is a truncation of the other.
@@ -838,12 +827,10 @@ Form & Type & Residual at $q_0$ & Structural status \\
 \midrule
 Bare $q[9]_q[10]_q$ & multiplicative tree & $-1.55\times 10^{-3}$ & Derived \\
 \hyperref[rem:em-coupling-chern-simons]{Conjectured Chern-Simons correction form} & multiplicative + Gram-det $\kappa$ & $-4\times 10^{-7}$ & $\kappa$ unproved \\
-\textbf{This conjecture (additive Bring zero-mode)} & $q[9]_q[10]_q + 2g/(4\pi(g-1))$ & $-4.2\times 10^{-6}$ & \textbf{Geometrically clean; one Bring-genus-4 quantity in each term} \\
+\textbf{This conjecture (additive Bring zero-mode)} & $q[9]_q[10]_q + 2g/(4\pi(g-1))$ & $-4.2\times 10^{-6}$ & One Bring genus-4 quantity in each term; conditional on (i)--(iv) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-
-The additive form provides the cleanest structure. It avoids fitted coefficients. Every factor maps to a known geometric or topological invariant of Bring's surface.
 \end{conjecture}
 
 \begin{proof}[{Proof (sketch) of the additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$ (conditional)}]
@@ -1063,7 +1050,7 @@ The molecular-binding framework uses the Hartree energy $E_h = m_e c_q^{2}\,\alp
 
 \textbf{A conditional theorem.}
 
-Every mechanism question is resolved. The coupling-parity routes are refuted. The $\alpha_{EM}^{2}$ scaling is exact in $\mathrm{Frac}(R)$. The archimedean realisation is the known $q_0$-evaluation / Bloch–Suslin pairing. The $(2,2) = \mathrm{EM}$ channel is grounded in the covalent-pair structure. The statement is not closed. By the framework's three-calibration design, the statement cannot be unconditional. The energy unit $m_e c^{2}$ is $\mathrm{Cal}_e$. The residual contains exactly three named items:
+The coupling-parity routes are refuted, the $\alpha_{EM}^{2}$ scaling holds in $\mathrm{Frac}(R)$, the archimedean realisation uses the $q_0$-evaluation / Bloch--Suslin pairing, and the $(2,2) = \mathrm{EM}$ channel reflects the covalent-pair structure. The statement itself remains open; by the framework's three-calibration design, the energy unit $m_e c^{2}$ is $\mathrm{Cal}_e$, and three named items remain conditional:
 
 \begin{enumerate}
   \item \textbf{The $(2,2) = \mathrm{EM}$ identification.} The channel $(2,2)$ is the unique self-transpose summand of $\mathrm{Ind}_{S_2\times S_2}^{S_4}(\mathrm{sgn}\boxtimes\mathrm{sgn})$. This rests on the physical input that a covalent bond equals two EM singlets.
@@ -1080,35 +1067,35 @@ Every mechanism question is resolved. The coupling-parity routes are refuted. Th
   \item \textbf{Closed-form dressed characters.} All five irrep characters of the bare $H_2$ braid $\sigma_1\sigma_2\sigma_3 \in B_4$ are single $q$-monomials (See \hyperref[tbl:e-hartree-categorical-derivation-table12-data]{Table 12}). The force-carrier sum is $\chi_{(3,1)} +\allowbreak{} \chi_{(2,1,1)} =\allowbreak{} -q +\allowbreak{} q^{-1} =\allowbreak{} -h$. Replacing the middle crossing with the K-shell-dressed $T^{\mathrm{dr}}$ with eigenvalues $q^{5}, -q^{-5}$ activates the $(2,2)$ channel. This breaks the bare $(2,2) = 0$ selection rule. It amplifies the force-carrier channel by $\approx [5]_q$ (See \hyperref[tbl:e-hartree-categorical-derivation-table13-data]{Table 13}). This is the algebraic signature of the dressing power.
 \end{enumerate}
 
-\textbf{Mechanism A — Pauli / two-electron combinatorial counting}
+\textbf{Mechanism A: Pauli / two-electron combinatorial counting}
 
 A covalent bond shares exactly two electrons via Pauli exclusion and singlet pairing. In the Hecke braid representation, each shared electron contributes one crossing operator. The covalent operator $L_{\mathrm{cov}}$ is bilinear in Hecke generators: $L_{\mathrm{cov}} =\allowbreak{} \sigma_{i}\,\sigma_{j} +\allowbreak{} (\text{symmetrisation})$. If each Hecke crossing entering the operator-selection LP carries weight $\alpha_{EM}$, then $L_{\mathrm{cov}} \sim\allowbreak{} \alpha_{EM}^{2}$. The Markov trace inherits the $\alpha_{EM}^{2}$ leading order.
 
 \textbf{Gap.} Each EM-mediating crossing must carry exactly one factor of $\alpha_{EM}$ in the LP-dual expansion. The bare formula $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ is the operator-selection weight of a single force-carrier knot. It is not a per-crossing factor. Translating between per-knot weight and per-crossing factor requires an unestablished multiplicative-decomposition lemma.
 
-\textbf{Mechanism B — quadratic-form structure of the Frobenius LP}
+\textbf{Mechanism B: quadratic-form structure of the Frobenius LP}
 
-The molecular SDP is a quadratic program over the Frobenius Gram matrix (read on the quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong\allowbreak{} \mathrm{TL}_n$, where the induced pairing is non-degenerate; on $H_n$ itself $\det G = 0$ exactly, the $(1^3)$ block being the radical) (Knot operator selection as linear program with LP duality, dual program). A single perturbation $\varepsilon$ turns on the covalent constraint in the quadratic primal. The Legendre/Schur-complement dual is $y_{\mathrm{cov}}(\varepsilon) =\allowbreak{} \tfrac{1}{2}\varepsilon^{2}\,(G^{-1})_{\mathrm{cov,cov}} +\allowbreak{} O(\varepsilon^{4})$. If $\varepsilon \propto \alpha_{EM}$, this gives $y_{\mathrm{cov}} \propto \alpha_{EM}^{2}$ with no linear term.
+The molecular SDP is a quadratic program over the Frobenius Gram matrix on the quotient $H_n/\mathrm{rad}\,\mathrm{tr}_M \cong\allowbreak{} \mathrm{TL}_n$, where the induced pairing is non-degenerate (on $H_n$ itself $\det G = 0$ because the $(1^3)$ block lies in the radical; see the dual program of Knot operator selection as linear program with LP duality). A single perturbation $\varepsilon$ turns on the covalent constraint in the quadratic primal. The Legendre/Schur-complement dual is $y_{\mathrm{cov}}(\varepsilon) =\allowbreak{} \tfrac{1}{2}\varepsilon^{2}\,(G^{-1})_{\mathrm{cov,cov}} +\allowbreak{} O(\varepsilon^{4})$. If $\varepsilon \propto \alpha_{EM}$, this gives $y_{\mathrm{cov}} \propto \alpha_{EM}^{2}$ with no linear term.
 
 \textbf{Gap.} The bare separated-atom configuration must be a smooth interior point. The covalent constraint must be active at $\varepsilon = 0$ as an equality. In practice, the activation is a kink. The dual $y_{\mathrm{cov}}$ jumps non-smoothly. The linear coefficient is generically non-zero. A rigorous version requires the bare atoms to saturate the Frobenius-pairing equality. This is not verified. It is the source of the refutation of the $y_{\mathrm{cov}}$ form.
 
-\textbf{Mechanism C — parity / antipode invariance of the Markov trace}
+\textbf{Mechanism C: parity / antipode invariance of the Markov trace}
 
-The antipode $S$ of the Iwahori–Hecke algebra acts by $S(\sigma_i) = \sigma_i^{-1}$. The Markov trace is $S$-invariant. For a definite-parity ground state, the molecular braid is $S$-equivariant up to Markov equivalence. This would force a parity selection rule eliminating odd powers of $\alpha_{EM}$.
+The antipode $S$ of the Iwahori--Hecke algebra acts by $S(\sigma_i) = \sigma_i^{-1}$. The Markov trace is $S$-invariant. For a definite-parity ground state, the molecular braid is $S$-equivariant up to Markov equivalence. This would force a parity selection rule eliminating odd powers of $\alpha_{EM}$.
 
-\textbf{Gap.} The antipode acts on the aether deformation parameter as $S(\alpha_{EM}) =\allowbreak{} \alpha_{EM}\bigl\vert _{q \mapsto q^{-1}} =\allowbreak{} q^{2}\,\alpha_{EM}$. This is a multiplicative scaling, not a sign flip. The quantum integer $[n]_q$ is palindromic, but the $q^{-1}$ prefactor is not. Therefore, $S$-invariance imposes the functional equation $f(\alpha_{EM}) =\allowbreak{} f(q^{2}\alpha_{EM})$. This does not force odd powers to vanish. A coupling-parity rule requires a different involution flipping the sign of $\alpha_{EM}$. No such involution exists.
+\textbf{Gap.} The antipode acts on the aether deformation parameter as $S(\alpha_{EM}) =\allowbreak{} \alpha_{EM}\bigl\vert _{q \mapsto q^{-1}} =\allowbreak{} q^{2}\,\alpha_{EM}$. This is a multiplicative scaling, not a sign flip. The quantum integer $[n]_q$ is palindromic, but the $q^{-1}$ prefactor is not. Therefore, $S$-invariance imposes the functional equation $f(\alpha_{EM}) =\allowbreak{} f(q^{2}\alpha_{EM})$. This does not force odd powers to vanish. A coupling-parity rule requires a different involution flipping the sign of $\alpha_{EM}$; none of the four sign/inversion automorphisms $q \mapsto \pm q^{\pm 1}$ of $R$ does so.
 
-\textbf{Mechanism D — virial / scaling (the route that survives)}
+\textbf{Mechanism D: virial / scaling (the route that survives)}
 
 Dimensional analysis at the Bohr radius $a_0 \sim 1/(m_e c \alpha)$ governs the $\alpha^{2}$ scaling of $E_{\mathrm{Hartree}}$. The kinetic energy $T \sim \hbar^{2}/(m_e a_0^{2})$ and Coulomb energy $V \sim e^{2}/a_0$ both scale as $m_e c^{2}\alpha^{2}$. The virial theorem balances them. The QOU analogue is a virial/scaling argument, not a parity argument. At the bound-state LP/SDP optimum, the molecular Markov trace decomposes into two contributions. Both scale as $\lambda_{\mathrm{bound}}^{-2}$. Here $\lambda_{\mathrm{bound}}$ is the characteristic eigenvalue of the molecular transfer matrix. The inverse $\lambda_{\mathrm{bound}}^{-1}$ is the categorical analogue of $\alpha_{EM}$. The leading order is $\alpha_{EM}^{2}$ by dimensional matching. There is no linear term to suppress. Thus $J^{1}$-vanishing is not a theorem to prove. It is a consequence of the LP/SDP being quadratic in the bound-state scale. The conjecture sharpens to the claim that $\lambda_{\mathrm{bound}}^{-1} \in R$ and $\lambda_{\mathrm{bound}}^{-1}(q_0) =\allowbreak{} \alpha_{EM}(q_0)\,c_1$ for some $c_1 \in R$ of order unity. This is a direct symbolic computation (See \hyperref[tbl:e-hartree-categorical-derivation-table11-data]{Table 11}). The $H_2$ computation gives the dimensionless ratio $E_{\mathrm{bind}}/E_{\mathrm{Hartree}} \approx\allowbreak{} 0.170$. This is of order unity. It matches the standard-physics $H_2$ ratio $\approx 1/6$. This is consistent with Mechanism D without any $J^{1}$-vanishing miracle.
 
 \textbf{Absence of a coupling-level involution flipping $\alpha_{EM}$}
 
-Direct calculation rules out any involution $\iota$ of $R$ other than $q \leftrightarrow q^{-1}$ flipping the sign of $\alpha_{EM}$. All four automorphisms generated by $q \mapsto \pm q^{\pm 1}$ fail to flip the sign (See \hyperref[tbl:e-hartree-categorical-derivation-table10-data]{Table 10}). Using $[n]_{-q^{\pm 1}} = (-1)^{n+1}[n]_q$, the sign factors from $q$ and $[10]_q$ cancel. None of the four maps $\alpha_{EM}$ to $-\alpha_{EM}$. This is a structural obstruction. The parameter $\alpha_{EM}$ is a positive scalar on the relevant component of the aether variety. No positivity-preserving automorphism of $R$ flips its sign. A coupling-parity selection rule of the form "$f(\alpha_{EM}) =\allowbreak{} f(-\alpha_{EM}) \Rightarrow$ odd terms vanish" cannot be implemented by any Galois-style involution.
+Direct calculation shows that none of the four automorphisms of $R$ generated by $q \mapsto \pm q^{\pm 1}$ flips the sign of $\alpha_{EM}$ (See \hyperref[tbl:e-hartree-categorical-derivation-table10-data]{Table 10}). Using $[n]_{-q^{\pm 1}} = (-1)^{n+1}[n]_q$, the sign factors from $q$ and $[10]_q$ cancel. None of the four maps $\alpha_{EM}$ to $-\alpha_{EM}$. This is a structural obstruction. The parameter $\alpha_{EM}$ is a positive scalar on the relevant component of the aether variety. No positivity-preserving automorphism of $R$ flips its sign. A coupling-parity selection rule of the form "$f(\alpha_{EM}) =\allowbreak{} f(-\alpha_{EM}) \Rightarrow$ odd terms vanish" cannot be implemented by any of these Galois-style involutions.
 
 The viable analogue is operator-parity, not coupling-parity. The standard linear-Stark vanishing $\langle\psi_0\vert \hat r\vert \psi_0\rangle =\allowbreak{} 0$ makes the operator the parity-odd object. The categorical version seeks a $\sigma$-antisymmetric Hecke perturbation $\Delta_{\mathrm{cov}}$. This is built from $\sigma_i - \sigma_i^{-1}$ skein factors. A categorical parity rule requires $\Phi_1(\mathcal{M}_{\mathrm{atom}} \cdot \Delta_{\mathrm{cov}}) =\allowbreak{} 0$. This leaves an $\alpha_{EM}^{2}$-scaled second-order contribution. This aligns with how antiparticle crossing reversal realises $\sigma$ at the operator level.
 
-\textbf{Companion remark — physical translation}
+\textbf{Companion remark: physical translation}
 
 In standard non-relativistic QED, $E_h \propto \alpha_{EM}^{2}$ because both kinetic energy and Coulomb potential are quadratic in $1/a_0 \propto \alpha_{EM}$. The virial theorem balances them at $E =\allowbreak{} -\tfrac{1}{2}V \propto \alpha_{EM}^{2}$. The $\alpha_{EM}^{1}$ contribution is the linear Stark shift. This vanishes in any definite-parity state by symmetry of the electric-dipole matrix element. A categorical proof requires identifying the categorical analogue of that linear-Stark vanishing. The QOU analogue of charge-conjugation parity is antiparticle crossing reversal.
 
@@ -1132,7 +1119,7 @@ A genuinely categorical derivation of the $\alpha_{EM}^{2}$ scaling requires thr
 
 \textbf{Open gaps and status}
 
-Three derivation mechanisms are recorded above. Each has an explicit identified gap. The operator-parity sharpening of Mechanism C and the virial-scaling Mechanism D are the two surviving lines of attack.
+Mechanisms A--D above each carry an identified gap; the operator-parity sharpening of Mechanism C and the virial-scaling route of Mechanism D remain the two active candidates.
 
 \textbf{Supporting data tables}
 
@@ -1467,7 +1454,7 @@ $\square$
 
 The algebraic identity holds over $R$ at every invertible $q$ with $h = q - q^{-1}$ invertible. Evaluating both sides at the proton-pinned aether deformation parameter $q_0 = 1.1099785828\ldots$ reproduces $\alpha_{\mathrm{EM}} =\allowbreak{} 1/(q_0\,[9]_{q_0}\,[10]_{q_0}) =\allowbreak{} 7.30870156 \times 10^{-3}$ ($q_0\,[9]_{q_0}\,[10]_{q_0} =\allowbreak{} 136.823209$), in exact agreement with Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings. \hyperref[tbl:alpha-em-categorical-trace-ratio-table-data]{Table: Numerical verification of $\alpha_{EM}$ trace-ratio} lists the intermediate quantities at the primary proton anchor alongside the legacy muon anchor ($q_0^{(\mu)} = 1.1099785956\ldots$, where $\alpha_{\mathrm{EM}} =\allowbreak{} 7.30870098 \times 10^{-3}$, a relative shift of $7.94 \times 10^{-8}$ between anchors while the two sides of the identity agree identically at each fixed anchor).
 
-Expressing the relationship as a trace ratio on the $q$-dimension layer reformulates existing projection identities.
+No additional parameter enters beyond the deformation anchor $q_0$.
 \end{proposition}
 
 \begin{table}[htbp]
@@ -1752,7 +1739,7 @@ In the factorized model, the Markov trace of the weak vertex provides the univer
   \bigl|\mathrm{tr}_{\mathrm{Markov}}(T_{3,5})\bigr|^2.
 \]
 
-The matrix-element ratio evaluates exactly to $1$. The branching ratio reduces to the pure phase-space ratio:
+Cancelling the common factor $\vert \mathrm{tr}_{\mathrm{Markov}}(T_{3,5})\vert ^2$ reduces the branching ratio to the phase-space ratio:
 \[
   \frac{\mathrm{BR}(\tau \to e)}{\mathrm{BR}(\tau \to \mu)}
   = 
@@ -1761,7 +1748,7 @@ The matrix-element ratio evaluates exactly to $1$. The branching ratio reduces t
 
 \textbf{Physical significance}
 
-Lepton universality is the statement that the weak interaction couples equally to all lepton generations. In the factorised model it is built in: the amplitude is taken to be the Markov trace of the $T_{3,5}$ braid, the cross-family mediator on the Bring surface. That trace $\mathcal{W}(q) =\allowbreak{} \mathrm{tr}_{\mathrm{Markov}}((\sigma_0 \sigma_1)^5)$ is a property of the weak vertex alone, not the daughter channel. Universality is broken only by kinematics. The daughter mass enters through the phase-space integral, not the vertex operator.
+Lepton universality is the statement that the weak interaction couples equally to all lepton generations. In the factorised model it is built in: the amplitude is taken to be the Markov trace of the $T_{3,5}$ braid, the cross-family mediator on the Bring surface. That trace $\mathcal{W}(q) =\allowbreak{} \mathrm{tr}_{\mathrm{Markov}}((\sigma_0 \sigma_1)^5)$ depends on the weak vertex alone rather than on the daughter channel. Lepton-flavour differences enter exclusively through the daughter mass in the kinematic phase-space factor $f(m_\ell^2 / m_\tau^2)$.
 \end{proposition}
 
 \begin{proof}[{Proof of Lepton universality from the $T_{3,5}$ weak vertex}]
@@ -2405,11 +2392,11 @@ This subsection derives the splitting pattern for any $g_\ell, g_s$, and then sh
 \emph{and if $g_- \in K$ satisfies $(2\ell+\allowbreak{}1) g_-\allowbreak{} = (2\ell+\allowbreak{}2) g_\ell -\allowbreak{} g_s$, the same identity holds for $g_-$ with $J = 2\ell - 1$.}
 3. \emph{\textbf{Normal Zeeman effect.}} \emph{If $g_s = g_\ell$ then $M = g_\ell\,(2m)\,I$.}
 
-\textbf{Physical reading (not part of the statement).} Take $\ell \in \tfrac12\mathbb{N}$ and $-\ell \le u \le \ell - 1$. The weight block of $V_\ell \otimes V_{1/2}$ with magnetic number $m = u + \tfrac12$ is spanned by $\vert m_\ell = u, \uparrow\rangle$ and $\vert m_\ell =\allowbreak{} u+\allowbreak{}1, \downarrow\rangle$, and the $e_{ij}$ are its matrix units in $\operatorname{End}(V_\ell \otimes V_{1/2})$. On it $D = 2\,\mathbf{L}\cdot\mathbf{S}$, with $\beta$ the ladder element, and $M = 2\mu_z$ for $\mu_z = g_\ell L_z + g_s S_z$. The two idempotents of item 1 project onto the multiplets $j = \ell + \tfrac12$ and $j = \ell - \tfrac12$. Item 2 says that the projected (weak-field) moment on them is $g_\pm m$, and the displayed identity is Landé's formula $2j(j+\allowbreak{}1)g_J =\allowbreak{} g_\ell(j(j+\allowbreak{}1) +\allowbreak{} \ell(\ell+\allowbreak{}1) -\allowbreak{} s(s+\allowbreak{}1)) +\allowbreak{} g_s(j(j+\allowbreak{}1) -\allowbreak{} \ell(\ell+\allowbreak{}1) +\allowbreak{} s(s+\allowbreak{}1))$ at $s = \tfrac12$, multiplied by $4$ and written with $J = 2j$. Item 3 is the normal Zeeman effect \cite{zeeman1897}: the splitting does not depend on $j$. At $g_\ell = 1$, $g_s = 2$, item 2 gives $g_+ = (2\ell+2)/(2\ell+1)$ and $g_- = 2\ell/(2\ell+1)$, the anomalous Zeeman pattern of hydrogen's fine-structure doublets \cite{lande1921}.
+\textbf{Physical reading (not part of the statement).} Take $\ell \in \tfrac12\mathbb{N}$ and $-\ell \le u \le \ell - 1$. The weight block of $V_\ell \otimes V_{1/2}$ with magnetic number $m = u + \tfrac12$ is spanned by $\vert m_\ell = u, \uparrow\rangle$ and $\vert m_\ell =\allowbreak{} u+\allowbreak{}1, \downarrow\rangle$, and the $e_{ij}$ are its canonical transition units in $\operatorname{End}(V_\ell \otimes V_{1/2})$. On it $D = 2\,\mathbf{L}\cdot\mathbf{S}$, with $\beta$ the ladder element, and $M = 2\mu_z$ for $\mu_z = g_\ell L_z + g_s S_z$. The two idempotents of item 1 project onto the multiplets $j = \ell + \tfrac12$ and $j = \ell - \tfrac12$. Item 2 says that the projected (weak-field) moment on them is $g_\pm m$, and the displayed identity is Landé's formula $2j(j+\allowbreak{}1)g_J =\allowbreak{} g_\ell(j(j+\allowbreak{}1) +\allowbreak{} \ell(\ell+\allowbreak{}1) -\allowbreak{} s(s+\allowbreak{}1)) +\allowbreak{} g_s(j(j+\allowbreak{}1) -\allowbreak{} \ell(\ell+\allowbreak{}1) +\allowbreak{} s(s+\allowbreak{}1))$ at $s = \tfrac12$, multiplied by $4$ and written with $J = 2j$. Item 3 is the normal Zeeman effect \cite{zeeman1897}: the splitting does not depend on $j$. At $g_\ell = 1$, $g_s = 2$, item 2 gives $g_+ = (2\ell+2)/(2\ell+1)$ and $g_- = 2\ell/(2\ell+1)$, the anomalous Zeeman pattern of hydrogen's fine-structure doublets \cite{lande1921}.
 
-\textbf{Proof.} By $e_{ij}e_{kl} = \delta_{jk}e_{il}$, the product of $\sum a_{ij}e_{ij}$ and $\sum b_{kl}e_{kl}$ is $\sum_{i,l}\bigl(\sum_j a_{ij}b_{jl}\bigr)e_{il}$: block operators multiply by the rule for $2 \times 2$ coefficient arrays, with $I$ as the identity, and no basis of the ambient space is used. Everything is then a computation with those arrays, in which $\beta$ appears only through $\beta^2$, which the hypothesis replaces by $(\ell - u)(\ell + u + 1)$.
+\textbf{Proof.} By $e_{ij}e_{kl} = \delta_{jk}e_{il}$, the product of $\sum a_{ij}e_{ij}$ and $\sum b_{kl}e_{kl}$ is $\sum_{i,l}\bigl(\sum_j a_{ij}b_{jl}\bigr)e_{il}$: block operators multiply by the rule for $2 \times 2$ coefficient arrays, with $I$ as the identity, and no frame of the ambient space is used. Everything is then a computation with those arrays, in which $\beta$ appears only through $\beta^2$, which the hypothesis replaces by $(\ell - u)(\ell + u + 1)$.
 
-\emph{Split.} $D$ has trace $u - (u+1) = -1$ and determinant $-u(u+1) - \beta^2 = -\ell(\ell+1)$, so by Cayley–Hamilton $D^2 + D - \ell(\ell+1) = 0$, which factors as $(D + (\ell + 1)I)(D - \ell I) = 0$. That is $Q_+Q_- = 0$. Writing $Q_+ = Q_- + (2\ell + 1)I$ gives $Q_+\allowbreak{}^2 =\allowbreak{} Q_+\allowbreak{}Q_-\allowbreak{} + (2\ell+\allowbreak{}1)Q_+\allowbreak{} = (2\ell+\allowbreak{}1)Q_+\allowbreak{}$, and likewise $Q_-^2 = -(2\ell+1)Q_-$. The two factors are polynomials in $D$, so $Q_-Q_+ = Q_+Q_- = 0$, and $Q_+ - Q_- = (2\ell+1)I$ by definition. Finally $DQ_+ = (Q_- + \ell I)Q_+ = \ell Q_+$ and $DQ_-\allowbreak{} = (Q_+\allowbreak{} - (\ell+\allowbreak{}1)I)Q_-\allowbreak{} = -(\ell+\allowbreak{}1)Q_-\allowbreak{}$. In the physical reading, $J^2 =\allowbreak{} L^2 +\allowbreak{} S^2 +\allowbreak{} 2\mathbf{L}\cdot\mathbf{S}$, so the two values of $D$ are $j(j+1) - \ell(\ell+1) - \tfrac34$ at $j = \ell + \tfrac12$ and at $j = \ell - \tfrac12$.
+\emph{Split.} $D$ has trace $u - (u+1) = -1$ and second characteristic invariant $-u(u+1) - \beta^2 = -\ell(\ell+1)$, so by Cayley–Hamilton $D^2 + D - \ell(\ell+1) = 0$, which factors as $(D + (\ell + 1)I)(D - \ell I) = 0$. That is $Q_+Q_- = 0$. Writing $Q_+ = Q_- + (2\ell + 1)I$ gives $Q_+\allowbreak{}^2 =\allowbreak{} Q_+\allowbreak{}Q_-\allowbreak{} + (2\ell+\allowbreak{}1)Q_+\allowbreak{} = (2\ell+\allowbreak{}1)Q_+\allowbreak{}$, and likewise $Q_-^2 = -(2\ell+1)Q_-$. The two factors are polynomials in $D$, so $Q_-Q_+ = Q_+Q_- = 0$, and $Q_+ - Q_- = (2\ell+1)I$ by definition. Finally $DQ_+ = (Q_- + \ell I)Q_+ = \ell Q_+$ and $DQ_-\allowbreak{} = (Q_+\allowbreak{} - (\ell+\allowbreak{}1)I)Q_-\allowbreak{} = -(\ell+\allowbreak{}1)Q_-\allowbreak{}$. In the physical reading, $J^2 =\allowbreak{} L^2 +\allowbreak{} S^2 +\allowbreak{} 2\mathbf{L}\cdot\mathbf{S}$, so the two values of $D$ are $j(j+1) - \ell(\ell+1) - \tfrac34$ at $j = \ell + \tfrac12$ and at $j = \ell - \tfrac12$.
 
 \emph{Landé factors.} A rank-one idempotent $P$ among the block operators satisfies $PMP = \operatorname{tr}(PM)\,P$, so the moment on each multiplet is a multiple of the projector, and the multiple is the expectation of $M$. Expanding $Q_+ M Q_+$ entry by entry and replacing $\beta^2$ gives $(2u+1)(2\ell g_\ell + g_s)\,Q_+$; the same for $Q_-$ gives the second factor. In the displayed identity at $J = 2\ell + 1$, the difference of the two sides is $2(2\ell+3)$ times the relation $(2\ell+1)g_+ - (2\ell g_\ell + g_s)$, so it vanishes; at $J = 2\ell - 1$ it is $2(2\ell-1)$ times the relation for $g_-$.
 
@@ -2651,9 +2638,9 @@ The two ideals are defined in one block: $I_8$ removes non-adjacent free commuta
   \label{thm:optimal-normal-form-valley}
   \blockannot[compiled]{thm:optimal-normal-form-valley}{QOU.OptimalNF.optimal_nf_prefix_closed_count}{meqou-empirics/predicted-spectra/optimal-normal-form-valley.md}
   \uses{meqou-standard-model:def:gs-quotient-ideals-I8-I9, meqou-standard-model:prop:shell-closure-normal-form}
-The raw normal form of the sequential build contains up to $A!$ terms. Applying the adjacency and chain-collapse absorption rules $I_8$ and $I_9$ (quotient ideals), which act on sets of words and are not ideals of the algebra $H_A(q)$, reduces a support of the right shape to exactly $A$ terms.
+The raw reduced expansion of the sequential build contains up to $A!$ terms. Applying the adjacency and chain-collapse absorption rules $I_8$ and $I_9$ (quotient ideals), which act on sets of words and are not ideals of the algebra $H_A(q)$, reduces a support of the right shape to exactly $A$ terms.
 
-\textbf{Theorem (Optimal Normal Form).}
+\textbf{Theorem (Optimal Reduced Support).}
 \emph{Let $A \geq 2$ and let $S$ be a finite set of words in the generators $\sigma_0, \ldots, \sigma_{A-2}$ of $H_A(q)$ such that}
 
 \begin{enumerate}
@@ -2666,7 +2653,7 @@ The raw normal form of the sequential build contains up to $A!$ terms. Applying 
   \mathbf{1},\ \sigma_0,\ \sigma_1,\ \ldots,\ \sigma_{A-2},
 \]
 
-\emph{so a normal form supported on $S$ has, after the quotient, exactly $A$ terms:}
+\emph{so a reduced expansion supported on $S$ has, after the quotient, exactly $A$ terms:}
 \[
   \mathcal{N}_{\mathrm{opt}}
   = 
@@ -2677,7 +2664,7 @@ The raw normal form of the sequential build contains up to $A!$ terms. Applying 
   + c_{A-1} \cdot \sigma_{A-2}.
 \]
 
-That the Gröbner--Shirshov normal form of a nucleus in the valley of stability has such a support, and that its coefficients are the Markov-traced volumes, is stated separately as \hyperref[conj:optimal-normal-form-valley-coefficients]{a conjecture}.
+That the Gröbner--Shirshov reduced expansion of a nucleus in the valley of stability has such a support, and that its coefficients are the Markov-traced volumes, is stated separately as \hyperref[conj:optimal-normal-form-valley-coefficients]{a conjecture}.
 \end{theorem}
 
 \begin{proof}[{Proof that a prefix-closed normal-form support collapses to exactly $A$ terms}]
@@ -3914,7 +3901,7 @@ Symbol & Formula & Value at $q = q_0$ \\
 \midrule
 $\hbar_q$ & $1 - q^{-1}$ & $0.09908$ \\
 $\mathfrak{E}_{\times}$ & $\tfrac{1}{2}(q - q^{-1})$ & $0.10453$ \\
-$s$ (Skein amplitude) & $q^{1/2} - q^{-1/2}$ & $0.10439$ \\
+$s$ (Skein amplitude) & $\check{q} - \check{q}^{-1}$ ($\check{q}^2 = q$) & $0.10439$ \\
 $[2]_q$ & $q + q^{-1}$ & $2.01090$ \\
 \bottomrule
 \end{tabular}
@@ -4167,7 +4154,7 @@ The Coulomb part rests on one proved result, the FCC site sum and its ball limit
 \begin{conjecture}[{Pauli-ladder spacing law over the tetrahedral fold layers}]
   \label{conj:layer-spacing-law}
   \blockannot[drafted]{conj:layer-spacing-law}{QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw}{meqou-empirics/observations/layer-spacing-law.md}
-Let $L(A)$ be the fold-layer index of the tetrahedral shell ordering, $3A = 2L(L+1)(L+2)$, so that completed layers close at $A = 4, 16, 40, 80, 140, 224$. The asymmetry coefficient $a(A) = A\,d_A/8$ of the Pauli ladder of the Fermi-spacing conjecture obeys, for some constants $c_0, w$ and on every closed layer $n \ge 1$,
+Let $L(A)$ be the fold-layer index of the tetrahedral shell hierarchy, $3A = 2L(L+1)(L+2)$, so that completed layers close at $A = 4, 16, 40, 80, 140, 224$. The asymmetry coefficient $a(A) = A\,d_A/8$ of the Pauli ladder of the Fermi-spacing conjecture obeys, for some constants $c_0, w$ and on every closed layer $n \ge 1$,
 $\omega_n\,(n+\allowbreak{}2) =\allowbreak{} c_0 +\allowbreak{} (n+\allowbreak{}2)\,w,\qquad 12\,a(A) =\allowbreak{} c_0 +\allowbreak{} \bigl(L(A)+\allowbreak{}2\bigr)\,w,$
 where $\omega_n$ is the layer-to-layer spacing of the ladder. Two instances are kept together as one family: the radius law ($w = 0$, constant coefficient $a = c_0/12$, here $a_{\mathrm{kin}} = \varepsilon_F/3$) and the fixed layer spacing ($c_0 = 0$, $a(A) = (L(A)+2)\,w/12$ with one spacing $w$ for every layer). The two meet exactly at $n = 2$ when $4w = c_0$.
 
@@ -4589,7 +4576,7 @@ Under the conjecture the split is fixed by the origin value of the lattice Green
 \begin{conjecture}[{FCC discrete Poisson Coulomb for the helium-3 to tritium split}]
   \label{conj:fcc-discrete-poisson-coulomb}
   \blockannot[drafted]{conj:fcc-discrete-poisson-coulomb}{QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass}{meqou-empirics/observations/fcc-discrete-poisson-coulomb.md}
-The Coulomb part of the ${}^3\mathrm{He}$–${}^3\mathrm{H}$ binding difference is the energy of one nearest-neighbour proton pair on the face-centred cubic grid with coordinate unit $a$, measured by the lattice Green function of the twelve-neighbour discrete Laplacian with no smearing factor: $e_{{}^3\mathrm{He}} = s\,G(1,1,0)$, where $G$ is the random-walk normalised Green function and $s = \alpha\,(\hbar c/a)\,(2\pi/3)$. The nuclear length N47 fixes $a$: the neighbour $(1,1,0)$ lies at $\sqrt2\,a$, and the nearest-neighbour spacing is $\tfrac32\bar\lambda_\pi$, so $a =\allowbreak{} \tfrac{3}{2\sqrt2}\bar\lambda_\pi$. With $G(x)$ close to $3/(2\pi\vert x\vert )$ far from the origin, the scale $s$ is the one that gives Coulomb's law at large distance.
+The Coulomb part of the ${}^3\mathrm{He}$–${}^3\mathrm{H}$ binding difference is the energy of one nearest-neighbour proton pair on the face-centred cubic grid with lattice unit $a$, measured by the lattice Green function of the twelve-neighbour discrete Laplacian with no smearing factor: $e_{{}^3\mathrm{He}} = s\,G(1,1,0)$, where $G$ is the random-walk normalised Green function and $s = \alpha\,(\hbar c/a)\,(2\pi/3)$. The nuclear length N47 fixes $a$: the neighbour $(1,1,0)$ lies at $\sqrt2\,a$, and the nearest-neighbour spacing is $\tfrac32\bar\lambda_\pi$, so $a =\allowbreak{} \tfrac{3}{2\sqrt2}\bar\lambda_\pi$. With $G(x)$ close to $3/(2\pi\vert x\vert )$ far from the origin, the scale $s$ is the one that gives Coulomb's law at large distance.
 
 The lattice facts are not part of the conjecture. The discrete Poisson equation $G(0) - G(1,1,0) = 1$, the octahedral symmetry and the Watson normalisation are classical theorems about the lattice Green function \cite{watson1939-triple,inoue1974,mano1974,joyce1998}. Under the conjecture they eliminate the nearest-neighbour value: $e_{{}^3\mathrm{He}} = s\,(G(0) - 1)$, so the only lattice input is Watson's origin value $G(0) =\allowbreak{} 9\,\Gamma(1/3)^6/(2^{14/3}\pi^4)$.
 
@@ -4694,7 +4681,7 @@ At $q_0 \approx 1.109978583$, clause 1 gives $\vert V_{ud}^\star(q_0)\vert  \app
 The bare nucleon axial coupling is the $(2,1)$ reflection-block depletion $g_A^{(0)} = \tfrac53\,[3]_q/[2]_q^2$, and, at leading order, the $2\times 2$ Cabibbo block of the two lightest generations carries the Cayley collision-channel weights
 $\vert V_{ud}\vert ^2 =\allowbreak{} \frac{[2]_q^2}{[2]_q^2 + 4h^2},\qquad \vert V_{us}\vert ^2 =\allowbreak{} \frac{4h^2}{[2]_q^2 + 4h^2},\qquad h =\allowbreak{} q -\allowbreak{} q^{-1}.$
 
-Under the conjecture $3g_A$ numerator $= 5[3]_q$, the skein excess is $12\,g_A^{\mathrm{num}} -\allowbreak{} 15\,g_A^{\mathrm{den}} =\allowbreak{} 5h^2$, and the $2\times 2$ block is unitary at this order: $\vert V_{ud}\vert ^2 +\allowbreak{} \vert V_{us}\vert ^2 =\allowbreak{} 1$. The Cabibbo clause is a two-generation, leading-order statement. It makes no claim about $V_{ub}$, $V_{cb}$ or quark-sector CP violation; the three-generation mixing matrix belongs to the common-scale skew-Cayley CKM conjecture. Eliminating $q$ between the two clauses gives a consequence with no free parameter,
+Under the conjecture $3g_A$ numerator $= 5[3]_q$, the skein excess is $12\,g_A^{\mathrm{num}} -\allowbreak{} 15\,g_A^{\mathrm{den}} =\allowbreak{} 5h^2$, and the $2\times 2$ block is unitary at this order: $\vert V_{ud}\vert ^2 +\allowbreak{} \vert V_{us}\vert ^2 =\allowbreak{} 1$. The Cabibbo clause is a two-generation, leading-order statement. It makes no claim about $V_{ub}$, $V_{cb}$ or quark-sector CP violation; the three-generation mixing operator belongs to the common-scale skew-Cayley CKM conjecture. Eliminating $q$ between the two clauses gives a consequence with no free parameter,
 $\frac{5}{\vert V_{ud}\vert ^2} =\allowbreak{} 48\,g_A^{(0)} -\allowbreak{} 55,$
 so $g_A^{(0)} \ge \tfrac54$ whenever $\vert V_{ud}\vert ^2 \le 1$. The depletion block and the channel assignment are the hypotheses.
 \end{conjecture}
@@ -4939,7 +4926,7 @@ This is what the muon row tests. The proton relation fixes $q_0$ and so cannot b
 
 Suppose that mass adds up over the parts of a state and that each letter of the two-letter vacuum ring $uv = q\,vu$ weighs $q^{-1}$. Then the relation follows exactly from three assumptions, none of which the paper derives: a letter can always be added to the muon state; the undressed mass is additive over the geometric pieces of the connector and never falls when the volume grows; and the constant of proportionality is $m_e$. The same rule does not extend to the tau. The connector $\tau e^{-1}$ is also hyperbolic, and the rule would force $m_\tau \le 2\,m_\mu$ (connector monodromies), far below the measured ratio. So the relation is a statement about the muon alone, and why the volume enters there is open.
 
-The relation pairs the classical volume with the deformed $\hbar_q$. A tested quantum alternative replaces $\mathrm{Vol}(4_1)$ by $Q_J(q) =\allowbreak{} 2\,\mathrm{Im}\sum_{n\ge1}\zeta_6^n/(n\,[n]_{q^{-1}})$, one quantum dilogarithm per ideal tetrahedron of $4_1$ in the $\hbar_q$ chart, which tends to $\mathrm{Vol}(4_1)$ as $q\to1$. At $q_0$ it raises the residual to about $1.9\times10^{-4}$ when the proton pin uses it too, and to about $1.4\times10^{-3}$ when only this relation does, so the relation keeps $\mathrm{Vol}(4_1)$. If one carrier sits in both relations, it drops out of $m_\mu/m_e =\allowbreak{} (m_p/m_e +\allowbreak{} 12)/(2F_{\mathrm{Bor}}(q_0))$ and acts only through $q_0$ (\href{../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean}{two-pin elimination}).
+The relation pairs the classical volume with the deformed $\hbar_q$. A tested quantum alternative replaces $\mathrm{Vol}(4_1)$ by $Q_J(q) =\allowbreak{} 2\,\mathrm{Im}\sum_{n\ge1}\zeta_6^n/(n\,[n]_{q^{-1}})$, one quantum dilogarithm per ideal tetrahedron of $4_1$ in the $\hbar_q$ deformation parametrisation, which tends to $\mathrm{Vol}(4_1)$ as $q\to1$. At $q_0$ it raises the residual to about $1.9\times10^{-4}$ when the proton pin uses it too, and to about $1.4\times10^{-3}$ when only this relation does, so the relation keeps $\mathrm{Vol}(4_1)$. If one carrier sits in both relations, it drops out of $m_\mu/m_e =\allowbreak{} (m_p/m_e +\allowbreak{} 12)/(2F_{\mathrm{Bor}}(q_0))$ and acts only through $q_0$ (\href{../../quantum-observable-universe/lean/QOU/MassTheory/MuonQuantumVolume.lean}{two-pin elimination}).
 \end{conjecture}
 
 \begin{conjecture}[{Lepton equipartition}]
@@ -5138,12 +5125,12 @@ The first two items hold because $[3]_q!$ and $h^2$ are symmetric in $q$ and $q^
 \textbf{What this says about the proton's normaliser.} The scaling $u\,S$ closes to $u\,c$, so the normaliser $q^k\,[3]_q!$ has $u = q^{k+3}$. Take $R = \mathbb{Z}[q, q^{-1}]$, which has the map $\theta$.
 
 \begin{itemize}
-  \item Take a sum over braids that lift the six orderings, with the empty braid counted once. By item 1 it never has $k = 0$. The signs of the crossings and the weights of the other five braids do not matter. This uses no mass relation. The \hyperref[prop:normaliser-power-from-mass-relations]{mass relations} exclude $k = 0$ by measured inequalities.
+  \item Take a sum over braids that lift the six permutations of the three strands, with the empty braid counted once. By item 1 it never has $k = 0$. The signs of the crossings and the weights of the other five braids do not matter. This uses no mass relation. The \hyperref[prop:normaliser-power-from-mass-relations]{mass relations} exclude $k = 0$ by measured inequalities.
   \item By item 2, if the weight is also a product over crossings, then $k = -3$ with positive crossings and $k = 3$ with negative ones.
   \item By item 3, the normaliser and the Planck constant $\hbar_q = 1 - q^{-1} = 1 + x$ are functions of the one number $x$. For a negative crossing $x$ is replaced by $-q$, which gives $1 - q$ and the power $k = 3$. If both are read from the same crossing, the choice between the two powers is the \hyperref[prop:normaliser-at-the-two-roots]{choice of root}.
 \end{itemize}
 
-\textbf{What is still chosen.} Two assumptions remain, and neither is derived here. First, the colour weight of the proton is the sum over the six orderings, not their average $c^{-1}S$, which the labelled mass trace uses. Second, $\hbar_q$ is read from the same crossing as that sum. The volume form of $W$ does not replace the first assumption: it fixes $S$ only up to a unit.
+\textbf{What is still chosen.} Two assumptions remain, and neither is derived here. First, the colour weight of the proton is the sum over the six permutations, not their average $c^{-1}S$, which the labelled mass trace uses. Second, $\hbar_q$ is read from the same crossing as that sum. The volume form of $W$ does not replace the first assumption: it fixes $S$ only up to a unit.
 \end{proposition}
 
 \begin{proof}[{Proof of the sum over orderings}]
@@ -5275,7 +5262,7 @@ Everything after the hypothesis is proved. In the Hecke algebra $\sigma^2 = h\si
   \blockannot[drafted]{conj:seifert-gram-jacobian}{QOU.Observations.ConditionalRowConjectures.SeifertIsGramJacobian}{meqou-empirics/observations/seifert-gram-jacobian.md}
 The factor $\kappa_{\mathrm{Seifert}}(q) =\allowbreak{} q^8 / \bigl(\Delta_{T(2,9)}(q)\,\Delta_{T(3,5)}(q)\bigr)$ is the Jacobian of the Chern–Simons Gram form on $H^1$ of the genus-4 Bring surface ($b_1 = 8$), computed by the $8 \times 8$ Seifert pairing.
 
-The determinant ratio is exact (proved symbolically); its reading as the Chern–Simons Gram Jacobian is the open step. Each factor $1/\Delta_K$ is a standard one-loop object: the leading term of the coloured Jones polynomial at large colour (Melvin–Morton–Rozansky, proved by Bar-Natan and Garoufalidis) and, up to $t - 1$, the Reidemeister torsion of the knot complement (Milnor, Turaev), which is the one-loop Chern–Simons term of the abelian flat connection. The prefactor $q^8$ and the orientation are not fixed by that literature.
+The Alexander-polynomial ratio is exact (proved symbolically); its reading as the Chern–Simons Gram Jacobian is the open step. Each factor $1/\Delta_K$ is a standard one-loop object: the leading term of the coloured Jones polynomial at large colour (Melvin–Morton–Rozansky, proved by Bar-Natan and Garoufalidis) and, up to $t - 1$, the Reidemeister torsion of the knot complement (Milnor, Turaev), which is the one-loop Chern–Simons term of the abelian flat connection. The prefactor $q^8$ and the orientation are not fixed by that literature.
 
 The fine-structure value built on $\kappa_{\mathrm{Seifert}}$ is parameter-free and misses by about 160 standard deviations as an exact formula, so it is kept only as a labelled backup, not as a conditional prediction. This conjecture stays as mathematics.
 \end{conjecture}
@@ -5323,7 +5310,7 @@ Given the Bring--Schwinger electroweak fixed-point coupling $\alpha_v > 0$ (\hyp
 \[
 t_{1/2}\,\bigl(\alpha_v^4\,m_e^5\,[2]_q^2\,B_{\mathrm{eff}}\,f_C\bigr) = 4 p^3\,\hbar\,\ln 2\,m_p^4\,\bigl([2]_q^2 + 4 h_A^2\bigr), \qquad \Gamma_\beta\,t_{1/2} = \ln 2,
 \]
-where $f_C > 0$ is the relativistic Dirac--Coulomb phase-space integral and $B_{\mathrm{eff}} > 0$ is the discrete $\Lambda_{\mathrm{FCC}}$ sector-resolved reduced matrix element ($B_{\mathrm{eff}} = 2$ on \texttt{superallowed00} and $B_{\mathrm{eff}} =\allowbreak{} 1 +\allowbreak{} 3 g_A^{(0)}(q)^2$ on the $K_3$ mirror doublet).
+where $f_C > 0$ is the relativistic Dirac--Coulomb phase-space integral and $B_{\mathrm{eff}} > 0$ is the discrete $\Lambda_{\mathrm{FCC}}$ sector-resolved reduced Gamow--Teller transition strength ($B_{\mathrm{eff}} = 2$ on \texttt{superallowed00} and $B_{\mathrm{eff}} =\allowbreak{} 1 +\allowbreak{} 3 g_A^{(0)}(q)^2$ on the $K_3$ mirror doublet).
 
 Under this conjecture both $t_{1/2}$ and $\Gamma_\beta$ are strictly positive, and on superallowed $0^+ \to 0^+$ transitions ($B_{\mathrm{eff}} = 2$) the comparative half-life $\mathcal{F}t := t_{1/2} f_C$ satisfies $\mathcal{F}t\,\bigl(2\alpha_v^4 m_e^5 [2]_q^2\bigr) =\allowbreak{} 4 p^3 \hbar \ln 2\,m_p^4([2]_q^2 +\allowbreak{} 4 h_A^2)$.
 \end{conjecture}
@@ -5784,7 +5771,7 @@ ${}^{210}\mathrm{Bi} \to\allowbreak{} {}^{210}\mathrm{Po}$ & $1.1611549$ & $\app
 Standard constant & $q$-decomposition & Source \\
 \midrule
 $m_e$ (electron mass) & $3m_e/3$ & Calibration input $\mathrm{Cal}_e$, not derived from the electron word $\sigma_0\sigma_1\sigma_0 \in B_3$; $m_e/3$ is only the unit in which $N_v$ is defined \\
-$s$ (Skein parameter) & $q^{1/2} - q^{-1/2}$ & Skein amplitude \\
+$s$ (Skein parameter) & $\check{q} - \check{q}^{-1}$ ($\check{q}^2 = q$) & Skein amplitude \\
 $[2]_q$ (vertex factor) & $q + q^{-1}$ & Categorical dim of $\mathrm{SU}_q(2)$ fund. rep. \\
 $v$ (weak scale) & $N_v \cdot m_e/3$ & Topological invariant $N_v := 3v/m_e$, open (\hyperref[conj:n-v-leading-order-derivation]{leading-order derivation}) \\
 $G_F$ (Fermi constant) & $1/(\sqrt{2}v^2)$ & Derived from weak scale \\
@@ -6104,7 +6091,7 @@ ${}^{208}\mathrm{Pb}$ & 82 & 126 & $(6, 7)$ & $1$ \\
   \blockannot[spec]{conj:magic-numbers-from-q}{QOU.AtomicMass.magic_numbers_from_q}{meqou-empirics/observations/magic-numbers-from-q.md}
 \emph{The Wedderburn-weighted nuclear character signal $\delta^2\Phi(Z)$, computed purely from the aether deformation parameter $q_0$ (per-partition Hoefsmit characters at Hecke levels $k = 3\ldots 10$, with no empirical input), is \textbf{conjectured} to carry nuclear shell structure.}
 
-\emph{For each partition $\lambda \vdash k$ with Wedderburn weight $w_\lambda =\allowbreak{} \dim_q(\lambda)^2/[k]_q!$, the nuclear braid $\mathcal{N}(Z, Z)$ has character $\chi_\lambda(Z)$ computed from the Hoefsmit seminormal matrices. The cumulative Wedderburn-weighted signal}
+\emph{For each partition $\lambda \vdash k$ with Wedderburn weight $w_\lambda =\allowbreak{} \dim_q(\lambda)^2/[k]_q!$, the nuclear braid $\mathcal{N}(Z, Z)$ has character $\chi_\lambda(Z)$ evaluated in the Hoefsmit seminormal representations. The cumulative Wedderburn-weighted signal}
 \[
   \Phi(Z) = \sum_{k=3}^{K} \sum_{\lambda \vdash k} w_\lambda \, \ln|\chi_\lambda(Z)|
 \]
@@ -6125,13 +6112,13 @@ $28$ & $+4.43$ & $\star$ \\
 
 \emph{These three values are reproducible from $q_0$ with no empirical input. What they do \textbf{not} establish is any relation between $\delta^2\Phi$ and the magic numbers; see the scope below.}
 
-\textbf{Scope — this is a conjecture, and the tabulated values above are not evidence for it.} \emph{Three measured facts bound what the signal can support. Each was obtained by evaluating $\delta^2\Phi(Z)$ across the full range $Z \le 32$, not by inspecting the three magic $Z$ alone.}
+\textbf{Scope (this is a conjecture, and the tabulated values above are not evidence for it).} \emph{Three measured facts bound what the signal can support. Each was obtained by evaluating $\delta^2\Phi(Z)$ across the full range $Z \le 32$, not by inspecting the three magic $Z$ alone.}
 
 \emph{1. \textbf{The sign of $\delta^2\Phi$ is a parity test.} Over $Z = 3 \ldots 31$ at $K = 10$, $\delta^2\Phi(Z) > 0$ holds precisely when $Z$ is even, with no exceptions. Every magic number is even, so the positivity property is satisfied by every even $Z$ and distinguishes none of them.}
 
-\emph{2. \textbf{The magic numbers are not maxima.} Among even $Z$ at $K = 10$ the local maxima are $Z \in \{4, 12, 16\}$ — none magic — and the global maximum is $Z = 12$. The magic $Z = 8$ ranks sixth of the fourteen even $Z$ in range, below the non-magic $Z = 10$ and $Z = 12$. The earlier reading of the table above as showing elevation \textbf{at} the magic numbers came from tabulating only magic $Z$; the non-magic contrast reverses it.}
+\emph{2. \textbf{The magic numbers are not maxima.} Among even $Z$ at $K = 10$ the local maxima are $Z \in \{4, 12, 16\}$ (none magic) and the global maximum is $Z = 12$. The magic $Z = 8$ ranks sixth of the fourteen even $Z$ in range, below the non-magic $Z = 10$ and $Z = 12$. The earlier reading of the table above as showing elevation \textbf{at} the magic numbers came from tabulating only magic $Z$; the non-magic contrast reverses it.}
 
-\emph{3. \textbf{No value of $q$ repairs this.} Sweeping $q$ across $1 < q < \varphi$ (49 points, $K = 8$) moves the peak monotonically downward through $Z$ — the global maximum runs $12 \to\allowbreak{} 16 \to\allowbreak{} 14 \to\allowbreak{} 12 \to\allowbreak{} 10 \to\allowbreak{} 8$ as $q$ rises — so the signal is genuinely $q$-dependent. But $Z = 20$ and $Z = 2$ are local maxima at \textbf{no} sampled $q$, and the best overlap with the magic set anywhere in the interval is two of four maxima. The parity property itself holds only for $q \lesssim 1.16$ and fails above.}
+\emph{3. \textbf{No value of $q$ repairs this.} Sweeping $q$ across $1 < q < \varphi$ (49 points, $K = 8$) moves the peak monotonically downward through $Z$ (the global maximum runs $12 \to\allowbreak{} 16 \to\allowbreak{} 14 \to\allowbreak{} 12 \to\allowbreak{} 10 \to\allowbreak{} 8$ as $q$ rises), so the signal is genuinely $q$-dependent. But $Z = 20$ and $Z = 2$ are local maxima at \textbf{no} sampled $q$, and the best overlap with the magic set anywhere in the interval is two of four maxima. The parity property itself holds only for $q \lesssim 1.16$ and fails above.}
 
 \emph{What survives is the construction and its $q$-dependence, not the identification. Whether some other functional of the same Hoefsmit data carries shell structure is open; the second difference of the Wedderburn-weighted log-character, at any $q$ in the interval tested, does not. The selection principle remains open at \href{../../meqou-standard-model/mass-archimedean-realisation/homological-shell-condensation.md}{Proposition (homological shell condensation): BB-stratified $E_\infty^{p,>0}(n) = 0$ at magic $n$}.}
 \end{conjecture}
@@ -7663,9 +7650,21 @@ $(1,1,1)$, antisymmetric & $0$ & $-\tfrac{(q^2-1)(q^2+1)^2}{4q^9} \approx\allowb
 
 \begin{table}[htbp]
   \centering
-  \caption{Summary of low-isotope Markov-trace observables at the proton-pinned aether deformation parameter $q_0$}
+  \caption{Summary of low-isotope Markov-trace evaluation paths at the proton-pinned aether deformation parameter $q_0$}
   \label{tbl:recomputed-low-isotope-mass-table-table4-data}
-The canonical values are rigorously evaluated via formal trace definitions.
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.168\linewidth}>{\raggedright\arraybackslash}p{0.168\linewidth}r>{\raggedright\arraybackslash}p{0.168\linewidth}>{\raggedright\arraybackslash}p{0.168\linewidth}}
+\toprule
+Evaluation path ($p, n, D, T, {}^{3}\mathrm{He}$) & Working precision & Serialised floor & Recorded runtime (5 atoms) & Agreement vs canonical reference \\
+\midrule
+Canonical Markov-peel / Hoefsmit--Wenzl reference & $70\text{ dps}$ & $60\text{ dps}$ ($10^{-60}$) & precomputed baseline & reference path \\
+$q$-Hecke seminormal partition-sum ($\sum_{\lambda \vdash 3A} y_\lambda \chi^\lambda_q$) & $80\text{ dps}$ & $60\text{ dps}$ ($10^{-60}$) & $4.8\text{ s}$ & max rel. err. $9.85 \times 10^{-49}$ (tritium, $n = 9$) \\
+Canonical mass-table slice ($A \le 3$ projection) & upstream extended table & $60\text{ dps}$ ($10^{-60}$) & $7\text{ ms}$ (projection) & matches canonical pipeline \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+All three production paths evaluate the Borromean intra-nucleon word at $z = q_0^3/(q_0^2+1)$ on the proton-anchored $q_0$ and agree to the 60-digit serialisation floor (relative discrepancy $\le 9.85 \times 10^{-49}$ across all five light nuclides, with the seminormal characters additionally cross-checked at $80\text{ dps}$ against the closed-form hook and two-row formulas of Jing--Liu).
 \end{table}
 
 \phantomsection\label{rem:categorical-mass-markov-comparison}\section{Comparisons: Knots, Particles, and Confinement}
@@ -7676,7 +7675,7 @@ This section uses \emph{Knots, Particles, and Confinement}.
 
 The knots-and-confinement chapter of Volume II proves two counting theorems about braid words. One concerns the torus links that can carry the weak bosons and the Higgs, and the other concerns the Borromean pure braids that can carry a nucleon. This section asks how those exact counts compare with measured boson masses and with the nucleon.
 
-\hyperref[rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison]{The carrier-permutation analysis} evaluates the Bring–Adams cutoff and Plancherel ordering theorem at $q_0$. It compares all six assignments of $(W^\pm, Z^0, H)$ to $T(2,4), T(2,6), T(2,8)$ with the PDG masses, and reports every assignment, not only the closest. \hyperref[rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison]{The zero-linking census} checks the Borromean uniqueness theorem by enumerating all freely reduced $B_3$ words up to length 6, and then evaluates the nucleon quantities it fixes. \hyperref[rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison]{The Goldstone cloud and tetrahedral unit-weight comparison} evaluates the $56$-plet cloud and unit-tetrahedron-weight theorem across static and recoil-split baryon cloud prescriptions and tests the proton-to-electron ratio against non-unit tetrahedral weights. All three theorems are exact. Measured values enter only here.
+\hyperref[rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison]{The carrier-permutation analysis} evaluates the Bring–Adams cutoff and Plancherel ordering theorem at $q_0$. It compares all six assignments of $(W^\pm, Z^0, H)$ to $T(2,4), T(2,6), T(2,8)$ with the PDG \cite{pdg2024} masses, and reports every assignment, not only the closest. \hyperref[rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison]{The zero-linking census} checks the Borromean uniqueness theorem by enumerating all freely reduced $B_3$ words up to length 6, and then evaluates the nucleon quantities it fixes. \hyperref[rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison]{The Goldstone cloud and tetrahedral unit-weight comparison} evaluates the $56$-plet cloud and unit-tetrahedron-weight theorem across static and recoil-split baryon cloud prescriptions and tests the proton-to-electron ratio against non-unit tetrahedral weights. All three theorems are exact. Measured values enter only here.
 
 \phantomsection\label{rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison}\phantomsection\label{rem:borromean-pure-braid-uniqueness-and-neutron-orientation-comparison}\phantomsection\label{rem:su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison}\section{Comparisons: The Eightfold Way and Flavor Structure}
 \label{sec:comparisons-eightfold-way}
