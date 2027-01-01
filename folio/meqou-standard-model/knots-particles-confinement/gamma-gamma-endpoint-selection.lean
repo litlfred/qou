@@ -171,24 +171,6 @@ theorem neutral_lepton_pair_strictlyInterior {K : Type*} [Field K] [LinearOrder 
       simp [electronWord, positronWord, sgnVal, hq.ne']
     simp only [h3Chars]; rw [this]; exact one_pos
 
-section Units
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
-
-/-- A positive element of an ordered field is a unit. -/
-private theorem isUnit_of_pos (hq : 0 < q) : IsUnit q := isUnit_iff_ne_zero.mpr hq.ne'
-
-private theorem isUnit_sq_add_one (q : K) : IsUnit (q ^ 2 + 1) :=
-  isUnit_iff_ne_zero.mpr (by positivity)
-
-private theorem isUnit_one_add_stepTwo_sq (q : K) :
-    IsUnit (1 + stepTwo q (Ring.inverse q) ^ 2) :=
-  isUnit_iff_ne_zero.mpr (by positivity)
-
-private theorem twenty_mul_le (hq2 : q ≤ 23 / 20) : 20 * q ≤ 23 := by linarith
-
-end Units
-
 /-- **`prop:gamma-gamma-endpoint-selection`, collected at the stated ranges.** -/
 theorem gamma_gamma_endpoint_selection_full
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
@@ -307,20 +289,21 @@ theorem gamma_gamma_endpoint_selection_full
       ¬ Reading3Confined (h3Chars q) y oldT25MesonWord) ∧
     -- the library capstone, at `1 < q ≤ 23/20`
     (∀ {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20),
-      type_of% (gamma_gamma_endpoint_selection (isUnit_of_pos (one_pos.trans hq1))
-        (isUnit_sq_add_one q) (isUnit_one_add_stepTwo_sq q) hq1 (twenty_mul_le hq2))) := by
+      type_of% (gamma_gamma_endpoint_selection (one_pos.trans hq1).ne'.isUnit
+        (by positivity : q ^ 2 + 1 ≠ 0).isUnit
+        (by positivity : 1 + stepTwo q (Ring.inverse q) ^ 2 ≠ 0).isUnit hq1 (by linarith))) := by
   have hsq : ∀ q : K, 0 < q → IsUnit (q ^ 2 + 1) := fun q _ =>
     isUnit_iff_ne_zero.mpr (by positivity)
   refine ⟨fun {W ι} B y {w w'} h => reading3Confined_congr (B := B) y h,
     fun {W ι d} proj y {w w'} U U_inv hinv hconj =>
       reading3Confined_conj_iff proj y U U_inv hinv hconj,
-    fun hq y w => reading3Confined_fullTwist_append_iff (isUnit_of_pos hq) hq y w,
+    fun hq y w => reading3Confined_fullTwist_append_iff hq.ne'.isUnit hq y w,
     fun hq0 _ hy => borromean_reading3Confined_iff_sq_le_three hq0 hy,
     fun hq0 hx0 hx1 y hy => vertexChain_package_ring hq0 hx0 hx1 y hy, ?_,
     fun hq0 => ⟨electron_hook_char_zero hq0, positron_hook_char_zero hq0⟩,
-    fun hq => ⟨electron_onZeroBoundary_markov (isUnit_of_pos hq) (isUnit_sq_add_one _) hq,
-      positron_onZeroBoundary_markov (isUnit_of_pos hq) (isUnit_sq_add_one _) hq,
-      hopfStabilisedPos_onZeroBoundary_markov (isUnit_of_pos hq) (isUnit_sq_add_one _) hq⟩,
+    fun hq => ⟨electron_onZeroBoundary_markov hq.ne'.isUnit (hsq _ hq) hq,
+      positron_onZeroBoundary_markov hq.ne'.isUnit (hsq _ hq) hq,
+      hopfStabilisedPos_onZeroBoundary_markov hq.ne'.isUnit (hsq _ hq) hq⟩,
     ?_, ?_, ?_, ?_, ?_, ?_,
     fun q => by
       have e2 : (2 : ℤ) = ((2 : ℕ) : ℤ) := rfl
@@ -329,17 +312,18 @@ theorem gamma_gamma_endpoint_selection_full
       exact ⟨trivial, trivial, trivial, trivial, trivial⟩,
     fun hq0 => (hopfStabilisedPos_conj_electron hq0).1,
     fun hq0 => hopfStabilisedNeg_hook_char hq0,
-    fun hq1 => hopfStabilisedNeg_strictlyInterior_markov (isUnit_of_pos (one_pos.trans hq1))
-      (isUnit_sq_add_one _) hq1,
+    fun hq1 => hopfStabilisedNeg_strictlyInterior_markov (one_pos.trans hq1).ne'.isUnit
+      (hsq _ (one_pos.trans hq1)) hq1,
     fun hq0 => ⟨oldT25MesonWord_chars_eq hq0, by
       rw [oldT25MesonWord_chars_eq hq0 .std]
       simp only [h3Chars, stdMat_append, stdMat_fullTwistWord hq0, stdMat_vtxWord, one_mul,
         V_trace hq0]⟩,
-    fun hq _ hy => oldT25MesonWord_not_reading3Confined (isUnit_of_pos hq) hq hy,
-    fun {q} hq1 hq2 => gamma_gamma_endpoint_selection (isUnit_of_pos (one_pos.trans hq1))
-      (isUnit_sq_add_one q) (isUnit_one_add_stepTwo_sq q) hq1 (twenty_mul_le hq2)⟩
+    fun hq _ hy => oldT25MesonWord_not_reading3Confined hq.ne'.isUnit hq hy,
+    fun {q} hq1 hq2 => gamma_gamma_endpoint_selection (one_pos.trans hq1).ne'.isUnit
+      (by positivity : q ^ 2 + 1 ≠ 0).isUnit
+      (by positivity : 1 + stepTwo q (Ring.inverse q) ^ 2 ≠ 0).isUnit hq1 (by linarith)⟩
   · intro q hq1 hq2
-    obtain ⟨hx0, hx1⟩ := hq_sq_bounds (isUnit_of_pos (one_pos.trans hq1)) hq1 (twenty_mul_le hq2)
+    obtain ⟨hx0, hx1⟩ := hq_sq_bounds (one_pos.trans hq1).ne'.isUnit hq1 (by linarith)
     exact ⟨isUnit_iff_ne_zero.mpr (by linarith), hx0, by linarith⟩
   · intro q hq a b c a' b' c' l h ht hs
     have h2 : q ^ 2 - q + 1 ≠ 0 := by nlinarith [sq_nonneg (q - 1)]
