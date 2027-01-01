@@ -1,12 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:per-generation-z5-charge",
+export default definition({
+  label: "def:per-generation-z5-charge",
+  renamedFrom: ["conj:per-generation-z5-charge"],
   title: "Per-generation charge: one face-rotation charge labels each whole generation, and every charged-fermion frame generator is a single-step spurion",
   lean: {
     ref: "qou:QOU.StandardModel.StrongCPFluxPremise.PerGenerationZ5ChargePremise",
   },
   uses: [
+    "meqou-standard-model:def:standard-model",
     "conj:ckm-three-plus-one-lines",
     "prop:even-strand-generation",
     "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
@@ -28,6 +30,7 @@ export default conjecture({
     "generations",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card tap of 2027-01-01 19:55:52Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM7i4tTQWFrcaxQJYDjdHaW8, option \"Yes, all twelve\"). Kind conjecture -> definition: the statement is a choice of the model. The Lean class is kept as the formal statement of the choice and has no instance. No number changed. The real determinants are its proved consequence (`per_generation_premise_gives_real_frames`). The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-sm-annex-eightfold/`." },
     {
       kind: "status",
       date: "2026-12-25",

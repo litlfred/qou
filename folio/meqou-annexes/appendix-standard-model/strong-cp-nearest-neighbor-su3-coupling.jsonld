@@ -15,7 +15,7 @@
   "title": "Bar-involution Yang--Mills parity, nearest-neighbor Bring-handle chiral quark mass factorization, and radiative Strong-CP stability without an axion",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3",
-    "papers/meqou-annexes/blocks/conj-per-generation-z5-charge",
+    "papers/meqou-annexes/blocks/def-per-generation-z5-charge",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/prop-strand-slot-separates-gen1",

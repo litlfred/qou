@@ -24,6 +24,6 @@ $$p = [012] - q\,[003], \qquad n = [112] - q^2\,[013].$$
 - The sites come in an order, first by nucleon and then by spin, and up comes before down.
 - Each nucleon has its quarks in the lowest orbital state, and there are no gluons.
 
-Reading the order backwards, or taking the mirror image of the braiding, replaces $q$ by $q^{-1}$. The two numbers $\alpha$ and $\beta$ are not fixed. That the weak strand $V$ has the same $q$ as $W$ is not used and not shown.
+Reading the order backwards, or taking the mirror image of the braiding, replaces $q$ by $q^{-1}$. The two numbers $\alpha$ and $\beta$ are not fixed. That the weak strand $V$ has the same $q$ as $W$ is part of axiom **S0** of [the Standard Model](#meqou-standard-model:def:standard-model) and is not used here.
 
 **Related work.** The two commuting actions on the quantum exterior algebra are the skew Howe duality of Cautis, Kamnitzer and Morrison \cite{cautis-kamnitzer-morrison2014}; [a decomposition of the states](#meqou-foundations:prop:quantum-skew-howe-duality) follows from it. A quark model with a quantum group for isospin was built by Klein-Kreisler and Ruiz-Altaba \cite{kleinkreisler1996}, with nucleons made of $q$-quarks. There $q$ is a parameter of isospin alone. They report that one such $q$ does not account for the mass difference of the charged and neutral pions. Nothing here bears on that difference, since masses and charges are left out.

@@ -363,6 +363,8 @@ export default chapter({
         "one-nuclear-density",
         "one-nuclear-density-reading",
         "decay-energy-scale",
+        "nucleon-split-readings-exclusive",
+        "nucleon-split-readings-exclusive-proof",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
         "fold-level-ladder-scaling",

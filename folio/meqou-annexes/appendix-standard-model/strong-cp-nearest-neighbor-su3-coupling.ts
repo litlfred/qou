@@ -9,7 +9,7 @@ export default identification({
   },
   uses: [
     "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
-    "conj:per-generation-z5-charge",
+    "def:per-generation-z5-charge",
     "meqou-foundations:def:gauge-action-groupoid",
     "prop:even-strand-generation",
     "prop:strand-slot-separates-gen1",
