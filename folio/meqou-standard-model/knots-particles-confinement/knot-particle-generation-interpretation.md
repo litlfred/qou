@@ -27,7 +27,7 @@ $$
   \mathbin{\cup_g} T_{m_3,n_3}.
 $$
 
-The $S_3 \subset S_5$ permutation symmetry of the color coordinates ensures this linking is invariant under color permutations. This reproduces the $\mathrm{SU}(3)$ color confinement condition. Only color-singlet combinations produce observable hadrons.
+The $S_3 \subset S_5$ permutation symmetry of the color coordinates ensures this linking is invariant under color permutations. This is weaker than the $\mathrm{SU}(3)$ singlet condition, which asks for invariance under all color rotations and not only the permutations. Only color-singlet combinations produce observable hadrons.
 
 **Operation 3: Skein crossing change.**
 The $q$-deformed Skein relation at a crossing

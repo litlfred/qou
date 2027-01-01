@@ -41,9 +41,9 @@ the two beta decays.
 
 The cinquefoil $T_{2,5}^{\sigma}$ lives on the
 genus-$2$ part of :refterm[Bring's surface]{#meqou-foundations:brings-surface}: it wraps the surface with
-winding $(2, 5)$, engaging two of the five sheets.  The trefoil
+winding $(2, 5)$, engaging two of the five coordinates.  The trefoil
 $T_{2,3}^{\sigma}$ lives on the genus-$1$ part: winding
-$(2, 3)$, engaging the same two sheets but with fewer
+$(2, 3)$, engaging the same two coordinates but with fewer
 crossings.
 
 The double :refterm[beta decay]{#meqou-standard-model:beta-decay-skein} is a **fiber :refterm[descent]{#meqou-foundations:descent}**: the interaction

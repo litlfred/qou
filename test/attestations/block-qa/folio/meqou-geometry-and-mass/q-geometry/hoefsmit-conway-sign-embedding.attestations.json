@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/hoefsmit-conway-sign-embedding",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/hoefsmit-conway-sign-embedding"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7565ffbeb924",
+          "ts": "f8ab871826c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:hoefsmit-conway-sign-embedding against QOU.AppendixSurreals.hoefsmit_is_surreal_construction_full: items 1-3 match injective Phi = g o s into Q, values 0 at n=0,1 and n-1 at (n), YJM branching sign-append rule, length n-1, and non-surjectivity for n >= 3."
+      },
+      {
+        "field_hash": {
+          "md": "7565ffbeb924",
+          "ts": "22f89aa1b943",
+          "lean": "d683132d905f",
+          "lean_statement": "61d31ee16d7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
+      }
+    ]
+  }
+}

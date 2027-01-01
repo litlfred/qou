@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j",
     validation: "not_checked",
   },
-  uses: ["thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes", "prop:color-su3-from-g2"],
+  uses: ["meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants", "prop:color-su3-from-g2"],
   cites: ["tate1974"],
   proofs: ["prf:split-tate-colour-curve-negative-j-disjointness"],
   tags: ["eightfold-way", "elliptic-curves", "ordered-ring", "j-invariant"],

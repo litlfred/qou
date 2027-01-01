@@ -41,7 +41,7 @@ The knot $T_{2,9}$, the three-fold cover of the trefoil, carries the strong inte
 | Hyperbolic volume | $0$ | Massless carrier |
 | Meridional strands | $m = 2$ | Same winding family as leptons/quarks |
 
-The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. Inside $\mathrm{Aut}(\Sigma_4) = S_5$, three $S_3$ subgroups correspond to stabilizing the three $T_{2,3}$ periods of $T_{2,9}$.
+The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. Inside $\mathrm{Aut}(\Sigma_4) = S_5$, the subgroup $S_3$ that permutes $x_2, x_3, x_4$ is read as permuting the three $T_{2,3}$ periods of $T_{2,9}$.
 
 This topology forces confinement. The knot $T_{2,9}$ cannot continuously deform to separate the three color copies without breaking the torus embedding. Extracting a single color strand requires cutting $T_{2,9}$ into an open arc. This is topologically forbidden. 
 

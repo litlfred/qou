@@ -64,3 +64,9 @@ closed shells, and the `A = 150` check caught it.
   placement for `Z <= N`. That characterises the choice; it does not remove it.
 
 From memory, not re-read today: the two pairing papers and the Wigner paper.
+
+## Counting the choices (owner rule, 2027-01-01 19:56Z)
+
+"slected that is depnded on another slected dont count as unique slected. only top-level", "(otherwise eveyrhting counts)". The accuracy page
+now names the choices inside every Selected row and counts each choice once (`scripts/selected_choices.py`). A row that lists every computed
+version and picks none makes no choice itself; that is why the Higgs mass row, which now lists nine versions, no longer counts.
