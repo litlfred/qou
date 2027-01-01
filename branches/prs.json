@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:10:59Z",
- "generatedBy": "preview-index.yml run 53207201116",
+ "generatedAt": "2027-01-01T22:14:19Z",
+ "generatedBy": "preview-index.yml run 53207250006",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -86,12 +86,143 @@
    "labels": [],
    "head": "812857ca62ce860ced635d75d7797fcc53f94ee6",
    "branch": "claude/matter-without-roots-2027-01-01",
-   "updatedAt": "2027-01-01T22:10:39Z",
+   "updatedAt": "2027-01-01T22:13:52Z",
    "createdAt": "2027-01-01T22:09:44Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
+   "number": 22619,
+   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
+   "stage": "ready",
+   "labels": [],
+   "head": "b68b4a2061fdce788a4c34d2f56e819825c44df4",
+   "branch": "claude/selected-choices-lean-2027-01-01",
+   "updatedAt": "2027-01-01T22:13:29Z",
+   "createdAt": "2027-01-01T20:47:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22658,
+   "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1ed8f599cadfc60a2fd2c768f7bc91fc4813ba35",
+   "branch": "claude/soliton-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T22:13:21Z",
+   "createdAt": "2027-01-01T22:13:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "b52bb48f55a40c954be3a2f58f19b0f67e6fbc2e",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:13:02Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "4eb126c34c5192b5ccbf505129b382ba89069c9f",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T22:13:01Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22567,
+   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5a96f820fe709aff37d445197ee351ed59682473",
+   "branch": "claude/surreals-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T22:12:52Z",
+   "createdAt": "2027-01-01T19:12:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22508,
+   "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
+   "stage": "ready",
+   "labels": [],
+   "head": "4a888bb2b34d028599cf81babbe442128a75eb9e",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-01T22:11:49Z",
+   "createdAt": "2027-01-01T16:49:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
+   "number": 22632,
+   "title": "Plan A, step A4: Volume 0, nine results move to where they are first used",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "0dda78994e9dc5ff94d1aedd22e2178bbff5720d",
+   "branch": "claude/exposition-a4-volume-0-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:11:34Z",
+   "createdAt": "2027-01-01T21:10:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "b3f7543dfb7370b7f614dfb63a824d650869dd0d",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T22:11:28Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22656,
+   "title": "Decay energy scale: name channel-wise premise H (no number moves)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4ab32a47266120636f2c53075e098d6d5a742a9c",
+   "branch": "claude/decay-scale-channel-wise-h-2027-01-01",
+   "updatedAt": "2027-01-01T22:11:26Z",
+   "createdAt": "2027-01-01T22:11:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
@@ -110,51 +241,6 @@
    }
   },
   {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "f97014950235bf1f1392882184e07564b14856a5",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:09:07Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "f3fdaba2c0b51add5e499b60f2868d3399185c03",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:09:06Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22619,
-   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
-   "stage": "ready",
-   "labels": [],
-   "head": "5227f553c51001af3a53037dd34ba730dd5a2df2",
-   "branch": "claude/selected-choices-lean-2027-01-01",
-   "updatedAt": "2027-01-01T22:07:20Z",
-   "createdAt": "2027-01-01T20:47:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
    "number": 22654,
    "title": "State two small lemmas early: normal Hecke words, finite triple product",
    "stage": "draft",
@@ -163,18 +249,6 @@
    "branch": "claude/two-early-lemmas-2027-01-01",
    "updatedAt": "2027-01-01T22:06:07Z",
    "createdAt": "2027-01-01T22:06:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "bad0d01f7908af453f87b9e49dd740a7f8fdf301",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T22:05:58Z",
-   "createdAt": "2027-01-01T21:53:49Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -201,21 +275,6 @@
    "createdAt": "2027-01-01T22:02:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22508,
-   "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
-   "stage": "ready",
-   "labels": [],
-   "head": "dcfcb3c0e25787d3ca8660cea52d29311cfd07c4",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-01T22:01:29Z",
-   "createdAt": "2027-01-01T16:49:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
   },
   {
    "number": 22649,
@@ -352,21 +411,6 @@
    }
   },
   {
-   "number": 22567,
-   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d36535269bd62e4447e616d59450809a16d23b7f",
-   "branch": "claude/surreals-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T21:27:01Z",
-   "createdAt": "2027-01-01T19:12:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
    "number": 22626,
    "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
    "stage": "ready",
@@ -375,20 +419,6 @@
    "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
    "updatedAt": "2027-01-01T21:23:00Z",
    "createdAt": "2027-01-01T20:57:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22632,
-   "title": "Plan A, step A4: Volume 0, nine results move to where they are first used",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "0dda78994e9dc5ff94d1aedd22e2178bbff5720d",
-   "branch": "claude/exposition-a4-volume-0-order-2027-01-01",
-   "updatedAt": "2027-01-01T21:10:58Z",
-   "createdAt": "2027-01-01T21:10:56Z",
    "author": "litlfred",
    "thread": {}
   },
