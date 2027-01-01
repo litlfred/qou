@@ -3354,6 +3354,7 @@ import MathlibExt.StrandAntisymmetriser
 import MathlibExt.StrandDimension
 import MathlibExt.ExteriorStatesOfASum
 import MathlibExt.StrandDuality
+import MathlibExt.StrandVolumeRetract
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
