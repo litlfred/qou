@@ -33,7 +33,7 @@ SP=[
 (31,'Binding','Binding has a cost, the logarithm of a product over the levels of the colour tower; its principles are assumed.',['def:slot-cost','def:mass-tower-colour-fidelity'],'core'),
 (32,'Binding','A nucleus is a braid of nucleons; it has a unique normal form, and as a model its bonds form a tetrahedral network.',['def:stable-nucleus','prop:nuclear-groebner-reduction','prop:tetrahedral-simplicial-network-saturation'],'core'),
 (33,'Binding','Beta decay is an operation on the braid of a nucleus, and its energy is a difference of actions.',['def:beta-decay-skein','def:Q-value-transition'],'core'),
-(34,'Experiment','Three calibrations, and no other fit, connect the ring to measured numbers.',['def:three-calibration-discipline'],'core'),
+(34,'Experiment','Three calibrations connect the ring to measured numbers.',['def:three-calibration-discipline'],'core'),
 (35,'Experiment','The predictions are compared with experiment and the misses are shown; some were fixed in advance.',['def:muon-lepton-relation','conj:alpha-em-two-loop-bloch-schwinger','def:derived-mass-formula-light-isotopes'],'core'),
 ('A','Ask','The vacuum is a fluid: quantum pressure and a q-Navier-Stokes equation.',['def:quantum-pressure','def:q-navier-stokes'],'ask'),
 ('B','Ask','The curvature term of the action is read as gravity.',['conj:gravitational-coupling-fefferman','prop:einstein-equation-frame-variation'],'ask'),

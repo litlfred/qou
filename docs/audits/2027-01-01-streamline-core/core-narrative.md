@@ -93,7 +93,7 @@ It follows the introduction, its list of key results, the named choices, and the
 
 | No. | Claim | Carried by |
 |---|---|---|
-| 34 | Three calibrations, and no other fit, connect the ring to measured numbers. | [`def:three-calibration-discipline`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.md) |
+| 34 | Three calibrations connect the ring to measured numbers. | [`def:three-calibration-discipline`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.md) |
 | 35 | The predictions are compared with experiment and the misses are shown; some were fixed in advance. | [`def:muon-lepton-relation`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-lepton-relation.md), [`conj:alpha-em-two-loop-bloch-schwinger`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md), [`def:derived-mass-formula-light-isotopes`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/derived-mass-formula-light-isotopes.md) |
 
 ## Five themes that are not on the list: the owner decides
@@ -110,7 +110,7 @@ The paper has chapters on these, but no claim above is about them. If a theme is
 
 Electrical networks are not a question: claim 32 needs [`def:electrical-network`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/electrical-network.md) and [`prop:kron-reduction`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/kron-reduction.md), so these stay. The rest of that chapter is judged by reuse.
 
-## Places where the paper tells the same point twice
+## Places where the paper tells a point twice or in two ways
 
 These matter for the later steps, because only one version can be the spine.
 
@@ -119,6 +119,7 @@ These matter for the later steps, because only one version can be the spine.
 3. **The baryon braid.** [`def:borromean-baryon`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/borromean-baryon.md) and [`def:hadron-braids`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/hadron-braids.md) define it in different ways.
 4. **Muon mass.** Claim 23 says a hyperbolic volume is not a mass. [`def:muon-lepton-relation`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/muon-lepton-relation.md) uses a volume for the muon mass, and says that this is a choice.
 5. **Bring's surface.** It is claim 24, but the general chapter on strands does not mention it.
+6. **Calibrations.** The ruling allows three calibrations and no other fit. The introduction's key results call the integer 12 in the proton relation fitted, and also one kaon channel. Claim 34 therefore does not say "no other fit".
 
 Two pages say less than their titles suggest. [`def:confined-particle`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confined-particle.md) is a format for recording particles and states no confinement. [`def:beta-decay-skein`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/beta-decay-skein.md) inserts a torus knot at a quark, and is part of the open decision on torus knots (#22610).
 
