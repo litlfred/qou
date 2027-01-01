@@ -47,7 +47,8 @@ theorem lift_artinRep {A : Type*} [CommGroup A] (β : BraidGroup n) :
         rw [e] at h
         exact h.symm }
   have hS : S = ⊤ := by
-    rw [eq_top_iff, ← PresentedGroup.closure_range_of, Subgroup.closure_le]
+    refine eq_top_iff.2 (le_trans (PresentedGroup.closure_range_of (rels := braidRelators n)).ge ?_)
+    refine (Subgroup.closure_le S).2 ?_
     rintro _ ⟨i, rfl⟩ c w
     change FreeGroup.lift c (artinRep n (σ i) w) = FreeGroup.lift (c ∘ braidPerm n (σ i)) w
     rw [artinRep_σ, braidPerm_σ, aut_apply]
