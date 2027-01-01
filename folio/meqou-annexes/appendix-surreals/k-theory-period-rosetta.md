@@ -3,7 +3,7 @@ The graded-Mikusiński depth filtration ([GS-depth $\leftrightarrow$ Goncharov p
 | Depth $n$ | Status | Reason |
 |---|---|---|
 | 1 | **theorem** | $K_1(F) = F^\times$; Dirichlet regulator + Baker–Wüstholz on $\log$-linear independence |
-| 2 | **theorem** | [$D$ is the regulator on $K_3^{\mathrm{ind}}$ up to a nonzero factor](#thm:borel-regulator-bloch-wigner); injective after rationalisation, and an isomorphism onto $\mathbb{R}^{r_2}$ after tensoring with $\mathbb{R}$ |
+| 2 | **theorem** | [$D$ is the regulator on $K_3^{\mathrm{ind}}$ up to a nonzero factor](#meqou-geometry-and-mass:thm:borel-regulator-equals-bloch-wigner); injective after rationalisation, and an isomorphism onto $\mathbb{R}^{r_2}$ after tensoring with $\mathbb{R}$ |
 | 3 | **mostly conjectural** | $K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ has known Borel-rank; whether Goncharov regulator generates $\mathcal{P}_3 / \mathcal{P}_2$ is Beilinson's conjecture |
 | $\geq 4$ | **fully conjectural** | Beilinson's conjectures on motivic cohomology |
 
