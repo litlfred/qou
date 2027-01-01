@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence",
     validation: "not_checked",
   },
-  uses: ["prop:curvature-rank-no-gb-stratification", 
+  uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", 
     "meqou-foundations:prop:q-dilogarithm-exists",
     "meqou-foundations:prop:categorical-laplace-unique",
     "meqou-foundations:prop:categorical-laplace-dual",

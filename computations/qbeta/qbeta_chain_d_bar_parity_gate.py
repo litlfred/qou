@@ -76,7 +76,7 @@ def main() -> int:
     print(f"    bar-COVARIANT part  = -ℏ_q²  ->  -q²·ℏ_q² under bar")
     print(f"    c₃(1/q0) - c₃(q0)   = {mp.nstr(c3qb - c3q, 6)}   (nonzero => NOT bar-invariant)")
     swing_pct = (c3qb - c3q) / c3q * 100
-    print(f"    bar swing           = {float(swing_pct):.4f} %   (matches the known cross-anchor c₃ near-match swing)\n")
+    print(f"    bar swing           = {mp.nstr(swing_pct, 6)} %   (matches the known cross-anchor c₃ near-match swing)\n")
 
     # --- verdict ---------------------------------------------------------
     print("  ---------------------------------------------------------------")

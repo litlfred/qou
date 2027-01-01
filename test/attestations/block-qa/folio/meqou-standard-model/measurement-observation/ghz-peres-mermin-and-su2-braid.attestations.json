@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/measurement-observation/ghz-peres-mermin-and-su2-braid",
+    "path": "folio/meqou-standard-model/measurement-observation/ghz-peres-mermin-and-su2-braid"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b2e26b9ba811",
+          "ts": "1f0b784ca4cd",
+          "lean": "fd1e5f5c34d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k16-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold line-by-line review against QOU.StandardModel.GHZMerminPeresContextualityAndEntanglementBraidBridge.ghz_peres_mermin_and_su2_braid_package: over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] and [Ring A], all 7 bundled pillars (6-involution GHZ LHV product +1, (-1,-1,-1,1) contradiction, Mermin M_3^2 = 4 and |M_3| <= 2; non-commutative quantum GHZ product -1; 3x3 Peres-Mermin row/column parity lock, no-go contradiction, and Cabello ceiling <= 4; explicit 2-qubit Pauli Peres-Mermin realization with chi_KS = 6; cleared braided Yang-Baxter 2*(M12+M23), order-8 spinor periodicity (1+M)^4=-4 and (1+M)^8=16, commuting-generator defect 2*(M12-M23); explicit Pauli-ring Kauffman-Lomonaco generators; and cleared Bell concurrence C=1 plus 2-braid 3-qubit GHZ Cayley hyperdeterminant 3-tangle tau_3=1) match verbatim with zero sorry and standard axioms."
+      }
+    ]
+  }
+}

@@ -14,4 +14,4 @@ $$
 
 This is a change of variables and holds for every choice of what $w$ is later identified with.
 
-With $w$ the [product of the two Markov loop values](#prop:markov-loop-product-inverse-square), the toroidal coordinate is $x = (q^2 + q^{-2})/2$.
+With $w$ the [product of the two Markov loop values](#meqou-foundations:prop:markov-loop-bar-product), the toroidal coordinate is $x = (q^2 + q^{-2})/2$.

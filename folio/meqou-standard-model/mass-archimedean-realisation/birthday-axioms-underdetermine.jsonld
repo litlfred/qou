@@ -15,7 +15,7 @@
   "title": "The six birthday-field axioms do not characterise Conway's birthday: a two-valued function satisfies all six",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-ideal-tetrahedron-relabelling-invariance",
-    "papers/meqou-annexes/blocks/thm-conway-gonshor-sign-expansion"
+    "papers/meqou-foundations/blocks/thm-surreal-conway-gonshor-expansion"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-birthday-axioms-underdetermine"

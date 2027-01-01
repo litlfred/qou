@@ -1,6 +1,6 @@
 **What survives when continuum projection is withheld**
 
-Projecting sequences to $\mathbb{R}$ through the standard-part map examined in [hyperreal limit transfer](#thm:hyperreal-limit-transfer) collapses every finite nonzero scale onto a single Archimedean class of Conway order zero and discards the rate at which rational approximations tighten. Keeping the pre-limit structure inside Laurent polynomials and resource-graded rational cuts \cite{lawvere1973,conway1976} preserves three invariants that continuum projection erases: simultaneous pole and infinitesimal jet grades on the Pachner pentagon, morphism obstructions between torus-knot and hyperbolic-knot complexity classes, and exact integer Galois norms of Kashaev invariants.
+Projecting sequences to $\mathbb{R}$ through the standard-part map examined in [hyperreal limit transfer](#meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer) collapses every finite nonzero scale onto a single Archimedean class of Conway order zero and discards the rate at which rational approximations tighten. Keeping the pre-limit structure inside Laurent polynomials and resource-graded rational cuts \cite{lawvere1973,conway1976} preserves three invariants that continuum projection erases: simultaneous pole and infinitesimal jet grades on the Pachner pentagon, morphism obstructions between torus-knot and hyperbolic-knot complexity classes, and exact integer Galois norms of Kashaev invariants.
 
 *Let $R$ be a commutative ring. Then:*
 

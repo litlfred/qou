@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T07:15:53.482901+00:00",
-  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:52:55.759958+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "curvature_symbolic_exact_residual",
@@ -77,11 +77,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10649,
+  "durationMs": 3749,
   "computation": "quillen-anomaly-classification-probe",
   "scriptFile": "quillen_anomaly_classification_probe.py",
-  "scriptHash": "31ac0223ea95",
-  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "scriptHash": "5747ca250442",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -89,12 +89,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -245,5 +248,7 @@
         "Sect. 5": "chiral Dirac determinant detD+D(u) = e^{...}|g(u)|^2, g = const * theta[a,b](u|Omega) (5.1)-(5.4)"
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "verifies Quillen holomorphic-anomaly curvature, Dedekind eta(i), and Fricke/anomaly-cancellation modular identities; never evaluates q0"
 }

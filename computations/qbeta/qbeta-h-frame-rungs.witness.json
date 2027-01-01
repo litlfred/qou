@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T05:18:53.512981+00:00",
-  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T17:24:36.720628+00:00",
+  "commitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "assertions": [
     {
       "name": "frame_change_is_an_exact_identity",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 55,
   "computation": "qbeta-h-frame-rungs",
   "scriptFile": "qbeta_h_frame_rungs_probe.py",
-  "scriptHash": "0db4ba87aeaf",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "cf74432c241d",
+  "scriptCommitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

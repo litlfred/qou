@@ -39,8 +39,14 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
+
+
+def _ifac(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -80,7 +86,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _ifac(sum(l)) // d
 
 
 def C2(l):
@@ -104,7 +110,7 @@ def min_eig_hankel(m, shift, sz):
         for j in range(sz):
             H[i, j] = m[i + j + shift]
     E, _ = eig(H)
-    return min(float(e.real) for e in E)
+    return min(e.real for e in E)
 
 
 def main() -> int:
@@ -133,13 +139,13 @@ def main() -> int:
     total = 0
     for n in range(6, NMAX + 1):
         a = coeffs[n]
-        m = [math.factorial(k + 1) * abs(a[k + 1]) for k in range(NORD)]
+        m = [_ifac(k + 1) * abs(a[k + 1]) for k in range(NORD)]
         e0 = min_eig_hankel(m, 0, 3)  # 3x3 uses a_1..a_6 (high precision)
         e1 = min_eig_hankel(m, 1, 3)
-        psd = e0 > -1e-25 and e1 > -1e-25
+        psd = e0 > -mpf("1e-25") and e1 > -mpf("1e-25")
         total += 1
         psd_count += int(psd)
-        print(f"   n={n:2d}: H0(3×3) min-eig {e0:+.2e}  H1 {e1:+.2e}  PSD={psd}")
+        print(f"   n={n:2d}: H0(3×3) min-eig {mp.nstr(e0, 4)}  H1 {mp.nstr(e1, 4)}  PSD={psd}")
     cm_refuted = psd_count < total  # not PSD for (almost) all n
     print(f"   Hankel PSD in {psd_count}/{total} cases (sporadic = borderline noise, no pattern).")
 
@@ -179,7 +185,10 @@ def main() -> int:
             source=("Sign(a_m)=(−1)^m holds n≥8 to order 10 (necessary CM signature) + Σ|a_{m≥2}|<|a_1|; "
                     "BUT Hankel/moment PSD test fails robustly ⇒ −g' NOT completely monotone ⇒ Bernstein "
                     "route eliminated (#10). Kernel open. No fit; no c_k."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Pure symmetric-group Plancherel Hankel/complete-monotonicity refutation; reads no value of q0.",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

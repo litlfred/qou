@@ -48,7 +48,7 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **`F = ε_flavour + ε_p·(1 − f)`.** -/
 theorem fOneSided_eq_flavour_add (q : R) :
@@ -74,7 +74,7 @@ theorem epsP_V3A_pos {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) :
 /-- `f = q/[2]⁴ < 1` for `q > 1`. -/
 theorem leptonFactor_lt_one {q : ℝ} (hq1 : 1 < q) : leptonFactor q < 1 := by
   unfold leptonFactor
-  simp only [qd2_eq]
+  simp only [qd2_eq, Ring.inverse_eq_inv', ← div_eq_mul_inv]
   have hq0 : 0 < q := by linarith
   have hgt : q < q + q⁻¹ := by have := inv_pos.mpr hq0; linarith
   have h4 : q ^ 4 < (q + q⁻¹) ^ 4 := by

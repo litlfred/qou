@@ -6,9 +6,9 @@ export default remark({
   uses: [
     "prop:b1-figure-8-row-theorem",
     "meqou-standard-model:conj:gb-depth-period-correspondence",
-    "prop:depth-2-identification-bloch-suslin",
+    "meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models",
     "def:weight-two-dilogarithm-model",
-    "prop:borel-partial-resolution",
+    "meqou-geometry-and-mass:prop:bring-natural-field-k-ranks",
   ],
   cites: ["murakami-murakami2001", "andersen-hansen2006", "murakami2008-acta-vietnam"],
   tags: ["B1-discharge", "figure-8-knot", "bloch-suslin", "murakami-murakami"],

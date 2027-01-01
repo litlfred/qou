@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-weight-two-li11-depth-reduction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weight-two-li11-depth-reduction",
+  "kind": "proof",
+  "text": "weight-two-li11-depth-reduction-proof.md",
+  "provenance": "authored"
+}

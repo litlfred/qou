@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Computational consequence of commutative-ring divided-power recurrences: exact integer ladders versus transcendental series evaluation",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-divided-power-corpus-bridges-and-recurrences",
-    "papers/meqou-annexes/blocks/thm-divided-power-generating-functions"
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-cluster-and-recurrence-bridges",
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
   ],
-  "interprets": "papers/meqou-annexes/blocks/thm-divided-power-corpus-bridges-and-recurrences",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-dp-cluster-and-recurrence-bridges",
   "cites": [
     "references/berthelot1974",
     "references/habiro2008"

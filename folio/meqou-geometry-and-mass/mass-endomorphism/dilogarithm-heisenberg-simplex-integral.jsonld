@@ -15,6 +15,7 @@
   "title": "The dilogarithm as a Heisenberg multiplicative integral over a simplex",
   "uses": [
     "papers/meqou-foundations/blocks/prop-crossed-module-inertia-central",
+    "papers/meqou-foundations/blocks/prop-thrice-punctured-exceptional-divisor",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
   "proofs": [
@@ -22,6 +23,7 @@
   ],
   "cites": [
     "references/hain1994",
+    "references/kim2005-motivic-siegel",
     "references/yekutieli2015"
   ],
   "tags": [

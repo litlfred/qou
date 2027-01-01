@@ -10,9 +10,9 @@ $$
 
 All parity violation traces back to $q \neq 1$.
 
-**Maximal parity violation.**
+**Crossing chirality and left--right asymmetry.**
 
-The Standard Model weak force violates parity maximally. It couples only to left-handed particles. This maps to crossing chirality. A positive crossing $\sigma_i$ contributes weight $q$ to the :refterm[categorical action]{#meqou-foundations:categorical-action}. A negative crossing $\sigma_i^{-1}$ contributes $q^{-1}$. The ratio $q^2 = 1.232$ measures the left-right asymmetry.
+In the Standard Model, the charged weak current couples exclusively to left-handed fermions (maximal parity violation). In the Skein model, a single positive crossing $\sigma_i$ carries weight $q$ in the :refterm[categorical action]{#meqou-foundations:categorical-action} and a negative crossing $\sigma_i^{-1}$ carries $q^{-1}$, yielding a graded single-crossing weight ratio $q_0^2 \approx 1.232$; recovering exclusive left-handed projection requires the idempotent $P_+$ construction rather than a single-crossing weight ratio alone.
 
 The experiment of Chien-Shiung Wu and her collaborators \cite{wu1957parity} found a strong forward-backward asymmetry in ${}^{60}\mathrm{Co}$ :refterm[beta decay]{#meqou-standard-model:beta-decay-skein}. This asymmetry represents the crossing chirality of the nuclear link. The ${}^{60}\mathrm{Co}$ braid word carries a specific writhe $w \neq 0$. The Skein crossing change at $q_0$ produces an emission pattern determined by $q^w$.
 

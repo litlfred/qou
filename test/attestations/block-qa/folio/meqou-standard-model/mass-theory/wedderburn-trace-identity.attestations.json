@@ -124,17 +124,19 @@
       },
       {
         "field_hash": {
-          "md": "3b55225a2e18",
-          "ts": "0133ceadcf55"
+          "md": "5880ec90f59f",
+          "ts": "493594d66acb",
+          "lean": "896cd9b3b369",
+          "lean_statement": "0ac2bcc9bb5d"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "id": "agent:vol2-pullup-t1-repoint",
           "version": "v1"
         },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity_ring. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link repointed to meqou-foundations:prop:hecke-three-strand-wedderburn; Lean theorem QOU.MassTheory.WedderburnTrace.wedderburn_trace_identity unchanged."
       }
     ],
     "voice-scholarly-default": [

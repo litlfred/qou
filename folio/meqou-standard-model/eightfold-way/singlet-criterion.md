@@ -2,7 +2,7 @@ Let $R$ be a nonzero commutative ring and $V = R^N$ with $N \ge 1$. A *form* in 
 $$
   t(g v_1, \dots, g v_a;\ \varphi_1 g^{-1}, \dots, \varphi_b g^{-1}) = t(v_1, \dots, v_a;\ \varphi_1, \dots, \varphi_b)
 $$
-for every $S$ and every automorphism $g$ of $S^N$ with determinant one.
+for every $S$ and every automorphism $g$ of $S^N$ acting trivially on the top exterior power $\Lambda^N(S^N)$.
 
 1. *A nonzero invariant form in $a$ vectors and $b$ covectors exists if and only if $a \equiv b \pmod N$.*
 2. *The same holds for the forms over $R = \mathbb{C}$ that are invariant under the group $\mathrm{SU}(N)$.*

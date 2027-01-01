@@ -276,7 +276,13 @@ def main() -> int:
                      source="convergent tail truncation-certified; "
                             "odd profile finite and nonzero (5_2 "
                             "chirality) for n = 1..10")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates 5_2 Masbaum bar-odd profile rho_n = O_n/E_n at canonical "
+            "proton pin t = log(q_at(50))"
+        ),
+    })
     return 0 if ok else 1
 
 

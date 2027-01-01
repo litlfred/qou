@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-transseries-instanton-dominance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:transseries-instanton-dominance",
+  "kind": "proposition",
+  "title": "Beyond-all-orders dominance of exponential terms over perturbative monomials in depth-one transseries",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-transseries-instanton-dominance"
+  ],
+  "cites": [
+    "references/ecalle1981",
+    "references/costin2020"
+  ],
+  "tags": [
+    "resurgence",
+    "transseries",
+    "hahn-series",
+    "ordered-group"
+  ],
+  "leanRef": "qou:QOU.Observations.TransseriesDepthOne.abs_instanton_lt",
+  "text": "transseries-instanton-dominance.md",
+  "provenance": "authored"
+}

@@ -126,7 +126,7 @@ with mp.workdps(max(60, mp.dps)):
         target = q ** (-nu) - 1
         ok = fabs(lead - target) < mpf("1e-6")
         worstB_ok = worstB_ok and ok
-        print(f"    nu={float(nu)} q={float(q)}:  D*w^nu = {mp.nstr(lead,10)}  "
+        print(f"    nu={mp.nstr(nu, 6)} q={mp.nstr(q, 6)}:  D*w^nu = {mp.nstr(lead,10)}  "
               f"(target q^-nu-1 = {mp.nstr(target,10)})")
     check("(B) D(w) ~ (q^{-nu}-1) w^{-nu} near 0", worstB_ok)
 
@@ -143,7 +143,7 @@ with mp.workdps(max(60, mp.dps)):
         finite = all(fabs(v) < mpf("1e6") for v in vals)   # NOT blowing up like g2 alone
         ok = converges and finite
         worstC_ok = worstC_ok and ok
-        print(f"    nu={float(nu)} q={float(q)}:  G(1e-2,1e-5,1e-8) = "
+        print(f"    nu={mp.nstr(nu, 6)} q={mp.nstr(q, 6)}:  G(1e-2,1e-5,1e-8) = "
               f"{[mp.nstr(v,8) for v in vals]}  -> G(0)={mp.nstr(limit,8)}  "
               f"[{'REGULAR' if ok else 'NOT regular'}]")
         recC.append({"nu": str(nu), "q": str(q),
@@ -163,7 +163,7 @@ with mp.workdps(max(60, mp.dps)):
         even = fabs(Gq - Gqi)
         odd = fabs(Gq + Gqi)
         sector = "even" if even < odd else "odd"
-        print(f"    nu={float(nu)}:  G(q)={mp.nstr(Gq,6)}  G(1/q)={mp.nstr(Gqi,6)}  "
+        print(f"    nu={mp.nstr(nu, 6)}:  G(q)={mp.nstr(Gq,6)}  G(1/q)={mp.nstr(Gqi,6)}  "
               f"|G(q)-G(1/q)|={mp.nstr(even,4)}  |G(q)+G(1/q)|={mp.nstr(odd,4)}  -> {sector}")
         recD.append({"nu": str(nu), "G_q": mp.nstr(Gq, 8), "G_qinv": mp.nstr(Gqi, 8),
                      "nearer_sector": sector})

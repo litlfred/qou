@@ -115,7 +115,9 @@ def main() -> int:
     _here = Path(__file__).resolve().parent
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, str(_here / "substrate"))
+    from _precision import set_compute_dps  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
+    set_compute_dps(70)
     out = (
         WitnessBuilder.wrap_legacy(
             "figure-eight-aj-operator", witness,
@@ -142,7 +144,10 @@ def main() -> int:
             deg_law_ok, True,
             source=f"exact: deg_q(J_N * q^(N(N-1))) == 2N(N-1) for N=2..{Nmax}",
         )
-        .save()
+        .save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Exact symbolic sympy verification of the figure-eight AJ q-holonomic operator; independent of substrate q_0.",
+        })
     )
     print(f"\n  Witness: {out}")
     return 0

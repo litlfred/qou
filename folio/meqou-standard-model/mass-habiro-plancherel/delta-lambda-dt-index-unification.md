@@ -33,7 +33,7 @@ a product of a sign and a dimension. The content is in how each factor is read:
 - the magnitude is the **Euler characteristic** of the graded object that places $V_\lambda$ in
   the single degree $n(\lambda)$. That placement is an input: the a-function supplies the degree
   $n(\lambda)$ but does not force the concentration, since a valuation and a total dimension do
-  not determine an Euler characteristic ([the degree-blindness remark](#rem:a-function-degree-blindness));
+  not determine an Euler characteristic ([the degree-blindness remark](#meqou-foundations:rem:valuation-degree-blindness)), and the coinvariant Euler characteristic differs from the concentrated one on every block with $\dim V_\lambda > 1$ except $(2,2)$ ([fake-degree Euler parity](#meqou-foundations:prop:fake-degree-euler-parity));
 - the sign is forced as a **geometric** invariant — the longest-element sign of the associated
   Weyl-group datum — rather than being posited as the jet-order parity.
 

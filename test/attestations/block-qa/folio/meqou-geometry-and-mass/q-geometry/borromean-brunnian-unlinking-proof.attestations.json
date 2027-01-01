@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/borromean-brunnian-unlinking-proof",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/borromean-brunnian-unlinking-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "326c5b161bf5",
+          "ts": "fa0879a1fd24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fea6053743dba8a0082519cabade0d73477409d4",
+        "evidence": "Page read against the Lean statement after the second reading on 2026-12-27; the proved claim is a bijection of components, value up to sign"
+      },
+      {
+        "field_hash": {
+          "md": "3c24773842c2",
+          "ts": "aa842a318be5",
+          "lean": "21b07c5a2871",
+          "lean_statement": "ddab59181d31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

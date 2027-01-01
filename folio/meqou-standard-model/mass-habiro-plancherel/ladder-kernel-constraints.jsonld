@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "What the first ladder coefficients say about its modes",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-formal-q-exponential-ladder-mode-obstructions",
-    "papers/meqou-standard-model/blocks/prop-ladder-recursion-from-q-difference",
+    "papers/meqou-foundations/blocks/prop-q-difference-coefficient-recursions",
     "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
   ],
   "proofs": [

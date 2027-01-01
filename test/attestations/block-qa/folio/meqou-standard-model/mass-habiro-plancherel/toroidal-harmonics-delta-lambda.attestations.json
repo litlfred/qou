@@ -301,17 +301,19 @@
       },
       {
         "field_hash": {
-          "md": "16df8af51f3e",
-          "ts": "a29eaf9185f2"
+          "md": "50eb2a1aeeb1",
+          "ts": "aa5e5dd1e42a",
+          "lean": "85d25a0ba5f9",
+          "lean_statement": "6e3386967bd7"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "id": "agent:vol2-pullup-t1-repoint",
           "version": "v1"
         },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.QBeta.toroidal_ode_to_markov_w. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ]
   }

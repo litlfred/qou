@@ -2,12 +2,12 @@
   "schema": "witness/v1",
   "computation": "wlambda-transfer-matrix-connected",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "wlambda_transfer_matrix_connected_probe.py",
-  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
-  "scriptHash": "59cec7cb3210",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
+  "scriptHash": "bc2c68311751",
   "description": "W_lambda transfer-matrix reformulation of binding: validates the defect-cubic gate (n=7 Z-crossing), the deuteron single-bond bracket (#2528), and the connected-part mechanism (diagonal/disjoint=0, braided!=0). Fit-free; NOT a binding closure.",
-  "generated": "2026-12-23T02:36:39.446568+00:00",
+  "generated": "2027-01-01T04:38:16.188050+00:00",
   "assertions": [
     {
       "name": "defect_cubic_sign_flip_at_n7",
@@ -69,8 +69,8 @@
     "walls": "single-trace W_lambda surface EXHAUSTED (#2584); W_lambda != production weight y_lambda",
     "scope": "mechanism validation only; NOT a binding closure; no fit; nothing wired"
   },
-  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
-  "computedAt": "2026-12-23T02:36:39.463670+00:00",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
+  "computedAt": "2027-01-01T04:38:16.217568+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
