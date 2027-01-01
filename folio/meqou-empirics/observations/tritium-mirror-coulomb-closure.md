@@ -1,9 +1,10 @@
-On the fifteen-strand $K_3$ model of ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$, the strong bond conductances are charge symmetric: $\chi_{pp} = \chi_{nn}$.
+Let $R$ and $K$ be commutative rings and $\mathcal{A}$ an $R$-algebra. Let $P, N, L, X \in \mathcal{A}$ satisfy $LP = NL$, $XP = \chi_{pp}P$ and $XN = \chi_{nn}N$ with $\chi_{pp}, \chi_{nn} \in R$, and suppose that $r\,LP = 0$ with $r \in R$ only for $r = 0$.
 
-**What is proved.** The endpoint identity $Q_\beta({}^3\mathrm{H}) = Q_\beta(n) - \bigl(B({}^3\mathrm{H}) - B({}^3\mathrm{He})\bigr)$ is kinematic and holds for every binding. Writing each binding as strong minus Coulomb, $Q_\beta({}^3\mathrm{H}) = Q_\beta(n) - \Delta E_C$ holds if and only if the strong bindings are equal, and on $K_3$ the conjecture gives that equality.
+On the triangle of three nucleons put the conductance $\chi_{np}$ on the two bonds between unlike nucleons, and on the third bond $\chi_{nn}$ for ${}^3\mathrm{H}$ and $\chi_{pp}$ for ${}^3\mathrm{He}$. Let the strong binding be one function $F$, with values in $K$, of the reduced Laplacian of this network and the product of its three conductances, and let the binding be $B = F - E_C$ with $E_C \in K$ the Coulomb energy. Write $Q_\beta(n) = m_n - m_p - m_e$, and $Q_\beta({}^3\mathrm{H})$ for the mass of ${}^3\mathrm{H}$ less those of ${}^3\mathrm{He}$ and the electron.
 
-**Why it holds for pair readouts.** If $\chi_{pp}$ and $\chi_{nn}$ are the weight-space readouts at $T_z = \pm 1$ of one bond in the Jimbo representation, they are equal: the readout is a sum over isotypic blocks and does not change under $T_z \mapsto -T_z$ (proved). What remains is the identification of the conductances with these readouts, a term definition of the model rather than a conjecture about the algebra.
+*If $XL = LX$, then $\chi_{pp} = \chi_{nn}$ and*
+$$
+  Q_\beta({}^3\mathrm{H}) = Q_\beta(n) - \bigl(E_C({}^3\mathrm{He}) - E_C({}^3\mathrm{H})\bigr).
+$$
 
-**Literature.** Of the measured 764 keV mirror difference, the Coulomb force accounts for about 650–690 keV; the rest is charge-symmetry breaking of the strong force (Okamoto–Nolen–Schiffer; Nogga et al. 2003; Miller, Opper, Stephenson 2006). So the conjecture is expected to fail at about the 10 % level of the mirror difference.
-
-**Evaluation.** The row uses the production derived Coulomb energy, not the measured mirror split; with the measured split the row only restates the neutron row.
+Here $P$ and $N$ stand for the projections to the $pp$ and $nn$ states of a pair, $L$ for the operator that turns both protons into neutrons, and $X$ for the strong bond. The hypothesis $XL = LX$ is isospin symmetry of the bond.
