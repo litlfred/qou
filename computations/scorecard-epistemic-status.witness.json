@@ -1,20 +1,20 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T19:08:20.623352+00:00",
-  "commitSha": "2bf0077c41cbc92e2441e215cfaed53a31e41f26",
+  "computedAt": "2027-01-01T19:10:32.182921+00:00",
+  "commitSha": "c90c78155180cce6d5623c1b674cf3876d7a9fc5",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
-      "computed": "3",
+      "computed": "0",
       "expected": "0",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "each basis file exists and contains its excerpt"
     }
   ],
-  "allPassed": false,
-  "durationMs": 4,
+  "allPassed": true,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
   "scriptHash": "f189b6256c88",
