@@ -1,0 +1,14 @@
+# Retired to the Recycle Bin: retired-blocks/meqou-annexes-axp1-a5-prep-att
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/higgs-plancherel-and-spectral-quartic.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/photon-twisted-koszul-and-generic-bsm-pullback.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/sm-hypercharge-invariant.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/strand-twist-datum-remark.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/strand-twist-datum.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weak-triplet-quadratic-extension.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-standard-model/knots-particles-confinement/coulomb-charge.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-standard-model/particles-defined/weak-triplet-vertex.attestations.json` | 0bda1535deb | PR #22336 (axp1 Tranche A5-prep): retire superseded pre-move attestation stores after migrating history into Vol 0 quantum-universes | none recorded | kept |
