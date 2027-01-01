@@ -32,9 +32,9 @@ So general k costs no more than k = 3 for everything except possibly the crossin
 
 ## Plan
 
-1. **Strand and volume form, every k, no crossing form.** `Y` = the standard comodule of `O_q(SL_k)`; coform and top projection = the q-antisymmetric tensors as comodule maps; feed `noetherAxioms_of_quantumForm`. Discharges the volume form hypothesis. Needs no k-th root of q.
+1. **Strand and volume form, every k, no crossing form.** `Y` = the standard comodule of `O_q(SL_k)`; coform and top projection = the q-antisymmetric tensors as comodule maps; feed `noetherAxioms_of_quantumForm`. Discharges the volume form hypothesis. Needs no k-th root of q. **Done**, draft PR #22481 (head `411535941f`, stacked on #22458): `strand_noetherAxioms`, N0 and N2 for every k >= 3 and every unit q. "No self-pairing" is proved there too, by the torus, without a crossing.
 2. **Crossing form, every k.** Needs a unit r with r^k q = 1, so that the determinant crosses everything trivially (k = 2: r = 1/s, q = s^2). Then the comodules are braided and the crossing on the fibre is the one of PR #22458. Discharges the crossing hypothesis.
-3. **Then** N1, W2, W3 and "no self-pairing" follow from PR #22458. Time and Frame afterwards.
+3. **Then** N1, W2 and W3 follow from PR #22458. Time and Frame afterwards.
 
 ## The factorial `[k-1]!` is not a condition on the strand (corrected 2027-01-01)
 
