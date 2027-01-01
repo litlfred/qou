@@ -27,4 +27,4 @@ and after clearing the denominators it is $(1-l)(1-p)(l-p) = 0$. Since $1-l$ and
 
 *Item 3.* All factors commute, so $f(a)\,g(b) = g(b)\,f(a)$. $\square$
 
-**Remark (not part of the proved statement).** The classical limit of the pentagon is the five-term relation \cite{faddeev_kashaev1994}, which is the relation of a [2--3 move](#meqou-geometry-and-mass:thm:two-three-move) of tetrahedra. So if all $1 - l^i$ are units, this relation forces two quantum exponentials to share one parameter. If $a$ and $b$ commute, it gives no condition.
+**Remark (not part of the proved statement).** The classical limit of the pentagon is Rogers' five-term identity for the dilogarithm \cite{faddeev_kashaev1994}. Its five-term pattern is that of the shapes in a [2--3 move](#meqou-geometry-and-mass:thm:two-three-move). By item 2, if all $1 - l^i$ are units, the pentagon (P) holds for two quantum exponentials only if they have the same parameter. By item 3, if $a$ and $b$ commute, it gives no condition.
