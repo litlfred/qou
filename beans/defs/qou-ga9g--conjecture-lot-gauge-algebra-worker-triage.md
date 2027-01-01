@@ -24,7 +24,7 @@ Triage (verdict codes of the lot brief; beans on open conjectures stay open):
 - conj:baryon-number-superselection: D + S. Algebra in PostLandingSmClassDischarges and Cluster2BC. Their binding ceiling (total binding at most one proton mass) fails for heavy nuclei, 238U for example, where B = 238 = 1 mod 3; a weaker floor is enough.
 - conj:inter-nucleon-color-tube: R/S. It offers two different cell weights, so it is not one statement, and the Lean class is an equation that defines the strong energy.
 
-## Results (branch claude/conj-gauge-algebra-2027-01-01, commit fdd04fdac1, no PR)
+## Results (branch claude/conj-gauge-algebra-2027-01-01, draft PR #22455)
 
 Six Lean files, compiled with lean directly; axioms only propext, Classical.choice, Quot.sound. Five of the nine conjectures have a proved restatement or a proved limit; none of the nine is closed.
 
@@ -101,3 +101,24 @@ Options:
 Letters: the strand W (colour, degree three) and the W boson. Option 1: the boson always carries a superscript (W⁺, W⁻, W³) and the bare letter is the strand. Option 2: rename one of them. The same clash exists for V, which is the weak strand and also the vertex σ₀σ₁⁻¹ in def:photon.
 
 Open PRs on these pages: 22427 and 21378 (photon.md), 22336 (weak-triplet-vertex), 21352 (w-boson.md), 22172 (sm-qed-exchange.md).
+
+## Update 2027-01-01, drafts and brv5 option D
+
+- Draft PR #22455: Lean only, eight files.
+- Draft PR #22461: page texts for items 3, 4, 5 under the one relabelling rule. Item 3 keeps its
+  conjecture (hypothesis of the accuracy row gamma_p_kms) and gains prop:baryon-residue-ground-state.
+  Items 4 and 5 become remarks marked as readings. Item 1 waits on #22336; item 6 waits on the
+  owner's choice of cavity weight; item 2 stays a conjecture.
+- Old pages: fsh-guts retired-text/b9cj-gauge-algebra-readings-2027-01-01.
+
+### qou-brv5 option D: obstructed before breaking, unconstrained after
+
+Lean `QOU.StandardModel.PhotonChargeCouplingObstruction` (any ring, any q):
+- `coupling_obstruction`: a coupling "act on three strands by h, with strength T3 + Y of the charged
+  strand" that respects isospin forces E h = 0 (E is raising). On a doublet strand this means h = 0.
+  It uses only that h commutes with the quantum group, so it holds for every h in the image of H_3,
+  not only the photon class.
+- `coupling_after_breaking`: if only the total charge must be respected, every charge-conserving h
+  is allowed, so the coupling exists and does not single out the photon class.
+- Scope: couplings of the form (charge) times h. Not excluded: a sum such as T_a times T_a with
+  operators on the three strands outside the image of H_3, and singlet strands, where E = 0.
