@@ -91,20 +91,6 @@
         "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form (BraidKnotOctonion/RossoJonesForm.lean:576-631) proves all parts (i)-(iii) for general r = n + 1 over [Field K] [CharZero K], q != 0 not a root of unity: Markov trace existence/uniqueness at z = q^3/(q^2+1) = q^2/[2]_q, rjForm([lambda],[mu]) = d_lambda delta_{lambda,mu} and >2-row radical, minimal-idempotent invariance and diagonal_not_unique, full-twist scalar q^{2c_lambda}, and coprime Rosso-Jones hook sum = [r+1]_q q^{s(r-1)} - [r-1]_q q^{s(r-3)}."
-      },
-      {
-        "field_hash": {
-          "md": "e197d42d614e",
-          "ts": "c63337339996"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
-        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "voice-branch-jargon": [

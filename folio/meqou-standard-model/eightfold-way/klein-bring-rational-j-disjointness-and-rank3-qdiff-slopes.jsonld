@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "Negative rational $j$-invariants of the Klein and Bring elliptic quotients",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants",
     "papers/meqou-standard-model/blocks/thm-bring-genus-adams-cabling-three-generations"
   ],
   "proofs": [

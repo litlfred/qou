@@ -82,20 +82,6 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (b7ab95416a83) is unchanged since prior pass (agent:claude-opus-5-6:rename-review, md=f3d420f88504), and the .md diff is purely non-mathematical citation/attribution prose."
-      },
-      {
-        "field_hash": {
-          "md": "19905c101329",
-          "ts": "4b4128807ed1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
-        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.EightfoldWay.bring_zeta5_ring_and_357_plaquette_nonzero_jarlskog. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

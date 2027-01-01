@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Recoupling through the hook cable: forced weights and the exact defect of the scalar cut",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-three-strand-mixed-cable-recoupling-defect",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/rem-mtower-assumed-principles"
   ],

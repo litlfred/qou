@@ -7,7 +7,7 @@ export default proposition({
     validation: "leanok",
   },
   title: "Recoupling through the hook cable: forced weights and the exact defect of the scalar cut",
-  uses: ["meqou-geometry-and-mass:prop:three-strand-mixed-cable-recoupling-defect", "meqou-foundations:def:aether-parameter", "rem:mtower-assumed-principles"],
+  uses: ["meqou-foundations:def:aether-parameter", "rem:mtower-assumed-principles"],
   cites: ["kirillov-reshetikhin1989", "kauffman-lins1994", "temperley-lieb1971"],
   proofs: ["prf:mixed-cable-recoupling-defect"],
   tags: ["mass-tower", "temperley-lieb", "recoupling", "extensivity"],

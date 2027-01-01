@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-rosso-jones-hecke-canonical-bilinear-form",
     "papers/meqou-geometry-and-mass/blocks/prop-cohomological-embedding"
   ],
   "cites": [

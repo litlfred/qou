@@ -60,20 +60,6 @@
         "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 5): lean.ref SL2.unitary_sym2_adjoint (MathlibExt/SL2GroupClebschGordan.lean:247-253, via sym2_adjoint_iso) proves sorry-free that Sym^2(V_1) (symSq K inside V(2) otimes V(2)) is stable under every g in unitary K (SU(2) at K = C) and linearly equivalent to V_0 oplus V_2 ((Fin 1 -> K) x (Fin 5 -> K)) via an equivariant isomorphism Theta intertwining repV 0 x repV 4 with repV 2 otimes repV 2."
-      },
-      {
-        "field_hash": {
-          "md": "b27d9bb2053e",
-          "ts": "e42f1175c080"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
-        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem SL2.unitary_sym2_adjoint. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "does_not_default_to_float": [

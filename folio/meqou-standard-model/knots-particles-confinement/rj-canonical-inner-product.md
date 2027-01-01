@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form](#meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form); here we record its Standard Model reading.
-
 The Markov trace on the Iwahori–Hecke algebra $H_r(q)$ induces a canonical bilinear form on the representation ring $R(H_r(q))$ via Schur orthogonality. The form is degenerate, and it is non-degenerate on the span of the classes with at most two rows.
 
 **Statement**

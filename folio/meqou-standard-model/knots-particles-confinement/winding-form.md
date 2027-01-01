@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form](#meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form); here we record its Standard Model reading.
-
 Let $R$ be a non-trivial commutative ring and $q \in R$ a unit. Let a circle act on $\mathcal{O}_q(\mathrm{SL}_2)$ with weight $r\,\ell' + s\,r'$, where $\ell'$ and $r'$ are the left and the right torus weight and $r, s \in \mathbb{Z}$. Let $\beta$ be a braid on $m$ strands with strand permutation $\pi$, and orient each component of its closure. Let $c(k)$ be the first weight vector of $V$ if the component of the strand $k$ has sign $+1$, and the second if it has sign $-1$. The **:defterm[winding form]{#winding-form}** of the oriented closed braid is the product of matrix coefficients
 
 $$

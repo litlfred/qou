@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Ratios of Markov traces are normalization-independent",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-braid-jones-ratio-writhe-and-gram-invariance",
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form",
     "papers/meqou-standard-model/blocks/def-archimedean-realization-functor"

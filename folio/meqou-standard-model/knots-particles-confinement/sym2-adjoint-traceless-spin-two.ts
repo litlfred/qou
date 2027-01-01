@@ -16,7 +16,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-geometry-and-mass:prop:sl2-adjoint-symmetric-square-decomposition", "meqou-foundations:thm:su2-emergence",
+    "meqou-foundations:thm:su2-emergence",
     "meqou-foundations:prop:spin-labels",
     "meqou-foundations:ex:spin-labels-su2",
     "thm:ew-triplet-charge-spin-from-involution",

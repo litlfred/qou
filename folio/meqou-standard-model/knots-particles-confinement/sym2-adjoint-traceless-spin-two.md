@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:sl2-adjoint-symmetric-square-decomposition](#meqou-geometry-and-mass:prop:sl2-adjoint-symmetric-square-decomposition); here we record its Standard Model reading.
-
 *Let $G = \mathrm{Aut}^{\otimes}(\tau) \cong \mathrm{SU}(2)$ be the gauge group of [the emergence theorem](#meqou-foundations:thm:su2-emergence), with simple objects $V_j$ labelled by [spin](#meqou-foundations:prop:spin-labels) and adjoint $V_1 \cong \mathrm{Ad}(A)$. Then*
 
 $$

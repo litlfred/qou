@@ -9,7 +9,7 @@ export default theorem({
   title:
     "Non-commuting three-strand chiral quark half-slots on $V_{(2,1)}$, odd-winding commutator positivity breaking the shared-word determinant-square lock, orthogonal Jarlskog vanishing, and Bring $R[\\zeta_5]$ plaquette holonomy",
   uses: [
-    "meqou-geometry-and-mass:thm:bring-zeta5-ring-and-skew-plaquette-invariant", "meqou-foundations:def:aether-parameter",
+    "meqou-foundations:def:aether-parameter",
     "thm:garside-amphichirality-and-strong-cp-vanishing",
     "thm:bring-genus-adams-cabling-three-generations",
   ],

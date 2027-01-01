@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:three-strand-mixed-cable-recoupling-defect](#meqou-geometry-and-mass:prop:three-strand-mixed-cable-recoupling-defect); here we record its Standard Model reading.
-
 Let $R$ be a commutative ring, $\delta \in R$, and write $[2] = \delta$, $[3] = \delta^2 - 1$.
 
 *Setting.* The items below are identities about the following coefficient expressions; that they describe pieces glued through a cable is the reading, and is not part of what is proved. On three strands the hook shape $(2,1)$ is read as having a multiplicity space of rank two. A piece acting on strands $1, 2$ is taken diagonal in one basis of it, with weights $a_0, a_1$; a piece acting on strands $2, 3$ is taken diagonal in a second basis, with weights $b_0, b_1$. The two bases are taken to be related by the recoupling matrix, with denominators cleared,
