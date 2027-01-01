@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T00:15:37.439099+00:00",
-  "commitSha": "d39b72eee812145c761578555743088dd6ddf80a",
+  "computedAt": "2027-01-01T13:58:17.534609+00:00",
+  "commitSha": "87956f060e7cd08ff1920c23698dbd27e04cc324",
   "assertions": [
     {
       "name": "dim_q_at_q_to_one_matches_integer_hook_length_formula",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 35,
+  "durationMs": 41,
   "computation": "q-dirac-linking-weight-h4-50dps",
   "scriptFile": "q_dirac_linking_weight_probe_50dps.py",
-  "scriptHash": "29510d8a8fa4",
-  "scriptCommitSha": "d39b72eee812145c761578555743088dd6ddf80a",
+  "scriptHash": "cc738f33cc68",
+  "scriptCommitSha": "87956f060e7cd08ff1920c23698dbd27e04cc324",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -180,7 +180,7 @@
         "delta_vs_minus_G": "1.6897604"
       }
     },
-    "negative_a2_count": 3,
+    "negative_a2_count": 2,
     "closest_to_minus_G": {
       "scheme": "6_dirac_weighted_normalized",
       "absolute_delta": "0.12581263131",
@@ -192,7 +192,7 @@
         "delta_vs_minus_G": "0.12581263"
       }
     },
-    "verdict": "Tested 11 q-Dirac-derived linking-weight candidates at H_4 at mp.mpf 50 dps. Found 3 scheme(s) with negative h² coefficient. Closest to target -G after a_0 normalization: '6_dirac_weighted_normalized' at |Δ| = 0.12581263. Still far from -G — Dirac structure alone doesn't naturally produce Reading-A's h² coefficient via simple weighted-sum combinations.",
+    "verdict": "Tested 11 q-Dirac-derived linking-weight candidates at H_4 at mp.mpf 50 dps. Found 2 scheme(s) with negative h² coefficient. Closest to target -G after a_0 normalization: '6_dirac_weighted_normalized' at |Δ| = 0.12581263. Still far from -G — Dirac structure alone doesn't naturally produce Reading-A's h² coefficient via simple weighted-sum combinations.",
     "classical_hook_length_dims": {
       "(4,)": 1,
       "(3, 1)": 3,

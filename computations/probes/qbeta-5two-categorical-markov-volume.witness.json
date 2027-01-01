@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-31T22:38:48.462260+00:00",
-  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "computedAt": "2027-01-01T13:58:18.606899+00:00",
+  "commitSha": "87956f060e7cd08ff1920c23698dbd27e04cc324",
   "assertions": [
     {
       "name": "block21_bar_even_target_knots",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 30,
   "computation": "qbeta-5two-categorical-markov-volume",
   "scriptFile": "qbeta_5two_categorical_markov_volume_probe.py",
-  "scriptHash": "af75724d3e0c",
-  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "scriptHash": "1e272a6b0395",
+  "scriptCommitSha": "87956f060e7cd08ff1920c23698dbd27e04cc324",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -129,5 +129,9 @@
     }
   },
   "q0Anchor": "comparison",
-  "q0AnchorReason": "compares 5_2 categorical Markov bar-odd datum and Jones CS channel across both canonical proton q_at(50) and muon q_muon_at(50) pins"
+  "q0AnchorReason": "compares 5_2 categorical Markov bar-odd datum and Jones CS channel across both canonical proton q_at(50) and muon q_muon_at(50) pins",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  }
 }
