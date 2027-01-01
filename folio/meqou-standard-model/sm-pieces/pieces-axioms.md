@@ -1,0 +1,5 @@
+This chapter takes each piece of the [general chapter](#meqou-foundations:chap:one-strand-of-any-degree) and says what it becomes for the three strands of the Standard Model. Each section first repeats the general statement in one line.
+
+[The Standard Model](#def:standard-model) has three independent elementary strands. $V$ has degree two, $W$ has degree three, and $L$ is a line. So every section of [*One strand of any degree*](#meqou-foundations:chap:one-strand-of-any-degree) applies to $V$ with $k = 2$ and to $W$ with $k = 3$. The sections that ask for a crossing with two eigenvalues or for a volume form do not apply to $L$.
+
+The axioms fix the degrees, and with them the [numbers of states](#meqou-foundations:prop:fundamental-strand-degree), two and three. They leave three numbers open: the parameter $q_V$ of the weak crossing, the parameter $q_W$ of the colour crossing, and the number $\lambda$ by which $L$ passes around itself. [Two Hecke strands may have different parameters](#meqou-foundations:def:hecke-strand), and nothing in S0, S1 or S2 makes $q_V$ and $q_W$ equal.

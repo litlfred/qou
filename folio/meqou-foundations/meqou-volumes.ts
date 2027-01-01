@@ -122,6 +122,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "sm-qcd",
       "sm-weak-force",
       "sm-one-generation",
+      "sm-pieces",
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",

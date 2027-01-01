@@ -257,6 +257,8 @@ export default chapter({
         "alpha-width-below-wkb-proof",
         "alpha-preformation-reading",
         "neutron-outer-radiative-dressing",
+        "sirlin-outer-dressing-endpoint",
+        "sirlin-outer-dressing-endpoint-proof",
         "beta-transfer-matrix-per-quark-scale",
         "fcc-gamow-teller-halflife-selection",
         "inner-gamma-w-radiative-box-beta-shift-conjecture",
