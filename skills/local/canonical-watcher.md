@@ -317,7 +317,7 @@ straight is to label them at authoring time.
   — coordinate-side duality classifier and probe-status tracking
 - [`docs/audits/2026-05-23-lambda-scale-canonical-unification.md`](../../../docs/audits/2026-05-23-lambda-scale-canonical-unification.md)
   §"13-driver menu" — the canonical mechanism catalogue
-- [`bar-involution.md`](../../../folio/meqou-foundations/braids-and-knots/bar-involution.md)
+- [`bar-involution.md`](../../../folio/meqou-foundations/quantum-observable-universes/bar-involution.md)
   + Tables 1-4 — bar-symmetry classification reference
 
 ## Domain-specific anti-patterns (extends parent)
