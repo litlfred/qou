@@ -141,8 +141,5 @@ Owner, verbatim: **"unpause 29 dec hold"**. All open items above may be worked. 
 ### Two strands of degrees k and k' (owner, 2027-01-01)
 
 "and general statement about two fundamental braids of degree k, k' and their mixing and koszul bicomplex invariatns? (not for illustration but for QOU)". Session session_01EucfRqUgHj8WssG2gQj3in. By hand: independent strands with scalar endomorphisms meet in a scalar r with r^gcd(k,k') = 1 (main has only the instance 2, 3). Product crossing, turn, lines and closures: draft #22498.
-<<<<<<< HEAD
 
 **2027-01-01, 17:15Z.** #22498 (product of two universes) at 6a22f6f404, recheck pending: value of a labelled closure is the product of the factors' values (also for finite families and sums of coupons); labelledMass_eq_closure: colour factor times weak mass is the closure with the colour channel inserted. Not proved there: that the channel is the three-strand singlet, and its scalar.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

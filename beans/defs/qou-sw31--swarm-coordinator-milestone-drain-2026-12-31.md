@@ -176,8 +176,5 @@ Owner cards this afternoon (verbatim options), all relayed:
 - Strands of degree k: "A Go on" (twist for every k and the rest of W2; not Time or Frame), session_01EucfRoDDZKZe7AcLxLm1US; #22481, #22484 frozen.
 - Shells texts: shell closure, nuclear form and Seifert title approved; nuclear word classification to the Recycle Bin (owner first sees the three citing sentences); homological shell condensation "B Keep it open" (stays an open conjecture). session_01EucfRoSYFE3Skf39znbgGW, new draft request on top of #22465.
 - Independent Lean check of twelve requests: session_01EucfRqcjydQ5w8ygtVgAs8. PASS results go to qou-sw29.
-<<<<<<< HEAD
 
 **2027-01-01, 17:15Z.** Owner cards: #22488 (Bring's surface, projections, SU(2)) "A Approve (Recommended)"; five wording fixes for #22490/#22492 "A Apply all five (Recommended)"; PalindromicityOrbitalType.lean "A Recycle Bin (Recommended)"; the two other trilogarithm rows "A Correct both (Recommended)". All relayed. Listed on #18883: #22473 at 75e7413fa4, #22460 at b4216d3ecf (after #22459). #22488 waits for Recycle Bin copies and an independent narrative/Lean reading of eight results; #22498 at 6a22f6f404 waits for its recheck. Trap: a `git fetch`/`pull` in a shallow qou clone now downloads the full history and filled the disk (47 GB of tmp_pack files); use a new `--depth 1 --filter=blob:none --single-branch` clone.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

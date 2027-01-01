@@ -115,12 +115,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
-<<<<<<< HEAD
 
 ## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
 **Sorted: the mathematics is done; the remaining step is outward-facing.** What is left (per 2026-11-22) is sending a correction note to van der Veen. That is an external message and needs Carl's own go-ahead. It is not a swarm task. Stays todo until Carl decides; no maths open.
 
 ## 2027-01-01T18:30Z — draft rechecked against the published paper (thread "5₂ Kashaev: algebraic route and horn split")
 New draft: /mnt/project-files/van-der-veen-note-2027-01-01/draft.md (NOT SENT; Carl decides). Rechecked against Acta Math. Vietnam. 33 (2008) 421–431 (the actual venue; the Aug draft wrongly cites AGT 8). **Kept:** Lemma 2(a) signed-vs-absolute and the Step-3 coefficient 4a+c−d → 4a−c+d (both verbatim in print). **Dropped:** old "slip 2(b)" (CS) is a misreading: print has (−4a+c−d)/8 and (−4a−7c+7d)/8, which are exactly the measured values. Old "slip 3" (Re E sign, b ≥ 2): Acta prints −2π(c+d) log 2, which is correct. Probe rerun on main 0745b2f493e: 5/5 witness assertions pass. Its "q stated" column and verdict text still encode the misreading (tooling fix pending). The repo draft docs/outreach/2026-08-08-… is superseded by the new file.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

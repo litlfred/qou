@@ -2,21 +2,13 @@
 # qou-cojh
 $schema: bean/1.0.0
 title: 'Settle conj:layer-spacing-law: Pauli-ladder spacing law over the tetrahedral fold layers'
-<<<<<<< HEAD
 status: in-progress
-=======
-status: todo
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
 type: task
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:39:01Z
-<<<<<<< HEAD
 updated_at: 2027-01-01T17:20:00Z
-=======
-updated_at: 2027-01-01T05:05:00Z
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
 parent: qou-dtg3
 targets:
     - 'conj:layer-spacing-law'
@@ -61,11 +53,8 @@ Branch `claude/project-thread-avgz2j`, note `docs/audits/2026-12-23-pauli-ladder
 
 ## 2026-12-27 nucleon motion merged (PR #20453)
 See `qou-v0gn`. The energy of motion is conditional on N64 and the time reading; the layer spacing is still not derived. Stays open.
-<<<<<<< HEAD
 
 
 ## 2027-01-01 claimed (thread "Derive the missing strong binding", epic qou-dtg3 drain)
 
 Claimed by the h1e0 thread (session https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd) on the coordinator's hand-off. Plan: prove, refute or sort under the owner ruling of 2027-01-01 (relabelling rule, PR #22398). Real open questions stay conjectures; a math PR waits on the owner's tap.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

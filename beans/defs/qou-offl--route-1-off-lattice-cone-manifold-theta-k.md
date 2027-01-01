@@ -161,9 +161,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
 Stays open. Missing: the meridian matching that keeps |u| < 2π for the figure-eight deformation. It must be stated and preregistered before any computation.
-<<<<<<< HEAD
 
 ## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
 **Open; the missing input is stated (2026-12-22).** A preregistered meridian matching that keeps |u| < 2π for the figure-eight deformation. No progress in this drain; left todo.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

@@ -23,7 +23,6 @@ Sub-epic under `qou-frzo` consolidating the 17 genuinely open volume-conjecture 
 - `qou-zhep` (2026-09-04): knot convolution (44 files) vs quantum torus (9 files) have zero morphism overlap.
 
 _2027-01-01T16:55:00Z_ — Epic drain claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split". Leads in progress: 2szo, qsns, sib1, fl4t, thmb, mo1n; d8as to be re-scoped. Each item gets prove / refute / sort under the owner relabelling rule of 2027-01-01 (#22398). Builds on #21415.
-<<<<<<< HEAD
 
 ## 2027-01-01T18:00Z — drain summary (thread "5₂ Kashaev: algebraic route and horn split")
 - Done: 2szo (carrier sorries gone; general KVC stays a conjecture), fl4t (last item drained), mo1n (AK Conj. 1 / Thm 5: normalization V, c = 1).
@@ -33,5 +32,3 @@ _2027-01-01T16:55:00Z_ — Epic drain claimed by the QOU project thread "5₂ Ka
 - Needs Carl: vdvE (outward note to van der Veen). Blocked: 1t4i (qou-private).
 - Re-parent suggested: 5lib (EW comparison, not volume conjecture).
 - Open research, verdict notes added: 2q85, 2v7k, 5b23, offl, wpdb, sib1, 8xyf.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

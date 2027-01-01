@@ -2,11 +2,7 @@
 # qou-sib1
 $schema: bean/1.0.0
 title: 'FRONT-1: bridge RT/WRT value-map (roots of unity) to the state-integral q0 continuation'
-<<<<<<< HEAD
 status: todo
-=======
-status: in-progress
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
 type: task
 priority: normal
 tags:
@@ -46,9 +42,6 @@ No change. The latest note above points at batch PR #8222, which is still open a
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2027-01-01T16:55:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (epic qou-frv1 drain, Carl 2027-01-01 "drain open conjectures milestones"). Builds on open PR #21415 (5₂ and connected sums), does not duplicate it.
-<<<<<<< HEAD
 
 ## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
 **Open research front (programme).** It is not a conjecture block. The recorded caveat stands: the Garoufalidis–Kashaev evaluation is at rational b² (roots of unity) and does not transfer to imaginary b². Useful input from this thread's qou-sq52 work (bean PR #21408): a Barnes double sine S₂(z|1,N) interpolates (ζ;ζ)_n exactly on −1 < Re s < N, with reflection, shift law and period law. That is the root-of-unity side of the Faddeev function, and the natural object to continue toward q₀. Claim released.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

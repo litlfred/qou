@@ -69,9 +69,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-20 — triage (thread "Build a hyperbolic 3-space library in Lean", backlog drain)
 Not hyperbolic-library work: depth-0/depth-2 convolution epic, children routes A/D/E/F. P5 now gives an unconditional depth-2 target (Vol(4_1), Vol(5_2) as quotientVolume), which route A can cite. Left open.
-<<<<<<< HEAD
 
 ## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
 **Open epic, record of a gap.** Routes A–D closed or non-crossing; E and F remain, under their own beans. It is not itself a conjecture block. Left open as the gap record.
-=======
->>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
