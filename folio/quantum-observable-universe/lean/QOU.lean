@@ -3314,6 +3314,7 @@ import QOU.BringsSurface.ChartNeutralityOtherReps
 import QOU.BringsSurface.ChiralProjectorsMirror
 import QOU.BringsSurface.ColourCubicIso50a1
 import QOU.BringsSurface.ColourCubicCurve
+import QOU.BringsSurface.ColorEllipticDiscriminant
 import QOU.BringsSurface.ColourNeutralityGrading
 import QOU.BringsSurface.ColourSingletNullHomology
 import QOU.BringsSurface.ColourSingletSignTwisted
