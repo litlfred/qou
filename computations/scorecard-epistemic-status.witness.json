@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T19:06:56.273389+00:00",
-  "commitSha": "cae12d4b0dc54ffca9c974fdc3bc7b35a6a21c95",
+  "computedAt": "2027-01-01T19:07:56.976326+00:00",
+  "commitSha": "b69d81a5f2b66df41b782e3e5501e558bf66f198",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "3bc7f60cc37f",
-  "scriptCommitSha": "1744feadb1bf8da41947c6d65d04ed945b8f537e",
+  "scriptHash": "fd6141165c11",
+  "scriptCommitSha": "2f8d4c555106dd7937732253d2b680be766054d1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -178,7 +178,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/KoideBalanceDischargeAndSeesawThresholdRGBridge.lean",
         "basis_excerpt": "theorem koideBalance_iff_amplitude_lock_on_doublet",
-        "gloss": "takes the model muon mass as an input, which rests on a choice of the model, def:muon-lepton-relation; the Koide step still rests on the open conj:lepton-equipartition; KoideBalance (conj:lepton-equipartition) is constructively discharged from the S_3 doublet amplitude lock r^2 = 2 a_0^2 with exact SO(2) phase-rotation invariance (decoupled from the Klein j-invariant phase) and LeptonTwoRuleReading constructed unconditionally in KoideBalanceDischargeAndSeesawThresholdRGBridge; pivotal q > 1 weights d = [2]_{q_0} are strictly excluded at -1352.24 sigma, isolating the single minimal scalar leaf LeptonSchurWeylAmplitudeLockPremise (classical d = 2 fibre-functor 4 = 4 weight); yields m_tau/m_e = 3477.4423 (+0.923 sigma CODATA 2022) and m_tau = 1776.9694 MeV (+0.437 sigma PDG 2024)",
+        "gloss": "takes the model muon mass as an input, which rests on a choice of the model, def:muon-lepton-relation; the Koide step is a second choice, def:lepton-equipartition (prop:equipartition-chooses-the-tau); KoideBalance is equivalent to the S_3 doublet amplitude lock r^2 = 2 a_0^2 with exact SO(2) phase-rotation invariance (decoupled from the Klein j-invariant phase) and LeptonTwoRuleReading constructed unconditionally in KoideBalanceDischargeAndSeesawThresholdRGBridge; pivotal q > 1 weights d = [2]_{q_0} are strictly excluded at -1352.24 sigma, isolating the single minimal scalar leaf LeptonSchurWeylAmplitudeLockPremise (classical d = 2 fibre-functor 4 = 4 weight); yields m_tau/m_e = 3477.4423 (+0.923 sigma CODATA 2022) and m_tau = 1776.9694 MeV (+0.437 sigma PDG 2024)",
         "depends_on": [
           {
             "row": "m_e",
