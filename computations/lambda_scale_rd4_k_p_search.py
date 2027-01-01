@@ -30,6 +30,12 @@ the limit singular. This SUGGESTS the formula needs a
 q-deformation of Vol or a different normalisation entirely.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json, sys
 from pathlib import Path
@@ -130,8 +136,8 @@ def _main() -> int:
     w.add_parameter("dps", 80)
 
     print(f"Target Vol(K_p) = m_p/m_e · ℏ_q² = {mp.nstr(VOL_K_P_TARGET, 15)}")
-    print(f"  m_p/m_e (CODATA): {float(M_P_OVER_ME):.6f}")
-    print(f"  ℏ_q² at q_0:      {float(HBAR**2):.10f}")
+    print(f"  m_p/m_e (CODATA): {_df(M_P_OVER_ME):.6f}")
+    print(f"  ℏ_q² at q_0:      {_df(HBAR**2):.10f}")
     print()
 
     # Standard building blocks
@@ -150,7 +156,7 @@ def _main() -> int:
     }
     print("Standard hyperbolic volumes:")
     for name, v in blocks.items():
-        print(f"  {name:25s} = {float(v):.6f}")
+        print(f"  {name:25s} = {_df(v):.6f}")
     print()
 
     # Integer combinations
@@ -160,8 +166,8 @@ def _main() -> int:
         for k in range(1, 30):
             test = k * v
             if abs(test - VOL_K_P_TARGET) < 0.5:
-                rel = float((test - VOL_K_P_TARGET) / VOL_K_P_TARGET)
-                print(f"  {k} · {name:25s}  {float(test):>10.4f}  {rel:>+10.4f}")
+                rel = _df((test - VOL_K_P_TARGET) / VOL_K_P_TARGET)
+                print(f"  {k} · {name:25s}  {_df(test):>10.4f}  {rel:>+10.4f}")
     print()
 
     # Pair sums
@@ -182,7 +188,7 @@ def _main() -> int:
                         pair_matches.append((f"{a}·{n1} + {b}·{n2}", test, rel))
     pair_matches.sort(key=lambda x: abs(x[2]))
     for desc, val, rel in pair_matches[:8]:
-        print(f"  {desc:50s} = {float(val):.4f}  (rel {float(rel):+.4e})")
+        print(f"  {desc:50s} = {_df(val):.4f}  (rel {_df(rel):+.4e})")
     print()
 
     # Check q-deformed Vol candidates
@@ -197,9 +203,9 @@ def _main() -> int:
         "Vol(L6a4)·[2]_q^2": VOL_B3 * (Q + 1/Q)**2,
     }
     for name, val in candidates_qdef.items():
-        rel = float((val - VOL_K_P_TARGET) / VOL_K_P_TARGET)
+        rel = _df((val - VOL_K_P_TARGET) / VOL_K_P_TARGET)
         marker = " *MATCH*" if abs(rel) < 1e-3 else ""
-        print(f"  {name:45s} = {float(val):>10.4f}  (rel {rel:+.4e}){marker}")
+        print(f"  {name:45s} = {_df(val):>10.4f}  (rel {rel:+.4e}){marker}")
     print()
 
     # The decisive structural test: if any combination gives Vol_K_p to
@@ -207,7 +213,7 @@ def _main() -> int:
     print("Looking for structural matches at 1 ppm precision:")
     matches_strict = []
     for name, val in {**blocks, **candidates_qdef}.items():
-        rel = float(abs(val - VOL_K_P_TARGET) / VOL_K_P_TARGET)
+        rel = _df(abs(val - VOL_K_P_TARGET) / VOL_K_P_TARGET)
         if rel < 1e-5:
             matches_strict.append((name, val, rel))
     if matches_strict:
@@ -250,6 +256,9 @@ def _save_silent_witness(_wb):
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0AnchorReason"] = "searches hyperbolic 3-manifold volume combinations for proton-pinned target Vol(K_p) at q_0"
+    _payload["q0Value"] = mp.nstr(Q, 50)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
