@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:59:29Z",
- "generatedBy": "preview-index.yml run 53162319165",
+ "generatedAt": "2027-01-01T16:02:51Z",
+ "generatedBy": "preview-index.yml run 53162430894",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,75 @@
   }
  },
  "prs": [
+  {
+   "number": 22463,
+   "title": "Lean: simplex iterated integral equals the series \u2211(\u22121)\u207fz\u207f\u207a\u00b9/(n+1)\u00b2 (read as \u2212Li\u2082(\u2212z); qou-8p6w)",
+   "stage": "ready",
+   "labels": [],
+   "head": "532058fae8e90e70204a4c61f9d8e6f9fb16fb32",
+   "branch": "claude/dilog-double-integral-lean-2027-01-01",
+   "updatedAt": "2027-01-01T16:02:03Z",
+   "createdAt": "2027-01-01T13:41:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "ready",
+   "labels": [],
+   "head": "12c5b644ed238321befe172176d2dd46f6948fff",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T16:01:09Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22473,
+   "title": "Im Li\u2083(\u03b6\u2085) = 4\u03c0\u00b3/125 (Lean) and corrected depth row",
+   "stage": "draft",
+   "labels": [],
+   "head": "5ae960cbf7bea8581d6afd6ba78bfa5457d64b30",
+   "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
+   "updatedAt": "2027-01-01T16:00:28Z",
+   "createdAt": "2027-01-01T13:54:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
+  },
+  {
+   "number": 19765,
+   "title": "audit: proton 12, the unit question (docs)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6d9c918878e867606a6124fa6cf32bb58d9c38da",
+   "branch": "claude/proton-twelve-unit-question-20261226",
+   "updatedAt": "2027-01-01T15:59:52Z",
+   "createdAt": "2026-12-26T11:11:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9f0919a21dd979d73751fc71c81b45df7b95c264",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2027-01-01T15:59:35Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 19745,
    "title": "Lean: proton constant as the classical colour theta web (named hypothesis, no instance)",
@@ -323,21 +392,6 @@
    }
   },
   {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "ready",
-   "labels": [],
-   "head": "a4c6894c2eaf69ec6e971734e91f6804252ba364",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T15:46:36Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22464,
    "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
    "stage": "ready",
@@ -368,18 +422,6 @@
    }
   },
   {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3a149e97061ab43e4ac36224c9ee42102594e2e4",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2027-01-01T15:39:25Z",
-   "createdAt": "2026-12-27T02:47:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22489,
    "title": "The full turn of the quantum SU(k) strand for every k, and W2",
    "stage": "draft",
@@ -405,18 +447,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
    }
-  },
-  {
-   "number": 19765,
-   "title": "audit: proton 12, the unit question (docs)",
-   "stage": "ready",
-   "labels": [],
-   "head": "cf91ec94cbd456d5e1c9525a9ac90502dba09d09",
-   "branch": "claude/proton-twelve-unit-question-20261226",
-   "updatedAt": "2027-01-01T15:36:03Z",
-   "createdAt": "2026-12-26T11:11:22Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22483,
@@ -544,18 +574,6 @@
    "thread": {}
   },
   {
-   "number": 22473,
-   "title": "Im Li\u2083(\u03b6\u2085) = 4\u03c0\u00b3/125 (Lean) and corrected depth row",
-   "stage": "draft",
-   "labels": [],
-   "head": "2f35aca0c2c68bc4d2441f3f224fcc3b79c3cb30",
-   "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
-   "updatedAt": "2027-01-01T13:54:47Z",
-   "createdAt": "2027-01-01T13:54:47Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22472,
    "title": "owner-rulings: three rows for the owner card of 2027-01-01 13:30Z",
    "stage": "draft",
@@ -647,21 +665,6 @@
    "createdAt": "2027-01-01T13:45:04Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22463,
-   "title": "Lean: simplex iterated integral equals \u2212Li\u2082(\u2212z) (analytic core, qou-8p6w)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c9bbcaf405460be6fd939de70d4d948fcb1ef553",
-   "branch": "claude/dilog-double-integral-lean-2027-01-01",
-   "updatedAt": "2027-01-01T13:44:45Z",
-   "createdAt": "2027-01-01T13:41:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
-   }
   },
   {
    "number": 22467,
