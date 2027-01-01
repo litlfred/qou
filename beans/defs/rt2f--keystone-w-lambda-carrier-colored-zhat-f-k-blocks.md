@@ -2,7 +2,7 @@
 # rt2f
 $schema: bean/1.0.0
 title: 'Keystone W_λ carrier, route 2: colored Ẑ / F_K(x,q) knot-complement blocks (owner-gated)'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -78,3 +78,6 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2027-01-01T17:48Z — scrapped (owner card tap, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMV7NquM9jnX4dJRMRFsSNtc, option "Scrap both, with a note")
+The target, `conj:s5-so3-fiber-action` (the s5-so3 keystone), is no longer a block on main (0745b2f493e). Only old author notes in .ts files mention it. No open statement depends on this F_K / colored Ẑ route. The history above and the ledger docs/coordination/s5-so3-keystone.md stay as the record. Thread "5₂ Kashaev: algebraic route and horn split".
