@@ -15,7 +15,7 @@
   "title": "Five-class dihedral half-twist shares, three-scale Fermi kinetic reconciliation, and parameter-free nuclear binding and composite $\\beta^-$ benchmarks",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-half-twist-dihedral-framing-and-pion-sphere-ladder",
-    "papers/meqou-standard-model/blocks/conj-tfcg-half-twist-k2-pion-sphere-unification",
+    "papers/meqou-standard-model/blocks/def-tfcg-half-twist-k2-pion-sphere-unification",
     "papers/meqou-standard-model/blocks/conj-star-homogenized-one-cell-kinetic-binding",
     "papers/meqou-standard-model/blocks/prop-level-3a-two-row-isobaric-parabola"
   ],

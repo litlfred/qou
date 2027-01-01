@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:thm:half-twist-dihedral-framing-and-pion-sphere-ladder",
   uses: [
     "meqou-standard-model:thm:half-twist-dihedral-framing-and-pion-sphere-ladder",
-    "meqou-standard-model:conj:tfcg-half-twist-k2-pion-sphere-unification",
+    "meqou-standard-model:def:tfcg-half-twist-k2-pion-sphere-unification",
     "meqou-standard-model:conj:star-homogenized-one-cell-kinetic-binding",
     "meqou-standard-model:prop:level-3a-two-row-isobaric-parabola",
   ],
@@ -33,7 +33,7 @@ export default remark({
     {
       kind: "status",
       date: "2026-12-08",
-      body: "85-dps verified benchmark summary for `thm:half-twist-dihedral-framing-and-pion-sphere-ladder` and `conj:tfcg-half-twist-k2-pion-sphere-unification`, backed by `QOU/Transcendental/Nuclear/HalfTwistDihedralFramingReal.lean` (`debt: 0`) and `computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json` (bean `qou-ac2t`).",
+      body: "85-dps verified benchmark summary for `thm:half-twist-dihedral-framing-and-pion-sphere-ladder` and `def:tfcg-half-twist-k2-pion-sphere-unification`, backed by `QOU/Transcendental/Nuclear/HalfTwistDihedralFramingReal.lean` (`debt: 0`) and `computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json` (bean `qou-ac2t`).",
     },
   ],
   computation: {

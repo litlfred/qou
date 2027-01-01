@@ -14,7 +14,7 @@
   "kind": "definition",
   "title": "A bond's share is the trace of its channel projector",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-closed-edge-carries-turnback"
+    "papers/meqou-empirics/blocks/def-closed-edge-carries-turnback"
   ],
   "tags": [
     "nuclear-binding",
