@@ -3326,6 +3326,7 @@ import QOU.BringsSurface.DegreeThreeFromQuadric
 import QOU.BringsSurface.DemazureLusztigBring
 import QOU.BringsSurface.DescartesTheorem
 import CompactQuantumMetrics.UniversesOverHopfAlgebras
+import CompactQuantumMetrics.OqSLCosemisimple
 import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import MathlibExt.FundamentalComoduleMaps
