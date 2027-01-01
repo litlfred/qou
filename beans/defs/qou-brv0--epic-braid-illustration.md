@@ -41,3 +41,16 @@ The first drawing placed each closed braid on a patch chosen by eye. Replaced by
 Proved in Lean (in #21338): muon 5, tau 2, proton 2 on Bring and open in the plane. The rest is computed. Particle names are readings of the words. Open for the owner: whether leptons should go round holes by another rule (tetrahedron folding / punctured-torus layering), which would be a different placement.
 
 Also decided today: no coframe definition; frame coaction out, "backscatter" for the convolution action back (PR #22480). Beta-decay picture: quark ribbon now parts along its seam.
+
+## 2027-01-01: the tetrahedron folding for leptons (owner "y" to testing it)
+
+The paper's tetrahedra belong to the connector x e^-1 (`lepton-connector-monodromy`), one per letter: electron 0, muon RL (2), tau R^3L (4).
+
+1. Connector letters run over the coned Bring triangles (exact; notes/qou-brv0-lepton-connector-walk.js; the identity connector = conjugate of s0^(n-3) s1^-1 checked on all 360 directed edges):
+   - muon: 6 rounds from every start, 12 triangles, length 4.7957, non-zero in H1. It is the proton's strip, since (s0 s1^-1)^6 = ((s0 s1^-1)^3)^2. The start-dependence of the full muon word is gone.
+   - tau: 15 rounds from every start, shrinks. So do the next three words s0^5, s0^7, s0^9 times s1^-1.
+   - electron: no strip.
+2. The handle. The layering needs a once-punctured torus. Bring's shortest loop does not cross itself, and 36 of its 120 images under S5 cross it exactly once (floating-point count, same under two different sideways nudges; notes/qou-brv0-systole-handle.js). Two simple loops crossing once have a one-holed torus as neighbourhood, so a systole torus is EMBEDDED in Bring. This was left open in computations/probes/bring_surface_braids/RESULTS.md ("Not shown: that T_AB embeds"). Not proved in Lean.
+   There e swaps the two loops; the muon and tau connectors have traces 3 and 5, hyperbolic, so they fix no loop of the handle.
+
+Not decided: that the lepton tetrahedra sit on this handle. The corpus builds the layering on an abstract torus and finds the handle separately; joining them is a choice. No claim about masses.
