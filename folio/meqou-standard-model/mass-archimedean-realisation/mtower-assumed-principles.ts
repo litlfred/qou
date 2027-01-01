@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:mtower-assumed-principles",
-  title: "Assumed principles of the mass tower (relaxable)",
+  title: "Assumed principles of the binding cost (relaxable)",
   interprets: "def:mass-tower-colour-fidelity",
   uses: ["def:mass-tower-colour-fidelity", "prop:mtower-radial-trace-log", "prop:mtower-verma-origin"],
   tags: ["mass-tower", "assumptions", "provisional"],
