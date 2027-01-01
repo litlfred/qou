@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-contact-affine-chart",
     "papers/meqou-foundations/blocks/rem-affine-chart-origin-of-i-and-q",
-    "papers/meqou-foundations/blocks/conj-categorical-reeb-exists",
+    "papers/meqou-foundations/blocks/prop-categorical-reeb-exists",
     "papers/meqou-foundations/blocks/ex-categorical-reeb-brings",
     "papers/meqou-foundations/blocks/ex-reeb-su2",
     "papers/meqou-foundations/blocks/def-frobenius-hopf-aether",

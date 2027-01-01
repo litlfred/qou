@@ -1564,6 +1564,7 @@ import MathlibExt.InvariantTensor
 import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
+import MathlibExt.TangentAlgebraBoundary
 import MathlibExt.KLR.Grading
 import MathlibExt.KLR.LevelOneRelations
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
@@ -18497,6 +18498,7 @@ import QOU.Nuclear.Cluster2DNuclearConjectureDischargeBridge
 import QOU.FluidDynamics.TaoAveragedNSBarrierBridge
 import QOU.Eightfold.KnutsonTaoHiveSaturationBridge
 import QOU.StandardModel.BalabanMultiscalePeierlsAndDiamagneticBridge
+import QOU.StandardModel.ElectromagneticProbesCommute
 import QOU.MassTheory.FormCTwoLoopBlochOrientationLock
 import QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge
 import QOU.Foundations.Roots245PullbackDualAndStrangulationBridge
