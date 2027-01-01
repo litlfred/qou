@@ -138,6 +138,22 @@
         },
         "reviewed_tree": "733f826884fcf0aaac1b6e51c1a5778b29030dad",
         "notes": "Lean bundle: form with unit determinant factoring through rank 2G forces k<=G over any nontrivial commutative ring; standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued in the proof and named as not in Lean. Read by an independent referee agent 2027-01-01; its one gap (six pairs give six knots) is closed in Step 5."
+      },
+      {
+        "field_hash": {
+          "md": "8af7d402c6d1",
+          "ts": "8afe710916d8",
+          "lean": "9caf3fb04e98",
+          "lean_statement": "7042b85af08c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "7538950d74bc3847774205743229aa6ce01ef345",
+        "notes": "Lean bundle, coordinate-free: a perfect form of rank 2k that is the restriction of a form of rank 2G forces k<=G over any nontrivial commutative ring, by injectivity as in Step 1; the standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued and named as not in Lean."
       }
     ],
     "voice-branch-jargon": [
