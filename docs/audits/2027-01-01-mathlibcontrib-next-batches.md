@@ -52,6 +52,21 @@ words in code and docstrings. The words were not read by eye in each file. Three
 For batch 1, `DualQuasiBialgebra` stays together in `QuantumAlgebra` (the plan splits it between two
 folders), and `KauffmanBracketThirdMove` needs a path set by hand.
 
+## Candidates from the solitons session
+
+Reported 2027-01-01 by the session that owns these files, and not sorted or checked here. None is in
+batch 1. The first three are not final until their draft requests land.
+
+| file | note |
+|---|---|
+| `MathlibExt/BogomolnyReduction` (draft #22658) | imports Mathlib only; pages cite `flat_of_bogomolny`, `circleBundle_dual_iff` |
+| `MathlibExt/PowerSumConeRoots` (draft #22658) | imports Mathlib only; a page cites `cone_iff_prod` |
+| `QOU/BraidsAndKnots/FibreCoamenability` (draft #22652) | moves with the next file; a page cites `fibreRanks_growth_dichotomy` |
+| `QOU/BraidsAndKnots/FibreRankMinimality` | imports only `FibreRankGrowth`, already in the package |
+| `QOU/BraidsAndKnots/MaximalTorusWeightCompletenessAndSl3ModularN46` | imports Mathlib only |
+| `QOU/BraidsAndKnots/FibreRankTwoAndE0Closure` | needs splitting; `thm:aether-coend-growth-and-tl-trace` relies on it |
+| `QOU/Core/DimensionalReduction` (draft #22658), `QOU/BraidsAndKnots/FibreCoamenabilityDischarge` | probably stay |
+
 ## The Hecke algebras
 
 The owner's ruling of 2026-12-07 stands: two canonical presentations, both already in the package,
