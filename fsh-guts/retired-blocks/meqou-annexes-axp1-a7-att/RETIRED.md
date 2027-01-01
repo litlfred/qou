@@ -1,0 +1,15 @@
+# Retired to the Recycle Bin: retired-blocks/meqou-annexes-axp1-a7-att
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/chirality-sign-is-hypercharge-sign.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/colour-free-projector.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/higgs-pair-on-strand-sets.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/mixing-phase-three-generations.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/parabolic-pair-family.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/s3-symmetric-generation-operators.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/strand-order-coupling-ratio.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/swap-pair-flat-direction.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
+| 2027-01-01 | `test/attestations/block-qa/folio/meqou-annexes/appendix-standard-model/weak-charge-lengths.attestations.json` | ac4008474af | PR #22338 (axp1 Tranche A7): retire superseded Annex C pre-move attestation stores after migrating history into Vol 0 models-of-qous | none recorded | kept |
