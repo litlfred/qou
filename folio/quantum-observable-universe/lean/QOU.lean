@@ -1758,6 +1758,7 @@ import MathlibExt.StrandsMeetExample
 import MathlibExt.CrossingOfAPair
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
+import MathlibExt.ChargeIndex
 import MathlibExt.ChargeOfADual
 import MathlibExt.ChargedExteriorPower
 import MathlibExt.ChargedMatter
