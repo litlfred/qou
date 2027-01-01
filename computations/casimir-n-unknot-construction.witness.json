@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-14T17:44:50.417210+00:00",
-  "commitSha": "582a92afae21fbe99c661f394b07a12259f0b27c",
+  "computedAt": "2027-01-01T01:27:43.759224+00:00",
+  "commitSha": "186ef27c13c893d5284d28d3dbf6c7cc64451a29",
   "assertions": [
     {
       "name": "prefactor_pi2_over_720_from_disjoint_count",
@@ -19,7 +19,7 @@
       "passed": true,
       "tolerance": 0,
       "unit": "candidate mode-count functionals with n-flat rel-h² deviation",
-      "source": "disjoint unknot count is q-independent; |rel-h²| spread over n=2..8 — bare_count 0, jones_unlink 0.188, wenzl_unnorm 1 ⇒ n-stable set = ['bare_count']"
+      "source": "disjoint unknot count is q-independent; |rel-h²| spread over n=2..8 — bare_count 0, jones_unlink 0.188, wenzl_unnorm 1.00 ⇒ n-stable set = ['bare_count']"
     },
     {
       "name": "prefactor_n_sum_regulator_independent",
@@ -31,11 +31,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 43,
+  "durationMs": 38,
   "computation": "casimir-n-unknot-construction",
   "scriptFile": "casimir_n_unknot_construction.py",
-  "scriptHash": "eac422020c6a",
-  "scriptCommitSha": "b3343c2e1480aea5902103aa743ec8f80b3c5635",
+  "scriptHash": "913e811205c7",
+  "scriptCommitSha": "186ef27c13c893d5284d28d3dbf6c7cc64451a29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,14 +43,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -61,9 +62,9 @@
   "description": "Sub-problem 1 attempt for conj:casimir-epsilon-vacuum. n-stability selection uniquely picks the bare disjoint-unknot count (no y_λ); the geometric n³ degeneracy + ζ(-3) derives π²/720. Conditional on the free-field ↔ disjoint-unknot identification, ξ_k = 0 at leading order.",
   "contentBlock": "conj:casimir-epsilon-vacuum",
   "parameters": {
-    "substrate_q": "1.10997858275138080759166909561076887987449912187357763605672",
-    "h2_substrate": "0.0437062085325219894020193356773883097682139607135052757850332",
-    "delta_quantum_dim": "2.00272236386053329050782023799163176253410508509069632187091"
+    "substrate_q": "1.10997858275138080759166909561076887987449912187357873607281",
+    "h2_substrate": "0.0437062085325219894020193356773883097682139607135061090359508",
+    "delta_quantum_dim": "2.00272236386053329050782023799163176253410508509069637359648"
   },
   "data": {
     "selection_principle": {
@@ -72,51 +73,51 @@
         {
           "n": 2,
           "count_relh2": "0.0",
-          "jones_unlink_relh2": "0.0311439032569888454691468442651593082871897559317992001047166",
-          "wenzl_unnorm_relh2": "6.11529757403545818258469896577483640933373408037977681995562e-50",
-          "normalized_trace": "1.00000000000000000000000000000000000000000000000000000000000"
+          "jones_unlink_relh2": "0.0311439032569888454691468442651593082871897559317991980935102",
+          "wenzl_unnorm_relh2": "-1.52882439350886454564617474144370910233343352009491402969636e-50",
+          "normalized_trace": "0.999999999999999999999999999999999999999999999999999331808822"
         },
         {
           "n": 3,
           "count_relh2": "0.0",
-          "jones_unlink_relh2": "0.0623301990323290766749495655599252117593894329079306728230130",
-          "wenzl_unnorm_relh2": "0.0824326289160115328020735494675754464622732751678534908013132",
-          "normalized_trace": "1.00000000000000000000000000000000000000000000000000000000000"
+          "jones_unlink_relh2": "0.0623301990323290766749495655599252117593894329079028771958018",
+          "wenzl_unnorm_relh2": "0.0824326289160115328020735494675754464622732751678621541533133",
+          "normalized_trace": "0.999999999999999999999999999999999999999999999999999331808822"
         },
         {
           "n": 4,
           "count_relh2": "0.0",
-          "jones_unlink_relh2": "0.0935589450299506520208271792973675962561832764369954303109377",
-          "wenzl_unnorm_relh2": "0.165162247564007467097731423595887608723641010137857228376721",
-          "normalized_trace": "1.00000000000000000000000000000000000000000000000000000000000"
+          "jones_unlink_relh2": "0.0935589450299506520208271792973675962561832764369907224145217",
+          "wenzl_unnorm_relh2": "0.165162247564007467097731423595887608723641010137915077928240",
+          "normalized_trace": "0.999999999999999999999999999999999999999999999999999665904411"
         },
         {
           "n": 5,
           "count_relh2": "0.0",
-          "jones_unlink_relh2": "0.124830199032329076674949565559925211759389432907896010405679",
-          "wenzl_unnorm_relh2": "0.330621484859999335689047171853568668086284284514392343016003",
-          "normalized_trace": "1.00000000000000000000000000000000000000000000000000000000000"
+          "jones_unlink_relh2": "0.124830199032329076674949565559925211759389432907902877195802",
+          "wenzl_unnorm_relh2": "0.330621484859999335689047171853568668086284284514426933584105",
+          "normalized_trace": "0.999999999999999999999999999999999999999999999999998997713234"
         },
         {
           "n": 6,
           "count_relh2": "0.0",
-          "jones_unlink_relh2": "0.156144018900592317349196561734606088835374060346100314051798",
-          "wenzl_unnorm_relh2": "0.497268681083928810254700218765109507725752136010760554821558",
-          "normalized_trace": "1.00000000000000000000000000000000000000000000000000000000000"
+          "jones_unlink_relh2": "0.156144018900592317349196561734606088835374060346074984089412",
+          "wenzl_unnorm_relh2": "0.497268681083928810254700218765109507725752136010688125576732",
+          "normalized_trace": "0.999999999999999999999999999999999999999999999999999436213694"
         },
         {
           "n": 7,
           "count_relh2": "0.0",
-          "jones_unlink_relh2": "0.187500462574627862608582252717610568257658819602994737557448",
-          "wenzl_unnorm_relh2": "0.747779834936606492261595901648562379083104430315356963827348",
-          "normalized_trace": "0.999999999999999999999999999999999999999999999999997327235290"
+          "jones_unlink_relh2": "0.187500462574627862608582252717610568257658819602967454020238",
+          "wenzl_unnorm_relh2": "0.747779834936606492261595901648562379083104430315424126769010",
+          "normalized_trace": "1.00000000000000000000000000000000000000000000000000225514522"
         },
         {
           "n": 8,
           "count_relh2": "0.0",
-          "jones_unlink_relh2": "0.218899588073189928909237898218607329635679775683991510762750",
-          "wenzl_unnorm_relh2": "1.00097546486581347414512752580216889046062680992540508237082",
-          "normalized_trace": "1.00000000000000000000000000000000000000000000000000267276471"
+          "jones_unlink_relh2": "0.218899588073189928909237898218607329635679775684018291540346",
+          "wenzl_unnorm_relh2": "1.00097546486581347414512752580216889046062680992523717941736",
+          "normalized_trace": "1.00000000000000000000000000000000000000000000000000105448920"
         }
       ],
       "verdict": {
@@ -174,7 +175,7 @@
         },
         {
           "epsilon": "1.0e-5",
-          "S_minus_6_over_eps4": "0.008333333333134920634922247",
+          "S_minus_6_over_eps4": "0.008333333333134920634922371",
           "residual_vs_zeta_neg3": "-1.9841e-13"
         }
       ],

@@ -73,6 +73,7 @@ Data/benchmark: the 8 T_z mirror pairs of mirror_nuclei_coulomb_systematics.py
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -108,6 +109,10 @@ except ImportError:
 
 set_compute_dps()
 q0 = Q_MP
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # CODATA masses for the scale-selection table (MeV) — printing/selection only
 M_MU_MEV = mp.mpf("105.6583755")
@@ -148,9 +153,9 @@ def main() -> int:
     a_der = alpha_derived(q0)
     a_codata = 1 / mp.mpf(str(ALPHA_EM_INV))
     a_rel = a_der / a_codata - 1
-    print(f"α_EM derived (bare 1/(q₀[9]_q[10]_q)) : 1/{float(1/a_der):.6f}")
+    print(f"α_EM derived (bare 1/(q₀[9]_q[10]_q)) : 1/{_d(1/a_der):.6f}")
     print(f"α_EM CODATA                           : 1/{ALPHA_EM_INV}")
-    print(f"relative difference: {float(a_rel):+.3e}  "
+    print(f"relative difference: {_d(a_rel):+.3e}  "
           f"(≪ the 7% systematics scatter — insensitive)\n")
 
     # ── factor 2: exact charge pair combinatorics (general-A orbit form of D1) ─
@@ -162,7 +167,7 @@ def main() -> int:
 
     # ── factor 3: the length scale — λ̄_π (CAL-3), with the selection table ──
     lam_pi_fm = HBAR_C_MEV_FM / M_PI_PM_MEV_VALIDATION
-    print(f"radius law R(A) = λ̄_π·A^(1/3),  λ̄_π = ℏc/m_π = {float(lam_pi_fm):.5f} fm")
+    print(f"radius law R(A) = λ̄_π·A^(1/3),  λ̄_π = ℏc/m_π = {_d(lam_pi_fm):.5f} fm")
     print(f"  (⇒ ℏc/R(A) = m_π/A^(1/3): the pion CAL-3 mass IS the inverse length —")
     print(f"   no empirical r₀; the empirical r₀ = {R0_FM} fm is NOT used in pred)\n")
 
@@ -181,19 +186,19 @@ def main() -> int:
         r = s / p
         rows.append((nm, A, s, p, r, s / c))
         ratios.append(r)
-        print(f"  {nm:<11}{A:>3}{float(s):>10.3f}{float(p):>9.3f}{float(r):>8.3f}"
-              f"{float(s / c):>14.3f}")
+        print(f"  {nm:<11}{A:>3}{_d(s):>10.3f}{_d(p):>9.3f}{_d(r):>8.3f}"
+              f"{_d(s / c):>14.3f}")
 
     mean_r = sum(ratios) / len(ratios)
     rms = mp.sqrt(sum((r - mean_r) ** 2 for r in ratios) / len(ratios))
-    print(f"\n  split_AME/split_pred = {float(mean_r):.3f} ± {float(rms):.3f} "
-          f"({float(100 * rms / mean_r):.0f}% scatter)")
-    print(f"  ⇒ SCALING: flat across A=3–39 (same {float(100*rms/mean_r):.0f}% scatter as the")
+    print(f"\n  split_AME/split_pred = {_d(mean_r):.3f} ± {_d(rms):.3f} "
+          f"({_d(100 * rms / mean_r):.0f}% scatter)")
+    print(f"  ⇒ SCALING: flat across A=3–39 (same {_d(100*rms/mean_r):.0f}% scatter as the")
     print(f"    canonical-r₀ systematics — the Z(Z−1)/A^(1/3) shape is carried);")
     print(f"  ⇒ NORMALIZATION: with the pion-Compton radius the predicted coefficient")
-    print(f"    is 1 (zero fitted constants) and measures {float(mean_r):.3f} — "
-          f"|mean−1| = {float(abs(mean_r-1)):.3f}.")
-    print(f"    Mild A-trend {float(rows[0][4]):.2f}→{float(rows[-1][4]):.2f}: the known light-nucleus")
+    print(f"    is 1 (zero fitted constants) and measures {_d(mean_r):.3f} — "
+          f"|mean−1| = {_d(abs(mean_r-1)):.3f}.")
+    print(f"    Mild A-trend {_d(rows[0][4]):.2f}→{_d(rows[-1][4]):.2f}: the known light-nucleus")
     print(f"    deviation from R ∝ A^(1/3) (same trend as the systematics audit).\n")
 
     # consistency with the canonical shared Coulomb path (algebraic rescale)
@@ -212,7 +217,7 @@ def main() -> int:
         rs = [split_ame(Z1, Z2, A) / pred_continuum(A, Z1, Z2, a_der, m)
               for _, Z1, Z2, A in PAIRS]
         sel[lbl] = sum(rs) / len(rs)
-        print(f"  {lbl:<20}: coefficient needed = {float(sel[lbl]):>9.3f}"
+        print(f"  {lbl:<20}: coefficient needed = {_d(sel[lbl]):>9.3f}"
               f"{'   ← ≈ 1, selected (Yukawa range)' if abs(sel[lbl]-1) < mp.mpf('0.1') else ''}")
     print("  Selection entropy: 2 bits (4 candidates); the pion is also the a-priori")
     print("  standard Yukawa-range scale. Still a SELECTION, not a derivation.\n")
@@ -231,11 +236,11 @@ def main() -> int:
         worst_cont = max(worst_cont, abs(rw[4] - 1))
         if A == 7:
             a7_13, a7_cont = r13, rw[4]
-        print(f"  {nm:<11}{float(rw[2]):>10.3f}{float(rw[4]):>11.3f}{float(r13):>12.3f}{float(rt):>11.3f}")
-    print(f"\n  fixed κ=1/3 at ⁷Li/⁷Be: {float(a7_13):.2f}× (the calibration-constraint")
-    print(f"  failure); continuum at ⁷Li/⁷Be: {float(a7_cont):.3f} (within "
-          f"{float(100*abs(a7_cont-1)):.0f}%). tanh route: no A-scaling at all.")
-    print(f"  worst continuum |ratio−1| across all 8 pairs: {float(worst_cont):.3f}\n")
+        print(f"  {nm:<11}{_d(rw[2]):>10.3f}{_d(rw[4]):>11.3f}{_d(r13):>12.3f}{_d(rt):>11.3f}")
+    print(f"\n  fixed κ=1/3 at ⁷Li/⁷Be: {_d(a7_13):.2f}× (the calibration-constraint")
+    print(f"  failure); continuum at ⁷Li/⁷Be: {_d(a7_cont):.3f} (within "
+          f"{_d(100*abs(a7_cont-1)):.0f}%). tanh route: no A-scaling at all.")
+    print(f"  worst continuum |ratio−1| across all 8 pairs: {_d(worst_cont):.3f}\n")
 
     # ── verdict ──────────────────────────────────────────────────────────────
     print("VERDICT: (ii) PARTIAL — the SCALING is carried by derived/exact factors")
@@ -265,7 +270,7 @@ def main() -> int:
                 "R = 1·lambda_pi·A^(1/3) (Yukawa selection among the 4 framework mass "
                 "scales) and the volume->radius extensivity step are underived; the 3/5 "
                 "is the uniform-sphere model factor. Exploratory scope-(a), no wiring."
-                % (float(mean_r), float(rms), float(a7_13)))
+                % (_d(mean_r), _d(rms), _d(a7_13)))
             wb.add_data("pairs", [
                 {"pair": nm, "A": A, "split_AME_MeV": fmt(s), "pred_MeV": fmt(p),
                  "ratio": fmt(r), "ratio_canonical_r0": fmt(rc)}
@@ -287,18 +292,18 @@ def main() -> int:
                  "dZ(Z-1)/2 = Z_lo exactly (ints) for all 8 T_z mirror pairs — the "
                  "general-A orbit form of the S2-closed charge bilinear"),
                 ("scaling_flat_across_A", int(rms / mean_r < mp.mpf("0.15")), 1,
-                 f"RMS/mean of split/pred = {float(rms/mean_r):.3f} < 0.15 across "
+                 f"RMS/mean of split/pred = {_d(rms/mean_r):.3f} < 0.15 across "
                  "A=3-39 — the Z(Z-1)/A^(1/3) scaling is matched (the criterion "
                  "fixed 1/3 fails)"),
                 ("coefficient_one_pion_compton",
                  int(abs(mean_r - 1) < mp.mpf("0.05")), 1,
-                 f"|mean ratio - 1| = {float(abs(mean_r-1)):.3f} < 0.05 with zero "
+                 f"|mean ratio - 1| = {_d(abs(mean_r-1)):.3f} < 0.05 with zero "
                  "fitted constants (packing coefficient predicted 1 by the Yukawa "
                  "selection — the selection itself is the underived step)"),
                 ("supersedes_fixed_one_third_and_tanh",
                  int(a7_13 > 2 and abs(a7_cont - 1) < mp.mpf("0.15")), 1,
-                 f"at 7Li/7Be: fixed 1/3 errs {float(a7_13):.2f}x (>2) while the "
-                 f"continuum ratio {float(a7_cont):.3f} is within 15%; tanh route "
+                 f"at 7Li/7Be: fixed 1/3 errs {_d(a7_13):.2f}x (>2) while the "
+                 f"continuum ratio {_d(a7_cont):.3f} is within 15%; tanh route "
                  "has no A-dependence at all"),
                 ("derived_alpha_insensitive",
                  int(abs(a_rel) < mp.mpf("0.005") and resc_ok), 1,

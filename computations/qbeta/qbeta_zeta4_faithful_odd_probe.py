@@ -219,7 +219,13 @@ def _main() -> int:
                "design of this probe.")
     w.set_audit_only(
         "docs/audits/2026-07-04-fixed-ring-vacuity-ladder-membership.md")
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates faithful odd zeta_4 net sign at canonical proton pin "
+            "q_parameter.Q_MP"
+        ),
+    })
     print(f"\nWitness: {out}  ({time.monotonic()-t0:.0f}s total)")
     return 0
 

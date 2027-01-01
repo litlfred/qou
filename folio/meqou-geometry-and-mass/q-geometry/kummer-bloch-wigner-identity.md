@@ -20,6 +20,6 @@ The unit circle is the one place where the identity is visible directly; the rad
 
 **What it buys**
 
-The identity is the bridge between the *geometric* description of tetrahedral volume — angles, Lobachevsky, additivity over a triangulation — and the *analytic* one, in which volume is an imaginary part of a dilogarithm and the machinery of the five-term identity becomes available. The $5_2$ sum rule lives on the analytic side; the triangulation and gluing equations live on the geometric side; this is the map between them.
+The identity is the bridge between the *geometric* description of tetrahedral volume (angles, Lobachevsky sums, and additivity over a triangulation) and the *analytic* one, in which volume is an imaginary part of a dilogarithm and the five-term identity applies. The $5_2$ sum rule lives on the analytic side; the triangulation and gluing equations live on the geometric side; this is the map between them.
 
-**Scope.** The hypothesis $\mathrm{Im} z > 0$ is genuine and not removable: the right-hand side involves $\arg(1-z)$, which jumps across the real axis. On real shapes both sides vanish, but for a different reason, given in the flat-tetrahedron statement.
+**Scope.** The hypothesis $\mathrm{Im}\,z > 0$ is used by the radial-derivative proof so that $\arg(1-z)$ remains smooth and avoids the branch cut along $[1, \infty)$. On real shapes ($z \in \mathbb{R} \setminus \{0, 1\}$), the identity still holds because both sides vanish, by the separate flat-tetrahedron argument.

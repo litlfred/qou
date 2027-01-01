@@ -6,13 +6,7 @@ adjoint representation $\mathrm{Ad}(A)$ is the 3-dimensional real
 representation on $\mathfrak{su}(2)$. The Frobenius form
 $\lambda = \mathrm{tr}$ gives the Killing inner product, and the
 flatness condition $c_1 = c_2 = 0$ says the $\mathrm{SU}(2)$
-connection has zero curvature on the adjoint bundle. Since
-$\mathrm{SU}(2)$ is compact, the holonomy of a flat connection lies
-in $\mathrm{U}(1) \subset \mathrm{SU}(2)$: any closed loop yields
-a pure phase $e^{i\phi}$. The Frobenius eigenvalues are
-$\alpha = q^{1/2} e^{i\phi}$, with $|\alpha| = q^{1/2}$ by
-construction. The critical-line property is forced by the
-compactness of the gauge group.
+connection has zero curvature on the adjoint bundle. Since $\mathrm{SU}(2)$ is compact, the holonomy of a flat $\mathrm{SU}(2)$-connection around any closed loop is unitary, with eigenvalues $e^{\pm i\phi}$ on the unit circle ($1$ and $e^{\pm 2i\phi}$ in the $3$-dimensional adjoint representation). Multiplying those unit-modulus phases by the $q^{1/2}$ weight normalization (supplied in the $\mathbb{F}_q$ curve setting by Castelnuovo--Severi positivity in Step 2) places $\alpha = q^{1/2} e^{i\phi}$ on the circle $|\alpha| = q^{1/2}$.
 
 With this concrete picture in mind, the general mechanism unfolds
 in three steps.

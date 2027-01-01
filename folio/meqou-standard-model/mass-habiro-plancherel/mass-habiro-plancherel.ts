@@ -322,6 +322,8 @@ export default chapter({
         "alpha-shift-torus-knot",
         "alpha-shift-torus-knot-proof",
         "alpha-shift-torus-knot-table-data",
+        "positive-word-pole-order",
+        "positive-word-pole-order-proof",
         "crystal-r-matrix-sub-lemma",
         "crystal-r-matrix-sub-lemma-proof",
         "operator-valued-combiner-convergence",

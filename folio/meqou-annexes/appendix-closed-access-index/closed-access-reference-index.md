@@ -1309,7 +1309,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | International Press of Boston | Journal of Differential Geometry | Beasley & Witten (2005), *Non-abelian localization for Chern-Simons theory* | None recorded |
 | International Press of Boston | Mathematical Research Letters | Etingof & Ostrik (2004), *Module categories over representations of SL\_q(2) and graphs* | arXiv:math/0302130 |
 | International Press of Boston | Mathematical Research Letters | Dolgushev & Rubtsov (2005), *A simple algebraic proof of the algebraic index theorem* | arXiv:math/0408210v3 |
-| International Press of Boston | Mathematical Research Letters | Garoufalidis & Kashaev (2017), *From State Integrals to q-Series* | arXiv:1304.2705 |
+| International Press of Boston | Mathematical Research Letters | Garoufalidis & Kashaev (2017), *From State Integrals to q-Series* | arXiv:1304.2705v1 |
 | International Press of Boston | Pure and Applied Mathematics Quarterly | Ram (2006), *Alcove Walks, Hecke Algebras, Spherical Functions, Crystals and Column Strict Tableaux* | arXiv:math/0601343 |
 | International Press of Boston | Pure and Applied Mathematics Quarterly | Garoufalidis & Kashaev (2023), *The descendant colored Jones polynomials* | None recorded |
 | International Press of Boston | Surveys in Differential Geometry | Sparks (2011), *Sasaki-Einstein Manifolds* | arXiv:1004.2461v2 |

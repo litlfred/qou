@@ -6,7 +6,7 @@ $$
   \boxed{\;\;
   \bigl[h^4\text{-coeff of } \mathrm{tr}_M(\beta_{\mathrm{Bor}})\bigr]
   \;=\;
-  \underbrace{(-3)}_{\chi^{(2,1)}\text{ from R-matrix}}
+  \underbrace{(-3)}_{\chi^{(2,1)}\text{ from braiding}}
   \;\cdot\;
   \underbrace{\tfrac{1}{4}}_{[2]_q^{-2}|_{q=1}\text{ Markov norm.}}
   \;=\;
@@ -16,7 +16,7 @@ $$
 
 *where $-3$ is the $h^4$ coefficient of the $S_3$ standard-irrep character
 $\chi^{(2,1)}(\beta_{\mathrm{Bor}}) = 2 - 3h^4 - h^6$, derived from the
-$U_q(\mathfrak{sl}_2)$ R-matrix on $V_{1/2}^{\otimes 3}$ via Schur–Weyl
+$U_q(\mathfrak{sl}_2)$ universal braiding on $V_{1/2}^{\otimes 3}$ via Schur–Weyl
 duality; and $1/4 = 1/[2]_q^2|_{q=1}$ is the standard Markov-trace
 normalisation for $c = 3$-component link closure.*
 

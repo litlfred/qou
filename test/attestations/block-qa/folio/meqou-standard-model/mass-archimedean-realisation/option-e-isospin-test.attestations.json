@@ -668,6 +668,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: option-e-isospin-test.md:3 still asserts the unproved universal exclusion 'Only symmetric weights can preserve the structural isospin equality.'"
+      },
+      {
+        "field_hash": {
+          "md": "d1c6c80132a8",
+          "ts": "2858ea19cb15"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated option-e-isospin-test.md:3: replaced unproved universal exclusion 'Only symmetric weights can preserve the structural isospin equality' with the specific transpose-symmetry requirement."
       }
     ],
     "trap-nonspeakable": [

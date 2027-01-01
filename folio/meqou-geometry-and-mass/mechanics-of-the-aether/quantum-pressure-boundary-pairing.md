@@ -36,7 +36,7 @@ $$
 $$
 so for every additive $\tau \colon A \to R$, the class-function boundary term $\tau(2 - h - h^{-1})$ equals $\tau\bigl((h-1)(h^{-1}-1)\bigr)$, the pairing of the curvature $h - 1$ with the curvature of the reversed loop.
 
-*(g)* In a ring with an involution $x \mapsto x^{\top}$ (for matrices, the transpose), let $L = \begin{pmatrix} L_{SS} & L_{IS}^{\top} \\ L_{IS} & L_{II} \end{pmatrix}$ with $L_{II}$ symmetric and $L_{II} M = 1$, and let $h = -M L_{IS} f$ be the harmonic extension of boundary values $f$. For every interior $\varphi$,
+*(g)* In a ring with an involution $x \mapsto x^{\top}$ (for endomorphism arrays, the transpose), let $L = \begin{pmatrix} L_{SS} & L_{IS}^{\top} \\ L_{IS} & L_{II} \end{pmatrix}$ with $L_{II}$ symmetric and $L_{II} M = 1$, and let $h = -M L_{IS} f$ be the harmonic extension of boundary values $f$. For every interior $\varphi$,
 $$
   f^{\top} L_{SS} f + f^{\top} L_{IS}^{\top}\varphi + \varphi^{\top} L_{IS} f + \varphi^{\top} L_{II}\varphi \;=\; (\varphi - h)^{\top} L_{II} (\varphi - h) + f^{\top}\Lambda f ,
 $$

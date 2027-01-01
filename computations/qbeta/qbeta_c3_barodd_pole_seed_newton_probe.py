@@ -158,7 +158,7 @@ def main() -> int:
         u = HA * mp.e ** (mp.mpc(0, 1) * phi)
         _, cs, _ = vol_cs(mp.e ** (u / 2))
         max_cs = max(max_cs, mp.fabs(cs))
-        print(f"  |u|=HA, arg u={mp.nstr(float(phi),5):>7s}: CS = {mp.nstr(cs,7)}")
+        print(f"  |u|=HA, arg u={mp.nstr(phi, 5):>7s}: CS = {mp.nstr(cs,7)}")
     print(f"  max|CS| at |u|=HA ≈ {mp.nstr(max_cs,4)}   vs |S(muon)|=0.00968, |S(proton)|=0.03946")
     print(f"  => full CS is ~{mp.nstr(mp.fabs(S_PROTON)/max_cs,3)}× below |S| — the naive 4₁ CS")
     print("     deformation is orders too small (confirms landed geometry-side negative 1a4894b8).")
@@ -183,17 +183,17 @@ def main() -> int:
         "ratio_S_over_CS": mp.nstr(mp.fabs(S_PROTON) / max_cs, 8),
         "note": "naive 4_1 CS deformation ~1000x too small (confirms 1a4894b8)"})
     wb.add_assertion("complete_convention_vol_cs", computed=fmt(mp.fabs(cs1)),
-                     expected=0.0, tolerance=1e-25,
+                     expected=0.0, tolerance="1e-25",
                      source="Σ rogers at m=1: Im=Vol(4₁), Re−π²/6=CS=0 (amphichiral)")
     # Boolean encoding (Copilot review): the claim is "at least one real pole seed
     # reaches the golden branch, not the cusp" — stable regardless of how many of
     # the k=1..3 seeds converge (gold_hits is a count; a bare count vs expected=1.0
     # would fail for 0 or ≥2 hits and doesn't encode the intended existential).
-    wb.add_assertion("real_pole_hits_golden_branch", computed=float(gold_hits >= 1),
+    wb.add_assertion("real_pole_hits_golden_branch", computed=1.0 if gold_hits >= 1 else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="≥1 real pole seed q0^{-k} reaches golden φ=(1+√5)/2, not the cusp")
     wb.add_assertion("branch_bar_parity_swap", computed=fmt(mp.fabs(cusp_bo2 + 3) + mp.fabs(gold_be2 - 5)),
-                     expected=0.0, tolerance=1e-20,
+                     expected=0.0, tolerance="1e-20",
                      source="cusp barOdd²=−3 (√−3=CS), golden barEven²=+5 (√5, no CS); Lean-proved")
     wb.save(extra={
         "q0Anchor": "proton",

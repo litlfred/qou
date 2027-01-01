@@ -275,9 +275,9 @@ def main() -> int:
     raw_tail = [v for k, v in gev_raw.items() if k >= 11]
     raw_med = sorted(raw_tail)[len(raw_tail) // 2] if raw_tail else mp.nan
     decreasing = (len(raw_tail) >= 3 and raw_tail[-1] < raw_tail[0])
-    tail_list = [round(float(v), 3) for k, v in sorted(gev_raw.items()) if k >= 11]
+    tail_list = [mp.nstr(v, 4) for k, v in sorted(gev_raw.items()) if k >= 11]
     print(f"  raw odd-k |d_k| local Gevrey (k≥11): {tail_list}  "
-          f"median {round(float(raw_med),4)}")
+          f"median {mp.nstr(raw_med, 5)}")
     print(f"  (decreasing in k: {decreasing} — the direction of #3861's mild "
           f"q-Gevrey extraction; not reproduced as a specific band here)")
 

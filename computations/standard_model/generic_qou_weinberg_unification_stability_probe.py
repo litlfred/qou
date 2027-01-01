@@ -391,7 +391,13 @@ def main() -> int:
             source=detail,
         )
 
-    out_path = wb.save()
+    out_path = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates generic QOU Weinberg-angle unification and stability "
+            "witnesses at canonical proton pin q_at"
+        ),
+    })
     print(f"Wrote witness: {out_path}")
     return 0
 

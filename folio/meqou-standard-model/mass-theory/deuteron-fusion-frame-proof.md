@@ -1,4 +1,4 @@
-The identities hold for every nonzero $v$ with $v^2 \neq -1$ in any field, so in particular at $v = \sqrt{q_0}$. The idea is that all three facts are consequences of a single computation: $[2]_v^2 = v^2 + 2 + v^{-2}$. The constant term $2$ is what produces both the fusion rule and the integer $5$. Criticality follows because $g$ is defined from $z = 1/[2]_v$ in exactly the way that turns $g^2$ into $1/(1 + [2]_v^2)$.
+The identities hold for every nonzero $v$ with $v^2 \neq -1$ in any field, so in particular at $v > 0$ satisfying $v^2 = q_0$. The idea is that all three facts are consequences of a single computation: $[2]_v^2 = v^2 + 2 + v^{-2}$. The constant term $2$ is what produces both the fusion rule and the integer $5$. Criticality follows because $g$ is defined from $z = 1/[2]_v$ in exactly the way that turns $g^2$ into $1/(1 + [2]_v^2)$.
 
 **Item 1: fusion.** Expanding the square,
 $$
