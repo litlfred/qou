@@ -30,15 +30,14 @@ sign that takes the even part (rather than the odd part) as matter.
 The singlet $\Lambda^0$ is the right-handed neutrino $\nu^c$. A charge that the Yukawa couplings and the
 $\mathrm{SU}(2)$ anomaly vertex preserve, equal on all generations, is a constant plus a sum over the
 strands of $S$, and the pair $\nu^c \nu^c$ carries the inverse of the charge of the determinant
-$\Lambda^2 V \otimes \Lambda^3 C$. A Majorana mass term for $\nu^c$ is allowed under one premise: the joint
-five-strand volume form of [axiom S0 of the Standard Model](#meqou-standard-model:def:standard-model) holds for the strands with every charge that the couplings
-preserve. In a universe with $\mathrm{id}_{\emptystrand} \neq 0$ the form is a nonzero morphism from the determinant to
-$\emptystrand$, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
-pair is neutral. The size of the mass is not determined.
+$\Lambda^2 V \otimes \Lambda^3 C$.
 
-The premise is a reading of N34 and is not proved here. For integer charges the form leaves exactly the multiples
-of hypercharge. The couplings also preserve $B - L$, which is nonzero on the determinant, so $B - L$ breaks the
-form. If $B - L$ were exact instead, it would forbid the pair and the neutrino would be Dirac.
+A Majorana mass term for $\nu^c$ is allowed. By axiom S1 of [the Standard Model](#meqou-standard-model:def:standard-model),
+$\nu^c$ is the state with no strands, which is the vacuum. So the pair $\nu^c \nu^c$ is the vacuum too, and every
+grading is zero on it. The couplings also preserve $B - L$, but $B - L$ is not zero on $\nu^c$, so it is not a
+grading and does not forbid the pair. The same follows from the charged strands: given S0, axiom S1 says that their
+determinant is trivial, and $B - L$ is not zero on it. The axioms do not say whether the mass is present or how
+large it is.
 
 This agrees with the reading in which the antiparticle dualises the weights $(T_3, B, Y)$ and keeps the
 strand label, so that $\nu^c$, with all weights zero, is its own antiparticle. The complement
