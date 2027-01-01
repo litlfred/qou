@@ -6,6 +6,11 @@ export default proposition({
   title:
     "Truncation of the representation category at roots of unity",
   uses: ["meqou-foundations:prop:q-laplacian-spectral-tower", "prop:observable-mtc-modular", "prop:observable-mtc-verlinde", "meqou-foundations:def:aether-parameter"],
+  provedIn: {
+    cite: "bakalovkirillov2001",
+    locator:
+      "Ch. 3, Sec. 3.3: at q = e^{i pi/kappa} the semisimplified category of tilting modules of U_q(sl_2) is modular, with simple objects V_0, ..., V_{kappa-2} (highest weight lambda, dimension lambda + 1), and its fusion is given by the Verlinde formula; see also Kirby-Melvin 1991, Sec. 1-4, and Reshetikhin-Turaev. Lean: bean qou-rt7k",
+  },
   cites: ["verlinde1988", "reshetikhin-turaev1990", "kirbymelvin1991", "bakalovkirillov2001"],
   tags: [
     "root-of-unity",
