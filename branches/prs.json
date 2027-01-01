@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:19:43Z",
- "generatedBy": "preview-index.yml run 53164813796",
+ "generatedAt": "2027-01-01T16:23:05Z",
+ "generatedBy": "preview-index.yml run 53164967645",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -120,36 +120,81 @@
  },
  "prs": [
   {
-   "number": 22355,
-   "title": "Promote Chern-Simons complex volume and Borel regulator theorems to Vol 1 (qou-axp1 Tranche A12)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b9ae769f7ac414af2fc3667f6ffc28cec3164e3b",
-   "branch": "claude/axp1-tranche-a12-chern-simons-borel-vol1-2027-01-01",
-   "updatedAt": "2027-01-01T16:19:06Z",
-   "createdAt": "2027-01-01T01:34:27Z",
+   "number": 21486,
+   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4285544d81007dda93ae89cc5510dfd625dd0c20",
+   "branch": "claude/constant-term-response",
+   "updatedAt": "2027-01-01T16:22:30Z",
+   "createdAt": "2026-12-29T08:07:09Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
+   "number": 22493,
+   "title": "Label the two Strutinsky nuclear probes as comparison only, not derived",
+   "stage": "ready",
+   "labels": [],
+   "head": "c2150a5c098dd926ee53cfa7c7ea5fd55d56d06c",
+   "branch": "claude/strutinsky-probes-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T16:20:28Z",
+   "createdAt": "2027-01-01T15:53:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22492,
-   "title": "Disprove the palindromicity conjecture in Lean (draft, with the owner's options)",
+   "title": "Restate the palindromicity conjecture as a proved proposition",
    "stage": "draft",
    "labels": [],
    "head": "27ae6b7c989f178bf3447d39157bd41bf5b1bf1b",
    "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T16:17:16Z",
+   "updatedAt": "2027-01-01T16:19:56Z",
    "createdAt": "2027-01-01T15:48:05Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "draft",
+   "labels": [],
+   "head": "a1ff81de45d91d195d6e8d25d2bc7d1613bdc114",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T16:19:55Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 21415,
+   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "821b0dc94b8203c11d90d06fee1e5bbbb8383ae5",
+   "branch": "claude/volume-conjecture-connected-sums-five-two",
+   "updatedAt": "2027-01-01T16:19:37Z",
+   "createdAt": "2026-12-28T21:00:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-connected-sums-five-two"
   },
   {
    "number": 22497,
@@ -194,21 +239,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "draft",
-   "labels": [],
-   "head": "a1ff81de45d91d195d6e8d25d2bc7d1613bdc114",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T16:08:25Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -442,18 +472,6 @@
    "thread": {}
   },
   {
-   "number": 22493,
-   "title": "Label the two Strutinsky nuclear probes as comparison only, not derived",
-   "stage": "ready",
-   "labels": [],
-   "head": "9e57c0b538904001c8b67a9a1ab4ff0f741d10a4",
-   "branch": "claude/strutinsky-probes-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T15:53:12Z",
-   "createdAt": "2027-01-01T15:53:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22458,
    "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
    "stage": "ready",
@@ -620,21 +638,6 @@
    "branch": "claude/surface-constant-carriers",
    "updatedAt": "2027-01-01T14:10:59Z",
    "createdAt": "2026-12-29T09:06:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 21486,
-   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "56b71b4291232509105a5e142f02998b6c5b5884",
-   "branch": "claude/constant-term-response",
-   "updatedAt": "2027-01-01T14:10:59Z",
-   "createdAt": "2026-12-29T08:07:09Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -1142,23 +1145,6 @@
    "createdAt": "2027-01-01T00:34:42Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22331,
-   "title": "Koszul Slice K16: Wire GHZ/Peres-Mermin/SU(2) braid & nuclear BCS pairing bridges into monograph",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "219e3a320112f7bdc66893e47b1750d8524f5dd1",
-   "branch": "claude/koszul-slice-k16-paper-wiring-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2026-12-31T23:59:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22323,
@@ -1727,26 +1713,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-spin-isospin-in-su4"
-  },
-  {
-   "number": 21415,
-   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
-   "branch": "claude/volume-conjecture-connected-sums-five-two",
-   "updatedAt": "2026-12-30T12:08:16Z",
-   "createdAt": "2026-12-28T21:00:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-connected-sums-five-two"
   },
   {
    "number": 21403,
