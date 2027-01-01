@@ -9,7 +9,7 @@ tags:
     - axioms
     - coordinate-free
 created_at: 2027-01-01T14:25:00Z
-updated_at: 2027-01-01T17:58:00Z
+updated_at: 2027-01-01T20:00:00Z
 parent: qou-sdgk
 ---
 
@@ -44,6 +44,7 @@ So general k costs no more than k = 3 for everything except possibly the crossin
    - **Exterior powers, every k: done**, draft PR #22506 (head `8ad5c5ede8`, stacked on #22500): `strandExterior`, rank k choose j, and `strand_hasTrivialDet`, if 1 + q^2 is a unit. N0 and N2 now hold for every k >= 2.
    - **Elementary strand, independent strands: done**, draft PR #22519 (head `a0f471a18b`, stacked on #22506): `strand_elementary`, `separated_factors`.
    - The product of strands and lines is draft PR #22525; its state is in qou-vwl3.
+   - #22519 and #22525 to #22548 are contained in one request, #22551 (base main); see qou-vwl3.
 8. **Before merge:** independent Lean check by the manager, and a full QOU build of the stack; neither was run here.
 
 ## The factorial `[k-1]!` is not a condition on the strand (corrected 2027-01-01)
