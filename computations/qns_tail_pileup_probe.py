@@ -32,7 +32,7 @@ Run: python3 -u computations/qns_tail_pileup_probe.py 2>&1 | tee /tmp/qns_sf5.lo
 """
 from __future__ import annotations
 
-import math
+import math  # float64-ok: exploratory float64 RK2 shell-model tail-pileup diagnostic (no substrate q0)
 import sys
 import time
 from pathlib import Path
@@ -60,7 +60,7 @@ def run(eps: float):
     k = [(q ** n - 1.0) / (q - 1.0) for n in range(1, N + 1)]
     u = [k[n] ** (-1.0 / 3.0) if n < N_DATA else 0.0 for n in range(N)]
     om0 = sum(k[n] ** 2 * u[n] ** 2 for n in range(N))
-    dt_visc = 0.4 / (nu * k[-1] ** 2 + 1e-30)
+    dt_visc = 0.4 / (nu * k[-1] ** 2 + 1e-30)  # float64-ok: exploratory RK2 viscous CFL timestep
 
     def rhs(v):
         out = []
@@ -76,7 +76,7 @@ def run(eps: float):
     next_rep = 0.2
     while t < T_EDDY:
         cfl = max(k[n] * abs(u[n]) for n in range(N))
-        dt = min(dt_visc, C_CFL / (cfl + 1e-30))
+        dt = min(dt_visc, C_CFL / (cfl + 1e-30))  # float64-ok: exploratory RK2 adaptive CFL timestep
         r1 = rhs(u)
         mid = [u[j] + 0.5 * dt * r1[j] for j in range(N)]
         r2 = rhs(mid)
@@ -88,7 +88,7 @@ def run(eps: float):
             tot = sum(k[n] ** 2 * u[n] ** 2 for n in range(N))
             if tail != tail:
                 print(f"    [eps={eps:.0e}] ABORT NaN t={t:.2f}", flush=True)
-                return float("nan"), float("nan"), om0
+                return math.nan, math.nan, om0
             sup_tail = max(sup_tail, tail)
             if tot > 0:
                 sup_frac = max(sup_frac, tail / tot)
@@ -96,7 +96,7 @@ def run(eps: float):
             el = time.time() - t0
             print(f"    [eps={eps:.0e}] {100 * t / T_EDDY:3.0f}%  supTail={sup_tail:.3e} "
                   f"supFrac={sup_frac:.3f}  steps={i} elapsed={el:.0f}s "
-                  f"ETA={el * (T_EDDY - t) / max(t, 1e-9):.0f}s", flush=True)
+                  f"ETA={el * (T_EDDY - t) / max(t, 1e-9):.0f}s", flush=True)  # float64-ok: console ETA display
             next_rep += 0.2
     return sup_tail, sup_frac, om0
 
@@ -128,7 +128,7 @@ def main() -> None:
         return sum((x - xb) * (y - yb) for x, y in zip(xs, ys)) / \
             sum((x - xb) ** 2 for x in xs)
     xs = [math.log(1.0 / e) for e in EPS_SWEEP]
-    ys = [math.log(max(t, 1e-300)) for t in tails]
+    ys = [math.log(max(t, 1e-300)) for t in tails]  # float64-ok: log-slope fit floor in exploratory diagnostic
     slope = fit(xs, ys)
     slope_asym = fit(xs[-3:], ys[-3:])
     rescaled = [(EPS_SWEEP[i] ** 2) * tails[i] for i in range(len(tails))]
@@ -187,7 +187,13 @@ def main() -> None:
     w.add_data("tier", "exploratory")
     w.add_data("N", N)
     w.add_data("band", BAND)
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS shell-model RK2 tail-pileup diagnostic over "
+            "q = 1 + eps ladder; no substrate q0 read"
+        ),
+    })
     print("Saved witness: qns-tail-pileup-probe.witness.json")
 
 

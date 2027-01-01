@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 95-dps working / 85-dps output proton-pinned zero-fit Mission 2 Target 5 closure combining Tier-1 Turaev-Viro / N44 edge-hinge gluing (s(e) = u^(4-k)/[2]_q), capped closed-Td FCC 3-term projection (A >= 16, excluding uncapped deg <= 3 K_4), zero-mean (1/4, 1/2, 1/4) binomial Kramers shell filter, Pauli-switch PS1 odd-odd pairing (#21604), Canted AFM (1-I^2), and Tier-2 Slater Coulomb exchange (#21677) + consistent Walecka QHD-I RMF C_SO(15.818 MeV/A), with ZERO spurious CM recoil across all 2,548 AME2020 nuclides, 1,009 bare Q_beta^-, 1,051 bare Q_alpha, 2,283 S_2n, 2,181 S_2p, and 37 T = 1/2 mirror doublets.
 """
+STATUS (owner card 2027-01-01 16:46:30Z, "Move them to comparisons"; follows the cards of
+15:48:48Z, "Keep, label as not derived", and 16:29:01Z, "Do both"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither, so every number that passes
+  through that table carries 2 selected parameters. Under the owner ruling of 2026-12-15
+  ("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") no derivation may cite this probe or its
+  witness. Its scorecard rows now sit in ACCURACY.md section 3.8, not in the derived tables or the key results. Any "zero fit" or "selected = none" wording below does not hold
+  for numbers that pass through that table. No value changed with this label.
+
 target5_tv_n44_light_heavy_closure_probe.py — Certified 85-dps (95-dps mpmath +
 105-dps python-flint Arb ball-arithmetic), zero-float64 evaluator backing pure Tier-1
 Stage-T2 Lean module `QOU.Nuclear.TuraevViroN44HingeGluingAndLightClusterClosure`.
@@ -438,8 +449,11 @@ def main() -> int:
 
     # ── 3. Zero-Fit Strutinsky + PN3 Deformed Nilsson Tables (105-dps flint.arb) ──
     gamma_str = mp.mpf(6) / five
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_old, str_old_resid = _build_hermite4_strutinsky_95dps(c_so_old, d_thomas, gamma_str, 185)
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_n44, str_n44_resid = _build_hermite4_strutinsky_95dps(c_so_n44, d_thomas, gamma_str, 185)
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_ck, str_ck_resid = _build_hermite4_strutinsky_95dps(c_kenyon, d_thomas, gamma_str, 185)
 
     tabs_old, e0_old, eig_rad_old = _build_pn3_deformed_tables_flint(c_so_old, d_thomas, 186)
