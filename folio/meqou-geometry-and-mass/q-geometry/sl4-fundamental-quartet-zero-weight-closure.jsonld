@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-sl4-fundamental-quartet-zero-weight-closure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sl4-fundamental-quartet-zero-weight-closure",
+  "kind": "proposition",
+  "title": "Zero-weight subset closure and $\\mu_4$-centre obstruction for four-weight fundamental quartets",
+  "uses": [
+    "papers/meqou-foundations/blocks/cor-vacuum-ring"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-sl4-fundamental-quartet-zero-weight-closure"
+  ],
+  "tags": [
+    "quartet-closure",
+    "weight-sum",
+    "centre-action",
+    "vacuum-ring"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuartetSingletClosure.closes_iff_complete_quartet",
+  "text": "sl4-fundamental-quartet-zero-weight-closure.md",
+  "provenance": "authored"
+}

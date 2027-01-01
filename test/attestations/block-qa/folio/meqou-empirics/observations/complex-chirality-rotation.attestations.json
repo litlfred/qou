@@ -87,6 +87,21 @@
         },
         "reviewed_tree": "425f6f518cfa48dfa74b26369ee0931f9568766d",
         "evidence": "Independent review 2026-12-29 (separate read-only reviewing agent, own calculation, Lean statement read): mirror_conjugation_every_item gives both identities, with the mirror value as an explicit hypothesis; 3/5 checked. An unclear pronoun it reported was then fixed."
+      },
+      {
+        "field_hash": {
+          "md": "04a19f72425d",
+          "ts": "e3d3b52a92b3",
+          "lean": "1e41c3f53d8a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol3-pullup-tranche-v3-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
+        "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.Observations.MirrorConjugation.mirror_conjugation_every_item. Vol 3 empirical comparison reading citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "voice-branch-jargon": [

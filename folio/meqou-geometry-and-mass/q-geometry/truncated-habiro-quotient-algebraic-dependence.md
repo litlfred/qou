@@ -1,0 +1,3 @@
+*Let $N \ge 0$ and $(q; q)_{N+1} = \prod_{k=1}^{N+1} (1 - q^k)$. No three elements $x_1, x_2, x_3$ of the truncated [Habiro ring](#def:habiro-ring) quotient $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent over $\mathbb{Q}[q, q^{-1}]$.*
+
+In fact every element $x$ of $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ satisfies a degree-one polynomial relation over $\mathbb{Q}[q, q^{-1}]$, namely $(q; q)_{N+1} \cdot x = 0$. Consequently, order-by-order comparison modulo $(q; q)_{N+1}$ over $\mathbb{Q}[q, q^{-1}]$ cannot establish algebraic independence of knot invariants or hyperbolic volumes.

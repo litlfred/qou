@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities](#meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities); here we record its empirical comparison reading.
+
 For a partition $\lambda$ of $n$ let $f^\lambda$ be the number of standard Young tableaux of shape $\lambda$, $h(\square)$ the hook lengths, $c(\square) = j - i$ the content of the box in row $i$ and column $j$, $\lambda'$ the conjugate partition,
 
 $$

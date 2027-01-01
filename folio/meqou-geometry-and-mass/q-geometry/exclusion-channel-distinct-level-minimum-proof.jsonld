@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-exclusion-channel-distinct-level-minimum",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:exclusion-channel-distinct-level-minimum",
+  "kind": "proof",
+  "title": "Proof of prop:exclusion-channel-distinct-level-minimum",
+  "tags": [
+    "exclusion-channel",
+    "combinatorics",
+    "vacuum-ring",
+    "generating-function"
+  ],
+  "text": "exclusion-channel-distinct-level-minimum-proof.md",
+  "provenance": "authored"
+}

@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
         "evidence": "Items 1-2 = hopf_stabilised_strictly_reduced_vs_sameStrand_nonreduced (item 2 for larger k argued in the narrative); item 3 = affine_sequence_cannot_match_balmer_inv_sq. Independent review agent agreed."
+      },
+      {
+        "field_hash": {
+          "md": "488c4e310ecb",
+          "ts": "6baa74dff410"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol3-pullup-tranche-v3-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
+        "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.affine_sequence_cannot_match_balmer_inv_sq. Vol 3 empirical comparison reading citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

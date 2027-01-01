@@ -9,7 +9,7 @@ export default theorem({
     validation: "leanok",
   },
   cites: ["feray-meliot2012"],
-  uses: ["prop:q-plancherel-identities"],
+  uses: ["meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration", "prop:q-plancherel-identities"],
   proofs: ["prf:q-plancherel-row-law"],
   authorNotes: [
     {

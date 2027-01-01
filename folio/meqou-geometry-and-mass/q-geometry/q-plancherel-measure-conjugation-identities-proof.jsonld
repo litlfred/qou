@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-q-plancherel-measure-conjugation-identities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-plancherel-measure-conjugation-identities",
+  "kind": "proof",
+  "title": "Proof of prop:q-plancherel-measure-conjugation-identities",
+  "tags": [
+    "q-plancherel",
+    "hook-length",
+    "fake-degree",
+    "partition"
+  ],
+  "text": "q-plancherel-measure-conjugation-identities-proof.md",
+  "provenance": "authored"
+}

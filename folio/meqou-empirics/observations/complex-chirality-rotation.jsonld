@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "On the unit circle, the mirror is complex conjugation",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-laurent-mirror-conjugation-unit-circle",
     "papers/meqou-foundations/blocks/rem-complex-aether-interpretation",
     "papers/meqou-empirics/blocks/rem-chirality-trefoil-electron-positron",
     "papers/meqou-standard-model/blocks/def-antiparticle"

@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration](#meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration); here we record its empirical comparison reading.
+
 Let $0 < q < 1$, let $\lambda = (\lambda_1 \geq \lambda_2 \geq \dots)$ be a random partition of $n$ with the law $\mathbb{M}_{n,q}$ of [the $q$-Plancherel measure](#prop:q-plancherel-identities), and write $\mathbb{E}$ and $\mathbb{P}$ for its mean and probability. Then for every $n$ and $N$
 
 $$

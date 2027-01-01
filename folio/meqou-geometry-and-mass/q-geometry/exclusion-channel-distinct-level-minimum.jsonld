@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-exclusion-channel-distinct-level-minimum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exclusion-channel-distinct-level-minimum",
+  "kind": "proposition",
+  "title": "Distinct-level exclusion-channel lower bound $2\\sum_{j \\in S} j \\ge n(n-1)$ and vacuum-ring exponent",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-exclusion-forces-convention-d",
+    "papers/meqou-foundations/blocks/cor-vacuum-ring"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-exclusion-channel-distinct-level-minimum"
+  ],
+  "tags": [
+    "exclusion-channel",
+    "combinatorics",
+    "vacuum-ring",
+    "generating-function"
+  ],
+  "leanRef": "qou:QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item",
+  "text": "exclusion-channel-distinct-level-minimum.md",
+  "provenance": "authored"
+}

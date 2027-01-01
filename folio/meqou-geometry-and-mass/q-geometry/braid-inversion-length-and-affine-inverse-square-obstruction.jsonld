@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-braid-inversion-length-and-affine-inverse-square-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-inversion-length-and-affine-inverse-square-obstruction",
+  "kind": "proposition",
+  "title": "Inversion counts of braid-word ladders and non-existence of affine inverse-square laws",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-braid-inversion-length-and-affine-inverse-square-obstruction"
+  ],
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "tags": [
+    "braid-words",
+    "inversions",
+    "ordered-ring",
+    "obstruction"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.affine_sequence_cannot_match_balmer_inv_sq",
+  "text": "braid-inversion-length-and-affine-inverse-square-obstruction.md",
+  "provenance": "authored"
+}

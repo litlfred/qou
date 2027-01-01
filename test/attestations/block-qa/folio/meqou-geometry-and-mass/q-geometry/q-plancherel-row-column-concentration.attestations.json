@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/q-plancherel-row-column-concentration",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/q-plancherel-row-column-concentration"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2d5c2e579e36",
+          "ts": "33034f88829a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol3-pullup-tranche-v3-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
+        "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.QPlancherelRowLaw.row_column_law. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      }
+    ]
+  }
+}

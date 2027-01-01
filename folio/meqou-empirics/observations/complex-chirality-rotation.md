@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:laurent-mirror-conjugation-unit-circle](#meqou-geometry-and-mass:prop:laurent-mirror-conjugation-unit-circle); here we record its empirical comparison reading.
+
 *Let $f \in \mathbb{Z}[q, q^{-1}]$ be the Markov-trace value of a braid word, and let the mirror of the word, the word in the mirror picture of its [antiparticle](#meqou-standard-model:def:antiparticle), have value $f(q^{-1})$. Let $z$ be a unit of a commutative ring with an involutive ring automorphism $x \mapsto \bar x$ (one that respects sums and products) such that $\bar z = z^{-1}$, for example a complex number on the unit circle, $z = e^{i\theta}$. Then*
 
 $$

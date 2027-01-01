@@ -9,7 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   cites: ["feray-meliot2012"],
-  uses: ["meqou-standard-model:prop:molien-weight-probability"],
+  uses: ["meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities", "meqou-standard-model:prop:molien-weight-probability"],
   proofs: ["prf:q-plancherel-identities"],
   authorNotes: [
     {

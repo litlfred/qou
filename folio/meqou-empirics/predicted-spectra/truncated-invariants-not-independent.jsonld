@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Truncated knot invariants are never algebraically independent",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-truncated-habiro-quotient-algebraic-dependence",
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring"
   ],
   "tags": [

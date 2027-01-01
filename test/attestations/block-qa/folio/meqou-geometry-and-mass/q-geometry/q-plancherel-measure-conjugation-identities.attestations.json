@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/q-plancherel-measure-conjugation-identities",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/q-plancherel-measure-conjugation-identities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9d83cb418505",
+          "ts": "9b3e94c5ed1a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol3-pullup-tranche-v3-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
+        "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.QPlancherelSymmetry.qPlancherel_identities. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      }
+    ]
+  }
+}

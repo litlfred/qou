@@ -39,6 +39,20 @@
         "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4B): converted 2026-12-28 (owner card 2026-12-28 01:04Z) to Case-(c) externally cited proposition (provedIn martelli2016 Props. 6.1.4/6.1.6/6.2.13 and farkas-kra1992 Sec. III.2, tracking bean qou-bh2a) with former tautological lean.ref photonZeroModeShiftP_eq removed; depends_on ['md', 'lean'] has no Lean companion until qou-bh2a formalises Hodge and Gauss-Bonnet."
+      },
+      {
+        "field_hash": {
+          "md": "57b3fa6db144",
+          "ts": "1ac978c140c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol3-pullup-tranche-v3-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
+        "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation. Vol 3 empirical comparison reading citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

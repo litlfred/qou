@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-truncated-habiro-quotient-algebraic-dependence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:truncated-habiro-quotient-algebraic-dependence",
+  "kind": "proposition",
+  "title": "No three elements of the truncated Habiro quotient $\\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-habiro-ring"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-truncated-habiro-quotient-algebraic-dependence"
+  ],
+  "tags": [
+    "habiro-ring",
+    "algebraic-independence",
+    "quotient-ring"
+  ],
+  "leanRef": "qou:QOU.Audit.ChunkC.truncatedHabiro_not_algebraicIndependent",
+  "text": "truncated-habiro-quotient-algebraic-dependence.md",
+  "provenance": "authored"
+}

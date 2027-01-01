@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:truncated-habiro-quotient-algebraic-dependence](#meqou-geometry-and-mass:prop:truncated-habiro-quotient-algebraic-dependence); here we record its empirical comparison reading.
+
 *Let $N \geq 0$ and $(q; q)_{N+1} = \prod_{k=1}^{N+1}(1 - q^k)$. No three elements $x_1, x_2, x_3$ of the ring $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent over $\mathbb{Q}[q, q^{-1}]$.*
 
 The case in view is the coloured Jones invariants of the figure-eight knot $4_1$, the knot $5_2$ and the Borromean rings, as elements of the [Habiro ring](#meqou-geometry-and-mass:def:habiro-ring) cut at order $N$. At every order each of them satisfies a polynomial equation of degree one. So a comparison order by order modulo $(q; q)_{N+1}$, with coefficients in $\mathbb{Q}[q, q^{-1}]$, says nothing about the [algebraic independence of the three hyperbolic volumes](#meqou-standard-model:conj:hyperbolic-volume-transcendence), which stays open.

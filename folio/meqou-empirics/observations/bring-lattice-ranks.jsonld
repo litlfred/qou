@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Symmetric sublattices in the homology of Bring's surface have rank divisible by four",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-s5-stable-lattice-rank-divisible-by-four",
     "papers/meqou-foundations/blocks/def-brings-coordinate-ring"
   ],
   "cites": [

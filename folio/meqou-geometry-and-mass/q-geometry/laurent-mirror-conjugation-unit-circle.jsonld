@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-laurent-mirror-conjugation-unit-circle",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:laurent-mirror-conjugation-unit-circle",
+  "kind": "proposition",
+  "title": "Unit-circle mirror conjugation $f(z^{-1}) = \\overline{f(z)}$ for integer Laurent polynomials",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-laurent-mirror-conjugation-unit-circle"
+  ],
+  "tags": [
+    "laurent-polynomial",
+    "unit-circle",
+    "mirror-symmetry",
+    "involutive-ring"
+  ],
+  "leanRef": "qou:QOU.Observations.MirrorConjugation.mirror_conjugation_every_item",
+  "text": "laurent-mirror-conjugation-unit-circle.md",
+  "provenance": "authored"
+}

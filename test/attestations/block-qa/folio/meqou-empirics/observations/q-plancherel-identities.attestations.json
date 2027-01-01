@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "0f45e883fdb83225be3785fb8771230562ff5d0a",
         "notes": "Read statement, proof and Lean. qPlancherel_identities states the three items for a unit q of a commutative ring with the same unit hypotheses: conjugation; the fake-degree form with dim_q = [n]_q!/prod [h]_q, where the hook product is shown to be a unit; total mass one. The narrative steps are numStandardYoungTableaux_transpose, hookProd_transpose, sum_hookLength_eq, contentSum_eq, pow_mul_qnum_inv, pow_mul_qInt; the chain is QPlancherelProcess (coherence, law_eq, sum_law). Written by the author of the proof, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "7d87c78aa806",
+          "ts": "f1a99295ba5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol3-pullup-tranche-v3-1-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cdb66778ebc3efa1783c0ab4f280f4a472c6b12",
+        "evidence": "Cold-read verification (Tranche V3-1): inspected full statement, narrative proof, and Lean theorem QOU.QPlancherelSymmetry.qPlancherel_identities. Vol 3 empirical comparison reading citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

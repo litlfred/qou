@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-laurent-mirror-conjugation-unit-circle",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:laurent-mirror-conjugation-unit-circle",
+  "kind": "proof",
+  "title": "Proof of prop:laurent-mirror-conjugation-unit-circle",
+  "tags": [
+    "laurent-polynomial",
+    "unit-circle",
+    "mirror-symmetry",
+    "involutive-ring"
+  ],
+  "text": "laurent-mirror-conjugation-unit-circle-proof.md",
+  "provenance": "authored"
+}

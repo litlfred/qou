@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-surface-harmonic-area-ratio",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hyperbolic-surface-harmonic-area-ratio",
+  "kind": "proposition",
+  "title": "Ratio of first Betti number to hyperbolic area for closed orientable genus-$g$ surfaces",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-surface-harmonic-area-ratio"
+  ],
+  "cites": [
+    "references/martelli2016",
+    "references/farkas-kra1992"
+  ],
+  "tags": [
+    "hyperbolic-surface",
+    "gauss-bonnet",
+    "brings-surface",
+    "harmonic-forms"
+  ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation",
+  "text": "hyperbolic-surface-harmonic-area-ratio.md",
+  "provenance": "authored"
+}

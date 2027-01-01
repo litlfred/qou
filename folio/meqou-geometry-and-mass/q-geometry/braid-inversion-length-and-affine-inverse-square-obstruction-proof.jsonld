@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-braid-inversion-length-and-affine-inverse-square-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:braid-inversion-length-and-affine-inverse-square-obstruction",
+  "kind": "proof",
+  "title": "Proof of prop:braid-inversion-length-and-affine-inverse-square-obstruction",
+  "tags": [
+    "braid-words",
+    "inversions",
+    "ordered-ring",
+    "obstruction"
+  ],
+  "text": "braid-inversion-length-and-affine-inverse-square-obstruction-proof.md",
+  "provenance": "authored"
+}

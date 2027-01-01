@@ -5,7 +5,7 @@ export default proposition({
   title: "Stabilised Hopf words grow linearly, not as an inverse square",
   lean: { ref: "qou:QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.affine_sequence_cannot_match_balmer_inv_sq" },
   proofs: ["prf:excitation-words-do-not-give-inverse-square"],
-  uses: ["prop:bohr-model-from-scale-balance"],
+  uses: ["meqou-geometry-and-mass:prop:braid-inversion-length-and-affine-inverse-square-obstruction", "prop:bohr-model-from-scale-balance"],
   cites: ["humphreys1990"],
   tags: ["atomic-spectra", "braid-words", "no-go", "hydrogen"],
   authorNotes: [

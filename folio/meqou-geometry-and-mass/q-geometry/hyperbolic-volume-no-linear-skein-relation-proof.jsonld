@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-volume-no-linear-skein-relation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hyperbolic-volume-no-linear-skein-relation",
+  "kind": "proof",
+  "title": "Proof of prop:hyperbolic-volume-no-linear-skein-relation",
+  "tags": [
+    "hyperbolic-volume",
+    "skein-relation",
+    "figure-eight"
+  ],
+  "text": "hyperbolic-volume-no-linear-skein-relation-proof.md",
+  "provenance": "authored"
+}
