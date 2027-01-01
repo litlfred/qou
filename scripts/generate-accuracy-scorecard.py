@@ -6523,11 +6523,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     fm_fuel_rs = fm_rs["table_37a_preregistered_12_fuel_reactions"]
     collision_fusion_rows.extend([
         (
-            f"| 3D simplicial + ${{}}^6\\mathrm{{Li}}$ $K_4 \\vee K_3$ ($\\alpha+d$) halo `12`-reaction fusion $Q$-values | "
-            f"**`{int(ac_f12['exothermic_after'])} / {int(ac_f12['total_reactions'])}` exothermic** ($B({{}}^6\\mathrm{{Li}}) = {_fmt_fixed(_m(ac_li6['B_6Li_halo_K4vK3_MeV']), 3)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(_m(ac_li6['B_6Li_halo_rel_err_pct']), 2, signed=True)}%`; $p+{{}}^6\\mathrm{{Li}}$: `+{_fmt_fixed(_m(ac_li6['Q_p_6Li_after_halo_MeV']), 2)} MeV`) | "
+# Carl 2027-01-01 23:36Z: show both lithium-6 shapes, neither preferred; no rule of the model picks the halo.
+            f"| 3D simplicial `12`-reaction fusion $Q$-values, ${{}}^6\\mathrm{{Li}}$ as two glued tetrahedra / as $K_4 \\vee K_3$ ($\\alpha+d$) | "
+            f"`{int(ac_f12['exothermic_before'])} / {int(ac_f12['total_reactions'])}` exothermic ($B({{}}^6\\mathrm{{Li}}) = {_fmt_fixed(_m(ac_li6['B_6Li_radial_bitetra_MeV']), 3)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(_m(ac_li6['B_6Li_radial_rel_err_pct']), 2, signed=True)}%`; $p+{{}}^6\\mathrm{{Li}}$: `{_fmt_fixed(_m(ac_li6['Q_p_6Li_before_radial_MeV']), 2, signed=True)} MeV`)<br>"
+            f"`{int(ac_f12['exothermic_after'])} / {int(ac_f12['total_reactions'])}` exothermic ($B({{}}^6\\mathrm{{Li}}) = {_fmt_fixed(_m(ac_li6['B_6Li_halo_K4vK3_MeV']), 3)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(_m(ac_li6['B_6Li_halo_rel_err_pct']), 2, signed=True)}%`; $p+{{}}^6\\mathrm{{Li}}$: `{_fmt_fixed(_m(ac_li6['Q_p_6Li_after_halo_MeV']), 2, signed=True)} MeV`) | "
             f"`12 / 12` exothermic (`+4.02 MeV` $p+{{}}^6\\mathrm{{Li}}$ `AME2020`) | "
-            f"**`12 / 12` signs (`100%`)**, median $\\lvert\\Delta Q\\rvert/Q = {_fmt_fixed(_m(ac_f12['median_abs_rel_err_after_pct']), 1)}\\%$ (down from `25.8%`, mean `42.1%` $\\to$ `{_fmt_fixed(_m(ac_f12['mean_abs_rel_err_after_pct']), 1)}%`) | "
-            f"**[Selected]({gl_rel})** (the ${{}}^6\\mathrm{{Li}}$ geometry alone was changed, which turned the one wrong sign): [`thm:alpha-cluster-dumbbell-and-halo-geometry`](folio/meqou-standard-model/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md) |"
+            f"`{int(ac_f12['exothermic_before'])} / {int(ac_f12['total_reactions'])}` signs, median $\\lvert\\Delta Q\\rvert/Q = {_fmt_fixed(_m(ac_f12['median_abs_rel_err_before_pct']), 1)}\\%$, mean `{_fmt_fixed(_m(ac_f12['mean_abs_rel_err_before_pct']), 1)}%`<br>"
+            f"`{int(ac_f12['exothermic_after'])} / {int(ac_f12['total_reactions'])}` signs, median `{_fmt_fixed(_m(ac_f12['median_abs_rel_err_after_pct']), 1)}%`, mean `{_fmt_fixed(_m(ac_f12['mean_abs_rel_err_after_pct']), 1)}%` | "
+            f"**[Selected]({gl_rel})** (both shapes are listed and neither is preferred: the glued tetrahedra are the shape of greatest binding and the one the radial placement gives, and $K_4 \\vee K_3$ is a choice): [`thm:alpha-cluster-dumbbell-and-halo-geometry`](folio/meqou-standard-model/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md), [`prop:lithium-six-halo-binds-less`](folio/meqou-standard-model/nuclear-interactions/lithium-six-halo-binds-less.md) |"
         ),
         (
             f"| Fujita–Miyazawa $\\Delta(1232)$ 3N + charge-symmetric cluster hinges (`12` BBN & `12` fuel $Q$-values) | "
