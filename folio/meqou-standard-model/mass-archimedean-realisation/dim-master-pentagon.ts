@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "prop:macdonald-hook-telescope",
     "conj:pachner-pentagon-borromean",
-    "conj:borromean-bloch-group-element",
+    "prop:borromean-bloch-group-element",
   ],
   cites: [
     "ding-iohara1997",

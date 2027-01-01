@@ -13,7 +13,7 @@ export default conjecture({
     "meqou-foundations:def:hecke-normal-form",
     "meqou-standard-model:rem:vol-as-motivic-period",
     "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
-    "meqou-standard-model:conj:borromean-bloch-group-element",
+    "meqou-standard-model:rem:borromean-bloch-group-element-significance",
     "meqou-standard-model:conj:kashaev-volume-conjecture",
   ],
   cites: [

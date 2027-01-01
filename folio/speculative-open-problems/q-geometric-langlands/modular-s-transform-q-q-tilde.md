@@ -116,6 +116,6 @@ parameter manifold:
 - The complex-$q$ lift: [The pre-Archimedean aether is polymorphic in its base ring](#meqou-standard-model:prop:q-zero-complex-extension) +
   [Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra](#meqou-standard-model:prop:lusztig-vs-hermitian-bar)
 - Volume Conjecture: [Kashaev–Murakami–Murakami volume conjecture](#meqou-standard-model:conj:kashaev-volume-conjecture)
-- The Bloch-group route: [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](#meqou-standard-model:conj:borromean-bloch-group-element)
+- The Bloch-group class of the Borromean complement: [The Borromean complement as a Bloch-group class (cited facts)](#meqou-standard-model:rem:borromean-bloch-group-element-significance)
 
 **Archimedean specialisation.** Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the wall between algebraic and archimedean statements.

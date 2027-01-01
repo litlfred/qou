@@ -5,7 +5,6 @@
 A proof of `borromean_brunnian` upgrades the [topological mechanism of color confinement](#rem:borromean-topological-confinement) from an interpretive remark to a formal theorem. This strengthens several downstream results:
 
 - [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula): We invoke the formal property to justify why the volume contribution equals the full bare topological mass (with no residual sub-link binding to subtract).
-- [Borromean Bloch-group element](#conj:borromean-bloch-group-element): We pin the dilog identities to formal sub-link triviality.
 - Conditional-class hypotheses on downstream results citing this conjecture discharge automatically.
 
 ## Path to formalisation

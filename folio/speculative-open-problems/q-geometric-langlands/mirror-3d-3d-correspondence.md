@@ -67,8 +67,8 @@ The construction cited in Open Question 1 does not by itself produce the theory 
 
 **Cross-references**
 
-- [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](#meqou-standard-model:conj:borromean-bloch-group-element)
-  — K-theoretic regulator parallel
+- [The Borromean complement as a Bloch-group class (cited facts)](#meqou-standard-model:rem:borromean-bloch-group-element-significance)
+  — the extended Bloch class and $\mathrm{Vol}(\mathcal{B}_3) = 8G$
 - [Kashaev–Murakami–Murakami volume conjecture](#meqou-standard-model:conj:kashaev-volume-conjecture)
   — Volume Conjecture is the leading-order 3d–3d statement
 - Dimofte–Gaiotto–Gukov \cite{dimofte-gaiotto-gukov2014}; Terashima–Yamazaki \cite{terashima-yamazaki2011}
