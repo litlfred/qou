@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:unit-tangent-lift-blind-to-levi-sign",
+  "kind": "proposition",
+  "title": "Unit-tangent lifts preserve orientation and cannot distinguish a Levi grading from its negative",
+  "tags": [
+    "brings-surface",
+    "levi-grading",
+    "orientation",
+    "unit-tangent-bundle"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BraidChiralityBlind.no_equivariant_hypercharge_from_lift",
+  "text": "unit-tangent-lift-blind-to-levi-sign.md",
+  "provenance": "authored"
+}

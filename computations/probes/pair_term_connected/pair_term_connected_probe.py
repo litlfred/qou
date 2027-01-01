@@ -35,6 +35,7 @@ import _path_bridge  # noqa: E402,F401
 
 import sys
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +50,10 @@ from witness_base import WitnessBuilder
 from mass_at_3A_proper import E_0_CALIBRATION_MEV
 
 set_compute_dps(85)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 
 def units(Z: int, N: int, f: dict, free: bool) -> list:
@@ -135,8 +140,8 @@ def main() -> int:
                                 **{k + "_over_AME": fmt(v / ame) for k, v in B.items()},
                                 "V0_T3_disconnected_MeV": fmt(disc), "V0_T3_connected_MeV": fmt(conn),
                                 "AME_MeV": fmt(ame)}
-            print(f"{atom:<5}{Z+N:>3} " + " ".join(f"{float(B[k]):>9.2f}" for k in ("V0", "V1", "V2", "V3", "V4")) +
-                  f" {float(ame):>8.2f}   ({float(disc):.2f}, {float(conn):.2f})")
+            print(f"{atom:<5}{Z+N:>3} " + " ".join(f"{_d(B[k]):>9.2f}" for k in ("V0", "V1", "V2", "V3", "V4")) +
+                  f" {_d(ame):>8.2f}   ({_d(disc):.2f}, {_d(conn):.2f})")
     wb.add_data("per_sign", res)
     wb.add_data("identity_max_residual", fmt(worst_identity))
     print("\nidentity max residual:", mp.nstr(worst_identity, 5))

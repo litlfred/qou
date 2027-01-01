@@ -73,6 +73,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Backing theorem proves delta^top_q(T_{2,k}) = q^k - q^{-k} = (q - q^{-1}) * sum_{j<k} q^{k-1-2j} over any CommRing with q a unit (telescoping via geom_sum2), plus agreement with the quotient form when h is a unit; old ref defined [k]_q as the quotient, which was vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "4797fffa1e8c",
+          "ts": "18c963ff2451",
+          "lean": "90f486eea68e",
+          "lean_statement": "bca50d3b12fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Class (a) ring-naming tightening from Z[q^{+-1/2}] to Z[q^{+-1}] per qou-ewqp; underlying Lean backing is generic over [CommRing R] / Z[q^{+-1}] with no half-power requirement, and mathematical statement/formulas are unchanged.",
+        "notes": "Refreshed field_hash.md after half-power Wave 1 class (a) ring-naming drain."
       }
     ],
     "milnor-amalgamated-flow": [

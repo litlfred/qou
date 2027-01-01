@@ -26,7 +26,6 @@ export default conjecture({
     "generating-function",
     "z-q-q-inverse-universal",
     "minimal-archimedean",
-    "100-percent-proved-track",
     "conditional-class-3b-cond",
   ],
   authorNotes: [

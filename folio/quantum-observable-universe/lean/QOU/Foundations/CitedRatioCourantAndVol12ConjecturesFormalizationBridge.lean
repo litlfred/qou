@@ -380,9 +380,12 @@ end Vol1Conjectures
 
 section Vol2Conjectures
 
-/-- **Vol 2 (1/7) — `conj:bring-equivariant-braid-labellings`:**
-existence of a non-trivial `A₅`-equivariant homomorphism `f : K → B_n` intertwining the
-`(2, 5, 5)` orbifold outer action on `K = π₁(B)` with conjugation in `B_n` (`0` global instances). -/
+/-- **Vol 2 (1/7) — carrier for `conj:bring-equivariant-braid-labellings`:**
+a homomorphism `f : K → B` that is equivariant for given actions `actK`, `actB` and is not trivial
+(`0` global instances). In the application `K = π₁(B)` and `B = B_n`, and such an `f` exists from
+ten strands on. The class states neither part of the conjecture: part (a) says that every
+equivariant `f` is trivial for `n ≤ 9`, and part (b) asks for a non-commutative image for
+`10 ≤ n ≤ 29`. -/
 class BringEquivariantBraidLabellingsClass {K B G : Type*} [Group K] [Group B] [Group G]
     (actK : G → K → K) (actB : G → B → B) (f : K →* B) : Prop where
   equivariant : ∀ (g : G) (x : K), f (actK g x) = actB g (f x)
@@ -397,9 +400,10 @@ theorem equivariant_braid_pow {K B G : Type*} [Group K] [Group B] [Group G]
     actB g (f x ^ n) = (actB g (f x)) ^ n := by
   rw [← map_pow, ← h.equivariant g (x ^ n), hpow, map_pow, h.equivariant]
 
-/-- **Vol 2 (2/7) — `conj:color-elliptic-monodromy`:**
-monodromy of the 6-singular-fibre colour cubic family `E_z` recovers trefoil holonomy generators
-`H₁, H₂` satisfying the Artin braid relation `H₁ H₂ H₁ = H₂ H₁ H₂` (`0` global instances). -/
+/-- **Vol 2 (2/7) — carrier for `conj:color-elliptic-monodromy`:**
+two elements `H₁, H₂` of a group that do not commute and satisfy the Artin braid relation
+`H₁ H₂ H₁ = H₂ H₁ H₂` (`0` global instances). The class does not mention the colour cubic family
+`E_z`; that its monodromy gives such a pair is the conjecture, and is not stated here. -/
 class ColorEllipticMonodromyClass {G : Type*} [Group G] (H1 H2 : G) : Prop where
   braid_rel : H1 * H2 * H1 = H2 * H1 * H2
   noncommuting : H1 * H2 ≠ H2 * H1

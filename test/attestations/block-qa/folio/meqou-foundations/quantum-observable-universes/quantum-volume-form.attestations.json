@@ -89,6 +89,22 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against CompactQuantumMetrics/QuantumVolumeForm.lean :: quantum_volume_form over (R : Type*) [CommRing R] (q : Rˣ) (n : Nat): centrality and group-likeness of det_q, Hopf antipode and coaction on Lambda, top-degree inversion formula, and triviality delta(omega) = 1 tensor omega match all four conjunct blocks.",
         "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      },
+      {
+        "field_hash": {
+          "md": "0d163d0c5246",
+          "ts": "c78e624158bc",
+          "lean": "a16b7b056609",
+          "lean_statement": "6364240fba78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

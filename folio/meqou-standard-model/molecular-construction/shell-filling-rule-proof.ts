@@ -4,7 +4,7 @@ export default proof({
   label: "prf:shell-filling-rule",
   title: "Proof of Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   uses: [
-    "meqou-annexes:thm:lp-duality-ordered-ring",
+    "meqou-foundations:thm:lp-duality-ordered-ring",
     "prop:shell-filling-rule",
     "rem:shell-filling-rule-aufbau-hund",
   ],

@@ -73,8 +73,14 @@ import hashlib
 import json
 import sys
 from datetime import datetime, timezone
-from math import gcd
+from decimal import Decimal
 from pathlib import Path
+
+
+def gcd(a: int, b: int) -> int:
+    while b:
+        a, b = b, a % b
+    return abs(a)
 
 _HERE = Path(__file__).resolve().parent
 # substrate q_0. `q_parameter` lives in `computations/substrate/`, so a bare
@@ -101,6 +107,10 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 set_compute_dps(85)
 Q0 = q_at(85)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 
 def q_int(k: int, q: mp.mpf) -> mp.mpf:
@@ -154,7 +164,7 @@ def main() -> None:
             "expected": True,
             "passed": bool(cplx_is_em_scale),
             "source": "prop:em-coupling-projection: 1/alpha_bare = q[9]_q[10]_q; "
-            f"value {float(cplx):.6f}, rel gap vs CODATA {float(rel_gap):+.4%} (the -0.155% bare gap)",
+            f"value {_d(cplx):.6f}, rel gap vs CODATA {_d(rel_gap):+.4%} (the -0.155% bare gap)",
         },
         {
             "name": "RECLASSIFICATION: molecular-reuse is NOT a third independent "
@@ -264,7 +274,7 @@ def main() -> None:
     print(f"  genus-4 torus sector (exact): {[(m, n) for m, n, _ in knots]}  "
           f"crossings {crossings}")
     print(f"  unique force-carrier sector  : {unique_pair}  (LEG 1 discharged)")
-    print(f"  cplx = q[9][10] = 1/alpha_EM : {float(cplx):.6f}  (rel gap {float(rel_gap):+.4%})")
+    print(f"  cplx = q[9][10] = 1/alpha_EM : {_d(cplx):.6f}  (rel gap {_d(rel_gap):+.4%})")
     print(f"  cplx at EM scale (136..138)  : {cplx_is_em_scale}")
     print()
     print("  LEG 1: 'reuse bare complexity' -> DISCHARGED (Bring uniqueness;")

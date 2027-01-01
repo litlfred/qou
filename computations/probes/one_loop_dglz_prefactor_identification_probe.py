@@ -379,7 +379,10 @@ def main() -> int:
                 "independently measured c_sigma at c=1 (5_2) and c=2 (L5a1). "
                 "That cusp-independence is this corpus's empirical result; "
                 "DGLZ assert nothing about it"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic 1-loop DGLZ asymptotic prefactor identification; reads no value of q0.",
+    })
     print(f"  witness -> {out.name}")
     return 0 if holds else 1
 

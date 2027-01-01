@@ -111,6 +111,38 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion proves, over a field at generic q and z = q^3/(q^2+1): a Markov trace on the Hecke tower exists, every such trace equals sum_lambda y_lambda * trace(seminormal rep lambda)(x) for all x (so for T_w), and y_lambda = s_lambda(1,Q)/(q^2+1)^|lambda| (the Wenzl-bridge form). It replaces a 0 = 0 placeholder. The cost bound is not encoded (the statement says it is not part of the proposition)."
+      },
+      {
+        "field_hash": {
+          "md": "3fd9ea05c75a",
+          "ts": "afe739f57076",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after removing unmeasured benchmark sentence: character expansion tr_M(T_w) = sum_{lambda |- n} y_lambda(q) chi_lambda(T_w; q) and s_1 s_2 s_1 non-power counterexample match QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion."
+      },
+      {
+        "field_hash": {
+          "md": "3fd9ea05c75a",
+          "ts": "cfcb7e3c71fb",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -710,6 +742,22 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: wenzl-qmn-synergy.md:9 still asserts the unmeasured benchmark claim 'This synergy drops mass-formula calculation times from hours to seconds for large n.' inside a proposition with no computation or witness wired."
+      },
+      {
+        "field_hash": {
+          "md": "3fd9ea05c75a",
+          "ts": "afe739f57076",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Removed unmeasured 'hours to seconds' benchmark sentence from line 9."
       }
     ],
     "trap-nonspeakable": [

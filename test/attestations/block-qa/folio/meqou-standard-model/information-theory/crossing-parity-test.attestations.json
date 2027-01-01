@@ -475,6 +475,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/information-theory/crossing-parity-test.md still retains all eight flagged intensifiers ('structurally relies', 'strictly equals', 'cleanly resolves', 'structurally predicts', 'manifests strictly', 'identically derives', 'smoothly trivialize', 'ruthlessly maximize').",
         "notes": "Cold re-review (qou-vstf Batch 12): pervasive adverb inflation remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "9b72dd96bf0c",
+          "ts": "e437e99375c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated crossing-parity-test.md: removed all eight flagged intensifiers ('structurally relies', 'strictly equals', 'cleanly resolves', 'structurally predicts', 'manifests strictly', 'identically derives', 'smoothly trivialize', 'ruthlessly maximize')."
       }
     ],
     "trap-nonspeakable": [
@@ -510,6 +524,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/information-theory/crossing-parity-test.md still retains 'The shell rests near-closed' (x3), 'acts metallic', 'holds a near-closed shell', 'holds crossing number', and 'artificially renders sublimation favorable'.",
         "notes": "Cold re-review (qou-vstf Batch 12): broken idioms remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "9b72dd96bf0c",
+          "ts": "e437e99375c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated crossing-parity-test.md: replaced 'rests near-closed' (x3), 'acts metallic', 'holds a near-closed shell', 'holds crossing number', and 'artificially renders sublimation favorable' with natural declarative prose."
       }
     ]
   }

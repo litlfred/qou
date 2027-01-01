@@ -175,7 +175,7 @@ def main() -> int:
         print(f"    Wigner-SU(4) weight gives {mp.nstr(sum_su4, 6)} vs {mp.nstr(target, 6)}.")
 
     # show the strongest-signed blocks
-    rows_by_absv = sorted(rows, key=lambda r: -abs(float(r["v_lambda"])))
+    rows_by_absv = sorted(rows, key=lambda r: -abs(mp.mpf(str(r["v_lambda"]))))
     print("\n  largest |v_λ| blocks (partition, nrows, v_λ, dimGL4):")
     for r in rows_by_absv[:8]:
         print(f"    {str(r['partition']):<22} rows={r['nrows']} "

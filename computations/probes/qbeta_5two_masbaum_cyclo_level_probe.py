@@ -276,7 +276,13 @@ def main() -> int:
                   "which is beyond parameter-free probing at this "
                   "rung.")
                  + " auditOnly.") if ok else "A gate failed — inspect.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "evaluates 5_2 Masbaum cyclotomic-level expansion at roots of unity "
+            "zeta_N; never evaluates physical q0"
+        ),
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-masbaum-cyclo-level.witness.json")

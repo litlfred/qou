@@ -867,6 +867,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-factor-frobenius-pairing.md:1,12 still reads 'the bulk binding energy calculates directly as:' and 'The categorical knot factor identifies as...'.",
         "notes": "Cold re-review (qou-vstf Batch 14): ungrammatical active-for-passive verbs ('calculates directly as', 'identifies as') remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "84cd09ebf607",
+          "ts": "47781e9bb7a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated knot-factor-frobenius-pairing.md:1,12: replaced awkward intransitives ('calculates directly as', 'identifies as') with natural passive/copular phrasing."
       }
     ]
   }

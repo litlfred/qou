@@ -59,6 +59,22 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.StandardModel.PhotonLieClosure.elem_mem_gW_iff (read from folio/quantum-observable-universe/lean/QOU/StandardModel/HeckeH3Model.lean). Lean (variable {R} [CommRing R]): an element lies in gW iff its identity coefficient c 0 is 0. The edit drops the history phrase 'formerly an exact computation over Q(q)' and adds 'not only over Q(q)'; the claim that the closure holds over every commutative ring matches the CommRing variable, and the photon element and electron word are unchanged (photon 1 + phi0 sigma0 + phi1 sigma1 + phi01 sigma0 sigma1^-1).",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "7c288f977fd7",
+          "ts": "c48b2ec70bc6",
+          "lean": "623f809566e0",
+          "lean_statement": "525f6da033df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

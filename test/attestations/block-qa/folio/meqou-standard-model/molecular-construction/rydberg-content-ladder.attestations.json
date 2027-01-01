@@ -41,6 +41,38 @@
         "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
         "evidence": "Only change: the trailing forward link to the shell-capacity self-square is removed (that block now links back). Statement unchanged.",
         "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "6bdb8e84de11",
+          "ts": "8902df96ab81",
+          "lean": "75298924c88b",
+          "lean_statement": "7f0ce09f6851"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "6bdb8e84de11",
+          "ts": "ee79b3516623",
+          "lean": "eb8a0c539e9f",
+          "lean_statement": "1e9e4506cc6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

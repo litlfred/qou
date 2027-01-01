@@ -130,7 +130,7 @@ def main() -> None:
     print(f"algebraic (polylog):   2 D(z) = {ALG_VIA_POLYLOG}")
     print(f"algebraic (clausen):   2 Cl_2(pi/3) = {ALG_VIA_CLAUSEN}")
     print(f"sanity-check residual: {CROSS_RESIDUAL}")
-    print(f"sanity-check < 1e-12:  {float(CROSS_RESIDUAL) < 1e-12} "
+    print(f"sanity-check < 1e-12:  {bool(CROSS_RESIDUAL < mpf('1e-12'))} "
           f"(SnapPy-precision agreement)")
     print()
     print(f"By Thurston (1978): Vol(S^3 \\ 4_1) = 2 D(e^(i pi/3))")
@@ -181,7 +181,7 @@ def main() -> None:
             "purpose": "sanity check at SnapPy precision range only",
         },
         "sanity_check_residual": str(CROSS_RESIDUAL),
-        "sanity_check_below_1e_minus_12": float(CROSS_RESIDUAL) < 1e-12,
+        "sanity_check_below_1e_minus_12": bool(CROSS_RESIDUAL < mpf("1e-12")),
         "fifty_digit_value_authority": (
             "mpmath.polylog at 50 dps is the canonical computation; "
             "cross-validation to 50 digits would require an independent "
@@ -257,7 +257,10 @@ def main() -> None:
             "polylog value's accuracy"
         ),
     )
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure mathematical hyperbolic volume identity Vol(S^3 \\ 4_1) = 2 Cl_2(pi/3) = 2 Im Li_2(e^{i pi/3}); independent of q0.",
+    })
     print(f"\nwitness: {out}")
 
 

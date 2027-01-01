@@ -6,9 +6,9 @@ export default remark({
   interprets: "meqou-standard-model:prop:confinement-categorical",
   uses: [
     "meqou-standard-model:rem:borromean-baryon-interpretation",
-    "meqou-standard-model:prop:chirality-residue-mass-term",
+    "meqou-foundations:prop:partition-content-zero-stratified-split",
     "meqou-standard-model:cor:gauge-coupling-uniqueness",
-    "meqou-standard-model:prop:cp-character-ratio-writhe",
+    "meqou-geometry-and-mass:prop:braid-exclusion-symmetric-character-ratio",
     "meqou-standard-model:prop:force-carrier-bring-uniqueness",
   ],
   authorNotes: [

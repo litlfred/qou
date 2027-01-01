@@ -770,6 +770,7 @@ import CompactQuantumMetrics.DerivationRankNullity
 import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.ObjectsWithDuals
 import CompactQuantumMetrics.OqSU2AdjointObject
+import CompactQuantumMetrics.OqSU2HaarUnit
 import CompactQuantumMetrics.OqSU2AetherFiltration
 import CompactQuantumMetrics.OqSU2BraidedAntipode
 import CompactQuantumMetrics.OqSU2BraidedBialgebra
@@ -1384,10 +1385,6 @@ import MathlibExt.DualQuasiBialgebra.ExteriorDuality
 import MathlibExt.DualQuasiBialgebra.FiniteSums
 import MathlibExt.BiproductDuality
 import MathlibExt.DualQuasiBialgebra.LineStrand
-import MathlibExt.DualQuasiBialgebra.HopfProduct
-import MathlibExt.DualQuasiBialgebra.ComoduleProduct
-import MathlibExt.DualQuasiBialgebra.LineProduct
-import MathlibExt.DualQuasiBialgebra.ProductAntipode
 import MathlibExt.DualQuasiBialgebra.ProductCrossing
 import MathlibExt.DualQuasiBialgebra.ProductIntegral
 import MathlibExt.DualQuasiBialgebra.LettersEigenvalues
@@ -1401,13 +1398,20 @@ import MathlibExt.DualQuasiBialgebra.ComeasuringExamples
 import MathlibExt.DualQuasiBialgebra.ComeasuringQuotients
 import MathlibExt.DualQuasiBialgebra.ComoduleAlgebra
 import MathlibExt.DualQuasiBialgebra.ComoduleCategory
+import MathlibExt.DualQuasiBialgebra.ComoduleProduct
 import MathlibExt.DualQuasiBialgebra.ComoduleTensor
 import MathlibExt.DualQuasiBialgebra.DualComodule
 import MathlibExt.DualQuasiBialgebra.FreeQuotient
 import MathlibExt.DualQuasiBialgebra.GroupAlgebra
+import MathlibExt.DualQuasiBialgebra.HopfProduct
+import MathlibExt.DualQuasiBialgebra.LineProduct
 import MathlibExt.DualQuasiBialgebra.MatrixCoalgebra
 import MathlibExt.DualQuasiBialgebra.NoAntipode
 import MathlibExt.DualQuasiBialgebra.OfBialgebra
+import MathlibExt.DualQuasiBialgebra.ProductAntipode
+import MathlibExt.DualQuasiBialgebra.ProductChannel
+import MathlibExt.DualQuasiBialgebra.ProductFunctor
+import MathlibExt.DualQuasiBialgebra.ProductTrace
 import MathlibExt.DualQuasiBialgebra.Quasitriangular
 import MathlibExt.DualQuasiBialgebra.Split
 import MathlibExt.DualQuasiBialgebra.Twist
@@ -1508,6 +1512,7 @@ import MathlibExt.CurveDifferential.Points
 import MathlibExt.CurveDifferential.Residue
 import MathlibExt.GromovSingularChains
 import MathlibExt.GroupAlgebraCenter
+import MathlibExt.GroupRingIntertwiner
 import MathlibExt.GroupCohomologyDuality
 import MathlibExt.GroupCohomologyNaturality
 import MathlibExt.GroupCohomologyResolution
@@ -1595,6 +1600,9 @@ import MathlibExt.KashaevJones.Twisted
 import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LabelledCrossings
+import MathlibExt.LabelledDiagram
+import MathlibExt.ChannelClosure
+import MathlibExt.TrivialLabels
 import MathlibExt.LatticeConeCount
 import MathlibExt.LatticePairing
 import MathlibExt.LiftContractible
@@ -1963,6 +1971,9 @@ import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
+import MathlibExt.AskeyWilsonTridiagonal
+import MathlibExt.QRacahJacobiData
+import MathlibExt.SlotLevelLogCluster
 import MathlibExt.HeckeLineDegree
 import MathlibExt.VacuumLevelPolynomial
 import MathlibExt.SmallCentredSimplex
@@ -2915,6 +2926,7 @@ import QOU.BraidsAndKnots.DegreeThreeReason
 import QOU.BraidsAndKnots.ColourTubeMirrorReading
 import QOU.BraidsAndKnots.ColourVacuumRingGrowth
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
+import QOU.BraidsAndKnots.ColourSwapOnGenerator
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.ConfinementLevelFiltration
@@ -3309,6 +3321,7 @@ import QOU.BringsSurface.BringConeTwoIAction
 import QOU.BringsSurface.BringCyclicCoordinates
 import QOU.BringsSurface.BringDualLaplacianSpectrum
 import QOU.BringsSurface.BringE8A4Pair
+import QOU.BringsSurface.BringEmbeddedHandle
 import QOU.BringsSurface.BringFamily
 import QOU.BringsSurface.BringFirstEigenvalueCuts
 import QOU.BringsSurface.BringFourValentUqLatticeGauge
@@ -3318,6 +3331,7 @@ import QOU.BringsSurface.BringH1Cup
 import QOU.BringsSurface.BringH1ModTwo
 import QOU.BringsSurface.BringH1Standard
 import QOU.BringsSurface.BringH1ThetaModel
+import QOU.BringsSurface.BringHandleIntersection
 import QOU.BringsSurface.BringHeckeCommensurability
 import QOU.BringsSurface.BringLatticeSpan
 import QOU.BringsSurface.BringLatticeSpanFiniteQuotient
@@ -3356,6 +3370,9 @@ import QOU.BringsSurface.DegreeThreeFromQuadric
 import QOU.BringsSurface.DemazureLusztigBring
 import QOU.BringsSurface.DescartesTheorem
 import CompactQuantumMetrics.UniversesOverHopfAlgebras
+import CompactQuantumMetrics.OqSLCosemisimple
+import CompactQuantumMetrics.OqSLGeneration
+import CompactQuantumMetrics.OqSLSector
 import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import CompactQuantumMetrics.OqSLStrand
@@ -3369,7 +3386,6 @@ import CompactQuantumMetrics.OqSLExterior
 import CompactQuantumMetrics.OqSLElementary
 import CompactQuantumMetrics.RibbonHopfProduct
 import CompactQuantumMetrics.DatumUniverse
-import CompactQuantumMetrics.OqSLCosemisimple
 import CompactQuantumMetrics.DatumObservability
 import CompactQuantumMetrics.DatumStrand
 import CompactQuantumMetrics.DatumExteriorDuality
@@ -3382,6 +3398,7 @@ import MathlibExt.StrandAntisymmetriser
 import MathlibExt.StrandDimension
 import MathlibExt.ExteriorStatesOfASum
 import MathlibExt.StrandDuality
+import MathlibExt.StrandVolumeRetract
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
@@ -4581,8 +4598,10 @@ import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
+import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
 import QOU.Electromagnetism.StarPlaquetteField
+import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
@@ -4605,6 +4624,8 @@ import QOU.FluidDynamics.ElectronPairPressure
 import QOU.FluidDynamics.ElectronPhotonCrystalPressure
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.FluidDynamics.EuclideanColeHopf
+import QOU.FluidDynamics.NsKummerLevel
+import QOU.FluidDynamics.UniversalityZeroDatum
 import QOU.FluidDynamics.ReversibleViscosityNoGo
 import QOU.FluidDynamics.HeckeStochasticTick
 import QOU.FluidDynamics.IntegerSpin
@@ -4777,6 +4798,7 @@ import QOU.Lichnerowicz.ReebClifford
 import QOU.LiftingDescent.AcyclicClasses
 import QOU.LiftingDescent.BBStratification
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
+import QOU.LiftingDescent.DilogSimplexIntegral
 import QOU.LiftingDescent.DeformationClasses
 import QOU.LiftingDescent.DescendedLevelZeroTelescope
 import QOU.LiftingDescent.DescentByNaturality
@@ -4838,6 +4860,7 @@ import QOU.MassTheory.AffineCumulantSecondDifference
 import QOU.MassTheory.AggregatorFamilyExclusions
 import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
+import QOU.MassTheory.LabelledMassClosure
 import QOU.MassTheory.Archimedean
 import QOU.MassTheory.ArchimedeanMassFormula
 import QOU.MassTheory.ArchimedeanUniverse
@@ -5046,6 +5069,7 @@ import QOU.MassTheory.H4GPMTCumulantRatio
 import QOU.MassTheory.H4GPMTModifiedDimensionCumulants
 import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
 import QOU.MassTheory.HadronTetrahedronVacuum
+import QOU.MassTheory.ColourThetaVacuum
 import QOU.MassTheory.HadronicMass
 import QOU.MassTheory.HahnExtonSecondOrder
 import QOU.MassTheory.HeavyQuarkTriadAndYukawaThresholdBridge
@@ -5086,6 +5110,7 @@ import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.LeptonBundleNahmTauSelector
 import QOU.MassTheory.LeptonTwoRuleReading
+import QOU.MassTheory.LeptonWordIntertwiner
 import QOU.MassTheory.LevelSelectionLogarithmic
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.LevelWeightOrder
@@ -5325,6 +5350,7 @@ import QOU.MassTheory.TrivialBlockWrithe
 import QOU.MassTheory.TropicalClassTransport
 import QOU.MassTheory.TwistKnotColouredJones
 import QOU.MassTheory.TwistKnotColouredJonesExamples
+import QOU.MassTheory.TwoLoopBlochC2AndAtomicColourKuboBridge
 import QOU.MassTheory.TwoRowTwoColumnCollision
 import QOU.MassTheory.TwoTermTowerCounts
 import QOU.MassTheory.TypedGarsideElement
@@ -5630,6 +5656,7 @@ import QOU.Nuclear.BondNetworkCellTrace
 import QOU.Nuclear.BondNetworkFeedbackBound
 import QOU.Nuclear.BondNetworkReadout
 import QOU.Nuclear.BondNetworkTrace
+import QOU.Nuclear.BondShareReadingsClash
 import QOU.Nuclear.BondWordB10Characters
 import QOU.Nuclear.BondWordB10Descent
 import QOU.Nuclear.BondWordB10Kernels
@@ -5747,6 +5774,8 @@ import QOU.Nuclear.FccLatticeOtsukaAndTwoSidedBeta4
 import QOU.Nuclear.FccLayerOscillatorCount
 import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccOctahedralMoves
+import QOU.Nuclear.FccPairGroundState
+import QOU.Nuclear.FoldedSecondMoment
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
 import QOU.Nuclear.FiniteFiltrationBetaDecay
@@ -5948,10 +5977,14 @@ import QOU.Nuclear.NucleonSplitTwoScale
 import QOU.Nuclear.NucleusFlavourRankOneLedger
 import QOU.Nuclear.NucleusFlavourTerm
 import QOU.Nuclear.OctahedralCellTerm
+import QOU.Nuclear.OctahedralCavityAtSix
 import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
+import QOU.Nuclear.BraidingTraceForcesGibbs
+import QOU.Nuclear.LocalBondRuleBudget
+import QOU.Nuclear.ReciprocalReductionSymmetric
 import QOU.Nuclear.CorrelatedK4OccupancyAndSuperheavyShellBridge
 import QOU.Nuclear.CountEnergyMaps
 import QOU.Nuclear.EmissionPositive
@@ -6025,9 +6058,12 @@ import QOU.Nuclear.QuantumTraceFamilyCoth
 import QOU.Nuclear.QuantumTwoIdentity
 import QOU.Nuclear.QuarkWeightTrace
 import QOU.Nuclear.QuartetFromRankTwo
+import QOU.Nuclear.QuartetBondSumHalf
+import QOU.Nuclear.QuartetCellShareInvariant
 import QOU.Nuclear.QuartetK4Share
 import QOU.Nuclear.QuartetLoopHalf
 import QOU.Nuclear.QuartetSingletClosure
+import QOU.Nuclear.QuartetCellInvariant
 import QOU.Nuclear.QuasiSpinSeniorityStaggering
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
 import QOU.Nuclear.RProcessWaitingPointsBetaDelayedNeutronAndSahaEquilibriumBridge
@@ -6133,6 +6169,7 @@ import QOU.Nuclear.TracelessDifferenceEllipticity
 import QOU.Nuclear.TransferMatrixEdgeSignature
 import QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand
 import QOU.Nuclear.TransferMatrixNoSurfaceTerm
+import QOU.Nuclear.TritiumMirrorClosure
 import QOU.Nuclear.TritonAxialMecAndRow2BondEnergy
 import QOU.Nuclear.TurnbackTraceShare
 import QOU.Nuclear.TwoBodyIsovectorCount
@@ -6176,6 +6213,10 @@ import QOU.Nuclear.WritheNormalisation
 import QOU.Nuclear.YekutieliTrefoilDiscretization
 import QOU.Nuclear.ZeroRangeChannelWeights
 import QOU.Nuclear.Zeta4DescentCarrier
+import QOU.Nuclear.LayerSpacingExactLadder
+import QOU.Nuclear.LayerSpacingShellQuantum
+import QOU.Nuclear.ClockRateReebStep
+import QOU.Nuclear.IsospinChannelGapRate
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
 import QOU.Observations.AppendixSurreals
@@ -6276,6 +6317,10 @@ import QOU.Observations.SDPRegimeSwitch
 import QOU.Observations.SecondOrderAdditive
 import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
+import QOU.Observations.NucleusTritonMissingGenerator
+import QOU.Observations.HeckeNormalForm
+import QOU.Observations.ShellFillingNecessity
+import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
 import QOU.Observations.StandardPartOfUniverse
@@ -6457,6 +6502,7 @@ import QOU.StandardModel.BTestWeinbergRG
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 import QOU.StandardModel.BarEvenVertexConjugateMass
 import QOU.StandardModel.BaryonMagneticMomentsAndColemanGlashowBridge
+import QOU.StandardModel.BaryonModGroundHalfMassFloor
 import QOU.StandardModel.BekensteinKSSLandauerAndMargolusLevitinBridge
 import QOU.StandardModel.BetaTwoSectorMassAndFirstForbiddenUniqueBridge
 import QOU.StandardModel.BetaWordTraceSeparation
@@ -6491,6 +6537,7 @@ import QOU.StandardModel.CEvNSAndSolarMSWResonanceBridge
 import QOU.StandardModel.CKMRowUnitarityWTwoAndDSemileptonicBridge
 import QOU.StandardModel.CSGramKappaAlgebraic
 import QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment
+import QOU.StandardModel.CarrierSurfaceZeroMode
 import QOU.StandardModel.CabibboTwoSectorTexture
 import QOU.StandardModel.CarrierFibreSurfaceMassRatio
 import QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge
@@ -6733,6 +6780,7 @@ import QOU.StandardModel.HyperchargeBatteryReduction
 import QOU.StandardModel.HyperchargeCkmOneOrientationBit
 import QOU.StandardModel.HyperchargeClassInstances
 import QOU.StandardModel.HyperchargeFermatCubic
+import QOU.StandardModel.HyperchargeIsWritheDegeneracy
 import QOU.StandardModel.HyperchargeScaleNotAnomalyFixed
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.HyperchargeWittClass
@@ -6898,12 +6946,14 @@ import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PeskinTakeuchiSTUObliqueAnd4thGenBridge
 import QOU.StandardModel.PhotonBraidedConjecture
+import QOU.StandardModel.PhotonChargeCouplingObstruction
 import QOU.StandardModel.PhotonClass
 import QOU.StandardModel.PhotonElectronDuality
 import QOU.StandardModel.PhotonGaugeBlindReadout
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
+import QOU.StandardModel.PhotonOnNamedStrands
 import QOU.StandardModel.PrescribedCurrentEmission
 import QOU.StandardModel.QuadraticExtensionTriplet
 import QOU.StandardModel.LabelTradingOneSkein
@@ -8784,6 +8834,16 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBoundNonneg
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SquareIntegral
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.EnergyLe
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.Field
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.GlobalExistence
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.InnerFieldNonpos
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.Rotation
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.Unique
+import QOU.Transcendental.FluidDynamics.FiniteModeDiagonalExtraction
+import QOU.Transcendental.FluidDynamics.FiniteModeDiagonalExtraction.Pointwise
+import QOU.Transcendental.FluidDynamics.FiniteModeDiagonalExtraction.Uniform
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.BkmCriterion
@@ -15185,6 +15245,12 @@ import QOU.Transcendental.Nuclear.FccContinuumPressureRadius.RadialModeSwave
 import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
 import QOU.Transcendental.Nuclear.FccLatticeGreen
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
+import QOU.Transcendental.Nuclear.YukawaSecondMoment
+import QOU.Transcendental.Nuclear.FccPairEnergy
+import QOU.Transcendental.Nuclear.FccPairEnergy.Decay
+import QOU.Transcendental.Nuclear.FccPairEnergy.Origin
+import QOU.Transcendental.Nuclear.FccPairEnergy.Poisson
+import QOU.Transcendental.Nuclear.FccPairEnergy.Walk
 import QOU.Transcendental.Nuclear.FccPairMultipole
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
 import QOU.Transcendental.Nuclear.FiveTwoArgSector
@@ -16802,6 +16868,7 @@ import MathlibExt.BringSchottkyPolynomial
 import MathlibExt.BringTessellationCentres
 import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
+import MathlibExt.BraidedExteriorSelfDual
 import MathlibExt.NormalizerQuotient
 import MathlibExt.LinearTensorCategory
 import MathlibExt.LinearTensorFibre
@@ -17976,6 +18043,14 @@ import MathlibExt.TimeCommutator
 import MathlibExt.GammaZeroFiveQuotient
 import QOU.Transcendental.MathlibExt.StateAxis.AxisLineLe
 import MathlibExt.ImaginarySquareRoot
+import MathlibExt.AlgebraicBPST
+import MathlibExt.CommutingBraidPairs
+import MathlibExt.CrossingNotPointwise
+import MathlibExt.HaarForcesQuantumTwo
+import MathlibExt.InvariantConnectionForm
+import MathlibExt.InvariantFormsSimple
+import MathlibExt.LeastTraceVersusDegree
+import MathlibExt.PositiveWordTraceDegree
 import QOU.Transcendental.MathlibExt.StateAxis.Defs
 import QOU.Transcendental.MathlibExt.StateAxis.DiagBound
 import QOU.Transcendental.MathlibExt.StateAxis.DilogArg

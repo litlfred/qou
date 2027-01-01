@@ -183,6 +183,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table4-data.md:1 still contains no table, only the single sweep-artefact sentence 'The canonical values are rigorously evaluated via formal trace definitions.'"
+      },
+      {
+        "field_hash": {
+          "md": "a611e5c9745c",
+          "ts": "472c199e6938"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-restore3",
+          "version": "v1"
+        },
+        "reviewed_tree": "76fb96421662af041d1e90bd5447e825aed39bc7",
+        "notes": "Restored Table 4 performance summary grounded in the three live production witnesses (atomic-tr-m-mpfr-50dps-proton, tr-m-q-hecke-seminormal at 80 dps / 4.8 s / max rel err 9.85e-49, low-isotope-mass-table at 7 ms), replacing the 1-line stub."
       }
     ],
     "trap-superlative": [
@@ -217,6 +231,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table4-data.md:1 still consists solely of the unqualified claim 'The canonical values are rigorously evaluated via formal trace definitions.'"
+      },
+      {
+        "field_hash": {
+          "md": "a611e5c9745c",
+          "ts": "472c199e6938"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-restore3",
+          "version": "v1"
+        },
+        "reviewed_tree": "76fb96421662af041d1e90bd5447e825aed39bc7",
+        "notes": "Removed boilerplate 'rigorously evaluated via formal trace definitions'; precision floors, timings, and max discrepancy directly backed by the three cited live witnesses."
       }
     ]
   }
