@@ -1559,6 +1559,7 @@ import MathlibExt.InvariantTensor
 import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
+import MathlibExt.TangentAlgebraBoundary
 import MathlibExt.KLR.Grading
 import MathlibExt.KLR.LevelOneRelations
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
@@ -4831,7 +4832,6 @@ import QOU.Lichnerowicz.DolbeaultDiracSquare
 import QOU.Lichnerowicz.ReebClifford
 import QOU.LiftingDescent.AcyclicClasses
 import QOU.LiftingDescent.BBStratification
-import QOU.LiftingDescent.BraneBoundaryTangent
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
 import QOU.LiftingDescent.DilogSimplexIntegral
 import QOU.LiftingDescent.DeformationClasses

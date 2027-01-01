@@ -9,7 +9,7 @@ import Mathlib.Order.Disjoint
 
 `BraneBoundary.brane_boundary_structure_of_splitting` is the linear algebra of a split pair of
 linear maps. **Proposition** `prop:brane-boundary` is proved in
-`QOU.LiftingDescent.BraneBoundaryTangent`, for the tangent algebra and for endomorphisms. The
+`MathlibExt.TangentAlgebraBoundary`, for the tangent algebra and for endomorphisms. The
 codimension bound is a remark of the paper; here only `1 ≤ c → 2 ≤ 2 * c` is checked.
 
 An older statement with four properties (codimension, exceptional object, descent projection,

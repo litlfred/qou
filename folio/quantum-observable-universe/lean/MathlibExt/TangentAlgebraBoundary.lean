@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2027 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
 import Mathlib.CategoryTheory.Category.Basic
 import MathlibExt.TangentComonad
 
@@ -21,7 +25,7 @@ commutative ring `R`. The next level of the brane tower is the tangent algebra
 
 open CategoryTheory
 
-namespace QOU.Torsion.BraneBoundaryTangent
+namespace MathlibExt.TangentAlgebraBoundary
 
 section Kernel
 
@@ -153,4 +157,4 @@ theorem brane_boundary_properties (R A : Type*) [CommRing R] [CommRing A] [Algeb
   exact ⟨⟨isCompl_range_ker R A, ker_retr_ne_bot_iff R A, boundary_nonempty_iff R A⟩,
     proj_idem h, hr, fun φ => (hr φ).symm.trans (proj_eq_self_iff h φ), ascend_comp h⟩
 
-end QOU.Torsion.BraneBoundaryTangent
+end MathlibExt.TangentAlgebraBoundary
