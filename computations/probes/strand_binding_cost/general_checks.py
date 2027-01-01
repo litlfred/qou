@@ -57,3 +57,29 @@ print("2 weight of the dual strand, [k]^(2-k) times its weight read from itself:
 for k in (1, 2, 3, 4):
     assert zero((q - 1 / q) * sum(q ** -(2 * m + 1) for m in range(k)) - (1 - q ** (-2 * k)))
 print("3 first slot coefficient of the cut slot, 1 - q^(-2k): pass")
+
+# 4. degree three, two labels: D(a,b) from (1 - z1 z2) H(z1) H(z2); dimension of V_(a,b) is that of its dual V_(b,a)
+dim3 = lambda *m: P.qdim(tuple(r for r in m if r), 3) if any(m) else sp.Integer(1)
+S3 = dim3
+for a in range(4):
+    for b in range(4):
+        d = dim3(a + b, b)
+        assert zero(d - (S3(a) * S3(b) - (S3(a - 1) * S3(b - 1) if a and b else 0)))
+        assert zero(d - dim3(a + b, a))
+print("4 two labels at degree three, Pluecker term and duality: pass")
+
+# 5. mirror: x_1(1/q) = x_1(q) for G = (s0 s1^-1)^3 at k = 2, 3; for E = s0 s1 s0 at k = 2 only
+res = {(w, k): zero(x.subs(q, 1 / q) - x) for w in "GE" for k in (2, 3) for x in [P.x_one(P.WORDS[w], k)["x1"]]}
+assert res == {("G", 2): True, ("G", 3): True, ("E", 2): True, ("E", 3): False}
+print("5 mirror invariance of x_1:", res)
+
+# 6. Verma slot of sl_k at -rho graded by K_2rho: level sum times prod over positive roots of (q^ht - q^-ht) is 1
+for k in (2, 3, 4, 5):
+    hts = [j - i for i in range(k) for j in range(i + 1, k)]
+    lead = q ** -sum(hts)                          # (2 rho, rho) = sum of the heights
+    levels = lead / sp.prod([1 - q ** (-2 * m) for m in hts])
+    assert zero(levels * sp.prod([q ** m - q ** -m for m in hts]) - 1)
+    c2 = lambda n: 1 / sp.prod([q ** (n * m) - q ** (-n * m) for m in hts])
+    target = sp.prod([(q ** m + q ** -m) for m in hts])
+    assert zero(c2(1) / c2(2) - target)
+print("6 Verma slot, first coefficient 1 with the Weyl denominator as prefactor; second power sum 1/prod(q^ht + q^-ht): pass")

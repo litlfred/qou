@@ -4,9 +4,11 @@
 
 Research only. No page, ruled choice or production number changes. Nothing is compared with a measured value, and no choice is made by its number. Continues [the binding cost of a strand](2027-01-01-binding-cost-of-a-strand.md).
 
-**Answer.** Yes, there is one definition (section 5). The chart needs no choice and applies to every object. The colours are forced to the one-row tower by one requirement on independent strands plus the present formula at degree two. Seven choices stay free (section 6).
+**Answer.** Yes, there is one definition (section 5). The chart needs no choice and applies to every object. From degree three on, which colours are summed depends on which of two requirements is taken, and they exclude each other (sections 2 and 2a). At degree two both give the present formula. Seven choices stay free (section 6).
 
-Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
+The owner added, verbatim (relayed): "colors -> characters--> maybe not just one set"; "use shur-weyl on QOU pullback?"; "pullback to commring R", "or aether ring/vaccume ring". Sections 2a, 3a, 3b and 4a answer these.
+
+Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
 
 Notation: `Y` a strand of degree `k`, `L` a line, `[m]` the balanced quantum integer, `h = q − q⁻¹`, `p = q⁻¹`.
 
@@ -56,6 +58,50 @@ The Peter–Weyl weight `D²` depends on the object only, but its sum diverges.
 
 **Idle strands** (*Lean*, `cost_spectator`). Summing also over the colours of a strand on which the word does nothing multiplies the cost by the total weight of that strand. For a line the weight of `N` colours is `N` (`line_total_weight`), so the sum has no limit. Therefore **lines must not be summed over**, and the definition has to say which strands are coloured.
 
+## 2a. Colours with one number for each bound state
+
+A strand of degree `k` has the bound states `Λ¹Y, …, Λ^{k−1}Y`. Since `Λ^kY` is the unit, full columns drop out, and a simple object `V_l` is labelled by `l = (l_1, …, l_{k−1})`. Degree two has one number. Degree three has two, for `Y` and `Y* = Λ²Y`.
+
+**Rule.** Each simple object once, with weight `w_l = dim V_l / Π_i [k choose i]^{l_i}`. At `k = 2` this is the present `[j+1]/[2]^j`.
+
+- **The weight is fixed** by two conditions: weight per unit of dimension is multiplicative in the label, and every bound state has weight one. *Lean:* `cartan_weight_unique`.
+- **It belongs to the object.** It does not matter whether `V_l` is read from `Y` or from `Y*`. Passing to the dual reverses `l` and keeps the weight. The table of section 2 used the weight `1/[k]^{boxes}`, which fails this.
+- **Finite total** for real `q > 0` and `k ≥ 2`, including `q = 1`. At `k = 3` it is `(1 − [3]^{−2}) T²`, where `T` is the total of the one-row tower.
+- **A line** has no bound states, so its only colour is the unit and its total weight is `1`. The divergence of section 2 does not occur.
+- **Independent strands in a product** have pairs of labels, and the weights multiply.
+
+**The two rules rest on requirements that exclude each other from degree three on.**
+
+| requirement | one-row tower | every simple object once |
+|---|---|---|
+| present formula at degree two | yes | yes |
+| independence inside one strand type, (A) | **yes, and forced by it** | no |
+| colours closed under products and summands | no: `Y ⊗ Y` contains `Λ²Y` | **yes, and forced by it** |
+| same set of colours for `Y` and `Y*` | no: it exchanges `S(Y)` and `S(Y*)` | yes |
+| a line adds no infinite factor | no | yes |
+
+*Forced:* a set of colours closed under products and summands that contains `Y` contains every simple object, because the strand generates them (draft 22509).
+
+The second list uses only operations that exist inside one universe. (A) compares strands of different degrees, so it relates different universes. That is a reason to prefer the second rule for a cost defined on a universe. **This reverses my recommendation of the first round.** It is an argument, not a proof.
+
+**Effect on present numbers: none.** Every coloured strand in the present formula has degree two. Only a cost with `W` itself coloured would change.
+
+**The Plücker relation.** At degree three `dim V_(a+1,b+1) = S_{a+1}S_{b+1} − S_a S_b`, with `S_a = dim S^aY`. The subtracted term is the unit in `Y ⊗ Y*`. In the cost, with `z = 1/[3]` and `c(a,b) = f(x_(a,b)) − f(1)`:
+
+    Σ dim V_(a,b) z^{a+b} c(a,b) = Σ S_a S_b z^{a+b} ( c(a,b) − z² c(a+1,b+1) ).
+
+So it is the cost of two independent labels, minus what is counted twice. *Lean:* `plucker_dim`, `plucker_cost` (finite sums with a boundary).
+
+**Characters as a variable.** Put `C(t) = Σ_l (w_l / dim V_l) c_l χ_l(t)`, a class function on the torus of characters. The cost is `C` at the point `t = q^{2ρ}`, which defines the quantum dimension. By orthogonality of characters it is also the Weyl integral of `C` against `Σ_l dim V_l · χ_l*`. So summing over labels and integrating over characters give the same cost. Making the word itself depend on `t` would be a different definition; none is proposed.
+
+## 2b. Schur–Weyl as the source of the chart and the colours
+
+- **Chart.** In `Y^{⊗n}` the endomorphisms are the combinations of crossings, and `Y^{⊗n} = ⊕_μ V_μ ⊗ S_μ` over shapes with at most `k` rows. So the centre average is a combination of crossings, and `k` enters only through the dimensions `D_μ`. (On main: `prop:quantum-schur-weyl-duality`; inside a universe: draft 22509.)
+- **Colours.** `V_l` is the image of an idempotent `e_l` in `Y^{⊗|l|}`. A word coloured by `l` is the cabled word on `n|l|` copies of `Y`, cut by `e_l^{⊗n}`. No object outside the powers of `Y` is needed.
+- **Pullback.** The endomorphisms of `Y^{⊗n}` and their trace are the same in the universe of `Y` alone and in `U(D)`. The chart is unchanged by a trace-preserving isomorphism (*Lean*, `isCentreChart_map`). So the cost does not depend on the other strands or on the lines.
+- **Products.** For independent strands the commutant of `(Y ⊠ Y')^{⊗n}` is the product of the two, and charts multiply (*Lean*, `isChart_mul`).
+- **Column removal for every colour is still not proved.** Sliding `Λ³` through the three coloured strands does not work directly. In the crossing of two strands `S^{j−1}⊠Y`, one box passes over the neighbour's symmetric part and the other under it, so the slide leaves a full twist between a box and a neighbouring strand. The Howe-duality proof avoids this, because the determinant is a one-dimensional representation that commutes with the crossing up to a scalar.
+
 ## 3. The slot function
 
 - **The cut slot changes degree two.** With `f_k` the slot cut after `k` levels, `f(x) = f_k(x) + f(x q^{−2k})` (*Lean*: `slotCut_add`, for the products). So with the cut slot
@@ -64,7 +110,7 @@ The Peter–Weyl weight `D²` depends on the object only, but its sum diverges.
 
   The coefficient of `x` is `1` in `f` and `1 − q^{−2k}` in `f_k`. At degree two it becomes `1 − q⁻⁴`, so the present formula would change. The identity of K3 is real, but it gives no reason to prefer the cut slot. Nothing was changed.
 - **The full slot depends on the crossing only.** `E(x) = (1 + x p) E(x p²)` with `E(0) = 1` has one solution (*Lean*, `slot_unique`), and the degree does not appear. The cut slot obeys a shift equation in which the degree does appear (`slotCut_shift`).
-- **The Verma slot** agrees at degree two and changes with the degree. It rests on grading by `K_{2ρ}`.
+- **The Verma slot** agrees at degree two and changes with the degree. It rests on grading by `K_{2ρ}` (see section 3a).
 
 | requirement | full slot | cut slot | Verma slot |
 |---|---|---|---|
@@ -72,6 +118,46 @@ The Peter–Weyl weight `D²` depends on the object only, but its sum diverges.
 | same function for every degree | yes | no | **no** |
 
 So the full slot is forced by these two requirements together. The second is a premise. No requirement was found that derives it from the universe.
+
+## 3a. The Verma slot with all characters kept
+
+- **Levels.** `M(−ρ)` of `sl_k` has the weights `−ρ − Σ_α n_α α`, over positive roots. The slot product is `Π (1 + x t^{weight})`. It has `k − 1` character variables `t`, and **one** variable `x`.
+- **The chart gives one number** `x_l` for each colour, and `x` is the only place it can enter. The characters grade the levels; they are not further arguments for a chart. I found no second number and do not propose one.
+- **Evaluation.** To get a number, `t` must be given a value. The value `t = q^{2ρ}` is the element that defines the quantum trace, so it is not an extra choice once the trace is given. **This corrects section 2 of the first note,** which called this grading a choice. At `k = 2` it gives the present levels `q^{−(2m+1)}`.
+- **Prefactor.** The first coefficient is `1` if `h` is replaced by `Π_α (q^{ht α} − q^{−ht α})`, which is `h` at `k = 2`. The second normalised power sum is `1/Π_α (q^{ht α} + q^{−ht α})`, that is `1/[2]` at `k = 2` and `1/([2][4])` at `k = 3`.
+
+So two slot functions remain: the same one for every degree, fixed by the crossing; or the Verma one, fixed by the degree and the quantum trace. Both give the present function at degree two, and neither needs a further choice.
+
+## 3b. The ring, and where real numbers enter
+
+**Numerator and denominator.** With `m` a common multiple of the multiplicities `d_μ`, the chart is
+
+    x = m (Σ D_μ t_μ)² / ( [k]^n Σ D_μ t_μ² (m/d_μ) ),
+
+with no division inside (*Lean*, `chart_cleared`; `m = 2` for three strands at colour one). For a braid word the traces `t_μ` are Laurent polynomials in `q` once the scale of the crossing is divided out, so both parts lie in `ℤ[q, q⁻¹]` before the one division.
+
+- The numerator is the square of one closed diagram.
+- The denominator is a sum of squares over channels. I found no way to write it with closed diagrams of `w` alone and no division: the known central average over the Hecke basis weights each channel by its Schur element, not by `1/d_μ`. So its *value* lies in the ring, but a diagram for it is missing.
+- The idempotents need `[n]!` as a unit. The formula needs only the integers `d_μ`. So the formula makes sense over more rings than the centre average does.
+
+**Vacuum ring and aether ring.** Dimensions lie in the vacuum ring. Traces of crossings lie in the aether ring, where `q` is a root of `x² − δx + 1`. Let `b` exchange `q` and `q⁻¹`.
+
+- The mirror word has chart `b(x)` (*Lean*, `chart_bar`).
+- If a word and its mirror have the same channel traces, `b(x) = x` (*Lean*, `chart_bar_fixed`), so `x` is a fraction over the vacuum ring. The word `G` is such a case. `E` is fixed at degree two and not at degree three (exact check at colour one).
+- The slot function is the series `f(x) = Σ_n (−1)^{n−1} x^n / (n [n])`. Its coefficients are fixed by `b` (*Lean*, `slot_coeff`, `bar_qIntSym`). So, term by term, the cost of a word equal to its mirror lies over the vacuum ring with `n` and `[n]` inverted, and the mirror of any other word has the cost with `q` and `q⁻¹` exchanged.
+
+**Where real numbers enter.** Only in the last step, at two places.
+
+1. *The sum over colours.* As a power series in `q⁻¹` each weight starts with a non-zero constant at degree two, so the weights do not tend to zero in that sense. The sum needs a real value of `q`.
+2. *The slot series*, when a fraction `x` is put into it.
+
+Each colour is over a ring before that.
+
+**What fails at a root of unity.** The `[n]!` stop being units, some dimensions are zero, and the splitting fails. The formula can still be evaluated while `[k]^n`, the `d_μ` and the denominator are units, but it is then not the chart of a centre average. If a prime divides some `d_μ`, the formula fails as well.
+
+| holds over any commutative ring | needs a field and `q` not a root of unity |
+|---|---|
+| formula, products, held strands, duals, mirror, weights, Plücker relation, slot coefficients | splitting into channels, existence of the centre average, "every simple object once" |
 
 ## 4. Averaged letters on a product
 
@@ -84,11 +170,11 @@ So the full slot is forced by these two requirements together. The second is a p
 
 > **Data.** A universe built from strands `Y_a` of degree `k_a` and crossing parameter `q_a`, and lines. A *piece* is a word `w` on `n` copies of a product `X` of strands and lines, with each strand type of `X` marked *coloured* or *held*, and a central idempotent `e` of the held part, the *sector*.
 >
-> **Colours.** A tuple `j = (j_a)` over the coloured types. Each coloured `Y_a` is replaced by `S^{j_a} Y_a`. Lines are never coloured.
+> **Colours.** A tuple of labels, one for each coloured type. On the rule of section 2a the label of `Y_a` is `l = (l_1, …, l_{k_a−1})` and the strand is replaced by `V_l`. On the one-row rule it is one number `j`, and the strand is replaced by `S^jY_a`. Lines are never coloured.
 >
 > **Chart.** `x_j(w)` is the chart of section 1 on the sector `e`.
 >
-> **Weight.** `w_j = Π_a dim(S^{j_a} Y_a) / (dim Y_a)^{j_a}`.
+> **Weight.** The product over `a` of `dim V_l / Π_i [k_a choose i]^{l_i}`. On the one-row rule, `dim S^jY_a / [k_a]^j`.
 >
 > **Cost.** `M(w) = Σ_j w_j ( f(x_j(w)) − f(1) )`, with `f` the slot function of the crossing. The cost of a composite is the sum over its prime pieces.
 
@@ -109,10 +195,10 @@ In the last row `V` and `W` may have different `q`. Then it is not defined which
 |---|---|
 | chart of an object on a named sector | no choice; formula and invariance in Lean |
 | a line costs nothing and is not summed over | proved, Lean |
-| colours are one-row | proved from (A), (B) and degree two; (A) is a premise |
-| slot is the full one | forced by degree two and "same function for every degree"; the second is a premise |
+| colours from degree three on | one-row if (A) is required; every simple object once if colours must be closed under products and summands. Both are premises, and they exclude each other |
+| slot | the cut slot is excluded by degree two. The full slot if the function must be the same for every degree; the Verma slot if it must come from `M(−ρ)` of the strand's own degree |
 | **choice 1:** which strands are coloured and which held, and on which sector | fixed for hadrons by the definition; open for `V ⊠ W` |
-| **choice 2:** weight parameter `z = 1/dim Y` | fixed by "first colour has weight one" |
+| **choice 2:** weight per unit of dimension | fixed if it is multiplicative and every bound state has weight one |
 | **choice 3:** averaged letters | open; factor by factor if held strands must not change the cost |
 | **choice 4:** slot parameter `q` when coloured strands have different `q` | open, new |
 | **choice 5:** sign of the slot cost (N18) | unchanged |
@@ -121,8 +207,8 @@ In the last row `V` and `W` may have different `q`. Then it is not defined which
 
 ## 7. Questions for the owner
 
-1. **Independence.** Should the colours of two independent strands be independent, as in (A)? *Yes* makes the one-row tower the only rule at every degree. *No* leaves the sum over all simple objects possible from degree three on.
-2. **Slot.** Should the slot function depend only on the crossing, and be the same for every degree? *Yes* gives the present function everywhere. *No* leaves the Verma route open at degree three.
+1. **Colours from degree three on.** *One number for each bound state* (recommended): every simple object is counted once. It uses only operations inside one universe and treats `Y` and `Y*` alike. *One number only:* the one-row tower, forced if strands of different degree must have independent colours. The present numbers are the same either way.
+2. **Slot from degree three on.** *The same function for every degree:* it is fixed by the crossing. *The Verma function of the strand's degree:* it is fixed by `M(−ρ)` and the quantum trace. No recommendation: I found no requirement that decides. The present numbers are the same either way.
 3. **Held strands.** Must a strand that acts only by scalars leave the cost unchanged, for averaged letters too? *Yes* means the average is taken on `F` and the present numbers stand. *No* leaves the whole-crossing average open, which changes the cost of `p` and `n`.
 4. **`V ⊠ W`.** Is colour held, or are both strands coloured? *Held* gives the present formula on `V`. *Both* needs a rule for which `q` the slot uses.
 
@@ -138,4 +224,4 @@ Searched today; only search summaries were read, so none is quoted as a proof.
 
 - Existence of the centre average from the universe's own semisimplicity theorem (draft 22509), joined to `IsCentreAverage`.
 - Column removal for every colour.
-- Whether (A) and "same slot for every degree" follow from one axiom.
+- A requirement from the universe that decides between the two slot functions.
