@@ -171,8 +171,8 @@ mechanism fails to produce — is the neutron's own, by $24.02$ orders of
 magnitude (see the section above), so this candidate's obstacle still
 stands. The question: do decay widths (Γ for unstable particles — W, Z,
 top, resonances) correlate with the Im(q) needed to make Hecke
-representations describe their non-Hermitian dynamics? Most decay
-widths in the Standard Model have categorical interpretations open
+representations describe their non-Hermitian dynamics? Categorical
+interpretations of most Standard Model decay widths remain open
 in the QOU framework.
 
 **Obstacles to a current proof**
@@ -218,8 +218,8 @@ In the absence of an Im(q)-sensitive observable, the framework's
 canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
 - **Computationally simple**: real Hecke arithmetic, real
   $\mathrm{tr}_M$, real masses.
-- **Empirically sufficient**: all known mass observables fit
-  with real $q_0$ to the documented per-observable precision.
+- **Consistent with evaluated masses**: every mass observable evaluated in
+  the corpus uses real $q_0$ (to its documented per-observable residual).
 - **Structurally forced at the archimedean layer**. The zero-locus factorization derives
   $\mathrm{Im}(q_0) = 0$ from the reality of $\mathfrak{Q}_\beta$ on
   $\mathrm{Re}\,q > 1/2$, which contains the whole $\mathrm{Cal}_q$ admissible set.

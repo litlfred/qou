@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring and $q \in R^\times$. On $A = \mathcal{O}_q(\mathrm{SU}(2))$, with the relations of [the PBW basis](#prop:oq-su2-pbw-basis), the algebra maps $\Delta \colon A \to A \otimes_R A$ and $\varepsilon \colon A \to R$ with*
+*Let $R$ be a commutative ring and $q \in R^\times$. On $A = \mathcal{O}_q(\mathrm{SU}(2))$, with the defining relations of [the PBW presentation](#prop:oq-su2-pbw-basis), the algebra maps $\Delta \colon A \to A \otimes_R A$ and $\varepsilon \colon A \to R$ with*
 
 $$
   \Delta\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix} = \begin{pmatrix} \alpha\otimes\alpha + \beta\otimes\gamma & \alpha\otimes\beta + \beta\otimes\delta \\ \gamma\otimes\alpha + \delta\otimes\gamma & \gamma\otimes\beta + \delta\otimes\delta \end{pmatrix}, \qquad \varepsilon\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},

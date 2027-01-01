@@ -282,6 +282,23 @@
         },
         "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "1bf575d8e4b8",
+          "ts": "308fd03a8298",
+          "lean": "d1278f2a9dbe",
+          "lean_statement": "eb1740aecfd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling heisenberg-commutator-prop.lean :: QOU.ArchimedeanUniverse.heisenberg_commutator_relation: on R[X], posOp and momOp J u satisfy [momOp, posOp]_u = J * id and classical limit J * id at q = 1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ],
     "proof-rater-strategy-clarity": [

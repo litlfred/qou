@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:42:28.803854+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T03:16:07.800034+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "assertions": [
     {
       "name": "L1b_He3_on_closure_volume",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 34,
+  "durationMs": 28,
   "computation": "gap-a4-He3-residual-probe-perknot-rerun",
   "scriptFile": "gap_a4_He3_residual_probe_perknot_rerun.py",
-  "scriptHash": "ceb15d5be4cc",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "4750ee3300b6",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,13 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

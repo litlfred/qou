@@ -377,6 +377,23 @@
         },
         "reviewed_tree": "7940de33e3dedbef0f53e558242d0249ad0b4abb",
         "evidence": "Independent review 2026-12-25. Change is the rename Y -> Y_s in the plane, the formula Y_s=(lambda1+lambda2)/3 and the table header; values unchanged. Lean meson_octet_decomposition untouched and still matches. Non-blocking: the block says the formulas of prop:a2-from-three-strands 'apply verbatim', but that block still writes Y, not Y_s."
+      },
+      {
+        "field_hash": {
+          "md": "131022438c9d",
+          "ts": "fda39f4d3191",
+          "lean": "bec2418cb297",
+          "lean_statement": "70fb29dda7c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against folio/meqou-standard-model/eightfold-way/meson-octet-decomposition.lean :: meson_octet_decomposition: idempotent trace/coevaluation splitting in any k-linear category over [CommRing k] with unit d = e o c, rank-8 kernel on free rank-3 R-modules, SL(V)-stable ideal submodules I(V tensor V^*) cap ker e when 3 in R^x, SU(3) irreducibility, and U_q(sl_3) ideal-lattice decomposition I*ker e + J*im c when q, [3]_q in R^x.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

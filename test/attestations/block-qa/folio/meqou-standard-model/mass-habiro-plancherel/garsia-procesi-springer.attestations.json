@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "44b6790b31b8520e79349527468c882c3b4e1f0c",
         "evidence": "Compared with the Lean: ideal = tanisaki (Cond: csum c (n-|S|) < r + (n-|S|)); item 1 = GP.basis, GP.degBasis, GP.finrank_deg; item 2 = flagCount_eq; item 3 = GP.deg_eq_bot, gpTop_dual, finrank_top_deg; item 4 = gpTop_specht, springer_gp_ring (k any field, n! a unit). The cohomology identification is stated as cited and not part of the statement."
+      },
+      {
+        "field_hash": {
+          "md": "49208f679585",
+          "ts": "3653d8d446aa",
+          "lean": "e0581ddc513c",
+          "lean_statement": "bdeee8e005bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ]
   }

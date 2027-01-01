@@ -436,27 +436,29 @@ end ConventionDRing
 
 section ConventionD
 
-variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : K) ≠ 0)
+variable {K : Type*} [CommRing K] (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+  (h2 : IsUnit (2 : K))
 
 include hq hq2 h2
 
 omit hq2 h2 in
-private theorem rel_h : q * (q - q⁻¹) = q ^ 2 - 1 := by
-  rw [mul_sub, mul_inv_cancel₀ hq]; ring
+private theorem rel_h : q * (q - Ring.inverse q) = q ^ 2 - 1 := by
+  rw [mul_sub, Ring.mul_inverse_cancel q hq]; ring
 
 omit hq h2 in
-private theorem rel_z : (q ^ 2 + 1) * (q ^ 3 / (q ^ 2 + 1)) = q ^ 3 :=
-  mul_div_cancel₀ _ hq2
+private theorem rel_z : (q ^ 2 + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) = q ^ 3 := by
+  linear_combination q ^ 3 * Ring.mul_inverse_cancel _ hq2
 
 omit hq hq2 in
-private theorem rel_a : 2 * (-(q - q⁻¹) / 2) = -(q - q⁻¹) :=
-  mul_div_cancel₀ _ h2
+private theorem rel_a : 2 * (-(q - Ring.inverse q) * Ring.inverse (2 : K)) = -(q - Ring.inverse q) := by
+  linear_combination -(q - Ring.inverse q) * Ring.mul_inverse_cancel _ h2
 
 /-- The proton closed form with its denominator cleared, the form
 `AtomTracePoleOrderCleared.atomTrace_cleared` takes as its hypothesis `hp`
 (the polynomial factor is `AtomTracePoleOrderCleared.Gp`). -/
 theorem protonPoly_conventionD_cleared :
-    protonPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2) * (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)
+    protonPoly (q - Ring.inverse q) (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        (-(q - Ring.inverse q) * Ring.inverse (2 : K)) * (4 * q ^ 9 * (q ^ 2 + 1) ^ 2)
       = (q ^ 4 + 1) * (q ^ 18 - 3 * q ^ 16 + 7 * q ^ 14 - 8 * q ^ 12 + 10 * q ^ 10
           - 9 * q ^ 8 + 10 * q ^ 6 - 6 * q ^ 4 + 3 * q ^ 2 - 1) :=
   protonPoly_conventionD_clearedR (rel_h q hq) (rel_z q hq2) (rel_a q h2)
@@ -465,33 +467,43 @@ theorem protonPoly_conventionD_cleared :
 `AtomTracePoleOrderCleared.atomTrace_cleared`; the factor is
 `AtomTracePoleOrderCleared.Gn`). -/
 theorem neutronPoly_conventionD_cleared :
-    neutronPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2) * (4 * q ^ 9)
+    neutronPoly (q - Ring.inverse q) (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        (-(q - Ring.inverse q) * Ring.inverse (2 : K)) * (4 * q ^ 9)
       = (q ^ 4 + 1) * (q ^ 14 - 3 * q ^ 12 + 4 * q ^ 10 - 4 * q ^ 8 + 5 * q ^ 6
           - 4 * q ^ 4 + 3 * q ^ 2 - 1) :=
   neutronPoly_conventionD_clearedR (rel_h q hq) (rel_z q hq2) (rel_a q h2)
 
-/-- At `h = q − q⁻¹`, `z = q³/(q²+1)`, `a = −h/2`:
-`P_p = (q⁴+1)(q¹⁸ − 3q¹⁶ + 7q¹⁴ − 8q¹² + 10q¹⁰ − 9q⁸ + 10q⁶ − 6q⁴ + 3q² − 1) / (4q⁹(q²+1)²)`. -/
+/-- At `h = q − q⁻¹`, `z = q³·(q²+1)⁻¹`, `a = −h·2⁻¹`:
+`P_p = (q⁴+1)(q¹⁸ − 3q¹⁶ + 7q¹⁴ − 8q¹² + 10q¹⁰ − 9q⁸ + 10q⁶ − 6q⁴ + 3q² − 1) · (4q⁹(q²+1)²)⁻¹`. -/
 theorem protonPoly_conventionD :
-    protonPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2)
+    protonPoly (q - Ring.inverse q) (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        (-(q - Ring.inverse q) * Ring.inverse (2 : K))
       = (q ^ 4 + 1) * (q ^ 18 - 3 * q ^ 16 + 7 * q ^ 14 - 8 * q ^ 12 + 10 * q ^ 10
-          - 9 * q ^ 8 + 10 * q ^ 6 - 6 * q ^ 4 + 3 * q ^ 2 - 1) / (4 * q ^ 9 * (q ^ 2 + 1) ^ 2) := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  exact eq_div_of_mul_eq (mul_ne_zero (mul_ne_zero h4 (pow_ne_zero 9 hq)) (pow_ne_zero 2 hq2))
-    (protonPoly_conventionD_cleared q hq hq2 h2)
+          - 9 * q ^ 8 + 10 * q ^ 6 - 6 * q ^ 4 + 3 * q ^ 2 - 1)
+          * Ring.inverse (4 * q ^ 9 * (q ^ 2 + 1) ^ 2) := by
+  have h4 : IsUnit (4 : K) := by
+    rw [show (4 : K) = 2 * 2 by norm_num]; exact h2.mul h2
+  have hden : IsUnit (4 * q ^ 9 * (q ^ 2 + 1) ^ 2) := (h4.mul (hq.pow 9)).mul (hq2.pow 2)
+  have hcl := protonPoly_conventionD_cleared q hq hq2 h2
+  have hinv := Ring.mul_inverse_cancel _ hden
+  linear_combination Ring.inverse (4 * q ^ 9 * (q ^ 2 + 1) ^ 2) * hcl
+    - protonPoly (q - Ring.inverse q) (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        (-(q - Ring.inverse q) * Ring.inverse (2 : K)) * hinv
 
-/-- At convention D: `P_n = (q⁴+1)(q¹⁴ − 3q¹² + 4q¹⁰ − 4q⁸ + 5q⁶ − 4q⁴ + 3q² − 1) / (4q⁹)`. -/
+/-- At convention D: `P_n = (q⁴+1)(q¹⁴ − 3q¹² + 4q¹⁰ − 4q⁸ + 5q⁶ − 4q⁴ + 3q² − 1) · (4q⁹)⁻¹`. -/
 theorem neutronPoly_conventionD :
-    neutronPoly (q - q⁻¹) (q ^ 3 / (q ^ 2 + 1)) (-(q - q⁻¹) / 2)
+    neutronPoly (q - Ring.inverse q) (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        (-(q - Ring.inverse q) * Ring.inverse (2 : K))
       = (q ^ 4 + 1) * (q ^ 14 - 3 * q ^ 12 + 4 * q ^ 10 - 4 * q ^ 8 + 5 * q ^ 6
-          - 4 * q ^ 4 + 3 * q ^ 2 - 1) / (4 * q ^ 9) := by
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  exact eq_div_of_mul_eq (mul_ne_zero h4 (pow_ne_zero 9 hq))
-    (neutronPoly_conventionD_cleared q hq hq2 h2)
+          - 4 * q ^ 4 + 3 * q ^ 2 - 1) * Ring.inverse (4 * q ^ 9) := by
+  have h4 : IsUnit (4 : K) := by
+    rw [show (4 : K) = 2 * 2 by norm_num]; exact h2.mul h2
+  have hden : IsUnit (4 * q ^ 9) := h4.mul (hq.pow 9)
+  have hcl := neutronPoly_conventionD_cleared q hq hq2 h2
+  have hinv := Ring.mul_inverse_cancel _ hden
+  linear_combination Ring.inverse (4 * q ^ 9) * hcl
+    - neutronPoly (q - Ring.inverse q) (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        (-(q - Ring.inverse q) * Ring.inverse (2 : K)) * hinv
 
 end ConventionD
 

@@ -197,19 +197,19 @@ def main():
         "gap_is_sub_ppm",
         computed=mp.nstr(mp.fabs(gap_ppm), 30),
         expected="0.24",
-        tolerance=0.05,
+        tolerance="0.05",
         unit="ppm",
         source="m_p substrate identity gap",
     )
 
     wb.add_data("lean_uniqueness_ref", lean_uniqueness_ref("proton"))
 
-    wb.save()
+    wb.save({"q0Anchor": "muon"})
 
     print("=== PROTON ERROR ANATOMY (1 ppb target) ===")
     print()
     print(f"Gap: {gap_eV:.1f} eV = {gap_ppm:.4f} ppm")
-    print(f"dP/P = {float(dP_over_P):.6e}")
+    print(f"dP/P = {mp.nstr(dP_over_P, 7)}")
     print()
     print("Sub-factors: ALL EXACT at given q_0")
     print("  |tr_M| — Lean-proved")

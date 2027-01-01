@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-he4-two-row-dominance",
     "papers/meqou-standard-model/blocks/def-two-row-stratum",
     "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge",
-    "papers/meqou-standard-model/blocks/prop-macdonald-hook-telescope",
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope",
     "papers/meqou-geometry-and-mass/blocks/prop-convention-d-kills-antisymmetriser"
   ],
   "text": "he4-two-row-dominance-proof.md",

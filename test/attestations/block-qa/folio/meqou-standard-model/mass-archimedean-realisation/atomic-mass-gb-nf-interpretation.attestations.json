@@ -534,6 +534,21 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md:112 still states 'the formula demonstrates that rho_K is categorically self-determined and not an ad-hoc calibration scalar'.",
         "notes": "Cold re-review (qou-vstf Batch 13): pejorative negation-contrast remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "abb1370f072a",
+          "ts": "66c5378ec526"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Removed remaining negation-contrast heading ('The LO piece is not an ansatz.') and ensured rho_K is stated directly as a function of q_0 without pejorative contrast.",
+        "notes": "Wave 1 block-QA drain: removed negation-contrast."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -688,6 +703,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/atomic-mass-gb-nf-interpretation.md still retains 'Exact canonical derivation matching CODATA' (:10), 'The definitive resolution is the muon-anchored Hecke energy identity' (:99-100), 'a clean JSJ/q-CLT trace extrapolation' (:112), and '(muon-anchored) is the definitive structural mass form' (:120).",
         "notes": "Cold re-review (qou-vstf Batch 13): 'Exact'/'definitive' superlatives remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "abb1370f072a",
+          "ts": "66c5378ec526"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Confirmed no 'Exact canonical derivation matching CODATA', 'definitive', or 'clean' superlatives remain; trimmed 'exact constituent masses' to 'constituent masses' and removed em-dashes.",
+        "notes": "Wave 1 block-QA drain: removed remaining superlative phrasing."
       }
     ],
     "trap-nonspeakable": [

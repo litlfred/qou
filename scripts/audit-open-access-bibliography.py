@@ -57,7 +57,7 @@ CITE_RE_TS = re.compile(r"cites\s*:\s*\[([^\]]*)\]", re.S)
 CITE_RE_JLD = re.compile(r'"cites"\s*:\s*\[([^\]]*)\]', re.S)
 CITE_RE_REF = re.compile(r"--\s*Ref:\s*\[([^\]]+)\]")
 ARXIV_ID_RE = re.compile(
-    r"(?:arXiv[:/\s]+|arxiv\.org/(?:abs|pdf)/)"
+    r"(?:arXiv(?:\s+(?:preprint|e-?print|record))?[:/\s]+|arxiv\.org/(?:abs|pdf)/)"
     r"((?:[a-z-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\d+)?)",
     re.I,
 )
