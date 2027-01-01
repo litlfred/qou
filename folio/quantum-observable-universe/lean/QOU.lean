@@ -5361,6 +5361,7 @@ import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonConstantNoGo
 import QOU.MassTheory.ProtonStrandRigidity
 import QOU.MassTheory.PuncturedTorusBundleClass
+import QOU.MassTheory.PuncturedTorusBundleSharp
 import QOU.MassTheory.ProtonThreeColours
 import QOU.MassTheory.ProtonTraceNoGo
 import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge

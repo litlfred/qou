@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "485cf3555e55746b44e1177129e3343cf2862d7c",
         "evidence": "The authoring agent on 2027-01-01 compared the new part d with two_smul_mem_blochGroup (a = n + 2) after it compiled (standard axioms only): same rows, same torsion element t, same parity argument. Parts a, b, c kept their text apart from two sentences and keep the earlier independent review against raClass_mem_blochGroup_all, ra_nahm_integral_iff and ra_angleStructure. Part d had no independent review."
+      },
+      {
+        "field_hash": {
+          "md": "139fc0e53251",
+          "ts": "e7d964db40d3",
+          "lean": "f7bc5868151c",
+          "lean_statement": "9066b1d71799"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "43c581c792c996e9692b6957a82fd7859fb69270",
+        "evidence": "An independent review agent that did not write the page read it twice on 2027-01-01 against the Lean sources and recomputed the formulas; it did not rebuild the Lean, which the authoring agent compiled (standard axioms only). Parts a to d and the proof agree with raClass_mem_blochGroup_all, ra_nahm_integral_iff, ra_angleStructure and two_smul_mem_blochGroup, including a = 2. The first reading found a false comment (that the factor 2 can be removed for a = 4) with a counterexample over Q, now stated and proved in Lean as exists_not_mem_blochGroup. The second reading passed."
       }
     ]
   }

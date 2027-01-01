@@ -6,6 +6,8 @@ export default proposition({
   lean: { ref: "qou:QOU.Archimedean.ChargeFormBloch.charge_form_bloch_statement" },
   proofs: ["prf:charge-form-gives-a-bloch-class"],
   uses: [
+    "cor:figure-eight-bloch-class",
+    "thm:five-two-complement",
     "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class",
     "meqou-foundations:prop:pre-archimedean-five-two-bloch-class",
     "prop:pre-archimedean-pretzel-237-bloch-class",

@@ -5,8 +5,8 @@ import QOU.MassTheory.NeumannZagierBloch
 
 `RaLSymplectic.raClass_mem_blochGroup_all` gives `det B · ∑_i [z_i] ∈ B(F)` for the gluing rows of the
 once-punctured-torus bundle `RᵃL`, for `a ≥ 3`, with `det B = ±2(a − 2)`. The factor `a − 2` comes
-from solving the rows for `log (1 − z_i)`. It is not in the geometry of the rows. This file solves them for
-`log z_i − log (1 − z_i)` and finds the factor `2` for every `a ≥ 2`.
+from solving the rows for `log (1 − z_i)`. It is not in the geometry of the rows. This file writes
+`2 log z_i` in terms of `log (1 − z_j) − log z_j` and finds the factor `2` for every `a ≥ 2`.
 
 Write `e_j = log z_j` and `g_j = log (1 − z_j) − log z_j`. The rows become (`Rows`)
 

@@ -24,7 +24,7 @@ $$
 
 Let $R$ and $L$ be [as before](#prop:gluing-matrices-of-punctured-torus-bundles). The braid words $\sigma_0^4\sigma_1^{-1}$ and $\sigma_0^6\sigma_1^{-1}$, which represent the [muon](#meqou-standard-model:def:muon) and the [tau](#meqou-standard-model:def:tau-lepton), act on a torus with one puncture as $R^4L$ and $R^6L$. The bundles over the circle with these monodromies are triangulated by five and seven ideal tetrahedra. They are the bundles of the words themselves. They are not the bundles of [the connectors from the electron](#meqou-standard-model:prop:lepton-connector-monodromy), which are $RL$ (the figure-eight complement) and $R^3L$. For the tau the word matters: another word of the same link class can give another bundle.
 
-The equations above come from the gluing equations of [these triangulations](#prop:gluing-matrices-of-punctured-torus-bundles). For $R^6L$ the curve around the cusp differs from the one used there, since with that one no such $N$ exists. A program found the equations from the triangulation, and this step is not proved here. The result improves the factor $2$ of that proposition to $1$.
+The equations above come from the gluing equations of [these triangulations](#prop:gluing-matrices-of-punctured-torus-bundles). For $R^6L$ the curve around the cusp differs from the one used there, since with that one no such $N$ exists. A program found the equations from the triangulation, and this step is not proved here. For these shapes the result improves the factor $2$ of that proposition to $1$.
 
 Over $\mathbb C$ one root of each polynomial, $u \approx 0.191 - 0.509i$ in (a) and $u \approx 0.188 - 0.459i$ in (b), gives shapes that all have a positive imaginary part. These are the shapes of the hyperbolic structure.
 

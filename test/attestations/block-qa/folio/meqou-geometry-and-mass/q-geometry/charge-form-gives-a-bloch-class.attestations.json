@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "7b160e1202e7457fe7391ade1597f4d3f4ddd7f2",
         "evidence": "The authoring agent on 2027-01-01 compared statement and proof with charge_form_bloch_statement after it compiled (standard axioms only). Parts a, b, c are its conjuncts smul_chargeClass_mem, wedge_eq_zero_iff and fig8_case, fiveTwo_case, pretzel_case; the charges and forms in the table are those of one and pretzel. Lean shows b through the pairing identity and the minors, the text through a basis. The twist-knot example in the commentary was checked by hand against prop:bloch-class-of-twist-knots and is not in the Lean statement. There was no independent review."
+      },
+      {
+        "field_hash": {
+          "md": "3d2f5ff53dd9",
+          "ts": "1c57c5ba2b2a",
+          "lean": "1a752cdbe36c",
+          "lean_statement": "fbd5e45cd8f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "43c581c792c996e9692b6957a82fd7859fb69270",
+        "evidence": "An independent review agent that did not write the page read it twice on 2027-01-01 against the Lean sources and recomputed the formulas; it did not rebuild the Lean, which the authoring agent compiled (standard axioms only). Statement and proof agree with charge_form_bloch_statement. Commentary fixed after the first reading: the ring version is cited, and the classes of the complements are told apart from the table entries. After the second reading the clause that selects the complex roots was added as it proposed; that clause was not read again."
       }
     ]
   }

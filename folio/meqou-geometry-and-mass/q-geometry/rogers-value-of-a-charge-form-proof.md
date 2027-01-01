@@ -6,7 +6,7 @@ So all partial derivatives are zero exactly when the equations hold. This is the
 
 *(b)* We have $e^{w_a} = z_a$ and $e^{f_a} = \pm(1 - z_a)$, so $w_a$ and $f_a$ are logarithms of $z_a$ and $1 - z_a$ up to sign. By (a) they satisfy the equations of the charge form, in the additive group $\mathbb C$. The calculation in [the previous proof](#prf:charge-form-gives-a-bloch-class) uses only an additive group, so it applies with the logarithms in place of the units: $\sum_as_a\,w_a\wedge f_a = 0$ in $\bigwedge^2_{\mathbb Z}\mathbb C$. This is the condition for the extended Bloch group.
 
-The Rogers dilogarithm of one term is
+Since $e^{w_a} = z_a$ exactly, and not only up to sign, the Rogers dilogarithm of one term is
 $$
   \mathrm{Li}_2(z_a) + w_a\log(1 - z_a) - \frac{w_af_a}2 - \frac{\pi^2}6
   = \mathrm{Li}_2(z_a) - c_aw_a + \frac{w_af_a}2 - \frac{\pi^2}6 \pmod{\pi^2},
