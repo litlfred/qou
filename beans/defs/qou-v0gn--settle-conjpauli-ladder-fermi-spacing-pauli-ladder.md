@@ -2,13 +2,21 @@
 # qou-v0gn
 $schema: bean/1.0.0
 title: 'Settle conj:pauli-ladder-fermi-spacing: Pauli-ladder spacing at the radius-law Fermi energy'
+<<<<<<< HEAD
 status: in-progress
+=======
+status: todo
+>>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
 type: task
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:43:09Z
+<<<<<<< HEAD
 updated_at: 2027-01-01T17:20:00Z
+=======
+updated_at: 2027-01-01T05:05:00Z
+>>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
 parent: qou-dtg3
 targets:
     - 'conj:pauli-ladder-fermi-spacing'
@@ -58,8 +66,11 @@ Audit: docs/audits/2026-12-25-layer-spacing-exact-ladder.md (branch claude/h1e0-
 - Merged: `MathlibExt/HistoryLattice.lean`, `MathlibExt/CompositeBoost.lean`, `docs/audits/2026-12-27-nucleon-motion-from-n64.md`. Also PR #20352 (empty site) and #20404 (boost-covariant datum).
 - Result, conditional on N64 and on "one of the five coordinates is time" (owner tap 03:02:13Z): a slow nucleon has energy E0 + p^2/(2M), at distances long against the N64 spacing.
 - Open: the motion at distances near the N64 spacing (needs the binding force), the ratio of the nucleon spacing to the N64 spacing (d = 2a fails the boost relation, as a comparison), and that the nucleon exists as a pole. This bean stays open.
+<<<<<<< HEAD
 
 
 ## 2027-01-01 claimed (thread "Derive the missing strong binding", epic qou-dtg3 drain)
 
 Claimed by the h1e0 thread (session https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd) on the coordinator's hand-off. Plan: prove, refute or sort under the owner ruling of 2027-01-01 (relabelling rule, PR #22398). Real open questions stay conjectures; a math PR waits on the owner's tap.
+=======
+>>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

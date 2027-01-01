@@ -64,5 +64,8 @@ Findings, owner answers and the edit list: `beans/notes/qou-brv0-bring-consisten
 ## 2027-01-01: pairing, Dirac operator and Stokes in ribbons
 
 Owner: "can we show illustration of frobenius pairing as braid? and how things like dual work with it / also want to see twisted dirac operator as a braid operator / also can we see stokes thereom as braid diagrtam". A page of 14 cards was sent, same style as the braid relations. Sources on main: def:frobenius-pairing, def:snake-identity, exchange rule (1) of def:quantum-universe, prop:braiding-dirac-twist-defect, def:categorical-dirac-operator, prop:module-connection-twist, prop:time-difference-by-parts, discrete Stokes as "a matrix moves across the pairing as its transpose". Not on main as a statement: non-abelian Stokes in the braid group, s1 s2 s2 s1 = (s1 s1)(s1^-1 s2 s2 s1), and its reading as D^2 for X against Y tensor Z. Candidate for a small proposition.
+<<<<<<< HEAD
 
 **2027-01-01.** Diagram arrows now leave vertically from level dots; cap arrows end in an arch, cup arrows in an open cup. The pairing/Dirac/Stokes page has the full twisted Dirac operator q^-1 N + (1-q^-1)(P + iota(a)), and two cards for its source: the connection as first-order part of the frame coaction, and the one-sided Leibniz rule with its crossing.
+=======
+>>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))

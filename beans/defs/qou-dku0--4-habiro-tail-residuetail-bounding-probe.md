@@ -2,7 +2,11 @@
 # qou-dku0
 $schema: bean/1.0.0
 title: 4₁ Habiro-tail residue↔tail bounding probe
+<<<<<<< HEAD
 status: scrapped
+=======
+status: todo
+>>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
 type: task
 priority: normal
 tags:
@@ -30,6 +34,9 @@ No change. The latest note above points at batch PR #8257, which is still open a
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+<<<<<<< HEAD
 
 ## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
 **Superseded.** The bean bounded the 4₁ Habiro tail as a step toward the 4₁ volume conjecture. That conjecture is proved sorry-free on main by the positivity squeeze (`QOU/Transcendental/BraidKnotOctonion/FigureEightVolume`, `tendsto_log_kashaev_vol`), which needs no tail bound. The Round 73 identity was a free-variable telescoping identity. Nothing open remains on the volume-conjecture path. Reopen only if a Habiro-tail estimate is wanted for its own sake.
+=======
+>>>>>>> 719e0927ce3 (beans: qou-frv1 drain verdicts (2szo done, qsns scrapped, fl4t done, mo1n answered, thmb settled, d8as re-scoped))
