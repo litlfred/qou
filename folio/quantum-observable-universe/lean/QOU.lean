@@ -8765,6 +8765,9 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBoundNonneg
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SquareIntegral
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
+import QOU.Transcendental.FluidDynamics.FiniteModeDiagonalExtraction
+import QOU.Transcendental.FluidDynamics.FiniteModeDiagonalExtraction.Pointwise
+import QOU.Transcendental.FluidDynamics.FiniteModeDiagonalExtraction.Uniform
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.BkmCriterion
