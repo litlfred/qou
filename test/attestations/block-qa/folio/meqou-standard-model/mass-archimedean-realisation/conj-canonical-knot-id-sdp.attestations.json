@@ -656,6 +656,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-canonical-knot-id-sdp.md:5 still states 'The reduced-form SDP verifier confirms the assignments at the constituent level.' immediately after listing finitude and SDP search bounds as open verification requirements.",
         "notes": "Cold re-review (qou-vstf Batch 13): 'confirms the assignments' overclaim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "87c2031b2a8e",
+          "ts": "2ce721300ae5",
+          "lean": "ad14f1e1f28d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated conj-canonical-knot-id-sdp.md:5: scoped the reduced-form SDP check to feasibility and uniqueness on the restricted finite candidate set rather than contradicting the listed open verification requirements."
       }
     ],
     "trap-nonspeakable": [

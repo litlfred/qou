@@ -107,9 +107,23 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import Decimal
 from fractions import Fraction as F
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
+
+
+def _frac_dec(r: F) -> Decimal:
+    return Decimal(r.numerator) / Decimal(r.denominator)
 
 import mpmath as mp
 
@@ -197,7 +211,7 @@ def main() -> int:
 
     ratios = [abs(F(lam[n + 1], lam[n])) for n in range(1, 11) if lam[n]]
     print("  RESULT 2  |lambda_(n+1)/lambda_n| is LINEAR in n -> factorial divergence:")
-    print("            " + ", ".join(f"{float(r):.1f}" for r in ratios))
+    print("            " + ", ".join(f"{_frac_dec(r):.1f}" for r in ratios))
     print()
 
     print("  RESULT 3  terms at the substrate, and the optimal-truncation floor")
@@ -255,11 +269,11 @@ def main() -> int:
     )
     wb.add_assertion(
         name="series_is_factorially_divergent",
-        computed=str(int(float(ratios[-1]) > 3 * float(ratios[0]))),
+        computed=str(int(ratios[-1] > 3 * ratios[0])),
         expected="1", tolerance=0,
         source=(
             "|lambda_(n+1)/lambda_n| grows LINEARLY in n ("
-            + ", ".join(f"{float(r):.1f}" for r in ratios[:6])
+            + ", ".join(f"{_frac_dec(r):.1f}" for r in ratios[:6])
             + ", ...), the signature of n! growth. So the expansion at q=1 is "
             "asymptotic, not convergent."
         ),

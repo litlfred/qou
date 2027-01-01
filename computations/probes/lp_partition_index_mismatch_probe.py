@@ -41,9 +41,15 @@ scope-(a); no fit; nothing wired; no c_k; L2 unchanged. Gap qou-sv7h OPEN.
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "substrate"))
@@ -80,9 +86,9 @@ def main() -> int:
         ps = [tuple(p) for p in partitions_of(n)]
         dims = [partition_dimension(p) for p in ps]
         blocks.append({"n": n, "n_partitions": len(ps),
-                       "n_constraints_in_LP": math.factorial(n),
+                       "n_constraints_in_LP": _factorial(n),
                        "dims": dims, "sum_d_squared": sum(d * d for d in dims)})
-        print(f"     n={n}: LP has {math.factorial(n):>3} constraints (NF basis),"
+        print(f"     n={n}: LP has {_factorial(n):>3} constraints (NF basis),"
               f" {len(ps):>2} partitions;  d^2 = {[d*d for d in dims]}"
               f"  sum = {sum(d*d for d in dims)}")
     check("sum of d_lambda^2 = n!, so constraints group into partition blocks",

@@ -285,7 +285,7 @@ def main() -> int:
         )
         .add_assertion(
             name="zero_phi_q_markov_q_zeta_within_one_percent",
-            computed=float(n_sub_one_pct),
+            computed=n_sub_one_pct + 0.0,
             expected=0.0,
             tolerance=0.5,
             unit=(
@@ -305,23 +305,23 @@ def main() -> int:
     out = builder.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Substrate q = {float(q):.10f}")
-    print(f"Target π²/720 = {float(pi_sq_720):.8e}")
+    print(f"Substrate q = {mp.nstr(q, 11)}")
+    print(f"Target π²/720 = {mp.nstr(pi_sq_720, 9)}")
     print()
     print("─── Φ_q evaluations ───")
-    print(f"  Φ_q(1)       = {float(phi_q_at_1):.10e}")
-    print(f"  Φ_q(q^{{1/2}}) = {float(phi_q_at_qhalf):.10e}")
-    print(f"  Φ_q(q^{{-1}}) = {float(phi_q_at_q_inv):.10e}")
-    print(f"  log Φ_q(1)   = {float(log_phi_q_at_1):.10e}")
+    print(f"  Φ_q(1)       = {mp.nstr(phi_q_at_1, 11)}")
+    print(f"  Φ_q(q^{{1/2}}) = {mp.nstr(phi_q_at_qhalf, 11)}")
+    print(f"  Φ_q(q^{{-1}}) = {mp.nstr(phi_q_at_q_inv, 11)}")
+    print(f"  log Φ_q(1)   = {mp.nstr(log_phi_q_at_1, 11)}")
     print()
     print("─── Markov parameters ───")
-    print(f"  z_M^v1 = 1/[2]_{{q^½}}    = {float(z_M_v1):.10e}")
-    print(f"  z_M^v2 = q^½ + q^{{-½}}  = {float(z_M_v2):.10e}")
-    print(f"  z_M^v3 = 1/[2]_q         = {float(z_M_v3):.10e}")
+    print(f"  z_M^v1 = 1/[2]_{{q^½}}    = {mp.nstr(z_M_v1, 11)}")
+    print(f"  z_M^v2 = q^½ + q^{{-½}}  = {mp.nstr(z_M_v2, 11)}")
+    print(f"  z_M^v3 = 1/[2]_q         = {mp.nstr(z_M_v3, 11)}")
     print()
     print(f"─── Extended q-zeta ───")
-    print(f"  Heine ζ_q(-3)  = {float(heine_neg3):.10e}")
-    print(f"  Tsumura-style  = {float(tsumura_neg3):.10e}")
+    print(f"  Heine ζ_q(-3)  = {mp.nstr(heine_neg3, 11)}")
+    print(f"  Tsumura-style  = {mp.nstr(tsumura_neg3, 11)}")
     print()
     print("─── Best geometry-multiplied (× π²/6) ───")
     print(f"  form: {best_geom['form']}")

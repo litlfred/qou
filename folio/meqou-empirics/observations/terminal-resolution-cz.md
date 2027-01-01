@@ -1,4 +1,4 @@
-The archimedean realization ([$\mathbb{C}$-quantum observable universe](#meqou-foundations:ex:c-quantum-observable-universe)) assigns mass values to knot configurations. The :refterm[quantum Planck constant]{#meqou-foundations:quantum-planck-constant} evaluates to
+The archimedean realization ([archimedean quantum universe](#meqou-foundations:ex:c-quantum-universe) equipped with a Frobenius [invariant integral](#meqou-foundations:def:quantum-universe) on $A$) assigns mass values to knot configurations. The :refterm[quantum Planck constant]{#meqou-foundations:quantum-planck-constant} evaluates to
 
 $$
   \hbar_q(p) = 1 - q(p)^{-1}.

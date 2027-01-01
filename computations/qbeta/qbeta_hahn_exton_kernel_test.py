@@ -90,25 +90,26 @@ def main() -> int:
     r2_emp = C_EMP[3] / C_EMP[2]          # = 2
     r3_emp = C_EMP[4] / C_EMP[3]          # ≈ 0.4858
 
+    from decimal import Decimal
     print("=" * 78)
     print("Q_β c_k — Hahn–Exton trivial-kernel identification test")
     print("=" * 78)
-    print(f"  q₀ = {float(q):.10f}")
-    print(f"  empirical ratios: r_2 = c_3/c_2 = {float(r2_emp):+.6f}   "
-          f"r_3 = c_4/c_3 = {float(r3_emp):+.6f}\n")
+    print(f"  q₀ = {mp.nstr(q, 11)}")
+    print(f"  empirical ratios: r_2 = c_3/c_2 = {Decimal(mp.nstr(r2_emp, 20)):+.6f}   "
+          f"r_3 = c_4/c_3 = {Decimal(mp.nstr(r3_emp, 20)):+.6f}\n")
 
     # ── Level A: q₀ forbidden gap for r_2 ──
     gap_hi = q**2 / (q**3 - 1)            # achievable r_2 ∈ (−∞,0) ∪ (gap_hi, ∞)
     in_gap = mp.mpf(0) < r2_emp < gap_hi
     print("Level A — substrate anchor q₀ (real ν):")
-    print(f"  Hahn–Exton r_2 achievable range: (−∞, 0) ∪ ({float(gap_hi):.6f}, ∞)")
-    print(f"  forbidden gap: (0, {float(gap_hi):.6f})")
-    print(f"  r_2^emp = {float(r2_emp):+.6f}  →  "
+    print(f"  Hahn–Exton r_2 achievable range: (−∞, 0) ∪ ({Decimal(mp.nstr(gap_hi, 20)):.6f}, ∞)")
+    print(f"  forbidden gap: (0, {Decimal(mp.nstr(gap_hi, 20)):.6f})")
+    print(f"  r_2^emp = {Decimal(mp.nstr(r2_emp, 20)):+.6f}  →  "
           f"{'IN forbidden gap ⇒ NO real ν' if in_gap else 'reachable'}")
     # the ν that would be needed (shows q^{ν+3} < 0, impossible)
     # r_2 = −q²/[(1−q³)(1−q^{ν+3})]  ⇒  1−q^{ν+3} = −q²/[r_2 (1−q³)]
     q_nu3_needed = 1 - (-q**2 / (r2_emp * (1 - q**3)))
-    print(f"  solving r_2(q₀,ν)=r_2^emp ⇒ q^(ν+3) = {float(q_nu3_needed):+.6f} "
+    print(f"  solving r_2(q₀,ν)=r_2^emp ⇒ q^(ν+3) = {Decimal(mp.nstr(q_nu3_needed, 20)):+.6f} "
           f"({'NEGATIVE — impossible for real ν' if q_nu3_needed <= 0 else 'ok'})\n")
 
     # ── Level B: q=1 shadow, pin ν from r_2, predict r_3 ──
@@ -118,10 +119,10 @@ def main() -> int:
     rel_B = (r3_shadow_pred - r3_emp) / r3_emp
     sign_flip_B = (r3_shadow_pred < 0) != (r3_emp < 0)
     print("Level B — q=1 classical-Bessel shadow (pin ν from r_2, predict r_3):")
-    print(f"  ν pinned by ρ_2 = r_2^emp:  ν = {float(nu_pin):+.6f}")
-    print(f"  predicted r_3 shadow ρ_3 = {float(r3_shadow_pred):+.6f}  vs  "
-          f"r_3^emp = {float(r3_emp):+.6f}")
-    print(f"  rel err = {float(rel_B):+.3e}  "
+    print(f"  ν pinned by ρ_2 = r_2^emp:  ν = {Decimal(mp.nstr(nu_pin, 20)):+.6f}")
+    print(f"  predicted r_3 shadow ρ_3 = {Decimal(mp.nstr(r3_shadow_pred, 20)):+.6f}  vs  "
+          f"r_3^emp = {Decimal(mp.nstr(r3_emp, 20)):+.6f}")
+    print(f"  rel err = {mp.nstr(rel_B, 4)}  "
           f"{'(SIGN FLIP)' if sign_flip_B else ''}\n")
 
     refuted_A = bool(in_gap)
@@ -129,14 +130,14 @@ def main() -> int:
     verdict = (
         "REFUTED — trivial-kernel Hahn–Exton identification excluded at BOTH "
         "levels. "
-        f"Level A: r_2^emp = {float(r2_emp):+.4f} lies in the structurally "
-        f"forbidden gap (0, {float(gap_hi):.4f}) of the Hahn–Exton ratio at q₀ — "
-        f"reproducing it would require q^(ν+3) = {float(q_nu3_needed):+.4f} < 0, "
+        f"Level A: r_2^emp = {Decimal(mp.nstr(r2_emp, 20)):+.4f} lies in the structurally "
+        f"forbidden gap (0, {Decimal(mp.nstr(gap_hi, 20)):.4f}) of the Hahn–Exton ratio at q₀ — "
+        f"reproducing it would require q^(ν+3) = {Decimal(mp.nstr(q_nu3_needed, 20)):+.4f} < 0, "
         f"impossible for real ν. "
-        f"Level B: pinning ν = {float(nu_pin):.4f} from the q=1 shadow r_2 and "
-        f"predicting r_3 gives {float(r3_shadow_pred):+.4f} vs empirical "
-        f"{float(r3_emp):+.4f} ({'sign-flipped, ' if sign_flip_B else ''}"
-        f"rel err {float(rel_B):.1%}). "
+        f"Level B: pinning ν = {Decimal(mp.nstr(nu_pin, 20)):.4f} from the q=1 shadow r_2 and "
+        f"predicting r_3 gives {Decimal(mp.nstr(r3_shadow_pred, 20)):+.4f} vs empirical "
+        f"{Decimal(mp.nstr(r3_emp, 20)):+.4f} ({'sign-flipped, ' if sign_flip_B else ''}"
+        f"rel err {Decimal(mp.nstr(rel_B, 20)):.1%}). "
         "CONCLUSION: the bare Hahn–Exton ratio is NOT the Q_β kernel — a "
         "NON-trivial kernel R(q,ξ) is required (consistent with the OPEN-keystone "
         "status in the registry). Recorded as refuted class C14 (trivial-kernel "

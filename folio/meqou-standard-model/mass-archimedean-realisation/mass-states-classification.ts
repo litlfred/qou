@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mass-states-classification",
-  title: "States on the $K_0$-valued mass, classified by their forcing axiom",
+  title: "States on the $K_0$-valued binding cost, classified by their forcing axiom",
   lean: { ref: "qou:QOU.MTower.SuqStates.multiplicative_state_forced", validation: "validated" },
   uses: [],
   tags: ["mass-tower", "quantum-group", "markov-trace", "hecke-algebra"],

@@ -1,4 +1,4 @@
-The QOU framework relies on a single free parameter: the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$. Every observable quantity (masses, couplings, decay rates, and causal structure) is a function of $q$ alone. Independent classes of measurements each restrict $q$ to a narrow range. These ranges overlap, rendering $q$ overdetermined.
+Within the three-calibration discipline, the dimensionless :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$ governs the dimensionless observables (mass ratios, bare couplings, and decay-rate scaling) once the dimensional anchors are fixed. Independent classes of measurements each restrict $q$ to a narrow range. These ranges overlap, rendering $q$ overdetermined.
 
 **Consistency window.**
 
@@ -8,7 +8,7 @@ $$
 
 See [Table 1](#tbl:substrate-consistency-window-table1-data).
 
-Three independent sectors of physics, strong (mass ratios), electromagnetic (fine structure constant) and weak (:refterm[beta decay]{#meqou-standard-model:beta-decay-skein}), all point to the same $q$. The entire Standard Model parameter space collapses to a single point in the consistency window.
+Three independent sectors of physics, strong (mass ratios), electromagnetic (fine structure constant) and weak (:refterm[beta decay]{#meqou-standard-model:beta-decay-skein}), all point to the same $q$. These three independent determinations overlap inside the narrow window $[1.109, 1.112]$.
 
 **Derived quantities within the window.**
 

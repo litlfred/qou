@@ -41,7 +41,7 @@ Status:
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
+from decimal import Decimal
 import sys
 import warnings
 from pathlib import Path
@@ -56,6 +56,10 @@ from q_parameter import Q_MP as Q0, HA_MP
 import mpmath as mp
 from _precision import set_compute_dps, fmt
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 from experimental_constants import M_E_MEV
 from witness_base import WitnessBuilder
 
@@ -138,8 +142,8 @@ def main():
     print("DERIVATION OF ρ_F(D) = 1 · m_e")
     print("=" * 78)
     print(f"  Z = {Z}, N = {N}, A = {A}")
-    print(f"  q_0 = {float(Q0):.10f}")
-    print(f"  H_A = q_0 - 1/q_0 = {float(H_A_VAL):.10f}")
+    print(f"  q_0 = {_d(Q0):.10f}")
+    print(f"  H_A = q_0 - 1/q_0 = {_d(HA_MP):.10f}")
     print(f"  [2]_q/2 = (q + 1/q)/2 = {mp.nstr((Q0 + 1/Q0)/2, 11)}")
     print()
 
@@ -181,7 +185,7 @@ def main():
     _q2 = Q0 ** 2
     w_sym_f = _q2 / (_q2 ** 2 + 4 * _q2 + 1)
     w_alt_f = w_sym_f
-    assert abs(w_sym_f - float(w_sym)) < 1e-15 and abs(w_alt_f - float(w_alt)) < 1e-15
+    assert abs(w_sym_f - mp.mpf(str(w_sym))) < mp.mpf("1e-15") and abs(w_alt_f - mp.mpf(str(w_alt))) < mp.mpf("1e-15")
     contrib_sym = w_sym_f * chi_sym
     contrib_alt = w_alt_f * chi_alt
     ratio_alt_over_sym = (abs(contrib_alt) / abs(contrib_sym)

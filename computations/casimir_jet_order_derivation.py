@@ -236,8 +236,8 @@ def main() -> int:
     out = builder.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Target energy prefactor π²/720 = {float(pi_sq_720):.10e}")
-    print(f"Target force prefactor π²/240 = {float(pi_sq_240):.10e}")
+    print(f"Target energy prefactor π²/720 = {mp.nstr(pi_sq_720, 11)}")
+    print(f"Target force prefactor π²/240 = {mp.nstr(pi_sq_240, 11)}")
     print()
     print("─── Prefactor at three q values (jet-rank-0 derivation) ───")
     for r in results:

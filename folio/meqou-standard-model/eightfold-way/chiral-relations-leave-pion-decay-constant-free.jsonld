@@ -20,8 +20,11 @@
     "papers/meqou-standard-model/blocks/prf-chiral-relations-leave-pion-decay-constant-free"
   ],
   "cites": [
+    "references/goldberger-treiman1958",
     "references/ericson-weise1988",
     "references/gellmannoakesrenner1968",
+    "references/witten1979-u1",
+    "references/veneziano1979",
     "references/gasser-leutwyler-1985",
     "references/weinberg1967-sum-rules",
     "references/kawarabayashi-suzuki1966",

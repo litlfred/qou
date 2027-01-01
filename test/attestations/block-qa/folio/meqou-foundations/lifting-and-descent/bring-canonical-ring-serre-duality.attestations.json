@@ -54,6 +54,23 @@
         },
         "reviewed_tree": "6163ee507e5b90eddb2313ea21779b468b0d7a4b",
         "evidence": "Re-read after the second reader's two clauses: the theorem now also states the negative powers and the uniqueness of the trace on every level; it states every item of the page, and the narrative proof follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "7390d8c04550",
+          "ts": "bc47640720b5",
+          "lean": "310c3d2a0d61",
+          "lean_statement": "e5f600c3680d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against CompactQuantumMetrics/BringCanonicalRing/Statement.lean :: bring_canonical_ring_serre_duality over [CommRing k] (IsUnit (10 : k)): free rank-1 differential generator eta on D_+(x_4) (x_4 = 1) with Vandermonde differentials, graded canonical-ring isomorphism BringRing k ~= CanonicalRing k, and Serre residue duality H^1(B, omega^{1-n}) ~= Hom_k(H^0(B, omega^n), k).",
+        "notes": "Named principal open locus D_+(x_4) (x_4 = 1) in item 1 (qou-x2v3 Wave 4, issue #22430)."
       }
     ]
   }

@@ -687,6 +687,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.md still retains 'serves as the cleanest illustration' (:2), 'lives strictly in the aether ring R' (:36), and 'no other archimedean image is admissible' (:82, plus 'realises on 4 strands' on :10 for a B_3 word).",
         "notes": "Cold re-review (qou-vstf Batch 13): unqualified superlatives ('cleanest illustration', 'lives strictly', 'no other ... admissible') remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "b57c944bb539",
+          "ts": "508101a4987a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Removed 'cleanest illustration'/'lives strictly'/'no other archimedean image is admissible' overclaims and fixed braid strand count from 4 to 3 for sigma_1 sigma_2^{-1} sigma_1 sigma_2^{-1}."
       }
     ],
     "trap-nonspeakable": [

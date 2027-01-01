@@ -5,11 +5,11 @@ basis encodes all interaction pairings, and its inverse
 $G^{-1}$ gives the explicit dual construction
 $K^\vee = \sum_{i,j} c_i (G^{-1})_{ij} b_j$.
 
-> **$G$ is singular on $H_3$ — read $G^{-1}$ on the
-> Temperley–Lieb quotient.** Writing $G^{-1}$ on all of $H_3(q)$
+> **$G$ is singular on $H_3$: read $G^{-1}$ on the
+> Temperley--Lieb quotient.** Writing $G^{-1}$ on all of $H_3(q)$
 > presupposes $\det G \neq 0$. At the Markov parameter $z = q^3/(q^2+1)$, the relation $z(q^2+1) = q^3$ forces
 > $y_{(1^3)} = 0$ identically, so the $(1^3)$ block **is** the radical of the trace
-> form, $\det G = 0$ — not "numerically singular", zero — and no inverse exists on $H_3(q)$; at $n = 3$ the corank is $1$.
+> form, $\det G = 0$ identically (not merely numerically singular), and no inverse exists on $H_3(q)$; at $n = 3$ the corank is $1$.
 >
 > The Frobenius structure itself is not lost, only relocated: the radical is a
 > two-sided ideal, so $\mathrm{tr}_M$ descends to
@@ -45,21 +45,7 @@ factor of 3.0.
 
 **Operator identification via the dual**
 
-The Frobenius dual
-([Frobenius dual $K^\vee$ in $H_3(q)$](#def:frobenius-dual-h3)) exactly
-identifies each basis element with its corresponding knot operator.
-
-**Proposition (operator identification).**
-*For each NF basis element $b_k$, the pairing of $b_k^\vee$
-with the knot operators $\beta(T_{m,n})$ satisfies:*
-
-See [Table 2](#tbl:frobenius-gram-matrix-table2-data).
-
-*Each basis element pairs maximally with exactly one knot
-operator (the operator whose braid word contains that element).
-The dual $e^{-\vee}$ of the basis element $e^- = \sigma_0\sigma_1\sigma_0$ pairs
-with $T_{2,3}$ (trefoil) with coefficient $1$: the Frobenius dual selects
-the trefoil operator for $e^-$.*
+[Table 2](#tbl:frobenius-gram-matrix-table2-data) lists the pairings of each Frobenius dual $b_k^\vee$ ([Frobenius dual $K^\vee$ in $H_3(q)$](#def:frobenius-dual-h3)) with the knot operators $\beta(T_{m,n})$. Each basis element pairs maximally with the knot operator whose braid word contains it; in particular, the dual $e^{-\vee}$ of $e^- = \sigma_0\sigma_1\sigma_0$ pairs with the trefoil $T_{2,3}$ with coefficient $1$.
 
 **Annihilation identity (symbolic)**
 

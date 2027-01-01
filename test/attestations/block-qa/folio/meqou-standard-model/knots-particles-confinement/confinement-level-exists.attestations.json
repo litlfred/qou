@@ -246,6 +246,23 @@
         "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
         "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
         "notes": "Three parts (bound by m, least index with no term above, trace carried at or below) match the three conjuncts of confinement_level_exists."
+      },
+      {
+        "field_hash": {
+          "md": "938dfe0760d6",
+          "ts": "c51db89bb0ca",
+          "lean": "c36727f186cc",
+          "lean_statement": "6898250e903c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling confinement-level-exists.lean :: QOU.HeckeTL.BlockEnergyLevel.confinement_level_exists over [CommRing R]: for any Hecke element Tw in A, Tw lies in top blockFiltration m and admits a unique minimal ConfinementLevel L.level <= m carrying all nonzero block trace terms.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "proof-rater-strategy-clarity": [

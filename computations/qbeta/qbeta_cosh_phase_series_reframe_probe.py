@@ -74,7 +74,13 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+import re
+from decimal import Decimal
 from mpmath import mp, mpf, sqrt, cos, fabs  # noqa: E402
+
+
+def _fmt_sci(val: mpf, spec: str) -> str:
+    return re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(Decimal(mp.nstr(val, 20)), spec))
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 from q_parameter import q_at, q_muon_at  # noqa: E402
@@ -138,7 +144,7 @@ def main() -> int:
     print(f"    muon   Φ_2 = {fmt(phi2_m)[:18]}")
     swing_phi2 = fabs(phi2_p - phi2_m)
     print(f"    cross-anchor swing |ΔΦ_2| = {fmt(swing_phi2)[:14]}  "
-          f"(rel {float(swing_phi2/fabs(phi2_p)):.4f})")
+          f"(rel {Decimal(mp.nstr(swing_phi2 / fabs(phi2_p), 20)):.4f})")
     print()
 
     # Round-trip consistency: does cos(Φ_1 u + Φ_2 u²) reproduce c_2, c_3?
@@ -146,9 +152,9 @@ def main() -> int:
     c2_err = fabs(c2_rt_p - c2)
     c3_err_ppm = fabs(c3_rt_p - c3_p) / fabs(c3_p) * mpf(10) ** 6
     print(f"  Round-trip (proton): cos(Φ_1 u + Φ_2 u²) →")
-    print(f"    c_2 = {float(c2_rt_p):+.8f} (target -1, err {float(c2_err):.2e})")
-    print(f"    c_3 = {float(c3_rt_p):+.8f} (target {float(c3_p):.6f}, "
-          f"err {float(c3_err_ppm):.2e} ppm)")
+    print(f"    c_2 = {Decimal(mp.nstr(c2_rt_p, 20)):+.8f} (target -1, err {_fmt_sci(c2_err, '.2e')})")
+    print(f"    c_3 = {Decimal(mp.nstr(c3_rt_p, 20)):+.8f} (target {Decimal(mp.nstr(c3_p, 20)):.6f}, "
+          f"err {_fmt_sci(c3_err_ppm, '.2e')} ppm)")
     rt_ok = c2_err < mpf("1e-6") and c3_err_ppm < mpf("1e3")
     print(f"    consistency: {'CONFIRMED' if rt_ok else 'FAILED'}")
     print()
@@ -215,15 +221,18 @@ def main() -> int:
     # Invariants
     wb.add_assertion(
         "phi1_equals_sqrt2_from_proved_c2",
-        computed=phi1_p, expected=SQRT2, tolerance=1e-12,
+        computed=phi1_p, expected=SQRT2, tolerance="1e-12",
         source="Φ_1 = √(−2·c_2) with c_2 = −1 (Lean-proved) ⇒ Φ_1 = √2 exactly.",
     )
     wb.add_assertion(
         "phase_roundtrip_reproduces_c3",
         computed=1 if c3_err_ppm < mpf("1e3") else 0, expected=1,
-        source=f"cos(Φ_1 u+Φ_2 u²) reproduces c_3 to {float(c3_err_ppm):.2e} ppm.",
+        source=f"cos(Φ_1 u+Φ_2 u²) reproduces c_3 to {_fmt_sci(c3_err_ppm, '.2e')} ppm.",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "extracts cross-anchor phase coefficients Phi_1 and Phi_2 at both q_proton (q_at) and q_muon (q_muon_at)",
+    })
     print()
     print(f"  Witness: qbeta-cosh-phase-series-reframe-probe.witness.json")
     return 0

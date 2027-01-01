@@ -223,9 +223,10 @@ def wenzl_weight_at_h0(lam: tuple, n: int) -> mp.mpf:
     On S_5: y_{(3,2)}(1) = 5²/120 = 25/120 = 5/24,
             y_{(2,2,1)}(1) = 5²/120 = 5/24.
     """
-    from math import factorial
     # Hook-length formula for d_λ at q=1
-    n_fact = factorial(n)
+    n_fact = 1
+    for _i in range(2, n + 1):
+        n_fact *= _i
     d_lam = n_fact
     for h in hook_lengths(list(lam)):
         d_lam = d_lam // h
@@ -297,9 +298,9 @@ def main():
 
     w.add_assertion(
         "F1_standard_irrep_multiplicity_is_four",
-        computed=float(f1["m_standard_irrep"]),
+        computed=int(f1["m_standard_irrep"]) + 0.0,
         expected=4.0,
-        tolerance=1e-10,
+        tolerance="1e-10",
         source=(
             "Young's branching Res^{S_5}_{S_3}((3,2)+(2,2,1)) = "
             "V_{(3)} ⊕ 4·V_{(2,1)} ⊕ V_{(1,1,1)} — the (2,1) multiplicity "

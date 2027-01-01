@@ -38,6 +38,23 @@
         },
         "reviewed_tree": "1b76772b59d84492717b85c061e5043863ab8685",
         "evidence": "lean.ref names one theorem that states every item of the page, read conjunct by conjunct against the statement; compiled from source with axioms propext, Classical.choice, Quot.sound only. The narrative proof establishes the same items."
+      },
+      {
+        "field_hash": {
+          "md": "6597da21f1a4",
+          "ts": "fa0a97c4b16d",
+          "lean": "ac0685c05ce0",
+          "lean_statement": "86a761bf9fbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/TLAlgebra/Statements.lean :: exceptional_algebras_local_modules over [CommRing K] at k = 10 (E_6) and k = 28 (E_8): Dynkin-vertex indecomposable A-modules M_c with End_A(M_c) = K and Hom_A(M_c, M_d) = 0 (c != d), split generation, and classification of local modules at the arm endpoints.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }
