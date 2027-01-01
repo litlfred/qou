@@ -1,0 +1,3 @@
+*Let $n \ge 1$. If the braided exterior cube of $M(-1)$ is nonzero in depth $n$ at a value $q$ that is not a root of unity, then $q$ is an algebraic unit: a root of a polynomial with integer coefficients whose leading and constant coefficients are $\pm 1$. In particular, for every rational $q \ne 0, \pm 1$ and every transcendental $q$, the cube $\Lambda^3_\sigma M(-1)$ vanishes in every depth.*
+
+So the countable set $Z$ of [the fixed-$q$ remark](#rem:verma-cube-fixed-q-exceptions) consists of algebraic units. This decides every rational value of $q$. It does not decide an irrational algebraic unit, and it does not by itself decide the value $q_0$ used in production, which is a real number and not known to be rational.

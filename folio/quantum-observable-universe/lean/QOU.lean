@@ -1935,6 +1935,11 @@ import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
 import MathlibExt.AskeyWilsonTridiagonal
 import MathlibExt.QRacahJacobiData
+import MathlibExt.UnitEndsNoRationalRoot
+import MathlibExt.LowestTermRecurrence
+import MathlibExt.QRacahCoeffLeads
+import MathlibExt.DetLowestTerm
+import MathlibExt.QRacahBlockLead
 import MathlibExt.SlotLevelLogCluster
 import MathlibExt.HeckeLineDegree
 import MathlibExt.VacuumLevelPolynomial
