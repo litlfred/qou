@@ -40,6 +40,22 @@
         },
         "reviewed_tree": "b01123c65c138fdabe088afa4110b1b828706b05",
         "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "b56894f78c2f",
+          "ts": "4491479918eb"
+        },
+        "result": "pass",
+        "evidence": "Three items, three conjuncts, over any preadditive category with the two biproducts; composition is written in the other order in Lean. The Weitzenboeck-Lichnerowicz remark is cited and outside the Lean.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T22:53:03.000Z",
+        "reviewed_sha": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

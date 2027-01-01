@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "951608bdf44f88756d035ac47c8740345fc253ab",
         "evidence": "Independent review agent, 2026-12-26 (third round, after sign and scope fixes): variation formula, sign of the subtracted term, Hessian on the null Killing fibre and both directions rederived; fieldEquation_iff proves the pointwise algebra, compiles, axioms propext and Quot.sound; the rest is stated as outside Lean."
+      },
+      {
+        "field_hash": {
+          "md": "38ce43032cf7",
+          "ts": "60f69f55fd10"
+        },
+        "result": "pass",
+        "evidence": "The Lean is the pointwise linear algebra, given g(K,K) = 0, T(K,K) = 0 and G(K,K) a unit. The variation formula, the vanishing of the Hessian on (K,K), the positivity of Ric(K,K) (cited), and the step from every point to a constant F are in the page's proof only. The author note says the Lean is pointwise.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T22:53:03.000Z",
+        "reviewed_sha": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
