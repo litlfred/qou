@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:33:49Z",
- "generatedBy": "preview-index.yml run 53209672513",
+ "generatedAt": "2027-01-01T22:36:58Z",
+ "generatedBy": "preview-index.yml run 53210075912",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,90 @@
  },
  "prs": [
   {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "0369ad29c23b3c4b657ab26019d08230b8164a10",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T22:36:37Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22547,
+   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b3176ae94700dbcf4b4084fe0af6cc3ff0810e6e",
+   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:34:52Z",
+   "createdAt": "2027-01-01T18:37:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 21533,
+   "title": "tnz6 b12: split the punctured-torus bundle citations (owner-approved)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0939116c80c04857e5eb1a3aec89c4e6eb5f2ea1",
+   "branch": "claude/strangle-tnz6-b12",
+   "updatedAt": "2027-01-01T22:34:44Z",
+   "createdAt": "2026-12-29T11:03:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "e92308c89eff4747ab655fcd039a51d4e8e5375d",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T22:34:19Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22670,
+   "title": "Kaon\u2013pion: the addend is a reading; \u03b5_EM = 1 from the charge-only premise",
+   "stage": "ready",
+   "labels": [],
+   "head": "c3c92c42dd5253b7dc91b0140fa3e0d81fee7ae7",
+   "branch": "claude/kaon-pion-em-readings-2027-01-01",
+   "updatedAt": "2027-01-01T22:34:12Z",
+   "createdAt": "2027-01-01T22:34:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22652,
+   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3ff4bbb92141858777a056b95facf505b121dd89",
+   "branch": "claude/growth-and-vertex-2027-01-01",
+   "updatedAt": "2027-01-01T22:33:44Z",
+   "createdAt": "2027-01-01T22:03:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22626,
    "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
    "stage": "ready",
@@ -124,33 +208,6 @@
    }
   },
   {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "457a6d8969238758e42437bb288d019895154f6f",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T22:31:44Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 20430,
-   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
-   "stage": "ready",
-   "labels": [],
-   "head": "c00889bca85488b8a64265b16997abe5f35bda45",
-   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
-   "updatedAt": "2027-01-01T22:31:38Z",
-   "createdAt": "2026-12-27T04:15:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22518,
    "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
    "stage": "ready",
@@ -176,21 +233,6 @@
    "createdAt": "2027-01-01T22:29:57Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "e9540d9472f404b68eb84bd9991e7b765883c0c9",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:29:06Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
   },
   {
    "number": 22610,
@@ -286,32 +328,6 @@
    }
   },
   {
-   "number": 22652,
-   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5a913d0be4488c93d798dda5584d0812e4a4f795",
-   "branch": "claude/growth-and-vertex-2027-01-01",
-   "updatedAt": "2027-01-01T22:23:55Z",
-   "createdAt": "2027-01-01T22:03:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22602,
-   "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "fade9910ac2a1f508f354177eb3d70e9f2cbd981",
-   "branch": "claude/exposition-a5-networks-to-braids-2027-01-01",
-   "updatedAt": "2027-01-01T22:22:57Z",
-   "createdAt": "2027-01-01T20:25:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22664,
    "title": "One wording for four points the paper told two ways (text for the owner)",
    "stage": "draft",
@@ -380,21 +396,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22508,
-   "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
-   "stage": "ready",
-   "labels": [],
-   "head": "4a888bb2b34d028599cf81babbe442128a75eb9e",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-01T22:11:49Z",
-   "createdAt": "2027-01-01T16:49:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
@@ -495,18 +496,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
-  },
-  {
-   "number": 21533,
-   "title": "tnz6 b12: split the punctured-torus bundle citations (owner-approved)",
-   "stage": "ready",
-   "labels": [],
-   "head": "e3c5a1d5db61dfc1b6bb013226d5a5cca3a85d52",
-   "branch": "claude/strangle-tnz6-b12",
-   "updatedAt": "2027-01-01T20:27:29Z",
-   "createdAt": "2026-12-29T11:03:37Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22592,
@@ -686,27 +675,6 @@
    "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
    "updatedAt": "2027-01-01T18:51:08Z",
    "createdAt": "2027-01-01T18:40:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22547,
-   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
-   "stage": "ready",
-   "labels": [],
-   "head": "53f4fcf17422c4f72eb92536e430213cffb2bbf5",
-   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:50:35Z",
-   "createdAt": "2027-01-01T18:37:18Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
