@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T22:52:51.954795+00:00",
-  "commitSha": "6b2d16671e795f293d6b1dd4af8a98bd6779d12b",
+  "computedAt": "2027-01-01T22:59:10.271681+00:00",
+  "commitSha": "e749f86304d7217a44b0e237fc5a24dfcbb5c776",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "68e27f91c8d0",
-  "scriptCommitSha": "6b2d16671e795f293d6b1dd4af8a98bd6779d12b",
+  "scriptHash": "e7b79135c869",
+  "scriptCommitSha": "e749f86304d7217a44b0e237fc5a24dfcbb5c776",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1567,7 +1567,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
         "basis_excerpt": "This definition records a choice of the model",
-        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also conj:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also rem:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "depends_on": [
           {
             "row": "tau_n_outer",
