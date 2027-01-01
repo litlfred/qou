@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2026-12-23T16:59:27Z
+updated_at: 2027-01-01T03:34:01Z
 parent: b9cj
 ---
 
@@ -28,3 +28,17 @@ Triage verdicts:
 - gb-depth-period-correspondence B
 - stokes-dt-bps-bridge X
 Working the R and P items cheapest first. No change lands without an owner card. The beans on open conjectures stay open.
+
+## 2027-01-01 lot claimed and triaged: filtration worker (https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj)
+Owner 2027-01-01, relayed by swarm manager #2: "then drain math conjecture backlog". Lot of ten; branch claude/conjecture-backlog-filtration-lot-2027-01-01. Verdicts (P provable, R false or not well posed, D done, S mathematics + physical reading, B blocked, X external):
+- gs-residue-at-root-existence R (not well posed: the specialisation of u and which quantum dilogarithm are not fixed; for u = q the element is 0 in the Habiro ring and both parts are empty). True part: ev_zeta is defined on the Habiro ring (proved).
+- gs-spectral-decomposition-existence R (not well posed: the terms lie in different rings Z[zeta_l], the level l = 0 has no root, reality is not shown) + B on the item above. True part: the cutoff at the confinement level (proved).
+- e-infinity-page-identifications R (not well posed: "correlate strictly", the pages E_infinity^{p,*}(T_w) and the pairing are not defined; the Lean context is inhabited at 0). Its recorded reason for demotion cites conj:jet-prefix-gb-filtration, which is now the definition def:jet-prefix-block-idempotent.
+- two-filtration-bridge-general B (missing: a realisation map intertwining the Goldman involution with orientation reversal, H-match, and a non-vanishing; the boxed formula is a definition by cases).
+- crystal-basis-resolves-mass-tower-open-problems R (not a mathematical statement: a claim that three problems reduce to finite computations; belongs in a remark).
+- terms-2-6-higher-operations S (item 2 defines Term 6 as a residue sum, an identification; item 1 is a reading) + B on gs-residue.
+- hook-weight-derivation S (mathematics: w_[2,2](4) = ([4]/[2])^2/[4]!, value 1/6 at q = 1, in Lean as a definition; reading: that -w/2 is the coefficient of Phi_4 in the four-channel formula, conditional on conj:shell-transition-knot).
+- tau-M-asymptotic-rep-theory R (not well posed: tr_M^{V_lambda} at single wrap and alpha_lambda are not defined; with free rung coefficients the ladder product fits any series with constant term 1, so its only content is the N = 1 envelope). True part: the three proved rows of its table.
+- vertex-algebra-presentation R (QUO-1 and QUO-2 are not relations in a free algebra; with only the Hecke, braid and far-commutation relations among the sigma's the action on tensor powers of a rank-2 fundamental object is not faithful for n >= 3: the q-antisymmetriser on three strands acts as zero). True statement: the Temperley–Lieb quotient acts faithfully at generic q (cited).
+- vertex-algebra-jet-presentation R (same obstruction at each level) + B on the plain presentation.
+No P in this lot. Working the R items cheapest first; no wording, kind or retirement changes without an owner card. Beans on these conjectures stay open.
