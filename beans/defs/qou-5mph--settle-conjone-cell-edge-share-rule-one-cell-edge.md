@@ -2,7 +2,7 @@
 # qou-5mph
 $schema: bean/1.0.0
 title: 'Settle conj:one-cell-edge-share-rule: One-cell-edge share rule'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -26,3 +26,5 @@ Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/cod
 
 ## 2027-01-01 verdict
 The rule is a choice: it becomes `def:one-cell-edge-share-rule`, with the proved `prop:edge-share-closed-tetrahedron`. In https://github.com/litlfred/qou/pull/22523 (owner card tap 17:26Z, "Yes, all three"). Close when that PR lands.
+
+**2027-01-01 22:01Z.** PR #22523 merged. Closed.

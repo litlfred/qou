@@ -2,7 +2,7 @@
 # qou-z5p7
 $schema: bean/1.0.0
 title: 'Settle conj:colour-fidelity-bond-premise: The colour-fidelity bond premise'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -25,3 +25,5 @@ Correction: the block is still on main, as `ident:colour-fidelity-bond-premise` 
 
 ## 2027-01-01 verdict
 Refuted by its own text. Page goes to the Recycle Bin in https://github.com/litlfred/qou/pull/22523 (owner card tap 17:26Z, "Yes, all three"; fsh-guts 5f4cb47eae). Close when that PR lands.
+
+**2027-01-01 22:01Z.** PR #22523 merged. Closed.
