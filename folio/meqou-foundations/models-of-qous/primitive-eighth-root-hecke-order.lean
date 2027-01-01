@@ -51,8 +51,6 @@ the witness is consumed) instantiates it.
 
 namespace QOU.BraidKnot.Zeta8Witness
 
-open scoped Classical
-
 variable {R : Type*} [Field R] {ζ : R}
 
 /-- The q-Pochhammer symbol `(q; q)_m = Π_{k=1..m} (1 − q^k)`. -/
@@ -112,7 +110,7 @@ theorem hecke_eigenvalues (σ : R) (h : (σ - ζ) * (σ + ζ⁻¹) = 0) :
   · right; linear_combination h2
 
 /-- The quantum integer `[n]_q = (q^n − q^(−n)) / (q − q^(−1))`. -/
-noncomputable def qInt (q : R) (n : ℕ) : R :=
+def qInt [DecidableEq R] (q : R) (n : ℕ) : R :=
   if q = q⁻¹ then (n : R) else (q ^ n - q ^ (-(n : ℤ))) / (q - q⁻¹)
 
 /-- **Bridge to the canonical singular-locus-guarded bracket.**
@@ -122,14 +120,16 @@ The guard here is written `q = q⁻¹`, which is the same locus as
 the one-sided `qIntBalCl`.  That matters in this file specifically: the roots of
 unity it works with sit exactly where the balanced denominator degenerates, so
 which guard is in force is not a formality here. -/
-theorem qInt_eq_canonical (q : R) (n : ℕ) :
+theorem qInt_eq_canonical [DecidableEq R] (q : R) (n : ℕ) :
     qInt q n = QOU.QInteger.qIntBalClSing q n := by
   unfold qInt QOU.QInteger.qIntBalClSing
-  rw [← sub_eq_zero (a := q) (b := q⁻¹)]
-  split_ifs with h
-  · rfl
-  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg,
-      zpow_natCast, inv_pow, div_eq_mul_inv]
+  by_cases h : q = q⁻¹
+  · have hsub : q - q⁻¹ = 0 := sub_eq_zero.mpr h
+    rw [ite_cond_eq_true _ _ (eq_true h), ite_cond_eq_true _ _ (eq_true hsub)]
+  · have hsub : q - q⁻¹ ≠ 0 := mt sub_eq_zero.mp h
+    rw [ite_cond_eq_false _ _ (eq_false h), ite_cond_eq_false _ _ (eq_false hsub)]
+    simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg, zpow_natCast,
+      inv_pow, div_eq_mul_inv]
 
 /-- **Identity (3): `[4]_q = 0` at `q = ζ`** (first vanishing quantum
     integer).
@@ -138,7 +138,7 @@ theorem qInt_eq_canonical (q : R) (n : ℕ) :
     consequently the numerator `q^4 - q^(-4)` vanishes while the denominator is
     nonzero. The vanishing `[4]_q = 0` is the Wenzl projector boundary
     for the level-`k = 2` SU(2) Verlinde truncation. -/
-theorem qInt_four_eq_zero (hζ : IsPrimitiveRoot ζ 8) : qInt ζ 4 = 0 := by
+theorem qInt_four_eq_zero [DecidableEq R] (hζ : IsPrimitiveRoot ζ 8) : qInt ζ 4 = 0 := by
   -- Ref: [wenzl1988] §2 (quantum dimensions at roots of unity).
   -- Ref: [witten1989] §4 (level-k SU(2) Verlinde truncation).
   -- Key algebraic step: ζ^4 = -1 (primitive 2nd root), numerator vanishes.
@@ -161,7 +161,7 @@ theorem qInt_four_eq_zero (hζ : IsPrimitiveRoot ζ 8) : qInt ζ 4 = 0 := by
     linear_combination he
   unfold qInt
   -- `ζ ≠ ζ⁻¹` so we take the else-branch; numerator `ζ⁴ − ζ⁻⁴ = -1 − (-1) = 0`.
-  rw [if_neg hnei, zpow_neg, zpow_natCast, h4]
+  simp only [hnei, ↓reduceIte, zpow_neg, zpow_natCast, h4]
   norm_num
 
 /-- `ζ⁴ = −1` for a primitive 8th root of unity. -/
@@ -272,7 +272,7 @@ def wenzlAnnihilatorHolds {n : ℕ} (chi_lambda_at_zeta : Nat.Partition n → R)
        `σ_i ∈ H_n(ζ)` for `n ≥ 2`) has multiplicative order `8`,
     3. `[4]_ζ = 0`. -/
 -- Ref: [wenzl1988] §2; [washington1997] Ch. 2
-theorem zeta8_witness (hζ : IsPrimitiveRoot ζ 8) :
+theorem zeta8_witness [DecidableEq R] (hζ : IsPrimitiveRoot ζ 8) :
     qPoch ζ 7 = (8 : R) ∧
     ((∀ k : ℕ, 1 ≤ k → k ≤ 7 → ζ ^ k ≠ 1) ∧
       ∀ {A : Type} [Ring A] [Algebra R A] (σ : A),

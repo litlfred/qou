@@ -119,6 +119,22 @@
         },
         "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
         "evidence": "Cold-read Move-don-t-copy verification (PR #22382): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      },
+      {
+        "field_hash": {
+          "md": "c353f5554c1c",
+          "ts": "32312509c2c7",
+          "lean": "a277eea22be1",
+          "lean_statement": "6b5a6e50441a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "9dfa51f4213a0fb1635ded3adec756eded57a1b1",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22382): replaced file-scope open scoped Classical with explicit [DecidableEq R] on qInt/qInt_eq_canonical/qInt_four_eq_zero/zeta8_witness (verified via lean-overlay-env.sh check with 0 warnings); Vol 0 statement, proof, and Lean theorem match verbatim."
       }
     ],
     "da-circular": [
