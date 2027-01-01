@@ -5,5 +5,5 @@ export default example({
   title: "Alexander and reduced Alexander polynomial of the threading link $T(2,N)$",
   interprets: "def:threading-link",
   tags: ["threading", "torus-link", "alexander-polynomial", "molecular"],
-  uses: ["def:threading-link", "prop:one-variable-alexander-torus-links"],
+  uses: ["def:threading-link", "meqou-foundations:prop:one-variable-alexander-torus"],
 });

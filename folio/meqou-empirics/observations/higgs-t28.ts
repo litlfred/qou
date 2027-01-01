@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "meqou-standard-model:prop:torus-link-t2n-genus",
+    "meqou-foundations:prop:two-strand-torus-conway-genus",
     "meqou-standard-model:def:confined-particle",
     "meqou-standard-model:prop:fermion-boson-knot-link",
     "meqou-standard-model:rem:fermion-boson-weight",
