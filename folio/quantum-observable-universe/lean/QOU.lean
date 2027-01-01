@@ -4462,6 +4462,7 @@ import QOU.EightfoldWay.FanoOctonionRestrictionSeibergWittenDiscAndBringSpan
 import QOU.EightfoldWay.FanoSignedLifts
 import QOU.EightfoldWay.FanoOctonionLift
 import QOU.EightfoldWay.OctahedralQuartics
+import QOU.EightfoldWay.Fig8ColouredJonesCompanionValuations
 import QOU.EightfoldWay.FermiPairWedge
 import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
