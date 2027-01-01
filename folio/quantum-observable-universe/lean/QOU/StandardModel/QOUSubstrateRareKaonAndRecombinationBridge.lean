@@ -137,9 +137,8 @@ section OrderedRingTheorems
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma sq_pos_of_pos {x : R} (hx : 0 < x) : 0 < x ^ 2 := by
-  rw [sq]
-  exact mul_pos hx hx
+private lemma sq_pos_of_pos {x : R} (hx : 0 < x) : 0 < x ^ 2 :=
+  _root_.sq_pos_of_pos hx
 
 private lemma sq_nonneg_ring (x : R) : 0 ≤ x ^ 2 := by
   rw [sq]

@@ -384,7 +384,10 @@ def main() -> int:
         source="Newly-found second root; correctness finding for Lean theorem statement",
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Evaluates H_3 Gram determinant factorization at proton-pinned Q_MP.",
+    })
     print(f"\nWitness emitted: {out.name}")
     return 0
 

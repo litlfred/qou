@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-aeon-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:aeon-remark",
+  "kind": "remark",
+  "title": "Aeons as unions of light cones",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-aeon"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-aeon",
+  "tags": [
+    "definition-commentary"
+  ],
+  "text": "aeon-remark.md",
+  "provenance": "authored"
+}

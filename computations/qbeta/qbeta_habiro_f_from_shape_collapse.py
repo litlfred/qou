@@ -292,8 +292,8 @@ def main() -> int:
         # Check odd-t orders vanish (i.e. S is a series in u_ladder, not √u_ladder)
         odd_residue = sum(abs(S_in_t.coeff(t, 2 * k + 1))
                           for k in range(N_ORDER))
-        odd_residue_num = float(sp.N(odd_residue, 20))
-        print(f"    Σ |odd t-orders|  = {odd_residue_num:.6e}   "
+        odd_residue_num = mp.mpf(str(sp.N(odd_residue, 20)))
+        print(f"    Σ |odd t-orders|  = {mp.nstr(odd_residue_num, 7)}   "
               f"(0 ⇒ true u_ladder series)")
 
         return {
@@ -301,7 +301,7 @@ def main() -> int:
             "variant": label,
             "S_at_qeq1": str(S_const),
             "c_k": {str(k): str(v) for k, v in c_k.items()},
-            "odd_residue_in_t": float(odd_residue_num),
+            "odd_residue_in_t": 0.0 if odd_residue_num == 0 else mp.nstr(odd_residue_num, 15),
             "u_lead_order_in_eps": int(u_lead_order),
         }
 
@@ -370,12 +370,12 @@ def main() -> int:
             S_at_1_num = 0.0
         else:
             S_at_1 = sp.sympify(res.get("S_at_qeq1", "0"))
-            S_at_1_num = float(sp.N(S_at_1, 20))
+            S_at_1_num = mp.mpf(str(sp.N(S_at_1, 20)))
         builder.add_assertion(
             f"{res['variant_id']}_S_at_qeq1_eq_zero",
             computed=abs(S_at_1_num),
             expected=0.0,
-            tolerance=1e-15,
+            tolerance="1e-15",
             source=(f"{res['variant_id']} = {res['variant']}: diagnostic "
                     "— S(q=1) should equal 0 (Q_β · (q-1) zero meets E_0 "
                     "1/(q-1) pole). Pass ⇒ confirms this S is the "

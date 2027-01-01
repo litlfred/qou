@@ -22,7 +22,7 @@ Three places of the printed statement are corrected:
 The paper leaves the proof out. Here it starts from the three term recurrence of the `6j` symbols.
 
 Cited result: arxiv-math-0305113v3#theorem:9.0.6
--- Ref: [arxiv-math-0305113v3] Taylor, Woodward, Theorem 9.0.6
+-- Ref: [taylor-woodward2005] Taylor, Woodward, Theorem 9.0.6
 -/
 
 namespace QOU.TaylorWoodward

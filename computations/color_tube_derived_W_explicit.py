@@ -89,21 +89,24 @@ def main() -> int:
     print("=" * 78)
     print("The derived color-tube weight tensor W at q0 (0 free parameters)")
     print("=" * 78)
-    print(f"  q0 = {Q_50_DIGIT_STR[:20]}...   I=0 mix: A {float(a_frac):.9f}, "
-          f"H {float(h_frac):.9f}\n")
+    print(f"  q0 = {Q_50_DIGIT_STR[:20]}...   I=0 mix: A {sp.N(a_frac, 10)}, "
+          f"H {sp.N(h_frac, 10)}\n")
+
+    from decimal import Decimal
+    _dec = lambda v: Decimal(str(sp.N(v, 30)))
 
     out, all_ok = {}, True
     for name, (ws, wd) in channels.items():
-        ws_f, wd_f = float(ws), float(wd)
-        total = 3 * ws_f + 6 * wd_f            # 3 same-color, 6 different-color
-        nonneg = ws_f >= 0 and wd_f >= 0
-        norm_ok = abs(total - 1) < 1e-12
+        ws_d, wd_d = _dec(ws), _dec(wd)
+        total = 3 * ws_d + 6 * wd_d            # 3 same-color, 6 different-color
+        nonneg = ws_d >= 0 and wd_d >= 0
+        norm_ok = abs(total - Decimal(1)) < Decimal("1e-12")
         all_ok = all_ok and nonneg and norm_ok
         print(f"  {name}")
-        print(f"    W(same-color)  = {ws_f:.12f}   (x3 pairs: rr, gg, bb)")
-        print(f"    W(diff-color)  = {wd_f:.12f}   (x6 pairs)")
+        print(f"    W(same-color)  = {ws_d:.12f}   (x3 pairs: rr, gg, bb)")
+        print(f"    W(diff-color)  = {wd_d:.12f}   (x6 pairs)")
         print(f"    sum = {total:.12f}   nonneg = {nonneg}   normalised = {norm_ok}")
-        out[name] = {"w_same": f"{ws_f:.15f}", "w_diff": f"{wd_f:.15f}",
+        out[name] = {"w_same": f"{ws_d:.15f}", "w_diff": f"{wd_d:.15f}",
                      "sum": f"{total:.15f}", "nonneg": nonneg,
                      "normalised": norm_ok}
 
@@ -122,7 +125,7 @@ def main() -> int:
     print("\n" + "=" * 78)
     print("PREDICTION: charge-symmetry breaking FROM THE WEIGHT TENSOR")
     print("=" * 78)
-    print(f"  pp and nn are both I=1 -> identical weights -> CSB = {float(csb):.1e} (exactly 0)")
+    print(f"  pp and nn are both I=1 -> identical weights -> CSB = {sp.N(csb, 2)} (exactly 0)")
     print(f"  production sigma/sigma^-1 assignment : {PRODUCTION_CSB:.0%}")
     print(f"  experimental CSB bound               : ~{EXPERIMENTAL_CSB_BOUND:.0%}")
     print(f"  substrate-derived p/n split          : ~{SUBSTRATE_PN_SPLIT:.2%}")
@@ -132,14 +135,14 @@ def main() -> int:
     print("  term). That is a FALSIFIABLE consequence, not a fitted agreement.")
 
     # ── consequence 2: distance from the uniform projection ────────────────
-    unif = 1 / 9
+    unif = Decimal(1) / Decimal(9)
     print("\n" + "=" * 78)
     print("DISTANCE FROM THE UNIFORM PROJECTION W = 1/9")
     print("=" * 78)
     dev = {}
     for name, (ws, wd) in channels.items():
-        d_same = float(ws) - unif
-        d_diff = float(wd) - unif
+        d_same = _dec(ws) - unif
+        d_diff = _dec(wd) - unif
         dev[name] = {"same_minus_uniform": f"{d_same:+.9f}",
                      "diff_minus_uniform": f"{d_diff:+.9f}"}
         print(f"  {name:22s} same {d_same:+.9f}   diff {d_diff:+.9f}")
@@ -173,7 +176,7 @@ def main() -> int:
         "tuned, nothing wired."
     )
     w.add_data("q0", Q_50_DIGIT_STR)
-    w.add_data("I0_mix", {"A": f"{float(a_frac):.15f}", "H": f"{float(h_frac):.15f}"})
+    w.add_data("I0_mix", {"A": f"{_dec(a_frac):.15f}", "H": f"{_dec(h_frac):.15f}"})
     w.add_data("derived_W_per_channel", out)
     w.add_data("deviation_from_uniform", dev)
     w.add_data("csb_from_weight_tensor", str(csb))

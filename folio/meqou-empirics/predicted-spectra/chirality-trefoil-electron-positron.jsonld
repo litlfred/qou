@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-chirality-trefoil-electron-positron",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chirality-trefoil-electron-positron",
+  "kind": "remark",
+  "title": "Electron and positron words: a mirror pair",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/prop-positive-trace-real-parameter"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal",
+  "tags": [
+    "trefoil",
+    "chirality",
+    "electron",
+    "positron",
+    "antiparticle",
+    "time-reversal",
+    "exceptional-divisor"
+  ],
+  "text": "chirality-trefoil-electron-positron.md",
+  "provenance": "authored"
+}

@@ -43,6 +43,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from named_inputs import NI as _NI  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -52,15 +53,15 @@ M_PI_CHARGED_STR = "139.57039"
 
 # Strictly isolated empirical comparison-boundary table (NEVER used upstream in any model formula)
 COMPARISON_BOUNDARY: dict[str, str] = {
-    "pdg2024_sin2_msbar_mz": "0.23122",
-    "pdg2024_sin2_msbar_mz_unc": "0.00004",
+    "pdg2024_sin2_msbar_mz": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
+    "pdg2024_sin2_msbar_mz_unc": _NI.uncertainty("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_alpha_em_inv_mz_msbar": "127.951",
     "pdg2024_alpha_s_mz": "0.1180",
     "pdg2024_alpha_s_mz_unc": "0.0009",
     "pdg2024_mw_gev": "80.3692",
-    "pdg2024_mz_gev": "91.1876",
-    "hardy_towner2020_ft_s": "3072.27",
-    "hardy_towner2020_ft_unc_s": "0.72",
+    "pdg2024_mz_gev": _NI.str("M_Z_GEV_PDG2024"),
+    "hardy_towner2020_ft_s": "3072.24",
+    "hardy_towner2020_ft_unc_s": "1.85",
     "ucntau2021_tau_n_bottle_s": "877.75",
     "ucntau2021_tau_n_bottle_unc_s": "0.36",
     "pdg2024_tau_n_bottle_avg_s": "878.4",

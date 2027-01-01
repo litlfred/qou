@@ -106,6 +106,9 @@ check("q=1: spin-only/iso-only do not", not out["q=1"]["spin-only"]["comm_MV_zer
 k = "q^(1/2)=21/20"
 check("q!=1: all four fail to commute with M_V", all(not out[k][a]["comm_MV_zero"] for a in ("spin-only", "iso-only", "mirror", "chiral")))
 check("M_V connects p to Delta", out[k]["MV_to_Delta"] != "0")
-json.dump({"q0Anchor": "independent", "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_F_braid_mixing.md", "results": out, "checks": checks},
-          open("braid-mixing.witness.json", "w"), indent=1, default=str)
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
+with (_HERE / "braid-mixing.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump({"scriptFile": Path(__file__).name, "q0Anchor": "independent", "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_F_braid_mixing.md", "results": out, "checks": checks},
+              _wf, indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

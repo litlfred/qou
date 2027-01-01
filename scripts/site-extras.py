@@ -92,6 +92,7 @@ def landing_source(src: Path) -> int:
         return 0
     repo = declaration().get("repository", "")
     items = [
+        '<li><a href="how-to-build/">How to build and verify</a></li>',
         '<li><a href="contributing/">Contributing</a></li>',
         '<li><a href="LICENSE.txt">License (CC BY 4.0)</a></li>',
     ]
@@ -378,14 +379,15 @@ def export_index(d: Path, slug: str) -> int:
 <ul>
 {rows}
 </ul>
-<p><a href="../">Back to the paper</a></p>
+<p><a href="../">Back to the paper</a> · <a href="../../../how-to-build/">How to build PDFs locally</a></p>
 </main></body>
 </html>
 """, encoding="utf-8")
     return 0
 
 
-def contributing(md: Path, out: Path) -> int:
+def contributing(md: Path, out: Path, title: str | None = None) -> int:
+    import os
     out.parent.mkdir(parents=True, exist_ok=True)
     body = None
     if shutil.which("pandoc"):
@@ -395,20 +397,51 @@ def contributing(md: Path, out: Path) -> int:
     if body is None:
         body = f"<pre>{esc(md.read_text(encoding='utf-8'))}</pre>"
     repo = declaration().get("repository", "")
-    blob = f"https://github.com/{repo}/blob/main/"
+    try:
+        base_rel = md.resolve().parent.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        base_rel = ""
 
     def gh(m: re.Match) -> str:
         pre, path, rest, post = m.groups()
         if not path or re.match(r"^[a-z][a-z0-9+.-]*:", path) or path.startswith(("/", "//")):
             return m.group(0)
-        return f"{pre}{blob}{path}{rest}{post}"
+        joined = os.path.normpath(os.path.join(base_rel, path)).replace("\\", "/")
+        if joined.startswith(".."):
+            return m.group(0)
+        is_dir = path.endswith("/") or (ROOT / joined).is_dir()
+        kind = "tree" if is_dir else "blob"
+        suffix = "/" if (path.endswith("/") and not joined.endswith("/")) else ""
+        return f"{pre}https://github.com/{repo}/{kind}/main/{joined}{suffix}{rest}{post}"
 
     body = ATTR.sub(gh, body)
+    is_howto = md.name.upper().startswith("HOW-TO-BUILD")
+    page_title = title or ("How to build and verify | qou" if is_howto else "Contributing | qou")
+    nav_html = (
+        '<p><a href="../">← Home</a> · <a href="../en/lean/">Lean visualizers</a> · '
+        '<a href="../en/accuracy/">Accuracy scorecard</a> · '
+        '<a href="https://litlfred.github.io/qou/papers/status.html">PDF build status</a> · '
+        '<a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib build guide</a></p>\n'
+        if is_howto
+        else '<p><a href="../">← Home</a> · <a href="../how-to-build/">How to build &amp; verify locally</a></p>\n'
+    )
     out.write_text(f"""<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Contributing | qou</title></head>
-<body><main>
-{body}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(page_title)}</title>
+<style>
+:root {{ color-scheme: light dark; }}
+.fa-page-main {{ max-width: 58rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; font: 16px/1.55 system-ui, sans-serif; }}
+.fa-page-main table {{ border-collapse: collapse; width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }}
+.fa-page-main th, .fa-page-main td {{ border: 1px solid #8884; padding: 0.4rem 0.65rem; text-align: left; vertical-align: top; }}
+.fa-page-main pre {{ padding: 0.75rem 1rem; overflow-x: auto; border: 1px solid #8884; border-radius: 6px; }}
+.fa-page-main code {{ font-size: 0.9em; }}
+</style>
+</head>
+<body><main class="fa-page-main">
+{nav_html}{body}
 </main></body>
 </html>
 """, encoding="utf-8")
@@ -461,7 +494,7 @@ li {{ margin: 0.4rem 0; overflow-wrap: anywhere; }}
 </style>
 </head>
 <body><main>
-<p><a href="../">Home</a></p>
+<p><a href="../">Home</a> · <a href="../how-to-build/">How to build &amp; verify locally</a></p>
 <h1>Interactive simulators</h1>
 <p>Each page runs in your browser. What a page draws is explained on the page itself.{src}</p>
 <ul>
@@ -517,7 +550,7 @@ li {{ margin: 0.4rem 0; overflow-wrap: anywhere; }}
 </style>
 </head>
 <body><main>
-<p><a href="../../">Home</a></p>
+<p><a href="../../">Home</a> · <a href="../../how-to-build/">How to build &amp; verify locally</a></p>
 <h1>Simulations</h1>
 <p>Each page runs in your browser and draws one of the paper's models from computed values. What a page draws is explained on the page itself.</p>
 {built_html}<h2>Interactive simulators</h2>
@@ -556,6 +589,7 @@ def main() -> int:
     ap.add_argument("--export-index", type=Path)
     ap.add_argument("--paper")
     ap.add_argument("--contributing", type=Path)
+    ap.add_argument("--title")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--keep-old-root", type=Path)
     ap.add_argument("--relink", type=Path)
@@ -570,7 +604,7 @@ def main() -> int:
     if a.export_index:
         return export_index(a.export_index, a.paper or a.export_index.parent.name)
     if a.contributing:
-        return contributing(a.contributing, a.out)
+        return contributing(a.contributing, a.out, a.title)
     if a.keep_old_root:
         return keep_old_root(a.keep_old_root)
     if a.relink:

@@ -143,7 +143,7 @@ def main() -> int:
     for name, val, is_bar_sym in candidates:
         B_pred = val * m_e * A * 8 * G_catalan
         err_pct = (B_pred - B_AME) / B_AME * 100
-        print(f"  {name:<53} {fmt(val)[:24]:<25} {float(B_pred):15.6f} {float(err_pct):+10.4f}%")
+        print(f"  {name:<53} {fmt(val)[:24]:<25} {mp.nstr(B_pred, 9):>15} {mp.nstr(err_pct, 6):>10}%")
         results.append({
             "name": name,
             "value_rho_F": fmt(val),
@@ -160,7 +160,8 @@ def main() -> int:
     # be the "best bar-symmetric" pick.
     bar_sym_results = [r for r in results if r["bar_symmetric"]]
     best = min(bar_sym_results, key=lambda r: abs(mp.mpf(r["err_vs_AME_pct"])))
-    best_err = float(mp.mpf(best["err_vs_AME_pct"]))
+    from decimal import Decimal
+    best_err = Decimal(best["err_vs_AME_pct"])
     print("=" * 78)
     print(" VERDICTS")
     print("=" * 78)

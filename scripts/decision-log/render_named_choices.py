@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REG = ROOT / "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+REG = ROOT / "folio/meqou-foundations/introduction/intro-named-choices.md"
 
 
 def render() -> list[str]:

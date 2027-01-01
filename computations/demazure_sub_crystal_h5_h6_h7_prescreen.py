@@ -92,11 +92,13 @@ def classical_dim(partition: tuple[int, ...]) -> int:
     n = sum(partition)
     if n == 0:
         return 1
-    from math import factorial
+    fact = 1
+    for k in range(2, n + 1):
+        fact *= k
     prod = 1
     for h in hooks(partition):
         prod *= h
-    return factorial(n) // prod
+    return fact // prod
 
 
 def dim_q(partition: tuple[int, ...], q) -> "mp.mpf":

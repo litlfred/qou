@@ -128,14 +128,14 @@ def main() -> int:
             "_abs_mp": abs(contrib),
         })
 
+    from decimal import Decimal
     entries.sort(key=lambda e: -e["_abs_mp"])
     print(f"{'partition':28} {'dim':>6} {'contribution':>16} {'fraction':>10}")
     print("-" * 75)
     for e in entries[:15]:
-        # both are `fmt` strings now; float() here is display only
         print(f"  {str(tuple(e['partition'])):26} {e['dim']:>6} "
-              f"{float(e['contribution']):>16.6e} "
-              f"{float(e['fraction_of_tr_M']):>9.2%}")
+              f"{mp.nstr(mp.mpf(e['contribution']), 7):>16} "
+              f"{Decimal(mp.nstr(mp.mpf(e['fraction_of_tr_M']), 15)):>9.2%}")
     print("  ...")
 
     print()
@@ -155,17 +155,17 @@ def main() -> int:
     cache_coverage = cached_sum / tr_M_full
 
     print(f"|tr_M| breakdown by partition shape:")
-    print(f"  1-2 rows (λ_1 + λ_2 = 12): {float(cumulative_2row):.6e}  "
-          f"({float(cumulative_2row/total_abs):.2%} of |contributions|)")
-    print(f"  3 rows:                    {float(cumulative_3row):.6e}  "
-          f"({float(cumulative_3row/total_abs):.2%})")
-    print(f"  4+ rows:                   {float(cumulative_4row):.6e}  "
-          f"({float(cumulative_4row/total_abs):.2%})")
+    print(f"  1-2 rows (λ_1 + λ_2 = 12): {mp.nstr(cumulative_2row, 7)}  "
+          f"({Decimal(mp.nstr(cumulative_2row/total_abs, 15)):.2%} of |contributions|)")
+    print(f"  3 rows:                    {mp.nstr(cumulative_3row, 7)}  "
+          f"({Decimal(mp.nstr(cumulative_3row/total_abs, 15)):.2%})")
+    print(f"  4+ rows:                   {mp.nstr(cumulative_4row, 7)}  "
+          f"({Decimal(mp.nstr(cumulative_4row/total_abs, 15)):.2%})")
     print()
     print(f"  cache coverage: cached_sum / reported_tr_M = "
-          f"{float(cache_coverage) * 100:.6f}%")
+          f"{Decimal(mp.nstr(cache_coverage * 100, 15)):.6f}%")
     print(f"  missing partitions (53/77) cumulative |contrib|: "
-          f"{float(abs(tr_M_full - cached_sum)):.6e}")
+          f"{mp.nstr(abs(tr_M_full - cached_sum), 7)}")
 
     # (4,4,4) check
     cached_444 = next(
@@ -180,8 +180,8 @@ def main() -> int:
         print("  (4,4,4)'s contribution must be ≤ |reported - cached|.")
         max_444 = abs(tr_M_full - cached_sum)
         fraction_444 = max_444 / tr_M_full
-        print(f"  ⟹ |(4,4,4) contribution| ≤ {float(max_444):.3e}")
-        print(f"  ⟹ fraction of tr_M:        ≤ {float(fraction_444):.2e}")
+        print(f"  ⟹ |(4,4,4) contribution| ≤ {mp.nstr(max_444, 4)}")
+        print(f"  ⟹ fraction of tr_M:        ≤ {mp.nstr(fraction_444, 3)}")
     print()
 
     # Verdict
@@ -189,7 +189,7 @@ def main() -> int:
     if cached_444 is not None and cached_444["_abs_mp"] / total_abs > 0.05:
         verdict = (
             f"(4,4,4) IS dominant — contributes "
-            f"{float(cached_444['fraction_of_tr_M'])*100:+.2f}% of tr_M. PR #1289's PSD-"
+            f"{Decimal(mp.nstr(mp.mpf(cached_444['fraction_of_tr_M'])*100, 15)):+.2f}% of tr_M. PR #1289's PSD-"
             f"dominance framing is empirically upheld. Computing the full "
             f"H_12 A-operator extract at (4,4,4) is the right next step."
         )
@@ -197,9 +197,9 @@ def main() -> int:
         verdict = (
             f"(4,4,4) is NOT PSD-dominant for tr_M(β_⁴He) at q_proton. "
             f"Bulk is in 2-row partitions "
-            f"({float(cumulative_2row/total_abs)*100:.1f}% of |contribs|), "
+            f"({Decimal(mp.nstr((cumulative_2row/total_abs)*100, 15)):.1f}% of |contribs|), "
             f"led by {tuple(top_partition['partition'])} at "
-            f"{float(top_partition['fraction_of_tr_M'])*100:+.2f}%. "
+            f"{Decimal(mp.nstr(mp.mpf(top_partition['fraction_of_tr_M'])*100, 15)):+.2f}%. "
             f"PR #1289's (4,4,4) framing requires reconciliation: either "
             f"(a) it refers to a different ⁴He braid frame than the canonical "
             f"Hoefsmit cache, or (b) it refers to a non-tr_M observable "

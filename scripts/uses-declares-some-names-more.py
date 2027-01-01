@@ -17,8 +17,11 @@ import os
 import re
 import sys
 from collections import Counter
+from pathlib import Path
 
-ROOT = "folio/quantum-observable-universe"
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts" / "lib"))
+from paper_roots import paper_roots  # noqa: E402
 LAB = re.compile(r'label:\s*"([^"]+)"')
 USES = re.compile(r'uses:\s*\[(.*?)\]', re.S)
 STR = re.compile(r'"([^"]+)"')
@@ -33,23 +36,26 @@ def strip_comments(s):
 
 def main():
     blocks = {}
-    for dp, _d, fs in os.walk(ROOT):
-        for f in fs:
-            if not f.endswith(".ts") or f[:-3] == os.path.basename(dp):
-                continue
-            p = os.path.join(dp, f)
-            s = open(p, encoding="utf-8").read()
-            m = LAB.search(s)
-            if not m:
-                continue
-            u = USES.search(s)
-            k = KIND.search(s)
-            md_p = p[:-3] + ".md"
-            md = open(md_p, encoding="utf-8").read() if os.path.exists(md_p) else ""
-            blocks[m.group(1)] = dict(
-                kind=k.group(1) if k else "?",
-                uses=STR.findall(u.group(1)) if u else [],
-                md=md, ts=p)
+    for paper in paper_roots(REPO):
+        for dp, dnames, fs in os.walk(paper):
+            dnames[:] = [d for d in dnames if d not in ("lean", ".lake", "node_modules")]
+            for f in fs:
+                if not f.endswith(".ts") or f[:-3] == os.path.basename(dp):
+                    continue
+                p = os.path.join(dp, f)
+                rel_p = os.path.relpath(p, REPO)
+                s = open(p, encoding="utf-8").read()
+                m = LAB.search(s)
+                if not m:
+                    continue
+                u = USES.search(s)
+                k = KIND.search(s)
+                md_p = p[:-3] + ".md"
+                md = open(md_p, encoding="utf-8").read() if os.path.exists(md_p) else ""
+                blocks[m.group(1)] = dict(
+                    kind=k.group(1) if k else "?",
+                    uses=STR.findall(u.group(1)) if u else [],
+                    md=md, ts=rel_p)
 
     labels = set(blocks)
     rows = []

@@ -395,20 +395,24 @@ theorem bare_majorana_bilinear_forbidden {K : Type*} [Field K]
   · intro hT3
     have h00 := hT3 0 0
     have h11 := hT3 1 1
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, zpow_one, zpow_neg_one,
-      ← sq] at h00 h11
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, QuarkState.YukawaVacuumPairing.ringZpow,
+      Ring.inverse_eq_inv', ← sq] at h00 h11
+    norm_num at h00 h11
     have e00 : (q ^ 2 - 1) * B 0 0 = 0 := by linear_combination h00
     have e11 : ((q⁻¹) ^ 2 - 1) * B 1 1 = 0 := by linear_combination h11
     exact ⟨(mul_eq_zero.mp e00).resolve_left hsub, (mul_eq_zero.mp e11).resolve_left hinv2⟩
   · intro hY
-    have cell0 : ∀ i j : Fin 2, q ^ (-1 : ℤ) * q ^ (-1 : ℤ) * B i j = B i j → B i j = 0 := by
+    have cell0 : ∀ i j : Fin 2, q⁻¹ * q⁻¹ * B i j = B i j → B i j = 0 := by
       intro i j hij
-      rw [zpow_neg_one, ← sq] at hij
+      rw [← sq] at hij
       have eij : ((q⁻¹) ^ 2 - 1) * B i j = 0 := by linear_combination hij
       exact (mul_eq_zero.mp eij).resolve_left hinv2
     ext i j
     have hij := hY i j
-    fin_cases i <;> fin_cases j <;> exact cell0 _ _ hij
+    fin_cases i <;> fin_cases j <;>
+      · simp only [QuarkState.YukawaVacuumPairing.ringZpow, Ring.inverse_eq_inv'] at hij
+        norm_num at hij
+        exact cell0 _ _ hij
 
 /-- Antisymmetric `SU(2)_L` doublet contraction `ε_ew(v, w) = v₀ w₁ - v₁ w₀` between a lepton
 doublet `v = (ν_L, e_L⁻)` and Higgs doublet `w = (H⁺, H⁰)`. -/

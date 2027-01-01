@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-crossing-energy-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:crossing-energy-interpretation",
+  "kind": "remark",
+  "title": "Physical interpretation: strong binding and Coulomb repulsion",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-crossing-energy-decomposition",
+    "papers/meqou-empirics/blocks/rem-mass-comparison-table",
+    "papers/meqou-standard-model/blocks/rem-borromean-topological-confinement"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-crossing-energy-decomposition",
+  "tags": [
+    "crossing-energy",
+    "strong-force",
+    "coulomb",
+    "pair-creation",
+    "electromagnetism",
+    "interpretation"
+  ],
+  "text": "crossing-energy-interpretation.md",
+  "provenance": "authored"
+}

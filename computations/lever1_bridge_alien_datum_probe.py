@@ -43,6 +43,7 @@ Audit: docs/audits/2026-07-12-alien-calculus-review-binding-gevrey-half.md (adde
 """
 from __future__ import annotations
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -119,15 +120,15 @@ def main() -> int:
         Kc_vals = [b[n] * SQRT2 ** (-n) * mp.e ** (-mp.sqrt(n)) * n ** mp.mpf('1.5') for n in NS]
         Kc = extrap3(Kc_vals)
         e1 = abs(Kc / Kc_pred - 1)
-        print(f"1. K_c: measured→ {float(Kc):.6f}  predicted e^(-1/4)/√(2π) = "
-              f"{float(Kc_pred):.6f}  (rel err {float(e1):.4f})")
+        print(f"1. K_c: measured→ {mp.nstr(Kc, 6)}  predicted e^(-1/4)/√(2π) = "
+              f"{mp.nstr(Kc_pred, 6)}  (rel err {mp.nstr(e1, 4)})")
 
         # 2. second-level action A₂ = 1/4 (√n-coefficient → 1)
         a2_vals = [mp.log(b[n] * SQRT2 ** (-n) * n ** mp.mpf('1.5')) / mp.sqrt(n) for n in NS]
         a2 = extrap3(a2_vals)
         e2 = abs(a2 - 1)
-        print(f"2. √n-coefficient: measured→ {float(a2):.5f}  predicted 1  "
-              f"(⇒ A₂ = coeff²/4 = {float(a2**2/4):.5f} vs 1/4; err {float(e2):.4f})")
+        print(f"2. √n-coefficient: measured→ {mp.nstr(a2, 5)}  predicted 1  "
+              f"(⇒ A₂ = coeff²/4 = {mp.nstr(a2**2/4, 5)} vs 1/4; err {mp.nstr(e2, 4)})")
 
         # 3. branch exponent γ = 3/2 (power → −3/2) — constant-cancelling two-point
         # log-slopes (ln v(2n) − ln v(n))/ln 2, Richardson in 1/√n
@@ -138,8 +139,8 @@ def main() -> int:
         x1, x2 = 1 / mp.sqrt(100), 1 / mp.sqrt(200)
         gpow = s23 + (s23 - s12) * x2 / (x1 - x2)
         e3 = abs(gpow + mp.mpf('1.5'))
-        print(f"3. n-power (two-point log-slope, Richardson): measured→ {float(gpow):.4f}  "
-              f"predicted −3/2  (err {float(e3):.4f})")
+        print(f"3. n-power (two-point log-slope, Richardson): measured→ {mp.nstr(gpow, 5)}  "
+              f"predicted −3/2  (err {mp.nstr(e3, 4)})")
 
         # 4. Stokes constant A_ω = 4√2·e^{−3/8} via the exact Laguerre local model
         Aw_pred = 4 * SQRT2 * mp.e ** (mp.mpf(-3) / 8)
@@ -148,24 +149,24 @@ def main() -> int:
                    for n in NS]
         Aw = extrap3(Aw_vals)
         e4 = abs(Aw / Aw_pred - 1)
-        print(f"4. Stokes constant A_ω: measured→ {float(Aw):.5f}  predicted 4√2·e^(-3/8) = "
-              f"{float(Aw_pred):.5f}  (rel err {float(e4):.4f})")
+        print(f"4. Stokes constant A_ω: measured→ {mp.nstr(Aw, 6)}  predicted 4√2·e^(-3/8) = "
+              f"{mp.nstr(Aw_pred, 6)}  (rel err {mp.nstr(e4, 4)})")
         print(f"   local model: B̂(ξ) ≈ A_ω·(1−√2ξ)^(3/2)·exp(1/(4(1−√2ξ)))  near ξ = 1/√2")
 
     # 5. q-rigidity: alien datum stationary at q=1 (deformation even + O(ε²))
     set_compute_dps()
     n0 = 20
-    eps_list = [mp.mpf('0.02'), mp.mpf('0.04')]
+    eps_list = [("0.02", mp.mpf("0.02")), ("0.04", mp.mpf("0.04"))]
     I20 = mp.mpf(I[n0])
     deltas = {}
-    for eps in eps_list:
+    for eps_key, eps in eps_list:
         dp = mp.log(S_q(1 + eps, n0) / I20)
         dm = mp.log(S_q(1 / (1 + eps), n0) / I20)   # bar-even ⇒ dm = dp exactly
-        deltas[float(eps)] = (dp, dm)
-    slope = (mp.log(abs(deltas[0.04][0])) - mp.log(abs(deltas[0.02][0]))) / mp.log(2)
-    bar_even_ok = all(abs(dp - dm) / abs(dp) < 1e-12 for dp, dm in deltas.values())
-    print(f"5. q-rigidity: Δ(ε)=ln(S_q/I) at n₀={n0}: ε=0.02→{float(deltas[0.02][0]):.3e}, "
-          f"ε=0.04→{float(deltas[0.04][0]):.3e}; scaling exponent {float(slope):.3f} (≈2), "
+        deltas[eps_key] = (dp, dm)
+    slope = (mp.log(abs(deltas["0.04"][0])) - mp.log(abs(deltas["0.02"][0]))) / mp.log(2)
+    bar_even_ok = all(abs(dp - dm) / abs(dp) < mp.mpf("1e-12") for dp, dm in deltas.values())
+    print(f"5. q-rigidity: Δ(ε)=ln(S_q/I) at n₀={n0}: ε=0.02→{mp.nstr(deltas['0.02'][0], 4)}, "
+          f"ε=0.04→{mp.nstr(deltas['0.04'][0], 4)}; scaling exponent {mp.nstr(slope, 4)} (≈2), "
           f"bar-even (q↔1/q exact): {'PASS' if bar_even_ok else 'FAIL'}")
     print("   ⇒ the alien datum is STATIONARY at q=1 to O((q−1)²) — the derived, testable")
     print("     form of the dialog's 'A_ω(q) carries (q−1)²' claim (Φ_m part out of real-q scope).")
@@ -203,11 +204,14 @@ def main() -> int:
         wb.add_assertion(
             name="alien_datum_closed_form_verified_and_q_stationary",
             computed=str(int(ok)), expected="1", tolerance=0,
-            source=("K_c err %.4f; sqrt-n coeff err %.4f; n-power err %.4f; A_omega err %.4f; "
-                    "q-deformation exponent %.3f (bar-even exact) — datum "
-                    "(1/sqrt2, 1/4, 3/2, 4*sqrt2*e^(-3/8)) verified, stationary at q=1."
-                    % (float(e1), float(e2), float(e3), float(e4), float(slope))))
-        out = wb.save()
+            source=(f"K_c err {Decimal(mp.nstr(e1, 18)):.4f}; sqrt-n coeff err {Decimal(mp.nstr(e2, 18)):.4f}; "
+                    f"n-power err {Decimal(mp.nstr(e3, 18)):.4f}; A_omega err {Decimal(mp.nstr(e4, 18)):.4f}; "
+                    f"q-deformation exponent {Decimal(mp.nstr(slope, 18)):.3f} (bar-even exact) — datum "
+                    "(1/sqrt2, 1/4, 3/2, 4*sqrt2*e^(-3/8)) verified, stationary at q=1."))
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "q=1 classical involution EGF Borel-singularity Stokes constant and O((q-1)^2) stationarity; never reads q0",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

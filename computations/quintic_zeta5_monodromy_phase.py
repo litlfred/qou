@@ -56,14 +56,14 @@ def main():
     predicted_angle = theta_p + delta_theta
 
     print(f"  ζ₅ Singularity         = exp(2πi/5)")
-    print(f"  Picard-Lefschetz Trace = Gauss sum = {complex(gauss_sum):.4f}")
-    print(f"  |Gauss sum| (Norm)     = {float(norm_factor):.5f} (exact √5)")
-    print(f"  Bring Scaling          = 1/√5 = {float(bring_scaling):.5f}")
+    print(f"  Picard-Lefschetz Trace = Gauss sum = {mp.nstr(gauss_sum, 6)}")
+    print(f"  |Gauss sum| (Norm)     = {mp.nstr(norm_factor, 6)} (exact √5)")
+    print(f"  Bring Scaling          = 1/√5 = {mp.nstr(bring_scaling, 6)}")
     print()
-    print(f"  Max sp³ Opening        = {float(max_opening):.5f}°")
-    print(f"  Inverse-Square (n=3)   = 1/{(n-1)**2} = {float(inv_square):.4f}")
-    print(f"  H₂S Phase Δθ           = (1/√5) * (1/4) * 19.47° = +{float(delta_theta):.4f}°")
-    print(f"  Predicted H₂S Angle    = {float(predicted_angle):.4f}°")
+    print(f"  Max sp³ Opening        = {mp.nstr(max_opening, 7)}°")
+    print(f"  Inverse-Square (n=3)   = 1/{(n-1)**2} = {mp.nstr(inv_square, 5)}")
+    print(f"  H₂S Phase Δθ           = (1/√5) * (1/4) * 19.47° = +{mp.nstr(delta_theta, 5)}°")
+    print(f"  Predicted H₂S Angle    = {mp.nstr(predicted_angle, 6)}°")
 
     w.set_description(
         "Evaluates the open Picard-Lefschetz monodromy of the H₂S chiral residue "
@@ -97,7 +97,10 @@ def main():
         source="H₂S Δθ = (1/√5) * (1/4) * 19.47° ≈ +2.1°"
     )
 
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact zeta_5 quadratic Gauss sum sqrt(5) and arccos(-1/3) tetrahedral monodromy angle; never reads q0",
+    })
     print("\nDone. Witness saved: quintic-zeta5-monodromy-phase.witness.json")
 
 

@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T20:28:07.280674+00:00",
-  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "computedAt": "2027-01-01T05:18:52.640326+00:00",
+  "commitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "assertions": [
     {
       "name": "stage_c_per_block_chi_symbolic_matches_pyhecke",
@@ -14,15 +14,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 351,
+  "durationMs": 198,
   "computation": "qbeta-stage-c-per-block-chi-closed-form-probe",
   "scriptFile": "qbeta_stage_c_per_block_chi_closed_form_probe.py",
-  "scriptHash": "c7166e2797f5",
-  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "scriptHash": "d6002da1578c",
+  "scriptCommitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -105,5 +105,8 @@
       "stage_c_chi_closed_forms_ready": true,
       "next_step": "Substitute u = b(q)·ℏ_q² and expand each per-block χ^λ around q_0 to extract operator-level N=k coefficients (a_k_λ). With pure q-monomial χ^λ, this is binomial-expansion-easy."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates Q_beta Stage-C per-block chi closed form at proton-pinned Q_50_DIGIT_STR.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

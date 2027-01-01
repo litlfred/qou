@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-branch-mean-volume-linearity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:branch-mean-volume-linearity",
+  "kind": "proposition",
+  "title": "Branch-mean volume linearity of nucleon braids",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-atom-word",
+    "papers/meqou-geometry-and-mass/blocks/thm-closed-braid-simplicial-volume",
+    "papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity"
+  ],
+  "cites": [
+    "references/frigerio-moraschini2021",
+    "references/thurston1978"
+  ],
+  "tags": [
+    "simplicial-volume",
+    "hyperbolic-volume",
+    "atom-word",
+    "volume-additivity",
+    "branch-link"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BranchMeanVolume.branch_mean_linkVol",
+  "text": "jsj-decomposition-linearity.md",
+  "provenance": "authored"
+}

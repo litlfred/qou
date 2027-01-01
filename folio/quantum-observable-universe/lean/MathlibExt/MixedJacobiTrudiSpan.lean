@@ -17,7 +17,7 @@ The product on the diagonal of the determinant for `lam`, `mu` is the given prod
 number `K` that is at least the sum of all subscripts, the quantity `∑ u (2 K - u)` over the subscripts
 `u` is strictly smaller for every other permutation (`other_term`). So the claim follows by induction.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace MathlibExt.MeridianDeterminant

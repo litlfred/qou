@@ -1,0 +1,592 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:04:25.550296+00:00",
+  "commitSha": "c2a5509742e1d61c3137fca5ac92bdf30d1b4f94",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact polynomial-ring verification of Stage-T2 Lean module"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_under_1e105",
+      "computed": "3.6855273535350776371e-129",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Independent python-flint (140 dps) vs mpmath (130 dps) cross-certification"
+    },
+    {
+      "name": "flint_ball_radius_under_1e105",
+      "computed": "3.90532346968366434e-136",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "python-flint rigorous arb/acb interval enclosure"
+    },
+    {
+      "name": "naumov_and_toshev_invariants_exact_1e120",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max_NHS_err=3.1513095e-130, max_Toshev_err=2.1888992e-128"
+    },
+    {
+      "name": "solar_msw_bounds_and_borexino_sno_agreement",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "P_high<1/3<1/2<P_low=True, all_Borexino_SNO_within_1p2sigma=True; CupA pp=0.54980, 7Be=0.52917, 8B=0.32984"
+    },
+    {
+      "name": "long_baseline_cp_asymmetry_and_juno_mo_sign",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DUNE_A_CP(CupA)=0.64887, T2K_A_CP(CupA)=0.33141, JUNO_all_dphi_pos=True, DayaBay_within_1p1s=True"
+    },
+    {
+      "name": "anti_fit_and_honest_non_retirement",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "selected='none', fitted_parameters=0, fake_retirements=0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2,
+  "computation": "neutrino-msw-dune-hyperk-juno",
+  "scriptFile": "neutrino_msw_dune_hyperk_juno_probe.py",
+  "scriptHash": "55b305cfee42",
+  "scriptCommitSha": "c2a5509742e1d61c3137fca5ac92bdf30d1b4f94",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 105,
+    "guard_digits": 25,
+    "truncation_bound": "1e-105"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/neutrino_msw_dune_hyperk_juno_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/neutrino_msw_dune_hyperk_juno_probe.py --write"
+  },
+  "description": "Certified 105-dps dual FLINT+mpmath witness for zero-fit Solar MSW upturn (SNO/Borexino), exact 3-flavor Cardano/Viete+Sylvester long-baseline matter oscillations (T2K/NOvA/Hyper-K/DUNE) with Naumov-Harrison-Scott and Toshev invariants, and reactor mass-ordering (JUNO/Daya Bay/KamLAND) from #21764/#21822 PMNS and #21770 neutrino masses. selected=none, fitted_parameters=0, fake_retirements=0.",
+  "parameters": {
+    "work_dps": 130,
+    "out_dps": 105,
+    "flint_dps": 140,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "anti_fit_declaration": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "comparison_boundary_isolated": true
+    },
+    "lean_companion_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/NeutrinoMSWDuneHyperKAndJunoBridge.lean",
+    "lean_commring_symbolic_verification": {
+      "defects_by_theorem": {
+        "naumov_harrison_scott_commutator_det": 0,
+        "naumov_harrison_scott_eigenbasis": 0,
+        "toshev_kty_mixing_reduction": 0,
+        "solar_msw_upturn_factorization": 0,
+        "solar_msw_five_ninths_identity": 0,
+        "juno_effective_dm2_ee_identities": 0,
+        "juno_no_vs_io_cubic_phase_identity": 0
+      },
+      "total_defects": 0
+    },
+    "precision_certification": {
+      "work_dps": 130,
+      "output_dps": 105,
+      "flint_dps": 140,
+      "certified_quantity_count": 67,
+      "max_dual_engine_rel_diff": "3.6855273535350776371e-129",
+      "max_flint_rel_ball_radius": "3.90532346968366434e-136",
+      "max_naumov_harrison_scott_rel_err": "3.1513095345431897355e-130",
+      "max_toshev_identity_rel_err": "2.1888991756531298095e-128"
+    },
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "matter_potential_coeff_eV2_per_molcm3_GeV_105dps": "0.000152649333416119521834727774166193968920537713182591330787887452904486684120351498649333509615261551168054",
+    "neutrino_mass_splittings_21770": {
+      "F3_markov_m1_zero": {
+        "dm21_eV2_105dps": "0.0000763671084111838023685061575092273610134419645684478130216482056609704891716580015802769289455633512607609",
+        "dm31_eV2_105dps": "0.0025535202362687078895250224131206269429476733929536",
+        "dm21_1e_5_eV2": "7.6367108",
+        "dm31_1e_3_eV2": "2.5535202",
+        "dm21_pull_vs_NuFIT60_sigma": "0.772162",
+        "dm31_pull_vs_NuFIT60_sigma": "0.813343"
+      },
+      "F3_markov_m1_over_m2_q3inv2": {
+        "dm21_eV2_105dps": "0.0000754773022143408866036581026175287525778957884358711287446881810941814674199008217565710527053391903714862",
+        "dm31_eV2_105dps": "0.00255263043007186497376017435822892833451212721682102331572303997543321097824824282017629412375977583911073",
+        "dm21_1e_5_eV2": "7.5477302",
+        "dm31_1e_3_eV2": "2.5526304",
+        "dm21_pull_vs_NuFIT60_sigma": "0.303843",
+        "dm31_pull_vs_NuFIT60_sigma": "0.776268"
+      },
+      "F3_markov_geometric_seesaw_ladder": {
+        "dm21_eV2_105dps": "0.0000740832278433887629214698601759254863294255759858527934491648192990305859437819308181787172979846778042494",
+        "dm31_eV2_105dps": "0.00255123635570091285007798611578732506826365700437100498042751661363806009677212392923790178835242132654349",
+        "dm21_1e_5_eV2": "7.4083228",
+        "dm31_1e_3_eV2": "2.5512364",
+        "dm21_pull_vs_NuFIT60_sigma": "-0.42988",
+        "dm31_pull_vs_NuFIT60_sigma": "0.718181"
+      }
+    },
+    "reference_mass_arm_id": "F3_markov_m1_over_m2_q3inv2",
+    "part1_solar_msw_upturn": {
+      "Hodge_Cup_A_upper": {
+        "P_ee_low_vacuum_asymptote_105dps": "0.555397912143414505952569444213284620688845384362938827936111350548504137932294853551768345921663844858549",
+        "P_ee_high_MSW_asymptote_105dps": "0.286509169495461294120972477018870850828553532602419534559630649434152120253002152564622335774992441486675",
+        "upturn_difference_105dps": "0.268888742647953211831596967194413769860291851760519293376480701114352017679292700987146010146671403371874",
+        "E_res_core_100molcm3_MeV_105dps": "2.03061681769755230832880619737000156257972000274416637528768112200899487207992077838479228323699268457266",
+        "flux_channels_adiabatic": {
+          "pp_0p265MeV": "0.549805339455523578590252368324427610797665750277467739967197012363075398363317295663375113132157752745494",
+          "7Be_0p862MeV": "0.529174650981656216365097288118293243262112322798492100175775004016553436775380991303228498045428584040708",
+          "pep_1p442MeV": "0.515190455268032107136115094763322137701156700036637065678012082570973033284272013378972251072126041645294",
+          "8B_8p1MeV": "0.329847504246061790316832277568603572136697455514953633025886912246197734076093757670548044678857046758536"
+        },
+        "pulls_vs_Borexino2018_SNO2013": {
+          "pp_vs_Borexino2018_sigma": "-0.224385",
+          "7Be_vs_Borexino2018_sigma": "-0.016507",
+          "pep_vs_Borexino2018_sigma": "0.774459",
+          "8B_vs_Borexino2018_sigma": "-0.501906",
+          "8B_vs_SNO2013_sigma": "0.9539"
+        }
+      },
+      "Hodge_Cup_G_lower_stage4A": {
+        "P_ee_low_vacuum_asymptote_105dps": "0.554885321975284963298545070025667741700095700167493904168669733856831977620123409413961708176111063822436",
+        "P_ee_high_MSW_asymptote_105dps": "0.287991177873158401648940613593657409132217649626830948840387395248631462726092445317679246001569564934721",
+        "upturn_difference_105dps": "0.266894144102126561649604456432010332567878050540662955328282338608200514894030964096282462174541498887716",
+        "E_res_core_100molcm3_MeV_105dps": "2.01656188397155507934961229031230839143439634033330483518713296275610839479575825707087754516148426389125",
+        "flux_channels_adiabatic": {
+          "pp_0p265MeV": "0.549308321002907540485367728950402450556095866204886930476479415703174416365379010885341675954410986887951",
+          "7Be_0p862MeV": "0.528747738788328106365068093843998847975605212840115550694095757185344863992951089189218460933576019642044",
+          "pep_1p442MeV": "0.514822770565597301138832762158494912102176696122708339730360425729881082981787324551224946647572356689632",
+          "8B_8p1MeV": "0.330987870415551819790624394188888291408675065665408678142938367065629149713706541285248958122606315754232"
+        },
+        "pulls_vs_Borexino2018_SNO2013": {
+          "pp_vs_Borexino2018_sigma": "-0.229908",
+          "7Be_vs_Borexino2018_sigma": "-0.0250452",
+          "pep_vs_Borexino2018_sigma": "0.771116",
+          "8B_vs_Borexino2018_sigma": "-0.487652",
+          "8B_vs_SNO2013_sigma": "0.999515"
+        }
+      }
+    },
+    "part2_long_baseline_matter_oscillations": {
+      "Hodge_Cup_A_upper": {
+        "T2K_HyperK": {
+          "L_km": "295",
+          "E_GeV": "0.6",
+          "rho_g_cm3": "2.6",
+          "A_matter_eV2": "0.0001190664801",
+          "P_numu_to_nue_105dps": "0.0671291316288744536962381185878957977529456415731913915164291387509617331654527300969669097268712437493562",
+          "P_anumu_to_anue_105dps": "0.0337093487119604698641327660314405047057781266189484103307667732436707442349718858154633145102085447985564",
+          "P_nu_over_P_anu_ratio": "1.9914099",
+          "A_CP_total_105dps": "0.331418946457293213363342735684392997835006691707961312187323394896174894429740923704781981810258389945911",
+          "A_CP_intrinsic_vacuum": "0.2465643",
+          "A_CP_matter_contribution": "0.08485465",
+          "naumov_harrison_scott_rel_err": "2.3124208e-130",
+          "toshev_identity_rel_err": "2.2050324e-129"
+        },
+        "NOvA": {
+          "L_km": "810",
+          "E_GeV": "1.9",
+          "rho_g_cm3": "2.84",
+          "A_matter_eV2": "0.0004118479016",
+          "P_numu_to_nue_105dps": "0.0687181376269987271557697232276003770648926306794971579719377238450888657572651793372369266840368325302466",
+          "P_anumu_to_anue_105dps": "0.0279793703704943660942643655600400869597422460909410096668470104089371789682793714790740247866932666709858",
+          "P_nu_over_P_anu_ratio": "2.4560287",
+          "A_CP_total_105dps": "0.421301107961960339793072155929993861090755670979926475625729133151471955844868966091942689936677841693388",
+          "A_CP_intrinsic_vacuum": "0.21554327",
+          "A_CP_matter_contribution": "0.20575784",
+          "naumov_harrison_scott_rel_err": "6.3066022e-131",
+          "toshev_identity_rel_err": "3.7981972e-129"
+        },
+        "DUNE": {
+          "L_km": "1300",
+          "E_GeV": "2.5",
+          "rho_g_cm3": "2.848",
+          "A_matter_eV2": "0.000543431627",
+          "P_numu_to_nue_105dps": "0.089212908947699872236900462033716213540123749959322418767454908033694586611573870736890977544353597988909",
+          "P_anumu_to_anue_105dps": "0.0189979725185811170545944806297162919949014868101815775912625164665423287736633817245893865652522751143751",
+          "P_nu_over_P_anu_ratio": "4.6959174",
+          "A_CP_total_105dps": "0.648871310146365029265314413770406032639948632435288484426656363775609393766244708210234289936036926202286",
+          "A_CP_intrinsic_vacuum": "0.25960396",
+          "A_CP_matter_contribution": "0.38926735",
+          "naumov_harrison_scott_rel_err": "4.2044015e-131",
+          "toshev_identity_rel_err": "5.0681111e-129"
+        }
+      },
+      "Hodge_Cup_G_lower_stage4A": {
+        "T2K_HyperK": {
+          "L_km": "295",
+          "E_GeV": "0.6",
+          "rho_g_cm3": "2.6",
+          "A_matter_eV2": "0.0001190664801",
+          "P_numu_to_nue_105dps": "0.0581076427795083797048987461272904026091629862130038728527330292111124703918992765899415701078110092492208",
+          "P_anumu_to_anue_105dps": "0.0261925819018391826462811592714329812652556932178104012926762397365465163581220700110984672282236602239633",
+          "P_nu_over_P_anu_ratio": "2.2184771",
+          "A_CP_total_105dps": "0.378588087971381027221506188009125465515132201362125376499364860604322040015664622078135914818121773662015",
+          "A_CP_intrinsic_vacuum": "0.2957644",
+          "A_CP_matter_contribution": "0.08282369",
+          "naumov_harrison_scott_rel_err": "3.1513095e-130",
+          "toshev_identity_rel_err": "1.6820083e-129"
+        },
+        "NOvA": {
+          "L_km": "810",
+          "E_GeV": "1.9",
+          "rho_g_cm3": "2.84",
+          "A_matter_eV2": "0.0004118479016",
+          "P_numu_to_nue_105dps": "0.0590275140593583019456907457809808133901991542798564592793508481304903131910271661154524351447358466566411",
+          "P_anumu_to_anue_105dps": "0.0218195984228522051794612155604624670054156412184452472567685318350119120962842966709559762686872391869122",
+          "P_nu_over_P_anu_ratio": "2.7052521",
+          "A_CP_total_105dps": "0.460225659199557409689582895799847576850339505810164031463387367723229410090994039031678321109035431580632",
+          "A_CP_intrinsic_vacuum": "0.25915581",
+          "A_CP_matter_contribution": "0.20106985",
+          "naumov_harrison_scott_rel_err": "4.201746e-131",
+          "toshev_identity_rel_err": "2.1888992e-128"
+        },
+        "DUNE": {
+          "L_km": "1300",
+          "E_GeV": "2.5",
+          "rho_g_cm3": "2.848",
+          "A_matter_eV2": "0.000543431627",
+          "P_numu_to_nue_105dps": "0.0769080256780587262935214920566231766171463831119820755196696279806125989895513502244453952157581021823266",
+          "P_anumu_to_anue_105dps": "0.0144157103897318732656937846352500195900375381072479593836766293537062461721216060572882455738013342063792",
+          "P_nu_over_P_anu_ratio": "5.3350146",
+          "A_CP_total_105dps": "0.684294335504825708718057253688831965858133014967073108937962144463950137545143485327600678545706746649962",
+          "A_CP_intrinsic_vacuum": "0.31099951",
+          "A_CP_matter_contribution": "0.37329482",
+          "naumov_harrison_scott_rel_err": "2.100873e-131",
+          "toshev_identity_rel_err": "1.6453931e-128"
+        }
+      }
+    },
+    "part3_reactor_juno_dayabay_kamland": {
+      "Hodge_Cup_A_upper": {
+        "DayaBay_sin2_2th13_105dps": "0.0875287839361555789267106653948023621937194743468673323217559474471266827073840963612884796691085169428096",
+        "DayaBay_pull_vs_2023_sigma": "1.01199",
+        "DayaBay_P_ee_1p65km_4MeV_105dps": "0.916547187004297607112456505322155600465756350578891009665311892063040716131763010741082179238257027231673",
+        "KamLAND_P_ee_180km_3p6MeV_105dps": "0.140627105263982652354370619686877664899270386299657778155495234326403635076739984425278813720046566192215",
+        "JUNO_dm2_ee_eV2_105dps": "0.00253004348548476556505751348091427483196212065167158316158374399731881134149612876017464937883545572699007",
+        "JUNO_12bin_L2_NO_vs_IO_metric": "0.003729719132",
+        "JUNO_12bin_Tier2_Asimov_DeltaChi2_stat_only": "70.65933",
+        "JUNO_12bin_spectrum": [
+          {
+            "E_MeV": "2.25",
+            "P_NO": "0.4819136638",
+            "P_IO_matched_dmee": "0.4264373125",
+            "P_NO_minus_P_IO": "0.055476351",
+            "Delta_phi_NO_IO_rad": "3.5374853"
+          },
+          {
+            "E_MeV": "2.75",
+            "P_NO": "0.1996459669",
+            "P_IO_matched_dmee": "0.205006836",
+            "P_NO_minus_P_IO": "-0.0053608691",
+            "Delta_phi_NO_IO_rad": "2.8265439"
+          },
+          {
+            "E_MeV": "3.25",
+            "P_NO": "0.1424942902",
+            "P_IO_matched_dmee": "0.1455857936",
+            "P_NO_minus_P_IO": "-0.0030915034",
+            "Delta_phi_NO_IO_rad": "1.7714093"
+          },
+          {
+            "E_MeV": "3.75",
+            "P_NO": "0.1839207139",
+            "P_IO_matched_dmee": "0.2025506575",
+            "P_NO_minus_P_IO": "-0.018629944",
+            "Delta_phi_NO_IO_rad": "1.0026505"
+          },
+          {
+            "E_MeV": "4.25",
+            "P_NO": "0.2567043961",
+            "P_IO_matched_dmee": "0.2483637171",
+            "P_NO_minus_P_IO": "0.0083406789",
+            "Delta_phi_NO_IO_rad": "0.60001609"
+          },
+          {
+            "E_MeV": "4.75",
+            "P_NO": "0.33887541",
+            "P_IO_matched_dmee": "0.3489023902",
+            "P_NO_minus_P_IO": "-0.01002698",
+            "Delta_phi_NO_IO_rad": "0.38780883"
+          },
+          {
+            "E_MeV": "5.25",
+            "P_NO": "0.4257489438",
+            "P_IO_matched_dmee": "0.4331345632",
+            "P_NO_minus_P_IO": "-0.0073856193",
+            "Delta_phi_NO_IO_rad": "0.26665045"
+          },
+          {
+            "E_MeV": "5.75",
+            "P_NO": "0.4702371929",
+            "P_IO_matched_dmee": "0.4757137732",
+            "P_NO_minus_P_IO": "-0.0054765803",
+            "Delta_phi_NO_IO_rad": "0.19216598"
+          },
+          {
+            "E_MeV": "6.25",
+            "P_NO": "0.5124524301",
+            "P_IO_matched_dmee": "0.5104257864",
+            "P_NO_minus_P_IO": "0.0020266437",
+            "Delta_phi_NO_IO_rad": "0.14359848"
+          },
+          {
+            "E_MeV": "6.75",
+            "P_NO": "0.621019552",
+            "P_IO_matched_dmee": "0.6195306177",
+            "P_NO_minus_P_IO": "0.0014889343",
+            "Delta_phi_NO_IO_rad": "0.11042781"
+          },
+          {
+            "E_MeV": "7.25",
+            "P_NO": "0.6013778661",
+            "P_IO_matched_dmee": "0.6033674126",
+            "P_NO_minus_P_IO": "-0.0019895464",
+            "Delta_phi_NO_IO_rad": "0.086917684"
+          },
+          {
+            "E_MeV": "7.75",
+            "P_NO": "0.6959972264",
+            "P_IO_matched_dmee": "0.6946584175",
+            "P_NO_minus_P_IO": "0.0013388089",
+            "Delta_phi_NO_IO_rad": "0.069743484"
+          }
+        ]
+      },
+      "Hodge_Cup_G_lower_stage4A": {
+        "DayaBay_sin2_2th13_105dps": "0.085839299951881808787288345009506392729576440457308327770537147918409344159641154005151462296127843769797",
+        "DayaBay_pull_vs_2023_sigma": "0.308042",
+        "DayaBay_P_ee_1p65km_4MeV_105dps": "0.918131869618469941919911709780424941953255350793921118087093134599232434258428047243804397936576337959872",
+        "KamLAND_P_ee_180km_3p6MeV_105dps": "0.139219950463566070070372111963633064395380291375692401848765675849279757118906532681715192365095640248585",
+        "JUNO_dm2_ee_eV2_105dps": "0.00252994541517052065352101223811052452217134213398181437502362291965576088144271312674165938107358745729333",
+        "JUNO_12bin_L2_NO_vs_IO_metric": "0.003579648589",
+        "JUNO_12bin_Tier2_Asimov_DeltaChi2_stat_only": "68.149436",
+        "JUNO_12bin_spectrum": [
+          {
+            "E_MeV": "2.25",
+            "P_NO": "0.4804946275",
+            "P_IO_matched_dmee": "0.4261397999",
+            "P_NO_minus_P_IO": "0.054354828",
+            "Delta_phi_NO_IO_rad": "3.5543691"
+          },
+          {
+            "E_MeV": "2.75",
+            "P_NO": "0.198143323",
+            "P_IO_matched_dmee": "0.2035669404",
+            "P_NO_minus_P_IO": "-0.0054236173",
+            "Delta_phi_NO_IO_rad": "2.8419692"
+          },
+          {
+            "E_MeV": "3.25",
+            "P_NO": "0.1409443145",
+            "P_IO_matched_dmee": "0.1440716512",
+            "P_NO_minus_P_IO": "-0.0031273367",
+            "Delta_phi_NO_IO_rad": "1.7785944"
+          },
+          {
+            "E_MeV": "3.75",
+            "P_NO": "0.1825490079",
+            "P_IO_matched_dmee": "0.2007664565",
+            "P_NO_minus_P_IO": "-0.018217449",
+            "Delta_phi_NO_IO_rad": "1.0039222"
+          },
+          {
+            "E_MeV": "4.25",
+            "P_NO": "0.2554679077",
+            "P_IO_matched_dmee": "0.2473514899",
+            "P_NO_minus_P_IO": "0.0081164178",
+            "Delta_phi_NO_IO_rad": "0.59966396"
+          },
+          {
+            "E_MeV": "4.75",
+            "P_NO": "0.3379369668",
+            "P_IO_matched_dmee": "0.3477378084",
+            "P_NO_minus_P_IO": "-0.0098008416",
+            "Delta_phi_NO_IO_rad": "0.3871744"
+          },
+          {
+            "E_MeV": "5.25",
+            "P_NO": "0.4247623951",
+            "P_IO_matched_dmee": "0.4319723066",
+            "P_NO_minus_P_IO": "-0.0072099115",
+            "Delta_phi_NO_IO_rad": "0.26604773"
+          },
+          {
+            "E_MeV": "5.75",
+            "P_NO": "0.4698667629",
+            "P_IO_matched_dmee": "0.4752222582",
+            "P_NO_minus_P_IO": "-0.0053554953",
+            "Delta_phi_NO_IO_rad": "0.19165483"
+          },
+          {
+            "E_MeV": "6.25",
+            "P_NO": "0.5124345027",
+            "P_IO_matched_dmee": "0.5104633844",
+            "P_NO_minus_P_IO": "0.0019711184",
+            "Delta_phi_NO_IO_rad": "0.14317747"
+          },
+          {
+            "E_MeV": "6.75",
+            "P_NO": "0.6199482401",
+            "P_IO_matched_dmee": "0.6184871564",
+            "P_NO_minus_P_IO": "0.0014610837",
+            "Delta_phi_NO_IO_rad": "0.1100826"
+          },
+          {
+            "E_MeV": "7.25",
+            "P_NO": "0.6017176645",
+            "P_IO_matched_dmee": "0.60366532",
+            "P_NO_minus_P_IO": "-0.0019476556",
+            "Delta_phi_NO_IO_rad": "0.086633444"
+          },
+          {
+            "E_MeV": "7.75",
+            "P_NO": "0.6951934344",
+            "P_IO_matched_dmee": "0.6938820635",
+            "P_NO_minus_P_IO": "0.0013113709",
+            "Delta_phi_NO_IO_rad": "0.069507718"
+          }
+        ]
+      }
+    },
+    "tier2_and_comparison_boundary": {
+      "policy_note": "Published NuFIT 6.0 (2024), Borexino (2018), SNO (2013), Daya Bay (2023), KamLAND (2013), T2K/NOvA/DUNE/Hyper-K/JUNO baselines and crustal/solar electron-density profiles are strictly quarantined from Tier-1 QOU algebra and used only for post-hoc comparison or Tier-2 environmental matter-potential evaluation.",
+      "solar_msw_bs05_and_borexino_sno": {
+        "n_e_core_mol_cm3": "100",
+        "n_e_pp_avg_mol_cm3": "65",
+        "n_e_7Be_avg_mol_cm3": "88",
+        "n_e_pep_avg_mol_cm3": "78",
+        "n_e_8B_avg_mol_cm3": "95",
+        "E_pp_typ_MeV": "0.265",
+        "E_7Be_line_MeV": "0.862",
+        "E_pep_line_MeV": "1.442",
+        "E_8B_typ_MeV": "8.1",
+        "Borexino2018_Pee_pp": "0.57",
+        "Borexino2018_Pee_pp_unc": "0.09",
+        "Borexino2018_Pee_7Be": "0.53",
+        "Borexino2018_Pee_7Be_unc": "0.05",
+        "Borexino2018_Pee_pep": "0.43",
+        "Borexino2018_Pee_pep_unc": "0.11",
+        "Borexino2018_Pee_8B": "0.37",
+        "Borexino2018_Pee_8B_unc": "0.08",
+        "SNO2013_Pee_8B_CC_NC": "0.306",
+        "SNO2013_Pee_8B_unc": "0.025"
+      },
+      "long_baseline_experiments": {
+        "T2K_HyperK": {
+          "L_km": "295",
+          "E_GeV": "0.6",
+          "rho_g_cm3": "2.6",
+          "Y_e": "0.5"
+        },
+        "NOvA": {
+          "L_km": "810",
+          "E_GeV": "1.9",
+          "rho_g_cm3": "2.84",
+          "Y_e": "0.5"
+        },
+        "DUNE": {
+          "L_km": "1300",
+          "E_GeV": "2.5",
+          "rho_g_cm3": "2.848",
+          "Y_e": "0.5"
+        }
+      },
+      "reactor_experiments": {
+        "DayaBay_L_km": "1.65",
+        "DayaBay_E_MeV": "4.0",
+        "DayaBay2023_sin2_2th13": "0.0851",
+        "DayaBay2023_sin2_2th13_unc": "0.0024",
+        "KamLAND_L_km": "180",
+        "KamLAND_E_MeV": "3.6",
+        "JUNO_L_km": "52.5",
+        "JUNO_bin_centers_MeV": [
+          "2.25",
+          "2.75",
+          "3.25",
+          "3.75",
+          "4.25",
+          "4.75",
+          "5.25",
+          "5.75",
+          "6.25",
+          "6.75",
+          "7.25",
+          "7.75"
+        ],
+        "JUNO_6yr_benchmark_events_per_bin": [
+          "4200",
+          "10500",
+          "15200",
+          "16800",
+          "15500",
+          "12600",
+          "9400",
+          "6400",
+          "4100",
+          "2400",
+          "1300",
+          "650"
+        ]
+      },
+      "nufit60_NO_2024": {
+        "dm21_1e_5_eV2": "7.49",
+        "dm21_unc_1e_5_eV2": "0.19",
+        "dm31_1e_3_eV2": "2.534",
+        "dm31_unc_1e_3_eV2": "0.024"
+      }
+    },
+    "upstream_witness_hashes": {
+      "hodge_dual_pmns_21764": {
+        "commitSha": "499798ae8bda5bbc2cfa01ca1c938dc5b3a34405",
+        "sha256": "4b6236fe29daac8a34c48cfa8509c05e2e83b60477b3c7480739f6bfdaf3477a"
+      },
+      "neutrino_masses_21770": {
+        "commitSha": "a6e4940d134f2bcdfe8e3cd2a1726a902d95da15",
+        "sha256": "875211fc65f2e145467e66fd251b090ded135b386797506d0997d8ac51a7f788"
+      },
+      "bring_cubic_orbits_21822": {
+        "commitSha": "667831ae8ee35a5bc314a1bfba6548a235bf9c14",
+        "sha256": "c7bfb0322b725313fa0aa7fad2a96521e5d4f8ec4b534814a3a96787a7aa685e"
+      },
+      "electroweak_vev_18946": {
+        "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+        "sha256": "e995ff3df6595423d3c2ded7edeafb2334897e35ff0c766f958b673537625a8d"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357",
+  "q0AnchorReason": "Proton anchor q_0=1.1099785827... fixes #21764/#21822 zero-C5 PMNS angles & delta_CP, #21770 normal-ordering neutrino masses, and #18946 custodial G_F"
+}

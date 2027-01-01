@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route16_discriminant_vanishes_probe.py",
   "probe": "qbeta_5two_route16_discriminant_vanishes",
   "bean": "qou-trns",
   "roast_item": "qou-rstq item 2",
@@ -74,5 +73,15 @@
     "likely_repair_NOT_done_here": "Sum_j V_j is SYMMETRIC in the roots, and symmetric functions stay analytic across a branch point even though individual branches do not. So working with the symmetric combination, or deforming the path off |x|=1 around x_0, should recover the transport. Neither is written; neither is assumed here.",
     "not_refuted": "the sum rule itself. This probe says nothing against it.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route16_discriminant_vanishes_probe.py",
+  "scriptHash": "0fcacedcb615",
+  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:44:17.517293+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

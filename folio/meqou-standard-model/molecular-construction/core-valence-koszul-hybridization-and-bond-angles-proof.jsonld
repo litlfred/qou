@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-core-valence-koszul-hybridization-and-bond-angles",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:core-valence-koszul-hybridization-and-bond-angles",
+  "kind": "proof",
+  "title": "Schur spin-1 core subtraction, Coulson difference factorization, and squared-step cooperativity positivity",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles",
+    "papers/meqou-standard-model/blocks/prop-shell-capacity-self-square",
+    "papers/meqou-standard-model/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap"
+  ],
+  "leanRef": "qou:QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge.core_valence_koszul_hybridization_and_cooperativity_package",
+  "leanVerified": true,
+  "text": "core-valence-koszul-hybridization-and-bond-angles-proof.md",
+  "provenance": "authored"
+}

@@ -266,7 +266,7 @@ def main() -> int:
                  "or a non-amphichiral knot. No c_k; no fit; 2·Vol coincidence not "
                  "wired."
                  if ok else "INCONCLUSIVE — an assertion failed; inspect output."))
-    wb.save()
+    wb.save({"q0Anchor": "proton"})
     print(f"\n  all assertions passed: {ok}")
     print("  witness -> computations/probes/qbeta-g3-fourone-index-assembly-corrected.witness.json")
     return 0 if ok else 1

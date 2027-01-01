@@ -45,6 +45,14 @@ def module_at(sha: str, relpath: str, name: str, data: tuple = ()):
     return mod
 
 
+# Non-producer git-show helper declaration (bean qou-po7i): `writes_witness` matches
+# `dst.write_text(...)` + `COULOMB_DATA` below, although this module only extracts
+# pinned historical git blobs into a temp directory and never reads q0 or writes a witness.
+Q0_ANCHOR_DECLARATION = {
+    "q0Anchor": "independent",
+    "q0AnchorReason": "git-show input-pinning helper extracting historical blobs into a temp tree; writes no witness and reads no live q0",
+}
+
 # Files coulomb_energy reads next to itself.
 COULOMB_DATA = ("computations/probes/coulomb-shape-factor-qbessel-probe.witness.json",
                 "computations/probes/coulomb-pshell-shape.witness.json")
