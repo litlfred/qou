@@ -257,26 +257,23 @@ end CommRing
 
 In a field `Ring.inverse x = x⁻¹`, so each definition reduces to the familiar formula. -/
 
-section Field
+section RingExpansions
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-theorem markovZ_eq_div (q : K) : markovZ q = q ^ 3 / (q ^ 2 + 1) := by
-  rw [markovZ, Ring.inverse_eq_inv, div_eq_mul_inv]
+theorem markovZ_eq_div (q : K) : markovZ q = q ^ 3 * Ring.inverse (q ^ 2 + 1) := rfl
 
-theorem hq_eq (q : K) : hq q = q - q⁻¹ := by
-  rw [hq, Ring.inverse_eq_inv, QStep.stepTwo]
+theorem hq_eq (q : K) : hq q = q - Ring.inverse q := rfl
 
 theorem flavorSplit_eq_div (q : K) :
-    flavorSplit q = (q - 1) ^ 2 * (1 - q⁻¹ ^ 4) / 3 := by
-  rw [flavorSplit, Ring.inverse_eq_inv, Ring.inverse_eq_inv, div_eq_mul_inv]
+    flavorSplit q = (q - 1) ^ 2 * (1 - Ring.inverse q ^ 4) * Ring.inverse 3 := rfl
 
 theorem dIface_eq_div (q : K) :
-    dIface q = -(q - q⁻¹) * (1 / 2 - (q - 1) ^ 2 * (1 - q⁻¹ ^ 4) / 3 / 4) := by
-  rw [dIface, hq_eq, flavorSplit_eq_div, Ring.inverse_eq_inv, Ring.inverse_eq_inv,
-    one_div, div_eq_mul_inv _ (4 : K)]
+    dIface q = -(q - Ring.inverse q) *
+      (Ring.inverse 2 - (q - 1) ^ 2 * (1 - Ring.inverse q ^ 4) * Ring.inverse 3 * Ring.inverse 4) := by
+  rw [dIface, hq_eq, flavorSplit_eq_div]
 
-end Field
+end RingExpansions
 
 /-! ## The mirror cancellation -/
 

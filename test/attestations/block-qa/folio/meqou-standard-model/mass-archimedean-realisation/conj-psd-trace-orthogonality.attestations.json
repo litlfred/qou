@@ -36,6 +36,22 @@
         },
         "reviewed_tree": "b1413e435e44a50f7b2cf3304f0d3e042755e2c8",
         "notes": "Read against nucleus_traceOrthogonal, isTraceDominant_iff, traceOrthogonal, gram_pos and nucleon_isPSDDominant_iff: hypotheses (ordered commutative ring, q > 0 and 2 units, t in [0,1], any order of nucleons; q > 1 in (c)) and conclusions agree; the narrative follows the Lean proofs step by step."
+      },
+      {
+        "field_hash": {
+          "md": "2316999cebf3",
+          "ts": "b40024f91df6",
+          "lean": "17422156f836",
+          "lean_statement": "2cb5703f9bdb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

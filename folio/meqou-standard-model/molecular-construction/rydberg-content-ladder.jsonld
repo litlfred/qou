@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The principal number squared as the full-twist exponent of a two-row diagram",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-jucys-murphy-central-elements-qou",
+    "papers/meqou-foundations/blocks/prop-hecke-jucys-murphy-central-spectrum",
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
     "papers/meqou-standard-model/blocks/prop-shell-capacity-self-square"
   ],

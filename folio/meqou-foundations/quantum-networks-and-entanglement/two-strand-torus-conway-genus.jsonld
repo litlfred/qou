@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-strand-torus-conway-genus",
+  "kind": "proposition",
+  "title": "Two-strand torus links $T(2, n)$: components, Conway polynomial, and Seifert genus",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-closure",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-strand-torus-conway-genus"
+  ],
+  "tags": [
+    "torus-link",
+    "conway-polynomial",
+    "seifert-surface",
+    "braid-closure"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus_complete",
+  "text": "two-strand-torus-conway-genus.md",
+  "provenance": "authored"
+}

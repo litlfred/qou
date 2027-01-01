@@ -111,7 +111,7 @@ theorem trace_wrap (t : A →ₗ[R] R) (ht : ∀ x y : A, t (x * y) = t (y * x))
 
 section TwoByTwo
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 theorem cayleyHamilton_two (M : Matrix (Fin 2) (Fin 2) K) :
     M * M - M.trace • M + M.det • (1 : Matrix (Fin 2) (Fin 2) K) = 0 := by
@@ -119,11 +119,12 @@ theorem cayleyHamilton_two (M : Matrix (Fin 2) (Fin 2) K) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
-/-- On a `2 × 2` representation in which `V = σ₀σ₁⁻¹` has no fixed vector
-    (`det (V − 1) ≠ 0`) and is not a scalar, `tr V = −(1 + h²)` and `det V = 1`. -/
-theorem vertex_trace_det_two {hK : K} {a b : Matrix (Fin 2) (Fin 2) K}
+/-- On a `2 × 2` representation over an integral domain in which `V = σ₀σ₁⁻¹` has no fixed vector
+    (`det (V − 1) ≠ 0`) and is not a scalar (`α • V ≠ β • 1` for all `α ≠ 0`),
+    `tr V = −(1 + h²)` and `det V = 1`. -/
+theorem vertex_trace_det_two [IsDomain K] {hK : K} {a b : Matrix (Fin 2) (Fin 2) K}
     (H : HeckeH3Rel hK a b) (hfix : (vertex hK a b - 1).det ≠ 0)
-    (hscalar : ∀ c : K, vertex hK a b ≠ c • 1) :
+    (hscalar : ∀ α β : K, α ≠ 0 → α • vertex hK a b ≠ β • 1) :
     (vertex hK a b).trace = -(1 + hK ^ 2) ∧ (vertex hK a b).det = 1 := by
   set V := vertex hK a b with hV
   have hcub := vertex_cubic_factor H
@@ -132,24 +133,21 @@ theorem vertex_trace_det_two {hK : K} {a b : Matrix (Fin 2) (Fin 2) K}
     have hs : (V - 1).det • (V * V + (1 + hK ^ 2) • V + 1) = 0 := by
       rw [← one_mul (V * V + (1 + hK ^ 2) • V + 1), ← smul_mul_assoc, ← Matrix.adjugate_mul,
         mul_assoc, hcub, mul_zero]
-    rcases (smul_eq_zero (M := Fin 2 → Fin 2 → K)).mp hs with h1 | h1
-    · exact absurd h1 hfix
-    · exact h1
+    set M := V * V + (1 + hK ^ 2) • V + 1
+    ext i j
+    have hij : (V - 1).det * M i j = 0 := by
+      simpa [smul_eq_mul] using congrFun (congrFun hs i) j
+    exact (mul_eq_zero.mp hij).resolve_left hfix
   have key : (1 + hK ^ 2 + V.trace) • V + (1 - V.det) • (1 : Matrix (Fin 2) (Fin 2) K) = 0 := by
     calc (1 + hK ^ 2 + V.trace) • V + (1 - V.det) • (1 : Matrix (Fin 2) (Fin 2) K)
         = (V * V + (1 + hK ^ 2) • V + 1) - (V * V - V.trace • V + V.det • 1) := by module
       _ = 0 := by rw [hQ, cayleyHamilton_two V, sub_zero]
   have hα : 1 + hK ^ 2 + V.trace = 0 := by
     by_contra hne
-    apply hscalar (-(1 - V.det) / (1 + hK ^ 2 + V.trace))
+    apply hscalar (1 + hK ^ 2 + V.trace) (-(1 - V.det)) hne
     have hlin : (1 + hK ^ 2 + V.trace) • V = -((1 - V.det) • (1 : Matrix (Fin 2) (Fin 2) K)) :=
       eq_neg_of_add_eq_zero_left key
-    calc V = (1 + hK ^ 2 + V.trace)⁻¹ • ((1 + hK ^ 2 + V.trace) • V) := by
-          rw [smul_smul, inv_mul_cancel₀ hne, one_smul]
-      _ = (-(1 - V.det) / (1 + hK ^ 2 + V.trace)) • 1 := by
-          rw [hlin, smul_neg, smul_smul, ← neg_smul]
-          congr 1
-          ring
+    rwa [← neg_smul] at hlin
   rw [hα, zero_smul, zero_add] at key
   have hdet : 1 - V.det = 0 := by
     simpa using congrFun (congrFun key 0) 0

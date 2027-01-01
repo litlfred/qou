@@ -54,6 +54,21 @@
         "reviewed_at": "2026-12-31T11:53:00.000Z",
         "reviewed_tree": "ec1c9b28bce4d3b530aeba7d8b84c7b28ec5f408",
         "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after non-mathematical editorial wording cleanup: 1-word prose edit ('Decidable subshell-catalogue audit' -> 'Decidable subshell-catalogue verification'); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "8f61496b9a51",
+          "ts": "14fd40defa5b",
+          "lean": "8809e095508d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

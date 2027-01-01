@@ -184,6 +184,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/qou-motivic-galois-instance-per-cell.md:13 still asserts 'Galois-norm integrality still holds, indicating the partial sum already approximates the true Frobenius eigenvalue well' and 'pass the Weil-purity check ... for every sigma in the Galois orbit' alongside mixed numerator/full |F| table cells.",
         "notes": "Cold re-review (qou-vstf Batch 12): non-sequitur approximation claim and mixed table quantities remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "a91622c454f9",
+          "ts": "24a5fd62bf55"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Removed non-sequitur partial-sum approximation claim and explicitly distinguished integer Weil weights from approximate non-integer effective log-norm exponents."
       }
     ],
     "trap-nonspeakable": [

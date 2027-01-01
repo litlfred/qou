@@ -2,4 +2,4 @@
 
 *The SDP minimises the Frobenius residual over Gröbner–Shirshov normal forms. The unique global minimizers are $6_2$ for $^2\mathrm{H}$, $8_{11}$ for $^3\mathrm{H}$, and $L_{6a4}$ for $^3\mathrm{He}$. The residuals match AME \cite{ame2020,ame2020tables} binding energies to within 0.5%.*
 
-Historical volume matching originally proposed these assignments. Finitude of the normal-form candidate set, rigorous SDP search bounds, and structural identification of the binding operator $K(\mathfrak{H}) \in H_{3A}(q_0)$ are open verification requirements. The reduced-form SDP verifier confirms the assignments at the constituent level.
+Volume matching originally motivated these candidate assignments. Finitude of the normal-form candidate set, rigorous SDP search bounds, and structural identification of the binding operator $K(\mathfrak{H}) \in H_{3A}(q_0)$ remain open verification requirements; the reduced-form SDP check verifies only feasibility and uniqueness on the restricted finite candidate set rather than establishing the full assignment.

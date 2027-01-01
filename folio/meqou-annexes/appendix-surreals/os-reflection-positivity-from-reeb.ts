@@ -5,8 +5,8 @@ export default conjecture({
   title: "A Euclidean field theory with the Reeb thermal circle as time",
   tracking: ["qou-64kc"],
   uses: [
-    "prop:thermal-reflection-positivity-haar",
-    "def:thermal-reflection-positivity",
+    "meqou-geometry-and-mass:prop:haar-state-thermal-reflection-positivity",
+    "meqou-geometry-and-mass:def:reeb-reflection-positivity",
     "meqou-foundations:def:reeb-thermal-circle",
   ],
   cites: [

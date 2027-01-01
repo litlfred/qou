@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "$c_k$ precision-ladder recursion: the ladder as a finite sum of $q$-exponentials",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-ladder-recursion-from-q-difference",
+    "papers/meqou-foundations/blocks/prop-q-difference-coefficient-recursions",
     "papers/meqou-standard-model/blocks/lem-hahn-exton-second-order-qdifference",
     "papers/meqou-standard-model/blocks/prop-q-beta-over-e0-classical-vanishing",
     "papers/meqou-geometry-and-mass/blocks/prop-t-beta-markov-frobenius-collapse",

@@ -75,9 +75,3 @@ whose archimedean evaluation at $q_0 \in \mathbb{R}_{>1}$ recovers the
 classical hyperbolic $K_3$ regulator. The pre-archimedean form respects
 the Hecke bar-involution; the archimedean form respects the standard
 $\mathbb{R}$-valued K-theory.
-
-This refines the discussion in
-[Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../../meqou-standard-model/mass-archimedean-realisation/borromean-bloch-group-element.md):
-the framework's working object is the **pre-archimedean
-$\mathfrak{B}(\widehat{\mathbb{Z}[q]})$**, and the Beilinson regulator
-$r_2$ is the archimedean realization of the graded $\rho_K$.

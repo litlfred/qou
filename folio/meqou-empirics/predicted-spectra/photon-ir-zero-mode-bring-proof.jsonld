@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/conj-photon-ir-zero-mode-bring",
     "papers/meqou-foundations/blocks/def-brings-surface",
-    "papers/meqou-empirics/blocks/prop-bring-harmonic-area-ratio",
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-surface-harmonic-area-ratio",
     "papers/meqou-standard-model/blocks/prop-archimedean-functor-uniqueness"
   ],
   "proofSketch": true,

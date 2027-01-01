@@ -282,7 +282,7 @@ def main() -> int:
                      source="invariant contravariant-form space dim (expect 1 ⇒ Schur)")
     wb.add_assertion("invariant_form_symmetric",
                      mp.nstr(is_symm_res, 4) if is_symm_res is not None else "n/a",
-                     "0", tolerance=1e-30, source="max|G−Gᵀ| (orthogonal type)")
+                     "0", tolerance="1e-30", source="max|G−Gᵀ| (orthogonal type)")
     wb.add_data("hecke_relation_residual", mp.nstr(hecke_res, 6))
     wb.add_data("braid_relation_residual", mp.nstr(braid_res, 6))
     wb.add_data("invariant_form_nullity", nullity)

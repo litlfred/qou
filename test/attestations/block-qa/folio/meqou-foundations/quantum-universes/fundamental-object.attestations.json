@@ -531,6 +531,25 @@
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/fundamental-object.md (7 lines, kind=definition, title=\"Fundamental object\"). prose reads aloud without stalling; no noun-chain built for the eye only",
         "notes": "no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8127d1757696",
+          "ts": "c2c7847877e4",
+          "lean": "bc4424d2793f",
+          "lean_statement": "b5e426285e75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against CompactQuantumMetrics/NoetherAxioms.lean :: FundamentalStrand over [CommRing R]: degree-k volume form (epimorphism pi onto Lambda^k Y ~= 1 and coform eta, snake identities in degree 2), vacuum rings T(Y)/(tau(c)) and T(Y)/(partial_2 eta), volume-form chain over residue fibres of R, five axioms N0/N1/N2/W2/W3, and pre-transcription vacuum algebra Vac(V).",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
+      }
     ]
   }
 }

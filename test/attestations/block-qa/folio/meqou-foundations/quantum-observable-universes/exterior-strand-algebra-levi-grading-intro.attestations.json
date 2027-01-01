@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/exterior-strand-algebra-levi-grading-intro",
+    "path": "folio/meqou-foundations/quantum-observable-universes/exterior-strand-algebra-levi-grading-intro"
+  },
+  "criteria": {
+    "voice-status-leak": [
+      {
+        "field_hash": {
+          "md": "fb2e9c1e6262",
+          "ts": "db630c646cac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review: timeless scholarly section introduction; zero status or migration narration."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "fb2e9c1e6262",
+          "ts": "db630c646cac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review: zero bean IDs, branch names, or agent workflow jargon."
+      }
+    ]
+  }
+}

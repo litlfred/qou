@@ -1,0 +1,137 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/torus-knot-n-dim-jones",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/torus-knot-n-dim-jones"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8e4bd7565bfc",
+          "ts": "c90e57828418",
+          "lean": "483a683735b3",
+          "lean_statement": "3950198c978a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
+        "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "62cb12d50f07",
+          "ts": "26591d608986",
+          "lean": "483a683735b3",
+          "lean_statement": "3950198c978a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
+        "evidence": "Reread. The three items are unchanged; the closing remark now links Habiro's theorem to the block that proves it."
+      },
+      {
+        "field_hash": {
+          "md": "8e4bd7565bfc",
+          "ts": "c90e57828418",
+          "lean": "483a683735b3",
+          "lean_statement": "3950198c978a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "27954f4dd7416e8fe5c1093e72ee68671a31c5f5",
+        "evidence": "Reread after the second reading: the statement is unchanged; the proof now says that the decomposition into irreducible summands is over Q(u), which is where the Lean proof decomposes."
+      },
+      {
+        "field_hash": {
+          "md": "62cb12d50f07",
+          "ts": "26591d608986",
+          "lean": "483a683735b3",
+          "lean_statement": "3950198c978a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2a918b32fc0488baf6fdaf47dce33a679a5d6990",
+        "evidence": "Reread. The three items are unchanged; the closing remark now links Habiro's theorem to the block that proves it."
+      },
+      {
+        "field_hash": {
+          "md": "62cb12d50f07",
+          "ts": "26591d608986",
+          "lean": "483a683735b3",
+          "lean_statement": "3950198c978a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3a41db7168af544e810414f94344b4060695b30b",
+        "evidence": "Reread after the merge: the three items are unchanged; the closing remark links Habiro's theorem to the block that proves it, and the proof says that the decomposition into irreducible summands is over Q(u)."
+      },
+      {
+        "field_hash": {
+          "md": "4058da5697bc",
+          "ts": "26591d608986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (3950198c978a) is unchanged since prior pass (agent:claude-opus-5-6, md=62cb12d50f07), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "dd453c0d6137",
+          "ts": "d779da050610"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Mass.QuantumSl2.Alg.coloured_jones_torus_knots: matches Rosso-Jones formula, Morton formula for T(s,t), and Habiro trefoil sum over any commutative ring."
+      },
+      {
+        "field_hash": {
+          "md": "b621d10dfcf3",
+          "ts": "de8baae399ba",
+          "lean": "483a683735b3",
+          "lean_statement": "3950198c978a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

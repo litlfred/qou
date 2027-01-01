@@ -55,6 +55,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1bda794afe86",
+          "ts": "8ae4e52e224f",
+          "lean": "d9d77b8e89e0",
+          "lean_statement": "cb5b10d0893e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-substantive": [

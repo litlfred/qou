@@ -52,6 +52,21 @@
         },
         "reviewed_tree": "bb01e82c986bdbc71dbf153ba43a1f24bdb045ef",
         "evidence": "Cold audit verified 1-to-1 [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] typeclass, atomic binder (20), definition (4), hypothesis (16, all used), and conclusion (21) equivalence between adstar-generic-homology-rhombus-and-small-t-window.md and QOU.StandardModel.AdStarGenericAndSmallTWindowBridge.adstar_generic_homology_rhombus_and_small_t_window_package (0 sorry, 0 custom axioms, 0 [Field] binders, strict Volume IB particle-free wall), complete item-by-item derivations in -proof.md, and 22/22 exact 85-dps witness values and dimension rows with honest non-perturbative t_phys/t_* gap framing in adstar-generic-homology-rhombus-and-small-t-window-comparison.md."
+      },
+      {
+        "field_hash": {
+          "md": "e741823d7693",
+          "ts": "3255a055a04f",
+          "lean": "7b43cb38b928"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x78p-dangling-refs-w1-link-only",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Link/ref-only re-attestation (qou-x78p Wave 1): fixed broken relative .md link(s) or unqualified/dangling cross-volume :refterm anchor(s) only; mathematical statement, proof, and Lean theorem unchanged from prior verified PASS."
       }
     ]
   }

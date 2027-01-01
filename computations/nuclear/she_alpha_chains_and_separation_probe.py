@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 105/95/85-dps proton-pinned zero-fit python-flint Arb + mpmath certification of AME2020 two-nucleon separation energies (S_2n, S_2p), magic shell-gap drops Delta_2n at N = 28/50/82/126, experimental superheavy Fl/Mc/Lv/Ts/Og alpha-decay chains (Q_alpha, 45-subshell BCS S_alpha, Froman WKB log10 T_half), and N = 184 island-of-stability predictions (Z = 114, 120, 126).
 """
+STATUS (owner card 2027-01-01 16:46:30Z, "Move them to comparisons"; follows the cards of
+15:48:48Z, "Keep, label as not derived", and 16:29:01Z, "Do both"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither, so every number that passes
+  through that table carries 2 selected parameters. Under the owner ruling of 2026-12-15
+  ("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") no derivation may cite this probe or its
+  witness. Its scorecard rows now sit in ACCURACY.md section 3.8, not in the derived tables or the key results. Any "zero fit" or "selected = none" wording below does not hold
+  for numbers that pass through that table. No value changed with this label.
+
 she_alpha_chains_and_separation_probe.py — Certified 105-dps python-flint Arb /
 95-dps mpmath / 85-dps output, zero-float64 evaluator for N43 Wave-3 backing
 Stage-T2 Lean module `QOU/Nuclear/SuperheavyAlphaChainsAndSeparation.lean`.
@@ -321,9 +332,11 @@ def main() -> int:
 
     # ── 3. Zero-Fit 95-dps Strutinsky & 105-dps Flint Arb PN3 Nilsson Tables (up to N = 200) ──
     gamma_strut = six / five
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_qhd1, strut_res_qhd1 = _build_hermite4_strutinsky_95dps(
         c_so_qhd1, d_thomas, gamma_strut, max_m=200
     )
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_n43, strut_res_n43 = _build_hermite4_strutinsky_95dps(
         c_so_n43, d_thomas, gamma_strut, max_m=200
     )

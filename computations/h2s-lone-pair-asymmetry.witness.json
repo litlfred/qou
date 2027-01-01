@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:50:08.831071+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:05:52.593348+00:00",
+  "commitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "assertions": [
     {
       "name": "H₂O lones are symmetric (equal defects), H₂S lones are asymmetric",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "h2s-lone-pair-asymmetry",
   "scriptFile": "h2s_lone_pair_asymmetry.py",
-  "scriptHash": "4525eae6ac52",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "b26cba9b1a58",
+  "scriptCommitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -27,15 +27,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "What Springer's theorem from point counts does not say",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-springer-from-point-counts",
-    "papers/meqou-standard-model/blocks/prop-nilpotent-fixed-flag-count"
+    "papers/meqou-foundations/blocks/thm-gln-springer-point-count-correspondence",
+    "papers/meqou-foundations/blocks/prop-nilpotent-fixed-flag-point-count"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-springer-from-point-counts",
+  "interprets": "papers/meqou-foundations/blocks/thm-gln-springer-point-count-correspondence",
   "cites": [
     "references/borho-macpherson1983"
   ],

@@ -718,6 +718,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-foundations/quantum-universes/scheme-notation.md:1-2 still opens 'Every construction in this paper is formulated once over an arbitrary commutative ring R and specialises to any base', overstating generality for blocks requiring ordered rings, fields, or invertible q^k - 1.",
         "notes": "Cold re-review (qou-vstf Batch 11): unqualified universal ring-generality claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "e11cea027553",
+          "ts": "cc147c9446ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Qualified universal base-ring generality claim ('Every construction... specialises to any base') with 'Where possible' and explicit invertibility caveat."
       }
     ],
     "trap-nonspeakable": [

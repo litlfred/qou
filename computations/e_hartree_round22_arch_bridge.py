@@ -123,9 +123,8 @@ def _main() -> None:
     # round-20 coefficient C(q) = h (q^2 + q^-2)^2, a depth-0 rational function
     C = sp.simplify(h * (q ** 2 + q ** -2) ** 2)
     # depth-0 ⇒ tau_arch = q_0-evaluation (no Bloch–Suslin regulator)
-    q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
-    C0 = (mp.mpf(str(sp.N(C.subs(q, sp.Float(str(q0), 55)), 50))) if HAVE_MP
-          else float(sp.N(C.subs(q, q0))))
+    q0 = mp.mpf(Q0)
+    C0 = mp.mpf(str(sp.N(C.subs(q, sp.Float(str(q0), 55)), 50)))
     # is C(q) free of dilog / transcendental structure? (depth-0 check: rational)
     is_rational = C.is_rational_function(q)
     coeff_ne_one = abs(C0 - 1) > mp.mpf("1e-3") if HAVE_MP else abs(C0 - 1) > 1e-3

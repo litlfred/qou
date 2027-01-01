@@ -10,6 +10,6 @@ $$
   \mathcal{P}_3 \big/ \mathcal{P}_2.
 $$
 
-The canonical evaluation verifies this equivalence to 50 decimal places. The Bring-orbit functional equation confirms the sum identically without relying on specific polylogarithm implementations, giving an independent 50-digit cross-check.
+Direct $70$-digit evaluation of $\mathrm{Li}_3(\zeta_5)$ cross-checks the classical distribution identity $\sum_{k=1}^{4} \mathrm{Li}_3(\zeta_5^k) = (5^{-2} - 1)\zeta(3)$ to residual $4.05 \times 10^{-71}$ (with imaginary part $3.62 \times 10^{-71}$, well below $10^{-45}$). This is a numerical consistency check of the polylogarithm evaluation rather than a proof of the conjectural algebraic-to-geometric identification above.
 
 The algebraic depth matches the Goncharov period depth. The specific geometric realization remains open, though hyperbolic 4-manifold volumes on Bring-cusped quotients are the main candidate. The witness makes the graded-Mikusiński correspondence testable at depths 2 and 3.

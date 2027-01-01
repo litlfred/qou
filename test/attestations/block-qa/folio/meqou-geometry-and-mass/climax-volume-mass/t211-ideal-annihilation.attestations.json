@@ -479,6 +479,22 @@
         "severity": "minor",
         "evidence": "folio/meqou-geometry-and-mass/climax-volume-mass/t211-ideal-annihilation.md still retains '1. Algebraic survival, physical death' (:7), 'strictly preserve' (:33), 'entirely descended' (:41), and 'rendering it a multiplicative ghost' (:65).",
         "notes": "Cold re-review (qou-vstf Batch 11): dramatic header/metaphor inflation ('physical death', 'multiplicative ghost') remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "e4b68b332bcd",
+          "ts": "3128af094860",
+          "lean": "c51102986c4a",
+          "lean_statement": "b5cdd1f24ad8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced 'Algebraic survival, physical death', 'strictly preserve', 'entirely descended', and 'multiplicative ghost' with precise algebraic phrasing and cleaned all U+2014 em-dashes."
       }
     ],
     "trap-nonspeakable": [

@@ -19,6 +19,8 @@
     "papers/meqou-standard-model/blocks/def-nuclear-isospin"
   ],
   "cites": [
+    "references/glashow1961",
+    "references/weinberg1967",
     "references/pdg2024"
   ],
   "tags": [

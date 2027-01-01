@@ -157,7 +157,8 @@ theorem twGram_det_rank_one : (twGram K q 1).det = (1 + q) ^ 2 := by
 
 /-- **`IwahoriHecke K q 1` is semisimple whenever `1 + q ≠ 0`**, from the Gram determinant of the
     `T_w` basis. -/
-theorem isSemisimpleRing_rank_one {K : Type*} [Field K] (q : K) (hq : (1 : K) + q ≠ 0) :
+theorem isSemisimpleRing_rank_one {K : Type*} [CommRing K] [IsDomain K] [IsArtinianRing K]
+    (q : K) (hq : (1 : K) + q ≠ 0) :
     IsSemisimpleRing (QOU.Hecke.IwahoriHecke K q 1) :=
   isSemisimpleRing_of_twGram_det_ne_zero K q 1
     (by rw [twGram_det_rank_one]; exact pow_ne_zero 2 hq)

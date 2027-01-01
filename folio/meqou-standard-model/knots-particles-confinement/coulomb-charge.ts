@@ -22,6 +22,7 @@ export default definition({
       date: "2026-11-22",
       body: "Second round (owner ruling 2026-11-22, \"Do all\" on #9103; audit `docs/audits/2026-11-22-coulomb-all-q-and-nucleon-writhe.md`). Nucleons: the ruled word β_Bor has writhe 0 (`QOU/Mass/GammaGammaWordSelection.lean`, `borromean_writhe`); `QOU/StandardModel/NucleonWritheCharge.lean` (`charge_not_writhe_on_nucleons`, `halved_writhe_proton_charge_zero`) and `WritheChargeLeavesNoHypercharge.lean` (`charge_not_writhe_of_equal_writhe`), sorry-free. The framing writhes ±2 recorded in `WritheIndependenceCriterion.lean` are the Hopf-link pair framings of the 2026-06-01/02 audits, and ±1 is the inter-nucleon arc; neither is the writhe of β_Bor. Items 2 and 3 are now exact over Q(q) at n = 6 (`computations/probes/np_splitting/np_all_q_symbolic_probe.py`, pre-registered; computer algebra, not Lean). The excluded q are the zeros of the denominator of α and of the elimination pivots, none of them q₀.",
     },
+    { kind: "note", date: "2026-12-27", body: "Item 2 now says that the exclusion of the Coulomb form is about all sixteen sector pairs. On the four nucleon pairs alone every function of the two labels is reached ([proof](#prop:two-nucleon-trace-mirror), part (c)). The sixteen-sector computation is unchanged." },
   ],
   label: "def:coulomb-charge",
   defines: ["coulomb-charge"],

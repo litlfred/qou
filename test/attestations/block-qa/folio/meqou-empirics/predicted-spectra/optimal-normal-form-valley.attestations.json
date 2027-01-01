@@ -156,6 +156,22 @@
         },
         "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23): narrative or remark text corrected; the formal statement and its Lean are unchanged and still match."
+      },
+      {
+        "field_hash": {
+          "md": "d67f5b15cf7a",
+          "ts": "44cd8746d1c1",
+          "lean": "4c3655d963db",
+          "lean_statement": "b6176053ab06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-statement-integrity": [

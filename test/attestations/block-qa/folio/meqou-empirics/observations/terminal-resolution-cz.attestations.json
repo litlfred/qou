@@ -89,6 +89,40 @@
         },
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "notes": "Cold re-review: uses[] now holds only meqou-standard-model:def:three-calibration-discipline (prop:local-aether-q removed), and all prose links point strictly upstream to meqou-foundations and meqou-standard-model."
+      },
+      {
+        "field_hash": {
+          "md": "2e03ebf2bc83",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold forward-reference check of folio/meqou-empirics/observations/terminal-resolution-cz.md: all cross-paper links point to upstream meqou-foundations / meqou-standard-model definitions and propositions; zero forward dependency violations.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "287996f4c2a8",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on terminal-resolution-cz.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (Cold forward-reference check of folio/meqou-empirics/observations/terminal-resolution-cz.md: all cross-paper links point to upstream meqou-foundations / meqou-standard-model defini)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "fit-section-chapter": [
@@ -915,6 +949,42 @@
         "reviewed_at": "2026-11-21T16:57:04.000Z",
         "reviewed_sha": "4eeb377d54fa519b6fb38d549a47b08bd48561ae",
         "evidence": "Full re-read; interprets and the forward uses edge removed. No instance."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2e03ebf2bc83",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against terminal-resolution-cz.lean :: CZTerminalResolution & czTerminalResolution over R (1 < q_0): hbar_q = 1 - q_0^{-1} and C[z] archimedean quantum universe charged-lepton mass-ratio table at q_0.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "287996f4c2a8",
+          "ts": "641f4b6ca57c",
+          "lean": "79e6a0f2a384",
+          "lean_statement": "2f2d1cbeb1b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on terminal-resolution-cz.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (3-RT cold check against terminal-resolution-cz.lean :: CZTerminalResolution & czTerminalResolution over R (1 < q_0): hbar_q = 1 - q_0^{-1} and C[z] archimedean quantum universe cha)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ]
   }

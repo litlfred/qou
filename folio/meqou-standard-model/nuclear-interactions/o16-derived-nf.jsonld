@@ -15,7 +15,8 @@
   "title": "O-16: doubly magic at $Z = N = 8$",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-nuclear-operator-regimes",
-    "papers/meqou-standard-model/blocks/prop-inductive-gb-reduction"
+    "papers/meqou-standard-model/blocks/prop-inductive-gb-reduction",
+    "papers/meqou-standard-model/blocks/rem-periodic-table-demand"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-nuclear-operator-regimes",
   "tags": [

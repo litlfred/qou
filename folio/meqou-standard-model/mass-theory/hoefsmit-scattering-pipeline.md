@@ -27,7 +27,7 @@ $$
 
 Each row has at most two nonzero entries. This is what makes the product over a long braid word practical to compute.
 
-**Step 2: the trace.** The Markov trace adds the characters $\chi_\lambda(\beta) = \mathrm{Tr}(\rho_\lambda(\beta))$ of all blocks, each with its own weight ([Wedderburn trace identity](#prop:wedderburn-trace-identity)):
+**Step 2: the trace.** The Markov trace adds the characters $\chi_\lambda(\beta) = \mathrm{Tr}(\rho_\lambda(\beta))$ of all blocks, each with its own weight ([Wedderburn trace identity](#meqou-foundations:prop:hecke-wedderburn-trace-normalisation)):
 
 $$
   \mathrm{tr}_M(\beta) = \sum_{\lambda\,\vdash\,n} y_\lambda\, \chi_\lambda(\beta),

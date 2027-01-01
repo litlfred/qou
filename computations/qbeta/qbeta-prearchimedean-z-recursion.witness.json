@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T17:46:47.463559+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:39:20.183803+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "recursion_matches_sympy_series_exactly",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 234,
+  "durationMs": 13,
   "computation": "qbeta-prearchimedean-z-recursion",
   "scriptFile": "qbeta_prearchimedean_z_recursion.py",
-  "scriptHash": "718c410b747b",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "c82ced69495c",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -44,15 +44,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -73,5 +73,7 @@
     "a_20": "-1937622659/549755813888",
     "a_30": "-265142156521029/144115188075855872",
     "zk_recursion": "4(n+1)b_{n+1} + 6n*b_n + (2(n-1)+k)*b_{n-1} = 0"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact rational pre-archimedean z^k recursion coefficients over Q vs SymPy series; never evaluates q0"
 }

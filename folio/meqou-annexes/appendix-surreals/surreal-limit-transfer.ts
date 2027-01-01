@@ -18,7 +18,7 @@ export default conjecture({
     "archimedean",
   ],
   uses: [
-    "def:standard-part-functor",
+    "meqou-foundations:def:surreal-standard-part-functor",
     "rem:st-is-median-resummation",
   ],
   cites: [

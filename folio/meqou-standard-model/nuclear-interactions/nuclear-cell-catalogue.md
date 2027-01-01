@@ -4,7 +4,7 @@ The cell expansion of the [Measurement and Observation chapter](#thm:cell-expans
 
 **The production cell model.** On a fixed labelled placement, the production strong part is a clean clique model up to four sites. From five sites on, the three-strand port cap $\min(1, 3/\deg)$ and the hinge cell give nonzero cell terms on non-clique shapes. For ${}^{12}\mathrm{C}$, $185$ such shapes carry a cell term, and the rank-$5$ and rank-$6$ sums are $-406$ and $+811$ MeV against a total of $84$ MeV. The cap is therefore a tower of hidden many-body cells, and no truncation of it is controlled. The Coulomb part is exactly two-body: every cell term of rank three or more vanishes.
 
-**Trace, model and measurement for $A \le 4$.** The ground-state placements with at most four sites are cliques, so the exact cup–cap trace can be routed on them under the port rule P1. In the uniform convention (one pair cell per pair), its cell terms set against the production model and AME2020 are, in MeV:
+**Trace, model and measurement for $A \le 4$.** The ground-state placements with at most four sites are cliques, so the exact cup–cap trace can be routed on them under the port rule P1. In the uniform convention (one pair cell per pair), its cell terms set against the production model and AME2020 \cite{ame2020} are, in MeV:
 
 | Cell | cup–cap trace (over / under) | production | AME2020 |
 |---|---|---|---|

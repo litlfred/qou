@@ -8,7 +8,7 @@ $$
 
 Consequently every $\mathcal{O}^{\times}$-banded gerbe obstruction $\kappa_n \in H^2(\mathbb{CP}^1, \mathcal{O}^{\times})$ vanishes identically for all $n \geq 0$. The non-trivial first Chern class $c_1(\text{Hopf}) = 1$ of the principal $\mathrm{U}(1)$-bundle $\pi \colon \mathrm{SU}(2) \to \mathbb{CP}^1$ sits one cohomological degree lower, in $\mathrm{Pic}(\mathbb{CP}^1) = H^1(\mathbb{CP}^1, \mathcal{O}^{\times}) \cong H^2(\mathbb{CP}^1, \mathbb{Z}) \cong \mathbb{Z}$, and does not obstruct $\mathcal{O}^{\times}$-gerbe lifts.
 
-**2. Discrete band $\mathbb{Z}$ (:refterm[Reeb bundle]{#reeb-bundle} Euler class).** Lifting the Reeb unit tangent $\mathrm{U}(1)$-bundle $\xi$ of $\mathbb{CP}^1 \cong S^2$ (total space $\mathrm{SO}(3) \cong \mathbb{RP}^3$) along the central extension $0 \to \underline{\mathbb{Z}} \to \underline{\mathbb{R}} \to \underline{\mathrm{U}(1)} \to 0$ yields the non-torsion Euler class
+**2. Discrete band $\mathbb{Z}$ (Euler class of the unit tangent bundle).** Lifting the unit tangent $\mathrm{U}(1)$-bundle $\xi$ of $\mathbb{CP}^1 \cong S^2$ (total space $\mathrm{SO}(3) \cong \mathbb{RP}^3$) along the central extension $0 \to \underline{\mathbb{Z}} \to \underline{\mathbb{R}} \to \underline{\mathrm{U}(1)} \to 0$ yields the non-torsion Euler class
 
 $$
   \kappa_0 = c_1(\xi) = e(\xi) = \chi(\mathbb{CP}^1) = 2
@@ -23,6 +23,6 @@ $$
   \kappa_0 \bmod n \;=\; 2 \bmod n \;\in\; H^2(\mathbb{CP}^1, \mu_n) \;\cong\; \mathbb{Z}/n.
 $$
 
-This class vanishes for $n \mid 2$ ($n \in \{1, 2\}$, where the Hopf bundle $\mathrm{SU}(2) \to \mathbb{CP}^1$ with $c_1 = \pm 1$ supplies the spin square root of $\xi$) and is non-zero for every $n \geq 3$.
+This class vanishes for $n \mid 2$ ($n \in \{1, 2\}$, where the Hopf bundle $\mathrm{SU}(2) \to \mathbb{CP}^1$, which is the :refterm[Reeb bundle]{#reeb-bundle}, with $c_1 = \pm 1$ supplies the spin square root of $\xi$) and is non-zero for every $n \geq 3$.
 
-**Conclusion.** Over $\mathcal{S} = \mathbb{CP}^1$, every sequence of $\mathcal{O}^{\times}$-banded central extensions has $\kappa_n = 0$ at every level, whereas the Reeb $\mathrm{U}(1)$-bundle carries Euler class $\chi(\mathbb{CP}^1) = 2 \in H^2(\mathbb{CP}^1, \mathbb{Z})$ whose Kummer $n$-th-root obstruction vanishes at $n \in \{1, 2\}$ and persists for all $n \geq 3$.
+**Conclusion.** Over $\mathcal{S} = \mathbb{CP}^1$, every sequence of $\mathcal{O}^{\times}$-banded central extensions has $\kappa_n = 0$ at every level, whereas the unit tangent bundle $\xi$ carries Euler class $\chi(\mathbb{CP}^1) = 2 \in H^2(\mathbb{CP}^1, \mathbb{Z})$ whose Kummer $n$-th-root obstruction vanishes at $n \in \{1, 2\}$ and persists for all $n \geq 3$.

@@ -16,7 +16,7 @@ export default proposition({
     },
   ],
   label: "prop:cyclotomic-orbit-sum-all-depths",
-  uses: ["prop:jonquiere-cyclotomic-tate-rationality", "prop:cyclotomic-cl3-orbit-sum-general"],
+  uses: ["meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality", "prop:cyclotomic-cl3-orbit-sum-general"],
   title:
     "Orbit sum at every depth for an $N$-dilation-invariant evaluation: $(N^{1-n} - 1)\\,Z(n)$ for $n$ odd, $0$ for $n$ even",
   lean: {

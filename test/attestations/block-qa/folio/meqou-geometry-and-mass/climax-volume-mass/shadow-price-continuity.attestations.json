@@ -110,6 +110,22 @@
         "reviewed_at": "2026-12-11T15:09:48.871Z",
         "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
         "evidence": "lean.ref QOU.Transcendental.MassTheory.ShadowPriceContinuity.shadow_price_continuity (lean/QOU/Transcendental/MassTheory/ShadowPriceContinuity.lean:37-62). Part 1 over any CommRing with unit witnesses d*di=1, F*Fi=1: (w di - Fi)(F d) = wF - d and uniqueness of v (linear_combination, lines 50-52) = statement para 1 (w, d, F abstracted to ring elements, a generalisation at fixed q). Part 2 over any NormedField with N_i/D_i polynomials, D_i(q0) != 0: ContinuousAt both, and strict norm inequality at q0 gives open U containing q0 with <= on U, which is exactly def:local-shadow-ordering (local-shadow-ordering.md). Non-vacuous; hypotheses (quotient of polynomials) stated in the .md. Narrative (common denominator, continuity of quotient, strict inequality persists on a neighbourhood via eventually_lt + mem_nhds_iff) tracks the Lean. Note: the block sibling climax-volume-mass/shadow-price-continuity.lean still holds the old R-only QOU.BraidKnot.ShadowPriceContinuity (assumes continuity of w,d,cl); not the lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "4eb7ff0d482b",
+          "ts": "d64875841b13",
+          "lean": "59050d088244",
+          "lean_statement": "2ba872a27328"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-statement-integrity": [

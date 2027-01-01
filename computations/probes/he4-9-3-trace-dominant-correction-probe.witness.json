@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:58:12.118428+00:00",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "computedAt": "2027-01-01T02:17:11.337620+00:00",
+  "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "assertions": [
     {
       "name": "trace_dominant_top_8_extracted",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 17,
   "computation": "he4-9-3-trace-dominant-correction-probe",
   "scriptFile": "he4_9_3_trace_dominant_correction_probe.py",
-  "scriptHash": "04af9933a02a",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "b6e86e1c91ee",
+  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

@@ -40,6 +40,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-ae1608f6 at 2026-12-22T10:18:30.000Z (md a5d653cdbc34) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "c62ab54c04ed",
+          "ts": "8c60915fc512",
+          "lean": "46ec73e30fc9",
+          "lean_statement": "1f48f47eeea1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.FiberAdjointOrbit.orbit_observability: G-invariant injective bilinear pairing B maps G-orbits bijectively onto coadjoint orbits, and irreducible non-trivial G-action implies Hom(1, Ad(A)) = 0.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ],
     "proof-substantive": [
@@ -59,6 +76,23 @@
           "id": "agent:independent-review-ae1608f6",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c62ab54c04ed",
+          "ts": "8c60915fc512",
+          "lean": "46ec73e30fc9",
+          "lean_statement": "1f48f47eeea1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold substantive proof check: equivariant bijection between adjoint and coadjoint orbits under injective invariant pairing together with Schur-type trivial-intertwiner vanishing.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }

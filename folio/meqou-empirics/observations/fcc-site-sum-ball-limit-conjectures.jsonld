@@ -12,11 +12,11 @@
   ],
   "label": "rem:fcc-site-sum-ball-limit-conjectures",
   "kind": "remark",
-  "title": "The FCC site-sum limit and the nuclear charge conjectures",
+  "title": "The FCC site-sum limit and the two models of nuclear charge",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-fcc-site-sum-ball-limit",
-    "papers/meqou-standard-model/blocks/conj-uniform-sphere-fcc-charge",
-    "papers/meqou-standard-model/blocks/conj-site-packed-charge"
+    "papers/meqou-standard-model/blocks/def-uniform-sphere-fcc-charge",
+    "papers/meqou-standard-model/blocks/def-site-packed-charge"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-fcc-site-sum-ball-limit",
   "tags": [

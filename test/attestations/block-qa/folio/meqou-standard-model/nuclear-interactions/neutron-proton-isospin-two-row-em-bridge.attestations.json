@@ -74,6 +74,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (6e6485fcc3b5) is unchanged since prior pass (agent:restale-review-rs4-2026-12-18, md=ad32d3cc74c3), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "6e9ca7425bed",
+          "ts": "6021abe0021d",
+          "lean": "71bfde43e5e9",
+          "lean_statement": "6e6485fcc3b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against neutron-proton-isospin-two-row-em-bridge.lean :: prop_neutron_proton_isospin_two_row_em_bridge over [CommRing R] with q in R^x: h = 0 isospin restoration and chi_{(2,1)}(Delta_S) = 0, cleared two-row Markov + GPMT (1^3) Wedderburn decomposition, 11-crossing character factorizations and P(q) bound, and quark-charge / pion-Compton identities.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
       }
     ]
   }

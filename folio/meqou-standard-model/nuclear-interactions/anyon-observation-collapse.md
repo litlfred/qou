@@ -1,4 +1,4 @@
-*The two preceding conjectures and [the proposition on exchange statistics](#prop:exchange-statistics-at-one) organize into a single ladder indexed by the deformation parameter $q$:*
+*The two preceding conjectures and [the proposition on exchange statistics](#meqou-foundations:prop:hecke-one-dimensional-exchange-channels) organize into a single ladder indexed by the deformation parameter $q$:*
 
 | $q$ regime | :refterm[Aether]{#meqou-annexes:aether} state | Observation image |
 |---|---|---|

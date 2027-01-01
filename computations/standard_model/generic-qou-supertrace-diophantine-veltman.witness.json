@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T23:48:07.300009+00:00",
-  "commitSha": "d9a6c0f0be09fc5652ff4799b028dd33f5436af5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:09.212246+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 380,
+  "durationMs": 14,
   "computation": "generic-qou-supertrace-diophantine-veltman",
   "scriptFile": "generic_qou_supertrace_diophantine_veltman_probe.py",
-  "scriptHash": "ec6e2ce9c549",
-  "scriptCommitSha": "d9a6c0f0be09fc5652ff4799b028dd33f5436af5",
+  "scriptHash": "78036f1d545f",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 130,
     "output_dps": 85,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -620,5 +622,8 @@
     "str1_diophantine_finding": "Visible SM alone has Str(1) = -68 (nu_R, no grav), -62 (no nu_R, no grav), -66 (nu_R, grav), or -60 (no nu_R, grav) < 0, proving boson-fermion cancellation is impossible in the visible SM alone. Including SU(r_D)_dark with n_f^{dark} Dirac flavors yields exact Str(1) = 2(r_D(r_D - 2 n_f^{dark}) - 35) for (nu_R=1, N_grav=0), uniquely selecting QOU's (r_D = 7, n_f^{dark} = 1) for all 2 <= r_D < 35 (exact cross-sector swap 96 dark gluons <-> 96 visible fermions & 28 dark fermions <-> 28 visible bosons). With graviton helicities (N_grav = 2) alongside nu_R = 1, parity mod 4 (r_D(r_D - 2 n_f) = 34 == 2 mod 4) proves ZERO integer solutions exist in Z x Z (SU(7)_dark at n_f=1 leaves Str(1) = +2).",
     "veltman_finding": "At the EW scale, top dominance forces Delta_Veltman(3) = -246496 GeV^2 (QOU) / -246639 GeV^2 (PDG 2024) < 0 (f_V(m_t) = -3.4322 / -3.4361; tree cancellation would require M_H = 312.79 / 312.87 GeV). Under 2-loop SM RG running, f_V(mu) rises monotonically to -0.2245 (QOU) / -0.2304 (PDG) at M_Pl_red (2.435e18 GeV), remaining strictly negative past M_Pl_unred (1.221e19 GeV) and crossing zero only at super-Planckian mu_V = 8.95e22 GeV (QOU) / 1.16e23 GeV (PDG 2024).",
     "open_problems_honest_status": "Neither 1-loop Str(1) = 0 nor 1-loop Str(M^2) = 0 retires the all-orders a_0 cosmological constant (#21878 OPEN) or a_2 quadratic Higgs hierarchy (OPEN); fake_retirements = 0."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates generic QOU supertrace Diophantine and 2-loop Veltman RG observables at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

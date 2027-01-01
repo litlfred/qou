@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-framing-scalar-full-twist-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:framing-scalar-full-twist-obstruction",
+  "kind": "proof",
+  "title": "Proof: a framing scalar cannot remove the two-strand full twist unless $q^4 = 1$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-framing-scalar-full-twist-obstruction"
+  ],
+  "text": "framing-scalar-full-twist-obstruction-proof.md",
+  "provenance": "authored"
+}

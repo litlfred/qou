@@ -10,7 +10,7 @@ export default proposition({
     "At leading-order GMOR the kaon--pion core $[3]_q[4]_q$ gives $2m_s = (2[3]_q[4]_q - 1)(m_u + m_d)$",
   uses: [
     "meqou-standard-model:thm:strange-fusion-pair-selection-and-dashen-shift",
-    "prop:kaplan-manohar-ellipse-chain",
+    "meqou-foundations:prop:cleared-algebraic-ellipse-chain",
     "rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
   ],
   cites: [

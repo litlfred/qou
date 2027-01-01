@@ -84,6 +84,8 @@ export default chapter({
         "symmetric-point-channel-collapse-proof",
         "physical-units-gap-linear",
         "physical-units-gap-linear-proof",
+        "generic-qou-discrete-symmetry-cpt-exhaustion",
+        "generic-qou-discrete-symmetry-cpt-exhaustion-proof",
       ],
     }),
 
@@ -189,5 +191,34 @@ export default chapter({
     // PART B lives in archimedean-universe/ (same chapter number 5).
     // The pipeline resolves blocks from that directory's own manifest.
     // ═══════════════════════════════════════════════════════════════════
+    section({
+      title: "Coxeter folding, Jucys--Murphy spectra, and classical channel shares",
+      label: "sec:coxeter-folding-jucys-murphy-and-classical-shares",
+      blocks: [
+        "coxeter-folding-jucys-murphy-intro",
+        "coxeter-diagram-involution-fixed-subgroup",
+        "coxeter-diagram-involution-fixed-subgroup-proof",
+        "hecke-diagram-fold-half-twist",
+        "hecke-diagram-fold-half-twist-proof",
+        "hecke-one-dimensional-exchange-channels",
+        "hecke-one-dimensional-exchange-channels-proof",
+        "hecke-braid-inversion-markov-trace-law",
+        "hecke-braid-inversion-markov-trace-law-proof",
+        "positive-full-twist-braid-minimality",
+        "positive-full-twist-braid-minimality-proof",
+        "hecke-jucys-murphy-central-spectrum",
+        "hecke-jucys-murphy-central-spectrum-proof",
+        "jucys-murphy-c2-specht-regular-trace",
+        "jucys-murphy-c2-specht-regular-trace-proof",
+        "demazure-fiber-principal-specialisation",
+        "demazure-fiber-principal-specialisation-proof",
+        "standard-channel-share-upper-bound",
+        "standard-channel-share-upper-bound-proof",
+        "channel-shares-classical-limit",
+        "channel-shares-classical-limit-proof",
+        "primitive-eighth-root-hecke-order",
+        "primitive-eighth-root-hecke-order-proof",
+      ],
+    }),
   ],
 });

@@ -14,7 +14,7 @@
   "kind": "corollary",
   "title": "Spectral decomposition of the $\\mathcal{Q}_q$-value over the torus knot basis of $\\Sigma_4$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-rj-canonical-inner-product",
+    "papers/meqou-geometry-and-mass/blocks/prop-rosso-jones-hecke-canonical-bilinear-form",
     "papers/meqou-standard-model/blocks/prop-beta-decay-transfer-matrix"
   ],
   "tags": [

@@ -261,6 +261,23 @@
         "reviewed_tree": "9afaeb7776dbce7ca777cdfcb02a974b59fe6850",
         "evidence": "QOU.MathlibExt.PL.GeomBraid.link_skein_module_free_on_unknot, SkeinTriple.exists_word, SkeinTriple.of_word",
         "notes": "Statement: free of rank one on the unknot, [L] = P_L [U], uniqueness, over a commutative ring with a, q, q - q^-1 invertible, for polygonal links in R^3 up to Delta-equivalence. The proof narrative follows the Lean: skein triples of links are those of closed braids, then spanning and freeness by the Hecke algebra."
+      },
+      {
+        "field_hash": {
+          "md": "e1c1e6be0079",
+          "ts": "9437da8e3114",
+          "lean": "4b4e2ca1740a",
+          "lean_statement": "79dae647cc82"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-rater-strategy-clarity": [

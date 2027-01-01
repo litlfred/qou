@@ -275,6 +275,40 @@
         "reviewed_at": "2026-12-26T11:56:49.501063Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "Lean folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/MobiusEnergyClassicalLimit.lean:58 mobius_energy recompiled (exit 0), axioms [propext, Classical.choice, Quot.sound]. Hypotheses hFH/hR+hRconst/hN/hlim = kernel reductions/(R)/(N)/(L) of mobius-energy.md:25-31; conclusion lim E_cat = E/4 + c with one c = md:35-41. The r4 fail paragraph (Moebius invariance of E_cat; every real const) is removed from the statement and moved, without the invariance clause, to rem:mobius-energy-additive-constant. Proof explains the three integrand comparisons and the use of (L). Note: proof md:60-65 still derives Moebius invariance of the limit from FHW invariance of E plus the constant c being curve-independent; this is a correct corollary of the stated limit (c independent of rho is hRconst), not a statement claim."
+      },
+      {
+        "field_hash": {
+          "md": "51af73dc3753",
+          "ts": "18edc817045f",
+          "lean": "a17e62a4ffdd",
+          "lean_statement": "dcaf80641c1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.BraidsAndKnots.mobius_energy :: MobiusEnergyContext & mobius_energy: under Frobenius-Hopf kernel reductions and classical-limit hypotheses (R), (N), (L), categorical Moebius energy in a quantum universe recovers (1/4) E(varrho) + const as q -> 1.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "b93e538d5ef4",
+          "ts": "18edc817045f",
+          "lean": "a17e62a4ffdd",
+          "lean_statement": "dcaf80641c1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on mobius-energy.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (3-RT cold check against QOU.BraidsAndKnots.mobius_energy :: MobiusEnergyContext & mobius_energy: under Frobenius-Hopf kernel reductions and classical-limit hypotheses (R), (N), (L))",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1127,6 +1161,23 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b93e538d5ef4",
+          "ts": "18edc817045f",
+          "lean": "a17e62a4ffdd",
+          "lean_statement": "dcaf80641c1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on mobius-energy.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (QOU.BraidsAndKnots.mobius_energy has hypotheses hlim = (L), hFH = the two kernel reductions, hR and hRconst = (R), hN = (N), and concludes E_cat tends to E/4 + c with one c for eve)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ]
   }

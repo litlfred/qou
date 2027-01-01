@@ -107,6 +107,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of prop:writhe-normalised-markov-invariance (.md, -proof.md, and co-located .lean): QOU.BraidKnot.HeckeFunctional.WritheNormalised.writhe_normalised_markov_invariance bundles the cleared normalisation relations a^2 = z(z - h) & b^2(z - h) = z over [CommRing R], all 3 numbered Markov moves (conjugation, positive stabilisation, negative stabilisation), generator image rep_sigma, and unique descent to linkTypes.carrier via markovTheorem_linkTypes."
+      },
+      {
+        "field_hash": {
+          "md": "594c64d385ef",
+          "ts": "b71dc1862fff",
+          "lean": "078c1f525cd9",
+          "lean_statement": "67bdd3a399a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-substantive": [

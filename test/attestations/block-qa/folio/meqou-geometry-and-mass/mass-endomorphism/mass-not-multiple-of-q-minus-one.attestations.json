@@ -39,6 +39,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review PASS: prop:mass-not-multiple-of-q-minus-one (.md + proof .md) matches QOU.Torsion.MassNotDivisible.massClass_ne_sub_one_mul (MassNotDivisible.lean:516-523) 1-to-1 over [CommRing R] with ev : R ->+* K into [CharZero K] sending q -> 1."
+      },
+      {
+        "field_hash": {
+          "md": "c6571ec154fe",
+          "ts": "6b5fc07749a0",
+          "lean": "e7df9cfc4bfb",
+          "lean_statement": "0d36bea7e2ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against BraidKnotOctonion/MassNotDivisible.lean :: massClass_ne_sub_one_mul: since ev(massClass c) = 1 at ev(q) = 1, massClass c is never (q - 1) * x in R (nor (q - 1)^2 * x).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ],
     "proof-substantive": [
@@ -57,6 +74,23 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c6571ec154fe",
+          "ts": "6b5fc07749a0",
+          "lean": "e7df9cfc4bfb",
+          "lean_statement": "0d36bea7e2ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified MassNotDivisible.lean :: massClass_ne_sub_one_mul: evaluation-at-1 ring-homomorphism obstruction proof.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

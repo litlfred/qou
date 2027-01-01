@@ -1,6 +1,7 @@
+import QOU.Core.RingInverse
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -44,23 +45,47 @@ end Elimination
 
 section Shift
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The shift of the inverse strength.** With bare strength `t` and response `P` per unit of field
-energy, the strength seen from far away is `t (1 - t P)`, so its inverse is `1/t` plus `P / (1 - t P)`. -/
-theorem inverse_strength {t P : K} (ht : t ≠ 0) (h : 1 - t * P ≠ 0) :
-    1 / (t * (1 - t * P)) = 1 / t + P / (1 - t * P) := by
-  field_simp
-  ring
+/-- **The shift of the inverse strength.** With bare unit strength `t` and response `P` per unit of
+field energy, when `1 - t * P` is a unit, the strength seen from far away is `t (1 - t P)`, so its
+inverse is `t⁻¹ + P · (1 - t P)⁻¹`. -/
+theorem inverse_strength {t P : K} (ht : IsUnit t) (h : IsUnit (1 - t * P)) :
+    Ring.inverse (t * (1 - t * P)) = Ring.inverse t + P * Ring.inverse (1 - t * P) := by
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
+  have et : t * Ring.inverse t = 1 := Ring.mul_inverse_cancel t ht
+  have eh : (1 - t * P) * Ring.inverse (1 - t * P) = 1 := Ring.mul_inverse_cancel _ h
+  linear_combination (1 - t * P) * et + (t * P) * eh
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- If the response lies between zero and the one-loop value `X`, so does the shift, up to the factor
-`1 / (1 - t X)`. -/
-theorem shift_le {t P X : K} (ht : 0 ≤ t) (hP : 0 ≤ P) (hPX : P ≤ X) (h : t * X < 1) :
-    0 ≤ P / (1 - t * P) ∧ P / (1 - t * P) ≤ X / (1 - t * X) := by
+`Ring.inverse (1 - t X)`. -/
+theorem shift_le {t P X : K} (ht : 0 ≤ t) (hP : 0 ≤ P) (hPX : P ≤ X) (h : t * X < 1)
+    (huP : IsUnit (1 - t * P)) (huX : IsUnit (1 - t * X)) :
+    0 ≤ P * Ring.inverse (1 - t * P) ∧
+      P * Ring.inverse (1 - t * P) ≤ X * Ring.inverse (1 - t * X) := by
   have h1 : t * P ≤ t * X := mul_le_mul_of_nonneg_left hPX ht
-  exact ⟨div_nonneg hP (by linarith), div_le_div₀ (hP.trans hPX) hPX (by linarith) (by linarith)⟩
+  have hposX : 0 < 1 - t * X := by linarith
+  have hposP : 0 < 1 - t * P := by linarith
+  have hiX : 0 < Ring.inverse (1 - t * X) := QOU.Core.RingInverse.inverse_pos_of_pos hposX huX
+  have hiP : 0 < Ring.inverse (1 - t * P) := QOU.Core.RingInverse.inverse_pos_of_pos hposP huP
+  refine ⟨mul_nonneg hP hiP.le, ?_⟩
+  have hstep : P * (1 - t * X) ≤ X * (1 - t * P) := by
+    have hdiff : X * (1 - t * P) - P * (1 - t * X) = X - P := by ring
+    linarith
+  have hscaled : (P * (1 - t * X)) * (Ring.inverse (1 - t * P) * Ring.inverse (1 - t * X)) ≤
+      (X * (1 - t * P)) * (Ring.inverse (1 - t * P) * Ring.inverse (1 - t * X)) :=
+    mul_le_mul_of_nonneg_right hstep (mul_pos hiP hiX).le
+  have hlhs : (P * (1 - t * X)) * (Ring.inverse (1 - t * P) * Ring.inverse (1 - t * X)) =
+      P * Ring.inverse (1 - t * P) := by
+    have ehX := Ring.mul_inverse_cancel (1 - t * X) huX
+    linear_combination (P * Ring.inverse (1 - t * P)) * ehX
+  have hrhs : (X * (1 - t * P)) * (Ring.inverse (1 - t * P) * Ring.inverse (1 - t * X)) =
+      X * Ring.inverse (1 - t * X) := by
+    have ehP := Ring.mul_inverse_cancel (1 - t * P) huP
+    linear_combination (X * Ring.inverse (1 - t * X)) * ehP
+  linarith
 
 end Shift
 

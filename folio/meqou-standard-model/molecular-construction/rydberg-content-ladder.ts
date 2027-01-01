@@ -13,7 +13,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:jucys-murphy-central-elements-qou",
+    "meqou-foundations:prop:hecke-jucys-murphy-central-spectrum",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
     "prop:shell-capacity-self-square",
   ],

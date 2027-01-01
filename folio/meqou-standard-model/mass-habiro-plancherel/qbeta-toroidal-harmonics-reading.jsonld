@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-qbeta-toroidal-harmonics-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qbeta-toroidal-harmonics-reading",
+  "kind": "remark",
+  "title": "Toroidal harmonics and the continuum limit of the Habiro trefoil trace (a reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-qbeta-toroidal-harmonics-basis"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-qbeta-toroidal-harmonics-basis",
+  "tags": [
+    "qbeta",
+    "toroidal-harmonics",
+    "habiro",
+    "continuum-limit",
+    "reading"
+  ],
+  "text": "qbeta-toroidal-harmonics-reading.md",
+  "provenance": "authored"
+}

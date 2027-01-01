@@ -8,7 +8,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-annexes:prop:stern-brocot-lawvere-cuts",
+    "meqou-geometry-and-mass:prop:stern-brocot-located-cuts",
   ],
   authorNotes: [
     {

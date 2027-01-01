@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Existence of the cyclotomic residue at each filtration level",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-graded-trace-block-sum",
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace",
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring"
   ],
   "cites": [

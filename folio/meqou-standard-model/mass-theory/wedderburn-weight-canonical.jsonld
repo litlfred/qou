@@ -15,7 +15,7 @@
   "title": "Canonical q-deformed Wedderburn-block weight $\\tilde w_\\lambda$ and two named scalings, for all $\\lambda$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-wedderburn-as-noncomm-fourier",
-    "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness"
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-wedderburn-weight-canonical"

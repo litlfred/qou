@@ -14,7 +14,7 @@ import { remark } from "../../schema/builders";
  * constant cannot be expected to reproduce it. The ORDER is the finding.
  */
 export default remark({
-  interprets: "thm:markov-trace-factorization",
+  interprets: "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
   label: "rem:pn-bond-cannot-be-extremal",
   title:
     "The $pn$ bond constant is a convex combination of the $pp$ and $nn$ constants, so it can never be extremal",
@@ -24,7 +24,7 @@ export default remark({
     validation: "not_checked",
   },
   uses: [
-    "thm:markov-trace-factorization",
+    "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
     "rem:canonical-trace-factorises-over-chain",
   ],
   tags: [

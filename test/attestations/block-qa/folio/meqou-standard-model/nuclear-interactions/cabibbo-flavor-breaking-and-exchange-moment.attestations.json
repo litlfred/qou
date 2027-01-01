@@ -41,6 +41,42 @@
         "reviewed_at": "2026-12-09T14:00:37.703Z",
         "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
         "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
+      },
+      {
+        "field_hash": {
+          "md": "9b7a34943cb4",
+          "ts": "0e97a71d2406",
+          "lean": "a72e70ce79c5",
+          "lean_statement": "71b17f3c3859"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against cabibbo-flavor-breaking-and-exchange-moment.lean :: prop_cabibbo_flavor_breaking_and_exchange_moment over [CommRing R] with unit q in R^x: Ademollo-Gatto sum-of-squares and O(eps^1) cancellation, q-octet Cayley Cabibbo dressing at R_{K/pi}(q) = [3]_q[4]_q, and Sym^3(Z^4) Miyazawa pion-exchange expectation and isoscalar cancellation (zero em-dashes).",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "9b7a34943cb4",
+          "ts": "0e97a71d2406",
+          "lean": "a72e70ce79c5",
+          "lean_statement": "71b17f3c3859"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold full-text check of folio/meqou-standard-model/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.md: zero U+2014 em-dashes present across the entire block.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ]
   }

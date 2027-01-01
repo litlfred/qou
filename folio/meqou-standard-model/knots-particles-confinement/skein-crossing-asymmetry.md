@@ -2,7 +2,7 @@ The $R$-matrix braiding ([R-matrix](#meqou-foundations:rem:r-matrix-braiding)) g
 
 $$
   q  L_+ -  q^{-1} L_-
-  =  (q^{1/2} - q^{-1/2}) L_0
+  =  (\check{q} - \check{q}^{-1}) L_0, \qquad \check{q}^2 = q
 $$
 
 weights positive crossings by $q$ and negative crossings by $q^{-1}$. Because $q > 1$, positive crossings contribute *more* to the Skein polynomial than negative ones. This asymmetry is the topological origin of electromagnetic repulsion.

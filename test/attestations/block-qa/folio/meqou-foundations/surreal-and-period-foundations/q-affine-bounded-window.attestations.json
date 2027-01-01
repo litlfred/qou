@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-bounded-window",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-bounded-window"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "baa4cba3710f",
+          "ts": "fc6e4f45571b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.AppendixSurreals.CollatzBoundedWindow.laurent_bounded_window (MathlibContrib): matches bounded exponent window forcing cycle entry via F_2[q] pigeonhole and contrapositive unboundedness."
+      },
+      {
+        "field_hash": {
+          "md": "baa4cba3710f",
+          "ts": "91f8f3c3f291"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "d43afef50b5315ecdb0f3783a38b10446c643bea",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 0 (surreal-and-period-foundations) with renamedFrom, all defines/:defterm anchors and full scope/hedge paragraphs preserved (including Grothendieck period conjecture antecedent on rational-volume-transcendence-transfer), exact source kind and lean.validation preserved (not_checked on laurent-period-weight-grading), 4 sibling .lean files moved via git mv, and 80 superseded Annex D files retired to cat/cat-harness/fsh-guts (0816f4506e6)."
+      }
+    ]
+  }
+}

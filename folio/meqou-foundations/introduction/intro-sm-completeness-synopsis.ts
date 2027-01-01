@@ -26,7 +26,7 @@ export default prose({
     "meqou-annexes:conj:sm-hypercharge-invariant",
     "meqou-annexes:conj:sm-colour-stabilizer-action",
     "meqou-annexes:ident:strong-cp-nearest-neighbor-su3-coupling",
-    "meqou-annexes:prop:hypercharge-fermat-cubic",
+    "prop:levi-grading-fermat-cubic",
     "meqou-annexes:prose:sm-operator-comparison-tables",
   ],
   cites: [

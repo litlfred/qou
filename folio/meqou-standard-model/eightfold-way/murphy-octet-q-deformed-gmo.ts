@@ -6,7 +6,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.EightfoldWay.MurphyOctetQDeformedGmo.signs_of_orientation",
   },
-  uses: ["prop:baryon-octet-decomposition", "prop:schur-weyl-eightfold"],
+  uses: ["prop:baryon-octet-decomposition", "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels"],
   cites: ["jimbo1986", "gellmann1962", "okubo1962"],
   tags: ["eightfold-way", "baryon", "mass-formula", "hecke-algebra", "lambda-sigma"],
   authorNotes: [

@@ -83,7 +83,13 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+import re
+from decimal import Decimal
 from mpmath import mp, mpf, cos, fabs  # noqa: E402
+
+
+def _fmt_sci(val: mpf, spec: str) -> str:
+    return re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(Decimal(mp.nstr(val, 20)), spec))
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -125,7 +131,7 @@ def main() -> int:
     print("=" * 78)
     print(" Q_β c_k q-difference / recurrence axis — experimental data-block")
     print("=" * 78)
-    print(f"  u = b·ℏ_q² = {fmt(u)[:18]}   δQ/Q (CODATA) = {float(dQ_rel):.3e}")
+    print(f"  u = b·ℏ_q² = {fmt(u)[:18]}   δQ/Q (CODATA) = {_fmt_sci(dQ_rel, '.3e')}")
     print()
 
     ck = extract_ck(qp, q_codata, me, K_MAX)
@@ -149,11 +155,11 @@ def main() -> int:
                 status = "usable (<10% unc)"
                 n_reliable += 1
             elif rel < mpf("1"):
-                status = f"~{float(1/rel):.1f}σ hint"
+                status = f"~{Decimal(mp.nstr(1 / rel, 20)):.1f}σ hint"
             else:
                 status = "UNMEASURED (unc > value)"
-        print(f"  {k:>3}{fmt(c)[:24]:>24}{('exact' if k==2 else f'{float(dc):.2e}'):>16}"
-              f"{('—' if k==2 else f'{float(rel)*100:.1f}%'):>14}  {status}")
+        print(f"  {k:>3}{fmt(c)[:24]:>24}{('exact' if k==2 else _fmt_sci(dc, '.2e')):>16}"
+              f"{('—' if k==2 else ('inf%' if rel == mpf('inf') else f'{Decimal(mp.nstr(rel * 100, 20)):.1f}%')):>14}  {status}")
         # Serialize rel_uncertainty as JSON-valid: "0" for the exact c_2,
         # null (None) for the c_4+ unmeasured case where rel = inf (c = 0)
         # — float('inf') would emit non-RFC-8259 `Infinity`.
@@ -177,7 +183,7 @@ def main() -> int:
     print(f"  c_4..c_{K_MAX} extract to EXACTLY 0 here ({n_zero_floor} coeffs): the")
     print(f"  ladder converges at c_3 (residual < 1e-30 compute floor), so c_4+")
     print(f"  carry no datum at all. Their nominal error bars δc_k=(δQ/Q)/u^k")
-    print(f"  range {float(dQ_rel/u**4):.1e} (k=4) … {float(dQ_rel/u**K_MAX):.1e} (k={K_MAX}).")
+    print(f"  range {_fmt_sci(dQ_rel / u ** 4, '.1e')} (k=4) … {_fmt_sci(dQ_rel / u ** K_MAX, '.1e')} (k={K_MAX}).")
     print()
 
     print("=" * 78)
@@ -241,7 +247,7 @@ def main() -> int:
         "c3_experimental_uncertainty_is_order_unity",
         computed=1 if c3_rel > mpf("0.1") else 0,
         expected=1,
-        source=(f"δc_3/|c_3| = {float(c3_rel):.3f} (~{float(c3_rel)*100:.0f}% experimental "
+        source=(f"δc_3/|c_3| = {Decimal(mp.nstr(c3_rel, 20)):.3f} (~{Decimal(mp.nstr(c3_rel * 100, 20)):.0f}% experimental "
                 "uncertainty from δQ/u³) — c_3 is a low-significance datum, "
                 "confirming the data-block."),
     )
@@ -252,8 +258,8 @@ def main() -> int:
     c4_err = dQ_rel / u ** 4
     c4_unmeasured = (ck[2] == 0) or (c4_err > fabs(ck[2]))
     src = (f"c_4 extracts to 0 (no residual datum) with nominal error bar "
-           f"δc_4 = {float(c4_err):.1e}" if ck[2] == 0
-           else f"δc_4/|c_4| = {float(c4_err / fabs(ck[2])):.1f} (> 1)")
+           f"δc_4 = {_fmt_sci(c4_err, '.1e')}" if ck[2] == 0
+           else f"δc_4/|c_4| = {Decimal(mp.nstr(c4_err / fabs(ck[2]), 20)):.1f} (> 1)")
     wb.add_assertion(
         "c4_unmeasured_uncertainty_exceeds_value",
         computed=1 if c4_unmeasured else 0,
@@ -261,7 +267,10 @@ def main() -> int:
         source=src + " — c_4 is experimentally unmeasured; recurrence-fitting "
                      "to c_4+ is circular.",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "propagates CODATA Q_beta uncertainty through Q_beta c_k ladder at proton-anchored q_at",
+    })
     print()
     print("  Witness: qbeta-qdifference-recurrence-datablock-probe.witness.json")
     return 0

@@ -90,6 +90,23 @@
           "id": "agent:independent-review-ade06825",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f65eec6e4fd7",
+          "ts": "a49b422d7361",
+          "lean": "dcce72704b93",
+          "lean_statement": "a7a3b277ea31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -744,6 +761,23 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: interface-knot-markov-z.md:14-16 still asserts 'completely determines' and ends on the opaque six-modifier sentence 'The empirical single-block extraction correction operates independently at a different structural level.'"
+      },
+      {
+        "field_hash": {
+          "md": "f65eec6e4fd7",
+          "ts": "a49b422d7361",
+          "lean": "dcce72704b93",
+          "lean_statement": "a7a3b277ea31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced 'completely determines' and the stacked-modifier closer ('The empirical single-block extraction correction operates independently at a different structural level.') with two plain, speakable sentences.",
+        "notes": "Wave 1 block-QA drain: rewrote stacked-modifier closing sentences."
       }
     ],
     "proof-substantive": [

@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Reidemeister moves on the categorical action: an accounting table",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "tags": [
     "reidemeister",
