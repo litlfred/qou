@@ -1,3 +1,3 @@
 *Let $P_Z$ be the [quotient atom](#conj:shell-closure-nf-term-count) with $Z \ge 1$ electrons, over $\mathbb{Z}[q, q^{-1}]$, and let $n_\ell$ be the number of words of length $\ell$ in its Gröbner–Shirshov normal form. If the normal form has $(\lceil Z/2\rceil + 1)!$ terms, then the sequence $(n_\ell)$ is symmetric: there is an $s$ with $n_i = n_{s-i}$ for $0 \le i \le s$ and $n_i = 0$ for $i > s$. The hypothesis holds for $Z = 5$ and $Z = 6$, where the non-zero values are $1, 3, 5, 6, 5, 3, 1$, starting at length $3$ and at length $6$.*
 
-So the symmetry does not break at the first $p$-electron. Where the term count is largest, the histogram cannot tell $s$ sub-shells from $p$ sub-shells.
+So the symmetry does not break at the first $p$-electron. Where the term count is largest, the histogram is symmetric for $s$ and $p$ sub-shells alike.

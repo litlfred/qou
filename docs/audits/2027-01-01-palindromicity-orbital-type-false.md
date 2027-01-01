@@ -2,6 +2,13 @@
 
 **Applied: option A** (owner, 2027-01-01: "A Restate, proved (Recommended)"). Bean qou-cj07.
 
+**Correction, needs the owner's yes.** An independent review found two sentences of the option A text below to be false. At the largest term count the histogram does determine $Z$: its total gives $\lceil Z/2\rceil$ and its least length gives $\lfloor Z/2\rfloor$. Only its symmetry is the same for $s$ and $p$.
+
+- Page. Before: "Where the term count is largest, the histogram cannot tell $s$ sub-shells from $p$ sub-shells." After: "Where the term count is largest, the histogram is symmetric for $s$ and $p$ sub-shells alike."
+- Introduction. Before: "So the first $p$-electron does not break the symmetry, and the normal form does not see orbital type." After: "So the first $p$-electron does not break the symmetry."
+
+The proof now also says where the descending runs start, why $u\,x$ is normal, how the factorisation goes by induction, and that $r = k(k+1)/2$ with $k = \lfloor Z/2\rfloor$.
+
 ## What is wrong
 
 The conjecture says that the word-length histogram of the quotient atom is symmetric exactly while every occupied sub-shell is of $s$-type, so that the symmetry breaks at $Z = 5$. It does not break there. The table on the page shows only the first three entries for $Z = 5$ and $Z = 6$; the full lists are
