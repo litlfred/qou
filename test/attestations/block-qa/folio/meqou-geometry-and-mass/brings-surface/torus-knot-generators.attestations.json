@@ -89,6 +89,39 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:illustrations-thread-2026-12-22 at 2026-12-22T11:39:37.019Z (md 75ce6045ca88) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "17a6fd4ceb1f",
+          "ts": "516dba3c1e60",
+          "lean": "9f5d405c57c8",
+          "lean_statement": "d03f5ae8df41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.019Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Statement now says the generators are the torus knots with Seifert genus at most g = 4 (T_{m,n} is a generator only if (m-1)(n-1)/2 <= 4), seven with the unknot. Lean torus_knot_generators: torusKnotPairs g finite, torusKnotPairs 4 = bringsTorusKnotFinset, fullTorusGeneratorFinset 4 has card 7. Same content; the removed 'cannot embed' wording was never formalised. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "fdfc1c22a4e2",
+          "ts": "c6e32a2d4c4e",
+          "lean": "9f5d405c57c8",
+          "lean_statement": "d03f5ae8df41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbe9b72e522546e1c3aa3411ced2ca6af2bfccd5",
+        "notes": "Re-read after the opening sentence changed from 'the genus forces torus knots to serve as generators' to 'the model imposes the genus bound; it is not derived from the geometry of M_0'. The displayed bound, the six pairs and the count 7 are unchanged and are what QOU.Torsion.torus_knot_generators proves (finiteness for every g, membership at g = 4 iff one of the six pairs, cardinality 7 with the unknot). The Lean takes the bound as the definition of the set, which is what the new sentence says; the proof text already said the criterion is not derived."
       }
     ],
     "voice-branch-jargon": [
