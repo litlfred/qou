@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hecke-wedderburn-trace-normalisation](#meqou-foundations:prop:hecke-wedderburn-trace-normalisation); here we record its Standard Model reading.
+
 *Let $R$ be a commutative ring, $q \in R^\times$, and $H_n = H_n(R, q)$.*
 
 1. *Suppose $H_n$ splits, that is, $H_n \cong \prod_\lambda \mathrm{End}(R^{d_\lambda})$, and let $\chi^\lambda$ be the character of block $\lambda$. Then every linear map $\tau : H_n \to R$ with $\tau(xy) = \tau(yx)$ and $\tau(\mathbf{1}) = 1$ has the form $\tau = \sum_\lambda y_\lambda\, \chi^\lambda$, and*

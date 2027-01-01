@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:orthogonal-idempotent-stratified-functional](#meqou-foundations:prop:orthogonal-idempotent-stratified-functional); here we record its Standard Model reading.
+
 Let $R$ be a commutative ring and $A$ an $R$-algebra with orthogonal idempotents $e_\lambda$, $\lambda \in \Lambda$, for a finite set $\Lambda$, and let $\tau \colon A \to R$ be linear with every $\tau(e_\lambda)$ a unit. The case in view is $A = H_n(R, q)$ with its block idempotents, $\lambda \vdash n$. Let $x = \rho(\beta_\mathcal{K}) \cdot \mathcal{T}$ with a braid $\beta_\mathcal{K}$ and $\mathcal{T} \in A$, and write $P_\lambda = \tau(e_\lambda x)$ for the *block values*, also written $\int_{A_\lambda} \rho(\beta_\mathcal{K}) \cdot \mathcal{T}$.
 
 Fix a grading $\mathrm{depth} \colon \Lambda \to \{0, \dots, n-1\}$, weights $w_\lambda \in R$, coefficients $\alpha_k \in R$ and a function $L \colon R \to R$ with $L(1) = 0$; over $\mathbb{R}$ one takes $L(P) = \log|P|$. The **:defterm[curvature-rank mass]{#curvature-rank-mass}** is

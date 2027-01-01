@@ -14,5 +14,5 @@ export default proposition({
     ref: "qou:QOU.Braiding.hecke_gen_poly_reduction",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:def:hecke-normal-form"],
+  uses: ["meqou-foundations:prop:hecke-single-generator-polynomial-reduction", "meqou-foundations:def:hecke-normal-form"],
 });

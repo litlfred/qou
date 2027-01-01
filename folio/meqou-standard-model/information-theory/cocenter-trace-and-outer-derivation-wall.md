@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hochschild-cocenter-cyclic-trace-factorisation](#meqou-foundations:prop:hochschild-cocenter-cyclic-trace-factorisation); here we record its Standard Model reading.
+
 *Let $R$ be a commutative ring and let $A$ be an associative $R$-algebra with commutator $R$-submodule $[A, A] = \mathrm{span}_R\{ab - ba \mid a, b \in A\}$ and zeroth Hochschild homology (cocenter) $HH_0(A) = A / [A, A]$. Call an $R$-linear functional $\tau \colon A \to R$ **cyclic** when $\tau(ab) = \tau(ba)$ for all $a, b \in A$. Then:*
 
 1. ***(Cocenter factorisation and commutator blindness.)*** *Every cyclic functional $\tau \colon A \to R$ vanishes on $[A, A]$, takes equal values $\tau(a) = \tau(b)$ whenever $a - b \in [A, A]$, and descends to a unique $R$-linear functional $\bar{\tau} \colon HH_0(A) \to R$. Contrapositively, any $R$-linear functional $\varphi \colon A \to R$ that separates a commutator-equivalent pair ($a - b \in [A, A]$ with $\varphi(a) \neq \varphi(b)$) is non-cyclic.*

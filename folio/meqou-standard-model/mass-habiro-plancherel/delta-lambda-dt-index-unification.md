@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:partition-a-function-euler-characteristic](#meqou-foundations:prop:partition-a-function-euler-characteristic); here we record its Standard Model reading.
+
 *Let $\lambda$ be a partition, written as a weakly decreasing list, with
 a-function grade $n(\lambda)$ and Wedderburn dimension $\dim V_\lambda$. Set*
 

@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.h3_trace_standard_basis",
     validation: "leanok",
   },
-  uses: [],
+  uses: ["meqou-foundations:prop:hecke-h3-cocenter-length-filtration", ],
   proofs: ["prf:spectral-sequence-h3-explicit"],
   tags: [
     "spectral-sequence",

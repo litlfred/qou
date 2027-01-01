@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-shifted-ladder-leading-bias-cancellation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:shifted-ladder-leading-bias-cancellation",
+  "kind": "proposition",
+  "title": "Exact quadratic cancellation identity for leading-bias subtraction on shifted sequences",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-shifted-ladder-leading-bias-cancellation"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "ring-identity",
+    "ladder-sequence",
+    "bias-correction"
+  ],
+  "leanRef": "qou:QOU.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg",
+  "text": "shifted-ladder-leading-bias-cancellation.md",
+  "provenance": "authored"
+}

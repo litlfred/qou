@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:partition-a-function-euler-characteristic",
+  "kind": "proposition",
+  "title": "Unconditional graded Euler characteristic and conjugate-partition sign identity for $\\Delta_\\lambda$",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-partition-a-function-euler-characteristic"
+  ],
+  "tags": [
+    "partition",
+    "a-function",
+    "euler-characteristic",
+    "conjugate-partition"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional",
+  "text": "partition-a-function-euler-characteristic.md",
+  "provenance": "authored"
+}

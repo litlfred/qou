@@ -15,7 +15,7 @@ export default proposition({
     script: "computations/qbeta/toroidal_harmonics.py",
     status: "verified"
   },
-  uses: ["prop:markov-loop-product-inverse-square"],
+  uses: ["meqou-foundations:prop:toroidal-legendre-markov-variable-change", "prop:markov-loop-product-inverse-square"],
   proofs: ["prf:toroidal-harmonics-delta-lambda"],
   authorNotes: [
     { kind: "note", date: "2026-12-29", body: "Split under the owner card of 2026-12-29 (\"All 8, one PR, record reviews\"; RT-3 rank 3, bean qou-da6d). The old `lean.ref` `QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_harmonics_delta_lambda` named a declaration that does not exist; it now names `QOU.QBeta.toroidal_ode_to_markov_w` (`lean/QOU/Nuclear/ToroidalHarmonicsBasis.lean`, standard axioms). This label keeps (A), the change of variables. The loop-value product is `prop:markov-loop-product-inverse-square`; the golden-ratio and aether comparisons and the open $\\Delta_\\lambda$ / JSJ commentary are in `rem:toroidal-harmonics-comparison`. The label keeps its old name for link stability; the title no longer mentions $\\Delta_\\lambda$." },

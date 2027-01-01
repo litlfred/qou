@@ -302,6 +302,21 @@
         },
         "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "0bd52b99d397",
+          "ts": "6b8dacecee64",
+          "lean": "e0d8fb4ad915"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.MathlibExt.OcneanuTrace.MarkovTrace.tr_chainWord. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "proof-rater-strategy-clarity": [

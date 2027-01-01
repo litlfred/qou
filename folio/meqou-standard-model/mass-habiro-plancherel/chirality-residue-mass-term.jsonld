@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The chirality part of the curvature-rank mass",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split",
     "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula"
   ],
   "proofs": [

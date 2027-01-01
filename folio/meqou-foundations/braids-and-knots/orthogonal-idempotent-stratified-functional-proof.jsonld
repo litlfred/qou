@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-orthogonal-idempotent-stratified-functional",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:orthogonal-idempotent-stratified-functional",
+  "kind": "proof",
+  "title": "Proof of prop:orthogonal-idempotent-stratified-functional",
+  "tags": [
+    "orthogonal-idempotents",
+    "stratified-functional",
+    "coefficient-uniqueness"
+  ],
+  "text": "orthogonal-idempotent-stratified-functional-proof.md",
+  "provenance": "authored"
+}

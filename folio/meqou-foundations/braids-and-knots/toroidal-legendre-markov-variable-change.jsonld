@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-toroidal-legendre-markov-variable-change",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:toroidal-legendre-markov-variable-change",
+  "kind": "proposition",
+  "title": "Algebraic change of variables carrying the half-integer toroidal Legendre equation to the Markov-parameter ODE",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-toroidal-legendre-markov-variable-change"
+  ],
+  "tags": [
+    "toroidal-harmonics",
+    "legendre-equation",
+    "differential-algebra"
+  ],
+  "leanRef": "qou:QOU.QBeta.toroidal_ode_to_markov_w",
+  "text": "toroidal-legendre-markov-variable-change.md",
+  "provenance": "authored"
+}

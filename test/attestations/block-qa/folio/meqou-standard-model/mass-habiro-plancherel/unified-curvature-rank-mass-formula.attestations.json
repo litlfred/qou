@@ -125,6 +125,21 @@
         "reviewed_tree": "9e9cba318f28405dd2d6e966b428c56f0c184962",
         "evidence": "QOU/MassTheory/StratifiedMass.lean stratified_mass, exists_block_values",
         "notes": "Items 1 and 2 are the two conjuncts, same proofs. Lean needs only that tau is homogeneous, the text says linear. The closing paragraph over the reals is a consequence in prose."
+      },
+      {
+        "field_hash": {
+          "md": "d0dc451823ad",
+          "ts": "cd61f70e9ebe",
+          "lean": "8aba57851774"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.StratifiedMass.stratified_mass. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

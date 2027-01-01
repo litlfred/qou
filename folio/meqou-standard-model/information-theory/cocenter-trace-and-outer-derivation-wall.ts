@@ -10,7 +10,7 @@ export default proposition({
   },
   proofs: ["prf:cocenter-trace-and-outer-derivation-wall"],
   uses: [
-    "meqou-geometry-and-mass:prop:block-rigidity",
+    "meqou-foundations:prop:hochschild-cocenter-cyclic-trace-factorisation", "meqou-geometry-and-mass:prop:block-rigidity",
     "prop:bounded-width-trace-cost",
   ],
   cites: [

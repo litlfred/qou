@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The curvature-rank mass is not the trace mass, and it fixes its own coefficients",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional",
     "papers/meqou-standard-model/blocks/prop-molien-weight-probability"
   ],
   "proofs": [

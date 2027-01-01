@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-toroidal-legendre-markov-variable-change",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:toroidal-legendre-markov-variable-change",
+  "kind": "proof",
+  "title": "Proof of prop:toroidal-legendre-markov-variable-change",
+  "tags": [
+    "toroidal-harmonics",
+    "legendre-equation",
+    "differential-algebra"
+  ],
+  "text": "toroidal-legendre-markov-variable-change-proof.md",
+  "provenance": "authored"
+}

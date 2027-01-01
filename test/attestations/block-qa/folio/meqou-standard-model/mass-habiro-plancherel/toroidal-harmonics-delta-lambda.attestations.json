@@ -298,6 +298,20 @@
         },
         "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
         "evidence": "Change of variables x=1/(2w)-1 carrying the half-integer toroidal Legendre operator to the w-operator; lean.ref repointed to toroidal_ode_to_markov_w which states this; lean-direct exit 0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "16df8af51f3e",
+          "ts": "a29eaf9185f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.QBeta.toroidal_ode_to_markov_w. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

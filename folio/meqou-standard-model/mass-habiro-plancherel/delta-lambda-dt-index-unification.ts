@@ -25,7 +25,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-  ],
+  "meqou-foundations:prop:partition-a-function-euler-characteristic", ],
   proofs: ["prf:delta-lambda-dt-index-unification"],
   tags: [
     "delta-lambda",

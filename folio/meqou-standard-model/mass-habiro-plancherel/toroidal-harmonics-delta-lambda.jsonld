@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "A toroidal-harmonic change of variables for the half-integer Legendre equation",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-toroidal-legendre-markov-variable-change",
     "papers/meqou-standard-model/blocks/prop-markov-loop-product-inverse-square"
   ],
   "proofs": [

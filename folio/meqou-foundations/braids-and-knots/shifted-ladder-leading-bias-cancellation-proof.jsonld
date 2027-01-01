@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-shifted-ladder-leading-bias-cancellation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:shifted-ladder-leading-bias-cancellation",
+  "kind": "proof",
+  "title": "Proof of prop:shifted-ladder-leading-bias-cancellation",
+  "tags": [
+    "ring-identity",
+    "ladder-sequence",
+    "bias-correction"
+  ],
+  "text": "shifted-ladder-leading-bias-cancellation-proof.md",
+  "provenance": "authored"
+}

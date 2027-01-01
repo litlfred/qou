@@ -55,6 +55,21 @@
         "reviewed_tree": "eff1cc2282d6925144be030b9d2a9b6e4c26bdca",
         "evidence": "QOU/MassTheory/ContentSplit.lean content_split",
         "notes": "Items 1 to 3 for any terms m(lambda), with L(P) as the case in view. The last paragraph is prose."
+      },
+      {
+        "field_hash": {
+          "md": "7a6ee9e97fce",
+          "ts": "a72a44fa3a9f",
+          "lean": "3f709fc7c96f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.ContentSplit.content_split. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-wedderburn-trace-normalisation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-wedderburn-trace-normalisation",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-wedderburn-trace-normalisation",
+  "tags": [
+    "wedderburn",
+    "markov-trace",
+    "plancherel",
+    "normalisation",
+    "hecke-algebra"
+  ],
+  "text": "hecke-wedderburn-trace-normalisation-proof.md",
+  "provenance": "authored"
+}

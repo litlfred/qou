@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:partition-content-zero-stratified-split",
+  "kind": "proposition",
+  "title": "Canonical zero-content split and transpose closure of partition-stratified sums",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-partition-content-zero-stratified-split"
+  ],
+  "tags": [
+    "partition",
+    "cell-content",
+    "stratified-functional",
+    "transpose"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ContentSplit.content_split",
+  "text": "partition-content-zero-stratified-split.md",
+  "provenance": "authored"
+}
