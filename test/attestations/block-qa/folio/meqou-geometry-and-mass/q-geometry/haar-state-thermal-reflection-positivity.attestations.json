@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/haar-state-thermal-reflection-positivity",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/haar-state-thermal-reflection-positivity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9eef12e74bcb",
+          "ts": "4b1f1c8329f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:haar-state-thermal-reflection-positivity against QOU.Core.ThermalReflectionPositivity.reflection_positivity_haar: items 1-3 match all five conjuncts (half-circle reflection positivity, kernel iff value=0, single insertion at u=1, alpha != 0, and vanishing of rotated form h(phi_v(alpha)*alpha)=0)."
+      },
+      {
+        "field_hash": {
+          "md": "9eef12e74bcb",
+          "ts": "e077cb905577",
+          "lean": "ce234dd3c3ae",
+          "lean_statement": "8d210fddda71"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
+      }
+    ]
+  }
+}

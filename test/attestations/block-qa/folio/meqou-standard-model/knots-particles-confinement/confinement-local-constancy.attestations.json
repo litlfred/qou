@@ -128,6 +128,22 @@
         "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
         "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
         "notes": "Lean eventually_levelOf_eq takes continuity of the terms, local constancy of lev and the zero condition as hypotheses; the narrative's Steps 1 and 2 supply them off B and Z_K, Step 3 is the Lean conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "639236eae04b",
+          "ts": "ef4700797ff6",
+          "lean": "d37f53d88293",
+          "lean_statement": "1eb66754d264"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "63cbe879e82b7b9cc04d13b9ef7642de07d79824",
+        "notes": "Only the symbol for the image of the braid K changes, T_w to x_K, in the statement and its proof page. Read against QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq, which mentions no element, only the terms and energy indices. It assumes that the energy indices stabilise and that no nonzero term vanishes nearby; Steps 1 and 2 of the narrative supply these off B and Z_K, and Step 3 is the Lean conclusion."
       }
     ],
     "proof-statement-integrity": [
