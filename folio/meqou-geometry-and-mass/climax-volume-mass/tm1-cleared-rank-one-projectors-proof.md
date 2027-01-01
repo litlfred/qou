@@ -1,0 +1,7 @@
+The vectors $c_1, c_2, c_3$ form an orthonormal basis, and $(u_2, u_3)$ is obtained from $(c_2, c_3)$ by a unitary rotation in $\operatorname{span}(c_2, c_3)$ because $N^2 + 4|z|^2 = (1 - |z|^2)^2 + 4|z|^2 = D^2$ and the cross-terms $2zN$ and $-2zN$ cancel.
+
+*Item 1.* Multiplying the complementary orthogonal rank-one projectors $|c_1\rangle\langle c_1|$, $|u_2\rangle\langle u_2|$, $|u_3\rangle\langle u_3|$ by $S = 6D^2$ clears all denominators and replaces $6 / \sqrt{6}$ by $\sigma$, yielding polynomial entries in $R[\sigma, i]$ that satisfy $\sum_k \Pi_k = S I_3$, $\Pi_k^\dagger = \Pi_k$, $\operatorname{tr}(\Pi_k) = S$, $\Pi_k^2 = S \Pi_k$, and $\Pi_j \Pi_k = 0$ ($j \neq k$) by entrywise ring arithmetic.
+
+*Items 2–4.* Since $(c_3)_0 = 0$ and $(c_2)_0 = 1/\sqrt{3}$, one reads $(\Pi_3)_{00} = 6 \cdot 4|z|^2 / 3 = 8|z|^2$ and $(\Pi_2)_{00} = 2 N^2 = 2(D^2 - 4|z|^2)$, whence $3(\Pi_2)_{00} = S - 3(\Pi_3)_{00}$. Expanding $(\Pi_3)_{22} - (\Pi_3)_{11}$ cancels the diagonal terms and leaves $2(2t_1 N) \cdot 2\sigma = 8\sigma t_1 N$. Expanding $(\Pi_2)_{01}(\Pi_3)_{10}$ kills the $i$-component and leaves $4 t_2 N D^2$ along $\sigma i$; setting $t_1 = 0$ gives $N = 1 - t_2^2$ and $S_0 - 24 t_2^2 = 6(1 - t_2^2)^2$, verifying the cleared quadratic relation directly.
+
+*Item 5.* Under $0 < h^2$ and $3h^2 < 2$, we have $2 - h^2 > 0$, $\Delta = 3(2 - h^2) > 0$, $\nu_1 = 2 - 3h^2 > 0$, $\Delta - 3\nu_1 = 6h^2 > 0$, and $3\nu_2 - \Delta = 3h^2 > 0$. $\square$
