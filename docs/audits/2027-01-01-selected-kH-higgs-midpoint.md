@@ -4,6 +4,12 @@ Date: 2027-01-01. Branch `claude/selected-kH-higgs-midpoint-2027-01-01`. This is
 No content block, label or ACCURACY row is edited, and no PR is opened. Every change listed here
 needs the owner's tap first.
 
+**Owner tap, part (A).** Carl, 2027-01-01 20:47:25Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMBgLaCzd5o6imXdAMUcYd7v,
+verbatim option "k_H free, show the family" on "k_H is proved independent; how should its two rows read?".
+Applied on branch `claude/kH-free-family-2027-01-01`: the "sin2 thetaW (3 stage)" row shows the k_H = 1..k_R range
+(selected = none) and the m̄_b row labels its value the k_H = 2 display row and lists the k_H family. Part (B), the Higgs
+midpoint, is still research only: no Higgs row changes here.
+
 - Preregistration (committed before any Lean was compiled):
   [`docs/audits/2027-01-01-selected-kH-higgs-midpoint/PREREGISTRATION.md`](2027-01-01-selected-kH-higgs-midpoint/PREREGISTRATION.md)
 - Lean:
