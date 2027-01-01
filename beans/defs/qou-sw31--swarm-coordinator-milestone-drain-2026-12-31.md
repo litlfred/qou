@@ -196,3 +196,12 @@ Owner: "next time CARDS!!!!!!!!": every question as a card.
 Landed: #22465, #22473, #22570.
 
 **2027-01-01, 20:30Z.** Owner asked "wait.  which measurement chapter?"; answered: the theory of observation, not comparisons with experiment. Card: "A Volume 0, intro fixed first (Recommended)". #21682 waits for a new introduction without quarks, shown to the owner first. Found: that introduction says proton and neutron differ "by crossing orientation", against knot-particle-dictionary (flavour weight); pages to be listed.
+
+**2027-01-01, 21:00Z. Owner's cards (swarm manager #2).**
+- #22546 (flavour as a character, new sentences and two proofs): "A Approve (Recommended)".
+- #22557 (binding cost: colour a number only for three quarks; averages on flavour a third choice): "A Correct both (Recommended)".
+- Causal vacuum, condition 3 as definition plus theorem, and the torsor proposition: "A Approve (Recommended)". Page text after #22564.
+- #22605 (four shorter Schur-Weyl proofs, with three corrections): "A Land (Recommended)".
+- #22610 (basic torus knots): "B Change something first", asked "how resolve best?", then "A Yes, all four (Recommended)": genus condition as an embedding theorem, list not the source of particles, T(3,4) proposed colour binding, T(3,5) open and not the weak carrier. Final text shown once more.
+- The closed moves #21674 and #21682: "A All in one (Recommended)", that is #21687 with its extra moves, after the new introduction of the observation chapter is approved (text written, checker next).
+On main today: #22551, #22554, #22562. Listed: #22490. First step of the reference repair: #22602. Audit started: old flavour rule inside formulas (flavour session).
