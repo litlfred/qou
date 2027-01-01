@@ -1134,6 +1134,20 @@
         },
         "reviewed_tree": "198369fccb4928cd7ee6560e2c34e07f5852f4af",
         "notes": "Only the target of one cross-reference changed (prop:torus-embeddable-complete was merged into prop:torus-knot-generators, part 3). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over."
+      },
+      {
+        "field_hash": {
+          "md": "c82c0953630b",
+          "ts": "d64cfee338ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a703803b37023d9cfc6a1fb1f9a7af4632ac849",
+        "notes": "Statement (items 1 to 3) and proof unchanged; the earlier verdict carries over. Changed: one remark before the proof, on embedding the three link surfaces in Bring's surface, which the statement and proof do not use."
       }
     ],
     "proof-statement-integrity": [

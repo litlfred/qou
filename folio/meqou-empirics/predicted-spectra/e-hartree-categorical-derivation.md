@@ -28,7 +28,7 @@ The coupling-parity routes are refuted, the $\alpha_{EM}^{2}$ scaling holds in $
 
 1. **The bare LP/SDP framework.** Strong duality for the [operator-selection LP](#meqou-standard-model:prop:operator-selection-lp) (classical, and holding when the feasible set is non-empty, as recorded in [its degeneracy remark](#meqou-standard-model:rem:operator-selection-lp-degeneracy)) gives $y_{\mathrm{cov}}^{*}$ as the binding energy per shared electron.
 
-2. **The bare formula.** The singlet-idempotent / Bring force-carrier complexity ([EM coupling projection](#meqou-standard-model:prop:em-coupling-projection)) rigorously derives the leading expression $1/\alpha_{EM} = q\,[9]_q\,[10]_q$. It lies in $R$.
+2. **The bare formula.** The leading expression is $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ ([EM coupling projection](#meqou-standard-model:prop:em-coupling-projection)). It lies in $R$. That the two torus knots of genus $4$ set the coupling is an assumption (:refterm[N76]{#meqou-foundations:named-choice-n76}).
 
 3. **The Frobenius / curvature-rank decomposition.** The Gröbner–Shirshov spectral sequence collapses at $E_1$ ([spectral sequence collapse](#meqou-geometry-and-mass:prop:spectral-sequence-collapse)). The curvature rank does not decompose the molecular operator further, since [every standard basis word has rank $\infty$](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank). The covalent bond shares two electrons through two crossings.
 

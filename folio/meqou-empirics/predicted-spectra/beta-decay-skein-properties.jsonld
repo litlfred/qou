@@ -19,7 +19,6 @@
     "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-standard-model/blocks/def-categorical-proton",
     "papers/meqou-standard-model/blocks/def-categorical-neutron",
-    "papers/meqou-standard-model/blocks/rem-force-knot-identification",
     "papers/meqou-standard-model/blocks/def-Q-value-transition"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-beta-decay-skein",

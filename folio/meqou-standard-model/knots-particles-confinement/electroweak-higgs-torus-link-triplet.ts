@@ -14,8 +14,6 @@ export default identification({
     "thm:ew-triplet-charge-spin-from-involution",
     "prop:higgs-doublet-one-strand",
     "def:spin-involution",
-    "prop:force-carrier-bring-uniqueness",
-    "meqou-geometry-and-mass:prop:torus-knot-generators",
     "meqou-foundations:def:hecke-normal-form",
     "meqou-foundations:rem:hecke-algebra-from-braiding",
     "meqou-foundations:def:writhe-character",

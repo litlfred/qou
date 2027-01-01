@@ -25,7 +25,7 @@ $$
    | input | status |
    |---|---|
    | $Z(Z-1)$ | derived: the number of ordered pairs of $Z$ unit charges |
-   | $\alpha_{\mathrm{EM}}$ | conditional: the tree value $1/(q_0[9]_q[10]_q)$ is a derived trace ratio; the correction to it is open and no form is chosen |
+   | $\alpha_{\mathrm{EM}}$ | selected: the tree value $1/(q_0[9]_q[10]_q)$ rests on an assumption (:refterm[N76]{#meqou-foundations:named-choice-n76}); the correction to it is open and no form is chosen |
    | $\hbar c$ | unit conversion |
    | coefficient $1$ on $\bar\lambda_\pi$ | a selection; nothing derives it |
    | $A^{1/3}$ | an assumed packing law, not derived |

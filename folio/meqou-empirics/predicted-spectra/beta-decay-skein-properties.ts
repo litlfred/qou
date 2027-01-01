@@ -21,7 +21,6 @@ export default remark({
     "meqou-standard-model:prop:nuclear-groebner-reduction",
     "meqou-standard-model:def:categorical-proton",
     "meqou-standard-model:def:categorical-neutron",
-    "meqou-standard-model:rem:force-knot-identification",
     "meqou-standard-model:def:Q-value-transition",
   ],
   authorNotes: [

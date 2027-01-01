@@ -8,7 +8,7 @@ export default proposition({
   uses: [
     "thm:em-spectral-completeness",
     "meqou-foundations:thm:hoefsmit-ew-cell-content",
-    "meqou-geometry-and-mass:prop:torus-knot-generators",
+    "prop:electroweak-triplet-bring-embedding",
     "prop:bar-t-duality-aether",
   ],
   proofs: ["prf:weak-spectral-completeness"],
