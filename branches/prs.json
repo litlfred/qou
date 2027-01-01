@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:35:51Z",
- "generatedBy": "preview-index.yml run 53082940368",
+ "generatedAt": "2027-01-01T03:41:26Z",
+ "generatedBy": "preview-index.yml run 53083517664",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,159 @@
  },
  "prs": [
   {
+   "number": 22317,
+   "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
+   "branch": "claude/xg15-sixj-volume-block",
+   "updatedAt": "2027-01-01T03:40:32Z",
+   "createdAt": "2026-12-31T23:37:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22395,
+   "title": "b9cj: Kummer level of the NS obstruction, non-vacuous Lean (no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "bbbfdc8af499e1e4f760af13f1a1f604423f78d7",
+   "branch": "claude/b9cj-kummer-level-2027-01-01",
+   "updatedAt": "2027-01-01T03:40:25Z",
+   "createdAt": "2027-01-01T03:40:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22390,
+   "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
+   "stage": "draft",
+   "labels": [],
+   "head": "9b6196910dd82aa5e027ee4c28ad6df519725b98",
+   "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
+   "updatedAt": "2027-01-01T03:40:22Z",
+   "createdAt": "2027-01-01T03:37:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22394,
+   "title": "Conjecture lot (N-table worker): bar-parity identity-readout lemma and verdict note",
+   "stage": "draft",
+   "labels": [],
+   "head": "b91bf682da651831d51c2f07da9058198ce8452a",
+   "branch": "claude/conjecture-lot-ntable-2027-01-01",
+   "updatedAt": "2027-01-01T03:40:09Z",
+   "createdAt": "2027-01-01T03:40:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22393,
+   "title": "Conjecture backlog (qou-cj90): triage of ten conjectures, and a ladder-product lemma (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b9193635fcd650ac84ef94bc67df48db6571795f",
+   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
+   "updatedAt": "2027-01-01T03:39:19Z",
+   "createdAt": "2027-01-01T03:39:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22374,
+   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
+   "stage": "draft",
+   "labels": [],
+   "head": "815863fcffa14462b13a85445ec15e1a2f8a7c05",
+   "branch": "claude/xg15-tv-figure-eight-convergence",
+   "updatedAt": "2027-01-01T03:39:06Z",
+   "createdAt": "2027-01-01T02:59:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22392,
+   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "74e2e32d8d540ccc904ab8a2169eb42de59f6391",
+   "branch": "claude/conjecture-lot-triage-2027-01-01",
+   "updatedAt": "2027-01-01T03:39:05Z",
+   "createdAt": "2027-01-01T03:39:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22380,
+   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b89a1aabeadf5e51305ccaa6a5ad39f43b467950",
+   "branch": "claude/nu-q-curvature-term-2027-01-01",
+   "updatedAt": "2027-01-01T03:38:37Z",
+   "createdAt": "2027-01-01T03:10:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22378,
+   "title": "qou-0nqs step 2: QNS literature + exact effective-velocity check (no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c1a28ecc6f36929b8f38a22aa957d83a427fb9f0",
+   "branch": "claude/nu-q-qns-literature-velocity-check-2027-01-01",
+   "updatedAt": "2027-01-01T03:38:37Z",
+   "createdAt": "2027-01-01T03:07:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22376,
+   "title": "Audit: hypothesis classes cited on the accuracy page (survey, no changes)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ff32eaa67fc4b89ff4123058f304d566f06ccab2",
+   "branch": "claude/hypothesis-class-survey-2027-01-01",
+   "updatedAt": "2027-01-01T03:38:37Z",
+   "createdAt": "2027-01-01T03:02:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22375,
+   "title": "Lean: a closed time-reversible flow carries no viscous term (qou-0nqs step 1)",
+   "stage": "ready",
+   "labels": [],
+   "head": "afc22c3cb481409400c5b1047ceb8acc69a37ce2",
+   "branch": "claude/nu-q-reversible-viscosity-nogo-2026-12-31",
+   "updatedAt": "2027-01-01T03:38:37Z",
+   "createdAt": "2027-01-01T03:00:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22389,
+   "title": "b9cj: zero datum refutes conj:universality as stated (Lean, no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "176f9293f016b8d43256e95b7dba75d8389f03f3",
+   "branch": "claude/b9cj-universality-zero-datum-2027-01-01",
+   "updatedAt": "2027-01-01T03:35:43Z",
+   "createdAt": "2027-01-01T03:35:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22387,
    "title": "refactor(lean): strangle base-ring exceptions Wave 3 (16 EXC + 2 BASE -> 0 markers, -23 markers)",
    "stage": "merge",
@@ -175,21 +328,6 @@
    }
   },
   {
-   "number": 22374,
-   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
-   "stage": "draft",
-   "labels": [],
-   "head": "ebc54b07527d1986235d78bc5dd715fc5611253d",
-   "branch": "claude/xg15-tv-figure-eight-convergence",
-   "updatedAt": "2027-01-01T03:13:43Z",
-   "createdAt": "2027-01-01T02:59:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
    "number": 22382,
    "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-5): Coxeter folding, Jucys\u2013Murphy spectra, Demazure fibers, and classical channel shares",
    "stage": "merge",
@@ -221,18 +359,6 @@
    }
   },
   {
-   "number": 22380,
-   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7d2bff4880ea6f51adc7d6aa03e595b7cdc31a67",
-   "branch": "claude/nu-q-curvature-term-2027-01-01",
-   "updatedAt": "2027-01-01T03:10:17Z",
-   "createdAt": "2027-01-01T03:10:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22379,
    "title": "Strangle base-ring exceptions Wave 2: 16 mechanical + 1 bonus modules to [CommRing]",
    "stage": "merge",
@@ -250,18 +376,6 @@
    }
   },
   {
-   "number": 22378,
-   "title": "qou-0nqs step 2: QNS literature + exact effective-velocity check (no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c1a28ecc6f36929b8f38a22aa957d83a427fb9f0",
-   "branch": "claude/nu-q-qns-literature-velocity-check-2027-01-01",
-   "updatedAt": "2027-01-01T03:07:01Z",
-   "createdAt": "2027-01-01T03:07:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22377,
    "title": "chore(witness): Wave 40 \u2014 drain 287 float64 hits & stamp 3 q0Anchors across 20 producers (20/20 bit-exact)",
    "stage": "merge",
@@ -277,54 +391,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22326,
-   "title": "positive-word pole order: lattice bound in Lean + proposed proposition (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e2ee779727706923ca191a37650603bb3b800b8c",
-   "branch": "claude/positive-word-pole-order-lattice-2026-12-31",
-   "updatedAt": "2027-01-01T03:03:25Z",
-   "createdAt": "2026-12-31T23:46:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22376,
-   "title": "Audit: hypothesis classes cited on the accuracy page (survey, no changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "0ffb41dfe3f8a250eba91e85654683c4ca0fdbdb",
-   "branch": "claude/hypothesis-class-survey-2027-01-01",
-   "updatedAt": "2027-01-01T03:02:40Z",
-   "createdAt": "2027-01-01T03:02:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22375,
-   "title": "Lean: a closed time-reversible flow carries no viscous term (qou-0nqs step 1)",
-   "stage": "draft",
-   "labels": [],
-   "head": "afc22c3cb481409400c5b1047ceb8acc69a37ce2",
-   "branch": "claude/nu-q-reversible-viscosity-nogo-2026-12-31",
-   "updatedAt": "2027-01-01T03:00:35Z",
-   "createdAt": "2027-01-01T03:00:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22325,
-   "title": "K\u2080 lift and 'rest mass' sentences \u2192 binding cost (five pages, draft for review)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1e1c95756f16839637c4744e5918ffe372c5671c",
-   "branch": "claude/k0-lift-and-rest-mass-binding-cost-2026-12-31",
-   "updatedAt": "2027-01-01T02:53:54Z",
-   "createdAt": "2026-12-31T23:43:26Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22372,
@@ -1233,24 +1299,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22317,
-   "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "8e004536ea050316c3c12f3e67be411bdbba4b77",
-   "branch": "claude/xg15-sixj-volume-block",
-   "updatedAt": "2026-12-31T23:46:49Z",
-   "createdAt": "2026-12-31T23:37:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
   },
   {
