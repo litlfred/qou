@@ -11,8 +11,10 @@ export default conjecture({
   uses: [
     "def:degree-two-baryon-weight",
     "conj:shell-transition-knot",
+    "prop:hook-weight-two-two",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "The formula for the weight and its value at q = 1 moved to prop:hook-weight-two-two, proved in Lean over any commutative ring (QOU.EightfoldWay.HookWeightTwoTwo). The conjecture keeps only the reading of -w/2 as the coefficient of Phi_4 (conjecture backlog, epic qou-cj90). Waits on the owner's card." },
     { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the cited Lean is restated symbolic in q (and in the masses); its q0-window, decimal-q0 and measured-mass enclosures are retired to fsh-guts (retired-lean/q0-windows-2026-12-11). The evaluation at q_0 stays in prose (Evaluation at q0), with no Lean." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-6fc7 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     { kind: "status", body: "In the Lean, $\\beta_4 = -\\tfrac12 w_{[2,2]}(4)$ is the definition of $\\beta_4$. That this is the coefficient of $\\Phi_4$ in the four-channel mass formula is not derived. The weight $w_{[2,2]}(4) = ([4]_q/[2]_q)^2/[4]_q!$ is itself computable." },

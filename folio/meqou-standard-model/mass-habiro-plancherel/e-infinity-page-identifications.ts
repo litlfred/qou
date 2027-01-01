@@ -29,6 +29,7 @@ export default conjecture({
     requires: ["mpmath"],
   },
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated as an existence statement (conjecture backlog, epic qou-cj90; audit docs/audits/2027-01-01-conjecture-backlog-filtration-lot.md): the classes $E_\\infty^{p,*}(T_w)$ and their pairing with the trace are not defined in the corpus, so the conjecture now says that they exist. `conj:jet-prefix-gb-filtration`, named in the note of 2026-12-01, is since 2026-12-15 the definition `def:jet-prefix-block-idempotent`; the block stays a conjecture for the reason above, not for that one. Waits on the owner's card." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:jet-prefix-gb-filtration` (owner: propagation runs both ways). Flip back when `conj:jet-prefix-gb-filtration` is proved." },
     {
       kind: "caveat",
