@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:55:30Z",
- "generatedBy": "preview-index.yml run 53147720592",
+ "generatedAt": "2027-01-01T13:58:23Z",
+ "generatedBy": "preview-index.yml run 53148204499",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,38 @@
   }
  },
  "prs": [
+  {
+   "number": 22256,
+   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4ea0914ccbaae5b6ce0ce8eb8e35c09e365c3a50",
+   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
+   "updatedAt": "2027-01-01T13:57:46Z",
+   "createdAt": "2026-12-31T22:03:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22461,
+   "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
+   "stage": "draft",
+   "labels": [],
+   "head": "8de6eadee3935b8d7cee80b863beb1fc68ad9782",
+   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
+   "updatedAt": "2027-01-01T13:56:58Z",
+   "createdAt": "2027-01-01T13:39:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
+   }
+  },
   {
    "number": 22473,
    "title": "Im Li\u2083(\u03b6\u2085) = 4\u03c0\u00b3/125 (Lean) and corrected depth row",
@@ -373,18 +405,6 @@
    "branch": "claude/b9cj-finite-mode-extraction-2027-01-01",
    "updatedAt": "2027-01-01T13:39:57Z",
    "createdAt": "2027-01-01T13:39:57Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22461,
-   "title": "Proposed wording for four gauge-algebra conjecture pages (owner to read)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c24f74b66f82d29c44dbbd1947d6065f5f3f6c6d",
-   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
-   "updatedAt": "2027-01-01T13:39:19Z",
-   "createdAt": "2027-01-01T13:39:18Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -964,23 +984,6 @@
    "branch": "claude/koszul-slice-k8-paper-wiring-2026-12-31",
    "updatedAt": "2027-01-01T03:46:41Z",
    "createdAt": "2026-12-31T22:03:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22256,
-   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "175eb094599a878f89c9916095f12a80ac4026cb",
-   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2026-12-31T22:03:09Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
