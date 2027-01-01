@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley",
+    "path": "folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "36d283429127",
+          "ts": "c15f15b00bce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1-generic-strands",
+          "version": "v1"
+        },
+        "reviewed_tree": "868276e1115f777be56451727d0145b42a9840bc",
+        "notes": "Cold verify: all 3 layers match QOU.Core.GenericQOUFundamentalStrandsAndCovers (497 lines, pure [CommRing R], 0 sorry, 0 axioms, 0 Matrix/Field, compiled EXIT 0)."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "36d283429127",
+          "ts": "c15f15b00bce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1-generic-strands",
+          "version": "v1"
+        },
+        "reviewed_tree": "868276e1115f777be56451727d0145b42a9840bc",
+        "notes": "Clean algebraic statement + 3-layer tikzcd cascade; zero particle/SM vocabulary, explicit non-adoption of spacetime readings."
+      }
+    ]
+  }
+}
