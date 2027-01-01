@@ -20,7 +20,7 @@ export default definition({
     {
       kind: "status",
       date: "2026-12-31",
-      body: "Promoted to Volume 0 (`qou-axp1` Tranche A6b-prep) as the particle-free `[CommRing R]` crossing-coefficient sequence $(a_n, a_{n-1})$ of $\\sigma^n$ / $T_+^n = T(h; a_n, a_{n-1})$ in $H_2(R, q)$ (`a_0 = 0, a_1 = 1, a_{n+1} = h a_n + a_{n-1}`), matching `prop:transfer-matrix-difference-equation`.",
+      body: "Ring-first `[CommRing R]` crossing-coefficient sequence `(a_n, a_{n-1})` of `σ^n` and `T_+^n = T(h; a_n, a_{n-1})` in `H_2(R, q)` (`a_0 = 0, a_1 = 1, a_{n+1} = h a_n + a_{n-1}`), matching `prop:transfer-matrix-difference-equation`.",
     },
   ],
 });

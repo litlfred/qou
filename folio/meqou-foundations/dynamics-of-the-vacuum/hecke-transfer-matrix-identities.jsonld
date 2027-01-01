@@ -29,5 +29,6 @@
   ],
   "leanRef": "qou:QOU.Confinement.RingFirst.transfer_matrix_identities",
   "text": "hecke-transfer-matrix-identities.md",
+  "leanSource": "hecke-transfer-matrix-identities.lean",
   "provenance": "authored"
 }
