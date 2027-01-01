@@ -1357,7 +1357,7 @@
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
         "def:muon-lepton-relation",
-        "conj:neutron-lifetime-weak-bridge",
+        "rem:neutron-lifetime-weak-bridge",
         "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
         "rem:nine-strand-hopf-quantum",
@@ -1368,7 +1368,7 @@
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ],
       "declared": [],
       "effective": [
@@ -1380,7 +1380,7 @@
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
         "def:muon-lepton-relation",
-        "conj:neutron-lifetime-weak-bridge",
+        "rem:neutron-lifetime-weak-bridge",
         "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
         "rem:nine-strand-hopf-quantum",
@@ -1391,7 +1391,7 @@
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ]
     },
     "prose:chapter-overview": {
