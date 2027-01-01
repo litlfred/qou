@@ -1,24 +1,24 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T22:39:48.731465+00:00",
-  "commitSha": "2dd287e49872280cb4c9a6b03091cb171cd75e4c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T23:10:10.246598+00:00",
+  "commitSha": "63012d4bee06251f8a34cf37124bee24237bdabe",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
-      "computed": "2",
+      "computed": "0",
       "expected": "0",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "each basis file exists and contains its excerpt"
     }
   ],
-  "allPassed": false,
-  "durationMs": 4,
+  "allPassed": true,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "56aab083ca6a",
-  "scriptCommitSha": "263d823fe74afcf8155f5af17dc1f299d1e3e41f",
+  "scriptHash": "d8afa96df390",
+  "scriptCommitSha": "63012d4bee06251f8a34cf37124bee24237bdabe",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "38d039e3ce43a9e6"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1259,9 +1259,15 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
         "basis_excerpt": "theorem zerofit_eoh_and_lvap_cleared_bridge",
-        "gloss": "100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis",
+        "gloss": "100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
+        "conjectures": [
+          {
+            "label": "def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
+            "md": "folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass",
+            "title": "Equilateral $K_3$ $\\Delta(1232)$ axial meson-exchange coupling for ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ beta decay and two-center Rydberg coupling for $\\mathrm{O\\text{--}H}$ bond dissociation and water latent heat"
+          }
+        ],
         "depends_on": [
           {
             "row": "m_e",
@@ -1277,20 +1283,12 @@
         "name": "water enthalpy of vaporization, zero-fit Wedderburn and Koszul"
       },
       "beta_tm_rows": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
-        "basis_excerpt": "class BetaTransferMatrixPerQuarkScaleClass",
-        "gloss": "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)",
-        "conjectures": [
-          {
-            "label": "conj:beta-transfer-matrix-per-quark-scale",
-            "md": "folio/meqou-empirics/observations/beta-transfer-matrix-per-quark-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass",
-            "title": "Step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift, one step per crossing of the electron word"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/beta-transfer-matrix-per-quark-scale.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen crossing energy def:beta-transfer-matrix-per-quark-scale (owner card 2027-01-01); before that: bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)"
       },
       "beta_3d_sylvester_rows": {
         "status": "Conditional",
@@ -1298,9 +1296,15 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean",
         "basis_excerpt": "class CompositeBetaShapeAndBenchmarkClass",
-        "gloss": "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on conj:composite-beta-fns-and-3d-benchmark-qbeta",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "gloss": "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on def:composite-beta-fns-and-3d-benchmark-qbeta",
+        "conjectures": [
+          {
+            "label": "def:composite-beta-fns-and-3d-benchmark-qbeta",
+            "md": "folio/meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md",
+            "lean_ref": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass",
+            "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling"
+          }
+        ]
       },
       "q_beta_free_neutron": {
         "status": "Selected",
@@ -1356,12 +1360,6 @@
         "basis_excerpt": "C9-Lambda",
         "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)",
         "conjectures": [
-          {
-            "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/meqou-empirics/observations/nine-strand-saddle-factorises.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
-          },
           {
             "label": "rem:nine-strand-hopf-quantum",
             "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
@@ -1557,7 +1555,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
         "basis_excerpt": "This definition records a choice of the model",
-        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also conj:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also rem:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "depends_on": [
           {
             "row": "tau_n_outer",
@@ -1835,8 +1833,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 58,
-      "Conditional": 37,
+      "Selected": 59,
+      "Conditional": 36,
       "Identification": 1,
       "Unclassified": 0
     },
@@ -1845,8 +1843,6 @@
       "mb_twostage_sweedler",
       "charge_Q",
       "vsepr",
-      "lvap_h2o_zerofit",
-      "beta_3d_sylvester_rows",
       "mu_p_mu_n",
       "bbn_mass5_gap",
       "bbn_mass8_gap",
@@ -1886,7 +1882,7 @@
         "A5": {
           "item": "`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
           "where": "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
-          "status": "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."
+          "status": "Open. Its Conditional row (one density + octahedra + TF edges) merged in PR #12792."
         },
         "A6": {
           "item": "`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap",
@@ -1911,7 +1907,7 @@
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice."
+          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",

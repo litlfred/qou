@@ -3561,7 +3561,6 @@ import QOU.Confinement.AtomicityLieChain
 import QOU.Confinement.AtomicityLieRank
 import QOU.Confinement.AtomicityRankOneOrderSeparation
 import QOU.Confinement.AtomicityRankOneToSingleObject
-import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.LieRankEquiv
@@ -3589,7 +3588,6 @@ import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
 import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.ChainTransfer
-import QOU.Confinement.ChannelSeparation
 import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
@@ -6329,6 +6327,7 @@ import QOU.Nuclear.LayerSpacingExactLadder
 import QOU.Nuclear.LayerSpacingShellQuantum
 import QOU.Nuclear.ClockRateReebStep
 import QOU.Nuclear.IsospinChannelGapRate
+import QOU.Nuclear.SmoothingWidth
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
 import QOU.Observations.AppendixSurreals
@@ -8957,6 +8956,8 @@ import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightEighteenHabiroSign.CosTwoPiDivFive
 import QOU.Transcendental.EightEighteenHabiroSign.GoldenQuadraticNeg
 import QOU.Transcendental.FiveTwoComplement
+import QOU.Transcendental.FiveTwoComplement.BlochClass
+import QOU.Transcendental.FiveTwoComplement.CompleteShapes
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
@@ -11608,7 +11609,6 @@ import QOU.Transcendental.MassTheory.KohnoThm128.KZTransportFlipBCD
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoSoProof
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoSpProof
-import QOU.Transcendental.MassTheory.KohnoThm128.KohnoThm128TypeAProof
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAAll
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeATwo
@@ -17202,6 +17202,9 @@ import QOU.Core.MixedPentagon
 import QOU.Core.TwoThreeMove
 import QOU.Core.WhiteheadShapes
 import QOU.Core.WhiteheadTable
+import QOU.Core.FiveTwoShapes
+import QOU.MassTheory.FiveTwoShapeClass
+import QOU.MassTheory.FiveTwoGluingSolutions
 import QOU.MassTheory.WhiteheadShapeClass
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
@@ -18248,6 +18251,7 @@ import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
+import MathlibExt.CircleModeCount
 import MathlibExt.LanternRelation
 import MathlibExt.TimeDifference
 import MathlibExt.TimeCommutator
@@ -18655,3 +18659,22 @@ import QOU.StandardModel.KappaResidualC5Cusps
 import QOU.EightfoldWay.SpinMultiplicityThreeBraidNoGo
 import QOU.BringsSurface.ColourWeightToH1NoGo
 import QOU.StandardModel.GaStruckStrandClosure
+import QOU.EightfoldWay.FlavourBringNoSeven
+import QOU.FluidDynamics.RibbonFlipStokes
+import QOU.FluidDynamics.WickStepPressure
+import QOU.LiftingDescent.YekutieliTetrahedronStokes
+import QOU.StandardModel.PhotonInField
+import QOU.PreTranscription.T2HyperchargeLineFromLevi
+import QOU.MassTheory.WhiteheadFillingPhoton
+import QOU.Core.LayeredGluing.WhiteheadWord
+import QOU.Transcendental.LayeredGluing.Whitehead.Complement
+import QOU.Transcendental.LayeredGluing.Whitehead.Shape
+import QOU.Transcendental.LayeredGluing.Whitehead.Critical
+import QOU.Transcendental.LayeredGluing.Whitehead.Volume
+import QOU.Transcendental.LayeredGluing.Whitehead.Jones
+import QOU.BringsSurface.HiddenLoops
+import QOU.Transcendental.AetherVolume.Inv
+import QOU.Transcendental.AetherVolume.RealShape
+import QOU.Transcendental.AetherVolume.LoopValue
+import QOU.Transcendental.AetherVolume.NotVacuum
+import QOU.Transcendental.AetherVolume.RegularShape

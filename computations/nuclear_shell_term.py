@@ -23,10 +23,13 @@ continuum-safe free-box subtraction of Kruppa (1998). dB_shell = -(dE_Z + dE_N).
 STATUS (owner card 2027-01-01 17:26:52Z, "Keep Conditional, say so"): the smoothing order
 (Laguerre order 2, i.e. the degree-4 correction 15/8 - 5/2 x^2 + 1/2 x^4, "order 4") and the
 width GAMMA_HW = 1.2 = 6/5 hbar*omega are two selected parameters, not derived from QOU. Every row
-that rests on this term stays Conditional and names them; no value changed.
-The present values also depend on the size of the computation box (R + 8 lambda_bar_pi), a known
-fault under repair: docs/audits/2027-01-01-shell-smoothing-not-derived.md on branch
-claude/shell-smoothing-not-derived-2027-01-01.
+that rests on this term stays Conditional and names them.
+The empty box that is subtracted carries the same l.s shift as the well (owner card 2027-01-01
+17:50:23Z, "Fix it and open the PR"). Until then it did not, the unbound states did not cancel and
+the term grew with the box. Where the last proton or neutron is unbound in the well the occupied
+levels are box states, so the value there still depends on the box and has no meaning.
+Audit: docs/audits/2027-01-01-shell-smoothing-not-derived.md; test:
+tests/test_shell_term_box_independence.py.
 
 PRECISION (float64-intentional): the radial levels come from a finite-difference
 Hamiltonian in a box R + 8 lambda_bar_pi (LAPACK tridiagonal eigensolver), and the smoothing
@@ -122,10 +125,8 @@ class ShellTerm:
         es, ds = [], []
         for l in range(LMAX + 1):
             ev = self._radial(V, h, r, l)
-            if depth is None:
-                es.extend(ev)
-                ds.extend([2 * (2 * l + 1)] * len(ev))
-                continue
+            # The empty box (depth None) carries the same l.s shift as the well: without it the
+            # unbound states do not cancel and the term grows with the box (2027-01-01 audit).
             for tj2 in ([1] if l == 0 else [2 * l + 1, 2 * l - 1]):
                 ls = l / 2 if tj2 == 2 * l + 1 else -(l + 1) / 2
                 es.extend(ev + self.c_ls * hw * ls)

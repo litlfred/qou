@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/conj-homological-shell-condensation"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-magic-numbers-from-q",
+  "interprets": "papers/meqou-empirics/blocks/rem-magic-numbers-from-q",
   "tags": [
     "magic-numbers",
     "shell-closure",

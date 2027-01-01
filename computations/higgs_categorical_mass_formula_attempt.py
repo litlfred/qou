@@ -26,6 +26,12 @@ where every term has structural categorical origin.
 
 Status: EXPLORATORY (categorical formula CONSTRUCTION attempt).
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -41,7 +47,14 @@ import json
 import subprocess
 import sys
 from fractions import Fraction
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 
 import mpmath as mp
@@ -78,7 +91,7 @@ def main():
     print("=" * 80)
     print("Task 1: Construct categorical mass formula for Higgs (T(2,8))")
     print("=" * 80)
-    print(f"50-dps mpmath; Q_0 = {Q_0}, h_0 = {float(H_0):.10f}, h_0^4 = {float(H_0 ** 4):.10f}")
+    print(f"50-dps mpmath; Q_0 = {Q_0}, h_0 = {_df(H_0):.10f}, h_0^4 = {_df(H_0 ** 4):.10f}")
     print()
 
     # Compute the trace polynomial values
@@ -86,38 +99,38 @@ def main():
     P_3 = trace_polynomial(3, H_0)  # Z
     P_4 = trace_polynomial(4, H_0)  # H
     print(f"Trace polynomials at h_0:")
-    print(f"  P_2(h_0) = {float(P_2):.10f}  (for T(2,4) = W)")
-    print(f"  P_3(h_0) = {float(P_3):.10f}  (for T(2,6) = Z)")
-    print(f"  P_4(h_0) = {float(P_4):.10f}  (for T(2,8) = H)")
+    print(f"  P_2(h_0) = {_df(P_2):.10f}  (for T(2,4) = W)")
+    print(f"  P_3(h_0) = {_df(P_3):.10f}  (for T(2,6) = Z)")
+    print(f"  P_4(h_0) = {_df(P_4):.10f}  (for T(2,8) = H)")
     print()
 
     # Cardinality ratio
     SIX_FIFTHS = mpf("6") / mpf("5")
     print(f"Leading-order cardinality ratio:")
-    print(f"  6/5 = |S_3| / |partitions(4)| = {float(SIX_FIFTHS):.10f}")
+    print(f"  6/5 = |S_3| / |partitions(4)| = {_df(SIX_FIFTHS):.10f}")
     print()
 
     # h^4 correction
     correction_factor = 1 - H_0 ** 4 * 2 * G_CATALAN
     print(f"h^4 structural correction:")
-    print(f"  (1 - h_0^4 · 2G) = (1 - {float(H_0 ** 4):.6f} · {float(2 * G_CATALAN):.6f})")
-    print(f"                  = {float(correction_factor):.10f}")
+    print(f"  (1 - h_0^4 · 2G) = (1 - {_df(H_0 ** 4):.6f} · {_df(2 * G_CATALAN):.6f})")
+    print(f"                  = {_df(correction_factor):.10f}")
     print()
 
     # Refined scalar/gauge ratio
     scalar_gauge_refined = SIX_FIFTHS * correction_factor
     print(f"Refined scalar/gauge ratio:")
-    print(f"  (6/5) · (1 - h_0^4 · 2G) = {float(scalar_gauge_refined):.10f}")
-    print(f"  Empirical 171/143         = {float(mpf(171) / mpf(143)):.10f}")
-    print(f"  Match: {(float(scalar_gauge_refined) - float(mpf(171) / mpf(143))) / float(mpf(171) / mpf(143)) * 100:+.4f}%")
+    print(f"  (6/5) · (1 - h_0^4 · 2G) = {_df(scalar_gauge_refined):.10f}")
+    print(f"  Empirical 171/143         = {_df(mpf(171) / mpf(143)):.10f}")
+    print(f"  Match: {(_df(scalar_gauge_refined) - _df(mpf(171) / mpf(143))) / _df(mpf(171) / mpf(143)) * 100:+.4f}%")
     print()
 
     # Trace polynomial ratio
     P4_over_P2 = P_4 / P_2
     P4_over_P3 = P_4 / P_3
     print(f"Trace polynomial ratios:")
-    print(f"  P_4 / P_2 = {float(P4_over_P2):.10f}  (H/W)")
-    print(f"  P_4 / P_3 = {float(P4_over_P3):.10f}  (H/Z)")
+    print(f"  P_4 / P_2 = {_df(P4_over_P2):.10f}  (H/W)")
+    print(f"  P_4 / P_3 = {_df(P4_over_P3):.10f}  (H/Z)")
     print()
 
     # Categorical mass formula for Higgs (from W)
@@ -131,23 +144,23 @@ def main():
 
     m_H_pred_from_W = M_W_GEV * P4_over_P2 * SIX_FIFTHS * correction_factor
     print(f"  Inputs:")
-    print(f"    m_W           = {float(M_W_GEV):.4f} GeV (SM measured)")
-    print(f"    P_4/P_2       = {float(P4_over_P2):.10f}")
-    print(f"    6/5           = {float(SIX_FIFTHS):.10f}")
-    print(f"    (1 - h^4·2G)  = {float(correction_factor):.10f}")
+    print(f"    m_W           = {_df(M_W_GEV):.4f} GeV (SM measured)")
+    print(f"    P_4/P_2       = {_df(P4_over_P2):.10f}")
+    print(f"    6/5           = {_df(SIX_FIFTHS):.10f}")
+    print(f"    (1 - h^4·2G)  = {_df(correction_factor):.10f}")
     print()
-    print(f"  Predicted m_H   = {float(m_H_pred_from_W):.6f} GeV")
-    print(f"  Measured m_H    = {float(M_H_GEV):.6f} GeV")
+    print(f"  Predicted m_H   = {_df(m_H_pred_from_W):.6f} GeV")
+    print(f"  Measured m_H    = {_df(M_H_GEV):.6f} GeV")
     dev_pct = (m_H_pred_from_W - M_H_GEV) / M_H_GEV * 100
-    print(f"  Deviation       = {float(dev_pct):+.4f}%")
+    print(f"  Deviation       = {_df(dev_pct):+.4f}%")
     print()
 
     # Same formula from Z (cross-check)
     print("Cross-check: m_H from m_Z via the SAME formula")
     m_H_pred_from_Z = M_Z_GEV * (P_4 / P_3) * SIX_FIFTHS * correction_factor
-    print(f"  Predicted m_H from Z = {float(m_H_pred_from_Z):.6f} GeV")
+    print(f"  Predicted m_H from Z = {_df(m_H_pred_from_Z):.6f} GeV")
     dev_pct_z = (m_H_pred_from_Z - M_H_GEV) / M_H_GEV * 100
-    print(f"  Deviation            = {float(dev_pct_z):+.4f}%")
+    print(f"  Deviation            = {_df(dev_pct_z):+.4f}%")
     print()
 
     # Verdict
@@ -169,10 +182,10 @@ def main():
         print("    Vol(B_3)  — Adams 1985 (= 8·Catalan)")
         print("    h_0       — substrate CAL-2 anchor")
     elif abs(dev_pct) < 5:
-        print(f"~ MODERATE: m_H predicted within {float(abs(dev_pct)):.2f}%; structural form correct")
+        print(f"~ MODERATE: m_H predicted within {_df(abs(dev_pct)):.2f}%; structural form correct")
         print("  but possibly a higher-order correction still missing.")
     else:
-        print(f"✗ POOR: deviation {float(dev_pct):.2f}% — formula structure is wrong.")
+        print(f"✗ POOR: deviation {_df(dev_pct):.2f}% — formula structure is wrong.")
 
     # Witness
     witness = {

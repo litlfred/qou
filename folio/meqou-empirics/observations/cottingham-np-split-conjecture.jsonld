@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-cottingham-np-split",
     "papers/meqou-standard-model/blocks/prop-type-b-higgs-pole-split",
     "papers/meqou-standard-model/blocks/prop-borromean-diquark-quadrupole-split",
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
   ],
   "cites": [
     "references/cottingham1963",

@@ -6,8 +6,8 @@
   "auditOnly": true,
   "computation": {
     "script": "computations/alpha_em/alpha_em_bring_real_structure_probe.py",
-    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-    "scriptHash": "d8f077a8fb7e"
+    "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
+    "scriptHash": "92816a0fcded"
   },
   "inputs": {
     "j_tau0": "-121945/32",
@@ -64,11 +64,11 @@
   "antiLaundering": "exact rational arithmetic; registered literature j-values; no CODATA read; functorial identity stated open",
   "coordinatesWith": "bean qou-b5qg (sibling B1/B2 fibre reality structure); this grounds B2's target concretely",
   "scriptFile": "alpha_em_bring_real_structure_probe.py",
-  "scriptHash": "d8f077a8fb7e",
-  "scriptCommitSha": "unknown",
-  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "scriptHash": "92816a0fcded",
+  "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
+  "commitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "engine": "python",
-  "computedAt": "2026-12-22T18:46:57.338663+00:00",
+  "computedAt": "2027-01-01T23:07:49.300290+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

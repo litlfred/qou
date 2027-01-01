@@ -29,6 +29,12 @@ Exploratory; no fit.
 Run:  python3 -u computations/emitted_particle_tracker.py 2>&1 | tee /tmp/emit.log
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -83,7 +89,7 @@ def main() -> int:
     E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))   # canonical energy scale
 
     print("\n  EMITTED-PARTICLE TRACKER — iterative knot build")
-    print(f"  E₀ = {float(E0):.4f} MeV;  emitted = E₀·|bar-odd tr|, "
+    print(f"  E₀ = {_df(E0):.4f} MeV;  emitted = E₀·|bar-odd tr|, "
           f"retained = E₀·bar-even tr  (bar-involution q↦q⁻¹)\n")
     print("| step | A | γγ̄ vertices | retained E (MeV) | emitted E (MeV) | multi-link emit (MeV) | Δemitted/step |")
     print("|---|--:|--:|--:|--:|--:|--:|")
@@ -113,9 +119,9 @@ def main() -> int:
             "emitted_multilink_MeV": mp.nstr(emitted_multilink, 20),
             "delta_emitted_MeV": mp.nstr(d_emit, 20),
         })
-        print(f"| {name} | {Z+N} | {nv} | {float(retained):.3f} "
-              f"| {float(emitted):.3f} | {float(emitted_multilink):.3f} "
-              f"| {float(d_emit):+.3f} |")
+        print(f"| {name} | {Z+N} | {nv} | {_df(retained):.3f} "
+              f"| {_df(emitted):.3f} | {_df(emitted_multilink):.3f} "
+              f"| {_df(d_emit):+.3f} |")
         prev_emit = emitted
 
     print("\n  Reading: 'retained' (bar-even / cosh) is the volume/binding "
