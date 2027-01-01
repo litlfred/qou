@@ -7,7 +7,7 @@
 | Block | Verdict | Evidence |
 |---|---|---|
 | `conj:shell-closure-nf-term-count` | False. Restated, still a conjecture | `HeckeTemperleyLieb/QuotientAtomTermCount.lean` |
-| `conj:optimal-normal-form-valley-coefficients` | Part 1 false at (1,2). Part 2 has no defined coefficient. Restated | `QOU/Observations/NucleusTritonMissingGenerator.lean` |
+| `conj:optimal-normal-form-valley-coefficients` | Part 1 false at (1,2). Part 2 has no defined coefficient. Restated | `QOU/Observations/NucleusTritonMissingGenerator.lean`, `HeckeTemperleyLieb/NucleusGeneratorSupport.lean` |
 | `conj:categorical-neutrality-saturated-shells` | Not well posed: $\Phi_n$ is not defined | `QOU/Observations/BraidingFixesUnitFactor.lean` |
 | `conj:shell-filling-cost-separation`, `conj:shell-filling-pairing-gap` | Open, blocked: the site cost is not defined. Each is now proved equivalent to its filling rule | `QOU/Observations/ShellFillingNecessity.lean` |
 | `conj:shell-transition-knot` | Proved arithmetic plus a physical reading | `QOU/Core/ShellTransitionKnot.lean` (already on main) |
@@ -56,13 +56,17 @@
 
 **What is wrong.** For one proton and two neutrons, proton first, the build is $(\sigma_0 - h/2)^2(\sigma_1 - h) = (1 + h^2/4)(\sigma_1 - h)$, because $(\sigma - h/2)^2$ is a scalar. There is no $\sigma_0$ term. At $(2,3)$ the support is computed not to be prefix-closed. All other cases with $N \ge Z - 1$ and $2 \le A \le 8$ pass. This is computed modulo a prime at one random $q$: a nonzero coefficient is certain, a zero one only very likely. The missing step for a proof is control of which coefficients cancel, because the mixed factor $\sigma - h/2$ does not satisfy the braid relation with the others. In part 2, $\hat V_i(q)$ "at that generator" is not defined.
 
+**What is proved.** Over $\mathbb{Q}[q, q^{-1}]$ the normal form contains the empty word and every generator for $Z = 0$ and every $N \ge 1$, and for $Z = 1$ and every odd $N$ (`HeckeTemperleyLieb/NucleusGeneratorSupport.lean`, `neutrons_support` and `one_proton_support`). Put $\sigma = qS$ and $u = q^{-2}$, so that $S^2 = (1 - u)S + u$, and set $u = 0$. Then sending one generator to $1$ and the others to $0$ is a character, and it reads off the coefficient of that generator.
+
+**Where this method stops.** For $Z = 1$ and $N$ even the coefficient of $\sigma_0$ vanishes at $u = 0$, and for $Z \ge 2$ the constant term does. Those cases need the next order in $u$. The prefix-closed part is not proved in any case.
+
 **Before** (statement): "*For every nucleus $\mathcal{N}(Z, N)$ in the valley of stability, $N \geq Z - 1$, with $A = Z + N \geq 2$: 1.* [prefix-closed support with every generator] *2. the surviving coefficient of $\sigma_i$ is the Markov-traced volume $c_i = \hat{V}_i(q)$ of the transfer matrix chain at that generator.*"
 
 **After** (same label and kind; title "The nuclear normal form has a prefix-closed support"):
 
 > *Let $(Z, N)$ satisfy $N \ge Z - 1$ and $A = Z + N \ge 2$, and be neither $(1, 2)$ nor $(2, 3)$. Order the nucleons with the protons first and add them one at a time, nucleon $j$ contributing one crossing factor for each earlier nucleon $i = 0, \dots, j - 1$ in increasing order, on the generator $\sigma_i$: $\sigma_i$ for two protons, $\sigma_i - h$ for two neutrons and $\sigma_i - h/2$ for a mixed pair, with $h = q - q^{-1}$. For generic $q$ the Gröbner–Shirshov normal form of the product has a prefix-closed support that contains the empty word and every generator $\sigma_0, \dots, \sigma_{A-2}$. So [the optimal normal form theorem](#thm:optimal-normal-form-valley) applies and leaves exactly $A$ terms.*
 >
-> **Status.** Computed for $A \le 8$, open beyond. The two exceptions are real. At $(1, 2)$ the product is $(1 + h^2/4)(\sigma_1 - h)$, with no $\sigma_0$ term; this is proved. At $(2, 3)$ the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.
+> **Status.** That the empty word and every generator occur is proved for $Z = 0$, and for $Z = 1$ with $N$ odd. The whole statement is computed for $A \le 8$ and open beyond. The two exceptions are real. At $(1, 2)$ the product is $(1 + h^2/4)(\sigma_1 - h)$, with no $\sigma_0$ term; this is proved. At $(2, 3)$ the support is not prefix-closed; this is computed. No formula for the surviving coefficients is claimed.
 
 ## 3. `conj:categorical-neutrality-saturated-shells`
 
