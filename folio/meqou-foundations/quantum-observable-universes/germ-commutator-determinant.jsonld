@@ -29,7 +29,7 @@
     "fermion",
     "hecke-algebra"
   ],
-  "leanRef": "qou:CommutingBraidPairs.probes_commute_iff",
+  "leanRef": "qou:QOU.HeckeH3Model.germ_commutator_determinant",
   "text": "germ-commutator-determinant.md",
   "provenance": "authored"
 }

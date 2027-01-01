@@ -1,4 +1,5 @@
 import QOU.StandardModel.HeckeH3Model
+import MathlibExt.CommutingBraidPairs
 
 /-!
 # Independent electromagnetic probes never commute
@@ -11,6 +12,8 @@ three-strand Hecke algebra, here in its left regular representation (`HeckeH3Mod
   allowed and play no role.
 * `probes_commute_iff_dependent`: over an integral domain, two probes of the span commute exactly
   when they are linearly dependent. So independent directions never commute.
+* `germ_commutator_determinant`: the three items of the page `prop:germ-commutator-determinant`
+  in one statement.
 
 The reason: the commutators `[σ₀, σ₁]`, `[σ₀, V]`, `[σ₁, V]` are linearly independent for every
 `h` (`commutators_independent` in `HeckeH3Model`). Their coordinates at `σ₁σ₀`, `σ₁` and `σ₀` form a triangular matrix with entries `±1` on the
@@ -87,5 +90,46 @@ theorem probes_commute_iff_dependent [IsDomain R] (h x₀ x₁ x₂ y₀ y₁ y�
     · linear_combination x₀ * h2 - x₂ * h0
     · linear_combination y₂ * h1 - y₁ * h2
     · linear_combination x₁ * h2 - x₂ * h1
+
+/-- Scaling both factors by `h ≠ 0` does not change whether they commute. -/
+theorem commute_smul_iff [IsDomain R] {h : R} (hh : h ≠ 0) (X Y : M6 R) :
+    Commute (h • X) (h • Y) ↔ Commute X Y := by
+  simp only [commute_iff_eq, smul_mul_smul_comm]
+  exact (smul_right_injective (M6 R) (mul_ne_zero hh hh)).eq_iff
+
+/-- **The determinant criterion, the commuting pair, and the electromagnetic directions**, in the
+left regular representation of the three-strand Hecke algebra over an integral domain, for
+`h = q - q⁻¹` and `q² ≠ 1`. Here `u = q⁻¹`, `T₁ = heckeL0 h`, `T₂ = heckeL1 h` and
+`T₁T₂⁻¹ = modelV h`. -/
+theorem germ_commutator_determinant [IsDomain R] {q u h : R} (hqu : q * u = 1) (hq : q ^ 2 ≠ 1)
+    (hh : h = q - u) :
+    (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h ≠ 0 ∧
+      ∀ a b c a' b' c' : R,
+        (h • probe h c a b 0) * (h • probe h c' a' b' 0) -
+            (h • probe h c' a' b' 0) * (h • probe h c a b 0) =
+          (h ^ 2 * (a * b' - a' * b)) • (heckeL0 h * heckeL1 h - heckeL1 h * heckeL0 h) ∧
+        (Commute (h • probe h c a b 0) (h • probe h c' a' b' 0) ↔ a * b' = a' * b)) ∧
+    (Commute (heckeL0 h * heckeL0 h) (heckeL1 h * heckeL0 h * heckeL0 h * heckeL1 h) ∧
+      ∀ r s : R, r • (heckeL0 h * heckeL0 h) +
+        s • (heckeL1 h * heckeL0 h * heckeL0 h * heckeL1 h) = 0 → r = 0 ∧ s = 0) ∧
+    ∀ x₀ x₁ x₂ y₀ y₁ y₂ : R,
+      Commute (h • probe h 0 x₀ x₁ x₂) (h • probe h 0 y₀ y₁ y₂) ↔
+        ∃ r s : R, (r ≠ 0 ∨ s ≠ 0) ∧ r • probe h 0 x₀ x₁ x₂ + s • probe h 0 y₀ y₁ y₂ = 0 := by
+  have h0 : h ≠ 0 := fun e => hq (by linear_combination q * (e - hh) + hqu)
+  refine ⟨⟨fun hz => ?_, fun a b c a' b' c' => ⟨?_, ?_⟩⟩, ⟨?_, fun r s hz => ?_⟩, ?_⟩
+  · exact one_ne_zero (commutators_independent (r := (1 : R)) (s := 0) (t := 0) h
+      (by rw [hz]; simp)).1
+  · rw [smul_mul_smul_comm, smul_mul_smul_comm]
+    refine (smul_sub (h * h) _ _).symm.trans ?_
+    rw [probe_commutator]
+    simp only [mul_zero, zero_mul, sub_zero, zero_smul, add_zero, smul_smul]
+    congr 1; ring
+  · rw [commute_smul_iff h0, probes_commute_iff_minors]
+    simp only [mul_zero, zero_mul, and_true]
+    rw [mul_comm b a']
+  · exact CommutingBraidPairs.jucysMurphy_commute (model_rel h).braid
+  · exact jucysMurphy_independent h (fun x hx => (mul_eq_zero.mp hx).resolve_right h0) hz
+  · intro x₀ x₁ x₂ y₀ y₁ y₂
+    rw [commute_smul_iff h0, probes_commute_iff_dependent]
 
 end QOU.HeckeH3Model

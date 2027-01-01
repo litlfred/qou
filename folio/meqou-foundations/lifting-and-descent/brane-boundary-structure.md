@@ -1,4 +1,4 @@
-Let $n \geq 1$. The defining boundary $\partial A_n$ ([brane boundary](#def:brane-boundary)) has the following properties:
+Let $n \geq 1$. The defining boundary $\partial A_n$ ([brane boundary](#def:brane-boundary)) has the following properties. Here $\ell_{n-1} \colon A_{n-1} \to A_{n}$ is the ascent map that [the descent lemma](#lem:descent) writes $\ell_{n}$.
 
 1. **Non-empty kernel.** The kernel of the restriction $r_n$ is a complement of $\ell_{n-1}(A_{n-1})$ in $A_n$. It is nonzero whenever $\Omega^1_{A_{n-1}} \neq 0$, and then $\partial A_n$ is non-empty.
 2. **Codimension.** Assume that, in the archimedean realisation, $\partial A_n$ corresponds to a complex-analytic subvariety of $\mathcal{S}_n$ that contains no irreducible component of $\mathcal{S}_n$. Then

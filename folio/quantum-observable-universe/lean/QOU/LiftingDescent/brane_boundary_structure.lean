@@ -5,28 +5,21 @@ import Mathlib.Algebra.Module.Submodule.Ker
 import Mathlib.Order.Disjoint
 
 /-!
-# QOU.Torsion.brane_boundary_structure — four properties of `∂A_n`
+# Structure of the defining boundary `∂A_n`
 
-**Proposition** ([`prop:brane-boundary-structure`](../../../quantum-observable-universe/lifting-and-descent/brane-boundary-structure.md)).
+**Proposition** `prop:brane-boundary`. The page states three properties:
 
-*The defining boundary `∂A_n` has the following properties:*
+1. the kernel of `r_n` is a complement of the image of the ascent, non-zero when `Ω¹ ≠ 0`;
+2. real codimension at least `2`, for an analytic subvariety that contains no component;
+3. the descent projection is idempotent, with the descended endomorphisms as fixed part.
 
-*(1) **Codimension**: `∂A_n` is a closed subset of real codimension
-≥ 2 in `𝓢_n`.*
+`BraneBoundary.brane_boundary_structure_of_splitting` proves the linear-algebra part for a split
+pair of linear maps. It does not prove that `Ω¹ ≠ 0` makes the kernel non-zero, nor any geometry
+in item 2 (only `1 ≤ c → 2 ≤ 2 * c`), nor the form of the image in item 3.
 
-*(2) **Exceptional object**: at each degeneration locus of `r_n`,
-`ker(r_n|_S) ≅` a simple object of `𝐂` (archimedean: `ℙ¹(ℂ) ≅ S²`).*
-
-*(3) **Descent projection**: the descent projection `τ̂_n` restricts
-to an endomorphism of `∂A_n`, whose fixed subobjects coincide with
-the monodromy fixed points of the quantum characteristic classes.*
-
-*(4) **Chirality interface** (archimedean, `n = 1`): `∂𝓢_1`
-separates macroscopic spacetime coordinates from internal chiral
-modes; the Reeb involution `ξ ↦ −ξ` reverses orientation across it.*
-
-The Lean encoding records the four properties as fields of an
-abstract `BraneBoundaryContext`.
+An older statement with four properties (codimension, exceptional object, descent projection,
+chirality interface) is kept below, with its properties as
+fields of the abstract `BraneBoundaryContext`, so assumed and not proved.
 
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/brane-boundary-structure.md
 -/
