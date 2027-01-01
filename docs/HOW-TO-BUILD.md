@@ -16,7 +16,7 @@ Every claim in *Models and Empirics of Quantum Observable Universes* (MEQOU) is 
 |---|---|---|
 | **1. Lean 4 Formalization** (`leanprover/lean4:v4.35.0`) | Root [`lakefile.toml`](../lakefile.toml), [`folio/quantum-observable-universe/lean/`](../folio/quantum-observable-universe/lean/), [`folio/unital-groebner-bases/lean/`](../folio/unital-groebner-bases/lean/), [`folio/leitner2005-formal-groups/lean/`](../folio/leitner2005-formal-groups/lean/), [`folio/fothleitner2003-quaternionic-flags/lean/`](../folio/fothleitner2003-quaternionic-flags/lean/), plus `MathlibContrib` in [`litlfred/mathlib4`](https://github.com/litlfred/mathlib4/tree/main/MathlibContrib) | 18 Lake libraries (`33,000+` `.lean` files) type-checked by the Lean 4 `v4.35.0` kernel (either against upstream Mathlib's `.olean` cache or cold from source), plus automated `#print axioms` checks confirming `0 sorryAx` on proved results. |
 | **2. Arbitrary-Precision Compute & Witnesses** (`80`–`85` dps) | [`computations/`](../computations/), [`tools/qou-substrate/`](../tools/qou-substrate/), [`tools/pyhecke/`](../tools/pyhecke/), [`crates/hecke-engine/`](../crates/hecke-engine/), [`ACCURACY.md`](../ACCURACY.md) | Arbitrary-precision `mpmath` + `python-flint` (`flint.arb`) producers emitting SHA-stamped `*.witness.json` files (`NO-FLOAT64` enforced) and deterministically generating [`ACCURACY.md`](../ACCURACY.md) against CODATA 2022, PDG 2024, NIST, and AME2020. |
-| **3. Content Objects, Knowledge Graph & Typeset PDFs** | 5 MEQOU volumes (`folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/`) + companion papers (`folio/{speculative-open-problems,unital-groebner-bases,leitner2005-formal-groups,fothleitner2003-quaternionic-flags,visualizer}/`) | Zod schema validation of every `.ts` + `.md` + `.lean` block triple, SHA-verified JSON-LD Knowledge Graph nodes (`*.jsonld`), and clean LaTeX → PDF compilation (`latexmk -pdf`) via [`scripts/build-paper-pdf.sh`](../scripts/build-paper-pdf.sh). |
+| **3. Content Objects, Knowledge Graph & Typeset PDFs** | Unified 5-volume edition ([`folio/compilations/meqou-complete.ts`](../folio/compilations/meqou-complete.ts)), 5 standalone MEQOU volumes (`folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/`), + companion papers (`folio/{speculative-open-problems,unital-groebner-bases,leitner2005-formal-groups,fothleitner2003-quaternionic-flags,visualizer}/`) | Zod schema validation of every `.ts` + `.md` + `.lean` block triple, SHA-verified JSON-LD Knowledge Graph nodes (`*.jsonld` + `CompositePublication`), and clean LaTeX → PDF compilation (`meqou-complete.pdf` + per-volume & per-chapter PDFs via `latexmk -pdf`) in [`scripts/build-paper-pdf.sh`](../scripts/build-paper-pdf.sh). |
 | **4. Interactive HTML Site, Lean Sub-KG Visualizers & Simulators** | [`scripts/build-site.sh`](../scripts/build-site.sh), [`scripts/site-step.sh`](../scripts/site-step.sh), [`simulators/`](../simulators/), [`folio/visualizer/`](../folio/visualizer/) | Full static site (`_site/`) serving all papers, per-package Lean declaration visualizers (`/en/lean/`), observational scorecard (`/en/accuracy/`), Rust & Python API docs, and browser WebGL/WebAssembly simulators. |
 
 ---
@@ -79,7 +79,7 @@ lake build QOU
 lake build $(python3 scripts/lean-build-coverage.py --targets)
 ```
 
-*(Optional repository cache helper: if a pre-warmed repository cache snapshot is published for the current toolchain on `origin`, `bash scripts/lean-cache-restore.sh --check` reports `0` and `bash scripts/lean-cache-restore.sh` restores `.lake/packages` + `.olean` artifacts in ~2 minutes.)*
+*(To verify the `MathlibContrib` package in isolation, either run `(cd .lake/packages/mathlibContrib && lake build)` after `lake exe cache get`, or clone [`litlfred/mathlib4`](https://github.com/litlfred/mathlib4) directly and run `cd MathlibContrib && lake exe cache get && lake build` per [`litlfred.github.io/mathlib4/how-to-build/`](https://litlfred.github.io/mathlib4/how-to-build/). Optional repository cache helper: if a pre-warmed repository cache snapshot is published for the current toolchain on `origin`, `bash scripts/lean-cache-restore.sh --check` reports `0` and `bash scripts/lean-cache-restore.sh` restores `.lake/packages` + `.olean` artifacts in ~2 minutes.)*
 
 ### 2B. Cold Zero-Trust Verification Completely From Source (~2–4 hours)
 
@@ -189,7 +189,7 @@ cargo test --manifest-path crates/hecke-engine/Cargo.toml
 Ensure `bash scripts/setup-folio-assistant.sh` (§1) has been run, then verify all JSON-LD nodes and `.ts` + `.md` + `.lean` content blocks across the 5 MEQOU volumes and 5 companion papers:
 
 ```bash
-# 1. Verify all ~7,100+ JSON-LD Knowledge Graph nodes match their .ts/.md/.lean sources:
+# 1. Verify all ~7,100+ block JSON-LD nodes and the CompositePublication node match their .ts/.md/.lean sources:
 bash scripts/kg-update-check.sh --check
 
 # 2. Run full Zod schema, cross-reference, citation, and LaTeX AST validation on every paper:
@@ -216,7 +216,11 @@ done
 To emit LaTeX from the content objects and check for undefined citations, duplicate labels, or unrendered raw Markdown without needing a TeX installation:
 
 ```bash
-bash scripts/paper-preflight.sh --paper meqou-foundations --tex-only
+# Emit and preflight Volume 0 (Foundations):
+bash scripts/paper-preflight.sh --paper meqou-foundations
+
+# Or emit the unified 5-volume monograph LaTeX sources without TeX Live:
+bash scripts/build-paper-pdf.sh --composite meqou-complete --out-dir build/tex/meqou-complete --tex-only
 ```
 
 ### 4C. Build Typeset PDFs From Scratch (Requires TeX Live)
@@ -224,10 +228,13 @@ bash scripts/paper-preflight.sh --paper meqou-foundations --tex-only
 [`scripts/build-paper-pdf.sh`](../scripts/build-paper-pdf.sh) renders LaTeX from the authoritative content objects and compiles the complete typeset PDF (`pdflatex` + `bibtex` via `latexmk`), asserting `0` unresolved `??` references and `0` `[MISSING:` markers:
 
 ```bash
-# Build Volume 0 (Foundations):
+# Build the unified all-volumes MEQOU monograph PDF (Volumes 0–3 + Annexes A–K -> build/pdf/meqou-complete/main.pdf):
+bash scripts/build-paper-pdf.sh --composite meqou-complete --out-dir build/pdf/meqou-complete
+
+# Build Volume 0 (Foundations -> build/pdf/meqou-foundations/main.pdf):
 bash scripts/build-paper-pdf.sh --paper meqou-foundations --out-dir build/pdf/meqou-foundations
 
-# Build all 5 MEQOU volumes + 4 typeset companion papers:
+# Build all 5 standalone MEQOU volumes + 4 typeset companion papers:
 for slug in \
   meqou-foundations \
   meqou-geometry-and-mass \
@@ -242,7 +249,16 @@ for slug in \
 done
 ```
 
-Each finished PDF is written to `build/pdf/<slug>/<slug>.pdf` alongside per-chapter standalone PDFs.
+Each finished PDF is written to `build/pdf/<slug>/main.pdf` (published on `gh-pages` at `papers/<slug>/<slug>.pdf`, including `papers/meqou-complete/meqou-complete.pdf`). To cut standalone per-chapter PDFs locally from any built volume (requiring `pypdf` in your Python environment):
+
+```bash
+python3 -I cat-harness-tools/scripts/split-pdf-by-chapter.py \
+  --pdf build/pdf/meqou-foundations/main.pdf \
+  --paper meqou-foundations \
+  --repo . \
+  --out-dir build/pdf/meqou-foundations/chapters \
+  --include-appendices
+```
 
 ---
 

@@ -91,9 +91,9 @@ def main() -> int:
     w.add_data("reeb_level_alone_injective", bool(distinct_reeb))
     w.add_data("reeb_plus_chirality_injective", bool(distinct_comp))
     w.add_data("collision", sorted(collide))
-    w.add_assertion("reeb_level_collides_T2_G", float(not distinct_reeb), 1.0,
+    w.add_assertion("reeb_level_collides_T2_G", 1.0 if not distinct_reeb else 0.0, 1.0,
                     source="T₂,G both at ℓ=3, Casimir 12")
-    w.add_assertion("reeb_plus_chirality_separates", float(distinct_comp), 1.0,
+    w.add_assertion("reeb_plus_chirality_separates", 1.0 if distinct_comp else 0.0, 1.0,
                     source="chirality +1/-1 splits the ℓ=3 pair")
     w.add_caveat(
         "Structure-pinning, NOT a closure. The composite (Reeb level ⊕ chirality) "

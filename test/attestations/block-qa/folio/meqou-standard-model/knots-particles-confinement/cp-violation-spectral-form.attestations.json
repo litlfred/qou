@@ -10,7 +10,7 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Both flagged items are gone: the \"§7c\" tag was dropped and \"This block sits on the archimedean side\" was rewritten to \"What follows sits on the archimedean side of the substrate wall.\" The title's \"alternating-block character\" is the sym/alt Wedderburn block, a genuine mathematical object.",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Both flagged items are gone: the \"\u00a77c\" tag was dropped and \"This block sits on the archimedean side\" was rewritten to \"What follows sits on the archimedean side of the substrate wall.\" The title's \"alternating-block character\" is the sym/alt Wedderburn block, a genuine mathematical object.",
         "reviewed_at": "2026-08-08T12:00:00Z",
         "reviewer": {
           "kind": "agent",
@@ -524,7 +524,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The Lean sibling folio/meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.lean:1 — folio/meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.lean:37:2: error: Invalid field notation: Type of"
+        "evidence": "folio/meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.lean:1 \u2014 folio/meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form.lean:37:2: error: Invalid field notation: Type of"
       },
       {
         "result": "pass",
@@ -609,6 +609,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ab67452dec19",
+          "ts": "ed7f15b9626c",
+          "lean": "55daaa885d6d",
+          "proof_md": "ea5327d8ebc2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-review-qou-9nf0-bf0z-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T15:28:00Z",
+        "reviewed_sha": "8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9",
+        "evidence": "Cold verification (qou-9nf0): bundled cp_character_ratio_writhe_bundle in QOU/Observations/CPWritheRatio.lean packages every clause of prop:cp-character-ratio-writhe over [CommRing R]: length split nPos + nNeg = length (nPos_add_nNeg), division-free writhe ratio chi_alt(beta) q^(2P) = (-1)^ell chi_sym(beta) q^(2N) (alt_mul_pow_pos), positive Markov stabilisation shifts (append_pos), and cleared -q^-2 ratio-multiplier identity chi_alt(beta sigma_j) chi_sym(beta) q^2 = -(chi_alt(beta) chi_sym(beta sigma_j)). Typechecked under Lean v4.35.0 (-DautoImplicit=false -DwarningAsError=true); 0 sorry, 0 custom axioms."
       }
     ],
     "proof-statement-integrity": [

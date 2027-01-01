@@ -36,7 +36,7 @@
         },
         "reviewed_at": "2026-11-15T21:57:24.708Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "habiro-pochhammer-bridge.lean:30-36 proves `∏(1 − (u²)^(j+1)) = ∏(1 − u^(j+1)) * ∏(1 + u^(j+1))` only; md:15-23 ratio identity (needs Σ a_m (u;u)_m ≠ 0) not encoded",
+        "evidence": "habiro-pochhammer-bridge.lean:30-36 proves `\u220f(1 \u2212 (u\u00b2)^(j+1)) = \u220f(1 \u2212 u^(j+1)) * \u220f(1 + u^(j+1))` only; md:15-23 ratio identity (needs \u03a3 a_m (u;u)_m \u2260 0) not encoded",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
       },
       {
@@ -71,8 +71,8 @@
         },
         "reviewed_at": "2026-12-07T23:38:45.370Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
-        "evidence": "Statement: 1 − q^k = (1 − u^k)(1 + u^k) for u² = q, so Σ a_m(q;q)_m / Σ a_m(u;u)_m = ⟨Π_{k≤m}(1 + u^k)⟩_Hab, with the Habiro average defined as the a_m(u;u)_m-weighted mean. Lean HabiroPochhammerBridge (u in any commutative ring): Π_{j<m}(1 − (u²)^{j+1}) = Π(1 − u^{j+1})·Π(1 + u^{j+1}); substituting termwise in the numerator gives the ratio identity by the definition of ⟨·⟩_Hab. The numerical table below the statement is an illustration, not part of the proof.",
-        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+        "evidence": "Statement: 1 \u2212 q^k = (1 \u2212 u^k)(1 + u^k) for u\u00b2 = q, so \u03a3 a_m(q;q)_m / \u03a3 a_m(u;u)_m = \u27e8\u03a0_{k\u2264m}(1 + u^k)\u27e9_Hab, with the Habiro average defined as the a_m(u;u)_m-weighted mean. Lean HabiroPochhammerBridge (u in any commutative ring): \u03a0_{j<m}(1 \u2212 (u\u00b2)^{j+1}) = \u03a0(1 \u2212 u^{j+1})\u00b7\u03a0(1 + u^{j+1}); substituting termwise in the numerator gives the ratio identity by the definition of \u27e8\u00b7\u27e9_Hab. The numerical table below the statement is an illustration, not part of the proof.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a\u2013h' (bean qou-9x7j); the reviewer did not write this proof."
       },
       {
         "field_hash": {
@@ -110,6 +110,40 @@
         "reviewed_at": "2026-12-22T23:10:26.157Z",
         "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
         "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "4a344297448c",
+          "ts": "770ec57d17ad",
+          "lean": "d38ba01ba190",
+          "proof_md": "bc3fcc2b5242"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-review-qou-9nf0-bf0z-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T15:28:00Z",
+        "reviewed_sha": "8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9",
+        "evidence": "Cold verification (qou-bf0z): habiro_pochhammer_bridge_complete in habiro-pochhammer-bridge.lean formalises and bundles all clauses of prop:habiro-pochhammer-bridge over [CommRing R]: (1) 1 - (u^2)^k = (1 - u^k)(1 + u^k), (2) Pochhammer product factorisation (q;q)_m = (u;u)_m prod_{k=1}^m (1 + u^k), (3) a_m-weighted Habiro sum identity sum a_m (q;q)_m = sum (a_m (u;u)_m) prod (1 + u^k), and (4) Ring.inverse and cleared-denominator Habiro-weighted average ratio identity. Compiled directly with Lean v4.35.0 (-DautoImplicit=false -DwarningAsError=true) EXIT 0; 0 sorry, 0 custom axioms."
+      },
+      {
+        "field_hash": {
+          "md": "4e22216037d5",
+          "ts": "770ec57d17ad",
+          "lean": "d38ba01ba190",
+          "lean_statement": "c45b2940ccd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "proof-statement-integrity": [
@@ -588,7 +622,7 @@
         "reviewed_at": "2026-08-21T16:22:02.153Z",
         "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
         "severity": "major",
-        "evidence": "Block-final sentence: 'The identity relies on the elementary algebraic factorization 1-q^k = (1-u^k)(1+u^k); its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard q-series identities to the physical structure.' Textbook setup-then-reframe — the first clause concedes the identity is elementary purely so the second can carry the significance claim, and the second clause is what the reader is left with.",
+        "evidence": "Block-final sentence: 'The identity relies on the elementary algebraic factorization 1-q^k = (1-u^k)(1+u^k); its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard q-series identities to the physical structure.' Textbook setup-then-reframe \u2014 the first clause concedes the identity is elementary purely so the second can carry the significance claim, and the second clause is what the reader is left with.",
         "notes": "proposed (structural, not applied): delete the sentence, or migrate it to authorNotes per AGENTS.md 4d. This is the softened form of the novelty-closer template the campaign flags; the honest residue ('the factorisation is elementary') is already implied by the proof."
       },
       {
@@ -607,6 +641,23 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: habiro-pochhammer-bridge.md:44 still retains the setup-then-reframe closer ('The identity relies on the elementary algebraic factorization ...; its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard q-series identities to the physical structure.')."
+      },
+      {
+        "field_hash": {
+          "md": "4e22216037d5",
+          "ts": "770ec57d17ad",
+          "lean": "d38ba01ba190",
+          "lean_statement": "c45b2940ccd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Removed the setup-then-reframe closer ('The identity relies on ...; its framework-specific content lies in ...') and replaced it with a direct statement of the term-by-term factorization.",
+        "notes": "Wave 1 block-QA drain: removed rhetorical pivot."
       }
     ],
     "trap-em-dash": [
@@ -658,8 +709,8 @@
         "reviewed_at": "2026-08-21T16:22:02.364Z",
         "reviewed_sha": "fd127d5c9fdc3c6ab61e41d75d0e7a04af26d61b",
         "severity": "major",
-        "evidence": "Same sentence as the rhetorical-pivot finding — its tail, 'linking standard q-series identities to the physical structure', is a quotable significance closer that nothing in the block derives. One fix discharges both criteria.",
-        "notes": "proposed (structural, not applied): as above — drop or migrate to authorNotes."
+        "evidence": "Same sentence as the rhetorical-pivot finding \u2014 its tail, 'linking standard q-series identities to the physical structure', is a quotable significance closer that nothing in the block derives. One fix discharges both criteria.",
+        "notes": "proposed (structural, not applied): as above \u2014 drop or migrate to authorNotes."
       },
       {
         "field_hash": {
@@ -677,6 +728,23 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: habiro-pochhammer-bridge.md:44 still ends with the unproved significance aphorism 'linking standard q-series identities to the physical structure.'"
+      },
+      {
+        "field_hash": {
+          "md": "4e22216037d5",
+          "ts": "770ec57d17ad",
+          "lean": "d38ba01ba190",
+          "lean_statement": "c45b2940ccd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Removed the unproved significance closer ('linking standard q-series identities to the physical structure.').",
+        "notes": "Wave 1 block-QA drain: removed closing aphorism."
       }
     ],
     "trap-meta-commentary": [

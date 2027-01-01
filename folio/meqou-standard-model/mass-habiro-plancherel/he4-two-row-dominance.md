@@ -25,7 +25,7 @@ The proposition does not say how the trace is shared among the seven blocks. At 
 | 7 | $(7, 5)$ | 297 | $+6.9619\,e{-4}$ | $+0.424982$ | $+2.9587\,e{-4}$ | $2.633$ |
 |   | **all $\Lambda^2(12)$** |     |                |          | $+1.1237\,e{-2}$ | $\mathbf{100.000}$ |
 
-The trivial representation $(12)$ is the single largest block at $85.398\,\%$. Two blocks enter with the opposite sign — $(11, 1)$ at $-40.890\,\%$ and $(8, 4)$ at $-31.659\,\%$ — so the trace is a partial cancellation *within* the stratum: the positive blocks sum to $172.549\,\%$ of it and the negative to $-72.549\,\%$. The five blocks of largest magnitude sum to $88.715\,\%$.
+The trivial representation $(12)$ is the single largest block at $85.398\,\%$. Two blocks enter with the opposite sign ($(11, 1)$ at $-40.890\,\%$ and $(8, 4)$ at $-31.659\,\%$), so the trace is a partial cancellation *within* the stratum: the positive blocks sum to $172.549\,\%$ of it and the negative to $-72.549\,\%$. The five blocks of largest magnitude sum to $88.715\,\%$.
 
 **Structural interpretation**
 
@@ -33,4 +33,4 @@ The two-row stratum carries the SU(2) Schur-Weyl image. Partitions with $\ell(\l
 
 The canonical formalism predicts the leading blocks via the $\Delta_\lambda$ empirical-tabulation route, and this proposition derives them independently from the $\Sigma_\lambda y_\lambda \cdot \chi^\lambda_q$ Wedderburn sum. The two routes agree on the leading three, $(12)$, $(9, 3)$, $(11, 1)$, in that order.
 
-The largest single block, the trivial representation $(12)$, is not a fingerprint of $^4\mathrm{He}$: its character is the same for every ordering of the letters of the braid word, and it leads in each of $\mathfrak{p}$, $\mathfrak{n}$, $^2\mathrm{H}$, $^3\mathrm{H}$, $^3\mathrm{He}$ and $^4\mathrm{He}$. The leading **non-trivial** block is $(9, 3)$, in both routes, and it is that block the magic-shell reading refers to.
+The largest single block, the trivial representation $(12)$, is not a fingerprint of $^4\mathrm{He}$: its character is the same under every permutation of the letters of the braid word, and it leads in each of $\mathfrak{p}$, $\mathfrak{n}$, $^2\mathrm{H}$, $^3\mathrm{H}$, $^3\mathrm{He}$ and $^4\mathrm{He}$. The leading **non-trivial** block is $(9, 3)$, in both routes, and it is that block the magic-shell reading refers to.

@@ -45,6 +45,23 @@
           "reviewed_at": "2026-12-07T19:12:11.835Z",
           "md": "e5d94729e541"
         }
+      },
+      {
+        "field_hash": {
+          "md": "67d78b7c2565",
+          "ts": "4384aad064de",
+          "lean": "7163943800e4",
+          "lean_statement": "33bc3e2189fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.MassTheory.Backing.BrunnianBindingChannel.brunnian_binding_channel: decomposition of pairEnergy into signed (cosh) and count (sinh) channels, vanishing of signed channel at n_+ = n_-, and bar-parity orthogonality.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ]
   }

@@ -216,6 +216,6 @@ atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 for k, v in assertions.items():
     print(f"  {k}: {'PASS' if v else 'FAIL'}")
 print(f"\nallPassed: {witness['allPassed']}")
-print(f"gamma laws: mu -> {mu_law} (err {float(mu_err):.2e}), nu -> {nu_law} (err {float(nu_err):.2e})")
+print(f"gamma laws: mu -> {mu_law} (err {mp.nstr(mu_err, 3)}), nu -> {nu_law} (err {mp.nstr(nu_err, 3)})")
 print(f"\nVERDICT: {verdict}")
 print(f"\nwitness -> {out}")

@@ -23,7 +23,14 @@ longest element contribute NEGATIVELY to nuclear binding. This is
 the Hecke-algebraic analog of Pauli exclusion.
 """
 
-import json, time, math
+import json, time
+
+
+def _prod(vals) -> int:
+    res = 1
+    for v in vals:
+        res *= v
+    return res
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -55,7 +62,7 @@ for N in range(2, 21):
     all_ok = True
     for lam in parts:
         conj = conjugate(lam)
-        sgn_conj = math.prod((-1)**(p*(p-1)//2) for p in conj)
+        sgn_conj = _prod((-1)**(p*(p-1)//2) for p in conj)
         n = n_stat(list(lam))
         if (-1)**n != sgn_conj:
             all_ok = False

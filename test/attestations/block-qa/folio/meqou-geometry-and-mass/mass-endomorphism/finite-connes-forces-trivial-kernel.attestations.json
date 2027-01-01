@@ -40,6 +40,21 @@
         "severity": "major",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/finite-connes-forces-trivial-kernel.md:6-8 still states 'Finiteness of the distance is not something one may hope for and then check; it is equivalent to the seminorm having no separating kernel.'",
         "notes": "Cold re-review (qou-vstf Batch 11): straw negation-contrast remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "27f89598e85d",
+          "ts": "2f3c3317aaf6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced the straw negation-contrast ('not something one may hope for and then check') with the direct equivalence between finite Connes distance and absence of a separating kernel element.",
+        "notes": "Wave 1 block-QA drain: removed negation-contrast."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -144,6 +159,21 @@
         "severity": "major",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/finite-connes-forces-trivial-kernel.md:5-6 ('and it is worth stating separately because it converts a negative result into an instruction') and :13-14 ('What makes this a restatement rather than an amputation...') still narrate why the block exists.",
         "notes": "Cold re-review (qou-vstf Batch 11): authorial meta-commentary remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "27f89598e85d",
+          "ts": "2f3c3317aaf6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Removed authorial meta-commentary ('and it is worth stating separately...', 'What makes this a restatement rather than an amputation...') and stated the quotient construction directly.",
+        "notes": "Wave 1 block-QA drain: removed meta-commentary."
       }
     ],
     "trap-thesis-restatement": [
@@ -265,6 +295,21 @@
         "reviewed_sha": "cd4f9fce8f0d5b80006ab6707c6150c97a1e8ecd",
         "evidence": "Only change: 'the contrapositive of the obstruction' gains a back-link to prop:gram-degeneracy-blocks-connes. Statement and argument unchanged.",
         "notes": "Re-review after PR #14451 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "27f89598e85d",
+          "ts": "2f3c3317aaf6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ]
   }
