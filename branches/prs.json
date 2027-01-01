@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:22:35Z",
- "generatedBy": "preview-index.yml run 53215514929",
+ "generatedAt": "2027-01-01T23:25:57Z",
+ "generatedBy": "preview-index.yml run 53215892761",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,6 +75,82 @@
  },
  "prs": [
   {
+   "number": 22555,
+   "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "777fac0dbe73a206007237d80eb09ba0dcd88e8f",
+   "branch": "claude/dtg4-cottingham-def-2027-01-01",
+   "updatedAt": "2027-01-01T23:24:44Z",
+   "createdAt": "2027-01-01T18:49:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22695,
+   "title": "chore(lean): stale Lean rescue train 6 (#19406, #19480 gluing, #19567, #20084)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "99784193a2ded6a46fd79944502601238b095a0e",
+   "branch": "claude/stale-lean-rescue-train-6-2027-01-01",
+   "updatedAt": "2027-01-01T23:24:05Z",
+   "createdAt": "2027-01-01T23:24:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22665,
+   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
+   "stage": "ready",
+   "labels": [],
+   "head": "ba1f3a0b104555f41c91ddf4e5e866327bb07f68",
+   "branch": "claude/mass-table-better-side-2027-01-01",
+   "updatedAt": "2027-01-01T23:23:13Z",
+   "createdAt": "2027-01-01T22:24:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22693,
+   "title": "references: add volkas1995 and hall-manzari-murgui2026 (bib check green)",
+   "stage": "ready",
+   "labels": [],
+   "head": "58f4aa1d57fcc45e47591c075e66bfaa7b3c9803",
+   "branch": "claude/references-bib-sync-2027-01-01",
+   "updatedAt": "2027-01-01T23:23:06Z",
+   "createdAt": "2027-01-01T23:23:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22676,
+   "title": "Three shorter definitions: photon, Standard Model, fundamental strand",
+   "stage": "ready",
+   "labels": [],
+   "head": "041f35b600f01986ae61db0e9833af2465992bac",
+   "branch": "claude/three-shorter-definitions-2027-01-01",
+   "updatedAt": "2027-01-01T23:22:47Z",
+   "createdAt": "2027-01-01T22:44:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22658,
    "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
    "stage": "draft",
@@ -85,21 +161,6 @@
    "createdAt": "2027-01-01T22:13:21Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22676,
-   "title": "Three shorter definitions: photon, Standard Model, fundamental strand",
-   "stage": "draft",
-   "labels": [],
-   "head": "041f35b600f01986ae61db0e9833af2465992bac",
-   "branch": "claude/three-shorter-definitions-2027-01-01",
-   "updatedAt": "2027-01-01T23:22:06Z",
-   "createdAt": "2027-01-01T22:44:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 22623,
@@ -186,21 +247,6 @@
    "createdAt": "2027-01-01T23:15:24Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22665,
-   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
-   "stage": "ready",
-   "labels": [],
-   "head": "47155de4c9060f301e9c148c9ba815ec1ea131ab",
-   "branch": "claude/mass-table-better-side-2027-01-01",
-   "updatedAt": "2027-01-01T23:19:16Z",
-   "createdAt": "2027-01-01T22:24:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
   },
   {
    "number": 22408,
@@ -399,21 +445,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22555,
-   "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
-   "stage": "ready",
-   "labels": [],
-   "head": "93e6c4e1a52924e7c227cfae318586960f5adfc3",
-   "branch": "claude/dtg4-cottingham-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:40:36Z",
-   "createdAt": "2027-01-01T18:49:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -2179,24 +2210,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
    },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19464,
-   "title": "Restate five result blocks to match their Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "33fdb2295c69f26aac6a534dfadc3f3063ca3ca7",
-   "branch": "claude/result-block-restatements-2026-12-25",
-   "updatedAt": "2026-12-25T18:14:04Z",
-   "createdAt": "2026-12-25T18:10:14Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "ok",
     "qa": "",
