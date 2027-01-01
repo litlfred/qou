@@ -29,6 +29,12 @@ Status: EXPLORATORY (per `local/production-vs-exploratory-discipline`).
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -138,7 +144,7 @@ def solve_c_4_q_local(delta: mpf = mpf("0.01")) -> mpf:
 
 def main() -> None:
     print(f"h⁴ probe for the Borromean linking weight inside VolDensity(𝓑₃, q)")
-    print(f"50-dps mpmath; Q_0 = {Q_0}; h(Q_0) = {float(h_of_q(Q_0)):.10f}")
+    print(f"50-dps mpmath; Q_0 = {Q_0}; h(Q_0) = {_df(h_of_q(Q_0)):.10f}")
     print("---")
 
     # ===== Probe 1: solve-for-c_4 =====
@@ -146,7 +152,7 @@ def main() -> None:
     print("Candidate: 5/2 + 0·h² + c_4·h⁴")
     print("---")
     c_4_solved = solve_c_4_q_local()
-    print(f"c_4 solved (slope → 0 at δ = 0.01):  c_4 = {float(c_4_solved):.10f}")
+    print(f"c_4 solved (slope → 0 at δ = 0.01):  c_4 = {_df(c_4_solved):.10f}")
 
     # Cross-check against natural categorical values
     natural_values = {
@@ -168,16 +174,16 @@ def main() -> None:
             closest_diff = abs(rel_diff)
             closest_match = label
         print(f"  {label}")
-        print(f"      val = {float(val):+.6f}, diff = {float(diff):+.6f}, rel = {float(rel_diff)*100:+.2f}%")
+        print(f"      val = {_df(val):+.6f}, diff = {_df(diff):+.6f}, rel = {_df(rel_diff)*100:+.2f}%")
 
-    print(f"\nCLOSEST: {closest_match}  (rel diff {float(closest_diff)*100:.2f}%)")
+    print(f"\nCLOSEST: {closest_match}  (rel diff {_df(closest_diff)*100:.2f}%)")
 
     # Verify slope at solved c_4
     print("\nSlope verification at solved c_4:")
     slopes_at_solved = []
     for delta in SWEEP_DELTAS:
         s = slope_ppm_per_q(lambda q: candidate_h4_param(q, c_4_solved), Q_0, delta)
-        print(f"  δ = {float(delta):.4f}: slope = {float(s):+.3e} ppm/q")
+        print(f"  δ = {_df(delta):.4f}: slope = {_df(s):+.3e} ppm/q")
         slopes_at_solved.append({"delta": fmt_datum(delta, 1), "slope_ppm_per_q": fmt(s)})
 
     # Predicted m_p at q_0 with solved c_4
@@ -185,9 +191,9 @@ def main() -> None:
     m_p_pred_solved = M_E_MEV * geom_leading(Q_0) * lw_at_q0
     gap_pct_solved = (m_p_pred_solved - M_P_CODATA_MEV) / M_P_CODATA_MEV * 100
     print(f"\nWith solved c_4:")
-    print(f"  linking_weight(q_0) = {float(lw_at_q0):.6f}")
-    print(f"  m_p_pred           = {float(m_p_pred_solved):.4f} MeV")
-    print(f"  gap vs CODATA      = {float(gap_pct_solved):+.3f}%")
+    print(f"  linking_weight(q_0) = {_df(lw_at_q0):.6f}")
+    print(f"  m_p_pred           = {_df(m_p_pred_solved):.4f} MeV")
+    print(f"  gap vs CODATA      = {_df(gap_pct_solved):+.3f}%")
 
     # ===== Probe 2: structural Markov-trace candidate =====
     print("\n" + "=" * 60)
@@ -198,15 +204,15 @@ def main() -> None:
     lw_struct_q0 = candidate_structural_markov_trace(Q_0)
     m_p_pred_struct = M_E_MEV * geom_leading(Q_0) * lw_struct_q0
     gap_pct_struct = (m_p_pred_struct - M_P_CODATA_MEV) / M_P_CODATA_MEV * 100
-    print(f"  linking_weight(q_0) = {float(lw_struct_q0):.6f}")
-    print(f"  m_p_pred           = {float(m_p_pred_struct):.4f} MeV")
-    print(f"  gap vs CODATA      = {float(gap_pct_struct):+.3f}%")
+    print(f"  linking_weight(q_0) = {_df(lw_struct_q0):.6f}")
+    print(f"  m_p_pred           = {_df(m_p_pred_struct):.4f} MeV")
+    print(f"  gap vs CODATA      = {_df(gap_pct_struct):+.3f}%")
     print("\nq-locality slopes:")
     slopes_struct = []
     for delta in SWEEP_DELTAS:
         s = slope_ppm_per_q(candidate_structural_markov_trace, Q_0, delta)
         verdict = "PASS" if abs(s) < TOLERANCE_PPM_PER_Q else "FAIL"
-        print(f"  δ = {float(delta):.4f}: slope = {float(s):+.3e} ppm/q  [{verdict}]")
+        print(f"  δ = {_df(delta):.4f}: slope = {_df(s):+.3e} ppm/q  [{verdict}]")
         slopes_struct.append({
             "delta": fmt_datum(delta, 1),
             "slope_ppm_per_q": fmt(s),
@@ -220,9 +226,9 @@ def main() -> None:
     lw_fa_q0 = candidate_h2_only_no_h4(Q_0)
     m_p_pred_fa = M_E_MEV * geom_leading(Q_0) * lw_fa_q0
     gap_pct_fa = (m_p_pred_fa - M_P_CODATA_MEV) / M_P_CODATA_MEV * 100
-    print(f"  linking_weight(q_0) = {float(lw_fa_q0):.6f}")
-    print(f"  m_p_pred           = {float(m_p_pred_fa):.4f} MeV")
-    print(f"  gap vs CODATA      = {float(gap_pct_fa):+.3f}%")
+    print(f"  linking_weight(q_0) = {_df(lw_fa_q0):.6f}")
+    print(f"  m_p_pred           = {_df(m_p_pred_fa):.4f} MeV")
+    print(f"  gap vs CODATA      = {_df(gap_pct_fa):+.3f}%")
 
     # Write witness
     witness = {
