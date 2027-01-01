@@ -41,18 +41,33 @@
       },
       {
         "field_hash": {
-          "md": "2a299eb9183b",
-          "ts": "cab7da5213f9",
+          "md": "61e6b7a295d6",
+          "ts": "939d3a8ad7d0",
           "lean": "b15598d16c96"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "relabel-2027-01-01",
+          "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
-        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
+        "reviewed_tree": "d097535c1ac76440d043cb2dad95e38155083b33",
+        "evidence": "Carried forward 2027-01-01 from the review of 2026-12-29: the only change since is the label in one link and one uses entry, conj:one-nuclear-density to def:one-nuclear-density. Statement, proof and Lean are unchanged; not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "fe1cd1ae7632",
+          "ts": "e0e06f39cd57",
+          "lean": "b15598d16c96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "762108925110ca8c3ef8e5fbd3180b1827b11fd0",
+        "evidence": "PR #22527 merge with origin/main: re-verified relabelled references to def:proton-borromean-assembly, def:pauli-ladder-fermi-spacing, rem:magic-numbers-from-q."
       }
     ]
   }

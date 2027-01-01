@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The figure-8 row of the depth correspondence as a class in $K_3^{\\mathrm{ind}}$",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-b1-figure-8-row-theorem",
+    "papers/meqou-geometry-and-mass/blocks/prop-b1-figure-eight-row",
     "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence",
     "papers/meqou-geometry-and-mass/blocks/prop-bloch-suslin-depth-two-models",
     "papers/meqou-annexes/blocks/def-weight-two-dilogarithm-model",

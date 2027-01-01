@@ -4,7 +4,7 @@ export default remark({
   label: "rem:b1-figure-8-row-depth-reading",
   title: "The figure-8 row of the depth correspondence as a class in $K_3^{\\mathrm{ind}}$",
   uses: [
-    "prop:b1-figure-8-row-theorem",
+    "meqou-geometry-and-mass:prop:b1-figure-eight-row",
     "meqou-standard-model:conj:gb-depth-period-correspondence",
     "meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models",
     "def:weight-two-dilogarithm-model",

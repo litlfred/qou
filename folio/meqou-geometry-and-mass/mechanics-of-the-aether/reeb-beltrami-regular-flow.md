@@ -4,7 +4,7 @@ $$
   X = \tfrac{1}{2}H, \qquad Y = \tfrac{1}{2}(E + F), \qquad V = \tfrac{1}{2}(E - F),
 $$
 
-so that $[X, Y] = V$, $[X, V] = Y$ and $[Y, V] = -X$. The left-invariant extensions of $X$, $Y$, $V$ descend to $M$, and $V$ generates the rotation of the circle fibres of $M \to \Sigma_4$. For $s > 0$ let $g_s$ be the left-invariant metric making $(X, Y, V)$ orthogonal with $g_s(X, X) = g_s(Y, Y) = 1$ and $g_s(V, V) = s^2$. Orient $M$ by $(X, Y, V)$ and define $\mathrm{curl}\,u$ by $(\mathrm{curl}\,u)^\flat = \star\,d u^\flat$. Every vector field on $M$ is $a\,X + b\,Y + c\,V$ with smooth functions $a, b, c$ on $M$; call it *left-invariant* if $a, b, c$ are constant. Then:
+so that $[X, Y] = V$, $[X, V] = Y$ and $[Y, V] = -X$. The left-invariant extensions of $X$, $Y$, $V$ descend to $M$, and $V$ generates the rotation of the circle fibres of $M \to \Sigma_4$. For $s > 0$ let $g_s$ be the left-invariant metric whose matrix in the frame $(X, Y, V)$ is $\mathrm{diag}(1, 1, s^2)$. Orient $M$ by $(X, Y, V)$ and define $\mathrm{curl}\,u$ by $(\mathrm{curl}\,u)^\flat = \star\,d u^\flat$. Every vector field on $M$ is $a\,X + b\,Y + c\,V$ with smooth functions $a, b, c$ on $M$; call it *left-invariant* if $a, b, c$ are constant. Then:
 
 1. $V$ is a Killing field of $g_s$, with $\mathrm{div}\,V = 0$, $\nabla_V V = 0$ and $\mathrm{curl}\,V = -s\,V$. The unit field $V/s$ satisfies the same Beltrami equation $\mathrm{curl}(V/s) = -s\,(V/s)$.
 2. $\mathrm{curl}\,\mathrm{curl}\,V = s^2 V$, $\mathrm{Ric}(V) = \tfrac{s^2}{2} V$ and $\nabla^*\nabla V = \tfrac{s^2}{2} V$.

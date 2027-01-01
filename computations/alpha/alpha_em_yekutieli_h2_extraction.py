@@ -92,8 +92,8 @@ def main():
     print("=" * 72)
     print(" α_EM⁻¹ via canonical T(2,9) + T(3,5) Markov-trace product")
     print("=" * 72)
-    print(f"  q₀ = {float(q):.10f}   h = {float(h):.6f}   z = {float(z):.6f}")
-    print(f"  CODATA α⁻¹ = {float(CODATA_alpha_inv):.9f}\n")
+    print(f"  q₀ = {mp.nstr(q, 12)}   h = {mp.nstr(h, 8)}   z = {mp.nstr(z, 8)}")
+    print(f"  CODATA α⁻¹ = {mp.nstr(CODATA_alpha_inv, 12)}\n")
 
     # ─── A. Framework's bare ansatz ──────────────────────────────────────
     bra9 = qbra(9)
@@ -101,9 +101,9 @@ def main():
     alpha_inv_ansatz = q * bra9 * bra10
     err_ansatz = (alpha_inv_ansatz - CODATA_alpha_inv) / CODATA_alpha_inv
     print("[A] Bare ansatz  α⁻¹ = q·[9]_q·[10]_q")
-    print(f"    [9]_q = {float(bra9):.6f}   [10]_q = {float(bra10):.6f}")
-    print(f"    α⁻¹ = {float(alpha_inv_ansatz):.6f}    "
-          f"residual = {float(err_ansatz) * 1e6:+.1f} ppm")
+    print(f"    [9]_q = {mp.nstr(bra9, 8)}   [10]_q = {mp.nstr(bra10, 8)}")
+    print(f"    α⁻¹ = {mp.nstr(alpha_inv_ansatz, 9)}    "
+          f"residual = {mp.nstr(err_ansatz * mp.mpf('1e6'), 6)} ppm")
 
     # ─── B. Canonical exact Markov-trace form ────────────────────────────
     # H₂(q) Wenzl y from Markov axioms:
@@ -133,11 +133,11 @@ def main():
     y = lu_solve(A, b)
     y_H3_triv, y_H3_std, y_H3_sign = y[0], y[1], y[2]
 
-    print(f"\n    Wenzl y(H₂):   y_(2) = {float(y_H2_triv):.6f}   "
-          f"y_(1,1) = {float(y_H2_sign):.6f}")
-    print(f"    Wenzl y(H₃):   y_(3) = {float(y_H3_triv):.6f}   "
-          f"y_(2,1) = {float(y_H3_std):.6f}   "
-          f"y_(1,1,1) = {float(y_H3_sign):.6f}")
+    print(f"\n    Wenzl y(H₂):   y_(2) = {mp.nstr(y_H2_triv, 8)}   "
+          f"y_(1,1) = {mp.nstr(y_H2_sign, 8)}")
+    print(f"    Wenzl y(H₃):   y_(3) = {mp.nstr(y_H3_triv, 8)}   "
+          f"y_(2,1) = {mp.nstr(y_H3_std, 8)}   "
+          f"y_(1,1,1) = {mp.nstr(y_H3_sign, 8)}")
 
     # T(3,5) = (σ₁σ₂)⁵ in H₃, length 10 (= |Δ₃²|=6 + |(σ₁σ₂)²|=4):
     #   χ_(3)((σ₁σ₂)⁵)     = q⁶ · q⁴ = q¹⁰    (trivial: each σ→q, 10 generators)
@@ -146,22 +146,22 @@ def main():
     trM_T35 = y_H3_triv * q**10 + y_H3_std * (-1) + y_H3_sign * q**(-10)
 
     print(f"\n[B] Canonical exact Markov traces")
-    print(f"    tr_M(T(2,9)) = {float(trM_T29):.6f}     "
-          f"(vs [9]_q = {float(bra9):.6f})")
-    print(f"    tr_M(T(3,5)) = {float(trM_T35):.6f}     "
-          f"(vs [10]_q = {float(bra10):.6f})")
+    print(f"    tr_M(T(2,9)) = {mp.nstr(trM_T29, 8)}     "
+          f"(vs [9]_q = {mp.nstr(bra9, 8)})")
+    print(f"    tr_M(T(3,5)) = {mp.nstr(trM_T35, 8)}     "
+          f"(vs [10]_q = {mp.nstr(bra10, 8)})")
 
     # The framework formula is q · [factor for T29] · [factor for T35].
     # To compare apples-to-apples we evaluate the exact product:
     alpha_inv_exact = q * trM_T29 * trM_T35
     err_exact = (alpha_inv_exact - CODATA_alpha_inv) / CODATA_alpha_inv
-    print(f"    q · tr_M(T29) · tr_M(T35) = {float(alpha_inv_exact):.6f}    "
-          f"residual = {float(err_exact) * 1e6:+.1f} ppm")
+    print(f"    q · tr_M(T29) · tr_M(T35) = {mp.nstr(alpha_inv_exact, 9)}    "
+          f"residual = {mp.nstr(err_exact * mp.mpf('1e6'), 8)} ppm")
 
     # ─── C. Comparison and Yekutieli h² status ───────────────────────────
     print("\n[C] Comparison vs CODATA  (α⁻¹ = 137.035 999 084)")
-    print(f"    Bare ansatz       : {float(err_ansatz) * 1e6:+.1f} ppm")
-    print(f"    Exact Markov prod : {float(err_exact) * 1e6:+.1f} ppm")
+    print(f"    Bare ansatz       : {mp.nstr(err_ansatz * mp.mpf('1e6'), 6)} ppm")
+    print(f"    Exact Markov prod : {mp.nstr(err_exact * mp.mpf('1e6'), 8)} ppm")
     print()
     print("Yekutieli h² extraction status:")
     print("  • T(2,9) = σ₁⁹: single generator → [σ₁,σ₁] = 0, "
@@ -205,14 +205,14 @@ def main():
     wb.add_data("bare_ansatz", {
         "formula": "q · [9]_q · [10]_q",
         "value": mp.nstr(alpha_inv_ansatz, 12),
-        "residual_ppm": float(err_ansatz * 1e6),
+        "residual_ppm": float(err_ansatz * 1e6),  # float64-ok: frozen witness JSON float residual_ppm (zero-drift)
     })
     wb.add_data("canonical_exact", {
         "formula": "q · tr_M(T(2,9), Wenzl-H₂) · tr_M(T(3,5), Wenzl-H₃)",
         "trM_T29": mp.nstr(trM_T29, 12),
         "trM_T35": mp.nstr(trM_T35, 12),
         "value": mp.nstr(alpha_inv_exact, 12),
-        "residual_ppm": float(err_exact * 1e6),
+        "residual_ppm": float(err_exact * 1e6),  # float64-ok: frozen witness JSON float residual_ppm (zero-drift)
     })
     wb.add_data("yekutieli_h2_status", {
         "T29": "vanishes (single generator, [σ₁,σ₁]=0)",
@@ -224,8 +224,8 @@ def main():
     from fractions import Fraction
     wb.add_assertion(
         "framework_ansatz_residual_pinned",
-        computed=round(float(err_ansatz * 1e6), 1),
-        expected=float(Fraction(-15527, 10)),
+        computed=round(float(err_ansatz * 1e6), 1),  # float64-ok: frozen witness assertion float (zero-drift)
+        expected=float(Fraction(-15527, 10)),  # float64-ok: frozen witness assertion float (zero-drift)
         tolerance=2.0,
         source="Bare q·[9]_q·[10]_q at full precision (q₀=1.10998…) lands at "
                "α⁻¹=136.8232, residual −1552.7 ppm vs CODATA 137.035999084. "

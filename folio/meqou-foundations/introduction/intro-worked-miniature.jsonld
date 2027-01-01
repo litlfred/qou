@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
     "papers/meqou-foundations/blocks/thm-jones-markov-trace",
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "cites": [

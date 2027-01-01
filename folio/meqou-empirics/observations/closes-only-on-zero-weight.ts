@@ -8,7 +8,7 @@ export default conjecture({
   label: "conj:closes-only-on-zero-weight",
   title: "Bond loops close only on a spin–isospin singlet",
   lean: { ref: "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight" },
-  uses: [],
+  uses: ["prop:invariant-cell-empty-or-full"],
   tags: ["nuclear-binding", "wigner-quartet"],
   authorNotes: [
     {

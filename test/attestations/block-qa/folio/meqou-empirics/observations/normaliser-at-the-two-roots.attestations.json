@@ -80,19 +80,36 @@
       },
       {
         "field_hash": {
-          "md": "eb4981974978",
-          "ts": "597769f4a44c",
+          "md": "73f3d013ee21",
+          "ts": "4bdba835e37f",
           "lean": "64ffb46e2669",
           "lean_statement": "0f82144ff89c"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "relabel-2027-01-01",
+          "id": "agent:claude-muon-law-author",
           "version": "v1"
         },
-        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
-        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
+        "reviewed_tree": "eda2a2a582820f90704ff70f90af6b9115579b06",
+        "evidence": "Carried forward from the verdict current on main 06c6940a03a. Since then only the link to the muon relation changed (conj: to def:) and, where present, the sentence outside the statement that called it a hypothesis now calls it a choice. Compared word by word with main: statement, hypotheses, items and proof text are unchanged, and the Lean declarations are unchanged (docstrings only).",
+        "notes": "Not a fresh independent reading."
+      },
+      {
+        "field_hash": {
+          "md": "94694515ba9a",
+          "ts": "d204e980476d",
+          "lean": "64ffb46e2669",
+          "lean_statement": "0f82144ff89c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "762108925110ca8c3ef8e5fbd3180b1827b11fd0",
+        "evidence": "PR #22527 merge with origin/main: re-verified relabelled references to def:proton-borromean-assembly, def:pauli-ladder-fermi-spacing, rem:magic-numbers-from-q."
       }
     ]
   }

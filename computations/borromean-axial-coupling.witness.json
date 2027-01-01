@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-15T15:03:00.074708+00:00",
-  "commitSha": "e863b5b3232fbcfa383341a126606ba761205330",
+  "computedAt": "2027-01-01T22:02:01.190887+00:00",
+  "commitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "assertions": [
     {
       "name": "g_A",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 109,
+  "durationMs": 203,
   "computation": "borromean-axial-coupling",
   "scriptFile": "borromean-axial-coupling.py",
-  "scriptHash": "473830c54832",
-  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
+  "scriptHash": "4dfefafe83a3",
+  "scriptCommitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -388,11 +388,11 @@
     "upstream_witness_hashes": [
       {
         "path": "gram-matrix-dual.witness.json",
-        "sha256": "8351eaca7fcd4632e8e8730044bb7337b0caa7f7176baaa4e45c6f658d885dd1",
-        "size_bytes": 11661,
-        "commitSha": "9b1645ba31328413218393825348402f7aca1529",
-        "scriptCommitSha": "9b1645ba31328413218393825348402f7aca1529",
-        "computedAt": "2026-12-11T19:48:35.298762+00:00"
+        "sha256": "68b3a812ef5aeab0e0557b18e39a18c179377e3ec2b230866ec6fc8071094f61",
+        "size_bytes": 11493,
+        "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
+        "scriptCommitSha": "55d6f19e6ca5428606fbedf2c16c465e3811b0af",
+        "computedAt": "2026-12-22T09:19:21.616986+00:00"
       }
     ]
   },

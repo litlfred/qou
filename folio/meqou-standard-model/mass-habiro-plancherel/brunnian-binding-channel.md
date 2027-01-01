@@ -73,8 +73,8 @@ exactly when the assembly amplitude is suppressed.
 
 **Two multiplicative structures must be kept apart here.** For the normalised Jones polynomial the *connected sum* is exactly multiplicative,
 $J(K_1 \# K_2) = J(K_1)\,J(K_2)$, whereas the *disjoint union* carries the loop value,
-$J(K_1 \sqcup K_2) = \delta\,J(K_1)\,J(K_2)$ with $\delta = [2]_q = q + q^{-1}$. The representation-theoretic result
-that is actually proved (tensor-product multiplicativity of the trace) models the **disjoint union**, not the connected sum.
+$J(K_1 \sqcup K_2) = \delta\,J(K_1)\,J(K_2)$ with $\delta = [2]_q = q + q^{-1}$. The matrix result
+that is actually proved (the Kronecker-product multiplicativity of the trace) models the **disjoint union**, not the connected sum.
 Consequently a genuinely independent assembly has $I = \delta$, not $I = 1$: adding an unlinked
 component costs $\log \delta \approx 0.699$ of free energy at the proton-anchored $q_0$, and a Markov closure of
 an $n$-strand braid is normalised by $\delta^{\,n-1}$. The additivity therefore holds only up to that

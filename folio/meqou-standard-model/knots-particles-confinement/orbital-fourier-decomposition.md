@@ -27,7 +27,7 @@ The fiber adjoint involution acts on the normal bundle by exchanging the two ori
 | $m$ | Weight in $V_\ell$ (Reeb projection) | Spherical harmonic $Y_\ell^m$ |
 | $s$ | Fiber adjoint involution eigenvalue | Spin $\pm 1/2$ |
 
-**What holds in this setting.** The decomposition displayed above is well defined: the frame identifies $\Gamma(N)$ with pairs of functions on the circle, and $\{\cos \ell\varTheta, \sin \ell\varTheta\}$ is a complete orthogonal family in each. Items (1)--(4) are claims about this decomposition, and as stated they do not follow from it.
+**What holds in this setting.** The decomposition displayed above is well defined: the frame identifies $\Gamma(N)$ with pairs of functions on the circle, and $\{\cos \ell\varTheta, \sin \ell\varTheta\}$ is an orthogonal basis of each. Items (1)--(4) are claims about this decomposition, and as stated they do not follow from it.
 
 - *(1)* The framing twist is an integer attached to the frame, while $\lVert \sigma \rVert_{L^2}^2$ is a non-negative real number attached to a section, so "the twist equals the $L^2$ norm squared" needs a map from sections to framings that is not given.
 - *(2)* Mode $\ell \ge 1$ contributes four real dimensions, two per normal direction, and mode $\ell = 0$ contributes two. That is not the $2\ell + 1$ of the table.

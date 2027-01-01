@@ -124,6 +124,21 @@ export default chapter({
 
     // ── Vectors, Schur–Weyl duality, PawLei basis ────────────────────────────────
     section({
+      title: "The Hecke algebra",
+      label: "sec:hecke-algebra",
+      blocks: [
+        "hecke-algebra-intro",
+        "hecke-algebra-from-braiding",
+        "hecke-standard-basis",
+        "hecke-standard-basis-proof",
+        "hoefsmit-seminormal-form",
+        "hoefsmit-seminormal-form-proof",
+        "hecke-semisimple-criterion",
+        "hecke-semisimple-criterion-proof",
+        "bar-involution",
+      ],
+    }),
+    section({
       title: "Vectors, Schur--Weyl duality, and the PawLei basis",
       label: "sec:vectors-hadrons",
       blocks: [
@@ -153,7 +168,9 @@ export default chapter({
         "differential-structures-intro",
         "categorical-reeb",
         "categorical-reeb-exists",
+        "categorical-reeb-exists-proof",
         "categorical-reeb-unique",
+        "categorical-reeb-unique-proof",
         "reeb-su2",
         "projective-line-object",
         "contact-affine-chart",
@@ -193,7 +210,6 @@ export default chapter({
         "braiding-hecke-relation-proof",
         "spectral-chart-correspondence",
         "spectral-chart-correspondence-proof",
-        "quantum-su2",
         "tannaka-krein-reconstruction",
         "tannaka-krein-reconstruction-proof",
         "tannaka-krein-equivalence",
@@ -213,6 +229,8 @@ export default chapter({
         "component-chirality-gluing-proof",
         "causal-chirality-sheaf",
         "causal-chirality-sheaf-proof",
+        "chirality-roots-torsor",
+        "chirality-roots-torsor-proof",
         "chirality-pullback",
         "chirality-pullback-proof",
         "q-gaussian-obstruction-at-q0",
@@ -405,6 +423,34 @@ export default chapter({
       ],
     }),
 
+    // ── Exterior strand algebra, Levi gradings, and split-bundle invariance ──
+    // Promoted from Annex C (`appendix-standard-model`) under bean qou-axp1
+    // Tranche A4: pure [CommRing R] exterior chirality, cubic balance,
+    // split-bundle (3, 2) bilinear invariance, and scale-free split norm ratio
+    // before any Standard Model specialization.
+    section({
+      title: "Exterior strand algebra, Levi gradings, and split-bundle invariance",
+      label: "sec:exterior-strand-algebra-levi-grading",
+      blocks: [
+        "exterior-strand-algebra-levi-grading-intro",
+        "odd-rank-exterior-chirality",
+        "split-bundle-five-unique",
+        "exclusion-channel-exterior-square",
+        "levi-grading-fermat-cubic",
+        "levi-grading-fermat-cubic-proof",
+        "even-exterior-z16-neutral-singlet",
+        "unit-tangent-lift-blind-to-levi-sign",
+        "split-bundle-label-trading-one-factor",
+        "split-bundle-label-trading-one-factor-proof",
+        "split-bundle-cross-symmetry-single-norm",
+        "split-bundle-cross-symmetry-single-norm-proof",
+        "split-bundle-reflection-single-norm",
+        "split-bundle-reflection-single-norm-proof",
+        "two-stage-split-norm-ratio-scale-free",
+        "two-stage-split-norm-ratio-scale-free-proof",
+      ],
+    }),
+
     // ── Heisenberg commutator ────────────────────────────────────────
     // Relocated from models-of-qous/sec:categorical-differential-bridge
     // per Phase 3 of chapter-restructure-2026-05-25. The Heisenberg
@@ -577,7 +623,8 @@ export default chapter({
         "two-observer-parallelogram",
         "germ-commutator-q-curvature",
         "germ-commutator-q-curvature-proof",
-        "germ-commutator-q-curvature-conjecture",
+        "germ-commutator-determinant",
+        "germ-commutator-determinant-proof",
         "filtered-dynamical-slice",
         "augustine-confessions-epigraph",
         "aether-as-observer-colimit",
@@ -762,6 +809,34 @@ export default chapter({
       ],
     }),
 
+    section({
+      title: "Braid mirrors, Bratteli branching, $\\mathfrak{sl}_3$ webs, Wedderburn SDPs, and zonotope stiffness",
+      label: "sec:hecke-folding-web-zonotope-sdp",
+      blocks: [
+        "hecke-folding-web-zonotope-sdp-intro",
+        "braid-crossing-mirror-markov-shift",
+        "braid-crossing-mirror-markov-shift-proof",
+        "ordered-hecke-word-transfer-factorisation",
+        "ordered-hecke-word-transfer-factorisation-proof",
+        "hecke-h2-h3-bratteli-branching-weights",
+        "hecke-h2-h3-bratteli-branching-weights-proof",
+        "hecke-interface-band-excludes-branching-weights",
+        "hecke-interface-band-excludes-branching-weights-proof",
+        "two-row-markov-bar-covariant-cumulant-mixing",
+        "two-row-markov-bar-covariant-cumulant-mixing-proof",
+        "independent-product-single-site-flip-factorisation",
+        "independent-product-single-site-flip-factorisation-proof",
+        "sl3-web-port-budget-and-polylog-moment",
+        "sl3-web-port-budget-and-polylog-moment-proof",
+        "rational-wedderburn-sdp-semialgebraic-loci",
+        "rational-wedderburn-sdp-semialgebraic-loci-proof",
+        "quadrupole-axisymmetric-jet-shape-factors",
+        "quadrupole-axisymmetric-jet-shape-factors-proof",
+        "fcc-zonotope-shadow-quadrupole-stiffness",
+        "fcc-zonotope-shadow-quadrupole-stiffness-proof",
+      ],
+    }),
+
     // ── Elaboration: categorical and analytic foundations ──────────────
     section({
       title: "Elaboration: categorical context",
@@ -899,6 +974,7 @@ export default chapter({
         "dequantised-action",
         "dequantised-action-max-plus",
         "least-action-principle",
+        "least-action-principle-proof",
         "adelic-least-action",
         "max-plus-composition",
         "max-plus-composition-proof",
@@ -1010,8 +1086,6 @@ export default chapter({
         "q-difference-coefficient-recursions-proof",
         "quantum-group-weight-multiplicities",
         "quantum-group-weight-multiplicities-proof",
-        "three-fold-quantum-schur-weyl-channels",
-        "three-fold-quantum-schur-weyl-channels-proof",
         "volume-form-noetherian-degree-bound",
         "volume-form-noetherian-degree-bound-proof",
       ],

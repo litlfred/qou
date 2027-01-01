@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "meqou-geometry-and-mass:def:mass-identity",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
-    "prop:wedderburn-trace-identity",
+    "meqou-foundations:prop:hecke-wedderburn-trace-normalisation",
     "meqou-foundations:thm:jones-markov-trace",
     "prop:transfer-matrix-level-independence",
   ],

@@ -6,7 +6,7 @@ The Markov trace on the standard Hecke basis has rational
 expression in $q$ with cyclotomic denominators: each Markov
 factor $z = u/(u^2+1)$ contributes $(u^2+1)^{-k}$, and the
 Schur–Weyl decomposition
-([Schur–Weyl](#prop:schur-weyl-mass-decomposition)) expresses
+([Schur–Weyl](#meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition)) expresses
 $\mathrm{tr}_M$ via $q$-hook products
 $[k]_q = (q^k - q^{-k})/(q - q^{-1})$, also cyclotomic in $u$.
 Markov–Jones integrality \cite{jones1987} Thm 3 gives

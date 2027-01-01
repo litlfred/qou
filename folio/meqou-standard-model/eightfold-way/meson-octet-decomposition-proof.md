@@ -5,27 +5,24 @@ invariant direction, and the trace is the only invariant functional. The octet
 is the traceless part and the singlet is the identity. The quantum version
 replaces "identity" by coevaluation and "trace" by the pivotal evaluation, and
 the only thing that can go wrong is that the quantum trace of the identity,
-$[3]_q$, might vanish. The proof checks that it does not and reads off the
-weights. The proposition is conditional on a three-dimensional fundamental $V$;
-the proof assumes it.
+$[n]_q$, might not be invertible. The proof splits the pair, reads off the
+weights for $n = 3$, and shows that the larger part is a single piece.
 
 *Splitting.* Let $c \colon \mathbf{1} \to V \otimes V^*$ be coevaluation and
 $e \colon V \otimes V^* \to \mathbf{1}$ the evaluation twisted by the pivotal
 structure, so that $e \circ c = d \cdot 1_{\mathbf{1}}$ with
-$d = [3]_q = q^2 + 1 + q^{-2}$. For real $q \neq 0$, $d \geq 1$, so $d$ is
-invertible. Put $p = d^{-1} c \circ e$. Then
+$d$ a unit; for $U_q(\mathfrak{sl}_n)$ it is $[n]_q$. Put $p = d^{-1} c \circ e$. Then
 $p^2 = d^{-2} c (e c) e = d^{-1} c e = p$, so $p$ and $1 - p$ are
 complementary idempotents. Moreover $p c = c$ and $e p = e$, so
-$\operatorname{im} p = \operatorname{im} c$, which is one-dimensional, and
-$e(1-p) = 0$, so $\operatorname{im}(1-p) \subseteq \ker e$; since $e$ is
-onto $\mathbf{1}$, $\dim \ker e = 9 - 1 = 8$ and the inclusion is an
-equality. Hence $V \otimes V^* = \operatorname{im} c \oplus \ker e$, of
-dimensions $1 + 8 = 9$. The idempotent decomposition holds in any $k$-linear
-category, while the rank--nullity count $\dim \ker e = 8$ uses the vector-space dimension just given. At $q = 1$, $V \otimes V^* = \operatorname{End}(V)$,
+$\operatorname{im} p = \operatorname{im} c$, which is free of rank $1$, and
+$e(1-p) = 0$, so $\operatorname{im}(1-p) \subseteq \ker e$. If $e(x) = 0$ then
+$p(x) = 0$ and $x = (1-p)(x)$, so the inclusion is an
+equality. Hence $V \otimes V^* = \operatorname{im} c \oplus \ker e$. This holds in any $k$-linear
+category; the rank $n^2 - 1$ of $\ker e$ is computed at the end. At $q = 1$, $V \otimes V^* = \operatorname{End}(V)$,
 $c(1) = \mathrm{id}$ and $e = \operatorname{tr}$, so the splitting reduces to
-$X = \tfrac13 \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac13\operatorname{tr}(X)\,\mathrm{id})$.
+$X = \tfrac1n \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac1n\operatorname{tr}(X)\,\mathrm{id})$.
 
-*Weights.* The weights of $V$ in the coordinates of
+*Weights, for $n = 3$.* The weights of $V$ in the coordinates of
 [the $A_2$ proposition](#meqou-foundations:prop:a2-from-three-strands) are $w_u = (1,0)$,
 $w_d = (0,1)$, $w_s = (-1,-1)$, and those of $V^*$ are their negatives. The
 weight of $x\bar y$ is $w_x - w_y$. The six ordered pairs with $x \neq y$ give
@@ -99,7 +96,7 @@ $e_{a_0 b_0}$, so it contains $\ker e$; that is, $x_{b_0 a_0} \in I$. The functi
 $I$ form a set $S$ as above, so all coordinates of $p'(x)$ lie in $I$. As $p'$ is the identity on
 $\ker e$, $p'(x) = \sum_{a,b} p'(x)_{ab}\; p'(e_{ab}) \in I \cdot \ker e \subseteq M$. Then
 $x - p'(x) = [n]_q^{-1} e(x)\, c$ is in $M$ too, so it is in $J c$. This proves
-$M = I \cdot \ker e \oplus J c$. Over a field the only ideals are $0$ and $R$, so the submodules of $\ker e$ are $0$ and $\ker e$, and $[3]_q \ge 1$ for real $q \neq 0$.
+$M = I \cdot \ker e \oplus J c$. Over a field the only ideals are $0$ and $R$, so the submodules of $\ker e$ are $0$ and $\ker e$. Over the real numbers $[n]_q$ is a unit for every $q \neq 0$: for $q > 0$ it is a sum of positive terms, and replacing $q$ by $-q$ multiplies it by $(-1)^{n-1}$.
 
 *The rank.* An element of $\ker e$ is determined by its $n^2 - 1$ entries other than one chosen diagonal entry, and these can be chosen freely, so $\ker e$ is free of rank $n^2 - 1$ over any commutative ring, for the quantum trace as well as the ordinary one.
 

@@ -83,14 +83,20 @@ def main():
     wb.add_data("jet_sum_partials", {str(N): mp.nstr(v, 10) for N, v in partials.items()})
     wb.add_data("ratio_AME_over_physical_jetsum", mp.nstr(AME_4HE / jet_phys, 6))
     wb.add_assertion("magicA_gap_is_5pct87", computed=mp.nstr(magic_err, 6), expected="5.87",
-                     tolerance=2e-2, source="2·m_e·A·8G vs AME")
+                     tolerance="0.02", source="2·m_e·A·8G vs AME")
     wb.add_assertion("physical_jetsum_far_below_AME",
                      computed=("1" if jet_phys < AME_4HE / 5 else "0"), expected="1",
                      tolerance=0.0, source="n≤4 jet-sum ≈ 2.49 MeV ≪ 28.3")
     wb.add_caveat("Re-scope of PR #2718's audit: the +5.87% is the magic-A-formula residual, "
                   "a distinct object from the body-order series. The spectral-bridge λ₊>1 "
                   "extensive-growth result stands; only its tie to the magic-A gap was wrong.")
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "compares 2*m_e*A*8G and fixed-TAU depth-2 recurrence against "
+            "AME 4He binding; no substrate q0 read"
+        ),
+    })
     print(f"\nwrote {Path(out).relative_to(REPO)}")
 
 

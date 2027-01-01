@@ -12,6 +12,24 @@
   ],
   "label": "sec:sm-truncation",
   "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square",
+    "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality",
+    "papers/meqou-foundations/blocks/prop-skew-primitive-coproduct-braid-commutation",
+    "papers/meqou-foundations/blocks/prop-rank-three-octonion-and-jimbo-three-strand-commutation",
+    "papers/meqou-foundations/blocks/prop-three-strand-sl3-schur-weyl-commutant",
+    "papers/meqou-foundations/blocks/prop-ocneanu-trace-level-three-row-cap",
+    "papers/meqou-foundations/blocks/prop-product-of-hecke-crossings-is-cubic",
+    "papers/meqou-foundations/blocks/prop-hecke-algebra-of-complete-flags",
+    "papers/meqou-foundations/blocks/prop-three-strand-hecke-at-two-fano-flags",
+    "papers/meqou-foundations/blocks/prop-two-strand-hecke-exclusion-and-symmetric-channels",
+    "papers/meqou-foundations/blocks/prop-two-row-markov-trace-weights-both-channels",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-five-strand-count",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-orientation-twist-flips-levi-grading",
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-unit-characters-factor-through-sign",
+    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation"
+  ],
   "text": "sm-truncation-intro.md",
   "meta": {
     "position": "opening"

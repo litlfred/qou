@@ -681,6 +681,22 @@
         "reviewed_sha": "709be2802806b4a016d95c8c58652e43ce9a073d",
         "evidence": "Both sentences read aloud in one pass."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ceb9d1100c8b",
+          "ts": "2f375fcfcca9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352); mathematical statement and Lean equivalence unchanged."
+      }
     ]
   }
 }

@@ -40,6 +40,38 @@
         "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
         "evidence": "markov_prefactor_resummation",
         "notes": "Items 1 to 4 are the four parts of the Lean theorem. Only the remark on the prefactors changed."
+      },
+      {
+        "field_hash": {
+          "md": "566efd8ad32c",
+          "ts": "2cd9e81570d9",
+          "lean": "845c101964fe",
+          "lean_statement": "d6cb0c4fa657"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      },
+      {
+        "field_hash": {
+          "md": "b52a6a43d8e3",
+          "ts": "143146ec3309",
+          "lean": "845c101964fe",
+          "lean_statement": "d6cb0c4fa657"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ],
     "proof-substantive": [

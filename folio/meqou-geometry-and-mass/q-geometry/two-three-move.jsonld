@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-two-three-move",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:two-three-move",
+  "kind": "theorem",
+  "title": "A 2–3 move changes the shapes by the five-term relation and does not change the space",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "cites": [
+    "references/neumann-zagier1985",
+    "references/suslin1991"
+  ],
+  "tags": [
+    "bloch-group",
+    "five-term-relation",
+    "pachner-move",
+    "ideal-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.ShapedPachnerMove.two_three_move",
+  "text": "two-three-move.md",
+  "provenance": "authored"
+}

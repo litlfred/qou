@@ -1,0 +1,3 @@
+This comparison goes with [QCD: reading guide](#meqou-standard-model:prose:sm-qcd-intro) in Volume II.
+
+Directly measuring the colour multiplicity $N_c = 3$, the four-loop perturbative Adler $R(s)$ threshold staircase ($2 \to 10/3 \to 11/3 \to 5$ across the light, charm, bottom, and top quark-flavour thresholds) matches BESIII ($-0.85\sigma$), CLEO ($-0.56\sigma$), PETRA ($-0.94\sigma$), and the LEP $Z$-pole hadronic-to-leptonic ratio $R_\ell^0$ ($-1.11\sigma$) with zero fitted parameters. Combining the $N_c$-proportional $e^+e^-$ cross-section with the opposite-power $1/N_c$ Drell--Yan quark--antiquark annihilation rate forms an $N_c^2 = 9$ discriminator that rules out $N_c = 1$, $2$, and $4$ at more than $20\sigma$.

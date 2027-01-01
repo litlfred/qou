@@ -11,7 +11,7 @@ export default introduction({
   meta: { position: "opening" },
   uses: [
     "prop:transcription-fibre-rank-two",
-    "meqou-annexes:prop:colour-strand-count",
+    "prop:split-bundle-five-unique",
     "sec:introduction-named-choices",
   ],
   // Epigraph (Born) at the head of the block (owner, 2026-12-07). It enters no proof.

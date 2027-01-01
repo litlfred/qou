@@ -1,4 +1,4 @@
-Take the [winding form](#prop:winding-form) as the form of an oriented closed braid. Then the :refterm[fermion--boson decomposition]{#meqou-foundations:fermion-boson-decomposition} agrees with the [knot--link division](#prop:fermion-boson-knot-link) of the $T(2,n)$ torus family:
+Take the [winding form](#meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form) as the form of an oriented closed braid. Then the :refterm[fermion--boson decomposition]{#meqou-foundations:fermion-boson-decomposition} agrees with the [knot--link division](#prop:fermion-boson-knot-link) of the $T(2,n)$ torus family:
 
 - a **knot** (odd $n$, 1 component) is a **fermion**: $\alpha_{\neq 0} \neq 0$;
 - a **link** (even $n$, 2 components) with antiparallel strands is a sum of **bosons**: $\alpha_{\neq 0} = 0$.

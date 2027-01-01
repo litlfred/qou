@@ -1,4 +1,4 @@
-*Let $S_{10}$ act on $V_{\mathrm{nat}} = \mathbb{C}^{10}$ by permuting the ten standard factors, and let $V_{\mathrm{std}} = \{v : \sum_i v_i = 0\}$ be the standard representation. The exterior square $\Lambda^2 V_{\mathrm{nat}}$ has dimension 45 and splits as a direct sum of two $S_{10}$-stable subspaces*
+*Let $S_{10}$ act on $V_{\mathrm{nat}} = \mathbb{C}^{10}$ by permuting coordinates, and let $V_{\mathrm{std}} = \{v : \sum_i v_i = 0\}$ be the standard representation. The exterior square $\Lambda^2 V_{\mathrm{nat}}$ has dimension 45 and splits as a direct sum of two $S_{10}$-stable subspaces*
 
 $$
   \Lambda^2 V_{\mathrm{nat}} \;\cong\; V_{\mathrm{std}} \oplus \Lambda^2 V_{\mathrm{std}}

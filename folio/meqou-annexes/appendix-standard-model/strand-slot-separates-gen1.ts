@@ -9,7 +9,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:strand-slot-separates-gen1",
   title: "The strand slot separates the first-generation quark states",
-  uses: ["prop:fermi-pair-wedge"],
+  uses: ["meqou-foundations:prop:exclusion-channel-exterior-square"],
   cites: ["baez-huerta2010"],
   lean: {
     ref: "qou:QOU.EightfoldWay.StrandSlotSeparatesGen1.strand_slot_separates_gen1",

@@ -88,7 +88,7 @@ The photon is not a knot, so it has no row in this table: it is an element of $H
 
 **The photon acts by left multiplication on $H_3(q)$**
 
-The [photon](#def:photon) is $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}V$ with vertex $V = \sigma_0\sigma_1^{-1}$. It is a linear combination of four braid words spanning two generators rather than a single-generator two-strand crossing. The $2 \times 2$ matrices $T_{K_1, K_2}$ above act on one generator at a time, so they cannot carry the vertex $V$, which interleaves $\sigma_0$ and $\sigma_1$ ([factorization caveat](#thm:markov-trace-factorization)). The photon's transfer matrix is left multiplication $L_\gamma$ on all of $H_3(q)$. Over a field with $[2]_q[3]_q \neq 0$, $H_3(q)$ splits into the trivial block, the sign block and the two-dimensional block $V_{(2,1)}$, and $L_\gamma$ acts on them by
+The [photon](#def:photon) is $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}V$ with vertex $V = \sigma_0\sigma_1^{-1}$. It is a linear combination of four braid words spanning two generators rather than a single-generator two-strand crossing. The $2 \times 2$ matrices $T_{K_1, K_2}$ above act on one generator at a time, so they cannot carry the vertex $V$, which interleaves $\sigma_0$ and $\sigma_1$ ([factorization caveat](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)). The photon's transfer matrix is left multiplication $L_\gamma$ on all of $H_3(q)$. Over a field with $[2]_q[3]_q \neq 0$, $H_3(q)$ splits into the trivial block, the sign block and the two-dimensional block $V_{(2,1)}$, and $L_\gamma$ acts on them by
 
 $$
   1 + q(\varphi_0 + \varphi_1) + \varphi_{01},

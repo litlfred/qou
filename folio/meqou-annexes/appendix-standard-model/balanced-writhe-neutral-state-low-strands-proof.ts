@@ -5,9 +5,9 @@ export default proof({
   of: "prop:balanced-writhe-neutral-state-low-strands",
   title: "Proof that no balanced-writhe neutral state exists on two or three strands",
   uses: [
-    "prop:gauge-hecke-braid-three-faithful",
+    "meqou-foundations:prop:hecke-braid-three-faithful",
     "prop:balanced-writhe-neutral-state-low-strands",
-    "conj:gauge-hecke-realization",
+    "meqou-foundations:conj:groupoid-hecke-realization",
   ],
   cites: ["magnus-peluso1969"],
   lean: {

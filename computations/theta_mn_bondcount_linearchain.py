@@ -176,7 +176,10 @@ def main() -> int:
                 source=(f"³H binding = m_e·2·Vol(8_11) = {mp.nstr(binding(CHAIN['T'])[0], 6)} vs "
                         f"AME {mp.nstr(AME['T'], 6)} ({mp.nstr((binding(CHAIN['T'])[0]-AME['T'])/AME['T']*100, 4)}%), "
                         "zero fitted parameters — M_n=(n−1) bond count derived from the linear chain."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "Pure hyperbolic sub-link volumes (Vol(8_11), Vol(B_3)) and AME2020 binding comparisons; independent of q0.",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

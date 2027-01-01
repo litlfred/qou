@@ -24,7 +24,7 @@ export default proposition({
     // The End(A_{n+1}) splitting that puts every transient endomorphism in
     // ker tau-hat_n.
     "meqou-foundations:prop:descent-eigenspaces",
-    "thm:markov-trace-factorization",
+    "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
     "rem:mass-endomorphism-jet-tower",
   ],
   cites: ["kassel1995", "leitner2026"],

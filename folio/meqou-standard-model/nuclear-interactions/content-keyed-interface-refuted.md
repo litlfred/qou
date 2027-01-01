@@ -27,5 +27,5 @@ content is untouched by the argument.
 The variable that separates the two $pn$ channels is the isospin label $T$, which
 distinguishes the exchange-symmetric $T = 1$ combination from the antisymmetric
 $T = 0$ one while leaving the species content identical. That variable is already
-supplied by [isospin singlet dominance](#prop:isospin-singlet-binds-more), which assigns
+supplied by [the isospin ordering](#prop:isospin-singlet-binds-more), which assigns
 $\mu_+$ to the triplet and $\mu_-$ to the singlet and orders them without a fit.

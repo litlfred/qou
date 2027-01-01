@@ -15,7 +15,7 @@
   "title": "H₂S bond-angle residual $=$ chiral $S^3$ braid holonomy",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-symmetric-block-domain-weight",
-    "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term",
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split",
     "papers/meqou-standard-model/blocks/thm-row2-coulson-bent-and-bcs-alpha-preformation",
     "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles",
     "papers/meqou-foundations/blocks/def-bar-involution",

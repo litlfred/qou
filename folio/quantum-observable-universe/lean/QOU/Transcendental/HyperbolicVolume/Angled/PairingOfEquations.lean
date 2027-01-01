@@ -24,7 +24,7 @@ open QOU.Core.QuaternionPoincare QOU.Core.MobiusDivisionRing
 /-- **The edge equations give face pairings with trivial edge holonomy.** -/
 theorem exists_isPairing {n : ℕ} {G : Gluing n} (h : G.WellFormed) (hr : NoReversedEdge G)
     {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p) (hE : EdgeEquations G (shape p)) : ∃ M, IsPairing G p M := by
-  obtain ⟨M, hM, hV⟩ := exists_facePairing h hp
+  obtain ⟨M, hM, hV⟩ := exists_facePairing h hp.pos hp.tet
   choose c c0 hc using hV
   obtain ⟨q, q2, q3, qe⟩ := exists_shapeRoot hp hE
   let V : Fin n → Fin 4 → Fin 2 → ℂ := fun i m => stdVertexOf 1 0 (p (i, 0)) (p (i, 2)) m

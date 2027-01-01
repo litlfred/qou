@@ -1,0 +1,75 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/tm1-cleared-rank-one-projectors"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8ffad33974a7",
+          "ts": "8faaf60feb96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a8-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:tm1-cleared-rank-one-projectors against QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_reactor_atmospheric_octant_and_jarlskog_laws (and tm1_projectors_complete_hermitian_idempotent_orthogonal, tm1_vs_tm2_q_step_solar_discriminator): items 1-5 match all cleared R[sigma,i] projector, diagonal, off-diagonal quartet, and ordered-ring TM1/TM2 identities."
+      },
+      {
+        "field_hash": {
+          "md": "a26fbf06f8e0",
+          "ts": "e167816492b5",
+          "lean": "6883b1a6c2f5",
+          "lean_statement": "41e7cdb8589e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Item 1 = tm1_projectors_complete_hermitian_idempotent_orthogonal; items 2-4 = tm1_reactor_atmospheric_octant_and_jarlskog_laws; entries recomputed by an independent review agent."
+      },
+      {
+        "field_hash": {
+          "md": "8237d7fe185d",
+          "ts": "e167816492b5",
+          "lean": "482062a4a64a",
+          "lean_statement": "41e7cdb8589e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0cb36f5644392397d4f4a5452ae5626cafdaf324",
+        "evidence": "Re-reviewed after a one-clause wording change in the Scope note (2026-12-29, reviewer also wrote the change). Items 1-4 compared with tm1_projectors_complete_hermitian_idempotent_orthogonal and tm1_reactor_atmospheric_octant_and_jarlskog_laws, and recomputed symbolically; the TM1/TM2 inequalities compared with tm1_vs_tm2_q_step_solar_discriminator. The changed clause is outside the numbered items and not part of the Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "da1f8ccb3079",
+          "ts": "f08efe28debf",
+          "lean": "482062a4a64a",
+          "lean_statement": "41e7cdb8589e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "23e082d926e910b7ccaf2e4311cf19e7f08c257e",
+        "evidence": "Verified moved Vol 1 blocks (renamedFrom, exact original validation marks, computation metadata, full scope incl. both merge-lane findings) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22342)."
+      }
+    ]
+  }
+}
