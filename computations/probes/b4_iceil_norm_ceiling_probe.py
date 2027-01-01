@@ -36,11 +36,16 @@ interface-operator-pairwise-ceiling.witness.json (best_pairwise).
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import os
 import sys
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 # Path bridge (moved above the set_compute_dps() call — it is what
 # puts computations/substrate on sys.path so `_precision` resolves).
@@ -128,15 +133,15 @@ def main() -> int:
     )
     wb.add_assertion("trace_ceiling_admits_connected_excess", computed=str(bool(passes)), expected="True")
     wb.add_assertion("headroom_is_positive_but_modest",
-                     computed=mp.nstr(headroom_frac, 4), expected="0.14", tolerance=0.03)
+                     computed=mp.nstr(headroom_frac, 4), expected="0.14", tolerance="0.03")
     out = wb.save(extra={"auditOnly": True})
 
     print("=== I-ceil: trace-magnitude ceiling vs needed connected excess (⁴He) ===")
-    print(f"  B_AME(⁴He)                 = {float(B_AME_he4):.3f} MeV")
-    print(f"  best pairwise              = {float(pairwise):.3f} MeV")
-    print(f"  NEEDED connected excess    = {float(needed_excess):.3f} MeV")
-    print(f"  trace ceiling B_vol(⁴He)   = {float(B_vol):.3f} MeV")
-    print(f"  max connected room         = {float(room):.3f} MeV   (headroom {float(headroom_frac)*100:.1f}%)")
+    print(f"  B_AME(⁴He)                 = {_d(B_AME_he4):.3f} MeV")
+    print(f"  best pairwise              = {_d(pairwise):.3f} MeV")
+    print(f"  NEEDED connected excess    = {_d(needed_excess):.3f} MeV")
+    print(f"  trace ceiling B_vol(⁴He)   = {_d(B_vol):.3f} MeV")
+    print(f"  max connected room         = {_d(room):.3f} MeV   (headroom {_d(headroom_frac * 100):.1f}%)")
     print(f"  I-ceil PASS (room ≥ needed): {passes}")
     print("  ⇒ [1^4] term not excluded; value computation licensed. All three gates cleared.")
     print("witness ->", out)

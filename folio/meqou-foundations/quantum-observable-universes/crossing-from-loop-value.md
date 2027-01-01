@@ -16,7 +16,7 @@ and $s = a^3$, $\delta = -(a^2 + a^{-2})$. Moreover $\operatorname{End}(V_{\math
 
 So the value of one loop decides the form of the crossing of two fundamental strands. The [theorem on the Kauffman crossing](#thm:kauffman-crossing) and the [theorem on two strands](#thm:kauffman-fusion) assume that the crossing is a combination of the identity and the cup-cap. Here this is a conclusion. In the Kauffman bracket the same combination is the starting point: a crossing is replaced by a sum over its two smoothings \cite[§2]{kauffman1987}. Nothing is assumed about the endomorphisms of $V_0$ or of $V_0 \otimes V_0$, and no basis of $V$ is singled out. In item 2 the first condition is part of the volume constraint, with $\lambda = -s^{-1}$.
 
-**Both conditions are needed.** Let $q, t \in R^\times$ with $q^4 \neq 1$. Take the $\mathbb{Z}$-graded $R$-modules with the braiding $x \otimes y \mapsto q^{\deg x \deg y}\, y \otimes x$, and let $\tau$ forget the grading. Let $V_0$ have the basis $e_0, e_1$ in the degrees $1$ and $-1$, and let
+**Both conditions are needed.** Let $q, t \in R^\times$ with $q^4 \neq 1$. Take the $\mathbb{Z}$-graded $R$-modules with the braiding $x \otimes y \mapsto q^{\deg x \deg y}\, y \otimes x$, and let $\tau$ forget the grading. Let $V_0 = R e_0 \oplus R e_1$ be free on generators $e_0, e_1$ in the degrees $1$ and $-1$, and let
 $$
   \epsilon(e_0 \otimes e_1) = t, \qquad \epsilon(e_1 \otimes e_0) = -1, \qquad \epsilon(e_i \otimes e_i) = 0, \qquad \eta(1) = t^{-1} e_1 \otimes e_0 - e_0 \otimes e_1 .
 $$

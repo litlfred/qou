@@ -103,6 +103,23 @@
         },
         "reviewed_tree": "94d47e1a78495ec96f9f059b2c44eeee4ce54081",
         "evidence": "Coefficient table unchanged and matches closed form; factor corrected to (q-1) since N(-1) = -12."
+      },
+      {
+        "field_hash": {
+          "md": "7648f365399c",
+          "ts": "ffa41e2d0a5b",
+          "lean": "b565c8129e0e",
+          "lean_statement": "e95e2066c537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "voice-branch-jargon": [

@@ -1,6 +1,5 @@
 -- Refuted (owner card 2026-12-25): `r* ≈ 1.585 ≈ log₂ 3` is the convention-C value at the retired literal c₃ = 0.297 MeV; at the producer's c₃ = 0.1915 MeV (convention D, canonical borromean word) r* ≈ 2.458 (owner ruling 2026-12-22). The coincidence r* ≈ log₂ 3 is recorded as refuted; statements about the literal 0.297 below are unchanged.
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.Ring
 
 /-!
@@ -50,33 +49,33 @@ raw-entry reading is separately excluded by
 
 namespace QOU.QBeta.StokesSymmetryConstant
 
-variable {R : Type*} [Field R] {ι : Type*}
+variable {R : Type*} [CommRing R] {ι : Type*}
 
 /-- Reading R1: the raw `(1,2)` entry. -/
 def rawEntry (S₁₂ : ι → R) (i : ι) : R := S₁₂ i
 
-/-- Reading R2: the value-ratio `S₁₂ / S₁₁`. -/
-def valueRatio (S₁₁ S₁₂ : ι → R) (i : ι) : R := S₁₂ i / S₁₁ i
+/-- Reading R2: the value-ratio `S₁₂ / S₁₁` (`Ring.inverse`). -/
+noncomputable def valueRatio (S₁₁ S₁₂ : ι → R) (i : ι) : R := S₁₂ i * Ring.inverse (S₁₁ i)
 
-/-- Reading R3: the symmetry constant `(S₁₂ + S₂₁) / S₁₁`. -/
-def symmetryConstant (S₁₁ S₁₂ S₂₁ : ι → R) (i : ι) : R :=
-  (S₁₂ i + S₂₁ i) / S₁₁ i
+/-- Reading R3: the symmetry constant `(S₁₂ + S₂₁) / S₁₁` (`Ring.inverse`). -/
+noncomputable def symmetryConstant (S₁₁ S₁₂ S₂₁ : ι → R) (i : ι) : R :=
+  (S₁₂ i + S₂₁ i) * Ring.inverse (S₁₁ i)
 
 /-- **The symmetry constant is constant.** If a family satisfies
-`S₁₂ + S₂₁ = c · S₁₁` pointwise with `S₁₁` nonvanishing, then its symmetry
+`S₁₂ + S₂₁ = c · S₁₁` pointwise with `S₁₁` a unit, then its symmetry
 constant equals `c` at every index — q-independence is forced by the
 symmetry itself, not observed numerically. -/
 theorem symmetryConstant_const {c : R} {S₁₁ S₁₂ S₂₁ : ι → R}
-    (hsym : ∀ i, S₁₂ i + S₂₁ i = c * S₁₁ i) (hne : ∀ i, S₁₁ i ≠ 0) :
+    (hsym : ∀ i, S₁₂ i + S₂₁ i = c * S₁₁ i) (hne : ∀ i, IsUnit (S₁₁ i)) :
     ∀ i, symmetryConstant S₁₁ S₁₂ S₂₁ i = c := by
   intro i
   unfold symmetryConstant
-  rw [hsym i, mul_div_assoc, div_self (hne i), mul_one]
+  rw [hsym i, mul_assoc, Ring.mul_inverse_cancel _ (hne i), mul_one]
 
 /-- Two indices always agree on the symmetry constant — the invariance
 statement in the form used by the audit ("nothing about it deforms"). -/
 theorem symmetryConstant_eq_of_symmetry {c : R} {S₁₁ S₁₂ S₂₁ : ι → R}
-    (hsym : ∀ i, S₁₂ i + S₂₁ i = c * S₁₁ i) (hne : ∀ i, S₁₁ i ≠ 0) (i j : ι) :
+    (hsym : ∀ i, S₁₂ i + S₂₁ i = c * S₁₁ i) (hne : ∀ i, IsUnit (S₁₁ i)) (i j : ι) :
     symmetryConstant S₁₁ S₁₂ S₂₁ i = symmetryConstant S₁₁ S₁₂ S₂₁ j := by
   rw [symmetryConstant_const hsym hne i, symmetryConstant_const hsym hne j]
 
@@ -89,7 +88,7 @@ theorem readings_coincide_at_base {S₁₁ S₁₂ S₂₁ : ι → R} {i : ι}
     rawEntry S₁₂ i = valueRatio S₁₁ S₁₂ i ∧
       valueRatio S₁₁ S₁₂ i = symmetryConstant S₁₁ S₁₂ S₂₁ i := by
   unfold rawEntry valueRatio symmetryConstant
-  rw [h11, h21]
+  rw [h11, h21, Ring.inverse_one]
   simp
 
 /-- **Separation criterion.** Away from the base point the raw entry and the
@@ -98,23 +97,27 @@ symmetry constant are the *same* number precisely when
 (For the 4₁ substrate data the right side fails, and the two readings are
 1.5852 vs 3.) -/
 theorem rawEntry_eq_symmetryConstant_iff {S₁₁ S₁₂ S₂₁ : ι → R} {i : ι}
-    (hne : S₁₁ i ≠ 0) :
+    (hne : IsUnit (S₁₁ i)) :
     rawEntry S₁₂ i = symmetryConstant S₁₁ S₁₂ S₂₁ i ↔
       S₁₂ i + S₂₁ i = S₁₂ i * S₁₁ i := by
   unfold rawEntry symmetryConstant
-  rw [eq_div_iff hne]
-  exact ⟨fun h => h.symm, fun h => h.symm⟩
+  have e := Ring.mul_inverse_cancel _ hne
+  constructor
+  · intro h
+    have h1 : S₁₂ i * S₁₁ i = (S₁₂ i + S₂₁ i) * Ring.inverse (S₁₁ i) * S₁₁ i :=
+      congrArg (· * S₁₁ i) h
+    rw [mul_assoc, mul_comm (Ring.inverse (S₁₁ i)), e, mul_one] at h1
+    exact h1.symm
+  · intro h
+    rw [h, mul_assoc, e, mul_one]
 
 /-- The value-ratio and the symmetry constant differ by exactly
 `S₂₁ / S₁₁` — so they agree iff the off-diagonal `S₂₁` vanishes. At the
 4₁ substrate `S₂₁ = −0.3022 ≠ 0`, which is the whole gap between R2's
 3.7067 and R3's exact 3. -/
-theorem symmetryConstant_sub_valueRatio {S₁₁ S₁₂ S₂₁ : ι → R} {i : ι}
-    (hne : S₁₁ i ≠ 0) :
-    symmetryConstant S₁₁ S₁₂ S₂₁ i - valueRatio S₁₁ S₁₂ i = S₂₁ i / S₁₁ i := by
+theorem symmetryConstant_sub_valueRatio {S₁₁ S₁₂ S₂₁ : ι → R} {i : ι} :
+    symmetryConstant S₁₁ S₁₂ S₂₁ i - valueRatio S₁₁ S₁₂ i = S₂₁ i * Ring.inverse (S₁₁ i) := by
   unfold symmetryConstant valueRatio
-  rw [div_sub_div_same]
-  congr 1
   ring
 
 end QOU.QBeta.StokesSymmetryConstant

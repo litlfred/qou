@@ -209,30 +209,30 @@ section Family
 
 open QOU.QBeta.WeightSpaceMarkov QOU.Observations
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- `ρ₂₁(σ₁)⁻¹ = [[−q, 0], [1, q⁻¹]]`. -/
-def bInv (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q, 0; 1, q⁻¹]
+/-- `ρ₂₁(σ₁)⁻¹ = [[−q, 0], [1, q⁻¹]]` (`q⁻¹` as `Ring.inverse q`). -/
+noncomputable def bInv (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q, 0; 1, Ring.inverse q]
 
 /-- Ring mass of `σ₀ σ₁^{−k}` (writhe `1 − k`), `k ≥ 1`, in the form above. -/
-def famMass (q : R) (k : ℕ) : R :=
-  (q + q⁻¹) * ((q ^ 2 + q⁻¹ ^ 2) * q ^ (k - 1) +
-    q ^ (2 * (k - 1)) * Matrix.trace (r21a q * bInv q ^ k))
+noncomputable def famMass (q : R) (k : ℕ) : R :=
+  (q + Ring.inverse q) * ((q ^ 2 + Ring.inverse q ^ 2) * q ^ (k - 1) +
+    q ^ (2 * (k - 1)) * Matrix.trace (r21aR q * bInv q ^ k))
 
-theorem bInv_sq (q : R) (hq : q ≠ 0) : bInv q ^ 2 = (q⁻¹ - q) • bInv q + 1 := by
+theorem bInv_sq (q : R) (hq : IsUnit q) : bInv q ^ 2 = (Ring.inverse q - q) • bInv q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [bInv, sq, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
+    simp [bInv, sq, Fin.sum_univ_two] <;> first | ring1 | linear_combination e
 
 /-- **Recurrence on `σ₀ σ₁^{−k}`**: `m_{k+2} = −q(q² − 1) m_{k+1} + q⁴ m_k` for `k ≥ 1`.
 Its characteristic roots are `−q³` and `q`. -/
-theorem famMass_recurrence (q : R) (hq : q ≠ 0) (k : ℕ) (hk : 1 ≤ k) :
+theorem famMass_recurrence (q : R) (hq : IsUnit q) (k : ℕ) (hk : 1 ≤ k) :
     famMass q (k + 2) = -q * (q ^ 2 - 1) * famMass q (k + 1) + q ^ 4 * famMass q k := by
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-  have htr : Matrix.trace (r21a q * bInv q ^ (j + 1 + 2)) =
-      (q⁻¹ - q) * Matrix.trace (r21a q * bInv q ^ (j + 1 + 1)) +
-        Matrix.trace (r21a q * bInv q ^ (j + 1)) := by
+  have htr : Matrix.trace (r21aR q * bInv q ^ (j + 1 + 2)) =
+      (Ring.inverse q - q) * Matrix.trace (r21aR q * bInv q ^ (j + 1 + 1)) +
+        Matrix.trace (r21aR q * bInv q ^ (j + 1)) := by
     rw [show j + 1 + 2 = (j + 1) + 2 from rfl, pow_add, bInv_sq q hq]
     simp only [Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one, Matrix.trace_add,
       Matrix.trace_smul, smul_eq_mul, ← pow_succ]
@@ -240,8 +240,8 @@ theorem famMass_recurrence (q : R) (hq : q ≠ 0) (k : ℕ) (hk : 1 ≤ k) :
   rw [htr]
   simp only [show j + 1 + 2 - 1 = j + 2 from rfl, show j + 1 + 1 - 1 = j + 1 from rfl,
     show j + 1 - 1 = j from rfl]
-  linear_combination (q ^ (2 * j) * (r21a q * bInv q ^ (j + 1 + 1)).trace * q ^ 3 * (q + q⁻¹)) *
-    mul_inv_cancel₀ hq
+  linear_combination (q ^ (2 * j) * (r21aR q * bInv q ^ (j + 1 + 1)).trace * q ^ 3 *
+    (q + Ring.inverse q)) * Ring.mul_inverse_cancel q hq
 
 /-- Characteristic polynomial check: `x = −q³` and `x = q` solve `x² + q(q² − 1)x − q⁴ = 0`. -/
 theorem famMass_char_roots (q : R) :

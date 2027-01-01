@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T23:19:23.783308+00:00",
-  "commitSha": "a49fd942e015b3fb2524b7603537a759f1944bec",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:12.509845+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_generic_stage_t2_identities_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 234,
+  "durationMs": 15,
   "computation": "qou-spectral-action-heat-kernel-exhaustion",
   "scriptFile": "qou_spectral_action_heat_kernel_exhaustion_probe.py",
-  "scriptHash": "c51976b25f51",
-  "scriptCommitSha": "a49fd942e015b3fb2524b7603537a759f1944bec",
+  "scriptHash": "63bd0e9b28ad",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 130,
     "output_dps": 85,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -284,5 +286,8 @@
   "honest_completeness_verdict": {
     "emergent_sm_gr": "Blind Seeley-DeWitt expansion of generic QOU (r_V, r_W=2, N_g, N_H) automatically produces anomaly-free chiral fermions, Einstein-Hilbert gravity, k_Y(r_V)=(r_V+2)/r_V, sin^2 theta_W(r_V)=r_V/(2(r_V+1)), unique color-weak unification g_col^2=g_2^2 iff r_V=3, Higgs quartic lambda_SA(3,3) = 0.17212 (y_nu=0) / 0.12913 (y_nu=y_t, +0.36% from QOU F4 Plancherel 0.12867), and d=5 Weinberg neutrino seesaw M_R ~ 5.95e14 GeV.",
     "unwanted_terms_honestly_flagged": "All 4 unwanted terms are forced algebraically across every QOU rank r_V >= 1: (1) a_0 quartic Lambda_cc (~10^112 overshoot, #21878 OPEN), (2) a_2 quadratic Higgs hierarchy (~10^28) & universal conformal xi = 1/6, (3) a_4 conformal Weyl-squared gravity (alpha_Weyl = -0.290, Stelle ghost m_2 = 3.20e18 GeV, 29 decades below Eot-Wash/MICROSCOPE but a UV ghost requiring QOU lattice regularization), (4) a_6 A_4* e_4 anisotropy (3.3e-29 at LHC, 1.7e-15 at Auger, 5 decades below LIV ceiling)."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates QOU spectral-action heat-kernel exhaustion invariants at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

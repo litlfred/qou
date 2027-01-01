@@ -546,6 +546,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Nuclear Physics B | Choi et al. (1993), *Is CP a Gauge Symmetry?* | arXiv:hep-ph/9205202 |
 | Elsevier | Nuclear Physics B | Khriplovich & Vainshtein (1994), *Infinite renormalization of theta-term and Jarlskog invariant for CP-violation* | arXiv:hep-ph/9308334 |
 | Elsevier | Nuclear Physics B | Seiberg & Witten (1994), *Electric-magnetic duality, monopole condensation, and confinement in N=2 supersymmetric Yang-Mills theory* | None recorded |
+| Elsevier | Nuclear Physics B | Seiberg & Witten (1994), *Electric-magnetic duality, monopole condensation, and confinement in N=2 supersymmetric Yang-Mills theory* | None recorded |
 | Elsevier | Nuclear Physics B | Seiberg & Witten (1994), *Monopoles, duality and chiral symmetry breaking in N=2 supersymmetric QCD* | arXiv:hep-th/9408099v1 |
 | Elsevier | Nuclear Physics B | Fuchs et al. (1996), *A matrix S for all simple current extensions* | arXiv:hep-th/9601078 |
 | Elsevier | Nuclear Physics B | Chetyrkin et al. (1998), *Decoupling relations to O(alphas3) and their connection to low-energy theorems* | arXiv:hep-ph/9708255 |
@@ -1021,8 +1022,10 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Cambridge University Press | Monograph / Book | Condon & Shortley (1935), *The Theory of Atomic Spectra* | None recorded |
 | Cambridge University Press | Monograph / Book | Hardy (1940), *Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work* | None recorded |
 | Cambridge University Press | Monograph / Book | Schrödinger (1950), *Space-Time Structure* | None recorded |
+| Cambridge University Press | Monograph / Book | Kelly (1982), *Basic Concepts of Enriched Category Theory* | None recorded |
 | Cambridge University Press | Monograph / Book | James & Kerber (1984), *The Representation Theory of the Symmetric Group* | None recorded |
 | Cambridge University Press | Monograph / Book | Gonshor (1986), *An Introduction to the Theory of Surreal Numbers* | None recorded |
+| Cambridge University Press | Monograph / Book | Atiyah (1990), *The Geometry and Physics of Knots* | None recorded |
 | Cambridge University Press | Monograph / Book | Humphreys (1990), *Reflection Groups and Coxeter Groups* | None recorded |
 | Cambridge University Press | Monograph / Book | Saffman (1992), *Vortex Dynamics* | None recorded |
 | Cambridge University Press | Monograph / Book | Biggs (1993), *Algebraic Graph Theory* | None recorded |
@@ -1142,6 +1145,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Rogers (1907), *On function sum theorems connected with the series sum xn / n2* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Wedderburn (1908), *On hypercomplex numbers* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Whipple (1917), *A symmetrical relation between Legendre's functions with parameters cosh alpha and coth alpha* | None recorded |
+| Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Hardy & Ramanujan (1918), *Asymptotic formulae in combinatory analysis* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Young (1932), *On Quantitative Substitutional Analysis (Sixth Paper)* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Turing (1936), *On Computable Numbers, with an Application to the Entscheidungsproblem* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Riley (1972), *Parabolic Representations of Knot Groups, I* | None recorded |
@@ -1309,7 +1313,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | International Press of Boston | Journal of Differential Geometry | Beasley & Witten (2005), *Non-abelian localization for Chern-Simons theory* | None recorded |
 | International Press of Boston | Mathematical Research Letters | Etingof & Ostrik (2004), *Module categories over representations of SL\_q(2) and graphs* | arXiv:math/0302130 |
 | International Press of Boston | Mathematical Research Letters | Dolgushev & Rubtsov (2005), *A simple algebraic proof of the algebraic index theorem* | arXiv:math/0408210v3 |
-| International Press of Boston | Mathematical Research Letters | Garoufalidis & Kashaev (2017), *From State Integrals to q-Series* | arXiv:1304.2705 |
+| International Press of Boston | Mathematical Research Letters | Garoufalidis & Kashaev (2017), *From State Integrals to q-Series* | arXiv:1304.2705v1 |
 | International Press of Boston | Pure and Applied Mathematics Quarterly | Ram (2006), *Alcove Walks, Hecke Algebras, Spherical Functions, Crystals and Column Strict Tableaux* | arXiv:math/0601343 |
 | International Press of Boston | Pure and Applied Mathematics Quarterly | Garoufalidis & Kashaev (2023), *The descendant colored Jones polynomials* | None recorded |
 | International Press of Boston | Surveys in Differential Geometry | Sparks (2011), *Sasaki-Einstein Manifolds* | arXiv:1004.2461v2 |
@@ -1509,6 +1513,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Other Commercial & Academic Publishers | Proceedings of the Hyderabad Conference on Algebraic... | Lakshmibai & Seshadri (1991), *Standard monomial theory* | None recorded |
 | Other Commercial & Academic Publishers | Proceedings of the Koninklijke Nederlandse Akademie... | Casimir (1948), *On the attraction between two perfectly conducting plates* | None recorded |
 | Other Commercial & Academic Publishers | Proceedings of the Physico-Mathematical Society of J... | Yukawa (1935), *On the Interaction of Elementary Particles. I* | None recorded |
+| Other Commercial & Academic Publishers | Proceedings of the Third Annual ACM Symposium on The... | Cook (1971), *The complexity of theorem-proving procedures* | None recorded |
 | Other Commercial & Academic Publishers | Pure Mathematical Sciences | Kattan & Singerman (2024), *Hecke--Farey coordinates for Bring's surface* | arXiv:2402.08782v1 |
 | Other Commercial & Academic Publishers | Quantum Groups and Their Applications in Physics (Pr... | Faddeev (1996), *Current-like variables in massive and massless integrable models* | arXiv:hep-th/9408041 |
 | Other Commercial & Academic Publishers | Quantum Information and Computation | Shi (2003), *Both Toffoli and Controlled-NOT need little help to do universal quantum computation* | arXiv:quant-ph/0205115 |

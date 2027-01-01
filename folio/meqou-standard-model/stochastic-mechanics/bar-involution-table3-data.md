@@ -1,7 +1,7 @@
 | Symbol | Reads | Where it appears |
 |---|---|---|
 | $h = q - q^{-1} = h_{1/2}/z$ | Hecke skein parameter | every Hecke skein relation |
-| $h_{1/2} = q^{1/2} - q^{-1/2}$ | half-step Hecke skein | :refterm[quantum group]{#meqou-foundations:quantum-su2} $\mathrm{SU}_q(2)$ |
+| $h_{1/2} = \check{q} - \check{q}^{-1}$ ($\check{q}^2 = q$) | half-step Hecke skein | :refterm[quantum group]{#meqou-foundations:quantum-su2} $\mathrm{SU}_q(2)$ |
 | $\sigma - \sigma^{-1}$ | anti-symmetric crossing pair | skein difference |
 | $q^n - q^{-n}$ | anti-symmetric q-monomial | $[n]_q$'s anti-sym numerator |
 | $\Phi_q(z)$ alone (compact q-Pochhammer) | compact q-dilog | $-737$ MeV mirror-nucleus pathology if used alone |

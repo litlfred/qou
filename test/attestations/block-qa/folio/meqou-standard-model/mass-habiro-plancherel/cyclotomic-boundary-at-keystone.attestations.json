@@ -119,6 +119,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: cyclotomic-boundary-at-keystone.md:8,10,32,37,47,77,83,91 still retains all eight spaced em-dashes in the opening sections, including 'from n=6 \u2014 the same non-holonomicity', 'Status \u2014 three tiers of correlation', and 'expected outcome \u2014 the content is entirely'."
+      },
+      {
+        "field_hash": {
+          "md": "a4424761a631",
+          "ts": "fc354e79a144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Replaced all 8 prose em-dashes across opening sections with parentheses, commas, colons, and semicolons; zero prose em-dashes remain."
       }
     ],
     "trap-triples": [
