@@ -16,10 +16,6 @@ export default algorithm({
     "simmons-duffin2015",
     "goulart-chen2024",
   ],
-  lean: {
-    ref: "qou:QOU.Confinement.CollisionSDP.weak_duality",
-    validation: "not_checked",
-  },
   computation: {
     engine: "python+rust",
     script: "computations/probes/collision_height/collision_height_cut_probe.py",

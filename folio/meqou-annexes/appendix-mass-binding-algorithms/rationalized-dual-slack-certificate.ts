@@ -17,10 +17,6 @@ export default algorithm({
     "goulart-chen2024",
     "dvorak-kolmogorov2024",
   ],
-  lean: {
-    ref: "qou:QOU.MathlibInfra.unique_primal_of_strict_dual_slack",
-    validation: "not_checked",
-  },
   computation: {
     engine: "python+mpmath",
     script:

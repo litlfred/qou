@@ -13,6 +13,9 @@
   "label": "thm:mixture-sdp-weak-duality",
   "kind": "theorem",
   "title": "Weak duality for finite-state mixture semidefinite programs",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-mixture-sdp-weak-duality"
+  ],
   "cites": [
     "references/lasserre2001",
     "references/laurent2003",

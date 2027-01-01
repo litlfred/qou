@@ -13,6 +13,9 @@
   "label": "thm:ordered-field-strict-dual-slack-uniqueness",
   "kind": "theorem",
   "title": "Unique primal optimality under zero duality gap and strict dual slack over an ordered field",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ordered-field-strict-dual-slack-uniqueness"
+  ],
   "cites": [
     "references/farkas1902",
     "references/kantorovich1939",

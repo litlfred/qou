@@ -36,7 +36,6 @@
     "toric-groebner",
     "stoichiometry"
   ],
-  "leanRef": "qou:QOU.MathlibInfra.ConfinementLayerTower.reduced_cost_decomposition",
   "text": "confinement-tower-chamber-gs.md",
   "provenance": "authored"
 }

@@ -11,3 +11,5 @@ $$
 $$
 
 for all Rogers pairs $(x, y) \in (F \setminus \{0, 1\})^2$ with $x \neq y$ \cite{bloch2000,suslin1991}. Then $\mathcal{P}(F)$ is an abelian group carrying a canonical additive surjection $\mathrm{quot} \colon \mathrm{FreeAbelianGroup}(F \setminus \{0, 1\}) \to \mathcal{P}(F)$ that annihilates every Rogers pentagon generator and satisfies the universal property: every additive homomorphism out of $\mathrm{FreeAbelianGroup}(F \setminus \{0, 1\})$ vanishing on all Rogers pentagon generators factors uniquely through $\mathcal{P}(F)$.
+
+The Bloch group $B(F)$ proper is the kernel of $\mathcal{P}(F) \to \Lambda^2 F^\times$, $[z] \mapsto z \wedge (1 - z)$ \cite{suslin1991}; this quotient is its ambient pre-Bloch group, not $B(F)$ itself.

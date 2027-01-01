@@ -9,4 +9,4 @@ $$
   2\,\mathrm{Cl}_2(\theta) - 2\,\mathrm{Cl}_2(\pi - \theta) - \mathrm{Cl}_2(2\theta).
 $$
 
-Hence the unit-circle specialisation of the five-term relation is equivalent to the one-variable duplication formula $\mathrm{Cl}_2(2\theta) = 2\,\mathrm{Cl}_2(\theta) - 2\,\mathrm{Cl}_2(\pi - \theta)$.
+Hence the unit-circle specialisation of the five-term relation is equivalent to the one-variable duplication formula $\mathrm{Cl}_2(2\theta) = 2\,\mathrm{Cl}_2(\theta) - 2\,\mathrm{Cl}_2(\pi - \theta)$, a relation in one angle and not in two or three. The two-parameter relation needs points off the circle and the Bloch--Wigner function.

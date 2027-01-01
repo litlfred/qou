@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.MathlibInfra.unique_primal_of_strict_dual_slack: matches unique optimal primal x = xStar over [Field R] [LinearOrder R] [IsStrictOrderedRing R] from zero duality gap, strict dual slack off i0, and nonzero A k0 i0."
+      },
+      {
+        "field_hash": {
+          "md": "f587f110dc11",
+          "ts": "9d1029e595d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "347134cda499086ef6ffd14a917ee699721cfe8b",
+        "evidence": "Verified moved/extracted Vol 0 statement against source Annex E/F block and Lean ref after move-not-copy conversion (renamedFrom, scope sentences, kind/proof justification, and lean.validation preserved from source)."
       }
     ]
   }

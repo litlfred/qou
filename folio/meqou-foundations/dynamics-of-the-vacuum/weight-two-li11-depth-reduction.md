@@ -18,3 +18,5 @@ $$
 $$
 
 with $2 \cdot \bigl((-1) \wedge (1 - xy)\bigr) = 0$ (exact in $R^\times \wedge_{\mathbb{Z}} R^\times \otimes \mathbb{Q}$).
+
+The convention matters: with the arguments of $\mathrm{Li}_{1,1}$ in the other order the formula is false. Where the first two arguments lie outside the unit disc the series of $\mathrm{Li}_2$ diverges, so the principal branch is required. Item 3 is the ring-level symbol identity: it needs no field, no division beyond the given units, and no analysis.

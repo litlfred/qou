@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-pre-bloch-pentagon-quotient"
   ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-weight-two-li11-depth-reduction"
+  ],
   "cites": [
     "references/gangl2016-weight4",
     "references/goncharov1995",
@@ -29,5 +32,6 @@
   ],
   "leanRef": "qou:QOU.Li11DepthReduction.li11_depth_reduction_full",
   "text": "weight-two-li11-depth-reduction.md",
+  "leanSource": "weight-two-li11-depth-reduction.lean",
   "provenance": "authored"
 }

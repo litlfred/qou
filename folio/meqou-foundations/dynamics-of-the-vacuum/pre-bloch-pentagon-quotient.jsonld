@@ -13,6 +13,9 @@
   "label": "prop:pre-bloch-pentagon-quotient",
   "kind": "proposition",
   "title": "Concrete presentation of the pre-Bloch group $\\mathcal{P}(F)$ by Suslin--Rogers pentagon relations",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-pre-bloch-pentagon-quotient"
+  ],
   "cites": [
     "references/bloch2000",
     "references/suslin1991"
@@ -25,5 +28,6 @@
   ],
   "leanRef": "qou:QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction",
   "text": "pre-bloch-pentagon-quotient.md",
+  "leanSource": "pre-bloch-pentagon-quotient.lean",
   "provenance": "authored"
 }

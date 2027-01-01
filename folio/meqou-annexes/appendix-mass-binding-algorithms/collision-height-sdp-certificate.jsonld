@@ -33,7 +33,6 @@
     "seminormal-congruence",
     "exact-certificate"
   ],
-  "leanRef": "qou:QOU.Confinement.CollisionSDP.weak_duality",
   "text": "collision-height-sdp-certificate.md",
   "provenance": "authored"
 }

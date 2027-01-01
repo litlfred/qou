@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.Core.QStepIdentities.q_step_identities: matches [CommRing R] step identities, bar-involution laws, and bare ratio transformation (-q^3) under q -> q^{-1}."
+      },
+      {
+        "field_hash": {
+          "md": "3cee3331734a",
+          "ts": "d62ec223992d",
+          "lean": "0ef696867469",
+          "lean_statement": "76801b93923d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "347134cda499086ef6ffd14a917ee699721cfe8b",
+        "evidence": "Verified moved/extracted Vol 0 statement against source Annex E/F block and Lean ref after move-not-copy conversion (renamedFrom, scope sentences, kind/proof justification, and lean.validation preserved from source)."
       }
     ]
   }

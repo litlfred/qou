@@ -249,7 +249,6 @@ export default chapter({
         "ground-ring-q-step-identities",
         "ground-ring-q-step-identities-proof",
         "ground-ring-char-p-normalisations",
-        "ground-ring-char-p-normalisations-proof",
         "pre-bloch-pentagon-quotient",
         "pre-bloch-pentagon-quotient-proof",
         "clausen-unit-circle-pentagon",

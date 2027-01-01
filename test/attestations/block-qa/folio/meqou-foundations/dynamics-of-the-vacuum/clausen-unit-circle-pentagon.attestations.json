@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq (and closure_iff): matches unit-circle closure y=x^{-1} and reduction of alternating five-term Cl_2 sum to 2 Cl_2(theta) - 2 Cl_2(pi-theta) - Cl_2(2 theta)."
+      },
+      {
+        "field_hash": {
+          "md": "7d2acc71c792",
+          "ts": "33763df231cf",
+          "lean": "c54ab102c36e",
+          "lean_statement": "69c3814fb5db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a14-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "347134cda499086ef6ffd14a917ee699721cfe8b",
+        "evidence": "Verified moved/extracted Vol 0 statement against source Annex E/F block and Lean ref after move-not-copy conversion (renamedFrom, scope sentences, kind/proof justification, and lean.validation preserved from source)."
       }
     ]
   }

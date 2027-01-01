@@ -13,6 +13,9 @@
   "label": "thm:commutative-ring-reduced-cost-decomposition",
   "kind": "theorem",
   "title": "Reduced-cost decomposition over any commutative ring",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-commutative-ring-reduced-cost-decomposition"
+  ],
   "cites": [
     "references/buchberger2006",
     "references/graver1975",
