@@ -256,6 +256,8 @@ export default chapter({
         "figure-eight-complement",
         "figure-eight-complement-proof",
         "figure-eight-bloch-class",
+        "two-three-move",
+        "whitehead-link-bloch-class",
         "m004-angle-structure-symmetric-optimum",
         "m004-angle-structure-symmetric-optimum-proof",
         "l6a4-angle-structure-symmetric-point",
