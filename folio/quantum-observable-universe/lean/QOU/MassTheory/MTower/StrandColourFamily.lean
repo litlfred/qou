@@ -9,8 +9,9 @@ import Mathlib.Tactic.Ring
 # Which colours are summed: one rule for all degrees leaves two families
 
 **Human statement.** A colour rule gives each shape `λ` a multiplicity `c λ`, the same for strands of
-every degree: the colours of `Y` are `F(Y) = Σ c λ · S_λ Y`. Ask that independent strands have
-independent colours, `F(Y ⊕ L) = F(Y) · F(L)`, for a line `L`. Comparing the terms of degree one in
+every degree: the colours of `Y` are `F(Y) = Σ c λ · S_λ Y`. Ask that the rule be additive inside one
+strand type, `F(Y ⊕ L) = F(Y) · F(L)`, for a line `L`. This is stronger than independence of two
+strands, which are factors of a product and not summands. Comparing the terms of degree one in
 `L` gives `c □ · c μ = Σ c ν`, over the shapes `ν` obtained from `μ` by adding one box. Ask also that
 `Y` itself is counted once, `c □ = 1`.
 
