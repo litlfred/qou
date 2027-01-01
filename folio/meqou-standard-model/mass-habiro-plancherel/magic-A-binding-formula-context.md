@@ -31,18 +31,22 @@ The doubly-magic case is exactly this rectangular-spike limit.
 
 **$\rho_F$ for $^4_2\mathrm{He}$**
 
-The aether-determined prefactor for $^4_2\mathrm{He}$ is
-$\rho_F = 2$, read from the canonical formalism
-entry `2·m_e·4·Vol(L6a4)`. The categorical derivation of the integer
-$2$ — vs. $[2]_q$, $2\cos(\pi/3)$, or another natural candidate — is
-not closed in this conjecture; the value is consumed as an input
+The prefactor for $^4_2\mathrm{He}$ is
+$\rho_F = 2$, entering the doubly-magic expression
+$2\,\mathfrak{m}_e \cdot 4\,\mathrm{Vol}(L6a4)$ (with
+$\mathrm{Vol}(L6a4) = 8G$). The categorical derivation of the integer
+$2$ (as opposed to $[2]_q$, $2\cos(\pi/3)$, or another natural candidate)
+is not closed in this conjecture; the value is consumed as an input
 hypothesis of the
 [doubly-magic light-nucleus binding formula](#conj:magic-A-binding-formula).
 
-**canonical witness**
+**Numerical comparison**
 
-the canonical formalism
-emits a comparison witness showing the alpha-shift vs.
-magic-A predictions side-by-side for $A \in \{2, 3, 4\}$. The
-comparison
-quantifies the 80$\times$ gap closure for $^4_2\mathrm{He}$.
+Comparing the $\alpha_{\mathrm{shift}}$ and doubly-magic predictions
+side by side for $A \in \{2, 3, 4\}$ shows that for $^4_2\mathrm{He}$
+the $\alpha_{\mathrm{shift}}$ path predicts $5.932\;\mathrm{MeV}$ against
+the experimental $28.296\;\mathrm{MeV}$ ($-79.0\%$ relative error),
+whereas the doubly-magic formula with $\rho_F = 2$ predicts
+$29.956\;\mathrm{MeV}$ ($+5.9\%$ relative error), reducing the magnitude
+of the relative error by a factor of $13.5\times$
+($|\mathrm{rel.\;err.}|$: $0.7904 \to 0.0587$).

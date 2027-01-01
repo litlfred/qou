@@ -84,6 +84,8 @@ export default chapter({
         "symmetric-point-channel-collapse-proof",
         "physical-units-gap-linear",
         "physical-units-gap-linear-proof",
+        "generic-qou-discrete-symmetry-cpt-exhaustion",
+        "generic-qou-discrete-symmetry-cpt-exhaustion-proof",
       ],
     }),
 

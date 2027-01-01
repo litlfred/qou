@@ -15,7 +15,7 @@
   "title": "Proof of the explicit length-filtration pages on the cocentre of $H_3(q)$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-spectral-sequence-h3-explicit",
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn"
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn"
   ],
   "text": "spectral-sequence-h3-explicit-proof.md",
   "provenance": "authored"

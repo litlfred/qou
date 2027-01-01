@@ -703,6 +703,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/kashaev-as-archimedean-realization.md:17 still closes 'The fibre functor tau is the exclusive archimedean route.' (and :7 calls the Volume Conjecture 'The Kashaev-Murakami-Murakami theorem confirms...').",
         "notes": "Cold re-review (qou-vstf Batch 14): unsupported 'exclusive archimedean route' claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "c898a562f80c",
+          "ts": "abd7e6ec6680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated kashaev-as-archimedean-realization.md:7,17: fixed Kashaev-Murakami-Murakami volume conjecture mislabelled as a general theorem (citing kashaev1997, murakami-murakami2001) and removed the unproved 'exclusive archimedean route' superlative."
       }
     ],
     "trap-nonspeakable": [

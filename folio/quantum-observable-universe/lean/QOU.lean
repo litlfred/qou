@@ -1932,6 +1932,7 @@ import MathlibExt.Sl2WeightBound
 import MathlibExt.SlicePerturbation
 import MathlibExt.SlotFockTrace
 import MathlibExt.SlotLevelSkewExterior
+import MathlibExt.SlotLevelLogCluster
 import MathlibExt.HeckeLineDegree
 import MathlibExt.VacuumLevelPolynomial
 import MathlibExt.SmallCentredSimplex
@@ -4520,8 +4521,10 @@ import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
+import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
 import QOU.Electromagnetism.StarPlaquetteField
+import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
@@ -5965,6 +5968,8 @@ import QOU.Nuclear.QuantumTraceFamilyCoth
 import QOU.Nuclear.QuantumTwoIdentity
 import QOU.Nuclear.QuarkWeightTrace
 import QOU.Nuclear.QuartetFromRankTwo
+import QOU.Nuclear.QuartetBondSumHalf
+import QOU.Nuclear.QuartetCellShareInvariant
 import QOU.Nuclear.QuartetK4Share
 import QOU.Nuclear.QuartetLoopHalf
 import QOU.Nuclear.QuartetSingletClosure
@@ -16735,6 +16740,7 @@ import MathlibExt.BringSchottkyPolynomial
 import MathlibExt.BringTessellationCentres
 import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
+import MathlibExt.BraidedExteriorSelfDual
 import MathlibExt.NormalizerQuotient
 import MathlibExt.LinearTensorCategory
 import MathlibExt.LinearTensorFibre

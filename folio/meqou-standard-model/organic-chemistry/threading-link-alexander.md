@@ -7,7 +7,7 @@ $$
   \bigl(t^{1/2} - t^{-1/2}\bigr) \, \frac{t^m - t^{-m}}{t - t^{-1}}.
 $$
 
-This is [the Alexander polynomial of $T(2, 2m)$](#prop:one-variable-alexander-torus-links), $(1 - t)(1 + t^2 + \cdots + t^{2m-2})$, times $-t^{1/2 - m}$. Like every link with two or more components, it vanishes at $t = 1$.
+This is [the Alexander polynomial of $T(2, 2m)$](#meqou-foundations:prop:one-variable-alexander-torus), $(1 - t)(1 + t^2 + \cdots + t^{2m-2})$, times $-t^{1/2 - m}$. Like every link with two or more components, it vanishes at $t = 1$.
 
 **Reduced Alexander polynomial.**
 Dividing out the factor $t^{1/2} - t^{-1/2}$ gives the reduced polynomial

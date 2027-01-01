@@ -316,6 +316,7 @@ export default chapter({
         "hausdorff-dimension-recurrence-table3-data",
         "gravity-trace-equation-dim3",
         "gravity-trace-equation-dim3-proof",
+        "general-tower-riemann-weyl-lovelock-exhaustion-comparison",
         "acoustic-gravitational-emergence",
         "acoustic-horizon-conditions",
         "acoustic-horizon-thermodynamics",
