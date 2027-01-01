@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:59Z
-updated_at: 2026-12-31T22:50:00Z
+updated_at: 2027-01-01T03:30:00Z
 parent: qou-qrrb
 targets:
     - 'rem:tv-rt-string-net-root-of-unity-only'
@@ -35,3 +35,16 @@ Still open:
 - Nearest prior probe: computations/probes/tv_log_bridge (bean qou-k0za): log|TV| at spin-1 labels does not derive the cell weights. Vol(4_1) is proved in the corpus as a double Jackson sum (cone-sum-figure-eight-volume), not as a 6j state sum.
 
 Next step needs an owner decision (content change); question sent to the coordinator 2026-12-31. No Lean and no probe started.
+
+## 2027-01-01 03:30Z: owner ruling B carried out
+
+Owner cards (relayed, ledger row in docs/coordination/owner-rulings.md, 2026-12-31): "B Show, and test q0"; then "A Approve, standard sum (Recommended)".
+
+1. The page: PR https://github.com/litlfred/qou/pull/22317, READY at 8e004536ea050316c3c12f3e67be411bdbba4b77. Two remarks, rem:six-j-hyperbolic-asymptotics-real-q (Taylor-Woodward 9.0.6 corrected) and rem:six-j-volume-root-of-unity (Costantino 1.2), each with its regime, linked from rem:tv-rt-string-net-root-of-unity-only. Text approved by the owner as sent.
+2. The test: PR https://github.com/litlfred/qou/pull/22374 (draft until the strangler diff is back), head 575c092a99e063aaaf518f864190067c2ac2cdf4, branch claude/xg15-tv-figure-eight-convergence. Register computations/probes/sixj/tv_figure_eight_register.md.
+   - RESULT: the Turaev-Viro-type state sum on the two-tetrahedron figure-eight complement DIVERGES at q0. Summand T(a,b) = [a+1][b+1]{a a b; a b b}^2 >= 0 (a, b even by admissibility); its leading exponent is -4(n-m)^2 for a = 2m, b = 2n, zero on the diagonal; lim T(2m,2m) = L(q) = ((p;p)_inf K(p))^2, p = q^-2, K(p) = sum_j (-1)^j p^{j(3j+1)/2}/(p;p)_j^3. At q0 = 1.10997858...: K = -116.2100844830..., certified tail <= 1.2e-53, L = 0.0588942281...; T from the definition agrees to 35 digits at m = 400.
+   - DISCLOSED: the first registered check C1 (|T/L - 1| < p^{m/2}, m = 10..30) FAILED at q = 3/2 for m = 10 (0.0207 against 0.0173). Amendment 1 registered before any per-m value was seen; its check C1' passes (errors fall at rate p^m). The verdict rests on the amended check.
+   - Not formalised in Lean. No volume computed or compared. K has a zero between q = 3/2 and q = 2; at a zero the argument says nothing.
+   - Run needs mpmath and python-flint (qou_substrate.constants.q_at needs both).
+
+Open after this: whether the paper should state the divergence (a result block would need a proof of the limit, at least narrative, ideally Lean), and whether any regularised or differently weighted sum is wanted. Both are owner decisions; nothing started.
