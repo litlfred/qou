@@ -113,3 +113,24 @@ machine-checked. The divergence is of this state sum with these weights (unitary
 edge, no vertex factor) at real q > 1 with K(q⁻²) ≠ 0. K has zeros for some q (it changes sign between q = 2,
 where K > 0, and q = 3/2, where K < 0); at such a q the diagonal terms tend to 0 and this argument says
 nothing. Nothing here concerns Vol(4₁), and no comparison with it was made.
+
+## Amendment 2 (2027-01-01, after the second run; tooling only)
+
+The repo's `nonexact-compute` ratchet counts a hand-set working precision as non-exact compute (2 hits in the
+probe), and asks for a rational interval with a proved remainder. The probe is therefore rewritten in exact
+rational arithmetic. Fixed now, before the rewritten probe runs:
+
+- K(p) is enclosed by consecutive partial sums once the terms decrease (ratio t_{j+1}/t_j = p^{3j+2}/(1−p^{j+1})³
+  < 1 and decreasing in j), and (p;p)_∞ by P_N (1 − p^{N+1}/(1−p)) ≤ (p;p)_∞ ≤ P_N with P_N = Π_{k≤N}(1−p^k).
+  Both remainders are proved, so L(q) gets a rational interval [L⁻, L⁺].
+- C1 and C1′ keep their rules, with e_m replaced by its upper bound max(|T/L⁻ − 1|, |T/L⁺ − 1|); T(2m,2m) is an
+  exact rational as before. The C1 failure on record is not revisited.
+- C2: q₀ is taken as the rational interval [r − 10⁻⁵⁰, r + 10⁻⁵⁰], r the value returned by
+  `qou_substrate.constants.q_at(60)` converted exactly. That the helper is accurate to 50 digits is the repo's
+  claim and is not proved here. Every term of K is increasing in p, so K over the interval is enclosed by
+  evaluating even terms and odd terms at the two ends. Verdict rule unchanged: DIVERGES iff the enclosure of
+  K excludes 0. T(2m,2m) from the definition is now computed exactly at the rational q = r for m ≤ 30 only
+  (the mpmath run to m = 400 stays on record in `tv_figure_eight_probe_run2.out.txt`).
+- Added, as asked by the coordinator ("say where K vanishes"): a sign table of K(p) on p = k/64, 1 ≤ k ≤ 62,
+  each sign certified by the enclosure, and the brackets where the sign changes. This locates zeros between
+  grid points; it does not prove there are no others. It is descriptive and changes no verdict.
