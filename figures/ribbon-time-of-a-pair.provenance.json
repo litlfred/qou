@@ -26,7 +26,7 @@
     "ref": "sim:tetra-ribbons",
     "title": "Braids as ribbons on tetrahedra",
     "path": "simulators/tetra_ribbons.html",
-    "commit": "7197b3b7161226569655f621ba9f2eea4f84896d",
+    "commit": "3368de99ef1e072e250e3aa4e94ef96dceec0faf",
     "uncommittedChanges": [],
     "files": {
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
@@ -36,7 +36,7 @@
       "simulators/lib/qou-ui.css": "aaae92999b01f75e77599991e3d658436b82b278ce154255417548bf73f516c9",
       "simulators/lib/tetra-ribbons-cards.js": "7c109b85fca7b208fea2cd76dff5e4705a455ccbea483ce30c399ff73c871467",
       "simulators/lib/tetra-ribbons.js": "c2691c32f182e006ebf0657eab7dd4ac5b004d6dbb37dbf2e2426fea39391b6e",
-      "simulators/tetra_ribbons.html": "64a7bf9af20414751688f7c35ae252ef2d164ce4a605380c3fd3823c1807e3d3"
+      "simulators/tetra_ribbons.html": "37ea6357cf0e974696d8a616c6ceff135a8108f9c0e142fe696d710c56b8e42c"
     },
     "engine": "JavaScript in the page (words and signs exact, coordinates floating point)"
   },
@@ -57,10 +57,10 @@
     "path": "figures/ribbon-time-of-a-pair.svg",
     "mime": "image/svg+xml",
     "pdf": "figures/ribbon-time-of-a-pair.pdf",
-    "sha256": "5c08cc4aaa7b2e6f9056012d7aec55f4f3a574a6d76e199467dbdabdb81f4af1"
+    "sha256": "65f9fd7ea89b36152cd60f84d814da48d1522b7c1965310778bbba44a53eb00c"
   },
   "sceneUrl": "simulators/tetra_ribbons.html?card=time-of-a-pair",
-  "generatedAt": "2027-01-01T22:33:34Z",
+  "generatedAt": "2027-01-01T22:46:10Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
-  "generatedWith": "Generated with: Braids as ribbons on tetrahedra (sim:tetra-ribbons), view time-of-a-pair, card = time-of-a-pair; simulators/tetra_ribbons.html at 7197b3b (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 5c08cc4aaa7b; 2027-01-01."
+  "generatedWith": "Generated with: Braids as ribbons on tetrahedra (sim:tetra-ribbons), view time-of-a-pair, card = time-of-a-pair; simulators/tetra_ribbons.html at 3368de9 (JavaScript in the page (words and signs exact, coordinates floating point)); no random seed; output sha256 65f9fd7ea89b; 2027-01-01."
 }
