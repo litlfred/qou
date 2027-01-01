@@ -5,6 +5,7 @@ export default prose({
   title: "Strong coupling upward confinement flow",
   uses: [
     "prop:exact-two-loop-qcd-upward-compression",
+    "prop:strong-scale-one-free-number",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

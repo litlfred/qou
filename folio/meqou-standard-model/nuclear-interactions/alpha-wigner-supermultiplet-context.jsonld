@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/rem-wigner-np-pairing"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-wigner-su4-from-spin-isospin",
+  "interprets": "papers/meqou-standard-model/blocks/prop-spin-isospin-group-in-su4",
   "cites": [
     "references/wigner1937",
     "references/satula1997"

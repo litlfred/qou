@@ -142,6 +142,29 @@ Two statements elsewhere changed with it:
 The production arm of the scorecard does not use this shell term and does not change. `tf-cg-half-twist-k2-ladder-unification` fails four of its own checks with
 the old table too; it was stale before this repair and is left as it is.
 
+### Rows that read the shell term through other scripts or saved tables
+
+These were missed in the first pass. They load the shell term by file path, or read a saved table that holds its old values.
+
+| Scored row, mean error of the binding | Before | After |
+|---|---|---|
+| One density | 15.92 % | 16.45 % |
+| One density with octahedra | 7.90 % | 8.28 % |
+| One density with octahedra, TF edges | 4.77 % | 5.11 % |
+| The same with the Pauli ladder | 7.21 % | 7.78 % |
+| Ladder plus edge share | 2.98 % | 3.27 % |
+| One-cell edge share | 2.91 % | 3.22 % |
+| Turnback bulk share | 2.89 % | 3.20 % |
+| Unknown-mechanism bulk share | 2.91 % | 3.22 % |
+| Projector share | 34.00 % | 34.40 % |
+| Two-ended projector share | 6.68 % | 7.09 % |
+| Quartet cell, law H / law L2 | 2.58 / 2.09 % | 2.66 / 2.04 % |
+| Closed-loop quartet cell, law H / law L2 | 2.92 / 2.01 % | 3.05 / 2.02 % |
+
+- The two octahedral rows were also out of date before the repair: part of their change comes from earlier changes of the mass table.
+- The edge-share and quartet rows read `binding_error_budget/rows_cache.json`, a saved table from an older production base. Only its shell values were recomputed
+  (`refresh_shell.py`), at the same pre-shell binding. Its strong and Coulomb parts are still the older ones, as before.
+
 ## 5. Literature
 
 - V. M. Strutinsky, Nucl. Phys. A 95 (1967) 420 and A 122 (1968) 1: the smoothing. Order and width are set there by a plateau, that is, by looking at the result.

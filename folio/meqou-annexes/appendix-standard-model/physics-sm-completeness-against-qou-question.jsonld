@@ -14,13 +14,13 @@
   "kind": "conjecture",
   "title": "Completeness of the Standard Model against the exhausted operator algebra",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful",
     "papers/meqou-annexes/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
     "papers/meqou-annexes/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
-    "papers/meqou-annexes/blocks/conj-gauge-hecke-realization",
+    "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization",
     "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
     "papers/meqou-annexes/blocks/prop-balanced-writhe-neutral-state-low-strands"
   ],

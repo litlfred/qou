@@ -32,7 +32,7 @@ $Y_s = w^2/4$ passes the proton–neutron test. What does force a second
 invariant is the charge side. The quark charges are not a function of the
 writhe (the anti-up and down crossings share the writhe $-1$ but carry
 $-\tfrac{2}{3}$ and $-\tfrac{1}{3}$; see [the Coulomb-charge
-definition](#def:coulomb-charge)), and if both $Q$ and $I_3$ were
+definition](#meqou-foundations:def:writhe-character)), and if both $Q$ and $I_3$ were
 functions of the writhe then so would be $Y_s = 2(Q - I_3)$. Since $I_3$ is
 read here as the writhe coordinate, a hypercharge independent of the
 writhe requires a charge $Q$ that is not the halved writhe. The framework
@@ -54,7 +54,7 @@ where $T(t)/3$ is the colour-tube charge quantum of the quark picture
 Gell-Mann--Nishijima relation holds by construction *if and only if*
 $Q_{\mathrm{twist}} = Q$ against an independently derived electric charge
 $Q$, a falsifiable consistency condition. The halved
-writhe of [the Coulomb-charge definition](#def:coulomb-charge) cannot play
+writhe of [the Coulomb-charge definition](#meqou-foundations:def:writhe-character) cannot play
 that role, since it is not the electric charge, so the condition has no
 derived right-hand side yet.
 
