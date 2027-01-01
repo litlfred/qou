@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prose-intro-coulomb-isospin-tensor",
+  "@id": "papers/meqou-standard-model/blocks/prose-intro-coulomb-isospin-tensor",
   "@type": [
     "folio-assistant-core:Prose",
     "doco:Section"

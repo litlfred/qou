@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-charged-shells-shape-factor",
+  "@id": "papers/meqou-standard-model/blocks/prf-charged-shells-shape-factor",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof: The shape factor of concentric charged shells does not change under dilations",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-charged-shells-shape-factor"
+    "papers/meqou-standard-model/blocks/prop-charged-shells-shape-factor"
   ],
   "leanRef": "qou:QOU.Nuclear.CoulombShell.shapeFactorSq_dilate",
   "text": "charged-shells-shape-factor-proof.md",

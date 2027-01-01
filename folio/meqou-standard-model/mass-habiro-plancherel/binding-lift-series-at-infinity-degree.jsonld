@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-binding-lift-series-at-infinity-degree",
+  "@id": "papers/meqou-standard-model/blocks/prop-binding-lift-series-at-infinity-degree",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,10 +14,10 @@
   "kind": "proposition",
   "title": "A formal series at infinity for the binding q-lift operator, and its degrees",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-binding-genfun-qdifference"
+    "papers/meqou-standard-model/blocks/prop-binding-genfun-qdifference"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-binding-lift-series-at-infinity-degree"
+    "papers/meqou-standard-model/blocks/prf-binding-lift-series-at-infinity-degree"
   ],
   "tags": [
     "q-difference",

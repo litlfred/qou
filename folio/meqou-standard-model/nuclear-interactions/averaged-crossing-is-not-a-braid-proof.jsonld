@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-averaged-crossing-is-not-a-braid",
+  "@id": "papers/meqou-standard-model/blocks/prf-averaged-crossing-is-not-a-braid",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof: The mean of a crossing and its inverse is not a braid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-averaged-crossing-is-not-a-braid"
+    "papers/meqou-standard-model/blocks/prop-averaged-crossing-is-not-a-braid"
   ],
   "leanRef": "qou:QOU.Nuclear.EpCanonicalB3HeckeObstruction.no_hom_maps_averaged_to_braid_image",
   "text": "averaged-crossing-is-not-a-braid-proof.md",

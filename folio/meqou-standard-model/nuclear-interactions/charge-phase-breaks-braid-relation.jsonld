@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-charge-phase-breaks-braid-relation",
+  "@id": "papers/meqou-standard-model/blocks/prop-charge-phase-breaks-braid-relation",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,10 +14,10 @@
   "kind": "proposition",
   "title": "A charge phase on the strands breaks the braid relation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-jimbo-braiding-commutes-with-coproducts"
+    "papers/meqou-foundations/blocks/prop-jimbo-braiding-commutes-with-coproducts"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-charge-phase-breaks-braid-relation"
+    "papers/meqou-standard-model/blocks/prf-charge-phase-breaks-braid-relation"
   ],
   "cites": [
     "references/jimbo1986"

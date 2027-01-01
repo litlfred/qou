@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-chain-cumulants-no-surface-term",
+  "@id": "papers/meqou-standard-model/blocks/prf-chain-cumulants-no-surface-term",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof: The cumulants of a chain of crossings have no surface term",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-chain-cumulants-no-surface-term"
+    "papers/meqou-standard-model/blocks/prop-chain-cumulants-no-surface-term"
   ],
   "leanRef": "qou:QOU.Nuclear.TransferMatrixNoSurfaceTerm.cumulantSum_affine",
   "text": "chain-cumulants-no-surface-term-proof.md",

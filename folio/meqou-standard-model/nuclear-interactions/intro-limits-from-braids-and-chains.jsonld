@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prose-intro-limits-from-braids-and-chains",
+  "@id": "papers/meqou-standard-model/blocks/prose-intro-limits-from-braids-and-chains",
   "@type": [
     "folio-assistant-core:Prose",
     "doco:Section"

@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-tensor-force-misses-spin-singlet",
+  "@id": "papers/meqou-standard-model/blocks/prf-tensor-force-misses-spin-singlet",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof: The tensor force does not act on the spin singlet and lowers the lowest triplet state",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-tensor-force-misses-spin-singlet"
+    "papers/meqou-standard-model/blocks/prop-tensor-force-misses-spin-singlet"
   ],
   "leanRef": "qou:QOU.QBeta.TensorCouplingSinglet.tensorOp_mulVec_singlet",
   "text": "tensor-force-misses-spin-singlet-proof.md",

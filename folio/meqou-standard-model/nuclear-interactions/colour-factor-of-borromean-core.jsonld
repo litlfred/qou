@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-colour-factor-of-borromean-core",
+  "@id": "papers/meqou-standard-model/blocks/prop-colour-factor-of-borromean-core",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,11 +14,11 @@
   "kind": "proposition",
   "title": "The normalised colour trace of the Borromean core",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace",
-    "papers/quantum-observable-universe/blocks/prop-colour-factor-nucleon-blind"
+    "papers/meqou-standard-model/blocks/prop-nucleon-word-sector-trace",
+    "papers/meqou-standard-model/blocks/prop-colour-factor-nucleon-blind"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-colour-factor-of-borromean-core"
+    "papers/meqou-standard-model/blocks/prf-colour-factor-of-borromean-core"
   ],
   "tags": [
     "colour",

@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-odd-even-difference-misses-parity-term",
+  "@id": "papers/meqou-standard-model/blocks/prop-odd-even-difference-misses-parity-term",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,11 +14,11 @@
   "kind": "proposition",
   "title": "The odd–even difference of the three-point gap does not contain the parity term",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-level-filling-symmetry-energy",
-    "papers/quantum-observable-universe/blocks/prop-quasi-spin-pairing-gap"
+    "papers/meqou-standard-model/blocks/prop-level-filling-symmetry-energy",
+    "papers/meqou-standard-model/blocks/prop-quasi-spin-pairing-gap"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-odd-even-difference-misses-parity-term"
+    "papers/meqou-standard-model/blocks/prf-odd-even-difference-misses-parity-term"
   ],
   "cites": [
     "references/satula-dobaczewski-nazarewicz1998"

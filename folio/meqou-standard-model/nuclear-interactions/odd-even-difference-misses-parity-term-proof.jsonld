@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-odd-even-difference-misses-parity-term",
+  "@id": "papers/meqou-standard-model/blocks/prf-odd-even-difference-misses-parity-term",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof: The odd–even difference of the three-point gap does not contain the parity term",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-odd-even-difference-misses-parity-term"
+    "papers/meqou-standard-model/blocks/prop-odd-even-difference-misses-parity-term"
   ],
   "leanRef": "qou:QOU.Nuclear.OddEvenSignatureCurvature.sig_decomposition",
   "text": "odd-even-difference-misses-parity-term-proof.md",

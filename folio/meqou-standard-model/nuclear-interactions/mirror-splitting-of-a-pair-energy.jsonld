@@ -5,7 +5,7 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-mirror-splitting-of-a-pair-energy",
+  "@id": "papers/meqou-standard-model/blocks/prop-mirror-splitting-of-a-pair-energy",
   "@type": [
     "folio-assistant-sci:Proposition",
     "doco:Section"
@@ -14,10 +14,10 @@
   "kind": "proposition",
   "title": "The mirror difference of a pair energy is linear in the charge",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-quark-charge-pairs-isobaric-line"
+    "papers/meqou-standard-model/blocks/prop-quark-charge-pairs-isobaric-line"
   ],
   "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-mirror-splitting-of-a-pair-energy"
+    "papers/meqou-standard-model/blocks/prf-mirror-splitting-of-a-pair-energy"
   ],
   "tags": [
     "mirror-nuclei",
