@@ -22,7 +22,8 @@ from memory, as stated), **open**.
    twisted forms are further examples.
 3. **What does force `SL_k`:** two eigenvalues of the crossing, a trivial top exterior power with nothing above it,
    and a `q²` that is not a root of unity. Then the strand has the representation category of quantum `SL_k`.
-   The conditions S0 of `def:standard-model` (Hecke and elementary) imply these. Neither of the two can be dropped.
+   The conditions of `def:standard-model` (Hecke and elementary) imply these. In this audit "S0" means both, although on the page "elementary" stands
+   in the sentence before the clause labelled S0. Neither of the two can be dropped.
 4. **Even then, for `k ≥ 3` the form in coordinates is not unique.** The category is that of `SL_k`; the fibre can be a
    twisted one.
 
@@ -139,7 +140,7 @@ New here: N1, W0, W1, Time and Frame, so that question is answered (by hand); Le
 
 *A sentence on that page does not fit this example.* The row says that the elliptic strand breaks two clauses of S0, one being that "the crossing of `W` no longer has two
 eigenvalues", and that the exclusion "is a consequence of its clause on two eigenvalues". The crossing above has two eigenvalues, and `[2] = 2`, `[3] = 3` at `q = 1`
-are units when 6 is. So it is a Hecke strand by `def:hecke-strand`. **S0 still excludes it, but by "elementary", not by the two eigenvalues.** I do not know which
+are units when 6 is. So it is a Hecke strand by `def:hecke-strand`. **The definition still excludes it, but by "elementary", not by the two eigenvalues.** The clause labelled S0 alone does not. I do not know which
 crossing was used in the check of 2026-12-29. `sm-axioms-account`, "What the two eigenvalues exclude", has the same gap.
 
 **B. Quantum orthogonal groups.** Take the vector strand of `SO_q(N)`, with `q²` not a root of unity. Its crossing has the eigenvalues
