@@ -38,7 +38,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Particle notation | [sec:particle-knot-notation](#meqou-standard-model:sec:particle-knot-notation) | [Particles](#meqou-standard-model:chap:particles-defined) |
 | Physics notation and bra–ket slot operators | [prose:intro-physics-notation-translation](#meqou-standard-model:prose:intro-physics-notation-translation) | [Particles](#meqou-standard-model:chap:particles-defined) |
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#meqou-standard-model:rem:jet-prefix-gb-filtration-evidence) | [Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower](#meqou-standard-model:chap:mass-habiro-plancherel) |
-| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
+| Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 \cite{ame2020} cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Transfer Matrices, Interaction Matrices and Pauli Witnesses](#app:transfer-matrices) |
 
 ### Volume 3: Empirics
