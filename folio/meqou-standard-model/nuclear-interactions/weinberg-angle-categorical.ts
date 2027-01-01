@@ -21,7 +21,7 @@ export default remark({
     "reading",
     "tier-a",
   ],
-  uses: ["def:coulomb-charge", "rem:flavor-charge-assignments", "def:nuclear-isospin"],
+  uses: ["meqou-foundations:def:writhe-character", "rem:flavor-charge-assignments", "def:nuclear-isospin"],
   authorNotes: [
     { kind: "status", date: "2027-01-01", body: "Relabelled from conjecture to remark by the Jan 1 one-rule sort (owner card tap 2027-01-01 20:19:14Z, \"Yes, all four\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMS9zJpGnE5J4dB2HqDkxk2X): the block defines cot theta_W as a trace ratio, which collapses to q^-4 for single-generator projectors (Lean trB_eq_q4_trW), a negative result; an unfitted categorical theta_W is an open problem, not a statement with a truth value. No number changed. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-b9cj-cj04-cj06/." },
     { kind: "status", date: "2026-12-25", body: "Hypercharge convention (owner card 2026-12-25, \"Q = T₃ + Y everywhere\"; docs/audits/2026-12-25-hypercharge-pdg-convention.md). Neutral exchange was g'^2 (Y/2)(Y'/2) with Q = T_3 + Y/2; now g'^2 YY' with Q = T_3 + Y." },

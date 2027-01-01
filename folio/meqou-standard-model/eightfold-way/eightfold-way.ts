@@ -181,6 +181,7 @@ export default chapter({
         "nucleon-q-tensor-element-proof",
         "shared-spin-isospin-element",
         "shared-g-within-large-nc-band",
+        "shared-g-within-large-nc-band-proof",
         "magnetic-axial-joint-closure",
         "magnetic-axial-g-tension",
         "nonet-annular-singlet-and-borromean-discharge",

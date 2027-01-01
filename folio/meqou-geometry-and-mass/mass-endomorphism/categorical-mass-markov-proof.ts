@@ -19,6 +19,7 @@ export default proof({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "note", date: "2027-01-01", body: "The vanishing and the non-vanishing of the weights are cited from the Jones-Markov theorem, in place of the content product; the Lean proof still uses the content product (ocneanuWeight_conventionD_eq_zero_of_three_rows) (owner card 2027-01-01, option \"A Start now (Recommended)\"; proposal docs/audits/2027-01-01-schur-weyl-consolidation-proposal.md; bean qou-ptel). Statement and Lean reference unchanged." },
     { kind: "note", date: "2026-12-11", body: "The paragraph proving braid-class invariance of the framing-corrected value moved with that claim to rem:categorical-mass-markov-framing (owner standing rule 2026-12-11, rule 3); the proof now covers exactly the three items of categorical_mass_markov." },
     {
       kind: "note",

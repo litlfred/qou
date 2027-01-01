@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "myers1980",
+  "type": "article-journal",
+  "title": "Droplet-model theory of the neutron skin",
+  "author": [
+    {
+      "family": "Myers",
+      "given": "W.D."
+    },
+    {
+      "family": "Swiatecki",
+      "given": "W.J."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "336",
+  "issue": "2",
+  "page": "267-278",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1016/0375-9474(80)90623-5",
+  "note": "Checked against Crossref (doi:10.1016/0375-9474(80)90623-5) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

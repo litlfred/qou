@@ -43,12 +43,12 @@
     "beta_1013_topological_weld_median_err_pct": "9.7454128787877639990",
     "beta_6_emitter_behrens_buhring_q3d_median_abs_dex": "1.0666081934784950774",
     "beta_6_emitter_behrens_buhring_qexp_median_abs_dex": "0.29324439883162811733",
-    "beta_composite_headline_pauli_median_err_pct": "57.154445000000000000",
+    "beta_composite_headline_pauli_median_err_pct": "56.617815000000000000",
     "beta_composite_lattice_median_err_pct": "59.344229929654329120",
-    "beta_composite_median_err_pct": "122.07631197200000000",
+    "beta_composite_median_err_pct": "194.46845150600000000",
     "beta_composite_n": 1009,
-    "beta_composite_pauli_pairing_median_err_pct": "55.037857000000000000",
-    "beta_composite_shared_a_jm4_spliced_mean_err_keV": "596.37901229102496463",
+    "beta_composite_pauli_pairing_median_err_pct": "53.487473000000000000",
+    "beta_composite_shared_a_jm4_spliced_mean_err_keV": "596.37901229120854815",
     "beta_composite_shared_a_wigner_tfs_median_err_pct": "9.9859438477170899733",
     "beta_composite_signed_gm_spin_median_abs_keV": "435.99852072808874630",
     "beta_composite_signed_gm_spin_median_err_pct": "9.7273140361571491088",
@@ -61,7 +61,7 @@
     "binding_2542_wave2_arm3_median_err_pct": "0.11455862563979703468",
     "binding_2542_wave2_arm4_median_err_pct": "0.18230966240111021263",
     "binding_2548_pauli_core_blocking_median_err_pct": "0.55588798179533162252",
-    "binding_2548_topological_weld_mean_err_pct": "1.1311732554118188842",
+    "binding_2548_topological_weld_mean_err_pct": "1.1311732554116123722",
     "binding_2548_topological_weld_median_err_pct": "0.56040300849862509290",
     "binding_2548_wave2_arm3_median_err_pct": "0.11469162128103099749",
     "binding_3d_mean_err_pct": "7.5973132709116188647",
@@ -220,11 +220,6 @@
     "m_tau_over_m_e_pull": "0.92307137336100000000",
     "m_tau_over_m_e_pull_pdg2024": "0.43744070582000000000",
     "m_tau_over_m_e_rel_ppm": "61.056190091832449936",
-    "mb_msbar_twostage_sweedler_kH2_GeV": "4.1757929983517397933",
-    "mb_msbar_twostage_sweedler_kH2_rel_pct": "-0.17229265236098988131",
-    "mb_msbar_twostage_sweedler_kH2_sigma": "1.0295716640371723907",
-    "mb_twostage_sweedler_4loop_GeV": "4.1757929983517397933",
-    "mb_twostage_sweedler_4loop_sigma": "-1.0295700000000000000",
     "mirror_37_canted_rmf_coulomb_median_err_pct": "4.2326711305230659798",
     "mirror_37_wave2_arm3_coulomb_median_err_pct": "3.7262704364048124670",
     "mission8_binding_2542_median_pct": "0.094059294939335249193",
@@ -383,7 +378,7 @@
     "tritium_T_half_D_only_rel_err_pct": "0.18275221000000000000",
     "triton_halflife_hall_post_mec_rel_pct": "0.32648037615931958957",
     "u238_qalpha_hartree_tfs_tietz_rel_pct": "0.42773663201787021913",
-    "u238_wkb_hartree_tfs_tietz_dex": "-0.14149966413500560139",
+    "u238_wkb_hartree_tfs_tietz_dex": "-0.082492844977203750139",
     "v_weak_custodial_sigma_minus_1_err_ppb": "29.220975527861108343",
     "v_weak_custodial_sigma_minus_1_pred_GeV": "246.21964359935898771",
     "v_weak_custodial_sigma_minus_1_sigma": "0.11360907816306151110",
@@ -396,9 +391,9 @@
     "wave3_quadrupole_14_BE2_median_err_pct": "13.820203886000000000",
     "wave3_quadrupole_14_Grodzins_median_err_pct": "4.9117219726600000000",
     "wave3_quadrupole_14_beta2_median_err_pct": "7.0427830661700000000",
-    "wkb_6_emitter_hartree_tfs_tietz_median_abs_dex": "0.78973183942364176149",
+    "wkb_6_emitter_hartree_tfs_tietz_median_abs_dex": "0.68735449433029624241",
     "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": "0.53631931121067654204",
-    "wkb_6_emitter_octupole_y40_median_abs_dex": "0.82956604396117707058",
+    "wkb_6_emitter_octupole_y40_median_abs_dex": "0.69213404642535884165",
     "zpole_sin2_theta_eff_l_world_sigma": "0.060727159731800000000"
   },
   "estimateStatus": {
@@ -440,7 +435,7 @@
         "pull_sigma": null
       },
       "delta_m_np": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "45376.5109"
       },
@@ -500,7 +495,7 @@
         "pull_sigma": "9.7025"
       },
       "m_n": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "35923.0767"
       },
@@ -523,11 +518,6 @@
         "derivation_status": "selected",
         "agreement": "within-1-sigma",
         "pull_sigma": "0.9231"
-      },
-      "mb_twostage_sweedler": {
-        "derivation_status": "conditional",
-        "agreement": "within-3-sigma",
-        "pull_sigma": "1.0296"
       },
       "mk_over_mpi": {
         "derivation_status": "selected",

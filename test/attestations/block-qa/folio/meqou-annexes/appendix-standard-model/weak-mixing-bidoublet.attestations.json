@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "26ec06cced3f",
+          "ts": "59e3dade7e4f",
+          "lean": "ec1abda83aaa",
+          "lean_statement": "345b3404118b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ]
   }

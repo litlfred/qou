@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-q-hook-product-divides-q-factorial",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-hook-product-divides-q-factorial",
+  "kind": "proposition",
+  "title": "The $q$-dimension of a partition is a polynomial with integer coefficients",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-hook-product-divides-q-factorial"
+  ],
+  "cites": [
+    "references/stanley1999"
+  ],
+  "tags": [
+    "partition",
+    "hook-length",
+    "q-dimension",
+    "cyclotomic",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.Mass.StaircaseMinimisers.hookProd_dvd_qfact",
+  "text": "q-hook-product-divides-q-factorial.md",
+  "provenance": "authored"
+}

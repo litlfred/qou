@@ -4,6 +4,7 @@ export default proof({
   label: "prf:vol-through-tau",
   title: "Proof of the factorisation of the knot volume through the fibre functor",
   uses: [
+    "thm:volume-conjecture-well-posed",
     "prop:vol-through-tau",
     "conj:kashaev-volume-conjecture",
     "def:archimedean-realization-functor",

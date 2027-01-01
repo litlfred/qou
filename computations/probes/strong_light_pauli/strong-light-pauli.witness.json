@@ -1,23 +1,23 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:43:45.086043+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T21:35:27.802666+00:00",
+  "commitSha": "87469042802ecbe8fa5932706dd3bd0cbf592caf",
   "assertions": [
     {
       "name": "base_ground_state_mean",
-      "computed": "4.47",
-      "expected": "4.47",
+      "computed": "4.67",
+      "expected": "4.67",
       "passed": true,
-      "source": "strong-ground-state-placement.witness.json ground_state mean 4.4772 %"
+      "source": "strong-ground-state-placement.witness.json ground_state mean"
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 13,
   "computation": "strong-light-pauli",
   "scriptFile": "probe.py",
-  "scriptHash": "9887932c1ad1",
-  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+  "scriptHash": "2543d5faddd5",
+  "scriptCommitSha": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -31,8 +31,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -51,79 +54,79 @@
   "n": 2542,
   "variants": {
     "G": {
-      "mean_abs_pct": "4.4772",
-      "median_abs_pct": "3.34665",
-      "weighted_abs_pct": "3.25463",
+      "mean_abs_pct": "4.67234",
+      "median_abs_pct": "3.80797",
+      "weighted_abs_pct": "3.51619",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "26.362",
-        "A_17_to_56": "5.1494",
-        "A_57_to_150": "-2.6166",
-        "A_151_plus": "-2.9997"
+        "A_2_to_16": "23.945",
+        "A_17_to_56": "0.41846",
+        "A_57_to_150": "-3.2096",
+        "A_151_plus": "-3.0725"
       },
-      "far_light_mean_abs_pct": "48.138",
-      "O16_pct": "20.226",
+      "far_light_mean_abs_pct": "41.432",
+      "O16_pct": "-5.1697",
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "1.7855",
-        "surf": "-4.8961",
-        "asym": "-12.676",
-        "coul": "-0.05043"
+        "vol": "1.0475",
+        "surf": "-1.9928",
+        "asym": "-12.485",
+        "coul": "-0.0086243"
       }
     },
     "G+L": {
-      "mean_abs_pct": "6.5375",
-      "median_abs_pct": "6.29299",
-      "weighted_abs_pct": "6.45187",
+      "mean_abs_pct": "6.8407",
+      "median_abs_pct": "6.65131",
+      "weighted_abs_pct": "6.71109",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "3.6554",
-        "A_17_to_56": "1.2157",
-        "A_57_to_150": "-5.4032",
-        "A_151_plus": "-7.0308"
+        "A_2_to_16": "1.2381",
+        "A_17_to_56": "-3.5153",
+        "A_57_to_150": "-5.9962",
+        "A_151_plus": "-7.1036"
       },
-      "far_light_mean_abs_pct": "23.089",
-      "O16_pct": "20.226",
+      "far_light_mean_abs_pct": "16.588",
+      "O16_pct": "-5.1697",
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "1.8846",
-        "surf": "-5.333",
-        "asym": "-3.391",
-        "coul": "-0.052583"
+        "vol": "1.1465",
+        "surf": "-2.4297",
+        "asym": "-3.2",
+        "coul": "-0.010777"
       }
     },
     "P+L": {
-      "mean_abs_pct": "7.21071",
-      "median_abs_pct": "7.30622",
-      "weighted_abs_pct": "7.47408",
+      "mean_abs_pct": "7.77566",
+      "median_abs_pct": "7.7671",
+      "weighted_abs_pct": "7.77001",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "-7.8711",
-        "A_17_to_56": "-2.2827",
-        "A_57_to_150": "-6.3211",
-        "A_151_plus": "-8.1856"
+        "A_2_to_16": "-10.129",
+        "A_17_to_56": "-6.6931",
+        "A_57_to_150": "-6.8948",
+        "A_151_plus": "-8.2468"
       },
-      "far_light_mean_abs_pct": "12.05",
-      "O16_pct": "20.226",
+      "far_light_mean_abs_pct": "8.8951",
+      "O16_pct": "-5.1697",
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "1.5006",
-        "surf": "-3.7939",
-        "asym": "-1.382",
-        "coul": "-0.028663"
+        "vol": "0.82336",
+        "surf": "-1.0986",
+        "asym": "-1.3524",
+        "coul": "0.0095453"
       }
     },
     "P": {
-      "mean_abs_pct": "4.67805",
-      "median_abs_pct": "4.13942",
-      "weighted_abs_pct": "4.03482",
+      "mean_abs_pct": "5.11448",
+      "median_abs_pct": "4.66227",
+      "weighted_abs_pct": "4.32386",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "14.836",
-        "A_17_to_56": "1.651",
-        "A_57_to_150": "-3.5345",
-        "A_151_plus": "-4.1545"
+        "A_2_to_16": "12.577",
+        "A_17_to_56": "-2.7593",
+        "A_57_to_150": "-4.1082",
+        "A_151_plus": "-4.2157"
       },
-      "far_light_mean_abs_pct": "35.039",
-      "O16_pct": "20.226",
+      "far_light_mean_abs_pct": "29.432",
+      "O16_pct": "-5.1697",
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "1.4016",
-        "surf": "-3.357",
-        "asym": "-10.667",
-        "coul": "-0.02651"
+        "vol": "0.72435",
+        "surf": "-0.6617",
+        "asym": "-10.638",
+        "coul": "0.011698"
       }
     }
   },

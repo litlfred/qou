@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "loiudice1978",
+  "type": "article-journal",
+  "title": "New Isovector Collective Modes in Deformed Nuclei",
+  "author": [
+    {
+      "family": "Iudice",
+      "given": "N. Lo"
+    },
+    {
+      "family": "Palumbo",
+      "given": "F."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "41",
+  "issue": "22",
+  "page": "1532-1534",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.41.1532",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.41.1532) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

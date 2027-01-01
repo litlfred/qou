@@ -18,7 +18,7 @@
     "papers/meqou-annexes/blocks/prop-qou-flat-d4-operator-exhaustion",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
-    "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3"
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3"
   ],
   "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package",
   "leanVerified": true,
