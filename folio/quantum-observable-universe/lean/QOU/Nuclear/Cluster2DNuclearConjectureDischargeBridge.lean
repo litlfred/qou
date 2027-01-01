@@ -49,7 +49,7 @@ zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 7. `ShellTerm` (`conj:folded-yukawa-shell-term`): `range_eq` and `spinOrbit_eq_class` discharged
    from upstream ruled classes, leaving only the single additive-shell leaf (`ShellTermMinimalLeaf`);
    **Cross-Class** `ShellTerm` preserves `StrongChargeSymmetric` (`#7 → #4`).
-8. `FermiSpacing` (`conj:pauli-ladder-fermi-spacing`): `spacing_eq` discharged from 3D Weyl count
+8. `FermiSpacing` (`def:pauli-ladder-fermi-spacing`): `spacing_eq` discharged from 3D Weyl count
    (`FermiSpacingFromWeylCount.spacing_of_weyl`), leaving only `correction_eq`; **Cross-Class**
    `FermiSpacing → StrongChargeSymmetric correction` (`#8 → #4`).
 9. `PairBonus` (`conj:t1-interface-pairing`): **discharged** from Pillar 3B BCS odd–even blocking
@@ -500,7 +500,7 @@ theorem strongChargeSymmetric_of_shellTerm {F : Type*} [CommRing F] [LinearOrder
 
 end Class7ShellTerm
 
-/-! ## §8. Class #8: `FermiSpacing` (`conj:pauli-ladder-fermi-spacing`) -/
+/-! ## §8. Class #8: `FermiSpacing` (`def:pauli-ladder-fermi-spacing`) -/
 
 section Class8FermiSpacing
 
