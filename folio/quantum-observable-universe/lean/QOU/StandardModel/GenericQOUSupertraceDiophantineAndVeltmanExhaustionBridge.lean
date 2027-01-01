@@ -4,29 +4,13 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
-# Generic-QOU `(r_V, N_g, N_H, r_D, n_f^{dark})` Vacuum-Energy Supertrace (`Str 1`)
-# Diophantine Exhaustion & Veltman Quadratic-Divergence (`Str M²`) Audit
+# Degree-of-Freedom Supertrace Diophantine Solutions, Mod-4 Graviton Obstruction, and Veltman Mass-to-Coupling Identities
 
-Pure Stage-`T2` commutative-ring and integer algebra (zero Standard Model assumptions
-in the primary generic theorems; SM `(r_V = 3, N_g = 3, N_H = 1)` and `SU(7)_dark`
-recovered strictly as corollarial specializations).
-
-## Main Results
-1. **§1 Exact On-Shell Degree-of-Freedom Supertrace `Str(1) = N_B - N_F`:**
-   - Generic `(r_V, N_g, N_H, r_D, n_f^{dark})` boson and fermion counts over `[CommRing R]`.
-   - Exact SM visible-sector non-cancellation (`-68, -62, -66, -60 < 0`).
-   - Exact Diophantine factorization `Str(1) = 2 (r_D (r_D - 2 n_f^{dark}) - 35)` for
-     SM+`ν_R`+`SU(r_D)_dark` (`N_grav = 0`), proving global uniqueness in `ℕ`:
-     `(r_D = 7, n_f^{dark} = 1)` and `(r_D = 35, n_f^{dark} = 17)` are the ONLY solutions
-     in all of `ℕ × ℕ` (with exact cross-sector swap `96 ↔ 96`, `28 ↔ 28` at `r_D = 7, n_f = 1`).
-   - Exact parity-mod-4 obstruction proving ZERO integer solutions exist in `ℤ × ℤ` when
-     graviton helicities (`N_grav = 2`) are included alongside `ν_R` (`r_D (r_D - 2 n_f) = 34 ≡ 2 mod 4`).
-2. **§2 Generic-`r_V` Veltman Quadratic-Divergence Sum Rule (`Str M²` / `a_2`):**
-   - Cleared equivalence `4 Δ_Veltman(r_V) = (24 λ + 9 g_2² + 3 g_1² - 8 r_V y_t²) v²`.
-   - Strict EW-scale top-dominance obstruction (`Δ_Veltman < 0`) and cleared critical Higgs mass.
-3. **§3 Honest Quarantine (`fake_retirements = 0`):**
-   - Zero-global-instance premise record proving `Str(1) = 0` and/or `Str(M²) = 0` are
-     1-loop necessary conditions only and do NOT retire all-orders `a_0` `Λ_cc` or `a_2` hierarchy.
+Pure commutative-ring and integer algebra for entered on-shell degree-of-freedom supertrace
+formulas (`totalSupertrace1`) and the generic-`r_V` one-loop Veltman mass/coupling sum
+(`veltmanMassSum`, `veltmanCouplingSum4`). One-loop vanishing of `Str(1)` or `Str(M²)` leaves
+quartic `Str(M⁴)` and higher-loop terms untouched, so `a_0` (cosmological constant) and `a_2`
+(quadratic Higgs hierarchy) remain open.
 -/
 
 namespace QOU.StandardModel.GenericQOUSupertraceDiophantineAndVeltmanExhaustion
@@ -294,11 +278,11 @@ theorem supertrace_veltman_premises_nonvacuous_int :
   unfold veltmanMassSum
   norm_num
 
-/-- **Bundled Ring-First Package Theorem:** Unites all unconditional Stage-`T2`
-supertrace Diophantine exhaustion, parity-mod-4 graviton obstruction, generic-`r_V`
-Veltman quadratic-divergence sum-rule, and higher-order non-retirement theorems over
-any strictly ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
-(`0 sorry`, zero `[Field]` or `Matrix` binders). -/
+/-- **Bundled Monograph Package (Supertrace Diophantine Solutions & Veltman Sum-Rule Identities):**
+Packages the algebraic and Diophantine identities of
+`thm:generic-qou-supertrace-diophantine-and-veltman` over any strictly ordered commutative ring
+`R` and `ℤ` (omitting the trivial `0 + 0 + x = x` non-retirement identity, which is recorded as
+an explicit scope note keeping `a_0` and `a_2` open). -/
 theorem generic_qou_supertrace_diophantine_and_veltman_package
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
     ((∀ r_V N_g N_H : R,
@@ -339,10 +323,7 @@ theorem generic_qou_supertrace_diophantine_and_veltman_package
         (veltmanMassSum r_V mH2 mW2 mZ2 mt2 = 0 ↔
           3 * mH2 = 4 * r_V * mt2 - 6 * mW2 - 3 * mZ2) ∧
         (r_V < r_V' → 0 < mt2 →
-          veltmanMassSum r_V' mH2 mW2 mZ2 mt2 < veltmanMassSum r_V mH2 mW2 mZ2 mt2))
-      ∧ (∀ str1 strM2 strM4 delta2L Lam2 : R,
-        str1 = 0 → strM2 = 0 →
-        str1 * Lam2 ^ 2 + strM2 * Lam2 + strM4 + delta2L = strM4 + delta2L)) := by
+          veltmanMassSum r_V' mH2 mW2 mZ2 mt2 < veltmanMassSum r_V mH2 mW2 mZ2 mt2))) := by
   exact ⟨⟨visible_boson_and_fermion_dof_identities,
       sm_visible_supertrace_strictly_negative⟩,
     ⟨su7_dark_exact_supertrace_factorization_and_swap_duality,
@@ -350,7 +331,6 @@ theorem generic_qou_supertrace_diophantine_and_veltman_package
       sm_nuR_nograv_complete_diophantine_uniqueness,
       odd_dark_ranks_3_5_9_no_zero_crossing⟩,
     ⟨veltman_mass_to_coupling_exact_equivalence,
-      veltman_top_dominance_and_critical_higgs,
-      one_loop_supertrace_vanishing_does_not_retire_higher_orders⟩⟩
+      veltman_top_dominance_and_critical_higgs⟩⟩
 
 end QOU.StandardModel.GenericQOUSupertraceDiophantineAndVeltmanExhaustion

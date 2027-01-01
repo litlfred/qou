@@ -12,7 +12,7 @@
   ],
   "label": "thm:generic-qou-supertrace-diophantine-and-veltman",
   "kind": "theorem",
-  "title": "Generic $(r_V, N_g, N_H, r_D, n_f^{\\mathrm{dark}})$ supertrace Diophantine uniqueness, parity-mod-$4$ graviton obstruction, and Veltman quadratic-divergence sum rule",
+  "title": "Degree-of-freedom supertrace Diophantine solutions, mod-$4$ graviton obstruction, and Veltman mass-to-coupling identities",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-foundations/blocks/def-aether-parameter"

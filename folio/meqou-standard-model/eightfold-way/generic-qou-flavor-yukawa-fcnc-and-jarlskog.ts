@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:generic-qou-flavor-yukawa-fcnc-and-jarlskog",
   title:
-    "Generic $(N_g, N_H)$ Yukawa flavor-parameter exhaustion, Glashow--Weinberg--Paschos $N_H = 1$ FCNC lock versus $N_H \\ge 2$ commutator obstruction, and Jarlskog $3 \\times 3$ CP-parity theorem",
+    "$(N_g, N_H)$ Yukawa parameter-counting identities, single- vs two-doublet FCNC commutator relations, and Jarlskog $3 \\times 3$ determinant factorization",
   lean: {
     ref: "qou:QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge.generic_qou_flavor_yukawa_fcnc_and_jarlskog_package",
   },

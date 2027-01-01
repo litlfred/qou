@@ -22,6 +22,38 @@
         },
         "reviewed_tree": "19dc28dd665fdda797dab3a6e2a49820d7394d0b",
         "evidence": "Cold review PASS (Classes A-E, REQ-NPE-1..4, Milnor H1-H8): exact 1-to-1 binder ([CommRing R], [Fintype ι] [DecidableEq ι]), 7 helper definitions, hypothesis, and 3-item/6-subclaim conjunct equivalence between generic-qou-flavor-yukawa-fcnc-and-jarlskog.md and QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge.generic_qou_flavor_yukawa_fcnc_and_jarlskog_package (0 sorry, [propext, Classical.choice, Quot.sound], 0 [Field]/Matrix binders), with complete explanatory derivations in -proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "3d430c3f631d",
+          "ts": "c84557bff849",
+          "lean": "13f4eb591927"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "f07e711f79ad545cb3e9e865c1d536c20371b652",
+        "notes": "Matches generic_qou_flavor_yukawa_fcnc_and_jarlskog_package 1-to-1 (Lean EXIT 0, 0 sorry)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "3d430c3f631d",
+          "ts": "c84557bff849",
+          "lean": "13f4eb591927"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "f07e711f79ad545cb3e9e865c1d536c20371b652",
+        "notes": "Dropped exhaustion/uniqueness/unconditionally overclaims; labeled counting formulas explicitly as entered definitions; kept F3/F9/F10 explicitly open."
       }
     ]
   }

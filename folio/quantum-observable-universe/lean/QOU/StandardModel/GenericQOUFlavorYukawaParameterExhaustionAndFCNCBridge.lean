@@ -6,40 +6,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Generic-QOU `(N_g, N_H)` Yukawa / Flavor-Parameter Exhaustion, Tree-Level FCNC Explosion (`N_H = 1` Uniqueness Lock), & Jarlskog Commutator Theorem
+# `(N_g, N_H)` Yukawa Parameter-Counting Identities, Single- vs Two-Doublet FCNC Commutator Relations, and Jarlskog `3 × 3` Determinant Factorization
 
-Zero Standard-Model assumptions up front: pure Stage-`T2` algebra over `ℕ` and `[CommRing R]`
-(division-free ring algebra, zero global instances, zero unproven postulates) exhausting the
-flavor / Yukawa parameter space of any `(N_g, N_H)` gauge theory:
-
-1. **§1. Complete Generic-`(N_g, N_H)` Flavor-Space Quotient Counting:**
-   - `single_higgs_flavor_parameter_exhaustion_identities`: Proves exact cleared counts for ALL
-     `N_g ≥ 1` at `N_H = 1`: quarks `N_g² + 1` (`2, 5, 10, 17, 26` for `N_g = 1..5`), Dirac
-     leptons `N_g² + 1` (`10` at `N_g = 3`), Majorana Weinberg `d = 5` leptons `N_g² + N_g`
-     (`12` at `N_g = 3`), total `2 N_g² + 2` (Dirac: `20`) and `2 N_g² + N_g + 1` (Majorana: `22`),
-     PLUS **unique minimal Kobayashi–Maskawa CP violation at `N_g = 3`** (`N_CP = 1 ↔ N_g = 3`).
-
-2. **§2. Glashow–Weinberg–Paschos Tree-Level FCNC Absence (`N_H = 1`) vs. UNWANTED Multi-Doublet FCNC Explosion (`N_H ≥ 2`):**
-   - `glashow_weinberg_paschos_nh1_fcnc_absence`: For arbitrary generation count `N_g` over any
-     `[CommRing R]`, `M = v • Y` diagonalized by `(U_L, U_R)` forces `v * Y_phys i j = 0` for
-     ALL `i ≠ j` (`0` tree-level neutral-Higgs FCNCs!).
-   - `multi_higgs_parameter_explosion_and_fcnc_commutator_obstruction`: Proves each extra Higgs
-     doublet (`N_H → N_H + 1`) injects `+4 N_g²` real quark parameters (`+36` at `N_g = 3`) and
-     `+8 N_g²` total Dirac quark+lepton parameters (`+72` at `N_g = 3`), AND proves the exact
-     2HDM commutator identity `(m_i - m_j) (Y_⊥)_{ij} = (v₁² + v₂²) [Y₁, Y₂]_{ij}` over
-     `[CommRing R]`, forcing unsuppressed tree-level FCNCs whenever `[Y₁, Y₂] ≠ 0`.
-
-3. **§3. Exact Jarlskog Determinant & Antisymmetric-Commutator Obstruction (`N_g = 2` vs `N_g = 3`):**
-   - `jarlskog_3x3_commutator_determinant_and_degeneracy_vanishing`: Proves over `[CommRing R]`
-     that `det([diag(u₁, u₂, u₃), H_d]) = (u₁ - u₂)(u₂ - u₃)(u₃ - u₁)(h₁₂ h₂₃ h₃₁ - h₁₃ h₃₂ h₂₁)`,
-     vanishing under any up-type degeneracy, any CP-conserving real symmetric `H_d`, OR any
-     down-type degeneracy (rank-1 off-diagonal `h_{ij} = δ a_i b_j`), and proves the exact
-     `N_g = 2` CP-even vs. `N_g = 3` CP-odd parity theorem (`det(-Cᵀ) = (-1)^{N_g} det(C)`).
-
-4. **§4. QOU Compression Accounting & Zero-Global-Instance Tier-2 Quarantine (`fake_retirements = 0`):**
-   - `qou_bring_compression_accounting` & `GenericQOUFlavorFCNCQuarantinePremise` (`0` global
-     instances), transparently preserving downstream F-table rows (`F3`, `F9`, `F10`) and
-     experimental `ΔF = 2` / `μ → e γ` FCNC bounds.
+Pure algebraic (`ℕ` and `[CommRing R]`) formalization of entered `(N_g, N_H)` flavor parameter
+counting formulas, single-doublet diagonalization vs two-doublet commutator mixing, and the
+`3 × 3` Jarlskog commutator determinant factorization and `-Cᵀ` sign parity. Downstream Yukawa
+eigenvalues, CKM/PMNS angles, and F-table rows (`F3`, `F9`, `F10`) remain open.
 -/
 
 namespace QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge

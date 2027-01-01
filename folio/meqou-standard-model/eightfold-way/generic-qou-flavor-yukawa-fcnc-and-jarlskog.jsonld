@@ -12,7 +12,7 @@
   ],
   "label": "thm:generic-qou-flavor-yukawa-fcnc-and-jarlskog",
   "kind": "theorem",
-  "title": "Generic $(N_g, N_H)$ Yukawa flavor-parameter exhaustion, Glashow--Weinberg--Paschos $N_H = 1$ FCNC lock versus $N_H \\ge 2$ commutator obstruction, and Jarlskog $3 \\times 3$ CP-parity theorem",
+  "title": "$(N_g, N_H)$ Yukawa parameter-counting identities, single- vs two-doublet FCNC commutator relations, and Jarlskog $3 \\times 3$ determinant factorization",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-foundations/blocks/def-aether-parameter"

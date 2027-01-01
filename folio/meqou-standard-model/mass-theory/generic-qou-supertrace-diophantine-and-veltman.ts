@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:generic-qou-supertrace-diophantine-and-veltman",
   title:
-    "Generic $(r_V, N_g, N_H, r_D, n_f^{\\mathrm{dark}})$ supertrace Diophantine uniqueness, parity-mod-$4$ graviton obstruction, and Veltman quadratic-divergence sum rule",
+    "Degree-of-freedom supertrace Diophantine solutions, mod-$4$ graviton obstruction, and Veltman mass-to-coupling identities",
   lean: {
     ref: "qou:QOU.StandardModel.GenericQOUSupertraceDiophantineAndVeltmanExhaustion.generic_qou_supertrace_diophantine_and_veltman_package",
   },
