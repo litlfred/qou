@@ -134,3 +134,24 @@ rational arithmetic. Fixed now, before the rewritten probe runs:
 - Added, as asked by the coordinator ("say where K vanishes"): a sign table of K(p) on p = k/64, 1 ≤ k ≤ 62,
   each sign certified by the enclosure, and the brackets where the sign changes. This locates zeros between
   grid points; it does not prove there are no others. It is descriptive and changes no verdict.
+
+## Result of the exact run (2027-01-01, `tv_figure_eight_probe_run3.out.txt`; amendment 2)
+
+Exact rational arithmetic throughout (python-flint `fmpq`); run time under a minute.
+
+- I1 ok, I0 ok.
+- C1 by the registered rule, now tested exactly as e_m² < p^m: still FAILS, one failure (q = 3/2, m = 10,
+  squared ratio 1.42). C1′: PASSES at both q, same e_m values as the second run.
+- C2: q₀ ∈ [r − 10⁻⁵⁰, r + 10⁻⁵⁰], r = 1.109978582751380807591669095610… K(p₀) ∈ an interval of width
+  6.9e-45 around −116.210084483007891623590854791709, which excludes 0. (p₀;p₀)_∞ = 0.002088298373303495245529…;
+  L(q₀) = 0.058894228118563028366813659250…, both to the digits shown. T(2m,2m) computed exactly at the
+  rational q = r for m = 5, 10, 20, 30, 40 (values in the output); the relative distance to L falls as in the
+  mpmath run.
+- **Verdict unchanged: DIVERGES at q₀**, on the amended check C1′ and with the C1 failure on record.
+- Sign of K(p) at p = k/64, k = 1..62, each certified by its enclosure except k = 62 (enclosure contains 0):
+  `+++++++++++++++++++++++++++-----------------++++++---++--+++-?`. Sign changes, hence zeros of K, lie in
+  (27/64, 28/64), (44/64, 45/64), (50/64, 51/64), (53/64, 54/64), (55/64, 56/64), (57/64, 58/64), (60/64, 61/64)
+  and (61/64, 62/64). In terms of q = p^{−1/2}: near 1.53, 1.20, 1.13, 1.094, 1.075, 1.056, 1.028 and 1.02.
+  p₀ = 0.81165… lies in the negative run between the zeros in (50/64, 51/64) and (53/64, 54/64). The zeros
+  crowd towards p = 1 (q = 1); the grid finds sign changes only, so further zeros between grid points are not
+  excluded. At a zero of K the diagonal terms tend to 0 and this argument gives no verdict.
