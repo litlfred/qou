@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-n-v-tower-depth-ninety",
+  "@id": "papers/meqou-empirics/blocks/def-n-v-tower-depth-ninety",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:n-v-tower-depth-ninety",
-  "kind": "conjecture",
-  "title": "Brane-tower depth from $m_e$ to $v$ equals $90$",
+  "label": "def:n-v-tower-depth-ninety",
+  "kind": "definition",
+  "title": "Brane-tower depth from $m_e$ to $v$: the selected value $90$",
   "uses": [
     "papers/meqou-standard-model/blocks/def-hecke-mass-element"
   ],

@@ -40,7 +40,7 @@ tower_depth_m_e_to_v_is_ninety`) with **`0 sorry`**, **standard 3 axioms only**,
    - the classical `q = 1` electromagnetic force-carrier Clebsch–Gordan dimension
      `[9]₁ [10]₁ = 18 + 16 + 14 + 12 + 10 + 8 + 6 + 4 + 2 = 90`.
 
--- Ref: [leitner2026] conj:n-v-tower-depth-ninety, bean qou-lyp3
+-- Ref: [leitner2026] def:n-v-tower-depth-ninety, bean qou-lyp3
 -- Ref: [edge1978] Edge, Bring's curve, J. London Math. Soc. 1978
 -/
 
@@ -96,12 +96,12 @@ class GradedBraneTower (C : Type*) [Preorder C] (R : Type*) [CommRing R] where
   /-- Multiplicative `q`-scaling per generation along `x ≤ y`. -/
   scale_step : ∀ {x y : C}, x ≤ y → scale y = scale x * q ^ depth x y
 
-/-- Canonical `tower_depth` projection for `conj:n-v-tower-depth-ninety`. -/
+/-- Canonical `tower_depth` projection for `def:n-v-tower-depth-ninety`. -/
 def tower_depth {C : Type*} [Preorder C] {R : Type*} [CommRing R]
     [bt : GradedBraneTower C R] (levelA levelB : C) : ℕ :=
   bt.depth levelA levelB
 
-/-- **`§3b-cond` Hypothesis Class for `conj:n-v-tower-depth-ninety` (Zero Global Instances):**
+/-- **`§3b-cond` Hypothesis Class for `def:n-v-tower-depth-ninety` (Zero Global Instances):**
 Encodes the structural decomposition of `n-v-tower-depth-ninety.md` — a monotone 5-cycle Bring
 chain `chain : Fin 6 → C` from `level_m_e` (`chain 0`) to `level_v` (`chain 5`) in which each of
 the `orderOf (A * S) = 5` Bring pentagon cycles advances by `2 * 3 ^ 2` Hecke generations. -/
