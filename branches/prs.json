@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T18:03:38Z",
- "generatedBy": "preview-index.yml run 53177370595",
+ "generatedAt": "2027-01-01T18:13:37Z",
+ "generatedBy": "preview-index.yml run 53178619733",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -125,16 +125,230 @@
  },
  "prs": [
   {
+   "number": 22533,
+   "title": "Lean: every strand of a datum satisfies N0, N1, N2, W2 and W3 in its quantum universe",
+   "stage": "draft",
+   "labels": [],
+   "head": "c80eb5064d1ab3a746386458d5caedb58006d3d5",
+   "branch": "claude/strand-axioms-in-a-datum-2027-01-01",
+   "updatedAt": "2027-01-01T18:13:07Z",
+   "createdAt": "2027-01-01T18:13:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22518,
+   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4e57c6788770ad5d1670b12de2058107ad5e9ddc",
+   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
+   "updatedAt": "2027-01-01T18:12:21Z",
+   "createdAt": "2027-01-01T17:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22352,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A11): promote 11 Annex D Bernoulli, saddle-torsion, polylog & non-archimedean theorems to Vol 1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bd3996aa92dfca89b17c52655762a8a7ed410732",
+   "branch": "claude/axp1-tranche-a11-surreals-calculus-torsion-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T18:11:29Z",
+   "createdAt": "2027-01-01T01:20:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "eabf71093839a2276c16af8855ea156cac18c21b",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T18:10:41Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "ready",
+   "labels": [],
+   "head": "3fe162d086b05b68f6efd5591f91e971c215b765",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T18:10:40Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "ready",
+   "labels": [],
+   "head": "01bb16cc1c39c48b7fc68a06520a5536187e8fa6",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T18:10:40Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22532,
+   "title": "Lepton equipartition: a proved proposition and a definition that chooses the tau mass",
+   "stage": "ready",
+   "labels": [],
+   "head": "b69d81a5f2b66df41b782e3e5501e558bf66f198",
+   "branch": "claude/settle-lepton-equipartition",
+   "updatedAt": "2027-01-01T18:10:22Z",
+   "createdAt": "2027-01-01T18:10:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22498,
+   "title": "feat(lean): product of symmetries with crossing and turn; closures multiply (qou-flv1, qou-vwl3 piece 1)",
+   "stage": "ready",
+   "labels": [],
+   "head": "338c192f343f25d5693c5f8bc2cb382b58012013",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T18:10:17Z",
+   "createdAt": "2027-01-01T16:28:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22531,
+   "title": "Redefine the chirality factor a_K as the ribbon-framed writhe factor; self-pairing (\u22611) moves to a remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "562cc64e0ee1b53b2178124d7c8bd7b1cb81e6a4",
+   "branch": "claude/chirality-factor-ribbon-definition-2027-01-01",
+   "updatedAt": "2027-01-01T18:10:02Z",
+   "createdAt": "2027-01-01T18:09:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "670e22f633186432c18fa740603a7db16db9bf04",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T18:08:50Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22527,
    "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
    "stage": "ready",
    "labels": [],
-   "head": "32a485680614b2118ade0543bd86fb372f100e80",
+   "head": "3b31fbdb2a810b2c898a3e31d57ccc16041a7cba",
    "branch": "claude/h1e0-relabel-shell-conjectures",
-   "updatedAt": "2027-01-01T18:02:27Z",
+   "updatedAt": "2027-01-01T18:07:27Z",
    "createdAt": "2027-01-01T17:55:22Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "31331d3b6a565caaab059e80ce5d98b8a164dbd3",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T18:06:42Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
+  },
+  {
+   "number": 21442,
+   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "5043f60ea99c678d743f2f79f5bb0dbcf0923085",
+   "branch": "claude/volume-conjecture-statement",
+   "updatedAt": "2027-01-01T18:05:53Z",
+   "createdAt": "2026-12-28T22:27:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-statement"
+  },
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "b0f760fbc7d02270571f5e25572dc0a043323859",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T18:04:15Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22509,
+   "title": "Lean: integral, complete reducibility and generation by the strand for O_q(SL_k), every k (qou-vwl3)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1d42e5c371d753aa392fa12ef18d625e0c47adfa",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T18:03:19Z",
+   "createdAt": "2027-01-01T16:51:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
   },
   {
    "number": 22529,
@@ -150,24 +364,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
    }
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "31331d3b6a565caaab059e80ce5d98b8a164dbd3",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T17:59:16Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   },
-   "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
    "number": 22506,
@@ -236,21 +432,6 @@
    }
   },
   {
-   "number": 22509,
-   "title": "Lean: integral, complete reducibility and generation by the strand for O_q(SL_k), every k (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1d42e5c371d753aa392fa12ef18d625e0c47adfa",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T17:51:13Z",
-   "createdAt": "2027-01-01T16:51:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
-   }
-  },
-  {
    "number": 22514,
    "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
    "stage": "ready",
@@ -296,36 +477,6 @@
    }
   },
   {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "eabf71093839a2276c16af8855ea156cac18c21b",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T17:47:47Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "ready",
-   "labels": [],
-   "head": "3fe162d086b05b68f6efd5591f91e971c215b765",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T17:47:40Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22513,
    "title": "One-rule: Form B becomes a definition plus a proved exclusivity proposition (qou-cuye)",
    "stage": "ready",
@@ -341,41 +492,6 @@
    }
   },
   {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "ready",
-   "labels": [],
-   "head": "01bb16cc1c39c48b7fc68a06520a5536187e8fa6",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T17:47:39Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 21442,
-   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "7d30b17f3195e763b6e44b720ca9525ad9b11337",
-   "branch": "claude/volume-conjecture-statement",
-   "updatedAt": "2027-01-01T17:45:12Z",
-   "createdAt": "2026-12-28T22:27:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-statement"
-  },
-  {
    "number": 22525,
    "title": "Lean: the quantum universe of a datum of strands and lines, with the Standard Model axioms as an instance",
    "stage": "draft",
@@ -388,21 +504,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "0dc8aae0ee9774fcdf90d6d2416888c9a3a55449",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T17:39:23Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
@@ -449,18 +550,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
    }
-  },
-  {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "be0e09ae052d611a99760b6c70201d61191a5651",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T17:33:08Z",
-   "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22466,
@@ -518,21 +607,6 @@
    "createdAt": "2027-01-01T17:28:38Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22518,
-   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4b2e8fa7f435d3fe0e62a3852bb2b816ac825f5c",
-   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
-   "updatedAt": "2027-01-01T17:27:49Z",
-   "createdAt": "2027-01-01T17:27:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 22516,
@@ -673,21 +747,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
-   }
-  },
-  {
-   "number": 22498,
-   "title": "feat(lean): product of symmetries with crossing and turn; closures multiply (qou-flv1, qou-vwl3 piece 1)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6a22f6f404fc73ce82e57a35d63708c2033f5958",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T16:48:11Z",
-   "createdAt": "2027-01-01T16:28:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
@@ -1665,26 +1724,6 @@
    "thread": {}
   },
   {
-   "number": 22352,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A11): promote 11 Annex D Bernoulli, saddle-torsion, polylog & non-archimedean theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "20a6b28043bb2af7be6e53623e2d50ff64bbebd0",
-   "branch": "claude/axp1-tranche-a11-surreals-calculus-torsion-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T01:20:01Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22346,
    "title": "Strangulation pull-up (qou-axp1 Tranche A9): promote 10 Annex D/J positivity, Bloch & Hecke-NF theorems to Vol 1",
    "stage": "merge",
@@ -1821,26 +1860,6 @@
    "branch": "claude/vol2-pullup-general-math-tranche7-2027-01-01",
    "updatedAt": "2027-01-01T03:43:09Z",
    "createdAt": "2027-01-01T03:43:06Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22385,
-   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-6): Cocenter factorisation, Hecke branching, Markov factorisation, and formal ladders",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3353af58ff550240a1f53082ffc10177179ce2e7",
-   "branch": "claude/vol2-pullup-general-math-tranche6-2027-01-01",
-   "updatedAt": "2027-01-01T03:25:46Z",
-   "createdAt": "2027-01-01T03:25:43Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
