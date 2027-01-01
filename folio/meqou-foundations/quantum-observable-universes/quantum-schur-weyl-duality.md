@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, $q \in R$ a unit, $N \geq 1$ and $V = R^N$ with basis $e_1, \dots, e_N$. The Hecke algebra $H_n(R, q)$, with $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$, acts on $V^{\otimes n}$ through the $R$-matrix: $\sigma_i$ acts on the factors $i$ and $i+1$ by*
+*Let $R$ be a commutative ring, $q \in R$ a unit, $N, n \geq 1$ and $V = R^N$ with basis $e_1, \dots, e_N$. The Hecke algebra $H_n(R, q)$, with $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$, acts on $V^{\otimes n}$ through the $R$-matrix: $\sigma_i$ acts on the factors $i$ and $i+1$ by*
 
 $$
   \check R(e_a \otimes e_a) = q\, e_a \otimes e_a, \qquad
