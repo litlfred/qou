@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gerritzen-vdput1980",
+  "type": "book",
+  "title": "Schottky Groups and Mumford Curves",
+  "author": [
+    {
+      "family": "Gerritzen",
+      "given": "Lothar"
+    },
+    {
+      "family": "van der Put",
+      "given": "Marius"
+    }
+  ],
+  "publisher": "Springer Berlin Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1007/bfb0089957",
+  "note": "Checked against Crossref (doi:10.1007/bfb0089957) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

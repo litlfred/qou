@@ -15,7 +15,8 @@
   "title": "The figure-eight Kashaev invariant is the value at $\\zeta_N$ of one Habiro element, and $\\langle 4_1 \\rangle_N \\ge 1$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
-    "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots"
+    "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots",
+    "papers/meqou-geometry-and-mass/blocks/thm-borromean-n-dim-jones"
   ],
   "cites": [
     "references/kashaev1997",

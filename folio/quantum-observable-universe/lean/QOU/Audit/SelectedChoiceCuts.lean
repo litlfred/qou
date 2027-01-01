@@ -96,4 +96,107 @@ theorem dipole_satisfiable (Λ_D : Rˣ) :
 
 end PathwayA
 
+/-! ## The grid letter and its weight
+
+The sinh normaliser is the balanced one-letter Koszul factor `t⁻¹ - t` of a letter of weight `t²`.
+W0 (dual letter) flips its sign for every weight, so the axioms leave the weight free
+(`two_weights_differ`). For a letter of `V`, the crossing `r · c_q` and the snake identities give the
+pivotal map `-diag(q⁻¹, q)`, and W2 (`(-c) s = 1`) moves the sign to the cap (`w2_pivotal`). The
+remaining named premise: the Jackson grid weight is the pivotal weight of a letter of `V`. -/
+
+section GridLetter
+
+
+variable {R : Type*} [CommRing R]
+
+/-- Balanced one-letter Koszul factor. -/
+def balanced (t : Rˣ) : R := ((t⁻¹ : Rˣ) : R) - (t : R)
+
+/-- W0 oddness holds for every letter weight. -/
+theorem balanced_dual (t : Rˣ) : balanced t⁻¹ = - balanced t := by
+  simp [balanced]
+
+/-- Two models: weight `s⁻²` (= 1/q) and weight `s⁻⁴` (= 1/q²) give different normalisers
+whenever `s` has infinite order, in a domain. Both satisfy W0 oddness. -/
+theorem two_weights_differ [IsDomain R] (s : Rˣ) (hnr : ∀ n : ℤ, s ^ n = 1 → n = 0) :
+    balanced s⁻¹ ≠ balanced (s⁻¹ ^ 2) := by
+  intro h
+  simp only [balanced, inv_inv, inv_pow] at h
+  -- s - s⁻¹ = s² - s⁻²  ⇒ (s - s⁻¹)(s + s⁻¹ - 1) = 0
+  have hd : (s : R) - ((s⁻¹ : Rˣ) : R) ≠ 0 := by
+    intro h0
+    have h2 : s = s⁻¹ := Units.ext (sub_eq_zero.mp h0)
+    have : s ^ (2 : ℤ) = 1 := by rw [zpow_two]; nth_rewrite 2 [h2]; exact mul_inv_cancel s
+    exact absurd (hnr 2 this) (by norm_num)
+  have hu : (s : R) * ((s⁻¹ : Rˣ) : R) = 1 := Units.mul_inv s
+  have key : ((s : R) - ((s⁻¹ : Rˣ) : R)) * ((s : R) + ((s⁻¹ : Rˣ) : R) - 1) = 0 := by
+    push_cast at h
+    linear_combination (-1 : R) * h
+  rcases mul_eq_zero.mp key with h1 | h1
+  · exact hd h1
+  · -- s + s⁻¹ = 1 ⇒ s² - s + 1 = 0 ⇒ s³ = -1 ⇒ s⁶ = 1
+    have h3 : s ^ (6 : ℤ) = 1 := by
+      apply Units.ext
+      have e : (s : R) ^ 2 - s + 1 = 0 := by linear_combination (s : R) * h1 - hu
+      push_cast
+      have : (s : R) ^ 6 = 1 := by linear_combination ((s : R) ^ 4 + (s : R) ^ 3 - (s : R) - 1) * e
+      simpa [zpow_natCast] using this
+    exact absurd (hnr 6 h3) (by norm_num)
+
+
+end GridLetter
+
+section LetterWeight
+
+
+variable {R : Type*} [CommRing R]
+
+/-- The cap compatible with the Hecke crossing `c_q` (see `prop` vacuum-ring-sqrt-q), as a
+form `F i j = ε(e_i ⊗ e_j)`, and the inverse transpose from the cup (snake identity). -/
+def capForm (q : R) : Matrix (Fin 2) (Fin 2) R := !![0, -q; 1, 0]
+def cupInvT (qinv : R) : Matrix (Fin 2) (Fin 2) R := !![0, -qinv; 1, 0]
+
+/-- Snake identity: `cupInvT` is the inverse transpose of `capForm` when `q qinv = 1`. -/
+theorem snake (q qinv : R) (h : q * qinv = 1) :
+    (capForm q).transpose * cupInvT qinv = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [capForm, cupInvT, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination h
+
+/-- Pivotal comparison of the two dualities: `κ = F^{-T} F = -diag(q⁻¹, q)`. The letters
+`e₀, e₁` are its eigenvectors, with eigenvalues `-q⁻¹` and `-q`. -/
+theorem pivotal (q qinv : R) :
+    cupInvT qinv * capForm q = !![-qinv, 0; 0, -q] := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [capForm, cupInvT, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- Its trace is the loop value `-(q + q⁻¹)`. -/
+theorem pivotal_trace (q qinv : R) :
+    Matrix.trace (cupInvT qinv * capForm q) = -(q + qinv) := by
+  rw [pivotal]; simp [Matrix.trace, Fin.sum_univ_two]
+
+/-- Two dual letters whose weights add to `q + q⁻¹` weigh `q` and `q⁻¹`. So the weight `1/q²`
+of the second model is not a pivotal weight. -/
+theorem dual_weights [IsDomain R] {q qinv w winv : R} (hq : q * qinv = 1) (hw : w * winv = 1)
+    (hsum : w + winv = q + qinv) : w = q ∨ w = qinv := by
+  have : (w - q) * (w - qinv) = 0 := by
+    linear_combination w * hsum + hq - hw
+  rcases mul_eq_zero.mp this with h | h
+  · exact Or.inl (sub_eq_zero.mp h)
+  · exact Or.inr (sub_eq_zero.mp h)
+
+/-- W2 in degree two: the cap scalar `c` and the time `s` of `V` satisfy `(-c) s = 1`, so
+`c s = -1`. The ribbon (time-weighted) dimension `c s · loop` is then `q + q⁻¹`, and the
+time-weighted pivotal map `(c s) κ` is `diag(q⁻¹, q)`: the sign sits on the cap, by W2. -/
+theorem w2_dimension {c s q qinv : R} (hW2 : (-c) * s = 1) :
+    (c * s) * (-(q + qinv)) = q + qinv := by
+  linear_combination (q + qinv) * hW2
+
+theorem w2_pivotal {c s q qinv : R} (hW2 : (-c) * s = 1) :
+    (c * s) • (cupInvT qinv * capForm q) = !![qinv, 0; 0, q] := by
+  have hcs : c * s = -1 := by linear_combination -hW2
+  rw [pivotal, hcs]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+
+
+end LetterWeight
+
 end QOU.Audit.SelectedChoiceCuts

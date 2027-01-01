@@ -5,7 +5,7 @@ import QOU.StandardModel.StandardModelObservable
 # The Standard Model in a quantum observable universe with its strands
 
 `exists_standardModel`: over any field with a unit `s` no positive power of which is `1`, there is a datum with two strands of
-degrees two and three and whole charges, such that
+degrees two and three with the same `q` and whole charges, such that
 
 * its model satisfies W0 and W1 of `def:quantum-observable-universe` (`Observability`);
 * every strand `D.Y j` satisfies N0, N1, N2, W2 and W3 of `def:fundamental-object`, in its degree and with the scalar of its
@@ -40,14 +40,11 @@ theorem exists_standardModel (hK : IsField K) (s : Kˣ) (hs : ∀ m : ℕ, 0 < m
     .of_mul_eq_one b hb
   have : Nontrivial K := hK.nontrivial
   have : IsDomain K := hK.isDomain
-  let D := unitDatum s ![2, 3] (by decide)
-  have hg : ∀ m : ℕ, 0 < m → ((D.χ ⟨.ofAdd 1⟩ ⟨.ofAdd 1⟩ : K) ^ 2) ^ m ≠ 1 := fun m hm => by
-    change (((s ^ ((1 : ℤ) * 1) : Kˣ) : K) ^ 2) ^ m ≠ 1
-    rw [_root_.mul_one, zpow_one, ← pow_mul]
-    exact hs _ (Nat.mul_pos two_pos hm)
-  have g : ∀ j, (D.strand j).Generic := fun j => unitStrand_generic s hu _
-  obtain ⟨⟨M, hM⟩, hO⟩ := axioms_and_observability hK D (fun l => qIntNeZero_unitStrand s hs _)
-    (i := (0 : Fin 2)) (j := (1 : Fin 2)) (show (0 : Fin 2) ≠ 1 by decide) rfl rfl (g _) (g _) ⟨.ofAdd 1⟩ hg hk
+  let D := oneQDatum s
+  have g : ∀ j, (D.strand j).Generic := oneQDatum_generic s hu
+  obtain ⟨⟨M, hM⟩, hO⟩ := axioms_and_observability hK D (oneQDatum_qIntNeZero s hs)
+    (i := (0 : Fin 2)) (j := (1 : Fin 2)) (show (0 : Fin 2) ≠ 1 by decide) rfl rfl (g _) (g _) (oneQDatum_q s) ⟨.ofAdd 1⟩
+    (oneQDatum_charge s hs) hk
   exact ⟨D, hO, fun j => D.exists_fundamentalStrand_model j (g j).regular, (0 : Fin 2), (1 : Fin 2), ⟨.ofAdd 1⟩, M, rfl, rfl, hM⟩
 
 end QOU.StandardModel

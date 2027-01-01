@@ -9,7 +9,7 @@ $$
 | State | $\nu^c$ | $e^c$ | $(u, d)$ | $u^c$ | $d^c$ | $(\nu, e)$ |
 | $Y$ | $0$ | $1$ | $\tfrac16$ | $-\tfrac23$ | $\tfrac13$ | $-\tfrac12$ |
 
-A right-handed particle has the opposite hypercharge of the antiparticle in the table: $Y_{u_R} = \tfrac23$, $Y_{d_R} = -\tfrac13$, $Y_{e_R} = -1$. In units of $\tfrac16$ the strands are $W \otimes L^{-2}$ and $V \otimes L^{3}$. This assignment is an assumption. If three colour strands and two weak strands together are to be neutral, $3a + 2b = 0$, it is the only one up to scale.
+A right-handed particle has the opposite hypercharge of the antiparticle in the table: $Y_{u_R} = \tfrac23$, $Y_{d_R} = -\tfrac13$, $Y_{e_R} = -1$. In units of $\tfrac16$ the strands are $W \otimes L^{-2}$ and $V \otimes L^{3}$. This assignment is not a separate assumption. [Axiom S1](#def:standard-model) makes three colour strands and two weak strands neutral together, and then [it is the only one up to scale](#prop:sm-charge).
 
 **Electric charge** is not a separate input. It is
 
