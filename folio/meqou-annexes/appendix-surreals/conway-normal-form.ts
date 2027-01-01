@@ -14,8 +14,8 @@ export default remark({
     "notation",
     "cross-reference",
   ],
-  interprets: "def:birthday-grading",
-  uses: ["def:surreal-blowup-calculus"],
+  interprets: "meqou-foundations:def:surreal-birthday-grading",
+  uses: ["meqou-foundations:def:surreal-named-blowup-calculus"],
   cites: ["conway1976", "gonshor1986", "ehrlich2012"],
   authorNotes: [
     {

@@ -15,7 +15,7 @@
   "title": "Causal writhe well-foundedness, homogeneous Lawvere cuts, and finite-birthday Tarski decidability",
   "uses": [
     "papers/meqou-foundations/blocks/rem-no-goedel-closed-chains",
-    "papers/meqou-annexes/blocks/prop-tarski-sign-decision-depth",
+    "papers/meqou-foundations/blocks/prop-ordered-field-tarski-sign-depth",
     "papers/meqou-annexes/blocks/thm-staged-surreal-lawvere-cuts"
   ],
   "cites": [

@@ -11,7 +11,7 @@ export default conjecture({
     "prop:higgs-pair-on-strand-sets",
     "prop:swap-pair-flat-direction",
     "prop:colour-free-projector",
-    "prop:left-right-one-coupling",
+    "meqou-foundations:prop:split-bundle-reflection-single-norm",
     "conj:majorana-condensate-scale",
     "meqou-standard-model:def:higgs-bidoublet-vacuum",
     "meqou-foundations:prop:transcription-fibre-rank-two",

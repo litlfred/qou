@@ -417,7 +417,7 @@ theorem neutrino_radiative_lift_consequences (p q me αv mNu : ℝ)
   have hcub : ewFixedPointCubicP p q αv = 0 :=
     (ewFixedPoint_iff_cubicP p q αv (isUnit_iff_ne_zero.mpr hα_ne)).mp inst.ew_fixed_point
   have hsw_pos : 0 < sweedlerMassLift 12 me q :=
-    sweedlerMassLift_pos 12 inst.me_pos inst.q_gt_one
+    sweedlerMassLift_pos 12 inst.me_pos inst.q_gt_one (lt_trans zero_lt_one inst.q_gt_one).ne'.isUnit
   have hm_pos : 0 < mNu := lt_of_lt_of_le hsw_pos inst.mass_in_radiative_band.1
   have hew_lt_me : ewCrossingMassLift 3 me αv < me := by
     have hstep := ewCrossingMassLift_strictAnti (k₁ := 0) (k₂ := 3) (by decide)

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-divided-power-borel-cuts-intro",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:divided-power-borel-cuts-intro",
+  "kind": "remark",
+  "title": "Divided-power calculus, Lawvere--Eudoxus cuts, hyperreals, and transseries",
+  "tags": [
+    "divided-powers",
+    "borel-transform",
+    "lawvere-cuts",
+    "transseries",
+    "commutative-ring"
+  ],
+  "text": "divided-power-borel-cuts-intro.md",
+  "provenance": "authored"
+}

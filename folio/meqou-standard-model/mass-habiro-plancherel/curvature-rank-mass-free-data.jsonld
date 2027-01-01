@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "What the stratified mass formula leaves free",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula"
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula",
+  "interprets": "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional",
   "tags": [
     "mass",
     "wedderburn-decomposition",

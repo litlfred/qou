@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-rational-volume-transcendence-transfer",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:rational-volume-transcendence-transfer",
+  "kind": "theorem",
+  "title": "Unconditional transcendence transfer through a rational volume relation and conditional Kummer--Bloch period independence",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-rational-volume-transcendence-transfer"
+  ],
+  "cites": [
+    "references/zagier1986",
+    "references/bloch2000",
+    "references/thurston1978",
+    "references/lindemann1882",
+    "references/kontsevich-zagier2001"
+  ],
+  "tags": [
+    "transcendental-accounting",
+    "grothendieck-period-conjecture",
+    "schanuel-conjecture",
+    "motivic-periods",
+    "tate-motives"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.grothendieck_period_proton_pin_bridge",
+  "text": "rational-volume-transcendence-transfer.md",
+  "leanSource": "rational-volume-transcendence-transfer.lean",
+  "provenance": "authored"
+}

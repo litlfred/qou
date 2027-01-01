@@ -15,7 +15,7 @@
   "title": "Proof that the diagram fold cannot take the place of parity",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-type-b-fold-not-parity",
-    "papers/meqou-standard-model/blocks/prop-type-b-folding-half-twist"
+    "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist"
   ],
   "text": "type-b-fold-not-parity-proof.md",
   "provenance": "authored"

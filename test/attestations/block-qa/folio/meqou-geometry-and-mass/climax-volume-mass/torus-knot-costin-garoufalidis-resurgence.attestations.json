@@ -1,0 +1,107 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5d65d45096eb",
+          "ts": "71709474a849",
+          "lean": "83a7cbad4f50",
+          "lean_statement": "3f49260b9d7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
+        "evidence": "Read statement, proof and Lean together. The items are the conjuncts of costin_garoufalidis_all_torus_knots with s = n+1: resurgent germ with singular set pi^2 l^2/(st), l > 0 divisible neither by s nor by t; median resummation for Re x > 0, analytic, radial limits at the points of Q/(2 pi i), no continuation across the imaginary axis; the limit at -1/(2 pi i alpha). c agrees with preExp. The narrative follows formalSeries_eq and jet_eq_of_values, isResurgentGerm_borelFn, isMedianResummation, the limits at rational points, value_eq and not_analytic. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "5d65d45096eb",
+          "ts": "71709474a849",
+          "lean": "83a7cbad4f50",
+          "lean_statement": "3f49260b9d7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2a918b32fc0488baf6fdaf47dce33a679a5d6990",
+        "evidence": "Read statement, proof and Lean together. The items are the conjuncts of costin_garoufalidis_all_torus_knots with s = n+1: resurgent germ with singular set pi^2 l^2/(st), l > 0 divisible neither by s nor by t; median resummation for Re x > 0, analytic, radial limits at the points of Q/(2 pi i), no continuation across the imaginary axis; the limit at -1/(2 pi i alpha). c agrees with preExp. The narrative follows formalSeries_eq and jet_eq_of_values, isResurgentGerm_borelFn, isMedianResummation (rays from 0, ray in MedianSum), the limits at rational points, value_eq and not_analytic. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "5d65d45096eb",
+          "ts": "71709474a849",
+          "lean": "83a7cbad4f50",
+          "lean_statement": "3f49260b9d7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d539acbdfb53b02a1d38d96b8cbdd47e881eba0",
+        "evidence": "Read statement, proof and Lean together. The items are the conjuncts of costin_garoufalidis_all_torus_knots with s = n+1: resurgent germ with singular set pi^2 l^2/(st), l > 0 divisible neither by s nor by t; median resummation for Re x > 0, analytic, radial limits at the points of Q/(2 pi i), no continuation across the imaginary axis; the limit at -1/(2 pi i alpha). c agrees with preExp. The narrative follows formalSeries_eq and jet_eq_of_values, isResurgentGerm_borelFn, isMedianResummation (rays from 0, ray in MedianSum), the limits at rational points, value_eq and not_analytic. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "7609789f0c17",
+          "ts": "4515ef61297d",
+          "lean": "0438c62f2d90",
+          "lean_statement": "3f49260b9d7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f794787cb9ae",
+          "ts": "84188fa0e5cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots: matches Borel resurgence avoiding pi^2 l^2/(st), median resummation with imaginary-axis natural boundary, and root-of-unity radial limits."
+      },
+      {
+        "field_hash": {
+          "md": "558c996feef8",
+          "ts": "80fbedb899b5",
+          "lean": "0438c62f2d90",
+          "lean_statement": "3f49260b9d7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}
