@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T04:10:00Z
-updated_at: 2027-01-01T18:25:50Z
+updated_at: 2027-01-01T18:29:11Z
 parent: qou-cj90
 targets:
     - 'conj:bond-share-is-projector-trace'
@@ -37,3 +37,5 @@ _2027-01-01T13:52:20Z_ — PR 22468 relabels both bond-share pages, closed-edge-
 _2027-01-01T16:41:26Z_ — PR 22460 approved by the owner 2027-01-01; old page in the Recycle Bin, index and rulings row done, head b4216d3ecfb46ec25f15964fd59b8f89cafe9331 ready for the steward after 22459.
 
 _2027-01-01T18:25:50Z_ — PRs 22459 and 22460 merged 2027-01-01 18:24Z. Left: clash sentence and uses change on the projector-share page, after PR 22468 lands, with the owner's approval. Conjectures stay open.
+
+_2027-01-01T18:29:11Z_ — Audit section 4.4 wording for three-strand-port-cap is wrong: equal bond energies do not give every nucleon min(3,d) pairs (K5 at cap 3: max 7 bonds, degrees 3,3,3,3,2). Corrected text sent to the swarm manager 2027-01-01; fix the audit in the PR that lands the card. Open check: does any scored row apply both the cup-cap and the projector share to one closed edge?
