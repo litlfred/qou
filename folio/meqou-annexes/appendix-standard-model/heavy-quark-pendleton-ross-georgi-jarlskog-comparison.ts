@@ -11,7 +11,7 @@ export default remark({
     "prop:quark-word-mass-determinant",
     "prop:quark-top-row-from-weight-symmetry",
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
-    "conj:bar-even-vertex-conjugate-mass",
+    "def:bar-even-vertex-conjugate-mass",
     "prop:charm-lock-coefficient-from-bar-even-mass",
     "prop:strange-ratio-from-kaon-pion-core",
   ],

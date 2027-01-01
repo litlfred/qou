@@ -13,9 +13,10 @@ with denominators cleared: `T · G_mag = 3T - 4` and `3 · G_ax = 5`.
 * `elements_eq_iff`: they are equal exactly when `T = 3`.
 * `three_eq_iff`: `T = 3` exactly when `q² = 1`.
 * `elements_band_iff`: for `T ≥ 3` they agree within the relative band `1/9` exactly when `31 T ≤ 108`.
+* `two_elements_compared`: both statements for `T = [3]_q` at an invertible `q`, where `T ≥ 3` is proved.
 
 No measured value enters. Read together: exact equality of the two elements in use fails at every
-`q > 1`, and the band of `conj:shared-g-within-large-nc-band` is a condition on `q`.
+`q > 1`, and the band of `prop:shared-g-within-large-nc-band` is a condition on `q`.
 -/
 
 namespace QOU.StandardModel.SpinIsospinTwoElements
@@ -76,5 +77,19 @@ theorem elements_band_iff {T Gm Ga : K} (hT : 3 ≤ T) (hm : T * Gm = 3 * T - 4)
   have e2 : 3 * T * Ga = 5 * T := by linear_combination T * ha
   rw [← mul_le_mul_iff_right₀ hT0, e1, e2]
   constructor <;> intro hh <;> linarith
+
+/-- `[3]_q ≥ 3` at every invertible `q`, because `[3]_q - 3 = (q - q⁻¹)²`. -/
+theorem three_le {q qi : K} (hq : q * qi = 1) : 3 ≤ q ^ 2 + 1 + qi ^ 2 := by
+  have h : q ^ 2 + 1 + qi ^ 2 - 3 = (q - qi) ^ 2 := by linear_combination 2 * hq
+  have := sq_nonneg (q - qi)
+  linarith
+
+/-- The two elements in use, compared: equal exactly when `q² = 1`, and within the relative band
+`1/9` exactly when `31 [3]_q ≤ 108`. -/
+theorem two_elements_compared {q qi Gm Ga : K} (hq : q * qi = 1)
+    (hm : (q ^ 2 + 1 + qi ^ 2) * Gm = 3 * (q ^ 2 + 1 + qi ^ 2) - 4) (ha : 3 * Ga = 5) :
+    (Gm = Ga ↔ q ^ 2 = 1) ∧
+      (9 * |Gm - Ga| ≤ |Ga| ↔ 31 * (q ^ 2 + 1 + qi ^ 2) ≤ 108) :=
+  ⟨(elements_eq_iff hm ha).trans (three_eq_iff hq), elements_band_iff (three_le hq) hm ha⟩
 
 end QOU.StandardModel.SpinIsospinTwoElements

@@ -6,4 +6,4 @@ A strand absorbs or emits a $W$ through [the vertex of the triplet](#prop:weak-t
 $$
   \sigma_0^4 \in B_2 ,
 $$
-whose closure is the two-component torus link $T(2,4)$ with linking number $2$. It enters [the conjectured ratio of the $W$ and $Z$ masses](#meqou-annexes:conj:wz-carrier-fibre-surface-mass). It commutes with charge and is a scalar on the triplet, so it neither changes a letter nor tells $W^+$ from $W^-$. Its use for the mass is **conditional on the [electroweak torus-link identification](#ident:electroweak-higgs-torus-link-triplet)**.
+whose closure is the two-component torus link $T(2,4)$ with linking number $2$. It enters [the rules that give the ratio of the $W$ and $Z$ masses](#meqou-annexes:def:wz-carrier-fibre-surface-mass). It commutes with charge and is a scalar on the triplet, so it neither changes a letter nor tells $W^+$ from $W^-$. Its use for the mass is **conditional on the [electroweak torus-link identification](#ident:electroweak-higgs-torus-link-triplet)**.

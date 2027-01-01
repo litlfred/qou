@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "$\\mathrm{SU}(5)$ is rung five of the level tower the fibre stands on",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
+    "papers/meqou-annexes/blocks/rem-sm-gauge-truncation",
     "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant"
   ],
-  "interprets": "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
+  "interprets": "papers/meqou-annexes/blocks/rem-sm-gauge-truncation",
   "cites": [
     "references/baez-huerta2010"
   ],

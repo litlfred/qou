@@ -1,4 +1,4 @@
-[The conjecture on the Higgs pair](#conj:higgs-pair-scale) has no bidoublet. This remark says which terms can join a left and a right matter doublet, and tests the heaviest one, the top quark's. The mechanism is that of Hall and Harigaya \cite{hall-harigaya2018}, \cite{hall-harigaya2019}.
+[The Higgs pair model](#def:higgs-pair-scale) has no bidoublet. This remark says which terms can join a left and a right matter doublet, and tests the heaviest one, the top quark's. The mechanism is that of Hall and Harigaya \cite{hall-harigaya2018}, \cite{hall-harigaya2019}.
 
 *Which terms exist.* A left matter doublet and a right one form an invariant, at lowest order, only together with one $H_L$ and one $H_R$. For quarks the charge $X = \tfrac12(B - L)$ is $\tfrac16$ on the left doublet $Q$ and $-\tfrac16$ on the right one $Q^c$. It is $\tfrac12$ on both Higgs doublets. So the charges leave two terms:
 $$

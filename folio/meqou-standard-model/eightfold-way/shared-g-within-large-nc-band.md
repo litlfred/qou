@@ -1,7 +1,8 @@
-Let $G_{\mathrm{mag}}$ be the spin-isospin element read by the magnetic operator and $G_{\mathrm{ax}}$ the one read by the axial operator, and let $\varepsilon = 1/N_c^2$ with $N_c = 3$. Then
-$$
-|G_{\mathrm{mag}} - G_{\mathrm{ax}}| \le \varepsilon\,|G_{\mathrm{ax}}|.
-$$
-Under this hypothesis the two forms of the axial coupling, $g_A = G_{\mathrm{mag}}\,d$ and $g_A = G_{\mathrm{ax}}\,d$ with depletion factor $d$, agree within the same relative correction.
+Work over an ordered field, let $q \neq 0$ and $[3]_q = q^2 + 1 + q^{-2}$. Let $G_{\mathrm{mag}} = 3 - 4/[3]_q$ be the $q$-deformed spin-isospin element of the spin-up proton, which the magnetic row of the accuracy tables uses, and let $G_{\mathrm{ax}} = 5/3$ be its value at $q = 1$, which the axial row uses. Then:
 
-The classical value of the element on the proton is $G = 5/3$. The $q$-deformed value used by the magnetic row is $G(q) = 3 - 4/[3]_q$, which tends to $5/3$ as $q \to 1$. The axial row keeps the classical $5/3$ and deforms only $d = [3]_q/[2]_q^2$. At $q_0$ the two elements differ by $5.2\,\%$ in the value each row needs, inside $1/N_c^2 \approx 11\,\%$. Large-$N_c$ QCD (Dashen, Jenkins, Manohar) fixes the ratio of isovector moments to axial couplings only up to a relative correction of order $1/N_c^2$, so exact equality, as in [the shared-element conjecture](#conj:shared-spin-isospin-element), is stronger than that relation supports.
+1. $G_{\mathrm{mag}} = G_{\mathrm{ax}}$ if and only if $q^2 = 1$.
+2. $|G_{\mathrm{mag}} - G_{\mathrm{ax}}| \le \tfrac19\,|G_{\mathrm{ax}}|$ if and only if $31\,[3]_q \le 108$.
+
+The bound $\tfrac19$ is $1/N_c^2$ with $N_c = 3$, the degree of the strand $W$ in axiom **S0** of [the Standard Model](#def:standard-model).
+
+*Reading.* Large-$N_c$ QCD (Dashen, Jenkins, Manohar) fixes the ratio of isovector moments to axial couplings up to a relative correction of order $1/N_c^2$. It does not fix the coefficient of that correction, so the band $1/N_c^2$ is a convention and not a bound that the theory proves. Item 1 says that for $q > 1$ the two rows never read one element, as [the one-element reading](#def:shared-spin-isospin-element) would require. Which element a row reads is a choice.

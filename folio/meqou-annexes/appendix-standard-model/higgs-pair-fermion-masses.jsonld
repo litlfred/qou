@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "What the pair of doublets allows for the quark and lepton masses",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+    "papers/meqou-annexes/blocks/def-higgs-pair-scale",
     "papers/meqou-annexes/blocks/prop-higgs-pair-on-strand-sets",
     "papers/meqou-annexes/blocks/prop-colour-free-projector"
   ],
-  "interprets": "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+  "interprets": "papers/meqou-annexes/blocks/def-higgs-pair-scale",
   "cites": [
     "references/hall-harigaya2018",
     "references/hall-harigaya2019"
