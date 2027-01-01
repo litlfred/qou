@@ -13,12 +13,12 @@ This is the theory of observation. The comparison with experiment stays in Volum
 
 ## For the owner to decide
 
-1. **The uncertainty theorem.** *Recommended: it moves too.* It holds over any commutative ring and for any gap. Its text, proof and Lean file use nothing from Volume 2. The only tie is one citation (`rem:observation-intent-energy`), which would go. The texts below are for this choice. If it stays in Volume 2, use the other wording in [the last section](#if-the-uncertainty-theorem-stays-in-volume-2).
+1. **The uncertainty theorem.** *Recommended: it moves too.* It is pure algebra: its first part holds over any commutative ring and for any gap, and the later parts use an ordered ring. Its text, proof and Lean file use nothing from Volume 2. The only tie is one citation (`rem:observation-intent-energy`), which would go. The texts below are for this choice. If it stays in Volume 2, use the other wording in [the last section](#if-the-uncertainty-theorem-stays-in-volume-2).
 2. **The title of the second section.** Now: *Intention and the Energetic Cost of Observation*. The remark on intention stays in Volume 2. *Recommended:* **The Cost of Observation**.
 
 ## The texts
 
-"Before" is the text on the branch of #21687, which carries the move.
+"Before" is the text on main, with most links left out. The links in "After" are the ones for the new place. #21687 carries the move.
 
 ### 1. Chapter introduction (`measurement-observation-intro`)
 
@@ -70,7 +70,7 @@ In the last sentence, "The chapter closes with" becomes "The section closes with
 >
 > The knot-particle dictionary assigns a particle to each knot composite but says nothing about where those composites sit or how an observation reaches them. This section supplies that carrier, as the setting the next section's energy computation needs.
 >
-> The physical starting point is the Borromean picture: quarks are unknots Borromean-linked in the exceptional divisor of Bring's surface, and proton and neutron differ by crossing orientation, not by knot type. A state of such composites over the brane is fixed by a bundle initial condition, the central definition of the section: a formal sum of hadrons and photons at base points of $\mathbb{P}(V)$. The accompanying remark explains why these data are position-only, with momentum left free.
+> The physical starting point is the Borromean picture: quarks are unknots Borromean-linked in the three-sphere of the Reeb bundle over an exceptional divisor of Bring's surface, and proton and neutron differ by crossing orientation, not by knot type. A state of such composites over the brane is fixed by a bundle initial condition, the central definition of the section: a formal sum of hadrons and photons at base points of $\mathbb{P}(V)$. The accompanying remark explains why these data are position-only, with momentum left free.
 >
 > That freedom is what the open-map remark uses. Since a bundle initial condition does not fix horizontal transport, an observation can insert a crossing whose type the existing braid does not force, one crossing per discrete step. The section contains a definition and physical readings; the proved cost of such a crossing is in the next section.
 
@@ -154,10 +154,10 @@ There it reads: "At $q = q_0$, the [sorting energy](#meqou-foundations:def:sorti
 | `thm:ghz-peres-mermin-and-su2-braid` | `prop:crystal-photon-collision-invariant` | not used in text, proof or Lean |
 | `def:double-slit-q-phase` | the paper `bach2013` | its sentence goes |
 
-## Lean files: comments only
+## Lean files: comments, and one split
 
 - The file of `def:bundle-initial-conditions` speaks of "hadrons and photons" in its header and has a section "Hadron decomposition". These comments are reworded to "knots" and "knots at one point". No code changes.
-- The Lean file of the Greenberger–Horne–Zeilinger theorem also holds the records of two experiments. The theorem does not use them. They go to a file of their own, next to the comparison remark.
+- The Lean file of the Greenberger–Horne–Zeilinger theorem also holds the records of two experiments. The theorem does not use them. They go, with the two small theorems that use them, to a file of their own, next to the comparison remark. The theorem on the page and its proof do not change.
 
 **Two things to know, no change proposed.** The page allows a bundle initial condition to be an infinite sum; its Lean file takes a finite list with at least one knot. And the flow and the category of bundles later in the chapter use finite sums only.
 
