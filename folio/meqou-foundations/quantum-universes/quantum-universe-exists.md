@@ -1,6 +1,6 @@
 The two [quantum universe](#def:quantum-universe) axioms and the conditions on a [model](#def:quantum-universe-model) are jointly satisfiable over every :refterm[commutative ring]{#meqou-annexes:commutative-ring} $R$.
 
-Let $G$ be an :refterm[abelian group]{#meqou-annexes:abelian-group}, and let $\mathbf{C}$ be the category of $G$-graded $R$-modules $X = \bigoplus_{g \in G} X_g$, equipped with the symmetric flip as braiding and trivial time operator $T = \mathrm{id}$. Let $A = R[G]$ be the group algebra with basis $\{e_g\}_{g \in G}$, placed in degree $1 \in G$. Then $(\mathbf{C}, A)$ is a quantum universe whose :refterm[universal frame]{#universal-frame} reads the grading degree,
+Let $G$ be an :refterm[abelian group]{#meqou-annexes:abelian-group}, and let $\mathbf{C}$ be the category of $G$-graded $R$-modules $X = \bigoplus_{g \in G} X_g$, equipped with the symmetric flip as braiding and trivial time operator $T = \mathrm{id}$. Let $A = R[G]$ be the group algebra freely generated over $R$ by $\{e_g\}_{g \in G}$, placed in degree $1 \in G$. Then $(\mathbf{C}, A)$ is a quantum universe whose :refterm[universal frame]{#universal-frame} reads the grading degree,
 $$
   \delta_X(x) = e_g \otimes x \qquad \text{for } x \in X_g .
 $$
