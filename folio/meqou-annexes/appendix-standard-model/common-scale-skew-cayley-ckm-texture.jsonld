@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Common-scale two-sector complex skew-Cayley realization of the three-generation CKM flavor basis",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/prose-sm-params-ckm",
     "papers/meqou-annexes/blocks/conj-ckm-hodge-dual-coupling",

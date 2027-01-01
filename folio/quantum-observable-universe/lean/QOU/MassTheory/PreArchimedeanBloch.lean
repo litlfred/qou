@@ -50,8 +50,8 @@ both, over an arbitrary field, with no analysis:
 Everything here is pre-Archimedean: no `ℝ`, no `ℂ`, no limit. The Archimedean step
 (regulator `D`, `Vol(4₁) = 2 D(e^{iπ/3})`) is not in this file and is not assumed.
 That `2[ζ₆]` is the class of the geometric ideal triangulation of `S³ ∖ 4₁` (two
-regular ideal tetrahedra of shape `e^{iπ/3}`) is Thurston's computation, cited and
-not formalised here. That the Nahm solution of the Habiro sum and the Ptolemy class
+regular ideal tetrahedra of shape `e^{iπ/3}`) is Thurston's computation. It is proved
+in `QOU/Transcendental/FigureEightComplement/BlochClass.lean` (`figureEight_blochClass`). That the Nahm solution of the Habiro sum and the Ptolemy class
 agree for knots other than `4₁` is open (see
 `docs/audits/2026-11-27-dilog-bloch-pre-archimedean.md`).
 

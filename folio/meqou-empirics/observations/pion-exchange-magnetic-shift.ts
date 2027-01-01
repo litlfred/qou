@@ -3,7 +3,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:pion-exchange-magnetic-shift",
   title: "Two-body pion-exchange shift of the isovector magnetic element",
-  uses: ["meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales", "meqou-foundations:def:aether-parameter", "meqou-standard-model:conj:shared-spin-isospin-element"],
+  uses: ["meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales", "meqou-foundations:def:aether-parameter", "meqou-standard-model:def:shared-spin-isospin-element"],
   cites: ["miyazawa1951", "ericson-weise1988"],
   tags: ["nucleon-magnetic-moments", "model-choice"],
   authorNotes: [

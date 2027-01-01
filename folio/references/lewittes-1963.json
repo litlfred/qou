@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lewittes-1963",
+  "type": "article-journal",
+  "title": "Automorphisms of Compact Riemann Surfaces",
+  "author": [
+    {
+      "family": "Lewittes",
+      "given": "Joseph"
+    }
+  ],
+  "container-title": "American Journal of Mathematics",
+  "volume": "85",
+  "issue": "4",
+  "page": "734",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "DOI": "10.2307/2373117",
+  "note": "Checked against Crossref (doi:10.2307/2373117) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

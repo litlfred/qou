@@ -20,7 +20,7 @@
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point",
     "papers/meqou-foundations/blocks/prop-hecke-relations-from-braiding",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-hecke-functional",
-    "papers/meqou-annexes/blocks/conj-majorana-condensate-scale"
+    "papers/meqou-annexes/blocks/def-majorana-condensate-scale"
   ],
   "cites": [
     "references/minkowski1977",

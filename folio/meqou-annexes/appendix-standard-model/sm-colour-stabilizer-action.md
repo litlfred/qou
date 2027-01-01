@@ -4,7 +4,7 @@ $$
   \Phi \colon \mathfrak{g} \longrightarrow \mathrm{End}(V_3)
 $$
 
-*whose image commutes with both crossings $\check R_1$, $\check R_2$ and with the fibre gauge algebra.* This is the missing $\mathrm{SU}(3)$ ingredient of [the truncation conjecture](#conj:sm-gauge-truncation) at the infinitesimal level. The colour subgroup of $G_2$ fixing $e_7$, acting with the electromagnetic number operator on the minimal left ideals of $\mathbb{C}\otimes\mathbb{O}$, is constructed in \cite[§§6.2, 6.7–6.8]{furey2016}; what is open is its action on the model's own states.
+*whose image commutes with both crossings $\check R_1$, $\check R_2$ and with the fibre gauge algebra.* This is the missing $\mathrm{SU}(3)$ ingredient of [the truncation reading](#rem:sm-gauge-truncation) at the infinitesimal level. The colour subgroup of $G_2$ fixing $e_7$, acting with the electromagnetic number operator on the minimal left ideals of $\mathbb{C}\otimes\mathbb{O}$, is constructed in \cite[§§6.2, 6.7–6.8]{furey2016}; what is open is its action on the model's own states.
 
 The three conditions are what give the statement content. An injective *linear* map alone exists as soon as $\dim \mathfrak{g} \le (\dim V_3)^2$, so it says nothing about colour. Commuting with the crossings alone is also too weak. On the single fibre $(\mathbb{Q}^2)^{\otimes 3}$, the operators that commute with the crossings form $\mathrm{End}(V_{3/2}) \oplus \mathrm{End}(V_{1/2})$, of dimensions $16$ and $4$, and $\mathfrak{su}(3)$ embeds in the first block.
 

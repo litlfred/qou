@@ -15,8 +15,8 @@ which is the corpus's `WhiteheadVolume.vol_L5a1` (`regulator_whiteheadClass_eq_v
 So the Whitehead class is a nonzero element of `B(ℂ)`, with no `⊗ ℚ`. A single
 evaluation of `D`, no limit, no `[Coev E]` instance, no numerical value.
 
-The identification of `4[i]` with the class of the Whitehead complement uses the
-octahedral decomposition, which is cited, not formalised.
+That `4[i]` is the class of the Whitehead complement is `whitehead_blochClass`
+(`QOU/Transcendental/WhiteheadComplement/BlochClass.lean`).
 
 -- Ref: [thurston1978] The geometry and topology of three-manifolds
 -- Ref: [zagier1986] DOI 10.1007/BFb0084581
