@@ -2,6 +2,35 @@
 
 **Proposal only.** The [map and the knots](README.md) come first. Numbers are for `main` at `12e700358a` and come from a simulation on the list of references.
 
+## Decided by the owner, by card, 2027-01-01
+
+- **Plan A: yes.** Plan B later, each step on a card first.
+- The chapter on observation goes to Volume 0, with [new opening texts](OBSERVATION.md) that the owner sees first. #21687 carries the move, with its two other moves.
+- `def:fixed-strand-q-ilp` and its pages move next to the decays they describe.
+- Comparison with experiment: a list first, then the move. This is a job of its own after plan A.
+
+Order: the opening texts, then #21687, then the moves of plan A that touch the same chapters. Corrections of citations do not wait.
+
+## What changed in plan A when the work began
+
+1. **The 17 references to the glossary stay** and are no longer counted. The owner ruled on 2026-12-03 that a glossary term linked to an outside knowledge graph gives no "used before defined" warning.
+2. **Six references that I had called "only a pointer" or "not used" are real,** found by reading each one: `prop:colour-ladder-massive-kenyon-chain` (on `prop:kron-reduction` and `def:electrical-network`), `prop:reeb-derivation-weights`, `prop:formal-group-law-comultiplication`, `def:covariant-q-laplacian` and `thm:lattice-weight-cut`. They stay, and each needs a small move.
+3. **In Volume 2 some pointers carry a condition.** Example: the words for the W and Z bosons are "conditional on" an identification. Removing such a reference would hide the condition, so it stays. This list is still being read.
+4. **Main gained five new forward references** on the day of the count. They are added to the list: two from `prf:rosso-jones-hecke-canonical-bilinear-form`, and one each from `prop:braid-jones-ratio-writhe-and-gram-invariance`, `prop:charged-shells-shape-factor` and `prop:pachner-pentagon-borromean`.
+5. First requests: #22602 (two results on Hecke algebras to *Braids and Knots*) and #22615 (26 citations, 141 → 118 forward references between chapters).
+6. [The two lemmas are written out](LEMMAS.md).
+
+## Proposal: a warning when a new forward reference appears
+
+Without it, the order decays again: main gained five in one day.
+
+- **What:** one new script, `scripts/forward-reference-diff.py`. It compares a request with main and lists only the forward references between chapters that the request adds.
+- **Which references:** those of definitions, statements, proofs and algorithms. References to the glossary are left out.
+- **Result:** a warning only. It never stops a merge. One line, for example: `forward references between chapters: 118 -> 119, new: prop:a -> prop:b`.
+- **Where:** in `scripts/paper-preflight.sh`, which runs before every merge.
+
+Nothing is built. The owner decides.
+
 ## Recommendation
 
 **Do plan A now. Then take plan B in small steps. Do not do plan C.**
@@ -61,7 +90,7 @@ Order of work. Each line is one small request, in this order, each after the own
 
 A1 to A3 change no wording of a statement. A4 changes proofs, so it needs the owner's approval as a math request.
 
-**Requests to land first:** #22488, #22561, #22487, and the drafts #21682 and #21687. Draft #21682 would move the measurement chapter to Volume 0, and #21674 would move general results on gravity and chance to the aether chapter. Both change the map, so the owner's wish on them should be known before A9.
+**Requests to land first:** #22488, #22561, #22487, and the drafts #21682 and #21687. Draft #21682 would move the observation chapter to Volume 0, and #21674 would move general results on gravity and chance to the aether chapter. Both change the map, so the owner's wish on them should be known before A9.
 
 ## Plan B. Repair, split, merge
 
@@ -120,7 +149,7 @@ These are lists of today's sections. They can be added to the introduction witho
 7. One Generation: the first four sections
 8. The Eightfold Way: *flavour from braiding*; *the meson octet*
 
-**A reader who wants only the comparison with measurement** (8 sections, about 23 000 words, 6 steps out)
+**A reader who wants only the comparison with experiment** (8 sections, about 23 000 words, 6 steps out)
 
 1. Introduction: *key results*
 2. Predicted Particle Spectra: *reading the model over the real numbers*

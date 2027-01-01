@@ -1,6 +1,6 @@
 # The order of the exposition: map, knots, plans
 
-Other pages: [the three plans and the reader paths](PLANS.md) · [contents under plan B](CONTENTS-B.md) · [contents under plan C](CONTENTS-C.md) · [a sample, before and after](SAMPLE.md) · [Observation chapter: new opening texts](OBSERVATION.md) · [The old flavour sentence](FLAVOUR-SENTENCE.md)
+Other pages: [the three plans and the reader paths](PLANS.md) · [contents under plan B](CONTENTS-B.md) · [contents under plan C](CONTENTS-C.md) · [a sample, before and after](SAMPLE.md) · [Observation chapter: new opening texts](OBSERVATION.md) · [The old flavour sentence](FLAVOUR-SENTENCE.md) · [The two lemmas](LEMMAS.md)
 
 Owner, 2027-01-01, verbatim: *"also, can we reorgnaize the expostion chapters/sections and inter-Vol depenednecies so easier to follow?...."*
 
@@ -57,7 +57,7 @@ How it is counted. A *logical* reference stands in a definition, statement, proo
 | 2.17 | Information-Theoretic Perspectives | 1.6 (14), 2.10 (6), 2.9 (5), 0.7 (5) | entropy, complexity, phase transitions, horizons | 176 | 49k | 1 | 0 |
 | 2.18 | Measurement and Observation | 0.5 (8), 0.4 (5), 0.9 (2), 2.1 (2) | state bundles, cost of observation, cell expansion | 38 | 10k | 0 | 0 |
 | 3.1 | Predicted Particle Spectra | 2.9 (8), 2.7 (5), 2.10 (5), 2.1 (5) | predicted values over the real numbers | 246 | 66k | 0 | 9 |
-| 3.2 | Physical Observations | 0.8 (7), 2.7 (7), 0.5 (5), 0.4 (4) | comparison with measurement | 415 | 134k | 0 | 7 |
+| 3.2 | Physical Observations | 0.8 (7), 2.7 (7), 0.5 (5), 0.4 (4) | comparison with experiment | 415 | 134k | 0 | 7 |
 | 3.3 | Pre-Registered Predictions and Falsifiers | — | predictions fixed in advance | 16 | 10k | 0 | 3 |
 | AA | Reference Atlas | 2.7 (1), 2.1 (1), 2.10 (1), 2.11 (1) | reference atlas | 40 | 107k | 0 | 0 |
 | AB | Algorithms | 2.7 (6), 1.4 (5), 2.12 (4), 0.8 (3) | algorithms | 14 | 5k | 0 | 0 |
