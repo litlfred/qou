@@ -62334,18 +62334,18 @@
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/p4-universality.jsonld",
-          "bytes": 824,
-          "size": "824 B"
+          "bytes": 855,
+          "size": "855 B"
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/p4-universality.md",
-          "bytes": 612,
-          "size": "612 B"
+          "bytes": 819,
+          "size": "819 B"
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/p4-universality.ts",
-          "bytes": 1064,
-          "size": "1.0 KB"
+          "bytes": 1755,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/p5-counterexample.jsonld",
@@ -147909,7 +147909,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1140007,
+          "bytes": 1140054,
           "size": "1.1 MB"
         },
         {
@@ -161386,6 +161386,11 @@
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/TwoVortexChannelAlgebra.lean",
           "bytes": 383,
           "size": "383 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/FluidDynamics/UniversalityZeroDatum.lean",
+          "bytes": 3711,
+          "size": "3.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/ValenceShellCapacity.lean",

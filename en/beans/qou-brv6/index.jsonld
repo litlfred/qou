@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brv6",
+  "dcterms:title": "GAP: W is defined as part of the weak triplet, Z as a braid word",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T12:28:27Z",
+  "dcterms:modified": "2027-01-01T12:28:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brv0/",
+    "dcterms:identifier": "qou-brv0",
+    "dcterms:title": "Braid illustration: every relation, strand operator and particle as ribbons beside its diagram"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brv6--gap-z-and-w-defined-differently.md"
+  },
+  "dcterms:description": "def:w-boson is the charged part of V x V* with sigma_0^4 only as a mass word. def:z-boson is the word sigma_0^6 itself. They need the same form, including how Z mixes W3 and L. Also the strand W and the boson W share a letter.\n\nSource of the finding: the ribbon mockups of 2027-01-01 (session 01EucfRmMzrEARLFNgZfhwsQ). Paper changes need the owner first."
+}

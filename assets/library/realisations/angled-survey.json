@@ -726,47 +726,47 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled",
      "files": 23,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/meqou-geometry-and-mass/q-geometry",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/meqou-geometry-and-mass/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/meqou-geometry-and-mass/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c618015ec22859e89180304e6706c47c24a2cb30/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/377ffae897e726ded9e1a77b00ecf24627a05f93/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

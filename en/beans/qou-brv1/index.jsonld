@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brv1",
+  "dcterms:title": "Place the ribbon figures in the paper, where each relation and particle is introduced",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T12:28:27Z",
+  "dcterms:modified": "2027-01-01T12:28:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brv0/",
+    "dcterms:identifier": "qou-brv0",
+    "dcterms:title": "Braid illustration: every relation, strand operator and particle as ribbons beside its diagram"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brv1--place-ribbon-figures.md"
+  },
+  "dcterms:description": "Ask the owner where: a figure at each definition, or one interactive companion page linked from them. Follow the live-simulator snapshot rule of qou-ftm4."
+}

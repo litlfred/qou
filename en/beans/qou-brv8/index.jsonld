@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brv8",
+  "dcterms:title": "Join the SU(2) belt-trick simulator (#21933) to the ribbon pages",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T12:28:27Z",
+  "dcterms:modified": "2027-01-01T12:28:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brv0/",
+    "dcterms:identifier": "qou-brv0",
+    "dcterms:title": "Braid illustration: every relation, strand operator and particle as ribbons beside its diagram"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brv8--spinor-simulator-in-ribbon-style.md"
+  },
+  "dcterms:description": "Same ribbons and the same frame. Panel built: six ribbons, 0 to 720 degrees. Next: several particles, and the electron word as the half turn with its closure, the Hopf link."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brv9",
+  "dcterms:title": "Later: q-spirals, proper particle ensembles, and ribbons on tubes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T12:28:27Z",
+  "dcterms:modified": "2027-01-01T12:28:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brv0/",
+    "dcterms:identifier": "qou-brv0",
+    "dcterms:title": "Braid illustration: every relation, strand operator and particle as ribbons beside its diagram"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brv9--q-spirals-ensembles-and-tubes.md"
+  },
+  "dcterms:description": "Owner, 2027-01-01: \"dont worry about tubes for now. will fix later. we really need q-spriales and proper partciple emabmles... later\"."
+}

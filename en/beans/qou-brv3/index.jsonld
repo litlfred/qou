@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brv3",
+  "dcterms:title": "GAP: which inactive strands become the electron in beta decay",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T12:28:27Z",
+  "dcterms:modified": "2027-01-01T12:28:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brv0/",
+    "dcterms:identifier": "qou-brv0",
+    "dcterms:title": "Braid illustration: every relation, strand operator and particle as ribbons beside its diagram"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brv3--gap-which-strands-make-the-electron.md"
+  },
+  "dcterms:description": "The paper gives the count 3 + 4 = 3 + 3 + 1 and not the assignment. The mockup uses the freed first pair plus the charged strand, and says it is a choice.\n\nSource of the finding: the ribbon mockups of 2027-01-01 (session 01EucfRmMzrEARLFNgZfhwsQ). Paper changes need the owner first."
+}

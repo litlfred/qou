@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brv5",
+  "dcterms:title": "GAP: how the photon relates to the line L, and which strands its braid runs on",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T12:28:27Z",
+  "dcterms:modified": "2027-01-01T12:28:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brv0/",
+    "dcterms:identifier": "qou-brv0",
+    "dcterms:title": "Braid illustration: every relation, strand operator and particle as ribbons beside its diagram"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brv5--gap-photon-strands-and-line-l.md"
+  },
+  "dcterms:description": "L has no carrier (L x L* is the vacuum), so it gives a phase and no force. The photon is an element of H_3 on unnamed strands. The paper does not connect the two.\n\nSource of the finding: the ribbon mockups of 2027-01-01 (session 01EucfRmMzrEARLFNgZfhwsQ). Paper changes need the owner first."
+}

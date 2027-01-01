@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brv4",
+  "dcterms:title": "GAP: the quark definition covers only strands of the Borromean braid, and F against V needs one sentence at the W vertex",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2027-01-01T12:28:27Z",
+  "dcterms:modified": "2027-01-01T13:24:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-brv0/",
+    "dcterms:identifier": "qou-brv0",
+    "dcterms:title": "Braid illustration: every relation, strand operator and particle as ribbons beside its diagram"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brv4--gap-quark-definition-and-flavour-label.md"
+  },
+  "dcterms:description": "def:quark says \"a strand of the Borromean braid\", so a quark in a meson is not covered. Quark strands carry F while the W boson acts on V; def:nuclear-isospin links them by iota for left-handed quarks only.\n\nSource of the finding: the ribbon mockups of 2027-01-01 (session 01EucfRmMzrEARLFNgZfhwsQ). Paper changes need the owner first.\n\n2027-01-01: before/after drafts written, no paper change: `beans/notes/qou-brv4-brv7-drafts-2027-01-01.md`. No open qou-x2v3 pull request touches def:quark. Waits on the owner.\n2027-01-01: proposed wording is in draft PR #22452 (branch claude/brv-quark-coframe-drafts-2027-01-01, head ca45f7d3b7fd), on the owner tap \"B Page text too\". Not approved."
+}
