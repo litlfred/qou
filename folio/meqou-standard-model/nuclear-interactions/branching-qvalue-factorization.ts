@@ -14,6 +14,5 @@ export default proposition({
   lean: { ref: "qou:QOU.ParticleInteractions.branching_qvalue_factorization",
     validation: "leanok",
   },
-  uses: [
-    "meqou-foundations:prop:independent-product-single-site-flip-factorisation","def:spectator-normalization"],
+  uses: ["def:spectator-normalization"],
 });

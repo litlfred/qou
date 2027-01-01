@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Quadrupole stiffness of the FCC missing-bond surface: closed form about the ball, cusp at the Wulff shape",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-fcc-zonotope-shadow-quadrupole-stiffness",
     "papers/meqou-standard-model/blocks/prop-bohr-wheeler-quadrupole-shape-factors"
   ],
   "proofs": [

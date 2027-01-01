@@ -27,6 +27,5 @@ export default proposition({
     ref: "qou:QOU.Archimedean.generator_volume_decomposition_complete",
     validation: "leanok",
   },
-  uses: [
-    "meqou-foundations:prop:ordered-hecke-word-transfer-factorisation","thm:groebner-shirshov-energy"],
+  uses: ["thm:groebner-shirshov-energy"],
 });

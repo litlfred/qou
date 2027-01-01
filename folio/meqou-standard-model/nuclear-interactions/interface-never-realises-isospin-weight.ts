@@ -8,8 +8,7 @@ export default corollary({
     ref: "qou:QOU.QBeta.GramSignature.interface_never_equals_isospin_weight",
     validation: "leanok",
   },
-  uses: [
-    "meqou-foundations:cor:hecke-interface-band-excludes-branching-weights","prop:interface-band-between-isospin-weights"],
+  uses: ["prop:interface-band-between-isospin-weights"],
   tags: ["impossibility", "isospin", "interface", "two-row-markov-trace"],
   authorNotes: [
     {

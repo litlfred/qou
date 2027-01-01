@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Nuclear energy as a sum of generator volumes via Chebyshev recurrence",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-ordered-hecke-word-transfer-factorisation",
     "papers/meqou-standard-model/blocks/thm-groebner-shirshov-energy"
   ],
   "proofs": [

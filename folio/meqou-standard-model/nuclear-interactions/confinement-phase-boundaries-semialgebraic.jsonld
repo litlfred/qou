@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Confinement phases: finitely many boundaries, and an analytic stability index under non-degeneracy",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-rational-wedderburn-sdp-semialgebraic-loci",
     "papers/meqou-standard-model/blocks/prop-confinement-sdp",
     "papers/meqou-standard-model/blocks/prop-confinement-phase-stratification",
     "papers/meqou-standard-model/blocks/prop-shell-closure-stability"

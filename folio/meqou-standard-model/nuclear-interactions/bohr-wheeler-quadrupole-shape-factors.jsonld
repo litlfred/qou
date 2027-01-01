@@ -13,9 +13,6 @@
   "label": "prop:bohr-wheeler-quadrupole-shape-factors",
   "kind": "proposition",
   "title": "Second-order shape factors of a quadrupole-deformed drop: volume, surface and Coulomb",
-  "uses": [
-    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
-  ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-bohr-wheeler-quadrupole-shape-factors"
   ],

@@ -7,8 +7,7 @@ export default proposition({
     ref: "qou:QOU.Confinement.confinement_phases",
     validation: "leanok",
   },
-  uses: [
-    "meqou-foundations:prop:rational-wedderburn-sdp-semialgebraic-loci","prop:confinement-sdp", "prop:confinement-phase-stratification", "prop:shell-closure-stability"],
+  uses: ["prop:confinement-sdp", "prop:confinement-phase-stratification", "prop:shell-closure-stability"],
   cites: ["bochnak-coste-roy1998", "alizadeh-haeberly-overton-1997"],
   tracking: ["qou-t3cf"],
   tags: ["phase", "phase-boundary", "semialgebraic", "strict-complementarity"],

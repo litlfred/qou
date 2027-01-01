@@ -2,7 +2,6 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:bohr-wheeler-quadrupole-shape-factors",
-  uses: ["meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors"],
   lean: {
     ref: "qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor",
     validation: "leanok",

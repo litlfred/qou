@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds in general as [#meqou-foundations:prop:fcc-zonotope-shadow-quadrupole-stiffness](#meqou-foundations:prop:fcc-zonotope-shadow-quadrupole-stiffness); here we record its Standard Model nuclear-sector specialisation.
-
 Let $\Lambda$ be the face-centred cubic lattice, with its twelve nearest-neighbour vectors $\pm e$ along the six axes $d$ (the unit vectors along $(1, \pm 1, 0)$, $(1, 0, \pm 1)$, $(0, 1, \pm 1)$). For a bounded body $\Omega$, let $\langle M\rangle(\Omega)$ be the number of missing bonds, that is, of pairs $(x, e)$ with $x \in \Omega \cap (\Lambda + t)$ and $x + e \notin \Omega$, averaged over the offset $t$ in a cell of $\Lambda$. Write $P(\Omega, d)$ for the area of the shadow of $\Omega$ on the plane $d^{\perp}$ and
 $$
 F(\Omega) = \sum_{d} P(\Omega, d).

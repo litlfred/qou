@@ -14,8 +14,7 @@ export default proposition({
     "mackenzie-moore-nicholas1962",
     "bohr-wheeler1939",
   ],
-  uses: [
-    "meqou-foundations:prop:fcc-zonotope-shadow-quadrupole-stiffness","prop:bohr-wheeler-quadrupole-shape-factors"],
+  uses: ["prop:bohr-wheeler-quadrupole-shape-factors"],
   proofs: ["prf:fcc-missing-bond-quadrupole-stiffness"],
   tags: [
     "liquid-drop",

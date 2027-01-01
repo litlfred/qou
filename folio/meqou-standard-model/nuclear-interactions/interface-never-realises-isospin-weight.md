@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds in general as [#meqou-foundations:cor:hecke-interface-band-excludes-branching-weights](#meqou-foundations:cor:hecke-interface-band-excludes-branching-weights); here we record its Standard Model nuclear-sector specialisation.
-
 *Under the hypotheses of [the band separation](#prop:interface-band-between-isospin-weights)
 (over a strictly linearly ordered field $R$, with $q + q^{-1} > 0$,
 $q - z < (z - h)(q + q^{-1})$, and $z(q + q^{-1}) < z + q^{-1}$), every admissible
