@@ -6,7 +6,6 @@ import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
 import HeckeTemperleyLieb.BraidGroup
 import QOU.Core.LawvereCut
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.Order.Field.Basic
 
 /-!
 # Constructive `Ψ`-Cocycle Braid Representations, `h`-Adic Jet Cuts, and the Archimedean Comparison
@@ -157,14 +156,14 @@ theorem braidObservable_interval_sound {m : ℕ} {R K : Type*} [LE K]
 to every positive resolution. Replaces the former `[Coev E]` version (owner ruling
 2026-11-30, "push coev"). -/
 theorem braidObservable_withinResolution_of_located {m : ℕ} {R K : Type*}
-    [Field K] [LinearOrder K] (E : CutEvaluation R K)
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (E : CutEvaluation R K)
     (τ : BraidGroup m → R) (b : BraidGroup m) (hloc : (E.cut (τ b)).Located) {ε : K}
     (hε : 0 < ε) : (E.cut (τ b)).WithinResolution ε :=
   hloc ε hε
 
 /-- Two `K`-values contained in a located braid-observable cut coincide (no axiom). -/
 theorem braidObservable_unique_of_located {m : ℕ} {R K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K] (E : CutEvaluation R K)
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [DenselyOrdered K] (E : CutEvaluation R K)
     (τ : BraidGroup m → R) (b : BraidGroup m) (hloc : (E.cut (τ b)).Located) {x y : K}
     (hx : (E.cut (τ b)).Contains x) (hy : (E.cut (τ b)).Contains y) :
     x = y :=
@@ -173,7 +172,7 @@ theorem braidObservable_unique_of_located {m : ℕ} {R K : Type*}
 /-- **Finite-resolution comparison (no axiom):** at resolution `ε`, two values in the cut of a
 braid observable differ by at most `ε`. -/
 theorem braidObservable_abs_sub_le {m : ℕ} {R K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K] (E : CutEvaluation R K)
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (E : CutEvaluation R K)
     (τ : BraidGroup m → R) (b : BraidGroup m) {ε : K}
     (hres : (E.cut (τ b)).WithinResolution ε) {x y : K}
     (hx : (E.cut (τ b)).Contains x) (hy : (E.cut (τ b)).Contains y) :
