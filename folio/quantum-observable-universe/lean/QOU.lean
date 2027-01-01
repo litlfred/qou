@@ -1384,6 +1384,7 @@ import MathlibExt.DualQuasiBialgebra.MatrixCoalgebra
 import MathlibExt.DualQuasiBialgebra.NoAntipode
 import MathlibExt.DualQuasiBialgebra.OfBialgebra
 import MathlibExt.DualQuasiBialgebra.ProductAntipode
+import MathlibExt.DualQuasiBialgebra.ProductChannel
 import MathlibExt.DualQuasiBialgebra.ProductFunctor
 import MathlibExt.DualQuasiBialgebra.ProductTrace
 import MathlibExt.DualQuasiBialgebra.Quasitriangular
