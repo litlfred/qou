@@ -186,6 +186,8 @@ export default chapter({
         "q-plancherel-measure-conjugation-identities-proof",
         "q-hook-product-divides-q-factorial",
         "q-hook-product-divides-q-factorial-proof",
+        "q-dimension-with-a-long-first-row",
+        "q-dimension-with-a-long-first-row-proof",
         "content-sums-over-partitions",
         "content-sums-over-partitions-proof",
         "q-plancherel-row-column-concentration",
