@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/crossing-is-a-phase-times-five-tiles",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/crossing-is-a-phase-times-five-tiles"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "837ed5c2db35",
+          "ts": "2f444a091e59",
+          "lean": "e566307310a2",
+          "lean_statement": "11d584d09a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e29cc9e107c6db0c551f9f4b333c66be3aa7968",
+        "evidence": "Compared by the author of the page, not by an independent reviewer, 2027-01-01. The hypotheses (q a unit, tile with f(0)=1 and p=q^-2, j r n natural, {1}...{n} invertible), the exponent -2(r+n)(j+n)+a(r+j+2n)+n(n-1)/2, the two charge factors and the five tiles agree term by term with braiding_entry."
+      },
+      {
+        "field_hash": {
+          "md": "f8ea1d7f97a1",
+          "ts": "87670e17ea3f",
+          "lean": "a337a5ec9cdb",
+          "lean_statement": "11d584d09a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6edb6ba6a3ea405b128eff1a4b8bd9631c03f623",
+        "evidence": "Compared 2027-01-01 by a second reader (a fresh agent that did not write the page); its findings on the surrounding prose were then repaired by the author. Hypotheses, exponents, charge factors and the five tiles agree with braiding_entry (checked symbolically and numerically). That the first expression is the R-matrix entry is cited, not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "5b53eea887fd",
+          "ts": "1347eeb7cd48",
+          "lean": "a337a5ec9cdb",
+          "lean_statement": "11d584d09a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb22018cd491a29a1e896c614b238a11e46f12c",
+        "evidence": "Compared 2027-01-01 by a second reader (a fresh agent that did not write the page), twice; the last wording (equal colours, highest weight a) is the reader's. Hypotheses, exponents, charge factors and the five tiles agree with braiding_entry. That the first expression is the R-matrix entry is cited, not formalised."
+      }
+    ]
+  }
+}
