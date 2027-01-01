@@ -345,6 +345,36 @@
         "reviewed_tree": "7ccf9b7421aaecca4dc4974a30ac146c5db19ca6",
         "evidence": "Re-verified after repointing retired Annex C cross-reference to #meqou-foundations:conj:groupoid-hecke-realization: direct third-person prose with zero branch jargon or rhetorical traps."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "744d4e22225a",
+          "ts": "026d33c9d79b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "43a5f2f715ad",
+          "ts": "e86bc426de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5314a5b57e15728fa7cfdafe872e2d7b73ba69f",
+        "evidence": "Refreshed merged files after syncing latest origin/main (PR #22336)."
+      }
     ]
   }
 }

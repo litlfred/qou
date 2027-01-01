@@ -12,7 +12,7 @@ export default theorem({
     "meqou-foundations:def:aether-parameter",
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "thm:weinberg-rg-and-strange-meson-channel",
-    "thm:higgs-plancherel-and-spectral-quartic",
+    "meqou-foundations:thm:plancherel-quantum-dimension-and-spectral-quartic",
   ],
   cites: [
     "babu-leung-pantaleone1993",
