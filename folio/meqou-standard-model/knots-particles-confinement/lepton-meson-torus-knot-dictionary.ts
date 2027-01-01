@@ -54,7 +54,7 @@ export default definition({
       body:
         "The parenthetical **(odd primes)** in the opening line is now " +
         "**derived at the normal-form level**, no longer merely " +
-        "asserted. Setup: `torus-embeddable-complete-proof` proves the " +
+        "asserted. Setup: `torus-knot-generators-proof` proves the " +
         "genus bound $g(T(2,n)) = (n-1)/2 \\le 4$, admitting " +
         "$n \\in \\{3,5,7,9\\}$ — four knots — while this table assigns " +
         "three generations, so the question reduces to the single lemma " +

@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Number-theoretic nature of the completeness bound",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete"
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "text": "torus-embeddable-completeness-remark.md",
   "provenance": "authored"
 }
