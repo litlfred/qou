@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T18:57:11Z",
+  "prov:generatedAtTime": "2027-01-01T19:06:57Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,40 +36,6 @@
     }
   },
   "@graph": [
-    {
-      "@id": "./claude-bring-consistency-corrections-2027-01-01/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-bring-consistency-corrections-2027-01-01/_build-record.json"
-      },
-      "slug": "claude-bring-consistency-corrections-2027-01-01",
-      "branch": "claude/bring-consistency-corrections-2027-01-01",
-      "commit": "4b166673a9faecd30568b1af61c7e5fc7204640b",
-      "builtAt": "2027-01-01T16:29:14Z",
-      "newPages": 22,
-      "pr": 22488,
-      "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)"
-    },
-    {
-      "@id": "./claude-brv-quark-coframe-drafts-2027-01-01/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-brv-quark-coframe-drafts-2027-01-01/_build-record.json"
-      },
-      "slug": "claude-brv-quark-coframe-drafts-2027-01-01",
-      "branch": "claude/brv-quark-coframe-drafts-2027-01-01",
-      "commit": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
-      "builtAt": "2027-01-01T14:48:01Z",
-      "newPages": 9,
-      "pr": 22452,
-      "title": "Proposed wording: quark as a W\u22a0F strand, F at the W vertex, coframe (qou-brv4, qou-brv7)"
-    },
     {
       "@id": "./claude-project-thread-4gtp9r/",
       "@type": [

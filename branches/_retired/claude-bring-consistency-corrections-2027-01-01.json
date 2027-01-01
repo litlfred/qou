@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-bring-consistency-corrections-2027-01-01",
+  "branch": "claude/bring-consistency-corrections-2027-01-01",
+  "pr": 22488,
+  "prClosedAt": "2027-01-01T19:05:50Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2027-01-01T16:29:14Z",
+    "commit": "4b166673a9faecd30568b1af61c7e5fc7204640b",
+    "base": "d95be26651548a50cebe85cb73696db074dd25d4",
+    "builder": "agent"
+  }
+}

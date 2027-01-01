@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-brv-quark-coframe-drafts-2027-01-01",
+  "branch": "claude/brv-quark-coframe-drafts-2027-01-01",
+  "pr": 22452,
+  "prClosedAt": "2027-01-01T19:06:17Z",
+  "prMerged": false,
+  "buildRecord": {
+    "builtAt": "2027-01-01T14:48:01Z",
+    "commit": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
+    "base": "84aca990ef25e15b21f5397b91fb95338542e447",
+    "builder": "agent"
+  }
+}
