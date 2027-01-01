@@ -2,7 +2,7 @@
 # qou-slcf
 $schema: bean/1.0.0
 title: 'Comodules of O_q(SL_k) as a model of the strand of degree k: volume form, crossing'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -15,7 +15,7 @@ parent: qou-sdgk
 
 **Asked by** swarm manager #2 (qou-sw31), 2027-01-01T14:15:34Z: a search and a short plan, no build yet. Follows draft PR #22458 (frozen at `3bfa333eaf`), which proves N0, N1, N2, W2 and W3 for a strand from two hypotheses: the crossing on the fibre, and the quantum volume form.
 
-**On hold.** Steps 2 and 3 contain item 2 of qou-vwl3 (crossing form of `O_q(SL_3)`), which the owner paused on 2026-12-29 "until the owner says continue". No later row in `owner-rulings.md` lifts it. Step 1 is not on that list, but is close to its item 3.
+**Pause lifted for the crossing form.** Owner card, 2027-01-01 about 14:25Z, relayed by swarm manager #2 (message queued 14:23:25Z): option "A Steps 1 and 2 (Recommended)", "Lifts the pause on the crossing rule only. Lean work, no page text." The other paused items of qou-vwl3 stay paused. Order: step 1, then step 2, each in its own draft PR; the condition on `[k-1]!` goes into Lean with step 1.
 
 ## What the search found
 
@@ -25,7 +25,7 @@ parent: qou-sdgk
 | Invariant top exterior power, every n | in main: `OqSL.slCoaction_top` (left coaction) |
 | Comodules of a bialgebra: monoidal, linear, monoidal forgetful functor, duals; braided from a crossing form; balanced from a twist | in main: `MathlibExt/DualQuasiBialgebra/` |
 | Crossing form and balanced braided category | in main for n = 2 only: `OqSU2RForm.lean`, `OqSU2Comodules.lean` |
-| Crossing form for n >= 3 | not found in main or the titles of open PRs; planned in qou-vwl3, paused |
+| Crossing form for n >= 3 | not found in main or the titles of open PRs; open item 2 of qou-vwl3, now step 2 here |
 | Mathlib | coalgebras, bialgebras, Hopf algebras; no comodule category, no coquasitriangular structure found |
 
 So general k costs no more than k = 3 for everything except possibly the crossing form.

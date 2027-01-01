@@ -28,7 +28,7 @@ parent: qou-x2v3
 
 **Open.**
 1. Lean: product of Hopf algebras with crossing and time, and the lines.
-2. Lean: crossing form of `O_q(SL_3)`.
+2. Lean: crossing form of `O_q(SL_3)`. **Pause lifted for this item only** (owner card, 2027-01-01 about 14:25Z, relayed by swarm manager #2: "Steps 1 and 2", "Lifts the pause on the crossing rule only. Lean work, no page text."). Taken up for every degree in qou-slcf, step 2. The other items stay paused.
 3. Lean: a model of `MathlibExt.StrandsSplit.SplitStrands` with N0, N2, W2, W3 for its strands. The cheapest real check.
 4. Lean: universal frame and duals for the product.
 5. Lean: integral and complete reducibility for `O_q(SL_3)` (W1, "every object" in S0). Large. Start from PR #21480 (Haar state of SU_q(3)).
