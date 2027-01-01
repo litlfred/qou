@@ -260,6 +260,22 @@
         "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
         "evidence": "Cold 3-RT check against QOU.Knot.CuspShapeBarParity.cusp_barParity_split: for any root omega of omega^2 - omega + 1 = 0, barEven(omega) = omega + omega^{-1} = 1 and barOdd(omega)^2 = (omega - omega^{-1})^2 = -3.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
+      },
+      {
+        "field_hash": {
+          "md": "88e156da8a5d",
+          "ts": "498e8016f31c",
+          "lean": "e14f623c61d4",
+          "lean_statement": "b82ff5757b6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a8f957ed08c7dbaf49451bac480cb462ed7f9d20",
+        "notes": "Standard words restored after a qou-x2v3 wave. Compared word by word with the version before the wave, whose agreement review passed: only punctuation differs (dashes to parentheses, colon or comma). Statement, hypotheses and proof steps are those of that version, and the Lean is untouched, so the earlier pass carries over."
       }
     ]
   }

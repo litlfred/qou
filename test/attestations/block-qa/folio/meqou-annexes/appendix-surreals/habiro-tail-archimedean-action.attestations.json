@@ -662,6 +662,38 @@
         },
         "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
         "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "be0c1e259c8c",
+          "ts": "5ebc799fbe31",
+          "lean": "5730893723a2",
+          "lean_statement": "0f9ee7c44342"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a8f957ed08c7dbaf49451bac480cb462ed7f9d20",
+        "notes": "Standard words restored after a qou-x2v3 wave. Compared word by word with the version before the wave, whose agreement review passed: only punctuation differs (dashes to parentheses, colon or comma). Statement, hypotheses and proof steps are those of that version, and the Lean is untouched, so the earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "ae561a2ccd61",
+          "ts": "7965f97dc84e",
+          "lean": "5730893723a2",
+          "lean_statement": "0f9ee7c44342"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "d9dd6c2f4c42418d850e6796aff5862989605fee",
+        "notes": "Merge of two passed texts: main repointed the torus-knot resurgence link, and this branch has the earlier word 'determinants' restored in the literature remark. The claim (items 1 and 2) is the same in both. Read against QOU.QBeta.HabiroTailAction.habiro_tail_archimedean_action: bar-evenness of each factor, the sinh form of the factor, and the action integral pi^2/5."
       }
     ]
   }
