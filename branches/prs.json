@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:11:34Z",
- "generatedBy": "preview-index.yml run 53185246450",
+ "generatedAt": "2027-01-01T19:14:45Z",
+ "generatedBy": "preview-index.yml run 53186087258",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,20 +110,152 @@
  },
  "prs": [
   {
-   "number": 22406,
-   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-8): Braid mirrors, Bratteli branching, sl_3 webs, Wedderburn SDPs, and zonotope stiffness",
+   "number": 22569,
+   "title": "precision(wave58): zero-drift float64 drain (-71 -> 0) & q0Anchor stamp (+7) across 20 witnesses",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "b5fc8ececec9c3caae485401356201e1b20b65b4",
-   "branch": "claude/vol2-pullup-general-math-tranche8-2027-01-01",
-   "updatedAt": "2027-01-01T19:11:11Z",
-   "createdAt": "2027-01-01T04:02:39Z",
+   "head": "23891bde6b07cd3bfa3428d40338050cdeaf3d85",
+   "branch": "claude/stabilize-witness-q0-wave58-2027-01-01",
+   "updatedAt": "2027-01-01T19:14:15Z",
+   "createdAt": "2027-01-01T19:14:13Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "297d43b6834e8576c7b2d68f4abb29a23df29ccd",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T19:14:00Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22542,
+   "title": "Say that the muon and tau masses are not their trace masses",
+   "stage": "ready",
+   "labels": [],
+   "head": "4fa02dec863180f66f6df152ecb25622f282d432",
+   "branch": "claude/lepton-ring-mass-order",
+   "updatedAt": "2027-01-01T19:13:51Z",
+   "createdAt": "2027-01-01T18:30:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22532,
+   "title": "Lepton equipartition: a proved proposition and a definition that chooses the tau mass",
+   "stage": "ready",
+   "labels": [],
+   "head": "0d40110092bf6e0c6d9b8eb12a481a5eed0ac240",
+   "branch": "claude/settle-lepton-equipartition",
+   "updatedAt": "2027-01-01T19:13:51Z",
+   "createdAt": "2027-01-01T18:10:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22524,
+   "title": "Muon relation: a proved proposition and a definition that records the choice",
+   "stage": "ready",
+   "labels": [],
+   "head": "016b2b473ba10b1f263dc0073fe505f70e48e14f",
+   "branch": "claude/settle-muon-lepton-relation",
+   "updatedAt": "2027-01-01T19:13:51Z",
+   "createdAt": "2027-01-01T17:42:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22503,
+   "title": "scorecard: plain muon law back as the headline, eta correction labelled as assumed",
+   "stage": "ready",
+   "labels": [],
+   "head": "20edb5eff37aaec6ae08f2c38c9f0b0ac7d07ed2",
+   "branch": "claude/scorecard-plain-muon-law",
+   "updatedAt": "2027-01-01T19:13:51Z",
+   "createdAt": "2027-01-01T16:41:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22568,
+   "title": "Predicted spectra under the one rule: annular blob to proposition + reading, Bohr closure and Hartree to remarks (owner card)",
+   "stage": "ready",
+   "labels": [],
+   "head": "37581910bafb3d9c552072594163a50bf334f57c",
+   "branch": "claude/predicted-spectra-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:12:51Z",
+   "createdAt": "2027-01-01T19:12:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22520,
+   "title": "Record the ruling on the \"Proof (in Lean, no sorry)\" heading",
+   "stage": "ready",
+   "labels": [],
+   "head": "efb3684c42a0405bcc37c3f28e3c2e3609f31465",
+   "branch": "claude/ruling-proof-heading-2027-01-01",
+   "updatedAt": "2027-01-01T19:12:49Z",
+   "createdAt": "2027-01-01T17:29:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
+   }
+  },
+  {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e2b5f421df15b867f24607d0cf358b4dea6a2c6e",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-01T19:12:43Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22567,
+   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
+   "stage": "ready",
+   "labels": [],
+   "head": "18627017c2817dbfa1e91e35b0323ffc0105c3f3",
+   "branch": "claude/surreals-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:12:16Z",
+   "createdAt": "2027-01-01T19:12:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    }
   },
   {
@@ -218,21 +350,6 @@
    "createdAt": "2027-01-01T19:06:39Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a24a0870ff1cf5e58bd391c954cbb4f33714a4f2",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T19:06:38Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
   },
   {
    "number": 22563,
@@ -411,18 +528,6 @@
    "preview": "claude-spin-isospin-in-su4"
   },
   {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "afac7bad765d4551e66369641e89f7ca2409ca4d",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T19:02:24Z",
-   "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21395,
    "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
    "stage": "merge",
@@ -556,21 +661,6 @@
    "branch": "claude/lean-repair-main-2027-01-01",
    "updatedAt": "2027-01-01T18:59:16Z",
    "createdAt": "2027-01-01T18:59:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   }
-  },
-  {
-   "number": 22520,
-   "title": "Record the ruling on the \"Proof (in Lean, no sorry)\" heading",
-   "stage": "ready",
-   "labels": [],
-   "head": "a82cef854dbb18ab4e833147d027cac92afca20a",
-   "branch": "claude/ruling-proof-heading-2027-01-01",
-   "updatedAt": "2027-01-01T18:57:42Z",
-   "createdAt": "2027-01-01T17:29:53Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -772,21 +862,6 @@
    "thread": {}
   },
   {
-   "number": 22542,
-   "title": "Say that the muon and tau masses are not their trace masses",
-   "stage": "ready",
-   "labels": [],
-   "head": "6fc86a8f9ab1905204428c3976d928cb7f96dc6a",
-   "branch": "claude/lepton-ring-mass-order",
-   "updatedAt": "2027-01-01T18:41:43Z",
-   "createdAt": "2027-01-01T18:30:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 20390,
    "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
    "stage": "ready",
@@ -952,21 +1027,6 @@
    "thread": {}
   },
   {
-   "number": 22532,
-   "title": "Lepton equipartition: a proved proposition and a definition that chooses the tau mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "b69d81a5f2b66df41b782e3e5501e558bf66f198",
-   "branch": "claude/settle-lepton-equipartition",
-   "updatedAt": "2027-01-01T18:10:22Z",
-   "createdAt": "2027-01-01T18:10:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 22531,
    "title": "Redefine the chirality factor a_K as the ribbon-framed writhe factor; self-pairing (\u22611) moves to a remark",
    "stage": "ready",
@@ -1006,21 +1066,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22524,
-   "title": "Muon relation: a proved proposition and a definition that records the choice",
-   "stage": "ready",
-   "labels": [],
-   "head": "cae12d4b0dc54ffca9c974fdc3bc7b35a6a21c95",
-   "branch": "claude/settle-muon-lepton-relation",
-   "updatedAt": "2027-01-01T17:55:01Z",
-   "createdAt": "2027-01-01T17:42:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
@@ -1099,21 +1144,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-link-complement-first-homology"
-  },
-  {
-   "number": 22503,
-   "title": "scorecard: plain muon law back as the headline, eta correction labelled as assumed",
-   "stage": "ready",
-   "labels": [],
-   "head": "eed9680ba3e265c7f5e2df6defbf1af8c7b76c9e",
-   "branch": "claude/scorecard-plain-muon-law",
-   "updatedAt": "2027-01-01T16:44:18Z",
-   "createdAt": "2027-01-01T16:41:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
   },
   {
    "number": 19765,
