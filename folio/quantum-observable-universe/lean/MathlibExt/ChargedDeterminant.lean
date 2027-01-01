@@ -45,6 +45,21 @@ theorem exists_dual_pow {X X' : C} [ExactPairing X X'] (h : S X') : ∀ n, ∃ B
     have _ := p
     exact ⟨X' ⊗ B, .tensor (.gen h) hB, ⟨tensorExactPairing (pow X n) B X X'⟩⟩
 
+/-- A monoidal functor maps powers to powers. -/
+def powMap {C' : Type*} [Category C'] [MonoidalCategory C'] (F : C' ⥤ C) [F.Monoidal] (W : C') :
+    ∀ n, F.obj (pow W n) ≅ pow (F.obj W) n
+  | 0 => Iso.refl _
+  | n + 1 => (Functor.Monoidal.μIso F (pow W n) W).symm ≪≫ whiskerRightIso (powMap F W n) (F.obj W)
+
+omit [BraidedCategory C] in
+/-- A monoidal functor maps a summand of a power to a summand of a power. -/
+theorem retract_map {C' : Type*} [Category C'] [MonoidalCategory C'] (F : C' ⥤ C) [F.Monoidal] (W : C') {n : ℕ}
+    {i : 𝟙_ C' ⟶ pow W n} {p : pow W n ⟶ 𝟙_ C'} (e : i ≫ p = 𝟙 _) :
+    ((Functor.Monoidal.εIso F).hom ≫ F.map i ≫ (powMap F W n).hom) ≫
+      (powMap F W n).inv ≫ F.map p ≫ (Functor.Monoidal.εIso F).inv = 𝟙 _ := by
+  simp only [Category.assoc, Iso.hom_inv_id_assoc]
+  rw [← F.map_comp_assoc, e, F.map_id, Category.id_comp, Iso.hom_inv_id]
+
 /-- **The charge of a determinant** is a summand of a power of the charged strand. -/
 theorem top_retract {Y T : C} {n : ℕ} (i : 𝟙_ C ⟶ pow Y n) (p : pow Y n ⟶ 𝟙_ C)
     (e : i ≫ p = 𝟙 _) : ∃ (a : pow T n ⟶ pow (Y ⊗ T) n) (b : pow (Y ⊗ T) n ⟶ pow T n), a ≫ b = 𝟙 _ := by
