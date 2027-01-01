@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T14:02:55Z",
- "generatedBy": "preview-index.yml run 53148640199",
+ "generatedAt": "2027-01-01T14:12:10Z",
+ "generatedBy": "preview-index.yml run 53149795284",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,174 @@
  },
  "prs": [
   {
+   "number": 22347,
+   "title": "feat(foundations): [CommRing R] exceptional divisor, Kim P^1\\{0,1,inf} wiring, & Bring Cover A/B + higgs-t28 alignment",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "69477c19993db66c8964746a4edcb08fce4b5898",
+   "branch": "claude/qou-commring-ed-kim-bring-bridge-2027-01-01",
+   "updatedAt": "2027-01-01T14:11:50Z",
+   "createdAt": "2027-01-01T00:59:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22478,
+   "title": "Strangle base-ring exceptions Wave 12 (A\u2192M): generalize 16 core Lean modules to [CommRing]",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "06a220982df65052b492ef1eb853e59a6595c75c",
+   "branch": "claude/strangle-base-ring-exceptions-w12-2027-01-01",
+   "updatedAt": "2027-01-01T14:11:44Z",
+   "createdAt": "2027-01-01T14:11:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 21513,
+   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "8a4a74d6feb7c99694b0ccdf6420ddfd29d0c14f",
+   "branch": "claude/surface-constant-carriers",
+   "updatedAt": "2027-01-01T14:10:59Z",
+   "createdAt": "2026-12-29T09:06:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21486,
+   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
+   "stage": "ready",
+   "labels": [],
+   "head": "56b71b4291232509105a5e142f02998b6c5b5884",
+   "branch": "claude/constant-term-response",
+   "updatedAt": "2027-01-01T14:10:59Z",
+   "createdAt": "2026-12-29T08:07:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21421,
+   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "12d93e2245a959b908db10efcc80ecfc9f6d47ad",
+   "branch": "claude/muon-five-leads",
+   "updatedAt": "2027-01-01T14:10:59Z",
+   "createdAt": "2026-12-28T21:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21499,
+   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
+   "stage": "ready",
+   "labels": [],
+   "head": "9b179219c1b335eacb4f1c2dbd98a8784d73d390",
+   "branch": "claude/verma-cube-lambda-minus-one-proof",
+   "updatedAt": "2027-01-01T14:10:47Z",
+   "createdAt": "2026-12-29T08:28:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22476,
+   "title": "Bring's surface code page: the {5,4} map gives a [[60, 8]] code, eight logical bits (owner-approved text)",
+   "stage": "ready",
+   "labels": [],
+   "head": "dd3aa5838b57fb99366a46c5d4a6e0fb6da3eebe",
+   "branch": "claude/bring-code-page-2027-01-01",
+   "updatedAt": "2027-01-01T14:06:03Z",
+   "createdAt": "2027-01-01T14:06:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21656,
+   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8eee63430d5bf0f822f25bf10ab223c490e90b7d",
+   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
+   "updatedAt": "2027-01-01T14:04:42Z",
+   "createdAt": "2026-12-30T00:11:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
+   }
+  },
+  {
+   "number": 22464,
+   "title": "Lean: quotient-atom term count, filling converse, unit-factor braiding, three-nucleon counterexample",
+   "stage": "draft",
+   "labels": [],
+   "head": "e3278ec10efdd36199892adcc2d1e7d68814b0eb",
+   "branch": "claude/conj-shells-words-lean-2027-01-01",
+   "updatedAt": "2027-01-01T14:03:58Z",
+   "createdAt": "2027-01-01T13:41:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22461,
+   "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
+   "stage": "draft",
+   "labels": [],
+   "head": "9d9176d2467963261808f7461d41d3ac8bc98c1e",
+   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
+   "updatedAt": "2027-01-01T14:03:27Z",
+   "createdAt": "2027-01-01T13:39:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
+   }
+  },
+  {
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d02e0606857b349c092702d6602a4e8d112a2809",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T14:03:25Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22348,
    "title": "lean(base-ring): strangle Wave 1 \u2014 13 files to [CommRing R] + prune 24 stale mechanical exceptions (-37)",
    "stage": "merge",
@@ -154,53 +322,6 @@
    }
   },
   {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8b23b6093ef77d2052e6ee871943c3964d39a6ae",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T13:58:14Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22256,
-   "title": "docs(vstf): Phase-2 Batch R1 remediation of 13 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ea0914ccbaae5b6ce0ce8eb8e35c09e365c3a50",
-   "branch": "claude/vstf-phase2-remediate-batch-r1-2026-12-31",
-   "updatedAt": "2027-01-01T13:57:46Z",
-   "createdAt": "2026-12-31T22:03:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22461,
-   "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
-   "stage": "draft",
-   "labels": [],
-   "head": "8de6eadee3935b8d7cee80b863beb1fc68ad9782",
-   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
-   "updatedAt": "2027-01-01T13:56:58Z",
-   "createdAt": "2027-01-01T13:39:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
    "number": 22473,
    "title": "Im Li\u2083(\u03b6\u2085) = 4\u03c0\u00b3/125 (Lean) and corrected depth row",
    "stage": "draft",
@@ -237,21 +358,6 @@
    "thread": {}
   },
   {
-   "number": 22464,
-   "title": "Lean: quotient-atom term count, filling converse, unit-factor braiding, three-nucleon counterexample",
-   "stage": "draft",
-   "labels": [],
-   "head": "e3278ec10efdd36199892adcc2d1e7d68814b0eb",
-   "branch": "claude/conj-shells-words-lean-2027-01-01",
-   "updatedAt": "2027-01-01T13:52:47Z",
-   "createdAt": "2027-01-01T13:41:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22468,
    "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
    "stage": "draft",
@@ -277,23 +383,6 @@
    "createdAt": "2027-01-01T03:37:12Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22356,
-   "title": "folio: tighten 25 monograph .md blocks to proved [CommRing R] and minimal-axiom Lean theorems (Wave 3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "38b97eb6ded2f664e08ee582fb62d859740dd5fb",
-   "branch": "claude/strangle-vacuum-aether-prose-w3-2027-01-01",
-   "updatedAt": "2027-01-01T13:48:50Z",
-   "createdAt": "2027-01-01T01:46:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 22457,
@@ -699,23 +788,6 @@
    "thread": {}
   },
   {
-   "number": 22367,
-   "title": "folio: align 25 monograph statement blocks to proved QU / braided-category / CommRing Lean hypotheses (qou-qdwi Wave 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "eff43dabd4d8aed888295a985bc79120631e2fbd",
-   "branch": "claude/qdwi-hypothesis-alignment-w1-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T02:31:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 22366,
    "title": "Promote 11 Vol 2 Markov, graded-trace, fake-degree, q-difference, and quantum-group theorems to Vol 0 (Tranche V2-2)",
    "stage": "merge",
@@ -824,23 +896,6 @@
    "branch": "claude/generic-qou-fundamental-strands-covers-2027-01-01",
    "updatedAt": "2027-01-01T03:46:41Z",
    "createdAt": "2027-01-01T01:11:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22347,
-   "title": "feat(foundations): [CommRing R] exceptional divisor, Kim P^1\\{0,1,inf} wiring, & Bring Cover A/B + higgs-t28 alignment",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "74aa11649bac6ad9257186f75ab970c20b8c8ff5",
-   "branch": "claude/qou-commring-ed-kim-bring-bridge-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T00:59:42Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1089,23 +1144,6 @@
    "branch": "claude/qdwi-hypothesis-alignment-w2-2027-01-01",
    "updatedAt": "2027-01-01T02:50:42Z",
    "createdAt": "2027-01-01T02:50:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22172,
-   "title": "bibliography,qa(post-wave): drain data-source cites and sync open-access tables",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b287af1e139dd9b74b2a9f9e08bb24d63ea396fd",
-   "branch": "claude/postwave-datasource-oa-sync-2026-12-31",
-   "updatedAt": "2027-01-01T00:28:54Z",
-   "createdAt": "2026-12-31T08:42:29Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1517,51 +1555,6 @@
    }
   },
   {
-   "number": 21513,
-   "title": "Lean: one rule for the surface constants of 1/\u03b1 and the electroweak relation",
-   "stage": "ready",
-   "labels": [],
-   "head": "4cee1b78852daf56132b908ab16b20edd2b66524",
-   "branch": "claude/surface-constant-carriers",
-   "updatedAt": "2026-12-30T12:44:32Z",
-   "createdAt": "2026-12-29T09:06:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 21486,
-   "title": "A charged strand does not supply the constant term of 1/\u03b1 (Lean and note)",
-   "stage": "ready",
-   "labels": [],
-   "head": "70d12d4fd704b71275feaf23e02694cacdbb7afc",
-   "branch": "claude/constant-term-response",
-   "updatedAt": "2026-12-30T12:44:32Z",
-   "createdAt": "2026-12-29T08:07:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 21421,
-   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4ced62d2fda15acd2b83a22ef5a97ae0efa1fcdd",
-   "branch": "claude/muon-five-leads",
-   "updatedAt": "2026-12-30T12:44:32Z",
-   "createdAt": "2026-12-28T21:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 20405,
    "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
    "stage": "ready",
@@ -1570,21 +1563,6 @@
    "branch": "claude/verma-every-depth-generic",
    "updatedAt": "2026-12-30T12:37:07Z",
    "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 21499,
-   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
-   "stage": "ready",
-   "labels": [],
-   "head": "60dac4ed00920a89dd28b9b8d2d274f3aad42814",
-   "branch": "claude/verma-cube-lambda-minus-one-proof",
-   "updatedAt": "2026-12-30T12:32:10Z",
-   "createdAt": "2026-12-29T08:28:16Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -1619,23 +1597,6 @@
    "createdAt": "2026-12-28T22:27:10Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21656,
-   "title": "One spin 1/2 strand at vanishing field: no uniform constant at zero mass, one-loop floor at a gap",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "151c3bf787394be1c1a439ee06a2fd55291fbf97",
-   "branch": "claude/fine-structure-spin-half-zero-field-2026-12-29",
-   "updatedAt": "2026-12-30T12:31:55Z",
-   "createdAt": "2026-12-30T00:11:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9g5EQ79ercrzuSuHihRkFi"
-   }
   },
   {
    "number": 21705,
