@@ -83,7 +83,6 @@ theorem exists_word_chart (n : ℕ) {q : Rˣ} (h : QUnits q M)
             IsChart (shapes n M) (fun l => bsum (partitionShape l) n x)
               (fun l => Ring.inverse (Fintype.card (StandardYoungTableau (partitionShape l)) : R))
               t (crossTrace (M := M) q x 1) y := by
-  classical
   obtain ⟨E, hE, h1, -, hX, htr, h0, -, hcen, hco⟩ := exists_shape_channels n h
   let p : Nat.Partition (M + 1) → BB n q (M + 1) := fun l => ⟨∑ s, E l s s, sum_mem fun s _ => hE l s s⟩
   have hp0 : ∀ l, l ∉ shapes n M → p l = 0 := fun l hl => Subtype.ext <|
