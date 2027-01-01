@@ -1,7 +1,7 @@
 """Six steps from one crossing to the volume, in one visual language.
 
 Red: the walk L^m, nothing else. Grey line: the charge line L^n. Light grey: the surface.
-Every identity is checked exactly before drawing; step 6 is evaluated with mpmath at 40 digits.
+Every identity is checked exactly before drawing; step 7 is evaluated with mpmath at 40 digits.
 Usage: python3 series.py OUTDIR [PNGDIR]
 """
 import json, os, sys
@@ -30,7 +30,7 @@ _b = {k: sp.nsimplify(_b[u]) for u, k in zip(_u, "abc")}
 assert all(v > 0 for v in _b.values()) and min(_b, key=lambda k: _b[k]) == "b"              # leaves by the front lid a c t
 EXIT = 3 * _b["b"] * TOPZ
 assert turns(NEAR)["m*n1"] == 1
-R, L = sp.Matrix([[1, 1], [0, 1]]), sp.Matrix([[1, 0], [1, 1]])                               # step 4
+R, L = sp.Matrix([[1, 1], [0, 1]]), sp.Matrix([[1, 0], [1, 1]])                               # step 5
 T0 = {(1, 0), (0, 1), (1, 1)}
 img = lambda M: {tuple(M * sp.Matrix(v)) for v in T0}
 T1, T2 = img(R), img(R * L)
@@ -38,10 +38,10 @@ assert T1 == {(1, 0), (1, 1), (2, 1)} and T2 == {(1, 1), (2, 1), (3, 2)} and R *
 FLIPS = [((1, 0), (1, 1), T0 - T1, T1 - T0, "R"), ((1, 1), (2, 1), T1 - T2, T2 - T1, "L")]
 for s1, s2, old, new, _ in FLIPS:
     assert new == {(s1[0] + s2[0], s1[1] + s2[1])} and old <= {(s1[0] - s2[0], s1[1] - s2[1]), (s2[0] - s1[0], s2[1] - s1[1])}
-w6 = sp.Rational(1, 2) + sp.sqrt(3) * sp.I / 2                                                 # step 5
+w6 = sp.Rational(1, 2) + sp.sqrt(3) * sp.I / 2                                                 # step 6
 OPEN = sp.Rational(4, 5) + sp.Rational(3, 5) * sp.I
 assert sp.expand(w6 ** 6) == 1 and sp.simplify(1 / (1 - w6) - w6) == 0 and sp.expand(OPEN ** 6) != 1
-VOL = 2 * mp.im(mp.polylog(2, mp.expjpi(mp.mpf(1) / 3)))                                       # step 6
+VOL = 2 * mp.im(mp.polylog(2, mp.expjpi(mp.mpf(1) / 3)))                                       # step 7
 def kashaev(N):
     s = p = mp.mpf(1)
     for j in range(1, N): p *= 4 * mp.sin(mp.pi * j / N) ** 2; s += p
@@ -131,7 +131,21 @@ def step3(ax):
     for y, s in ((4.6, "upper tetrahedron"), (o[1], "shared triangle (pulled apart):\nleft and entered, so it cancels"), (-.3, "lower tetrahedron")):
         ax.text(3.7, y, s, fontsize=13, ha="left", va="center", color=INK, linespacing=1.5)
 
-def step4(ax):
+def corners(ax):
+    """The change of picture: from a line through the faces to the knot at the corners (at infinity)."""
+    v, t, _ = tetra(ax, np.array([1.3, 1.6]), None, lo=.9, hi=.8, S=1.25); ax.text(1.3, -.75, "steps 1 to 3: the line\ngoes through the faces", fontsize=12.5, linespacing=1.4, **T)
+    ax.annotate("", (4.0, 2.3), (3.1, 2.3), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.8, mutation_scale=20))
+    o = np.array([6.1, 1.6]); v = {k: o + P(float(p[0]), float(p[1]), 0) for k, p in BASE.items()}; v["t"] = o + P(0, 0, float(TOPZ))
+    ax.fill(*np.array([v[k] for k in "acbt"]).T, color=TINT, lw=0, zorder=1); mid = sum(v.values()) / 4
+    for p, q in ("ac", "cb", "at", "bt", "ct"): ln(ax, v[p], v[q], GREY, 2, 4)
+    ln(ax, v["a"], v["b"], GREY, 2, 3, (0, (4, 3)))
+    for p in v.values():                                        # a piece of the knot through each corner, across the outward direction
+        d = (p - mid) / np.linalg.norm(p - mid); n = np.array([-d[1], d[0]]); u = np.linspace(-.62, .62, 30)[:, None]
+        ax.plot(*(p + u * n + .35 * u ** 2 * d).T, color="white", lw=10, zorder=6); ax.plot(*(p + u * n + .35 * u ** 2 * d).T, color=INK, lw=5.5, zorder=7, solid_capstyle="round")
+    ax.text(v["t"][0] + .8, v["t"][1] + .1, "knot", fontsize=14, ha="left", va="center", color=INK)
+    ax.text(6.1, -.75, "steps 5 to 7: the knot is\nat the corners, at infinity", fontsize=12.5, linespacing=1.4, **T)
+
+def letters(ax):
     braid(ax, [(0, 1), (1, -1)], 0, .8, 1.9, red=None)
     for k, s in enumerate((r"$\sigma_0\to R$", r"$\sigma_1^{-1}\to L$")): ax.text(2.35, .8 + 1.9 * (k + .5), s, fontsize=14, ha="left", va="center", color=INK)
     for (s1, s2, old, new, nm), y in zip(FLIPS, (.75, 3.55)):
@@ -143,7 +157,7 @@ def step4(ax):
         ax.text(v["b"][0] + .5, y + .6, f"${nm}$", fontsize=18, ha="left", va="center", color=INK)
     ax.text(4.2, -.75, "each letter: the dashed edge goes, the thick edge comes", fontsize=12.5, **T)
 
-def step5(ax):
+def round_edge(ax):
     for o, z, title in ((np.array([1.8, 2.3]), complex(.5, 3 ** .5 / 2), r"$z^{6}=1$: closes"), (np.array([6.0, 2.3]), complex(.8, .6), r"$z^{6}\neq 1$: a gap")):
         r = 1.5; w = 1 + 0j
         for k in range(6):
@@ -154,7 +168,7 @@ def step5(ax):
         ax.plot(*o, "o", color=INK, ms=7, zorder=8); ax.text(o[0], .2, title, fontsize=14.5, **T)
     ax.text(3.9, -.55, "along an edge where six tetrahedra meet, corners at infinity", fontsize=12.5, **T)
 
-def step6(ax):
+def growth(ax):
     ax.axis("on"); ax.set_aspect("auto"); ax.set_xscale("log")
     ax.axhline(float(VOL), color=GREY, lw=2, zorder=1); ax.plot(NS, [float(x) for x in GROW], "o-", color=INK, lw=2, ms=6, zorder=3)
     ax.text(5, float(VOL) - .02, r"volume of two regular ideal tetrahedra, $2.0299$", fontsize=12.5, ha="left", va="top", color=INK)
@@ -164,8 +178,8 @@ def step6(ax):
     ax.tick_params(labelsize=11, colors=INK)
 
 STEPS = [(step1, "1. A crossing is a step past a charge", (-.5, 8), (-.9, 5.1)), (step2, "2. Stokes round one tetrahedron", (-.4, 7.6), (-2, 5.6)),
-         (step3, "3. Two tetrahedra: the shared face cancels", (-.3, 8.2), (-2.5, 7)), (step4, "4. Each letter of the word is one tetrahedron", (-.6, 8.6), (-1.1, 5.8)),
-         (step5, "5. Round an edge the shapes must close up", (-.1, 8), (-.9, 4.3)), (step6, "6. Figure-eight knot: growth of the colours and volume", None, None)]
+         (step3, "3. Two tetrahedra: the shared face cancels", (-.3, 8.2), (-2.5, 7)), (corners, "4. The picture changes: the knot at the corners", (-.5, 8.5), (-1.3, 5.3)), (letters, "5. Each letter of the word is one tetrahedron", (-.6, 8.6), (-1.1, 5.8)),
+         (round_edge, "6. Round an edge the shapes must close up", (-.1, 8), (-.9, 4.3)), (growth, "7. Figure-eight knot: growth of the colours and volume", None, None)]
 
 def put(ax, k):
     f, title, xl, yl = STEPS[k]; ax.set_aspect("equal"); ax.axis("off"); f(ax); ax.set_title(title, fontsize=15, color=INK, pad=12)
@@ -178,16 +192,17 @@ def save(fig, out, name, png):
     plt.close(fig)
 
 def main(out, png=None):
-    for k in range(6):
+    for k in range(7):
         fig, ax = plt.subplots(figsize=(7.4, 6.2)); put(ax, k); save(fig, out, f"fig-stokes-to-volume-{k + 1}", png)
     capcup(out, png)
-    fig, axs = plt.subplots(2, 3, figsize=(22, 13), gridspec_kw=dict(wspace=.12, hspace=.2))
-    for k, ax in enumerate(axs.flat): put(ax, k)
+    fig, axs = plt.subplots(2, 4, figsize=(29, 13), gridspec_kw=dict(wspace=.12, hspace=.2))
+    axs.flat[7].axis("off")
+    for k, ax in zip(range(7), axs.flat): put(ax, k)
     save(fig, out, "fig-stokes-to-volume", png)
     json.dump({"step2": "three lids = base = walk a c b a (free group on the edges)", "line": [str(c) for c in LINE], "leaves_by": "lid a c t", "exit_height_over_apex": str(sp.nsimplify(EXIT / TOPZ)), "step3": "the same for both tetrahedra",
-               "step4": {"R": R.tolist(), "L": L.tolist(), "triangulations": [sorted(map(list, t)) for t in (T0, T1, T2)]},
-               "step5": {"closed_shape": "exp(i pi/3)", "illustrative_open_shape": str(OPEN), "open_product": str(sp.expand(OPEN ** 6))},
-               "step6": {"knot": "figure-eight", "N": NS, "growth": [mp.nstr(x, 15) for x in GROW], "volume": mp.nstr(VOL, 20), "digits": mp.mp.dps}},
+               "step5": {"R": R.tolist(), "L": L.tolist(), "triangulations": [sorted(map(list, t)) for t in (T0, T1, T2)]},
+               "step6": {"closed_shape": "exp(i pi/3)", "illustrative_open_shape": str(OPEN), "open_product": str(sp.expand(OPEN ** 6))},
+               "step7": {"knot": "figure-eight", "N": NS, "growth": [mp.nstr(x, 15) for x in GROW], "volume": mp.nstr(VOL, 20), "digits": mp.mp.dps}},
               open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stokes-to-volume.json"), "w"), indent=2, default=str)
 
 if __name__ == "__main__": main(*sys.argv[1:3])

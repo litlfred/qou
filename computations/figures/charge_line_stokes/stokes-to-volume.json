@@ -7,7 +7,7 @@
   "leaves_by": "lid a c t",
   "exit_height_over_apex": "9/10 - 3*sqrt(3)/10",
   "step3": "the same for both tetrahedra",
-  "step4": {
+  "step5": {
     "R": [
       [
         "1",
@@ -73,12 +73,12 @@
       ]
     ]
   },
-  "step5": {
+  "step6": {
     "closed_shape": "exp(i pi/3)",
     "illustrative_open_shape": "4/5 + 3*I/5",
     "open_product": "-11753/15625 - 10296*I/15625"
   },
-  "step6": {
+  "step7": {
     "knot": "figure-eight",
     "N": [
       5,
