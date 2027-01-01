@@ -8,7 +8,7 @@ This reflects the intrinsic geometry of the color space rather than a deficient 
 
 **The $q$-deformed color space.**
 
-In the Descartes universe, the Skein module $\mathrm{Sk}_q(\mathbf{C})$ constitutes the color space. The three color tubes $(r, g, b) = (w_2 - z, w_3 - z, w_4 - z)$ supply the primary directions. Every element of $\mathrm{Sk}_q$ expands as a formal linear combination of knot types with $q$-polynomial coefficients.
+In the Descartes universe, the Skein module $\mathrm{Sk}_q(\mathbf{C})$ constitutes the color space. The three color tubes $(r, g, b) = (x_2/x_1 - z, x_3/x_1 - z, x_4/x_1 - z)$ supply the primary directions. Every element of $\mathrm{Sk}_q$ expands as a formal linear combination of knot types with $q$-polynomial coefficients.
 
 The Skein relation (with $\check{q}^2 = q$)
 
@@ -25,9 +25,9 @@ The automorphism group $S_5$ of Bring's surface contains the subgroup $S_3$ that
 
 | Color | Trefoil copy | Color coordinate |
 |-------|-------------|-----------------|
-| Red | $T_{2,3}^{(r)}$ | $c_r = w_2 - z$ |
-| Green | $T_{2,3}^{(g)}$ | $c_g = w_3 - z$ |
-| Blue | $T_{2,3}^{(b)}$ | $c_b = w_4 - z$ |
+| Red | $T_{2,3}^{(r)}$ | $c_r = x_2/x_1 - z$ |
+| Green | $T_{2,3}^{(g)}$ | $c_g = x_3/x_1 - z$ |
+| Blue | $T_{2,3}^{(b)}$ | $c_b = x_4/x_1 - z$ |
 
 This one $S_3$ permutes the three color sectors. It is read as the color permutation symmetry of QCD.
 
@@ -37,17 +37,17 @@ Just as spectral colors require negative primary coefficients, some Skein elemen
 
 An individual quark is an unknot strand carrying one crossing letter within a single :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers}; the trefoil $T_{2,3}$ is the lepton partner of $\mathfrak{u}$ and $\mathfrak{d}$, not their knot type. This primary color fails to span the full Skein module with positive coefficients. Generic physical processes resolve into Skein sums containing $-q^{-1}$ factors. These terms hold physical meaning only upon evaluation of the complete Skein sum. Isolated evaluation of a single color component yields a meaningless negative probability.
 
-Confinement resolves this negativity. The color permutations are the elements of this $S_3$, and the combinations invariant under it are read as color-neutral. Only these combinations guarantee positive evaluations under the fibre functor:
+Confinement resolves this negativity. The color permutations are the elements of this $S_3$, and the combinations invariant under it are read as color-neutral. Only these are conjectured to have positive evaluations under the fibre functor:
 
 $$
   \tau \colon \mathrm{Sk}_q(\mathbf{C}) \to \mathbb{R}_{\geq 0}.
 $$
 
-The map $\tau$ ensures positivity exclusively on the $S_3$-invariant submodule. Individual color components risk negative values, exactly as chromaticity coefficients become negative for spectral colors outside the primary triangle.
+It is conjectured that $\tau$ is positive on the $S_3$-invariant submodule. Individual color components risk negative values, exactly as chromaticity coefficients become negative for spectral colors outside the primary triangle.
 
 **The role of $T_{2,9}$.**
 
-The three-fold cover $T_{2,9}$ ([force identification](#rem:force-knot-identification)) enforces this positivity. By interpolating all three color tubes along a single closed curve, $T_{2,9}$ binds the components into an $S_3$-invariant whole. Unbound trefoils permit isolated, potentially negative evaluations. The $T_{2,9}$ binding yields an unconditionally positive $S_3$-invariant configuration.
+The three-fold cover $T_{2,9}$ ([force identification](#rem:force-knot-identification)) enforces this positivity. By interpolating all three color tubes along a single closed curve, $T_{2,9}$ binds the components into an $S_3$-invariant whole. Unbound trefoils permit isolated, potentially negative evaluations. The $T_{2,9}$ binding is conjectured to yield a positive $S_3$-invariant configuration.
 
 Confinement emerges structurally from this torus knot architecture. A physical color-mixing apparatus requires all three primaries to synthesize a visible result. Similarly, $T_{2,9}$ wraps the three primary quarks into a closed, observable system.
 
