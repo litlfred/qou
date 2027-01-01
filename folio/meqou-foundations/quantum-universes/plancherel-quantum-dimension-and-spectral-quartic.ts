@@ -2,10 +2,11 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:plancherel-quantum-dimension-and-spectral-quartic",
+  renamedFrom: ["thm:higgs-plancherel-and-spectral-quartic"],
   title:
     "Plancherel quantum-dimension identities, seven-term Lagrange identity, and cleared spectral quartic",
   lean: {
-    ref: "qou:QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package",
+    ref: "qou:QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package", validation: "leanok",
   },
   proofs: ["prf:plancherel-quantum-dimension-and-spectral-quartic"],
   uses: [
@@ -24,12 +25,9 @@ export default theorem({
   ],
   computation: {
     engine: "python+mpmath",
-    script:
-      "computations/eightfold_way/eightfold_mtau_higgs_phaseinv_probe.py",
-    witness:
-      "computations/eightfold_way/eightfold-mtau-higgs-phaseinv.witness.json",
+    script: "computations/standard_model/higgs_quartic_plancherel_rg_probe.py",
+    witness: ["computations/standard_model/higgs-quartic-plancherel-rg.witness.json"],
     status: "verified",
-    requires: ["mpmath", "sympy"],
   },
   authorNotes: [
     {

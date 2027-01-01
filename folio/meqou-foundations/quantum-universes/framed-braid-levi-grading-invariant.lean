@@ -40,14 +40,13 @@ universe u v
 through `w` iff `Y` is constant on the fibres of `w`. The reverse
 direction builds the factoring map by choice on nonempty fibres. -/
 theorem factors_through_iff {α β γ : Type*} [Inhabited β]
-    (Y : α → β) (w : α → γ) :
+    (Y : α → β) (w : α → γ) [∀ z, Decidable (∃ X, w X = z)] :
     (∃ f : γ → β, ∀ X, Y X = f (w X)) ↔
       ∀ X X', w X = w X' → Y X = Y X' := by
   constructor
   · rintro ⟨f, hf⟩ X X' hw
     rw [hf X, hf X', hw]
   · intro h
-    classical
     refine ⟨fun z => if hz : ∃ X, w X = z then Y hz.choose else default,
       fun X => ?_⟩
     have hex : ∃ X', w X' = w X := ⟨X, rfl⟩
@@ -84,7 +83,7 @@ states with equal writhe but distinct hypercharge (the proton–neutron
 configuration). Proved from the factorization criterion. -/
 theorem HyperchargeInvariant.exists_writhe_degenerate_pair
     {S : Type u} [Groupoid.{v} S] {Q : S → ℚ} {w : S → ℤ}
-    [inst : HyperchargeInvariant S Q w] :
+    [inst : HyperchargeInvariant S Q w] [∀ z, Decidable (∃ X, w X = z)] :
     ∃ Y : S → ℚ, ∃ X X' : S, w X = w X' ∧ Y X ≠ Y X' := by
   obtain ⟨I3, Y, _, _, _, hnf⟩ := inst.exists_hypercharge
   refine ⟨Y, ?_⟩
@@ -113,9 +112,9 @@ between them, then `HyperchargeInvariant S Q w` holds, with `Y` the indicator
 theorem hyperchargeInvariant_of_two_orbits {S : Type u} [Groupoid.{v} S]
     (Q : S → ℚ) (w : S → ℤ)
     (hQ : ∀ {X X' : S}, (X ⟶ X') → Q X = Q X')
-    (X₀ X₁ : S) (hw : w X₀ = w X₁) (hsep : IsEmpty (X₀ ⟶ X₁)) :
+    (X₀ X₁ : S) (hw : w X₀ = w X₁) (hsep : IsEmpty (X₀ ⟶ X₁))
+    [∀ X, Decidable (Nonempty (X₀ ⟶ X))] :
     HyperchargeInvariant S Q w := by
-  classical
   let Y : S → ℚ := fun X => if Nonempty (X₀ ⟶ X) then 2 else 0
   have hY : ∀ {X X' : S}, (X ⟶ X') → Y X = Y X' := by
     intro X X' f

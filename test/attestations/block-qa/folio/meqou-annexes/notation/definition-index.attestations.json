@@ -1033,6 +1033,20 @@
         },
         "reviewed_tree": "83e0f6b39a411867aa6d6d781dacd084f40db250",
         "evidence": "Refreshed definition-index.md after merging latest origin/main (PR #22409)."
+      },
+      {
+        "field_hash": {
+          "md": "4c11993a9b1e",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ]
   }

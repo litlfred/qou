@@ -2,10 +2,11 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:twisted-koszul-and-parametric-width-pullback",
+  renamedFrom: ["thm:photon-twisted-koszul-and-generic-bsm-pullback"],
   title:
     "Unit-twisted Koszul commutator dichotomy, two-component exact-sequence hierarchy, and parametric quadratic square completion",
   lean: {
-    ref: "qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package",
+    ref: "qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package", validation: "leanok",
   },
   computation: {
     engine: "python",

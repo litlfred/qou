@@ -2,10 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:adjoint-triplet-two-strand-vertex",
+  renamedFrom: ["prop:weak-triplet-vertex"],
   title: "The two-strand symmetric-channel adjoint triplet admits a unique equivariant strand vertex",
   proofs: ["prf:adjoint-triplet-two-strand-vertex"],
   lean: {
-    ref: "qou:QOU.StandardModel.WeakTripletVertex.weak_triplet_vertex",
+    ref: "qou:QOU.StandardModel.WeakTripletVertex.weak_triplet_vertex", validation: "not_checked",
   },
   uses: ["prop:hecke-relations-from-braiding"],
   tags: ["hecke-algebra", "adjoint-triplet", "exclusion-channel", "symmetric-channel", "vertex"],

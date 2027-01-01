@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/thm-plancherel-quantum-dimension-and-spectral-quartic"
   ],
+  "leanVerified": true,
   "text": "plancherel-quantum-dimension-and-spectral-quartic-proof.md",
   "provenance": "authored"
 }

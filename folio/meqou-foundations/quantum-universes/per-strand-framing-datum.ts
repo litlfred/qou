@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:per-strand-framing-datum",
+  renamedFrom: ["def:strand-twist-datum"],
   defines: ["per-strand-framing-datum"],
   title: "Per-strand framing (twist) datum on a groupoid state",
   lean: {

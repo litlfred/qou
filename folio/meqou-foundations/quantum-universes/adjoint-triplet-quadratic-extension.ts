@@ -2,10 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:adjoint-triplet-quadratic-extension",
+  renamedFrom: ["prop:weak-triplet-quadratic-extension"],
   title: "Adjoint triplet Lie bracket and commutant on the rank-two quadratic extension",
   proofs: ["prf:adjoint-triplet-quadratic-extension"],
   lean: {
-    ref: "qou:QOU.StandardModel.QuadraticExtensionTriplet.weak_triplet_quadratic_extension",
+    ref: "qou:QOU.StandardModel.QuadraticExtensionTriplet.weak_triplet_quadratic_extension", validation: "not_checked",
   },
   uses: ["prop:adjoint-triplet-two-strand-vertex"],
   tags: ["adjoint-triplet", "quadratic-extension", "bar-involution", "lie-algebra"],

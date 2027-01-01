@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:framed-braid-levi-grading-invariant",
+  renamedFrom: ["conj:sm-hypercharge-invariant"],
   title: "Writhe-independent balanced Levi-grading invariant on the state-action groupoid",
   lean: {
     ref: "qou:QOU.StandardModel.HyperchargeInvariant",

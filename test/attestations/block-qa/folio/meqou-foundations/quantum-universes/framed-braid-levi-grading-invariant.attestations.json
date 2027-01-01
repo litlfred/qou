@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-annexes/appendix-standard-model/sm-hypercharge-invariant",
-    "path": "folio/meqou-annexes/appendix-standard-model/sm-hypercharge-invariant"
+    "id": "folio/meqou-foundations/quantum-universes/framed-braid-levi-grading-invariant",
+    "path": "folio/meqou-foundations/quantum-universes/framed-braid-levi-grading-invariant"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -189,6 +189,24 @@
         "reviewed_at": "2026-08-15T20:35:03.972Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no non-speakable syntax trap present."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "de42e2879bc4",
+          "ts": "02399b04b810",
+          "lean": "87e529a1cb23",
+          "lean_statement": "f7ba37bae037"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ]
   }

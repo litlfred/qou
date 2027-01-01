@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:writhe-character",
+  renamedFrom: ["def:coulomb-charge"],
   defines: ["writhe-character"],
   title: "Writhe character and crossing-parity split of a braid word",
   lean: {

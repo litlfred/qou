@@ -27,5 +27,6 @@
   ],
   "leanRef": "qou:QOU.Braiding.CoulombCharge",
   "text": "writhe-character.md",
+  "leanSource": "writhe-character.lean",
   "provenance": "authored"
 }

@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:per-strand-framing-datum-properties",
+  renamedFrom: ["rem:strand-twist-datum-remark"],
   title: "Horizontal orbit invariance, bar parity, and total-twist factorization of the framing datum",
   interprets: "def:per-strand-framing-datum",
   uses: [

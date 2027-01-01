@@ -656,6 +656,22 @@
         "reviewed_sha": "eab758691e95d0500415fd2cf9a5525bbc661f7e",
         "evidence": "Full read after the rebuild on e⁻ = σ₀σ₁σ₀, e⁺ = (e⁻)⁻¹: new 'Where the chirality lives' paragraph, antihadron paragraph on unknot-strand quark letters, time-reversal paragraph mapping e⁻ ↦ (e⁻)⁻¹; Open questions unchanged. Checked the mathematics: the mirror of the palindromic word σ₀σ₁σ₀ equals its inverse; the Hopf link is amphichiral as an unoriented link; writhe (exponent sum) ±3 and oriented linking number ±1 are correct. No nonspeakable instance found ('--' are en-dash compounds)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a778c9d2ce9",
+          "ts": "2e48b85642ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      }
     ]
   }
 }

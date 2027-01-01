@@ -32,5 +32,6 @@
   ],
   "leanRef": "qou:QOU.StandardModel.HyperchargeInvariant",
   "text": "framed-braid-levi-grading-invariant.md",
+  "leanSource": "framed-braid-levi-grading-invariant.lean",
   "provenance": "authored"
 }

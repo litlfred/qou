@@ -61,7 +61,7 @@ export default table({
     "meqou-annexes:prose:sm-params-strong-coupling",
     "meqou-standard-model:thm:type-b-muon-equipartition-discharge",
     "meqou-annexes:thm:post-landing-sm-class-discharges",
-    "meqou-annexes:thm:higgs-plancherel-and-spectral-quartic",
+    "thm:plancherel-quantum-dimension-and-spectral-quartic",
     "meqou-annexes:rem:sm-params-higgs-mass",
     "meqou-annexes:prop:heavy-quark-pendleton-ross-georgi-jarlskog",
     "meqou-annexes:conj:bar-even-vertex-conjugate-mass",

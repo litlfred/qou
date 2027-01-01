@@ -34,5 +34,6 @@
   ],
   "leanRef": "qou:QOU.StandardModel.TwistDatum",
   "text": "per-strand-framing-datum.md",
+  "leanSource": "per-strand-framing-datum.lean",
   "provenance": "authored"
 }
