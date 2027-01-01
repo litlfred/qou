@@ -1,0 +1,861 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 627" width="1190" height="627" role="img" aria-label="Which chapter uses which, now and after the repair"><style>text{font-family:sans-serif;fill:#222}.h{font-size:14px;font-weight:bold}.t{font-size:8px}.t2{font-size:11px}.b{fill:#fff;stroke:#999}.d{fill:#ddd}.l{stroke:#999;fill:none}.r{fill:#c8281e}.g{fill:#2f6fb0;opacity:.75}</style><rect width="100%" height="100%" fill="#fff"/>
+<text x="10" y="18" class="h">Now</text>
+<text x="44" y="69" class="t" text-anchor="end">0.3</text>
+<text transform="translate(57,56) rotate(-90)" class="t">0.3</text>
+<text x="44" y="80" class="t" text-anchor="end">0.4</text>
+<text transform="translate(68,56) rotate(-90)" class="t">0.4</text>
+<text x="44" y="91" class="t" text-anchor="end">0.5</text>
+<text transform="translate(79,56) rotate(-90)" class="t">0.5</text>
+<text x="44" y="102" class="t" text-anchor="end">0.6</text>
+<text transform="translate(90,56) rotate(-90)" class="t">0.6</text>
+<text x="44" y="113" class="t" text-anchor="end">0.7</text>
+<text transform="translate(101,56) rotate(-90)" class="t">0.7</text>
+<text x="44" y="124" class="t" text-anchor="end">0.8</text>
+<text transform="translate(112,56) rotate(-90)" class="t">0.8</text>
+<text x="44" y="135" class="t" text-anchor="end">0.9</text>
+<text transform="translate(123,56) rotate(-90)" class="t">0.9</text>
+<text x="44" y="146" class="t" text-anchor="end">0.10</text>
+<text transform="translate(134,56) rotate(-90)" class="t">0.10</text>
+<text x="44" y="157" class="t" text-anchor="end">1.1</text>
+<text transform="translate(145,56) rotate(-90)" class="t">1.1</text>
+<text x="44" y="168" class="t" text-anchor="end">1.2</text>
+<text transform="translate(156,56) rotate(-90)" class="t">1.2</text>
+<text x="44" y="179" class="t" text-anchor="end">1.3</text>
+<text transform="translate(167,56) rotate(-90)" class="t">1.3</text>
+<text x="44" y="190" class="t" text-anchor="end">1.4</text>
+<text transform="translate(178,56) rotate(-90)" class="t">1.4</text>
+<text x="44" y="201" class="t" text-anchor="end">1.5</text>
+<text transform="translate(189,56) rotate(-90)" class="t">1.5</text>
+<text x="44" y="212" class="t" text-anchor="end">1.6</text>
+<text transform="translate(200,56) rotate(-90)" class="t">1.6</text>
+<text x="44" y="223" class="t" text-anchor="end">1.7</text>
+<text transform="translate(211,56) rotate(-90)" class="t">1.7</text>
+<text x="44" y="234" class="t" text-anchor="end">2.1</text>
+<text transform="translate(222,56) rotate(-90)" class="t">2.1</text>
+<text x="44" y="245" class="t" text-anchor="end">2.2</text>
+<text transform="translate(233,56) rotate(-90)" class="t">2.2</text>
+<text x="44" y="256" class="t" text-anchor="end">2.3</text>
+<text transform="translate(244,56) rotate(-90)" class="t">2.3</text>
+<text x="44" y="267" class="t" text-anchor="end">2.4</text>
+<text transform="translate(255,56) rotate(-90)" class="t">2.4</text>
+<text x="44" y="278" class="t" text-anchor="end">2.5</text>
+<text transform="translate(266,56) rotate(-90)" class="t">2.5</text>
+<text x="44" y="289" class="t" text-anchor="end">2.6</text>
+<text transform="translate(277,56) rotate(-90)" class="t">2.6</text>
+<text x="44" y="300" class="t" text-anchor="end">2.7</text>
+<text transform="translate(288,56) rotate(-90)" class="t">2.7</text>
+<text x="44" y="311" class="t" text-anchor="end">2.8</text>
+<text transform="translate(299,56) rotate(-90)" class="t">2.8</text>
+<text x="44" y="322" class="t" text-anchor="end">2.9</text>
+<text transform="translate(310,56) rotate(-90)" class="t">2.9</text>
+<text x="44" y="333" class="t" text-anchor="end">2.10</text>
+<text transform="translate(321,56) rotate(-90)" class="t">2.10</text>
+<text x="44" y="344" class="t" text-anchor="end">2.11</text>
+<text transform="translate(332,56) rotate(-90)" class="t">2.11</text>
+<text x="44" y="355" class="t" text-anchor="end">2.12</text>
+<text transform="translate(343,56) rotate(-90)" class="t">2.12</text>
+<text x="44" y="366" class="t" text-anchor="end">2.13</text>
+<text transform="translate(354,56) rotate(-90)" class="t">2.13</text>
+<text x="44" y="377" class="t" text-anchor="end">2.14</text>
+<text transform="translate(365,56) rotate(-90)" class="t">2.14</text>
+<text x="44" y="388" class="t" text-anchor="end">2.15</text>
+<text transform="translate(376,56) rotate(-90)" class="t">2.15</text>
+<text x="44" y="399" class="t" text-anchor="end">2.16</text>
+<text transform="translate(387,56) rotate(-90)" class="t">2.16</text>
+<text x="44" y="410" class="t" text-anchor="end">2.17</text>
+<text transform="translate(398,56) rotate(-90)" class="t">2.17</text>
+<text x="44" y="421" class="t" text-anchor="end">2.18</text>
+<text transform="translate(409,56) rotate(-90)" class="t">2.18</text>
+<text x="44" y="432" class="t" text-anchor="end">3.1</text>
+<text transform="translate(420,56) rotate(-90)" class="t">3.1</text>
+<text x="44" y="443" class="t" text-anchor="end">3.2</text>
+<text transform="translate(431,56) rotate(-90)" class="t">3.2</text>
+<text x="44" y="454" class="t" text-anchor="end">3.3</text>
+<text transform="translate(442,56) rotate(-90)" class="t">3.3</text>
+<text x="44" y="465" class="t" text-anchor="end">AA</text>
+<text transform="translate(453,56) rotate(-90)" class="t">AA</text>
+<text x="44" y="476" class="t" text-anchor="end">AB</text>
+<text transform="translate(464,56) rotate(-90)" class="t">AB</text>
+<text x="44" y="487" class="t" text-anchor="end">AC</text>
+<text transform="translate(475,56) rotate(-90)" class="t">AC</text>
+<text x="44" y="498" class="t" text-anchor="end">AD</text>
+<text transform="translate(486,56) rotate(-90)" class="t">AD</text>
+<text x="44" y="509" class="t" text-anchor="end">AE</text>
+<text transform="translate(497,56) rotate(-90)" class="t">AE</text>
+<text x="44" y="520" class="t" text-anchor="end">AF</text>
+<text transform="translate(508,56) rotate(-90)" class="t">AF</text>
+<text x="44" y="531" class="t" text-anchor="end">AG</text>
+<text transform="translate(519,56) rotate(-90)" class="t">AG</text>
+<text x="44" y="542" class="t" text-anchor="end">AH</text>
+<text transform="translate(530,56) rotate(-90)" class="t">AH</text>
+<text x="44" y="553" class="t" text-anchor="end">AI</text>
+<text transform="translate(541,56) rotate(-90)" class="t">AI</text>
+<text x="44" y="564" class="t" text-anchor="end">AJ</text>
+<text transform="translate(552,56) rotate(-90)" class="t">AJ</text>
+<text x="44" y="575" class="t" text-anchor="end">AK</text>
+<text transform="translate(563,56) rotate(-90)" class="t">AK</text>
+<rect x="48" y="60" width="517" height="517" class="b"/>
+<rect x="48" y="60" width="11" height="11" class="d"/>
+<rect x="59" y="71" width="11" height="11" class="d"/>
+<rect x="70" y="82" width="11" height="11" class="d"/>
+<rect x="81" y="93" width="11" height="11" class="d"/>
+<rect x="92" y="104" width="11" height="11" class="d"/>
+<rect x="103" y="115" width="11" height="11" class="d"/>
+<rect x="114" y="126" width="11" height="11" class="d"/>
+<rect x="125" y="137" width="11" height="11" class="d"/>
+<rect x="136" y="148" width="11" height="11" class="d"/>
+<rect x="147" y="159" width="11" height="11" class="d"/>
+<rect x="158" y="170" width="11" height="11" class="d"/>
+<rect x="169" y="181" width="11" height="11" class="d"/>
+<rect x="180" y="192" width="11" height="11" class="d"/>
+<rect x="191" y="203" width="11" height="11" class="d"/>
+<rect x="202" y="214" width="11" height="11" class="d"/>
+<rect x="213" y="225" width="11" height="11" class="d"/>
+<rect x="224" y="236" width="11" height="11" class="d"/>
+<rect x="235" y="247" width="11" height="11" class="d"/>
+<rect x="246" y="258" width="11" height="11" class="d"/>
+<rect x="257" y="269" width="11" height="11" class="d"/>
+<rect x="268" y="280" width="11" height="11" class="d"/>
+<rect x="279" y="291" width="11" height="11" class="d"/>
+<rect x="290" y="302" width="11" height="11" class="d"/>
+<rect x="301" y="313" width="11" height="11" class="d"/>
+<rect x="312" y="324" width="11" height="11" class="d"/>
+<rect x="323" y="335" width="11" height="11" class="d"/>
+<rect x="334" y="346" width="11" height="11" class="d"/>
+<rect x="345" y="357" width="11" height="11" class="d"/>
+<rect x="356" y="368" width="11" height="11" class="d"/>
+<rect x="367" y="379" width="11" height="11" class="d"/>
+<rect x="378" y="390" width="11" height="11" class="d"/>
+<rect x="389" y="401" width="11" height="11" class="d"/>
+<rect x="400" y="412" width="11" height="11" class="d"/>
+<rect x="411" y="423" width="11" height="11" class="d"/>
+<rect x="422" y="434" width="11" height="11" class="d"/>
+<rect x="433" y="445" width="11" height="11" class="d"/>
+<rect x="444" y="456" width="11" height="11" class="d"/>
+<rect x="455" y="467" width="11" height="11" class="d"/>
+<rect x="466" y="478" width="11" height="11" class="d"/>
+<rect x="477" y="489" width="11" height="11" class="d"/>
+<rect x="488" y="500" width="11" height="11" class="d"/>
+<rect x="499" y="511" width="11" height="11" class="d"/>
+<rect x="510" y="522" width="11" height="11" class="d"/>
+<rect x="521" y="533" width="11" height="11" class="d"/>
+<rect x="532" y="544" width="11" height="11" class="d"/>
+<rect x="543" y="555" width="11" height="11" class="d"/>
+<rect x="554" y="566" width="11" height="11" class="d"/>
+<path d="M48 148h517M136 60v517" class="l"/>
+<path d="M48 225h517M213 60v517" class="l"/>
+<path d="M48 423h517M411 60v517" class="l"/>
+<path d="M48 456h517M444 60v517" class="l"/>
+<circle cx="504.5" cy="65.5" r="2.9" class="r"><title>Quantum Universes uses Notation and Glossary: 6</title></circle>
+<circle cx="97.5" cy="65.5" r="1.9" class="r"><title>Quantum Universes uses Lifting and Descent: 1</title></circle>
+<circle cx="64.5" cy="65.5" r="1.9" class="r"><title>Quantum Universes uses Dynamics of the Vacuum: 1</title></circle>
+<circle cx="53.5" cy="76.5" r="5.0" class="g"><title>Dynamics of the Vacuum uses Quantum Universes: 44</title></circle>
+<circle cx="504.5" cy="76.5" r="2.9" class="r"><title>Dynamics of the Vacuum uses Notation and Glossary: 6</title></circle>
+<circle cx="75.5" cy="76.5" r="2.6" class="r"><title>Dynamics of the Vacuum uses Quantum Observable Universes: 4</title></circle>
+<circle cx="108.5" cy="76.5" r="1.9" class="r"><title>Dynamics of the Vacuum uses Braids and Knots: 1</title></circle>
+<circle cx="141.5" cy="76.5" r="1.9" class="r"><title>Dynamics of the Vacuum uses q-Geometry: 1</title></circle>
+<circle cx="53.5" cy="87.5" r="5.0" class="g"><title>Quantum Observable Universes uses Quantum Universes: 116</title></circle>
+<circle cx="64.5" cy="87.5" r="5.0" class="g"><title>Quantum Observable Universes uses Dynamics of the Vacuum: 95</title></circle>
+<circle cx="108.5" cy="87.5" r="3.7" class="r"><title>Quantum Observable Universes uses Braids and Knots: 13</title></circle>
+<circle cx="482.5" cy="87.5" r="1.9" class="r"><title>Quantum Observable Universes uses Surreal Valuations: 1</title></circle>
+<circle cx="130.5" cy="87.5" r="1.9" class="r"><title>Quantum Observable Universes uses Valuations and Periods: 1</title></circle>
+<circle cx="504.5" cy="87.5" r="1.9" class="r"><title>Quantum Observable Universes uses Notation and Glossary: 1</title></circle>
+<circle cx="86.5" cy="87.5" r="2.2" class="r"><title>Quantum Observable Universes uses Models of QOUs: 2</title></circle>
+<circle cx="75.5" cy="98.5" r="2.9" class="g"><title>Models of QOUs uses Quantum Observable Universes: 6</title></circle>
+<circle cx="53.5" cy="98.5" r="2.2" class="g"><title>Models of QOUs uses Quantum Universes: 2</title></circle>
+<circle cx="64.5" cy="98.5" r="2.2" class="g"><title>Models of QOUs uses Dynamics of the Vacuum: 2</title></circle>
+<circle cx="108.5" cy="98.5" r="3.4" class="r"><title>Models of QOUs uses Braids and Knots: 10</title></circle>
+<circle cx="119.5" cy="98.5" r="2.2" class="r"><title>Models of QOUs uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="53.5" cy="109.5" r="3.2" class="g"><title>Lifting and Descent uses Quantum Universes: 8</title></circle>
+<circle cx="75.5" cy="109.5" r="4.2" class="g"><title>Lifting and Descent uses Quantum Observable Universes: 18</title></circle>
+<circle cx="64.5" cy="109.5" r="3.1" class="g"><title>Lifting and Descent uses Dynamics of the Vacuum: 7</title></circle>
+<circle cx="108.5" cy="109.5" r="1.9" class="r"><title>Lifting and Descent uses Braids and Knots: 1</title></circle>
+<circle cx="86.5" cy="109.5" r="1.9" class="g"><title>Lifting and Descent uses Models of QOUs: 1</title></circle>
+<circle cx="75.5" cy="120.5" r="5.0" class="g"><title>Braids and Knots uses Quantum Observable Universes: 39</title></circle>
+<circle cx="317.5" cy="120.5" r="1.9" class="r"><title>Braids and Knots uses Habiro Completion, Plancherel Measure: 1</title></circle>
+<circle cx="53.5" cy="120.5" r="2.6" class="g"><title>Braids and Knots uses Quantum Universes: 4</title></circle>
+<circle cx="504.5" cy="120.5" r="1.9" class="r"><title>Braids and Knots uses Notation and Glossary: 1</title></circle>
+<circle cx="64.5" cy="120.5" r="2.2" class="g"><title>Braids and Knots uses Dynamics of the Vacuum: 2</title></circle>
+<circle cx="119.5" cy="120.5" r="2.6" class="r"><title>Braids and Knots uses Quantum Networks and Entanglement: 4</title></circle>
+<circle cx="97.5" cy="120.5" r="1.9" class="g"><title>Braids and Knots uses Lifting and Descent: 1</title></circle>
+<circle cx="207.5" cy="120.5" r="1.9" class="r"><title>Braids and Knots uses Fluid Dynamics of the Brane: 1</title></circle>
+<circle cx="64.5" cy="131.5" r="2.9" class="g"><title>Quantum Networks and Entanglement uses Dynamics of the Vacuum: 6</title></circle>
+<circle cx="75.5" cy="131.5" r="4.0" class="g"><title>Quantum Networks and Entanglement uses Quantum Observable Universes: 16</title></circle>
+<circle cx="218.5" cy="131.5" r="1.9" class="r"><title>Quantum Networks and Entanglement uses Particles: 1</title></circle>
+<circle cx="284.5" cy="131.5" r="1.9" class="r"><title>Quantum Networks and Entanglement uses Knots, Particles, and Confinement: 1</title></circle>
+<circle cx="108.5" cy="131.5" r="3.2" class="g"><title>Quantum Networks and Entanglement uses Braids and Knots: 8</title></circle>
+<circle cx="53.5" cy="131.5" r="1.9" class="g"><title>Quantum Networks and Entanglement uses Quantum Universes: 1</title></circle>
+<circle cx="53.5" cy="142.5" r="1.9" class="g"><title>Valuations and Periods uses Quantum Universes: 1</title></circle>
+<circle cx="108.5" cy="142.5" r="2.2" class="g"><title>Valuations and Periods uses Braids and Knots: 2</title></circle>
+<circle cx="75.5" cy="142.5" r="1.9" class="g"><title>Valuations and Periods uses Quantum Observable Universes: 1</title></circle>
+<circle cx="108.5" cy="153.5" r="4.6" class="g"><title>q-Geometry uses Braids and Knots: 23</title></circle>
+<circle cx="119.5" cy="153.5" r="4.5" class="g"><title>q-Geometry uses Quantum Networks and Entanglement: 22</title></circle>
+<circle cx="64.5" cy="153.5" r="3.2" class="g"><title>q-Geometry uses Dynamics of the Vacuum: 8</title></circle>
+<circle cx="97.5" cy="153.5" r="3.5" class="g"><title>q-Geometry uses Lifting and Descent: 11</title></circle>
+<circle cx="75.5" cy="153.5" r="3.4" class="g"><title>q-Geometry uses Quantum Observable Universes: 10</title></circle>
+<circle cx="196.5" cy="153.5" r="2.8" class="r"><title>q-Geometry uses Mechanics of the Aether: 5</title></circle>
+<circle cx="163.5" cy="153.5" r="2.2" class="r"><title>q-Geometry uses Bring's Surface: 2</title></circle>
+<circle cx="185.5" cy="153.5" r="1.9" class="r"><title>q-Geometry uses q-Hyperbolic Geometry: 1</title></circle>
+<circle cx="174.5" cy="153.5" r="3.1" class="r"><title>q-Geometry uses The Mass Endomorphism: 7</title></circle>
+<circle cx="482.5" cy="164.5" r="1.9" class="r"><title>Stokes Data of 4_1 and 5_2 uses Surreal Valuations: 1</title></circle>
+<circle cx="141.5" cy="164.5" r="2.9" class="g"><title>Stokes Data of 4_1 and 5_2 uses q-Geometry: 6</title></circle>
+<circle cx="328.5" cy="164.5" r="1.9" class="r"><title>Stokes Data of 4_1 and 5_2 uses Post-Wall Archimedean Period: 1</title></circle>
+<circle cx="141.5" cy="175.5" r="3.6" class="g"><title>Bring's Surface uses q-Geometry: 12</title></circle>
+<circle cx="108.5" cy="175.5" r="5.0" class="g"><title>Bring's Surface uses Braids and Knots: 30</title></circle>
+<circle cx="174.5" cy="175.5" r="2.4" class="r"><title>Bring's Surface uses The Mass Endomorphism: 3</title></circle>
+<circle cx="97.5" cy="175.5" r="3.6" class="g"><title>Bring's Surface uses Lifting and Descent: 12</title></circle>
+<circle cx="75.5" cy="175.5" r="4.7" class="g"><title>Bring's Surface uses Quantum Observable Universes: 25</title></circle>
+<circle cx="64.5" cy="175.5" r="2.4" class="g"><title>Bring's Surface uses Dynamics of the Vacuum: 3</title></circle>
+<circle cx="86.5" cy="175.5" r="1.9" class="g"><title>Bring's Surface uses Models of QOUs: 1</title></circle>
+<circle cx="471.5" cy="175.5" r="2.6" class="r"><title>Bring's Surface uses Standard Model Interface: 4</title></circle>
+<circle cx="53.5" cy="175.5" r="1.9" class="g"><title>Bring's Surface uses Quantum Universes: 1</title></circle>
+<circle cx="53.5" cy="186.5" r="2.9" class="g"><title>The Mass Endomorphism uses Quantum Universes: 6</title></circle>
+<circle cx="97.5" cy="186.5" r="3.9" class="g"><title>The Mass Endomorphism uses Lifting and Descent: 15</title></circle>
+<circle cx="75.5" cy="186.5" r="5.0" class="g"><title>The Mass Endomorphism uses Quantum Observable Universes: 34</title></circle>
+<circle cx="108.5" cy="186.5" r="4.8" class="g"><title>The Mass Endomorphism uses Braids and Knots: 26</title></circle>
+<circle cx="64.5" cy="186.5" r="2.4" class="g"><title>The Mass Endomorphism uses Dynamics of the Vacuum: 3</title></circle>
+<circle cx="141.5" cy="186.5" r="2.9" class="g"><title>The Mass Endomorphism uses q-Geometry: 6</title></circle>
+<circle cx="163.5" cy="186.5" r="2.2" class="g"><title>The Mass Endomorphism uses Bring's Surface: 2</title></circle>
+<circle cx="174.5" cy="197.5" r="2.8" class="g"><title>q-Hyperbolic Geometry uses The Mass Endomorphism: 5</title></circle>
+<circle cx="75.5" cy="197.5" r="3.3" class="g"><title>q-Hyperbolic Geometry uses Quantum Observable Universes: 9</title></circle>
+<circle cx="53.5" cy="197.5" r="1.9" class="g"><title>q-Hyperbolic Geometry uses Quantum Universes: 1</title></circle>
+<circle cx="482.5" cy="197.5" r="1.9" class="r"><title>q-Hyperbolic Geometry uses Surreal Valuations: 1</title></circle>
+<circle cx="108.5" cy="197.5" r="2.4" class="g"><title>q-Hyperbolic Geometry uses Braids and Knots: 3</title></circle>
+<circle cx="218.5" cy="197.5" r="1.9" class="r"><title>q-Hyperbolic Geometry uses Particles: 1</title></circle>
+<circle cx="64.5" cy="197.5" r="1.9" class="g"><title>q-Hyperbolic Geometry uses Dynamics of the Vacuum: 1</title></circle>
+<circle cx="141.5" cy="197.5" r="4.3" class="g"><title>q-Hyperbolic Geometry uses q-Geometry: 19</title></circle>
+<circle cx="97.5" cy="197.5" r="1.9" class="g"><title>q-Hyperbolic Geometry uses Lifting and Descent: 1</title></circle>
+<circle cx="75.5" cy="208.5" r="4.3" class="g"><title>Mechanics of the Aether uses Quantum Observable Universes: 20</title></circle>
+<circle cx="119.5" cy="208.5" r="3.8" class="g"><title>Mechanics of the Aether uses Quantum Networks and Entanglement: 14</title></circle>
+<circle cx="53.5" cy="208.5" r="2.4" class="g"><title>Mechanics of the Aether uses Quantum Universes: 3</title></circle>
+<circle cx="64.5" cy="208.5" r="3.3" class="g"><title>Mechanics of the Aether uses Dynamics of the Vacuum: 9</title></circle>
+<circle cx="108.5" cy="208.5" r="2.8" class="g"><title>Mechanics of the Aether uses Braids and Knots: 5</title></circle>
+<circle cx="504.5" cy="208.5" r="1.9" class="r"><title>Mechanics of the Aether uses Notation and Glossary: 1</title></circle>
+<circle cx="97.5" cy="208.5" r="3.1" class="g"><title>Mechanics of the Aether uses Lifting and Descent: 7</title></circle>
+<circle cx="86.5" cy="208.5" r="2.4" class="g"><title>Mechanics of the Aether uses Models of QOUs: 3</title></circle>
+<circle cx="141.5" cy="208.5" r="2.2" class="g"><title>Mechanics of the Aether uses q-Geometry: 2</title></circle>
+<circle cx="196.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses Mechanics of the Aether: 1</title></circle>
+<circle cx="75.5" cy="219.5" r="3.6" class="g"><title>Fluid Dynamics of the Brane uses Quantum Observable Universes: 12</title></circle>
+<circle cx="141.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses q-Geometry: 1</title></circle>
+<circle cx="163.5" cy="219.5" r="2.2" class="g"><title>Fluid Dynamics of the Brane uses Bring's Surface: 2</title></circle>
+<circle cx="108.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses Braids and Knots: 1</title></circle>
+<circle cx="64.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses Dynamics of the Vacuum: 1</title></circle>
+<circle cx="174.5" cy="230.5" r="3.1" class="g"><title>Particles uses The Mass Endomorphism: 7</title></circle>
+<circle cx="75.5" cy="230.5" r="3.6" class="g"><title>Particles uses Quantum Observable Universes: 12</title></circle>
+<circle cx="64.5" cy="230.5" r="3.8" class="g"><title>Particles uses Dynamics of the Vacuum: 14</title></circle>
+<circle cx="108.5" cy="230.5" r="3.2" class="g"><title>Particles uses Braids and Knots: 8</title></circle>
+<circle cx="284.5" cy="230.5" r="4.1" class="r"><title>Particles uses Knots, Particles, and Confinement: 17</title></circle>
+<circle cx="295.5" cy="230.5" r="2.2" class="r"><title>Particles uses The Eightfold Way and Flavor Structure: 2</title></circle>
+<circle cx="471.5" cy="230.5" r="2.4" class="r"><title>Particles uses Standard Model Interface: 3</title></circle>
+<circle cx="196.5" cy="230.5" r="2.2" class="g"><title>Particles uses Mechanics of the Aether: 2</title></circle>
+<circle cx="163.5" cy="230.5" r="1.9" class="g"><title>Particles uses Bring's Surface: 1</title></circle>
+<circle cx="119.5" cy="230.5" r="2.2" class="g"><title>Particles uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="306.5" cy="230.5" r="2.8" class="r"><title>Particles uses Mass Analysis: 5</title></circle>
+<circle cx="53.5" cy="230.5" r="1.9" class="g"><title>Particles uses Quantum Universes: 1</title></circle>
+<circle cx="229.5" cy="230.5" r="2.2" class="r"><title>Particles uses Forces and Charges: 2</title></circle>
+<circle cx="339.5" cy="230.5" r="2.2" class="r"><title>Particles uses Nuclear Interactions: 2</title></circle>
+<circle cx="53.5" cy="241.5" r="2.6" class="g"><title>Forces and Charges uses Quantum Universes: 4</title></circle>
+<circle cx="64.5" cy="241.5" r="4.5" class="g"><title>Forces and Charges uses Dynamics of the Vacuum: 22</title></circle>
+<circle cx="75.5" cy="241.5" r="1.9" class="g"><title>Forces and Charges uses Quantum Observable Universes: 1</title></circle>
+<circle cx="64.5" cy="285.5" r="3.5" class="g"><title>One Generation uses Dynamics of the Vacuum: 11</title></circle>
+<circle cx="229.5" cy="285.5" r="2.9" class="g"><title>One Generation uses Forces and Charges: 6</title></circle>
+<circle cx="75.5" cy="285.5" r="2.6" class="g"><title>One Generation uses Quantum Observable Universes: 4</title></circle>
+<circle cx="504.5" cy="296.5" r="1.9" class="r"><title>Knots, Particles, and Confinement uses Notation and Glossary: 1</title></circle>
+<circle cx="75.5" cy="296.5" r="4.9" class="g"><title>Knots, Particles, and Confinement uses Quantum Observable Universes: 28</title></circle>
+<circle cx="339.5" cy="296.5" r="2.4" class="r"><title>Knots, Particles, and Confinement uses Nuclear Interactions: 3</title></circle>
+<circle cx="218.5" cy="296.5" r="5.0" class="g"><title>Knots, Particles, and Confinement uses Particles: 66</title></circle>
+<circle cx="471.5" cy="296.5" r="2.2" class="r"><title>Knots, Particles, and Confinement uses Standard Model Interface: 2</title></circle>
+<circle cx="306.5" cy="296.5" r="2.4" class="r"><title>Knots, Particles, and Confinement uses Mass Analysis: 3</title></circle>
+<circle cx="174.5" cy="296.5" r="3.7" class="g"><title>Knots, Particles, and Confinement uses The Mass Endomorphism: 13</title></circle>
+<circle cx="163.5" cy="296.5" r="2.6" class="g"><title>Knots, Particles, and Confinement uses Bring's Surface: 4</title></circle>
+<circle cx="53.5" cy="296.5" r="2.2" class="g"><title>Knots, Particles, and Confinement uses Quantum Universes: 2</title></circle>
+<circle cx="108.5" cy="296.5" r="4.9" class="g"><title>Knots, Particles, and Confinement uses Braids and Knots: 28</title></circle>
+<circle cx="64.5" cy="296.5" r="3.4" class="g"><title>Knots, Particles, and Confinement uses Dynamics of the Vacuum: 10</title></circle>
+<circle cx="97.5" cy="296.5" r="1.9" class="g"><title>Knots, Particles, and Confinement uses Lifting and Descent: 1</title></circle>
+<circle cx="119.5" cy="296.5" r="2.9" class="g"><title>Knots, Particles, and Confinement uses Quantum Networks and Entanglement: 6</title></circle>
+<circle cx="350.5" cy="296.5" r="1.9" class="r"><title>Knots, Particles, and Confinement uses Molecular Construction: 1</title></circle>
+<circle cx="185.5" cy="296.5" r="3.1" class="g"><title>Knots, Particles, and Confinement uses q-Hyperbolic Geometry: 7</title></circle>
+<circle cx="141.5" cy="296.5" r="2.9" class="g"><title>Knots, Particles, and Confinement uses q-Geometry: 6</title></circle>
+<circle cx="394.5" cy="296.5" r="1.9" class="r"><title>Knots, Particles, and Confinement uses Information-Theoretic Perspectives: 1</title></circle>
+<circle cx="317.5" cy="296.5" r="2.2" class="r"><title>Knots, Particles, and Confinement uses Habiro Completion, Plancherel Measure: 2</title></circle>
+<circle cx="75.5" cy="307.5" r="4.0" class="g"><title>The Eightfold Way and Flavor Structure uses Quantum Observable Universes: 16</title></circle>
+<circle cx="108.5" cy="307.5" r="3.1" class="g"><title>The Eightfold Way and Flavor Structure uses Braids and Knots: 7</title></circle>
+<circle cx="218.5" cy="307.5" r="2.4" class="g"><title>The Eightfold Way and Flavor Structure uses Particles: 3</title></circle>
+<circle cx="64.5" cy="307.5" r="3.1" class="g"><title>The Eightfold Way and Flavor Structure uses Dynamics of the Vacuum: 7</title></circle>
+<circle cx="53.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Quantum Universes: 1</title></circle>
+<circle cx="229.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Forces and Charges: 1</title></circle>
+<circle cx="119.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Quantum Networks and Entanglement: 1</title></circle>
+<circle cx="207.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Fluid Dynamics of the Brane: 1</title></circle>
+<circle cx="163.5" cy="307.5" r="2.6" class="g"><title>The Eightfold Way and Flavor Structure uses Bring's Surface: 4</title></circle>
+<circle cx="405.5" cy="318.5" r="1.9" class="r"><title>Mass Analysis uses Measurement and Observation: 1</title></circle>
+<circle cx="284.5" cy="318.5" r="3.6" class="g"><title>Mass Analysis uses Knots, Particles, and Confinement: 12</title></circle>
+<circle cx="394.5" cy="318.5" r="1.9" class="r"><title>Mass Analysis uses Information-Theoretic Perspectives: 1</title></circle>
+<circle cx="196.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses Mechanics of the Aether: 1</title></circle>
+<circle cx="108.5" cy="318.5" r="5.0" class="g"><title>Mass Analysis uses Braids and Knots: 32</title></circle>
+<circle cx="174.5" cy="318.5" r="4.5" class="g"><title>Mass Analysis uses The Mass Endomorphism: 22</title></circle>
+<circle cx="141.5" cy="318.5" r="2.8" class="g"><title>Mass Analysis uses q-Geometry: 5</title></circle>
+<circle cx="75.5" cy="318.5" r="4.1" class="g"><title>Mass Analysis uses Quantum Observable Universes: 17</title></circle>
+<circle cx="64.5" cy="318.5" r="3.2" class="g"><title>Mass Analysis uses Dynamics of the Vacuum: 8</title></circle>
+<circle cx="97.5" cy="318.5" r="2.9" class="g"><title>Mass Analysis uses Lifting and Descent: 6</title></circle>
+<circle cx="339.5" cy="318.5" r="2.4" class="r"><title>Mass Analysis uses Nuclear Interactions: 3</title></circle>
+<circle cx="218.5" cy="318.5" r="3.9" class="g"><title>Mass Analysis uses Particles: 15</title></circle>
+<circle cx="317.5" cy="318.5" r="2.6" class="r"><title>Mass Analysis uses Habiro Completion, Plancherel Measure: 4</title></circle>
+<circle cx="119.5" cy="318.5" r="2.6" class="g"><title>Mass Analysis uses Quantum Networks and Entanglement: 4</title></circle>
+<circle cx="185.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses q-Hyperbolic Geometry: 1</title></circle>
+<circle cx="53.5" cy="318.5" r="2.2" class="g"><title>Mass Analysis uses Quantum Universes: 2</title></circle>
+<circle cx="207.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses Fluid Dynamics of the Brane: 1</title></circle>
+<circle cx="229.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses Forces and Charges: 1</title></circle>
+<circle cx="86.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses Models of QOUs: 1</title></circle>
+<circle cx="97.5" cy="329.5" r="1.9" class="g"><title>Habiro Completion, Plancherel Measure uses Lifting and Descent: 1</title></circle>
+<circle cx="339.5" cy="329.5" r="3.4" class="r"><title>Habiro Completion, Plancherel Measure uses Nuclear Interactions: 10</title></circle>
+<circle cx="108.5" cy="329.5" r="4.3" class="g"><title>Habiro Completion, Plancherel Measure uses Braids and Knots: 20</title></circle>
+<circle cx="174.5" cy="329.5" r="4.6" class="g"><title>Habiro Completion, Plancherel Measure uses The Mass Endomorphism: 24</title></circle>
+<circle cx="75.5" cy="329.5" r="3.3" class="g"><title>Habiro Completion, Plancherel Measure uses Quantum Observable Universes: 9</title></circle>
+<circle cx="306.5" cy="329.5" r="3.2" class="g"><title>Habiro Completion, Plancherel Measure uses Mass Analysis: 8</title></circle>
+<circle cx="64.5" cy="329.5" r="2.2" class="g"><title>Habiro Completion, Plancherel Measure uses Dynamics of the Vacuum: 2</title></circle>
+<circle cx="284.5" cy="329.5" r="3.3" class="g"><title>Habiro Completion, Plancherel Measure uses Knots, Particles, and Confinement: 9</title></circle>
+<circle cx="119.5" cy="329.5" r="3.3" class="g"><title>Habiro Completion, Plancherel Measure uses Quantum Networks and Entanglement: 9</title></circle>
+<circle cx="163.5" cy="329.5" r="3.7" class="g"><title>Habiro Completion, Plancherel Measure uses Bring's Surface: 13</title></circle>
+<circle cx="141.5" cy="329.5" r="2.4" class="g"><title>Habiro Completion, Plancherel Measure uses q-Geometry: 3</title></circle>
+<circle cx="317.5" cy="340.5" r="4.8" class="g"><title>Post-Wall Archimedean Period uses Habiro Completion, Plancherel Measure: 27</title></circle>
+<circle cx="306.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses Mass Analysis: 37</title></circle>
+<circle cx="174.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses The Mass Endomorphism: 44</title></circle>
+<circle cx="108.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses Braids and Knots: 41</title></circle>
+<circle cx="185.5" cy="340.5" r="3.1" class="g"><title>Post-Wall Archimedean Period uses q-Hyperbolic Geometry: 7</title></circle>
+<circle cx="53.5" cy="340.5" r="2.6" class="g"><title>Post-Wall Archimedean Period uses Quantum Universes: 4</title></circle>
+<circle cx="64.5" cy="340.5" r="3.1" class="g"><title>Post-Wall Archimedean Period uses Dynamics of the Vacuum: 7</title></circle>
+<circle cx="141.5" cy="340.5" r="4.3" class="g"><title>Post-Wall Archimedean Period uses q-Geometry: 19</title></circle>
+<circle cx="97.5" cy="340.5" r="2.9" class="g"><title>Post-Wall Archimedean Period uses Lifting and Descent: 6</title></circle>
+<circle cx="75.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses Quantum Observable Universes: 32</title></circle>
+<circle cx="218.5" cy="340.5" r="2.4" class="g"><title>Post-Wall Archimedean Period uses Particles: 3</title></circle>
+<circle cx="284.5" cy="340.5" r="3.4" class="g"><title>Post-Wall Archimedean Period uses Knots, Particles, and Confinement: 10</title></circle>
+<circle cx="119.5" cy="340.5" r="2.2" class="g"><title>Post-Wall Archimedean Period uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="86.5" cy="340.5" r="2.4" class="g"><title>Post-Wall Archimedean Period uses Models of QOUs: 3</title></circle>
+<circle cx="339.5" cy="340.5" r="1.9" class="r"><title>Post-Wall Archimedean Period uses Nuclear Interactions: 1</title></circle>
+<circle cx="504.5" cy="340.5" r="1.9" class="r"><title>Post-Wall Archimedean Period uses Notation and Glossary: 1</title></circle>
+<circle cx="163.5" cy="340.5" r="1.9" class="g"><title>Post-Wall Archimedean Period uses Bring's Surface: 1</title></circle>
+<circle cx="108.5" cy="351.5" r="5.0" class="g"><title>Nuclear Interactions uses Braids and Knots: 33</title></circle>
+<circle cx="64.5" cy="351.5" r="5.0" class="g"><title>Nuclear Interactions uses Dynamics of the Vacuum: 43</title></circle>
+<circle cx="306.5" cy="351.5" r="3.6" class="g"><title>Nuclear Interactions uses Mass Analysis: 12</title></circle>
+<circle cx="174.5" cy="351.5" r="4.5" class="g"><title>Nuclear Interactions uses The Mass Endomorphism: 22</title></circle>
+<circle cx="284.5" cy="351.5" r="4.9" class="g"><title>Nuclear Interactions uses Knots, Particles, and Confinement: 28</title></circle>
+<circle cx="97.5" cy="351.5" r="2.2" class="g"><title>Nuclear Interactions uses Lifting and Descent: 2</title></circle>
+<circle cx="75.5" cy="351.5" r="5.0" class="g"><title>Nuclear Interactions uses Quantum Observable Universes: 51</title></circle>
+<circle cx="317.5" cy="351.5" r="3.3" class="g"><title>Nuclear Interactions uses Habiro Completion, Plancherel Measure: 9</title></circle>
+<circle cx="119.5" cy="351.5" r="3.5" class="g"><title>Nuclear Interactions uses Quantum Networks and Entanglement: 11</title></circle>
+<circle cx="295.5" cy="351.5" r="3.6" class="g"><title>Nuclear Interactions uses The Eightfold Way and Flavor Structure: 12</title></circle>
+<circle cx="196.5" cy="351.5" r="2.2" class="g"><title>Nuclear Interactions uses Mechanics of the Aether: 2</title></circle>
+<circle cx="218.5" cy="351.5" r="4.3" class="g"><title>Nuclear Interactions uses Particles: 20</title></circle>
+<circle cx="328.5" cy="351.5" r="1.9" class="g"><title>Nuclear Interactions uses Post-Wall Archimedean Period: 1</title></circle>
+<circle cx="86.5" cy="351.5" r="2.8" class="g"><title>Nuclear Interactions uses Models of QOUs: 5</title></circle>
+<circle cx="141.5" cy="351.5" r="2.2" class="g"><title>Nuclear Interactions uses q-Geometry: 2</title></circle>
+<circle cx="108.5" cy="362.5" r="2.8" class="g"><title>Molecular Construction uses Braids and Knots: 5</title></circle>
+<circle cx="284.5" cy="362.5" r="2.4" class="g"><title>Molecular Construction uses Knots, Particles, and Confinement: 3</title></circle>
+<circle cx="119.5" cy="362.5" r="2.2" class="g"><title>Molecular Construction uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="86.5" cy="362.5" r="1.9" class="g"><title>Molecular Construction uses Models of QOUs: 1</title></circle>
+<circle cx="196.5" cy="362.5" r="2.8" class="g"><title>Molecular Construction uses Mechanics of the Aether: 5</title></circle>
+<circle cx="328.5" cy="362.5" r="2.2" class="g"><title>Molecular Construction uses Post-Wall Archimedean Period: 2</title></circle>
+<circle cx="218.5" cy="362.5" r="1.9" class="g"><title>Molecular Construction uses Particles: 1</title></circle>
+<circle cx="86.5" cy="384.5" r="2.2" class="g"><title>Gravity and Spacetime Emergence uses Models of QOUs: 2</title></circle>
+<circle cx="196.5" cy="384.5" r="2.2" class="g"><title>Gravity and Spacetime Emergence uses Mechanics of the Aether: 2</title></circle>
+<circle cx="306.5" cy="384.5" r="1.9" class="g"><title>Gravity and Spacetime Emergence uses Mass Analysis: 1</title></circle>
+<circle cx="64.5" cy="384.5" r="1.9" class="g"><title>Gravity and Spacetime Emergence uses Dynamics of the Vacuum: 1</title></circle>
+<circle cx="306.5" cy="395.5" r="2.2" class="g"><title>Stochastic Mechanics uses Mass Analysis: 2</title></circle>
+<circle cx="108.5" cy="395.5" r="2.9" class="g"><title>Stochastic Mechanics uses Braids and Knots: 6</title></circle>
+<circle cx="53.5" cy="395.5" r="1.9" class="g"><title>Stochastic Mechanics uses Quantum Universes: 1</title></circle>
+<circle cx="196.5" cy="406.5" r="3.8" class="g"><title>Information-Theoretic Perspectives uses Mechanics of the Aether: 14</title></circle>
+<circle cx="306.5" cy="406.5" r="2.9" class="g"><title>Information-Theoretic Perspectives uses Mass Analysis: 6</title></circle>
+<circle cx="284.5" cy="406.5" r="2.4" class="g"><title>Information-Theoretic Perspectives uses Knots, Particles, and Confinement: 3</title></circle>
+<circle cx="218.5" cy="406.5" r="2.6" class="g"><title>Information-Theoretic Perspectives uses Particles: 4</title></circle>
+<circle cx="339.5" cy="406.5" r="1.9" class="g"><title>Information-Theoretic Perspectives uses Nuclear Interactions: 1</title></circle>
+<circle cx="97.5" cy="406.5" r="2.8" class="g"><title>Information-Theoretic Perspectives uses Lifting and Descent: 5</title></circle>
+<circle cx="185.5" cy="406.5" r="1.9" class="g"><title>Information-Theoretic Perspectives uses q-Hyperbolic Geometry: 1</title></circle>
+<circle cx="108.5" cy="406.5" r="3.1" class="g"><title>Information-Theoretic Perspectives uses Braids and Knots: 7</title></circle>
+<circle cx="328.5" cy="406.5" r="2.4" class="g"><title>Information-Theoretic Perspectives uses Post-Wall Archimedean Period: 3</title></circle>
+<circle cx="174.5" cy="406.5" r="2.2" class="g"><title>Information-Theoretic Perspectives uses The Mass Endomorphism: 2</title></circle>
+<circle cx="317.5" cy="406.5" r="2.8" class="g"><title>Information-Theoretic Perspectives uses Habiro Completion, Plancherel Measure: 5</title></circle>
+<circle cx="405.5" cy="406.5" r="1.9" class="r"><title>Information-Theoretic Perspectives uses Measurement and Observation: 1</title></circle>
+<circle cx="75.5" cy="406.5" r="2.2" class="g"><title>Information-Theoretic Perspectives uses Quantum Observable Universes: 2</title></circle>
+<circle cx="97.5" cy="417.5" r="2.4" class="g"><title>Measurement and Observation uses Lifting and Descent: 3</title></circle>
+<circle cx="64.5" cy="417.5" r="2.8" class="g"><title>Measurement and Observation uses Dynamics of the Vacuum: 5</title></circle>
+<circle cx="75.5" cy="417.5" r="3.1" class="g"><title>Measurement and Observation uses Quantum Observable Universes: 7</title></circle>
+<circle cx="108.5" cy="417.5" r="1.9" class="g"><title>Measurement and Observation uses Braids and Knots: 1</title></circle>
+<circle cx="119.5" cy="417.5" r="2.2" class="g"><title>Measurement and Observation uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="218.5" cy="417.5" r="2.2" class="g"><title>Measurement and Observation uses Particles: 2</title></circle>
+<circle cx="284.5" cy="428.5" r="2.9" class="g"><title>Predicted Particle Spectra uses Knots, Particles, and Confinement: 6</title></circle>
+<circle cx="108.5" cy="428.5" r="2.4" class="g"><title>Predicted Particle Spectra uses Braids and Knots: 3</title></circle>
+<circle cx="306.5" cy="428.5" r="3.4" class="g"><title>Predicted Particle Spectra uses Mass Analysis: 10</title></circle>
+<circle cx="317.5" cy="428.5" r="2.8" class="g"><title>Predicted Particle Spectra uses Habiro Completion, Plancherel Measure: 5</title></circle>
+<circle cx="218.5" cy="428.5" r="2.2" class="g"><title>Predicted Particle Spectra uses Particles: 2</title></circle>
+<circle cx="350.5" cy="428.5" r="2.8" class="g"><title>Predicted Particle Spectra uses Molecular Construction: 5</title></circle>
+<circle cx="405.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses Measurement and Observation: 1</title></circle>
+<circle cx="339.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses Nuclear Interactions: 1</title></circle>
+<circle cx="64.5" cy="428.5" r="2.2" class="g"><title>Predicted Particle Spectra uses Dynamics of the Vacuum: 2</title></circle>
+<circle cx="53.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses Quantum Universes: 1</title></circle>
+<circle cx="174.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses The Mass Endomorphism: 1</title></circle>
+<circle cx="163.5" cy="428.5" r="2.2" class="g"><title>Predicted Particle Spectra uses Bring's Surface: 2</title></circle>
+<circle cx="75.5" cy="439.5" r="2.8" class="g"><title>Physical Observations uses Quantum Observable Universes: 5</title></circle>
+<circle cx="108.5" cy="439.5" r="3.1" class="g"><title>Physical Observations uses Braids and Knots: 7</title></circle>
+<circle cx="141.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses q-Geometry: 1</title></circle>
+<circle cx="53.5" cy="439.5" r="2.2" class="g"><title>Physical Observations uses Quantum Universes: 2</title></circle>
+<circle cx="306.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses Mass Analysis: 1</title></circle>
+<circle cx="64.5" cy="439.5" r="2.6" class="g"><title>Physical Observations uses Dynamics of the Vacuum: 4</title></circle>
+<circle cx="284.5" cy="439.5" r="3.1" class="g"><title>Physical Observations uses Knots, Particles, and Confinement: 7</title></circle>
+<circle cx="218.5" cy="439.5" r="2.4" class="g"><title>Physical Observations uses Particles: 3</title></circle>
+<circle cx="416.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses Predicted Particle Spectra: 1</title></circle>
+<circle cx="317.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses Habiro Completion, Plancherel Measure: 1</title></circle>
+<circle cx="284.5" cy="461.5" r="2.2" class="g"><title>Reference Atlas uses Knots, Particles, and Confinement: 2</title></circle>
+<circle cx="328.5" cy="461.5" r="1.9" class="g"><title>Reference Atlas uses Post-Wall Archimedean Period: 1</title></circle>
+<circle cx="317.5" cy="461.5" r="1.9" class="g"><title>Reference Atlas uses Habiro Completion, Plancherel Measure: 1</title></circle>
+<circle cx="108.5" cy="472.5" r="2.4" class="g"><title>Algorithms uses Braids and Knots: 3</title></circle>
+<circle cx="174.5" cy="472.5" r="2.8" class="g"><title>Algorithms uses The Mass Endomorphism: 5</title></circle>
+<circle cx="306.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Mass Analysis: 1</title></circle>
+<circle cx="317.5" cy="472.5" r="2.4" class="g"><title>Algorithms uses Habiro Completion, Plancherel Measure: 3</title></circle>
+<circle cx="339.5" cy="472.5" r="2.6" class="g"><title>Algorithms uses Nuclear Interactions: 4</title></circle>
+<circle cx="350.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Molecular Construction: 1</title></circle>
+<circle cx="284.5" cy="472.5" r="2.9" class="g"><title>Algorithms uses Knots, Particles, and Confinement: 6</title></circle>
+<circle cx="64.5" cy="472.5" r="2.4" class="g"><title>Algorithms uses Dynamics of the Vacuum: 3</title></circle>
+<circle cx="449.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Reference Atlas: 1</title></circle>
+<circle cx="119.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Quantum Networks and Entanglement: 1</title></circle>
+<circle cx="284.5" cy="483.5" r="2.9" class="g"><title>Standard Model Interface uses Knots, Particles, and Confinement: 6</title></circle>
+<circle cx="75.5" cy="483.5" r="5.0" class="g"><title>Standard Model Interface uses Quantum Observable Universes: 44</title></circle>
+<circle cx="108.5" cy="483.5" r="3.3" class="g"><title>Standard Model Interface uses Braids and Knots: 9</title></circle>
+<circle cx="64.5" cy="483.5" r="4.8" class="g"><title>Standard Model Interface uses Dynamics of the Vacuum: 26</title></circle>
+<circle cx="295.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses The Eightfold Way and Flavor Structure: 5</title></circle>
+<circle cx="229.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses Forces and Charges: 5</title></circle>
+<circle cx="141.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses q-Geometry: 5</title></circle>
+<circle cx="163.5" cy="483.5" r="3.2" class="g"><title>Standard Model Interface uses Bring's Surface: 8</title></circle>
+<circle cx="218.5" cy="483.5" r="3.6" class="g"><title>Standard Model Interface uses Particles: 12</title></circle>
+<circle cx="339.5" cy="483.5" r="2.6" class="g"><title>Standard Model Interface uses Nuclear Interactions: 4</title></circle>
+<circle cx="53.5" cy="483.5" r="2.4" class="g"><title>Standard Model Interface uses Quantum Universes: 3</title></circle>
+<circle cx="306.5" cy="483.5" r="2.6" class="g"><title>Standard Model Interface uses Mass Analysis: 4</title></circle>
+<circle cx="273.5" cy="483.5" r="3.1" class="g"><title>Standard Model Interface uses One Generation: 7</title></circle>
+<circle cx="405.5" cy="483.5" r="2.9" class="g"><title>Standard Model Interface uses Measurement and Observation: 6</title></circle>
+<circle cx="427.5" cy="483.5" r="2.2" class="g"><title>Standard Model Interface uses Physical Observations: 2</title></circle>
+<circle cx="119.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses Quantum Networks and Entanglement: 5</title></circle>
+<circle cx="196.5" cy="483.5" r="2.4" class="g"><title>Standard Model Interface uses Mechanics of the Aether: 3</title></circle>
+<circle cx="174.5" cy="483.5" r="1.9" class="g"><title>Standard Model Interface uses The Mass Endomorphism: 1</title></circle>
+<circle cx="185.5" cy="494.5" r="2.6" class="g"><title>Surreal Valuations uses q-Hyperbolic Geometry: 4</title></circle>
+<circle cx="141.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses q-Geometry: 3</title></circle>
+<circle cx="174.5" cy="494.5" r="2.6" class="g"><title>Surreal Valuations uses The Mass Endomorphism: 4</title></circle>
+<circle cx="130.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses Valuations and Periods: 3</title></circle>
+<circle cx="108.5" cy="494.5" r="1.9" class="g"><title>Surreal Valuations uses Braids and Knots: 1</title></circle>
+<circle cx="207.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses Fluid Dynamics of the Brane: 3</title></circle>
+<circle cx="196.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses Mechanics of the Aether: 3</title></circle>
+<circle cx="328.5" cy="494.5" r="1.9" class="g"><title>Surreal Valuations uses Post-Wall Archimedean Period: 1</title></circle>
+<circle cx="75.5" cy="494.5" r="2.6" class="g"><title>Surreal Valuations uses Quantum Observable Universes: 4</title></circle>
+<circle cx="53.5" cy="494.5" r="2.2" class="g"><title>Surreal Valuations uses Quantum Universes: 2</title></circle>
+<circle cx="317.5" cy="505.5" r="1.9" class="g"><title>Formal Verification uses Habiro Completion, Plancherel Measure: 1</title></circle>
+<circle cx="218.5" cy="516.5" r="1.9" class="g"><title>Notation and Glossary uses Particles: 1</title></circle>
+<circle cx="108.5" cy="560.5" r="2.6" class="g"><title>Transfer Matrix Tables uses Braids and Knots: 4</title></circle>
+<circle cx="317.5" cy="560.5" r="2.4" class="g"><title>Transfer Matrix Tables uses Habiro Completion, Plancherel Measure: 3</title></circle>
+<text x="48" y="593" class="t2">153 forward (red), 2187 backward (blue)</text>
+<text x="605" y="18" class="h">After the repair (proposed, simulated)</text>
+<text x="639" y="69" class="t" text-anchor="end">0.3</text>
+<text transform="translate(652,56) rotate(-90)" class="t">0.3</text>
+<text x="639" y="80" class="t" text-anchor="end">0.4</text>
+<text transform="translate(663,56) rotate(-90)" class="t">0.4</text>
+<text x="639" y="91" class="t" text-anchor="end">0.5</text>
+<text transform="translate(674,56) rotate(-90)" class="t">0.5</text>
+<text x="639" y="102" class="t" text-anchor="end">0.6</text>
+<text transform="translate(685,56) rotate(-90)" class="t">0.6</text>
+<text x="639" y="113" class="t" text-anchor="end">0.7</text>
+<text transform="translate(696,56) rotate(-90)" class="t">0.7</text>
+<text x="639" y="124" class="t" text-anchor="end">0.8</text>
+<text transform="translate(707,56) rotate(-90)" class="t">0.8</text>
+<text x="639" y="135" class="t" text-anchor="end">0.9</text>
+<text transform="translate(718,56) rotate(-90)" class="t">0.9</text>
+<text x="639" y="146" class="t" text-anchor="end">0.10</text>
+<text transform="translate(729,56) rotate(-90)" class="t">0.10</text>
+<text x="639" y="157" class="t" text-anchor="end">1.1</text>
+<text transform="translate(740,56) rotate(-90)" class="t">1.1</text>
+<text x="639" y="168" class="t" text-anchor="end">1.2</text>
+<text transform="translate(751,56) rotate(-90)" class="t">1.2</text>
+<text x="639" y="179" class="t" text-anchor="end">1.3</text>
+<text transform="translate(762,56) rotate(-90)" class="t">1.3</text>
+<text x="639" y="190" class="t" text-anchor="end">1.4</text>
+<text transform="translate(773,56) rotate(-90)" class="t">1.4</text>
+<text x="639" y="201" class="t" text-anchor="end">1.5</text>
+<text transform="translate(784,56) rotate(-90)" class="t">1.5</text>
+<text x="639" y="212" class="t" text-anchor="end">1.6</text>
+<text transform="translate(795,56) rotate(-90)" class="t">1.6</text>
+<text x="639" y="223" class="t" text-anchor="end">1.7</text>
+<text transform="translate(806,56) rotate(-90)" class="t">1.7</text>
+<text x="639" y="234" class="t" text-anchor="end">2.1</text>
+<text transform="translate(817,56) rotate(-90)" class="t">2.1</text>
+<text x="639" y="245" class="t" text-anchor="end">2.2</text>
+<text transform="translate(828,56) rotate(-90)" class="t">2.2</text>
+<text x="639" y="256" class="t" text-anchor="end">2.3</text>
+<text transform="translate(839,56) rotate(-90)" class="t">2.3</text>
+<text x="639" y="267" class="t" text-anchor="end">2.4</text>
+<text transform="translate(850,56) rotate(-90)" class="t">2.4</text>
+<text x="639" y="278" class="t" text-anchor="end">2.5</text>
+<text transform="translate(861,56) rotate(-90)" class="t">2.5</text>
+<text x="639" y="289" class="t" text-anchor="end">2.6</text>
+<text transform="translate(872,56) rotate(-90)" class="t">2.6</text>
+<text x="639" y="300" class="t" text-anchor="end">2.7</text>
+<text transform="translate(883,56) rotate(-90)" class="t">2.7</text>
+<text x="639" y="311" class="t" text-anchor="end">2.8</text>
+<text transform="translate(894,56) rotate(-90)" class="t">2.8</text>
+<text x="639" y="322" class="t" text-anchor="end">2.9</text>
+<text transform="translate(905,56) rotate(-90)" class="t">2.9</text>
+<text x="639" y="333" class="t" text-anchor="end">2.10</text>
+<text transform="translate(916,56) rotate(-90)" class="t">2.10</text>
+<text x="639" y="344" class="t" text-anchor="end">2.11</text>
+<text transform="translate(927,56) rotate(-90)" class="t">2.11</text>
+<text x="639" y="355" class="t" text-anchor="end">2.12</text>
+<text transform="translate(938,56) rotate(-90)" class="t">2.12</text>
+<text x="639" y="366" class="t" text-anchor="end">2.13</text>
+<text transform="translate(949,56) rotate(-90)" class="t">2.13</text>
+<text x="639" y="377" class="t" text-anchor="end">2.14</text>
+<text transform="translate(960,56) rotate(-90)" class="t">2.14</text>
+<text x="639" y="388" class="t" text-anchor="end">2.15</text>
+<text transform="translate(971,56) rotate(-90)" class="t">2.15</text>
+<text x="639" y="399" class="t" text-anchor="end">2.16</text>
+<text transform="translate(982,56) rotate(-90)" class="t">2.16</text>
+<text x="639" y="410" class="t" text-anchor="end">2.17</text>
+<text transform="translate(993,56) rotate(-90)" class="t">2.17</text>
+<text x="639" y="421" class="t" text-anchor="end">2.18</text>
+<text transform="translate(1004,56) rotate(-90)" class="t">2.18</text>
+<text x="639" y="432" class="t" text-anchor="end">3.1</text>
+<text transform="translate(1015,56) rotate(-90)" class="t">3.1</text>
+<text x="639" y="443" class="t" text-anchor="end">3.2</text>
+<text transform="translate(1026,56) rotate(-90)" class="t">3.2</text>
+<text x="639" y="454" class="t" text-anchor="end">3.3</text>
+<text transform="translate(1037,56) rotate(-90)" class="t">3.3</text>
+<text x="639" y="465" class="t" text-anchor="end">AA</text>
+<text transform="translate(1048,56) rotate(-90)" class="t">AA</text>
+<text x="639" y="476" class="t" text-anchor="end">AB</text>
+<text transform="translate(1059,56) rotate(-90)" class="t">AB</text>
+<text x="639" y="487" class="t" text-anchor="end">AC</text>
+<text transform="translate(1070,56) rotate(-90)" class="t">AC</text>
+<text x="639" y="498" class="t" text-anchor="end">AD</text>
+<text transform="translate(1081,56) rotate(-90)" class="t">AD</text>
+<text x="639" y="509" class="t" text-anchor="end">AE</text>
+<text transform="translate(1092,56) rotate(-90)" class="t">AE</text>
+<text x="639" y="520" class="t" text-anchor="end">AF</text>
+<text transform="translate(1103,56) rotate(-90)" class="t">AF</text>
+<text x="639" y="531" class="t" text-anchor="end">AG</text>
+<text transform="translate(1114,56) rotate(-90)" class="t">AG</text>
+<text x="639" y="542" class="t" text-anchor="end">AH</text>
+<text transform="translate(1125,56) rotate(-90)" class="t">AH</text>
+<text x="639" y="553" class="t" text-anchor="end">AI</text>
+<text transform="translate(1136,56) rotate(-90)" class="t">AI</text>
+<text x="639" y="564" class="t" text-anchor="end">AJ</text>
+<text transform="translate(1147,56) rotate(-90)" class="t">AJ</text>
+<text x="639" y="575" class="t" text-anchor="end">AK</text>
+<text transform="translate(1158,56) rotate(-90)" class="t">AK</text>
+<rect x="643" y="60" width="517" height="517" class="b"/>
+<rect x="643" y="60" width="11" height="11" class="d"/>
+<rect x="654" y="71" width="11" height="11" class="d"/>
+<rect x="665" y="82" width="11" height="11" class="d"/>
+<rect x="676" y="93" width="11" height="11" class="d"/>
+<rect x="687" y="104" width="11" height="11" class="d"/>
+<rect x="698" y="115" width="11" height="11" class="d"/>
+<rect x="709" y="126" width="11" height="11" class="d"/>
+<rect x="720" y="137" width="11" height="11" class="d"/>
+<rect x="731" y="148" width="11" height="11" class="d"/>
+<rect x="742" y="159" width="11" height="11" class="d"/>
+<rect x="753" y="170" width="11" height="11" class="d"/>
+<rect x="764" y="181" width="11" height="11" class="d"/>
+<rect x="775" y="192" width="11" height="11" class="d"/>
+<rect x="786" y="203" width="11" height="11" class="d"/>
+<rect x="797" y="214" width="11" height="11" class="d"/>
+<rect x="808" y="225" width="11" height="11" class="d"/>
+<rect x="819" y="236" width="11" height="11" class="d"/>
+<rect x="830" y="247" width="11" height="11" class="d"/>
+<rect x="841" y="258" width="11" height="11" class="d"/>
+<rect x="852" y="269" width="11" height="11" class="d"/>
+<rect x="863" y="280" width="11" height="11" class="d"/>
+<rect x="874" y="291" width="11" height="11" class="d"/>
+<rect x="885" y="302" width="11" height="11" class="d"/>
+<rect x="896" y="313" width="11" height="11" class="d"/>
+<rect x="907" y="324" width="11" height="11" class="d"/>
+<rect x="918" y="335" width="11" height="11" class="d"/>
+<rect x="929" y="346" width="11" height="11" class="d"/>
+<rect x="940" y="357" width="11" height="11" class="d"/>
+<rect x="951" y="368" width="11" height="11" class="d"/>
+<rect x="962" y="379" width="11" height="11" class="d"/>
+<rect x="973" y="390" width="11" height="11" class="d"/>
+<rect x="984" y="401" width="11" height="11" class="d"/>
+<rect x="995" y="412" width="11" height="11" class="d"/>
+<rect x="1006" y="423" width="11" height="11" class="d"/>
+<rect x="1017" y="434" width="11" height="11" class="d"/>
+<rect x="1028" y="445" width="11" height="11" class="d"/>
+<rect x="1039" y="456" width="11" height="11" class="d"/>
+<rect x="1050" y="467" width="11" height="11" class="d"/>
+<rect x="1061" y="478" width="11" height="11" class="d"/>
+<rect x="1072" y="489" width="11" height="11" class="d"/>
+<rect x="1083" y="500" width="11" height="11" class="d"/>
+<rect x="1094" y="511" width="11" height="11" class="d"/>
+<rect x="1105" y="522" width="11" height="11" class="d"/>
+<rect x="1116" y="533" width="11" height="11" class="d"/>
+<rect x="1127" y="544" width="11" height="11" class="d"/>
+<rect x="1138" y="555" width="11" height="11" class="d"/>
+<rect x="1149" y="566" width="11" height="11" class="d"/>
+<path d="M643 148h517M731 60v517" class="l"/>
+<path d="M643 225h517M808 60v517" class="l"/>
+<path d="M643 423h517M1006 60v517" class="l"/>
+<path d="M643 456h517M1039 60v517" class="l"/>
+<circle cx="648.5" cy="76.5" r="5.0" class="g"><title>Dynamics of the Vacuum uses Quantum Universes: 46</title></circle>
+<circle cx="659.5" cy="87.5" r="5.0" class="g"><title>Quantum Observable Universes uses Dynamics of the Vacuum: 93</title></circle>
+<circle cx="648.5" cy="87.5" r="5.0" class="g"><title>Quantum Observable Universes uses Quantum Universes: 117</title></circle>
+<circle cx="670.5" cy="120.5" r="5.0" class="g"><title>Braids and Knots uses Quantum Observable Universes: 65</title></circle>
+<circle cx="670.5" cy="98.5" r="3.6" class="g"><title>Models of QOUs uses Quantum Observable Universes: 12</title></circle>
+<circle cx="648.5" cy="98.5" r="2.2" class="g"><title>Models of QOUs uses Quantum Universes: 2</title></circle>
+<circle cx="659.5" cy="98.5" r="2.2" class="g"><title>Models of QOUs uses Dynamics of the Vacuum: 2</title></circle>
+<circle cx="648.5" cy="109.5" r="3.2" class="g"><title>Lifting and Descent uses Quantum Universes: 8</title></circle>
+<circle cx="670.5" cy="109.5" r="4.2" class="g"><title>Lifting and Descent uses Quantum Observable Universes: 18</title></circle>
+<circle cx="659.5" cy="109.5" r="3.1" class="g"><title>Lifting and Descent uses Dynamics of the Vacuum: 7</title></circle>
+<circle cx="681.5" cy="109.5" r="1.9" class="g"><title>Lifting and Descent uses Models of QOUs: 1</title></circle>
+<circle cx="648.5" cy="120.5" r="2.6" class="g"><title>Braids and Knots uses Quantum Universes: 4</title></circle>
+<circle cx="659.5" cy="120.5" r="2.4" class="g"><title>Braids and Knots uses Dynamics of the Vacuum: 3</title></circle>
+<circle cx="692.5" cy="120.5" r="1.9" class="g"><title>Braids and Knots uses Lifting and Descent: 1</title></circle>
+<circle cx="659.5" cy="131.5" r="2.8" class="g"><title>Quantum Networks and Entanglement uses Dynamics of the Vacuum: 5</title></circle>
+<circle cx="670.5" cy="131.5" r="4.1" class="g"><title>Quantum Networks and Entanglement uses Quantum Observable Universes: 17</title></circle>
+<circle cx="714.5" cy="230.5" r="1.9" class="g"><title>Particles uses Quantum Networks and Entanglement: 1</title></circle>
+<circle cx="659.5" cy="230.5" r="3.7" class="g"><title>Particles uses Dynamics of the Vacuum: 13</title></circle>
+<circle cx="703.5" cy="230.5" r="3.6" class="g"><title>Particles uses Braids and Knots: 12</title></circle>
+<circle cx="703.5" cy="131.5" r="2.8" class="g"><title>Quantum Networks and Entanglement uses Braids and Knots: 5</title></circle>
+<circle cx="648.5" cy="131.5" r="1.9" class="g"><title>Quantum Networks and Entanglement uses Quantum Universes: 1</title></circle>
+<circle cx="648.5" cy="142.5" r="1.9" class="g"><title>Valuations and Periods uses Quantum Universes: 1</title></circle>
+<circle cx="670.5" cy="142.5" r="2.2" class="g"><title>Valuations and Periods uses Quantum Observable Universes: 2</title></circle>
+<circle cx="703.5" cy="142.5" r="1.9" class="g"><title>Valuations and Periods uses Braids and Knots: 1</title></circle>
+<circle cx="703.5" cy="153.5" r="4.6" class="g"><title>q-Geometry uses Braids and Knots: 23</title></circle>
+<circle cx="714.5" cy="153.5" r="4.5" class="g"><title>q-Geometry uses Quantum Networks and Entanglement: 22</title></circle>
+<circle cx="659.5" cy="153.5" r="3.2" class="g"><title>q-Geometry uses Dynamics of the Vacuum: 8</title></circle>
+<circle cx="692.5" cy="153.5" r="3.4" class="g"><title>q-Geometry uses Lifting and Descent: 10</title></circle>
+<circle cx="670.5" cy="153.5" r="3.3" class="g"><title>q-Geometry uses Quantum Observable Universes: 9</title></circle>
+<circle cx="758.5" cy="208.5" r="1.9" class="g"><title>Mechanics of the Aether uses Bring's Surface: 1</title></circle>
+<circle cx="736.5" cy="208.5" r="2.9" class="g"><title>Mechanics of the Aether uses q-Geometry: 6</title></circle>
+<circle cx="692.5" cy="208.5" r="3.3" class="g"><title>Mechanics of the Aether uses Lifting and Descent: 9</title></circle>
+<circle cx="670.5" cy="208.5" r="4.6" class="g"><title>Mechanics of the Aether uses Quantum Observable Universes: 23</title></circle>
+<circle cx="736.5" cy="164.5" r="2.9" class="g"><title>Stokes Data of 4_1 and 5_2 uses q-Geometry: 6</title></circle>
+<circle cx="736.5" cy="175.5" r="3.6" class="g"><title>Bring's Surface uses q-Geometry: 12</title></circle>
+<circle cx="703.5" cy="175.5" r="4.8" class="g"><title>Bring's Surface uses Braids and Knots: 26</title></circle>
+<circle cx="692.5" cy="175.5" r="3.5" class="g"><title>Bring's Surface uses Lifting and Descent: 11</title></circle>
+<circle cx="758.5" cy="186.5" r="3.1" class="g"><title>The Mass Endomorphism uses Bring's Surface: 7</title></circle>
+<circle cx="692.5" cy="186.5" r="4.0" class="g"><title>The Mass Endomorphism uses Lifting and Descent: 16</title></circle>
+<circle cx="670.5" cy="175.5" r="4.4" class="g"><title>Bring's Surface uses Quantum Observable Universes: 21</title></circle>
+<circle cx="659.5" cy="175.5" r="2.4" class="g"><title>Bring's Surface uses Dynamics of the Vacuum: 3</title></circle>
+<circle cx="681.5" cy="175.5" r="1.9" class="g"><title>Bring's Surface uses Models of QOUs: 1</title></circle>
+<circle cx="670.5" cy="186.5" r="5.0" class="g"><title>The Mass Endomorphism uses Quantum Observable Universes: 55</title></circle>
+<circle cx="703.5" cy="186.5" r="3.7" class="g"><title>The Mass Endomorphism uses Braids and Knots: 13</title></circle>
+<circle cx="648.5" cy="175.5" r="1.9" class="g"><title>Bring's Surface uses Quantum Universes: 1</title></circle>
+<circle cx="648.5" cy="186.5" r="2.9" class="g"><title>The Mass Endomorphism uses Quantum Universes: 6</title></circle>
+<circle cx="736.5" cy="186.5" r="3.1" class="g"><title>The Mass Endomorphism uses q-Geometry: 7</title></circle>
+<circle cx="659.5" cy="186.5" r="2.4" class="g"><title>The Mass Endomorphism uses Dynamics of the Vacuum: 3</title></circle>
+<circle cx="769.5" cy="197.5" r="2.4" class="g"><title>q-Hyperbolic Geometry uses The Mass Endomorphism: 3</title></circle>
+<circle cx="670.5" cy="197.5" r="3.3" class="g"><title>q-Hyperbolic Geometry uses Quantum Observable Universes: 9</title></circle>
+<circle cx="648.5" cy="197.5" r="1.9" class="g"><title>q-Hyperbolic Geometry uses Quantum Universes: 1</title></circle>
+<circle cx="780.5" cy="340.5" r="3.3" class="g"><title>Post-Wall Archimedean Period uses q-Hyperbolic Geometry: 9</title></circle>
+<circle cx="670.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses Quantum Observable Universes: 41</title></circle>
+<circle cx="703.5" cy="197.5" r="2.2" class="g"><title>q-Hyperbolic Geometry uses Braids and Knots: 2</title></circle>
+<circle cx="659.5" cy="197.5" r="1.9" class="g"><title>q-Hyperbolic Geometry uses Dynamics of the Vacuum: 1</title></circle>
+<circle cx="736.5" cy="197.5" r="4.4" class="g"><title>q-Hyperbolic Geometry uses q-Geometry: 21</title></circle>
+<circle cx="692.5" cy="197.5" r="1.9" class="g"><title>q-Hyperbolic Geometry uses Lifting and Descent: 1</title></circle>
+<circle cx="714.5" cy="208.5" r="3.8" class="g"><title>Mechanics of the Aether uses Quantum Networks and Entanglement: 14</title></circle>
+<circle cx="648.5" cy="208.5" r="2.4" class="g"><title>Mechanics of the Aether uses Quantum Universes: 3</title></circle>
+<circle cx="659.5" cy="208.5" r="3.3" class="g"><title>Mechanics of the Aether uses Dynamics of the Vacuum: 9</title></circle>
+<circle cx="703.5" cy="208.5" r="2.4" class="g"><title>Mechanics of the Aether uses Braids and Knots: 3</title></circle>
+<circle cx="681.5" cy="208.5" r="2.4" class="g"><title>Mechanics of the Aether uses Models of QOUs: 3</title></circle>
+<circle cx="791.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses Mechanics of the Aether: 1</title></circle>
+<circle cx="670.5" cy="219.5" r="3.6" class="g"><title>Fluid Dynamics of the Brane uses Quantum Observable Universes: 12</title></circle>
+<circle cx="736.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses q-Geometry: 1</title></circle>
+<circle cx="758.5" cy="219.5" r="2.2" class="g"><title>Fluid Dynamics of the Brane uses Bring's Surface: 2</title></circle>
+<circle cx="703.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses Braids and Knots: 1</title></circle>
+<circle cx="659.5" cy="219.5" r="1.9" class="g"><title>Fluid Dynamics of the Brane uses Dynamics of the Vacuum: 1</title></circle>
+<circle cx="769.5" cy="230.5" r="2.9" class="g"><title>Particles uses The Mass Endomorphism: 6</title></circle>
+<circle cx="670.5" cy="230.5" r="3.9" class="g"><title>Particles uses Quantum Observable Universes: 15</title></circle>
+<circle cx="769.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses The Mass Endomorphism: 1</title></circle>
+<circle cx="670.5" cy="307.5" r="3.3" class="g"><title>The Eightfold Way and Flavor Structure uses Quantum Observable Universes: 9</title></circle>
+<circle cx="813.5" cy="307.5" r="2.6" class="g"><title>The Eightfold Way and Flavor Structure uses Particles: 4</title></circle>
+<circle cx="791.5" cy="230.5" r="2.2" class="g"><title>Particles uses Mechanics of the Aether: 2</title></circle>
+<circle cx="758.5" cy="230.5" r="1.9" class="g"><title>Particles uses Bring's Surface: 1</title></circle>
+<circle cx="648.5" cy="230.5" r="1.9" class="g"><title>Particles uses Quantum Universes: 1</title></circle>
+<circle cx="659.5" cy="318.5" r="3.5" class="g"><title>Mass Analysis uses Dynamics of the Vacuum: 11</title></circle>
+<circle cx="813.5" cy="318.5" r="3.8" class="g"><title>Mass Analysis uses Particles: 14</title></circle>
+<circle cx="824.5" cy="318.5" r="2.2" class="g"><title>Mass Analysis uses Forces and Charges: 2</title></circle>
+<circle cx="813.5" cy="241.5" r="2.2" class="g"><title>Forces and Charges uses Particles: 2</title></circle>
+<circle cx="659.5" cy="241.5" r="4.6" class="g"><title>Forces and Charges uses Dynamics of the Vacuum: 23</title></circle>
+<circle cx="813.5" cy="296.5" r="5.0" class="g"><title>Knots, Particles, and Confinement uses Particles: 83</title></circle>
+<circle cx="703.5" cy="296.5" r="4.6" class="g"><title>Knots, Particles, and Confinement uses Braids and Knots: 24</title></circle>
+<circle cx="813.5" cy="351.5" r="4.8" class="g"><title>Nuclear Interactions uses Particles: 26</title></circle>
+<circle cx="648.5" cy="241.5" r="2.6" class="g"><title>Forces and Charges uses Quantum Universes: 4</title></circle>
+<circle cx="670.5" cy="241.5" r="1.9" class="g"><title>Forces and Charges uses Quantum Observable Universes: 1</title></circle>
+<circle cx="659.5" cy="285.5" r="3.5" class="g"><title>One Generation uses Dynamics of the Vacuum: 11</title></circle>
+<circle cx="824.5" cy="285.5" r="2.9" class="g"><title>One Generation uses Forces and Charges: 6</title></circle>
+<circle cx="670.5" cy="285.5" r="2.6" class="g"><title>One Generation uses Quantum Observable Universes: 4</title></circle>
+<circle cx="769.5" cy="296.5" r="3.8" class="g"><title>Knots, Particles, and Confinement uses The Mass Endomorphism: 14</title></circle>
+<circle cx="758.5" cy="296.5" r="2.6" class="g"><title>Knots, Particles, and Confinement uses Bring's Surface: 4</title></circle>
+<circle cx="670.5" cy="296.5" r="5.0" class="g"><title>Knots, Particles, and Confinement uses Quantum Observable Universes: 29</title></circle>
+<circle cx="648.5" cy="296.5" r="2.2" class="g"><title>Knots, Particles, and Confinement uses Quantum Universes: 2</title></circle>
+<circle cx="659.5" cy="296.5" r="3.3" class="g"><title>Knots, Particles, and Confinement uses Dynamics of the Vacuum: 9</title></circle>
+<circle cx="692.5" cy="296.5" r="1.9" class="g"><title>Knots, Particles, and Confinement uses Lifting and Descent: 1</title></circle>
+<circle cx="714.5" cy="296.5" r="2.9" class="g"><title>Knots, Particles, and Confinement uses Quantum Networks and Entanglement: 6</title></circle>
+<circle cx="813.5" cy="362.5" r="2.2" class="g"><title>Molecular Construction uses Particles: 2</title></circle>
+<circle cx="879.5" cy="351.5" r="4.8" class="g"><title>Nuclear Interactions uses Knots, Particles, and Confinement: 26</title></circle>
+<circle cx="780.5" cy="296.5" r="3.1" class="g"><title>Knots, Particles, and Confinement uses q-Hyperbolic Geometry: 7</title></circle>
+<circle cx="736.5" cy="296.5" r="2.8" class="g"><title>Knots, Particles, and Confinement uses q-Geometry: 5</title></circle>
+<circle cx="736.5" cy="230.5" r="1.9" class="g"><title>Particles uses q-Geometry: 1</title></circle>
+<circle cx="703.5" cy="307.5" r="3.9" class="g"><title>The Eightfold Way and Flavor Structure uses Braids and Knots: 15</title></circle>
+<circle cx="659.5" cy="307.5" r="3.1" class="g"><title>The Eightfold Way and Flavor Structure uses Dynamics of the Vacuum: 7</title></circle>
+<circle cx="648.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Quantum Universes: 1</title></circle>
+<circle cx="824.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Forces and Charges: 1</title></circle>
+<circle cx="714.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Quantum Networks and Entanglement: 1</title></circle>
+<circle cx="802.5" cy="307.5" r="1.9" class="g"><title>The Eightfold Way and Flavor Structure uses Fluid Dynamics of the Brane: 1</title></circle>
+<circle cx="758.5" cy="307.5" r="2.6" class="g"><title>The Eightfold Way and Flavor Structure uses Bring's Surface: 4</title></circle>
+<circle cx="879.5" cy="318.5" r="3.6" class="g"><title>Mass Analysis uses Knots, Particles, and Confinement: 12</title></circle>
+<circle cx="791.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses Mechanics of the Aether: 1</title></circle>
+<circle cx="703.5" cy="318.5" r="4.6" class="g"><title>Mass Analysis uses Braids and Knots: 24</title></circle>
+<circle cx="769.5" cy="318.5" r="4.4" class="g"><title>Mass Analysis uses The Mass Endomorphism: 21</title></circle>
+<circle cx="736.5" cy="318.5" r="2.9" class="g"><title>Mass Analysis uses q-Geometry: 6</title></circle>
+<circle cx="670.5" cy="318.5" r="4.5" class="g"><title>Mass Analysis uses Quantum Observable Universes: 22</title></circle>
+<circle cx="692.5" cy="318.5" r="2.9" class="g"><title>Mass Analysis uses Lifting and Descent: 6</title></circle>
+<circle cx="813.5" cy="329.5" r="3.2" class="g"><title>Habiro Completion, Plancherel Measure uses Particles: 8</title></circle>
+<circle cx="780.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses q-Hyperbolic Geometry: 1</title></circle>
+<circle cx="648.5" cy="318.5" r="2.2" class="g"><title>Mass Analysis uses Quantum Universes: 2</title></circle>
+<circle cx="802.5" cy="230.5" r="1.9" class="g"><title>Particles uses Fluid Dynamics of the Brane: 1</title></circle>
+<circle cx="714.5" cy="318.5" r="2.2" class="g"><title>Mass Analysis uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="681.5" cy="318.5" r="1.9" class="g"><title>Mass Analysis uses Models of QOUs: 1</title></circle>
+<circle cx="692.5" cy="329.5" r="1.9" class="g"><title>Habiro Completion, Plancherel Measure uses Lifting and Descent: 1</title></circle>
+<circle cx="670.5" cy="329.5" r="3.8" class="g"><title>Habiro Completion, Plancherel Measure uses Quantum Observable Universes: 14</title></circle>
+<circle cx="769.5" cy="329.5" r="4.1" class="g"><title>Habiro Completion, Plancherel Measure uses The Mass Endomorphism: 17</title></circle>
+<circle cx="736.5" cy="329.5" r="3.3" class="g"><title>Habiro Completion, Plancherel Measure uses q-Geometry: 9</title></circle>
+<circle cx="901.5" cy="329.5" r="3.3" class="g"><title>Habiro Completion, Plancherel Measure uses Mass Analysis: 9</title></circle>
+<circle cx="703.5" cy="329.5" r="4.0" class="g"><title>Habiro Completion, Plancherel Measure uses Braids and Knots: 16</title></circle>
+<circle cx="659.5" cy="329.5" r="2.2" class="g"><title>Habiro Completion, Plancherel Measure uses Dynamics of the Vacuum: 2</title></circle>
+<circle cx="879.5" cy="329.5" r="3.4" class="g"><title>Habiro Completion, Plancherel Measure uses Knots, Particles, and Confinement: 10</title></circle>
+<circle cx="714.5" cy="329.5" r="3.3" class="g"><title>Habiro Completion, Plancherel Measure uses Quantum Networks and Entanglement: 9</title></circle>
+<circle cx="758.5" cy="329.5" r="3.7" class="g"><title>Habiro Completion, Plancherel Measure uses Bring's Surface: 13</title></circle>
+<circle cx="670.5" cy="417.5" r="3.2" class="g"><title>Measurement and Observation uses Quantum Observable Universes: 8</title></circle>
+<circle cx="901.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses Mass Analysis: 34</title></circle>
+<circle cx="736.5" cy="340.5" r="4.6" class="g"><title>Post-Wall Archimedean Period uses q-Geometry: 23</title></circle>
+<circle cx="769.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses The Mass Endomorphism: 40</title></circle>
+<circle cx="703.5" cy="340.5" r="5.0" class="g"><title>Post-Wall Archimedean Period uses Braids and Knots: 33</title></circle>
+<circle cx="648.5" cy="340.5" r="2.6" class="g"><title>Post-Wall Archimedean Period uses Quantum Universes: 4</title></circle>
+<circle cx="659.5" cy="340.5" r="3.1" class="g"><title>Post-Wall Archimedean Period uses Dynamics of the Vacuum: 7</title></circle>
+<circle cx="912.5" cy="340.5" r="4.6" class="g"><title>Post-Wall Archimedean Period uses Habiro Completion, Plancherel Measure: 23</title></circle>
+<circle cx="692.5" cy="340.5" r="2.9" class="g"><title>Post-Wall Archimedean Period uses Lifting and Descent: 6</title></circle>
+<circle cx="813.5" cy="340.5" r="2.2" class="g"><title>Post-Wall Archimedean Period uses Particles: 2</title></circle>
+<circle cx="879.5" cy="340.5" r="3.5" class="g"><title>Post-Wall Archimedean Period uses Knots, Particles, and Confinement: 11</title></circle>
+<circle cx="901.5" cy="362.5" r="2.2" class="g"><title>Molecular Construction uses Mass Analysis: 2</title></circle>
+<circle cx="714.5" cy="340.5" r="2.2" class="g"><title>Post-Wall Archimedean Period uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="681.5" cy="340.5" r="2.4" class="g"><title>Post-Wall Archimedean Period uses Models of QOUs: 3</title></circle>
+<circle cx="758.5" cy="340.5" r="1.9" class="g"><title>Post-Wall Archimedean Period uses Bring's Surface: 1</title></circle>
+<circle cx="670.5" cy="351.5" r="5.0" class="g"><title>Nuclear Interactions uses Quantum Observable Universes: 60</title></circle>
+<circle cx="703.5" cy="351.5" r="4.6" class="g"><title>Nuclear Interactions uses Braids and Knots: 23</title></circle>
+<circle cx="901.5" cy="351.5" r="3.3" class="g"><title>Nuclear Interactions uses Mass Analysis: 9</title></circle>
+<circle cx="736.5" cy="351.5" r="2.4" class="g"><title>Nuclear Interactions uses q-Geometry: 3</title></circle>
+<circle cx="692.5" cy="351.5" r="2.2" class="g"><title>Nuclear Interactions uses Lifting and Descent: 2</title></circle>
+<circle cx="912.5" cy="351.5" r="4.0" class="g"><title>Nuclear Interactions uses Habiro Completion, Plancherel Measure: 16</title></circle>
+<circle cx="714.5" cy="351.5" r="3.5" class="g"><title>Nuclear Interactions uses Quantum Networks and Entanglement: 11</title></circle>
+<circle cx="769.5" cy="351.5" r="4.3" class="g"><title>Nuclear Interactions uses The Mass Endomorphism: 19</title></circle>
+<circle cx="659.5" cy="351.5" r="5.0" class="g"><title>Nuclear Interactions uses Dynamics of the Vacuum: 42</title></circle>
+<circle cx="890.5" cy="351.5" r="3.6" class="g"><title>Nuclear Interactions uses The Eightfold Way and Flavor Structure: 12</title></circle>
+<circle cx="791.5" cy="351.5" r="2.2" class="g"><title>Nuclear Interactions uses Mechanics of the Aether: 2</title></circle>
+<circle cx="923.5" cy="351.5" r="1.9" class="g"><title>Nuclear Interactions uses Post-Wall Archimedean Period: 1</title></circle>
+<circle cx="681.5" cy="351.5" r="2.8" class="g"><title>Nuclear Interactions uses Models of QOUs: 5</title></circle>
+<circle cx="703.5" cy="362.5" r="2.2" class="g"><title>Molecular Construction uses Braids and Knots: 2</title></circle>
+<circle cx="879.5" cy="362.5" r="2.4" class="g"><title>Molecular Construction uses Knots, Particles, and Confinement: 3</title></circle>
+<circle cx="670.5" cy="362.5" r="2.4" class="g"><title>Molecular Construction uses Quantum Observable Universes: 3</title></circle>
+<circle cx="714.5" cy="362.5" r="2.2" class="g"><title>Molecular Construction uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="681.5" cy="362.5" r="1.9" class="g"><title>Molecular Construction uses Models of QOUs: 1</title></circle>
+<circle cx="791.5" cy="362.5" r="2.8" class="g"><title>Molecular Construction uses Mechanics of the Aether: 5</title></circle>
+<circle cx="923.5" cy="362.5" r="2.2" class="g"><title>Molecular Construction uses Post-Wall Archimedean Period: 2</title></circle>
+<circle cx="945.5" cy="373.5" r="2.4" class="g"><title>Organic Chemistry from Hopf Chains uses Molecular Construction: 3</title></circle>
+<circle cx="681.5" cy="384.5" r="2.2" class="g"><title>Gravity and Spacetime Emergence uses Models of QOUs: 2</title></circle>
+<circle cx="791.5" cy="384.5" r="2.2" class="g"><title>Gravity and Spacetime Emergence uses Mechanics of the Aether: 2</title></circle>
+<circle cx="901.5" cy="384.5" r="1.9" class="g"><title>Gravity and Spacetime Emergence uses Mass Analysis: 1</title></circle>
+<circle cx="659.5" cy="384.5" r="1.9" class="g"><title>Gravity and Spacetime Emergence uses Dynamics of the Vacuum: 1</title></circle>
+<circle cx="901.5" cy="395.5" r="2.2" class="g"><title>Stochastic Mechanics uses Mass Analysis: 2</title></circle>
+<circle cx="670.5" cy="395.5" r="2.8" class="g"><title>Stochastic Mechanics uses Quantum Observable Universes: 5</title></circle>
+<circle cx="703.5" cy="395.5" r="1.9" class="g"><title>Stochastic Mechanics uses Braids and Knots: 1</title></circle>
+<circle cx="648.5" cy="395.5" r="1.9" class="g"><title>Stochastic Mechanics uses Quantum Universes: 1</title></circle>
+<circle cx="791.5" cy="406.5" r="3.8" class="g"><title>Information-Theoretic Perspectives uses Mechanics of the Aether: 14</title></circle>
+<circle cx="901.5" cy="406.5" r="2.8" class="g"><title>Information-Theoretic Perspectives uses Mass Analysis: 5</title></circle>
+<circle cx="879.5" cy="406.5" r="2.4" class="g"><title>Information-Theoretic Perspectives uses Knots, Particles, and Confinement: 3</title></circle>
+<circle cx="813.5" cy="406.5" r="2.6" class="g"><title>Information-Theoretic Perspectives uses Particles: 4</title></circle>
+<circle cx="934.5" cy="406.5" r="1.9" class="g"><title>Information-Theoretic Perspectives uses Nuclear Interactions: 1</title></circle>
+<circle cx="692.5" cy="406.5" r="2.8" class="g"><title>Information-Theoretic Perspectives uses Lifting and Descent: 5</title></circle>
+<circle cx="780.5" cy="406.5" r="1.9" class="g"><title>Information-Theoretic Perspectives uses q-Hyperbolic Geometry: 1</title></circle>
+<circle cx="703.5" cy="406.5" r="2.8" class="g"><title>Information-Theoretic Perspectives uses Braids and Knots: 5</title></circle>
+<circle cx="670.5" cy="406.5" r="2.6" class="g"><title>Information-Theoretic Perspectives uses Quantum Observable Universes: 4</title></circle>
+<circle cx="923.5" cy="406.5" r="2.4" class="g"><title>Information-Theoretic Perspectives uses Post-Wall Archimedean Period: 3</title></circle>
+<circle cx="769.5" cy="406.5" r="2.2" class="g"><title>Information-Theoretic Perspectives uses The Mass Endomorphism: 2</title></circle>
+<circle cx="912.5" cy="406.5" r="2.9" class="g"><title>Information-Theoretic Perspectives uses Habiro Completion, Plancherel Measure: 6</title></circle>
+<circle cx="659.5" cy="417.5" r="2.8" class="g"><title>Measurement and Observation uses Dynamics of the Vacuum: 5</title></circle>
+<circle cx="703.5" cy="417.5" r="1.9" class="g"><title>Measurement and Observation uses Braids and Knots: 1</title></circle>
+<circle cx="714.5" cy="417.5" r="2.2" class="g"><title>Measurement and Observation uses Quantum Networks and Entanglement: 2</title></circle>
+<circle cx="813.5" cy="417.5" r="2.2" class="g"><title>Measurement and Observation uses Particles: 2</title></circle>
+<circle cx="692.5" cy="417.5" r="2.2" class="g"><title>Measurement and Observation uses Lifting and Descent: 2</title></circle>
+<circle cx="791.5" cy="417.5" r="2.2" class="g"><title>Measurement and Observation uses Mechanics of the Aether: 2</title></circle>
+<circle cx="879.5" cy="428.5" r="2.8" class="g"><title>Predicted Particle Spectra uses Knots, Particles, and Confinement: 5</title></circle>
+<circle cx="703.5" cy="428.5" r="2.4" class="g"><title>Predicted Particle Spectra uses Braids and Knots: 3</title></circle>
+<circle cx="901.5" cy="428.5" r="3.2" class="g"><title>Predicted Particle Spectra uses Mass Analysis: 8</title></circle>
+<circle cx="912.5" cy="428.5" r="2.8" class="g"><title>Predicted Particle Spectra uses Habiro Completion, Plancherel Measure: 5</title></circle>
+<circle cx="813.5" cy="428.5" r="2.8" class="g"><title>Predicted Particle Spectra uses Particles: 5</title></circle>
+<circle cx="945.5" cy="428.5" r="2.8" class="g"><title>Predicted Particle Spectra uses Molecular Construction: 5</title></circle>
+<circle cx="1000.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses Measurement and Observation: 1</title></circle>
+<circle cx="934.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses Nuclear Interactions: 1</title></circle>
+<circle cx="659.5" cy="428.5" r="2.2" class="g"><title>Predicted Particle Spectra uses Dynamics of the Vacuum: 2</title></circle>
+<circle cx="648.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses Quantum Universes: 1</title></circle>
+<circle cx="736.5" cy="428.5" r="1.9" class="g"><title>Predicted Particle Spectra uses q-Geometry: 1</title></circle>
+<circle cx="758.5" cy="428.5" r="2.2" class="g"><title>Predicted Particle Spectra uses Bring's Surface: 2</title></circle>
+<circle cx="670.5" cy="439.5" r="2.8" class="g"><title>Physical Observations uses Quantum Observable Universes: 5</title></circle>
+<circle cx="703.5" cy="439.5" r="3.1" class="g"><title>Physical Observations uses Braids and Knots: 7</title></circle>
+<circle cx="736.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses q-Geometry: 1</title></circle>
+<circle cx="648.5" cy="439.5" r="2.2" class="g"><title>Physical Observations uses Quantum Universes: 2</title></circle>
+<circle cx="901.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses Mass Analysis: 1</title></circle>
+<circle cx="659.5" cy="439.5" r="2.6" class="g"><title>Physical Observations uses Dynamics of the Vacuum: 4</title></circle>
+<circle cx="879.5" cy="439.5" r="3.1" class="g"><title>Physical Observations uses Knots, Particles, and Confinement: 7</title></circle>
+<circle cx="813.5" cy="439.5" r="2.4" class="g"><title>Physical Observations uses Particles: 3</title></circle>
+<circle cx="1011.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses Predicted Particle Spectra: 1</title></circle>
+<circle cx="912.5" cy="439.5" r="1.9" class="g"><title>Physical Observations uses Habiro Completion, Plancherel Measure: 1</title></circle>
+<circle cx="813.5" cy="461.5" r="1.9" class="g"><title>Reference Atlas uses Particles: 1</title></circle>
+<circle cx="923.5" cy="461.5" r="1.9" class="g"><title>Reference Atlas uses Post-Wall Archimedean Period: 1</title></circle>
+<circle cx="879.5" cy="461.5" r="1.9" class="g"><title>Reference Atlas uses Knots, Particles, and Confinement: 1</title></circle>
+<circle cx="912.5" cy="461.5" r="1.9" class="g"><title>Reference Atlas uses Habiro Completion, Plancherel Measure: 1</title></circle>
+<circle cx="703.5" cy="472.5" r="2.4" class="g"><title>Algorithms uses Braids and Knots: 3</title></circle>
+<circle cx="769.5" cy="472.5" r="2.8" class="g"><title>Algorithms uses The Mass Endomorphism: 5</title></circle>
+<circle cx="901.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Mass Analysis: 1</title></circle>
+<circle cx="912.5" cy="472.5" r="2.4" class="g"><title>Algorithms uses Habiro Completion, Plancherel Measure: 3</title></circle>
+<circle cx="934.5" cy="472.5" r="2.6" class="g"><title>Algorithms uses Nuclear Interactions: 4</title></circle>
+<circle cx="945.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Molecular Construction: 1</title></circle>
+<circle cx="879.5" cy="472.5" r="2.9" class="g"><title>Algorithms uses Knots, Particles, and Confinement: 6</title></circle>
+<circle cx="659.5" cy="472.5" r="2.4" class="g"><title>Algorithms uses Dynamics of the Vacuum: 3</title></circle>
+<circle cx="1044.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Reference Atlas: 1</title></circle>
+<circle cx="714.5" cy="472.5" r="1.9" class="g"><title>Algorithms uses Quantum Networks and Entanglement: 1</title></circle>
+<circle cx="879.5" cy="483.5" r="2.9" class="g"><title>Standard Model Interface uses Knots, Particles, and Confinement: 6</title></circle>
+<circle cx="670.5" cy="483.5" r="5.0" class="g"><title>Standard Model Interface uses Quantum Observable Universes: 47</title></circle>
+<circle cx="659.5" cy="483.5" r="4.8" class="g"><title>Standard Model Interface uses Dynamics of the Vacuum: 26</title></circle>
+<circle cx="703.5" cy="483.5" r="2.9" class="g"><title>Standard Model Interface uses Braids and Knots: 6</title></circle>
+<circle cx="890.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses The Eightfold Way and Flavor Structure: 5</title></circle>
+<circle cx="824.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses Forces and Charges: 5</title></circle>
+<circle cx="736.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses q-Geometry: 5</title></circle>
+<circle cx="758.5" cy="483.5" r="3.2" class="g"><title>Standard Model Interface uses Bring's Surface: 8</title></circle>
+<circle cx="813.5" cy="483.5" r="3.6" class="g"><title>Standard Model Interface uses Particles: 12</title></circle>
+<circle cx="934.5" cy="483.5" r="2.6" class="g"><title>Standard Model Interface uses Nuclear Interactions: 4</title></circle>
+<circle cx="648.5" cy="483.5" r="2.4" class="g"><title>Standard Model Interface uses Quantum Universes: 3</title></circle>
+<circle cx="901.5" cy="483.5" r="2.6" class="g"><title>Standard Model Interface uses Mass Analysis: 4</title></circle>
+<circle cx="868.5" cy="483.5" r="3.1" class="g"><title>Standard Model Interface uses One Generation: 7</title></circle>
+<circle cx="1000.5" cy="483.5" r="2.9" class="g"><title>Standard Model Interface uses Measurement and Observation: 6</title></circle>
+<circle cx="1022.5" cy="483.5" r="2.2" class="g"><title>Standard Model Interface uses Physical Observations: 2</title></circle>
+<circle cx="714.5" cy="483.5" r="2.8" class="g"><title>Standard Model Interface uses Quantum Networks and Entanglement: 5</title></circle>
+<circle cx="791.5" cy="483.5" r="2.4" class="g"><title>Standard Model Interface uses Mechanics of the Aether: 3</title></circle>
+<circle cx="769.5" cy="483.5" r="1.9" class="g"><title>Standard Model Interface uses The Mass Endomorphism: 1</title></circle>
+<circle cx="780.5" cy="494.5" r="2.6" class="g"><title>Surreal Valuations uses q-Hyperbolic Geometry: 4</title></circle>
+<circle cx="736.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses q-Geometry: 3</title></circle>
+<circle cx="769.5" cy="494.5" r="2.6" class="g"><title>Surreal Valuations uses The Mass Endomorphism: 4</title></circle>
+<circle cx="725.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses Valuations and Periods: 3</title></circle>
+<circle cx="670.5" cy="494.5" r="2.8" class="g"><title>Surreal Valuations uses Quantum Observable Universes: 5</title></circle>
+<circle cx="802.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses Fluid Dynamics of the Brane: 3</title></circle>
+<circle cx="791.5" cy="494.5" r="2.4" class="g"><title>Surreal Valuations uses Mechanics of the Aether: 3</title></circle>
+<circle cx="923.5" cy="494.5" r="1.9" class="g"><title>Surreal Valuations uses Post-Wall Archimedean Period: 1</title></circle>
+<circle cx="648.5" cy="494.5" r="2.2" class="g"><title>Surreal Valuations uses Quantum Universes: 2</title></circle>
+<circle cx="912.5" cy="505.5" r="1.9" class="g"><title>Formal Verification uses Habiro Completion, Plancherel Measure: 1</title></circle>
+<circle cx="813.5" cy="516.5" r="1.9" class="g"><title>Notation and Glossary uses Particles: 1</title></circle>
+<circle cx="703.5" cy="560.5" r="2.6" class="g"><title>Transfer Matrix Tables uses Braids and Knots: 4</title></circle>
+<circle cx="912.5" cy="560.5" r="2.4" class="g"><title>Transfer Matrix Tables uses Habiro Completion, Plancherel Measure: 3</title></circle>
+<text x="643" y="593" class="t2">0 forward (red), 2269 backward (blue)</text>
+<text x="48" y="619" class="t2">Row uses column. A dot right of the grey diagonal points forward. Larger dot, more references. Definitions, statements and proofs only.</text></svg>
