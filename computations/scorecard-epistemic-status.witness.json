@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T19:15:21.071736+00:00",
-  "commitSha": "422dc8ca87dc614516044a57dfb08fbc3f2a1946",
+  "computedAt": "2027-01-01T19:44:57.573689+00:00",
+  "commitSha": "edde089349090cbbd0ec9614513398531d9e7ac8",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "17fa4dc7172a",
-  "scriptCommitSha": "422dc8ca87dc614516044a57dfb08fbc3f2a1946",
+  "scriptHash": "bd1f3e376ee9",
+  "scriptCommitSha": "edde089349090cbbd0ec9614513398531d9e7ac8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -2588,7 +2588,7 @@
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice."
+          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",
