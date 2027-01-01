@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:16:19Z",
- "generatedBy": "preview-index.yml run 53214670850",
+ "generatedAt": "2027-01-01T23:19:24Z",
+ "generatedBy": "preview-index.yml run 53215155204",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,6 +75,70 @@
  },
  "prs": [
   {
+   "number": 22692,
+   "title": "Quantum SL\u2099 and its strand are defined over the vacuum ring",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "d5c0716e3744be7b5c0578ff575918d64e925f47",
+   "branch": "claude/descent-v-w-2027-01-01",
+   "updatedAt": "2027-01-01T23:17:42Z",
+   "createdAt": "2027-01-01T23:17:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8bCRuShh6aEQjunEUE7ggR"
+   }
+  },
+  {
+   "number": 22614,
+   "title": "Say what is forced and what is chosen in four nuclear model choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "eff849cfeaaac367747efb8fcccf2388957e38e7",
+   "branch": "claude/nuclear-geometry-choices-2027-01-01",
+   "updatedAt": "2027-01-01T23:17:31Z",
+   "createdAt": "2027-01-01T20:39:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22408,
+   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c73cef92c44947fe42b6ea569ce54b06f3706c02",
+   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
+   "updatedAt": "2027-01-01T23:17:08Z",
+   "createdAt": "2027-01-01T04:06:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+   }
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "752555cf3895c6410aa9c9ef34fecf49680c894b",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T23:16:36Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
    "number": 22610,
    "title": "Surfaces inside Bring's surface: one theorem; the assumption behind the fine-structure constant",
    "stage": "draft",
@@ -87,53 +151,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
-   "number": 22691,
-   "title": "chore(witnesses): Wave 68 \u2014 drain 14 float64 hits + stamp 6 q0Anchor (20/20 bit-exact)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6cc58dc4c51347f9b1d307fb3a0da6daccbe5207",
-   "branch": "claude/stabilize-witness-q0-wave68-2027-01-01",
-   "updatedAt": "2027-01-01T23:16:08Z",
-   "createdAt": "2027-01-01T23:16:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22614,
-   "title": "Say what is forced and what is chosen in four nuclear model choices",
-   "stage": "ready",
-   "labels": [],
-   "head": "19c7dfb75fa7faae037208fbae39f2bb31adf4a8",
-   "branch": "claude/nuclear-geometry-choices-2027-01-01",
-   "updatedAt": "2027-01-01T23:16:06Z",
-   "createdAt": "2027-01-01T20:39:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "5d01229c04ac97d421b64a7404164c0826aac7d8",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T23:16:05Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
@@ -174,21 +191,6 @@
    "createdAt": "2027-01-01T20:12:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22670,
-   "title": "Kaon\u2013pion: the addend is a reading; \u03b5_EM = 1 from the charge-only premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "b4cdca7df4e7f6db1dfc3fa1bcb8e6ba290d36a5",
-   "branch": "claude/kaon-pion-em-readings-2027-01-01",
-   "updatedAt": "2027-01-01T23:15:15Z",
-   "createdAt": "2027-01-01T22:34:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
   },
   {
    "number": 22665,
@@ -565,29 +567,6 @@
    "thread": {},
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22408,
-   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "040ec11b89125527127b454c369708ea807c7152",
-   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
-   "updatedAt": "2027-01-01T19:05:31Z",
-   "createdAt": "2027-01-01T04:06:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
