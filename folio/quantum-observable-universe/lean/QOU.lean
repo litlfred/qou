@@ -3342,6 +3342,7 @@ import MathlibExt.StrandBraidStep
 import MathlibExt.StrandRightWhisker
 import MathlibExt.StrandRightRecursion
 import MathlibExt.StrandOneStrandLaplace
+import MathlibExt.StrandSnake
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
