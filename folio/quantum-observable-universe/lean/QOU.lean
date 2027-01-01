@@ -1373,13 +1373,17 @@ import MathlibExt.DualQuasiBialgebra.ComeasuringExamples
 import MathlibExt.DualQuasiBialgebra.ComeasuringQuotients
 import MathlibExt.DualQuasiBialgebra.ComoduleAlgebra
 import MathlibExt.DualQuasiBialgebra.ComoduleCategory
+import MathlibExt.DualQuasiBialgebra.ComoduleProduct
 import MathlibExt.DualQuasiBialgebra.ComoduleTensor
 import MathlibExt.DualQuasiBialgebra.DualComodule
 import MathlibExt.DualQuasiBialgebra.FreeQuotient
 import MathlibExt.DualQuasiBialgebra.GroupAlgebra
+import MathlibExt.DualQuasiBialgebra.HopfProduct
+import MathlibExt.DualQuasiBialgebra.LineProduct
 import MathlibExt.DualQuasiBialgebra.MatrixCoalgebra
 import MathlibExt.DualQuasiBialgebra.NoAntipode
 import MathlibExt.DualQuasiBialgebra.OfBialgebra
+import MathlibExt.DualQuasiBialgebra.ProductFunctor
 import MathlibExt.DualQuasiBialgebra.Quasitriangular
 import MathlibExt.DualQuasiBialgebra.Split
 import MathlibExt.DualQuasiBialgebra.Twist
@@ -1567,6 +1571,7 @@ import MathlibExt.KashaevJones.Twisted
 import MathlibExt.KashiwaraOperators
 import MathlibExt.KleinIcosahedral.Theorem
 import MathlibExt.LabelledCrossings
+import MathlibExt.LabelledDiagram
 import MathlibExt.LatticeConeCount
 import MathlibExt.LatticePairing
 import MathlibExt.LiftContractible
