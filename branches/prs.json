@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T17:33:44Z",
- "generatedBy": "preview-index.yml run 53173803341",
+ "generatedAt": "2027-01-01T17:37:26Z",
+ "generatedBy": "preview-index.yml run 53174111183",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -124,6 +124,36 @@
   }
  },
  "prs": [
+  {
+   "number": 22509,
+   "title": "Lean: integral, complete reducibility and generation by the strand for O_q(SL_k), every k (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "579fc33b69b3d9be252ba5f1d938d80d2798c7ec",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T17:34:55Z",
+   "createdAt": "2027-01-01T16:51:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
+  {
+   "number": 22487,
+   "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
+   "stage": "draft",
+   "labels": [],
+   "head": "60dc45418910fbf7c3a1e37e6d729b975861f65a",
+   "branch": "claude/two-older-wordings-2027-01-01",
+   "updatedAt": "2027-01-01T17:34:34Z",
+   "createdAt": "2027-01-01T15:30:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   }
+  },
   {
    "number": 22465,
    "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
@@ -471,18 +501,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-link-complement-first-homology"
-  },
-  {
-   "number": 22509,
-   "title": "Lean: integral and complete reducibility for O_q(SL_k), every k (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e09b5cdcb372ad8a91a03bb2505aab4c0b984d23",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T16:51:47Z",
-   "createdAt": "2027-01-01T16:51:47Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22473,
@@ -1121,21 +1139,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22487,
-   "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
-   "stage": "draft",
-   "labels": [],
-   "head": "ddf138d2685db4d768812177669720d633d6ee15",
-   "branch": "claude/two-older-wordings-2027-01-01",
-   "updatedAt": "2027-01-01T15:37:19Z",
-   "createdAt": "2027-01-01T15:30:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
    }
   },
   {
