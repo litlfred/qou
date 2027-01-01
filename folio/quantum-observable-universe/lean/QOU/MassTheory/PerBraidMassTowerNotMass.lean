@@ -13,7 +13,10 @@ only hold if the tower sum is `0`. On main, `NegLi2qPositive.neg_Li2q_neg_pos` p
 arbitrary `φ` over any ordered commutative ring, so they apply to it without importing the library module.
 
 * `tower_pos`: if every entry of the two levels has `φ ≥ 0` and one level-1 entry has `φ > 0`,
-  the tower sum is positive.
+  the tower sum is positive. The hypotheses `h1`, `h2` assume every other tower term is `≥ 0`;
+  for `φ = −Li₂^q(−·)` this holds on `[0, max q q⁻¹)` (`neg_Li2q_neg_pos` and `φ 0 = 0`), so the
+  lemma applies to a word only when all its level traces lie in that range, and at least one level-1
+  trace is non-zero (a non-empty tower).
 * `not_mass_of_pos_entry`: then `|tr W| − tower ≠ |tr W|`, so the formula contradicts
   `𝔪(W) = |tr W|`.
 
