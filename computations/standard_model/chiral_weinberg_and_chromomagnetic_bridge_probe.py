@@ -859,7 +859,10 @@ def main() -> None:
                 print(f"[DRY-RUN] HQET:      {wb.data['comparison_boundary_experimental']['diagnostic_hqet_chromomagnetic_vs_PDG2024']}")
                 print(f"[DRY-RUN] allPassed = {all_ok} ({len(wb.assertions)}/{len(wb.assertions)} assertions)")
             else:
-                out_path = wb.save()
+                out_path = wb.save(extra={
+                    "q0Anchor": "proton",
+                    "q0AnchorReason": "Evaluates chiral Weinberg and chromomagnetic bridge at proton-pinned substrate q0.",
+                })
                 print(f"[WITNESS] wrote {out_path} (allPassed={all_ok})")
     finally:
         flint.ctx.dps = prev_flint_dps

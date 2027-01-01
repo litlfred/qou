@@ -15,7 +15,7 @@
   "title": "The hypercharge glue as a Witt-class condition is blind to the sign of hypercharge",
   "uses": [
     "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant",
-    "papers/meqou-annexes/blocks/prop-braid-chirality-blind-to-hypercharge-sign",
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign",
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation"
   ],
   "tags": [

@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The standard-part map acts as Écalle median resummation on transseries values",
   "uses": [
-    "papers/meqou-annexes/blocks/def-standard-part-functor",
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
     "papers/meqou-annexes/blocks/def-ecalle-borel-resummation",
     "papers/meqou-annexes/blocks/prop-kashaev-standard-part"
   ],

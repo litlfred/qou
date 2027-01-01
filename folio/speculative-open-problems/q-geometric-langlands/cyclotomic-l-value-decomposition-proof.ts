@@ -7,7 +7,7 @@ export default proof({
     "Gauss-sum Fourier coefficients of a character, termwise summation against $m^{-n}$, parity split, and character orthogonality",
   uses: [
     "prop:cyclotomic-l-value-decomposition",
-    "meqou-standard-model:prop:jonquiere-cyclotomic-tate-rationality",
+    "meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality",
   ],
   lean: {
     ref: "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum",

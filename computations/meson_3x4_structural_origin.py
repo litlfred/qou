@@ -197,7 +197,7 @@ def main():
                     expected=1, tolerance=0,
                     source="[3]_q[4]_q → 12 = 3·4 at q→1")
 
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'Evaluates [3]_q[4]_q meson structural origin at proton-pinned Q_MP.'})}")
 
 
 if __name__ == "__main__":

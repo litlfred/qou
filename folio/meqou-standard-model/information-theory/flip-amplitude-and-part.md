@@ -1,4 +1,4 @@
-Three strands carry types $k_1, k_2, k_3 \in \{0, 1\}$, with $1$ for a :refterm[proton]{#categorical-proton} and $0$ for a :refterm[neutron]{#categorical-neutron}. Let $T$ be the braid element of the [three-strand transfer operator](#prop:toffoli-transfer-matrix), with $\hbar_\times = q - q^{-1}$ and Markov parameter $z$. Write $P(k_1, k_2)$ for the target-flip amplitude from neutron to proton on strand $3$, with controls $k_1$ and $k_2$.
+Three strands carry types $k_1, k_2, k_3 \in \{0, 1\}$, with $1$ for a :refterm[proton]{#categorical-proton} and $0$ for a :refterm[neutron]{#categorical-neutron}. Let $T$ be the braid element of the [three-strand transfer matrix](#prop:toffoli-transfer-matrix), with $\hbar_\times = q - q^{-1}$ and Markov parameter $z$. Write $P(k_1, k_2)$ for the target-flip amplitude from neutron to proton on strand $3$, with controls $k_1$ and $k_2$.
 
 1. **(The part that needs both controls.)** For all $z$ and $\hbar_\times$,
 $$

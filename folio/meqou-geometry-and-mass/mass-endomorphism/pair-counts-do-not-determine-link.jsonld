@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-pair-counts-do-not-determine-link",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pair-counts-do-not-determine-link",
+  "kind": "proposition",
+  "title": "Distinct three-strand pair orderings with equal pair counts have distinct Jones polynomials",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-pair-counts-do-not-determine-link"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "braid-closure",
+    "link-obstruction"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.PairOrderJones.pairs_do_not_determine_link",
+  "text": "pair-counts-do-not-determine-link.md",
+  "provenance": "authored"
+}
