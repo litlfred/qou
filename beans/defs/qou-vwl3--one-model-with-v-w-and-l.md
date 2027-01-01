@@ -119,3 +119,13 @@ Owner, verbatim: **"unpause 29 dec hold"**. All open items above may be worked. 
 | 3. Model of SplitStrands; N0, N2, W2, W3 | session_01EucfRoDDZKZe7AcLxLm1US, after 4 |
 | 5. Integral and complete reducibility for O_q(SL_k) (W1, "every object" in S0) | session "Lean: integral and complete reducibility for O_q(SL_k)", 2027-01-01 |
 | Assembly: one quantum universe with V, W and L | after 1 to 5 |
+
+### Target (owner, 2027-01-01, verbatim: "the full model with V, W and L together.--> that is standard model. want as much pulled back to QOU and then applied to SM")
+
+**General theorem.** Let a datum D be: degrees k_1, ..., k_r >= 2, a parameter q_i for each, finitely many lines with a crossing form on their charges. Under explicit conditions on the q_i and the base, there is a quantum observable universe U(D) whose strands are independent fundamental strands Y_i of degree k_i and the given lines, and in which every dualisable object lies in the sector they generate. The pieces 1 to 5 above are its proof; none of them may mention V, W, L, 2 or 3.
+
+**General matter.** Given integer charges with sum k_i x_(i,a) = 0 for every line and sum k_i odd, the even part of Lambda(sum Y_i tensor L^(x_i)) is dual to the odd part (bean qou-flv1).
+
+**Standard Model = U(2, 3; one line)** with (x, y) = (-2, 3) up to a factor and three copies of the matter object: axioms S0, S1, S2 are checked by applying the two general theorems. Only what truly needs 2, 3 or 5 is proved here (rank two of F; ranks 1,3,3,1 and 1,2,1; sixteen states).
+
+**Assembly:** session_01EucfRoDDZKZe7AcLxLm1US, once 1, 3, 4, 5 are in. What S0 to S2 do not fix (why 2 and 3, why three copies, the values of q_i) is input, and is to be listed as such.
