@@ -7036,19 +7036,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _ev_note(len(_tn_v), "the A1 end point with the $\\ln 3$ box",
                  ": end point R2 with the $\\ln 3$ box; end point A1 with the $\\ln 3$ box, the Reeb $k=2$ dipole and the sharp "
                  "sector-5 box; the measured end point with the first two. Lifetimes for the pathways A2, A3, B1, B2 were not computed"))
-    _h_deg, _h_ms = hq_deg, hqpr["arm_a_uq_su2_plancherel_higgs_predictions"]["degrassi_threshold_dressing_at_mu_eq_mt_msbar"]
-    _h_h3 = hqpr["arm_a_uq_su2_plancherel_higgs_predictions"]["single_sheet_h3_plancherel_mean_variant"]
-    _mh_all = [mh_pl, _m(_h_deg["m_H_pole_1loop_GeV_85dps"]), mh_mid, _m(_h_deg["m_H_pole_2loop_GeV_85dps"]),
-               _m(_h_ms["m_H_pole_1loop_GeV_85dps"]), _m(_h_ms["m_H_pole_2loop_GeV_85dps"]),
-               _m(_h_h3["m_H_h3_bare_GeV_85dps"]), _m(_h_h3["m_H_h3_pole_1loop_at_Mt_GeV_85dps"]),
-               _m(_h_h3["m_H_h3_pole_2loop_at_Mt_GeV_85dps"])]
-    _show_every_version(elem_rows, "| Higgs boson mass $m_H$ ($U_q", {
-        1: _list_all(_mh_all, 3, " GeV"), 4: _list_all([(v / mh_exp - 1) * HUNDRED for v in _mh_all], 3, "%", True),
-        5: _ppq_range([v / mh_exp - 1 for v in _mh_all]),
-        6: _list_all([(v - mh_exp) / mh_unc for v in _mh_all], 2, "σ", True)},
-        _ev_note(len(_mh_all), "the version named beside each number",
-                 ": tree, one loop, their midpoint and two loops at $\\mu = M_t$; one and two loops at $\\mu = \\overline{m}_t$; "
-                 "single-sheet $H_3$ tree, one loop, two loops"))
+    # The Plancherel Higgs row is not listed here: the owner fixed it to the tree reading (2027-01-01 20:47:31Z).
     _mu_arms = mmcs["target_d2_miyazawa_isovector_magnetic_mec"]["arms"]
     _mu_v = [_m(a["mu_p_over_mu_n"]) for a in _mu_arms.values()]
     _show_every_version(beta_bench_rows, "| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ (two-pion", {
