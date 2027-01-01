@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:39:55Z",
- "generatedBy": "preview-index.yml run 53203485140",
+ "generatedAt": "2027-01-01T21:44:43Z",
+ "generatedBy": "preview-index.yml run 53204109169",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -85,6 +85,108 @@
  },
  "prs": [
   {
+   "number": 22640,
+   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
+   "stage": "draft",
+   "labels": [],
+   "head": "2c8aaf000fddf6a37754122b35635533b45adb11",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T21:44:04Z",
+   "createdAt": "2027-01-01T21:44:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22636,
+   "title": "The shared centre of strands and charges: \u2124/6 for degrees 2 and 3",
+   "stage": "draft",
+   "labels": [],
+   "head": "967820d97f29ced4d9200db66865e6a0ed5c931f",
+   "branch": "claude/shared-centre-2027-01-01",
+   "updatedAt": "2027-01-01T21:43:38Z",
+   "createdAt": "2027-01-01T21:20:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22606,
+   "title": "Settle twelve Standard Model and eightfold-way conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "1bf6a52727edff242e6fe613deb3f109d17a95e3",
+   "branch": "claude/sm-annex-conjectures-2027-01-01",
+   "updatedAt": "2027-01-01T21:43:24Z",
+   "createdAt": "2027-01-01T20:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
+   "stage": "draft",
+   "labels": [],
+   "head": "a038631c8f7830008dec0729f31812e58efa3a1e",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T21:43:01Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
+   }
+  },
+  {
+   "number": 22639,
+   "title": "paper: figure-eight torsions and A-polynomial, two punctured-torus bundles, knots at q = 1",
+   "stage": "ready",
+   "labels": [],
+   "head": "df90e69839f1365fc299c82f5e6e237926024c9d",
+   "branch": "claude/mass-kg-backfill-2-2027-01-01",
+   "updatedAt": "2027-01-01T21:40:31Z",
+   "createdAt": "2027-01-01T21:40:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
+   }
+  },
+  {
+   "number": 22634,
+   "title": "Axiom S0: V and W have the same q",
+   "stage": "draft",
+   "labels": [],
+   "head": "c43efe0f969cc7764b8c379266677c8b96d2570d",
+   "branch": "claude/one-q-in-s0-2027-01-01",
+   "updatedAt": "2027-01-01T21:40:16Z",
+   "createdAt": "2027-01-01T21:18:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
+   "number": 22623,
+   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "adc854ae96efb5c192880d2b1c02640df15b4760",
+   "branch": "claude/schur-weyl-every-ring-2027-01-01",
+   "updatedAt": "2027-01-01T21:40:00Z",
+   "createdAt": "2027-01-01T20:53:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
    "number": 22619,
    "title": "Nuclear calculation without two selected choices; count every remaining choice once",
    "stage": "ready",
@@ -130,21 +232,6 @@
    }
   },
   {
-   "number": 22636,
-   "title": "The shared centre of strands and charges: \u2124/6 for degrees 2 and 3",
-   "stage": "draft",
-   "labels": [],
-   "head": "5b396d90c6f6fcbcedf7df7dc2acafeeafe46f63",
-   "branch": "claude/shared-centre-2027-01-01",
-   "updatedAt": "2027-01-01T21:37:56Z",
-   "createdAt": "2027-01-01T21:20:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22572,
    "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
    "stage": "draft",
@@ -157,21 +244,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
-   "stage": "draft",
-   "labels": [],
-   "head": "39771be894df5d3af8f88df0b4d3939c274ddb7b",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T21:37:32Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
    }
   },
   {
@@ -265,23 +337,6 @@
    }
   },
   {
-   "number": 22631,
-   "title": "k_H free: second-doublet rung proved independent, rows show the family (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "6d21b979ffabe3ef28913529c05fb8d85d132bb8",
-   "branch": "claude/kH-free-family-2027-01-01",
-   "updatedAt": "2027-01-01T21:29:19Z",
-   "createdAt": "2027-01-01T21:10:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
    "number": 21032,
    "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
    "stage": "ready",
@@ -292,21 +347,6 @@
    "createdAt": "2026-12-27T21:54:54Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22623,
-   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "57c2d38cf29b447d92b26f27d4da9c1d354bd483",
-   "branch": "claude/schur-weyl-every-ring-2027-01-01",
-   "updatedAt": "2027-01-01T21:28:29Z",
-   "createdAt": "2027-01-01T20:53:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 22627,
@@ -369,21 +409,6 @@
    }
   },
   {
-   "number": 22634,
-   "title": "Axiom S0: V and W have the same q",
-   "stage": "draft",
-   "labels": [],
-   "head": "55da0a261e10ad2a71c0e682dfdfe57c8b09f7a9",
-   "branch": "claude/one-q-in-s0-2027-01-01",
-   "updatedAt": "2027-01-01T21:25:58Z",
-   "createdAt": "2027-01-01T21:18:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
-   }
-  },
-  {
    "number": 22638,
    "title": "paper: gluing equations and the Bloch group, and two more results from the mass-theory files",
    "stage": "ready",
@@ -441,21 +466,6 @@
    "createdAt": "2027-01-01T20:57:15Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22606,
-   "title": "Settle twelve Standard Model and eightfold-way conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "86b426dd75af10256d602bc746b051d04c21e41a",
-   "branch": "claude/sm-annex-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T21:21:17Z",
-   "createdAt": "2027-01-01T20:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
   },
   {
    "number": 22632,
@@ -540,21 +550,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22616,
-   "title": "Prove that pairing strength, window, ladder spacing and like-pair bonus are free choices",
-   "stage": "ready",
-   "labels": [],
-   "head": "5fae12a66ecea31ccd63d1524475e3da693295db",
-   "branch": "claude/pairing-choices-independent-2027-01-01",
-   "updatedAt": "2027-01-01T20:43:02Z",
-   "createdAt": "2027-01-01T20:43:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    }
   },
   {
