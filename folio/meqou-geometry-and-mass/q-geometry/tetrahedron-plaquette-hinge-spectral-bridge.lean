@@ -90,14 +90,20 @@ theorem tetrahedron_plaquette_hinge_spectral_bridge.{u} :
   refine ⟨simplex_counts_A2_A3_A4, ?_, ?_, ?_, ?_, cubic_casimir_generating_series, ?_,
     fun I I0 M R_s R_j hI => spectral_current_rerouting_binding.1 I I0 M R_s R_j hI, ?_⟩
   · intro K _ _ c hc
-    exact ⟨k3_vs_k4_facet_cycle_dichotomy, kron_and_hinge_fold_identities hc⟩
+    have h2 : IsUnit (2 : K) := two_ne_zero.isUnit
+    have h3 : IsUnit (3 : K) := three_ne_zero.isUnit
+    have h := And.intro (k3_vs_k4_facet_cycle_dichotomy h3)
+      (kron_and_hinge_fold_identities hc.isUnit h2 h3)
+    simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using h
   · intro R _ n U10 U01 U20 U02 U30 U03 U21 U12 U31 U13 U32 U23
       h10 h01 h20 h02 h30 h03 h21 h12 h31 h13 h32 h23
     exact yekutieli_hinge_stokes_factorization
       U10 U01 U20 U02 U30 U03 U21 U12 U31 U13 U32 U23
       h10 h01 h20 h02 h30 h03 h21 h12 h31 h13 h32 h23
   · intro F _ _ _ n KL KR_v1 hKL
-    exact hinge_frob_frustration_lower_bound hKL
+    have h := hinge_frob_frustration_lower_bound (KR_v1 := KR_v1)
+      (two_ne_zero (α := F)).isUnit hKL
+    simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using h
   · intro R A _ _ _ Dp Dm D0 u ui z hu Gu Gui hGu hGui
     have h := flux_twisted_resolvent_deriv_eq_current Dp Dm D0 u ui z hu Gu Gui hGu hGui
     exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2⟩

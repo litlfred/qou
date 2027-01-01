@@ -92,7 +92,7 @@ SUP_FLOOR = 1e-20        # rungs never meaningfully excited: skip ratio
 def ladder_len(eps: float) -> int:
     """Rungs needed to reach k_phys = q^n - 1 ~ 2 (past the predicted
     crossing k_phys* ~ 2^{3/4} eps^{1/4}); capped for cost."""
-    import math
+    import math  # float64-ok: exploratory float64 RK2 shell-model dissipation-scale diagnostic (no substrate q0)
     return min(N_CAP, int(math.ceil(math.log(3.0) / math.log(1.0 + eps))))
 
 
@@ -103,7 +103,7 @@ def run(eps: float):
     k = [(q ** n - 1.0) / (q - 1.0) for n in range(1, N + 1)]   # substrate k
     u = [k[n] ** (-1.0 / 3.0) if n < N_DATA else 0.0 for n in range(N)]
     sup_u = list(u)
-    dt_visc = 0.4 / (nu * k[-1] ** 2 + 1e-30)
+    dt_visc = 0.4 / (nu * k[-1] ** 2 + 1e-30)  # float64-ok: exploratory RK2 viscous CFL timestep
 
     def rhs(v):
         out = []
@@ -118,7 +118,7 @@ def run(eps: float):
     next_rep = 0.25
     while t < T_EDDY:
         cfl = max(k[n] * abs(u[n]) for n in range(N))
-        dt = min(dt_visc, C_CFL / (cfl + 1e-30))
+        dt = min(dt_visc, C_CFL / (cfl + 1e-30))  # float64-ok: exploratory RK2 adaptive CFL timestep
         r1 = rhs(u)
         mid = [u[j] + 0.5 * dt * r1[j] for j in range(N)]
         r2 = rhs(mid)
@@ -246,7 +246,13 @@ def main() -> None:
     w.add_data("tier", "exploratory")
     w.add_data("n_cap", N_CAP)
     w.add_data("n_data", N_DATA)
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS shell-model RK2 dissipation-scale diagnostic "
+            "over q = 1 + eps ladder; no substrate q0 read"
+        ),
+    })
     print("Saved witness: qns-dissipation-scale-probe.witness.json")
 
 

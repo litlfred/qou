@@ -72,6 +72,23 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "05fc826b24e5",
+          "ts": "447c23aae4a6",
+          "lean": "6d18a0b24c4b",
+          "lean_statement": "66d26f6783c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f864754aef19e770c4ca9d5bf6d949643e289eca",
+        "evidence": "Items 1 and 2: the block says char K ≠ 2, 3; the Lean keeps (2 : K) ≠ 0 and (3 : K) ≠ 0 and instantiates the library definitions at Units.mk0 2 and Units.mk0 3. The values 0, -1, 2/3, -1/3, the four vanishing traces, 2, 16/3 and 3/8 are unchanged.",
+        "notes": "independent review, thread Prove the n = 2 Koszul dual ranks, head 6ecd7942c8"
       }
     ]
   }

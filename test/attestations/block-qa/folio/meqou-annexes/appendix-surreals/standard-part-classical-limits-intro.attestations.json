@@ -727,6 +727,20 @@
         },
         "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
         "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in fluid-dynamics (PR #22350); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "e79c7afde4cf",
+          "ts": "b8082e40211c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9c270f03e6cc18ddce35459ae1020e1521cffadc",
+        "evidence": "Re-attested after clean merge reconciliation with #22350 on origin/main."
       }
     ]
   }

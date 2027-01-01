@@ -289,18 +289,22 @@ theorem gamma_gamma_endpoint_selection_full
       ¬ Reading3Confined (h3Chars q) y oldT25MesonWord) ∧
     -- the library capstone, at `1 < q ≤ 23/20`
     (∀ {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20),
-      type_of% (gamma_gamma_endpoint_selection hq1 hq2)) := by
+      type_of% (gamma_gamma_endpoint_selection (one_pos.trans hq1).ne'.isUnit
+        (by positivity : q ^ 2 + 1 ≠ 0).isUnit
+        (by positivity : 1 + stepTwo q (Ring.inverse q) ^ 2 ≠ 0).isUnit hq1 (by linarith))) := by
   have hsq : ∀ q : K, 0 < q → IsUnit (q ^ 2 + 1) := fun q _ =>
     isUnit_iff_ne_zero.mpr (by positivity)
   refine ⟨fun {W ι} B y {w w'} h => reading3Confined_congr (B := B) y h,
     fun {W ι d} proj y {w w'} U U_inv hinv hconj =>
       reading3Confined_conj_iff proj y U U_inv hinv hconj,
-    fun hq y w => reading3Confined_fullTwist_append_iff hq y w,
+    fun hq y w => reading3Confined_fullTwist_append_iff hq.ne'.isUnit hq y w,
     fun hq0 _ hy => borromean_reading3Confined_iff_sq_le_three hq0 hy,
     fun hq0 hx0 hx1 y hy => vertexChain_package_ring hq0 hx0 hx1 y hy, ?_,
     fun hq0 => ⟨electron_hook_char_zero hq0, positron_hook_char_zero hq0⟩,
-    fun hq => ⟨electron_onZeroBoundary_markov hq, positron_onZeroBoundary_markov hq,
-      hopfStabilisedPos_onZeroBoundary_markov hq⟩, ?_, ?_, ?_, ?_, ?_, ?_,
+    fun hq => ⟨electron_onZeroBoundary_markov hq.ne'.isUnit (hsq _ hq) hq,
+      positron_onZeroBoundary_markov hq.ne'.isUnit (hsq _ hq) hq,
+      hopfStabilisedPos_onZeroBoundary_markov hq.ne'.isUnit (hsq _ hq) hq⟩,
+    ?_, ?_, ?_, ?_, ?_, ?_,
     fun q => by
       have e2 : (2 : ℤ) = ((2 : ℕ) : ℤ) := rfl
       simp only [h2Chars, e2, zpow_neg, zpow_natCast, zpow_one, Units.val_pow_eq_pow_val,
@@ -308,15 +312,18 @@ theorem gamma_gamma_endpoint_selection_full
       exact ⟨trivial, trivial, trivial, trivial, trivial⟩,
     fun hq0 => (hopfStabilisedPos_conj_electron hq0).1,
     fun hq0 => hopfStabilisedNeg_hook_char hq0,
-    fun hq1 => hopfStabilisedNeg_strictlyInterior_markov hq1,
+    fun hq1 => hopfStabilisedNeg_strictlyInterior_markov (one_pos.trans hq1).ne'.isUnit
+      (hsq _ (one_pos.trans hq1)) hq1,
     fun hq0 => ⟨oldT25MesonWord_chars_eq hq0, by
       rw [oldT25MesonWord_chars_eq hq0 .std]
       simp only [h3Chars, stdMat_append, stdMat_fullTwistWord hq0, stdMat_vtxWord, one_mul,
         V_trace hq0]⟩,
-    fun hq _ hy => oldT25MesonWord_not_reading3Confined hq hy,
-    fun hq1 hq2 => gamma_gamma_endpoint_selection hq1 hq2⟩
+    fun hq _ hy => oldT25MesonWord_not_reading3Confined hq.ne'.isUnit hq hy,
+    fun {q} hq1 hq2 => gamma_gamma_endpoint_selection (one_pos.trans hq1).ne'.isUnit
+      (by positivity : q ^ 2 + 1 ≠ 0).isUnit
+      (by positivity : 1 + stepTwo q (Ring.inverse q) ^ 2 ≠ 0).isUnit hq1 (by linarith)⟩
   · intro q hq1 hq2
-    obtain ⟨hx0, hx1⟩ := hq_sq_bounds hq1 hq2
+    obtain ⟨hx0, hx1⟩ := hq_sq_bounds (one_pos.trans hq1).ne'.isUnit hq1 (by linarith)
     exact ⟨isUnit_iff_ne_zero.mpr (by linarith), hx0, by linarith⟩
   · intro q hq a b c a' b' c' l h ht hs
     have h2 : q ^ 2 - q + 1 ≠ 0 := by nlinarith [sq_nonneg (q - 1)]

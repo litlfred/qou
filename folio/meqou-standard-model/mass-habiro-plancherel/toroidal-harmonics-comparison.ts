@@ -3,9 +3,9 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:toroidal-harmonics-comparison",
   title: "Toroidal harmonics compared with the measured shell-filling fraction",
-  interprets: "prop:toroidal-harmonics-delta-lambda",
+  interprets: "meqou-foundations:prop:toroidal-legendre-markov-variable-change",
   uses: [
-    "prop:toroidal-harmonics-delta-lambda",
+    "meqou-foundations:prop:toroidal-legendre-markov-variable-change",
     "meqou-foundations:prop:markov-loop-bar-product"
   ],
   cites: [

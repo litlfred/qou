@@ -13,6 +13,9 @@
   "label": "conj:per-nucleon-port-budget",
   "kind": "conjecture",
   "title": "Per-nucleon port budget of the binding network",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-min-rule-largest-local-budget"
+  ],
   "tags": [
     "binding",
     "port-cap",

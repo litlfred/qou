@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/def-beta-decay-skein",
     "papers/meqou-standard-model/blocks/def-Q-value-transition",
     "papers/meqou-standard-model/blocks/prop-trace-ratio-observable",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization",
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
     "papers/meqou-standard-model/blocks/prop-skein-generation",
     "papers/meqou-standard-model/blocks/lem-pair-skein-mass-formula",
     "papers/meqou-standard-model/blocks/prop-no-free-scale",

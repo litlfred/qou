@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-alpha-width-below-wkb",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:alpha-width-below-wkb",
+  "kind": "proposition",
+  "title": "A formation probability cannot raise the barrier width",
+  "uses": [
+    "papers/meqou-empirics/blocks/def-alpha-preformation-unity"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-alpha-width-below-wkb"
+  ],
+  "tags": [
+    "alpha-decay",
+    "preformation",
+    "wkb"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NuclearBindingConjectures.no_preformation_of_width_gt",
+  "text": "alpha-width-below-wkb.md",
+  "provenance": "authored"
+}

@@ -475,6 +475,22 @@
         "reviewed_sha": "98cf20212d83f110cc718c3ca9f806cb0ca240a5",
         "evidence": "full-text agent read; no trap-nonspeakable construction present"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75a1cfaf51ee",
+          "ts": "4e87df734a33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
+      }
     ]
   }
 }

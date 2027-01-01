@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting",
     validation: "not_checked",
   },
-  uses: ["thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes"],
+  uses: ["meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants"],
   cites: ["ramis-sauloy-zhang2013"],
   proofs: ["prf:rsz-three-slope-splitting"],
   tags: ["eightfold-way", "q-difference", "newton-polygon"],

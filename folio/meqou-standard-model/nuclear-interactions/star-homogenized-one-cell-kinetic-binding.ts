@@ -8,7 +8,7 @@ export default conjecture({
     "thm:equatorial-polar-kinetic-and-simplicial-hodge",
     "conj:one-cell-edge-share-rule",
     "conj:three-strand-port-cap",
-    "conj:linear-spectral-measure",
+    "def:linear-spectral-measure",
   ],
   cites: ["wigner1937", "danielewicz-lee2009"],
   tags: [

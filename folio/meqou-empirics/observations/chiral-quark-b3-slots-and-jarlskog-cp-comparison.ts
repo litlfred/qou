@@ -4,9 +4,9 @@ export default remark({
   label: "rem:chiral-quark-b3-slots-and-jarlskog-cp-comparison",
   title:
     "Zero-parameter $85$-dps Cabibbo--Kobayashi--Maskawa and Jarlskog benchmarks under Bring $\\zeta_5$ plaquette holonomy and remaining vertex-amplitude premise",
-  interprets: "meqou-standard-model:thm:chiral-quark-b3-slots-and-jarlskog-cp",
+  interprets: "meqou-geometry-and-mass:thm:bring-zeta5-ring-and-skew-plaquette-invariant",
   uses: [
-    "meqou-standard-model:thm:chiral-quark-b3-slots-and-jarlskog-cp",
+    "meqou-geometry-and-mass:thm:bring-zeta5-ring-and-skew-plaquette-invariant",
     "meqou-standard-model:thm:garside-amphichirality-and-strong-cp-vanishing",
     "meqou-standard-model:thm:bring-genus-adams-cabling-three-generations",
   ],

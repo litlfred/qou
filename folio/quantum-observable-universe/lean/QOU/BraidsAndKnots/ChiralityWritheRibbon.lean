@@ -179,7 +179,9 @@ noncomputable def canonicalRibbonTwistEigenvalue (q : ℝ) (hq : 0 < q) :
 /-- The **chirality factor** for a braid `β` with writhe `w` is the
     ratio of the ribbon-twisted Markov trace to the untwisted trace:
 
-      `a_K(β) = (Σ_λ w_λ χ^λ(β) q^{w·κ_λ}) / (Σ_λ w_λ χ^λ(β))`.
+      `a_K(β) = (Σ_λ w_λ χ^λ(β) q^{2w·κ_λ}) / (Σ_λ w_λ χ^λ(β))`,
+    the Wedderburn form of `tr_M(β Δ_n^{2w}) / tr_M(β)` (blackboard framing:
+    `w` is the writhe of the closed braid).
 
     We record this as a real number; positivity in the physical regime
     is not formalized here. -/
