@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 13a-sweep
 created_at: 2026-12-27T18:05:00Z
-updated_at: 2027-01-01T22:05:58Z
+updated_at: 2027-01-01T22:40:31Z
 parent: qou-rtxm
 ---
 
@@ -41,3 +41,8 @@ The six-factor cyclotomic non-divisibility (AtomicTraceFactorCyclotomic.lean) is
 
 ## 2027-01-01T22:05:58Z — claimed (thread "Drain public release and backlog epics")
 Coordinator handed it here: land the P = NUM / G step in Lean so Frob_p != 0 closes.
+
+
+## 2027-01-01T22:40Z — Lean done on branch, PR awaiting owner card
+
+Branch claude/uf8n-frobenius-nonzero-2027-01-01 (8e15071c8a): QCalculus/AtomicTraceFrobeniusNonzero.lean. Ring-first (CommRing R, no division). Proves atomicDen*T = NUM(u) (P = NUM/G cleared), Phi_2p divides no NUM, T != 0 at every primitive 2p-th root (char-0 domain), every prime, every (Z,N); no pole. lean-direct exit 0 on v4.35.0, standard axioms only, strangler ratchet clean. Still taken as input (not Lean): the closed-form shape of the trace (closed_form_tau_M) and the tau_p/tau_n numerator/denominator data from the probe witness. KG check fails on main for an unrelated platform import (meqou-standard-model compositePublication).
