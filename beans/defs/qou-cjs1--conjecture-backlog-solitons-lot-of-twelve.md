@@ -9,7 +9,7 @@ tags:
     - research
     - conjecture
 created_at: 2027-01-01T03:38:06Z
-updated_at: 2027-01-01T04:06:28Z
+updated_at: 2027-01-01T13:44:13Z
 parent: qou-cj90
 related:
     - qou-s4ld
@@ -52,3 +52,11 @@ Branch head 64a50c098c, no PR (a math PR needs the owner's tap). Eight modules i
 Correction to the triage: the adelic stabiliser result needs no bound on n. All 52 traces were factored, and Phi_4 and Phi_8 are the only cyclotomic factors.
 
 Still open: the q-version of the BPST descent; sufficiency of the corrected Peter-Weyl hypothesis over a general ring; item 2 of the brane-boundary conjecture (not well posed); general gerbes. Waiting for the owner: every page text and every change of kind.
+
+## 2027-01-01T13:44:13Z: two draft PRs
+
+#22466 (Lean and note), #22467 (page text, stacked on #22466, waits for the owner's approval). Owner tap relayed by swarm manager #2, 2027-01-01 ~13:30Z: "B Page text too".
+
+Corrections to the entries above: the adelic statement stays a conjecture (the count over 52 words is not Lean), and Phi_4 is a cancelling place too, so on the stabiliser set only infinity has content. prop:twisted-cocycle-lift covers the transition functions and the twist, not the crossed structure.
+
+Found in review, older than this work, not fixed: in the Lean structure of def:categorical-reeb, normalisation and kernel_horizontal do not say what the page says, and SU(2) does not satisfy them.
