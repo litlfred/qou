@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Module maps between strands are linear combinations of tangles",
   "uses": [
-    "papers/meqou-foundations/blocks/lem-feynman-eigenbasis-decomposition"
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
   ],
   "cites": [
     "references/jimbo1986",

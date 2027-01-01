@@ -193,11 +193,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:solitons-lot",
+          "id": "agent:solitons-lot-restamp",
           "version": "v1"
         },
-        "reviewed_tree": "4ee092656539d0a08e5b34d786d48bf2180fdf7a",
-        "evidence": "Carried over from agent:s2-qdwi-hypothesis-w1-2027-01-01, not a new review: only the label of a link changed, conj: to prop:fibre-polynomial-growth; statement, proof and Lean are unchanged since."
+        "reviewed_tree": "5d69af89f3c998fa51e165ab39a6d6fa2209bcf6",
+        "evidence": "RE-STAMP, not a review. Carries the verdict of agent:s2-qdwi-hypothesis-w1-2027-01-01 (md 526211a99abc) to the new hash: only the label of a link changed, and the statement, proof and Lean are unchanged."
       }
     ]
   }

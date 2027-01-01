@@ -35,27 +35,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:solitons-lot",
+          "id": "agent:qou-sw31-verifier",
           "version": "v1"
         },
-        "reviewed_tree": "7aa9421e2eaa94263ff7eeed17033a755dafabcf",
-        "evidence": "fibreRanks_growth_dichotomy (n>=2, any d with the recurrence): conjunct 1 and 2 = item 1, conjunct 3 = item 2, conjunct 4 = item 3; non-negativity derived; the recurrence from the functor and the count of invariants are stated as setting and citation, not claimed in the proof. Proof block follows eq_succ_of_two, double_of_three_le, catalan bounds."
-      },
-      {
-        "field_hash": {
-          "md": "f61439187a92",
-          "ts": "f4b39b8c36e0",
-          "lean": "a83864c9d772",
-          "lean_statement": "e5c409006de9"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:solitons-lot",
-          "version": "v1"
-        },
-        "reviewed_tree": "c1493bdff95bd1a16c8de9e81315b79a8ee86309",
-        "evidence": "fibreRanks_growth_dichotomy (n>=2, any d with the recurrence): conjuncts 1 and 2 are item 1, conjunct 3 is item 2, conjunct 4 is item 3; non-negativity derived. The recurrence from the functor and the count of invariants are setting and citation. The proof block follows eq_succ_of_two, double_of_three_le and the Catalan bounds."
+        "reviewed_tree": "5d69af89f3c998fa51e165ab39a6d6fa2209bcf6",
+        "evidence": "Independent check at 038388597d: fibreRanks_growth_dichotomy = items 1, 2, 3 exactly, n >= 2, nothing assumed beyond the recurrence. Proof correct. The recurrence from the functor and the Catalan count are setting and citation, as the page says. md f61439187a92, proof 0ac7f1910bae, ts f4b39b8c36e0."
       }
     ]
   }
