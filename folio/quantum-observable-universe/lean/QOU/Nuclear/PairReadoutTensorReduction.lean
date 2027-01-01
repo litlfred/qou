@@ -128,28 +128,28 @@ theorem readout_eq_pairReadoutR (q h kA kB : R)
 
 end RingForms
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 section Block
 
 variable {α : Type*} [Fintype α]
 
-/-- The sector conditions on one block. -/
+/-- The sector conditions on one block, over any commutative ring `R` using `Ring.inverse k`. -/
 structure Sector (e f K Ki W P : Matrix α α R) (k : R) : Prop where
   idem : P * P = P
   commK : P * K = K * P
   commKi : P * Ki = Ki * P
   commW : P * W = W * P
   eigK : K * P = k • P
-  eigKi : Ki * P = k⁻¹ • P
+  eigKi : Ki * P = Ring.inverse k • P
   shiftE : P * e * P = 0
   shiftF : P * f * P = 0
 
 variable {e f K Ki W P : Matrix α α R} {k : R}
 
-/-- At a field the sector conditions are the ring ones, since `Ring.inverse k = k⁻¹`. -/
+/-- `Sector` is identical to `SectorR`. -/
 theorem Sector.toR (S : Sector e f K Ki W P k) : SectorR e f K Ki W P k :=
-  { S with eigKi := by rw [Ring.inverse_eq_inv]; exact S.eigKi }
+  { S with eigKi := S.eigKi }
 
 /-- A charge-moving `Y` (`P Y P = 0`) has zero weighted trace. -/
 theorem trace_shift (S : Sector e f K Ki W P k) {Y : Matrix α α R} (hY : P * Y * P = 0) :
@@ -161,37 +161,32 @@ theorem trace_mulK (S : Sector e f K Ki W P k) : (P * K * W * K).trace = k * (P 
   trace_mulKR S.toR
 
 theorem trace_mulKi (S : Sector e f K Ki W P k) :
-    (P * K * W * Ki).trace = k⁻¹ * (P * K * W).trace :=
-  by
-  rw [trace_mulKiR S.toR, Ring.inverse_eq_inv]
+    (P * K * W * Ki).trace = Ring.inverse k * (P * K * W).trace :=
+  trace_mulKiR S.toR
 
 end Block
 
 variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
-/-- Block Casimir `h²·fe + qK + q⁻¹K⁻¹`. -/
-def blockCas {ι : Type*} [Fintype ι] [DecidableEq ι] (q h : R) (e f K Ki : Matrix ι ι R) :
+/-- Block Casimir `h²·fe + qK + q⁻¹K⁻¹` over any commutative ring `R`. -/
+noncomputable def blockCas {ι : Type*} [Fintype ι] [DecidableEq ι] (q h : R) (e f K Ki : Matrix ι ι R) :
     Matrix ι ι R :=
-  h ^ 2 • (f * e) + q • K + q⁻¹ • Ki
+  blockCasR q h e f K Ki
 
-/-- The pair operator `h²C_AB − h²C_A − h²C_B` with the `Ř`-compatible coproduct. -/
-def pairX (q h : R) (eA fA KA KAi : Matrix α α R) (eB fB KB KBi : Matrix β β R) :
+/-- The pair operator `h²C_AB − h²C_A − h²C_B` with the `Ř`-compatible coproduct over any
+commutative ring `R`. -/
+noncomputable def pairX (q h : R) (eA fA KA KAi : Matrix α α R) (eB fB KB KBi : Matrix β β R) :
     Matrix (α × β) (α × β) R :=
-  h ^ 2 • ((fA ⊗ₖ 1 + KAi ⊗ₖ fB) * (eA ⊗ₖ KB + 1 ⊗ₖ eB))
-    + q • (KA ⊗ₖ KB) + q⁻¹ • (KAi ⊗ₖ KBi)
-    - blockCas q h eA fA KA KAi ⊗ₖ 1 - 1 ⊗ₖ blockCas q h eB fB KB KBi
+  pairXR q h eA fA KA KAi eB fB KB KBi
 
-/-- The two-block readout equals the per-block `pairReadout`. -/
+/-- The two-block readout equals the per-block `pairReadout`, over any commutative ring `R`. -/
 theorem readout_eq_pairReadout (q h kA kB : R)
     {eA fA KA KAi WA PA : Matrix α α R} {eB fB KB KBi WB PB : Matrix β β R}
     (SA : Sector eA fA KA KAi WA PA kA) (SB : Sector eB fB KB KBi WB PB kB) :
     (((PA * KA * WA) ⊗ₖ (PB * KB * WB)) * pairX q h eA fA KA KAi eB fB KB KBi).trace
       = QCasimirPairGenericQ.pairReadout q (PA * KA * WA).trace (PB * KB * WB).trace
           (h ^ 2 * (PA * KA * WA * (fA * eA)).trace) (h ^ 2 * (PB * KB * WB * (fB * eB)).trace)
-          kA kB := by
-  have hX : pairX q h eA fA KA KAi eB fB KB KBi = pairXR q h eA fA KA KAi eB fB KB KBi := by
-    simp only [pairX, pairXR, blockCas, blockCasR, Ring.inverse_eq_inv]
-  rw [hX]
-  exact readout_eq_pairReadoutR q h kA kB SA.toR SB.toR
+          kA kB :=
+  readout_eq_pairReadoutR q h kA kB SA.toR SB.toR
 
 end QOU.QBeta.PairReadoutTensorReduction
