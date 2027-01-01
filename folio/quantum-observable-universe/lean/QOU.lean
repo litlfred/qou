@@ -6065,6 +6065,7 @@ import QOU.Nuclear.NucleonSU4Characters
 import QOU.Nuclear.NucleonSU4TwoCoupling
 import QOU.Nuclear.NucleonSectorCountRigidity
 import QOU.Nuclear.NucleonSplitScale
+import QOU.Nuclear.DecayScaleLiteralH
 import QOU.Nuclear.NucleonSplitScaleRatio
 import QOU.Nuclear.CVCWardReading
 import QOU.Nuclear.NucleonSplitTwoScale

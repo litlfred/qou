@@ -367,6 +367,8 @@ export default chapter({
         "decay-energy-scale",
         "nucleon-split-readings-exclusive",
         "nucleon-split-readings-exclusive-proof",
+        "decay-scale-channel-wise",
+        "decay-scale-channel-wise-proof",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
         "fold-level-ladder-scaling",
