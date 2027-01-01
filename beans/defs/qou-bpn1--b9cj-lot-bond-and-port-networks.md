@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T04:10:00Z
-updated_at: 2027-01-01T13:52:20Z
+updated_at: 2027-01-01T16:41:26Z
 parent: qou-cj90
 targets:
     - 'conj:bond-share-is-projector-trace'
@@ -33,3 +33,5 @@ No change of wording, kind or label without an owner card. Work items on open co
 _2027-01-01T13:39:19Z_ — 2027-01-01: Lean and audit in draft PR 22459; page wording for three blocks in draft PR 22460, stacked on it, waiting for the owner's approval of the text. Verdicts for all eleven blocks are in docs/audits/2027-01-01-conjecture-lot-bond-port-networks.md. The two bond-share pages are handed to the accuracy-row relabelling session; the Wigner page is left to PR 21418. Before PR 22460 lands: copy the old port-reduction page to the Recycle Bin and regenerate the definition index. The conjectures of this lot stay open.
 
 _2027-01-01T13:52:20Z_ — PR 22468 relabels both bond-share pages, closed-edge-carries-turnback and coulomb-cell-fibre-steps as definitions. After PRs 22459 and 22468 have both landed: add to the projector-share page that it contradicts the cup-cap share on a closed edge, and drop the cup-cap entry from its uses (owner approval of the sentence needed). New text uses the def: labels.
+
+_2027-01-01T16:41:26Z_ — PR 22460 approved by the owner 2027-01-01; old page in the Recycle Bin, index and rulings row done, head b4216d3ecfb46ec25f15964fd59b8f89cafe9331 ready for the steward after 22459.
