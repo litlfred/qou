@@ -22,7 +22,7 @@
           "version": "v1"
         },
         "reviewed_tree": "61e076754b5ac739c98134271cf7ab1e7367bdd0",
-        "evidence": "An independent review agent compared the statement and the narrative proof with QOU/MassTheory/Archimedean/TwistKnotNahm.lean: parts (a) to (c) agree with the Lean. It found errors around the statement: the numerical check also met solutions with Y^2 = 1 that do not come from the state sum, the double sum has poles term by term at a root of unity, and the limit equations need X, Y non-zero, XY != 1, X != Y, Y^2 != 1. All were corrected afterwards, and the title was changed. The corrections were not re-reviewed; the author checked by computer that c_n(q) for n <= 2 is a Laurent polynomial and that the sums at N = 2, 3 give 5 and 13 for 4_1 and the determinants for 3_1, 5_2, 6_1, 7_2. The state sum, its limit and the volumes are not in the Lean and are not claimed to be."
+        "evidence": "An independent review agent compared the statement and the narrative proof with QOU/MassTheory/TwistKnotNahm.lean: parts (a) to (c) agree with the Lean. It found errors around the statement: the numerical check also met solutions with Y^2 = 1 that do not come from the state sum, the double sum has poles term by term at a root of unity, and the limit equations need X, Y non-zero, XY != 1, X != Y, Y^2 != 1. All were corrected afterwards, and the title was changed. The corrections were not re-reviewed; the author checked by computer that c_n(q) for n <= 2 is a Laurent polynomial and that the sums at N = 2, 3 give 5 and 13 for 4_1 and the determinants for 3_1, 5_2, 6_1, 7_2. The state sum, its limit and the volumes are not in the Lean and are not claimed to be."
       }
     ]
   }
