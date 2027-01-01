@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1015,7 +1015,7 @@ Conversely, a nonzero root of $P$ satisfies the fixed-point equation, by dividin
 The cubic has at most three roots, and its constant term $-1$ excludes $\alpha = 0$. Which positive root is the physical coupling is not decided by this algebra. For $h = 0$ the cubic term drops out and $P$ is a quadratic. The same step works over any field containing $T$, $H$ and $h$, since the one property of $\alpha$ it uses is that $\alpha$ is invertible.
 \end{proof}
 
-\phantomsection\label{rem:alpha-em-form-b-c-pin-sensitivity-comparison}\phantomsection\label{rem:adstar-generic-homology-rhombus-and-small-t-window-comparison}\section{Categorical Hartree energy and Bohr radius}
+\phantomsection\label{rem:alpha-em-form-b-c-pin-sensitivity-comparison}\phantomsection\label{rem:adstar-generic-homology-rhombus-and-small-t-window-comparison}\phantomsection\label{rem:multiscale-block-spin-and-ir-safe-sunset-comparison}\section{Categorical Hartree energy and Bohr radius}
 \label{sec:em-completeness-gauge-coupling-e-hartree-categorical}
 \sectionannot{sec:em-completeness-gauge-coupling-e-hartree-categorical}
 \phantomsection\label{sec:em-completeness-gauge-coupling-e-hartree-categorical-preamble}
@@ -3580,34 +3580,34 @@ This section uses \emph{Knots, Particles, and Confinement}.
 
 The torus link $T(2,8)$ is the mass word of the Higgs boson, and the figure-eight knot $4_1$ is the Higgs mass mechanism. This section records the topological fact that one candidate rests on, and states that candidate as a conjecture.
 
-The torus-link proposition concerns the closure $T(2,n)$ of $\sigma_1^{\,n} \in B_2$. It computes the number of components, read off from the permutation of the braid, and the genus of the Seifert surface. Its proof is complete for every $n \ge 1$ and uses no measured input. For $n = 8$ the link has two components and genus $3$. \hyperref[conj:higgs-t28]{The Higgs conjecture} takes $T(2,8)$ as the mass word of the Higgs boson, the genus-$3$ link on Bring's surface whose Seifert surface spans all three exceptional divisors. The conjecture is an identification, not a theorem; the doublet itself is one strand, not this word.
+The torus-link proposition concerns the closure $T(2,n)$ of $\sigma_1^{\,n} \in B_2$. It computes the number of components, read off from the permutation of the braid, and the genus of the Seifert surface. Its proof is complete for every $n \ge 1$ and uses no measured input. For $n = 8$ the link has two components and genus $3$. \hyperref[conj:higgs-t28]{The Higgs conjecture} takes $T(2,8)$ as the mass word of the Higgs boson, the genus-$3$ link on Bring's surface whose Seifert surface spans all three colour-tube sheets $(c_r, c_g, c_b)$. The conjecture is an identification, not a theorem; the doublet itself is one strand, not this word.
 
 \begin{conjecture}[{$T(2,8)$ as the mass word of the Higgs, the link spanning three exceptional divisors}]
   \label{conj:higgs-t28}
   \blockannot[spec]{conj:higgs-t28}{QOU.HiggsT28.HiggsAsT28}{meqou-empirics/observations/higgs-t28.md}
-  \uses{meqou-standard-model:prop:torus-link-t2n-genus, meqou-standard-model:def:confined-particle, meqou-standard-model:prop:fermion-boson-knot-link, meqou-standard-model:rem:fermion-boson-weight, meqou-standard-model:def:borromean-quark}
-\emph{The torus link $T(2,8)$ is the mass word of the Higgs boson $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the Bring's surface whose Seifert surface spans all three exceptional divisors simultaneously.}
+  \uses{meqou-foundations:prop:two-strand-torus-conway-genus, meqou-standard-model:def:confined-particle, meqou-standard-model:prop:fermion-boson-knot-link, meqou-standard-model:rem:fermion-boson-weight, meqou-standard-model:def:borromean-quark}
+\emph{The torus link $T(2,8)$ is the mass word of the Higgs boson $h$: it acts on the two strands of the Higgs bidoublet and gives the mass of $h$. The link $T(2,8)$ is the unique genus-$3$ link on the Bring's surface whose Seifert surface spans all three colour-tube sheets simultaneously.}
 
-\textbf{The three exceptional divisors.}
+\textbf{The three colour-tube sheets.}
 
-The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ (color tube coordinates). The brane tower blow-up produces three exceptional divisors $D_r, D_g, D_b$, one for each color fiber. The Borromean link $\mathcal{B}_3$ (Borromean quark) lies at the intersection of these three divisors.
+The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ (color tube coordinates), forming three colour-tube sheets $(c_r, c_g, c_b)$, one for each color fiber. The Borromean link $\mathcal{B}_3$ (Borromean quark) lies at the intersection of these three colour-tube sheets.
 
-The torus links $T(2, 2k)$ have Seifert genus $k - 1$ (the torus-link proposition), and on the Bring's surface they interact with the exceptional divisors by genus:
+The torus links $T(2, 2k)$ have Seifert genus $k - 1$ (the torus-link proposition), and on the Bring's surface they interact with the colour-tube sheets by genus:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrc>{\raggedright\arraybackslash}p{0.352\linewidth}}
 \toprule
-Link & Genus & Divisors spanned & Role \\
+Link & Genus & Sheets spanned & Role \\
 \midrule
 $T(2,2)$ & 0 & 0 (trivial Seifert) & Hopf word (mesons) \\
-$T(2,4)$ & 1 & 1 ($D_r$ or $D_g$ or $D_b$) & $W$ boson \\
-$T(2,6)$ & 2 & 2 ($D_r \cup D_g$ etc.) & $Z$ boson \\
-$T(2,8)$ & 3 & \textbf{all 3} ($D_r \cup D_g \cup D_b$) & mass word of the \textbf{Higgs boson} $h$ \\
+$T(2,4)$ & 1 & 1 ($c_r$ or $c_g$ or $c_b$) & $W$ boson \\
+$T(2,6)$ & 2 & 2 ($c_r \cup c_g$ etc.) & $Z$ boson \\
+$T(2,8)$ & 3 & \textbf{all 3} ($c_r \cup c_g \cup c_b$) & mass word of the \textbf{Higgs boson} $h$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-The torus link $T(2,8)$ is the first and only link with a Seifert surface genus large enough to span all three exceptional divisors. Its genus ($3$) exactly matches the number of color tubes.
+The torus link $T(2,8)$ is the first and only link with a Seifert surface genus large enough to span all three colour-tube sheets. Its genus ($3$) exactly matches the number of color tubes.
 
 \textbf{Scalar (spin $0$) character of $T(2,8)$.}
 
@@ -3630,11 +3630,11 @@ A particle (knot or link) acquires mass by crossing with $T(2,8)$. The crossing 
 \]
 where $N_{\mathrm{cross}}(L)$ counts crossings between the particle braid and the link $L$.
 
-Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The photon ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see confined-particle) has zero crossings with $T(2, 8)$ and remains massless.
+Particles that cross all three colour-tube sheets (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer sheets interact less. The photon ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see confined-particle) has zero crossings with $T(2, 8)$ and remains massless.
 
 \textbf{Mass of the word, assigned to $h$.}
 
-The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three exceptional divisor volumes. The quantities below are evaluations of the whole word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this value. That assignment is a stated premise, not a derived step. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
+The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three color tube sheet volumes. The quantities below are evaluations of the whole word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this value. That assignment is a stated premise, not a derived step. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
 \[
   m_H =  \frac{\mathrm{Vol}(\text{Seifert}(T(2,8)))}{\hbar_q^2}
   \cdot c_{\mathcal{B}}
@@ -7579,7 +7579,7 @@ Bring's surface enters Volume I through its $S_5$ symmetry, which makes quadrati
 
 \hyperref[rem:bring-s5-isotropy-and-lattice-greens-pole-comparison]{The comparison} evaluates the isotropy and Green's pole theorem over $\mathbb{R}$. It reconciles the discrete pressure symbol with its continuum derivative, the two differing at order $(\ln q)^2$, and reads off the correlation length $\xi/a = 1/\ln q$ that the pole fixes. The theorem is exact over any ring. Only the evaluation is in this volume.
 
-\phantomsection\label{rem:bring-s5-isotropy-and-lattice-greens-pole-comparison}\section{Comparisons: The Mass Endomorphism}
+\phantomsection\label{rem:bring-s5-isotropy-and-lattice-greens-pole-comparison}\phantomsection\label{rem:generalized-bring-tower-and-n5-uniqueness-comparison}\section{Comparisons: The Mass Endomorphism}
 \label{sec:comparisons-mass-endomorphism}
 \sectionannot{sec:comparisons-mass-endomorphism}
 \phantomsection\label{sec:comparisons-mass-endomorphism-intro}

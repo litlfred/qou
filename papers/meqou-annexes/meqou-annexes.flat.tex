@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Annexes}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Annexes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1309,8 +1309,12 @@ For any Coxeter-length-symmetric cost $(c_0, c_1, c_1, c_2, c_2, c_3)$, the nume
 
 \begin{algorithmblock}[{Five-Layer Confinement-Tower Promotion and Physical Cluster-Chamber Reduction ($\mathcal{L}_0\to\mathcal{L}_4$)}]
   \label{alg:confinement-tower-chamber-gs}
-  \blockannot[drafted]{alg:confinement-tower-chamber-gs}{QOU.MathlibInfra.ConfinementLayerTower.reduced_cost_decomposition}{meqou-annexes/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.md}
-  \uses{meqou-standard-model:prop:nuclear-chamber-groebner-basis, meqou-standard-model:prop:tetrahedral-simplicial-network-saturation, meqou-standard-model:def:iterated-confinement-layer, meqou-standard-model:rem:confinement-layer-operator-selection}
+  \blockannot[drafted]{alg:confinement-tower-chamber-gs}{}{meqou-annexes/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.md}
+  \uses{meqou-foundations:thm:commutative-ring-reduced-cost-decomposition, meqou-standard-model:prop:nuclear-chamber-groebner-basis, meqou-standard-model:prop:tetrahedral-simplicial-network-saturation, meqou-standard-model:def:iterated-confinement-layer, meqou-standard-model:rem:confinement-layer-operator-selection}
+\begin{quote}
+\emph{General Volume 0 foundation:} The underlying commutative-ring reduced-cost decomposition identity is proved in Volume 0 (reduced-cost decomposition); this annex algorithm specialises it to the five-layer $\mathcal{L}_0\to\mathcal{L}_4$ chamber pipeline.
+\end{quote}
+
 \textbf{Prior-art reduction.} Toric integer-programming test sets and Gröbner/Graver binomial reductions over $\ker A_k \cap \mathbb{Z}^m$ follow \textbf{Bruno Buchberger} \cite{buchberger2006}, \textbf{Jack E. Graver} \cite{graver1975}, \textbf{Pasqualina Conti} and \textbf{Carlo Traverso} \cite{conti-traverso1991}, and \textbf{Bernd Sturmfels} and \textbf{Rekha R. Thomas} \cite{sturmfels-thomas1997}; master-problem column promotion and convex electronegativity equalization follow \textbf{George B. Dantzig} and \textbf{Philip Wolfe} \cite{dantzig-wolfe1960}, \textbf{Robert S. Mulliken} \cite{mulliken1934}, and \textbf{Robert G. Parr} and \textbf{Ralph G. Pearson} \cite{parr-pearson1983} (Physical cluster chamber, Iterated confinement layer).
 
 \begin{itemize}
@@ -1398,8 +1402,12 @@ In the multiplicative expansion $\prod_{k=2}^{N}(1 + c_k u^k)$, the quadratic co
 
 \begin{algorithmblock}[{Solver-External Rationalized Dual-Slack Optimality and Uniqueness Certification ($\mathcal{L}_0\text{--}\mathcal{L}_4$)}]
   \label{alg:rationalized-dual-slack-certificate}
-  \blockannot[drafted]{alg:rationalized-dual-slack-certificate}{QOU.MathlibInfra.unique_primal_of_strict_dual_slack}{meqou-annexes/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md}
-  \uses{meqou-standard-model:prop:operator-selection-lp, meqou-standard-model:prop:nuclear-chamber-groebner-basis}
+  \blockannot[drafted]{alg:rationalized-dual-slack-certificate}{}{meqou-annexes/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.md}
+  \uses{meqou-foundations:thm:ordered-field-strict-dual-slack-uniqueness, meqou-standard-model:prop:operator-selection-lp, meqou-standard-model:prop:nuclear-chamber-groebner-basis}
+\begin{quote}
+\emph{General Volume 0 foundation:} The underlying ordered-field theorem proving unique primal optimality from zero duality gap and strict dual slack is proved in Volume 0 (strict dual-slack primal uniqueness); this annex algorithm describes the solver-external certification pipeline.
+\end{quote}
+
 \textbf{Prior-art reduction.} Candidate primal--dual solutions for symmetry-reduced linear and semidefinite programs are obtained outside the formal kernel using invariant block diagonalization (\textbf{Karin Gatermann} and \textbf{Pablo A. Parrilo} \cite{gatermann-parrilo2004}) and arbitrary-precision or homogeneous self-dual interior-point conic solvers (\textbf{David Simmons-Duffin} \cite{simmons-duffin2015}; \textbf{Paul J. Goulart} and \textbf{Yuwen Chen} \cite{goulart-chen2024}), while ordered-field Farkas certification follows \textbf{Gyula Farkas} \cite{farkas1902}, \textbf{Leonid Vitaliyevich Kantorovich} \cite{kantorovich1939}, and \textbf{Martin Dvořák} and \textbf{Vladimir Kolmogorov} \cite{dvorak-kolmogorov2024} (Operator selection LP, Physical cluster chamber).
 
 \begin{itemize}
@@ -1417,8 +1425,12 @@ In the multiplicative expansion $\prod_{k=2}^{N}(1 + c_k u^k)$, the quadratic co
 
 \begin{algorithmblock}[{Rigorous Bounds for the Matrix-Test Collision Height: Factored Word Basis, Chained Relaxation and Exact Rational Cut}]
   \label{alg:collision-height-sdp-certificate}
-  \blockannot[drafted]{alg:collision-height-sdp-certificate}{QOU.Confinement.CollisionSDP.weak_duality}{meqou-annexes/appendix-mass-binding-algorithms/collision-height-sdp-certificate.md}
-  \uses{meqou-standard-model:prop:collision-no-metastability, meqou-standard-model:def:collision-transition, alg:rationalized-dual-slack-certificate}
+  \blockannot[drafted]{alg:collision-height-sdp-certificate}{}{meqou-annexes/appendix-mass-binding-algorithms/collision-height-sdp-certificate.md}
+  \uses{meqou-foundations:thm:mixture-sdp-weak-duality, meqou-standard-model:prop:collision-no-metastability, meqou-standard-model:def:collision-transition, alg:rationalized-dual-slack-certificate}
+\begin{quote}
+\emph{General Volume 0 foundation:} The underlying finite-state mixture SDP weak-duality bound is proved in Volume 0 (mixture SDP weak duality); this annex algorithm specialises it to the three-body collision-height certificate.
+\end{quote}
+
 \textbf{Prior-art reduction.} The matrix test reads confinement as positivity of the symmetric part of $\rho_\lambda(w)$ on every live block, so the dual of the least-crossing selection is a semidefinite program with matrix multipliers $Y_\lambda \succeq 0$. Its structure is that of the reduced-density-matrix bounds of \textbf{Zhengji Zhao} and coauthors \cite{zhao2004}: a pair-level positivity condition is a relaxation of the full one, and the gap between the two levels is what three-body terms carry, as in the moment hierarchies of \textbf{Jean B. Lasserre} \cite{lasserre2001} and \textbf{Monique Laurent} \cite{laurent2003}. Candidate primal and dual points come from an arbitrary-precision interior-point method in the style of \textbf{David Simmons-Duffin} \cite{simmons-duffin2015} and \textbf{Paul J. Goulart} and \textbf{Yuwen Chen} \cite{goulart-chen2024}; they are then certified outside the solver (\hyperref[alg:rationalized-dual-slack-certificate]{Rationalized dual-slack certificate}).
 
 The certified quantity is the dual height of No metastability under free tunnelling for collision transitions.
@@ -1439,7 +1451,7 @@ The certified quantity is the dual height of No metastability under free tunnell
 \end{itemize}
 \end{algorithmblock}
 
-\phantomsection\label{rem:lp-sdp-bootstrap-prior-art}%
+\phantomsection\label{rem:lp-sdp-bootstrap-prior-art}\phantomsection\label{rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison}\phantomsection\label{rem:euler-heisenberg-vacuum-birefringence-and-schwinger-comparison}%
  \clearpage
 \chapter{Standard Model Interface, Gauge Anomalies, and 26-Parameter Register}
 \label{app:standard-model}
@@ -2940,7 +2952,7 @@ This section uses \emph{The Mass Endomorphism}, \emph{Particles}, \emph{Knots, P
 
 Two signs are still open after the \hyperref[sec:sm-bring-hypercharge-orientation]{orientation section}: which part of the exterior algebra is matter, and which root of the neutral-lepton condition is taken. This section first shows that they are one sign, because the \hyperref[prop:chirality-sign-is-hypercharge-sign]{chirality sign is the hypercharge sign}, and then uses the resulting charge register for leptons, neutrinos and first-generation quarks.
 
-The \hyperref[prop:linking-does-not-fix-charge]{linking number does not fix the charge sign}. A \hyperref[rem:linking-words-particle-reading]{remark} names the particles behind its words, and \hyperref[rem:three-strand-lepton-and-baryon-words-scope]{a second} says what writhe and strand permutation add on three strands. The \hyperref[rem:lepton-word-gauge-ledger]{lepton-word register} records the gauge content of a charged-lepton word. The singlet $\Lambda^0 K^5$ of the sixteen-state generation is available for a right-handed neutrino. The \hyperref[thm:bring-a4-seesaw-pmns-weinberg-lock]{seesaw and PMNS theorem} proves the ring identities for a Type-I seesaw on that singlet, a radical-free Bring-$A_4$ tribimaximal projector, and a skew-Cayley charged-lepton rotation. Reading these as the physical seesaw scale and PMNS matrix is a conditional \hyperref[ident:bring-a4-seesaw-pmns-weinberg-lock]{identification}, and its \hyperref[rem:bring-a4-seesaw-pmns-comparison]{comparison} is with measured mixing. The Majorana scale is a separate \hyperref[conj:majorana-condensate-scale]{premise}, and \hyperref[prop:scalar-does-not-remove-full-twist]{no framing scalar removes the full twist} that carries it. Three further blocks bound the mixing pattern. \hyperref[prop:s3-symmetric-generation-operators]{A common $S_3$ symmetry} cannot split the doublet, \hyperref[prop:tm1-mixing-laws]{keeping the first tribimaximal column} gives an alternative to the $A_4$ pattern with its own sum rule, and a \hyperref[rem:tetrahedral-generation-rays-scope]{scope remark} records a concrete generation triple and what it leaves open.
+The \hyperref[prop:linking-does-not-fix-charge]{linking number does not fix the charge sign}. A \hyperref[rem:linking-words-particle-reading]{remark} names the particles behind its words, and \hyperref[rem:three-strand-lepton-and-baryon-words-scope]{a second} says what writhe and strand permutation add on three strands. The \hyperref[rem:lepton-word-gauge-ledger]{lepton-word register} records the gauge content of a charged-lepton word. The singlet $\Lambda^0 K^5$ of the sixteen-state generation is available for a right-handed neutrino. The \hyperref[thm:bring-a4-seesaw-pmns-weinberg-lock]{seesaw and PMNS theorem} proves the ring identities for a Type-I seesaw on that singlet, a radical-free Bring-$A_4$ tribimaximal projector, and a skew-Cayley charged-lepton rotation. Reading these as the physical seesaw scale and PMNS matrix is a conditional \hyperref[ident:bring-a4-seesaw-pmns-weinberg-lock]{identification}, and its \hyperref[rem:bring-a4-seesaw-pmns-comparison]{comparison} is with measured mixing. The Majorana scale is a separate \hyperref[conj:majorana-condensate-scale]{premise}, and no framing scalar removes the full twist that carries it. Three further blocks bound the mixing pattern. \hyperref[prop:s3-symmetric-generation-operators]{A common $S_3$ symmetry} cannot split the doublet, \hyperref[prop:tm1-mixing-laws]{keeping the first tribimaximal column} gives an alternative to the $A_4$ pattern with its own sum rule, and a \hyperref[rem:tetrahedral-generation-rays-scope]{scope remark} records a concrete generation triple and what it leaves open.
 
 On the quark side, the \hyperref[prop:strand-slot-separates-gen1]{strand slot separates the first-generation quark states}, and that slot is the \hyperref[prop:slot-from-even-shape]{shape of an even strand subset}. Two closing remarks read the muon-ratio calibration proxy as a \hyperref[rem:cal2-higgs-knot-coupling]{Higgs--knot volume coupling} and show orbital degeneracies \hyperref[rem:a5-orbital-degeneracy-fracture]{splitting along $A_5$ irreducibles}.
 
@@ -3121,26 +3133,6 @@ Under this premise each type-I seesaw relation $M_R\, m_{\nu_i} = m_{D,i}^2$ \ci
 
 Two facts bound what a proof must supply. First, the full twist alone gives no hierarchy. On the two eigenlines $g + q^{-1}$ and $g - q$ of $g$ in $H_2$, $\Delta^2$ acts by $q^{2}$ and $q^{-2}$, and $\Delta^{2m}$ by $q^{\pm 2m}$. This is the two-strand case of the full-twist scalar on each irreducible summand (full twists act by twists; on the Specht module $S^\lambda$ of $H_n$ the scalar is $q^{2\,c(\lambda)}$, with $c(\lambda)$ the total content \cite{elias-hogancamp-full-twists}). So if $M_R$ is a twist eigenvalue times $m_D$, the seesaw gives $m_\nu = q^{\mp 2} m_D$. Second, the ring data do not choose $k$. When $q^2 - 1$ and $M_Z$ are units, every $k$ has a solution of the premise together with the seesaw relation. A proof therefore needs a structure that fixes $k$, such as the strand count of a ruled condensate word or a threshold condition. Other Hecke and Temperley--Lieb seesaw readings also leave the heavy scale as a normalisation choice \cite{arrieta-diaz2026-a5cp-hecke-seesaw}.
 \end{conjecture}
-
-\begin{proposition}[{A framing scalar does not remove the full twist}]
-  \label{prop:scalar-does-not-remove-full-twist}
-  \blockannot[drafted]{prop:scalar-does-not-remove-full-twist}{QOU.EightfoldWay.MajoranaWritheDoesNotRemoveFullTwist.no_scalar_removes_full_twist}{meqou-annexes/appendix-standard-model/scalar-does-not-remove-full-twist.md}
-  \uses{conj:majorana-condensate-scale}
-\emph{Let $R$ be a commutative ring, $q \in R$ invertible and $c \in R$. If $c\,q^2 = 1$ and $c\,q^{-2} = 1$, then $q^4 = 1$.}
-
-On the two eigenlines of $\sigma_1$ in the two-strand Hecke algebra the full twist $\Delta^2 = \sigma_1^2$ acts by $q^2$ and $q^{-2}$ (\hyperref[conj:majorana-condensate-scale]{the Majorana scale premise}). A framing correction multiplies everything by one scalar. So unless $q^4 = 1$ no framing correction turns the full twist into the identity. The scalar $q^{-4}$, for example, which is the correction for writhe two, sends the eigenvalues $q^2, q^{-2}$ to $q^{-2}, q^{-6}$. The ratio $q^4$ of the two eigenvalues is unchanged by any scalar, and it is this ratio that makes the full twist differ from a change of framing.
-
-\begin{quote}
-\textbf{Scope.} This is a statement about eigenvalues. It gives the condensate no mass and does not fix the exponent $k$ of the premise.
-\end{quote}
-\end{proposition}
-
-\begin{proof}[{Proof: A framing scalar does not remove the full twist}]
-  \label{prf:scalar-does-not-remove-full-twist}
-  \blockannot[drafted]{prf:scalar-does-not-remove-full-twist}{QOU.EightfoldWay.MajoranaWritheDoesNotRemoveFullTwist.no_scalar_removes_full_twist}{meqou-annexes/appendix-standard-model/scalar-does-not-remove-full-twist-proof.md}
-  \uses{prop:scalar-does-not-remove-full-twist}
-One scalar would have to undo two different eigenvalues at once. From $c\,q^2 = 1$ the element $c$ is $q^{-2}$, and from $c\,q^{-2} = 1$ it is $q^{2}$. Hence $q^2 = q^{-2}$, and multiplying by $q^2$ gives $q^4 = 1$.
-\end{proof}
 
 \begin{identification}[{Hecke-read full-twist Majorana condensate with Type-I seesaw for $\Lambda^0 K^5$, and Bring-$A_4$ trimaximal ($\mathrm{TM}_2$) neutrino-side column}]
   \label{ident:bring-a4-seesaw-pmns-weinberg-lock}
@@ -3953,7 +3945,7 @@ Applied to $s = q\,ud - du$, both give $-q\,(a_+\allowbreak{}\,uu +\allowbreak{}
 \begin{conjecture}[{$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\,([2]_q/2)^2$}]
   \label{conj:wz-carrier-fibre-surface-mass}
   \blockannot[drafted]{conj:wz-carrier-fibre-surface-mass}{QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass}{meqou-annexes/appendix-standard-model/wz-carrier-fibre-surface-mass.md}
-  \uses{meqou-standard-model:ident:electroweak-higgs-torus-link-triplet, meqou-standard-model:prop:torus-link-t2n-genus}
+  \uses{meqou-standard-model:ident:electroweak-higgs-torus-link-triplet, meqou-foundations:prop:two-strand-torus-conway-genus}
 Let $q$ be the deformation parameter, $h = q - q^{-1}$ and $D = [2]_q/2 = \cosh\ln q$. Write $P_m(h) =\allowbreak{} \sum_{j=0}^{m} \tfrac12\binom{m+j}{2j} h^{2j}$ for the two-strand Plancherel trace \refterm{polynomial}{polynomials}, so that $(q +\allowbreak{} q^{-1})\cdot 2P_m(h) =\allowbreak{} q^{2m+1} +\allowbreak{} q^{-(2m+1)}$. The carriers of the electroweak torus-link triplet are the closures $T(2,2k)$ of the two-strand braid $\sigma^{2k}$: $W$ at $k = 2$, $Z$ at $k = 3$, $H$ at $k = 4$. Let $F_k$ be the fibre (Seifert) surface of $T(2,2k)$.
 
 \emph{Conjecture.} The masses of the $W$ and $Z$ carriers satisfy the three premises
@@ -4440,58 +4432,6 @@ The idea is to follow the odd strand and see when it ends where it started. Let 
 \emph{Item 5.} The difference of the two symmetric equations and the two antisymmetric ones is $36 = 36 s$, so $s = 1$. The first equation is then $5r = 3$. The converse is a substitution. The reason is that symmetric and antisymmetric entries are $36$ apart for isospin and $36s$ apart for colour, and hypercharge moves both by the same amount.
 \end{proof}
 
-\begin{proposition}[{Exchange in a trace action: one factor for like pairs means equal weights}]
-  \label{prop:exchange-from-trace-action}
-  \blockannot[drafted]{prop:exchange-from-trace-action}{QOU.StandardModel.ExchangeFromTraceAction.exchange_from_trace_action}{meqou-annexes/appendix-standard-model/exchange-from-trace-action.md}
-  \uses{prop:strand-order-coupling-ratio}
-Let $R$ be a commutative ring. A field $A$ has finitely many components in $R$. Let $K$ be a symmetric matrix over $R$ with inverse $G$, and let $b$ be a unit with inverse $c$. For a source $J$ put
-\[
-  S_J(A) = b\,\langle A, K A\rangle - 2\,\langle A, J\rangle .
-\]
-Here $b$ is the \emph{norm} of the charge that the field couples to, which is one over the squared coupling, and $K$ is the \emph{kinetic kernel}.
-
-\begin{enumerate}
-  \item \textbf{The exchange.} For every $B$, $\;S_J(c\,G J +\allowbreak{} B) =\allowbreak{} -c\,\langle J, G J\rangle +\allowbreak{} b\,\langle B, K B\rangle$. If $J = t\,j + t'\,j'$ is made by two strands with charges $t$ and $t'$, the part of $c\,\langle J, GJ\rangle$ that contains both strands is $2\,c\,t\,t'\,\langle j, G j'\rangle$.
-\end{enumerate}
-
-Take several fields with the same kernel $K$, coupled to charges that are orthogonal. Their action is a sum of actions as above, so their exchanges add. The factor $\langle j, G j'\rangle$ is common to all, and each charge is exchanged with the \emph{strength} $c$, one over its norm.
-
-Now let the norms come from one trace over the five strands, with weight $\mu$ on the two weak isospin strands and weight $\nu$ on the three colour strands. Let $T_3 =\allowbreak{} \mathrm{diag}(\tfrac12, -\tfrac12, 0, 0, 0)$, $Y =\allowbreak{} \mathrm{diag}(\tfrac12, \tfrac12, -\tfrac13, -\tfrac13, -\tfrac13)$ and $C =\allowbreak{} \mathrm{diag}(0, 0, \tfrac12, -\tfrac12, 0)$. The weight is constant on each kind of strand, so all generators of colour, normalised like $C$, have the norm of $C$, and those of isospin have the norm of $T_3$. The statements on norms are free of fractions when read for $2T_3$, $6Y$ and $2C$.
-
-\begin{enumerate}
-  \item \textbf{Norms.} $T_3$, $Y$ and $C$ have the norms $\tfrac{\mu}{2}$, $\tfrac{2\nu + 3\mu}{6}$ and $\tfrac{\nu}{2}$, and each two of them are orthogonal.
-  \item \textbf{One factor means equal weights.} Let $R$ be linearly ordered and $\mu, \nu > 0$. Suppose that the three norms are units, and let $r$ and $s$ be the strengths of $Y$ and of $C$, divided by the strength of $T_3$. Then $r\,(2\nu + 3\mu) = 3\mu$ and $s\,\nu = \mu$. Take the entries of \hyperref[prop:strand-order-coupling-ratio]{the table of exponents} at this $r$, and give the part of the colour entries that comes from the simple factor the weight $s$. The following are equivalent:
-\begin{itemize}
-  \item the antisymmetric entries $9(r - 3)$ and $4r - 24s$ of like pairs agree;
-  \item the symmetric entries $9(1 + r)$ and $12s + 4r$ of like pairs agree;
-  \item $5r = 3$;
-  \item $\mu = \nu$.
-\end{itemize}
-  \item \textbf{Averaged quantum weights are not equal.} Let $d > 2$ in a linearly ordered ring. Then $2(d^2 - 1) \ne 3d$. With $d = [2]_q$ these are six times the averages $[3]_q/3$ and $[2]_q/2$ of the quantum trace over a colour strand and over an isospin strand.
-\end{enumerate}
-
-That a trace over the fermions relates the couplings as in $SU(5)$ is due to Chamseddine and Connes \cite{chamseddine-connes-1997}.
-\end{proposition}
-
-\begin{proof}[{Proof that one factor for like pairs means equal weights}]
-  \label{prf:exchange-from-trace-action}
-  \blockannot[drafted]{prf:exchange-from-trace-action}{}{meqou-annexes/appendix-standard-model/exchange-from-trace-action-proof.md}
-  \uses{prop:exchange-from-trace-action}
-A field with a quadratic action responds in proportion to its source, and the response is smaller when the norm is larger. That is why the strength is one over the norm. The rest is a comparison of three norms.
-
-\emph{Item 1.} Put $A_0 = c\,GJ$. Since $KG = 1$ and $bc = 1$, $\;b K A_0 = J$: this is the equation of motion. Expand $S_J(A_0 + B)$. Because $K$ is symmetric, the terms linear in $B$ are $2b\,\langle B, K A_0\rangle -\allowbreak{} 2\,\langle B, J\rangle =\allowbreak{} 0$. The terms without $B$ are $\langle A_0, J\rangle -\allowbreak{} 2\,\langle A_0, J\rangle =\allowbreak{} -c\,\langle J, GJ\rangle$, and what remains is $b\,\langle B, KB\rangle$. The inverse of a symmetric matrix is symmetric, so in $\langle J, GJ\rangle$ with $J = t j + t' j'$ the two mixed terms are equal. Together they are $2\,t\,t'\,\langle j, Gj'\rangle$.
-
-\emph{Item 2.} The squares of the entries of $T_3$ add up to $\tfrac12$, all on isospin strands, and those of $C$ to $\tfrac12$, all on colour strands. For $Y$ they add up to $\tfrac12$ on the isospin strands and $\tfrac13$ on the colour strands, so the norm is $\tfrac{\mu}{2} + \tfrac{\nu}{3}$. $T_3$ and $C$ live on different strands. $Y$ is constant on each kind of strand, and $T_3$ and $C$ have sum zero there, so the mixed sums vanish for all weights. This is what lets the fields be treated one at a time: without mixed terms the action is a sum of three actions as in item 1. On one kind of strand the weighted trace is a multiple of the ordinary trace, and the ordinary trace gives all generators of a simple factor, normalised alike, the same norm. So one strength weighs the whole of $T \cdot T'$ in the table.
-
-\emph{Item 3.} The strengths are the inverse norms, so $r =\allowbreak{} \tfrac{\mu}{2} : \tfrac{2\nu + 3\mu}{6}$ and $s = \mu : \nu$. These are the two equations. Hypercharge sees both kinds of strand and isospin only one, so $r$ depends on the ratio of the weights. Multiply the difference of the two antisymmetric entries by $\nu(2\nu + 3\mu)$ and insert the two equations. The result is
-\[
-  18\,(3\nu + 4\mu)(\mu - \nu).
-\]
-The symmetric entries give $18\,(\nu + 2\mu)(\nu - \mu)$ in the same way. The first factors are positive, and so is $\nu(2\nu + 3\mu)$, so each pair of entries agrees exactly when $\mu = \nu$. Finally $5r = 3$ says $15\mu = 3(2\nu + 3\mu)$, which is $\mu = \nu$ again. At equal weights $s = 1$ and $r = \tfrac35$.
-
-\emph{Item 4.} $2(d^2 - 1) - 3d = (2d + 1)(d - 2)$, and both factors are positive.
-\end{proof}
-
 \phantomsection\label{rem:weak-mixing-angle-what-is-missing}\phantomsection\label{prose:sm-params-strong-coupling}
 Inverting the renormalization-group direction from the infrared colour-singlet hadron boundary upward across the charm and bottom flavour thresholds turns asymptotic freedom into an uncertainty-attenuating funnel (\hyperref[prop:exact-two-loop-qcd-upward-compression]{two-loop upward compression}). Partitioning the baryon mass $m_p$ across the balanced three-colour quantum dimension $[3]_{q_0} =\allowbreak{} q_0^2 +\allowbreak{} 1 +\allowbreak{} q_0^{-2} =\allowbreak{} 3.043706$ defines two zero-fit infrared candidates recorded side by side without selection: the undressed colour-junction cell $\mu_{\mathrm{cell}}(q_0) =\allowbreak{} m_p / [3]_{q_0} =\allowbreak{} 308.266\;\mathrm{MeV}$ and the boundary-reflection dressed three-flavour scale
 \[
@@ -4938,52 +4878,10 @@ Let $R$ be a commutative ring. \emph{For $B, m_u, m_d, m_s, \Delta_{\mathrm{EM}}
 Substituting $M_{\pi^0}^2 = B(m_u + m_d)$, $M_{\pi^+}^2 =\allowbreak{} B(m_u +\allowbreak{} m_d) +\allowbreak{} \Delta_{\mathrm{EM}}$, $M_{K^+}^2 =\allowbreak{} B(m_u +\allowbreak{} m_s) +\allowbreak{} \varepsilon_{\mathrm{EM}}\Delta_{\mathrm{EM}}$, and $M_{K^0}^2 = B(m_d + m_s)$ into each linear combination gives $M_{\pi^+}^2 -\allowbreak{} M_{\pi^0}^2 =\allowbreak{} \Delta_{\mathrm{EM}}$, cancels $(\varepsilon_{\mathrm{EM}} -\allowbreak{} \varepsilon_{\mathrm{EM}})\Delta_{\mathrm{EM}} =\allowbreak{} 0$ and $B(m_s - m_s) = 0$ in $M_{K^+}^2 -\allowbreak{} M_{K^0}^2 +\allowbreak{} (1 +\allowbreak{} \varepsilon_{\mathrm{EM}})M_{\pi^0}^2 -\allowbreak{} \varepsilon_{\mathrm{EM}} M_{\pi^+}^2 =\allowbreak{} B(m_u -\allowbreak{} m_d) +\allowbreak{} B(m_u +\allowbreak{} m_d) =\allowbreak{} 2 B m_u$ and in $M_{K^0}^2 -\allowbreak{} M_{K^+}^2 +\allowbreak{} (1 -\allowbreak{} \varepsilon_{\mathrm{EM}})M_{\pi^0}^2 +\allowbreak{} \varepsilon_{\mathrm{EM}} M_{\pi^+}^2 =\allowbreak{} B(m_d -\allowbreak{} m_u) +\allowbreak{} B(m_u +\allowbreak{} m_d) =\allowbreak{} 2 B m_d$, and cancels $B(m_u + m_d - m_u - m_d) = 0$ together with $(\varepsilon_{\mathrm{EM}} -\allowbreak{} \varepsilon_{\mathrm{EM}})\Delta_{\mathrm{EM}} =\allowbreak{} 0$ in $M_{K^0}^2 +\allowbreak{} M_{K^+}^2 +\allowbreak{} (\varepsilon_{\mathrm{EM}} -\allowbreak{} 1)M_{\pi^0}^2 -\allowbreak{} \varepsilon_{\mathrm{EM}} M_{\pi^+}^2 =\allowbreak{} 2 B m_s$. Setting $\varepsilon_{\mathrm{EM}} = 1$ specializes the coefficients $(1 +\allowbreak{} \varepsilon_{\mathrm{EM}}, 1 -\allowbreak{} \varepsilon_{\mathrm{EM}}, \varepsilon_{\mathrm{EM}} -\allowbreak{} 1)$ to $(2, 0, 0)$ and gives $M_{K^+}^2 -\allowbreak{} M_{\pi^+}^2 =\allowbreak{} B(m_u +\allowbreak{} m_s) +\allowbreak{} \Delta_{\mathrm{EM}} -\allowbreak{} B(m_u +\allowbreak{} m_d) -\allowbreak{} \Delta_{\mathrm{EM}} =\allowbreak{} B(m_s -\allowbreak{} m_d)$.
 \end{proof}
 
-\begin{proposition}[{Cleared Kaplan--Manohar ellipse: factorisations and the strict chain $0 < m_u < m_d < m_s$}]
-  \label{prop:kaplan-manohar-ellipse-chain}
-  \blockannot[stubbed]{prop:kaplan-manohar-ellipse-chain}{QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement}{meqou-annexes/appendix-standard-model/kaplan-manohar-ellipse-chain.md}
-  \uses{lem:dashen-chiral-mass-extraction}
-Let $R$ be a commutative ring. \emph{For $Q_{\mathrm{KM}}^2, S, m_u, m_d, m_s \in R$, the cleared Kaplan--Manohar chiral ellipse [@kaplan-manohar1986] obeys the exact quadratic identity}
-\[
-  4 Q_{\mathrm{KM}}^2 (m_d^2 - m_u^2) - \bigl(4 m_s^2 - (m_u + m_d)^2\bigr)
-  = -\Bigl((4 Q_{\mathrm{KM}}^2 - 1) m_u^2 - 2 m_u m_d + \bigl(4 m_s^2 - (4 Q_{\mathrm{KM}}^2 + 1) m_d^2\bigr)\Bigr),
-\]
-\emph{and whenever $2 m_s = S(m_u + m_d)$, factors linearly as $(m_u +\allowbreak{} m_d)\bigl((4 Q_{\mathrm{KM}}^2 -\allowbreak{} S^2 +\allowbreak{} 1) m_d -\allowbreak{} (4 Q_{\mathrm{KM}}^2 +\allowbreak{} S^2 -\allowbreak{} 1) m_u\bigr)$. Over a strict ordered commutative ring $R$, any solution of $4 Q_{\mathrm{KM}}^2 (m_d^2 -\allowbreak{} m_u^2) =\allowbreak{} 4 m_s^2 -\allowbreak{} (m_u +\allowbreak{} m_d)^2$ with $0 \le m_u$, $0 < m_d$, $0 < Q_{\mathrm{KM}}^2$, $m_u + m_d < 2 m_s$, and $4 m_s^2 <\allowbreak{} (4 Q_{\mathrm{KM}}^2 +\allowbreak{} 1) m_d^2$ satisfies $m_u \neq 0$ and $0 < m_u < m_d$; if $(4 Q_{\mathrm{KM}}^2 +\allowbreak{} S^2 -\allowbreak{} 1) m_u =\allowbreak{} (4 Q_{\mathrm{KM}}^2 -\allowbreak{} S^2 +\allowbreak{} 1) m_d$ with $2 m_s = S(m_u + m_d)$, $0 < m_d$, $1 < S^2 < 4 Q_{\mathrm{KM}}^2 + 1$, and $2 \le S$, then $0 < m_u < m_d < m_s$.}
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified): Polynomial expansion and ordered-ring inequalities}]
-  \label{prf:kaplan-manohar-ellipse-chain}
-  \blockannot[compiled]{prf:kaplan-manohar-ellipse-chain}{QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement}{meqou-annexes/appendix-standard-model/kaplan-manohar-ellipse-chain-proof.md}
-  \uses{prop:kaplan-manohar-ellipse-chain}
-Expanding $4 Q_{\mathrm{KM}}^2 (m_d^2 -\allowbreak{} m_u^2) -\allowbreak{} \bigl(4 m_s^2 -\allowbreak{} (m_u^2 +\allowbreak{} 2 m_u m_d +\allowbreak{} m_d^2)\bigr)$ and collecting powers of $m_u$ yields $-\bigl((4 Q_{\mathrm{KM}}^2 -\allowbreak{} 1)m_u^2 -\allowbreak{} 2 m_u m_d +\allowbreak{} (4 m_s^2 -\allowbreak{} (4 Q_{\mathrm{KM}}^2 +\allowbreak{} 1)m_d^2)\bigr)$. When $2 m_s = S(m_u + m_d)$, rewriting $4 m_s^2 -\allowbreak{} (m_u +\allowbreak{} m_d)^2 =\allowbreak{} (2 m_s)^2 -\allowbreak{} (m_u +\allowbreak{} m_d)^2 =\allowbreak{} (S^2 -\allowbreak{} 1)(m_u +\allowbreak{} m_d)^2$ and $m_d^2 -\allowbreak{} m_u^2 =\allowbreak{} (m_u +\allowbreak{} m_d)(m_d -\allowbreak{} m_u)$ extracts the common factor $(m_u + m_d)$. Over a strict ordered commutative ring $R$, setting $m_u = 0$ in $4 Q_{\mathrm{KM}}^2 (m_d^2 -\allowbreak{} m_u^2) =\allowbreak{} 4 m_s^2 -\allowbreak{} (m_u +\allowbreak{} m_d)^2$ forces $4 m_s^2 =\allowbreak{} (4 Q_{\mathrm{KM}}^2 +\allowbreak{} 1)m_d^2$, contradicting $4 m_s^2 <\allowbreak{} (4 Q_{\mathrm{KM}}^2 +\allowbreak{} 1)m_d^2$; hence $m_u \neq 0$, and $0 \le m_u$ gives $0 < m_u$. Since $0 < 2 m_s - (m_u + m_d)$ and $0 < 2 m_s + (m_u + m_d)$, their product $4 m_s^2 -\allowbreak{} (m_u +\allowbreak{} m_d)^2 =\allowbreak{} 4 Q_{\mathrm{KM}}^2 (m_d^2 -\allowbreak{} m_u^2)$ is strictly positive, which for $0 < Q_{\mathrm{KM}}^2$ and $0 < m_d + m_u$ excludes $m_d \le m_u$ and yields $m_u < m_d$. Under $(4 Q_{\mathrm{KM}}^2 +\allowbreak{} S^2 -\allowbreak{} 1)m_u =\allowbreak{} (4 Q_{\mathrm{KM}}^2 -\allowbreak{} S^2 +\allowbreak{} 1)m_d$ with $0 < m_d$ and $1 < S^2 < 4 Q_{\mathrm{KM}}^2 + 1$, both linear coefficients are strictly positive so $0 < m_u$, while $(4 Q_{\mathrm{KM}}^2 +\allowbreak{} S^2 -\allowbreak{} 1)(m_d -\allowbreak{} m_u) =\allowbreak{} 2(S^2 -\allowbreak{} 1)m_d >\allowbreak{} 0$ forces $m_u < m_d$, and $2 m_s =\allowbreak{} S(m_u +\allowbreak{} m_d) \ge\allowbreak{} 2(m_u +\allowbreak{} m_d) >\allowbreak{} 2 m_d$ forces $m_d < m_s$.
-\end{proof}
-
-\begin{proposition}[{Cleared two-sector skew-Cayley unitarity, real determinant, and the $(0,2)$ entry}]
-  \label{prop:skew-cayley-ckm-cleared-unitarity}
-  \blockannot[stubbed]{prop:skew-cayley-ckm-cleared-unitarity}{QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement}{meqou-annexes/appendix-standard-model/skew-cayley-ckm-cleared-unitarity.md}
-  \uses{thm:nearest-neighbor-complex-cayley-su3}
-Let $R$ be a commutative ring, and let $N$ be \hyperref[thm:nearest-neighbor-complex-cayley-su3]{the nearest-neighbor complex skew-Cayley numerator}. \emph{Over the complex-pair ring $R \times R$, for arbitrary nearest-neighbor skew-Cayley numerators $N_u = N(w_{12}, w_{23})$ and $N_d = N(z_{12}, z_{23})$ with $D_u =\allowbreak{} 1 +\allowbreak{} \vert w_{12}\vert ^2 +\allowbreak{} \vert w_{23}\vert ^2$ and $D_d =\allowbreak{} 1 +\allowbreak{} \vert z_{12}\vert ^2 +\allowbreak{} \vert z_{23}\vert ^2$, the cleared CKM operator $V_c = N_u^\dagger N_d$ satisfies $V_c^\dagger V_c = (D_u^2 D_d^2) I_3$, $V_c V_c^\dagger = (D_u^2 D_d^2) I_3$, $\operatorname{Re}\det V_c =\allowbreak{} D_u^3 D_d^3$, and $\operatorname{Im}\det V_c = 0$. Specializing to $w_{12} = (0, a_u)$, $w_{23} =\allowbreak{} (c_u c_\varphi, -c_u s_\varphi)$, $z_{12} = (a_d, 0)$, and $z_{23} = (c_d, 0)$ yields for $V_{ub,c} = (V_c)_{0,2}$:}
-\[
-  \begin{aligned}
-    \operatorname{Re} V_{ub,c} &= 2 a_d c_d \bigl(1 - a_u^2 + c_u^2(c_\varphi^2 + s_\varphi^2)\bigr) + 2 a_u c_u s_\varphi (1 + a_d^2 - c_d^2), \\
-    \operatorname{Im} V_{ub,c} &= -4 a_u c_d + 2 a_u c_u c_\varphi (1 + a_d^2 - c_d^2),
-  \end{aligned}
-\]
-\emph{evaluating at orthogonal $2$--$3$ holonomy $(c_\varphi, s_\varphi) = (0, 1)$ to $\operatorname{Im} V_{ub,c} =\allowbreak{} -4 a_u c_d$, and under the pentagon relation ($4 c_\varphi^2 + 2 c_\varphi - 1 = 0$ and $c_\varphi^2 + s_\varphi^2 = 1$) to $4 s_\varphi^2 = 3 + 2 c_\varphi$ with $\operatorname{Re} V_{ub,c} =\allowbreak{} 2 a_d c_d (1 -\allowbreak{} a_u^2 +\allowbreak{} c_u^2) +\allowbreak{} 2 a_u c_u s_\varphi (1 +\allowbreak{} a_d^2 -\allowbreak{} c_d^2)$.}
-
-The vanishing $\operatorname{Im}\det V_c = 0$ is the statement read as $\bar{\theta}_{\mathrm{tree}} = 0$, and the pentagon relation $4 c_\varphi^2 + 2 c_\varphi - 1 = 0$ is the cosine relation read as a Bring $\mathbb{Z}_5$ holonomy [@edge1978]; both readings are interpretations of the polynomial identities, not part of what is proved.
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified): Polynomial expansion and determinant multiplicativity}]
-  \label{prf:skew-cayley-ckm-cleared-unitarity}
-  \blockannot[compiled]{prf:skew-cayley-ckm-cleared-unitarity}{QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement}{meqou-annexes/appendix-standard-model/skew-cayley-ckm-cleared-unitarity-proof.md}
-  \uses{prop:skew-cayley-ckm-cleared-unitarity}
-Direct polynomial expansion over $R \times R$ establishes single-sector cleared unitarity $N(z_{12}, z_{23})^\dagger N(z_{12}, z_{23}) =\allowbreak{} D(z_{12}, z_{23})^2 I_3 =\allowbreak{} N(z_{12}, z_{23}) N(z_{12}, z_{23})^\dagger$ and real cubic determinant $\det N(z_{12}, z_{23}) =\allowbreak{} \bigl(D(z_{12}, z_{23})^3, 0\bigr)$. By associativity of $3 \times 3$ multiplication and multiplicativity $\det(A B) = (\det A)(\det B)$ together with $\det(A^\dagger) = \overline{\det A}$, the product $V_c = N_u^\dagger N_d$ satisfies $V_c^\dagger V_c =\allowbreak{} N_d^\dagger (N_u N_u^\dagger) N_d =\allowbreak{} D_u^2 (N_d^\dagger N_d) =\allowbreak{} (D_u^2 D_d^2) I_3$, $V_c V_c^\dagger = (D_u^2 D_d^2) I_3$, and $\det V_c =\allowbreak{} \overline{(D_u^3, 0)}(D_d^3, 0) =\allowbreak{} (D_u^3 D_d^3, 0)$. Finally, reading the $(0,2)$ entry of $N_u^\dagger N_d$ at $w_{12} = (0, a_u)$, $w_{23} =\allowbreak{} (c_u c_\varphi, -c_u s_\varphi)$, $z_{12} = (a_d, 0)$, and $z_{23} = (c_d, 0)$ yields $(1 -\allowbreak{} a_u^2 +\allowbreak{} c_u^2(c_\varphi^2 +\allowbreak{} s_\varphi^2))(2 a_d c_d, 0) -\allowbreak{} 4(0, a_u c_d) +\allowbreak{} 2(a_u c_u s_\varphi, a_u c_u c_\varphi)(1 +\allowbreak{} a_d^2 -\allowbreak{} c_d^2)$, whose real and imaginary components match the stated polynomials; substituting $(c_\varphi, s_\varphi) = (0, 1)$ gives $\operatorname{Im} V_{ub,c} =\allowbreak{} -4 a_u c_d$, while subtracting $4 c_\varphi^2 + 2 c_\varphi - 1 = 0$ from $4(c_\varphi^2 + s_\varphi^2) = 4$ gives $4 s_\varphi^2 = 3 + 2 c_\varphi$.
-\end{proof}
-
 \begin{proposition}[{At leading-order GMOR the kaon--pion core $[3]_q[4]_q$ gives $2m_s = (2[3]_q[4]_q - 1)(m_u + m_d)$}]
   \label{prop:strange-ratio-from-kaon-pion-core}
   \blockannot[compiled]{prop:strange-ratio-from-kaon-pion-core}{QOU.StandardModel.StrangeRatioFromKaonPionCore.strange_ratio_from_kaon_pion_core}{meqou-annexes/appendix-standard-model/strange-ratio-from-kaon-pion-core.md}
-  \uses{meqou-standard-model:thm:strange-fusion-pair-selection-and-dashen-shift, prop:kaplan-manohar-ellipse-chain, rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison}
+  \uses{meqou-standard-model:thm:strange-fusion-pair-selection-and-dashen-shift, meqou-foundations:prop:cleared-algebraic-ellipse-chain, rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison}
 Let $R$ be a commutative ring and $q, q^{-1} \in R$. Put $[3]_q = q^2 + 1 + q^{-2}$, $[4]_q = q^3 + q + q^{-1} + q^{-3}$ and $r = [3]_q[4]_q$, the kaon--pion core of the strange fusion-pair theorem. Let $B, m_u, m_d, m_s \in R$, and write $M^2_{\pi^0}, M^2_{\pi^+}, M^2_{K^+}, M^2_{K^0} \in R$ for the squared meson masses with the electromagnetic shifts removed. Assume:
 
 \begin{itemize}
@@ -5006,7 +4904,7 @@ and if $B$ is not a zero divisor,
   \item \textbf{The retired postulate.} Under the hypotheses of item 1, the postulate $2m_s = 3[3]_q^2(m_u + m_d)$ gives $B(m_u +\allowbreak{} m_d)\bigl(3[3]_q^2 -\allowbreak{} 2[3]_q[4]_q +\allowbreak{} 1\bigr) =\allowbreak{} 0$. At $q = 1$ the last factor is $27 - 23 = 4$.
 \end{enumerate}
 
-Item 1 is the strange half of the light-quark premise P7 of \hyperref[rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison]{the heavy-quark comparison} and the ratio $S$ of \hyperref[prop:kaplan-manohar-ellipse-chain]{the cleared Kaplan--Manohar ellipse}. It replaces the postulate of item 3, which item 3 shows cannot hold together with the core and leading-order GMOR unless $B(m_u + m_d) = 0$, whenever the factor $3[3]_q^2 - 2[3]_q[4]_q + 1$ is not a zero divisor (at $q = 1$ it is $4$).
+Item 1 is the strange half of the light-quark premise P7 of \hyperref[rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison]{the heavy-quark comparison} and the ratio $S$ of the cleared Kaplan--Manohar ellipse. It replaces the postulate of item 3, which item 3 shows cannot hold together with the core and leading-order GMOR unless $B(m_u + m_d) = 0$, whenever the factor $3[3]_q^2 - 2[3]_q[4]_q + 1$ is not a zero divisor (at $q = 1$ it is $4$).
 
 The ratio $m_s/\hat m$ read off meson masses depends on the chiral order and on the scheme. At next-to-leading order the Kaplan--Manohar reparametrisation leaves only the ellipse parameter $Q^2$ invariant \cite{kaplan-manohar1986,leutwyler1996-ratios}, and the leading-order meson ratio differs from the full ratio by an amount that is not small \cite{leutwyler2009-light-quark-masses}. Item 1 therefore fixes the leading-order meson-scheme ratio, not an $\overline{\mathrm{MS}}$ value.
 \end{proposition}
@@ -5387,7 +5285,7 @@ Items 2 to 5 come from one fact: the terms of a quantity are fixed by the quanti
 \phantomsection\label{prose:sm-results-index}
 This section uses \emph{Quantum Networks and Entanglement}, \emph{The Mass Endomorphism}, \emph{Mechanics of the Aether} and \emph{Mass Analysis}.
 
-The parameter sections leave most values conditional or open. This closing section collects the status of every result and asks what would close the gaps. The index below locates the Standard-Model results across the paper and says how much each establishes; the \hyperref[thm:post-landing-sm-class-discharges]{class-discharge theorem} reduces several standing hypotheses to proved ring statements; the \hyperref[prose:sm-gating-objects]{gating objects} trace the open parameters to three missing objects; and the \hyperref[prose:sm-open-problems]{open-problem register} gives the status of each structural ingredient, with a \hyperref[rem:closed-expressions-free-parameter-scope]{remark} on what a count of free parameters can show. The second half compares operator algebras. After the \hyperref[prose:sm-operator-ledger-tables]{operator catalogue}, the propositions prove that the flat low-degree catalogue is in \hyperref[prop:qou-flat-d4-operator-exhaustion]{bijection with the 27-term Standard Model}, develop the \hyperref[prop:two-port-transfer-channel-calculus]{two-port transfer calculus} and the \hyperref[prop:tetrahedral-drift-sweedler-mean-and-euler-operator]{tetrahedral drift identities} that the comparison uses, and show the 27-term model \hyperref[prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27]{incomplete on the full tower}. Two theorems state the \hyperref[thm:qou-operator-exhaustion-vs-physics-sm]{set-theoretic comparison} and the \hyperref[thm:gqou-multiindex-transfer-and-quantum-pressure-unification]{multi-index unification}. Whether the Standard Model is complete against this catalogue at low energy is \hyperref[conj:physics-sm-completeness-against-qou]{open}, with \hyperref[conj:physics-sm-infrared-completeness-branch]{completeness} and \hyperref[conj:physics-sm-infrared-incompleteness-branch]{incompleteness} stated as competing hypotheses, and the \hyperref[prose:sm-operator-comparison-tables]{comparison tables} close the section.
+The parameter sections leave most values conditional or open. This closing section collects the status of every result and asks what would close the gaps. The index below locates the Standard-Model results across the paper and says how much each establishes; the \hyperref[thm:post-landing-sm-class-discharges]{class-discharge theorem} reduces several standing hypotheses to proved ring statements; the \hyperref[prose:sm-gating-objects]{gating objects} trace the open parameters to three missing objects; and the \hyperref[prose:sm-open-problems]{open-problem register} gives the status of each structural ingredient, with a \hyperref[rem:closed-expressions-free-parameter-scope]{remark} on what a count of free parameters can show. The second half compares operator algebras. After the \hyperref[prose:sm-operator-ledger-tables]{operator catalogue}, the propositions prove that the flat low-degree catalogue is in \hyperref[prop:qou-flat-d4-operator-exhaustion]{bijection with the 27-term Standard Model}, develop the \hyperref[prop:two-port-transfer-channel-calculus]{two-port transfer calculus} and the tetrahedral drift identities that the comparison uses, and show the 27-term model \hyperref[prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27]{incomplete on the full tower}. Two theorems state the \hyperref[thm:qou-operator-exhaustion-vs-physics-sm]{set-theoretic comparison} and the \hyperref[thm:gqou-multiindex-transfer-and-quantum-pressure-unification]{multi-index unification}. Whether the Standard Model is complete against this catalogue at low energy is \hyperref[conj:physics-sm-completeness-against-qou]{open}, with \hyperref[conj:physics-sm-infrared-completeness-branch]{completeness} and \hyperref[conj:physics-sm-infrared-incompleteness-branch]{incompleteness} stated as competing hypotheses, and the \hyperref[prose:sm-operator-comparison-tables]{comparison tables} close the section.
 
 The Standard-Model results of the framework do not all live in this appendix, and the two strongest are not stated here at all. Each block sits in the chapter whose argument needs it, so the results are scattered across the paper. This section says where they are and how much each one establishes.
 
@@ -5403,7 +5301,7 @@ What remains testable is how far each relation fails: about $6\%$, $9.2\%$ and $
   \label{thm:post-landing-sm-class-discharges}
   \blockannot[compiled]{thm:post-landing-sm-class-discharges}{QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package}{meqou-annexes/appendix-standard-model/post-landing-sm-class-discharges.md}
   \uses{meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:aether-parameter, meqou-foundations:def:hecke-normal-form, meqou-empirics:ident:borromean-diquark-quadrupole-split}
-\textbf{Theorem (conditional on the Borromean diquark--quadrupole split identification for item 3; unconditional for items 1, 2, 4, and 5).} Let $R$ be a strictly linearly ordered integral domain equipped with invertible aether deformation parameter (Aether Deformation Parameter) units $q, q_{1/2} \in R^\times$ satisfying $q_{1/2}^2 = q$ and $1 < q_{1/2}$, and write $h := q - q^{-1} \in R$. The Standard Model sector of a quantum observable universe (Quantum Observable Universe) satisfies five algebraic reductions and exclusions:
+\textbf{Theorem (conditional on the Borromean diquark--quadrupole split identification for item 3; unconditional for items 1, 2, 4, and 5).} Let $R$ be a strictly linearly ordered integral domain equipped with invertible aether deformation parameter (Aether Deformation Parameter) units $q, q_{1/2} \in R^\times$ satisfying $q_{1/2}^2 = q$ and $1 < q_{1/2}$, and write $h := q - q^{-1} \in R$. The following five pre-fibre algebraic reductions and exclusions hold over $R$:
 
 \begin{enumerate}
   \item \textbf{Rank-two open-strand Koide sector equipartition and quartic mass polynomial.} For every natural number $n_{\mathrm{rank}}$ satisfying the exterior-square condition $\binom{n_{\mathrm{rank}}}{2} = 1$, every positive trace scale $c > 0$ in $R$, and every charged-lepton root-mass triple $u = (u_0, u_1, u_2) \in R^3$ whose $S_3$-doublet vector $3 P_{\mathrm{std}} u =\allowbreak{} (2u_0 -\allowbreak{} u_1 -\allowbreak{} u_2,\; 2u_1 -\allowbreak{} u_0 -\allowbreak{} u_2,\; 2u_2 -\allowbreak{} u_0 -\allowbreak{} u_1)$ and $S_3$-singlet vector $3 P_{\mathbf{1}} u =\allowbreak{} (u_0 +\allowbreak{} u_1 +\allowbreak{} u_2)(1, 1, 1)$ satisfy the three-strand Schur--Weyl dimension balance (the Koide relation \cite{koide1983prd}, written as a doublet--singlet balance)
@@ -5677,52 +5575,10 @@ In particular a reciprocal two-port stays reciprocal under reciprocal eliminatio
 Each step is a polynomial identity in the entries, verified by ring normalisation, with Item 2 and Item 3 using the Kirchhoff relations as linear combinations.
 \end{proof}
 
-\begin{proposition}[{Tetrahedral drift cancellation with isotropic second moment, uniqueness of the Sweedler geometric mean, and the Euler derivation $q\,\partial_q$ on $R[q, q^{-1}]$}]
-  \label{prop:tetrahedral-drift-sweedler-mean-and-euler-operator}
-  \blockannot[compiled]{prop:tetrahedral-drift-sweedler-mean-and-euler-operator}{QOU.StandardModel.TransferChannelCalculus.tetrahedral_sweedler_euler_package}{meqou-annexes/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.md}
-  \uses{meqou-geometry-and-mass:prop:discrete-quantum-pressure}
-Let $R$ be a commutative ring.
-
-\begin{enumerate}
-  \item \emph{Tetrahedral drift cancellation.} Let $e_1 = (1, 1, 1)$, $e_2 = (1, -1, -1)$, $e_3 = (-1, 1, -1)$, $e_4 = (-1, -1, 1)$ be the four bond vectors from the centre of a regular tetrahedron inscribed in a cube, and $\langle\cdot, \cdot\rangle$ the standard pairing on $R^3$. For all $w, w' \in R^3$,
-\end{enumerate}
-\[
-  \sum_{k=1}^{4} \langle w, e_k\rangle \;=\; 0,
-  \qquad
-  \sum_{k=1}^{4} \langle w, e_k\rangle\,\langle w', e_k\rangle \;=\; 4\,\langle w, w'\rangle :
-\]
-every linear drift averages to zero over the tetrahedral bonds, while the second moment is isotropic. For $t \in R$ with inverse $t_{\mathrm{Inv}}$, the uniaxial cometric $\mathrm{diag}(t^{-2}, t^{-2}, t^4)$ has determinant $t_{\mathrm{Inv}}^2\,t_{\mathrm{Inv}}^2\,t^4 =\allowbreak{} 1$, its exponents summing to $-2 - 2 + 4 = 0$.
-
-\begin{enumerate}
-  \item \emph{Sweedler geometric mean.} Let $R$ be in addition linearly and strictly ordered, and let $M_Z, s > 0$ and $M_R = M_Z s^{14}$. Then $(M_Z s^7)^2 = M_Z M_R$, and $M_Z s^7$ is the only positive $x \in R$ with $x^2 = M_Z M_R$.
-  \item \emph{The Euler derivation.} On the Laurent polynomial ring $R[q, q^{-1}]$ let $\mathcal{E}_q$ be the $R$-linear map with $\mathcal{E}_q(q^n) = n\,q^n$ for $n \in \mathbb{Z}$ (the operator $q\,\partial_q$). Then $\mathcal{E}_q(f g) =\allowbreak{} \mathcal{E}_q(f)\,g +\allowbreak{} f\,\mathcal{E}_q(g)$ for all $f, g$. With $Q_{\mathrm{bulk}} :=\allowbreak{} 2 -\allowbreak{} (q +\allowbreak{} q^{-1})$ (discrete quantum pressure), $h_q := q - q^{-1}$, $d_q := q + q^{-1}$, $\hbar_q := 1 - q^{-1}$ and $\overline{\hbar_q} := 1 - q$, the following hold in $R[q, q^{-1}]$:
-\end{enumerate}
-\[
-  \hbar_q\,\overline{\hbar_q} = Q_{\mathrm{bulk}} = -q\,\hbar_q^2,\qquad
-  \mathcal{E}_q(-Q_{\mathrm{bulk}}) = h_q,\qquad
-  \mathcal{E}_q(h_q) = d_q,\qquad
-  \mathcal{E}_q(\hbar_q) = q^{-1},\qquad
-  -Q_{\mathrm{bulk}}\,q^{-2} = (q - 1)^2 q^{-3}.
-\]
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified)}]
-  \label{prf:tetrahedral-drift-sweedler-mean-and-euler-operator}
-  \blockannot[drafted]{prf:tetrahedral-drift-sweedler-mean-and-euler-operator}{}{meqou-annexes/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator-proof.md}
-  \uses{prop:tetrahedral-drift-sweedler-mean-and-euler-operator, meqou-geometry-and-mass:prop:discrete-quantum-pressure}
-\emph{Item 1.} Each coordinate of the bond vectors takes the value $+1$ on two bonds and $-1$ on the other two, so $\sum_k e_k = 0$ and, by linearity of the pairing, $\sum_k \langle w, e_k\rangle =\allowbreak{} \langle w, \sum_k e_k\rangle =\allowbreak{} 0$. For the second moment, expand $\sum_k \langle w, e_k\rangle\langle w', e_k\rangle =\allowbreak{} \sum_{i,j} w_i w'_j \sum_k (e_k)_i (e_k)_j$. The diagonal sums $\sum_k (e_k)_i^2$ equal $4$; each off-diagonal sum $\sum_k (e_k)_i (e_k)_j$ with $i \neq j$ has two terms $+1$ and two terms $-1$ and vanishes. What survives is $4 \sum_i w_i w'_i$. The determinant identity groups as $(t\,t_{\mathrm{Inv}})^4 = 1$.
-
-\emph{Item 2.} Expanding, $(M_Z s^7)^2 =\allowbreak{} M_Z \cdot M_Z s^{14} =\allowbreak{} M_Z M_R$. Both $x$ and $M_Z s^7$ are positive with equal squares, and in a strictly ordered ring squaring is injective on non-negative elements: $x^2 = y^2$ gives $(x - y)(x + y) = 0$ with $x + y > 0$. Hence $x = M_Z s^7$.
-
-\emph{Item 3.} $\mathcal{E}_q$ is defined on the monomial basis and extended linearly, so $\mathcal{E}_q(a\,q^n) = n\,a\,q^n$. The Leibniz rule is bilinear in $(f, g)$, so it is enough to check it on monomials: $\mathcal{E}_q(a q^m \cdot b q^n) =\allowbreak{} (m +\allowbreak{} n)\,a b\,q^{m+n} =\allowbreak{} \mathcal{E}_q(a q^m)\, b q^n +\allowbreak{} a q^m\,\mathcal{E}_q(b q^n)$. Additivity in each argument then gives the general case. For the identities, $q\,q^{-1} = 1$ in $R[q, q^{-1}]$ gives $(1 -\allowbreak{} q^{-1})(1 -\allowbreak{} q) =\allowbreak{} 2 -\allowbreak{} q -\allowbreak{} q^{-1}$ and $-q(1 - q^{-1})^2 = -q + 2 - q^{-1}$. Applying $\mathcal{E}_q$ to the monomials, $\mathcal{E}_q(q) = q$, $\mathcal{E}_q(q^{-1}) = -q^{-1}$ and $\mathcal{E}_q(1) = 0$, which gives $\mathcal{E}_q(q +\allowbreak{} q^{-1} -\allowbreak{} 2) =\allowbreak{} q -\allowbreak{} q^{-1}$, $\mathcal{E}_q(q -\allowbreak{} q^{-1}) =\allowbreak{} q +\allowbreak{} q^{-1}$ and $\mathcal{E}_q(1 - q^{-1}) = q^{-1}$. Finally $(q + q^{-1} - 2)\,q^{-2}$ and $(q - 1)^2 q^{-3}$ both expand to $q^{-1} - 2 q^{-2} + q^{-3}$.
-
-On coefficients, $\mathcal{E}_q$ is $a\,q^n \mapsto n\,a\,q^n$, extended additively to Laurent polynomials; $R$-linearity, $\mathcal{E}_q(a f) =\allowbreak{} a\,\mathcal{E}_q(f)$, is then the Leibniz rule with $\mathcal{E}_q(a) = 0$. The Leibniz rule follows by induction over sums of monomials, and the identities by ring normalisation modulo $q\,q^{-1} = 1$.
-\end{proof}
-
 \begin{proposition}[{Full-tower incompleteness of the $27$-term Physics Standard Model across $(2,1)$-hook two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, and algebraic exclusion of fourth-generation and tree-level $\bar\theta_{\mathrm{QCD}} \neq 0$ freedoms}]
   \label{prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27}
   \blockannot[compiled]{prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27}{QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package}{meqou-annexes/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.md}
-  \uses{prop:qou-flat-d4-operator-exhaustion, meqou-foundations:def:aether-parameter, meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-foundations:prop:kron-reduction, thm:two-stage-weinberg-chiral-threshold-rg, thm:nearest-neighbor-complex-cayley-su3, prop:tetrahedral-drift-sweedler-mean-and-euler-operator}
+  \uses{prop:qou-flat-d4-operator-exhaustion, meqou-foundations:def:aether-parameter, meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-foundations:prop:kron-reduction, thm:two-stage-weinberg-chiral-threshold-rg, thm:nearest-neighbor-complex-cayley-su3, meqou-foundations:prop:tetrahedral-drift-sweedler-euler}
 Let $R$ be a strictly linearly ordered commutative ring equipped with invertible aether deformation parameter units $q, q_{\mathrm{Inv}}, \xi \in R$ satisfying $1 < q < 2$, $q \cdot q_{\mathrm{Inv}} = 1$, and $(1 - q_{\mathrm{Inv}})\xi = 1$. Relative to the $35$-class active operator catalog $\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}$ of \hyperref[prop:qou-flat-d4-operator-exhaustion]{the flat $d \le 4$ operator-exhaustion proposition}:
 
 \begin{enumerate}
@@ -5730,7 +5586,7 @@ Let $R$ be a strictly linearly ordered commutative ring equipped with invertible
 \begin{itemize}
   \item \emph{Row 28 · $H[(2,1); 0]$ — Mathematical: $H_3(q)$ $(2,1)$-hook idempotent kinetic and Sweedler threshold; Physical: \textbf{\refterm{chiral-torsion-energy}{Chiral-torsion energy}} (second scalar doublet $(D_\mu H_2)^\dagger(D^\mu H_2) -\allowbreak{} M_{H_2}^2 H_2^\dagger H_2$ at $M_{H_2}$; $H_2$ is a non-carrier Hecke $(2,1)$-hook state of $H_3(q)$ in the ultraviolet threshold sector, not an electroweak torus-link carrier, the electroweak Higgs doublet being the one with the mass word $T(2,8)$ of N12):} For $N_g, N_H \in R$, the $30\times$-cleared one-loop slope triple $B(N_g, N_H) :=\allowbreak{} (40 N_g +\allowbreak{} 3 N_H,\; 40 N_g -\allowbreak{} 220 +\allowbreak{} 5 N_H,\; 40 N_g -\allowbreak{} 330)$ shifts the single-doublet unification triangle form $T(s_1, s_2, s_3) :=\allowbreak{} 115 s_1 -\allowbreak{} 333 s_2 +\allowbreak{} 218 s_3$ at $N_g = 3$ by $T(B(3, N_H)) -\allowbreak{} T(B(3, 1)) =\allowbreak{} -1320(N_H -\allowbreak{} 1)$, taking $B(3, 1) = (123, -95, -210)$ to $B(3, 2) = (126, -90, -210)$ and flipping the cleared $2\times$ top-Yukawa $y_b/y_\tau$ slope by $(+1) - (-3) = 4$ \cite{amaldi-deboer-furstenau1991} (\hyperref[thm:two-stage-weinberg-chiral-threshold-rg]{two-stage Weinberg threshold RG}).
   \item \emph{Row 29 · $H[(2,1); \mathrm{mix}]$ — Mathematical: $(3) \leftrightarrow (2,1)$ intertwiner and $\mathbb{Z}/3\mathbb{Z}$ trace equipartition; Physical: \textbf{\refterm{chiral-torsion-coupling}{Chiral-torsion coupling}} (equipartition portal between the electroweak doublet and $H_2$):} Under cyclic colour-singlet sharing $\delta k_0 =\allowbreak{} \delta k_1 =\allowbreak{} \delta k_2$ with $\delta k_0 +\allowbreak{} \delta k_1 +\allowbreak{} \delta k_2 =\allowbreak{} -\mathrm{tr}_{M,4}(P_1)(8G)$, one has $3\,\delta k_0 +\allowbreak{} \mathrm{tr}_{M,4}(P_1)(8G) =\allowbreak{} 0$, while Euler double-pole promotion satisfies $(1 - q_{\mathrm{Inv}})^2 \xi^2 = 1$ and $(q - 1)\xi = q$.
-  \item \emph{Row 30 · $K[2; (0,0)]$ and Row 31 · $K[2; (3,2)]$ — Mathematical: arity-$2$ Sweedler $(0,0)$-singlet and $(3,2)$-Levi Schur complements ($\Delta(3B) = 0$); Physical: \textbf{\refterm{neutral-kron-schur-coupling}{Neutral Kron--Schur coupling}} (Weinberg $d = 5$ Majorana neutrino operator $(\kappa_W / 2 M_R)(L_L H)^2$) and \textbf{\refterm{colour-weak-kron-schur-coupling}{Colour--weak Kron--Schur coupling}} (Pati--Salam / $\mathrm{SU}(2)_R$ $d = 6$ contact current $(g_{4C}^2 / M_{4C}^2)(\bar Q_L \gamma^\mu L_L)(\bar L_L \gamma_\mu Q_L)$):} Whenever $0 < M_R$, $0 < M_{4C}$, $y_\nu \neq 0$, and $g_{4C} \neq 0$ in $R$, the cleared contact numerators satisfy $0 < y_\nu^2 M_{4C}^2$ and $0 < g_{4C}^2 M_R$, the exponent identity $(q^7)^2 = q^{14}$ behind the Sweedler geometric mean holds (that $M_Z s^7$ is the unique positive square root of $M_Z \cdot M_Z s^{14}$ is Item 2 of \hyperref[prop:tetrahedral-drift-sweedler-mean-and-euler-operator]{the tetrahedral proposition}), and the triality charges $-1, 0, 0, 1$ of the four legs sum to $\Delta(3B) = 0$.
+  \item \emph{Row 30 · $K[2; (0,0)]$ and Row 31 · $K[2; (3,2)]$ — Mathematical: arity-$2$ Sweedler $(0,0)$-singlet and $(3,2)$-Levi Schur complements ($\Delta(3B) = 0$); Physical: \textbf{\refterm{neutral-kron-schur-coupling}{Neutral Kron--Schur coupling}} (Weinberg $d = 5$ Majorana neutrino operator $(\kappa_W / 2 M_R)(L_L H)^2$) and \textbf{\refterm{colour-weak-kron-schur-coupling}{Colour--weak Kron--Schur coupling}} (Pati--Salam / $\mathrm{SU}(2)_R$ $d = 6$ contact current $(g_{4C}^2 / M_{4C}^2)(\bar Q_L \gamma^\mu L_L)(\bar L_L \gamma_\mu Q_L)$):} Whenever $0 < M_R$, $0 < M_{4C}$, $y_\nu \neq 0$, and $g_{4C} \neq 0$ in $R$, the cleared contact numerators satisfy $0 < y_\nu^2 M_{4C}^2$ and $0 < g_{4C}^2 M_R$, the exponent identity $(q^7)^2 = q^{14}$ behind the Sweedler geometric mean holds (that $M_Z s^7$ is the unique positive square root of $M_Z \cdot M_Z s^{14}$ is Item 2 of the tetrahedral proposition), and the triality charges $-1, 0, 0, 1$ of the four legs sum to $\Delta(3B) = 0$.
   \item \emph{Row 32 · $K[3; A_3]$ — Mathematical: arity-$3$ Möbius/Milnor $\bar\mu_{123}$ $K_4$ cumulant and $G$-even $2\pi$ projector; Physical: \textbf{\refterm{quantum-star-mesh-coupling}{Quantum star--mesh coupling}} ($3$-nucleon Borromean force and Miyazawa $2\pi$ magnetic exchange):} Even-pion $G$-parity satisfies $(-1)^{2k} = +1$ (so $\Delta g_A = 0$ on one-body axial currents), the Möbius $3$-body cumulant $\kappa_3 :=\allowbreak{} E_{123} -\allowbreak{} (E_{12} +\allowbreak{} E_{13} +\allowbreak{} E_{23}) +\allowbreak{} (E_1 +\allowbreak{} E_2 +\allowbreak{} E_3) -\allowbreak{} E_\emptyset$ vanishes on pairwise-additive energies and isolates $V_{123}$ on Brunnian triples, and for any $G_0, \delta G \in R$ the cleared nucleon magnetic cross-difference satisfies
 \end{itemize}
 \end{enumerate}
@@ -5740,7 +5596,7 @@ Let $R$ be a strictly linearly ordered commutative ring equipped with invertible
 
 \begin{itemize}
   \item \emph{Row 33 · $D[2, +; A_3]$ — Mathematical: bar-even simplicial $2$-hinge deficit weighted by $-Q_{\mathrm{bulk}}(q)/q^2 =\allowbreak{} S_{\mathrm{cell}}(q)$ (discrete quantum pressure); Physical: \textbf{\refterm{q-tetrahedral-packing-energy}{$q$-tetrahedral packing energy}} (emergent Regge gravity $S_{\mathrm{Regge}}[q(x)]$, $G_{\mathrm{Planck}} = 1$):} The cleared cell entropy numerator $C_{\mathrm{cell}}(q) := (q - 1)^2$ and cleared Hausdorff dimension numerator $D_H(q) := (2q - 1)^2$ satisfy $D_H(q) -\allowbreak{} q^3 =\allowbreak{} (q -\allowbreak{} 1)\bigl(1 +\allowbreak{} (q -\allowbreak{} 1)(2 -\allowbreak{} q)\bigr)$, $0 < C_{\mathrm{cell}}(q)$, and $q^3 < D_H(q)$.
-  \item \emph{Row 34 · $D[1, +; h_q]$ — Mathematical: bar-even Euler skein-fold and framing logarithmic derivative $\kappa_q = d_q / h_q$; Physical: \textbf{\refterm{quantum-pressure-gradient}{Quantum-pressure gradient}} (non-conformal differential cusp redshift, $-\nabla Q_{\mathrm{bulk}} =\allowbreak{} h_q\,\nabla\ln q$):} The coefficient rule $q^n \mapsto n\,q^n$ of logarithmic differentiation (a derivation of $R[q, q^{-1}]$ by Item 3 of \hyperref[prop:tetrahedral-drift-sweedler-mean-and-euler-operator]{the tetrahedral proposition}) maps $q - q_{\mathrm{Inv}}$ to $q \cdot 1 -\allowbreak{} q_{\mathrm{Inv}}(-1) =\allowbreak{} q +\allowbreak{} q_{\mathrm{Inv}}$ with $0 < q - q_{\mathrm{Inv}}$ and $2 < q + q_{\mathrm{Inv}}$, and the spin-$l$ ribbon-twist differential weights $(l + 1)^2 - l^2 = 2l + 1$ take values $3$ and $5$ at $l = 1$ and $l = 2$.
+  \item \emph{Row 34 · $D[1, +; h_q]$ — Mathematical: bar-even Euler skein-fold and framing logarithmic derivative $\kappa_q = d_q / h_q$; Physical: \textbf{\refterm{quantum-pressure-gradient}{Quantum-pressure gradient}} (non-conformal differential cusp redshift, $-\nabla Q_{\mathrm{bulk}} =\allowbreak{} h_q\,\nabla\ln q$):} The coefficient rule $q^n \mapsto n\,q^n$ of logarithmic differentiation (a derivation of $R[q, q^{-1}]$ by Item 3 of the tetrahedral proposition) maps $q - q_{\mathrm{Inv}}$ to $q \cdot 1 -\allowbreak{} q_{\mathrm{Inv}}(-1) =\allowbreak{} q +\allowbreak{} q_{\mathrm{Inv}}$ with $0 < q - q_{\mathrm{Inv}}$ and $2 < q + q_{\mathrm{Inv}}$, and the spin-$l$ ribbon-twist differential weights $(l + 1)^2 - l^2 = 2l + 1$ take values $3$ and $5$ at $l = 1$ and $l = 2$.
   \item \emph{Row 35 · $D[1, -; \hbar_q]$ — Mathematical: bar-odd Reeb chiral factor $\hbar_q = 1 - q_{\mathrm{Inv}}$ ($\hbar_q \overline{\hbar_q} =\allowbreak{} Q_{\mathrm{bulk}}$); Physical: \textbf{\refterm{chiral-quantum-pressure}{Chiral quantum pressure}} (weak-decay irreversibility and arrow-of-time defect $\Delta_{\mathrm{KMS}}$):} Cleared $q$-Planck multiplication gives $q(1 - q_{\mathrm{Inv}}) = q - 1$ with $0 < 1 - q_{\mathrm{Inv}}$, and cleared operational entropy $N_\eta(q) := 2q - 1$ satisfies $q^3 -\allowbreak{} N_\eta(q) =\allowbreak{} (q -\allowbreak{} 1)(q^2 +\allowbreak{} q -\allowbreak{} 1)$ with $0 < N_\eta(q) < q^3$.
 \end{itemize}
 
@@ -5820,7 +5676,7 @@ Items (3) and (4) follow directly from \hyperref[prop:qou-full-tower-uv-and-curv
 \begin{theorem}[{$G_{\mathrm{QOU}}^{\mathrm{local}}$ multi-index bijection, rank-$4$ transfer-matrix and Kron--Schur completeness, and Madelung quantum-pressure unification across $\mathcal{O}_{\mathrm{QOU}}$}]
   \label{thm:gqou-multiindex-transfer-and-quantum-pressure-unification}
   \blockannot[compiled]{thm:gqou-multiindex-transfer-and-quantum-pressure-unification}{QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package}{meqou-annexes/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.md}
-  \uses{prop:qou-flat-d4-operator-exhaustion, prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27, thm:qou-operator-exhaustion-vs-physics-sm, meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-standard-model:prop:transfer-matrix-identities, meqou-foundations:prop:kron-reduction, meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding, meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge, prop:even-strand-generation, prop:two-port-transfer-channel-calculus, prop:tetrahedral-drift-sweedler-mean-and-euler-operator}
+  \uses{prop:qou-flat-d4-operator-exhaustion, prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27, thm:qou-operator-exhaustion-vs-physics-sm, meqou-geometry-and-mass:prop:discrete-quantum-pressure, meqou-standard-model:prop:transfer-matrix-identities, meqou-foundations:prop:kron-reduction, meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding, meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge, prop:even-strand-generation, prop:two-port-transfer-channel-calculus, meqou-foundations:prop:tetrahedral-drift-sweedler-euler}
 Let $R$ be a strictly linearly ordered commutative ring equipped with invertible aether units $q, q_{\mathrm{Inv}} \in R$ satisfying $1 < q$ and $q \cdot q_{\mathrm{Inv}} = 1$. Under the local symmetry factorization $G_{\mathrm{QOU}}^{\mathrm{local}} =\allowbreak{} (S_3 \times S_2) \times W(A_3) \times \mathbb{Z}_2^{\mathrm{bar}}$ acting on $K^5 = W \oplus V$ ($\dim W = 3$, $\dim V = 2$), the simplicial tetrahedral group $W(A_3) \cong S_4$, and the bar involution $q \leftrightarrow q_{\mathrm{Inv}}$, the $35$-class active catalog $\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}$ (Rows 1--35) and open low-energy neutral sector (Row 36) of \hyperref[thm:qou-operator-exhaustion-vs-physics-sm]{the operator-exhaustion comparison theorem} satisfy three structural laws:
 
 \begin{enumerate}
@@ -5866,7 +5722,7 @@ so the fourth (Tellegen gyrator) channel is populated whenever consecutive steps
   \qquad
   -Q_{\mathrm{bulk}}(q)\,q_{\mathrm{Inv}}^2 \;=\; S_{\mathrm{cell}}(q),
 \]
-with second logarithmic derivative $q\cdot 1 -\allowbreak{} q_{\mathrm{Inv}}(-1) =\allowbreak{} q +\allowbreak{} q_{\mathrm{Inv}}$, the integer identity $2(-2) + 4 = 0$ for the exponents of the cleared uniaxial cometric (the cancellation of linear drift over the tetrahedral cell itself is Item 1 of \hyperref[prop:tetrahedral-drift-sweedler-mean-and-euler-operator]{the tetrahedral proposition}, and the Euler identities hold as a derivation of $R[q, q^{-1}]$ by its Item 3), and strict sign hierarchy $Q_{\mathrm{bulk}}(q) < 0$, $0 < \hbar_q$, $\overline{\hbar_q} < 0$, $0 < h_q$, and $0 < S_{\mathrm{cell}}(q)$.
+with second logarithmic derivative $q\cdot 1 -\allowbreak{} q_{\mathrm{Inv}}(-1) =\allowbreak{} q +\allowbreak{} q_{\mathrm{Inv}}$, the integer identity $2(-2) + 4 = 0$ for the exponents of the cleared uniaxial cometric (the cancellation of linear drift over the tetrahedral cell itself is Item 1 of the tetrahedral proposition, and the Euler identities hold as a derivation of $R[q, q^{-1}]$ by its Item 3), and strict sign hierarchy $Q_{\mathrm{bulk}}(q) < 0$, $0 < \hbar_q$, $\overline{\hbar_q} < 0$, $0 < h_q$, and $0 < S_{\mathrm{cell}}(q)$.
 \end{theorem}
 
 \begin{proof}[{Proof (Lean verified)}]
@@ -5892,7 +5748,7 @@ and $-q(1 -\allowbreak{} q_{\mathrm{Inv}})^2 =\allowbreak{} -q +\allowbreak{} 2(
 Integer arithmetic gives $2(-2) + 4 = 0$. Finally, $1 < q$ implies $0 < q$, $0 < q - 1$, $\overline{\hbar_q} = 1 - q < 0$, and $0 < q_{\mathrm{Inv}}$ (since $q_{\mathrm{Inv}} \le 0$ would force $1 = q \cdot q_{\mathrm{Inv}} \le 0$); multiplying $q \cdot \hbar_q = q - 1 > 0$ and $q(q -\allowbreak{} q_{\mathrm{Inv}}) =\allowbreak{} q^2 -\allowbreak{} 1 >\allowbreak{} 0$ gives $0 < \hbar_q$ and $0 < h_q$, whence $Q_{\mathrm{bulk}}(q) =\allowbreak{} -q\,\hbar_q^2 <\allowbreak{} 0$ and $S_{\mathrm{cell}}(q) =\allowbreak{} (q -\allowbreak{} 1)^2 q_{\mathrm{Inv}}^3 >\allowbreak{} 0$.
 \end{proof}
 
-\phantomsection\label{rem:gqou-row-channel-dictionary}\phantomsection\label{rem:quantum-pressure-gradient-braided-origin}\begin{conjecture}[{Completeness of the Standard Model against the exhausted operator algebra}]
+\phantomsection\label{rem:gqou-row-channel-dictionary}\begin{conjecture}[{Completeness of the Standard Model against the exhausted operator algebra}]
   \label{conj:physics-sm-completeness-against-qou}
   \blockannot[spec]{conj:physics-sm-completeness-against-qou}{QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion}{meqou-annexes/appendix-standard-model/physics-sm-completeness-against-qou-question.md}
   \uses{prop:gauge-hecke-braid-three-faithful, thm:qou-operator-exhaustion-vs-physics-sm, thm:gqou-multiindex-transfer-and-quantum-pressure-unification, meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:aether-parameter, meqou-foundations:def:gauge-action-groupoid, conj:gauge-hecke-realization, conj:sm-gauge-truncation, prop:balanced-writhe-neutral-state-low-strands}
@@ -6017,7 +5873,7 @@ Flat low-energy infrared projection ($E \ll M_{H_2}(q_0)$, $\nabla q = 0$) & Mas
 
 \textbf{Master Structural Correspondence Across Braid Relations, Tetrahedral Operations, and $2 \times 2$ Transfer-Matrix Channels}
 
-Connecting Rows 1--27 of the 27-term Standard Model register and Rows 28--36 above across all twelve $G_{\mathrm{QOU}}^{\mathrm{local}}$ operator families assigns every term a braid/Hecke relation, a simplicial tetrahedral or Bring-handle operation, and a rank-$4$ $2 \times 2$ transfer-matrix / Kron--Schur channel. The table is an interpretive dictionary (\hyperref[rem:gqou-row-channel-dictionary]{row--channel dictionary}): the algebraic identities quoted in its cells are those of \hyperref[thm:gqou-multiindex-transfer-and-quantum-pressure-unification]{the multi-index, transfer-matrix, and quantum-pressure unification}, \hyperref[prop:two-port-transfer-channel-calculus]{the two-port transfer-channel calculus}, \hyperref[prop:tetrahedral-drift-sweedler-mean-and-euler-operator]{the tetrahedral drift, Sweedler-mean and Euler-operator proposition} and the results they cite, while the assignment of each family to a braid relation, a tetrahedral operation, and a transfer channel is a structural reading, not a proved correspondence:
+Connecting Rows 1--27 of the 27-term Standard Model register and Rows 28--36 above across all twelve $G_{\mathrm{QOU}}^{\mathrm{local}}$ operator families assigns every term a braid/Hecke relation, a simplicial tetrahedral or Bring-handle operation, and a rank-$4$ $2 \times 2$ transfer-matrix / Kron--Schur channel. The table is an interpretive dictionary (\hyperref[rem:gqou-row-channel-dictionary]{row--channel dictionary}): the algebraic identities quoted in its cells are those of \hyperref[thm:gqou-multiindex-transfer-and-quantum-pressure-unification]{the multi-index, transfer-matrix, and quantum-pressure unification}, \hyperref[prop:two-port-transfer-channel-calculus]{the two-port transfer-channel calculus}, the tetrahedral drift, Sweedler-mean and Euler-operator proposition and the results they cite, while the assignment of each family to a braid relation, a tetrahedral operation, and a transfer channel is a structural reading, not a proved correspondence:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}}
@@ -10221,35 +10077,7 @@ flowchart TD
   \item \textbf{Tier C — \texttt{QOU} categorical core ($2{,}349$ modules) and \texttt{QOU/\allowbreak{}Transcendental/\allowbreak{}} Archimedean comparison boundary ($402$ modules).} Pre-evaluation constructions over generic commutative rings \texttt{[Comm\allowbreak{}Ring R]} (\texttt{QOU/\allowbreak{}Core/\allowbreak{}}, \texttt{QOU/\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots/\allowbreak{}}, \texttt{QOU/\allowbreak{}Brings\allowbreak{}Surface/\allowbreak{}}, \texttt{QOU/\allowbreak{}Confinement/\allowbreak{}}, \texttt{QOU/\allowbreak{}Eightfold\allowbreak{}Way/\allowbreak{}}, \texttt{QOU/\allowbreak{}Nuclear/\allowbreak{}}, \texttt{QOU/\allowbreak{}Mass\allowbreak{}Theory/\allowbreak{}}, \texttt{QOU/\allowbreak{}Standard\allowbreak{}Model/\allowbreak{}}, \texttt{QOU/\allowbreak{}Fluid\allowbreak{}Dynamics/\allowbreak{}}, \texttt{QOU/\allowbreak{}Lifting\allowbreak{}Descent/\allowbreak{}}, \texttt{QOU/\allowbreak{}Information\allowbreak{}Theory/\allowbreak{}}, \texttt{QOU/\allowbreak{}Observations/\allowbreak{}}, \texttt{QOU/\allowbreak{}Gauss\allowbreak{}Manin/\allowbreak{}}) separated from real and complex analytic evaluations (\texttt{QOU/\allowbreak{}Transcendental/\allowbreak{}}) by an automated import boundary capping legacy real-importing modules outside \texttt{QOU/\allowbreak{}Transcendental/\allowbreak{}} at $\le 377$ ($0$ new additions permitted).
 \end{enumerate}
 
-\phantomsection\label{rem:commring-constructivist-trust-boundary}\begin{proposition}[{Step identities in the ground ring, and the bar image of the bare energy ratio}]
-  \label{prop:q-step-identities}
-  \blockannot[drafted]{prop:q-step-identities}{QOU.Core.QStepIdentities.q_step_identities}{meqou-annexes/appendix-formalisation-notes/q-step-identities.md}
-  \uses{rem:commring-constructivist-trust-boundary}
-Let $R$ be a commutative ring and $q \in R^\times$. Write $\Delta_+ = q - 1$, $\Delta_- = 1 - q^{-1}$, $\Delta_2 = \Delta_+\Delta_-$, $h = q - q^{-1}$ and $[2] = q + q^{-1}$. Then
-
-\begin{enumerate}
-  \item $\Delta_+ = q\,\Delta_-$ and $h = \Delta_+ + \Delta_-$;
-  \item $\Delta_+\allowbreak{} - \Delta_-\allowbreak{} = \Delta_+\allowbreak{}\Delta_-\allowbreak{} = [2] -\allowbreak{} 2$;
-  \item $h^2 = ([2] + 2)\,\Delta_2$.
-\end{enumerate}
-
-Under the bar involution $q \mapsto q^{-1}$, $\Delta_+ \mapsto -\Delta_-$, $\Delta_- \mapsto -\Delta_+$, $\Delta_2 \mapsto \Delta_2$ and $h \mapsto -h$.
-
-If moreover $q - 1 \in R^\times$, as in the ground ring of \hyperref[rem:commring-constructivist-trust-boundary]{the trust-boundary remark}, then
-\[
-\frac{\Delta_-}{\Delta_+^{2}} = \frac{1}{q(q-1)},
-\]
-and the bar image of this ratio is $-q^{3}$ times the ratio. In particular the ratio is not bar-invariant.
-\end{proposition}
-
-\begin{proof}[{Proof of the step identities}]
-  \label{prf:q-step-identities}
-  \blockannot[drafted]{prf:q-step-identities}{QOU.Core.QStepIdentities.q_step_identities}{meqou-annexes/appendix-formalisation-notes/q-step-identities-proof.md}
-  \uses{prop:q-step-identities}
-Each identity is a polynomial identity in $q$ and $q^{-1}$ modulo $q\,q^{-1} = 1$. For instance $\Delta_+\allowbreak{}\Delta_-\allowbreak{} = q -\allowbreak{} q\,q^{-1} -\allowbreak{} 1 +\allowbreak{} q^{-1} =\allowbreak{} [2] -\allowbreak{} 2$, and $([2]+\allowbreak{}2)([2]-\allowbreak{}2) =\allowbreak{} [2]^2 -\allowbreak{} 4 =\allowbreak{} q^2 -\allowbreak{} 2 +\allowbreak{} q^{-2} =\allowbreak{} h^2$. The bar laws follow by exchanging $q$ and $q^{-1}$. For the ratio, $1 - q^{-1} = q^{-1}(q-1)$, so $\Delta_-\allowbreak{}/\Delta_+\allowbreak{}^2 =\allowbreak{} q^{-1}(q-\allowbreak{}1)^{-1}$. Its bar image is $q/(q^{-1} - 1)$, and $q^{-1} - 1 = -q^{-1}(q-1)$ gives $q/(q^{-1}-\allowbreak{}1) =\allowbreak{} -q^{2}/(q-\allowbreak{}1) =\allowbreak{} -q^{3}\cdot q^{-1}(q-\allowbreak{}1)^{-1}$. At $q = 2$ over $\mathbb{Q}$, the ratio equals $1/2$ whereas its bar image equals $-4$, so the ratio is not bar-invariant.
-\end{proof}
-
-\phantomsection\label{rem:base-ring-normalisation-constraint}\begin{definition}[{Mass-side $\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$}]
+\phantomsection\label{rem:commring-constructivist-trust-boundary}\begin{definition}[{Mass-side $\S 4$ formalize-first gates as parametric Lean classes — anchor-stability, $q=1$ shadow, and direction sanity for linking-weight candidates $w(q)$}]
   \label{def:mass-side-kernel-formalize-first-gates}
   \blockannot[compiled]{def:mass-side-kernel-formalize-first-gates}{QOU.Mass.MassSideKernelFormalize.MassSideKernel}{meqou-annexes/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.md}
   \uses{meqou-standard-model:prop:q-beta-bar-even-kernel-invariant}
@@ -10278,7 +10106,7 @@ compound & $n$ & $\ell(\beta)$ & $\mathrm{pole}(\beta)$ & $\lambda^\star$ & $\al
 \end{adjustbox}
 \end{table}
 
-\section{Tier-A MathlibExt core upstreaming subgraphs}
+\phantomsection\label{rem:strong-cp-real-q-orientation-and-edm-bounds-comparison}\phantomsection\label{rem:hochschild-koszul-cohomology-deformation-exhaustion-comparison}\section{Tier-A MathlibExt core upstreaming subgraphs}
 \label{sec:lean-mathlib-upstreaming}
 \sectionannot{sec:lean-mathlib-upstreaming}
 \phantomsection\label{prose:intro-lean-mathlib-upstreaming}
@@ -10290,48 +10118,7 @@ General-purpose definitions and theorems that depend only on \texttt{Mathlib} li
 \phantomsection\label{prose:intro-lean-mathlib-dilog}
 Hyperbolic tetrahedron volumes and Chern--Simons regulators rely on the Clausen function $\mathrm{Cl}_2$, the complex dilogarithm $\mathrm{Li}_2$, and the single-valued Bloch--Wigner dilogarithm $D(z)$. Constructing these series together with Laurent-unit and polygonal-link helpers over \texttt{Mathlib} analysis primitives isolates the analytic boundary conditions from the algebraic Bloch-group quotient.
 
-\phantomsection\label{rem:three-substantive-mathlib-fillers}\begin{proposition}[{The five-term relation on the unit circle is the duplication formula of the Clausen function}]
-  \label{prop:cl2-pentagon-unit-circle}
-  \blockannot[compiled]{prop:cl2-pentagon-unit-circle}{QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq}{meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle.md}
-Let $\mathrm{Cl}_2(\theta) =\allowbreak{} \sum_{k \ge 1} \sin(k\theta)/k^2$ be the Clausen function, and consider the five arguments
-\[
-x, \qquad y, \qquad \frac{y}{x}, \qquad \frac{1 - x^{-1}}{1 - y^{-1}}, \qquad \frac{1 - x}{1 - y}
-\]
-of the five-term relation of the dilogarithm \cite{zagier1986}, with $x, y \in \mathbb{C} \setminus \{0, 1\}$ and $x \neq y$.
-
-\begin{enumerate}
-  \item All five lie on the unit circle if and only if $\vert x\vert  = 1$ and $y = x^{-1}$. They are then $x,\ x^{-1},\ x^{-2},\ -x^{-1},\ -x$, with $x^2 \neq 1$.
-  \item Let $c_0, \dots, c_4 \in \mathbb{R}$ be angles of these five points, and let $\theta = c_0$. Then
-\end{enumerate}
-\[
-\mathrm{Cl}_2(c_0) - \mathrm{Cl}_2(c_1) + \mathrm{Cl}_2(c_2) - \mathrm{Cl}_2(c_3) + \mathrm{Cl}_2(c_4) \;=\; 2\,\mathrm{Cl}_2(\theta) - 2\,\mathrm{Cl}_2(\pi - \theta) - \mathrm{Cl}_2(2\theta) .
-\]
-
-So the five-term relation on the unit circle is the duplication formula $\mathrm{Cl}_2(2\theta) =\allowbreak{} 2\,\mathrm{Cl}_2(\theta) -\allowbreak{} 2\,\mathrm{Cl}_2(\pi -\allowbreak{} \theta)$, a relation in one angle and not in two or three. The two-parameter relation needs points off the circle and the Bloch–Wigner function.
-\end{proposition}
-
-\begin{proof}[{Proof: the five-term relation on the unit circle is the duplication formula}]
-  \label{prf:cl2-pentagon-unit-circle}
-  \blockannot[drafted]{prf:cl2-pentagon-unit-circle}{}{meqou-annexes/appendix-formalisation-notes/cl2-pentagon-unit-circle-proof.md}
-  \uses{prop:cl2-pentagon-unit-circle}
-\textbf{Item 1.} Let all five points lie on the circle. Then $\vert x\vert  = \vert y\vert  = 1$, and the last point gives $\vert 1 -\allowbreak{} x\vert  =\allowbreak{} \vert 1 -\allowbreak{} y\vert $. For $\vert z\vert  = 1$ one has $\vert 1 -\allowbreak{} z\vert ^2 =\allowbreak{} (1 -\allowbreak{} z)(1 -\allowbreak{} z^{-1}) =\allowbreak{} 2 -\allowbreak{} z -\allowbreak{} z^{-1}$. So $x + x^{-1} = y + y^{-1}$. Multiplying by $xy$ turns this into
-\[
-(x - y)(xy - 1) = 0 .
-\]
-Geometrically, two points of the circle at the same distance from $1$ are equal or conjugate. Since $x \neq y$, it follows that $y = x^{-1}$, and $x^2 \neq 1$. The third point is $x^{-2}$. The last two are
-\[
-\frac{1 - x^{-1}}{1 - x} = -x^{-1}, \qquad \frac{1 - x}{1 - x^{-1}} = -x .
-\]
-Conversely, these five points lie on the circle if $x$ does.
-
-\textbf{Item 2.} The function $\mathrm{Cl}_2$ has period $2\pi$, so its value depends only on the point of the circle, and it is odd. By item 1 the five points have the angles $\theta$, $-\theta$, $-2\theta$, $\pi - \theta$ and $\theta - \pi$. The five terms of the sum are therefore
-\[
-\mathrm{Cl}_2(\theta), \quad +\mathrm{Cl}_2(\theta), \quad -\mathrm{Cl}_2(2\theta), \quad -\mathrm{Cl}_2(\pi - \theta), \quad -\mathrm{Cl}_2(\pi - \theta),
-\]
-and they add up to the right-hand side.
-\end{proof}
-
-\phantomsection\label{rem:clausen-function-mathlib-filler}\begin{table}[htbp]
+\phantomsection\label{rem:three-substantive-mathlib-fillers}\phantomsection\label{rem:clausen-function-mathlib-filler}\begin{table}[htbp]
   \centering
   \caption{Table 1 from rem:clausen-function-mathlib-filler}
   \label{tbl:clausen-function-mathlib-filler-table1-data}
@@ -10486,51 +10273,11 @@ Faddeev-Kashaev uniform Tauberian for \texttt{complex\allowbreak{}Li\allowbreak{
 \label{sec:lean-mathlib-bloch-pentagon}
 \sectionannot{sec:lean-mathlib-bloch-pentagon}
 \phantomsection\label{prose:intro-lean-mathlib-bloch-pentagon}
-Quotienting the free abelian group on punctured-line generators $F \setminus \{0, 1\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\mathcal{P}(F)$ in Lean 4. Alongside it sit Type-B folded crystal combinatorics and six self-contained \texttt{Mathlib\allowbreak{}Ext} algebraic and homological subgraphs.
-
-\begin{proposition}[{Concrete construction of the pre-Bloch group $\mathcal{P}(F)$ as the free abelian quotient by the pentagon subgroup (closes substantive Mathlib gap 1)}]
-  \label{prop:bloch-group-quotient-construction}
-  \blockannot[compiled]{prop:bloch-group-quotient-construction}{QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction}{meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction.md}
-The pre-Bloch group $\mathcal{P}(F)$ of a field \texttt{F}, in Suslin's sense, admits a concrete Lean construction, named \texttt{Bloch\allowbreak{}Group F} in Lean, as the quotient
-\[
-  \mathcal{P}(F) \;:=\; \mathrm{FreeAbelianGroup}\bigl(\mathrm{PreBlochElement}\,F\bigr)
-            \;\big/\; \mathrm{pentagonSubgroup},
-\]
-where \texttt{Pre\allowbreak{}Bloch\allowbreak{}Element F} carries the pre-Bloch elements (\texttt{val ≠ 0} and \texttt{val ≠ 1}) and \texttt{pentagon\allowbreak{}Subgroup} is the \texttt{Add\allowbreak{}Subgroup.\allowbreak{}closure} of the constrained five-term Suslin--Rogers pentagon generators (\texttt{valid\allowbreak{}Pentagon\allowbreak{}Relation\allowbreak{}Generators}). The quotient inherits an \texttt{Add\allowbreak{}Comm\allowbreak{}Group} structure from \texttt{Quotient\allowbreak{}Add\allowbreak{}Group} in Mathlib, carries the canonical additive projection \texttt{quot :\allowbreak{} Pre\allowbreak{}Bloch\allowbreak{}Group F →+ Bloch\allowbreak{}Group F}, satisfies the quotient universal property (\texttt{quot\_\allowbreak{}universal\_\allowbreak{}property}), and annihilates every constrained Rogers generator (\texttt{quot\_\allowbreak{}rogers\allowbreak{}Generator\_\allowbreak{}eq\_\allowbreak{}zero}). The Bloch group $B(F)$ proper is the kernel of $\mathcal{P}(F) \to\allowbreak{} \Lambda^2 F^{\times}$, $[z] \mapsto z \wedge (1 - z)$ \cite{suslin1991}; this quotient is its ambient group, not $B(F)$ itself.
-
-See \hyperref[tbl:bloch-group-quotient-construction-table-data]{Table} for the Lean structure.
-
-Restricting from arbitrary five-tuples (\texttt{Pentagon\allowbreak{}Shape F}) to \texttt{Rogers\allowbreak{}Pair F} ($(x, y) \in (F \setminus \{0, 1\})^2$ with $x \neq y$) enforces Suslin's five-term shape relations:
-\[
-  e_3 \;=\; y / x, \qquad
-  e_4 \;=\; (1 - x^{-1})/(1 - y^{-1}), \qquad
-  e_5 \;=\; (1 - x)/(1 - y),
-\]
-with domain-validity proofs (\texttt{Rogers\allowbreak{}Pair.\allowbreak{}shape₃}, \texttt{Rogers\allowbreak{}Pair.\allowbreak{}shape₄}, \texttt{Rogers\allowbreak{}Pair.\allowbreak{}shape₅}) establishing $e_i \notin \{0, 1\}$ over every \texttt{[Field F]}. Connecting \texttt{Bloch\allowbreak{}Group F} (that is, $\mathcal{P}(F)$) to the analytic class \texttt{Has\allowbreak{}Bloch\allowbreak{}Group ℝ} additionally couples \texttt{pentagon\allowbreak{}Subgroup} to the Bloch--Wigner regulator homomorphism $D \colon B(\mathbb{C}) \to\allowbreak{} \mathbb{R}$ and Borel--Suslin kernel torsion (borel1974, suslin1991).
-
-\textbf{Archimedean specialisation.} The generic $\mathrm{BlochGroup}[\mathrm{Field}\ F]$ construction instantiates the pentagon and Bloch-group relation at $\mathbb{R}$.
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified) of the quotient construction of the Bloch group}]
-  \label{prf:bloch-group-quotient-construction}
-  \blockannot[drafted]{prf:bloch-group-quotient-construction}{}{meqou-annexes/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md}
-  \uses{prop:bloch-group-quotient-construction}
-The construction is a presentation by generators and relations, so there are two things to check: that the relations are well-formed elements of the free group, and that the general facts about quotients of abelian groups deliver the structure claimed.
-
-\emph{The relations are well-formed.} The generators of $\mathrm{FreeAbelianGroup}(\mathrm{PreBlochElement}\,F)$ are symbols $[z]$ with $z \in F \setminus \{0, 1\}$, the arguments at which the dilogarithm relations are defined. A Rogers pair is $(x, y)$ with $x, y \in F \setminus \{0, 1\}$ and $x \ne y$, and its five-term element is
-\[
-  [x] - [y] + [y/x] - \Bigl[\tfrac{1 - x^{-1}}{1 - y^{-1}}\Bigr] + \Bigl[\tfrac{1 - x}{1 - y}\Bigr],
-\]
-the five-term relation of Bloch and Suslin \cite{bloch2000, suslin1991}. For this to be an element of the free group, each of the three derived arguments must be defined and lie outside $\{0, 1\}$, and each follows from the three conditions on the pair. The quotient $y/x$ is non-zero because $x$ and $y$ are, and differs from $1$ because $x \ne y$. In $(1-x)/(1-y)$ the denominator is non-zero because $y \ne 1$, the numerator because $x \ne 1$, and the ratio equals $1$ only if $x = y$. In $(1 - x^{-1})/(1 - y^{-1})$ the same argument applies to $x^{-1}$ and $y^{-1}$, which are $\ne 1$ and distinct. So the hypotheses on a Rogers pair are exactly what is needed for the five-term element to exist, and no degenerate tuple (for instance one with repeated entries that would collapse the relation to a single generator) is admitted.
-
-\emph{The quotient has the claimed structure.} Let $R$ be the subgroup generated by all five-term elements. A subgroup of an abelian group is normal, so $\mathrm{FreeAbelianGroup}(\mathrm{PreBlochElement}\,F)/R$ is an abelian group and the projection $[z] \mapsto [z] + R$ is an additive homomorphism. Each five-term element lies in $R$, so it projects to $0$; this is the statement that the five-term relation holds in the quotient. The universal property is the standard one for quotients: a homomorphism $f$ to an abelian group $G$ that vanishes on $R$ factors through the projection, and the factorisation is unique because the projection is surjective. Since $R$ is generated by the five-term elements, it is enough that $f$ vanish on those, which is how one checks in practice that a function such as the Bloch--Wigner dilogarithm descends to the quotient. The relations are not vacuous: $(x, y) = (2, 3)$ is a Rogers pair in any field of characteristic zero, with derived arguments $3/2$, $3/4$, $1/2$.
-
-The group obtained this way is Suslin's pre-Bloch group $\mathcal{P}(F)$, as the statement says; the Bloch group proper is cut out of it as the kernel of $[z] \mapsto z \wedge (1 - z)$ and needs no further relations \cite{suslin1991}. The Lean file for this block proves everything above without \texttt{sorry}: the validity of the three derived arguments, the abelian quotient, the projection lemmas, the universal property and the vanishing of every five-term element. The declaration named as the result's Lean reference, \texttt{bloch\_\allowbreak{}group\_\allowbreak{}quotient\_\allowbreak{}construction}, bundles the surjectivity of the projection, the vanishing of every five-term element and the universal property. Coupling the quotient to the Bloch--Wigner regulator over $\mathbb{R}$ is not part of this proof.
-\end{proof}
+Quotienting the free abelian group on punctured-line generators $F \setminus \{0, 1\}$ by Suslin's five-term pentagon subgroup produces a concrete pre-Bloch carrier $\mathcal{P}(F)$ in Lean 4 (concrete presentation of the pre-Bloch group), paired with the weight-two $\mathrm{Li}_{1,1}$ depth reduction proved in Volume 0. Alongside them sit the Lean structure table below, Type-B folded crystal combinatorics, and six self-contained \texttt{Mathlib\allowbreak{}Ext} algebraic and homological subgraphs.
 
 \begin{table}[htbp]
   \centering
-  \caption{Data table from prop:bloch-group-quotient-construction}
+  \caption{Data table from prop:pre-bloch-pentagon-quotient}
   \label{tbl:bloch-group-quotient-construction-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.472\linewidth}>{\raggedright\arraybackslash}p{0.472\linewidth}}
@@ -10549,89 +10296,6 @@ Definition / theorem & Content \\
 \end{tabular}
 \end{adjustbox}
 \end{table}
-
-\begin{proposition}[{Weight-2 depth reduction of $\mathrm{Li}_{1,1}$}]
-  \label{prop:li11-depth-reduction}
-  \blockannot[compiled]{prop:li11-depth-reduction}{QOU.Li11DepthReduction.li11_depth_reduction_full}{meqou-annexes/appendix-formalisation-notes/li11-depth-reduction.md}
-  \uses{prop:bloch-group-quotient-construction}
-\emph{Use Goncharov's convention $\mathrm{Li}_{1,1}(x, y) =\allowbreak{} \sum_{0 < m < n} x^m y^n/(mn)$, with the first argument on the smaller index, and let $\mathrm{Li}_2$ be the principal branch of the dilogarithm on $\mathbb{C} \setminus [1, \infty)$.}
-
-\begin{enumerate}
-  \item \emph{For complex $x$, $y$ with $\vert y\vert  < 1$ and $\vert xy\vert  < 1$, none of the three arguments below lies on the cut, and}
-\end{enumerate}
-\[
-  \mathrm{Li}_{1,1}(x, y) \;=\; \mathrm{Li}_2\Bigl(\frac{y(x-1)}{1-y}\Bigr) - \mathrm{Li}_2\Bigl(\frac{y}{y-1}\Bigr) - \mathrm{Li}_2(xy).
-\]
-\emph{For $x \neq 0, 1$ the total differential of $\mathrm{Li}_{1,1}$ is}
-\[
-  d\,\mathrm{Li}_{1,1} = \log(1-y)\,d\log(1-x) + \log(1-xy)\bigl(d\log x - d\log(1-x)\bigr) + \log(1-xy)\,d\log(1-y).
-\]
-
-\begin{enumerate}
-  \item \emph{The same identity holds for formal power series in $y$ over any commutative $\mathbb{Q}$-algebra $A$ and any $x \in A$, with $\frac{1}{1-y} = \sum_n y^n$.}
-  \item \emph{Let $R$ be a commutative ring in which $x$, $y$, $1-x$, $1-y$ and $1-xy$ are units. Write $\delta[u] = u \wedge (1-u)$ for the Dehn–Suslin map into $R^\times \wedge_{\mathbb{Z}} R^\times$, and}
-\end{enumerate}
-\[
-  S(x,y) = (1-y)\wedge(1-x) + (1-xy)\wedge x - (1-xy)\wedge(1-x) + (1-xy)\wedge(1-y).
-\]
-\emph{Then}
-\[
-  \delta\Bigl[\tfrac{y(x-1)}{1-y}\Bigr] - \delta\Bigl[\tfrac{y}{y-1}\Bigr] - \delta[xy]
-  \;=\; S(x,y) + (-1)\wedge(1-xy),
-\]
-\emph{and $2\cdot\bigl((-1)\wedge(1-\allowbreak{}xy)\bigr) =\allowbreak{} 0$, so the identity is exact in $R^\times \wedge R^\times \otimes \mathbb{Q}$.}
-
-The first identity is the classical weight-$2$ depth reduction \cite[§1.1, §3.1]{gangl2016-weight4}: it expresses the depth-$2$ function through the classical dilogarithm. The convention matters: with the arguments of $\mathrm{Li}_{1,1}$ in the other order the formula is false. The first two arguments can lie outside the unit disc, where the series of $\mathrm{Li}_2$ diverges, so there the branch is needed.
-
-Item 3 is the symbol of item 1. The four terms of $S(x, y)$ are the four terms of the total differential, each $\log a\, d\log b$ read as $a \wedge b$, so $S(x,y)$ is the alternating symbol of $\mathrm{Li}_{1,1}(x,y)$, as $\delta[u]$ is the alternating symbol of $\mathrm{Li}_2(u)$. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\mathrm{Li}_{1,1}$, of the classical fact that multiple polylogarithms of weight $2$ are combinations of values of $\mathrm{Li}_2$ and products of logarithms. The space of the values of $\mathrm{Li}_2$ modulo products is described \hyperref[prop:depth-2-identification-bloch-suslin]{in the section on depth two}.
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified) of the symbol-level Li\_\{1,1\} reduction}]
-  \label{prf:li11-depth-reduction}
-  \blockannot[drafted]{prf:li11-depth-reduction}{}{meqou-annexes/appendix-formalisation-notes/li11-depth-reduction-proof.md}
-  \uses{prop:li11-depth-reduction}
-All three items rest on the same three complements. With $f_1 = y(x-1)/(1-y)$, $f_2 = y/(y-1)$ and $f_3 = xy$,
-\[
-  1 - f_1 = \frac{1-xy}{1-y}, \qquad 1 - f_2 = \frac{1}{1-y}, \qquad 1 - f_3 = 1 - xy .
-\]
-
-\emph{Item 1, the derivative in $y$.} Let $\vert y\vert  < 1$ and $\vert xy\vert  < 1$. Near such a $y$ the series converges uniformly, so it can be differentiated term by term:
-\[
-  \partial_y \mathrm{Li}_{1,1}(x, y) = \sum_{n \geq 1} \Bigl(\sum_{0 < m < n} \frac{x^m}{m}\Bigr) y^{n-1}
-  = \Bigl(\sum_{j \geq 0} y^j\Bigr)\Bigl(\sum_{m \geq 1} \frac{(xy)^m}{m}\Bigr) = -\frac{\log(1-xy)}{1-y},
-\]
-because the inner sum collects every pair $(j, m)$ with $j + m = n - 1$.
-
-\emph{Item 1, the identity.} The numbers $1 - y$ and $1 - xy$ have positive real part. So the arguments of two such numbers differ by less than $\pi$, their quotient is never a negative real number or $0$, and the logarithm of the quotient is the difference of the logarithms. Hence no $f_i$ lies on the cut, and the right side is a differentiable function of $y$ on the convex set $\vert y\vert  < 1$, $\vert xy\vert  < 1$. Its derivative follows from $\mathrm{Li}_2'(u) = -\log(1-u)/u$. Since $f_1'/f_1 =\allowbreak{} f_2'/f_2 =\allowbreak{} \frac{1}{y(1-y)}$ and $f_3'/f_3 = \frac1y$, it is
-\[
-  -\frac{\log(1-xy) - \log(1-y)}{y(1-y)} - \frac{\log(1-y)}{y(1-y)} + \frac{\log(1-xy)}{y} = -\frac{\log(1-xy)}{1-y} .
-\]
-At $y = 0$, where these quotients are not defined, $\mathrm{Li}_2'(0) = 1$ gives $(x-1) + 1 - x = 0$, the same value. Both sides of the identity vanish at $y = 0$ and have the same derivative, so they agree.
-
-\emph{Item 1, the total differential.} The $y$-derivative above is the coefficient of $dy$. For the coefficient of $dx$, differentiate the identity in $x$. Here $f_2$ does not depend on $x$, and $\partial_x f_1/f_1 = \frac{1}{x-1}$, $\partial_x f_3/f_3 = \frac1x$, so
-\[
-  \partial_x \mathrm{Li}_{1,1} = \frac{\log(1-xy) - \log(1-y)}{1-x} + \frac{\log(1-xy)}{x},
-\]
-which is the coefficient of $dx$ in the stated formula.
-
-\emph{Item 2.} Compare the coefficients of $y^n$. For a constant $a$, the series $\mathrm{Li}_2(ay/(1-y))$ has the coefficient $\sum_k \binom{n-1}{k-1}\frac{a^k}{k^2} =\allowbreak{} \frac1n \sum_k \binom nk \frac{a^k}{k}$. After multiplication by $n$ the claim becomes, with $a = x - 1$,
-\[
-  \sum_{k=1}^{n} \binom nk\, \frac{a^k - (-1)^k}{k} \;=\; \sum_{m=1}^{n} \frac{(1+a)^m}{m},
-\]
-where the term $m = n$ on the right is the contribution of $\mathrm{Li}_2(xy)$. This is an induction on $n$. By Pascal's rule and $\binom{n}{k-1}\frac1k = \frac{1}{n+1}\binom{n+1}{k}$, the left side grows by $\frac{1}{n+1}\sum_k \binom{n+1}{k}\bigl(a^k -\allowbreak{} (-1)^k\bigr)$, which is $\frac{(1+a)^{n+1}}{n+1}$ by the binomial theorem, since $(1-1)^{n+1} = 0$. The right side grows by the same amount.
-
-\emph{Item 3, the three arguments as units.} The whole computation happens in the free abelian group generated by $x$, $y$, $1-x$, $1-y$, $1-xy$ and $-1$, so first write each argument $f$ and its complement $1-f$ as products of these:
-
-\begin{itemize}
-  \item $f_1 =\allowbreak{} y(x-\allowbreak{}1)/(1-\allowbreak{}y) =\allowbreak{} (-1)\cdot y\cdot(1-\allowbreak{}x)\cdot(1-\allowbreak{}y)^{-1}$, and $1 - f_1 = (1-xy)(1-y)^{-1}$, because $1 - y + y - xy = 1 - xy$;
-  \item $f_2 =\allowbreak{} y/(y-\allowbreak{}1) =\allowbreak{} (-1)\cdot y\cdot(1-\allowbreak{}y)^{-1}$, and $1 - f_2 = (1-y)^{-1}$;
-  \item $f_3 = xy$, and $1 - f_3 = 1 - xy$.
-\end{itemize}
-
-These are the only ring identities used, and each is one line of arithmetic with the given units.
-
-\emph{Item 3, the wedge computation.} Expand each $\delta[f_i] = f_i \wedge (1-f_i)$ bilinearly in the basis above, using $a\wedge a = 0$ and $b\wedge a = -a\wedge b$. Most terms cancel between $\delta[f_1]$, $-\delta[f_2]$ and $-\delta[f_3]$: every term involving $y\wedge(1-y)$, $y\wedge(1-xy)$ or $(-1)\wedge(1-y)$ appears twice with opposite signs. What survives is $S(x,y)$, plus the single term $(-1)\wedge(1-xy)$ that comes from the sign of $f_1$. That leftover is $2$-torsion: $2\cdot\bigl((-1)\wedge z\bigr) =\allowbreak{} (-1)^2 \wedge z =\allowbreak{} 1 \wedge z =\allowbreak{} 0$.
-\end{proof}
 
 \begin{table}[htbp]
   \centering
@@ -11798,7 +11462,19 @@ Associative composition laws with identity and inverses capture discrete and con
 \phantomsection\label{prose:intro-glossary-std-linear}
 Modules and vector spaces over rings or fields support linear maps, tensor products, dual pairings, determinants, and spectral decompositions of endomorphisms. Bilinear forms, inner products, and representation-theoretic irreducibility govern trace invariants, Gram radicals, and semidefinite positivity cones.
 
-\phantomsection\label{rem:glossary-vector-space}\phantomsection\label{rem:glossary-linear-map}\phantomsection\label{rem:glossary-tensor-product}\phantomsection\label{rem:glossary-matrix}\phantomsection\label{rem:glossary-determinant}\phantomsection\label{rem:glossary-eigenvalue}\phantomsection\label{rem:glossary-positive-semidefinite}\phantomsection\label{rem:glossary-representation}\phantomsection\label{rem:glossary-inner-product-space}\phantomsection\label{rem:glossary-hilbert-space}\section{Glossary of standard terms: combinatorics and number theory}
+\phantomsection\label{rem:glossary-vector-space}\phantomsection\label{rem:glossary-linear-map}\phantomsection\label{rem:glossary-tensor-product}\begin{remark}[{Matrix}]
+  \label{rem:glossary-matrix}
+  \blockannot[drafted]{rem:glossary-matrix}{}{meqou-annexes/notation/glossary-matrix.md}
+\textbf{\defterm{matrix}{Matrix}.} A matrix with rows indexed by $m$ and columns indexed by $n$ over $\alpha$ is a function $m \times n \to \alpha$, $(i, j) \mapsto A_{ij}$.
+\end{remark}
+
+\begin{remark}[{Determinant}]
+  \label{rem:glossary-determinant}
+  \blockannot[drafted]{rem:glossary-determinant}{}{meqou-annexes/notation/glossary-determinant.md}
+\textbf{\defterm{determinant}{Determinant}.} The determinant of a square matrix $A$ over a commutative ring is $\det A =\allowbreak{} \sum_{\sigma} \operatorname{sgn}(\sigma) \prod_i A_{\sigma(i), i}$, the sum over all permutations $\sigma$ of the index set.
+\end{remark}
+
+\phantomsection\label{rem:glossary-eigenvalue}\phantomsection\label{rem:glossary-positive-semidefinite}\phantomsection\label{rem:glossary-representation}\phantomsection\label{rem:glossary-inner-product-space}\phantomsection\label{rem:glossary-hilbert-space}\section{Glossary of standard terms: combinatorics and number theory}
 \label{sec:glossary-std-numbers}
 \sectionannot{sec:glossary-std-numbers}
 \phantomsection\label{prose:intro-glossary-std-numbers}
@@ -11816,7 +11492,14 @@ Categories, functors, and natural transformations organize mathematical structur
 \textbf{\defterm{cochain-complex}{Cochain complex}.} A cochain complex is a sequence of objects $C^n$ with morphisms $d^n \colon C^n \to C^{n+1}$ such that $d^{n+1} \circ d^n = 0$.
 \end{remark}
 
-\phantomsection\label{rem:glossary-cohomology}\phantomsection\label{rem:glossary-spectral-sequence}\begin{remark}[{Exact sequence}]
+\begin{remark}[{Cohomology}]
+  \label{rem:glossary-cohomology}
+  \blockannot[drafted]{rem:glossary-cohomology}{}{meqou-annexes/notation/glossary-cohomology.md}
+  \uses{rem:glossary-cochain-complex}
+\textbf{\defterm{cohomology}{Cohomology}.} For a \refterm{cochain-complex}{cochain complex} $(C^\bullet, d)$ the $n$-th cohomology is $H^n =\allowbreak{} \ker d^n / \operatorname{im} d^{n-1}$. The cohomology of a space is that of a cochain complex built from it (singular or de Rham cochains); for a compact Riemann surface of genus $g$, $H^1$ has dimension $2g$ \cite{hatcher2002}.
+\end{remark}
+
+\phantomsection\label{rem:glossary-spectral-sequence}\begin{remark}[{Exact sequence}]
   \label{rem:glossary-exact-sequence}
   \blockannot[drafted]{rem:glossary-exact-sequence}{}{meqou-annexes/notation/glossary-exact-sequence.md}
 \textbf{\defterm{exact-sequence}{Exact sequence}.} A sequence $A \xrightarrow{f} B \xrightarrow{g} C$ with $g \circ f = 0$ is an exact sequence at $B$ when the image of $f$ equals the kernel of $g$, that is, when its homology at $B$ vanishes.
@@ -12532,7 +12215,7 @@ prop & A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamil
 prop & A fixed-width trace costs linear time, not $3^c$ & Ch 31 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.WordEvalCost/QOU.Information.WordEval.bounded_width_trace_cost}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}Word\allowbreak{}Eval.\allowbreak{}bounded\_\allowbreak{}width\_\allowbreak{}trace\_\allowbreak{}cost}} \\
 prop & A flat twist cannot remove the undamped modes on a surface of negative Euler characteristic & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.TwistedHarmonicBound/QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Twisted\allowbreak{}Harmonic.\allowbreak{}bring\_\allowbreak{}twisted\_\allowbreak{}H1\_\allowbreak{}pos}} \\
 prop & A frame-independent reading sees only the average of a varying parameter & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.PreTranscription.T2VaryingParameterReading/QOU.PreTranscription.T2VaryingParameterReading.varying_parameter_reading}{\texttt{QOU.\allowbreak{}Pre\allowbreak{}Transcription.\allowbreak{}T2\allowbreak{}Varying\allowbreak{}Parameter\allowbreak{}Reading.\allowbreak{}varying\_\allowbreak{}parameter\_\allowbreak{}reading}} \\
-\hyperref[prop:scalar-does-not-remove-full-twist]{prop} & A framing scalar does not remove the full twist & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Majorana\allowbreak{}Writhe\allowbreak{}Does\allowbreak{}Not\allowbreak{}Remove\allowbreak{}Full\allowbreak{}Twist.\allowbreak{}no\_\allowbreak{}scalar\_\allowbreak{}removes\_\allowbreak{}full\_\allowbreak{}twist} \\
+prop & A framing scalar cannot remove the two-strand full twist unless $q^4 = 1$ & Ch 2 & \texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Majorana\allowbreak{}Writhe\allowbreak{}Does\allowbreak{}Not\allowbreak{}Remove\allowbreak{}Full\allowbreak{}Twist.\allowbreak{}no\_\allowbreak{}scalar\_\allowbreak{}removes\_\allowbreak{}full\_\allowbreak{}twist} \\
 prop & A function coupled to the scalar curvature supplies no fibre source & Ch 28 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/GravitySpacetime.ScalarCurvatureCouplingNoSource/QOU.GravitySpacetime.ScalarCurvatureCoupling.fieldEquation_iff}{\texttt{QOU.\allowbreak{}Gravity\allowbreak{}Spacetime.\allowbreak{}Scalar\allowbreak{}Curvature\allowbreak{}Coupling.\allowbreak{}field\allowbreak{}Equation\_\allowbreak{}iff}} \\
 \hyperref[prop:haploid-aether-q-system]{prop} & A haploid aether in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.OperatorAlgebra.HaploidAetherQSystemUqRep/QOU.OperatorAlgebra.haploid_exists_isStandardQSystem_uqRep}{\texttt{QOU.\allowbreak{}Operator\allowbreak{}Algebra.\allowbreak{}haploid\_\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Standard\allowbreak{}QSystem\_\allowbreak{}uq\allowbreak{}Rep}} \\
 prop & A Hecke self-braiding gives the relations of $H_3(q)$, with $q$ in a quadratic extension of the vacuum ring & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.HeckeRelationsFromBraiding/QOU.StandardModel.HeckeRelationsFromBraiding.hecke_relations_from_braiding}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Hecke\allowbreak{}Relations\allowbreak{}From\allowbreak{}Braiding.\allowbreak{}hecke\_\allowbreak{}relations\_\allowbreak{}from\_\allowbreak{}braiding}} \\
@@ -12746,7 +12429,7 @@ prop & Complete flags fixed by a nilpotent matrix & Ch 23 & \href{https://litlfr
 prop & Completeness of torus knots embeddable in the Bring's surface & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.TorusEmbeddableComplete/QOU.Archimedean.torus_embeddable_iff}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}torus\_\allowbreak{}embeddable\_\allowbreak{}iff}} \\
 prop & Complexified Cartan scaling, the modular-double tetrahedron, and the algebraic Milnor--Wood bound on Bring's surface & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge/QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.complexified_cartan_statement}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Complexified\allowbreak{}Cartan\allowbreak{}Modular\allowbreak{}Double\allowbreak{}Hitchin\allowbreak{}Bridge.\allowbreak{}complexified\_\allowbreak{}cartan\_\allowbreak{}statement}} \\
 prop & Compound formation thresholds, mirror branching equality, and proper three-edge-colouring stability gaps & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CollisionFusionBondGaps/QOU.Confinement.collision_fusion_bond_gaps}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}collision\_\allowbreak{}fusion\_\allowbreak{}bond\_\allowbreak{}gaps}} \\
-\hyperref[prop:bloch-group-quotient-construction]{prop} & Concrete construction of the pre-Bloch group $\mathcal{P}(F)$ as the free abelian quotient by the pentagon subgroup (closes substantive Mathlib gap 1) & Formal Verification Architecture, MathlibExt, and Reservoir Libraries & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.BlochGroupQuotientConstruction/QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Bloch\allowbreak{}Quotient.\allowbreak{}bloch\_\allowbreak{}group\_\allowbreak{}quotient\_\allowbreak{}construction}} \\
+prop & Concrete presentation of the pre-Bloch group $\mathcal{P}(F)$ by Suslin--Rogers pentagon relations & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.BlochGroupQuotientConstruction/QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Bloch\allowbreak{}Quotient.\allowbreak{}bloch\_\allowbreak{}group\_\allowbreak{}quotient\_\allowbreak{}construction}} \\
 prop & Conditional on canonical Markov weights: $\Delta\mathrm{tr}_M^{\text{can}}(q)$ factors $(q^2 - 1)$ & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.QbetaDeltaTauCanonicalConditionalQ2Minus1Factor/QOU.BraidKnot.delta_tau_M_canonical_eq_factor}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}delta\_\allowbreak{}tau\_\allowbreak{}M\_\allowbreak{}canonical\_\allowbreak{}eq\_\allowbreak{}factor}} \\
 prop & Conditions that do not single out the value of the viscosity & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.ViscosityRegularityRoutes/QOU.FluidDynamics.ViscosityRoutes.viscosity_half_not_forced}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Viscosity\allowbreak{}Routes.\allowbreak{}viscosity\_\allowbreak{}half\_\allowbreak{}not\_\allowbreak{}forced}} \\
 prop & Confined knot binding mechanism: character ratio decomposition per jet level & Ch 22 & \texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}confined\_\allowbreak{}knot\_\allowbreak{}binding} \\
@@ -12852,7 +12535,7 @@ prop & Every tensor-tower summand is detected by a knotted braid closure & Ch 7 
 prop & Every torus link has simplicial volume zero & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.BraidVolume.TorusLinks/QOU.LinkCarrier.volume_torus}{\texttt{QOU.\allowbreak{}Link\allowbreak{}Carrier.\allowbreak{}volume\_\allowbreak{}torus}} \\
 prop & Exact factorization of the branching Q-value & Ch 25 & \texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}branching\_\allowbreak{}qvalue\_\allowbreak{}factorization} \\
 prop & Exact splitting for every cycle forces proportional pieces & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MassEqualityRigidity/QOU.Torsion.MassEqualityRigidity.mass_equality_rigidity}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Mass\allowbreak{}Equality\allowbreak{}Rigidity.\allowbreak{}mass\_\allowbreak{}equality\_\allowbreak{}rigidity}} \\
-\hyperref[prop:exchange-from-trace-action]{prop} & Exchange in a trace action: one factor for like pairs means equal weights & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Exchange\allowbreak{}From\allowbreak{}Trace\allowbreak{}Action.\allowbreak{}exchange\_\allowbreak{}from\_\allowbreak{}trace\_\allowbreak{}action} \\
+prop & Quadratic exchange in a weighted trace action: equal channel exponents force equal block weights & Ch 2 & \texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Exchange\allowbreak{}From\allowbreak{}Trace\allowbreak{}Action.\allowbreak{}exchange\_\allowbreak{}from\_\allowbreak{}trace\_\allowbreak{}action} \\
 prop & Existence and uniqueness of the $q$-logarithm as the inverse series of $\exp_q$ & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/DynamicsOfTheVacuum.QLogarithmExists/QOU.QLogarithm.log_exists_unique}{\texttt{QOU.\allowbreak{}QLogarithm.\allowbreak{}log\_\allowbreak{}exists\_\allowbreak{}unique}} \\
 prop & Existence and Uniqueness of the Vacuum State & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/LiftingAndDescent.VacuumState/QOU.Torsion.UnitCounitTower.vacuum_state_exists_unique}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Unit\allowbreak{}Counit\allowbreak{}Tower.\allowbreak{}vacuum\_\allowbreak{}state\_\allowbreak{}exists\_\allowbreak{}unique}} \\
 prop & Existence and universality of the universal first-order calculus & Ch 2 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.CategoricalConnectionExistsBraided/QOU.CategoricalConnection.UniversalCalculus.universal_calculus}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Connection.\allowbreak{}Universal\allowbreak{}Calculus.\allowbreak{}universal\_\allowbreak{}calculus}} \\
@@ -13291,7 +12974,7 @@ prop & Standard basis words have infinite curvature rank & Ch 22 & \href{https:/
 prop & States on the $K_0$-valued binding cost, classified by their forcing axiom & Ch 24 & \texttt{QOU.\allowbreak{}MTower.\allowbreak{}Suq\allowbreak{}States.\allowbreak{}multiplicative\_\allowbreak{}state\_\allowbreak{}forced} \\
 prop & Steinberg factorisation of quantum integers & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QCalculus.SteinbergFactorisation/QCalculus.SteinbergFactorisation.steinberg_factorisation_every_item}{\texttt{QCalculus.\allowbreak{}Steinberg\allowbreak{}Factorisation.\allowbreak{}steinberg\_\allowbreak{}factorisation\_\allowbreak{}every\_\allowbreak{}item}} \\
 prop & Stellar refinement of a facet with cotangent weights: area additivity, energy proportional to area, and the doubled Kennelly star & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.Electrical.FacetStellarCotan/MathlibExt.Electrical.FacetStellarCotan.facet_stellar_area_split_full}{\texttt{Mathlib\allowbreak{}Ext.\allowbreak{}Electrical.\allowbreak{}Facet\allowbreak{}Stellar\allowbreak{}Cotan.\allowbreak{}facet\_\allowbreak{}stellar\_\allowbreak{}area\_\allowbreak{}split\_\allowbreak{}full}} \\
-\hyperref[prop:q-step-identities]{prop} & Step identities in the ground ring, and the bar image of the bare energy ratio & Formal Verification Architecture, MathlibExt, and Reservoir Libraries & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QStepIdentities/QOU.Core.QStepIdentities.q_step_identities}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}QStep\allowbreak{}Identities.\allowbreak{}q\_\allowbreak{}step\_\allowbreak{}identities}} \\
+prop & Step identities in a commutative ring and the bar image of the bare step ratio & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QStepIdentities/QOU.Core.QStepIdentities.q_step_identities}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}QStep\allowbreak{}Identities.\allowbreak{}q\_\allowbreak{}step\_\allowbreak{}identities}} \\
 prop & Stiffness, damping and dissipation in the braid operations & Ch 7 & \texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Braid\allowbreak{}Mechanics.\allowbreak{}braid\_\allowbreak{}stiffness\_\allowbreak{}damping} \\
 \hyperref[prop:strand-charges-are-holomorphic-differentials]{prop} & Strand charges are Bring's holomorphic differentials up to sign & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.BringHodgeSplitting/MathlibExt.BringHodgeSplitting.hodge_splitting}{\texttt{Mathlib\allowbreak{}Ext.\allowbreak{}Bring\allowbreak{}Hodge\allowbreak{}Splitting.\allowbreak{}hodge\_\allowbreak{}splitting}} \\
 \hyperref[prop:lp-strong-duality]{prop} & Strong duality for a standard-form real linear program & Finite Duality over Ordered Rings & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ToricConicOpt.MatrixFarkasInstance/QOU.Optimization.lp_strong_duality_items}{\texttt{QOU.\allowbreak{}Optimization.\allowbreak{}lp\_\allowbreak{}strong\_\allowbreak{}duality\_\allowbreak{}items}} \\
@@ -13317,7 +13000,7 @@ prop & Telescoping, piece locality and the sign of the slot ratios & Ch 24 & \hr
 prop & Tellegen, Thomson, Rayleigh and the maximum principle over a commutative ring & Ch 8 & \texttt{Mathlib\allowbreak{}Ext.\allowbreak{}Electrical.\allowbreak{}Vacuum\allowbreak{}Principles.\allowbreak{}vacuum\_\allowbreak{}network\_\allowbreak{}principles} \\
 prop & Tensor-picture diagonal-insertion expansion and $\varepsilon$-adic jet truncation & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.DiagonalInsertionExpansionCommRing/QOU.MassTheory.trace_insertion_truncation_mod_eps_pow}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}trace\_\allowbreak{}insertion\_\allowbreak{}truncation\_\allowbreak{}mod\_\allowbreak{}eps\_\allowbreak{}pow}} \\
 prop & Tetrahedra of one orientation in a finite set of sites & Ch 25 & \texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Fcc\allowbreak{}Up\allowbreak{}Tetrahedra\allowbreak{}Counting.\allowbreak{}card\_\allowbreak{}up\allowbreak{}Tets\_\allowbreak{}le} \\
-\hyperref[prop:tetrahedral-drift-sweedler-mean-and-euler-operator]{prop} & Tetrahedral drift cancellation with isotropic second moment, uniqueness of the Sweedler geometric mean, and the Euler derivation $q\,\partial_q$ on $R[q, q^{-1}]$ & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.TransferChannelAndQuantumPressureCalculus/QOU.StandardModel.TransferChannelCalculus.tetrahedral_sweedler_euler_package}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Transfer\allowbreak{}Channel\allowbreak{}Calculus.\allowbreak{}tetrahedral\_\allowbreak{}sweedler\_\allowbreak{}euler\_\allowbreak{}package}} \\
+prop & Tetrahedral drift cancellation, Sweedler geometric mean uniqueness, and the Euler derivation $q\,\partial_q$ on $R[q, q^{-1}]$ & Ch 2 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.TransferChannelAndQuantumPressureCalculus/QOU.StandardModel.TransferChannelCalculus.tetrahedral_sweedler_euler_package}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Transfer\allowbreak{}Channel\allowbreak{}Calculus.\allowbreak{}tetrahedral\_\allowbreak{}sweedler\_\allowbreak{}euler\_\allowbreak{}package}} \\
 prop & Tetrahedral edge $q$-Weyl algebra $\mathcal{W}_q(\Delta)$: $\mathbb{Z}_3$ triality, tangent Heisenberg shadow, block annihilation, and Neumann--Zagier symplectic gluing & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.TetrahedronEdgeQWeylBridge/QOU.Nuclear.TetrahedronEdgeQWeylBridge.tetrahedron_edge_q_weyl_bridge_complete}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Tetrahedron\allowbreak{}Edge\allowbreak{}QWeyl\allowbreak{}Bridge.\allowbreak{}tetrahedron\_\allowbreak{}edge\_\allowbreak{}q\_\allowbreak{}weyl\_\allowbreak{}bridge\_\allowbreak{}complete}} \\
 prop & The (2,1) block of the Hecke algebra on three strands is the algebra of all 2 × 2 matrices & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.HookBlockOfThreeStrands/QOU.EightfoldWay.HookBlock.hook_block_of_three_strands}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Hook\allowbreak{}Block.\allowbreak{}hook\_\allowbreak{}block\_\allowbreak{}of\_\allowbreak{}three\_\allowbreak{}strands}} \\
 prop & The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.PretzelFiveTwoComparison/QOU.Archimedean.PretzelFiveTwoComparison.pretzel_five_two_statement}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Pretzel\allowbreak{}Five\allowbreak{}Two\allowbreak{}Comparison.\allowbreak{}pretzel\_\allowbreak{}five\_\allowbreak{}two\_\allowbreak{}statement}} \\
@@ -13509,7 +13192,7 @@ prop & The figure-eight volume as a double Jackson sum over a cone & Ch 34 & \hr
 prop & The first terms of the mass tower are not volumes & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.TowerTermsNotVolumes/QOU.Transcendental.MassTheory.TowerTermsNotVolumes.tower_terms_not_volumes}{\texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Tower\allowbreak{}Terms\allowbreak{}Not\allowbreak{}Volumes.\allowbreak{}tower\_\allowbreak{}terms\_\allowbreak{}not\_\allowbreak{}volumes}} \\
 prop & The five neutral vertex words are one braid class, but the vertex written in a photon is not a conjugation gauge & Ch 14 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonClass/QOU.StandardModel.PhotonClass.photon_not_isConj_mirror}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Photon\allowbreak{}Class.\allowbreak{}photon\_\allowbreak{}not\_\allowbreak{}is\allowbreak{}Conj\_\allowbreak{}mirror}} \\
 prop & The five-term relation does not determine the $q$-dilogarithm evaluation & Ch 4 & \texttt{QOU.\allowbreak{}Five\allowbreak{}Term\allowbreak{}Not\allowbreak{}Rank\allowbreak{}One.\allowbreak{}not\_\allowbreak{}rank\_\allowbreak{}one} \\
-\hyperref[prop:cl2-pentagon-unit-circle]{prop} & The five-term relation on the unit circle is the duplication formula of the Clausen function & Formal Verification Architecture, MathlibExt, and Reservoir Libraries & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.Cl2PentagonUnitCircle/QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Cl2\allowbreak{}Pentagon\allowbreak{}Unit\allowbreak{}Circle.\allowbreak{}pentagon\allowbreak{}Sum\_\allowbreak{}eq}} \\
+prop & The unit-circle five-term relation reduces to the Clausen duplication formula & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.Cl2PentagonUnitCircle/QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Cl2\allowbreak{}Pentagon\allowbreak{}Unit\allowbreak{}Circle.\allowbreak{}pentagon\allowbreak{}Sum\_\allowbreak{}eq}} \\
 prop & The flux of a pressure gradient out of a region & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.CausalConeBoundaryFlux/QOU.FluidDynamics.CausalConeBoundaryFlux.net_qpGrad_flux_eq_boundary_flux}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Causal\allowbreak{}Cone\allowbreak{}Boundary\allowbreak{}Flux.\allowbreak{}net\_\allowbreak{}qp\allowbreak{}Grad\_\allowbreak{}flux\_\allowbreak{}eq\_\allowbreak{}boundary\_\allowbreak{}flux}} \\
 prop & The Fock–Goncharov $q$-exponential $\Psi_q$: difference equation, inverse, product and logarithmic derivative & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QCalculus.QExponential/QCalculus.QExponential.formal_q_exponential_psi}{\texttt{QCalculus.\allowbreak{}QExponential.\allowbreak{}formal\_\allowbreak{}q\_\allowbreak{}exponential\_\allowbreak{}psi}} \\
 prop & The folded Yukawa profile is continuously differentiable and keeps the volume of the ball & Ch 34 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.BringFlavourCartanAndFoldedYukawaShell/QOU.EightfoldWay.BringFlavourCartanAndFoldedYukawaShell.foldedYukawa_volume_integral_exact}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Bring\allowbreak{}Flavour\allowbreak{}Cartan\allowbreak{}And\allowbreak{}Folded\allowbreak{}Yukawa\allowbreak{}Shell.\allowbreak{}folded\allowbreak{}Yukawa\_\allowbreak{}volume\_\allowbreak{}integral\_\allowbreak{}exact}} \\
@@ -13935,8 +13618,8 @@ prop & Vortex lines move with an ideal fluid & Ch 13 & \href{https://litlfred.gi
 \hyperref[prop:lp-weak-duality-ordered-ring]{prop} & Weak duality for a standard-form linear program over an ordered commutative ring & Finite Duality over Ordered Rings & \texttt{QOU.\allowbreak{}Optimization.\allowbreak{}lp\_\allowbreak{}weak\_\allowbreak{}duality} \\
 prop & Weak equivalence invariance of physical states & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.weak_equiv_invariance/QOU.Torsion.WeakEquiv.weak_equiv_invariance_of_descent}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Weak\allowbreak{}Equiv.\allowbreak{}weak\_\allowbreak{}equiv\_\allowbreak{}invariance\_\allowbreak{}of\_\allowbreak{}descent}} \\
 prop & Wedderburn--Bratteli recursion for Jones--Markov weights $y_\lambda$ at $H_n(R, q)$ & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.WedderburnBratteliRecursion/QOU.MassTheory.Backing.WedderburnBratteliRecursion.markov_weights_bratteli}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Wedderburn\allowbreak{}Bratteli\allowbreak{}Recursion.\allowbreak{}markov\_\allowbreak{}weights\_\allowbreak{}bratteli}} \\
-prop & Wedderburn-Artin decomposition of $H_3(q)$ & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.HeckeWedderburn3Ring/QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring}{\texttt{QOU.\allowbreak{}Schur\allowbreak{}Weyl.\allowbreak{}Hecke\allowbreak{}Wedderburn3\allowbreak{}Ring.\allowbreak{}three\_\allowbreak{}parameters\_\allowbreak{}wedderburn\_\allowbreak{}ring}} \\
-\hyperref[prop:li11-depth-reduction]{prop} & Weight-2 depth reduction of $\mathrm{Li}_{1,1}$ & Formal Verification Architecture, MathlibExt, and Reservoir Libraries & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.Li11DepthReduction/QOU.Li11DepthReduction.li11_depth_reduction_full}{\texttt{QOU.\allowbreak{}Li11\allowbreak{}Depth\allowbreak{}Reduction.\allowbreak{}li11\_\allowbreak{}depth\_\allowbreak{}reduction\_\allowbreak{}full}} \\
+prop & Wedderburn-Artin decomposition of $H_3(q)$ & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.HeckeWedderburn3Ring/QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring}{\texttt{QOU.\allowbreak{}Schur\allowbreak{}Weyl.\allowbreak{}Hecke\allowbreak{}Wedderburn3\allowbreak{}Ring.\allowbreak{}three\_\allowbreak{}parameters\_\allowbreak{}wedderburn\_\allowbreak{}ring}} \\
+prop & Weight-two depth reduction of $\mathrm{Li}_{1,1}$ in analytic, formal, and Dehn--Suslin symbol form & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.Li11DepthReduction/QOU.Li11DepthReduction.li11_depth_reduction_full}{\texttt{QOU.\allowbreak{}Li11\allowbreak{}Depth\allowbreak{}Reduction.\allowbreak{}li11\_\allowbreak{}depth\_\allowbreak{}reduction\_\allowbreak{}full}} \\
 prop & Weight-space traces of the Hecke algebra are charge symmetric & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.HeckeWeightTraceMirrorJimbo/QOU.Nuclear.HeckeWeightTraceMirror.jimbo_weight_trace_mirror_q}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Hecke\allowbreak{}Weight\allowbreak{}Trace\allowbreak{}Mirror.\allowbreak{}jimbo\_\allowbreak{}weight\_\allowbreak{}trace\_\allowbreak{}mirror\_\allowbreak{}q}} \\
 prop & Weights of an irreducible image of a tensor product, and the triangle selection rule for tensor operators & Ch 25 & \texttt{Is\allowbreak{}Sl2\allowbreak{}Triple.\allowbreak{}abs\_\allowbreak{}sub\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}tensor} \\
 prop & Weitzenböck form of the square of d\_q + δ & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.PreTranscription.T2DqVaryingParameter/QOU.PreTranscription.T2DqVaryingParameter.q_dirac_weitzenbock}{\texttt{QOU.\allowbreak{}Pre\allowbreak{}Transcription.\allowbreak{}T2\allowbreak{}Dq\allowbreak{}Varying\allowbreak{}Parameter.\allowbreak{}q\_\allowbreak{}dirac\_\allowbreak{}weitzenbock}} \\
@@ -18952,7 +18635,7 @@ The \textbf{\defterm{witness-12c}{carbon-12 Pauli witness}} is the \refterm{witn
 For every nucleus with $Z = N$ the Pauli ratio is $(-1)^{\binom{A}{2}}$, so it does not distinguish ${}^{12}\mathrm{C}$ from the lighter self-conjugate nuclei. The Hoyle state ($0_2^+$ at $7.65\ \text{MeV}$) is not captured by the ground-state nucleus element. It requires a separate witness at an excited braid configuration.
 \end{definition}
 
-\phantomsection\label{rem:witness-computation-method}\section{Worked light-nucleus transfer-matrix examples}
+\phantomsection\label{rem:witness-computation-method}\phantomsection\label{rem:general-tower-clifford-bott-and-anomaly-parity-comparison}\phantomsection\label{rem:koszul-uv-cutoff-and-all-six-unwanted-terms-comparison}\section{Worked light-nucleus transfer-matrix examples}
 \label{sec:tm-worked-examples}
 \sectionannot{sec:tm-worked-examples}
 \phantomsection\label{sec:tm-worked-examples-intro}
@@ -21391,11 +21074,6 @@ William Celmaster and Richard~J. Gonsalves.
   coupling constant}.
 \newblock {\em Physical Review D}, 20(6):1420, 1979.
 
-\bibitem{chamseddine-connes-1997}
-Ali~H. Chamseddine and Alain Connes.
-\newblock {The spectral action principle}.
-\newblock {\em Communications in Mathematical Physics}, 186(3):731--750, 1997.
-
 \bibitem{chamseddine-connes-marcolli2007}
 Ali~H. Chamseddine, Alain Connes, and Matilde Marcolli.
 \newblock {Gravity and the standard model with neutrino mixing}.
@@ -21672,11 +21350,6 @@ Cohl Furey.
 \newblock {\em {Standard model physics from an algebra?}}
 \newblock PhD thesis, 2016.
 
-\bibitem{gangl2016-weight4}
-Herbert Gangl.
-\newblock {Multiple polylogarithms in weight 4}.
-\newblock 2016.
-
 \bibitem{gardi-grunberg-karliner1998}
 Einan Gardi, Georges Grunberg, and Marek Karliner.
 \newblock {Can the QCD running coupling have a causal analyticity structure?}
@@ -21876,6 +21549,11 @@ J.~C. Hardy and I.~S. Towner.
 P.~F. Harrison, D.~H. Perkins, and W.~G. Scott.
 \newblock {Tri-bimaximal mixing and the neutrino oscillation data}.
 \newblock {\em Physics Letters B}, 530(1-4):167--173, 2002.
+
+\bibitem{hatcher2002}
+Allen Hatcher.
+\newblock {\em {Algebraic Topology}}.
+\newblock Cambridge University Press, 2002.
 
 \bibitem{heckenberger-schmudgen1997}
 Istv{\'{a}}n Heckenberger and Konrad Schm{\"u}dgen.

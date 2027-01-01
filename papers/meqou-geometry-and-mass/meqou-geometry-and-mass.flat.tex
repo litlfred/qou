@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/84aca990ef25e15b21f5397b91fb95338542e447}{\texttt{84aca990e}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
 \end{center}
 
 \vspace{0.8em}
@@ -787,6 +787,38 @@ For Item 1, on each axis $a \in \{0, \dots, d\}$, the integer relation $n_+(a) -
 For Item 2, summing $\nu(a) \le 1$ across the $d + 1$ elements of $\{0, \dots, d\}$ gives $\sum_{a=0}^d \nu(a) \le d + 1$ in $R$, so transitivity with $T_{\mathrm{norm}} \le\allowbreak{} \sum_{a=0}^d \nu(a)$ yields $T_{\mathrm{norm}} \le d + 1$; combining with $d + 1 < \delta_f$ gives $0 < \delta_f - (d + 1)$ and $T_{\mathrm{norm}} < \delta_f$. Under either $d \cdot c = -1$ or $d \cdot c = 1$, one has $(d \cdot c)^2 = 1$ in $R$, so $d^2(4 c^2 -\allowbreak{} 4) =\allowbreak{} 4(d \cdot c)^2 -\allowbreak{} 4 d^2 =\allowbreak{} 4 -\allowbreak{} 4 d^2$. Because $2 \le d$ implies $0 \le d - 2$ and $0 \le d + 2$ in the ordered ring $R$, nonnegativity of the product $(d - 2)(d + 2) = d^2 - 4 \ge 0$ gives $4 \le d^2$, and multiplying by $-4$ gives $4 - 4 d^2 \le 4 - 16 = -12 < 0$.
 
 For Item 3, since $0 < r$ and $0 < G$ in $R$, repeated multiplication gives $0 < r^k$ for $k \in \{2, 3, 4, 5, 6\}$ and $0 < G^2$. Because every coefficient of $P_2, P_4, P_6$ is a positive integer, it follows that $0 < P_2(r)$, $0 < P_4(r)$, $0 < P_6(r)$, hence $0 < P_4(r) P_2(r)$ and $0 < P_2(r)^3$, and multiplying by $G^2 > 0$ gives $0 < C_{2,\mathrm{cl}}(r, G)$. Next, multiplying $t < t_*$ on the left by $C_2 > 0$ and substituting $C_2 t_* = c_1$ gives $C_2 t < c_1$, so $c_1 - C_2 t > 0$; multiplying by $t > 0$ gives $c_1 t -\allowbreak{} C_2 t^2 =\allowbreak{} t(c_1 -\allowbreak{} C_2 t) >\allowbreak{} 0$. Combining this strict margin with $R_2 \le C_2 t^2$ gives $X_\nu =\allowbreak{} X_0 -\allowbreak{} c_1 t +\allowbreak{} R_2 \le\allowbreak{} X_0 -\allowbreak{} (c_1 t -\allowbreak{} C_2 t^2) <\allowbreak{} X_0$. Subtracting $V \ge 0$ preserves the strict bound $P = X_\nu - V \le X_\nu < X_0$. Multiplying $P < X_0$ by $\alpha > 0$ and adding $B$ yields $B + \alpha P < B + \alpha X_0$, so $0 <\allowbreak{} (B +\allowbreak{} \alpha X_0) -\allowbreak{} (B +\allowbreak{} \alpha P) =\allowbreak{} c_{\mathrm{eff}}\,\alpha^2$; since $\alpha^2 \ge 0$ and $\alpha > 0$, cancelling the positive factor $\alpha^2$ in the strictly ordered ring yields $0 < c_{\mathrm{eff}}$.
+\end{proof}
+
+\begin{theorem}[{Permutohedral $A_n^*$ covering-to-packing ratio, deep-hole sum of squares, $A_4^*$ covering advantage over $D_4$, and kissing-number inequalities across $n = 1 \dots 8$}]
+  \label{thm:permutohedral-anstar-covering-kissing-and-voronoi}
+  \blockannot[compiled]{thm:permutohedral-anstar-covering-kissing-and-voronoi}{QOU.Geometry.GeneralTowerPermutohedralAnStarCoveringKissingAndVoronoiBridge.permutohedral_anstar_covering_kissing_and_voronoi_package}{meqou-geometry-and-mass/q-geometry/permutohedral-anstar-covering-kissing-and-voronoi.md}
+  \uses{thm:adstar-generic-homology-rhombus-and-small-t-window, meqou-foundations:def:aether-parameter}
+Let $R$ be a strict linearly ordered \refterm{commutative-ring}{commutative ring} (hereafter the base \refterm{ring} $R$). Extending \hyperref[thm:adstar-generic-homology-rhombus-and-small-t-window]{the generic $A_d^*$ homology and rhombus bounds} at the aether deformation parameter, \textbf{define} for $d \in \mathbb{N}$ the dual kissing formula $K(A_d^*) := 2d$ for $d \le 1$ and $2(d + 1)$ for $d \ge 2$, the primal root kissing formula $K(A_d) := d(d + 1)$, and the permutohedral Voronoi facet count formula $F(A_d^*) := 2^{d+1} - 2$ \cite{conway-sloane1991,conway-sloane1997,conway-torquato2006-tetrahedra}. Let $n_{\mathbb{N}}, m_{\mathbb{N}} \in \mathbb{N}$ with $m_{\mathbb{N}} \ge 3$. Assume as premises elements $n, R_{\mathrm{cov}}^2, R_{\mathrm{pack}}^2, \pi_{\mathrm{sq}}, s_5, \theta_{D_4}, \theta_{A_4^*} \in R$ satisfying $0 < n$, the cleared covering and packing radius relations $12(n +\allowbreak{} 1) R_{\mathrm{cov}}^2 =\allowbreak{} n(n +\allowbreak{} 2)$ and $4(n + 1) R_{\mathrm{pack}}^2 = n$, and the four-dimensional covering thickness relations $0 < s_5$, $s_5^2 = 5$, $0 < \theta_{A_4^*}$, $4 \theta_{D_4} = \pi_{\mathrm{sq}}$, and $5 s_5 \theta_{A_4^*} =\allowbreak{} 2 \pi_{\mathrm{sq}}$. Then:
+
+\begin{enumerate}
+  \item \emph{Values of the defined $K(A_d^*)$, $K(A_d)$, and $F(A_d^*)$ formulas for $d = 1 \dots 8$ and dual-below-primal strictness.} Across $d = 1, \dots, 8$, the defined formulas evaluate to $K(A_d^*) =\allowbreak{} 2, 6, 8, 10, 12, 14, 16, 18$, $K(A_d) =\allowbreak{} 2, 6, 12, 20, 30, 42, 56, 72$, and $F(A_d^*) =\allowbreak{} 2, 6, 14, 30, 62, 126, 254, 510$. For every $m_{\mathbb{N}} \ge 3$, $K(A_{m_{\mathbb{N}}}^*) <\allowbreak{} K(A_{m_{\mathbb{N}}})$.
+  \item \emph{First-principles permutohedral deep-hole sum of squares.} For every $n_{\mathbb{N}} \in \mathbb{N}$, the integer deep-hole coordinate vector $(2k -\allowbreak{} n_{\mathbb{N}})_{k=0}^{n_{\mathbb{N}}}$ obeys
+\[
+3 \sum_{k=0}^{n_{\mathbb{N}}} (2k - n_{\mathbb{N}})^2 = n_{\mathbb{N}}(n_{\mathbb{N}} + 1)(n_{\mathbb{N}} + 2).
+\]
+  \item \emph{Cleared covering-to-packing ratio and $n = 4$ specialization.} From the radius premises in $R$, one has $3 R_{\mathrm{cov}}^2 =\allowbreak{} (n +\allowbreak{} 2) R_{\mathrm{pack}}^2$, which specializes to $R_{\mathrm{cov}}^2 =\allowbreak{} R_{\mathrm{pack}}^2$ at $n = 1$ and $R_{\mathrm{cov}}^2 =\allowbreak{} 2 R_{\mathrm{pack}}^2$ at $n = 4$; moreover, whenever $1 < n$, one has $n + 2 < 3n$.
+  \item \emph{Four-dimensional $A_4^*$ covering advantage over $D_4$ and eight-dimensional kissing hierarchy.} From the four-dimensional thickness premises in $R$, one has $8 \theta_{D_4} =\allowbreak{} 5 s_5 \theta_{A_4^*}$, $64 \theta_{D_4}^2 =\allowbreak{} 125 \theta_{A_4^*}^2$, and $\theta_{A_4^*} < \theta_{D_4}$ (so $A_4^*$ has strictly lower, hence better, covering thickness than $D_4$). In dimension $8$, the kissing counts satisfy $K(A_8^*) < K(A_8) < 240$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \label{prf:permutohedral-anstar-covering-kissing-and-voronoi}
+  \blockannot[drafted]{prf:permutohedral-anstar-covering-kissing-and-voronoi}{}{meqou-geometry-and-mass/q-geometry/permutohedral-anstar-covering-kissing-and-voronoi-proof.md}
+  \uses{thm:permutohedral-anstar-covering-kissing-and-voronoi}
+Direct integer evaluation of the defined formulas $K(A_d^*)$, $K(A_d)$, and $F(A_d^*) = 2^{d+1} - 2$ establishes all entries of the $d = 1, \dots, 8$ table together with the eight-dimensional chain $18 < 72 < 240$. For any $m_{\mathbb{N}} \ge 3$, $2(m_{\mathbb{N}} +\allowbreak{} 1) <\allowbreak{} m_{\mathbb{N}}(m_{\mathbb{N}} +\allowbreak{} 1)$ follows immediately from $2 < m_{\mathbb{N}}$.
+
+The deep-hole sum-of-squares identity is proved by induction on $n_{\mathbb{N}} \in \mathbb{N}$ in $\mathbb{Z}$. The base case $n_{\mathbb{N}} = 0$ vanishes on both sides. In the inductive step $m \mapsto m + 1$, an inner induction establishes the centered linear sum $\sum_{k=0}^{m} (2k - m) = 0$; splitting off the $k = m + 1$ term and expanding $(2k -\allowbreak{} (m +\allowbreak{} 1))^2 =\allowbreak{} (2k -\allowbreak{} m)^2 -\allowbreak{} 2(2k -\allowbreak{} m) +\allowbreak{} 1$ yields
+\[
+\sum_{k=0}^{m+1} \bigl(2k - (m + 1)\bigr)^2 = \sum_{k=0}^{m} (2k - m)^2 + (m + 1) + (m + 1)^2,
+\]
+and multiplying by $3$ advances $m(m + 1)(m + 2)$ to $(m + 1)(m + 2)(m + 3)$.
+
+In any strict linearly ordered \refterm{commutative-ring}{commutative ring} $R$ (the base \refterm{ring}), subtracting $(n + 2)$ times $4(n + 1) R_{\mathrm{pack}}^2 = n$ from $12(n +\allowbreak{} 1) R_{\mathrm{cov}}^2 =\allowbreak{} n(n +\allowbreak{} 2)$ gives $4(n +\allowbreak{} 1)(3 R_{\mathrm{cov}}^2 -\allowbreak{} (n +\allowbreak{} 2) R_{\mathrm{pack}}^2) =\allowbreak{} 0$; since $0 < n$ forces $0 < 4(n + 1)$, the second factor vanishes, giving $3 R_{\mathrm{cov}}^2 =\allowbreak{} (n +\allowbreak{} 2) R_{\mathrm{pack}}^2$. Substituting $n = 1$ yields $R_{\mathrm{cov}}^2 =\allowbreak{} R_{\mathrm{pack}}^2$, substituting $n = 4$ yields $R_{\mathrm{cov}}^2 =\allowbreak{} 2 R_{\mathrm{pack}}^2$, and $1 < n$ gives $n + 2 < 3n$. Finally, eliminating $\pi_{\mathrm{sq}}$ between $4 \theta_{D_4} = \pi_{\mathrm{sq}}$ and $5 s_5 \theta_{A_4^*} =\allowbreak{} 2 \pi_{\mathrm{sq}}$ yields $8 \theta_{D_4} =\allowbreak{} 5 s_5 \theta_{A_4^*}$; squaring and substituting $s_5^2 = 5$ produces $64 \theta_{D_4}^2 =\allowbreak{} 125 \theta_{A_4^*}^2$, which together with $0 < s_5$ and $0 < \theta_{A_4^*}$ forces $\theta_{A_4^*} < \theta_{D_4}$.
 \end{proof}
 
 \section{Facet splits and the $q$-barycentre}
@@ -5706,7 +5738,7 @@ using $\zeta^{2k} = \zeta^{-k}$ and $\zeta^{k} = \zeta^{-2k}$. So it fixes $w_0$
 \phantomsection\label{sec:archimedean-condition-intro}
 This section uses \emph{Lifting and Descent}.
 
-Every structure built so far uses one number, the Euler characteristic $-6$ of Bring's surface. This short section turns that number into a condition on an abstract quantum observable universe, so that later results can assume it without naming the curve. \hyperref[def:archimedean-condition]{The Descartes condition} asks that the base curve $M_0$ of the archimedean realisation have genus four, equivalently $\chi_{\mathrm{eu}}(M_0) = -6$; a universe satisfying it is a \emph{Descartes universe}. The definition is about the base curve: the categorical trace $\mathrm{tr}(\mathrm{id}_A)$ is a different quantity and does not enter it.
+Every structure built so far uses one number, the Euler characteristic $-6$ of Bring's surface. This short section turns that number into a condition on an abstract model of a quantum universe, so that later results can assume it without naming the curve. \hyperref[def:archimedean-condition]{The Descartes condition} asks that the base curve $M_0$ of the archimedean realisation have genus four, equivalently $\chi_{\mathrm{eu}}(M_0) = -6$; a universe satisfying it is a \emph{Descartes universe}. The definition is about the base curve: the categorical trace $\mathrm{tr}(\mathrm{id}_A)$ is a different quantity and does not enter it.
 
 \hyperref[prop:genus-maximal-descent]{The descent proposition} records what the condition gives when geometric descent produces a compact one-dimensional base: the relation $\chi = 2 - 2g$ gives $g = 4$, and such a surface has at most $120$ automorphisms, with equality exactly for Bring's surface. The identification of the categorical Euler characteristic with the topological one is a hypothesis of that proposition, not a consequence. The genus comes from the Euler characteristic alone.
 
@@ -5714,14 +5746,14 @@ Every structure built so far uses one number, the Euler characteristic $-6$ of B
   \label{def:archimedean-condition}
   \blockannot[compiled]{def:archimedean-condition}{QOU.ArchimedeanCondition}{meqou-geometry-and-mass/brings-surface/archimedean-condition.md}
   \uses{meqou-foundations:thm:qu-to-qou, meqou-foundations:thm:riemann-surface-euler-characteristic}
-A quantum observable universe $(\mathbf{C}, A, \tau)$ over $R$ (quantum observable universe, structural properties of a QOU) satisfies the \textbf{\defterm{archimedean-condition}{Descartes condition}} if the base curve $M_0$ of its archimedean realisation has genus four,
+A model of a quantum universe $(\mathbf{C}, A, \tau)$ over $R$ (structural properties) satisfies the \textbf{\defterm{archimedean-condition}{Descartes condition}} if the base curve $M_0$ of its archimedean realisation has genus four,
 \[
   g(M_0) = 4, \qquad \text{equivalently} \qquad \chi_{\mathrm{eu}}(M_0) = 2 - 2g(M_0) = -6 .
 \]
 
 The two forms agree because the Euler characteristic of a compact Riemann surface is $2 - 2g$.
 
-This requires $6 \in R^{\times}$ (i.e. $\mathrm{char}(R) \nmid 6$). By the structural properties of a QOU(3--4), when the Reeb bundle is the unit tangent bundle of $M_0$, its $n$-th root obstruction is non-zero exactly for $n \nmid 6$, and a non-constant holomorphic map of degree $d$ from $M_0$ to the Riemann sphere has total ramification $R_{\mathrm{tot}} = 2d + 6$. A quantum observable universe satisfying this condition is called a \emph{Descartes universe}.
+This requires $6 \in R^{\times}$ (i.e. $\mathrm{char}(R) \nmid 6$). By the structural properties of a QOU(3--4), when the Reeb bundle is the unit tangent bundle of $M_0$, its $n$-th root obstruction is non-zero exactly for $n \nmid 6$, and a non-constant holomorphic map of degree $d$ from $M_0$ to the Riemann sphere has total ramification $R_{\mathrm{tot}} = 2d + 6$. A model of a quantum universe satisfying this condition is called a \emph{Descartes universe}.
 
 The condition is a statement about the base, not about the aether object. The number $\chi_{\mathrm{eu}}(M_0)$ is the topological Euler characteristic of a curve (\hyperref[rem:three-euler-characteristics]{the three Euler characteristics}); the categorical trace $\mathrm{tr}(\mathrm{id}_A) =\allowbreak{} \dim_q(A)$ is a different quantity and does not enter the condition.
 \end{definition}
@@ -8264,6 +8296,70 @@ For matrices this is $S(u) = E^{-1}u^{\mathsf T}E$. The two relations for $u$ gi
 \emph{Item 6.} The automorphism $g(x, y) = (y, -x)$ of $R^2$ has determinant one and exchanges the two coordinates up to sign. So it is covered by the algebra map $t \mapsto t^{-1}$. A conjugation sends $t$ to $\chi^{-1}(t)\,t\,\chi(t) = t$, so it is the identity. If $R \neq 0$ then $t^{-1} \neq t$. So the identity and $t \mapsto t^{-1}$ are two gauge classes of endomorphisms of each object over the identity of its base, and no object is terminal. In terms of item 3, $g$ exchanges two comodules that are not isomorphic, while points and automorphisms of the comodule are diagonal.
 \end{proof}
 
+\begin{theorem}[{Generalized $S_N$ Bring power-sum adjunction-genus sequence, $N = 5$ sub-$49$ threshold, Bring--Jerrard double-root elimination identity, and Hurwitz bound}]
+  \label{thm:generalized-bring-tower-and-n5-uniqueness}
+  \blockannot[compiled]{thm:generalized-bring-tower-and-n5-uniqueness}{QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge.generalized_bring_tower_n5_uniqueness_and_hurwitz_package}{meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness.md}
+  \uses{thm:descartes, meqou-foundations:def:brings-surface, meqou-foundations:lem:riemann-hurwitz}
+Let $R$ be a \refterm{commutative-ring}{commutative ring}. For each $N \in \mathbb{N}$, define the Bézout degree $\mathrm{bringDegree}(N) :=\allowbreak{} (N -\allowbreak{} 2)! \in \mathbb{N}$, the doubled canonical-bundle shift $\mathrm{bringAdjunctionShiftTwice}(N) :=\allowbreak{} N^2 -\allowbreak{} 5N +\allowbreak{} 2 \in \mathbb{Z}$, the canonical degree $\mathrm{bringTwoGMinusTwo}(N) :=\allowbreak{} \mathrm{bringDegree}(N) \cdot \lfloor \mathrm{bringAdjunctionShiftTwice}(N) / 2 \rfloor \in \mathbb{Z}$, and the adjunction-formula genus $\mathrm{bringGenus}(N) :=\allowbreak{} \max\bigl(0,\, \lfloor \mathrm{bringTwoGMinusTwo}(N) / 2 \rfloor +\allowbreak{} 1\bigr) \in \mathbb{N}$ (defined directly by this formula to model the complete-intersection genus of the $S_N$-symmetric power-sum tower $B_N \subset \mathbb{P}^{N-1}$ extending Bring's surface at $N = 5$ \cite{bring1786,klein1884ikosaeder,hurwitz1892,hartshorne-1977,edge1978}; smoothness of $B_N$ and identification of this formula with the geometric genus are classical external inputs rather than claims proved by the arithmetic below). For these defined sequences, all six statements hold:
+
+\begin{enumerate}
+  \item \emph{Cleared canonical-bundle shift parity and canonical-degree identity.} For every $N \in \mathbb{N}$, the integer $\mathrm{bringAdjunctionShiftTwice}(N) =\allowbreak{} N^2 -\allowbreak{} 5N +\allowbreak{} 2$ is even, the cleared canonical-degree identity
+\[
+2\,\mathrm{bringTwoGMinusTwo}(N) = \mathrm{bringDegree}(N)\cdot \mathrm{bringAdjunctionShiftTwice}(N)
+\]
+holds in $\mathbb{Z}$, and over $R$,
+\[
+(N - 2)(N - 1) - 2N = N^2 - 5N + 2.
+\]
+  \item \emph{Certified tower values for $N = 3, \dots, 9$.} The triple $\bigl(\mathrm{bringDegree}(N),\, \mathrm{bringTwoGMinusTwo}(N),\, \mathrm{bringGenus}(N)\bigr)$ equals $(1, -2, 0)$ at $N = 3$, $(2, -2, 0)$ at $N = 4$, $(6, 6, 4)$ at $N = 5$, $(24, 96, 49)$ at $N = 6$, $(120, 960, 481)$ at $N = 7$, $(720, 9360, 4681)$ at $N = 8$, and $(5040, 95760, 47881)$ at $N = 9$.
+  \item \emph{Threshold $N = 5$ below $49$ and super-factorial growth.} For every $N \ge 3$,
+\[
+0 < \mathrm{bringGenus}(N) \iff 5 \le N, \qquad 2 \le \mathrm{bringGenus}(N) \iff 5 \le N,
+\]
+and
+\[
+1 \le \mathrm{bringGenus}(N) \le 48 \iff N = 5,
+\]
+so the defined sequence skips $1, 2, 3$ and $5, \dots, 48$, taking a value in $\{1, \dots, 48\}$ if and only if $N = 5$. Moreover, for every $N \ge 5$,
+\[
+N \cdot \mathrm{bringGenus}(N) < \mathrm{bringGenus}(N + 1).
+\]
+  \item \emph{Bring--Jerrard trinomial double-root elimination identity over $R$.} For every integer $N \ge 1$ and all $a, b, r_1, r_2 \in R$ satisfying $r_1^N + a r_1 + b = 0$, $r_2^N + a r_2 + b = 0$, $N r_1^{N-1} + a = 0$, and $N r_2^{N-1} + a = 0$,
+\[
+(N - 1)\, a\, (r_1 - r_2) = 0.
+\]
+  \item \emph{One-dimensional hyperelliptic Riemann--Hurwitz contrast and universal Hurwitz ceiling.} For every $g \in R$, the hyperelliptic branched-cover identity $2(-2) + (2g + 2) = 2g - 2$ holds in $R$ (matching the Riemann--Hurwitz relation), while for every $N \ge 5$ the $S_N$ automorphism order satisfies the strict Hurwitz bound
+\[
+N! < 84\,\bigl(\mathrm{bringGenus}(N) - 1\bigr).
+\]
+  \item \emph{Unified $S_N$ growth versus fixed $N = 5$ base dichotomy.} At $N = 5$, $2\,\mathrm{bringGenus}(5) = 8$, $3\,\mathrm{bringGenus}(5) - 3 = 9$, and $5! = 120$. For every $N \ge 6$, $2\,\mathrm{bringGenus}(N) \ge 98$ and $3\,\mathrm{bringGenus}(N) -\allowbreak{} 3 \ge\allowbreak{} 144$. Conversely, for all $c_{\mathrm{base}}, c_{F,1}, c_{F,2} \in \mathbb{N}$ with $c_{F,1} < c_{F,2}$, $c_{\mathrm{base}} +\allowbreak{} c_{F,1} <\allowbreak{} c_{\mathrm{base}} +\allowbreak{} c_{F,2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:generalized-bring-tower-and-n5-uniqueness}
+  \blockannot[drafted]{prf:generalized-bring-tower-and-n5-uniqueness}{}{meqou-geometry-and-mass/brings-surface/generalized-bring-tower-and-n5-uniqueness-proof.md}
+  \uses{thm:generalized-bring-tower-and-n5-uniqueness}
+The entire $S_N$ adjunction-genus sequence is controlled by a single cleared integer identity $4\,\mathrm{bringGenus}(N) =\allowbreak{} (N -\allowbreak{} 2)!(N^2 -\allowbreak{} 5N +\allowbreak{} 2) +\allowbreak{} 4$ for $N \ge 5$, derived from parity of the canonical-bundle shift $N^2 - 5N + 2$. Once that identity is established, super-factorial growth forces every $N \ge 6$ above $49$, isolating $N = 5$ ($\mathrm{bringGenus}(5) = 4$) as the sole index with $1 \le \mathrm{bringGenus}(N) \le 48$, while eliminating $r_i^{N-1}$ between a Bring--Jerrard trinomial and its derivative over $R$ yields the algebraic double-root elimination identity $(N - 1)a(r_1 - r_2) = 0$ without denominators.
+
+For Item 1, writing $N = 2k$ gives $N^2 - 5N + 2 = 2(2k^2 - 5k + 1)$ and writing $N = 2k + 1$ gives $N^2 - 5N + 2 = 2(2k^2 - 3k - 1)$, so $\mathrm{bringAdjunctionShiftTwice}(N) =\allowbreak{} 2m$ is even for every $N \in \mathbb{N}$. Integer division by $2$ then recovers $m$ without remainder, giving $2\,\mathrm{bringTwoGMinusTwo}(N) =\allowbreak{} (N -\allowbreak{} 2)!\cdot 2m =\allowbreak{} \mathrm{bringDegree}(N)\cdot \mathrm{bringAdjunctionShiftTwice}(N)$. Expanding $(N - 2)(N - 1) - 2N = N^2 - 5N + 2$ in the \refterm{commutative-ring}{commutative ring} $R$ completes Item 1.
+
+For Item 2, direct finite arithmetic evaluation of $(N - 2)!$, $N^2 - 5N + 2$, and the integer quotients at $N = 3, 4, 5, 6, 7, 8, 9$ yields the seven triples $(1, -2, 0)$, $(2, -2, 0)$, $(6, 6, 4)$, $(24, 96, 49)$, $(120, 960, 481)$, $(720, 9360, 4681)$, and $(5040, 95760, 47881)$.
+
+For Item 3, whenever $N \ge 5$, both $N^2 - 5N + 2 = 2m$ (with $m \ge 1$) and $(N - 2)! = 2q$ (since $2 \le N - 2$) are even and positive, so $\mathrm{bringTwoGMinusTwo}(N) = 2qm$, $\mathrm{bringGenus}(N) = qm + 1$, and multiplying by $4$ gives $4\,\mathrm{bringGenus}(N) =\allowbreak{} (N -\allowbreak{} 2)!(N^2 -\allowbreak{} 5N +\allowbreak{} 2) +\allowbreak{} 4$. Applying this identity at $N$ and $N + 1$ using $(N - 1)! = (N - 1)(N - 2)!$ yields
+\[
+4\bigl(\mathrm{bringGenus}(N + 1) - N\,\mathrm{bringGenus}(N)\bigr) = (N - 2)!(N^2 - N + 2) - 4(N - 1).
+\]
+
+For $N \ge 5$, $(N - 2)! \ge 6$ and $N^2 - N + 2 \ge 2N$, so the right-hand side is at least $12N - 4(N - 1) = 8N + 4 > 0$, proving $N\,\mathrm{bringGenus}(N) <\allowbreak{} \mathrm{bringGenus}(N +\allowbreak{} 1)$. By induction starting from $\mathrm{bringGenus}(6) = 49$, every $N \ge 6$ satisfies $\mathrm{bringGenus}(N) \ge 49$, while $\mathrm{bringGenus}(5) = 4$ and $\mathrm{bringGenus}(3) =\allowbreak{} \mathrm{bringGenus}(4) =\allowbreak{} 0$. Checking $N \in \{3, 4\}$ against $N = 5$ and $N \ge 6$ establishes all three equivalences $0 <\allowbreak{} \mathrm{bringGenus}(N) \iff 5 \le\allowbreak{} N$, $2 \le\allowbreak{} \mathrm{bringGenus}(N) \iff 5 \le\allowbreak{} N$, and $1 \le\allowbreak{} \mathrm{bringGenus}(N) \le\allowbreak{} 48 \iff N =\allowbreak{} 5$.
+
+For Item 4, since $N \ge 1$, writing $r_i^N = r_i \cdot r_i^{N-1}$ in $R$ and taking the linear combination $N(r_i^N +\allowbreak{} a r_i +\allowbreak{} b) -\allowbreak{} r_i(N r_i^{N-1} +\allowbreak{} a) =\allowbreak{} 0$ cancels $N r_i^N$ and leaves $(N - 1) a r_i + N b = 0$ for both $i = 1, 2$. Subtracting the equation for $r_2$ from that for $r_1$ eliminates $N b$ and yields $(N - 1) a (r_1 - r_2) = 0$.
+
+For Item 5, expanding $2(-2) + (2g + 2) = 2g - 2$ holds identically in $R$. For $N \ge 5$, multiplying $4(\mathrm{bringGenus}(N) -\allowbreak{} 1) =\allowbreak{} (N -\allowbreak{} 2)!(N^2 -\allowbreak{} 5N +\allowbreak{} 2)$ by $21$ gives $84(\mathrm{bringGenus}(N) -\allowbreak{} 1) =\allowbreak{} 21(N -\allowbreak{} 2)!(N^2 -\allowbreak{} 5N +\allowbreak{} 2)$, whereas $N! = N(N - 1)(N - 2)!$. Their difference equals $(N -\allowbreak{} 2)!\bigl(21(N^2 -\allowbreak{} 5N +\allowbreak{} 2) -\allowbreak{} N(N -\allowbreak{} 1)\bigr) =\allowbreak{} (N -\allowbreak{} 2)!(20N^2 -\allowbreak{} 104N +\allowbreak{} 42)$, which is strictly positive for all $N \ge 5$ (at $N = 5$, $20 \cdot 25 - 520 + 42 = 22 > 0$, with positive derivative for $N \ge 5$). Hence $N! < 84(\mathrm{bringGenus}(N) - 1)$.
+
+For Item 6, direct evaluation at $N = 5$ gives $2 \cdot 4 = 8$, $3 \cdot 4 - 3 = 9$, and $5! = 120$. For $N \ge 6$, the bound $\mathrm{bringGenus}(N) \ge 49$ from Item 3 implies $2\,\mathrm{bringGenus}(N) \ge 98$ and $3\,\mathrm{bringGenus}(N) -\allowbreak{} 3 \ge\allowbreak{} 144$. Finally, adding $c_{\mathrm{base}}$ to $c_{F,1} < c_{F,2}$ preserves strict inequality in $\mathbb{N}$.
+\end{proof}
+
 \section{Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks}
 \label{sec:orbital-symmetry-embedding}
 \sectionannot{sec:orbital-symmetry-embedding}
@@ -10091,7 +10187,7 @@ The integral splits twice: first into a descended and a transient part, then eac
 \begin{proposition}[{The dilogarithm as a Heisenberg multiplicative integral over a simplex}]
   \label{prop:dilogarithm-heisenberg-simplex-integral}
   \blockannot[drafted]{prop:dilogarithm-heisenberg-simplex-integral}{QOU.LiftingDescent.HeisenbergIteratedIntegral.prod_steps}{meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral.md}
-  \uses{meqou-foundations:prop:crossed-module-inertia-central, def:mass-identity}
+  \uses{meqou-foundations:prop:crossed-module-inertia-central, meqou-foundations:prop:thrice-punctured-exceptional-divisor, def:mass-identity}
 \emph{Let $\mathfrak h$ be the real Heisenberg Lie algebra with basis $e_0, e_1, e_{01} = [e_0, e_1]$, where $e_{01}$ is central, let $H = \exp \mathfrak h$, and let $(H, H, \mathrm{Ad}, \mathrm{id})$ be its inner crossed module. On the $(s,t)$-plane let}
 \[
 \alpha = e_0\,\frac{dt}{t} + e_1\,\frac{ds}{1+s},
@@ -10102,7 +10198,7 @@ The integral splits twice: first into a descended and a transient part, then eac
 \]
 \emph{where $\mathrm{Li}_2(x) =\allowbreak{} \sum_{n \ge 1} x^n / n^2$. By the two-dimensional Stokes theorem this is the holonomy of $\alpha$ round $\partial \Delta_z$, with a tangential base point at $t = 0$. Its diagonal edge $s = t$ carries the depth-two connection of Knizhnik and Zamolodchikov $e_0\, dt/t + e_1\, dt/(1+t)$ of $\mathbb P^1 \setminus \{0, -1, \infty\}$.}
 
-This is the classical description of the dilogarithm through the Heisenberg quotient of the unipotent fundamental group of $\mathbb P^1$ minus three points \cite{hain1994}, written as a multiplicative integral over a surface with boundary \cite{yekutieli2015}. The endpoint $z$ is a free variable, and the surface is a simplex with boundary, not an exceptional divisor. The proposition is not a mass and not part of one: the mass is the closed braid trace of \hyperref[def:mass-identity]{the mass identity}. The $q$-version is in \hyperref[rem:dilogarithm-heisenberg-q-version]{the remark that follows}.
+This is the classical description of the dilogarithm through the Heisenberg quotient of the unipotent fundamental group of $\mathbb P^1$ minus three points \cite{hain1994,kim2005-motivic-siegel}, written as a multiplicative integral over a surface with boundary \cite{yekutieli2015}; the underlying $R$-point unit-equation locus on the thrice-punctured exceptional divisor $\mathbb{P}(V) \setminus \{0, 1, \infty\}$ is established over any commutative ring in the thrice-punctured exceptional divisor proposition. The endpoint $z$ is a free variable, and the surface is a simplex with boundary, not an exceptional divisor. The proposition is not a mass and not part of one: the mass is the closed braid trace of \hyperref[def:mass-identity]{the mass identity}. The $q$-version is in \hyperref[rem:dilogarithm-heisenberg-q-version]{the remark that follows}.
 \end{proposition}
 
 \begin{proof}[{Proof (cited) of the Heisenberg simplex integral}]
@@ -10568,6 +10664,43 @@ For Item 3, entrywise evaluation on $\{\mathrm{true}, \mathrm{false}\}^2$ using 
 For Item 4, applying $T_1 T_2 T_1 = T_2 T_1 T_2$ three times inside the associative ring $A$ gives $(T_1 T_1)(T_2 T_1 T_1 T_2) =\allowbreak{} T_1(T_1 T_2 T_1)(T_1 T_2) =\allowbreak{} T_1(T_2 T_1 T_2)(T_1 T_2) =\allowbreak{} (T_1 T_2 T_1)(T_2 T_1 T_2) =\allowbreak{} (T_2 T_1 T_2)(T_1 T_2 T_1) =\allowbreak{} (T_2 T_1)(T_2 T_1 T_2) T_1 =\allowbreak{} (T_2 T_1)(T_1 T_2 T_1) T_1 =\allowbreak{} (T_2 T_1 T_1 T_2)(T_1 T_1)$, while $1^2 + 1^2 + 2^2 = 6 = 1 + 2 + 2 + 1$ holds by arithmetic.
 \end{proof}
 
+\begin{theorem}[{Quantum-plane Koszul--Hochschild coboundary coefficients: $d^1 \circ d^0 = 0$, zero loci for $q > 1$ versus roots of unity, and identities for $(1 + t)^{2k}$}]
+  \label{thm:hochschild-koszul-cohomology-deformation-exhaustion}
+  \blockannot[compiled]{thm:hochschild-koszul-cohomology-deformation-exhaustion}{QOU.Algebra.QOUHochschildKoszulCohomologyDeformationExhaustionBridge.hochschild_koszul_cohomology_deformation_exhaustion_package}{meqou-geometry-and-mass/mass-endomorphism/hochschild-koszul-cohomology-deformation-exhaustion.md}
+  \uses{prop:gb-spectral-sequence, thm:anick-koszul-homological-and-cubic-braid-unification, meqou-foundations:def:aether-parameter}
+Let $R$ be a strict linearly ordered \refterm{commutative-ring}{commutative ring} (hereafter the base \refterm{ring} $R$) with parameter $q \in R$ satisfying $1 < q$ (aether deformation parameter), root-of-unity contrast element $q_{\mathrm{rot}} \in R$ satisfying $q_{\mathrm{rot}}^{m_{\mathrm{rot}}} =\allowbreak{} 1$ for $m_{\mathrm{rot}} \in \mathbb{N}$, shift $\varepsilon \in R$, scalar $k_R \in R$ satisfying $1 < k_R$, variable $t \in R$, indices $a, b, p, m \in \mathbb{N}$, and counts $k_1, k_2, k_{\mathbb{N}} \in \mathbb{N}$ with $1 \le k_{\mathbb{N}}$. Motivated by the denominator-free PBW basis $e_{a,b} = y^b x^a$ of the \refterm{quantum-plane}{quantum plane} $A_q =\allowbreak{} R\langle x, y \rangle / (xy -\allowbreak{} qyx)$ extending the \hyperref[prop:gb-spectral-sequence]{length-filtration spectral sequence} and \hyperref[thm:anick-koszul-homological-and-cubic-braid-unification]{Anick--Koszul resolution}, \textbf{define} the Koszul--Hochschild coboundary coefficient formulas $d^0_x(q, b) := q^b - 1$, $d^0_y(q, a) := 1 - q^a$, $d^1_u(q, p) := q^p - q$, and $d^1_v(q, m) := q^m - q$, and \textbf{define} the polynomial family $P_k(t) := (1 + t)^{2k}$ \cite{gerstenhaber1963,gerstenhaber1964,manin1988,weibel1994,kassel1995,loday-1998,polishchuk-positselski2005}. (No Hochschild cohomology dimension is proved by the ring identities below; only the algebraic properties and zero loci of these defined coefficients and of the defined polynomial $P_k(t)$ are established.) Then:
+
+\begin{enumerate}
+  \item \emph{Coboundary cancellation $d^1 \circ d^0 = 0$ and zero locus of $(d^0_x, d^0_y)$.} On every bidegree $(a, b) \in \mathbb{N}^2$, the defined coefficients satisfy
+\[
+d^0_x(q, b)\, d^1_u(q, a + 1) + d^0_y(q, a)\, d^1_v(q, b + 1) = 0.
+\]
+Because $1 < q$, both $d^0$ coefficients vanish if and only if $(a, b) = (0, 0)$:
+\[
+\bigl(d^0_x(q, b) = 0 \;\land\; d^0_y(q, a) = 0\bigr) \iff (a = 0 \;\land\; b = 0).
+\]
+By contrast, at a \refterm{root-of-unity}{root of unity} $q_{\mathrm{rot}}^{m_{\mathrm{rot}}} =\allowbreak{} 1$, both coefficients vanish at every multiple bidegree $(k_1 m_{\mathrm{rot}}, k_2 m_{\mathrm{rot}})$: $d^0_x(q_{\mathrm{rot}}, k_2 m_{\mathrm{rot}}) =\allowbreak{} 0$ and $d^0_y(q_{\mathrm{rot}}, k_1 m_{\mathrm{rot}}) =\allowbreak{} 0$.
+  \item \emph{Zero locus of $(d^1_u, d^1_v)$ at $(1, 1)$ versus non-vanishing elsewhere.} At $(1, 1)$ both $d^1$ coefficients vanish alongside $(d^0_x(q, 0), d^0_y(q, 0))$, namely $d^1_u(q, 1) = 0$, $d^1_v(q, 1) = 0$, $d^0_x(q, 0) = 0$, and $d^0_y(q, 0) = 0$, while on the boundary $p = 0$ or $m = 0$ one has $d^1_u(q, 0) \neq 0$ and $d^1_v(q, 0) \neq 0$. Moreover, for every pair $(p, m) \in \mathbb{N}^2$ with $p \neq 1$ or $m \neq 1$, at least one of $d^1_u(q, p)$ or $d^1_v(q, m)$ is non-zero.
+  \item \emph{Algebraic identities for the defined polynomial $P_k(t) := (1 + t)^{2k}$ and quadratic split.} The defined \refterm{polynomial} $P_k(t) = (1 + t)^{2k}$ satisfies $P_{k_1 + k_2}(t) =\allowbreak{} P_{k_1}(t)\, P_{k_2}(t)$ with explicit expansions $P_1(t) = 1 + 2t + t^2$, $P_2(t) = 1 + 4t + 6t^2 + 4t^3 + t^4$, and $P_3(t) =\allowbreak{} 1 +\allowbreak{} 6t +\allowbreak{} 15t^2 +\allowbreak{} 20t^3 +\allowbreak{} 15t^4 +\allowbreak{} 6t^5 +\allowbreak{} t^6$. Furthermore, the quadratic expression $k_R(2 k_R - 1)$ splits identically as
+\[
+k_R(2 k_R - 1) = k_R + 2 k_R(k_R - 1),
+\]
+and satisfies the strict inequality $1 < k_R(2 k_R - 1)$ for every $k_R > 1$.
+  \item \emph{Vanishing at $t = -1$ and persistence of $d^1 \circ d^0 = 0$ under $q \mapsto q + \varepsilon$.} For every $k_{\mathbb{N}} \ge 1$ the defined polynomial vanishes at $t = -1$, namely $P_{k_{\mathbb{N}}}(-1) = 0$. Furthermore, under any parameter shift $q \mapsto q + \varepsilon$ in $R$, the shifted coboundary coefficients continue to satisfy $d^0_x(q +\allowbreak{} \varepsilon, b)\, d^1_u(q +\allowbreak{} \varepsilon, a +\allowbreak{} 1) +\allowbreak{} d^0_y(q +\allowbreak{} \varepsilon, a)\, d^1_v(q +\allowbreak{} \varepsilon, b +\allowbreak{} 1) =\allowbreak{} 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \label{prf:hochschild-koszul-cohomology-deformation-exhaustion}
+  \blockannot[drafted]{prf:hochschild-koszul-cohomology-deformation-exhaustion}{}{meqou-geometry-and-mass/mass-endomorphism/hochschild-koszul-cohomology-deformation-exhaustion-proof.md}
+  \uses{thm:hochschild-koszul-cohomology-deformation-exhaustion}
+Rewriting $q^{a+1} = q^a \cdot q$ and $q^{b+1} = q^b \cdot q$ expands $(q^b -\allowbreak{} 1)(q^{a+1} -\allowbreak{} q) +\allowbreak{} (1 -\allowbreak{} q^a)(q^{b+1} -\allowbreak{} q)$ to zero identically in any \refterm{commutative-ring}{commutative ring} $R$ (hereafter the base \refterm{ring} $R$). Induction on $n \in \mathbb{N}$ using $1 < q$ yields $1 < q^{n+1}$ for every $n \in \mathbb{N}$, so $q^k = 1 \iff k = 0$; applying this equivalence to $q^b - 1 = 0$ and $1 - q^a = 0$ characterizes the simultaneous zero locus of $(d^0_x, d^0_y)$ by $a = 0$ and $b = 0$. Conversely, when $q_{\mathrm{rot}}^{m_{\mathrm{rot}}} =\allowbreak{} 1$, power multiplicativity gives $q_{\mathrm{rot}}^{k_1 m_{\mathrm{rot}}} =\allowbreak{} (q_{\mathrm{rot}}^{m_{\mathrm{rot}}})^{k_1} =\allowbreak{} 1$ and $q_{\mathrm{rot}}^{k_2 m_{\mathrm{rot}}} =\allowbreak{} 1$, making both $d^0_x(q_{\mathrm{rot}}, k_2 m_{\mathrm{rot}})$ and $d^0_y(q_{\mathrm{rot}}, k_1 m_{\mathrm{rot}})$ vanish at every multiple bidegree $(k_1 m_{\mathrm{rot}}, k_2 m_{\mathrm{rot}})$.
+
+At $(1, 1)$ direct substitution gives $q^1 - q = 0$ and $q^0 - 1 = 0$, whereas at $0$ the inequality $1 < q$ gives $1 - q \neq 0$. For any $k \in \mathbb{N}$ with $k \neq 1$, either $k = 0$ (where $1 - q \neq 0$) or $k = r + 1$ with $r \neq 0$, in which case $q^k - q = q(q^r - 1) = 0$ is excluded because $q > 0$ and $q^r > 1$; hence $p \neq 1$ or $m \neq 1$ forces $d^1_u(q, p) \neq 0$ or $d^1_v(q, m) \neq 0$.
+
+For the defined \refterm{polynomial} $P_k(t) = (1 + t)^{2k}$, the product identity $P_{k_1 + k_2}(t) =\allowbreak{} (1 +\allowbreak{} t)^{2(k_1 + k_2)} =\allowbreak{} (1 +\allowbreak{} t)^{2k_1}(1 +\allowbreak{} t)^{2k_2}$ follows from exponent addition, and the $k = 1, 2, 3$ expansions together with $k_R(2 k_R -\allowbreak{} 1) =\allowbreak{} k_R +\allowbreak{} 2 k_R(k_R -\allowbreak{} 1)$ hold by ring expansion. For $1 < k_R$, strict positivity of $k_R - 1$ and $2 k_R + 1$ yields $k_R(2 k_R -\allowbreak{} 1) -\allowbreak{} 1 =\allowbreak{} (k_R -\allowbreak{} 1)(2 k_R +\allowbreak{} 1) >\allowbreak{} 0$. Setting $t = -1$ gives $P_{k_{\mathbb{N}}}(-1) =\allowbreak{} 0^{2 k_{\mathbb{N}}} =\allowbreak{} 0$ because $2 k_{\mathbb{N}} \neq 0$. Finally, evaluating the universal ring identity of Item 1 at $q + \varepsilon \in R$ gives $d^0_x(q +\allowbreak{} \varepsilon, b)\, d^1_u(q +\allowbreak{} \varepsilon, a +\allowbreak{} 1) +\allowbreak{} d^0_y(q +\allowbreak{} \varepsilon, a)\, d^1_v(q +\allowbreak{} \varepsilon, b +\allowbreak{} 1) =\allowbreak{} 0$.
+\end{proof}
+
 \section{Categorical mass foundations: eigenspace decompositions}
 \label{sec:categorical-mass-eigenspaces}
 \sectionannot{sec:categorical-mass-eigenspaces}
@@ -10935,7 +11068,7 @@ The categorical mass descends to the Iwahori–Hecke algebra. The single-level c
   \item \emph{the pairing $(x, y) \mapsto \int xy$ is degenerate on $H_n(K, q)$ itself; a witness is the central idempotent of the three-row shape $(n-2, 1, 1)$, whose Ocneanu weight vanishes at this $z$.}
 \end{enumerate}
 
-\emph{Let $(\mathbf{C}, A, \tau)$ form a quantum observable universe, and let $\varrho \colon \emptystrand \to A$ form a closed cycle representing the knot $\mathcal{K}$ with braid representative $\beta_\mathcal{K} \in B_n$. The single-level categorical mass is defined by}
+\emph{Let $(\mathbf{C}, A, \tau)$ form a model of a quantum universe over $K$ in which $A$ carries the descended Frobenius invariant integral $\int_A \colon A \to K$, and let $\varrho \colon \emptystrand \to A$ form a closed cycle representing the knot $\mathcal{K}$ with braid representative $\beta_\mathcal{K} \in B_n$. The single-level categorical mass is defined by}
 \[
   \mathfrak{m}_{q,\mathcal{K}}\big|_{\text{single level}}
   \;:=\; \int_A \rho(\beta_\mathcal{K}) \;\in\; K,
@@ -16354,7 +16487,7 @@ The chapter's problem is to give closed braids a geometric and kinematic content
   \label{prop:mobius-energy}
   \blockannot[drafted]{prop:mobius-energy}{QOU.BraidsAndKnots.mobius_energy}{meqou-geometry-and-mass/climax-volume-mass/mobius-energy.md}
   \uses{meqou-foundations:def:categorical-action, def:mass-identity, meqou-foundations:rem:frobenius-simplification, lem:mobius-energy-frobenius-kernel}
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe (Definition) with aether deformation parameter $q$ (Definition), categorical action $\mathfrak{S}_q$ (Definition), and $q$-Hodge star $\star_q$ (Definition).
+Let $(\mathbf{C}, A, \tau)$ be a model of a quantum universe equipped with a Frobenius--Hopf invariant integral $\int_A \colon A \to \emptystrand$, aether deformation parameter $q$ (Definition), categorical action $\mathfrak{S}_q$ (Definition), and $q$-Hodge star $\star_q$ (Definition).
 
 Let $\varrho \colon S^1 \to \tau(A)$ be a smooth closed curve (a knot embedding) and let $\mathfrak{m}(\varrho)$ denote the categorical mass (\hyperref[def:mass-identity]{Definition}).
 
@@ -17393,6 +17526,95 @@ nonzero because $q > 0$. The result is a Laurent polynomial in
 $\mathbb{Z}[q, q^{-1}]$ divided by $3$, with no parameter beyond $q$.
 \end{proof}
 
+\begin{theorem}[{Elementary ordered-ring inequalities for quadratic and cubic sums, reciprocal threshold lifts, nonnegative list sums, and noncommutative $2 \times 2$ Schur-complement block inversion}]
+  \label{thm:multiscale-block-spin-and-ir-safe-sunset}
+  \blockannot[compiled]{thm:multiscale-block-spin-and-ir-safe-sunset}{QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge.multiscale_block_spin_and_ir_safe_sunset_package}{meqou-geometry-and-mass/climax-volume-mass/multiscale-block-spin-and-ir-safe-sunset.md}
+  \uses{def:knot-operator-energy, thm:adstar-generic-homology-rhombus-and-small-t-window, meqou-foundations:def:aether-parameter}
+Let $R$ be a strictly ordered \refterm{commutative-ring}{commutative ring} and let $A$ be an associative \refterm{ring}. Write $\mathrm{listSum}(gs)$ for the recursive sum of a finite list $gs$ of elements of $R$ ($\mathrm{listSum}([]) := 0$, $\mathrm{listSum}(x :: xs) :=\allowbreak{} x +\allowbreak{} \mathrm{listSum}(xs)$). Then the following four families of elementary ordered-ring inequalities and noncommutative block-inversion identities hold \cite{glimm1981,wilson1971,schur1911,amelunxen-lotz-mccoy-tropp2014}:
+
+\begin{enumerate}
+  \item \emph{Quadratic square-difference, cleared cubic AM--GM, and monomial product inequalities.}
+\begin{itemize}
+  \item For all $w, v_p, v_r \in R$ with $0 \le w$,
+\[
+2 v_p v_r + (v_p - v_r)^2 = v_p^2 + v_r^2 \qquad\text{and}\qquad 2\bigl(w(v_p v_r)\bigr) \le w(v_p^2 + v_r^2);
+\]
+if moreover $0 < w$ and $v_p \ne v_r$, then $2\bigl(w(v_p v_r)\bigr) <\allowbreak{} w(v_p^2 +\allowbreak{} v_r^2)$.
+  \item For all $a, b, c \in R$ with $0 \le a$, $0 \le b$, and $0 \le c$,
+\[
+2(a^3 + b^3 + c^3 - 3abc) = (a + b + c)\bigl((a - b)^2 + (b - c)^2 + (c - a)^2\bigr)
+\]
+and $3(abc) \le a^3 + b^3 + c^3$.
+  \item For all $a, b, c, M \in R$ with $0 < M < a$, $b \le M$, and $0 \le c \le M$,
+\[
+a b c \le a M^2 < a^3 \qquad\text{and}\qquad a b c < a^3.
+\]
+\end{itemize}
+  \item \emph{Monomial power dominance and reciprocal-product threshold lift.}
+\begin{itemize}
+  \item For all $d_{\mathrm{inv}}, B_1, G_{\mathrm{link}} \in R$ with $0 < d_{\mathrm{inv}}$ and $0 \le\allowbreak{} B_1 <\allowbreak{} d_{\mathrm{inv}} G_{\mathrm{link}}$,
+\[
+d_{\mathrm{inv}}^4 B_1^2 < d_{\mathrm{inv}}^6 G_{\mathrm{link}}^2.
+\]
+  \item For all $c_1, C_{\mathrm{naive}}, C_{\mathrm{sun}}, t_{\mathrm{naive}}, t_{\mathrm{sun}}, L \in R$ with $0 < C_{\mathrm{sun}}$, $0 < t_{\mathrm{naive}}$, $1 < L$, $C_{\mathrm{naive}} t_{\mathrm{naive}} =\allowbreak{} c_1$, $C_{\mathrm{sun}} t_{\mathrm{sun}} =\allowbreak{} c_1$, and $L C_{\mathrm{sun}} \le\allowbreak{} C_{\mathrm{naive}}$,
+\[
+t_{\mathrm{naive}} < t_{\mathrm{sun}} \qquad\text{and}\qquad L\, t_{\mathrm{naive}} \le t_{\mathrm{sun}}.
+\]
+\end{itemize}
+  \item \emph{Nonnegative list sums, additive-split monotonicity, and weighted trace-difference identity.}
+\begin{itemize}
+  \item For every finite list $gs$ in $R$ whose entries satisfy $0 \le g$, one has $0 \le \mathrm{listSum}(gs)$.
+  \item For all $t, g_j, G_{\mathrm{rem}}, G_{\mathrm{tot}}, \sigma_0, \sigma_j, \Delta_0, \Delta_j \in R$ with $0 \le t$, $0 \le G_{\mathrm{rem}}$, $g_j +\allowbreak{} G_{\mathrm{rem}} =\allowbreak{} G_{\mathrm{tot}}$, $0 < \sigma_0$, $\sigma_j \le \sigma_0$, and $0 < \Delta_0 < \Delta_j$,
+\[
+5 t g_j \le 5 t G_{\mathrm{tot}} \qquad\text{and}\qquad \sigma_j \Delta_0 < \sigma_0 \Delta_j.
+\]
+  \item For all $N_{\mathrm{IR}}, N_{\mathrm{UV}}, V, E_{\max}, E_{\mathrm{UV}} \in R$ with $N_{\mathrm{IR}} +\allowbreak{} N_{\mathrm{UV}} =\allowbreak{} V$, $0 < N_{\mathrm{UV}}$, and $E_{\mathrm{UV}} < E_{\max}$,
+\[
+4 N_{\mathrm{IR}} E_{\max} + 4 N_{\mathrm{UV}} E_{\mathrm{UV}} < 4 V E_{\max}
+\]
+and $4 V E_{\max} -\allowbreak{} (4 N_{\mathrm{IR}} E_{\max} +\allowbreak{} 4 N_{\mathrm{UV}} E_{\mathrm{UV}}) =\allowbreak{} 4 N_{\mathrm{UV}}(E_{\max} -\allowbreak{} E_{\mathrm{UV}})$.
+\end{itemize}
+  \item \emph{Noncommutative $2 \times 2$ Schur-complement block inversion, quadratic perturbation, and linear-remainder contraction inequalities.}
+\begin{itemize}
+  \item Let $D_{II}, D_{IU}, D_{UI}, D_{UU}, U_{\mathrm{inv}}, S_{\mathrm{inv}} \in A$ satisfy $D_{UU} U_{\mathrm{inv}} =\allowbreak{} 1 =\allowbreak{} U_{\mathrm{inv}} D_{UU}$ and $(D_{II} -\allowbreak{} D_{IU} U_{\mathrm{inv}} D_{UI}) S_{\mathrm{inv}} =\allowbreak{} 1 =\allowbreak{} S_{\mathrm{inv}}(D_{II} -\allowbreak{} D_{IU} U_{\mathrm{inv}} D_{UI})$. Setting $\mathrm{inv}_{II} :=\allowbreak{} S_{\mathrm{inv}}$, $\mathrm{inv}_{IU} :=\allowbreak{} -(S_{\mathrm{inv}} D_{IU} U_{\mathrm{inv}})$, $\mathrm{inv}_{UI} :=\allowbreak{} -(U_{\mathrm{inv}} D_{UI} S_{\mathrm{inv}})$, and $\mathrm{inv}_{UU} :=\allowbreak{} U_{\mathrm{inv}} +\allowbreak{} U_{\mathrm{inv}} D_{UI} S_{\mathrm{inv}} D_{IU} U_{\mathrm{inv}}$, all eight right- and left-inverse block identities hold in $A$:
+\[
+D_{II}\mathrm{inv}_{II} + D_{IU}\mathrm{inv}_{UI} = 1, \quad
+D_{II}\mathrm{inv}_{IU} + D_{IU}\mathrm{inv}_{UU} = 0, \quad
+D_{UI}\mathrm{inv}_{II} + D_{UU}\mathrm{inv}_{UI} = 0, \quad
+D_{UI}\mathrm{inv}_{IU} + D_{UU}\mathrm{inv}_{UU} = 1,
+\]
+and
+\[
+\mathrm{inv}_{II} D_{II} + \mathrm{inv}_{IU} D_{UI} = 1, \quad
+\mathrm{inv}_{II} D_{IU} + \mathrm{inv}_{IU} D_{UU} = 0, \quad
+\mathrm{inv}_{UI} D_{II} + \mathrm{inv}_{UU} D_{UI} = 0, \quad
+\mathrm{inv}_{UI} D_{IU} + \mathrm{inv}_{UU} D_{UU} = 1.
+\]
+  \item For all $u_{\mathrm{gap}}, y_{II}, y_{IU} \in R$ with $0 < y_{IU} < 1$ and $y_{IU}^2 <\allowbreak{} u_{\mathrm{gap}}(1 -\allowbreak{} y_{II})$, one has $0 <\allowbreak{} u_{\mathrm{gap}}(1 -\allowbreak{} y_{II}) -\allowbreak{} y_{IU}^2$ and $y_{IU}^2 < y_{IU}$.
+  \item For all $X_0, X_\nu, P, B, \alpha, c_1, C_{\mathrm{eff}}, R_2, V_{\mathrm{var}}, t_{\mathrm{target}}, t_{\mathrm{old}}, t_{\mathrm{plat}} \in R$ satisfying $0 < \alpha$, $0 < t_{\mathrm{target}}$, $0 \le V_{\mathrm{var}}$, $X_\nu =\allowbreak{} X_0 -\allowbreak{} c_1 t_{\mathrm{target}} +\allowbreak{} R_2$, $R_2 \le\allowbreak{} C_{\mathrm{eff}} t_{\mathrm{target}}^2$, $P = X_\nu - V_{\mathrm{var}}$, $C_{\mathrm{eff}} t_{\mathrm{target}} <\allowbreak{} c_1$, and $0 <\allowbreak{} t_{\mathrm{old}} <\allowbreak{} t_{\mathrm{plat}} <\allowbreak{} t_{\mathrm{target}}$, one has
+\[
+X_\nu < X_0, \qquad P < X_0, \qquad B + \alpha P < B + \alpha X_0,
+\]
+together with $0 < t_{\mathrm{plat}}$, $0 <\allowbreak{} t_{\mathrm{plat}} -\allowbreak{} t_{\mathrm{old}}$, and $0 <\allowbreak{} t_{\mathrm{target}} -\allowbreak{} t_{\mathrm{plat}}$, extending the contraction mechanism of \hyperref[thm:adstar-generic-homology-rhombus-and-small-t-window]{the small-$t$ window theorem}.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified)}]
+  \label{prf:multiscale-block-spin-and-ir-safe-sunset}
+  \blockannot[drafted]{prf:multiscale-block-spin-and-ir-safe-sunset}{}{meqou-geometry-and-mass/climax-volume-mass/multiscale-block-spin-and-ir-safe-sunset-proof.md}
+  \uses{thm:multiscale-block-spin-and-ir-safe-sunset}
+Every estimate in the four families reduces to exact \refterm{polynomial} factorizations over a strictly ordered \refterm{commutative-ring}{commutative ring} $R$ and noncommutative ring rewrites over $A$, keeping all denominators cleared. Sum-of-squares identities establish the momentum-shift and cubic sunset bounds, positive multiplication lifts the contraction ceiling and sharpens dyadic-shell trace weights, and factoring out the UV inverse $U_{\mathrm{inv}}$ and Schur-complement inverse $S_{\mathrm{inv}}$ closes all eight block equations in $A$.
+
+For Item 1, expanding $2 v_p v_r +\allowbreak{} (v_p -\allowbreak{} v_r)^2 =\allowbreak{} v_p^2 +\allowbreak{} v_r^2$ in $R$ gives $w(v_p^2 +\allowbreak{} v_r^2) -\allowbreak{} 2(w(v_p v_r)) =\allowbreak{} w(v_p -\allowbreak{} v_r)^2$. Since $(v_p - v_r)^2 \ge 0$ in a strictly ordered ring, multiplying by $w \ge 0$ yields $2(w(v_p v_r)) \le w(v_p^2 + v_r^2)$, and when $w > 0$ and $v_p \ne v_r$ one has $v_p - v_r \ne 0$, hence $(v_p - v_r)^2 > 0$ and $w(v_p - v_r)^2 > 0$, giving the strict inequality. Next, expanding $(a +\allowbreak{} b +\allowbreak{} c)((a -\allowbreak{} b)^2 +\allowbreak{} (b -\allowbreak{} c)^2 +\allowbreak{} (c -\allowbreak{} a)^2)$ yields $2(a^3 + b^3 + c^3 - 3abc)$; because $a, b, c \ge 0$ and each square is nonnegative, the right-hand side is nonnegative and therefore $3(abc) \le a^3 + b^3 + c^3$. For the peak-pileup bound, $0 < M < a$ gives $a > 0$; multiplying $b \le M$ by $0 \le c \le M$ yields $bc \le M^2$ and hence $abc \le a M^2$, while $a^3 - a M^2 = a(a - M)(a + M) > 0$ gives $a M^2 < a^3$ and by transitivity $abc < a^3$.
+
+For Item 2, from $0 \le\allowbreak{} B_1 <\allowbreak{} d_{\mathrm{inv}} G_{\mathrm{link}}$ one has $d_{\mathrm{inv}} G_{\mathrm{link}} >\allowbreak{} 0$, so $(d_{\mathrm{inv}} G_{\mathrm{link}})^2 -\allowbreak{} B_1^2 =\allowbreak{} (d_{\mathrm{inv}} G_{\mathrm{link}} -\allowbreak{} B_1)(d_{\mathrm{inv}} G_{\mathrm{link}} +\allowbreak{} B_1) >\allowbreak{} 0$. Since $d_{\mathrm{inv}} > 0$ implies $d_{\mathrm{inv}}^4 =\allowbreak{} (d_{\mathrm{inv}}^2)^2 >\allowbreak{} 0$, multiplying through gives $d_{\mathrm{inv}}^4 B_1^2 <\allowbreak{} d_{\mathrm{inv}}^4 (d_{\mathrm{inv}} G_{\mathrm{link}})^2 =\allowbreak{} d_{\mathrm{inv}}^6 G_{\mathrm{link}}^2$. For the multiplicative ceiling lift, multiplying $L C_{\mathrm{sun}} \le\allowbreak{} C_{\mathrm{naive}}$ on the right by $t_{\mathrm{naive}} > 0$ and substituting $C_{\mathrm{naive}} t_{\mathrm{naive}} =\allowbreak{} c_1 =\allowbreak{} C_{\mathrm{sun}} t_{\mathrm{sun}}$ yields $C_{\mathrm{sun}}(L t_{\mathrm{naive}}) \le\allowbreak{} C_{\mathrm{sun}} t_{\mathrm{sun}}$; cancelling $C_{\mathrm{sun}} > 0$ gives $L t_{\mathrm{naive}} \le\allowbreak{} t_{\mathrm{sun}}$, and $1 < L$ with $t_{\mathrm{naive}} > 0$ implies $t_{\mathrm{naive}} <\allowbreak{} L t_{\mathrm{naive}} \le\allowbreak{} t_{\mathrm{sun}}$.
+
+For Item 3, induction on the list $gs$ verifies $0 \le \mathrm{listSum}(gs)$: the empty list sums to $0$, and for $g :: \mathrm{rest}$ both $0 \le g$ and $0 \le\allowbreak{} \mathrm{listSum}(\mathrm{rest})$ sum to a nonnegative element. Substituting $G_{\mathrm{tot}} =\allowbreak{} g_j +\allowbreak{} G_{\mathrm{rem}}$ gives $5 t G_{\mathrm{tot}} -\allowbreak{} 5 t g_j =\allowbreak{} 5 t G_{\mathrm{rem}} \ge\allowbreak{} 0$ since $t, G_{\mathrm{rem}} \ge 0$; meanwhile $\sigma_j \Delta_0 \le\allowbreak{} \sigma_0 \Delta_0 <\allowbreak{} \sigma_0 \Delta_j$ follows from $\sigma_j \le \sigma_0$ (multiplied by $\Delta_0 > 0$) and $\Delta_0 < \Delta_j$ (multiplied by $\sigma_0 > 0$). Finally, substituting $V =\allowbreak{} N_{\mathrm{IR}} +\allowbreak{} N_{\mathrm{UV}}$ gives $4 V E_{\max} -\allowbreak{} (4 N_{\mathrm{IR}} E_{\max} +\allowbreak{} 4 N_{\mathrm{UV}} E_{\mathrm{UV}}) =\allowbreak{} 4 N_{\mathrm{UV}}(E_{\max} -\allowbreak{} E_{\mathrm{UV}})$, which is strictly positive because $N_{\mathrm{UV}} > 0$ and $E_{\mathrm{UV}} < E_{\max}$.
+
+For Item 4, each of the eight block products in the associative \refterm{ring} $A$ rearranges by distributivity and associativity so that one of the four hypotheses $D_{UU} U_{\mathrm{inv}} = 1$, $U_{\mathrm{inv}} D_{UU} = 1$, $(D_{II} -\allowbreak{} D_{IU} U_{\mathrm{inv}} D_{UI}) S_{\mathrm{inv}} =\allowbreak{} 1$, or $S_{\mathrm{inv}}(D_{II} -\allowbreak{} D_{IU} U_{\mathrm{inv}} D_{UI}) =\allowbreak{} 1$ cancels the remaining terms: for instance, $D_{II}\mathrm{inv}_{IU} +\allowbreak{} D_{IU}\mathrm{inv}_{UU} =\allowbreak{} D_{IU} U_{\mathrm{inv}} -\allowbreak{} \bigl((D_{II} -\allowbreak{} D_{IU} U_{\mathrm{inv}} D_{UI}) S_{\mathrm{inv}}\bigr) D_{IU} U_{\mathrm{inv}} =\allowbreak{} 0$, $D_{UI}\mathrm{inv}_{IU} +\allowbreak{} D_{UU}\mathrm{inv}_{UU} =\allowbreak{} D_{UU} U_{\mathrm{inv}} +\allowbreak{} \bigl((D_{UU} U_{\mathrm{inv}}) D_{UI} -\allowbreak{} D_{UI}\bigr) S_{\mathrm{inv}} D_{IU} U_{\mathrm{inv}} =\allowbreak{} 1$, and symmetrically on the left using $U_{\mathrm{inv}} D_{UU} = 1$ and $S_{\mathrm{inv}}(D_{II} -\allowbreak{} D_{IU} U_{\mathrm{inv}} D_{UI}) =\allowbreak{} 1$. In $R$, the quadratic off-diagonal perturbation follows from $y_{IU}^2 <\allowbreak{} u_{\mathrm{gap}}(1 -\allowbreak{} y_{II})$ (giving $0 <\allowbreak{} u_{\mathrm{gap}}(1 -\allowbreak{} y_{II}) -\allowbreak{} y_{IU}^2$) and $y_{IU} -\allowbreak{} y_{IU}^2 =\allowbreak{} y_{IU}(1 -\allowbreak{} y_{IU}) >\allowbreak{} 0$ for $0 < y_{IU} < 1$. Lastly, multiplying $C_{\mathrm{eff}} t_{\mathrm{target}} <\allowbreak{} c_1$ by $t_{\mathrm{target}} > 0$ yields $R_2 \le\allowbreak{} C_{\mathrm{eff}} t_{\mathrm{target}}^2 <\allowbreak{} c_1 t_{\mathrm{target}}$, so $X_\nu =\allowbreak{} X_0 -\allowbreak{} c_1 t_{\mathrm{target}} +\allowbreak{} R_2 <\allowbreak{} X_0$; subtracting $V_{\mathrm{var}} \ge 0$ gives $P = X_\nu - V_{\mathrm{var}} < X_0$; multiplying by $\alpha > 0$ and adding $B$ gives $B + \alpha P < B + \alpha X_0$; and $0 <\allowbreak{} t_{\mathrm{old}} <\allowbreak{} t_{\mathrm{plat}} <\allowbreak{} t_{\mathrm{target}}$ yields $0 < t_{\mathrm{plat}}$, $0 <\allowbreak{} t_{\mathrm{plat}} -\allowbreak{} t_{\mathrm{old}}$, and $0 <\allowbreak{} t_{\mathrm{target}} -\allowbreak{} t_{\mathrm{plat}}$.
+\end{proof}
+
 \section{Braiding Relations and the Spectral Filter}
 \label{sec:braiding-relations}
 \sectionannot{sec:braiding-relations}
@@ -17708,7 +17930,7 @@ where $\epsilon_q$ is the categorical volume form on $\Lambda^2 V$.
   \label{def:quantum-pressure}
   \blockannot[compiled]{def:quantum-pressure}{QOU.Information.QuantumPressureWellFormed.partitionZ}{meqou-geometry-and-mass/mechanics-of-the-aether/quantum-pressure.md}
   \uses{def:quantum-temperature, meqou-foundations:thm:jones-markov-trace, meqou-foundations:def:categorical-action, def:quantum-volume}
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with \refterm{quantum-temperature}{quantum temperature} $T_q = \hbar_q$, and let $\mathrm{tr}_M$ be the Jones–Markov trace on the Hecke tower $H_\infty(q)$. Let $S$ be a finite set of one-fibre knot states, and give each $s \in S$ a Boltzmann element $b_s \in H_\infty(q)$, the element $e^{-\beta_q \mathfrak{S}_q(s)}$ of the categorical action written in divided powers as $\sum_n \gamma_n(-\beta_q \mathfrak{S}_q(s))$, with $\beta_q = 1/\hbar_q = t_P(q)$. Let the region $U \subset M$ of the brane consist of $\vert U\vert $ sites, so that its \hyperref[def:quantum-volume]{quantum volume} is $V_q = \vert U\vert $ in site units.
+Let $(\mathbf{C}, A, \tau)$ be an archimedean model of a quantum universe with \refterm{quantum-temperature}{quantum temperature} $T_q = \hbar_q$, and let $\mathrm{tr}_M$ be the Jones–Markov trace on the Hecke tower $H_\infty(q)$. Let $S$ be a finite set of one-fibre knot states, and give each $s \in S$ a Boltzmann element $b_s \in H_\infty(q)$, the element $e^{-\beta_q \mathfrak{S}_q(s)}$ of the categorical action written in divided powers as $\sum_n \gamma_n(-\beta_q \mathfrak{S}_q(s))$, with $\beta_q = 1/\hbar_q = t_P(q)$. Let the region $U \subset M$ of the brane consist of $\vert U\vert $ sites, so that its \hyperref[def:quantum-volume]{quantum volume} is $V_q = \vert U\vert $ in site units.
 
 The configuration space $\mathrm{Conf}_N(U)$ of $N$ knot states in $U$ consists of the assignments of a site and a state to each of $N$ knots, $(U \times S)^N$, taken up to permutation of the knots. The traced fugacity is $z =\allowbreak{} \mathrm{tr}_M\bigl(\sum_{s \in S} b_s\bigr) =\allowbreak{} \sum_s \mathrm{tr}_M(b_s)$, and the partition function on $\mathrm{Conf}_N(U)$ is the divided power
 \[
@@ -20620,7 +20842,7 @@ This section derives the partition function, entropy, and free energy of the Ree
   \label{def:quantum-temperature}
   \blockannot[compiled]{def:quantum-temperature}{QOU.Information.quantumTemperature}{meqou-geometry-and-mass/mechanics-of-the-aether/quantum-temperature.md}
   \uses{def:planck-time}
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with aether deformation parameter $q$ and \refterm{planck-time}{Planck time} $t_P(q) = q/(q-1) = 1/\hbar_q$. The \textbf{\defterm{quantum-temperature}{quantum temperature}} of a region $U \subset M$ is
+Let $(\mathbf{C}, A, \tau)$ be an archimedean model of a quantum universe with aether deformation parameter $q$ and \refterm{planck-time}{Planck time} $t_P(q) = q/(q-1) = 1/\hbar_q$. The \textbf{\defterm{quantum-temperature}{quantum temperature}} of a region $U \subset M$ is
 \[
   T_q(U) = \hbar_q = \frac{q - 1}{q},
 \]
@@ -20631,7 +20853,7 @@ and the \textbf{inverse temperature} is $\beta_q = 1/T_q = t_P(q)$.
   \label{def:quantum-entropy}
   \blockannot[drafted]{def:quantum-entropy}{QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp}{meqou-geometry-and-mass/mechanics-of-the-aether/quantum-entropy.md}
   \uses{meqou-foundations:def:quantum-observable-universe, def:quantum-temperature, def:quantum-pressure}
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with \refterm{quantum-temperature}{quantum temperature} $T_q = \hbar_q$, and let $Z_q(U) =\allowbreak{} \gamma_N(\vert U\vert \, z)$ be the partition function of $N$ knot states in a region $U$ of $\vert U\vert $ sites, as in the \hyperref[def:quantum-pressure]{quantum pressure}, with traced fugacity $z = \sum_{s} \mathrm{tr}_M(b_s)$. The Boltzmann elements $b_s = e^{-\mathfrak{S}_q(s)/T}$ depend on the temperature, so $z = z(T)$ does too. With the quantum free energy $F_q = -T \ln Z_q$, the \textbf{\defterm{quantum-entropy}{quantum entropy}} of $U$ is
+Let $(\mathbf{C}, A, \tau)$ be an archimedean model of a quantum universe with \refterm{quantum-temperature}{quantum temperature} $T_q = \hbar_q$, and let $Z_q(U) =\allowbreak{} \gamma_N(\vert U\vert \, z)$ be the partition function of $N$ knot states in a region $U$ of $\vert U\vert $ sites, as in the \hyperref[def:quantum-pressure]{quantum pressure}, with traced fugacity $z = \sum_{s} \mathrm{tr}_M(b_s)$. The Boltzmann elements $b_s = e^{-\mathfrak{S}_q(s)/T}$ depend on the temperature, so $z = z(T)$ does too. With the quantum free energy $F_q = -T \ln Z_q$, the \textbf{\defterm{quantum-entropy}{quantum entropy}} of $U$ is
 \[
   S_q(U) = -\,\frac{\partial F_q}{\partial T}\bigg|_{V_q}, \qquad \text{at } T = T_q,
 \]
@@ -21159,7 +21381,7 @@ length of the converted word & length preservation & the conversion preserves wo
 \begin{proposition}[{The Temperley–Lieb Bratteli walk: weights, the Markov trace at the first step, and recurrent reversals}]
   \label{prop:tl-bratteli-walk}
   \blockannot[drafted]{prop:tl-bratteli-walk}{QOU.Core.QStepIdentities.BratteliProcess.tl_bratteli_walk_statement}{meqou-geometry-and-mass/mechanics-of-the-aether/tl-bratteli-walk.md}
-  \uses{meqou-annexes:prop:q-step-identities}
+  \uses{meqou-foundations:prop:ground-ring-q-step-identities}
 Let $R$ be a commutative ring and $t \in R$, and define the balanced integers $B_0 = 0$, $B_1 = 1$, $B_{n+2} = t\,B_{n+1} - B_n$. At $t = [2] = q + q^{-1}$ these are the balanced $q$-integers: $(q - q^{-1})B_n = q^{n} - q^{-n}$. On the two-row Bratteli diagram of the Temperley–Lieb tower, the walk from the vertex of spin $n/2$ moves up with weight $p_{\uparrow}(n) =\allowbreak{} B_{n+2}/(t B_{n+1})$ and down with weight $p_{\downarrow}(n) = B_n/(t B_{n+1})$.
 
 \begin{enumerate}
@@ -21691,7 +21913,7 @@ the CR Yamabe energy \cite{jerison-lee1987}.
 This vanishes for every smooth $v$ if and only if the continuous function $2\kappa^{-1}R_\theta -\allowbreak{} 2\lvert f_\theta\rvert^3$ vanishes identically, that is, $R_\theta =\allowbreak{} \kappa\lvert f_\theta\rvert^3$. Taking $v$ constant gives the homothety statement: with $u = \lambda$, the total is $\kappa^{-1}\lambda^2 \int R_\theta +\allowbreak{} \lambda^{-2}\int \lvert f_\theta\rvert^3$ plus a constant, and its derivative at $\lambda = 1$ vanishes if and only if $\int R_\theta =\allowbreak{} \kappa\int\lvert f_\theta\rvert^3$.
 \end{proof}
 
-\phantomsection\label{rem:acoustic-gravitational-emergence}\phantomsection\label{rem:acoustic-horizon-conditions}\phantomsection\label{rem:acoustic-horizon-thermodynamics}\begin{definition}[{Big bang state (degree-$0$ trivial configuration)}]
+\phantomsection\label{rem:general-tower-riemann-weyl-lovelock-exhaustion-comparison}\phantomsection\label{rem:acoustic-gravitational-emergence}\phantomsection\label{rem:acoustic-horizon-conditions}\phantomsection\label{rem:acoustic-horizon-thermodynamics}\begin{definition}[{Big bang state (degree-$0$ trivial configuration)}]
   \label{def:big-bang-state}
   \blockannot[compiled]{def:big-bang-state}{QOU.BigBangState}{meqou-geometry-and-mass/mechanics-of-the-aether/big-bang-state.md}
 Let $U \subset M_0$ be an affine chart carrying a bundle initial condition $\mathcal{S}_0 = \sum_i (p_i, K_i)$. Then $\mathcal{S}_0$ is a \textbf{\defterm{big-bang-state}{big bang state}} if its degree-$0$ algebra is trivial:
@@ -23440,6 +23662,13 @@ Lars~V. Ahlfors.
   Functions of One Complex Variable}}.
 \newblock McGraw-Hill, 3rd edition, 1979.
 
+\bibitem{amelunxen-lotz-mccoy-tropp2014}
+Dennis Amelunxen, Martin Lotz, Michael~B. McCoy, and Joel~A. Tropp.
+\newblock {Living on the edge: Phase transitions in convex programs with random
+  data}.
+\newblock {\em Information and Inference: A Journal of the IMA}, 3(3):224--294,
+  2014.
+
 \bibitem{andersen1992}
 Henning~Haahr Andersen.
 \newblock {Tensor products of quantized tilting modules}.
@@ -23693,6 +23922,23 @@ Peter Constantin and Charles Fefferman.
   Navier-Stokes equations}.
 \newblock {\em Indiana University Mathematics Journal}, 42(3):775--789, 1993.
 
+\bibitem{conway-torquato2006-tetrahedra}
+J.~H. Conway and S.~Torquato.
+\newblock {Packing, tiling, and covering with tetrahedra}.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  103(28):10612--10617, 2006.
+
+\bibitem{conway-sloane1991}
+John~H. Conway and N.~J.~A. Sloane.
+\newblock {The cell structures of certain lattices}.
+\newblock In {\em Miscellanea Mathematica}. Springer, 1991.
+
+\bibitem{conway-sloane1997}
+John~H. Conway and N.~J.~A. Sloane.
+\newblock {Low-dimensional lattices. VII. Coordination sequences}.
+\newblock {\em Proceedings of the Royal Society of London. Series A},
+  453(1966):2369--2389, 1997.
+
 \bibitem{costantino2007}
 Francesco Costantino.
 \newblock {$6j$-symbols, hyperbolic structures and the volume conjecture}.
@@ -23931,10 +24177,25 @@ Israel~M. Gelfand and Mark~A. Naimark.
   Hilbert space}.
 \newblock {\em Matematicheskii Sbornik (N.S.)}, 12(2):197--213, 1943.
 
+\bibitem{gerstenhaber1963}
+Murray Gerstenhaber.
+\newblock {The Cohomology Structure of an Associative Ring}.
+\newblock {\em Annals of Mathematics. Second Series}, 78:267--288, 1963.
+
+\bibitem{gerstenhaber1964}
+Murray Gerstenhaber.
+\newblock {On the Deformation of Rings and Algebras}.
+\newblock {\em Annals of Mathematics. Second Series}, 79(1):59--103, 1964.
+
 \bibitem{giedt2007}
 Joel Giedt.
 \newblock {Power-counting theorem for staggered fermions}.
 \newblock {\em Nuclear Physics B}, 782(1-2):134--158, 2007.
+
+\bibitem{glimm1981}
+James Glimm and Arthur Jaffe.
+\newblock {\em {Quantum Physics: A Functional Integral Point of View}}.
+\newblock Springer-Verlag, 2nd edition, 1987.
 
 \bibitem{gonzalez-meneses-wiest2004}
 Juan Gonz{\'{a}}lez-Meneses and Bert Wiest.
@@ -24034,6 +24295,12 @@ James~E. Humphreys.
 \newblock {\em {Reflection Groups and Coxeter Groups}}.
 \newblock Number~29 in Cambridge Studies in Advanced Mathematics. Cambridge
   University Press, 1990.
+
+\bibitem{hurwitz1892}
+A.~Hurwitz.
+\newblock {Ueber algebraische Gebilde mit eindeutigen Transformationen in
+  sich}.
+\newblock {\em Mathematische Annalen}, 41(3):403--442, 1892.
 
 \bibitem{hurwitz1891}
 Adolf Hurwitz.
@@ -24189,6 +24456,12 @@ Harry Kesten.
 \newblock {\em Transactions of the American Mathematical Society},
   92(2):336--354, 1959.
 
+\bibitem{kim2005-motivic-siegel}
+Minhyong Kim.
+\newblock {The motivic fundamental group of $\mathbb{P}^1 \setminus
+  \{0,1,\infty\}$ and the theorem of Siegel}.
+\newblock {\em Inventiones Mathematicae}, 161:629--656, 2005.
+
 \bibitem{kimlee2018}
 Sungsoon Kim and Dong-il Lee.
 \newblock {Gr{\"o}bner-Shirshov bases for Temperley-Lieb algebras}.
@@ -24219,6 +24492,12 @@ Felix Klein.
 \newblock {\em {Vorlesungen {\"u}ber das Ikosaeder und die Aufl{\"o}sung der
   Gleichungen vom f{\"u}nften Grade}}.
 \newblock B. G. Teubner, 1884.
+
+\bibitem{klein1884ikosaeder}
+Felix Klein.
+\newblock {\em {Vorlesungen ueber das Ikosaeder und die Aufloesung der
+  Gleichungen vom fuenften Grade}}.
+\newblock 1884.
 
 \bibitem{klimyk-schmudgen1997}
 Anatoli Klimyk and Konrad Schm{\"u}dgen.
@@ -24301,6 +24580,12 @@ Stephen Lichtenbaum and Michael Schlessinger.
 \newblock {\em Transactions of the American Mathematical Society},
   128(1):41--70, 1967.
 
+\bibitem{loday-1998}
+Jean-Louis Loday.
+\newblock {\em {Cyclic Homology}}, volume 301 of {\em Grundlehren der
+  mathematischen Wissenschaften}.
+\newblock Springer, 1998.
+
 \bibitem{lusztig1993}
 George Lusztig.
 \newblock {\em {Introduction to Quantum Groups}}.
@@ -24321,6 +24606,12 @@ Shahn Majid.
 \newblock {Noncommutative Riemannian and spin geometry of the standard
   $q$-sphere}.
 \newblock {\em Communications in Mathematical Physics}, 256(2):255--285, 2005.
+
+\bibitem{manin1988}
+Yuri~I. Manin.
+\newblock {\em {Quantum Groups and Non-Commutative Geometry}}.
+\newblock Centre de Recherches Math{\'{e}}matiques, Universit{\'{e}} de
+  Montr{\'{e}}al, 1988.
 
 \bibitem{markov1936}
 Andrey~A. Markov.
@@ -24625,6 +24916,13 @@ Michael Schlessinger.
 \newblock {\em Transactions of the American Mathematical Society},
   130(2):208--222, 1968.
 
+\bibitem{schur1911}
+Issai Schur.
+\newblock {{\"U}ber die Darstellung der symmetrischen und der alternierenden
+  Gruppe durch gebrochene lineare Substitutionen}.
+\newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
+  139:155--250, 1911.
+
 \bibitem{segal1947}
 Irving~E. Segal.
 \newblock {Postulates for general quantum mechanics}.
@@ -24802,6 +25100,12 @@ E.~P. Wigner.
   Sciences}.
 \newblock {\em Communications on Pure and Applied Mathematics}, 13(1):1--14,
   1960.
+
+\bibitem{wilson1971}
+Kenneth~G. Wilson.
+\newblock {Renormalization Group and Critical Phenomena. I. Renormalization
+  Group and the Kadanoff Scaling Picture}.
+\newblock {\em Physical Review B}, 4(9):3174--3183, 1971.
 
 \bibitem{woronowicz1987}
 Stanis{\l}aw~Lech Woronowicz.
