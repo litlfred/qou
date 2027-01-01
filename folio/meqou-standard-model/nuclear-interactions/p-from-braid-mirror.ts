@@ -11,7 +11,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "prop:cpt-d6-d7-d8-closure",
+    "meqou-foundations:prop:hecke-braid-inversion-markov-trace-law",
     "meqou-foundations:def:bar-involution",
     "meqou-geometry-and-mass:prop:chirality-writhe-ribbon-derivation",
     "rem:breit-wheeler-vertex",

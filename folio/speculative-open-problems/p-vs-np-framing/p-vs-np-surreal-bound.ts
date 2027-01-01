@@ -8,7 +8,7 @@ export default remark({
     "conj:p-vs-np-qou",
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",
-    "meqou-annexes:prop:surreal-rate-calculus",
+    "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
     "meqou-annexes:lem:surreal-squeeze",
     "meqou-annexes:rem:conway-normal-form",
     "meqou-annexes:rem:calculus-up-to-epsilon",

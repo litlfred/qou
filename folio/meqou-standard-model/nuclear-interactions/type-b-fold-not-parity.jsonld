@@ -14,9 +14,9 @@
   "kind": "proposition",
   "title": "The diagram fold of the Hecke algebra cannot take the place of parity in CPT",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-diagram-fold-fixed-subgroup",
-    "papers/meqou-standard-model/blocks/prop-type-b-folding-half-twist",
-    "papers/meqou-standard-model/blocks/prop-cpt-d6-d7-d8-closure",
+    "papers/meqou-foundations/blocks/prop-coxeter-diagram-involution-fixed-subgroup",
+    "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
     "papers/meqou-standard-model/blocks/prop-p-from-braid-mirror",
     "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
     "papers/meqou-standard-model/blocks/rem-breit-wheeler-vertex"

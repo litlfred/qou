@@ -5,7 +5,7 @@ export default proposition({
   proofs: ["prf:mirror-baseline-cancellation"],
   title: "Mirror-pair cancellation of the bar-even binding baseline",
   uses: [
-    "prop:delta-lambda-dt-index-unification",
+    "meqou-foundations:prop:partition-a-function-euler-characteristic",
   ],
   lean: {
     ref: "qou:QOU.BraidKnot.mirror_baseline_cancellation_complete",
