@@ -13,7 +13,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "meqou-geometry-and-mass:prop:twisted-discrete-quantum-pressure", "prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg", "meqou-geometry-and-mass:prop:discrete-quantum-pressure", "meqou-geometry-and-mass:rem:discrete-quantum-pressure-madelung-factor", "prop:lattice-green-function-decay", "def:coulomb-charge"],
+    "meqou-geometry-and-mass:prop:twisted-discrete-quantum-pressure", "prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg", "meqou-geometry-and-mass:prop:discrete-quantum-pressure", "meqou-geometry-and-mass:rem:discrete-quantum-pressure-madelung-factor", "prop:lattice-green-function-decay", "meqou-foundations:def:writhe-character"],
   tags: ["hydrogen", "rydberg", "pauli", "runge-lenz", "virial", "scale-balance", "self-square"],
   authorNotes: [
     {

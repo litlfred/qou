@@ -15,6 +15,7 @@
   "title": "Strong coupling upward confinement flow",
   "uses": [
     "papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression",
+    "papers/meqou-annexes/blocks/prop-strong-scale-one-free-number",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "cites": [

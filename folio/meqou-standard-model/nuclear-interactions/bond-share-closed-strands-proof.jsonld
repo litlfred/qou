@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-bond-share-closed-strands",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bond-share-closed-strands",
+  "kind": "proof",
+  "title": "Proof that the share depends only on the number of strands",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-bond-share-closed-strands"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.CupCapTrace.bond_share_closed_strands",
+  "leanVerified": true,
+  "text": "bond-share-closed-strands-proof.md",
+  "provenance": "authored"
+}

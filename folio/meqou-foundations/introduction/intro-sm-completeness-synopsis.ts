@@ -21,7 +21,7 @@ export default prose({
     "meqou-annexes:conj:physics-sm-completeness-against-qou",
     "conj:groupoid-hecke-realization",
     "meqou-annexes:rem:sm-gauge-truncation",
-    "meqou-annexes:conj:sm-hypercharge-invariant",
+    "conj:framed-braid-levi-grading-invariant",
     "meqou-annexes:conj:sm-colour-stabilizer-action",
     "meqou-annexes:ident:strong-cp-nearest-neighbor-su3-coupling",
     "prop:levi-grading-fermat-cubic",

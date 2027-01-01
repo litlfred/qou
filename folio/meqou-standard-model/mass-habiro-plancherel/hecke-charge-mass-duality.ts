@@ -16,6 +16,6 @@ export default remark({
     "def:crossing-energy",
     "prop:hecke-mass-trace",
     "meqou-foundations:def:frobenius-pairing",
-    "def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
   ],
 });
