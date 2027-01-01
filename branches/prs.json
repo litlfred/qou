@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:10:19Z",
- "generatedBy": "preview-index.yml run 53214006688",
+ "generatedAt": "2027-01-01T23:13:31Z",
+ "generatedBy": "preview-index.yml run 53214335548",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,37 +75,89 @@
  },
  "prs": [
   {
-   "number": 22688,
-   "title": "feat(lean): Stale Lean Cleanup Train 5 (salvages #21516, #20392)",
-   "stage": "merge",
+   "number": 22676,
+   "title": "Three shorter definitions: photon, Standard Model, fundamental strand",
+   "stage": "draft",
+   "labels": [],
+   "head": "43f82ab699386ce6cb1a696f7eca5696f0b05e69",
+   "branch": "claude/three-shorter-definitions-2027-01-01",
+   "updatedAt": "2027-01-01T23:13:07Z",
+   "createdAt": "2027-01-01T22:44:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22652,
+   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0f1c0d87630d238eb57667ac3c69aeb3dac0dad9",
+   "branch": "claude/growth-and-vertex-2027-01-01",
+   "updatedAt": "2027-01-01T23:13:07Z",
+   "createdAt": "2027-01-01T22:03:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22649,
+   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
+   "stage": "draft",
    "labels": [
-    "ready-to-merge"
+    "preview"
    ],
-   "head": "19190ccf38324c74bfba1205947aa9e5cd609571",
-   "branch": "claude/stale-lean-rescue-train-5-2027-01-01",
-   "updatedAt": "2027-01-01T23:09:42Z",
-   "createdAt": "2027-01-01T23:07:54Z",
+   "head": "2c818d8b91ea65fb69cfe4a312b395a79903e0fa",
+   "branch": "claude/observation-to-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T23:13:07Z",
+   "createdAt": "2027-01-01T21:58:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
   },
   {
-   "number": 22689,
-   "title": "chore(witnesses): Wave 67 \u2014 drain 41 float64 hits + stamp 1 q0Anchor (20/20 bit-exact)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4306f009d3440a77109c2f4697deb101c8b7c4ec",
-   "branch": "claude/stabilize-witness-q0-wave67-2027-01-01",
-   "updatedAt": "2027-01-01T23:09:33Z",
-   "createdAt": "2027-01-01T23:09:31Z",
+   "number": 22654,
+   "title": "State two small lemmas early: normal Hecke words, finite triple product",
+   "stage": "ready",
+   "labels": [],
+   "head": "726b346760603b6bb6109ba0db425020150abcf2",
+   "branch": "claude/two-early-lemmas-2027-01-01",
+   "updatedAt": "2027-01-01T23:13:06Z",
+   "createdAt": "2027-01-01T22:06:07Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "ab3946de84ac4de98ced4334861a36c11656d424",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-01T23:12:33Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22623,
+   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "9fd4320030a48756e0a9ed56d90cf8745e2efbb0",
+   "branch": "claude/schur-weyl-every-ring-2027-01-01",
+   "updatedAt": "2027-01-01T23:11:14Z",
+   "createdAt": "2027-01-01T20:53:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
   },
   {
@@ -115,9 +167,9 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "63012d4bee06251f8a34cf37124bee24237bdabe",
+   "head": "4ef8a54dc91f30617500e7299a8ac70db266124f",
    "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
-   "updatedAt": "2027-01-01T23:09:30Z",
+   "updatedAt": "2027-01-01T23:11:12Z",
    "createdAt": "2027-01-01T18:43:00Z",
    "author": "litlfred",
    "thread": {
@@ -168,38 +220,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
-  },
-  {
-   "number": 22654,
-   "title": "State two small lemmas early: normal Hecke words, finite triple product",
-   "stage": "draft",
-   "labels": [],
-   "head": "726b346760603b6bb6109ba0db425020150abcf2",
-   "branch": "claude/two-early-lemmas-2027-01-01",
-   "updatedAt": "2027-01-01T23:05:04Z",
-   "createdAt": "2027-01-01T22:06:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22649,
-   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b0ef68108abadcaa9a4678c9c498d78166f16881",
-   "branch": "claude/observation-to-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T23:05:03Z",
-   "createdAt": "2027-01-01T21:58:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
   },
   {
@@ -290,21 +310,6 @@
    }
   },
   {
-   "number": 22680,
-   "title": "Lean: Nahm's equation from a link diagram, for any model whose crossing splits into tiles",
-   "stage": "ready",
-   "labels": [],
-   "head": "18ddd4b50b6e8bb624f0b56453a5a1b4f58a95f2",
-   "branch": "claude/nahm-haar-integral-2027-01-01",
-   "updatedAt": "2027-01-01T22:52:53Z",
-   "createdAt": "2027-01-01T22:50:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
-  },
-  {
    "number": 22546,
    "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
    "stage": "ready",
@@ -318,45 +323,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
-  },
-  {
-   "number": 22679,
-   "title": "Mass theory KG backfill, group 8: no trace sees the Borromean word before fourth order",
-   "stage": "ready",
-   "labels": [],
-   "head": "b715dd6ae19b901db200d11d2e0ec293816749f8",
-   "branch": "claude/mass-kg-backfill-8-2027-01-01",
-   "updatedAt": "2027-01-01T22:49:20Z",
-   "createdAt": "2027-01-01T22:49:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22623,
-   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "77108541888f0cde20bbd74364adb9c5e92bc0dc",
-   "branch": "claude/schur-weyl-every-ring-2027-01-01",
-   "updatedAt": "2027-01-01T22:46:15Z",
-   "createdAt": "2027-01-01T20:53:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22676,
-   "title": "Three shorter definitions: photon, Standard Model, fundamental strand",
-   "stage": "draft",
-   "labels": [],
-   "head": "6f9b512e2f20590298195668c37e3025fd0a0c95",
-   "branch": "claude/three-shorter-definitions-2027-01-01",
-   "updatedAt": "2027-01-01T22:44:02Z",
-   "createdAt": "2027-01-01T22:44:02Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 19567,
@@ -380,21 +346,6 @@
    }
   },
   {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "de0978377b3c0a7024b6ed7b5787145aab3667f5",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:42:11Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
    "number": 22555,
    "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
    "stage": "ready",
@@ -408,30 +359,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 22673,
-   "title": "Mass theory KG backfill, group 7: q-holonomic sums and products, dilogarithm terms, Frobenius counit",
-   "stage": "ready",
-   "labels": [],
-   "head": "7c99cb607122c4c597d95f9ed84d3e4ef859b2cd",
-   "branch": "claude/mass-kg-backfill-7-2027-01-01",
-   "updatedAt": "2027-01-01T22:39:41Z",
-   "createdAt": "2027-01-01T22:39:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22652,
-   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "038388597d6c758a69ed57b79a7427908d51245c",
-   "branch": "claude/growth-and-vertex-2027-01-01",
-   "updatedAt": "2027-01-01T22:37:14Z",
-   "createdAt": "2027-01-01T22:03:23Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22664,
@@ -479,18 +406,6 @@
    }
   },
   {
-   "number": 22668,
-   "title": "KG backfill: when the trace radical is the Temperley-Lieb ideal, gluing along a sum of channels (MassTheory group 6)",
-   "stage": "ready",
-   "labels": [],
-   "head": "caec7cef53fba31d7f66805043bf13281f3b9bde",
-   "branch": "claude/mass-kg-backfill-6-2027-01-01",
-   "updatedAt": "2027-01-01T22:26:45Z",
-   "createdAt": "2027-01-01T22:26:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22667,
    "title": "feat(lean): column rule and list of the simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
    "stage": "draft",
@@ -499,18 +414,6 @@
    "branch": "claude/oqsl-integral-reducibility-2027-01-01",
    "updatedAt": "2027-01-01T22:25:49Z",
    "createdAt": "2027-01-01T22:25:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22666,
-   "title": "KG backfill: self-crossings and odd cycles, q-dimension with a long first row (MassTheory group 5)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4b1a446d6acd14b4a2c447d4ebf4cd37fb14d9e4",
-   "branch": "claude/mass-kg-backfill-5-2027-01-01",
-   "updatedAt": "2027-01-01T22:24:48Z",
-   "createdAt": "2027-01-01T22:24:48Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1565,48 +1468,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21516,
-   "title": "Retire nine unused Confinement Lean modules to fsh-guts",
-   "stage": "ready",
-   "labels": [],
-   "head": "5844d76d19dbe6bc5431904ecf5c807a18da5ea0",
-   "branch": "claude/confinement-retire-nine-2026-12-29",
-   "updatedAt": "2026-12-29T09:35:42Z",
-   "createdAt": "2026-12-29T09:35:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20392,
-   "title": "Restate six new T3 Lean modules without linear maps or submodules",
-   "stage": "ready",
-   "labels": [],
-   "head": "725edd2a040682e11c1adb01696c88030e1fc88a",
-   "branch": "claude/pretx-six-restate-2026-12-27",
-   "updatedAt": "2026-12-29T09:24:44Z",
-   "createdAt": "2026-12-27T03:15:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    },
    "checks": {
     "preflight": "ok",
