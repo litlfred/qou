@@ -6841,6 +6841,7 @@ import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PeskinTakeuchiSTUObliqueAnd4thGenBridge
 import QOU.StandardModel.PhotonBraidedConjecture
+import QOU.StandardModel.PhotonChargeCouplingObstruction
 import QOU.StandardModel.PhotonClass
 import QOU.StandardModel.PhotonElectronDuality
 import QOU.StandardModel.PhotonGaugeBlindReadout
