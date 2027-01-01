@@ -91,3 +91,5 @@ Preregistered, prediction held: [2]^2/[4] is bar-invariant, [4]/(q[2]^2) is not 
 - Corrected: the page called L2 the first-order form of law H. False; law H has no A^(-1/3) term.
 - The four quartet rows move Conditional -> Selected; no number changed.
 This bean stays open: why a complete quartet carries the cell, and the bulk strength, are not derived.
+
+2027-01-01 18:37Z: the owner tapped "Open it, all 4 rows Selected". PR https://github.com/litlfred/qou/pull/22550 is open and ready; it goes in after PR 22529.

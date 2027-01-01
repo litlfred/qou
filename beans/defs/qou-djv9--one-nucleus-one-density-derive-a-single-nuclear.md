@@ -64,3 +64,5 @@ conj:one-nuclear-density is a choice: now def:one-nuclear-density, with rem:one-
 - New prop:yukawa-profile-second-moment: the unit Yukawa profile of range a has second moment 6a^2, so at a = half the pion length c(A)^2 = c_fcc^2 + (5/2) A^(-2/3), which is 1.374^2 at A = 3. Law H takes q0^2 = 1.232 there, so the two pages cannot use the same profile.
 - Open tension found: thm:half-twist-dihedral-framing-and-pion-sphere-ladder and conj:tfcg-half-twist-k2-pion-sphere-unification cite this density but use the radius coefficient 1, not c_fcc.
 This bean stays open: no single length is derived.
+
+2027-01-01 18:37Z: the owner tapped "Open it, all 4 rows Selected". PR https://github.com/litlfred/qou/pull/22550 is open and ready; it goes in after PR 22529.
