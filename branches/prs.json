@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:32:16Z",
- "generatedBy": "preview-index.yml run 53216614698",
+ "generatedAt": "2027-01-01T23:35:12Z",
+ "generatedBy": "preview-index.yml run 53216921801",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,6 +75,51 @@
  },
  "prs": [
   {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "be2df148de09c244565ae06df102e05091dca7dc",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-01T23:34:40Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22696,
+   "title": "From a link diagram to Nahm's equation: a section, two figures, 13 mismatches settled",
+   "stage": "draft",
+   "labels": [],
+   "head": "3c5ab740164675c9a94339a9f86259898821d6ac",
+   "branch": "claude/nahm-page-2027-01-01",
+   "updatedAt": "2027-01-01T23:33:28Z",
+   "createdAt": "2027-01-01T23:28:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
+   }
+  },
+  {
+   "number": 22468,
+   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7611978327c3a021634f4e8123b0e2e9c9e73d09",
+   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
+   "updatedAt": "2027-01-01T23:32:08Z",
+   "createdAt": "2027-01-01T13:44:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
    "number": 22667,
    "title": "fix(lean): repair main after base-ring wave 8; column rule and simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
    "stage": "draft",
@@ -129,51 +174,6 @@
    "thread": {}
   },
   {
-   "number": 22696,
-   "title": "From a link diagram to Nahm's equation: a section, two figures, 13 mismatches settled",
-   "stage": "ready",
-   "labels": [],
-   "head": "fc1ca7407af2e49c63555a5f0da8ec2837f976ea",
-   "branch": "claude/nahm-page-2027-01-01",
-   "updatedAt": "2027-01-01T23:28:19Z",
-   "createdAt": "2027-01-01T23:28:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
-  },
-  {
-   "number": 22468,
-   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c4db0fcf5c564fb9e5a0e6d82c3f06cde9653e1d",
-   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
-   "updatedAt": "2027-01-01T23:27:48Z",
-   "createdAt": "2027-01-01T13:44:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
-   "number": 22674,
-   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
-   "stage": "ready",
-   "labels": [],
-   "head": "abbac682b15d0ec907004ab5225de13509a9f2a6",
-   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
-   "updatedAt": "2027-01-01T23:26:46Z",
-   "createdAt": "2027-01-01T22:41:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
-   }
-  },
-  {
    "number": 19480,
    "title": "Volume of \u210d\u00b3/\u0393_V is 2\u00b7Vol(4\u2081) with no hypothesis (Poincar\u00e9's theorem for the \u0393_V domain)",
    "stage": "ready",
@@ -225,48 +225,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22693,
-   "title": "references: add volkas1995 and hall-manzari-murgui2026 (bib check green)",
-   "stage": "ready",
-   "labels": [],
-   "head": "58f4aa1d57fcc45e47591c075e66bfaa7b3c9803",
-   "branch": "claude/references-bib-sync-2027-01-01",
-   "updatedAt": "2027-01-01T23:23:06Z",
-   "createdAt": "2027-01-01T23:23:06Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22676,
-   "title": "Three shorter definitions: photon, Standard Model, fundamental strand",
-   "stage": "ready",
-   "labels": [],
-   "head": "041f35b600f01986ae61db0e9833af2465992bac",
-   "branch": "claude/three-shorter-definitions-2027-01-01",
-   "updatedAt": "2027-01-01T23:22:47Z",
-   "createdAt": "2027-01-01T22:44:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22623,
-   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
-   "stage": "ready",
-   "labels": [],
-   "head": "61d1137f75418030be164680793b8fa2e6d643f7",
-   "branch": "claude/schur-weyl-every-ring-2027-01-01",
-   "updatedAt": "2027-01-01T23:21:53Z",
-   "createdAt": "2027-01-01T20:53:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
   },
   {
@@ -327,36 +285,6 @@
    "branch": "claude/observation-to-volume-0-2027-01-01",
    "updatedAt": "2027-01-01T23:13:07Z",
    "createdAt": "2027-01-01T21:58:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22654,
-   "title": "State two small lemmas early: normal Hecke words, finite triple product",
-   "stage": "ready",
-   "labels": [],
-   "head": "726b346760603b6bb6109ba0db425020150abcf2",
-   "branch": "claude/two-early-lemmas-2027-01-01",
-   "updatedAt": "2027-01-01T23:13:06Z",
-   "createdAt": "2027-01-01T22:06:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "ab3946de84ac4de98ced4334861a36c11656d424",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T23:12:33Z",
-   "createdAt": "2027-01-01T18:59:44Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
