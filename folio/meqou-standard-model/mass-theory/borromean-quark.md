@@ -1,4 +1,4 @@
-Quarks are not fundamental knots. A quark is a neutrino (an unknot) trapped in a :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. It links Borromean-style with two other unknots in the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor}.
+Quarks are not fundamental knots. A quark is a neutrino (an unknot) trapped in a :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. It links Borromean-style with two other unknots in the three-sphere of the :refterm[Reeb bundle]{#meqou-foundations:reeb-bundle} over the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor}.
 
 The **colour-tube realisation** of a [Borromean baryon](#def:borromean-baryon) threads its three unknots through the color tubes $(r, g, b)$ of the Bring's surface ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)), bound by the Hopf link $\mathcal{L}_H$:
 
@@ -29,11 +29,11 @@ The proton $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$ exhibit
 **Crossing orientation is not writhe.**
 The $\pm$ labels denote the exponent sign of the braid generator at each crossing of $\mathcal{B}_3$ (explicitly, $\sigma_i$ for positive and $\sigma_i^{-1}$ for negative). The generator index $i \in \{0, 1\}$ identifies which adjacent pair of strands crosses, independently of the sign. These crossings occur between distinct strands, not as self-crossings of any single strand. In the standard braid projection, each strand maintains zero self-writhe. The free neutrino remains the same unknot drawn outside any Borromean context. All three pairwise linking numbers vanish (the Brunnian property), while the triple Milnor invariant $\bar{\mu}_{123} = \pm 1$ encodes confinement.
 
-**The exceptional divisor as quark habitat.**
+**The three-sphere over the exceptional divisor as quark habitat.**
 
-Borromean linking occurs in the exceptional divisor of the :refterm[brane]{#meqou-annexes:brane} tower, the blow-up locus where the color tubes of Bring's surface meet. The unknots (neutrinos) lie over the pair coordinates. Their Borromean linking is a fiber phenomenon existing exclusively in the exceptional divisor. A free neutrino (an unknot outside a color tube) lacks Borromean partners and acquires no mass from linking.
+Borromean linking occurs in the three-sphere of the Reeb bundle over the exceptional divisor of the :refterm[brane]{#meqou-annexes:brane} tower, the divisor at a point where color tubes of Bring's surface meet. The divisor itself is a two-sphere, in which circles cannot link. The unknots (neutrinos) lie over the pair coordinates. Their Borromean linking is a fiber phenomenon existing exclusively in that three-sphere. A free neutrino (an unknot outside a color tube) lacks Borromean partners and acquires no mass from linking.
 
-This framework explains why quarks never appear in isolation. The Borromean structure requires the exceptional divisor. Pulling a quark out of the baryon means extracting an unknot from $\mathcal{B}_3$. This action unlinks the remaining two components and destroys the baryon. The energy required for this separation exceeds the threshold to create a new quark-antiquark pair (a new Borromean triple). Consequently, the extracted quark immediately re-confines.
+This framework explains why quarks never appear in isolation. The Borromean structure requires the three-sphere over the exceptional divisor. Pulling a quark out of the baryon means extracting an unknot from $\mathcal{B}_3$. This action unlinks the remaining two components and destroys the baryon. The energy required for this separation exceeds the threshold to create a new quark-antiquark pair (a new Borromean triple). Consequently, the extracted quark immediately re-confines.
 
 **The T(2,n) family.**
 

@@ -401,7 +401,9 @@ theorem brings_is_qou (R : Type*) [CommRing R] [Nontrivial R]
 
 /-! ## 4. Backward-compatible verification record (`BringsIsQOU`) -/
 
-/-- Packaging structure for the numerical QOU data of Bring's surface. -/
+/-- Packaging structure for the numerical QOU data of Bring's surface. The covering recorded here is
+the projection `z = x₀/x₁`, of degree `6` with `6` branch points and total ramification `18`. The
+degree-`4` covering with total ramification `14` of `brings_qou_data` is a different map. -/
 structure BringsIsQOU where
   genus : ℕ
   genus_eq : genus = 4
@@ -416,9 +418,9 @@ structure BringsIsQOU where
   branch_points : ℕ
   branch_points_eq : branch_points = 6
   total_ramification : ℕ
-  total_ramification_eq : total_ramification = 14
+  total_ramification_eq : total_ramification = 18
   covering_degree : ℕ
-  covering_degree_eq : covering_degree = 4
+  covering_degree_eq : covering_degree = 6
 
 /-- Euler characteristic for Bring's surface is `−6`. -/
 theorem brings_euler_char_neg_six (data : BringsIsQOU) :
@@ -426,9 +428,9 @@ theorem brings_euler_char_neg_six (data : BringsIsQOU) :
   rw [data.euler_char_eq, data.genus_eq]
   decide
 
-/-- Riemann–Hurwitz arithmetic `2·4 − 2 + 2·4 = 14`. -/
+/-- Riemann–Hurwitz arithmetic `2·4 − 2 + 2·6 = 18` for the degree-`6` projection `x₀/x₁`. -/
 theorem riemann_hurwitz_brings :
-    2 * 4 - 2 + 2 * 4 = (14 : ℕ) := by norm_num
+    2 * 4 - 2 + 2 * 6 = (18 : ℕ) := by norm_num
 
 /-- Canonical `BringsIsQOU` populated from `bringsDerivedGenus` and `bringsDerivedEuler`. -/
 def standardBringsIsQOU : BringsIsQOU where
@@ -444,10 +446,10 @@ def standardBringsIsQOU : BringsIsQOU where
   euler_char_eq := rfl
   branch_points := 6
   branch_points_eq := rfl
-  total_ramification := (riemannHurwitzTotalRam bringsDerivedGenus 0 4).toNat
+  total_ramification := (riemannHurwitzTotalRam bringsDerivedGenus 0 6).toNat
   total_ramification_eq := by
     simp [riemannHurwitzTotalRam, bringsDerivedGenus, completeIntersectionGenus]
-  covering_degree := 4
+  covering_degree := 6
   covering_degree_eq := rfl
 
 

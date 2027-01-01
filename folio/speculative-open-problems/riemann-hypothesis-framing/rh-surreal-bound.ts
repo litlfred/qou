@@ -11,7 +11,7 @@ export default remark({
     "meqou-foundations:def:q-from-epsilon",
     "meqou-foundations:thm:quantum-gap-collapse",
     "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
-    "meqou-annexes:lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "meqou-annexes:rem:conway-normal-form",
   ],
   cites: ["conway1976"],
