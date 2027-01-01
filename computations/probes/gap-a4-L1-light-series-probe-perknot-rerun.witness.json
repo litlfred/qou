@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:42:30.928289+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:17:10.953689+00:00",
+  "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "assertions": [
     {
       "name": "L1a_lambdaA_proton_gap_matches_documented",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 88,
+  "durationMs": 173,
   "computation": "gap-a4-L1-light-series-probe-perknot-rerun",
   "scriptFile": "gap_a4_L1_light_series_probe_perknot_rerun.py",
-  "scriptHash": "694beb71f839",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "825c730a0d2e",
+  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,13 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -260,9 +260,9 @@ def main() -> int:
           f"{','.join(str(n) for n in N_RANGE)} (total ℓ-tests: "
           f"{total_ell_tests}).")
     print(f"  max centrality residue:  "
-          f"{float(max_centrality_residue):.2e}")
+          f"{mp.nstr(max_centrality_residue, 3)}")
     print(f"  max closed-form residue: "
-          f"{float(max_closed_form_residue):.2e}")
+          f"{mp.nstr(max_closed_form_residue, 3)}")
     print()
     print("Sample per-λ per-ℓ scalars at q_0:")
     print(f"{'n':<3} {'shape':<22} {'dim':<5} {'ℓ':<3} {'c_ℓ(λ)':<22}")
@@ -272,7 +272,7 @@ def main() -> int:
                   f"{r['dim_V_lambda']:<5} {pe['ell']:<3} "
                   # `closed_form_c_ell` is now a `fmt` string; float() here
                   # is display only.
-                  f"{float(pe['closed_form_c_ell']):<22.12f}")
+                  f"{mp.nstr(mp.mpf(pe['closed_form_c_ell']), 13):<22}")
     return 0
 
 
