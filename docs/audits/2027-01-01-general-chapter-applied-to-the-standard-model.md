@@ -1,6 +1,6 @@
 # The pieces, for V, W and L
 
-January 1, 2027. Part A is the new chapter of Volume II. Part B says which existing text it can shorten. Items 1 to 4 of Part B are not done. Item 5 is done in the same pull request. Part C says which selected choices each piece touches. Links with no volume name point to Volume II.
+January 1, 2027. Part A is the new chapter of Volume II. Part B says which existing text it can shorten. Items 1 to 3 of Part B are not done. Items 4 and 5 are done. Part C says which selected choices each piece touches. Links with no volume name point to Volume II.
 
 ## A. The text
 
@@ -11,7 +11,7 @@ The text is now the chapter `folio/meqou-standard-model/sm-pieces/`. Section num
 1. **Carriers.** The count "pair $= 1 +$ carrier" is explained in five places: [forces](#prose:sm-fc-forces), [weak carriers](#prose:sm-wk-carriers), [colour](#prose:sm-qcd-colour), [gluon](#def:gluon) and [the octet](#prop:meson-octet-decomposition). Section 7 can hold it once. The gluon page keeps the part that is special: the vertex and its uniqueness.
 2. **The octet.** Its items 1 and 3 already hold for every number of states $n$, as its own scope note says. They can be stated once for $n$, with $n = 3$ as the example. Two more pages in the same chapter are general in the same way: [the neutral combinations](#prop:singlet-criterion) and [two strands with $n$ colours](#prop:strand-pair-submodules).
 3. **The grid.** [The states](#prose:sm-og-states) and [the charges](#prose:sm-og-hypercharge) of one generation follow from sections 4 and 8.
-4. **Measured values.** In the three guides to light, colour and the weak force, about 1,970 of 4,840 words are comparisons with experiment or predictions. They break up the explanation. They could move to the Empirical volume unchanged.
+4. **Measured values.** In the three guides to light, colour and the weak force, about 1,970 of 4,840 words are comparisons with experiment or predictions. They break up the explanation. Done: they are now the chapter [Standard Model Comparisons](#meqou-empirics:chap:standard-model-comparisons) of Volume III.
 5. **Five places that no longer agree with the axioms.**
    - [Hypercharge](#prose:sm-og-hypercharge) says that the assignment of charges "is an assumption". Since S1, [it is a result](#prop:sm-charge).
    - [Light, in this paper](#prose:sm-qed-this-paper) says that an antiparticle is the mirror word with dual weights. [The definition](#def:antiparticle) says that it is the dual word, and that the mirror word is only its picture at $q^{-1}$.
