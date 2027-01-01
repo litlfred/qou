@@ -56,6 +56,12 @@ corpus's own figure-eight Kashaev sum
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -120,7 +126,7 @@ def main() -> int:
     print(f"c₀ exact = −¼log3 = {mp.nstr(C0_EXACT, 10)}  ⇒ |τ_adj|=exp(2c₀)=1/√3")
     print(f"\n{'N':>5} {'log⟨4₁⟩':>16} {'(2π/N)log':>14}")
     for i, N in enumerate(Ns):
-        print(f"{N:>5} {float(logs[i]):>16.5f} {float((2*mp.pi/mp.mpf(N))*logs[i]):>14.7f}")
+        print(f"{N:>5} {_df(logs[i]):>16.5f} {_df((2*mp.pi/mp.mpf(N))*logs[i]):>14.7f}")
 
     # Vol-fixed fit  r = log⟨4₁⟩ − (N/2π)Vol = p·logN + c₀ + Σ_{m≥1} d_m/N^m.
     # The Ohtsuki expansion is a FULL asymptotic series in 1/N, so the
@@ -148,9 +154,9 @@ def main() -> int:
     vol_err = abs(a4 * 2 * mp.pi - VOL_4_1) / VOL_4_1
     print(f"\n── Vol-fixed fit, {KMAX} × 1/N terms (tail N≥{tail_lo}, N_max={Ns[-1]}) ──")
     print(f"  power p   = {mp.nstr(p_fit, 12)}   (exact 3/2)")
-    print(f"  c₀        = {mp.nstr(c0_fit, 12)}   (exact {mp.nstr(C0_EXACT,12)}, err {float(c0_err):.2e})")
+    print(f"  c₀        = {mp.nstr(c0_fit, 12)}   (exact {mp.nstr(C0_EXACT,12)}, err {_df(c0_err):.2e})")
     print(f"── free-slope cross-check ──")
-    print(f"  a·2π      = {mp.nstr(a4*2*mp.pi, 14)} (Vol {mp.nstr(VOL_4_1,14)}, rel {float(vol_err):.2e})")
+    print(f"  a·2π      = {mp.nstr(a4*2*mp.pi, 14)} (Vol {mp.nstr(VOL_4_1,14)}, rel {_df(vol_err):.2e})")
     print(f"  power p   = {mp.nstr(p4, 12)}")
     print(f"  c₀        = {mp.nstr(c04, 12)}")
 
@@ -158,14 +164,14 @@ def main() -> int:
     tau_measured = mp.e ** (2 * c0_fit)
     tau_err = abs(tau_measured - TAU_ADJ_4_1)
     print(f"\n  |τ_adj(4₁)| = exp(2c₀) = {mp.nstr(tau_measured, 12)}")
-    print(f"              1/√3      = {mp.nstr(TAU_ADJ_4_1, 12)}   (err {float(tau_err):.2e})")
+    print(f"              1/√3      = {mp.nstr(TAU_ADJ_4_1, 12)}   (err {_df(tau_err):.2e})")
 
     p_err = abs(p_fit - mp.mpf(3) / 2)
     validated = (c0_err < mp.mpf("1e-6") and p_err < mp.mpf("1e-5")
                  and vol_err < mp.mpf("1e-8") and tau_err < mp.mpf("1e-6"))
     print(f"\nVERDICT: pipeline {'VALIDATED' if validated else 'NOT validated'} on 4₁ "
-          f"(c₀ err {float(c0_err):.1e}, p−3/2 {float(p_err):.1e}, Vol rel {float(vol_err):.1e}, "
-          f"τ err {float(tau_err):.1e}) — "
+          f"(c₀ err {_df(c0_err):.1e}, p−3/2 {_df(p_err):.1e}, Vol rel {_df(vol_err):.1e}, "
+          f"τ err {_df(tau_err):.1e}) — "
           f"{'Borromean c₀ extraction trustworthy' if validated else 'investigate'}.")
 
     script_path = Path(__file__).resolve()
