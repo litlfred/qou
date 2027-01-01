@@ -50,7 +50,9 @@ nav button[aria-pressed=true]{background:#26303c;color:#fff;border-color:#26303c
   const st = { card: Object.hasOwn(C, P.card || "") ? P.card : "crossing", rx: num(P.rx, 60), ry: num(P.ry, 80) };
   function draw() {
     const c = C[st.card], d = R.drawCard(c, { rx: st.rx * Math.PI / 180, ry: st.ry * Math.PI / 180 }), g = $("fig");
-    g.setAttribute("viewBox", `0 0 ${d.w} ${d.h}`); g.setAttribute("width", d.w); g.setAttribute("height", d.h);
+    // a still is at least 640 wide, so that the lettering has about one size in the paper
+    const w = window.QouSim && QouSim.embed ? Math.max(640, d.w) : d.w;
+    g.setAttribute("viewBox", `${(d.w - w) / 2} 0 ${w} ${d.h}`); g.setAttribute("width", w); g.setAttribute("height", d.h);
     $("draw").innerHTML = d.svg; $("fig-alt").textContent = c.title; $("name").textContent = c.title; $("rx").value = st.rx; $("ry").value = st.ry;
     document.querySelectorAll("#nav button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.c === st.card));
   }
