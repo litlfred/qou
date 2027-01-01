@@ -12,14 +12,14 @@
   ],
   "label": "rem:f26-dynamical-transmutation-and-bring-a4star-comparison",
   "kind": "remark",
-  "title": "Preregistered zero-fit $G_N / M_{\\mathrm{Pl}}$ dynamical census, $A_4^*$--Bring UV ratios, and the $1.6\\,\\mathrm{ppm}$ $\\alpha_s(M_Z)$ RG wall at 85 dps",
+  "title": "Zero-fit ten-candidate $G_N / M_{\\mathrm{Pl}}$ dynamical census, $A_4^*$--Bring UV ratios, and the $1.6\\,\\mathrm{ppm}$ $\\alpha_s(M_Z)$ RG wall at 85 dps",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-f26-dynamical-transmutation-and-bring-a4star-closure",
+    "papers/meqou-standard-model/blocks/thm-f26-dynamical-transmutation-and-bring-a4star-obstructions",
     "papers/meqou-empirics/blocks/rem-generic-gravity-planck-and-koszul-supertrace-comparison",
     "papers/meqou-standard-model/blocks/conj-gravitational-coupling-fefferman",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-f26-dynamical-transmutation-and-bring-a4star-closure",
+  "interprets": "papers/meqou-standard-model/blocks/thm-f26-dynamical-transmutation-and-bring-a4star-obstructions",
   "cites": [
     "references/codata2022",
     "references/pdg2024",

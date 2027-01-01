@@ -1,9 +1,9 @@
 import { theorem } from "../../schema/builders";
 
 export default theorem({
-  label: "thm:f26-dynamical-transmutation-and-bring-a4star-closure",
+  label: "thm:f26-dynamical-transmutation-and-bring-a4star-obstructions",
   title:
-    "Two-stage dynamical gravitational hierarchy decomposition, $A_4^*$--Bring genus-$4$ cell-to-bulk lock, and two-wall precision obstructions",
+    "Two-stage dynamical gravitational hierarchy decomposition, $A_4^*$ cell-to-bulk relations, two-clock matching equivalence, and two-wall precision obstructions",
   lean: {
     ref: "qou:QOU.Gravity.F26DynamicalDimensionalTransmutationAndBringA4StarClosureBridge.f26_dynamical_transmutation_bring_a4star_and_two_wall_package",
   },
@@ -19,7 +19,7 @@ export default theorem({
     "gross-wilczek1973",
     "politzer1973",
   ],
-  proofs: ["prf:f26-dynamical-transmutation-and-bring-a4star-closure"],
+  proofs: ["prf:f26-dynamical-transmutation-and-bring-a4star-obstructions"],
   tags: [
     "gravity",
     "dimensional-transmutation",

@@ -11,7 +11,7 @@ Instantiating [the generic $(r_V, N_g)$ Caswell--Jones and Banks--Zaks hierarchy
 
    For Standard Model $(3, 3)$, the two-loop logarithmic hierarchy spans $\log_{10}(M_{\mathrm{UV}} / \Lambda_{\mathrm{2L}}) \approx 16.94374$, whereas by Item 3 every confining $\mathrm{SU}(7)$ theory ($0 \le N_g \le 9$) satisfies $b_0 \ge 41/3 > 7$ and therefore confines at $\Lambda_{\mathrm{2L}} \ge 1.072 \times 10^7\;\mathrm{GeV}$ at unified $\alpha_{\mathrm{GUT}}^{-1} \approx 44.7638$ ($5.363 \times 10^{11}\;\mathrm{GeV}$ for pure-glue $N_g = 0$, $7.042 \times 10^{10}\;\mathrm{GeV}$ for $N_g = 3$).
 
-2. *Non-fitted $\mathrm{SU}(7)_{\mathrm{dark}}$ UV-coupling census (`selected = "none"`).* Evaluating five preregistered UV coupling anchors at $M_{\mathrm{GUT}}$ without selecting or fitting any dark coupling exposes the exact exponential sensitivity to $\alpha_{\mathrm{UV}}^{-1}$:
+2. *Non-fitted $\mathrm{SU}(7)_{\mathrm{dark}}$ UV-coupling census (`selected = "none"`).* Evaluating five zero-fit UV coupling anchors at $M_{\mathrm{GUT}}$ without selecting or fitting any dark coupling exposes the exact exponential sensitivity to $\alpha_{\mathrm{UV}}^{-1}$:
 
 | Arm | Non-fitted UV anchor $\alpha_{\mathrm{UV}}^{-1}$ | One-loop $\Lambda_{\mathrm{1L}}$ ($\mathrm{GeV}$) | Exact two-loop $\Lambda_{\mathrm{2L}}$ ($\mathrm{GeV}$) | $\log_{10}(M_{\mathrm{UV}} / \Lambda_{\mathrm{2L}})$ |
 |:---|---:|---:|---:|---:|

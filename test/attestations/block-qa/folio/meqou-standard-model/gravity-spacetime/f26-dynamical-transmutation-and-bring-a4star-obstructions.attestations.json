@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/gravity-spacetime/f26-dynamical-transmutation-and-bring-a4star-obstructions",
+    "path": "folio/meqou-standard-model/gravity-spacetime/f26-dynamical-transmutation-and-bring-a4star-obstructions"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a127ce049994",
+          "ts": "374be2eae734",
+          "lean": "62718e96e1da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k9-review-response",
+          "version": "v1"
+        },
+        "reviewed_tree": "7148da528f1ed930dfa2fff143420047745b31d6",
+        "evidence": "Re-verified after merge-lane review edits against QOU.Gravity.F26DynamicalDimensionalTransmutationAndBringA4StarClosureBridge.f26_dynamical_transmutation_bring_a4star_and_two_wall_package: renamed label/files from -closure to -obstructions matching F26 OPEN status, removed combinatorial-lock claim on the six elementary integer equalities (5=4+1, 2-2*4=-6, 120=5*24, 240=2*120, 2^5-2=30, 2*4=8), and all three algebraic families match Lean verbatim."
+      }
+    ]
+  }
+}

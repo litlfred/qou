@@ -1,4 +1,4 @@
-Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring}. Extending [the parametric gravity and Koszul supertrace pullback](#thm:generic-gravity-planck-and-koszul-supertrace-pullback), all three algebraic families hold unconditionally \cite{regge1961,bring1786,gross-wilczek1973,politzer1973}:
+Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring}. Extending [the parametric gravity and Koszul supertrace pullback](#thm:generic-gravity-planck-and-koszul-supertrace-pullback), the following three algebraic families hold \cite{regge1961,bring1786,gross-wilczek1973,politzer1973}:
 
 1. *Cleared two-stage hierarchy decomposition and Newton--Planck differential sensitivity.*
    - For all $\alpha_G, M_{\mathrm{Pl}}, \bar{M}_{\mathrm{Pl}}, M_{\mathrm{GUT}}, m_p, \bar{R}_{\mathrm{UV}}, R_{\mathrm{QCD}}, \pi_R \in R$ with $0 < m_p$, $M_{\mathrm{Pl}}^2 = 8 \pi_R \bar{M}_{\mathrm{Pl}}^2$, $\bar{M}_{\mathrm{Pl}} = \bar{R}_{\mathrm{UV}} M_{\mathrm{GUT}}$, $M_{\mathrm{GUT}} = R_{\mathrm{QCD}} m_p$, and $\alpha_G M_{\mathrm{Pl}}^2 = m_p^2$,
@@ -13,8 +13,8 @@ Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring}. Ext
      (G_2 - G_1) M_2^2 = G_1 (M_1 - M_2)(M_1 + M_2) \qquad\text{and}\qquad G_2 < G_1.
      $$
 
-2. *Four-dimensional $A_4^*$--Bring genus-$4$ combinatorial lock, cell-to-bulk identity, and two-clock matching equivalence.*
-   - In $\mathbb{N}$ and $\mathbb{Z}$, $5 = 4 + 1$, $2 - 2 \cdot 4 = -6$, $120 = 5 \cdot 24$, $240 = 2 \cdot 120$, $2^5 - 2 = 30$, and $2 \cdot 4 = 8$ (aligning the $A_4^*$ lattice :refterm[determinant]{#determinant}, simplex count, and Voronoi facet count with the Euler characteristic, automorphism order, Schwarz triangulation, and real harmonic dimension of :refterm[Bring's surface]{#meqou-foundations:brings-surface}).
+2. *Elementary integer counts, cell-to-bulk identity, and two-clock matching equivalence.*
+   - In $\mathbb{N}$ and $\mathbb{Z}$, $5 = 4 + 1$, $2 - 2 \cdot 4 = -6$, $120 = 5 \cdot 24$, $240 = 2 \cdot 120$, $2^5 - 2 = 30$, and $2 \cdot 4 = 8$ (elementary integer equalities recording the numerical values of the $A_4^*$ lattice :refterm[determinant]{#determinant}, simplex count, and Voronoi facet count alongside the Euler characteristic, automorphism order, Schwarz triangulation, and real harmonic dimension of :refterm[Bring's surface]{#meqou-foundations:brings-surface}, with no claim of a dynamical or combinatorial lock between them).
    - For all $q, S_{\mathrm{cell}}, Q_{\mathrm{abs}}, \hbar_q \in R$ with $0 < q$, $q^3 S_{\mathrm{cell}} = (q - 1)^2$, $q Q_{\mathrm{abs}} = (q - 1)^2$, and $q \hbar_q = q - 1$,
 
      $$
