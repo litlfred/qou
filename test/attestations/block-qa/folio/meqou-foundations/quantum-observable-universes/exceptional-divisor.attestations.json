@@ -631,6 +631,21 @@
         },
         "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
         "notes": "Cold verify: QOU.Foundations.AlgebraicExceptionalDivisor proves veronese_on_conic, chevalley_on_killing_null_conic, nilpotent_square_zero, segre_det_zero, torusAct_{xMinus,xPlus,z0,z1,qDet}, podles_{xMinus_z1,z1_xPlus,quadric_rel} over pure [CommRing R] (0 sorry, 0 axioms), matching def:exceptional-divisor; R=C spherical coordinates explicitly scoped as Archimedean specialization."
+      },
+      {
+        "field_hash": {
+          "md": "3bf7c01d2d4a",
+          "ts": "408fdae9532e",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "b951137a4fbb3276d3f3b3cb6169ce9515df4f37",
+        "notes": "Updated lean.ref to canonical QOU.Core.AlgebraicExceptionalDivisor.algebraic_exceptional_divisor_invariants (BP009 0/0/0, 0 sorry, 0 axioms)."
       }
     ],
     "proof-statement-integrity": [
@@ -1001,6 +1016,21 @@
         },
         "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
         "notes": "Clean algebraic definition over [CommRing R] with explicit Archimedean R=C scope; zero overclaims."
+      },
+      {
+        "field_hash": {
+          "md": "3bf7c01d2d4a",
+          "ts": "408fdae9532e",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "b951137a4fbb3276d3f3b3cb6169ce9515df4f37",
+        "notes": "Re-stamped after moving Lean module to canonical QOU/Core/."
       }
     ],
     "trap-nonspeakable": [

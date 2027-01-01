@@ -22,7 +22,7 @@
   "defines": [
     "exceptional-divisor"
   ],
-  "leanRef": "qou:QOU.Foundations.AlgebraicExceptionalDivisor.algebraic_exceptional_divisor_invariants",
+  "leanRef": "qou:QOU.Core.AlgebraicExceptionalDivisor.algebraic_exceptional_divisor_invariants",
   "text": "exceptional-divisor.md",
   "leanSource": "exceptional-divisor.lean",
   "provenance": "authored"

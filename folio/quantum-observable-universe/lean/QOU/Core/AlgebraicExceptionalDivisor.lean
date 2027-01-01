@@ -35,7 +35,7 @@ Pure `[CommRing R]` formalization backing `def:exceptional-divisor` (`\mathcal{S
 
 set_option autoImplicit false
 
-namespace QOU.Foundations.AlgebraicExceptionalDivisor
+namespace QOU.Core.AlgebraicExceptionalDivisor
 
 section VeroneseAndKilling
 
@@ -315,4 +315,4 @@ theorem algebraic_exceptional_divisor_invariants
 
 end QuantumProjectiveLine
 
-end QOU.Foundations.AlgebraicExceptionalDivisor
+end QOU.Core.AlgebraicExceptionalDivisor

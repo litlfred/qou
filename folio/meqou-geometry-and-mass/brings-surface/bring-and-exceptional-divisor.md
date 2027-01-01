@@ -10,6 +10,37 @@ Several blow-ups appear in this chapter, and each has its own :refterm[exception
 
 These three points are not the three colours over $z = x_0/x_1$. The coordinates $x_0$ and $x_1$ have no common zero on $\mathcal{B}$, so $z$ has degree $6$ there, and the colour cubic is a quotient of $\mathcal{B}$ of genus one.
 
-**Segre ruling versus pair projections over a commutative ring $R$.** Over any commutative ring $R$, two distinct projective-line maps act on Bring's curve $\mathcal{B}_R$: the $A_5$-equivariant degree-$3$ Segre ruling $\pi_3 \colon \mathcal{B}_R \to \mathbb{P}^1_R$ (which preserves the full $A_5$ symmetry but does not pull back the cone link $L(\mathcal{B})$ with Euler number $e = -6$), and the $A_5$-orbit of $\binom{5}{2} = 10$ degree-$6$ pair projections $z_\sigma \colon \mathcal{B}_R \to \mathbb{P}(R^2_\sigma)$ determined by choosing a pair of coordinates $(x_{i}, x_{j})$, whose remaining three colour coordinates are the roots of the Newton cubic $6\prod_{k}(X - x_k)$ in the pair coordinates. Each $z_\sigma$ is a regular $S_3$-cover pulling back the Hopf link ($e = -1$) to the cone link with Euler number $e = 6(-1) = -6$, while breaking $A_5$ to the pair stabilizer.
+**Two pullback covers over $\mathbb{P}^1_R = \mathbb{P}(V)$ and the $V, W$-sector fibre action.** Over any commutative ring $R$, two distinct projective-line covers act on Bring's curve $\mathcal{B}_R$, with complementary symmetry and Euler-number behaviour on the Archimedean ($R = \mathbb{C}$) circle-bundle side:
 
-That the sphere $\mathcal{S}_p$ of [the state bundle](#meqou-foundations:ex:c-quantum-universe) is one of these lines, or is locally identified with $\mathbb{P}(R^2_\sigma)$, is not adopted here and remains at most an interpretive reading.
+```tex
+\[
+\begin{tikzcd}[row sep=2.6em, column sep=2.4em]
+  S^3\;\bigl(e = -1\bigr)
+    \ar[d, "\text{Hopf } S^1"']
+  & \widetilde{UT}(\Sigma_4)\;\bigl(e = -3\bigr)
+    \ar[l, "{\tilde{\pi}_3}"']
+    \ar[r, "{2:1\text{ spin}}"]
+    \ar[d, "S^1"']
+  & UT(\Sigma_4) = L(\mathcal{B})\;\bigl(e = -6\bigr)
+    \ar[r, "{\tilde{z}_\sigma}"]
+    \ar[d, "S^1"]
+  & S^3\;\bigl(e = -1\bigr)
+    \ar[d, "\text{Hopf } S^1"]
+  \\
+  \mathbb{P}(V) \cong \mathbb{P}^1_R
+  & \mathcal{B}_R
+    \ar[l, "{\pi_3\;(\deg 3,\; A_5)}"]
+    \ar[r, equals]
+  & \mathcal{B}_R
+    \ar[r, "{z_\sigma\;(\deg 6,\; S_3)}"']
+  & \mathbb{P}(R^2_\sigma) \cong \mathbb{P}^1_R
+\end{tikzcd}
+\]
+```
+
+1. **Cover A (degree-$3$ Segre ruling $\pi_3 \colon \mathcal{B}_R \to \mathbb{P}(V)$).** Pulling back the Hopf circle bundle ($e = -1$) along the degree-$3$ Segre ruling gives Euler number $e = 3(-1) = -3$, yielding the $2:1$ spin double cover $\widetilde{UT}(\Sigma_4)$ of the unit tangent bundle $UT(\Sigma_4)$ (corresponding to $K_{\mathcal{B}}^{-1/2}$ at the $n = 2$ projective-structure level of [the jet-tower splitting on Bring's surface](#meqou-foundations:rem:jet-tower-splitting-bring)). This cover preserves the full binary icosahedral symmetry $2I \cong \mathrm{SL}_2(\mathbb{F}_5) \subset \mathrm{SU}(2)$ through the four-dimensional canonical representation $W_4 = H^0(\mathcal{B}, K) \cong V \otimes V'$, where $2I$ acts on the base $\mathbb{P}(V)$ via the spinor $V$ and on the three-point fibre via the Galois-conjugate spinor $V' = \sigma(V)$.
+2. **Cover B (degree-$6$ pair projections $z_\sigma \colon \mathcal{B}_R \to \mathbb{P}(R^2_\sigma)$).** Choosing any pair of coordinates $(x_i, x_j)$ among the five defines an $A_5$-orbit of $\binom{5}{2} = 10$ degree-$6$ pair projections whose remaining three colour coordinates are the roots of the Newton cubic $6\prod_k(X - x_k)$ in the pair coordinates. Each $z_\sigma$ is a regular $S_3$-cover pulling back the Hopf circle bundle ($e = -1$) directly to the cone link $L(\mathcal{B}) = UT(\Sigma_4)$ with Euler number $e = 6(-1) = -6$; it splits $W_4$ into the two-dimensional pair doublet $V_{\mathrm{pair}}$ ($\mathrm{SL}_2(R)$ / $\mathrm{SU}(2)$ base with $S^1$ Hopf fibre) and the three-colour fibre $W_{\mathrm{col}}$ ($S_3$ / $B_3$ pure braid monodromy, with Hopf fibre loops acting as $\Delta^{\pm 2}$), breaking $A_5$ to the pair stabilizer while $A_5$ acts transitively on the $10$ splits.
+
+*Chart transition.* On the Archimedean specialization, the algebraic contact chart $z = v_1 / v_2$ on $\mathbb{P}(V)$ links to the compact $\mathrm{SU}(2)$ Hopf direction via $\theta = \arctan z$ ($d\theta = dz/(1 + z^2)$) and to the split $\mathrm{SL}_2(\mathbb{R})$ / $\mathbb{P}^1 \setminus \{\pm 1, \infty\}$ chart via $\eta = \operatorname{arctanh} z$ ($d\eta = dz/(1 - z^2)$).
+
+That the sphere $\mathcal{S}_p$ of [the state bundle](#meqou-foundations:ex:c-quantum-universe) is one of these lines, or is locally identified with $\mathbb{P}(R^2_\sigma)$ or $\widetilde{UT}(\Sigma_4)$ as physical spacetime, is not adopted here and remains strictly an interpretive reading.
