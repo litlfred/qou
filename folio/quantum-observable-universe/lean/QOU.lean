@@ -3404,6 +3404,8 @@ import CompactQuantumMetrics.OqSLDividedPowers
 import CompactQuantumMetrics.OqSLLatticeWords
 import CompactQuantumMetrics.OqSLStrandEndomorphisms
 import CompactQuantumMetrics.OqSLChannels
+import CompactQuantumMetrics.OqSLTrace
+import CompactQuantumMetrics.OqSLCentre
 import CompactQuantumMetrics.OqSLCrossingBasis
 import CompactQuantumMetrics.OqSLCrossingKernel
 import CompactQuantumMetrics.OqSLVacuumForm

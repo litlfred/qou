@@ -12,7 +12,8 @@ import BraidKnotOctonion.HeckeSplitQuantumIntegers
   endomorphism of `V^{⊗(M+1)}` maps a channel to one of a different shape by zero. Between two channels of the same shape it is a
   multiple of one fixed isomorphism `E λ s t`, and from a channel to itself it is a scalar.
 
-A channel is zero if its shape has more than `n` rows; this is not proved here.
+The vanishing of channels is not read off these labels: the crossing acts on two equal letters by `-q⁻¹`, not by `q`. In
+`OqSLCentre` the channels are labelled so that, over a nonzero ring, a channel is zero exactly when its shape has more than `n` rows.
 -/
 
 set_option autoImplicit false
