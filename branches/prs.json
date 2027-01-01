@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:07:43Z",
- "generatedBy": "preview-index.yml run 53206750594",
+ "generatedAt": "2027-01-01T22:10:59Z",
+ "generatedBy": "preview-index.yml run 53207201116",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,66 @@
  },
  "prs": [
   {
+   "number": 22655,
+   "title": "Matter crossings without roots of q; N71: F is coherent with W",
+   "stage": "ready",
+   "labels": [],
+   "head": "812857ca62ce860ced635d75d7797fcc53f94ee6",
+   "branch": "claude/matter-without-roots-2027-01-01",
+   "updatedAt": "2027-01-01T22:10:39Z",
+   "createdAt": "2027-01-01T22:09:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
+   "number": 22640,
+   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f496072aa589047d8bfb981fab417ac6ea03ee85",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T22:09:32Z",
+   "createdAt": "2027-01-01T21:44:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "f97014950235bf1f1392882184e07564b14856a5",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:09:07Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "f3fdaba2c0b51add5e499b60f2868d3399185c03",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T22:09:06Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
    "number": 22619,
    "title": "Nuclear calculation without two selected choices; count every remaining choice once",
    "stage": "ready",
@@ -95,36 +155,6 @@
    }
   },
   {
-   "number": 22611,
-   "title": "Sinh row premise and q\u00b2 note; figure-eight Habiro variable is v\u00b2",
-   "stage": "ready",
-   "labels": [],
-   "head": "90f57f827cb4bba345ac95b4781ee5fc17d693c6",
-   "branch": "claude/sinh-row-named-premise-2027-01-01",
-   "updatedAt": "2027-01-01T22:07:17Z",
-   "createdAt": "2027-01-01T20:33:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPbuAr2vwW73j7mSpqu"
-   }
-  },
-  {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: audit, Lean, and page corrections",
-   "stage": "ready",
-   "labels": [],
-   "head": "91f3e03304db91c5b96f4e320231b87656ac73c7",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T22:06:58Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
-   }
-  },
-  {
    "number": 22654,
    "title": "State two small lemmas early: normal Hecke words, finite triple product",
    "stage": "draft",
@@ -137,21 +167,6 @@
    "thread": {}
   },
   {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "9e3b7752811f81718851bacea49f9b83f0b1ba44",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:05:59Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
    "number": 22647,
    "title": "Assessment: the core narrative as a list of claims",
    "stage": "draft",
@@ -162,21 +177,6 @@
    "createdAt": "2027-01-01T21:53:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "dcb8470f258f2c135ec3dbf7c77a4e9b37f8b0d9",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:05:58Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
   },
   {
    "number": 22652,
@@ -260,18 +260,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
-  },
-  {
-   "number": 22640,
-   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
-   "stage": "draft",
-   "labels": [],
-   "head": "2c8aaf000fddf6a37754122b35635533b45adb11",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T21:44:04Z",
-   "createdAt": "2027-01-01T21:44:04Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22553,
