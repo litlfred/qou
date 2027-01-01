@@ -1,0 +1,19 @@
+---
+# qou-zch5
+$schema: bean/1.0.0
+title: 'Settle conj:per-generation-z5-charge: one Z/5 charge per generation'
+status: in-progress
+type: task
+tags:
+    - conjecture
+created_at: 2027-01-01T18:20:00Z
+updated_at: 2027-01-01T18:20:00Z
+parent: qou-0uga
+targets:
+    - 'conj:per-generation-z5-charge'
+---
+
+Tracking bean for conj:per-generation-z5-charge, which had none. Settle it under the owner's one rule of 2027-01-01. Ask the owner on a card before any math PR.
+
+## 2027-01-01 claim
+Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.

@@ -81,3 +81,6 @@ Out of scope here (owned by nucleon/beta threads): NucleonSplitScale, WeakAxialA
 
 ## 2026-12-29 tracker hygiene (qou-w3yy)
 Re-pointed `parent` from epic `qou-htfv` to nearest legal milestone ancestor `qou-0uga` (`epic` requires a `milestone` parent).
+
+## 2027-01-01 claim
+Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`. Only `conj:sm-gauge-truncation`; the rest of this epic is free.

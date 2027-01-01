@@ -2,7 +2,7 @@
 # qou-mrsc
 $schema: bean/1.0.0
 title: 'Derive or refute conj:majorana-condensate-scale (Majorana mass M_R of the full-twist condensate Δ² = σ₁²)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -40,3 +40,6 @@ PR 19920: published neutrino rows read the paper's own mass scale (exponent 14),
 - Running included (one and two loop, the paper's own couplings): the k = 14 scale misses the larger splitting by 34 to 42 %, outside NuFIT 6.0 three sigma in all six variants. The 1.6 % agreement is tree level only.
 - Lean `MajoranaExponentOrder.lean`: Δ² − 1 = h g, so the ruled condensate supplies exponent 1 and m insertions supply m. If q can be set to 1 with M_Z nonzero, the premise forces k = 0, so no trace, closure or twist power gives k > 0. A derivation needs structure singular at q = 1.
 - Owner taps 14:17Z and 14:38Z: the running is in every published neutrino number, and the scale is marked excluded (PRs 19920 and 19986, merged). The exponent stays underived.
+
+## 2027-01-01 claim
+Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`.

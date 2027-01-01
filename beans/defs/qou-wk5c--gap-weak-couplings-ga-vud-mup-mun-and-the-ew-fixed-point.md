@@ -27,3 +27,6 @@ Opened 2026-12-07 by the thread "Staff every remaining open gap" (owner, 15:34Z:
 **Done when.** Each conjecture above is proved, refuted, or reduced to a named premise in Lean; the one-weight no-go is resolved by a derived second weight or recorded as a theorem with the rows relabelled; ACCURACY rows regenerated. Literature first (corpus-grep-checklist). No measured value enters a formal proof.
 
 Related beans: qou-serz (inner gamma-W box), qou-jbnv (radiative factor on ft), qou-tcl1 (EM rank-one nucleon scale).
+
+## 2027-01-01 claim
+Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`. Only `conj:shared-g-within-large-nc-band` and `conj:shared-spin-isospin-element`; the rest of this epic is free.
