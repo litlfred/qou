@@ -1,10 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:magic-A-binding-formula",
-  renamedFrom: ["prop:magic-A-binding-formula"],
+export default remark({
+  label: "rem:magic-A-binding-formula",
+  renamedFrom: ["prop:magic-A-binding-formula", "conj:magic-A-binding-formula"],
   title:
-    "Doubly-magic light-nucleus binding formula: $\\mathfrak{B}(^A_Z\\mathfrak{X}) = \\rho_F \\cdot \\mathfrak{m}_e \\cdot A \\cdot 8G$",
+    "Doubly-magic light-nucleus binding formula: $\\mathfrak{B}(^A_Z\\mathfrak{X}) = \\rho_F \\cdot \\mathfrak{m}_e \\cdot A \\cdot 8G$ (a reading)",
   cites: ["jones1987", "wenzl1988"],
   uses: [
     // The first is the condition in the `.md` banner (bean `qou-s3zd`). It is not
@@ -21,9 +21,10 @@ export default conjecture({
     "borromean-residue",
     "no-fitting",
     "regime-dispatch",
+    "reading",
   ],
-  lean: { ref: "qou:QOU.BraidKnot.magic_A_binding_formula" },
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 18:37Z, verbatim option \"Apply all, one PR per group\" (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMTYxy6EDPi1j9JpaMqRgHPy, \"Apply the verdicts for the Habiro-Plancherel, surreal and predicted-spectra conjectures?\"), applying Carl's Jan 1 rule (ruling PR #22398): conjecture to remark, marked as a reading. The closed form is empirical: rho_F is set per regime (rho_F = 2 for 4He), not derived, so the statement is a reading. The Lean ref QOU.BraidKnot.magic_A_binding_formula is dropped from the block: the class MagicABindingFormula carries the formula as a field, so the theorem restates its hypothesis. The Lean file stays. The older notes below (conditional theorem, flip back) are superseded by this one. Pre-edit text in fsh-guts retired-text/habiro-plancherel-relabels-2027-01-01." },
     { kind: "note", date: "2026-12-27", body: "The condition on conj:magic-numbers-bring is dropped (owner card 2026-12-27): that conjecture is false (prop:bring-lattice-ranks), and the formula uses only the list of magic numbers." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` (owner: propagation runs both ways). The Lean class `MagicABindingFormula` carries the formula itself as a field and neither conjecture class is a hypothesis, so this is not a §3b-cond conditional. Flip back when `conj:magic-numbers-bring` and `conj:gravity-spectral-prefactor` are proved." },
     {
