@@ -15,8 +15,8 @@
   "title": "Spectral decomposition of the mass into descended trace and residue sum",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-gs-residue-at-root-existence",
-    "papers/meqou-standard-model/blocks/prop-graded-trace-block-sum",
-    "papers/meqou-standard-model/blocks/prop-graded-trace-residue-vanishing"
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace",
+    "papers/meqou-foundations/blocks/prop-graded-trace-additive-cutoff"
   ],
   "tags": [
     "gs-filtration",

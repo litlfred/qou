@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:10:04.516228+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-01T15:40:39.894185+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "measured_N_power_is_cusp_independent",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 5,
   "computation": "one-loop-cusp-normalisation-tension",
   "scriptFile": "one_loop_cusp_normalisation_tension_probe.py",
-  "scriptHash": "a479538fc18c",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "19280e2baf5f",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -138,11 +138,11 @@
     "upstream_witness_hashes": [
       {
         "path": "whitehead-c-sigma-fig8-calib.witness.json",
-        "sha256": "52fa293bf72f62b055b82fb698dfa999dc3c2fe88ca8fec5574fca4846819500",
+        "sha256": "13bceac1722bb459eabb395cd9ba70299a2402b943262788846acbac297480b0",
         "size_bytes": 1361,
-        "commitSha": "3eb6af6cad398feeb7fbab4a55a0ecc2400481d7",
-        "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
-        "computedAt": "2026-12-19T05:18:23.045819+00:00"
+        "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "computedAt": "2026-12-23T00:41:22.860162+00:00"
       },
       {
         "path": "whitehead-c-sigma.witness.json",
@@ -154,12 +154,14 @@
       },
       {
         "path": "one-loop-c-sigma-percusp-dissolution.witness.json",
-        "sha256": "9a148a00706c1b3b38e6dd398eee4adad241da8740231a7c2eb0447523ea94e8",
-        "size_bytes": 4345,
-        "commitSha": null,
-        "scriptCommitSha": null,
-        "computedAt": null
+        "sha256": "4d25b2ad973377310cb63c7d374d9ea480934152dc033493f07fddca03f76fc0",
+        "size_bytes": 4819,
+        "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+        "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+        "computedAt": "2026-12-22T18:54:55.606880+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure hyperbolic 1-loop cusp-normalisation N-power asymptotics; reads no value of q0."
 }

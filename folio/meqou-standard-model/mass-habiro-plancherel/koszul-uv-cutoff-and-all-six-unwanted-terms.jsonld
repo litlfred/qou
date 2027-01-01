@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "Alternating binomial and Cauchy $q$-product moment vanishing, syzygy multiplicity balance, and non-vanishing physical degree-of-freedom supertrace counts",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-graded-trace-residue-vanishing",
+    "papers/meqou-foundations/blocks/prop-graded-trace-additive-cutoff",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "proofs": [

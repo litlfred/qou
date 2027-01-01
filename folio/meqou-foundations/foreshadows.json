@@ -582,14 +582,14 @@
         "rem:three-euler-characteristics"
       ]
     },
-    "lem:figure-eight-kashaev-saddle": {
+    "lem:figure-eight-kashaev-saddle-analysis": {
       "derived": [
-        "lem:figure-eight-kashaev-riemann-squeeze",
+        "lem:figure-eight-kashaev-squeeze",
         "rem:dilog-saddle-regime"
       ],
       "declared": [],
       "effective": [
-        "lem:figure-eight-kashaev-riemann-squeeze",
+        "lem:figure-eight-kashaev-squeeze",
         "rem:dilog-saddle-regime"
       ]
     },
@@ -982,7 +982,7 @@
         "lem:figure-eight-quartic-complex-volume"
       ]
     },
-    "prop:five-two-branch-data-reflection-sum": {
+    "prop:five-two-cubic-branch-reflection": {
       "derived": [
         "prop:fivetwo-saddle-sum-rule"
       ],
@@ -1478,7 +1478,7 @@
         "thm:garoufalidis-zagier-torsion-denominators",
         "thm:mtower-jacobi-triple-product-rothe",
         "thm:staged-surreal-lawvere-cuts",
-        "thm:volume-conjecture-figure-eight-borromean"
+        "thm:figure-eight-borromean-volume-conjecture"
       ],
       "declared": [],
       "effective": [
@@ -1493,7 +1493,7 @@
         "thm:garoufalidis-zagier-torsion-denominators",
         "thm:mtower-jacobi-triple-product-rothe",
         "thm:staged-surreal-lawvere-cuts",
-        "thm:volume-conjecture-figure-eight-borromean"
+        "thm:figure-eight-borromean-volume-conjecture"
       ]
     },
     "prose:intro-model-and-measurement": {
