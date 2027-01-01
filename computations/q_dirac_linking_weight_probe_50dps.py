@@ -111,17 +111,19 @@ def conjugate(partition):
 
 
 def dim_q(partition, q):
+    from fractions import Fraction
+    one = Fraction(1) if isinstance(q, Fraction) else mp.mpf(1)
     n = sum(partition)
     if n == 0:
-        return mp.mpf(1)
+        return one
     def bracket(k):
         if k == 1:
-            return mp.mpf(1)
-        return (q ** k - q ** (-k)) / (q - 1 / q)
-    nfact = mp.mpf(1)
+            return one
+        return (q ** k - q ** (-k)) / (q - one / q)
+    nfact = one
     for k in range(1, n + 1):
         nfact = nfact * bracket(k)
-    hp = mp.mpf(1)
+    hp = one
     for h in hooks(partition):
         hp = hp * bracket(h)
     return nfact / hp
@@ -129,15 +131,32 @@ def dim_q(partition, q):
 
 def q_bracket(k, q):
     """[k]_q = (q^k - q^{-k}) / (q - q^{-1}). Returns 0 for k=0."""
+    from fractions import Fraction
+    is_frac = isinstance(q, Fraction)
     if k == 0:
-        return mp.mpf(0)
-    return (q ** k - q ** (-k)) / (q - 1 / q)
+        return Fraction(0) if is_frac else mp.mpf(0)
+    one = Fraction(1) if is_frac else mp.mpf(1)
+    return (q ** k - q ** (-k)) / (q - one / q)
 
 
 def D_q2(partition, q):
     """q-Dirac eigenvalue D_q²(λ) = [c_λ]_q² acting on Z(H_n(q))."""
     c = content_sum(partition)
     return q_bracket(c, q) ** 2
+
+
+def exact_a2_from_rational_grid(values_frac, h_vals_frac):
+    """Exact Q-arithmetic coefficient a_2 of h^2 in y(h) = a_0 + a_2 h^2 + a_4 h^4.
+
+    Eliminates floating-point sign noise on identically-zero schemes (e.g.
+    scheme 8, where bar-symmetry forces y(h) == 0 identically).
+    """
+    x0, x1, x2 = (h * h for h in h_vals_frac[:3])
+    y0, y1, y2 = values_frac[:3]
+    c0 = -(x1 + x2) / ((x0 - x1) * (x0 - x2))
+    c1 = -(x0 + x2) / ((x1 - x0) * (x1 - x2))
+    c2 = -(x0 + x1) / ((x2 - x0) * (x2 - x1))
+    return c0 * y0 + c1 * y1 + c2 * y2
 
 
 def fit_h_polynomial(values, h_vals, max_order=4):
@@ -249,11 +268,17 @@ def main():
     ]
 
     print(f"\n{'scheme':<37}{'a_0':<14}{'a_2 (h² coef)':<18}{'a_2_norm (a_0→5/2)':<22}{'Δ vs -G':<14}")
+    from fractions import Fraction
+    sample_q_fracs = [Fraction(qs) for qs in sample_q_strs[:3]]
+    h_vals_frac = [qf - Fraction(1) / qf for qf in sample_q_fracs]
+    exact_a2 = {}
     results = {}
     for s in schemes:
         try:
             vals = [linking_candidate_at_q(s, mp.mpf(qs)) for qs in sample_q_strs]
             coeffs = fit_h_polynomial(vals, h_vals, max_order=4)
+            vals_frac = [linking_candidate_at_q(s, qf) for qf in sample_q_fracs]
+            exact_a2[s] = exact_a2_from_rational_grid(vals_frac, h_vals_frac)
             a_0 = coeffs[0]
             a_2 = coeffs[2]
             a_4 = coeffs[4]
@@ -274,10 +299,11 @@ def main():
             print(f"  {s:<35}FAILED: {e}")
             results[s] = {"error": str(e)}
 
-    # Find candidates with negative a_2 and rank by closeness to -G
+    # Find candidates with negative a_2 (decided in exact rational arithmetic
+    # so rounding noise on identically-zero schemes like scheme 8 is never miscounted)
     print(f"\n[Schemes with NEGATIVE h² coefficient]")
     negative_a2 = [(n, d) for n, d in results.items()
-                   if "a_2" in d and mp.mpf(d["a_2"]) < 0]
+                   if n in exact_a2 and exact_a2[n] < 0]
     if negative_a2:
         for n, d in sorted(negative_a2,
                             key=lambda nd: abs(mp.mpf(nd[1]["a_2_normalized"]) - target)):

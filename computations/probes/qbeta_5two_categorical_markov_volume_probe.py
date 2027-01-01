@@ -338,6 +338,7 @@ def main() -> int:
             "compares 5_2 categorical Markov bar-odd datum and Jones CS channel "
             "across both canonical proton q_at(50) and muon q_muon_at(50) pins"
         ),
+        "q0Values": {"proton": mp.nstr(qp, 50), "muon": mp.nstr(qm, 50)},
     })
     print("\n  RESULT: 𝔙_q(5₂) categorical bar-odd datum built by block + gated (4₁ "
           "control); fibre-level, G3 wall stays open.")
