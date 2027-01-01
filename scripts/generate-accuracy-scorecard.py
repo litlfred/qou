@@ -6042,16 +6042,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # Superseded by the derived 30-subshell levels; kept and marked old (owner card 2027-01-01).
     prol_old_link = (
         f"**[Selected]({gl_rel})** (**old version**, superseded by the 30-subshell rows, whose pairing levels are derived; uses the "
-        "$N = 126$ factor $1/20$, listed as a fit, and the earlier pairing levels); stated as conditional on "
-        "[`conj:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
+        "$N = 126$ factor $1/20$, listed as a fit, and the earlier pairing levels); also rests on a choice of the model, "
+        "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
     )
     prol_sel_link = (
-        f"**[Selected]({gl_rel})** (uses the $N = 126$ preformation factor $1/20$, listed as a fit, and the pairing levels, listed as selected; the two Kramers rows each show the closer of two parameter points); stated as conditional on "
-        "[`conj:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
+        f"**[Selected]({gl_rel})** (uses the $N = 126$ preformation factor $1/20$, listed as a fit, and the pairing levels, listed as selected; the two Kramers rows each show the closer of two parameter points); also rests on a choice of the model, "
+        "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
     )
     prol_cond_link = (
-        f"**[Conditional]({gl_rel})** on "
-        "[`conj:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
+        f"**[Selected]({gl_rel})** (rests on the polar placement and its distance bound $135$, a choice of the model): "
+        "[`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
     )
     dex_u238_prol = _m(rs_u238["dex_prolate_plus_seniority"])
     alpha_gamow_rows.append(
@@ -6281,7 +6281,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`214Po`: **`+{_fmt_fixed(_m(dn_arm5['Q_alpha_214Po_MeV']), 2)}`** vs `+7.83 MeV` (`208Pb` `{_fmt_fixed(_m(dn_arm5['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) | "
         f"**Heavy Med `{_fmt_fixed(dn_hv_med, 1)}%`** (All Med **`{_fmt_fixed(dn_all_med, 1)}%`**) | "
         f"`{_fmt_ppq(dn_hv_med / HUNDRED)}` | "
-        f"{dn_sel_link}, [`conj:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md): unscreened $1/r$ Coulomb + droplet skin cuts heavy $A\\ge 150$ derived-$Q_\\alpha$ median error `159.4%` $\\to$ `{_fmt_fixed(dn_hv_med, 2)}%` (prolate for every nucleus: `{_fmt_fixed(_m(dn_arm3['qalpha_heavy_A_ge_150_median_abs_rel_err_pct']), 2)}%`, all `{_fmt_fixed(_m(dn_arm3['qalpha_all_median_abs_rel_err_pct']), 2)}%`; its six-emitter half-lives, computed for the prolate shape only: `{_fmt_fixed(_m(dn_wkb['median_abs_dex_all_6_emitters']), 3)} dex` med) |"
+        f"{dn_sel_link}, [`def:prolate-fcc-quadrupole-wkb`](folio/meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md): unscreened $1/r$ Coulomb + droplet skin cuts heavy $A\\ge 150$ derived-$Q_\\alpha$ median error `159.4%` $\\to$ `{_fmt_fixed(dn_hv_med, 2)}%` (prolate for every nucleus: `{_fmt_fixed(_m(dn_arm3['qalpha_heavy_A_ge_150_median_abs_rel_err_pct']), 2)}%`, all `{_fmt_fixed(_m(dn_arm3['qalpha_all_median_abs_rel_err_pct']), 2)}%`; its six-emitter half-lives, computed for the prolate shape only: `{_fmt_fixed(_m(dn_wkb['median_abs_dex_all_6_emitters']), 3)} dex` med) |"
     )
     nq_b6 = nq_a3["benchmarks_6_heavy"]
     iq_b6 = iq_a7["benchmarks_6_heavy"]

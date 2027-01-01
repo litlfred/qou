@@ -962,7 +962,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
 _COULOMB_LATTICE_CHOICES_2027_01_01: dict[str, list[str]] = {
     "dd_mirror_split_fcc": ["def:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["def:uniform-sphere-fcc-charge"],
-    "mirror_coulomb": ["def:site-packed-charge"],
+    "mirror_coulomb": ["def:site-packed-charge", "def:coulomb-cell-fibre-steps"],
     "mirror_coulomb_site_sum": ["def:site-packed-charge"],
     "binding_one_density": ["def:site-packed-charge"],
     "binding_one_density_octahedral": ["def:site-packed-charge"],
