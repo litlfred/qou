@@ -754,6 +754,7 @@ export default chapter({
         "hecke-braid-generators-generate-proof",
         "hecke-anyonic-substrate",
         "root-of-unity-mtc-truncation",
+        "root-of-unity-anyon-reading",
         "anyon-observation-collapse",
       ],
     }),
