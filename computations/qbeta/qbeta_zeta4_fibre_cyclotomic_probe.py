@@ -58,7 +58,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sympy as sp  # noqa: E402
 from sympy import cyclotomic_poly  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 from qbeta_ck_sseries_exact_rational import q, load_net_symbolic  # noqa: E402
 
 

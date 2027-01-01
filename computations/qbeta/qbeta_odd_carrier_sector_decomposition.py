@@ -48,7 +48,9 @@ HERE = Path(__file__).resolve().parent
 # mpmath) — it must run in any environment.
 try:
     import _path_bridge  # noqa: E402, F401 — puts computations/substrate on sys.path
+    from _precision import set_compute_dps  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
+    set_compute_dps(70)
     _HAVE_WB = True
 except Exception:  # pragma: no cover - sandbox without mpmath/substrate
     _HAVE_WB = False

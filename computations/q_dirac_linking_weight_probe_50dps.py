@@ -157,7 +157,7 @@ def fit_h_polynomial(values, h_vals, max_order=4):
 
 
 def main():
-    set_compute_dps(50)
+    set_compute_dps(70)
     w = WitnessBuilder(
         "q-dirac-linking-weight-h4-50dps",
         engine="python",
