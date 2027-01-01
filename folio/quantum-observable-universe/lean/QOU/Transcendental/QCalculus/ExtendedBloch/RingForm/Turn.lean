@@ -1,4 +1,4 @@
-import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.RingRogers
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.LiftOfFlat
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogInv
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogReflect
 import QOU.Core.ExtendedBlochTurn
@@ -21,20 +21,9 @@ namespace ExtendedBloch
 
 open Complex QOU.Core.ExtendedBlochRing
 
-/-- `−1` is a unit that the complex logarithms do not see. -/
-theorem neg_one_mem_sgn : (-1 : ℂˣ) ∈ complexLog.sgn := by
-  refine MonoidHom.mem_ker.2 ?_
-  change (-1 : ℂˣ) ^ 2 = 1
-  exact neg_one_sq
-
-/-- The point of Neumann's cover of a flattening. -/
-theorem isLift_flat (t : Flat complexLog) : IsLift (t.z, t.e, -t.f) :=
-  isLift_of_exp (isLog_complexLog_iff.1 t.he).1 (isLog_complexLog_iff.1 t.hf).1
-    (isLog_complexLog_iff.1 t.he).2 (by rw [neg_neg]; exact (isLog_complexLog_iff.1 t.hf).2)
-
 /-- **A turn adds `π²/6`.** -/
 theorem flatRogers_turn {t : Flat complexLog} (hz : t.z.im ≠ 0) (hf : exp t.f = 1 - t.z) :
-    flatRogers (t.turn neg_one_mem_sgn) = flatRogers t + cls ((Real.pi : ℂ) ^ 2 / 6) := by
+    flatRogers (t.turn neg_one_mem_signs) = flatRogers t + cls ((Real.pi : ℂ) ^ 2 / 6) := by
   have h1 := rog_reflect hz (isLift_flat t)
   have hi : (1 - t.z).im ≠ 0 := by simpa using hz
   have hL : IsLift (1 - t.z, t.f, -t.e) := by

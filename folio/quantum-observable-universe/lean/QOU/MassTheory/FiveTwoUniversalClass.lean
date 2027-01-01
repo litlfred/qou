@@ -22,6 +22,8 @@ homomorphism `fiveTwo : ℤ⁴ → ExpVec (Fin 3)`: two edges, the meridian and 
   middle tetrahedron is turned by one step. Its equations hold for the turned logarithms
   `(3, −2, 3)` and `(2, 1, 2)`. The meridian equation then has the sign `−1`, so logarithms are read up to
   sign.
+* `point`, `mirror_ordered`: a homomorphism `R → S` and one logarithm of `ε` carry the class to `S`. The
+  mirror image is the same class over `R`, with the opposite sign, at the conjugate point.
 
 That the equations are those of `5₂` is a computation with SnapPy (`Manifold('5_2')`) and is not proved
 here.
@@ -50,14 +52,25 @@ def fiveTwo : ℤ × ℤ × ℤ × ℤ →+ ExpVec (Fin 3) :=
       ![x.1 - 3 * x.2.2.2, x.1 - x.2.2.2, x.1 + x.2.2.2])) fun x y => by
     refine Prod.ext (funext fun i => ?_) (funext fun i => ?_) <;> fin_cases i <;> simp <;> ring
 
-theorem fiveTwo_apply (r s m l : ℤ) : fiveTwo (r, s, m, l) =
-    (![-s - m + 5 * l, -2 * r + 2 * s + m - 2 * l, -s - l], ![r - 3 * l, r - l, r + l]) := rfl
+section Coordinates
+
+variable (r s m l : ℤ)
+
+theorem fiveTwo_z₀ : (fiveTwo (r, s, m, l)).1 0 = -s - m + 5 * l := rfl
+theorem fiveTwo_z₁ : (fiveTwo (r, s, m, l)).1 1 = -2 * r + 2 * s + m - 2 * l := rfl
+theorem fiveTwo_z₂ : (fiveTwo (r, s, m, l)).1 2 = -s - l := rfl
+theorem fiveTwo_c₀ : (fiveTwo (r, s, m, l)).2 0 = r - 3 * l := rfl
+theorem fiveTwo_c₁ : (fiveTwo (r, s, m, l)).2 1 = r - l := rfl
+theorem fiveTwo_c₂ : (fiveTwo (r, s, m, l)).2 2 = r + l := rfl
+
+end Coordinates
 
 /-- **The symplectic relation**: the pairing of two equations is twice the intersection number of their
 cusp curves. The edges pair to zero with everything. -/
 theorem omega_fiveTwo (r s m l r' s' m' l' : ℤ) :
     omega (fiveTwo (r, s, m, l)) (fiveTwo (r', s', m', l')) = 2 * (m * l' - l * m') := by
-  simp only [omega, fiveTwo_apply, Fin.sum_univ_three, Matrix.cons_val]
+  simp only [omega, fiveTwo_z₀, fiveTwo_z₁, fiveTwo_z₂, fiveTwo_c₀, fiveTwo_c₁,
+    fiveTwo_c₂, Fin.sum_univ_three]
   ring
 
 /-- The combination of logarithms in an equation. -/
@@ -65,7 +78,8 @@ theorem combo_fiveTwo {E : Type*} [AddCommGroup E] (e f : Fin 3 → E) (r s m l 
     combo e f (fiveTwo (r, s, m, l)) =
       r • (f 0 + f 1 + f 2 - (2 : ℤ) • e 1) + s • ((2 : ℤ) • e 1 - e 0 - e 2) + m • (e 1 - e 0) +
         l • ((5 : ℤ) • e 0 - (2 : ℤ) • e 1 - e 2 - (3 : ℤ) • f 0 - f 1 + f 2) := by
-  simp only [combo_apply, fiveTwo_apply, Fin.sum_univ_three, Matrix.cons_val]
+  simp only [combo_apply, fiveTwo_z₀, fiveTwo_z₁, fiveTwo_z₂, fiveTwo_c₀, fiveTwo_c₁,
+    fiveTwo_c₂, Fin.sum_univ_three]
   module
 
 /-! ### The solutions -/
@@ -76,12 +90,14 @@ variable {R : Type*} [CommRing R]
 theorem sol_eq (s : Solution R fiveTwo) (i : Fin 3) : (s.w i : R) = s.w 0 := by
   have hm : s.w 1 = s.w 0 := by
     have h := s.rows (0, 0, 1, 0)
-    simp only [fiveTwo_apply, Fin.prod_univ_three, Matrix.cons_val] at h
+    simp only [fiveTwo_z₀, fiveTwo_z₁, fiveTwo_z₂, fiveTwo_c₀, fiveTwo_c₁,
+      fiveTwo_c₂, Fin.prod_univ_three] at h
     norm_num at h
     exact (inv_mul_eq_one.1 h).symm
   have hs : s.w 2 = s.w 0 := by
     have h := s.rows (0, 1, 0, 0)
-    simp only [fiveTwo_apply, Fin.prod_univ_three, Matrix.cons_val, hm] at h
+    simp only [fiveTwo_z₀, fiveTwo_z₁, fiveTwo_z₂, fiveTwo_c₀, fiveTwo_c₁,
+      fiveTwo_c₂, Fin.prod_univ_three, hm] at h
     norm_num at h
     rw [mul_inv_eq_one] at h
     rw [← h, pow_two, inv_mul_cancel_left]
@@ -96,7 +112,8 @@ theorem sol_root (s : Solution R fiveTwo) :
   have hw : ∀ i, s.w i = s.w 0 := fun i => Units.ext (sol_eq s i)
   have hw' : ∀ i, s.w' i = s.w' 0 := fun i => Units.ext (by rw [s.hw', s.hw', sol_eq])
   have h := s.rows (1, 0, 0, 0)
-  simp only [fiveTwo_apply, Fin.prod_univ_three, Matrix.cons_val, hw 1, hw 2, hw' 1, hw' 2] at h
+  simp only [fiveTwo_z₀, fiveTwo_z₁, fiveTwo_z₂, fiveTwo_c₀, fiveTwo_c₁,
+      fiveTwo_c₂, Fin.prod_univ_three, hw 1, hw 2, hw' 1, hw' 2] at h
   norm_num at h
   have h2 : s.w' 0 * s.w' 0 * s.w' 0 = s.w 0 ^ 2 := by
     rw [← mul_right_inj (s.w 0 ^ 2)⁻¹, inv_mul_cancel, ← h]
@@ -126,7 +143,8 @@ def rootSol : Solution R fiveTwo where
     linear_combination h
   rows := by
     rintro ⟨r, s, m, l⟩
-    simp only [fiveTwo_apply, Fin.prod_univ_three, Matrix.cons_val, ← zpow_natCast, ← zpow_mul,
+    simp only [fiveTwo_z₀, fiveTwo_z₁, fiveTwo_z₂, fiveTwo_c₀, fiveTwo_c₁,
+      fiveTwo_c₂, Fin.prod_univ_three, ← zpow_natCast, ← zpow_mul,
       ← zpow_add]
     refine (congrArg (unitEps h ^ ·) ?_).trans (zpow_zero _)
     push_cast
@@ -230,7 +248,10 @@ theorem snappy : turnMiddle (fiveTwo (1, 0, 0, 0)) = (![0, 1, 0], ![1, -2, 1]) �
 theorem combo_snappy (s : FlatSolution D fiveTwo) (x : ℤ × ℤ × ℤ × ℤ) :
     combo ![s.e 0, -s.f 1, s.e 2] ![s.f 0, s.e 1 - s.f 1, s.f 2] (turnMiddle (fiveTwo x)) = 0 := by
   rw [← s.rows x]
-  simp only [combo_apply, turnMiddle, Fin.sum_univ_three, Matrix.cons_val]
+  simp only [combo_apply, Fin.sum_univ_three]
+  change (fiveTwo x).1 0 • s.e 0 + (fiveTwo x).2 0 • s.f 0 +
+      ((-(fiveTwo x).1 1 - (fiveTwo x).2 1) • -s.f 1 + (fiveTwo x).1 1 • (s.e 1 - s.f 1)) +
+      ((fiveTwo x).1 2 • s.e 2 + (fiveTwo x).2 2 • s.f 2) = _
   module
 
 /-- **The extended class with the labels of SnapPy**: the middle tetrahedron is turned. -/
@@ -277,6 +298,84 @@ def flatSol (S : Subgroup Rˣ) : FlatSolution (powLog (unitEps h) S) fiveTwo whe
 /-- The class of the flattening is `3[ε³; 3, 2]`, and it is in the extended Bloch group. -/
 theorem flatSol_mem (S : Subgroup Rˣ) : extClass (flatSol h S) ∈ ExtBloch (powLog (unitEps h) S) :=
   extClass_mem _
+
+/-! ### Points of the class over other rings -/
+
+/-- **The extended class of `5₂` over `R`**, with integer logarithms in units of `log ε`, read up to sign,
+and with the labels of SnapPy. -/
+def ordered : ExtPre (powLog (unitEps h) (signs R)) :=
+  orderedClass neg_one_mem_signs (flatSol h (signs R))
+
+theorem ordered_mem : ordered h ∈ ExtBloch (powLog (unitEps h) (signs R)) := orderedClass_mem _ _
+
+section Point
+
+variable {S E : Type*} [CommRing S] [AddCommGroup E] {D : LogData S E} (hS : signs S ≤ D.sgn)
+  (φ : R →+* S) {ℓ : E} (hℓ : ((D.ex ℓ).toMul : S) = φ ε)
+
+/-- **A point**: a homomorphism `φ : R → S` and one logarithm `ℓ` of `φ ε` carry the integer logarithms to
+the logarithms of `S`. -/
+def point : Hom (powLog (unitEps h) (signs R)) D where
+  ring := φ
+  log := zmultiplesHom E ℓ
+  ex_log n := by
+    have e : Units.map (φ : R →* S) (unitEps h) = (D.ex ℓ).toMul := Units.ext hℓ.symm
+    refine ⟨1, one_mem _, ?_⟩
+    rw [one_mul, zmultiplesHom_apply, map_zsmul, toMul_zsmul, powLog, zmultiplesHom_apply, toMul_zsmul,
+      toMul_ofMul, ← e, ← map_zpow]
+    rfl
+  sgn_le _ hs := hS (map_mem_signs φ hs)
+
+/-- The flattening of one tetrahedron at a point: `[φ ε ^ 3; 3ℓ, 2ℓ]`. -/
+def tile : Flat D := (point h hS φ hℓ).flat ((flatSol h (signs R)).flat 0)
+
+theorem tile_z : (tile h hS φ hℓ).z = φ ε ^ 3 := by
+  change φ ((unitEps h ^ 3 : Rˣ) : R) = _
+  rw [unitEps_pow, map_pow]
+
+theorem tile_e : (tile h hS φ hℓ).e = (3 : ℤ) • ℓ := rfl
+
+theorem tile_f : (tile h hS φ hℓ).f = (2 : ℤ) • ℓ := rfl
+
+include h in
+/-- The relation at a point. -/
+theorem map_eq : φ ε ^ 2 = 1 - φ ε ^ 3 := by
+  have h1 := congrArg φ h
+  simp only [map_sub, map_add, map_pow, map_one, map_zero] at h1
+  linear_combination h1
+
+/-- The class before the turn, at a point. -/
+theorem map_extClass : map (point h hS φ hℓ) (extClass (flatSol h (signs R))) =
+    3 • ExtPre.of (tile h hS φ hℓ) := by
+  rw [extClass, map_sum, Fin.sum_univ_three, map_of, map_of, map_of]
+  change ExtPre.of (tile h hS φ hℓ) + ExtPre.of (tile h hS φ hℓ) + ExtPre.of (tile h hS φ hℓ) = _
+  abel
+
+/-- **The class at a point.** -/
+theorem map_ordered : map (point h hS φ hℓ) (ordered h) =
+    2 • ExtPre.of (tile h hS φ hℓ) + ExtPre.of ((tile h hS φ hℓ).turn (hS neg_one_mem_signs)) := by
+  have e : ordered h = ExtPre.of ((flatSol h (signs R)).flat 0) +
+      ExtPre.of ((flatSol h (signs R)).flat 2) +
+      ExtPre.of (((flatSol h (signs R)).flat 1).turn neg_one_mem_signs) := rfl
+  rw [e, map_add, map_add, map_of, map_of, map_of, two_nsmul]
+  exact congrArg (_ + ExtPre.of ·) (Hom.flat_turn (point h hS φ hℓ) neg_one_mem_signs (hS neg_one_mem_signs)
+    ((flatSol h (signs R)).flat 1))
+
+/-- **The mirror image is the same class over `R`, with the opposite sign, at the conjugate point.** Here
+`χ` is an endomorphism of the logarithms of `S`, such as complex conjugation. -/
+theorem mirror_ordered (χ : Hom D D)
+    (hχ : ((D.ex (χ.log ℓ)).toMul : S) = (χ.ring.comp φ) ε) :
+    mirrorOf χ (map (point h hS φ hℓ) (ordered h)) =
+      -map (point h hS (χ.ring.comp φ) hχ) (ordered h) := by
+  have e : χ.comp (point h hS φ hℓ) = point h hS (χ.ring.comp φ) hχ := by
+    have h1 : χ.log.comp (zmultiplesHom E ℓ) = zmultiplesHom E (χ.log ℓ) := by
+      ext; simp
+    unfold Hom.comp point
+    simp only [h1]
+  rw [mirrorOf, AddMonoidHom.neg_apply, ← e, QOU.Core.ExtendedBlochRing.map_comp]
+  rfl
+
+end Point
 
 end
 
