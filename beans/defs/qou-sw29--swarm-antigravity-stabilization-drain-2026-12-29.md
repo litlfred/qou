@@ -197,3 +197,10 @@ Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44
   - `#22382` (`W-F`, Vol 2 -> Vol 0 Tranche V2-5: `11` Coxeter/Jucys-Murphy/Demazure theorems promoted -> **`54/103`**, past halfway)
 - **Active slots (5/6, 2/2 single-threaded Lean):** `W-B` (Precision Wave 41 -> 601), `W-D` (Base-Ring W4, A->M), `W-C` (Base-Ring W3, Z->A), `S2` (`qou-qdwi` W4 `no_lean` expository), `W-F` (Vol 2 Tranche V2-6, on final 16/16 ratchet diff). `W-E` standby.
 - **Host:** `/` ~8.6G+ free (pruning `>10m` stale `/tmp` caches), RAM 66% free, load 8.48, ACTIVE_LEAN_PROCS=2.
+### 2027-01-01T03:34:12Z — Iteration 33 Heartbeat (`qou-sw29`, NON-MERGING)
+- **Shipped since 03:19Z (4 more strict-PASS PRs):**
+  - `#22384` (`W-B`, Precision Wave 41: `-116 -> 0` float64 hits, `20/20` bit-exact, `0` precision drops — **`601` cumulative zero-drift drains!**)
+  - `#22385` (`W-F`, Vol 2 -> Vol 0 Tranche V2-6: `12` Hochschild/LR/DT/Wedderburn/Markov theorems -> **`66/103`**, `mass-habiro-plancherel` & `mass-theory` **100% drained**)
+  - `#22386` (`S2`, `qou-qdwi` Wave 4: `25` disjoint `no_lean` expository blocks aligned, `32` genuinely QOU-specific preserved -> **100% of unambiguous `qou-qdwi` drained: `96` blocks across `#22367`/`#22371`/`#22381`/`#22386`**)
+  - `#22387` (`W-C`, Base-Ring Strangle Wave 3: `18` core Lean files cleared `-23` markers, `0` `IsField` dodges, `0` JSON conflicts -> `48` active core Lean modules refactored across Waves 1-3)
+- **Active slots (5/6, 2/2 single-threaded Lean):** `W-B` (Precision Wave 42 -> 621), `W-D` (Base-Ring W4 `A->M`), `W-C` (Base-Ring W5 `Z->N`), `W-F` (Vol 2 Tranche V2-7 `mass-archimedean-realisation`), `S2` (Vol 2 Tranche V2-8 `nuclear-interactions`). `W-E` standby.
