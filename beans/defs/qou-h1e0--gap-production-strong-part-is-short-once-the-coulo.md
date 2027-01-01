@@ -7,7 +7,7 @@ type: task
 parent: qou-mfx1
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-27T11:00:00Z
+updated_at: 2027-01-01T18:15:00Z
 targets:
     - 'prop:vacuum-restriction-braided'
     - 'rem:transparency-does-not-give-restriction'
@@ -82,3 +82,14 @@ Preregistered, prediction held: [2]^2/[4] is bar-invariant, [4]/(q[2]^2) is not 
 
 ## 2026-12-27 T7 (branch 558ff2d187, PR 20557)
 [2]^2/[4] = <unknot>^2/<Hopf> (spin 1/2 S-matrix ratio) exactly; partner = q^-1 x inverse, q^-1 not a twist power. Identification only; why N44's tetrahedron carries it is open. Do not close.
+
+2027-01-01 18:15Z: claimed by thread "Settle the Coulomb lattice conjectures" to sort conj:coulomb-radius-law-h, conj:coulomb-radius-law-l2 and conj:quartet-cell-term (these three only, not the rest of this bean) under the one-rule ruling of 2027-01-01.
+
+## 2027-01-01 result for three blocks (branch claude/nuclear-density-radius-laws-2027-01-01, on top of PR 22529; not merged, waits for the owner's card)
+- Radius laws H and L2 and the quartet cell term are choices: now def:coulomb-radius-law-h, def:coulomb-radius-law-l2, def:quartet-cell-term.
+- New prop:folded-density-radius-law (Lean QOU/Nuclear/FoldedSecondMoment.lean): one centred profile folded with an A^(1/3) core forces the form of law H; only the core value and the value at A = 3 are chosen. A linear skin (L2) agrees with such a law at no more than one mass number.
+- Corrected: the page called L2 the first-order form of law H. False; law H has no A^(-1/3) term.
+- The four quartet rows move Conditional -> Selected; no number changed.
+This bean stays open: why a complete quartet carries the cell, and the bulk strength, are not derived.
+
+2027-01-01 18:37Z: the owner tapped "Open it, all 4 rows Selected". PR https://github.com/litlfred/qou/pull/22550 is open and ready; it goes in after PR 22529.

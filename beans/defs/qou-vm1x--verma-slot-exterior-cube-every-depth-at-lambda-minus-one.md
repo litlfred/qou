@@ -5,7 +5,7 @@ title: 'Verma slot: braided exterior cube vanishes at every depth at λ = −1 (
 status: todo
 type: task
 created_at: 2026-12-27T04:15:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-01T20:10:00Z
 parent: qou-mfx2
 ---
 
@@ -70,3 +70,13 @@ Preregistered probe, files /mnt/project-files/verma-cube-bad-q-2027-01-01/ (RESU
 - Exact: at depths 3 to 11 each determinant numerator has leading and trailing coefficient ±1, so no rational q ≠ ±1 is in Z there. Open: prove this at every depth (the naive q → 0 argument cancels at order 0).
 - The comparison with q0 stays separate from any proof.
 - 2027-01-01 later: PROVED (hand proof, every depth): every bad q is an algebraic unit, so no rational q ≠ ±1 and no transcendental q is bad. Audit docs/audits/2027-01-01-verma-cube-bad-q-algebraic-units.md on branch claude/verma-cube-bad-q-units-2027-01-01 (no PR yet; needs Carl's tap). Lean for the generic steps (MathlibExt.UnitEnds); entry valuations not yet in Lean. Says nothing about q0 unless q0 is taken rational.
+
+## 2027-01-01 evening: does Z accumulate at q = 1? (mass-tower thread)
+- Exact, preregistered (PR 22526, computations/probes/n18_braided_fock_levels/bad_q_units/, RESULT.md exact addendum): real bad q > 1 isolated in rational intervals for n = 4..15.
+- Smallest bad q falls on both parities (odd 1.556 → 1.102 at n = 15; even 1.220 at n = 8 → 1.085 at n = 14); counts grow; largest stays < 1.75. If that continues, no interval (1, 1 + c) is free of bad q and no size condition on q could exclude Z; this is not proved.
+- Correction: even depths DO have real bad q (n = 8: q ≈ 1.220191, common zero of all maximal minors, checked directly).
+- Odd n: all real roots > 1 sit on one irreducible factor of the numerator.
+- Open: prove inf(Z ∩ (1, ∞)) = 1. The algebraic-unit theorem (PR 22526) is what is proved.
+- 18:21:23Z Carl tapped "Yes, add it to PR 22526": one sentence on the fixed-q page, data only. The wrong even-depth line was only in the probe RESULT.md (checked: no page, Lean, accuracy row or merged PR carried it).
+- Exact sign scan (PR 22526 head c7d9110e21): smallest certified real bad q 1.061 (n=17), 1.057 (19), 1.053 (21), 1.039 (23). n log r_n drops each time a new root enters (no fixed scaling limit s*). Accumulation at 1 still not proved; no lower bound found. Proof lead left: principal angles between the odd span and its image under the recoupling matrix (C² = I).
+- Structure (PR 22526 head 4b827f7509, RESULT.md): R symmetric, orthogonality weights positive, h·w constant (exact, n=3..7), so M = W^½RW^½/√c is a symmetric involution; at odd depth Z = q where an eigenphase of P·M(q) passes 0 or π; at q=∞ phases are ±π/2. Proof of accumulation stalled: needs the phase speed near q=1 (lead: Casimir rate ~n², would give r_n−1 ~ 1/n²). Left open.

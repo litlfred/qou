@@ -38,3 +38,7 @@ litlfred/qou#21104 merged at 01:51Z: the false bridge conjecture is replaced by 
 
 ## 2026-12-28 02:38Z
 The follow-on merged as litlfred/qou#21133 at 02:35Z, so the rewrites are done. The bean stays open for the four older points above that need the owner. Claim released.
+
+
+## 2027-01-01 18:2xZ claimed (thread "Mine new main merges and restart siblings")
+Sorting conj:terms-2-6-higher-operations under the owner's 2027-01-01 rule (choice or programme -> definition; reading -> remark; proved fact plus reading -> proposition plus remark; real open question stays). Content change goes to the owner on a card before any PR.

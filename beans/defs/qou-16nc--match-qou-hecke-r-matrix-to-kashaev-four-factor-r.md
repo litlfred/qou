@@ -2,7 +2,7 @@
 # qou-16nc
 $schema: bean/1.0.0
 title: 'Folding dictionary (a): match the QOU Hecke R-matrix with Kashaev''s four-factor R-matrix through J_N = <K>_N'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -27,3 +27,10 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+_2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (b9cj drain, knot/volume/q-series lane; Carl 2027-01-01 "drain open conjectures milestons"). Settling under the owner relabelling rule of 2027-01-01 (#22398).
+
+## 2027-01-01T21:00:00Z — settle verdict (thread "5₂ Kashaev: algebraic route and horn split", b9cj knot/q-series lane; main 0745b2f493e)
+**The carrier block sorts as follows; the bean's research question stays open.** `conj:pachner-pentagon-borromean` has two clauses. (1) 'The Pachner 2–3 move realises the pentagon identity for Φ_q at the state-sum level': a known fact. Invariance of a Φ_q state sum under 2–3 is equivalent to the Faddeev–Kashaev pentagon (Kashaev 1994; Andersen–Kashaev arXiv 1109.6295 §§3–4), so it becomes a cited proposition. (2) 'The −3/4 coefficient matches the difference between the 2-octahedron and 8-tetrahedron decompositions': refuted by the M2 audit's own argument (Pachner invariance forces that difference to be 0), so it goes to the Recycle Bin, not to a remark. Relabel PR pending Carl's card. The bean's own task (matching the QOU Hecke R-matrix at ζ_N with Kashaev's four-Φ_q cyclic R-matrix through J_N = ⟨K⟩_N) is a research question, not a block. It stays open as the folding-dictionary bean.
+
+## 2027-01-01T19:56Z — relabel merged: PR #22536 (Carl tap "Open all of them"). Note: the Olver comparison equation at a simple turning point is Airy, not Weber (corrected in the PR).

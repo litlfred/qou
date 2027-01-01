@@ -136,3 +136,7 @@ Knot-side result (5_2/4_1 GGM Stokes data) stands under D; its odd-face Q_beta u
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
 
 ## 2026-12-22 — joined the knot-side work (owner card R4, option B). Parked with the other knot-side beans of card R2 until that work needs it.
+
+
+## 2027-01-01 18:2xZ claimed (thread "Mine new main merges and restart siblings")
+Sorting conj:stokes-dt-bps-bridge under the owner's 2027-01-01 rule (choice or programme -> definition; reading -> remark; proved fact plus reading -> proposition plus remark; real open question stays). Content change goes to the owner on a card before any PR.

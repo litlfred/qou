@@ -2,7 +2,7 @@
 # qou-mp5s
 $schema: bean/1.0.0
 title: "Post-#21664 gate scripts uncovering pre-existing meqou-* corpus findings (chapter-intro-highlight, vacuum-aether monograph, link-defined-terms)"
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-30T11:55:00Z
@@ -84,3 +84,5 @@ All 6 blocks are linked in Volume 0's master `introduction/intro-key-results.md`
 - **Drain recipe:** (i) credit section-opener blocks (first block of each `section(...)` in `<chapter>.ts`, matching the `section-overview` skill) in `chapter-intro-highlight-check.py` (clears `16/22` `not-in-intro` immediately), (ii) add 1-sentence highlights for the 6 Class-B blocks in `particles-defined-intro.md`, `sm-intro.md`, and `knots-particles-confinement`, and (iii) move `tags: ["classical-recovery"]` onto companion `interprets:` remarks for the 7 Class-C results, then flip `chapter-intro-highlight-check.py` default to `--all-papers`.
 
 Session: https://claude.ai/code/session_d366d3f8742e4f4da683407b1186f947
+
+- 2027-01-01 18:3xZ: claimed by the dtg4 thread ("Derive generations, chirality and mixing") to sort under the one-rule ruling of 2027-01-01; owner card pending.

@@ -16,3 +16,6 @@ _2026-12-22T10:28:07Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22T10:49:51Z (thread "Drain the open-conjectures backlog lane", https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Claim released. Both papers have bibliography records on main (`folio/references/murakami-double-twist-2025.json`, `detcherry-kalfagianni-yang2018.json`), neither has a `library/` entry. The full intake puts the PDFs in qou-private (owner, 2026-11-25), which this thread cannot reach. Pick up from a session that has that repository.
+
+## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Blocked on access.** Bibliography records are on main. The intake needs qou-private, which project threads cannot reach (owner, 2026-11-25). Not workable from this project; left todo.

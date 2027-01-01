@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T19:30:00Z
 parent: qou-pcg4
 targets:
     - 'lem:unit-tangent-euler-number'
@@ -67,3 +67,7 @@ Measured, no Lean written yet. The coherent orientation needs, at some point, th
 - (R2) Winding numbers. Homotopy lifting through the exp covering exists in Mathlib (`Topology/Homotopy/Lifting.lean`). The step "a Jordan cycle winds ±1 round its inside points" is degree theory and is not there.
 - (R3) A degree of the disc embedding `Φ f`: needs homology or degree theory.
 Estimate: weeks, not days. Parked behind the next drainable bean unless the owner prioritises it. Steps 1–3a are in PR #20008.
+Estimate: weeks, not days. Parked behind the next drainable bean unless the owner prioritises it. Steps 1–3a are in PR #20008.
+
+## 2027-01-01 19:30Z PR #20008 closed unmerged (owner cleanup, "100% superseded")
+Checked origin/main: none of FanEdges, TwoSides, SphereSides, FaceSides, GlobalCellsTwoSided, TriEdges, PuncturedChart, LinkConnected exist, and no theorem says each edge lies in exactly two triangles (card_edge) or that vertex links are connected (link_connected_of_charted). Work is preserved on branch claude/rado-closed-surface-2026-12-26 at cb37d8b79b (Lean v4.32; main is now v4.35). Port waits on the owner.

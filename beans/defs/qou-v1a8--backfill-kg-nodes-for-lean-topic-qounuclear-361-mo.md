@@ -2,10 +2,10 @@
 # qou-v1a8
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T23:45:00Z
+updated_at: 2027-01-01T21:00:00Z
 parent: qou-qm2d
 targets:
     - 'prop:colour-factor-nucleon-blind'
@@ -98,3 +98,21 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 ## 2026-12-27T10:55Z — 20537 open
 - PR 20537 (mean crossings, mirror traces, colour; Coulomb exclusion corrected in five blocks) is open on the owner's tap of 10:43Z. Merge order: 20362, 20386, 20432, 20537. All four are ready and have no conflict with main b0849d111a.
 - 20 more small modules are labelled internal in 20537. ChargeSectorLogEnergy is one of them: it uses the earlier quark label and a reading that was dropped.
+
+## 2027-01-01T19:50Z — 20537 closed in the cleanup and reopened, branch ported to five volumes
+- PRs 20362, 20386, 20432 (19:27Z) and 20537 (19:39Z) were closed unmerged; the last one because it used the pre-split layout.
+- Branch claude/nuclear-kg-backfill-counting-2026-12-27 at b36a24278ab holds all of it on the five-volume layout, merged with main, local gates pass. 13 results, none on main yet. The Bring block is dropped (main has prop:bring-lattice-ranks).
+- Reopened on the owner's tap of 19:47Z; open, ready, mergeable. A fresh backfill should copy from this branch, not redraft.
+
+## 2027-01-01T19:57Z — 20537 merged
+- All 13 results are on main. 249 of 645 QOU.Nuclear modules still have neither a block nor an internal label. The owner is asked on a card which Claude takes them.
+
+## 2027-01-01T19:58Z — the 249 remaining modules are taken
+- Owner's tap 19:58:39Z "Continue here": the project thread "Write paper blocks for the physics clusters" does the remaining 249 QOU.Nuclear modules, branch claude/nuclear-kg-backfill-2027-01-01. Other agents: please do not start a second backfill of this topic.
+
+## 2027-01-01T20:28Z — both remaining groups done
+- PR 22597 merged 20:27Z: 4 results, 107 modules labelled internal.
+- Branch claude/nuclear-kg-backfill-2-2027-01-01 (4b41447e3b6): 3 results (added-strand-keeps-the-sector-ratio, isospin-loop-on-the-nucleon-sectors, twelve-quarks-fill-the-lowest-level), 134 modules labelled internal. Checks pass. A PR waits for the owner card. After it merges no QOU.Nuclear module with content is uncovered, and this bean can close.
+
+## 2027-01-01T21:00Z — completed
+- PR 22609 merged 20:59Z. On main no QOU.Nuclear module with content is uncovered.

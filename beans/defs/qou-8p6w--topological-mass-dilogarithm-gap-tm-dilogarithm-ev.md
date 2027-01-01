@@ -153,3 +153,6 @@ QOU.LiftingDescent.DilogSimplexIntegral.iterated_integral_eq_tsum: for 0<z<1, �
 
 ## 2027-01-01T14:45Z: Fubini form added to #22463 (head c9bbcaf405)
 setIntegral_simplex_eq_tsum (set integral over {0<s<t<z} of 1/((1+s)t) = ∑(−1)ⁿzⁿ⁺¹/(n+1)², 0<z<1) and integrableOn_simplex (all z). lean-direct exit 0, standard axioms, re-checked by the parent; KG PASS. Still open: Yekutieli 2D Stokes on the cut-off simplex, the tangential base point limit, identification with Mathlib's dilogarithm (none in Mathlib). Stays in-progress.
+
+## 2027-01-01T18:25Z: #22463 MERGED
+Analytic core (iterated_integral_eq_tsum) and Fubini form (setIntegral_simplex_eq_tsum) of prop:dilogarithm-heisenberg-simplex-integral are on main. Still open: Yekutieli 2D Stokes, tangential base point limit (parked pending owner on litlfred/mathlib4 read access). Stays in-progress.

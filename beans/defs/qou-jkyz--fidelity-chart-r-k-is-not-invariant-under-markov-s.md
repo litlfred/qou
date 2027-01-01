@@ -2,11 +2,11 @@
 # qou-jkyz
 $schema: bean/1.0.0
 title: 'Fidelity chart: R̂_k is not invariant under Markov stabilisation; find a stabilisation-invariant chart'
-status: todo
+status: completed
 type: task
 parent: qou-mfx2
 created_at: 2026-11-30T23:45:06Z
-updated_at: 2026-12-15T00:12:15Z
+updated_at: 2027-01-01T20:20:00Z
 targets:
     - 'def:mass-tower-colour-fidelity'
 ---
@@ -20,3 +20,6 @@ Owner card answer on F10k (2026-11-30): 'Keep, record defect, fix (Recommended)'
 
 ## 2026-12-15 — reconcile note (batch E, session https://claude.ai/code/session_01Qmmkt5DCoqzswwWafzPcYV)
 Not recorded here before: PR #11701 (merged 2026-12-05) proves a no-go via markov_weights_eq_qdim (#11693): a tower trace whose block weights are Clebsch–Gordan consistent and Markov-scaled has the quantum dimensions as weights, so every Markov-compatible chart is the Markov trace (x = 1) and E_Z (f^λ-normalised) is not one. What is left is a choice, not a search: use the Markov trace, or keep E_Z and accept presentation dependence. That choice is the owner's; left todo.
+
+## 2027-01-01 closed (thread "Narrow the mass tower's unknowns")
+Nothing is left to search or choose. The search ended with the no-go of PR #11701: the only Markov-compatible chart is the Markov trace. The choice was already made by the owner's card of 2026-11-30 (~23:55Z, "Keep, flag presentation-dependent (Recommended)", owner-rulings row). That ruling stands, and no later ruling replaces it. The flag is on the page: `def:mass-tower-colour-fidelity` item 2 on main says the averaged chart "is not a Markov invariant ... so it is not a link invariant ... no production piece contains a stabilisation". Reopen it only if the owner revisits that card.

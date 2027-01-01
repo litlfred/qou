@@ -2,7 +2,7 @@
 # qou-r6r0
 $schema: bean/1.0.0
 title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
 updated_at: 2027-01-01T05:05:00Z
@@ -95,3 +95,6 @@ Read on main c86e9601bd (`lipkin_nogami_shared_core_qbeta_qalpha_probe.py`).
 2026-12-27: PR 20322 (sign of the isospin term not fixed by the Hamiltonian) merged. Still open, not derived: clock momentum of a nucleus, its state, a spin action independent of isospin, distance.
 
 2026-12-27: conditional on equal inner weights (from a second strand label) and an attractive bond energy, the bond e puts isospin 0 below isospin 1 for every q and gives a positive T(T+1) term. No size: the bond energy g and its range are open. No like-nucleon pairing at first order. Lean BondIsospinOrder, docs/audits/2026-12-27-bond-isospin-order.md, branch claude/project-thread-tlhozq, no PR.
+
+## 2027-01-01 18:15Z claimed (thread "Drain the open-conjectures milestones")
+Sorting this conjecture under the owner's 2027-01-01 rule (choice or programme -> definition; reading -> remark; proved fact plus reading -> proposition plus remark; real open question stays). Content change goes to the owner on a card before any PR.

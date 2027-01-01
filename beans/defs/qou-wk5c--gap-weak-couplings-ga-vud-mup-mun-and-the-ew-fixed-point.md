@@ -2,7 +2,7 @@
 # qou-wk5c
 $schema: bean/1.0.0
 title: 'GAP: weak couplings g_A, |V_ud|, mu_p/mu_n and the electroweak fixed point (ACCURACY frontier #5)'
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
@@ -30,3 +30,4 @@ Related beans: qou-serz (inner gamma-W box), qou-jbnv (radiative factor on ft), 
 
 ## 2027-01-01 claim
 Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`. Only `conj:shared-g-within-large-nc-band` and `conj:shared-spin-isospin-element`; the rest of this epic is free.
+- 2027-01-01 18:3xZ: claimed by the dtg4 thread ("Derive generations, chirality and mixing") to sort under the one-rule ruling of 2027-01-01; owner card pending.

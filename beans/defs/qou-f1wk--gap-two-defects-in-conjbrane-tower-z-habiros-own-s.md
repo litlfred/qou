@@ -2,7 +2,7 @@
 # qou-f1wk
 $schema: bean/1.0.0
 title: 'GAP: two defects in conj:brane-tower-z-habiro''s own STATEMENT — the cyclotomic projection is undefined at generic eigenvalues, and the dimensionless-to-MeV map is unspecified'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-11T07:00:20Z
@@ -130,3 +130,10 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+_2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (b9cj drain, knot/volume/q-series lane; Carl 2027-01-01 "drain open conjectures milestons"). Settling under the owner relabelling rule of 2027-01-01 (#22398).
+
+## 2027-01-01T21:00:00Z — settle verdict (thread "5₂ Kashaev: algebraic route and horn split", b9cj knot/q-series lane; main 0745b2f493e)
+**Sort: split the block.** `conj:brane-tower-z-habiro` clause 1 (the brane-tower partial sums are Cauchy in the z-Habiro topology, with an algebraic limit) is a defined, open mathematical question, so it stays a conjecture. Clause 2 (a canonical level-selection rule whose cyclotomic projection at q = q₀, z = z_i 'recovers the empirical brane-tower contribution to B uniformly') has no referent at generic z (Gap 1 here: Φ_q is not a class in R/(P_k)) and matches empirical data. Under the rule, an undefined statement becomes a remark marked as a reading. The numerical paragraph (Φ_q(0.989) ≈ 6.7·10⁵ vs the binding scale) stays as context in the remark. Relabel PR pending Carl's card.
+
+## 2027-01-01T19:56Z — relabel merged: PR #22536 (Carl tap "Open all of them"). Note: the Olver comparison equation at a simple turning point is Airy, not Weber (corrected in the PR).

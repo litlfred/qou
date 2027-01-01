@@ -75,3 +75,8 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+_2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (b9cj drain, knot/volume/q-series lane; Carl 2027-01-01 "drain open conjectures milestons"). Settling under the owner relabelling rule of 2027-01-01 (#22398).
+
+## 2027-01-01T21:00:00Z — settle verdict (thread "5₂ Kashaev: algebraic route and horn split", b9cj knot/q-series lane; main 0745b2f493e)
+**Open research, not a conjecture block.** 4₁ and 5₂ data are on main (habiro41_nahm_iff, TwistKnotNahm fiveTwo_mem_blochGroup). RᵃL has NZ symplectic data, det B = 2(a−2), and nonzero, positive regulator classes. Open: the identification 'tetraplectic sum = Φ_b state integral of the layering' (cited, not proved), and the volume-maximising shapes for general a. Left open; claim released.

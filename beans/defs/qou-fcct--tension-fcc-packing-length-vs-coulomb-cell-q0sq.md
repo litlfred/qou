@@ -9,7 +9,7 @@ tags:
     - stability
     - nuclear-radius
 created_at: 2026-12-04T16:50:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-01T20:45:00Z
 parent: qou-8lxd
 targets:
     - 'conj:coulomb-cell-fibre-steps'
@@ -43,3 +43,5 @@ Preregistered out-of-sample probe, branch claude/project-thread-fw5x6e, computat
 
 ## 2026-12-29 tracker hygiene (qou-w3yy)
 Re-pointed `parent` from task `qou-usft` to nearest legal ancestor `qou-8lxd` (`task` cannot have a `task` parent).
+
+2027-01-01 (thread "Settle the Coulomb lattice conjectures"), branch claude/nuclear-geometry-choices-2027-01-01, no PR until the owner taps: the choice c = q^2 is cut to one rule, "a crossing and its mirror image have the same size" (prop:coulomb-cell-mirror-fork, Lean cell_fork). If a crossing cancels its inverse instead, the vertex has size 1. The value is unchanged. The tension of this bean, one radius law, is still open.

@@ -55,3 +55,9 @@ So the derived scale raises α_s by +2.47×10⁻⁵ (+0.021 %). This matches the
 
 ### Update 2026-12-26T13:40Z
 S5 is a no-go on main: there is no adopted τ-word mass. The W1–W4 candidates in lepton_trace_weight_rule give m_τ ≈ 50–211 MeV, all below Λ = 327 MeV, so the flow cannot run. S6 bracket card posted to Carl: /mnt/project-files/alpha-s-conditional-2026-12-18/alpha-s-row-s5-s6-card-2026-12-26.md. Keep this bean open.
+
+### Update 2027-01-01T20:25Z
+S1 and S2 are one choice: the coupling sees only log Λ minus the log of the scheme factor. That number (Λ_MSbar / m_p) is independent of q, m_p and the running law, and the coupling fixes it, so the row needs it. Lean: `QOU/StandardModel/StrongScaleOneNumber.lean` (`anchor_and_reading_one_free_number`), two-loop real instance in `QOU/Transcendental/StandardModel/StrongScale/`. Branch `claude/strong-coupling-anchor-one-number-2027-01-01`, note `docs/audits/2027-01-01-strong-scale-one-free-number.md`. No PR until the owner taps. S6 is closed by PR 19937. Keep this bean open for S3 and the thresholds.
+
+### Update 2027-01-01T21:00Z
+S1 and S2 as one free number: merged in PR 22625, opened on the owner's tap. Open here: S3 and the thresholds.

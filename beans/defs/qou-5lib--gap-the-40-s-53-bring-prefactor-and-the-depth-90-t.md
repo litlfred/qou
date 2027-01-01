@@ -96,3 +96,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — checked against Bring's exact length spectrum; nothing derived (https://claude.ai/code/session_01Qmmkt8v14tHunwjYgFuv7Y)
 
 The S5 orbit sizes of the shortest closed geodesics on Bring are 20, 30, 10, 60 (exact count, PR #12823), i.e. stabilisers of order 6, 4, 12, 2. No geodesic family of the first four lengths has a C3 stabiliser, so the length spectrum does not supply 40 = |S5|/3. Recorded to save the next search; no derivation of (iii) or (iv).
+
+## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Not a volume-conjecture item.** This is the electroweak comparison point v/m_e = 40·q₀⁹⁰ (already labelled a comparison, not a prediction, PR #9141), and the derivation of 40 and 90 is open. It belongs under the mass/EW epics, not qou-frv1. Recommend re-parenting. The mathematics stays open; no relabel is needed, since it is already a labelled comparison.

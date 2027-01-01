@@ -2,7 +2,7 @@
 # qou-pdix
 $schema: bean/1.0.0
 title: 'GAP: derive the Q_beta ladder eigenphase alpha (S1 blocker) — carrier is vacuous, exact-bridge route refuted'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -3574,3 +3574,6 @@ Checked against origin/main: not completed and not superseded. Where this bean's
 
 ## 2026-12-23T02:33:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Owner card 2026-12-23 ('Prove the no-go in Lean'): no element of H_3(q) with coefficients rational in q has eigenvalues e^{±i(z-1)h/2} on V_(2,1); proved in QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq (draft PR 17935). The spectrum is now conj:q-beta-transfer-eigenphase, tracked here. Any derivation of alpha must give an operator whose V_(2,1) entries are not all rational in q.
+
+## 2027-01-01 18:15Z claimed (thread "Drain the open-conjectures milestones")
+Sorting this conjecture under the owner's 2027-01-01 rule (choice or programme -> definition; reading -> remark; proved fact plus reading -> proposition plus remark; real open question stays). Content change goes to the owner on a card before any PR.

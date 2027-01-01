@@ -60,3 +60,7 @@ Active zero-fit benchmark epics remain **`qou-zfe1`** (colours of H, H2O, O/O2, 
 | `qou-zfe4` | `qou-zf4b` | NIST CCCBDB (SRD 101) AXnEm geometries & organic-toolbox enthalpies (conditional on `conj:organic-gb-confinement-toolbox-hypothesis`; H2S sp3/pure-p switch selected, bond lengths unpredicted). |
 | `qou-zfe5` | `qou-zf5a`, `qou-zf5b` | NIST WebBook Kovats alkane retention indices (`I_x - I_y` on squalane; C6 isomer elution-order sign test). Blocked on deriving intermolecular London dispersion (`C_6` / polarizability ratios) and finite-$T$ solvation free energy (`qou-zf5a`). |
 | `qou-zfe6` | `qou-zf6a` | METLIN SMRT (~80k reversed-phase C18 pairwise elution order, Domingo-Almenara 2019). Blocked behind `qou-zfe5` plus aqueous solvation and the hydrophobic effect. |
+
+
+## 2027-01-01 18:2xZ claimed (thread "Mine new main merges and restart siblings")
+Sorting conj:organic-gb-confinement-toolbox-hypothesis under the owner's 2027-01-01 rule (choice or programme -> definition; reading -> remark; proved fact plus reading -> proposition plus remark; real open question stays). Content change goes to the owner on a card before any PR.
