@@ -246,7 +246,11 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
     """Derive exact omega_1..omega_4(4_1) symbolically via Euler-Maclaurin + Wick saddle
     using exact arithmetic in Q(sqrt(3))[pi, y][[eps]]/(eps^9)."""
     from fractions import Fraction  # noqa: PLC0415
-    import math  # noqa: PLC0415
+    def _ifac(k: int) -> int:
+        res = 1
+        for i in range(2, k + 1):
+            res *= i
+        return res
 
     k_max = 4
     max_e = 2 * k_max
@@ -267,7 +271,7 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
     n_ser = ord_u + 2
     c_arg = [z0] * n_ser
     for n in range(n_ser):
-        inv_f = Fraction(1, math.factorial(n))
+        inv_f = Fraction(1, _ifac(n))
         if n % 2 == 0:
             m = n // 2
             c_arg[n] = (inv_f if m % 2 == 0 else -inv_f, Fraction(0))
@@ -285,7 +289,7 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
         g_coeff[n] = q3_scale(Fraction(1, n), acc)
 
     # f^(m)(0) = pi^m * g_deriv[m], with g_deriv[m] = m! * g_coeff[m] in Q(sqrt(3))
-    g_deriv = [q3_scale(Fraction(math.factorial(m)), g_coeff[m]) for m in range(n_ser)]
+    g_deriv = [q3_scale(Fraction(_ifac(m)), g_coeff[m]) for m in range(n_ser)]
 
     # Sparse polynomial in (e_deg, y_deg, p_deg) -> Q(sqrt(3))
     def poly_add_term(poly: dict, key: tuple[int, int, int], val):
@@ -302,19 +306,19 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
     for j in range(3, 2 * k_max + 3):
         e_d = j - 2
         if 1 <= e_d <= max_e:
-            poly_add_term(pert, (e_d, j, j - 1), q3_scale(Fraction(1, math.factorial(j)), g_deriv[j - 1]))
+            poly_add_term(pert, (e_d, j, j - 1), q3_scale(Fraction(1, _ifac(j)), g_deriv[j - 1]))
     for j in range(1, 2 * k_max + 1):
-        poly_add_term(pert, (j, j, j), q3_scale(Fraction(1, 2 * math.factorial(j)), g_deriv[j]))
+        poly_add_term(pert, (j, j, j), q3_scale(Fraction(1, 2 * _ifac(j)), g_deriv[j]))
     for r in range(1, k_max + 1):
         b2r = sp.bernoulli(2 * r)
-        pref = Fraction(int(b2r.p), int(b2r.q)) / Fraction(math.factorial(2 * r))
+        pref = Fraction(int(b2r.p), int(b2r.q)) / Fraction(_ifac(2 * r))
         for j in range(0, 2 * k_max - (4 * r - 2) + 1):
             e_d = 4 * r - 2 + j
             if 1 <= e_d <= max_e:
                 poly_add_term(
                     pert,
                     (e_d, j, 2 * r - 1 + j),
-                    q3_scale(pref / Fraction(math.factorial(j)), g_deriv[2 * r - 1 + j]),
+                    q3_scale(pref / Fraction(_ifac(j)), g_deriv[2 * r - 1 + j]),
                 )
 
     def poly_mul_mod_e(p1: dict, p2: dict) -> dict:
@@ -330,7 +334,7 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
     term_pow: dict = {(0, 0, 0): one_q3}
     for n_pow in range(1, max_e + 1):
         term_pow = poly_mul_mod_e(term_pow, pert)
-        inv_f = Fraction(1, math.factorial(n_pow))
+        inv_f = Fraction(1, _ifac(n_pow))
         for key, val in term_pow.items():
             poly_add_term(density, key, q3_scale(inv_f, val))
 
@@ -348,7 +352,7 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
         m = y_d // 2
         k = e_d // 2
         assert p_d - m == k, f"unexpected pi power: {p_d} - {m} != {k}"
-        gm_rat = Fraction(math.factorial(y_d), math.factorial(m) * (4 ** m))
+        gm_rat = Fraction(_ifac(y_d), _ifac(m) * (4 ** m))
         contrib = q3_mul(q3_scale(gm_rat, val), inv_s3_pow[m])
         z_even[k] = q3_add(z_even.get(k, z0), contrib)
 

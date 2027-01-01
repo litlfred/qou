@@ -96,7 +96,7 @@ with mp.workdps(max(60, mp.dps)):
     for nu, q, w in cases:
         lhs = q ** nu * g(q * q * w, nu, q) - (1 + q ** nu - w) * g(q * w, nu, q) + g(w, nu, q)
         worst = max(worst, fabs(lhs))
-        print(f"    ν={float(nu)} q={float(q)} w={float(w)}:  residual = {mp.nstr(lhs, 4)}")
+        print(f"    ν={mp.nstr(nu, 6)} q={mp.nstr(q, 6)} w={mp.nstr(w, 6)}:  residual = {mp.nstr(lhs, 4)}")
         res_A.append({"nu": str(nu), "q": str(q), "w": str(w), "residual": mp.nstr(lhs, 6)})
     results["second_order_qdiff"] = {"form": "q^nu g(q^2 w) - (1+q^nu-w) g(qw) + g(w) = 0", "cases": res_A}
     check("(☆) holds at all test points (residual < 1e-30)", worst < mpf("1e-30"))

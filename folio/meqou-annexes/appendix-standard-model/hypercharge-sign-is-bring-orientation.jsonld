@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The hypercharge sign is the orientation of Bring's surface",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
     "papers/meqou-annexes/blocks/prop-bring-twist-flips-hypercharge",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-reflection-parity"
   ],

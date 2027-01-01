@@ -156,10 +156,12 @@ def main():
     dp1, meas1 = _detprime_and_measure_diag([(tau1_re, tau1_im)], 6)
     exact1 = mp.im(tau1_mp) ** 2 * abs(_eta(tau1_mp)) ** 4
     meas1_exact = _m1(tau1_mp)
+    from decimal import Decimal
+    _dec = lambda x: Decimal(mp.nstr(x, 20))
     check("genus1_machinery_validated_exact",
           abs(dp1 / exact1 - 1) < mp.mpf("1e-6") and abs(meas1 / meas1_exact - 1) < mp.mpf("1e-6"),
-          f"det'Δ={float(dp1):.8f}=(Im τ)²|η|⁴={float(exact1):.8f}; measure={float(meas1):.8f}=1/(√Im τ|η|²)="
-          f"{float(meas1_exact):.8f} — machinery reproduces #3864's per-factor form EXACTLY")
+          f"det'Δ={_dec(dp1):.8f}=(Im τ)²|η|⁴={_dec(exact1):.8f}; measure={_dec(meas1):.8f}=1/(√Im τ|η|²)="
+          f"{_dec(meas1_exact):.8f} — machinery reproduces #3864's per-factor form EXACTLY")
 
     # 2. genus-2: measure(E_{5τ₀}×E_{τ₀}) ≠ naive product m(5τ₀)·m(τ₀) (converging up)
     tau2_fracs = [(5 * t0_re, 5 * t0_im), (t0_re, t0_im)]
@@ -169,16 +171,16 @@ def main():
     converging = abs(m_R[5] - m_R[4]) < abs(m_R[4] - m_R[3])
     check("genus2_measure_not_the_naive_product",
           abs(ratio - 1) > mp.mpf("0.25") and converging,
-          f"measure(E_5τ₀×E_τ₀)={float(m_R[5]):.5f} (R=3,4,5: {float(m_R[3]):.4f},{float(m_R[4]):.4f},{float(m_R[5]):.4f}, "
-          f"converging up) vs naive product m(5τ₀)·m(τ₀)={float(prod2):.5f}: ratio={float(ratio):.4f}≠1 ⇒ the "
+          f"measure(E_5τ₀×E_τ₀)={_dec(m_R[5]):.5f} (R=3,4,5: {_dec(m_R[3]):.4f},{_dec(m_R[4]):.4f},{_dec(m_R[5]):.4f}, "
+          f"converging up) vs naive product m(5τ₀)·m(τ₀)={_dec(prod2):.5f}: ratio={_dec(ratio):.4f}≠1 ⇒ the "
           "T⁴ boson measure is NOT the per-factor product (spectrum {λ+μ}, not a product)")
 
     # 3. consequence: the #3864 '8.226' per-factor product is the WRONG object
     naive_g4 = _m1(5 * t0_mp) ** 3 * _m1(t0_mp)
     check("product_framing_superseded_8p226_wrong_object",
           abs(ratio - 1) > mp.mpf("0.25"),
-          f"since even the genus-2 product framing fails by ×{float(ratio):.2f}, the #3864 genus-4 "
-          f"naive product m(5τ₀)³·m(τ₀)={float(naive_g4):.4f} (≈8.226) is NOT the polarized photon-"
+          f"since even the genus-2 product framing fails by ×{_dec(ratio):.2f}, the #3864 genus-4 "
+          f"naive product m(5τ₀)³·m(τ₀)={_dec(naive_g4):.4f} (≈8.226) is NOT the polarized photon-"
           "determinant measure; the genuine object is the full genus-4 Epstein det'Δ on "
           "Jac(Bring) (deferred: thin Bring modulus needs Siegel reduction). This RETRACTS "
           "the 8.226 as the magnitude value; only the machinery + structure stand")

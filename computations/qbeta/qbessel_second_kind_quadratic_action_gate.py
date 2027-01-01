@@ -129,7 +129,7 @@ with mp.workdps(max(60, mp.dps)):
     for nu, q, w in cases:
         lhs = q ** nu * g2(q * q * w, nu, q) - (1 + q ** nu - w) * g2(q * w, nu, q) + g2(w, nu, q)
         worstA = max(worstA, fabs(lhs))
-        print(f"    nu={float(nu)} q={float(q)} w={float(w)}:  residual = {mp.nstr(lhs, 4)}")
+        print(f"    nu={mp.nstr(nu, 6)} q={mp.nstr(q, 6)} w={mp.nstr(w, 6)}:  residual = {mp.nstr(lhs, 4)}")
         recs.append({"nu": str(nu), "q": str(q), "w": str(w), "residual": mp.nstr(lhs, 6)})
     results["g2_solves_star"] = recs
     check("(A) g2 is a genuine 2nd solution of (☆) (residual < 1e-25)", worstA < mpf("1e-25"))
@@ -147,7 +147,7 @@ with mp.workdps(max(60, mp.dps)):
         worstB = max(worstB, fabs(abel))
         if fabs(D) < mpf("1e-20"):
             nonzero = False
-        print(f"    nu={float(nu)} q={float(q)} w={float(w)}:  D={mp.nstr(D,5)}  "
+        print(f"    nu={mp.nstr(nu, 6)} q={mp.nstr(q, 6)} w={mp.nstr(w, 6)}:  D={mp.nstr(D,5)}  "
               f"|D(qw)-q^-nu D(w)|={mp.nstr(abel,3)}  D*w^nu={mp.nstr(invariant,8)}")
         recB.append({"nu": str(nu), "q": str(q), "w": str(w),
                      "D": mp.nstr(D, 8), "abel_resid": mp.nstr(abel, 6),
@@ -166,7 +166,7 @@ with mp.workdps(max(60, mp.dps)):
         ok = fabs(ratio - 1) < mpf("1e-6")
         worstC_ok = worstC_ok and ok
         blowup = fabs(g2(small, nu, q))               # large (~ small^{-nu})
-        print(f"    nu={float(nu)}:  g2(1e-8)*w^nu = {mp.nstr(ratio,8)} (->1),  "
+        print(f"    nu={mp.nstr(nu, 6)}:  g2(1e-8)*w^nu = {mp.nstr(ratio,8)} (->1),  "
               f"|g2(1e-8)| = {mp.nstr(blowup,4)} (diverges)")
         recC.append({"nu": str(nu), "g2_times_w_nu": mp.nstr(ratio, 10),
                      "g2_magnitude_at_1e-8": mp.nstr(blowup, 6)})

@@ -62,20 +62,19 @@
       },
       {
         "field_hash": {
-          "md": "e785716a03bb",
-          "ts": "cc9c86d780ee",
+          "md": "8964c24b1253",
+          "ts": "c93f03036dfa",
           "lean": "5a4e67231d42",
           "lean_statement": "1c78ccdb0c69"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
-        "evidence": "StrandCountFromBring.lean:43 (strandCount_eq_five), :52 (isospin_count), :55 (five_odd), :67 (strandCount_of_genus); delegates general theorem to meqou-geometry-and-mass:prop:bring-five-strand-count.",
-        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: Conditional hypothesis (bijection S_n ≃ S_5) -> n = 5 and conditional p = 3 colour split -> 5 - 3 = 2 isospin strands (odd n = 5) match StrandCountFromBring.lean with both modelling inputs explicitly marked conditional. RT3: Specializes prop:bring-five-strand-count cleanly."
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

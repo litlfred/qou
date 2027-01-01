@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "772f7280eb116f27ba8dfc4ee52b93d38d56fe84",
         "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "03d9d50edf32",
+          "ts": "8a194176a279",
+          "lean": "8cf85e6ba65b",
+          "lean_statement": "ec9235311e28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

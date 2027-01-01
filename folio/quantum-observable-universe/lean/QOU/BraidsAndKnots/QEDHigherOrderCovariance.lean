@@ -93,7 +93,19 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open QOU.BraidsAndKnots.BorromeanPairwiseLinking
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+/-- Integer power of `x` over an arbitrary commutative ring using `Ring.inverse`. -/
+def ringZpow (x : R) (n : ℤ) : R :=
+  if 0 ≤ n then x ^ n.toNat else ri x ^ (-n).toNat
+
+private theorem ringZpow_isUnit {x : R} (hx : IsUnit x) (n : ℤ) : IsUnit (ringZpow x n) := by
+  unfold ringZpow
+  split_ifs
+  · exact hx.pow _
+  · exact hx.ringInverse.pow _
 
 /-! ## §E. Exact local insertions -/
 
@@ -110,34 +122,36 @@ def defect3 (q x₁ y₁ x₂ y₂ x₃ y₃ : R) : Matrix (Fin 3) (Fin 3) R :=
 
 theorem defect3_01 (q x₁ y₁ x₂ y₂ x₃ y₃ : R) :
     defect3 q x₁ y₁ x₂ y₂ x₃ y₃ 0 1
-      = -(q - q⁻¹) * x₁ * x₃ * y₂ - x₁ * y₂ * y₃ + x₂ * y₁ * y₃ - x₃ * y₁ * y₂ := by
+      = -(q - ri q) * x₁ * x₃ * y₂ - x₁ * y₂ * y₃ + x₂ * y₁ * y₃ - x₃ * y₁ * y₂ := by
   simp [defect3, loc, A₁, A₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
   ring
 
 /-- **Uniform coefficients, exactly:** the defect is `x y (x h + y) • (σ₁ − σ₂)`. -/
-theorem defect3_uniform (q x y : R) (hq : q ≠ 0) :
-    defect3 q x y x y x y = (x * y * (x * (q - q⁻¹) + y)) • (A₁ q - A₂ q) := by
+theorem defect3_uniform (q x y : R) (hq : IsUnit q) :
+    defect3 q x y x y x y = (x * y * (x * (q - ri q) + y)) • (A₁ q - A₂ q) := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [defect3, loc, A₁, A₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (x^2*y) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-x^2*(q*x - x*q⁻¹ + y)) * (mul_inv_cancel₀ hq))
+    simp [defect3, loc, A₁, A₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
+      <;> first | ring1 | (linear_combination (norm := ring1) (x ^ 2 * y) * e)
+                | (linear_combination (norm := ring1) (-x ^ 2 * (q * x - x * ri q + y)) * e)
 
 theorem sigma_diff_00 (q : R) : (A₁ q - A₂ q) 0 0 = q := by simp [A₁, A₂]
 
 /-- Negative control: a non-scalar, non-mirror uniform insertion is not covariant. -/
-theorem defect3_uniform_ne_zero (q x y : R) (hq : q ≠ 0)
-    (hxy : x * y * (x * (q - q⁻¹) + y) ≠ 0) : defect3 q x y x y x y ≠ 0 := by
+theorem defect3_uniform_ne_zero [IsDomain R] (q x y : R) (hq : IsUnit q)
+    (hxy : x * y * (x * (q - ri q) + y) ≠ 0) : defect3 q x y x y x y ≠ 0 := by
   intro h
   have h00 := congrFun (congrFun h 0) 0
   rw [defect3_uniform q x y hq, Matrix.smul_apply, sigma_diff_00, smul_eq_mul,
     Matrix.zero_apply] at h00
   rcases mul_eq_zero.mp h00 with h1 | h1
   · exact hxy h1
-  · exact hq h1
+  · exact hq.ne_zero h1
 
 /-- Algebraic core: three ratios with `h (tᵢ + tⱼ) + 2 tᵢ tⱼ = 0` for all distinct pairs are
 equal, and the common value satisfies `t (h + t) = 0`. -/
-theorem ratios_core (h t₁ t₂ t₃ : R) (hh : h ≠ 0) (h2 : (2 : R) ≠ 0)
+theorem ratios_core [IsDomain R] (h t₁ t₂ t₃ : R) (hh : h ≠ 0) (h2 : (2 : R) ≠ 0)
     (r₁₂ : h * (t₁ + t₂) + 2 * t₁ * t₂ = 0) (r₁₃ : h * (t₁ + t₃) + 2 * t₁ * t₃ = 0)
     (r₂₃ : h * (t₂ + t₃) + 2 * t₂ * t₃ = 0) :
     t₁ = t₂ ∧ t₂ = t₃ ∧ (t₁ = 0 ∨ t₁ = -h) := by
@@ -170,53 +184,56 @@ theorem ratios_core (h t₁ t₂ t₃ : R) (hh : h ≠ 0) (h2 : (2 : R) ≠ 0)
     · exact Or.inr (by linear_combination e')
 
 /-- **Exact local covariance.** Pairs `{0,1}, {0,2}, {1,2}` carry `(x₀₁,y₀₁)` etc. with all
-`x ≠ 0`. If the braid relation holds for the six labellings, then `y = t·x` for a single `t`
+`x` units. If the braid relation holds for the six labellings, then `y = t·x` for a single `t`
 with `t = 0` (scalar rescaling) or `t = −(q − q⁻¹)` (mirror, `x σ⁻¹`). Only the `(0,1)` entry of
 two labellings per pair is used. -/
-theorem exact_local_covariant (q x₀₁ y₀₁ x₀₂ y₀₂ x₁₂ y₁₂ : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    (h2 : (2 : R) ≠ 0) (h01 : x₀₁ ≠ 0) (h02 : x₀₂ ≠ 0) (h12 : x₁₂ ≠ 0)
+theorem exact_local_covariant [IsDomain R] (q x₀₁ y₀₁ x₀₂ y₀₂ x₁₂ y₁₂ : R) (hq : IsUnit q)
+    (hq2 : q ^ 2 ≠ 1) (h2 : (2 : R) ≠ 0) (h01 : IsUnit x₀₁) (h02 : IsUnit x₀₂) (h12 : IsUnit x₁₂)
     -- labellings (0,1,2),(1,0,2): letters ({0,1},{0,2},{1,2}) and ({0,1},{1,2},{0,2})
     (c₁ : defect3 q x₀₁ y₀₁ x₀₂ y₀₂ x₁₂ y₁₂ = 0) (c₂ : defect3 q x₀₁ y₀₁ x₁₂ y₁₂ x₀₂ y₀₂ = 0)
     -- labellings (0,2,1),(2,0,1): letters ({0,2},{0,1},{1,2}) and ({0,2},{1,2},{0,1})
     (c₃ : defect3 q x₀₂ y₀₂ x₀₁ y₀₁ x₁₂ y₁₂ = 0) (c₄ : defect3 q x₀₂ y₀₂ x₁₂ y₁₂ x₀₁ y₀₁ = 0)
     -- labellings (1,2,0),(2,1,0): letters ({1,2},{0,1},{0,2}) and ({1,2},{0,2},{0,1})
     (c₅ : defect3 q x₁₂ y₁₂ x₀₁ y₀₁ x₀₂ y₀₂ = 0) (c₆ : defect3 q x₁₂ y₁₂ x₀₂ y₀₂ x₀₁ y₀₁ = 0) :
-    ∃ t : R, (t = 0 ∨ t = -(q - q⁻¹)) ∧
+    ∃ t : R, (t = 0 ∨ t = -(q - ri q)) ∧
       y₀₁ = t * x₀₁ ∧ y₀₂ = t * x₀₂ ∧ y₁₂ = t * x₁₂ := by
-  set h := q - q⁻¹ with hhdef
+  set h := q - ri q with hhdef
   have hh : h ≠ 0 := by
     intro e
     apply hq2
     have : q * h = 0 := by rw [e, mul_zero]
-    rw [hhdef, mul_sub, mul_inv_cancel₀ hq] at this
+    rw [hhdef, mul_sub, Ring.mul_inverse_cancel q hq] at this
     linear_combination this
   have d₁ := congrFun (congrFun c₁ 0) 1; have d₂ := congrFun (congrFun c₂ 0) 1
   have d₃ := congrFun (congrFun c₃ 0) 1; have d₄ := congrFun (congrFun c₄ 0) 1
   have d₅ := congrFun (congrFun c₅ 0) 1; have d₆ := congrFun (congrFun c₆ 0) 1
   rw [defect3_01] at d₁ d₂ d₃ d₄ d₅ d₆
   simp only [Matrix.zero_apply] at d₁ d₂ d₃ d₄ d₅ d₆
-  set t₀₁ := y₀₁ / x₀₁; set t₀₂ := y₀₂ / x₀₂; set t₁₂ := y₁₂ / x₁₂
-  have hy01 : y₀₁ = t₀₁ * x₀₁ := by simp [t₀₁, div_mul_cancel₀ _ h01]
-  have hy02 : y₀₂ = t₀₂ * x₀₂ := by simp [t₀₂, div_mul_cancel₀ _ h02]
-  have hy12 : y₁₂ = t₁₂ * x₁₂ := by simp [t₁₂, div_mul_cancel₀ _ h12]
+  set t₀₁ := y₀₁ * ri x₀₁; set t₀₂ := y₀₂ * ri x₀₂; set t₁₂ := y₁₂ * ri x₁₂
+  have hy01 : y₀₁ = t₀₁ * x₀₁ := by
+    dsimp [t₀₁]; rw [mul_assoc, Ring.inverse_mul_cancel _ h01, mul_one]
+  have hy02 : y₀₂ = t₀₂ * x₀₂ := by
+    dsimp [t₀₂]; rw [mul_assoc, Ring.inverse_mul_cancel _ h02, mul_one]
+  have hy12 : y₁₂ = t₁₂ * x₁₂ := by
+    dsimp [t₁₂]; rw [mul_assoc, Ring.inverse_mul_cancel _ h12, mul_one]
   -- the sum of the two (0,1) entries per pair is −x·(h(sum) + 2·prod)·(x x)
   have r₂₃ : h * (t₀₂ + t₁₂) + 2 * t₀₂ * t₁₂ = 0 := by
     have : x₀₁ * (x₀₂ * x₁₂) * (h * (t₀₂ + t₁₂) + 2 * t₀₂ * t₁₂) = 0 := by
       rw [hy02, hy12] at d₁ d₂; linear_combination -d₁ - d₂
     rcases mul_eq_zero.mp this with e | e
-    · exact absurd e (mul_ne_zero h01 (mul_ne_zero h02 h12))
+    · exact absurd e (mul_ne_zero h01.ne_zero (mul_ne_zero h02.ne_zero h12.ne_zero))
     · exact e
   have r₁₃ : h * (t₀₁ + t₁₂) + 2 * t₀₁ * t₁₂ = 0 := by
     have : x₀₂ * (x₀₁ * x₁₂) * (h * (t₀₁ + t₁₂) + 2 * t₀₁ * t₁₂) = 0 := by
       rw [hy01, hy12] at d₃ d₄; linear_combination -d₃ - d₄
     rcases mul_eq_zero.mp this with e | e
-    · exact absurd e (mul_ne_zero h02 (mul_ne_zero h01 h12))
+    · exact absurd e (mul_ne_zero h02.ne_zero (mul_ne_zero h01.ne_zero h12.ne_zero))
     · exact e
   have r₁₂ : h * (t₀₁ + t₀₂) + 2 * t₀₁ * t₀₂ = 0 := by
     have : x₁₂ * (x₀₁ * x₀₂) * (h * (t₀₁ + t₀₂) + 2 * t₀₁ * t₀₂) = 0 := by
       rw [hy01, hy02] at d₅ d₆; linear_combination -d₅ - d₆
     rcases mul_eq_zero.mp this with e | e
-    · exact absurd e (mul_ne_zero h12 (mul_ne_zero h01 h02))
+    · exact absurd e (mul_ne_zero h12.ne_zero (mul_ne_zero h01.ne_zero h02.ne_zero))
     · exact e
   obtain ⟨a, b, c⟩ := ratios_core h t₀₁ t₀₂ t₁₂ hh h2 r₁₂ r₁₃ r₂₃
   exact ⟨t₀₁, c, hy01, by rw [a]; exact hy02, by rw [a, b]; exact hy12⟩
@@ -239,13 +256,14 @@ def wordL (q : R) : List Letter → Matrix (Fin 3) (Fin 3) R
 /-- The accumulated rescaling factor `Π u_{ab}^{e}`. -/
 def facU (u : ℕ → ℕ → R) : List Letter → List ℕ → R
   | [], _ => 1
-  | (i, e) :: w, pos => u (pairAt pos i).1 (pairAt pos i).2 ^ e * facU u w (swapAt pos i)
+  | (i, e) :: w, pos => ringZpow (u (pairAt pos i).1 (pairAt pos i).2) e * facU u w (swapAt pos i)
 
 /-- The word with every letter rescaled exactly: `σ^e ↦ u_{ab}^e σ^e`. -/
 def defWordU (q : R) (u : ℕ → ℕ → R) : List Letter → List ℕ → Matrix (Fin 3) (Fin 3) R
   | [], _ => 1
   | (i, e) :: w, pos =>
-      (u (pairAt pos i).1 (pairAt pos i).2 ^ e) • gen q (i, e) * defWordU q u w (swapAt pos i)
+      ringZpow (u (pairAt pos i).1 (pairAt pos i).2) e • gen q (i, e) *
+        defWordU q u w (swapAt pos i)
 
 theorem defWordU_eq_smul (q : R) (u : ℕ → ℕ → R) (w : List Letter) (pos : List ℕ) :
     defWordU q u w pos = facU u w pos • wordL q w := by
@@ -255,25 +273,27 @@ theorem defWordU_eq_smul (q : R) (u : ℕ → ℕ → R) (w : List Letter) (pos 
     obtain ⟨i, e⟩ := l
     simp only [defWordU, facU, wordL, ih, Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_comm]
 
-/-- **On `V³` the exact rescaling factor is `1`** for every symmetric, nonvanishing `u`. -/
+/-- **On `V³` the exact rescaling factor is `1`** for every symmetric, unit-valued `u`. -/
 theorem facU_borromean (u : ℕ → ℕ → R) (hu : ∀ a b, u a b = u b a)
-    (h01 : u 0 1 ≠ 0) (h02 : u 0 2 ≠ 0) (h12 : u 1 2 ≠ 0) :
+    (h01 : IsUnit (u 0 1)) (h02 : IsUnit (u 0 2)) (h12 : IsUnit (u 1 2)) :
     facU u borWord [0, 1, 2] = 1 := by
-  simp [facU, borWord, pairAt, swapAt, hu 1 0, hu 2 0, hu 2 1]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (1) * (mul_inv_cancel₀ h01) + ((u 0 1)*(u 0 1)⁻¹) * (mul_inv_cancel₀ h02)
-      + ((u 0 1)*(u 0 2)*(u 0 1)⁻¹*(u 0 2)⁻¹) * (mul_inv_cancel₀ h12)
+  simp [facU, ringZpow, borWord, pairAt, swapAt, hu 1 0, hu 2 0, hu 2 1]
+  have e01 := Ring.mul_inverse_cancel _ h01
+  have e02 := Ring.mul_inverse_cancel _ h02
+  have e12 := Ring.mul_inverse_cancel _ h12
+  linear_combination e01 + (u 0 1 * ri (u 0 1)) * e02
+    + (u 0 1 * u 0 2 * ri (u 0 1) * ri (u 0 2)) * e12
 
 /-- **All orders:** the trace of the rescaled `V³` equals the trace of `V³`. -/
 theorem trace_defWordU_borromean (q : R) (u : ℕ → ℕ → R) (hu : ∀ a b, u a b = u b a)
-    (h01 : u 0 1 ≠ 0) (h02 : u 0 2 ≠ 0) (h12 : u 1 2 ≠ 0) :
+    (h01 : IsUnit (u 0 1)) (h02 : IsUnit (u 0 2)) (h12 : IsUnit (u 1 2)) :
     trace (defWordU q u borWord [0, 1, 2]) = trace (wordL q borWord) := by
   rw [defWordU_eq_smul, facU_borromean u hu h01 h02 h12, one_smul]
 
 /-- Control: on the Hopf word the factor is `u₀₁²`, not `1`. -/
 theorem facU_hopf (u : ℕ → ℕ → R) (hu : ∀ a b, u a b = u b a) :
     facU u hopfWord [0, 1, 2] = u 0 1 ^ 2 := by
-  simp [facU, hopfWord, pairAt, swapAt, hu 1 0]; ring
+  simp [facU, ringZpow, hopfWord, pairAt, swapAt, hu 1 0]; ring
 
 /-! ## §D. The naive photon-exchange double sum -/
 
@@ -333,7 +353,8 @@ def quad (c₀ c₁ c₂ c₃ c₁₁ c₂₂ c₃₃ c₁₂ c₁₃ c₂₃ x 
 /-- **A charge weight of degree `≤ 2` alternating under the transpositions `(12)` and `(23)` is
 identically zero** (needs `2 ≠ 0`). So no charge-quadratic (order-`α_em`) coefficient can
 covariantly couple to the alternating invariant `μ̄₁₂₃`. -/
-theorem quad_alternating_eq_zero (c₀ c₁ c₂ c₃ c₁₁ c₂₂ c₃₃ c₁₂ c₁₃ c₂₃ : R) (h2 : (2 : R) ≠ 0)
+theorem quad_alternating_eq_zero [IsDomain R] (c₀ c₁ c₂ c₃ c₁₁ c₂₂ c₃₃ c₁₂ c₁₃ c₂₃ : R)
+    (h2 : (2 : R) ≠ 0)
     (s₁₂ : ∀ x y z, quad c₀ c₁ c₂ c₃ c₁₁ c₂₂ c₃₃ c₁₂ c₁₃ c₂₃ x y z
       = -quad c₀ c₁ c₂ c₃ c₁₁ c₂₂ c₃₃ c₁₂ c₁₃ c₂₃ y x z)
     (s₂₃ : ∀ x y z, quad c₀ c₁ c₂ c₃ c₁₁ c₂₂ c₃₃ c₁₂ c₁₃ c₂₃ x y z
@@ -363,7 +384,7 @@ theorem quad_alternating_eq_zero (c₀ c₁ c₂ c₃ c₁₁ c₂₂ c₃₃ c�
 
 /-- An alternating weight of any form vanishes when two charges coincide — both nucleons
 (`(u,u,d)`, `(u,d,d)`) have a repeated charge. -/
-theorem alternating_vanishes_on_pair (f : R → R → R → R) (h2 : (2 : R) ≠ 0)
+theorem alternating_vanishes_on_pair [IsDomain R] (f : R → R → R → R) (h2 : (2 : R) ≠ 0)
     (halt : ∀ x y z, f x y z = -f y x z) (x z : R) : f x x z = 0 := by
   have : 2 * f x x z = 0 := by linear_combination halt x x z
   rcases mul_eq_zero.mp this with e | e
@@ -374,19 +395,23 @@ theorem alternating_vanishes_on_pair (f : R → R → R → R) (h2 : (2 : R) ≠
 
 /-- Charge-symmetric quadratic `k₁ ΣQ² + k₂ Σ_{a<b} Q_aQ_b` on the proton `(2/3, 2/3, −1/3)` and
 the neutron `(2/3, −1/3, −1/3)`. -/
-theorem degreeZero_values (k₁ k₂ : R) (h3 : (3 : R) ≠ 0) :
-    (k₁ * ((2/3)^2 + (2/3)^2 + (-1/3)^2) + k₂ * ((2/3)*(2/3) + (2/3)*(-1/3) + (2/3)*(-1/3)) = k₁)
-    ∧ (k₁ * ((2/3)^2 + (-1/3)^2 + (-1/3)^2) + k₂ * ((2/3)*(-1/3) + (2/3)*(-1/3) + (-1/3)*(-1/3))
-        = (2/3) * k₁ - (1/3) * k₂) := by
-  constructor <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (k₁*(3*3⁻¹ + 1)) * (mul_inv_cancel₀ h3)) | (linear_combination (norm := ring1) (3⁻¹*(2*k₁ - k₂)) * (mul_inv_cancel₀ h3))
+theorem degreeZero_values (k₁ k₂ : R) (h3 : IsUnit (3 : R)) :
+    (k₁ * ((2 * ri 3) ^ 2 + (2 * ri 3) ^ 2 + (-ri 3) ^ 2) +
+      k₂ * ((2 * ri 3) * (2 * ri 3) + (2 * ri 3) * (-ri 3) + (2 * ri 3) * (-ri 3)) = k₁)
+    ∧ (k₁ * ((2 * ri 3) ^ 2 + (-ri 3) ^ 2 + (-ri 3) ^ 2) +
+        k₂ * ((2 * ri 3) * (-ri 3) + (2 * ri 3) * (-ri 3) + (-ri 3) * (-ri 3))
+        = (2 * ri 3) * k₁ - ri 3 * k₂) := by
+  have e3 := Ring.mul_inverse_cancel (3 : R) h3
+  constructor
+  · linear_combination (k₁ * (3 * ri 3 + 1)) * e3
+  · linear_combination (ri 3 * (2 * k₁ - k₂)) * e3
 
 /-- A scalar insertion `(1 + a)` on the `F_Bor` term of the substrate identity
 `m_p = 2 m_μ T [3]!/q³ − 12 m_e` shifts the proton by exactly `a · 2 m_μ T [3]!/q³`: the whole
 QCD-term multiplier, not a separate electromagnetic scale. -/
 theorem scalar_insertion_shift (a M T fac qcube me : R) :
-    (2 * M * (T * (1 + a)) * fac / qcube - 12 * me) - (2 * M * T * fac / qcube - 12 * me)
-      = a * (2 * M * T * fac / qcube) := by ring
+    (2 * M * (T * (1 + a)) * fac * ri qcube - 12 * me) - (2 * M * T * fac * ri qcube - 12 * me)
+      = a * (2 * M * T * fac * ri qcube) := by ring
 
 /-! ## §U. The U(1)-coloured invariant: no charge dependence on `V³`, to all orders
 
@@ -431,34 +456,34 @@ theorem selfW_sigmaCube :
   decide
 
 /-- The `U(1)` pair weight `t^{Q_a Q_b}`. -/
-def u1Weight (t : R) (Q : ℕ → ℤ) : ℕ → ℕ → R := fun a b => t ^ (Q a * Q b)
+def u1Weight (t : R) (Q : ℕ → ℤ) : ℕ → ℕ → R := fun a b => ringZpow t (Q a * Q b)
 
 /-- The framing factor `Π_a θ^{Q_a² w_a}` over the three components. -/
 def u1Twist (θ : R) (Q : ℕ → ℤ) (comp : ℕ → ℕ) (w : List Letter) (pos : List ℕ) : R :=
-  θ ^ (Q 0 ^ 2 * selfW comp 0 w pos) * θ ^ (Q 1 ^ 2 * selfW comp 1 w pos)
-    * θ ^ (Q 2 ^ 2 * selfW comp 2 w pos)
+  ringZpow θ (Q 0 ^ 2 * selfW comp 0 w pos) * ringZpow θ (Q 1 ^ 2 * selfW comp 1 w pos)
+    * ringZpow θ (Q 2 ^ 2 * selfW comp 2 w pos)
 
 /-- The `U(1)`-coloured trace: framing factor times the trace of the rescaled word. -/
 def u1Trace (q t θ : R) (Q : ℕ → ℤ) (comp : ℕ → ℕ) (w : List Letter) (pos : List ℕ) : R :=
   u1Twist θ Q comp w pos * trace (defWordU q (u1Weight t Q) w pos)
 
 /-- **All orders, all charges:** the `U(1)`-coloured trace of `V³` is the uncoloured trace. -/
-theorem u1Trace_borromean (q t θ : R) (ht : t ≠ 0) (Q : ℕ → ℤ) :
+theorem u1Trace_borromean (q t θ : R) (ht : IsUnit t) (Q : ℕ → ℤ) :
     u1Trace q t θ Q id borWord [0, 1, 2] = trace (wordL q borWord) := by
   have hu : ∀ a b, u1Weight t Q a b = u1Weight t Q b a := by
     intro a b; simp [u1Weight, mul_comm]
-  have hne : ∀ a b, u1Weight t Q a b ≠ 0 := fun a b => zpow_ne_zero _ ht
+  have hne : ∀ a b, IsUnit (u1Weight t Q a b) := fun a b => ringZpow_isUnit ht _
   rw [u1Trace, trace_defWordU_borromean q _ hu (hne 0 1) (hne 0 2) (hne 1 2)]
-  simp [u1Twist, selfW_borromean.1, selfW_borromean.2.1, selfW_borromean.2.2]
+  simp [u1Twist, ringZpow, selfW_borromean.1, selfW_borromean.2.1, selfW_borromean.2.2]
 
 /-- Corollary: the coloured value does not depend on the charges at all. -/
-theorem u1Trace_borromean_charge_independent (q t θ : R) (ht : t ≠ 0) (Q Q' : ℕ → ℤ) :
+theorem u1Trace_borromean_charge_independent (q t θ : R) (ht : IsUnit t) (Q Q' : ℕ → ℤ) :
     u1Trace q t θ Q id borWord [0, 1, 2] = u1Trace q t θ Q' id borWord [0, 1, 2] := by
   rw [u1Trace_borromean q t θ ht Q, u1Trace_borromean q t θ ht Q']
 
 /-- Control: on the Hopf word the coloured factor is `t^{2 Q₀ Q₁}`, which does see the charges. -/
 theorem u1_hopf_factor (t : R) (Q : ℕ → ℤ) :
-    facU (u1Weight t Q) hopfWord [0, 1, 2] = (t ^ (Q 0 * Q 1)) ^ 2 := by
+    facU (u1Weight t Q) hopfWord [0, 1, 2] = (ringZpow t (Q 0 * Q 1)) ^ 2 := by
   rw [facU_hopf _ (by intro a b; simp [u1Weight, mul_comm])]
   rfl
 
@@ -511,13 +536,14 @@ def photonX (q : R) : Matrix (Fin 3) (Fin 3) R := A₁ q * A₂Inv q
 
 set_option maxHeartbeats 800000 in
 /-- **`γ(0,0,qh)·γ(0,0,−q⁻¹h) = V³`** on the proton weight space. -/
-theorem photon_product_eq_borWord (q : R) (hq : q ≠ 0) :
-    (1 + (q * (q - q⁻¹)) • photonX q) * (1 + (-(q⁻¹ * (q - q⁻¹))) • photonX q)
+theorem photon_product_eq_borWord (q : R) (hq : IsUnit q) :
+    (1 + (q * (q - ri q)) • photonX q) * (1 + (-(ri q * (q - ri q))) • photonX q)
       = wordL q borWord := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [photonX, wordL, gen, borWord, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.one_apply] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (-q^6 + 4*q^5*q⁻¹ - 6*q^4*q⁻¹^2 + q^4 + 4*q^3*q⁻¹^3 - 3*q^3*q⁻¹ - q^2*q⁻¹^4 + 3*q^2*q⁻¹^2 - q*q⁻¹^3 - 1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (q*(q - q⁻¹)^2*(q^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q*q⁻¹*(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q⁻¹*(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q⁻¹*(q - q⁻¹)^2*(q*q⁻¹ - q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) ((q - q⁻¹)^2*(q - q⁻¹ - 1)*(q - q⁻¹ + 1)) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q*(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)) | (linear_combination (norm := ring1) (-q^4*q⁻¹^2 + 4*q^3*q⁻¹^3 - q^3*q⁻¹ - 6*q^2*q⁻¹^4 + 3*q^2*q⁻¹^2 + 4*q*q⁻¹^5 - 3*q*q⁻¹^3 - q⁻¹^6 + q⁻¹^4 - 1) * (mul_inv_cancel₀ hq))
+      Matrix.one_apply]
+      <;> first | ring1 | (linear_combination (norm := ring1) (-q^6 + 4*q^5*ri q - 6*q^4*ri q^2 + q^4 + 4*q^3*ri q^3 - 3*q^3*ri q - q^2*ri q^4 + 3*q^2*ri q^2 - q*ri q^3 - 1) * e) | (linear_combination (norm := ring1) (q*(q - ri q)^2*(q^2 - q*ri q - 1)) * e) | (linear_combination (norm := ring1) (-q*ri q*(q - ri q)^2) * e) | (linear_combination (norm := ring1) (-ri q*(q - ri q)^2) * e) | (linear_combination (norm := ring1) (-1) * e) | (linear_combination (norm := ring1) (-ri q*(q - ri q)^2*(q*ri q - ri q^2 + 1)) * e) | (linear_combination (norm := ring1) ((q - ri q)^2*(q - ri q - 1)*(q - ri q + 1)) * e) | (linear_combination (norm := ring1) (-q*(q - ri q)^2) * e) | (linear_combination (norm := ring1) (-q^4*ri q^2 + 4*q^3*ri q^3 - q^3*ri q - 6*q^2*ri q^4 + 3*q^2*ri q^2 + 4*q*ri q^5 - 3*q*ri q^3 - ri q^6 + ri q^4 - 1) * e)
 
 end QOU.BraidsAndKnots.QEDHigherOrderCovariance

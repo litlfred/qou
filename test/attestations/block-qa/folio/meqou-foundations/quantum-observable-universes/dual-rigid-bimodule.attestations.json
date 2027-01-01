@@ -23,6 +23,23 @@
         },
         "result": "pass",
         "evidence": "Pass, by reading; I did not compile it or print axioms (a text search of the two theorem files and MathlibExt/RigidDual at cca3d7650f found no sorry, axiom or native_decide). Item by item the narrative is dual_rigid_bimodule with the same hypotheses; the modules of the Lean statement live in the universe of R and A. Definitions checked against the text: Env is A over A tensor A^op; Outer is W tensor W with x on the first factor and y on the second; Rigid is an injective rho onto the outer centre, linear for the inner action, and homOuter identifies the outer centre with Hom over A^e by the value at 1; RelInjective is the stated extension property. The RHom sentence in item 2 is a reading of the isomorphism and the Ext vanishing, both of which are in Lean. The uniqueness proof in item 3 can be followed: I recomputed j(v(-y)) = y j(v), j(v(x-)) = j(v)x, the formula w = sum q_l(w j(v_l)), injectivity and surjectivity of j, bimodule linearity of phi, and that compatibility with rho_0 and rho forces v(phi'(f)) = f(j(v))."
+      },
+      {
+        "field_hash": {
+          "md": "da59748e9bc0",
+          "ts": "97b1deeb5f28",
+          "lean": "d9debc21d57f",
+          "lean_statement": "b1003a1e37c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/DGBimodule/DualRigid.lean :: dual_rigid_bimodule over [CommRing R] for finitely generated projective R-algebra A: balanced and relatively injective A^*, rigidifying isomorphism rho_0 and higher Ext_{A^e} vanishing, uniqueness of rigidifying bimodule isomorphism A^* -> W, and Frobenius Ext_A^i(M, A) = 0.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

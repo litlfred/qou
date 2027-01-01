@@ -78,18 +78,17 @@
       },
       {
         "field_hash": {
-          "md": "f62ab88d8f87",
-          "ts": "396d81d80eb5"
+          "md": "3ccca5e40bd2",
+          "ts": "ec780250c876"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
-        "evidence": "MathlibContrib.Data.Int.HyperchargeWittClass:212 (hypercharge_glue_witt_class); delegates general proof to meqou-geometry-and-mass:prop:pointed-witt-glue-sign-blindness.",
-        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States all 3 items and all conjuncts of hypercharge_glue_witt_class (diagFamily injectivity, unit ℓ ≡ 1 mod 12 and n = ±5, |H_5^⊥| = 30 explicit span reducing q_1 to 12·q_{(5)} with non-degenerate anisotropic (ℤ/5, 2k²) and order-5 Lagrangian k·(1,2) in (ℤ/5)², and additive involution/isometry/isotropy invariance of ν and -q_ℓ), keeping level 1 and n = 30Y named choices explicit. RT3: Direct specialization of prop:pointed-witt-glue-sign-blindness."
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
       }
     ]
   }

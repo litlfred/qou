@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:surreal-blowup-literal",
   title: "Every step of the surreal blow-up is a literal surreal object",
-  interprets: "def:surreal-blowup-calculus",
+  interprets: "meqou-foundations:def:surreal-named-blowup-calculus",
   tags: [
     "surreal-numbers",
     "renormalisation",
@@ -11,6 +11,6 @@ export default remark({
     "standard-part",
   ],
   uses: [
-    "def:surreal-blowup-calculus",
+    "meqou-foundations:def:surreal-named-blowup-calculus",
   ],
 });

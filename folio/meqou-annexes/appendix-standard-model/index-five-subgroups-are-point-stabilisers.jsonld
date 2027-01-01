@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Index-five subgroups of S5 are point stabilisers",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-s5-index-five-subgroups-are-point-stabilisers",
     "papers/meqou-annexes/blocks/prop-strands-are-bring-elliptic-quotients"
   ],
   "tags": [

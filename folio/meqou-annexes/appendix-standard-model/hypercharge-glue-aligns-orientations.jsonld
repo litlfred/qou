@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The hypercharge glue aligns the orientations of its three factors",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-pointed-witt-glue-aligns-orientations",
     "papers/meqou-annexes/blocks/prop-hypercharge-glue-witt-class",
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation"
   ],

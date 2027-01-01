@@ -86,7 +86,10 @@ from canonical_braid_crossings import atom_canonical_crossings as atomic_braid_t
 
 sys.path.insert(
     0, str(Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 #: Captured at import so ``durationMs`` measures the run, not the build.
 _T0 = _time.monotonic()
@@ -400,7 +403,10 @@ def main() -> int:
                "independent EMPIRICAL_D_U table; expected is the number of "
                "atoms that table covers, not a number chosen to match",
     )
-    out_path = b.save()
+    out_path = b.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Combinatorial/symbolic closed-form proof of D(u) crossing exponents; independent of substrate q_0.",
+    })
     print(f"\nWitness: {out_path}")
     return 0
 

@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Bring's sign twist exchanges hypercharge with its negative",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-bring-orientation-twist-flips-levi-grading",
     "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials",
     "papers/meqou-annexes/blocks/prop-chirality-sign-is-hypercharge-sign"
   ],

@@ -14,11 +14,7 @@
   "kind": "proposition",
   "title": "Non-abelian Stokes on Bring's surface gives the pairing of periods",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-flat-nonabelian-stokes-on-bring",
     "papers/meqou-geometry-and-mass/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
-  ],
-  "proofs": [
-    "papers/meqou-annexes/blocks/prf-stokes-area-on-bring"
   ],
   "cites": [
     "references/yekutieli2015"

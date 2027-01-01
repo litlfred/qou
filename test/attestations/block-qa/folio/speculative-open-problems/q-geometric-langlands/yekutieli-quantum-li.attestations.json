@@ -680,6 +680,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: while 'precise formulation' and 'full nonabelian transport' were removed, yekutieli-quantum-li.md:20 still asserts 'The q-integer is the trace of the holonomy matrix in the fundamental representation' ([rho]_q = (q^rho - q^{-rho})/(q - q^{-1}) is a difference divided by q - q^{-1}, not tr diag(q^rho, q^{-rho}) = q^rho + q^{-rho})."
+      },
+      {
+        "field_hash": {
+          "md": "6157b9d76b62",
+          "ts": "3ff7bfa93478"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Corrected table row and line 20: replaced 'trace of the holonomy matrix in the fundamental representation' with symmetric q-integer [rho]_q = (q^rho - q^{-rho})/(q - q^{-1}), the rho-dimensional character at diag(q^{1/2}, q^{-1/2})."
       }
     ],
     "trap-nonspeakable": [

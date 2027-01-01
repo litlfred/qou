@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The central (2,1) idempotent of H₃ and the hook part of a product of two vertex elements",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+    "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
     "papers/meqou-standard-model/blocks/prop-hook-block-of-three-strands",
     "papers/meqou-standard-model/blocks/prop-baryon-octet-decomposition"
   ],

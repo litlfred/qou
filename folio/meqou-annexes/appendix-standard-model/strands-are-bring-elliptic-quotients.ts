@@ -7,11 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:strands-are-bring-elliptic-quotients",
   title: "Each strand is an elliptic quotient of Bring's surface",
-  uses: [
-    "meqou-geometry-and-mass:prop:strands-as-bring-elliptic-quotients",
-    "prop:strand-charges-are-holomorphic-differentials",
-    "meqou-geometry-and-mass:prop:bring-quotient-genus",
-  ],
+  uses: ["prop:strand-charges-are-holomorphic-differentials", "meqou-geometry-and-mass:prop:bring-quotient-genus"],
   lean: {
     ref: "qou:QOU.StandardModel.StrandQuotients.strands_are_elliptic_quotients",
   },

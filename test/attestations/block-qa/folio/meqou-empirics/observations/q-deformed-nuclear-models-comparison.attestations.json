@@ -442,6 +442,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/observations/q-deformed-nuclear-models-comparison.md:29 ('In these previous models, the deformation is a free parameter fitted to the observable.') still restates the opening paragraph's 'In previous models, the deformation parameter is fitted to the data.'"
+      },
+      {
+        "field_hash": {
+          "md": "75cbe5cd0a13",
+          "ts": "dbabbdbeb95c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Removed restated sentence 'In these previous models, the deformation is a free parameter fitted to the observable.' in line 29 and replaced three spaced em-dashes."
       }
     ],
     "trap-performed-warmth": [

@@ -42,7 +42,7 @@ $\mathrm{Vol}(4_1)$ as $N \to \infty$ \cite{andersen-hansen2006}; at real $t$, $
 the logarithm of the minimal term tends to $A_0$ as $t \to 0$.
 
 The classical dilogarithm $\mathrm{Li}_2$ is the semiclassical ($b\to 0$) leading
-term of $\Phi_b$ in both cases, but at different arguments — the geometric shape
+term of $\Phi_b$ in both cases, but at different arguments: the geometric shape
 $e^{i\pi/3}$ (giving $\mathrm{Vol}$, in $\mathbb{Q}(\sqrt{-3})$) versus the golden
 ratio $\varphi^{-2}$ (giving $\pi^{2}/5$, in $\mathbb{Q}(\sqrt5)$). That the two
 faces carry different actions in different number fields is the $\hbar
@@ -54,8 +54,8 @@ reparametrisation.
 (real-$q$) face. Because $S$ is bar-even, the $4_1$ Habiro tail carries no
 bar-odd datum, consistent with $4_1$ amphichirality; the bar-odd (chiral)
 resurgence relevant to the $Q_\beta$ odd channel must come from a chiral knot
-such as $5_2$. Whether the real-$q$ face — as opposed to the geometric
-state-integral face — is the physically relevant $\rho_\infty$ evaluation for the
+such as $5_2$. Whether the real-$q$ face (as opposed to the geometric
+state-integral face) is the physically relevant $\rho_\infty$ evaluation for the
 $Q_\beta$ observable is an open question; this proposition asserts only the
 mathematical identity, not a physical identification.
 
@@ -71,7 +71,7 @@ and median-resummation statements for Habiro elements that come from radial limi
 of partial theta series through a strange identity \cite[Thm. 1.2]{crew2023}, and
 deduce the conjecture for the torus-knot families $T(2,2u+1)$ and $T(3,2^k)$
 \cite[Cor. 1.5 and §3]{crew2023}; it holds
-[for every torus knot](#meqou-standard-model:thm:torus-knot-kashaev-resurgence). The hyperbolic knot $4_1$ is not in that class,
+[for every torus knot](#meqou-geometry-and-mass:thm:torus-knot-costin-garoufalidis-resurgence). The hyperbolic knot $4_1$ is not in that class,
 and the source supplies no strange identity for its tail, so the proved resurgence
 does not transfer to item 2: the action $A_0 = \pi^2/5$ above is an
 optimal-truncation statement about the real-$q$ series and is not a consequence of
@@ -80,8 +80,8 @@ optimal-truncation statement about the real-$q$ series and is not a consequence 
 **The state-integral face in the literature.** The geometric face of the table is
 treated on the $q$-difference side by Garoufalidis and Wheeler, who work out the
 $4_1$ equation $tq\,f(qt;q) + (1-2t)\,f(t;q) + tq^{-1} f(q^{-1}t;q) = 0$ completely:
-its solutions at $t = 0$ and $t = \infty$, their monodromy, residues and
-determinants, the associated state integral, the $x$-deformation, and an analytic
+its solutions at $t = 0$ and $t = \infty$, their monodromy, residues, and
+Wronskians, the associated state integral, the $x$-deformation, and an analytic
 lift of the colored Jones polynomial \cite[§1.5, Thm. 1.7, and \S§5.1--5.8]{garoufalidis-wheeler-modular}.
 That treatment concerns the state-integral face only; it makes no statement about
 the real-$q$ tail $S(q)$ of item 2.

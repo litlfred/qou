@@ -6,7 +6,7 @@ $$
   \nu_q \;=\; \frac{q-1}{2q},
 $$
 
-which vanishes as $q \to 1^+$. In this layer the classical limit is a *vanishing-viscosity* (Euler-type) limit.
+which vanishes as $q \to 1^+$. In this layer the classical limit is a *vanishing-viscosity* (Euler-type) limit. Here $\nu_q$ is read as a viscosity through the identification [N75](#meqou-foundations:named-choice-n75), which this statement uses as a hypothesis.
 
 **:defterm[Physical layer.]{#qns-unit-layers}** Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes
 

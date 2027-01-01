@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Hoefsmit seminormal form is Conway's $\\{L \\mid R\\}$ construction",
   "uses": [
-    "papers/meqou-annexes/blocks/def-sign-sequence-of-braid"
+    "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence"
   ],
   "cites": [
     "references/gonshor1986",

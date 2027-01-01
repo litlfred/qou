@@ -94,23 +94,6 @@
         },
         "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
-      },
-      {
-        "field_hash": {
-          "md": "f94560bfe434",
-          "ts": "0eae71a22ea1",
-          "lean": "715c7e5ea8a4",
-          "lean_statement": "21578588f0b2"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
-        "evidence": "BringTwistFlipsHypercharge.lean:72 (bring_twist_flips_hypercharge) over [CommRing R]; delegates general proof to meqou-geometry-and-mass:prop:bring-orientation-twist-flips-levi-grading.",
-        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States all 3 items of bring_twist_flips_hypercharge over [CommRing R] (plain relabelling under (0 1) and (3 4), sign-twisted action on (0 1), (3 4), (0 1)(3 4), and vanishing under 2-non-zero-divisor + (0 1),(1 2) twisted invariance). RT3: Direct specialization of prop:bring-orientation-twist-flips-levi-grading."
       }
     ]
   }

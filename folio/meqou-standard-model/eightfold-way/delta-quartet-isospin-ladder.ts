@@ -41,7 +41,7 @@ export default proposition({
   label: "prop:delta-quartet-isospin-ladder",
   title: "The $\\Delta$ quartet as the symmetric channel at two flavours",
   uses: [
-    "prop:schur-weyl-eightfold",
+    "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
   ],
   lean: { ref: "qou:QOU.EightfoldWay.SymmetricChannelDimension.quadruplet_dim" },
   computation: {

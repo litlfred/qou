@@ -7,11 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-conjugation-on-gm",
   title: "Bring's complex conjugation on the multiplicative group",
-  uses: [
-    "meqou-geometry-and-mass:prop:bring-conjugation-on-multiplicative-group",
-    "prop:hypercharge-sign-is-bring-orientation",
-    "prop:braid-chirality-blind-to-hypercharge-sign",
-  ],
+  uses: ["prop:hypercharge-sign-is-bring-orientation", "meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign"],
   lean: {
     ref: "qou:QOU.StandardModel.BringConjGm.bring_conjugation_on_gm",
   },

@@ -51,6 +51,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4a2f60d898cf",
+          "ts": "557f3fcd4aff",
+          "lean": "f0134039faa0",
+          "lean_statement": "b518b0cc8b5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling cmb-boundary-datum.lean :: QOU.CMBBoundaryDatum (source : BigBangState, degree_one_witness, degree_one_nontrivial, degree_two_witness, degree_two_nontrivial): section-level degree-1 and degree-2 boundary jet datum over an open subset U without affine-chart dependence.",
+        "notes": "Replaced unused affine-chart phrasing with open subset U subset M_0 (qou-x2v3 Wave 1, issue #22423)."
       }
     ],
     "proof-statement-integrity": [

@@ -1,48 +1,48 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T10:40:56.663026+00:00",
-  "commitSha": "84d00e5f87f8bf1a146c887d047e4a54aa64df20",
+  "computedAt": "2027-01-01T03:55:35.330651+00:00",
+  "commitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "assertions": [
     {
       "name": "frobenius_co_casimir_n3_matches_documented",
-      "computed": "1.27611284837216944041993178538668420361007206857285683915934782862804",
-      "expected": "1.276",
+      "computed": "1.27611284837216944041993178538668420361007206857285540090110",
+      "expected": "1.27600000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "source": "knot-mass-formula-unified.md (n=3, A=1)"
     },
     {
       "name": "frobenius_co_casimir_n6_matches_documented",
-      "computed": "1.636287114593083509095956881996398718065319628176364509547987632519097",
-      "expected": "1.636",
+      "computed": "1.63628711459308350909595688199639871806531962817636193416065",
+      "expected": "1.63600000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "source": "knot-mass-formula-unified.md (n=6, A=2)"
     },
     {
       "name": "frobenius_co_casimir_n9_matches_documented",
-      "computed": "1.299921976484767797016885074229569695045597950751678146332152745794426",
-      "expected": "1.3",
+      "computed": "1.29992197648476779701688507422956969504559795075167570838449",
+      "expected": "1.30000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "source": "knot-mass-formula-unified.md (n=9, A=3)"
     },
     {
       "name": "frobenius_co_casimir_n12_matches_documented",
-      "computed": "1.150735935571024715021175520011528658391888882819459365154244874280651",
-      "expected": "1.151",
+      "computed": "1.15073593557102471502117552001152865839188888281945730726805",
+      "expected": "1.15100000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "0.001",
+      "tolerance": "1e-3",
       "source": "knot-mass-formula-unified.md (n=12, A=4)"
     }
   ],
   "allPassed": true,
-  "durationMs": 46,
+  "durationMs": 40,
   "computation": "subgoal-1-frobenius-co-casimir-validation",
   "scriptFile": "subgoal_1_frobenius_co_casimir_validation.py",
-  "scriptHash": "7c9482e8812c",
-  "scriptCommitSha": "940b3e118c9cbb5470f89a9779210687afad4127",
+  "scriptHash": "c0bbfb3faedf",
+  "scriptCommitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,14 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -75,5 +76,8 @@
     "m_e_times_sum_n9_MeV": "1.29992197648476779701688507423",
     "frobenius_sum_n12": "2.25193404803902282357771923356",
     "m_e_times_sum_n12_MeV": "1.15073593557102471502117552001"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Frobenius co-Casimir sum m_e * sum 1/dim_q(lambda) at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

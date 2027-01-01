@@ -15,7 +15,6 @@
   "title": "Proof of the pairing of periods from non-abelian Stokes",
   "uses": [
     "papers/meqou-annexes/blocks/prop-stokes-area-on-bring",
-    "papers/meqou-geometry-and-mass/blocks/prop-flat-nonabelian-stokes-on-bring",
     "papers/meqou-geometry-and-mass/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
   ],
   "cites": [

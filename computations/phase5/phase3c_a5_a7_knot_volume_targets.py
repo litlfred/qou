@@ -38,9 +38,14 @@ del _sys, _Path, _bridge
 
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -74,19 +79,18 @@ def main():
     print("  1. Current atom→knot mapping")
     print()
 
-    from decimal import Decimal
     # Known knot volumes (m_e units)
     known = [
-        ("²H (D)", 2, 1, AME_B_DEUTERON_MEV_VALIDATION, "6₂", float(Decimal("10.149"))),
-        ("³H (T)", 1, 2, _NI.AME2020_B_H3_MEV, "8₁₁", float(Decimal("18.224"))),
-        ("³He", 2, 1, AME_B_HE3_MEV_VALIDATION, "L6a4", float(Decimal("16.356"))),
-        ("⁴He", 2, 2, AME_B_HE4_MEV_VALIDATION, "𝓑₃ (8G)", 8 * float(catalan_G)),
+        ("²H (D)", 2, 1, AME_B_DEUTERON_MEV_VALIDATION, "6₂", mp.mpf("10.149")),
+        ("³H (T)", 1, 2, _NI.AME2020_B_H3_MEV, "8₁₁", mp.mpf("18.224")),
+        ("³He", 2, 1, AME_B_HE3_MEV_VALIDATION, "L6a4", mp.mpf("16.356")),
+        ("⁴He", 2, 2, AME_B_HE4_MEV_VALIDATION, "𝓑₃ (8G)", 8 * catalan_G),
     ]
 
     print(f"  {'Atom':>8s}  {'Z':>2s}  {'N':>2s}  {'B(AME) MeV':>12s}  {'Knot':>10s}  {'Vol(K)':>10s}  {'B/m_e':>10s}  {'n·Vol':>10s}")
     for name, Z, N, B_ame, knot, vol in known:
         B_over_me = B_ame / m_e
-        print(f"  {name:>8s}  {Z:>2d}  {N:>2d}  {float(B_ame):>12.6f}  {knot:>10s}  {vol:>10.3f}  {float(B_over_me):>10.3f}  —")
+        print(f"  {name:>8s}  {Z:>2d}  {N:>2d}  {_d(B_ame):>12.6f}  {knot:>10s}  {_d(vol):>10.3f}  {_d(B_over_me):>10.3f}  —")
     print()
 
     # ── 2. A=5,6,7 AME binding energies ────────────────────────
@@ -97,7 +101,7 @@ def main():
     a567 = [
         ("⁵He", 2, 3, None, "unbound (resonance, T½ ≈ 7e-22 s)"),
         ("⁵Li", 3, 2, None, "unbound (resonance, T½ ≈ 3e-22 s)"),
-        ("⁶Li", 3, 3, float(AME_B_LI6_MEV_VALIDATION), None),
+        ("⁶Li", 3, 3, AME_B_LI6_MEV_VALIDATION, None),
         ("⁶He", 2, 4, _NI.AME2020_B_He6_MEV, None),
         ("⁶Be", 4, 2, _NI.AME2020_B_Be6_MEV, None),
         ("⁷Li", 3, 4, _NI.AME2020_B_Li7_MEV, None),
@@ -107,8 +111,8 @@ def main():
     print(f"  {'Atom':>6s}  {'Z':>2s}  {'N':>2s}  {'B(AME) MeV':>12s}  {'B/m_e':>10s}  {'Note':>30s}")
     for name, Z, N, B_ame, note in a567:
         if B_ame is not None:
-            B_over_me = B_ame / float(m_e)
-            print(f"  {name:>6s}  {Z:>2d}  {N:>2d}  {float(B_ame):>12.5f}  {float(B_over_me):>10.3f}")
+            B_over_me = B_ame / m_e
+            print(f"  {name:>6s}  {Z:>2d}  {N:>2d}  {_d(B_ame):>12.5f}  {_d(B_over_me):>10.3f}")
         else:
             print(f"  {name:>6s}  {Z:>2d}  {N:>2d}  {'—':>12s}  {'—':>10s}  {note}")
     print()
@@ -130,9 +134,9 @@ def main():
     # Let me compute the effective "Vol" for each known atom
     print("  Effective Vol = B(AME) / m_e for known atoms:")
     for name, Z, N, B_ame, knot, vol in known:
-        B_over_me = B_ame / float(m_e)
-        ratio = B_over_me / vol if vol > 0 else 0
-        print(f"    {name:>6s}: B/m_e = {float(B_over_me):.4f}, Vol(K) = {float(vol):.4f}, ratio = {float(ratio):.4f}")
+        B_over_me = B_ame / m_e
+        ratio = B_over_me / vol if vol > 0 else mp.mpf(0)
+        print(f"    {name:>6s}: B/m_e = {_d(B_over_me):.4f}, Vol(K) = {_d(vol):.4f}, ratio = {_d(ratio):.4f}")
     print()
 
     # The ratio varies: D has ratio 0.43, T has 0.91, ³He has 0.92, ⁴He has ratio ~3.86

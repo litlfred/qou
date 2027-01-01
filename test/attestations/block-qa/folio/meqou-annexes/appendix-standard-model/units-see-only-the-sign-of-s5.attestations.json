@@ -23,23 +23,6 @@
         },
         "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
         "evidence": "Statement = s5_hom_to_units_even_odd_dichotomy with s5_hom_to_units_swap_eq_swap01. Independent review agent agreed."
-      },
-      {
-        "field_hash": {
-          "md": "62c10d7b4cb2",
-          "ts": "64b530a6f186",
-          "lean": "a1a49c45dde2",
-          "lean_statement": "11babcb2b0d6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
-        "evidence": "Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.lean:438 (s5_hom_to_units_even_odd_dichotomy) and :417 (s5_hom_to_units_swap_eq_swap01); delegates general proof to meqou-geometry-and-mass:prop:s5-unit-characters-factor-through-sign.",
-        "notes": "3-RT pass (qou-axp1 Tranche A3 Annex C specialization). RT1/RT2: States ε = f((0 1)), ε² = 1, f((x y)) = ε (x ≠ y), and transposition-word parity dichotomy over [CommRing R] matching s5_hom_to_units_even_odd_dichotomy, with NonAbelianIcosahedralChiralityPremise noted without assuming an instance. RT3: Companion proof prf:units-see-only-the-sign-of-s5 summarizes the A_5 3-cycle commutator and word-length induction."
       }
     ]
   }

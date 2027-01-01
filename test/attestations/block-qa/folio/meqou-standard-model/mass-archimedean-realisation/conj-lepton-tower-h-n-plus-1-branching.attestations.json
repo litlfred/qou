@@ -20,6 +20,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a48ddafe95ba",
+          "ts": "bc890d4c6668",
+          "lean": "fdd41bef23cc",
+          "lean_statement": "d6bb6cd6f66d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -657,6 +673,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-lepton-tower-h-n-plus-1-branching.md:7 still asserts 'The factor (2m-1, m, 2m) exhibits strict symmetry in h = q - q^{-1}.'",
         "notes": "Cold re-review (qou-vstf Batch 13): unsubstantiated 'strict symmetry' claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "a48ddafe95ba",
+          "ts": "d8fcd6264e00",
+          "lean": "fdd41bef23cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated conj-lepton-tower-h-n-plus-1-branching.md:7: stated bar-involution invariance of xi_m cleanly without 'strict symmetry' intensifier."
       }
     ],
     "trap-nonspeakable": [
@@ -694,6 +725,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-lepton-tower-h-n-plus-1-branching.md:7 still closes paragraph 2 with 'This precise amphichiral reflection expresses knot-operator equivalence.', which has no defined referent in the block.",
         "notes": "Cold re-review (qou-vstf Batch 13): opaque 'amphichiral reflection expresses knot-operator equivalence' sentence remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "a48ddafe95ba",
+          "ts": "d8fcd6264e00",
+          "lean": "fdd41bef23cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated conj-lepton-tower-h-n-plus-1-branching.md:7: removed referentless closing sentence 'This precise amphichiral reflection expresses knot-operator equivalence.'"
       }
     ]
   }

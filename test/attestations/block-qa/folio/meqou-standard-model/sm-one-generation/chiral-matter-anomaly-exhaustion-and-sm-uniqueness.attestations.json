@@ -1,0 +1,60 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/sm-one-generation/chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+    "path": "folio/meqou-standard-model/sm-one-generation/chiral-matter-anomaly-exhaustion-and-sm-uniqueness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bcc4670da708",
+          "ts": "102adb1f2671",
+          "lean": "41f7f285d178"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k15-cold-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "268d88872f56b2f6ff0b30cd236428aa532f0768",
+        "evidence": "Cold line-by-line review against QOU.StandardModel.ChiralMatterAnomalyExhaustion.chiral_matter_anomaly_exhaustion_package: all hypotheses ([CommRing R] [LinearOrder R] [IsStrictOrderedRing R], 1 < r_V, 1 <= k_gen, r_nat : Nat), all 11 anomaly-trace/power-sum/enhancement definitions, and all 8 theorem conclusions (SU(r_V)^3 cancellation, universal 5-field cubic factorization & 3-branch exhaustion, cleared electric-charge & odd-r_V baryon charge quantization, r_V=3,5,7 specializations, Witten SU(2)_L doublet parity, 6-field cubic factorization & Dirac-Yukawa sterile nu^c neutrality, unique U(1)_{(B-L)_{r_V}} 6-anomaly cancellation & 5-field necessity of nu^c, 4D C1=C3=0 vs 6D C5>0 selection, sequential ggH enhancement >= 9, Bring genus-4 arithmetic budget, and constructive Z non-vacuity at r_V=3,5,7) match verbatim with zero sorry and standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "c33d09169dc7",
+          "ts": "ee27ccb207f7",
+          "lean": "41f7f285d178"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "81f1e7c9f02b0a9fb124ca5c7eefed34b4a9999f",
+        "notes": "Matches chiral_matter_anomaly_exhaustion_package 1-to-1 (Lean EXIT 0, 0 sorry)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "c33d09169dc7",
+          "ts": "ee27ccb207f7",
+          "lean": "41f7f285d178"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "81f1e7c9f02b0a9fb124ca5c7eefed34b4a9999f",
+        "notes": "Removed '6 < 10 matches N_g = 3' reading from theorem, proof, and Lean package; retitled honestly without 'uniqueness' overclaim."
+      }
+    ]
+  }
+}

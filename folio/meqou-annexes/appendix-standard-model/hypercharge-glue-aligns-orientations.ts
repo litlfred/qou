@@ -8,7 +8,6 @@ export default proposition({
   label: "prop:hypercharge-glue-aligns-orientations",
   title: "The hypercharge glue aligns the orientations of its three factors",
   uses: [
-    "meqou-geometry-and-mass:prop:pointed-witt-glue-aligns-orientations",
     "prop:hypercharge-glue-witt-class",
     "prop:hypercharge-sign-is-bring-orientation",
   ],

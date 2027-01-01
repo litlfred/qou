@@ -133,7 +133,7 @@
      "given": "Rinat"
     }
    ],
-   "id": "garoufalidis2013",
+   "id": "garoufalidis-kashaev2017",
    "why_authors": "The byline extracts as 'STA VROS GAROUF ALIDIS AND RINAT KASHAEV'; the parser read the second fragment as the surname, giving family 'ALIDIS' and a reference id of alidis2013. Repair of a visible kerning split, not new information."
   },
   "arxiv-2302.05903v2": {

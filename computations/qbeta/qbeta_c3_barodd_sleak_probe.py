@@ -274,7 +274,11 @@ def main() -> None:
                      expected="1", tolerance="0.5",
                      source="the claim formula's odd part is anchor-blind and "
                             "keeps one sign, which is what excludes it")
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Compares bar-odd S-leak observables across both proton and muon q_0 anchors.",
+        "q0Values": {"proton": mp.nstr(anch["proton"], 50), "muon": mp.nstr(anch["muon"], 50)},
+    })
     print(f"witness -> {out.name}")
 
 

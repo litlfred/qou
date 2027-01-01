@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/conj-three-calibration-inputs",
     "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
     "papers/meqou-standard-model/blocks/prop-self-dual-higgs-real-volume",
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn"
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
   "tags": [

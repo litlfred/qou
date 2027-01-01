@@ -56,6 +56,20 @@
         },
         "reviewed_tree": "9f2f5701c798fbf4c1f0a49fd2225645278db2e1",
         "evidence": "Only change since the last passing reading: the cross-reference for F(y) = -Li_2^q(-y) now points to prop:mtower-product-form, which is proved. The theorem and its Lean are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "3c3e85afe87a",
+          "ts": "73b613a84491"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

@@ -9,12 +9,10 @@ export default proposition({
   label: "prop:hypercharge-glue-witt-class",
   title: "The hypercharge glue as a Witt-class condition is blind to the sign of hypercharge",
   uses: [
-    "meqou-geometry-and-mass:prop:pointed-witt-glue-sign-blindness",
     "conj:sm-hypercharge-invariant",
-    "prop:braid-chirality-blind-to-hypercharge-sign",
+    "meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign",
     "prop:hypercharge-sign-is-bring-orientation",
   ],
-  cites: ["dgno2010", "etingof-gelaki-nikshych-ostrik2015-tensor-categories"],
   lean: {
     ref: "qou:QOU.StandardModel.HyperchargeWitt.hypercharge_glue_witt_class",
   },
