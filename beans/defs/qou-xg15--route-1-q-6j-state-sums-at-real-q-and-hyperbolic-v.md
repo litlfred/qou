@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:59Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-01T14:10:00Z
 parent: qou-geoc
 targets:
     - 'rem:tv-rt-string-net-root-of-unity-only'
@@ -56,3 +56,9 @@ Open after this: whether the paper should state the divergence (a result block w
 - PR https://github.com/litlfred/qou/pull/22400 (DRAFT, as the coordinator asked), head e57fca176abcb82999813e83e28c761a2fad8da6, branch claude/xg15-tv-divergence-proof: docs/audits/2027-01-01-tv-figure-eight-divergence-proof.md (exact Pochhammer identity for T(2m,2m), dominating series p^{j(3j+1)/2}/(p;p)_inf^7, Tannery, limit ((p;p)_inf K(p))^2) and QOU/Transcendental/StateSum/NotSummableOfSubsequence.lean (abstract step, compiles on v4.35.0, axioms propext, Classical.choice, Quot.sound). The identity, the limit and the bound on K(p0) are NOT formalised.
 - Proposed replacement sentence for rem:tv-rt-string-net-root-of-unity-only is in PR 22400's description; it needs the owner's card and a home for the claim (a proposition block, or only "need not converge" with a pointer). Nothing applied.
 - Environment note: this container needed pip install mpmath python-flint (qou_substrate.constants.q_at needs both) and snappy only to read the gluing once (the probe hard-codes the gluing and recomputes the edge classes).
+
+## 2027-01-01 14:10Z
+- PR 22317 (the page, two 6j remarks) MERGED 2027-01-01 ~13:17Z.
+- PR 22374 (probe) ready, merged up with main: head 3df2fa69d63c0fc90dd9df8dbf07858e224d94c1, KG PASS.
+- PR 22400 (proof, draft): head 6133e3f0a1eb2dea58735ff948f17ed530ecc019, KG PASS, strangler clean (16 ratchets). The Lean file was reduced to one analytic statement (not_summable_of_subseq_tendsto) because the per-theorem ratchet of the transcendental zone allows one per module.
+- Waiting on the owner card for the replacement sentence (three options sent 2027-01-01).
