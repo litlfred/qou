@@ -8,7 +8,7 @@ export default conjecture({
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",
     "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
-    "meqou-annexes:lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "meqou-annexes:rem:conway-normal-form",
     "meqou-annexes:rem:calculus-up-to-epsilon",
   ],

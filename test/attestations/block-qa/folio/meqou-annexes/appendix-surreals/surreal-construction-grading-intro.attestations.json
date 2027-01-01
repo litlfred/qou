@@ -474,6 +474,22 @@
         "reviewed_sha": "3e49f58e1fa5d5c2efdf9a964179fd4213f0194e",
         "evidence": "full-block read (agent:q04): no constructions of this category present"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1bb68d4ca5cd",
+          "ts": "f84d00cdfb85"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in q-geometry (PR #22346); mathematical statement and Lean equivalence unchanged."
+      }
     ]
   }
 }

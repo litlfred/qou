@@ -25,7 +25,7 @@ Run: python3 -u computations/qns_levi_lock_scaling_probe.py 2>&1 | tee /tmp/qns_
 """
 from __future__ import annotations
 
-import math
+import math  # float64-ok: exploratory 6-digit q-NS Levi-lock scaling diagnostic (no substrate q0)
 import sys
 from pathlib import Path
 

@@ -1,0 +1,9 @@
+Dressing a state multiplies its mass by $\hbar_q^{-2}$, whatever that mass is. So the law for the dressed state says nothing more than the value of the undressed one, and only a separate assumption can supply that value.
+
+*Item 1.* Apply $m$ to the two equations between classes. A shift multiplies the mass by $p = q^{-1}$, so $m(A) = m(K) + m(B)$ and $2p\,m(A) = p^2 m(A) + m(K)$. Eliminating $m(K)$ gives $(1 - 2p + p^2)\,m(A) = m(B)$, that is, $\hbar_q^2\,m(A) = m(B)$. Since $\hbar_q$ is a unit, $m(A) = m_e\,v\,\hbar_q^{-2}$ and $m(B) = m_e\,v$ are the same equation.
+
+*Item 2.* The assumptions can be met inside $R$ itself. Let $m$ be the identity of $R$ and $s$ multiplication by $p$. Put $B = b$, $A = \hbar_q^{-2}\,b$ and $K = A - B$. Then $2pA = p^2A + K$ is the identity $\hbar_q^2 A = b$ again.
+
+*Item 3.* A mass that is additive and never falls when the volume grows is proportional to the volume: $m_0(x)\,\mathrm{vol}(y) = m_0(y)\,\mathrm{vol}(x)$. If one side were larger, then, $R$ being Archimedean, some multiple $a$ of the difference would exceed $m_0(y)\,\mathrm{vol}(y)$. Choose the integer $b$ with $b\,\mathrm{vol}(y) \le a\,\mathrm{vol}(x) < (b+1)\,\mathrm{vol}(y)$. Monotonicity gives $a\,m_0(x) \le (b+1)\,m_0(y)$, which contradicts the size of that multiple. Exchanging $x$ and $y$ gives the other inequality. Insert $m_0(y) = m_e\,\mathrm{vol}(y)$ and cancel $\mathrm{vol}(y) > 0$, which leaves $m(B) = m_0(x) = m_e\,\mathrm{vol}(x)$. Item 1 finishes.
+
+*Item 4.* The ring masses are too light. From $q^6(q^4+1) - (q^8 + q^4 - q^2 + 1) = (q^2 - 1)(q^8 + q^4 + 1) \ge 0$ we get $\rho \le 1$. From $q > 1$ we get $0 < q^{-1} < 1$, so $0 < \hbar_q^2 < 1$. Hence $\hbar_q^2\,\rho\,m_e \le \hbar_q^2\,m_e < m_e \le v\,m_e$, whereas the law would make the first and last terms equal. $\square$

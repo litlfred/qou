@@ -4,4 +4,4 @@ The $2$–$3$ move replaces two tetrahedra sharing a face by three tetrahedra sh
 
 For the Borromean complement, which is [the union of two regular ideal octahedra](#thm:borromean-complement), splitting each octahedron into four ideal tetrahedra around a diagonal gives an $8$-tetrahedron triangulation. Two such triangulations are connected by $2$–$3$ and $3$–$2$ moves, so an invariant state sum takes the same value on both.
 
-*Forward reference (Chapter 12C).* The pentagon identity at adjacent jet levels is [the proposition on where the pentagon $q$ comes from](#prop:pentagon-uv-commutation).
+*Forward reference (Chapter 12C).* The pentagon identity at adjacent jet levels is [the proposition on where the pentagon $q$ comes from](#meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts).

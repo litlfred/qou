@@ -14,7 +14,7 @@
   "kind": "prose",
   "title": "Heavy-atom worked examples",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-generator-volume-decomposition",
+    "papers/meqou-foundations/blocks/prop-ordered-hecke-word-transfer-factorisation",
     "papers/meqou-empirics/blocks/rem-shell-construction-rules",
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],

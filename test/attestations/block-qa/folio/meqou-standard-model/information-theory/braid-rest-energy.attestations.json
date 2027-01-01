@@ -105,6 +105,23 @@
         "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
         "evidence": "Cold 3-RT remediation check on braid-rest-energy.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against QOU.Core.CategoricalHamiltonianLegendre (canonicalHamiltonian_unit_clock_rest, dirac_lightcone_speed_eq_cq_ring, braidInertialMass) & mass_energy_equivalenc)",
         "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
+      },
+      {
+        "field_hash": {
+          "md": "718eec7e62fa",
+          "ts": "92de426a0277",
+          "lean": "090b8193e7d9",
+          "lean_statement": "3b697bd89c32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session-2027-01-01-ring-mass-order",
+          "version": "v1"
+        },
+        "reviewed_tree": "31c21d4ac9aaaf38ff13f616ae53f71364e38463",
+        "evidence": "braidRestEnergy_eq_holonomyMass_div_sq in QOU/Core/CategoricalHamiltonianLegendre.lean; statement and narrative proof unchanged",
+        "notes": "Only a paragraph after the statement was added (the trace mass falls along the lepton words for q > 1, leptonMass_succ_lt, and N5 reads the measured masses). Statement, narrative proof and Lean theorem are unchanged. Author's own review, not a cold read."
       }
     ]
   }
