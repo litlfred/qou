@@ -29,6 +29,7 @@ export default chapter({
             "borel-partial-resolution-table1-data",
             "borel-partial-resolution-depth-rows",
             "weight-two-dilogarithm-model",
+            "beilinson-cyclotomic-zeta5-span",
             "qou-infra-discharges-goncharov-zeta5",
             "qou-infra-discharges-goncharov-zeta5-table2-data",
             "qou-infra-discharges-goncharov-zeta5-table1-data",
@@ -115,6 +116,7 @@ export default chapter({
       renamedFrom: ["sec:named-surreals-singular"],
       blocks: [
         "intro-relaxing-strict-equalities",
+        "surreal-endpoint-evaluations",
         "bigbang-heatdeath",
         "vacuum-epsilon",
         "casimir-epsilon-vacuum",

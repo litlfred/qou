@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kerr-yang2018",
+  "type": "article-journal",
+  "title": "An explicit basis for the rational higher Chow groups of abelian number fields",
+  "author": [
+    {
+      "family": "Kerr",
+      "given": "Matt"
+    },
+    {
+      "family": "Yang",
+      "given": "Yu"
+    }
+  ],
+  "container-title": "Annals of K-Theory",
+  "volume": "3",
+  "issue": "2",
+  "page": "173",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.2140/akt.2018.3.173",
+  "URL": "https://doi.org/10.2140/akt.2018.3.173",
+  "note": "arXiv:1608.07477. Introduction: by Borel's rank count and the comparison of the Beilinson and Borel regulators (Rapoport; Burgos Gil), Beilinson's elements Xi_b, b in (Z/NZ)^*, span K_{2n-1}^{(n)}(Q(zeta_N)) tensor Q, of rank phi(N)/2 for N >= 3; Theorem 3.6 and Corollary 3.7 give their regulator as Li_n(zeta_N^b). Read on arXiv 2027-01-01."
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neukirch1988",
+  "type": "chapter",
+  "title": "The Beilinson conjecture for algebraic number fields",
+  "author": [
+    {
+      "family": "Neukirch",
+      "given": "Jürgen"
+    }
+  ],
+  "container-title": "Beilinson's Conjectures on Special Values of L-Functions",
+  "editor": [
+    {
+      "family": "Rapoport",
+      "given": "M."
+    },
+    {
+      "family": "Schappacher",
+      "given": "N."
+    },
+    {
+      "family": "Schneider",
+      "given": "P."
+    }
+  ],
+  "collection-title": "Perspectives in Mathematics",
+  "volume": "4",
+  "publisher": "Academic Press",
+  "publisher-place": "Boston",
+  "page": "193-247",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "note": "Expanded account of Beilinson's proof for abelian number fields; its crucial lemma (2.4) was proved by Esnault (K-Theory 3, 1989). Bibliographic details as listed in Kerr-Yang 2018 ([Ne]); not checked against the book (2027-01-01)."
+}

@@ -17,7 +17,7 @@ set_option backward.isDefEq.respectTransparency false
 
 This module advances both [`prop:infinitesimal-relaxations-collapse`](../../../appendix-surreals/infinitesimal-relaxations-collapse.md)
 (`cj52`) and the birthday-free / Conway-birthday algebraic layer of
-[`conj:surreal-limit-transfer`](../../../appendix-surreals/surreal-limit-transfer.md) (`hypr`)
+[`prop:surreal-limit-transfer`](../../../appendix-surreals/surreal-limit-transfer.md) (`hypr`)
 with `0 sorry`, `0` custom axioms, zero `[Field]` / `field_simp` binders, and zero
 `QOU/Transcendental/` or analytic imports, while strictly preserving `AGENTS.md` §3b-tax
 (`0` global instances on `LocalInfinitesimalField` or `SurrealLimitTransfer`):

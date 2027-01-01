@@ -13,13 +13,16 @@ limit statement `aₙ → L` becomes the surreal proximity *equality*
 `IsClose (evalOmega a) (ofReal L)` — equality up to an infinitesimal —
 and on the nose `standardPart (evalOmega a) = L`.
 
-**Epistemic status (primary conjecture, class-axiomatised).**  For the
-concrete surreals such an evaluation exists model-theoretically
-(Robinson ultrapower; Berarducci–Mantova germ evaluation at `ω`), but
-it is not constructible from the abstract `SurrealField` interface
-alone, so it is carried as a content-bearing class with **no
-instance** — the honest open state per AGENTS.md §3b-tax.  No instance
-is fabricated.
+**Epistemic status (interface hypothesis; cited at `𝐍𝐨`).**  For the
+concrete surreals such an evaluation exists: the ultrapower
+`ℝ^ℕ/U` (Łoś) embeds over `ℝ` into `𝐍𝐨` (Conway; Ehrlich), and the
+block `prop:surreal-limit-transfer` cites this (relabelled from a
+conjecture 2027-01-01).  It is not constructible from the abstract
+`SurrealField` interface alone, so here it is carried as a
+content-bearing class.  The instance at `ℝ*` is built
+(`HyperrealTransfer.surrealLimitTransferHyperreal`); the instance at
+`𝐍𝐨` is cited, not built, since `𝐍𝐨` has no field structure in
+Mathlib.  No instance is fabricated.
 
 The payoff is the two *derived* theorems (fully proved from the class
 fields):
@@ -36,7 +39,7 @@ transferred to a single surreal inequality at `ω`, and the archimedean
 inequality between the limits is recovered by the (proved)
 monotonicity of the standard part.
 
-LaTeX label: `conj:surreal-limit-transfer`
+LaTeX label: `prop:surreal-limit-transfer` (formerly `conj:surreal-limit-transfer`)
 
 ## References
 
@@ -158,7 +161,8 @@ fails it in every `K` (`not_isLimitTransfer_zero`), and Robinson's
 (`surrealLimitTransferStatement_of_class` applied to
 `HyperrealTransfer.surrealLimitTransferHyperreal`). The
 intended model is Conway's `𝐍𝐨`, which has no field structure in Mathlib
-yet, so at `𝐍𝐨` the statement stays a conjecture. -/
+yet, so at `𝐍𝐨` the statement is cited (`prop:surreal-limit-transfer`),
+not proved here. -/
 
 /-- The six transfer properties of one ω-evaluation map `ev`. -/
 def IsLimitTransfer (ev : (ℕ → ℝ) → K) : Prop :=

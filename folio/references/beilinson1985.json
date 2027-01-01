@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beilinson1985",
+  "type": "article-journal",
+  "title": "Higher regulators and values of L-functions",
+  "author": [
+    {
+      "family": "Beilinson",
+      "given": "A. A."
+    }
+  ],
+  "container-title": "Journal of Soviet Mathematics",
+  "volume": "30",
+  "page": "2036-2070",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "note": "English translation of Itogi Nauki i Tekhniki, Sovremennye Problemy Matematiki 24 (1984), 181-238. Constructs the cyclotomic elements in K_{2n-1}(Q(mu_N)) tensor Q and computes their regulator as polylogarithm values at roots of unity (§7). Bibliographic details as listed in Kerr-Yang 2018 ([Be1]) and Huber-Wildeshaus 1997 lecture abstract arXiv:1210.2358 ([B1], 7.1.5); not checked against the journal record (2027-01-01)."
+}

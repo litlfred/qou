@@ -15,6 +15,6 @@ $$
 $$
 5. **The Borromean rings.** With $J_N$ the Kashaev invariant of the Borromean rings, the identity holds at every infinite index with $V = 8\,\mathrm{Cl}_2(\pi/2)$, the volume of their complement.
 
-Part 1 lets one replace the limit in the volume conjecture by an evaluation. It does not make the conjecture easier: the two forms are equivalent for each knot. Part 2 says why the evaluation must be made at all infinite indices. This matters for the surreal numbers, where an [evaluation at $\omega$](#conj:surreal-limit-transfer) gives one value for each sequence: it computes a limit that is known to exist, but it cannot show that a limit exists. Part 3 shows that for a knot of positive volume the values $J_N$ are not given by a polynomial in $N$.
+Part 1 lets one replace the limit in the volume conjecture by an evaluation. It does not make the conjecture easier: the two forms are equivalent for each knot. Part 2 says why the evaluation must be made at all infinite indices. This matters for the surreal numbers, where an [evaluation at $\omega$](#prop:surreal-limit-transfer) gives one value for each sequence: it computes a limit that is known to exist, but it cannot show that a limit exists. Part 3 shows that for a knot of positive volume the values $J_N$ are not given by a polynomial in $N$.
 
 In part 4 the leading term $3\pi\log N/N$ of the difference decides how fast the limit can be reached numerically. Extrapolating as if the error were a multiple of $1/N$ leaves an error close to $3\pi\log 2/N$.

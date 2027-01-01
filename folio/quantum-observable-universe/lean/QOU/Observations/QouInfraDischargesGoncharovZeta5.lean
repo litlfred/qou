@@ -6,12 +6,15 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 # QOU.AppendixSurreals.QouInfraDischargesGoncharovZeta5 — conjecture carrier
 
 **§3b-cond class axiomatisation** for content block
-[`conj:qou-infra-discharges-goncharov-zeta5`](../../../appendix-surreals/qou-infra-discharges-goncharov-zeta5.md):
+[`def:qou-infra-discharges-goncharov-zeta5`](../../../appendix-surreals/qou-infra-discharges-goncharov-zeta5.md):
 *QOU's Hecke-NF + Bring-`S₅` infrastructure discharges Goncharov's depth-3
 conjecture at `F = ℚ(ζ₅)`*.
 
-Primary conjecture carrier with **no instance** — the honest open state per
-AGENTS.md §3b-tax.
+Carrier with **no instance**. Since 2027-01-01 the block is a research
+programme (`def:`), formerly `conj:`. At `V = K₅(ℚ(ζ₅)) ⊗ ℚ` with `li3` the
+Beilinson cyclotomic elements, an instance is Beilinson's theorem, cited in
+`prop:beilinson-cyclotomic-zeta5-span` and not built here. At `V = 𝒫₃/𝒫₂`
+with the numbers `Li₃(ζ₅ᵏ)` it is a transcendence statement, open.
 
 ## What changed (bean `qou-ffwk`)
 
@@ -77,7 +80,7 @@ universe v
 /-- **Goncharov's depth-3 conjecture at `ℚ(ζ₅)`, in the block's reduced form.**
 
 See
-[`conj:qou-infra-discharges-goncharov-zeta5`](../../../appendix-surreals/qou-infra-discharges-goncharov-zeta5.md).
+[`def:qou-infra-discharges-goncharov-zeta5`](../../../appendix-surreals/qou-infra-discharges-goncharov-zeta5.md).
 
 Parameters are the caller's data:
 

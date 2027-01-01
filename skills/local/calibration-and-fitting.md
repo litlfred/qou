@@ -432,7 +432,7 @@ derived-value statement may additionally be recorded as the surreal
 equality `$X = Y + \delta$` with the remainder's leading order
 `$\mathrm{ord}_\omega(\delta)$` noted, per the blow-up calculus
 (`def:surreal-blowup-calculus`) and the surreal-limit-transfer block
-(`conj:surreal-limit-transfer`). This is bookkeeping, not new
+(`prop:surreal-limit-transfer`). This is bookkeeping, not new
 mathematics (all surreal narrowings are Language-tier per the
 2026-06-08 transcendental-surreal narrowing ledger); it never replaces
 the mandatory `$\approx$` in archimedean prose, and it must not be

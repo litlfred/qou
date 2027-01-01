@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/conj-surreal-limit-transfer",
+  "@id": "papers/meqou-annexes/blocks/prop-surreal-limit-transfer",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:surreal-limit-transfer",
-  "kind": "conjecture",
+  "label": "prop:surreal-limit-transfer",
+  "kind": "proposition",
   "title": "Surreal limit transfer: limits as standard-part equalities via an $\\omega$-evaluation",
   "uses": [
     "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
@@ -20,7 +20,10 @@
   "cites": [
     "references/berarducci-mantova2019",
     "references/robinson1966",
-    "references/berarducci-mantova2018"
+    "references/berarducci-mantova2018",
+    "references/conway1976",
+    "references/ehrlich2012",
+    "references/goldblatt1998"
   ],
   "tags": [
     "archimedean-bridge",
@@ -29,7 +32,8 @@
     "nonstandard-analysis",
     "limits",
     "inequality-to-equality",
-    "archimedean"
+    "archimedean",
+    "cited-theorem"
   ],
   "leanRef": "qou:QOU.AppendixSurreals.SurrealLimitTransfer",
   "text": "surreal-limit-transfer.md",

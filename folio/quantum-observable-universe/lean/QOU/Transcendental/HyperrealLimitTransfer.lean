@@ -1,5 +1,5 @@
 /-
-  `conj:surreal-limit-transfer` at the hyperreals — what discharges, and what the
+  `prop:surreal-limit-transfer` (formerly `conj:`) at the hyperreals — what discharges, and what the
   attempt to discharge it reveals about `SurrealField` itself.
 
   Bean `qou-hypr`.  Reads on from bean `qou-thmb`.
@@ -37,7 +37,7 @@
     through one hyperreal inequality at `ω`.
 
   These are `SurrealField`-free, `birthday`-free, and instance-free.  If you want
-  the mathematics of `conj:surreal-limit-transfer`, it is §1 and it is proved.
+  the mathematics of `prop:surreal-limit-transfer`, it is §1 and it is proved.
 
   ═══ THE PART THAT IS A DEFECT REPORT (§2) ═══
 
