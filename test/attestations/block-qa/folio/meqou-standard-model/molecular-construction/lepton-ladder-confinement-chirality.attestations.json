@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/knots-particles-confinement/lepton-ladder-confinement-chirality",
-    "path": "folio/meqou-standard-model/knots-particles-confinement/lepton-ladder-confinement-chirality"
+    "id": "folio/meqou-standard-model/molecular-construction/lepton-ladder-confinement-chirality",
+    "path": "folio/meqou-standard-model/molecular-construction/lepton-ladder-confinement-chirality"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
