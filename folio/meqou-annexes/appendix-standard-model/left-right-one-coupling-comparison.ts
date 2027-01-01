@@ -10,7 +10,7 @@ export default remark({
     "thm:weinberg-rg-and-strange-meson-channel",
     "ident:two-stage-weinberg-chiral-threshold-rg",
     "rem:weinberg-rg-and-strange-meson-channel-comparison",
-    "conj:wz-carrier-fibre-surface-mass",
+    "def:wz-carrier-fibre-surface-mass",
   ],
   cites: ["pdg2024", "chamseddine-connes-1997"],
   computation: {

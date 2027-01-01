@@ -67,12 +67,12 @@
     "family-a-gap",
     "borromean"
   ],
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "scriptFile": "per_knot_density_borromean_q_locality_probe.py",
-  "scriptHash": "d2fb5d117ba2",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptHash": "9993406d9511",
+  "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "engine": "python",
-  "computedAt": "2026-12-16T00:55:15.452117+00:00",
+  "computedAt": "2027-01-01T22:54:12.256971+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

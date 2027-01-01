@@ -93,7 +93,7 @@ def main() -> int:
     for rank, (part, y, chi, c) in enumerate(contributions_evaluated[:10], 1):
         frac = abs(c) / abs(partial_tr_M) if partial_tr_M != 0 else mp.mpf(0)
         print(f"{rank:>4d}  {str(list(part)):>20s}  {d_by_part[part]:>5d}  "
-              f"{mp.nstr(y, 6):>14s}  {mp.nstr(chi, 6):>13s}  {mp.nstr(c, 6):>14s}  {float(frac)*100:>9.4f}%")
+              f"{mp.nstr(y, 6):>14s}  {mp.nstr(chi, 6):>13s}  {mp.nstr(c, 6):>14s}  {mp.nstr(frac * 100, 6):>9s}%")
 
     # Specifically check the PSD-dominant pair (4,4,4) and (3,3,3,3)
     print("\n=== PSD-dominant pair: (4,4,4) and (3,3,3,3) ===")
@@ -113,13 +113,13 @@ def main() -> int:
                     break
             frac = abs(c) / abs(partial_tr_M)
             print(f"  λ = {part}: y = {mp.nstr(y, 6)}, χ = {mp.nstr(chi, 6)}, "
-                  f"y·χ = {mp.nstr(c, 6)}, |c|/|tr_M_partial| = {float(frac)*100:.6f}%, "
+                  f"y·χ = {mp.nstr(c, 6)}, |c|/|tr_M_partial| = {mp.nstr(frac * 100, 8)}%, "
                   f"rank-by-|contrib| = {pair_rank.get(part, 'N/A')}/{len(contributions_evaluated)}, "
                   f"min_eig = {min_eig_by_part[part]:+.4e}")
 
     print(f"\n  Pair contribution sum (4,4,4)+(3,3,3,3) = {mp.nstr(pair_total, 8)}")
     pair_frac = abs(pair_total) / abs(partial_tr_M)
-    print(f"  |pair sum| / |tr_M_partial|              = {float(pair_frac)*100:.6f}%")
+    print(f"  |pair sum| / |tr_M_partial|              = {mp.nstr(pair_frac * 100, 8)}%")
 
     # Mass interpretation (m_e · A · 8G · tr_M formula from alpha_k_jones_markov_h12)
     print("\n=== Mass interpretation ===")
@@ -163,7 +163,7 @@ def main() -> int:
             "y_lambda": mp.nstr(y, 30),
             "chi_lambda": mp.nstr(chi, 30),
             "contribution": mp.nstr(c, 30),
-            "abs_contribution_frac_of_partial_tr_M": float(abs(c) / abs(partial_tr_M)),
+            "abs_contribution_frac_of_partial_tr_M": float(abs(c) / abs(partial_tr_M)),  # float64-ok: frozen witness JSON float field (zero-drift)
             "min_eig": min_eig_by_part.get(p),
         }
         for rank, (p, y, chi, c) in enumerate(contributions_evaluated[:10], 1)
@@ -181,7 +181,7 @@ def main() -> int:
                 "y_lambda": mp.nstr(y, 30),
                 "chi_lambda": mp.nstr(chi, 30),
                 "contribution": mp.nstr(c, 30),
-                "abs_contribution_frac_of_partial_tr_M": float(abs(c) / abs(partial_tr_M)),
+                "abs_contribution_frac_of_partial_tr_M": float(abs(c) / abs(partial_tr_M)),  # float64-ok: frozen witness JSON float field (zero-drift)
                 "rank_by_abs_contrib": pair_rank.get(part),
                 "min_eig": min_eig_by_part[part],
             })
@@ -192,17 +192,18 @@ def main() -> int:
         "contrib_4_4_4_MeV": mp.nstr(factor * y_by_part[(4,4,4)] * chi_by_part[(4,4,4)], 30),
         "contrib_3_3_3_3_MeV": mp.nstr(factor * y_by_part[(3,3,3,3)] * chi_by_part[(3,3,3,3)], 30),
         "pair_contribution_MeV": mp.nstr(factor * pair_total, 30),
-        "AME_B_4He_MeV": float(AME_B_HE4_MEV_VALIDATION),
+        "AME_B_4He_MeV": float(AME_B_HE4_MEV_VALIDATION),  # float64-ok: frozen witness JSON float field (zero-drift)
     })
 
     # Falsification assertion: if PSD-dominant pair contributes < 1% of
     # |tr_M|, PSD-dominance ≠ trace-dominance.
+    from decimal import Decimal
     out.add_assertion(
         name="psd_dominant_pair_contributes_under_1pct_of_trace",
-        computed=str(int(float(pair_frac) < 0.01)),
+        computed=str(int(pair_frac < mp.mpf("0.01"))),
         expected="1",
         tolerance=0,
-        source=f"|y_(4,4,4)·χ_(4,4,4) + y_(3,3,3,3)·χ_(3,3,3,3)| / |tr_M_partial| = {float(pair_frac):.6f}",
+        source=f"|y_(4,4,4)·χ_(4,4,4) + y_(3,3,3,3)·χ_(3,3,3,3)| / |tr_M_partial| = {Decimal(mp.nstr(pair_frac, 30)):.6f}",
     )
 
     out.add_caveat(
@@ -215,7 +216,10 @@ def main() -> int:
         "trace-largest contributors is robust."
     )
 
-    out_path = out.save()
+    out_path = out.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "projects 4He Markov-trace binding onto dominant Wedderburn blocks using proton-pinned y-lambda and atom-chi witnesses",
+    })
     print(f"\nWitness: {out_path}")
     return 0
 

@@ -45,9 +45,10 @@ shapes solve the two rows (`layered_rows`), so `2[θ] + 2[ε] ∈ B(F)`
 ## Scope
 
 Pre-Archimedean: no `ℝ`, `ℂ`, limit or regulator. The regulator is applied in
-`QOU.Transcendental.MassTheory.FiveTwoShapeRegulator`, as the last step. That the three
-tetrahedra of shape `y` and the layered four form ideal triangulations of `S³ ∖ 5₂` is
-cited (Thurston; the probe behind `FiveTwoGluingFromFareyWord`), not formalised.
+`QOU.Transcendental.MassTheory.FiveTwoShapeRegulator`, as the last step. That three
+tetrahedra of shape `y` form the complement `S³ ∖ 5₂`, and that every complete structure on them
+has this shape, is proved in `QOU/Transcendental/FiveTwoComplement/BlochClass.lean`
+(`fiveTwo_blochClass`).
 How `2[θ] + 2[ε]` and `3[y]` compare in `P(F)` (both are Bloch classes of `S³ ∖ 5₂`) is not
 decided here.
 

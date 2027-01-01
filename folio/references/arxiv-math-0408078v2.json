@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-math-0408078v2",
+  "type": "article",
+  "title": "A basis for the full Homfly skein of the annulus",
+  "author": [
+    {
+      "family": "Hadji",
+      "given": "Richard J."
+    },
+    {
+      "family": "Morton",
+      "given": "Hugh R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "number": "arXiv:math/0408078",
+  "URL": "https://arxiv.org/abs/math/0408078",
+  "note": "Checked against the arXiv API (arXiv:math/0408078) on 2026-12-27: title, authors and year. arXiv records the journal version Math. Proc. Cambridge Philos. Soc. 141 (2006) 81-100. Ingested in library/."
+}

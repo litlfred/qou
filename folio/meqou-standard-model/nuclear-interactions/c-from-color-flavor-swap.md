@@ -29,7 +29,7 @@ The proposition relies on the color-sheet flavor structure posited in the conjec
 
 1. **C is well-defined.** The flavor-content map $(F_1, F_2) \mapsto (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) = W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
 2. **C is an involution.** Each color sheet flips back to its original flavor under two applications.
-3. **CPT factors on traces.** For the Markov trace, $\mathrm{tr} \circ \overline{(\cdot)} = \mathrm{tr} \circ (C \circ P \circ T)$: $C$ acts on colour-sheet labels only, so it fixes $H_n(q)$, and word reversal $T$ preserves the Markov trace, so on traces the composite is the mirror $P$, which is the bar-involution of [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/braids-and-knots/bar-involution.md). This item holds without any conjecture; items 1 and 2 are the conjectural content.
+3. **CPT factors on traces.** For the Markov trace, $\mathrm{tr} \circ \overline{(\cdot)} = \mathrm{tr} \circ (C \circ P \circ T)$: $C$ acts on colour-sheet labels only, so it fixes $H_n(q)$, and word reversal $T$ preserves the Markov trace, so on traces the composite is the mirror $P$, which is the bar-involution of [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/quantum-observable-universes/bar-involution.md). This item holds without any conjecture; items 1 and 2 are the conjectural content.
 
 When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. On Markov traces the CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order.
 
@@ -56,4 +56,4 @@ The statement is conjectural only for as long as [Inter-nucleon Hecke channel as
 **Cross-references**
 
 - Upstream class: [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#def:inter-nucleon-channel-color-tube)
-- [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/braids-and-knots/bar-involution.md)—the bar-involution = CPT composite identification on Markov traces
+- [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/quantum-observable-universes/bar-involution.md)—the bar-involution = CPT composite identification on Markov traces

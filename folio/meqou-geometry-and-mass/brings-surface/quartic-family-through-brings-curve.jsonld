@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-quartic-family-through-brings-curve",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quartic-family-through-brings-curve",
+  "kind": "proposition",
+  "title": "A family of curves through Bring's curve, from quartic polynomials",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-quartic-family-through-brings-curve"
+  ],
+  "cites": [
+    "references/braden-disney-hogg-2022",
+    "references/riera-rodriguez-1992"
+  ],
+  "tags": [
+    "bring",
+    "elliptic-curve",
+    "family-of-curves",
+    "j-invariant"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BringS4LegendreFamily.bring_jE",
+  "text": "quartic-family-through-brings-curve.md",
+  "provenance": "authored"
+}

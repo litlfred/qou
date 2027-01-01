@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-weak-axial-cabibbo-consequences",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weak-axial-cabibbo-consequences",
+  "kind": "proposition",
+  "title": "The axial and Cabibbo values imply the skein excess, two-generation unitarity and a $q$-free sum rule",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-weak-axial-cabibbo-consequences"
+  ],
+  "tags": [
+    "weak-interaction",
+    "axial-coupling",
+    "cabibbo"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeakAxialCabibboCayleyStructure.q_free_sum_rule",
+  "text": "weak-axial-cabibbo-consequences.md",
+  "provenance": "authored"
+}

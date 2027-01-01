@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/equipartition-not-from-symmetry",
+    "path": "folio/meqou-empirics/observations/equipartition-not-from-symmetry"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "519016313ffe",
+          "ts": "bbaec233d75b",
+          "lean": "a1d5b8aa618a",
+          "lean_statement": "76dc597f0389"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-assumptions-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "15b1407f43b8cdfa1258e697df7536ab6b8724fe",
+        "evidence": "Items 1-3 of the .md match the three conjuncts of symmetry_does_not_give_equipartition; scale is T_ab, S and D as in the .md, and IsDomain with CharZero is an integral domain of characteristic 0. The prf text derives the same identities; for D it uses squared differences, the Lean expands. Compiled on Lean 4.35, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Reviewed by the authoring agent, not by a cold reader."
+      }
+    ]
+  }
+}

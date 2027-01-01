@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kondev2021-nubase2020",
+  "type": "article-journal",
+  "title": "The NUBASE2020 evaluation of nuclear physics properties",
+  "author": [
+    {
+      "family": "Kondev",
+      "given": "F.G."
+    },
+    {
+      "family": "Wang",
+      "given": "M."
+    },
+    {
+      "family": "Huang",
+      "given": "W.J."
+    },
+    {
+      "family": "Naimi",
+      "given": "S."
+    },
+    {
+      "family": "Audi",
+      "given": "G."
+    }
+  ],
+  "container-title": "Chinese Physics C",
+  "volume": "45",
+  "issue": "3",
+  "page": "030001",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1088/1674-1137/abddae",
+  "note": "Checked against Crossref (doi:10.1088/1674-1137/abddae) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

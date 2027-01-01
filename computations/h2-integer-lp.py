@@ -19,7 +19,6 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
 import itertools
 import sys
 from pathlib import Path
@@ -140,14 +139,14 @@ nf_H = nf_proton[:]
 # electron Hopf-linked via σ₁⁻¹ (pe attraction)
 nf_H = hecke_mul(nf_H, 1, -h, 1)  # pe crossing
 tr_H = nf_markov_trace(nf_H)
-Phi_H = mp.log(abs(tr_H)) if abs(tr_H) > 1e-300 else float('inf')
+Phi_H = mp.log(abs(tr_H)) if abs(tr_H) > 1e-300 else mp.inf
 
 print("§3. H atom = proton × pe crossing")
 print(f"  NF(H) = [{', '.join(f'{v:+.6f}' for v in nf_H)}]")
 print(f"  tr_M(H) = {tr_H:.10f}")
-print(f"  Φ₁(H) = ln|tr_M| = {float(Phi_H):.10f}")
+print(f"  Φ₁(H) = ln|tr_M| = {mp.nstr(Phi_H, 12)}")
 Phi_2H = 2 * Phi_H
-print(f"  Φ₁(2H separated) = {float(Phi_2H):.10f}")
+print(f"  Φ₁(2H separated) = {mp.nstr(Phi_2H, 12)}")
 print()
 
 # ══════════════════════════════════════════════════════════════
@@ -219,7 +218,7 @@ def compute_H2_binding(ops_sequence):
 
     tr_mol = nf_markov_trace(nf_mol)
     if abs(tr_mol) < 1e-300:
-        return float('inf'), 0.0, nf_mol
+        return mp.inf, 0.0, nf_mol
 
     Phi_mol = mp.log(abs(tr_mol))
     binding = Phi_2H - Phi_mol
@@ -236,7 +235,7 @@ for name, gen, c, d in OPS:
     Phi, bind, nf = compute_H2_binding([(name, gen, c, d)])
     E = bind * E_mol
     marker = " ←" if bind > 0 else ""
-    print(f"  {name:>8} {nf_markov_trace(nf):>14.8f} {float(Phi):>12.6f} {float(bind):>10.6f} {float(E):>10.4f}{marker}")
+    print(f"  {name:>8} {nf_markov_trace(nf):>14.8f} {mp.nstr(Phi, 8):>12} {mp.nstr(bind, 8):>10} {mp.nstr(E, 6):>10}{marker}")
     results_1.append((name, Phi, bind, E))
 
 # ── Two crossings ─────────────────────────────────────────────
@@ -255,7 +254,7 @@ for (n1, g1, c1, d1), (n2, g2, c2, d2) in itertools.product(OPS, repeat=2):
 results_2.sort(key=lambda r: -r[2])  # sort by binding descending
 for label, Phi, bind, E in results_2[:10]:  # top 10
     marker = " ← BEST" if bind == results_2[0][2] else ""
-    print(f"  {label:>16} {float(Phi):>12.6f} {float(bind):>10.6f} {float(E):>10.4f}{marker}")
+    print(f"  {label:>16} {mp.nstr(Phi, 8):>12} {mp.nstr(bind, 8):>10} {mp.nstr(E, 6):>10}{marker}")
 print(f"  ... ({len(results_2)} total combinations)")
 
 # ── Three crossings ────────────────────────────────────────────
@@ -273,7 +272,7 @@ results_3.sort(key=lambda r: -r[2])
 print(f"  {'Ops':>24} {'Φ₁(H₂)':>12} {'binding':>10} {'E(eV)':>10}")
 print("  " + "-" * 60)
 for label, Phi, bind, E in results_3[:10]:
-    print(f"  {label:>24} {float(Phi):>12.6f} {float(bind):>10.6f} {float(E):>10.4f}")
+    print(f"  {label:>24} {mp.nstr(Phi, 8):>12} {mp.nstr(bind, 8):>10} {mp.nstr(E, 6):>10}")
 print(f"  ... ({len(results_3)} total)")
 
 # ── Four crossings ─────────────────────────────────────────────
@@ -291,7 +290,7 @@ results_4.sort(key=lambda r: -r[2])
 print(f"  {'Ops':>32} {'Φ₁(H₂)':>12} {'binding':>10} {'E(eV)':>10}")
 print("  " + "-" * 68)
 for label, Phi, bind, E in results_4[:10]:
-    print(f"  {label:>32} {float(Phi):>12.6f} {float(bind):>10.6f} {float(E):>10.4f}")
+    print(f"  {label:>32} {mp.nstr(Phi, 8):>12} {mp.nstr(bind, 8):>10} {mp.nstr(E, 6):>10}")
 print(f"  ... ({len(results_4)} total)")
 
 # ══════════════════════════════════════════════════════════════
@@ -314,7 +313,7 @@ obs = _NI.D0_H2_EV
 for n, best in [(1, best_1), (2, best_2), (3, best_3), (4, best_4)]:
     label, Phi, bind, E = best
     ratio = E / obs if obs > 0 else 0
-    print(f"  {n:>3} {label:>32} {float(bind):>10.6f} {float(E):>10.4f} {float(ratio):>7.3f}x")
+    print(f"  {n:>3} {label:>32} {mp.nstr(bind, 8):>10} {mp.nstr(E, 6):>10} {mp.nstr(ratio, 5):>7}x")
 
 print()
 print(f"  Observed D₀(H₂) = {obs} eV")
@@ -352,7 +351,6 @@ print()
 # "max over π" is a trivial LP; we still route through the canonical
 # entry point per AGENTS.md §LP/SDP duals, and cross-check against
 # the direct enumeration.)
-import numpy as np
 from lp_dual_solver import solve_operator_selection_lp
 
 print()
@@ -385,11 +383,11 @@ with mp.workdps(70):
     LN_COV_m = mp.log(abs(V_cov_m))
     LN_DRESSED_m = mp.log(abs(V_dressed_m))
 
-V_cov = float(V_cov_m)
-V_dressed = float(V_dressed_m)
-Phi_H_md = float(Phi_H_md_m)
-Phi_sep_md = float(Phi_sep_md_m)
-Phi_sep_markov = float(Phi_sep_markov_m)
+V_cov = float(V_cov_m)  # float64-ok: frozen witness JSON float; 50-digit companion emitted alongside (zero-drift)
+V_dressed = float(V_dressed_m)  # float64-ok: frozen witness JSON float; 50-digit companion emitted alongside (zero-drift)
+Phi_H_md = float(Phi_H_md_m)  # float64-ok: frozen witness JSON float; 50-digit companion emitted alongside (zero-drift)
+Phi_sep_md = float(Phi_sep_md_m)  # float64-ok: frozen witness JSON float; 50-digit companion emitted alongside (zero-drift)
+Phi_sep_markov = float(Phi_sep_markov_m)  # float64-ok: frozen witness JSON float; 50-digit companion emitted alongside (zero-drift)
 
 strands = [("p", 1), ("e", 1), ("p", 2), ("e", 2)]
 
@@ -412,7 +410,7 @@ for perm in itertools.permutations(strands):
 
 names = [name for name, _ in orderings_m]
 phis_m = [phi for _, phi in orderings_m]
-phis = [float(p) for p in phis_m]
+phis = [float(p) for p in phis_m]  # float64-ok: frozen witness JSON float list; 50-digit LP inputs used (zero-drift)
 orderings = list(zip(names, phis))
 n_ord = len(orderings)
 
@@ -435,19 +433,19 @@ with mp.workdps(70):
                 else [_mpf(s) for s in lp.y_star])  # Φ₁(π) − Φ₁(π*) ≥ 0
     duality_gap_m = abs(y_cov_primal_m - y_cov_dual_m)
     y_cov_markov_m = Phi_sep_markov_m - min(phis_m)
-y_cov_dual = float(y_cov_dual_m)
-y_cov_primal = float(y_cov_primal_m)
-slacks = [float(s) for s in slacks_m]
+y_cov_dual = float(y_cov_dual_m)  # float64-ok: frozen witness JSON float; 50-digit y0_star_str emitted alongside (zero-drift)
+y_cov_primal = float(y_cov_primal_m)  # float64-ok: frozen witness JSON float; 50-digit primal_obj_str emitted alongside (zero-drift)
+slacks = [float(s) for s in slacks_m]  # float64-ok: frozen witness JSON float list; 50-digit y_star_str emitted alongside (zero-drift)
 # Tight constraints of the .md's dual = orderings achieving the ground
 # state (zero slack). NB the solver's own active_set is the complement
 # (indices whose x_π ≥ 0 constraint is pinned with positive price).
 active_idx = [i for i, s in enumerate(slacks) if s <= DUAL_TOL]
 active_names = [names[i] for i in active_idx]
-duality_gap = float(duality_gap_m)
-y_cov_markov = float(y_cov_markov_m)
+duality_gap = float(duality_gap_m)  # float64-ok: frozen witness JSON float; 50-digit duality_gap_str emitted alongside (zero-drift)
+y_cov_markov = float(y_cov_markov_m)  # float64-ok: frozen witness JSON float (zero-drift)
 
-print(f"  feasible orderings: {n_ord} (of {math.factorial(4)} permutations)")
-print(f"  V̂_cov = z = {float(V_cov):.10f},  V̂_dressed = z·a₅+b₅ = {float(V_dressed):.10f}")
+print(f"  feasible orderings: {n_ord} (of 24 permutations)")
+print(f"  V̂_cov = z = {mp.nstr(V_cov_m, 12)},  V̂_dressed = z·a₅+b₅ = {mp.nstr(V_dressed_m, 12)}")
 print(f"  Φ₁^H (md formula)      = {Phi_H_md:.10f}   (md quotes ≈ −1.406)")
 print(f"  Φ₁^sep (md formula)    = {Phi_sep_md:.10f}   (md quotes ≈ −2.812)")
 print(f"  Φ₁^sep (Markov-consistent) = {Phi_sep_markov:.10f}")
@@ -465,6 +463,8 @@ print(f"  y_cov* (Markov-consistent Φ_sep) = {y_cov_markov:.10f}"
 # §7. Witness
 # ══════════════════════════════════════════════════════════════
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(70)
 w = WitnessBuilder("h2-integer-lp", engine="python")
 w.set_description(
     "H₂ molecular binding from integer LP. Scans all inter-atomic "
@@ -475,19 +475,19 @@ w.set_content_block("prop:h2-lp-dual-binding")
 
 w.add_parameter("q", q0)
 w.add_parameter("E_mol_eV", E_mol)
-w.add_parameter("Phi_H_isolated", float(Phi_H))
+w.add_parameter("Phi_H_isolated", float(Phi_H))  # float64-ok: frozen witness JSON float parameter (zero-drift)
 
-w.add_data("best_1_crossing", {"ops": best_1[0], "binding": float(best_1[2]), "E_eV": float(best_1[3])})
-w.add_data("best_2_crossings", {"ops": best_2[0], "binding": float(best_2[2]), "E_eV": float(best_2[3])})
-w.add_data("best_3_crossings", {"ops": best_3[0], "binding": float(best_3[2]), "E_eV": float(best_3[3])})
-w.add_data("best_4_crossings", {"ops": best_4[0], "binding": float(best_4[2]), "E_eV": float(best_4[3])})
+w.add_data("best_1_crossing", {"ops": best_1[0], "binding": float(best_1[2]), "E_eV": float(best_1[3])})  # float64-ok: frozen witness JSON floats (zero-drift)
+w.add_data("best_2_crossings", {"ops": best_2[0], "binding": float(best_2[2]), "E_eV": float(best_2[3])})  # float64-ok: frozen witness JSON floats (zero-drift)
+w.add_data("best_3_crossings", {"ops": best_3[0], "binding": float(best_3[2]), "E_eV": float(best_3[3])})  # float64-ok: frozen witness JSON floats (zero-drift)
+w.add_data("best_4_crossings", {"ops": best_4[0], "binding": float(best_4[2]), "E_eV": float(best_4[3])})  # float64-ok: frozen witness JSON floats (zero-drift)
 
 # Find which one is closest to observed
 all_best = [best_1, best_2, best_3, best_4]
 closest = min(all_best, key=lambda b: abs(b[3] - obs))
 w.add_data("closest_to_observed", {
-    "ops": closest[0], "E_eV": float(closest[3]),
-    "error_pct": float((closest[3]/obs - 1)*100),
+    "ops": closest[0], "E_eV": float(closest[3]),  # float64-ok: frozen witness JSON float (zero-drift)
+    "error_pct": float((closest[3]/obs - 1)*100),  # float64-ok: frozen witness JSON float (zero-drift)
 })
 
 w.add_assertion(
@@ -504,12 +504,12 @@ w.add_assertion(
 # primal_obj / dual_obj are y_cov* computed via the two independent
 # routes (direct enumeration vs the canonical solve_operator_selection_lp
 # occupancy LP); strong duality ⇒ duality_gap ≈ 0.
-w.add_data("y0_star", float(y_cov_dual))
+w.add_data("y0_star", y_cov_dual)
 w.add_data("y_star", slacks)
 w.add_data("active_set", active_idx)
-w.add_data("primal_obj", float(y_cov_primal))
-w.add_data("dual_obj", float(y_cov_dual))
-w.add_data("duality_gap", float(duality_gap))
+w.add_data("primal_obj", y_cov_primal)
+w.add_data("dual_obj", y_cov_dual)
+w.add_data("duality_gap", duality_gap)
 # 50-digit companions of the six fields above (bean qou-f7af).
 w.add_data("y0_star_str", mp.nstr(y_cov_dual_m, 50))
 w.add_data("y_star_str", [mp.nstr(x, 50) for x in slacks_m])
@@ -518,15 +518,15 @@ w.add_data("dual_obj_str", mp.nstr(y_cov_dual_m, 50))
 w.add_data("duality_gap_str", mp.nstr(duality_gap_m, 50))
 w.add_data("lp_dual_orderings", {
     "orderings": names,
-    "phi1": [float(p) for p in phis],
+    "phi1": list(phis),
     "active_orderings": active_names,
-    "phi_H_md_formula": float(Phi_H_md),
-    "phi_sep_md_formula": float(Phi_sep_md),
-    "phi_sep_markov_consistent": float(Phi_sep_markov),
-    "y_cov_star_md_phi_sep": float(y_cov_dual),
-    "y_cov_star_md_phi_sep_eV": float(y_cov_dual * E_mol),
-    "y_cov_star_markov_consistent": float(y_cov_markov),
-    "y_cov_star_markov_consistent_eV": float(y_cov_markov * E_mol),
+    "phi_H_md_formula": Phi_H_md,
+    "phi_sep_md_formula": Phi_sep_md,
+    "phi_sep_markov_consistent": Phi_sep_markov,
+    "y_cov_star_md_phi_sep": y_cov_dual,
+    "y_cov_star_md_phi_sep_eV": y_cov_dual * E_mol,
+    "y_cov_star_markov_consistent": y_cov_markov,
+    "y_cov_star_markov_consistent_eV": y_cov_markov * E_mol,
     "solver_result": lp.to_dict(),
     "note": (
         "y0_star/primal_obj/dual_obj use the .md's literal Φ₁^sep "

@@ -149,9 +149,9 @@ import _path_bridge  # noqa: F401,E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: HiGHS float64 LP comparison for A4
 import sympy as sp  # noqa: E402
-from scipy.optimize import linprog  # noqa: E402
+from scipy.optimize import linprog  # noqa: E402  # float64-ok: HiGHS float64 LP comparison for A4
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 
@@ -277,13 +277,15 @@ def main() -> int:
     expected = _hm_mp(list(ONE), mp.mpf(1), D_PN, 0, h)
     max_diff = max(abs(K_D[i] - expected[i]) for i in range(6))
     ok = bool(max_diff < mp.mpf("1e-60"))
+    from decimal import Decimal as _Dec
+    _df = lambda v: _Dec(mp.nstr(mp.mpf(v), 18))
     print("\n  1. K = M_P^-1 . atom, validated where it is known independently")
-    print(f"     K(2H)    = {[round(float(v), 9) for v in K_D]}")
-    print(f"     sigma_0 + D_PN.1 = {[round(float(v), 9) for v in expected]}")
+    print(f"     K(2H)    = {[round(_df(v), 9) for v in K_D]}")
+    print(f"     sigma_0 + D_PN.1 = {[round(_df(v), 9) for v in expected]}")
     print(f"\n  A1  K(2H) IS the single colour-weighted pn letter ........ "
           f"{'PASS' if ok else 'FAIL'}")
     assertions.append(("K_at_A2_is_the_single_pn_letter", ok,
-                       f"max diff {float(max_diff):.2e}"))
+                       f"max diff {_df(max_diff):.2e}"))
 
     # ── A2. The exact interval where K leaves the positive sector ─────
     dpn, numer, sextic, q_c = dpn_sign_interval()
@@ -295,13 +297,13 @@ def main() -> int:
     q0 = Q0_MP
     ok = bool(q_c_mp is not None and q_c_mp > q0
               and abs(K_D[0] - D_PN) < mp.mpf("1e-60"))
-    print(f"     q_0 = {float(q0):.16f};  q_0/q_c = {float(q0 / q_c_mp):.10f}")
+    print(f"     q_0 = {_df(q0):.16f};  q_0/q_c = {_df(q0 / q_c_mp):.10f}")
     print(f"\n  A2  D_PN < 0 exactly on 1 < q < q_c, and q_0 is inside ... "
           f"{'PASS' if ok else 'FAIL'}")
     print("      => K(2H) lies OUTSIDE the positive sector precisely there.")
     print("      (An earlier draft said 'for all q > 1'. False — hence q_c.)")
     assertions.append(("K_leaves_positive_sector_exactly_on_1_to_qc", ok,
-                       f"q_c = {q_c}; q_0/q_c = {float(q0 / q_c_mp):.9f}"))
+                       f"q_c = {q_c}; q_0/q_c = {_df(q0 / q_c_mp):.9f}"))
 
     # ── A3. K is not positive at any A ────────────────────────────────
     print("\n  3. K's negative content at q_0, all A:")
@@ -317,7 +319,7 @@ def main() -> int:
                      "min_coeff": _fmt(k_min),
                      "negative_components": neg,
                      "K": [_fmt(v) for v in K]})
-        print(f"     {nm:8s} {len(neg):>5d} {float(k_min):>11.6f}  {neg}")
+        print(f"     {nm:8s} {len(neg):>5d} {_df(k_min):>11.6f}  {neg}")
     print(f"\n  A3  K has negative coefficients at EVERY A ............... "
           f"{'PASS' if all_neg else 'FAIL'}")
     print("      The LP's feasible set is {x >= 0}. K is not in it — not")
@@ -327,18 +329,18 @@ def main() -> int:
 
     # ── A4. x* is not even proportional to K ──────────────────────────
     P = build(1, 1, False)
-    TM_f = np.array([float(v) for v in TM_MP], dtype=float)
-    GM_f = np.array([[float(GM_MP[i][j]) for j in range(6)] for i in range(6)], dtype=float)
-    P_f = np.array([float(v) for v in P], dtype=float)
+    TM_f = np.array([float(v) for v in TM_MP], dtype=float)  # float64-ok: HiGHS float64 LP comparison for A4
+    GM_f = np.array([[float(GM_MP[i][j]) for j in range(6)] for i in range(6)], dtype=float)  # float64-ok: HiGHS float64 LP comparison for A4
+    P_f = np.array([float(v) for v in P], dtype=float)  # float64-ok: HiGHS float64 LP comparison for A4
     r = linprog(TM_f, A_ub=-GM_f, b_ub=-(GM_f @ P_f), bounds=[(0, None)] * 6,
                 method="highs")
     x = r.x
     shared = [i for i in range(6) if abs(K_D[i]) > mp.mpf("1e-9") and x[i] > 1e-9]
-    ratios = [float(x[i] / float(K_D[i])) for i in shared]
+    ratios = [float(x[i] / float(K_D[i])) for i in shared]  # float64-ok: HiGHS float64 LP comparison for A4
     ok = r.success and len(ratios) > 1 and len({round(v, 6) for v in ratios}) > 1
     print("\n  4. is x* a rescaling of K?  (A = 2, K exactly known)")
     print(f"     x* = {np.round(x, 6)}")
-    print(f"     K  = {[round(float(v), 6) for v in K_D]}")
+    print(f"     K  = {[round(_df(v), 6) for v in K_D]}")
     print(f"     shared support {[NF_NAMES[i] for i in shared]}, "
           f"ratios x*/K = {[round(v, 6) for v in ratios]}")
     print(f"\n  A4  x* is NOT proportional to K ......................... "

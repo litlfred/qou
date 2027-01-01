@@ -13,7 +13,7 @@ export default proof({
     "prop:even-strand-generation",
     "meqou-foundations:prop:levi-grading-fermat-cubic",
     "thm:two-stage-weinberg-chiral-threshold-rg",
-    "thm:nearest-neighbor-complex-cayley-su3",
+    "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
   ],
   lean: {

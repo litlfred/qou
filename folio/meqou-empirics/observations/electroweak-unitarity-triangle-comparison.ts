@@ -10,7 +10,7 @@ export default remark({
     "meqou-standard-model:prop:meson-octet-decomposition",
     "meqou-standard-model:prop:magnetic-axial-joint-closure",
     "meqou-standard-model:rem:magnetic-axial-g-tension",
-    "meqou-standard-model:conj:weinberg-angle-categorical",
+    "meqou-standard-model:rem:weinberg-angle-categorical",
   ],
   cites: [
     "kobayashi-maskawa1973",

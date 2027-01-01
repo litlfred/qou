@@ -4,7 +4,7 @@ export default prose({
   label: "prose:sm-operator-comparison-tables",
   title: "Operator catalogue tables: the four comparison regimes, Rows 28--36, and the structural correspondence",
   uses: [
-    "prop:gauge-hecke-braid-three-faithful",
+    "meqou-foundations:prop:hecke-braid-three-faithful",
     "prose:sm-operator-ledger-tables",
     "meqou-foundations:tbl:intro-sm-26-parameters",
     "prop:qou-flat-d4-operator-exhaustion",
@@ -16,8 +16,6 @@ export default prose({
     "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
     "rem:gqou-row-channel-dictionary",
     "conj:physics-sm-completeness-against-qou",
-    "conj:physics-sm-infrared-completeness-branch",
-    "conj:physics-sm-infrared-incompleteness-branch",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-foundations:prop:kron-reduction",
     "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",

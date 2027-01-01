@@ -40,9 +40,9 @@ categorical correspondence asserts: the intertwining-pattern shape
 genuine partition of `n` — i.e. its parts sum to `n`. This is the
 arithmetic content that the conjectural Wedderburn-channel selection
 `T_{p,q} ↦ V_{(p, 1^{n-p})}` requires; the categorical selection
-itself is downstream of `conj:e-hartree-categorical-derivation`.
+itself is downstream of `rem:e-hartree-categorical-derivation`.
 
--- Ref: [leitner2026] §round-18 of conj:e-hartree-categorical-derivation
+-- Ref: [leitner2026] §round-18 of rem:e-hartree-categorical-derivation
 -/
 
 /-- The intertwining-pattern shape of `T_{p,q}` on `n` strands is the

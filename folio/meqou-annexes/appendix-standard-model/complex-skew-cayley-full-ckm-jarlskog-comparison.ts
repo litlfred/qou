@@ -5,7 +5,7 @@ export default remark({
   title:
     "Certified 85-dps three-generation CKM matrix, $|V_{ub}|$, $\\delta_{\\mathrm{CKM}}$, and Jarlskog $J_{\\mathrm{CP}}$ evaluations at common scale $\\mu_c = 2\\;\\mathrm{GeV}$",
   uses: [
-    "thm:complex-skew-cayley-full-ckm-jarlskog",
+    "meqou-geometry-and-mass:thm:two-sector-skew-cayley-quartet-max",
     "conj:common-scale-skew-cayley-ckm-texture",
     "prose:sm-params-ckm",
   ],

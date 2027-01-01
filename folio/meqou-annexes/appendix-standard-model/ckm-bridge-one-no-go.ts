@@ -9,7 +9,7 @@ export default remark({
   title: "The up/down flip is not the image of an isometry of Bring's surface",
   interprets: "conj:ckm-hodge-dual-coupling",
   uses: [
-    "prop:ckm-fibre-is-h1-multiplicity-plane",
+    "meqou-geometry-and-mass:prop:bring-h1-multiplicity-plane",
     "conj:ckm-hodge-dual-coupling",
   ],
   cites: ["riera-rodriguez-1992"],

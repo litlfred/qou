@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T22:24:36.879715+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "computedAt": "2027-01-01T23:00:33.066436+00:00",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "durationMs": 0,
   "computation": "phase3-triton-binding-convention-b",
   "scriptFile": "phase3_triton_binding_convention_b.py",
-  "scriptHash": "eae2aa6578f0",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "d2f8df321cb8",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -17,7 +17,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -25,7 +25,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -90,5 +90,8 @@
         "error": "AssertionError: binding_canonical: the `E_0` keyword is deprecated; the parameter was misnamed and is now `Q_beta_n_mev` (the free-neutron β-decay Q-value, NOT the canonical energy scale E_0 ≈ 4.186 MeV). Pass `Q_bet"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates H_{3A} convention-B binding via proton-pinned hecke_core._canon",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

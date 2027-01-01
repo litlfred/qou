@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "A potential with a local minimum at the colour-free projector",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-colour-free-projector"
+    "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector"
   ],
-  "interprets": "papers/meqou-annexes/blocks/prop-colour-free-projector",
+  "interprets": "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector",
   "tags": [
     "left-right",
     "higgs",

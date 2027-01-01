@@ -1,0 +1,5 @@
+*Item 1.* Apply $E$ to both sides of the braid relation. Because $E$ adds, the left side gives $2E(\sigma_0) + E(\sigma_1)$ and the right side $E(\sigma_0) + 2E(\sigma_1)$. Cancelling $E(\sigma_0) + E(\sigma_1)$ leaves $E(\sigma_0) = E(\sigma_1)$. So every crossing costs the same energy $c$, and the electron word, which has three letters, costs $3c$. The equal split into three steps is therefore not an assumption: it is forced by the braid relation.
+
+*Item 2.* The braid group $B_3$ is presented by the two generators and the braid relation. Sending both generators to the same value $c$ respects the relation, since both sides then have energy $3c$, so it defines an additive energy with step $c$. Additivity therefore says nothing about the size of $c$; any value must come from somewhere else.
+
+*Item 3.* By item 1 the electron word has energy $3c$, so $3c = m$. Combined with $3c = (1 - q^{-1})m$ this gives $m = (1 - q^{-1})m$, that is $q^{-1} m = 0$. Multiplying by $q$ and using $q q^{-1} = 1$ gives $m = 0$. So the choice $3c = \hbar_q m_e$ and the reading "the electron word carries the whole electron mass" cannot both hold unless the electron is massless.

@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aumann1999",
+  "type": "article-journal",
+  "title": "Continuum excitations in 6He",
+  "author": [
+    {
+      "family": "Aumann",
+      "given": "T."
+    },
+    {
+      "family": "Aleksandrov",
+      "given": "D."
+    },
+    {
+      "family": "Axelsson",
+      "given": "L."
+    },
+    {
+      "family": "Baumann",
+      "given": "T."
+    },
+    {
+      "family": "Borge",
+      "given": "M. J. G."
+    },
+    {
+      "family": "Chulkov",
+      "given": "L. V."
+    },
+    {
+      "family": "Cub",
+      "given": "J."
+    },
+    {
+      "family": "Dostal",
+      "given": "W."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "59",
+  "issue": "3",
+  "page": "1252-1262",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.59.1252",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.59.1252) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 47 authors are listed."
+}
