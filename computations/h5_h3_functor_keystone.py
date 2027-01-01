@@ -276,8 +276,8 @@ def candidate_4_icosahedral_restriction():
     chi_H = {"e": 5, "2+2": 1, "3": -1, "5a": 0, "5b": 0}
 
     # ---- (i) Z3 = <(123)> < A5. Its 3 irreps are 1, w, w^2 (cube roots).
-    import cmath
-    w = cmath.exp(2j * cmath.pi / 3)
+    import mpmath as _mp
+    w = _mp.exp(2j * _mp.pi / 3)
     # Character of H restricted to Z3 on (e, g=(123), g^2=(132)):
     #   e -> 5 ; g -> chi_H((123)) = -1 ; g^2 -> chi_H((132)) = -1
     chi_restr_Z3 = [5, -1, -1]
@@ -288,8 +288,8 @@ def candidate_4_icosahedral_restriction():
     }
     z3_mult = {}
     for name, ch in z3_chars.items():
-        m = sum(chi_restr_Z3[k] * ch[k].conjugate() for k in range(3)) / 3
-        z3_mult[name] = round(m.real)
+        m = sum(chi_restr_Z3[k] * _mp.conj(ch[k]) for k in range(3)) / 3
+        z3_mult[name] = int(_mp.nint(_mp.re(m)))
 
     # ---- (ii) S3 ~ <(123),(12)(45)> < A5.  Classes of this S3 inside A5:
     #   e (1 elt) -> A5 class "e"

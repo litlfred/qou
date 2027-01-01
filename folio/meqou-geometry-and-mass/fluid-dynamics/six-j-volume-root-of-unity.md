@@ -14,4 +14,4 @@ where $\mathrm{ev}_n$ takes the leading coefficient of the Laurent expansion at 
 
 This is Theorem 1.2 of \cite{costantino2007}; the volume is given by the formula of Murakami--Yano and Ushijima.
 
-*Regime.* The evaluation is at the root of unity $e^{2\pi i/n}$ with $n \to \infty$, in the second regime of [the root-of-unity truncation](#conj:root-of-unity-truncation). It is not a statement at real $q$, and it concerns one $6j$ symbol, not a state sum.
+*Regime.* The evaluation is at the root of unity $e^{2\pi i/n}$ with $n \to \infty$, in the second regime of [the root-of-unity truncation](#prop:root-of-unity-truncation). It is not a statement at real $q$, and it concerns one $6j$ symbol, not a state sum.

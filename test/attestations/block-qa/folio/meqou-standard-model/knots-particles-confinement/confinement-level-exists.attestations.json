@@ -263,6 +263,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT check against sibling confinement-level-exists.lean :: QOU.HeckeTL.BlockEnergyLevel.confinement_level_exists over [CommRing R]: for any Hecke element Tw in A, Tw lies in top blockFiltration m and admits a unique minimal ConfinementLevel L.level <= m carrying all nonzero block trace terms.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
+      },
+      {
+        "field_hash": {
+          "md": "4ae2072bccbf",
+          "ts": "c51db89bb0ca",
+          "lean": "c36727f186cc",
+          "lean_statement": "6898250e903c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6d63467f46d475ef99b76406c2e07b936c2c70fd",
+        "notes": "Only the symbol for the image of the braid K changes, T_w to x_K. Statement read against QOU.HeckeTL.BlockEnergyLevel.confinement_level_exists, which is stated for an arbitrary element x of the algebra: level at most the top index; least index with no nonzero term above it; trace equal to the sum over blocks at or below the level. All three clauses match. The proof page still writes T_w for the same element."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/cor-spectral-decomposition-qvalue"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-rj-canonical-inner-product",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-rosso-jones-hecke-canonical-bilinear-form",
   "tags": [
     "rosso-jones",
     "categorical-trace",

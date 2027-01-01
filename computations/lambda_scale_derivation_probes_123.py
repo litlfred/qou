@@ -189,7 +189,8 @@ def probe_3_vol_B3_vs_8G():
     out["Vol_B3_literature"] = mp.nstr(VOL_B3_LIT, 30)
     out["8_x_Catalan"] = mp.nstr(eight_G, 30)
     out["difference"] = mp.nstr(VOL_B3_LIT - eight_G, 15)
-    out["relative_diff_ppm"] = float((VOL_B3_LIT - eight_G)/eight_G * mp.mpf("1e6"))
+    from decimal import Decimal
+    out["relative_diff_ppm"] = float((VOL_B3_LIT - eight_G)/eight_G * mp.mpf("1e6"))  # float64-ok: frozen witness JSON float field (zero-drift)
 
     # Exact Clausen closed form for Lobachevsky function Λ(θ) = Cl_2(2θ)/2 (qou-sdx9).
     # For θ = π/4: Λ(π/4) = Cl_2(π/2)/2.
@@ -197,10 +198,10 @@ def probe_3_vol_B3_vs_8G():
     out["Lobachevsky_pi_4"] = mp.nstr(lobachevsky_pi_4, 25)
     out["Catalan_G"] = mp.nstr(G, 25)
     out["Lobachevsky_vs_Catalan_relation"] = (
-        f"Λ(π/4) ≈ {float(lobachevsky_pi_4):.10f}, "
-        f"G ≈ {float(G):.10f}, "
-        f"Λ/G = {float(lobachevsky_pi_4/G):.10f}, "
-        f"2·Λ/G = {float(2*lobachevsky_pi_4/G):.10f}"
+        f"Λ(π/4) ≈ {Decimal(mp.nstr(lobachevsky_pi_4, 30)):.10f}, "
+        f"G ≈ {Decimal(mp.nstr(G, 30)):.10f}, "
+        f"Λ/G = {Decimal(mp.nstr(lobachevsky_pi_4 / G, 30)):.10f}, "
+        f"2·Λ/G = {Decimal(mp.nstr(2 * lobachevsky_pi_4 / G, 30)):.10f}"
     )
 
     # Vol(B_3) per standard: = 2·V_oct = 2·8·Λ(π/4) = 16·Λ(π/4)
@@ -211,7 +212,7 @@ def probe_3_vol_B3_vs_8G():
     # Test: if λ_p = 5/2 - h²·Vol(B_3)/16 (i.e. h²·Λ(π/4))
     test_alt = mp.mpf(5)/2 - H**2 * lobachevsky_pi_4
     out["test_5/2 - h²·Λ(π/4)"] = mp.nstr(test_alt, 25)
-    out["diff_ppm"] = float((test_alt - LAM_P_TGT)/LAM_P_TGT * mp.mpf("1e6"))
+    out["diff_ppm"] = float((test_alt - LAM_P_TGT)/LAM_P_TGT * mp.mpf("1e6"))  # float64-ok: frozen witness JSON float field (zero-drift)
 
     return out
 
@@ -255,12 +256,12 @@ def main() -> int:
     for k, v in p3.items():
         print(f"  {k}: {v}")
 
-    _lobachevsky_diff = float(abs(VOL_B3_LIT - 16 * (mp.clsin(2, mp.pi / 2) / 2)))
+    _lobachevsky_diff = float(abs(VOL_B3_LIT - 16 * (mp.clsin(2, mp.pi / 2) / 2)))  # float64-ok: frozen witness assertion float computed (zero-drift)
     w.add_assertion(
         "probe_3_lobachevsky_matches_Vol_B3_within_1e-25",
         computed=_lobachevsky_diff,
         expected=0.0,
-        tolerance=1e-15,
+        tolerance="1e-15",
         unit="absolute",
         source="Vol(B_3) = 16 · Λ(π/4) (Thurston / standard ideal-tetrahedron decomposition)",
     )

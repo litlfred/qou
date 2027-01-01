@@ -1,4 +1,4 @@
-**Jet reading of the generator volumes.** The transfer matrix product $M_i = \prod_{j=i+1}^{A-1} T_j$ of [the generator-volume decomposition](#prop:generator-volume-decomposition) can be organised as a jet expansion in the nucleon count, each order corresponding to a color degree. The readings below interpret the decomposition and are not proved by it.
+**Jet reading of the generator volumes.** The transfer matrix product $M_i = \prod_{j=i+1}^{A-1} T_j$ of [the generator-volume decomposition](#meqou-foundations:prop:ordered-hecke-word-transfer-factorisation) can be organised as a jet expansion in the nucleon count, each order corresponding to a color degree. The readings below interpret the decomposition and are not proved by it.
 
 **Beta decay as the 1-jet variation.** Single beta decay changes one nucleon type. The trace variation is read as the 1-jet of the volume functional in the nucleon-type variable.
 

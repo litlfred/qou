@@ -17,8 +17,8 @@
     "papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical",
     "papers/meqou-standard-model/blocks/prop-algebraic-gns-embedding",
     "papers/meqou-standard-model/blocks/prop-molien-weight-probability",
-    "papers/meqou-empirics/blocks/prop-q-plancherel-identities",
-    "papers/meqou-empirics/blocks/thm-q-plancherel-row-law"
+    "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities",
+    "papers/meqou-geometry-and-mass/blocks/thm-q-plancherel-row-column-concentration"
   ],
   "cites": [
     "references/vershik-kerov1977",
