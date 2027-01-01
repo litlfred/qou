@@ -11,7 +11,7 @@ tags:
     - charge-conjugation
 parent: qou-qs0e
 created_at: 2026-11-15T10:00:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2027-01-01T19:30:00Z
 targets:
     - 'rem:breit-wheeler-vertex'
     - 'conj:c-from-color-flavor-swap'
@@ -86,3 +86,6 @@ reading. Option (1) gains corroboration; nothing is chosen. Status stays todo.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8439, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2027-01-01T19:30Z claimed (thread "Narrow the mass tower's unknowns")
+Claimed for the Jan 1 one-rule sort of the mass and spectrum group plus loose singles (list: /mnt/project-files/conjecture-tally-2027-01-01/tally.md). Verdicts: /mnt/project-files/conjecture-tally-2027-01-01/mass-loose-verdicts.md.

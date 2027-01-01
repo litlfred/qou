@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T13:09:34Z
-updated_at: 2026-12-17T06:40:41Z
+updated_at: 2027-01-01T19:30:00Z
 parent: qou-nr46
 targets:
     - 'conj:fibre-preserves-fpdim'
@@ -34,3 +34,6 @@ Owner: "Can we. Derive?" (the invariant-embedding premise of #16148). It is used
 
 ## 2026-12-20 — rank one excluded by two-strand chirality (PR #16196, issue #16195)
 Owner: "look at observability axioms ... all the axioms". Condition 5 chirality τ(β) ≠ τ(β⁻¹) excludes rank one (rank one forces τ(β)² = id via snake + hexagon + naturality against ev). `fibreRank_eq_two_of_chiral`, `coamenable_of_chiral`: N46 now rests only on stated axioms. Lean structure lacks the chirality clause; stated as hypothesis `TwoStrandChiral`. Paper axiom 3(b) says "(b) fixes the fibre rank two ... which no other condition here does" — inaccurate for rank one (R[x]/(x²) is Noetherian); wording fix offered to owner.
+
+## 2027-01-01T19:30Z claimed (thread "Narrow the mass tower's unknowns")
+Claimed for the Jan 1 one-rule sort of the mass and spectrum group plus loose singles (list: /mnt/project-files/conjecture-tally-2027-01-01/tally.md). Verdicts: /mnt/project-files/conjecture-tally-2027-01-01/mass-loose-verdicts.md.

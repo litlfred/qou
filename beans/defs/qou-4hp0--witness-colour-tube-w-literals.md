@@ -11,7 +11,7 @@ tags:
     - unstaffed
 parent: qou-10v9
 created_at: 2026-12-10T20:00:00Z
-updated_at: 2026-12-10T20:00:00Z
+updated_at: 2027-01-01T19:30:00Z
 targets:
     - 'conj:inter-nucleon-channel-color-tube'
 ---
@@ -27,3 +27,6 @@ Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## 2027-01-01T19:30Z claimed (thread "Narrow the mass tower's unknowns")
+Claimed for the Jan 1 one-rule sort of the mass and spectrum group plus loose singles (list: /mnt/project-files/conjecture-tally-2027-01-01/tally.md). Verdicts: /mnt/project-files/conjecture-tally-2027-01-01/mass-loose-verdicts.md.

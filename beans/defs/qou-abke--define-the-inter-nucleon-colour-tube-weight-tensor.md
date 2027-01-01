@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-14T23:39:18Z
+updated_at: 2027-01-01T19:30:00Z
 parent: qou-0uga
 targets:
     - 'conj:inter-nucleon-channel-color-tube'
@@ -18,3 +18,6 @@ The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/o
 Missing object: W_{c1 c2}(F1, F2) as a closed-form tensor in the SO(3)-fibre data over Bring (T1 colour sheets), with no free weights (free weights would be a fit).
 
 Done when: W is a definition and the conjecture is a named Prop about it.
+
+## 2027-01-01T19:30Z claimed (thread "Narrow the mass tower's unknowns")
+Claimed for the Jan 1 one-rule sort of the mass and spectrum group plus loose singles (list: /mnt/project-files/conjecture-tally-2027-01-01/tally.md). Verdicts: /mnt/project-files/conjecture-tally-2027-01-01/mass-loose-verdicts.md.

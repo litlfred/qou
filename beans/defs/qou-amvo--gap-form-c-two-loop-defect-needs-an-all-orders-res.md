@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:36:01Z
-updated_at: 2026-12-13T15:57:51Z
+updated_at: 2027-01-01T19:30:00Z
 parent: qou-sm8w
 targets:
     - 'def:reeb-thermal-circle'
@@ -37,3 +37,6 @@ Do not close while the conjecture is open (rule 13a).
 2026-12-13: f90e09773fa. Slot written as a KMS trace (slot_kms_trace); the winding weight q^-2 is forced by the Markov condition and equals the modular eigenvalue of K on F (options A and B agree). delta = Li3(1) - Li3(q^-2), a spectral sum, not an eigenvalue. Option C open. Still Conditional: why a thermal Bose line at all (premise 1) and the 1/n, (2pi)^-1.
 
 2026-12-13 71baf2a1e68: 1/n = Bose log-trace; q-exact (owner option A): q-oscillator Fock trace = q-dilog with Li2^q coefficients; delta = second modular difference of the q-trilog. Remaining premise: why a thermal Bose line. Still Conditional.
+
+## 2027-01-01T19:30Z claimed (thread "Narrow the mass tower's unknowns")
+Claimed for the Jan 1 one-rule sort of the mass and spectrum group plus loose singles (list: /mnt/project-files/conjecture-tally-2027-01-01/tally.md). Verdicts: /mnt/project-files/conjecture-tally-2027-01-01/mass-loose-verdicts.md.
