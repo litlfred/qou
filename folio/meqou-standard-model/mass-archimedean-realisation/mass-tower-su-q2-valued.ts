@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:mass-tower-su-q2-valued",
-  title: "The mass tower as an element of $K_0(\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2))$",
+  title: "The binding cost as an element of $K_0(\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2))$",
   lean: { ref: "qou:QOU.MTower.SuqStates.massK0", validation: "validated" },
   uses: ["def:mass-tower-colour-fidelity"],
   tags: ["mass-tower", "quantum-group", "grothendieck-ring"],

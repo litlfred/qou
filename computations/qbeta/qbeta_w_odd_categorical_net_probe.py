@@ -184,7 +184,13 @@ def main() -> int:
                     expected=0.0, tolerance=0.0, unit="bool (0 = holds)",
                     source="exact Q-Laurent arithmetic")
                     
-    out = b.save()
+    out = b.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact Q-Laurent arithmetic verification of W_odd categorical net "
+            "identities; never evaluates numerical q0"
+        ),
+    })
     print(f"Witness: {out}")
     print(f"  match_total={match_total}")
     print(f"  match_Hopf={match_Hopf}")

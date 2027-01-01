@@ -117,6 +117,22 @@
         "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:tau-M-asymptotic-rep-theory); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "e0eca00b2f6c",
+          "ts": "11b5baed28b4",
+          "lean": "ff7c7fae3f8c",
+          "lean_statement": "1b13faa43aad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-statement-integrity": [

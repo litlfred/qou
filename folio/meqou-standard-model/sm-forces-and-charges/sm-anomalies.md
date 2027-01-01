@@ -5,4 +5,4 @@
 3. *the sum of the charges over the states with one or two strands of $W$, with each colour multiplet counted once, is $2D$;*
 4. *the sum of the charges over the weak doublets, with each doublet counted once, is $2D$.*
 
-These sums are the gravitational, the cubic, the strong, and the weak anomaly of the hypercharge for one generation $\mathcal{G} = \Lambda^{\mathrm{even}}(W_x \oplus V_y)$. In [the Standard Model](#def:standard-model), where $\det(W_x \oplus V_y) \cong \emptystrand$ forces [$D = 0$](#prop:sm-charge), all four vanish identically.
+These sums are the gravitational, the cubic, the strong, and the weak anomaly of the hypercharge for one generation $\mathcal{G} = \Lambda^{\mathrm{even}}(W_x \oplus V_y)$. In [the Standard Model](#def:standard-model), where $\Lambda^{\mathrm{top}}(W_x \oplus V_y) \cong \emptystrand$ forces [$D = 0$](#prop:sm-charge), all four vanish identically.

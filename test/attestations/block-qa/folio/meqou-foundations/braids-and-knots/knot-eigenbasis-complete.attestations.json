@@ -143,6 +143,40 @@
         "reviewed_at": "2026-12-22T20:27:06.736Z",
         "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
         "evidence": "Field of characteristic 0 named; Lean tensor_tower_decomposition has the same hypotheses and conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "c76302980abc",
+          "ts": "64e832ff18d3",
+          "lean": "2bccc5f89b20",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against knot-eigenbasis-complete.lean :: KnotEigenbasisData & knot_eigenbasis_complete over [CommRing R] with q and q^{2k} - 1 units: Iwahori-Hecke splitting, Temperley-Lieb commutant on V^{\\otimes n}, two-row Schur-Weyl decomposition, spin 2j+1 rank, and irreducibility in a quantum universe with C = Rep(SU_q(2)).",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "b93a20eeec42",
+          "ts": "64e832ff18d3",
+          "lean": "2bccc5f89b20",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on knot-eigenbasis-complete.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (3-RT cold check against knot-eigenbasis-complete.lean :: KnotEigenbasisData & knot_eigenbasis_complete over [CommRing R] with q and q^{2k} - 1 units: Iwahori-Hecke splitting, Tempe)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "voice-branch-jargon": [
@@ -260,6 +294,40 @@
         "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.SchurWeyl.TwoRow.tensor_tower_decomposition (BraidKnotOctonion/TensorTowerComplete.lean:441-500) proves all 5 items over [CommRing R] when q and q^(2k)-1 (1 <= k <= max(n,2)) are units: H_n(R,q) ~= prod End_R(S_lambda), TL_n(q) ~= End_{U_q(sl_2)}(V^{otimes n}), V^{otimes n} ~= oplus_{ell(lambda)<=2} M_lambda otimes S_lambda with mult_eq_bot for >2 rows, free weight basis v..F^d v, and simplicity/endomorphism theorems (0 sorry)."
+      },
+      {
+        "field_hash": {
+          "md": "c76302980abc",
+          "ts": "64e832ff18d3",
+          "lean": "2bccc5f89b20",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold proof-substantiveness check of folio/meqou-foundations/braids-and-knots/knot-eigenbasis-complete.md: statement and companion proof establish all five Schur-Weyl / Temperley-Lieb / Hecke decomposition clauses over [CommRing R] with explicit unit hypotheses.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "b93a20eeec42",
+          "ts": "64e832ff18d3",
+          "lean": "2bccc5f89b20",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on knot-eigenbasis-complete.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (Cold proof-substantiveness check of folio/meqou-foundations/braids-and-knots/knot-eigenbasis-complete.md: statement and companion proof establish all five Schur-Weyl / Temperley-Li)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "voice-statement-no-interpretation": [

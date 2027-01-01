@@ -187,6 +187,20 @@
         "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
         "severity": "major",
         "evidence": "Cold re-review: magic-A-binding-formula-context.md:48 still asserts 'quantifies the 80\\times gap closure for ^4_2He', overstating the cited witness's 13.5x ratio (|rel_err| 0.7904 -> 0.0587) by ~6x."
+      },
+      {
+        "field_hash": {
+          "md": "fdc41b75852a",
+          "ts": "692124767d9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated magic-A-binding-formula-context.md:48: corrected 80x -> 13.5x gap-closure ratio (|rel_err| 0.7904 -> 0.0587, 5.932 MeV vs 29.956 MeV against 28.296 MeV) matching computations/binding-alpha-shift-witness.witness.json."
       }
     ],
     "trap-nonspeakable": [
@@ -221,6 +235,20 @@
         "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
         "severity": "major",
         "evidence": "Cold re-review: magic-A-binding-formula-context.md:35-36,42-45 still retains three sweep-damage substitutions: 'read from the canonical formalism entry', lowercase heading '**canonical witness**', and lowercase sentence start 'the canonical formalism emits a comparison witness...'."
+      },
+      {
+        "field_hash": {
+          "md": "fdc41b75852a",
+          "ts": "692124767d9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated magic-A-binding-formula-context.md:34-48: removed all three sweep-damage 'canonical formalism' / lowercase '**canonical witness**' artefacts and spaced em-dashes."
       }
     ]
   }

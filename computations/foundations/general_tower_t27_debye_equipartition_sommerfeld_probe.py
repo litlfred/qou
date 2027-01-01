@@ -13,9 +13,15 @@ from __future__ import annotations
 
 import argparse
 from fractions import Fraction
-import math
 from pathlib import Path
 import sys
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 from typing import Any
 
 import flint
@@ -188,7 +194,7 @@ def compute_all() -> tuple[dict[str, Any], DualTracker]:
         # --- Pillar 2: Debye T^d Crystal Phonons vs Dulong-Petit & Zero-Point Energy (d = 1..6) ---
         debye_ladder: list[dict[str, Any]] = []
         for dim in range(1, 7):
-            int_pref = dim * dim * math.factorial(dim + 1)
+            int_pref = dim * dim * _factorial(dim + 1)
             z_a = flint.arb(dim + 1).zeta()
             z_m = mp.zeta(dim + 1)
 

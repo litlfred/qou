@@ -66,7 +66,7 @@ Applying the quotient during construction yields an effective complexity of $O(A
 
 **Symbolic witnesses**
 
-The symbolic engine computes exact evaluations in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q} = q^{1/2}$ is the spinor information rate. It produces Laurent polynomials $\mathrm{tr}_{\mathrm{alt}}(q)$ and $\mathrm{net}(q)$ of the projected element. This is verified through $A = 9$ (${}^9\mathrm{Be}$) without overflow.
+The symbolic engine computes exact evaluations in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q}$ is the spinor information rate satisfying $\check{q}^2 = q$. It produces Laurent polynomials $\mathrm{tr}_{\mathrm{alt}}(q)$ and $\mathrm{net}(q)$ of the projected element. This is verified through $A = 9$ (${}^9\mathrm{Be}$) without overflow.
 
 For $A > 9$, the integer coefficients grow as $O(q^{A^2})$. This growth requires either larger integer types or modular arithmetic for exact computation. The float engine serves as a cross-check at $q_0$.
 

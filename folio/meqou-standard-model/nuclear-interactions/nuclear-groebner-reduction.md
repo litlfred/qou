@@ -22,13 +22,13 @@ $$
 The three defining families alone (Hecke, Yang--Baxter, far commutativity) are **not** a Gröbner--Shirshov basis once $A \geq 4$: they are completed by the Bokut--Shiao family ([Hecke normal form](#meqou-foundations:def:hecke-normal-form)). By convention, $\mathcal{N}(Z, N)$ denotes the reduced normal form unless explicitly stated. The statement over $\mathbb{Z}[q, q^{-1}]$ with $q$ a categorical invariant is discussed in [Scope of the nuclear normal form](#rem:nuclear-groebner-reduction-scope).
 
 **The nuclear braid word.**
-The unreduced braid word is
+The unreduced generator-grouped braid word is
 
 $$
-  \mathcal{N}(Z, N)
+  \mathcal{N}_{\mathrm{raw}}(Z, N)
   = 
-  \prod_{1 \leq i < j \leq A}
+  \prod_{i=1}^{A-1} \prod_{j=i+1}^{A}
   \sigma_{i}^{\epsilon(i, j)}
 $$
 
-where the crossing sign $\epsilon(i, j)$ depends on nucleon types: $+1$ (protons), $-1$ (neutrons), $0$ (mixed, resolved as $\tfrac{1}{2}(\sigma_i + \sigma_i^{-1})$). Gröbner--Shirshov reduction collapses the exponential expansion into the normal form.
+where each pair $(i, j)$ with $1 \leq i < j \leq A$ contributes a factor at generator $\sigma_i$ whose crossing sign $\epsilon(i, j)$ depends on the nucleon pair: $+1$ (proton-proton), $-1$ (neutron-neutron), and $0$ (mixed, represented in $H_A(q)$ by $\tfrac{1}{2}(\sigma_i + \sigma_i^{-1})$). Gröbner--Shirshov reduction maps $\mathcal{N}_{\mathrm{raw}}(Z, N)$ to its normal form $\mathcal{N}(Z, N) = r(\mathcal{N}_{\mathrm{raw}}(Z, N), G)$.

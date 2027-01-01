@@ -1,5 +1,4 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -66,48 +65,52 @@ end RingForms
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Convention-D pair-Skein crossing mass (issue #8923): `(q² μ_a + q⁻² μ_b) / [2]_q`. -/
-def pairSkein (q μa μb : R) : R := (q ^ 2 * μa + q⁻¹ ^ 2 * μb) / (q + q⁻¹)
+/-- Convention-D pair-Skein crossing mass (issue #8923): `(q² μ_a + q⁻² μ_b) · [2]_q⁻¹`. -/
+noncomputable def pairSkein (q μa μb : R) : R := pairSkeinR q (Ring.inverse q) μa μb
 
 /-- Nucleon mass as the sum over the three ordered pairs `(1,2), (1,3), (2,3)`. -/
-def nucleon (q μ₁ μ₂ μ₃ : R) : R :=
-  pairSkein q μ₁ μ₂ + pairSkein q μ₁ μ₃ + pairSkein q μ₂ μ₃
+noncomputable def nucleon (q μ₁ μ₂ μ₃ : R) : R := nucleonR q (Ring.inverse q) μ₁ μ₂ μ₃
 
-/-- At a field the pair-Skein mass is its ring form at `q' = q⁻¹`. -/
-theorem pairSkein_eq_R (q μa μb : R) : pairSkein q μa μb = pairSkeinR q q⁻¹ μa μb := by
-  simp only [pairSkein, pairSkeinR, Ring.inverse_eq_inv, div_eq_mul_inv]
+/-- `pairSkein` is its ring form at `q' = Ring.inverse q`. -/
+theorem pairSkein_eq_R (q μa μb : R) : pairSkein q μa μb = pairSkeinR q (Ring.inverse q) μa μb :=
+  rfl
 
-/-- At a field the nucleon mass is its ring form at `q' = q⁻¹`. -/
-theorem nucleon_eq_R (q μ₁ μ₂ μ₃ : R) : nucleon q μ₁ μ₂ μ₃ = nucleonR q q⁻¹ μ₁ μ₂ μ₃ := by
-  simp only [nucleon, nucleonR, pairSkein_eq_R]
+/-- `nucleon` is its ring form at `q' = Ring.inverse q`. -/
+theorem nucleon_eq_R (q μ₁ μ₂ μ₃ : R) :
+    nucleon q μ₁ μ₂ μ₃ = nucleonR q (Ring.inverse q) μ₁ μ₂ μ₃ :=
+  rfl
 
-/-! The field statements below are the corollaries, at `q' = q⁻¹`, of the ring statements with
+/-! The statements below are the corollaries, at `q' = Ring.inverse q`, of the ring statements with
 suffix `R` in `RingForms`. -/
 
 /-- `m_n − m_p` with `p = (u,u,d)`, `n = (u,d,d)`. -/
 theorem pairSkein_diff (q μu μd : R) :
     nucleon q μu μd μd - nucleon q μu μu μd
-      = ((q ^ 2 + q⁻¹ ^ 2) / (q + q⁻¹)) * (μd - μu) := by
-  simpa only [nucleon_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using pairSkein_diffR q q⁻¹ μu μd
+      = ((q ^ 2 + Ring.inverse q ^ 2) * Ring.inverse (q + Ring.inverse q)) * (μd - μu) :=
+  pairSkein_diffR q (Ring.inverse q) μu μd
+
 /-- The pair-Skein nucleon mass is a weighted sum with position weights
-`(2q², q² + q⁻², 2q⁻²)/[2]_q`. -/
+`(2q², q² + q⁻², 2q⁻²) · [2]_q⁻¹`. -/
 theorem nucleon_weights (q μ₁ μ₂ μ₃ : R) :
     nucleon q μ₁ μ₂ μ₃
-      = (2 * q ^ 2 * μ₁ + (q ^ 2 + q⁻¹ ^ 2) * μ₂ + 2 * q⁻¹ ^ 2 * μ₃) / (q + q⁻¹) := by
-  simpa only [nucleon_eq_R, div_eq_mul_inv, Ring.inverse_eq_inv] using nucleon_weightsR q q⁻¹ μ₁ μ₂ μ₃
+      = (2 * q ^ 2 * μ₁ + (q ^ 2 + Ring.inverse q ^ 2) * μ₂ + 2 * Ring.inverse q ^ 2 * μ₃) *
+          Ring.inverse (q + Ring.inverse q) :=
+  nucleon_weightsR q (Ring.inverse q) μ₁ μ₂ μ₃
+
 /-- **T2.** Cyclic relabelling of the three Borromean components changes the mass by
 `(q − q⁻¹)(2μ₁ − μ₂ − μ₃)`. -/
-theorem nucleon_cyclic_diff (q μ₁ μ₂ μ₃ : R) (hs : q + q⁻¹ ≠ 0) :
-    nucleon q μ₁ μ₂ μ₃ - nucleon q μ₂ μ₃ μ₁ = (q - q⁻¹) * (2 * μ₁ - μ₂ - μ₃) := by
-  simpa only [nucleon_eq_R] using nucleon_cyclic_diffR q q⁻¹ μ₁ μ₂ μ₃ hs.isUnit
+theorem nucleon_cyclic_diff (q μ₁ μ₂ μ₃ : R) (hs : IsUnit (q + Ring.inverse q)) :
+    nucleon q μ₁ μ₂ μ₃ - nucleon q μ₂ μ₃ μ₁ = (q - Ring.inverse q) * (2 * μ₁ - μ₂ - μ₃) :=
+  nucleon_cyclic_diffR q (Ring.inverse q) μ₁ μ₂ μ₃ hs
+
 /-- **The reduction step `σ² → hσ + 1` changes no eigen-channel value.** With `h = q − q⁻¹`,
 `q² = h q + 1` (symmetric channel, eigenvalue `q`) and `q⁻² = h(−q⁻¹) + 1` (antisymmetric
 channel, eigenvalue `−q⁻¹`). So the step that defines `E₀` leaves every trace value fixed. -/
-theorem reduction_step_preserves_channels (q : R) (hq : q ≠ 0) :
-    q ^ 2 = (q - q⁻¹) * q + 1 ∧ q⁻¹ ^ 2 = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  exact reduction_step_preserves_channelsR q q⁻¹ (mul_inv_cancel₀ hq)
+theorem reduction_step_preserves_channels (q : R) (hq : IsUnit q) :
+    q ^ 2 = (q - Ring.inverse q) * q + 1 ∧ Ring.inverse q ^ 2 = (q - Ring.inverse q) * (-Ring.inverse q) + 1 :=
+  reduction_step_preserves_channelsR q (Ring.inverse q) (Ring.mul_inverse_cancel q hq)
 end Generic
 
 /-- `q² + q⁻² − (q + q⁻¹) = (s − 2)(s + 1)` with `s = q + q⁻¹`. -/
@@ -141,8 +144,11 @@ theorem nucleon_not_cyclic (q μ₁ μ₂ μ₃ : ℝ) (hq : 0 < q) (h1 : q ≠ 
     (hμ : 2 * μ₁ - μ₂ - μ₃ ≠ 0) :
     nucleon q μ₁ μ₂ μ₃ ≠ nucleon q μ₂ μ₃ μ₁ := by
   intro h
-  have hs : q + q⁻¹ ≠ 0 := by positivity
+  have hs : IsUnit (q + Ring.inverse q) := by
+    rw [Ring.inverse_eq_inv']
+    exact (by positivity : q + q⁻¹ ≠ 0).isUnit
   have hd := nucleon_cyclic_diff q μ₁ μ₂ μ₃ hs
+  rw [Ring.inverse_eq_inv'] at hd
   rw [h, sub_self] at hd
   have hh : q - q⁻¹ ≠ 0 := by
     intro h0

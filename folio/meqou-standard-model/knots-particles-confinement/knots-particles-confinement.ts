@@ -114,6 +114,8 @@ export default chapter({
         "hadron-fibre-embedding",
         "su3-goldstone-cloud-and-unit-tetrahedron-weight",
         "su3-goldstone-cloud-and-unit-tetrahedron-weight-proof",
+        "strong-cp-real-q-orientation-and-edm-bounds",
+        "strong-cp-real-q-orientation-and-edm-bounds-proof",
       ],
     }),
 
@@ -170,10 +172,6 @@ export default chapter({
             "interaction-sector-taxonomy",
             "interaction-sector-em-parity",
             "fusion-process",
-            "closed-braid-alexander",
-            "closed-braid-alexander-proof",
-            "one-variable-alexander-torus-links",
-            "one-variable-alexander-torus-links-proof",
             "framed-q-integer-torus-alexander",
             "framed-q-integer-torus-alexander-proof",
             "lepton-ladder-burau-alexander",
@@ -488,8 +486,6 @@ export default chapter({
       label: "sec:torus-link-crossing-coefficients-stability",
       blocks: [
         "chebyshev-torus-coefficients",
-        "torus-link-t2n-genus",
-        "torus-link-t2n-genus-proof",
         "torus-hopf-stability",
         "torus-hopf-stability-proof",
         "two-component-seifert-orbital-and-spin-stats",

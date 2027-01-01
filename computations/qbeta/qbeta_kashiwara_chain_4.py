@@ -133,7 +133,7 @@ def main() -> int:
             value = formula(q_mp)
             err_ppm = abs(value - target_c3) / abs(target_c3) * mpf("1e6")
             ok = bool(err_ppm <= mpf(10))
-            err_str = f"{float(err_ppm):>12.2f} ppm"
+            err_str = f"{mp.nstr(err_ppm, 8):>12} ppm"
             status = "PASS" if ok else "FAIL"
         except Exception as e:
             value = mpf("nan")
@@ -160,7 +160,7 @@ def main() -> int:
     print("=" * 76)
     print(" VERDICT")
     print("=" * 76)
-    print(f"  Best candidate: {best_name}  ({float(best_err_ppm):.2f} ppm)")
+    print(f"  Best candidate: {best_name}  ({mp.nstr(best_err_ppm, 8)} ppm)")
     print()
     if any_pass:
         print("  POSITIVE — at least one Kashiwara/crystal-derived c_3 formula matches")
@@ -192,10 +192,12 @@ def main() -> int:
     wb.add_data("best_candidate_name", best_name)
     wb.add_data("best_candidate_err_ppm", mp.nstr(best_err_ppm, 30))
     wb.add_data("any_candidate_passes_10_ppm", any_pass)
+    from decimal import Decimal, ROUND_HALF_EVEN
+    _best_err_2f = f"{Decimal(mp.nstr(best_err_ppm, 30)).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN):.2f}"
     wb.add_data("interpretation", (
         f"Chain 4 (Option-E) first-test: 6 Kashiwara/crystal-derived single-formula "
         f"c_3 candidates tested at proton-pinned q₀ against c_3 = -2.069. "
-        f"Best: '{best_name}' at {float(best_err_ppm):.2f} ppm. "
+        f"Best: '{best_name}' at {_best_err_2f} ppm. "
         + ("POSITIVE — at least one candidate matches within 10 ppm; residue-A ID."
            if any_pass else
            "NEGATIVE — no literal Kashiwara single-formula matches. Combined with "
