@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2027-01-01T04:10:00Z
+updated_at: 2027-01-01T05:30:00Z
 parent: b9cj
 ---
 
@@ -55,3 +55,6 @@ Lot (appendix-surreals): conj:b1-hyperbolic-rows-theorem, conj:bigbang-heatdeath
 - 04:25Z: canonical-closure-torus-chain: b = 3 settled for L9n10 and L11n202 (non-alternating ⇒ not 2-bridge; 3-braid ⇒ b ≤ 3). L9a21 (det 50) and L11a252 (det 124) have cyclic H₁, so they stay open. #22390 head 602ec6064e.
 
 _2027-01-01T03:55:39Z_ — 2027-01-01 filtration worker lot, PR #22393 head fdcc3b5b53 (draft, waits on owner card): enacted restatements of conj 9, 10 (kernel = ideal of the 3-strand q-antisymmetriser; faithfulness as written disproved by GLnKernel/PhotonTLKernel on main), conj 1 (u quantified, Phi_q(u) != 0), conj 7 (new prop:hook-weight-two-two + Lean HookWeightTwoTwo, agreement review pass); conj 8 evidence LadderProductFitsAnySeries; conj 3 proposal only (collides with #22272); conj 5 proposal only (kind change); 2, 4, 6 blocked. Audit docs/audits/2027-01-01-conjecture-backlog-filtration-lot.md section 4. All conjecture beans stay open.
+
+## 2027-01-01 05:30Z: CLAIM by the 6j worker (https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo), lot of 10
+Owner 2027-01-01, relayed by swarm manager #2: "then drain math conjecture backlog". Lot: conj:dim-master-pentagon, dilog-pentagon-is-associator, pachner-pentagon-borromean, whipple-rotation-intertwining, phi-q-aj-machinery-identification, root-of-unity-truncation, root-of-unity-mtc-truncation, cyclotomic-boundary-at-keystone, phi-q-wkb-greens-function, feynman-classical-limit. Triage first (table to the swarm manager), then P and R cheapest first. No change of kind, wording or retirement without an owner card. Beans on open conjectures stay open.
