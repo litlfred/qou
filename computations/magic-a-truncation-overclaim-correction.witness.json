@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:50:37.611054+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2027-01-01T18:06:34.939815+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "magicA_gap_is_5pct87",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "magic-a-truncation-overclaim-correction",
   "scriptFile": "magic_a_truncation_overclaim_correction_probe.py",
-  "scriptHash": "d8edffbe80b8",
-  "scriptCommitSha": "70ae502091a8812b80e72e2a7b49aac0fc2b4e7a",
+  "scriptHash": "058ba0629ff9",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -71,5 +71,7 @@
   },
   "caveats": [
     "Re-scope of PR #2718's audit: the +5.87% is the magic-A-formula residual, a distinct object from the body-order series. The spectral-bridge λ₊>1 extensive-growth result stands; only its tie to the magic-A gap was wrong."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "compares 2*m_e*A*8G and fixed-TAU depth-2 recurrence against AME 4He binding; no substrate q0 read"
 }

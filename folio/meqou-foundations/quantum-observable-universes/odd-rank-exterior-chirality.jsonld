@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:odd-rank-exterior-chirality",
+  "kind": "proposition",
+  "title": "Chiral even-exterior space forces an odd strand count",
+  "tags": [
+    "exterior-algebra",
+    "chirality",
+    "strand-bundle",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.StandardModel.OddStrands.odd_strands_force_chirality",
+  "text": "odd-rank-exterior-chirality.md",
+  "provenance": "authored"
+}

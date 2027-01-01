@@ -12,7 +12,7 @@ export default proposition({
     "meqou-foundations:def:aether-parameter",
     "prop:framing-spin-orbit-belt-scale",
     "conj:strong-charge-symmetric",
-    "conj:site-packed-charge",
+    "def:site-packed-charge",
   ],
   cites: [
     "mayer1949",

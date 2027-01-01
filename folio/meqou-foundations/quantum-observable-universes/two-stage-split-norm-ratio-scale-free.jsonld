@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-stage-split-norm-ratio-scale-free",
+  "kind": "proposition",
+  "title": "Two-stage affine elimination: the split norm ratio without the upper scale or unified norm",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-stage-split-norm-ratio-scale-free"
+  ],
+  "cites": [
+    "references/giveon-hall-sarid1991",
+    "references/giunti-kim-lee1991",
+    "references/langacker-polonsky1993",
+    "references/deshpande-keith-pal1993",
+    "references/lindner-weiser1996",
+    "references/bertolini-diluzio-malinsky2009",
+    "references/chang-mohapatra-parida1984",
+    "references/mohapatra-senjanovic1980",
+    "references/georgi-quinn-weinberg1974"
+  ],
+  "tags": [
+    "split-bundle",
+    "affine-elimination",
+    "split-norm-ratio",
+    "renormalization-group",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BTestWeinbergRG.btest_weinberg_package",
+  "text": "two-stage-split-norm-ratio-scale-free.md",
+  "provenance": "authored"
+}

@@ -595,7 +595,13 @@ def _run_main(t0_ns: int) -> int:
         },
     })
 
-    out_path = wb.save()
+    out_path = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates Form B / Bloch B3 / atomic-colour observables at "
+            "proton-pinned substrate q0 via q_at(WORK_DPS)"
+        ),
+    })
     print(f"Wrote witness: {out_path} ({duration_ms} ms, max_dual_engine_parity={fmt(max_dual_engine_parity, 6)})")
     for cname in ("C0_FormB_baseline", "C1_BlochB3_EmFermionLoop", "C2_BlochB3_bare_64pi2", "C6_ThetaGraph_residual"):
         arm = l4t2_arms[cname]

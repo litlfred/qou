@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-split-bundle-reflection-single-norm",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:split-bundle-reflection-single-norm",
+  "kind": "proof",
+  "title": "Proof: cross-block permutation with rank-$2$ reflection collapses a full $R^5$ bilinear form",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+    "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm"
+  ],
+  "text": "split-bundle-reflection-single-norm-proof.md",
+  "provenance": "authored"
+}

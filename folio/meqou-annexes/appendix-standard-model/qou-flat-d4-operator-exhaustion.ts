@@ -12,7 +12,7 @@ export default proposition({
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-foundations:def:gauge-action-groupoid",
     "prop:even-strand-generation",
-    "prop:hypercharge-fermat-cubic",
+    "meqou-foundations:prop:levi-grading-fermat-cubic",
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
   ],
   cites: [

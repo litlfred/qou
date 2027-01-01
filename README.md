@@ -78,6 +78,7 @@ and shows `—` for a chapter that has not been published.
 | 6 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/lifting-and-descent.pdf) |
 | 7 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
 | 8 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
+| 9 | Non-Archimedean Valuations, Surreal Gradings, and Period Algebra | [`surreal-and-period-foundations/`](folio/meqou-foundations/surreal-and-period-foundations/) | — |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass
 
@@ -86,11 +87,12 @@ and shows `—` for a chapter that has not been published.
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
 | 0 | $q$-Geometry | [`q-geometry/`](folio/meqou-geometry-and-mass/q-geometry/) | [q-geometry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/q-geometry.pdf) |
-| 1 | Bring's Surface | [`brings-surface/`](folio/meqou-geometry-and-mass/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/brings-surface.pdf) |
-| 2 | The Mass Endomorphism | [`mass-endomorphism/`](folio/meqou-geometry-and-mass/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mass-endomorphism.pdf) |
-| 3 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/climax-volume-mass.pdf) |
-| 4 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mechanics-of-the-aether.pdf) |
-| 5 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/fluid-dynamics.pdf) |
+| 1 | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`knot-stokes-data/`](folio/meqou-geometry-and-mass/knot-stokes-data/) | — |
+| 2 | Bring's Surface | [`brings-surface/`](folio/meqou-geometry-and-mass/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/brings-surface.pdf) |
+| 3 | The Mass Endomorphism | [`mass-endomorphism/`](folio/meqou-geometry-and-mass/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mass-endomorphism.pdf) |
+| 4 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/climax-volume-mass.pdf) |
+| 5 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mechanics-of-the-aether.pdf) |
+| 6 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/fluid-dynamics.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter
 
