@@ -20,9 +20,10 @@ of strands and lines is the number of strands of each kind, modulo the degree, w
 * `quotientEquiv`: the classes modulo `matter` are the charges modulo the `k i • y i`.
 * `sharedCentreEquiv`: the characters of the centre (a `k i`-th root of one for strand `i`, and a character of the charges) which
   are trivial on all charged strands are the characters of the charges which are trivial on every `k i • y i`.
-* `closure_eq_zmultiples`, `quotientInt`: for one line, `M = ℤ`, the group of classes left over is cyclic of order
-  `gcd (k i * y i)`.
-* `unit_two`: for two strands with `k * y + l * x = 0` the order is `lcm k l * gcd x y`, so it is the least common multiple
+* `dets_eq_zmultiples`, `quotientInt`, `sharedCentreRoots`: for one line, `M = ℤ`, the group of classes left over is cyclic of order
+  `gcd (k i * y i)`, and the shared centre is the group of roots of one of that order.
+* `mem_matter_int`: which charges go with given numbers of strands.
+* `order_two`: for two strands with `k * y + l * x = 0` the order is `lcm k l * gcd x y`, so it is the least common multiple
   exactly if `x` and `y` are coprime.
 -/
 
@@ -215,6 +216,32 @@ theorem trivialOnDets_iff {A : Type*} [CommGroup A] (u : Multiplicative ℤ →*
   · intro h i
     obtain ⟨c, hc⟩ := (order_dvd_iff k y).1 dvd_rfl i
     rw [hc, e, zpow_mul, zpow_natCast, h, one_zpow]
+
+/-- **The shared centre for one line**, with values in any commutative group: the roots of one of order `gcd (k i * y i)`. -/
+def sharedCentreRoots (A : Type*) [CommGroup A] : sharedCentre k y A ≃* (powMonoidHom (order k y) : A →* A).ker :=
+  (sharedCentreEquiv k y A).trans
+    { toFun := fun u => ⟨u.1 (.ofAdd 1), (trivialOnDets_iff k y u.1).1 u.2⟩
+      invFun := fun a => ⟨zpowersHom A a.1, (trivialOnDets_iff k y _).2 (by
+        rw [zpowersHom_apply, toAdd_ofAdd, zpow_one]; exact a.2)⟩
+      left_inv := fun u => Subtype.ext (MonoidHom.ext_mint (by rw [zpowersHom_apply, toAdd_ofAdd, zpow_one]))
+      right_inv := fun a => Subtype.ext (by
+        change zpowersHom A a.1 (.ofAdd 1) = a.1
+        rw [zpowersHom_apply, toAdd_ofAdd, zpow_one])
+      map_mul' := fun _ _ => rfl }
+
+/-- **Which charges go with `n i` strands of each kind**: those that differ from `∑ n i * y i` by a multiple of the order. -/
+theorem mem_matter_int [DecidableEq ι] (n : ι → ℤ) (m : ℤ) :
+    ((fun i => ((n i : ℤ) : ZMod (k i))), m) ∈ matter k y ↔ (order k y : ℤ) ∣ m - ∑ i, n i * y i := by
+  have h1 : ((fun i => ((n i : ℤ) : ZMod (k i))), ∑ i, n i * y i) ∈ matter k y :=
+    (mem_matter k y).2 ⟨n, fun _ => rfl, rfl⟩
+  rw [← Int.mem_zmultiples_iff, ← dets_eq_zmultiples, ← zero_mem_matter]
+  constructor
+  · intro h
+    have h2 := sub_mem h h1
+    rwa [Prod.mk_sub_mk, sub_self] at h2
+  · intro h
+    have h2 := add_mem h h1
+    rwa [Prod.mk_add_mk, zero_add, sub_add_cancel] at h2
 
 end OneLine
 

@@ -1743,7 +1743,12 @@ import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
 import MathlibExt.ChargeOfADual
 import MathlibExt.ChargedExteriorPower
+import MathlibExt.ChargedMatter
+import MathlibExt.ChargedDeterminant
+import MathlibExt.SharedCentre
 import MathlibExt.DualQuasiBialgebra.CrossingUnit
+import MathlibExt.DualQuasiBialgebra.DegreeAlong
+import MathlibExt.DualQuasiBialgebra.DegreePart
 import MathlibExt.StrandsSplitSimple
 import MathlibExt.MultilinearBundleCore
 import MathlibExt.MultilinearValues
@@ -3412,6 +3417,8 @@ import CompactQuantumMetrics.DatumObservability
 import CompactQuantumMetrics.DatumStrand
 import CompactQuantumMetrics.DatumExteriorDuality
 import CompactQuantumMetrics.DatumCharges
+import CompactQuantumMetrics.DatumSharedCentre
+import CompactQuantumMetrics.OqSLCentre
 import CompactQuantumMetrics.UniverseModelDescent
 import CompactQuantumMetrics.UniverseModelComponents
 import MathlibExt.FundamentalComoduleMaps
@@ -7182,6 +7189,7 @@ import QOU.StandardModel.StandardModelStrands
 import QOU.StandardModel.GenerationDuality
 import QOU.StandardModel.StandardModelObjects
 import QOU.StandardModel.GenerationExterior
+import QOU.StandardModel.SharedCentreOfTheStandardModel
 import QOU.StandardModel.TermAddresses
 import QOU.StandardModel.TermLists
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
