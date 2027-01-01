@@ -201,6 +201,7 @@ import BraidKnotOctonion.OS.MortonPowerSums
 import BraidKnotOctonion.OS.LukacMeridian
 import BraidKnotOctonion.OS.LukacIdempotent
 import BraidKnotOctonion.HabiroReducedJones
+import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
 import MathlibExt.CoxeterChamber.TwoInvolutions
 import MathlibExt.DualTrace
