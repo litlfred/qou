@@ -33,7 +33,7 @@ export default conjecture({
     "transport-sketch",
     "derivation-open",
   ],
-  uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", "prop:bohr-model-from-scale-balance", "cor:bohr-model-physical-scale", "conj:bohr-model-closure", "cor:bohr-kinetic-scale-from-dirac"],
+  uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", "prop:bohr-model-from-scale-balance", "cor:bohr-model-physical-scale", "rem:bohr-model-closure", "cor:bohr-kinetic-scale-from-dirac"],
   authorNotes: [
     {
       kind: "status",

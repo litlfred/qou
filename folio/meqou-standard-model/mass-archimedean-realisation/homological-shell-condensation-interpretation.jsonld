@@ -15,12 +15,12 @@
   "title": "Condensation terminology, the categorical-neutrality conjecture, and the state of the evidence",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-homological-shell-condensation",
-    "papers/meqou-geometry-and-mass/blocks/conj-categorical-neutrality-saturated-shells",
+    "papers/meqou-geometry-and-mass/blocks/rem-categorical-neutrality-saturated-shells",
     "papers/meqou-standard-model/blocks/prop-graded-trace-residue-split",
     "papers/meqou-geometry-and-mass/blocks/cor-hecke-length-limit-page-vanishing"
   ],
   "foreshadows": [
-    "papers/meqou-geometry-and-mass/blocks/conj-categorical-neutrality-saturated-shells"
+    "papers/meqou-geometry-and-mass/blocks/rem-categorical-neutrality-saturated-shells"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-homological-shell-condensation",
   "cites": [

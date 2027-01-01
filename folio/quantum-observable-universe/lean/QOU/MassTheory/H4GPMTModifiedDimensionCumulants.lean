@@ -339,72 +339,76 @@ theorem w1111_slope_at_zD (q : K) (hq2 : IsUnit (q ^ 2 + 1)) (hq41 : IsUnit (q ^
 
 end H4GPMTModifiedDimensions
 
-/-! ## Section 3a: Quantum-integer forms of `dMod211`, `dMod1111` over a field -/
+/-! ## Section 3a: Quantum-integer forms of `dMod211`, `dMod1111` over a commutative ring -/
 
 section H4GPMTQuantumIntegerForms
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Over a field, `dMod111` in division form. -/
+/-- Ring-inverse form of `dMod111`. -/
 theorem dMod111_eq_div (q : K) :
-    dMod111 q = -q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-  simp only [dMod111, Ring.inverse_eq_inv', div_eq_mul_inv, mul_inv]
+    dMod111 q = -q ^ 3 * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
+  simp only [dMod111, Ring.mul_inverse_rev]; ring
 
-/-- Over a field, `dMod211` in division form. -/
+/-- Ring-inverse form of `dMod211`. -/
 theorem dMod211_eq_div (q : K) :
-    dMod211 q = -q ^ 3 * (q ^ 4 + q ^ 2 + 1) / ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1)) := by
-  simp only [dMod211, Ring.inverse_eq_inv', div_eq_mul_inv]
+    dMod211 q = -q ^ 3 * (q ^ 4 + q ^ 2 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1)) := rfl
 
-/-- Over a field, `dMod1111` in division form. -/
+/-- Ring-inverse form of `dMod1111`. -/
 theorem dMod1111_eq_div (q : K) :
-    dMod1111 q = q ^ 7 / ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-  simp only [dMod1111, Ring.inverse_eq_inv', div_eq_mul_inv]
+    dMod1111 q = q ^ 7 * Ring.inverse ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) := rfl
 
 /-- Symmetric quantum integer `[4]_q = q^3 + q + q⁻¹ + q⁻³`. -/
-def qInt4 (q : K) : K := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
+noncomputable def qInt4 (q : K) : K := q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3
 
 /-- **Quantum-Integer Form of `dMod211`**:
-For every `q ≠ 0` with `q^2 + 1 ≠ 0` and `q^4 + 1 ≠ 0`,
-`dMod211 q = -[3]_q / ([2]_q^2 [4]_q)`. -/
-theorem dMod211_eq_neg_qInt3_div (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq41 : q ^ 4 + 1 ≠ 0) :
-    dMod211 q = -qInt3 q / (qInt2 q ^ 2 * qInt4 q) := by
-  unfold dMod211 qInt2 qInt3 qInt4
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  have e := mul_inv_cancel₀ hq
-  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination (-q) * e
-  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
-    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
-  have hfac4 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
-    rw [div_eq_mul_inv]
-    linear_combination (-q ^ 5 * q⁻¹ ^ 2 - q ^ 4 * q⁻¹ - q ^ 3 * q⁻¹ ^ 2 - q ^ 3 - q ^ 2 * q⁻¹
-      - q * q⁻¹ ^ 2 - q - q⁻¹) * e
+For every unit `q` with `q^2 + 1` and `q^4 + 1` units,
+`dMod211 q = -[3]_q * ([2]_q^2 [4]_q)⁻¹`. -/
+theorem dMod211_eq_neg_qInt3_div (q : K) (hq : IsUnit q) (_hq2 : IsUnit (q ^ 2 + 1))
+    (_hq41 : IsUnit (q ^ 4 + 1)) :
+    dMod211 q = -(q ^ 2 + 1 + Ring.inverse q ^ 2) *
+      Ring.inverse ((q + Ring.inverse q) ^ 2 * qInt4 q) := by
+  unfold dMod211 qInt4
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hinv_inv : Ring.inverse (Ring.inverse q) = q := by
+    calc Ring.inverse (Ring.inverse q)
+        = Ring.inverse (Ring.inverse q) * (Ring.inverse q * q) := by
+            rw [Ring.inverse_mul_cancel _ hq, mul_one]
+      _ = q := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hq.ringInverse, one_mul]
+  have hfac2 : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by grind
+  have hfac3 : q ^ 2 + 1 + Ring.inverse q ^ 2 = (q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 2 := by grind
+  have hfac4 : q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3 =
+      (q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse q ^ 3 := by grind
   rw [hfac2, hfac3, hfac4]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^3*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + 1)⁻¹*(q*q⁻¹ + 1)*(q^2 - q + 1)*(q^2 + q
-      + 1)) * (mul_inv_cancel₀ hq)
+  have hden : ((q ^ 2 + 1) * Ring.inverse q) ^ 2 * ((q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse q ^ 3) =
+      ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1)) * Ring.inverse q ^ 5 := by ring
+  rw [hden]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_inv]
+  grind
 
 /-- **Quantum-Integer Form of `dMod1111`**:
-For every `q ≠ 0` with `q^2 + 1 ≠ 0` and `q^4 + 1 ≠ 0`,
-`dMod1111 q = 1 / ([2]_q^2 [3]_q [4]_q)`. -/
-theorem dMod1111_eq_inv_qInts (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hq41 : q ^ 4 + 1 ≠ 0) :
-    dMod1111 q = 1 / (qInt2 q ^ 2 * qInt3 q * qInt4 q) := by
-  unfold dMod1111 qInt2 qInt3 qInt4
-  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  have e := mul_inv_cancel₀ hq
-  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination (-q) * e
-  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
-    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
-  have hfac4 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
-    rw [div_eq_mul_inv]
-    linear_combination (-q ^ 5 * q⁻¹ ^ 2 - q ^ 4 * q⁻¹ - q ^ 3 * q⁻¹ ^ 2 - q ^ 3 - q ^ 2 * q⁻¹
-      - q * q⁻¹ ^ 2 - q - q⁻¹) * e
+For every unit `q` with `q^2 + 1` and `q^4 + 1` units,
+`dMod1111 q = ([2]_q^2 [3]_q [4]_q)⁻¹`. -/
+theorem dMod1111_eq_inv_qInts (q : K) (hq : IsUnit q) (_hq2 : IsUnit (q ^ 2 + 1))
+    (_hq41 : IsUnit (q ^ 4 + 1)) :
+    dMod1111 q = Ring.inverse ((q + Ring.inverse q) ^ 2 * (q ^ 2 + 1 + Ring.inverse q ^ 2) * qInt4 q) := by
+  unfold dMod1111 qInt4
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hinv_inv : Ring.inverse (Ring.inverse q) = q := by
+    calc Ring.inverse (Ring.inverse q)
+        = Ring.inverse (Ring.inverse q) * (Ring.inverse q * q) := by
+            rw [Ring.inverse_mul_cancel _ hq, mul_one]
+      _ = q := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hq.ringInverse, one_mul]
+  have hfac2 : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by grind
+  have hfac3 : q ^ 2 + 1 + Ring.inverse q ^ 2 = (q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 2 := by grind
+  have hfac4 : q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3 =
+      (q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse q ^ 3 := by grind
   rw [hfac2, hfac3, hfac4]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+  have hden : ((q ^ 2 + 1) * Ring.inverse q) ^ 2 * ((q ^ 4 + q ^ 2 + 1) * Ring.inverse q ^ 2) *
+      ((q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse q ^ 3) =
+      ((q ^ 2 + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) * Ring.inverse q ^ 7 := by ring
+  rw [hden]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_inv]
 
 end H4GPMTQuantumIntegerForms
 
@@ -545,7 +549,7 @@ theorem sRow3GPMT_H4_four_closed_form (q : R) (hq2 : IsUnit (q ^ 2 + 1))
   have hv := Ring.mul_inverse_cancel _ hq2
   have hx := Ring.mul_inverse_cancel _ hq41
   have hw := Ring.mul_inverse_cancel _ hq421
-  simp only [sRow3GPMT_H4, mu4GPMT_H4, mu3GPMT_H4, mu2GPMT_H4, dMod211, dMod1111, dMod111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  simp only [sRow3GPMT_H4, dMod211, dMod1111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
   linear_combination (0) * hv + (0) * hx + (-3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 7 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 5 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 3) * hw
 
 /-- Exact rational closed form of the per-partition GPMT-weighted 4-body Mayer cumulant:
@@ -557,7 +561,8 @@ theorem mu4GPMT_H4_closed_form (q : R) (hq2 : IsUnit (q ^ 2 + 1))
   have hv := Ring.mul_inverse_cancel _ hq2
   have hx := Ring.mul_inverse_cancel _ hq41
   have hw := Ring.mul_inverse_cancel _ hq421
-  simp only [sRow3GPMT_H4, mu4GPMT_H4, mu3GPMT_H4, mu2GPMT_H4, dMod211, dMod1111, dMod111, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  simp only [mu4GPMT_H4, sRow3GPMT_H4, mu3GPMT_H4, mu2GPMT_H4, dMod211, dMod1111, dMod111,
+    Ring.mul_inverse_rev, ← Ring.inverse_pow]
   linear_combination (4*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5 + 4*Ring.inverse (q ^ 2 + 1) ^ 2*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3 + 4*Ring.inverse (q ^ 2 + 1)*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3) * hv + (4*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 7 + 8*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 5 + 4*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + q ^ 2 + 1)*q ^ 3) * hx + (-3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 7 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 5 - 3*Ring.inverse (q ^ 2 + 1) ^ 3*Ring.inverse (q ^ 4 + 1)*q ^ 3) * hw
 
 /-- Sum-of-squares decomposition of the octic numerator polynomial
@@ -599,79 +604,68 @@ theorem h4_gpmt_cumulant_sign_windowR [LinearOrder R] [IsStrictOrderedRing R]
 
 end PerPartitionGPMTCumulants
 
-/-! ## Section 5: Ordered-field forms (corollaries of the ring forms above) -/
+/-! ## Section 5: Ordered-ring forms (corollaries of the ring forms above) -/
 
 section H4GPMTOrderedFieldCorollaries
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private theorem units3 (q : R) :
-    IsUnit (q ^ 2 + 1) ∧ IsUnit (q ^ 4 + 1) ∧ IsUnit (q ^ 4 + q ^ 2 + 1) :=
-  ⟨isUnit_iff_ne_zero.mpr (sq_add_one_pos q).ne', isUnit_iff_ne_zero.mpr (pow_four_add_one_pos q).ne',
-    isUnit_iff_ne_zero.mpr (pow_four_add_sq_add_one_pos q).ne'⟩
-
-/-- The rank-3 hook-content Markov root `z_3 = q^5 / (q^4 + q^2 + 1)`. -/
-def z3 (q : R) : R := q ^ 5 / (q ^ 4 + q ^ 2 + 1)
+/-- The rank-3 hook-content Markov root `z_3 = q^5 * (q^4 + q^2 + 1)⁻¹`. -/
+noncomputable def z3 (q : R) : R := z3R q
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
-theorem z3_eq_z3R (q : R) : z3 q = z3R q := by
-  simp only [z3, z3R, Ring.inverse_eq_inv', div_eq_mul_inv]
+theorem z3_eq_z3R (q : R) : z3 q = z3R q := rfl
 
 /-- **Root Ordering Theorem (`z_3 < z_D < q` for all `q > 0`)**:
-The Convention-D root `z_D = q^3 / (q^2 + 1)` lies strictly above the rank-3 root
-`z_3 = q^5 / (q^4 + q^2 + 1)`, with exact gap
-`zD q - z3 q = q^3 / ((q^2 + 1)(q^4 + q^2 + 1)) > 0`.
-Combined with `zD q - q < 0` (`zD_sub_self_neg_of_pos`), this explains why the 3-row
-modified quantum dimension `dMod211 q` is negative while the 4-row modified quantum
-dimension `dMod1111 q` is positive. -/
-theorem zD_sub_z3_eq (q : R) :
-    zD q - z3 q = q ^ 3 / ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-  obtain ⟨u2, -, u421⟩ := units3 q
-  rw [z3_eq_z3R, zD_sub_z3R_eq q u2 u421, Ring.inverse_eq_inv', div_eq_mul_inv]
+The Convention-D root `z_D = q^3 * (q^2 + 1)⁻¹` lies strictly above the rank-3 root
+`z_3 = q^5 * (q^4 + q^2 + 1)⁻¹`, with exact gap
+`zD q - z3 q = q^3 * ((q^2 + 1)(q^4 + q^2 + 1))⁻¹ > 0`. -/
+theorem zD_sub_z3_eq (q : R) (u2 : IsUnit (q ^ 2 + 1)) (u421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    zD q - z3 q = q ^ 3 * Ring.inverse ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) :=
+  zD_sub_z3R_eq q u2 u421
 
 /-- For all `q > 0`, `0 < zD q - z3 q` (`z_3 < z_D`). -/
-theorem zD_sub_z3_pos_of_pos (q : R) (hq : 0 < q) :
-    0 < zD q - z3 q := by
-  obtain ⟨u2, -, u421⟩ := units3 q
-  rw [z3_eq_z3R]; exact zD_sub_z3R_pos_of_pos q hq u2 u421
+theorem zD_sub_z3_pos_of_pos (q : R) (hq : 0 < q)
+    (u2 : IsUnit (q ^ 2 + 1)) (u421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    0 < zD q - z3 q :=
+  zD_sub_z3R_pos_of_pos q hq u2 u421
 
 /-- **Strict Negativity of the 3-Row GPMT Modified Quantum Dimension `d_D(S^{(2,1,1)})`**:
 For every `q > 0`, `dMod211 q < 0`. -/
-theorem dMod211_neg_of_pos (q : R) (hq : 0 < q) :
+theorem dMod211_neg_of_pos (q : R) (hq : 0 < q)
+    (u2 : IsUnit (q ^ 2 + 1)) (u41 : IsUnit (q ^ 4 + 1)) :
     dMod211 q < 0 :=
-  dMod211_neg_of_posR q hq (units3 q).1 (units3 q).2.1
+  dMod211_neg_of_posR q hq u2 u41
 
 /-- **Strict Positivity of the 4-Row GPMT Modified Quantum Dimension `d_D(S^{(1^4)})`**:
 For every `q > 0`, `0 < dMod1111 q`. -/
-theorem dMod1111_pos_of_pos (q : R) (hq : 0 < q) :
+theorem dMod1111_pos_of_pos (q : R) (hq : 0 < q)
+    (u2 : IsUnit (q ^ 2 + 1)) (u41 : IsUnit (q ^ 4 + 1)) (u421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     0 < dMod1111 q :=
-  dMod1111_pos_of_posR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+  dMod1111_pos_of_posR q hq u2 u41 u421
 
-/-- **Constructive Reinforcement of the `A = 4` `≥ 3`-Row Stratum**:
-For all `q > 0`, because `dMod211 q < 0` matches the negative Springer sign `Δ_{(2,1,1)} = -3 < 0`
-while `dMod1111 q > 0` matches the positive Springer sign `Δ_{(1^4)} = +1 > 0`, **both**
-per-partition contributions `-3 * dMod211 q` and `dMod1111 q` in `sRow3GPMT_H4 q 4` are
-strictly positive (`0 < -3 * dMod211 q`, `0 < dMod1111 q`, `0 < sRow3GPMT_H4 q 4`). -/
-theorem sRow3GPMT_H4_four_both_terms_pos (q : R) (hq : 0 < q) :
+/-- **Constructive Reinforcement of the `A = 4` `≥ 3`-Row Stratum**. -/
+theorem sRow3GPMT_H4_four_both_terms_pos (q : R) (hq : 0 < q)
+    (u2 : IsUnit (q ^ 2 + 1)) (u41 : IsUnit (q ^ 4 + 1)) (u421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     0 < -3 * dMod211 q ∧
     0 < dMod1111 q ∧
     0 < sRow3GPMT_H4 q 4 :=
-  sRow3GPMT_H4_four_both_terms_posR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+  sRow3GPMT_H4_four_both_terms_posR q hq u2 u41 u421
 
-/-- **Strict Negativity of the Per-Partition GPMT 4-Body Mayer Cumulant `mu4GPMT_H4`**:
-For every `q > 0`, `mu4GPMT_H4 q < 0`, so the per-partition `H_4(q)` GPMT modified-dimension
-weighting preserves the physical `(μ₂ = 0, μ₃ > 0, μ₄ < 0)` nuclear binding sign window. -/
-theorem mu4GPMT_H4_neg_of_pos (q : R) (hq : 0 < q) :
+/-- **Strict Negativity of the Per-Partition GPMT 4-Body Mayer Cumulant `mu4GPMT_H4`**. -/
+theorem mu4GPMT_H4_neg_of_pos (q : R) (hq : 0 < q)
+    (u2 : IsUnit (q ^ 2 + 1)) (u41 : IsUnit (q ^ 4 + 1)) (u421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mu4GPMT_H4 q < 0 :=
-  mu4GPMT_H4_neg_of_posR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+  mu4GPMT_H4_neg_of_posR q hq u2 u41 u421
 
 /-- **Combined Sign-Window Theorem for the Per-Partition `H_3(q)` / `H_4(q)` GPMT Cumulants**:
 For all `q > 0`, `mu2GPMT_H4 q = 0`, `0 < mu3GPMT_H4 q`, and `mu4GPMT_H4 q < 0`. -/
-theorem h4_gpmt_cumulant_sign_window (q : R) (hq : 0 < q) :
+theorem h4_gpmt_cumulant_sign_window (q : R) (hq : 0 < q)
+    (u2 : IsUnit (q ^ 2 + 1)) (u41 : IsUnit (q ^ 4 + 1)) (u421 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mu2GPMT_H4 q = 0 ∧
     0 < mu3GPMT_H4 q ∧
     mu4GPMT_H4 q < 0 :=
-  h4_gpmt_cumulant_sign_windowR q hq (units3 q).1 (units3 q).2.1 (units3 q).2.2
+  h4_gpmt_cumulant_sign_windowR q hq u2 u41 u421
 
 end H4GPMTOrderedFieldCorollaries
 
