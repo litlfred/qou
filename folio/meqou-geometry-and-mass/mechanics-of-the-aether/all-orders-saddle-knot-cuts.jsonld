@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:all-orders-saddle-knot-cuts",
+  "kind": "theorem",
+  "title": "Three-tier rational saddle growth, amphichiral Galois parity of $4_1$ cumulants, and five-knot cut separation",
+  "cites": [
+    "references/zagier2010",
+    "references/garoufalidis2018",
+    "references/bettin-drappeau2019",
+    "references/lawvere1973",
+    "references/bugeaud2004"
+  ],
+  "tags": [
+    "lawvere-cuts",
+    "kashaev-invariant",
+    "saddle-point",
+    "asymptotic-expansion",
+    "hyperbolic-volume"
+  ],
+  "leanRef": "qou:QOU.Core.AllOrdersSaddleAndGenericKnotCuts.all_orders_saddle_and_knot_cut_separation",
+  "text": "all-orders-saddle-knot-cuts.md",
+  "provenance": "authored"
+}

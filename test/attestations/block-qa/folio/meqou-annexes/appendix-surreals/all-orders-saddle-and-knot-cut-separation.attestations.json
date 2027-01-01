@@ -63,6 +63,20 @@
           "reviewed_at": "2026-12-08T01:25:13.631Z",
           "md": "78682c6bd4f8"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d7c836493027",
+          "ts": "8b390fed0600"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:all-orders-saddle-knot-cuts; statement and QOU.Core.AllOrdersSaddleAndGenericKnotCuts.all_orders_saddle_and_knot_cut_separation agreement unchanged."
       }
     ]
   }

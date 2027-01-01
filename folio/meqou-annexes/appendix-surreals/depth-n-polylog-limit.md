@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the weight-$n$ $q$-polylogarithm limit proposition](#meqou-geometry-and-mass:prop:depth-n-polylog-regulator-limit); this annex entry preserves the original cross-reference target and annex context.
+
 Let $n \ge 2$. For $q > 0$ let $[k]_q = q^{k-1} + q^{k-3} + \dots + q^{1-k}$. A **$q$-polylogarithm of weight $m$** is a series
 $$
   \mathrm{Li}_m^q(z) = \sum_{k \ge 1} \frac{z^k}{k^{m-b}\,[k]_q^{\,b}}, \qquad 0 \le b \le m .

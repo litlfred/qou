@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the figure-eight $(2, 2)$ trace evaluation proposition](#meqou-geometry-and-mass:prop:b1-figure-eight-row); this annex entry preserves the original cross-reference target and annex context.
+
 Let $V$ be the two-dimensional representation, so that a closed loop has value $[2]_q = q + q^{-1}$, and let $\operatorname{tr}_q$ be the quantum trace on $V^{\otimes 4}$, which counts loops. Let $e_{(2,2)}$ be the central idempotent of the cell $\lambda = (2,2)$ on four strands: the unit of the ideal spanned by the Temperley--Lieb diagrams with no through strand. Let $\zeta_6 = e^{i\pi/3}$ and $\mathrm{Li}_2^q(z) = \sum_{n \ge 1} z^n / (n\,[n]_q)$. Then, for every real $q > 0$,
 
 $$

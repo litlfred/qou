@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-torsion-rescaling-24k-denominators",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:torsion-rescaling-24k-denominators",
+  "kind": "theorem",
+  "title": "Reidemeister-torsion rescaling, the $24^k$ von Staudt--Clausen denominator law, and exponential--cumulant bridge for $4_1$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts"
+  ],
+  "cites": [
+    "references/garoufalidis2018",
+    "references/garoufalidis-zagier2023",
+    "references/dimofte-garoufalidis-2013",
+    "references/zagier2010",
+    "references/bettin-drappeau2019"
+  ],
+  "tags": [
+    "kashaev-invariant",
+    "figure-eight-knot",
+    "reidemeister-torsion",
+    "bernoulli-numbers",
+    "cumulants"
+  ],
+  "leanRef": "qou:QOU.Core.GaroufalidisZagierTorsionDenominators.garoufalidis_zagier_torsion_denominators",
+  "text": "torsion-rescaling-24k-denominators.md",
+  "provenance": "authored"
+}

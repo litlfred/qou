@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-diophantine-birthday-growth",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:diophantine-birthday-growth",
+  "kind": "proof",
+  "title": "Proof of birthday-value collapse and Diophantine sign-trajectory separation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-diophantine-birthday-growth"
+  ],
+  "text": "diophantine-birthday-growth-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/diophantine-birthday-growth",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/diophantine-birthday-growth"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f27bfd27c310",
+          "ts": "687a0f83c721"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:diophantine-birthday-growth against QOU.AppendixSurreals.diophantine_birthday_trajectory: items 1-4 match all conjuncts (birthday-value collapse, rational-shift invariance & separation of LiouvilleWith, transcendence & liouvilleNumber 2 witness, sign-expansion run implication, and Roth separation at exponent 3)."
+      }
+    ]
+  }
+}

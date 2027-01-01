@@ -6,6 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.Transcendental.MassTheory.DepthNPolylogLimit.depth_n_polylog_limit", validation: "leanok" },
   proofs: ["prf:depth-n-polylog-limit"],
   cites: ["zagier1990", "hain1994"],
+  uses: ["meqou-geometry-and-mass:prop:depth-n-polylog-regulator-limit"],
   tags: ["polylogarithm", "bloch-wigner", "regulator", "soft-sharpness", "archimedean-limit"],
   authorNotes: [
     { kind: "status", date: "2026-12-27", body: "Answers the rest of part (a) of bean qou-s3lw: the limit attached to the $q$-polylogarithm of weight $n$ is $D_n$, and the choice of the correction is determined modulo products by smoothness across the unit circle. Part (b), that the value is not a period of smaller depth, is of the type of the period conjecture and stays open." },

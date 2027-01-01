@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/standard-part-qou-universe",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/standard-part-qou-universe"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "63f205c61187",
+          "ts": "5745faf424ff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:standard-part-qou-universe against QOU.StandardPartOfUniverse.standard_part_of_universe: items 1-4 match all four conjuncts (st(q^n)=r^n, CartanCat braiding symmetry iff q^2=1, non-symmetric braiding at q=1+delta vs symmetric at r=1, and preservation at r+delta for r^2 != 1)."
+      }
+    ]
+  }
+}

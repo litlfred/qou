@@ -69,6 +69,20 @@
         },
         "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
         "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      },
+      {
+        "field_hash": {
+          "md": "b5f470531685",
+          "ts": "0f7d2039d6f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:bernoulli-integer-recursion; statement and QOU.QBeta.ToddDilogExpansion.bernoulli_integer_recursion_every_item agreement unchanged."
       }
     ]
   }

@@ -26,7 +26,7 @@ export default theorem({
       "computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json",
     status: "verified",
   },
-  uses: ["thm:all-orders-saddle-and-knot-cut-separation"],
+  uses: ["meqou-geometry-and-mass:thm:torsion-rescaling-24k-denominators", "thm:all-orders-saddle-and-knot-cut-separation"],
   cites: [
     "garoufalidis2018",
     "garoufalidis-zagier2023",

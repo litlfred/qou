@@ -25,7 +25,7 @@ export default theorem({
       "computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json",
     status: "verified",
   },
-  uses: ["thm:staged-surreal-lawvere-cuts"],
+  uses: ["meqou-geometry-and-mass:thm:all-orders-saddle-knot-cuts", "thm:staged-surreal-lawvere-cuts"],
   cites: ["zagier2010", "garoufalidis2018", "bettin-drappeau2019", "lawvere1973", "bugeaud2004"],
   authorNotes: [
     {

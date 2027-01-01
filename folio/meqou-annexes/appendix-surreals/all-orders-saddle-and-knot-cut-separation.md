@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the three-tier rational saddle and five-knot separation theorem](#meqou-geometry-and-mass:thm:all-orders-saddle-knot-cuts); this annex entry preserves the original cross-reference target and annex context.
+
 **Making exponential growth and all-orders saddle jets purely rational**
 
 Informal statements that a quantum invariant "grows exponentially like $\exp\bigl(\mathrm{Vol}(K) N / (2\pi)\bigr)$" conflate three distinct levels of asymptotic precision: a crude linear slope bracket up to $o(N)$ error, a sharp one-loop saddle formula pinning the logarithmic exponent and constant term up to $O(N^{-1})$, and a full Poincaré expansion in powers of $N^{-1}$ \cite{zagier2010,bettin-drappeau2019}. Formulated directly over $\mathbb{Q}$ atop [staged rational Lawvere cuts](#thm:staged-surreal-lawvere-cuts), all three tiers admit constructive uniqueness proofs without invoking real limits, while separating canonical knots and links pairwise by strict volume-bracket gaps.

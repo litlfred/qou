@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.AlgebraicSubstrate.surreal_rate_asymptotic_calculus",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus", 
     "lem:surreal-squeeze",
     "rem:conway-normal-form",
     "rem:calculus-up-to-epsilon",

@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the non-archimedean spectral-exponent proposition](#meqou-geometry-and-mass:prop:nonarchimedean-spectral-normal-form); this annex entry preserves the original cross-reference target and annex context.
+
 Let $K$ be an ordered field that contains $\mathbb{R}$ and an infinite element. For nonzero $x \in K$, let the exponent of $x$ be its archimedean class: $x$ and $y$ have the same exponent if $|x| \le n|y|$ and $|y| \le n|x|$ for some natural number $n$. Order the exponents so that larger elements have larger exponents, and add them so that the exponent of $xy$ is the sum. Let $\varepsilon \ne 0$ be infinitesimal.
 
 1. A nonzero $x$ is infinitesimal exactly when its exponent is negative, and it is not finite exactly when its exponent is positive. So the gap between two different eigenvalues closes exactly when its exponent is negative.

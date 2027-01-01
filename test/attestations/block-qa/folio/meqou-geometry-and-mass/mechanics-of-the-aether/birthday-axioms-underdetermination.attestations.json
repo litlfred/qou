@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/birthday-axioms-underdetermination",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/birthday-axioms-underdetermination"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "916da2f8f391",
+          "ts": "13c062600af3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:birthday-axioms-underdetermination against QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday: matches both conjuncts (flat two-valued model on R* with birthday <= 1 refuting birthday(n)=n, and universal upper bound birthday(n) <= n)."
+      }
+    ]
+  }
+}

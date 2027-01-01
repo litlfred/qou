@@ -97,6 +97,20 @@
         "reviewed_tree": "344fb371afde14be67687010cfe5229e98b2b4bc",
         "evidence": "The seven conjuncts of QOU.AppendixSurreals.diophantine_birthday_trajectory are unchanged and still match the statement and proof. New text: the birthday of a/2^k is birthday_odd_div_two_pow (k >= 1 there written k+1; stated for positive values, negatives by birthday_neg), the bound for nearest dyadics is birthday_nearest_dyadic_le; the narrative follows the same induction on the grid (birthday_dyadic_le, dy_isCut).",
         "notes": "Compared by the authoring agent after the edit of 2026-12-26. The birthday bound is in MathlibExt.SurrealNumbers.DyadicBirthday, outside the bundled theorem."
+      },
+      {
+        "field_hash": {
+          "md": "75bf28708d41",
+          "ts": "213fd83175fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:diophantine-birthday-growth; statement and QOU.AppendixSurreals.diophantine_birthday_trajectory agreement unchanged."
       }
     ],
     "trap-negation-contrast": [

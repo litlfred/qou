@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Exponents of eigenvalues over an ordered field with infinitesimals",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-nonarchimedean-spectral-normal-form",
     "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],
   "cites": [

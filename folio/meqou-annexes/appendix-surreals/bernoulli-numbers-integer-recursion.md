@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the division-free Bernoulli integer recursion](#meqou-geometry-and-mass:prop:bernoulli-integer-recursion); this annex entry preserves the original cross-reference target and annex context.
+
 *Let $B'_n$ be the Bernoulli numbers with $B'_1 = \tfrac12$, that is $B'_n = (-1)^n B_n$. Define integers $d_n$ by $d_0 = 0$ and*
 $$
   d_{n+1} = [n = 0] + \sum_{i=0}^{n} \binom{n+1}{i} (-2)^{n-i}\, d_i \qquad (n \ge 0) .

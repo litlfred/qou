@@ -13,6 +13,9 @@
   "label": "prop:depth-n-polylog-limit",
   "kind": "proposition",
   "title": "The archimedean limit of the $q$-polylogarithm of weight $n$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-depth-n-polylog-regulator-limit"
+  ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-depth-n-polylog-limit"
   ],

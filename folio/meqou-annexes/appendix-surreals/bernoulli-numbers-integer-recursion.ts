@@ -6,7 +6,7 @@ export default proposition({
   cites: ["arakawa-ibukiyama-kaneko2014", "lovelace1843"],
   lean: { ref: "qou:QOU.QBeta.ToddDilogExpansion.bernoulli_integer_recursion_every_item" },
   proofs: ["prf:bernoulli-numbers-integer-recursion"],
-  uses: ["thm:divided-power-generating-functions"],
+  uses: ["meqou-geometry-and-mass:prop:bernoulli-integer-recursion", "thm:divided-power-generating-functions"],
   tags: ["bernoulli-numbers", "todd-series", "integrality"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QBeta.ToddDilogExpansion.bernoulli_integer_recursion_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21232." },

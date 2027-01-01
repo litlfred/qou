@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the birthday-axiom underdetermination theorem](#meqou-geometry-and-mass:thm:birthday-axioms-underdetermination); this annex entry preserves the original cross-reference target and annex context.
+
 **The six birthday axioms constrain only from above**
 
 The appendix's surreal carrier axiomatises a birthday function by six conditions. Attempting to realise them on the hyperreals exposed what they do and do not say.

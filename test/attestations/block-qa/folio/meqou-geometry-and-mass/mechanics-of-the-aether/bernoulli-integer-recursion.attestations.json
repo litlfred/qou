@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/bernoulli-integer-recursion",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/bernoulli-integer-recursion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "52be5ffc1c3c",
+          "ts": "bc3bc4bdfb7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:bernoulli-integer-recursion against QOU.QBeta.ToddDilogExpansion.bernoulli_integer_recursion_every_item: matches dyadicToddInt recursion, uniqueness, 2^n(2^n-1)B'_n = d_n, initial values [0,1,2,0,-8,0,96,0,-2176], and tangent-series relation."
+      }
+    ]
+  }
+}

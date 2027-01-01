@@ -77,6 +77,20 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of thm:garoufalidis-zagier-torsion-denominators (.md, prf:garoufalidis-zagier-torsion-denominators, and QOU/Core/GaroufalidisZagierTorsionDenominators.lean): QOU.Core.garoufalidis_zagier_torsion_denominators proves all 3 parts over ℚ and ℚ[√3] (0 sorry): (1) z_1..z_9 extraction from Z_1..Z_9 = (u_k + v_k √3)/D_k and z_1 = 2/24 + 9/24 = 11/24, (2) exact cleared denominators den(24^k z_k) coprime to 6 for k ≤ 9 and integer values of (2m)! z_{2m} for m = 1..4, and (3) OEIS A301732/A301733 exponential recurrence extracting z_1..z_5 with A_2 = 697 ↔ z_2 = 1/2."
+      },
+      {
+        "field_hash": {
+          "md": "350d1dd4119e",
+          "ts": "0ff07d44622d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:torsion-rescaling-24k-denominators; statement and QOU.Core.GaroufalidisZagierTorsionDenominators.garoufalidis_zagier_torsion_denominators agreement unchanged."
       }
     ]
   }

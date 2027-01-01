@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Reidemeister-torsion $24^k$ denominator law](#meqou-geometry-and-mass:thm:torsion-rescaling-24k-denominators); this annex entry preserves the original cross-reference target and annex context.
+
 **Why the $4_1$ saddle cumulants carry powers of $3$ and $24$**
 
 Written in powers of $\pi$, the figure-eight saddle cumulants $\widehat{\omega}_k = \omega_k(4_1)/\pi^k$ recorded in [the three-tier saddle and five-knot separation theorem](#thm:all-orders-saddle-and-knot-cut-separation) exhibit rapidly growing composite denominators $108$, $27$, $21870$, $729$, $688905$, $295245$, $26572050$, $18600435$, and $49718962755$, alternating between $\mathbb{Q}\sqrt{3}$ and $\mathbb{Q}$. Those powers of $\sqrt{3}$ and $3$ are not intrinsic arithmetic denominators of the perturbative expansion: they come from expanding in $\pi / N$ rather than in the natural one-loop Reidemeister-torsion expansion unit $u = \frac{2\pi}{3\sqrt{3}}$ determined by the geometric flat connection of $S^3 \setminus 4_1$ \cite{dimofte-garoufalidis-2013,garoufalidis-zagier2023}.

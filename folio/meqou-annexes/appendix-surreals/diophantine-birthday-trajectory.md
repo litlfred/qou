@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Diophantine birthday-trajectory theorem](#meqou-geometry-and-mass:thm:diophantine-birthday-growth); this annex entry preserves the original cross-reference target and annex context.
+
 **Archimedean specialisation.** ## What "separated by birthday trajectory" can and cannot mean
 
 Liouville and Roth separate many transcendental numbers from the algebraic ones by how well rationals approximate them. Can the surreal birthday do the same? As a statement about the birthday of the number itself, this is **impossible**.

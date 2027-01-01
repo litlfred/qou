@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bernoulli-integer-recursion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bernoulli-integer-recursion",
+  "kind": "proposition",
+  "title": "Division-free integer recursion for the Bernoulli numbers $2^n(2^n - 1) B'_n$",
+  "cites": [
+    "references/arakawa-ibukiyama-kaneko2014",
+    "references/lovelace1843"
+  ],
+  "tags": [
+    "bernoulli-numbers",
+    "todd-series",
+    "integrality"
+  ],
+  "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.bernoulli_integer_recursion_every_item",
+  "text": "bernoulli-integer-recursion.md",
+  "provenance": "authored"
+}

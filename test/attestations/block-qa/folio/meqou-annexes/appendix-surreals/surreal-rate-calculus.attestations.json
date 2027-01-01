@@ -68,6 +68,20 @@
         "reviewed_at": "2026-12-08T01:25:24.864Z",
         "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
         "notes": "Statement no longer claims fake conditionality; it reads the scalings as two-sided bounds with standard constants c1<=C1, c2<=C2, exactly the fields of SurrealRateAsymptoticCalculus, and surreal_rate_asymptotic_calculus proves the four inequalities from 0<eps infinitesimal over any ordered-field extension; the narrative proof now carries the constants as the Lean does. Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "93bc09a98e0e",
+          "ts": "a175bfd32d9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:surreal-asymptotic-rate-calculus; statement and QOU.AlgebraicSubstrate.surreal_rate_asymptotic_calculus agreement unchanged."
       }
     ],
     "proof-statement-integrity": [

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:standard-part-of-universe",
   title: "The standard part of a surreal universe",
   lean: { ref: "qou:QOU.StandardPartOfUniverse.standard_part_of_universe" },
-  uses: ["meqou-foundations:prop:weight-model", "meqou-foundations:def:quantum-observable-universe", "def:standard-part-functor", "prop:infinitesimal-relaxations-collapse"],
+  uses: ["meqou-geometry-and-mass:prop:standard-part-qou-universe", "meqou-foundations:prop:weight-model", "meqou-foundations:def:quantum-observable-universe", "def:standard-part-functor", "prop:infinitesimal-relaxations-collapse"],
   tags: ["surreal-numbers", "standard-part", "categorical", "braiding", "chirality"],
   cites: ["robinson1966"],
   authorNotes: [

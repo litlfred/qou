@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Surreal rate calculus for the classical-limit scaling laws",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
     "papers/meqou-annexes/blocks/lem-surreal-squeeze",
     "papers/meqou-annexes/blocks/rem-conway-normal-form",
     "papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon",

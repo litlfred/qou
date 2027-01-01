@@ -19,7 +19,7 @@ export default theorem({
     ref: "qou:QOU.AppendixSurreals.diophantine_birthday_trajectory",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:thm:diophantine-birthday-growth", 
     // The claims are classical and proved in DiophantineBirthdayTrajectory.lean (rational-shift invariance, runs imply LiouvilleWith); Roth enters as a stated hypothesis.
   ],
   cites: ["conway1976", "gonshor1986"],

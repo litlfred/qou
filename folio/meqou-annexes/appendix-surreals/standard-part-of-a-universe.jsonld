@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The standard part of a surreal universe",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-standard-part-qou-universe",
     "papers/meqou-foundations/blocks/prop-weight-model",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-annexes/blocks/def-standard-part-functor",

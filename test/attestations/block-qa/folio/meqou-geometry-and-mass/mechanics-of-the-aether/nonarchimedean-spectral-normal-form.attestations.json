@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/nonarchimedean-spectral-normal-form",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/nonarchimedean-spectral-normal-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7114cbcb6659",
+          "ts": "c6e98d40025c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:nonarchimedean-spectral-normal-form against QOU.AppendixSurreals.spectral_exponents: items 1-3 match archimedean-class sign characterization of infinitesimals/infinites, rational-multiple exponent (m/n) exp(epsilon) with 1 <= n <= N for polynomial roots over R(epsilon), and half-exponent witness lambda^2 = epsilon."
+      }
+    ]
+  }
+}

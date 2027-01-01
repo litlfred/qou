@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/infinitesimal-axiom-collapse",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/infinitesimal-axiom-collapse"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a2d4effe821d",
+          "ts": "9fe90a56507d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:infinitesimal-axiom-collapse against QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse: items 1-4 match all four conjuncts (local-ring Nakayama unit 1+phi, discrete n<=epsilon<1 -> n=0 & bounded homogeneous size -> 0, real+infinitesimal -> r=0, and S_1 quotient cardinality 1 != p)."
+      }
+    ]
+  }
+}

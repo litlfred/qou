@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Reidemeister-torsion rescaling, the $24^k$ von Staudt–Clausen denominator law, and the exponential–cumulant bridge for $4_1$",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-torsion-rescaling-24k-denominators",
     "papers/meqou-annexes/blocks/thm-all-orders-saddle-and-knot-cut-separation"
   ],
   "cites": [

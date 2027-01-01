@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The trace evaluation at the figure-8 row",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-b1-figure-eight-row",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"
   ],
