@@ -11,7 +11,7 @@ export default theorem({
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-geometry-and-mass:prop:relational-quantum-pressure-gradient",
     "prop:level-3a-two-row-isobaric-parabola",
-    "conj:one-cell-edge-share-rule",
+    "def:one-cell-edge-share-rule",
   ],
   cites: [
     "podles1987",

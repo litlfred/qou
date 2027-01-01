@@ -6,7 +6,7 @@ export default conjecture({
     "Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing",
   uses: [
     "thm:equatorial-polar-kinetic-and-simplicial-hodge",
-    "conj:one-cell-edge-share-rule",
+    "def:one-cell-edge-share-rule",
     "conj:three-strand-port-cap",
     "conj:linear-spectral-measure",
   ],

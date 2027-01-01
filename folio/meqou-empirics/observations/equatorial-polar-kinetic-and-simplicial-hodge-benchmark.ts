@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "meqou-standard-model:thm:equatorial-polar-kinetic-and-simplicial-hodge",
     "meqou-standard-model:conj:star-homogenized-one-cell-kinetic-binding",
-    "meqou-standard-model:conj:one-cell-edge-share-rule",
+    "meqou-standard-model:def:one-cell-edge-share-rule",
     "meqou-standard-model:prop:level-3a-two-row-isobaric-parabola",
   ],
   cites: [

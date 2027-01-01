@@ -370,6 +370,8 @@ export default chapter({
         "three-strand-port-cap",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
+        "edge-share-closed-tetrahedron",
+        "edge-share-closed-tetrahedron-proof",
         "half-twist-dihedral-framing-and-pion-sphere-ladder",
         "pauli-ladder-fermi-spacing",
         "half-twist-dihedral-framing-and-pion-sphere-ladder-proof",

@@ -82,7 +82,7 @@ Lean `QOU.Nuclear.EdgeShareRulesClosedQuartet.oneCell_reproduces_iff`:
 >
 > 1. $T = 6d$, half the trace $12d$ of six full bonds $d \cdot 1$. So giving every edge of the tetrahedron the same share $s$ of a full bond reproduces $T$ if and only if $2s = 1$.
 > 2. Let $z\,(q^2+1) = q^3$. The share $s = z$, which the [one-cell rule](#def:one-cell-edge-share-rule) gives to all six edges, reproduces $T$ if and only if $q = 1$.
-> 3. Let $s^3 = z^2$, the share $z^{4/6}$ that the [uncapped Markov power](#meqou-empirics:def:edge-share-markov-power-uncapped) gives to the six edges of four triangles. It does not reproduce $T$ for any $q \ge 1$.
+> 3. Let $s^3 = z^2$, the share $z^{4/6}$ that the [uncapped Markov power](#meqou-empirics:conj:edge-share-markov-power-uncapped) gives to the six edges of four triangles. It does not reproduce $T$ for any $q \ge 1$.
 >
 > *Proof.* (1) In the basis of the two planar pairings the six bonds send $(x, y)$ to $(3d\,x - (q-q^{-1})^2 y,\; -(q-q^{-1})^2 x + 3d\,y)$, so $T = 6d$. Six full bonds act as $6d$, with trace $12d$. Since $d > 0$, the equation $6d = s \cdot 12d$ holds exactly when $2s = 1$. (2) $(2z - 1)(q^2+1) = 2q^3 - q^2 - 1 = (q-1)(2q^2+q+1)$, and $q^2 + 1$ and $2q^2 + q + 1$ are positive. (3) For $q \ge 1$ the same identity gives $2z \ge 1$. If $2s = 1$, then $1 = 8s^3 = 8z^2 = 2(2z)^2 \ge 2$, a contradiction. $\square$
 >

@@ -15,7 +15,7 @@
   "title": "Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
-    "papers/meqou-standard-model/blocks/conj-one-cell-edge-share-rule",
+    "papers/meqou-standard-model/blocks/def-one-cell-edge-share-rule",
     "papers/meqou-standard-model/blocks/conj-three-strand-port-cap",
     "papers/meqou-standard-model/blocks/conj-linear-spectral-measure"
   ],
