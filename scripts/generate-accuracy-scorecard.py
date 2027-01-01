@@ -3106,7 +3106,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_mev_11sig(bq_dm_exp)} ± {_fmt_sci(bq_dm_sexp, 2)} MeV` | "
             f"`{_fmt_sci(_m(ct_a1['dm_np_sigma_pred_MeV']), 3)} MeV` | `{_fmt_rel_human(npa_dm_rel)}` | `{_fmt_ppq(npa_dm_rel)}` | "
             f"`{_fmt_fixed(npa_dm_pull, 1, signed=True)}σ` | No | "
-            f"**[Selected]({gl_rel})** (the closest of the five pathways computed; the reasons against the other four were written after the comparison and do not single this one out); stated as conditional on [`conj:cottingham-np-split`](folio/meqou-empirics/observations/cottingham-np-split-conjecture.md) and "
+            f"**[Selected]({gl_rel})** (the closest of the five pathways computed; the reasons against the other four were written after the comparison and do not single this one out); resting on the chosen scales of [`def:cottingham-np-split`](folio/meqou-empirics/observations/cottingham-np-split-conjecture.md) and conditional on "
             f"[`ident:type-b-higgs-pole-split`](folio/meqou-empirics/observations/type-b-higgs-pole-split-conjecture.md) "
             f"(`QOU.StandardModel.NPTwoSectorPathwayA`, `np-two-sector-pathway-a.witness.json`, `flint.arb` certified, `0` free parameters): "
             f"the module gives a reason against each other pathway, written after the comparison: `A2` ($3q_0^2 = 3.696 < 4$ violates Sachs lock $\\Lambda_D^2 r_p^2 = 12$), `A3` (magnetic $G_M^2$ double-counting), and Borromean `B1`/`B2` ($< 4m_e$, wrong sign under Cottingham EM), "
@@ -5287,7 +5287,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\Delta m_{{np}}^{{\\mathrm{{A1}}}}(q_0) - m_e$ (Type-B $(3,1)$ + Walker–Loud $\\mathrm{{SU}}(6)$ + Reeb $96 q_0^2$ Foldy–Darwin) | "
             f"`{_fmt_fixed(npa_qb, 6)} MeV` | `{_fmt_fixed(bq_qb_exp, 6)} ± {_fmt_sci(bq_qb_sexp, 2)} MeV` | "
             f"**`{_fmt_rel_human(npa_qb_rel)}`** | `{_fmt_ppq(npa_qb_rel)}` | `{_fmt_fixed(npa_qb_pull, 1, signed=True)}σ` | "
-            f"**[Selected]({gl_rel})** (the closest of the five pathways computed; the reasons against the other four were written after the comparison and do not single this one out); stated as conditional on [`conj:cottingham-np-split`](folio/meqou-empirics/observations/cottingham-np-split-conjecture.md) and "
+            f"**[Selected]({gl_rel})** (the closest of the five pathways computed; the reasons against the other four were written after the comparison and do not single this one out); resting on the chosen scales of [`def:cottingham-np-split`](folio/meqou-empirics/observations/cottingham-np-split-conjecture.md) and conditional on "
             f"[`ident:type-b-higgs-pole-split`](folio/meqou-empirics/observations/type-b-higgs-pole-split-conjecture.md) "
             f"(`QOU.StandardModel.NPTwoSectorPathwayA`, `np-two-sector-pathway-a.witness.json`, `0` free parameters): "
             f"cuts scored R2 $Q_{{\\beta^-}}$ residual **`{_fmt_fixed(npa_fac, 1)}x`** to **`{_fmt_fixed(npa_ev, 2, signed=True)} eV` (`+45.22 ppm`)**; "
@@ -7433,7 +7433,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Neutron–proton mass split $\\Delta m_{{np}}$, Pathway A1 (MeV) | ${_fmt_fixed(npa_dm, 6)}$ | ${_fmt_fixed(bq_dm_exp, 6)}${_src('codata2022')} | "
-            f"$+{_fmt_fixed(npa_ev, 1)}$ eV (${_fmt_fixed(npa_mn_ppm, 3, signed=True)}$ ppm $m_n$) | {_ref('conditional', 'conditional')} on [cottingham-np-split](#conj:cottingham-np-split), [type-b-higgs-pole-split](#ident:type-b-higgs-pole-split) | {_agree(None, npa_dm_pull)} |"
+            f"$+{_fmt_fixed(npa_ev, 1)}$ eV (${_fmt_fixed(npa_mn_ppm, 3, signed=True)}$ ppm $m_n$) | {_ref('selected', 'selected')}: rests on the chosen [cottingham-np-split](#def:cottingham-np-split); also [type-b-higgs-pole-split](#ident:type-b-higgs-pole-split) | {_agree(None, npa_dm_pull)} |"
         ),
         (
             f"| Strong neutron–proton split, Type-B $(3,1)$ pole (MeV) | ${_fmt_fixed(dm_tb_pred, 4)}$ | $+{_fmt_fixed(dm_tb_exp, 2)} \\pm {_fmt_fixed(dm_tb_sstat, 2)}${_src('borsanyi-et-al-2015')} | "
@@ -7441,7 +7441,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Neutron $\\beta$-decay $Q$-value, Pathway A1 (MeV) | ${_fmt_fixed(_npa_qb, 6)}$ | ${_fmt_fixed(bq_qb_exp, 6)}${_src('codata2022')} | "
-            f"$+45$ ppm ($+{_fmt_fixed(npa_ev, 1)}$ eV) | {_ref('conditional', 'conditional')} on [cottingham-np-split](#conj:cottingham-np-split), [type-b-higgs-pole-split](#ident:type-b-higgs-pole-split) | {_agree(None, _npa_qb_pull)} |"
+            f"$+45$ ppm ($+{_fmt_fixed(npa_ev, 1)}$ eV) | {_ref('selected', 'selected')}: rests on the chosen [cottingham-np-split](#def:cottingham-np-split); also [type-b-higgs-pole-split](#ident:type-b-higgs-pole-split) | {_agree(None, _npa_qb_pull)} |"
         ),
         (
             f"| Triton $\\beta^-$ half-life, $D$-state & $\\Delta(1232)$ axial exchange ($10^8\\;\\mathrm{{s}}$) | ${_fmt_fixed(tr_t_pred / mpf('1e8'), 4)}$ | "

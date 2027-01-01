@@ -45,7 +45,7 @@ export default remark({
       kind: "status",
       date: "2026-12-09",
       body:
-        "85-dps proton-anchored zero-fit comparison witness (`computations/eightfold_way/cottingham-type-b-np-split.witness.json`, `QOU_WITNESS_STRICT_FLOAT64=1`, `0` float64, 2D `(Q, x)` vs 1D `(I_0, I_2)` discrepancy `5.11e-88 << 1e-80`, static dipole discrepancy `2.45e-14 MeV << 1e-10 MeV`) paired with Stage-T5 Archimedean companion `QOU/Transcendental/EightfoldWay/CottinghamElasticBornReal.lean` (`cottingham_born_exact_asymptotics_and_bracket`) and conditional hypothesis `CottinghamTypeBNucleonSplitClass` (`conj:cottingham-np-split`) for bean `qou-w4m3` (`RT-04`, `RT-05`).",
+        "85-dps proton-anchored zero-fit comparison witness (`computations/eightfold_way/cottingham-type-b-np-split.witness.json`, `QOU_WITNESS_STRICT_FLOAT64=1`, `0` float64, 2D `(Q, x)` vs 1D `(I_0, I_2)` discrepancy `5.11e-88 << 1e-80`, static dipole discrepancy `2.45e-14 MeV << 1e-10 MeV`) paired with Stage-T5 Archimedean companion `QOU/Transcendental/EightfoldWay/CottinghamElasticBornReal.lean` (`cottingham_born_exact_asymptotics_and_bracket`) and conditional hypothesis `CottinghamTypeBNucleonSplitClass` (`def:cottingham-np-split`) for bean `qou-w4m3` (`RT-04`, `RT-05`).",
     },
   ],
 });

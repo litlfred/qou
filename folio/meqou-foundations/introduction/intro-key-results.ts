@@ -28,7 +28,7 @@ export default introduction({
     "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
     "meqou-empirics:conj:lepton-equipartition",
     "meqou-empirics:conj:muon-lepton-relation",
-    "meqou-empirics:conj:cottingham-np-split",
+    "meqou-empirics:def:cottingham-np-split",
     "meqou-empirics:ident:type-b-higgs-pole-split",
     "meqou-empirics:ident:electroweak-vev-fixed-point",
     "meqou-empirics:conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",

@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-cottingham-np-split",
+  "@id": "papers/meqou-empirics/blocks/def-cottingham-np-split",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:cottingham-np-split",
-  "kind": "conjecture",
-  "title": "Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference",
+  "label": "def:cottingham-np-split",
+  "kind": "definition",
+  "title": "Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy for the nucleon mass difference (a choice of the model)",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-cottingham-np-split",
     "papers/meqou-standard-model/blocks/prop-type-b-higgs-pole-split",
