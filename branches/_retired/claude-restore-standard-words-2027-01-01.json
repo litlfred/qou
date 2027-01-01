@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-restore-standard-words-2027-01-01",
+  "branch": "claude/restore-standard-words-2027-01-01",
+  "pr": 22483,
+  "prClosedAt": "2027-01-01T18:33:35Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2027-01-01T17:26:41Z",
+    "commit": "ccd67bd48d35cda679aa6250125ffafee8c9688a",
+    "base": "b095547ddbc0e7d9082c56f06771d02b747f94db",
+    "builder": "agent"
+  }
+}
