@@ -15,7 +15,7 @@
   "title": "In the Habiro evaluation, the transient parts of the jet integrand are traceless",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-descended-counted-once",
-    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion",
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion",
     "papers/meqou-standard-model/blocks/rem-descended-level-zero-commutative-model",
     "papers/meqou-geometry-and-mass/blocks/prop-topological-mass-archimedean-bound",
     "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower",

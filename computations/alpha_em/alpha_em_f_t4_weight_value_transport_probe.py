@@ -120,8 +120,8 @@ def main():
     # the cofactor (q+1)² is strictly positive on q > 0
     ok_pos = all(c > 0 for c in sp.Poly((ss + 1) ** 2, ss).all_coeffs())
     # numeric confirmation: no other crossing on a wide grid
-    grid_ok = all(abs(float(y2_closed(mp.mpf(x))) - 0.75) > 1e-6
-                  for x in [0.05, 0.3, 0.7, 0.9, 1.1, 1.5, 3.0, 10.0])
+    grid_ok = all(abs(y2_closed(mp.mpf(x)) - mp.mpf("0.75")) > mp.mpf("1e-6")
+                  for x in ["0.05", "0.3", "0.7", "0.9", "1.1", "1.5", "3.0", "10.0"])
     check("anchor_q1_forced_unique",
           ok_fact and ok_pos and grid_ok,
           "4·num − 3·den = (q−1)²(q+1)²; (q+1)² > 0 on q > 0 "

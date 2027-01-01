@@ -76,6 +76,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (a5ad81b3d892) is unchanged since prior pass (agent:independent-review-2026-12-22, md=9ab72e3b2b6c), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "9bfb776cc56f",
+          "ts": "90323e49e8e2",
+          "lean": "ad347d094c8e",
+          "lean_statement": "a5ad81b3d892"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

@@ -1,7 +1,7 @@
 *Let $q$ not be a root of unity. Under [quantum Schur--Weyl duality](#meqou-foundations:prop:quantum-schur-weyl-duality) $V^{\otimes n} \cong \bigoplus_\lambda V_\lambda \otimes S_\lambda$,
 let $T$ be a standard tableau of shape $\lambda \vdash n$ and let $c = j - i$ be the content
 of the box of $T$ at position $(i,j)$ holding the value $k$. Then $c$ is the eigenvalue exponent
-of the $q$-Jucys--Murphy element $L_k$ on the seminormal basis vector $v_T$ of $S_\lambda$ \cite{ram1997}:*
+of the $q$-Jucys--Murphy element $L_k$ on the simultaneous seminormal weight vector $v_T$ of $S_\lambda$ \cite{ram1997}:*
 
 $$
   L_k\, v_T = q^{2c}\, v_T .

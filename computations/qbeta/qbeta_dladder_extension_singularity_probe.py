@@ -195,14 +195,24 @@ def main():
     wb.add_data("verdict", verdict)
     wb.add_assertion("extended_past_21", computed=int(KMAX), expected=31,
                      tolerance=0, source="exact d_k extended from k=21 to k=31 (ORD 63)")
+    from decimal import Decimal
+    _c_full_s = f"{Decimal(mp.nstr(C_full, 15)):.4f}"
+    _c_21_s = f"{Decimal(mp.nstr(C_21, 15)):.4f}"
+    _gap_s = f"{Decimal(mp.nstr(gap, 15)):.3f}" if gap is not None else "0.000"
     wb.add_assertion("class_C_positive_mild", computed=1 if C_full > 0 else 0, expected=1,
-                     tolerance=0, source=f"log|d_k| = A+Bk+C·k·log k with C={float(C_full):.4f} "
-                     f"(k≤31) vs {float(C_21):.4f} (k≤21) — still drifting, mild q-Gevrey")
+                     tolerance=0, source=f"log|d_k| = A+Bk+C·k·log k with C={_c_full_s} "
+                     f"(k≤31) vs {_c_21_s} (k≤21) — still drifting, mild q-Gevrey")
     wb.add_assertion("estimator_gap_persists", computed=fmt(gap) if gap is not None else "0", expected="0.17",
-                     tolerance="0.1", source=f"dlog-Padé vs root-test singularity gap {float(gap) if gap else 0:.3f} "
+                     tolerance="0.1", source=f"dlog-Padé vs root-test singularity gap {_gap_s} "
                      "at k=31 (was ~0.17 at k=21) — persists ⇒ structural q-Gevrey drift, "
                      "not a finite-k shadow; Écalle/Φ_b is the only honest resummation")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "analyzes formal D-ladder coefficient growth d_k (k<=31) and "
+            "dlog-Pade vs root-test singularity estimators; never evaluates q0"
+        ),
+    })
     return 0
 
 

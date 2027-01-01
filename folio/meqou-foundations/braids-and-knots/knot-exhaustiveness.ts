@@ -16,4 +16,5 @@ export default remark({
     "prop:knot-eigenbasis-complete",
     "thm:jones-markov-trace",
   ],
+  cites: ["livingston-moore-knotinfo"],
 });

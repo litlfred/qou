@@ -54,9 +54,14 @@ del _sys, _Path, _bridge
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -139,7 +144,7 @@ def main() -> int:
     print(f"m_p 54 ppb correction (PR #1581):")
     print(f"  (α_em/π) / dim H_3 = (α_em/π) / 6 = {fmt(correction_54ppb)[:30]}")
     one_e_nine = mp.mpf("1e9")
-    print(f"  in ppb: {float(correction_54ppb * one_e_nine):.4f}")
+    print(f"  in ppb: {_d(correction_54ppb * one_e_nine):.4f}")
     print()
 
     # Per-cell weight hypotheses (factoring the 54 ppb across 8 cells)
@@ -174,10 +179,10 @@ def main() -> int:
     n = n_cells
     q_lambert_kernel_n_cells = h * q ** (-n) / (1 - q ** (-2 * n))
     print(f"  1/[{n}]_q  = {fmt(q_lambert_kernel_n_cells)[:30]}")
-    print(f"  in MeV/m_e units: {float(q_lambert_kernel_n_cells):.6f}")
-    print(f"  α_em factor:      α_em ≈ {float(alpha_em):.6f}")
+    print(f"  in MeV/m_e units: {_d(q_lambert_kernel_n_cells):.6f}")
+    print(f"  α_em factor:      α_em ≈ {_d(alpha_em):.6f}")
     print(f"  ratio:            1/[8]_q / α_em = "
-          f"{float(q_lambert_kernel_n_cells / alpha_em):.2f}")
+          f"{_d(q_lambert_kernel_n_cells / alpha_em):.2f}")
     print()
     print("  ⟹ q-Lambert per-cell weight at n_cells=8 is O(1), not")
     print("    O(α_em) — the α_em factor cannot come from q-Lambert")

@@ -67,8 +67,13 @@ lean-direct exit 0, standard three axioms.
 import datetime
 import json
 import sys
+from decimal import Decimal
 from fractions import Fraction as F
 from pathlib import Path
+
+
+def _d(x: F) -> Decimal:
+    return Decimal(x.numerator) / Decimal(x.denominator)
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -123,11 +128,11 @@ def main():
     r = b3 / b2
 
     print("Carrier crossing numbers vs the measured three-body cumulant\n")
-    print(f"  b2            = {float(b2):.6f} MeV")
-    print(f"  b3            = {float(b3):.7f} MeV")
-    print(f"  b3/b2         = {r}  = {float(r):.10f}")
-    print(f"  required mu_t/mu_p (mu_p = 1, Hopf) = {float(r + 3):.10f}")
-    print(f"  required c3   = 2*(r+3) = {float(2 * (r + 3)):.10f}   <- NOT an integer\n")
+    print(f"  b2            = {_d(b2):.6f} MeV")
+    print(f"  b3            = {_d(b3):.7f} MeV")
+    print(f"  b3/b2         = {r}  = {_d(r):.10f}")
+    print(f"  required mu_t/mu_p (mu_p = 1, Hopf) = {_d(r + 3):.10f}")
+    print(f"  required c3   = 2*(r+3) = {_d(2 * (r + 3)):.10f}   <- NOT an integer\n")
 
     check("measured b3/b2 is the exact rational 950815/1483044",
           r == F(950815, 1483044),
@@ -140,12 +145,12 @@ def main():
         v = b_ratio(c2, c3)
         rows.append({"rule": label, "c2": c2, "c3": c3,
                      "b3_over_b2": str(v), "provenance": prov})
-        print(f"    {label:52} {c2:3} {c3:3} {float(v):+9.4f}")
+        print(f"    {label:52} {c2:3} {c3:3} {_d(v):+9.4f}")
 
     check("every consistently-read rule gives b3/b2 <= 0",
           all(b_ratio(c2, c3) <= 0 for _, c2, c3, _ in RULES),
           "min-length -2, chain -1, canonical Brunnian 0, census -11/6; "
-          f"measured is {float(r):+.4f}")
+          f"measured is {_d(r):+.4f}")
 
     check("the canonical Brunnian carriers sit EXACTLY on the degenerate locus",
           b_ratio(2, 6) == 0,
@@ -155,7 +160,7 @@ def main():
     straddle = b_ratio(2, 7)
     check("the straddle (Hopf c2=2 with census c3=7) manufactures the sign",
           straddle == F(1, 2) and b_ratio(6, 7) == F(-11, 6),
-          f"straddled = {straddle} (+ sign, {float((straddle - r) / r) * 100:.2f}% off) "
+          f"straddled = {straddle} (+ sign, {_d((straddle - r) / r * 100):.2f}% off) "
           f"but census read CONSISTENTLY = {b_ratio(6, 7)}; the two crossing "
           "numbers come from different carrier assignments")
 
@@ -177,21 +182,21 @@ def main():
     gap_q = abs(best_q[1] - r)
 
     print(f"\n  nearest half-integer point:    c3 = {best_h[0]}, b3/b2 = {best_h[1]}"
-          f"  ({float((best_h[1] - r) / r) * 100:+.2f}%)")
+          f"  ({_d((best_h[1] - r) / r * 100):+.2f}%)")
     print(f"  nearest quarter-integer point: c(3H)+c(3He) = {best_q[0]}, "
-          f"b3/b2 = {best_q[1]}  ({float((best_q[1] - r) / r) * 100:+.2f}%)")
+          f"b3/b2 = {best_q[1]}  ({_d((best_q[1] - r) / r * 100):+.2f}%)")
 
     check("the finest lattice still misses by 161468/1483044 (16.98%)",
           gap_q == F(161468, 1483044) and best_q[0] == 15,
-          f"gap = {gap_q} = {float(gap_q):.6f} in b3/b2 units, "
-          f"{float(gap_q / r) * 100:.2f}% of the measured value; matches the "
+          f"gap = {gap_q} = {_d(gap_q):.6f} in b3/b2 units, "
+          f"{_d(gap_q / r * 100):.2f}% of the measured value; matches the "
           "Lean bound in quarter_lattice_gap")
 
     check("the single-carrier grid misses by more (22.01%), as a sublattice must",
           abs(best_h[1] - r) >= gap_q and best_h[0] == 7,
-          f"c3 = 7 gives {best_h[1]}, {float((best_h[1] - r) / r) * 100:.2f}%; "
+          f"c3 = 7 gives {best_h[1]}, {_d((best_h[1] - r) / r * 100):.2f}%; "
           f"c3 = 8 gives {F(8, 2) - 3}, "
-          f"{float((F(8, 2) - 3 - r) / r) * 100:+.2f}%")
+          f"{_d((F(8, 2) - 3 - r) / r * 100):+.2f}%")
 
     check("escaping the gap needs c3 > 6, ABOVE the minimal Brunnian 3-braid",
           all(b_ratio(2, c) <= 0 for c in range(0, 7)) and b_ratio(2, 7) > 0,
@@ -206,7 +211,7 @@ def main():
 
     print(f"\n  PARITY: a Brunnian A=3 carrier has n+ = n-, so c3 is EVEN.")
     print(f"  nearest EVEN quarter point: c(3H)+c(3He) = {best_qe[0]}, "
-          f"b3/b2 = {best_qe[1]}  ({float((best_qe[1] - r) / r) * 100:+.2f}%)")
+          f"b3/b2 = {best_qe[1]}  ({_d((best_qe[1] - r) / r * 100):+.2f}%)")
 
     check("the Brunnian parity constraint EXCLUDES both previously-nearest points",
           best_q[0] % 2 == 1 and best_h[0] % 2 == 1,
@@ -217,16 +222,16 @@ def main():
 
     check("under parity the gap WIDENS to 209293/1483044 (22.01%)",
           gap_qe == F(209293, 1483044) and best_qe[0] == 14,
-          f"gap = {gap_qe} = {float(gap_qe):.6f}, "
-          f"{float(gap_qe / r) * 100:.2f}% of measured -- up from the "
-          f"{float(gap_q / r) * 100:.2f}% that ignoring parity allows; "
+          f"gap = {gap_qe} = {_d(gap_qe):.6f}, "
+          f"{_d(gap_qe / r * 100):.2f}% of measured -- up from the "
+          f"{_d(gap_q / r * 100):.2f}% that ignoring parity allows; "
           "matches the Lean bound in even_lattice_gap")
 
     check("a SINGLE Brunnian A=3 carrier makes b3/b2 an integer, nearest +55.98%",
           all((F(c, 2) - 3).denominator == 1 for c in range(2, 13, 2))
           and b_ratio(2, 8) == 1,
           "c3 even => b3/b2 = c3/2 - 3 is an integer; nearest positive is 1 "
-          f"at c3 = 8, {float((F(1) - r) / r) * 100:+.2f}%, and 0 at the "
+          f"at c3 = 8, {_d((F(1) - r) / r * 100):+.2f}%, and 0 at the "
           "Borromean c3 = 6 is the degenerate locus")
 
     witness = {

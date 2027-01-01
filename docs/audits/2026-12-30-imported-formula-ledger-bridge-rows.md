@@ -172,3 +172,30 @@ four things a derivation has to show. They are script-made from section 7.
 
 Main gained **12 further rows** that cite a Bridge module under a Conditional label between 2026-12-30 and
 2026-12-31. They are not in this ledger, carry no tracking item, and are not relabelled here.
+
+## 10. Twelve further rows, 2026-12-31
+
+Owner card tap 2026-12-31 in the coordinator session (relayed), on the 12 rows citing a Bridge module that
+landed under a Conditional label after 2026-12-30, verbatim option: *"A Same treatment (Recommended)"*
+("Add to ledger, relabel External formula, file beans, in a follow-up PR."). Done in a follow-up pull
+request: the 12 rows (8 modules) read External formula; no number changed.
+
+| Lean module | Rows | What the Lean module contains | Tracking item |
+|---|---:|---|---|
+| `QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge` | 4 | 24 theorems, e.g. `hexadecapole_bulk_stiffness_cancellation_cleared`, `hexadecapole_coupled_potential_square_completion`, `hexadecapole_surface_coupling_equilibrium_cleared`; hypothesis classes: none | `qou-ef79` |
+| `QOU.StandardModel.PrecisionElectronGMinus2ExactThreeLoopAndTruncationBridge` | 1 | 5 theorems, e.g. `qed_universal_1_2_3_loop_cleared_decompositions`, `qed_alternating_partial_sum_bracketing`, `qed_alpha_perturbation_transfer_exact`; hypothesis classes: `LaportaAKNFourFiveLoopPremise`, `MassDependentHadronicElectroweakPremise`, `Fan2023AndRecoilAlphaPremise` | `qou-ef80` |
+| `QOU.StandardModel.Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge` | 1 | 6 theorems, e.g. `dirac_sommerfeld_1S_2S_2P_cleared_identities`, `dirac_sommerfeld_o4_cleared_expansion`, `rydberg_reduced_mass_and_fns_1S2S_cleared`; hypothesis classes: none | `qou-ef81` |
+| `QOU.StandardModel.GenericQOUCustodialSymmetryObliqueSTUAndEWPOBridge` | 1 | 10 theorems, e.g. `generic_scalar_multiplet_rho0_pell_decomposition`, `real_scalar_triplet_strictly_raises_rho0`, `complex_scalar_triplet_strictly_lowers_rho0`; hypothesis classes: none | `qou-ef82` |
+| `QOU.StandardModel.GenericQOUHiggsDecayWidthLoopInterferenceAndLHCAuditBridge` | 1 | 13 theorems, e.g. `generic_rV_bb_over_tautau_color_probe`, `lepton_yukawa_universality_tau_mu_ratio`, `custodial_su2c_hww_hzz_coupling_lock`; hypothesis classes: `HiggsDecayContinuumQuarantinePremise` | `qou-ef83` |
+| `QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge` | 1 | 12 theorems, e.g. `plancherel_shift_defect_identity`, `plancherel_shift_strict_when_distinct`, `sunset_cubic_am_gm_identity`; hypothesis classes: none | `qou-ef84` |
+| `QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge` | 2 | 12 theorems, e.g. `core_valence_koszul_exact_rank_decomposition`, `spin1_quantum_dim_excess_square`, `water_k4_koszul_cooperativity_identity`; hypothesis classes: none | `qou-ef85` |
+| `QOU.StandardModel.DiscreteFCCKoszul1uQuenchingAndPureBetaClosureBridge` | 1 | 13 theorems, e.g. `qTwo_sq_eq_qThree_add_one`, `qThree_eq_three_add_h_sq`, `qTwoExcess_eq_sq_mul_p`; hypothesis classes: none | `qou-ef86` |
+
+Not read by hand: this section is script-made, like section 7. Two cautions for whoever reads these rows:
+
+- Two modules carry hypothesis classes (`PrecisionElectronGMinus2…`: three premise classes naming literature
+  results; `GenericQOUHiggsDecayWidth…`: one), so those rows state an explicit premise.
+- Four module names point at model constructions and not at a literature formula (`CoreValenceKoszul…`,
+  `DiscreteFCCKoszul…`, `MultiscaleBlockSpin…`, `GenericQOUCustodialSymmetry…`). Whether those rows evaluate
+  an imported formula was not checked; they were relabelled with the rest on the owner's answer and may need
+  a different word once read.

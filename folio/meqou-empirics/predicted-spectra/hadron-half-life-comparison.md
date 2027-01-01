@@ -11,7 +11,7 @@ $$
 
 so a $1\%$ shift in $q$ changes the decay rate by approximately $50\%$. The half-life is derived from the categorical action $\mathfrak{S}_q$ on the nuclear link, using the identical parameter $q$ that dictates the valley of stability.
 
-The electromagnetic correction in the proof of the [half-life](#prop:hadron-half-life) has a closed form $t_2(q)$ for each charge pattern on the three vertex strands. At $q = q_0$ the change in $\ln \Gamma_\beta$ per unit $c_{\mathrm{em}}$, $2t_2/t_1$ at $c_{\mathrm{em}} = 0$, is:
+The electromagnetic correction in the proof of the [half-life](#meqou-standard-model:prop:hadron-half-life) has a closed form $t_2(q)$ for each charge pattern on the three vertex strands. At $q = q_0$ the change in $\ln \Gamma_\beta$ per unit $c_{\mathrm{em}}$, $2t_2/t_1$ at $c_{\mathrm{em}} = 0$, is:
 
 | strands $(0, 1, 2)$ | $2t_2/t_1$ at $q_0$ |
 |---|---|

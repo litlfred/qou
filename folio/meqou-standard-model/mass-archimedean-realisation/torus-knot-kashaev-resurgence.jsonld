@@ -14,8 +14,8 @@
   "kind": "theorem",
   "title": "The conjecture of Costin and Garoufalidis for torus knots",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion",
-    "papers/meqou-standard-model/blocks/thm-torus-knot-coloured-jones"
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-torus-knot-kashaev-resurgence"

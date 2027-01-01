@@ -497,6 +497,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/skein-coulomb-enhancement-interpretation.md:20,23 still asserts 'sets the overall decay-rate scale entirely from q' and 'This unifies the electromagnetic and weak interactions through the single deformation parameter q.'"
+      },
+      {
+        "field_hash": {
+          "md": "5d85942be8ca",
+          "ts": "c8ccd95fd77f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Replaced 'sets the overall decay-rate scale entirely from q' and 'unifies the electromagnetic and weak interactions through the single deformation parameter q' with scoped prefactor and crossing-weight wording."
       }
     ],
     "trap-nonspeakable": [

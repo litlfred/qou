@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The figure-eight Nahm equation gives a class in the Bloch group of $\\mathbb{Q}(\\sqrt{-3})$",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-bloch-group-quotient-construction",
+    "papers/meqou-foundations/blocks/prop-pre-bloch-pentagon-quotient",
     "papers/meqou-foundations/blocks/rem-q-dilog-habiro-ring"
   ],
   "cites": [

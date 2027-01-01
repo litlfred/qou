@@ -116,7 +116,7 @@ def main() -> int:
         print(f"    h=1e-{hexp}:  a₂ = {mp.nstr(a2, 12)}   a₄ = {mp.nstr(a4, 10)}")
     a2f, a4f = extract_a2_a4(mp.mpf(10) ** (-4))
     a2_err = mp.fabs(a2f - A2_PROVED)
-    print(f"    a₂ vs proved i·√3/4: |Δ| = {float(a2_err):.2e}")
+    print(f"    a₂ vs proved i·√3/4: |Δ| = {mp.nstr(a2_err, 3)}")
 
     # [2] bridge predictions
     pred_pot = -KAPPA2 * KAPPA_POT ** 2 / KAPPA1 ** 2
@@ -126,12 +126,12 @@ def main() -> int:
 
     # [3] verdict data
     re_a4, im_a4 = mp.re(a4f), mp.im(a4f)
-    rel = lambda p: float(mp.fabs(re_a4 - p) / mp.fabs(p))
+    rel = lambda p: mp.fabs(re_a4 - p) / mp.fabs(p)
     rel_pot, rel_shape = rel(pred_pot), rel(pred_shape)
-    im_ratio = float(mp.fabs(im_a4) / mp.fabs(a4f)) if mp.fabs(a4f) > 0 else 0.0
+    im_ratio = mp.fabs(im_a4) / mp.fabs(a4f) if mp.fabs(a4f) > 0 else mp.mpf(0)
     print(f"\n[3] geometric a₄ = {mp.nstr(a4f, 12)}")
-    print(f"    Re(a₄) vs κ_pot pred: rel {rel_pot:.4f}   vs κ_shape pred: rel {rel_shape:.4f}")
-    print(f"    |Im(a₄)|/|a₄| = {im_ratio:.4f}   (bridge requires ≈ 0)")
+    print(f"    Re(a₄) vs κ_pot pred: rel {mp.nstr(rel_pot, 5)}   vs κ_shape pred: rel {mp.nstr(rel_shape, 5)}")
+    print(f"    |Im(a₄)|/|a₄| = {mp.nstr(im_ratio, 5)}   (bridge requires ≈ 0)")
     if im_ratio > 0.05:
         verdict = ("LINEAR BRIDGE REFUTED at order b4 (scope-(a)): a4 is not real "
                    "as the bridge requires")

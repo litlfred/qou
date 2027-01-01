@@ -1006,6 +1006,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/observations/substrate-consistency-window.md:1,11 still asserts 'The QOU framework relies on a single free parameter... Every observable quantity ... is a function of q alone' and 'The entire Standard Model parameter space collapses to a single point in the consistency window.'"
+      },
+      {
+        "field_hash": {
+          "md": "3bb92c5e7824",
+          "ts": "a2a328e404ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Scoped lines 1 and 11 accurately to dimensionless observables under the three-calibration discipline and overlap in [1.109, 1.112], dropping 'single free parameter / entire Standard Model parameter space collapses'."
       }
     ],
     "trap-nonspeakable": [

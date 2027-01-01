@@ -19,7 +19,7 @@ export default theorem({
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
     "prop:two-port-transfer-channel-calculus",
-    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
   ],
   cites: [
     "madelung1927",

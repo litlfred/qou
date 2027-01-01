@@ -15,7 +15,7 @@
   "title": "Proof of the character expansion of $\\mathrm{tr}_M(T_w)$ behind the Wenzl-bridge and q-Murnaghan-Nakayama evaluation",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-wenzl-qmn-synergy",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
     "papers/meqou-standard-model/blocks/prop-y-lambda-recipe-from-partition"
   ],
   "cites": [

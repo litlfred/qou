@@ -48,7 +48,9 @@ HERE = Path(__file__).resolve().parent
 # mpmath) — it must run in any environment.
 try:
     import _path_bridge  # noqa: E402, F401 — puts computations/substrate on sys.path
+    from _precision import set_compute_dps  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
+    set_compute_dps(70)
     _HAVE_WB = True
 except Exception:  # pragma: no cover - sandbox without mpmath/substrate
     _HAVE_WB = False
@@ -314,7 +316,13 @@ def main() -> int:
                         unit="bool (0 = holds)", source="exact Q-Laurent arithmetic")
     b.set_audit_only(
         "docs/audits/2026-07-07-zeta4-residue-lean-certificate-and-surviving-cubic.md")
-    out = b.save()
+    out = b.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact algebraic decomposition of the odd-carrier sectors at the "
+            "zeta_4 cyclotomic fibre; never evaluates physical q0"
+        ),
+    })
     print(f"Witness: {out}")
     print(f"  num_ok={num_ok} virtual0={sector_zero['virtual']} "
           f"trefoil0={sector_zero['trefoil']} decomp_ok={decomp_ok} "

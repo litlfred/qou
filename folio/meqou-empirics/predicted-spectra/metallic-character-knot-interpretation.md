@@ -45,7 +45,7 @@ Resistance arises from pinning sites. These local energy barriers impede crossin
 Low temperatures minimize crossing disruptions and lower resistance.
 
 **Residual linking number.**
-Noble gases have $R = \varnothing$. They lack residual sub-links, open linking sites, and delocalisation. The residual linking number $\lambda(R)$ parametrizes the chemical spectrum:
+Noble gases have $R = \varnothing$; with an empty residual sub-link, they have no open linking sites for delocalisation. The residual linking number $\lambda(R)$ parametrizes the chemical spectrum:
 
 $$
   \lambda(R) = 0 \Longleftrightarrow \text{noble gas},

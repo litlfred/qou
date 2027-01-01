@@ -3,7 +3,7 @@ This remark reframes the pair blow-up set $\mathcal{P}_n$
 using the Jucys--Murphy (JM) elements and standard Young tableaux
 (SYT). The motivation: empirical probes show the optimal
 $\mathcal{P}_n$ is *all pairs with no distance restriction*
-([:refterm[descent]{#meqou-foundations:descent} rate categorical](#sim:descent-rate-canonical evaluation)), which
+([:refterm[descent]{#meqou-foundations:descent} rate probe](#sim:descent-rate-probe)), which
 is most naturally expressed in the JM / SYT cell basis.
 
 **Jucys--Murphy elements**
@@ -31,7 +31,7 @@ containing the integer $k$ (cell at row $i$, column $j$).
 **SYT cell reindexing**
 
 The pair set $\mathcal{P}_n$ in
-[jet-brane form](#rem:mass-endomorphism-jet-tower) is accordingly
+[jet-brane form](#rem:mass-endomorphism-jet-tower) can be
 **cell-indexed** via JM:
 
 $$
@@ -43,8 +43,8 @@ $$
 with each pair $\{k_1, k_2\}$ corresponding to a pair of cells
 in any SYT shape $\lambda \vdash n$. Under this reindexing:
 
-* **Generator distance $|i - j|$** is not preserved — JM indices
- $k$ range over cells, not over generator positions, so there is
+* **Generator distance $|i - j|$** is not preserved: JM indices
+ $k$ range over cells rather than generator positions, so there is
  no "adjacent vs far-commuting" distinction.
 
 * **Eigenvalue product** is diagonal: on $v_T$,
@@ -57,7 +57,7 @@ in any SYT shape $\lambda \vdash n$. Under this reindexing:
 * **All pairs are on equal footing**: $[L_i, L_j] = 0$ by
  construction. This matches the empirical finding that
  $\beta(d) = 1$ uniformly across distances
- ([:refterm[descent]{#meqou-foundations:descent} rate canonical evaluation](#sim:descent-rate-canonical evaluation)).
+ ([:refterm[descent]{#meqou-foundations:descent} rate probe](#sim:descent-rate-probe)).
 
 **Reformulated mass tower**
 
@@ -90,26 +90,25 @@ with $\mu_T$ = normalised SYT Plancherel weight.
 
 The pair weight $z^2$ in the cross sum matches the generator-indexed
 form of [the mass-endomorphism tower](#ident:mass-endomorphism-tower)
-and is justified universally (all $k_1 < k_2$, not just adjacent
-pairs) by the
+and extends to every pair $k_1 < k_2$ (not just adjacent
+pairs) under the
 [Markov-trace factorization theorem](#thm:markov-trace-factorization):
 two successive Markov peels of commuting elements each contribute a
-factor $z$, so $\mathrm{tr}_M(L_{k_1} L_{k_2}) = z^2$. In the JM /
-SYT reindexing this is automatic — $[L_i, L_j] = 0$ makes every pair
-structurally equivalent to the far-commuting case covered by the
-factorization theorem.
+factor $z$, so $\mathrm{tr}_M(L_{k_1} L_{k_2}) = z^2$. Because
+$[L_i, L_j] = 0$, every pair in the JM / SYT reindexing behaves
+like the far-commuting case covered by the factorization theorem.
 
 **Advantages**
 
-1. **All pairs automatic.** $[L_i, L_j] = 0$ gives a symmetric
- pair sum with no adjacent/far distinction — consistent with the
+1. **Uniform pair sum.** $[L_i, L_j] = 0$ gives a symmetric
+ pair sum with no adjacent/far distinction, consistent with the
  empirical $\beta(d) = 1$.
-2. **:refterm[Descent]{#meqou-foundations:descent} structure visible.** The :refterm[descent projection]{#meqou-foundations:descent-involution} acts on
+2. **:refterm[Descent]{#meqou-foundations:descent} via box removal.** The :refterm[descent projection]{#meqou-foundations:descent-involution} acts on
  SYT shapes by box-removal: a jet-$(n+1)$ transient supported
  on a shape $\lambda \vdash n+1$ descends to jet-$n$ when the
- shape's removable corner is vacated. This is the formal
- :refterm[descent]{#meqou-foundations:descent} that the generator-indexed form struggles to express.
-3. **Multi-level sum structural.** Summing over jet levels
+ shape's removable corner is vacated. This makes explicit the
+ :refterm[descent]{#meqou-foundations:descent} that the generator-indexed form obscures.
+3. **Branching-tree sum across jet levels.** Summing over jet levels
  becomes summing over the SYT tree: each level adds one cell.
  The jet tower $\{A_n\}$ is built by box additions; the mass
  tower sums contributions at each addition.
@@ -151,8 +150,7 @@ each $n$, or only up to a :refterm[descent projection]{#meqou-foundations:descen
 should agree at the per-irrep level (change of basis within each
 $V_\lambda$), but the *pair-count* and *independence-claim*
 structure may differ, since JM pairs are always commuting and
-have no "adjacent vs far" ambiguity — a distinction now formally
-absorbed into the
+have no "adjacent vs far" ambiguity, a distinction now absorbed into the
 [Markov-trace factorization theorem](#thm:markov-trace-factorization).
 The T/3He residual closure in the table above suggests the JM
 form is not only a basis change: it captures SYT-content

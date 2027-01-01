@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:04:34.972592+00:00",
-  "commitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T00:37:43.163280+00:00",
+  "commitSha": "754cf038c31e6f68ad298c5635cd3fb58e27b719",
   "assertions": [
     {
       "name": "sigma1_diagonal_b1_zero",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 4,
   "computation": "meson-typed-crossing-probe",
   "scriptFile": "meson_typed_crossing_probe.py",
-  "scriptHash": "51f949f435e5",
-  "scriptCommitSha": "4f2d31e2720eff59cc53ce59ac236f68a92c5226",
+  "scriptHash": "843ca9ec4785",
+  "scriptCommitSha": "754cf038c31e6f68ad298c5635cd3fb58e27b719",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

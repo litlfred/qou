@@ -19,8 +19,8 @@ result is honest.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -40,7 +40,7 @@ HERE = Path(__file__).resolve().parent
 N = 12
 m_e = M_E_MEV
 AME_HE4 = AME_B_HE4_MEV_VALIDATION
-BETTI_WALL_BUDGET_S = 25.0    # cap the Rust Betti loop; rest fall back to f^λ
+BETTI_WALL_BUDGET_S = 25      # cap the Rust Betti loop; rest fall back to f^λ
 NMAX_BETTI = 1                # only n(λ) ≤ this (instant cells). EMPIRICAL: even
                              # shallow (10,2) (n=2) is ~100s/shape in Rust (w_0-deep
                              # Bruhat intervals), so a full 77-shape A=4 Betti sum is
@@ -49,13 +49,20 @@ NMAX_BETTI = 1                # only n(λ) ≤ this (instant cells). EMPIRICAL: 
                              # exact) + the deuteron ×2.0 net factor carry the verdict.
 
 
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
+
+
 def conjugate(lam):
     if not lam:
         return ()
     return tuple(sum(1 for p in lam if p > i) for i in range(lam[0]))
 
 def sgn_conj_parabolic(lam):
-    return math.prod((-1) ** (p * (p - 1) // 2) for p in conjugate(lam))
+    r = 1
+    for p in conjugate(lam):
+        r *= (-1) ** (p * (p - 1) // 2)
+    return r
 
 def load_chi_77(fname):
     d = json.loads((HERE / fname).read_text(encoding="utf-8"))
@@ -102,8 +109,8 @@ def main():
         sum_f += term_f
         rec[lam] = {"chi": c, "y": yl, "sgn": sgn, "f": f, "term_f": term_f}
     B_f = m_e * fabs(sum_f)
-    print(f"\n[f^λ baseline] Σ_f = {float(sum_f):+.6f}  →  "
-          f"B(⁴He)_f = {float(B_f):.4f} MeV  ({float((B_f-AME_HE4)/AME_HE4*100):+.2f}%)")
+    print(f"\n[f^λ baseline] Σ_f = {_d(sum_f):+.6f}  →  "
+          f"B(⁴He)_f = {_d(B_f):.4f} MeV  ({_d((B_f-AME_HE4)/AME_HE4*100):+.2f}%)")
 
     # ── B_λ via Rust — SHALLOWEST cells first (cost ∝ n(λ), the column
     #    statistic). Elongated λ have short cell words / shallow Bruhat
@@ -142,16 +149,16 @@ def main():
             covered_w += w
     B_b = m_e * fabs(sum_b)
     cov_mp = (covered_w / total_w * 100) if total_w > 0 else mpf(0)
-    cov = float(cov_mp)
+    cov = _d(cov_mp)
 
     print(f"\n[Betti] computed real B_λ for {len(betti)}/77 shapes "
           f"(covering {cov:.1f}% of |Σ_f| weight; rest use f^λ fallback)")
-    print(f"[Betti] Σ_b = {float(sum_b):+.6f}  →  "
-          f"B(⁴He)_b = {float(B_b):.4f} MeV  ({float((B_b-AME_HE4)/AME_HE4*100):+.2f}%)")
-    print(f"\nAME ⁴He = {float(AME_HE4):.4f} MeV")
-    print(f"factor needed to close (f^λ→AME): ×{float(AME_HE4/B_f):.2f}")
+    print(f"[Betti] Σ_b = {_d(sum_b):+.6f}  →  "
+          f"B(⁴He)_b = {_d(B_b):.4f} MeV  ({_d((B_b-AME_HE4)/AME_HE4*100):+.2f}%)")
+    print(f"\nAME ⁴He = {_d(AME_HE4):.4f} MeV")
+    print(f"factor needed to close (f^λ→AME): ×{_d(AME_HE4/B_f):.2f}")
     if B_f > 0:
-        print(f"factor Betti delivers so far:     ×{float(B_b/B_f):.2f} "
+        print(f"factor Betti delivers so far:     ×{_d(B_b/B_f):.2f} "
               f"({cov:.0f}% Betti-covered)")
     print("\nVERDICT: full A=4 signed sum; compare to deuteron (×2.0, not closing).")
 
@@ -187,6 +194,9 @@ def main():
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    _sub_py = str(HERE.parent / "tools" / "qou-substrate" / "python")
+    if _sub_py not in sys.path:
+        sys.path.insert(0, _sub_py)
     from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
