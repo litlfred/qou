@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:20:49Z",
- "generatedBy": "preview-index.yml run 53208345523",
+ "generatedAt": "2027-01-01T22:24:01Z",
+ "generatedBy": "preview-index.yml run 53208592447",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,77 @@
  },
  "prs": [
   {
+   "number": 22602,
+   "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "fade9910ac2a1f508f354177eb3d70e9f2cbd981",
+   "branch": "claude/exposition-a5-networks-to-braids-2027-01-01",
+   "updatedAt": "2027-01-01T22:22:57Z",
+   "createdAt": "2027-01-01T20:25:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22664,
+   "title": "One wording for four points the paper told two ways (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "b266cef48594b4bf0315be2c2f4e2445bdc577ea",
+   "branch": "claude/two-ways-one-wording-2027-01-01",
+   "updatedAt": "2027-01-01T22:22:55Z",
+   "createdAt": "2027-01-01T22:22:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22543,
+   "title": "One-rule: Gamow-Teller half-life selection becomes a reading (qou-bb46)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ac50a4875c076924583ce605351275866dbd96ec",
+   "branch": "claude/dtg4-gamow-teller-reading-2027-01-01",
+   "updatedAt": "2027-01-01T22:22:40Z",
+   "createdAt": "2027-01-01T18:31:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22663,
+   "title": "fix(latex): replace Unicode Fraktur \ud835\udd30\ud835\udd29\u2083/\ud835\udd30\ud835\udd32(3) in block titles breaking Paper PDF",
+   "stage": "ready",
+   "labels": [],
+   "head": "a73a6045dff20bfc68aef66302cb407089ce10ea",
+   "branch": "claude/fix-latex-unicode-fraktur-2027-01-01",
+   "updatedAt": "2027-01-01T22:22:27Z",
+   "createdAt": "2027-01-01T22:22:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22538,
+   "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "a0846c4c5eb9f49b9cb66e480e2d310874a158b1",
+   "branch": "claude/nuclear-one-rule-2027-01-01",
+   "updatedAt": "2027-01-01T22:22:05Z",
+   "createdAt": "2027-01-01T18:25:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
    "number": 22662,
    "title": "Move five chemistry results to the chapter that first uses them",
    "stage": "draft",
@@ -106,21 +177,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22640,
-   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f496072aa589047d8bfb981fab417ac6ea03ee85",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T22:18:58Z",
-   "createdAt": "2027-01-01T21:44:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
    }
   },
   {
@@ -268,20 +324,6 @@
    }
   },
   {
-   "number": 22632,
-   "title": "Plan A, step A4: Volume 0, nine results move to where they are first used",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "0dda78994e9dc5ff94d1aedd22e2178bbff5720d",
-   "branch": "claude/exposition-a4-volume-0-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:11:34Z",
-   "createdAt": "2027-01-01T21:10:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22647,
    "title": "Assessment: the core narrative as a list of claims",
    "stage": "draft",
@@ -422,21 +464,6 @@
    }
   },
   {
-   "number": 22543,
-   "title": "One-rule: Gamow-Teller half-life selection becomes a reading (qou-bb46)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d04b87ad79290d2c3b11a6896c1ef59eca66c1bc",
-   "branch": "claude/dtg4-gamow-teller-reading-2027-01-01",
-   "updatedAt": "2027-01-01T21:32:47Z",
-   "createdAt": "2027-01-01T18:31:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22626,
    "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
    "stage": "ready",
@@ -457,20 +484,6 @@
    "branch": "claude/b9cj-cj04-cj06-remarks-2027-01-01",
    "updatedAt": "2027-01-01T21:09:49Z",
    "createdAt": "2027-01-01T20:26:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22602,
-   "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "fade9910ac2a1f508f354177eb3d70e9f2cbd981",
-   "branch": "claude/exposition-a5-networks-to-braids-2027-01-01",
-   "updatedAt": "2027-01-01T21:00:29Z",
-   "createdAt": "2027-01-01T20:25:09Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -622,27 +635,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   }
-  },
-  {
-   "number": 22538,
-   "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "72d4ef45f41edc06a900323734494179d48a296a",
-   "branch": "claude/nuclear-one-rule-2027-01-01",
-   "updatedAt": "2027-01-01T19:17:13Z",
-   "createdAt": "2027-01-01T18:25:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
