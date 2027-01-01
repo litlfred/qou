@@ -1,6 +1,6 @@
 {
   "computation": "beta-ew-delta-I-eigenvalues",
-  "computedAt": "2026-12-22T17:43:55.583683+00:00",
+  "computedAt": "2027-01-01T22:46:50.621811+00:00",
   "description": "Symbolic eigenvalue extraction of β_EW(Δ_I^minimal) on the 2 Δ_I-invariant tableaux of partitions of 6 (b_+ = row shape (6), b_- = column shape (1^6)).  Eigenvalues exactly q^27 and -q^{-27} respectively — bar-anti-self-dual pair: ι(eig_+) = -eig_-.  Tests candidate cot θ_W readings from this 2-dim spectrum; structural conclusion: invariant subspace alone is insufficient to close Weinberg angle, the rotation lives in the 18-dim Δ_I-mixed complement.",
   "reference_blocks": [
     "def:ew-interface-knot",
@@ -72,9 +72,9 @@
   "next_step": "Extract eigenvalue spectrum of β_EW(Δ_I^minimal) on the 18 Δ_I-mixed tableaux (off-diagonal Hoefsmit blocks); the Weinberg rotation lives there, not in the 2-dim invariant subspace.  This is a substantive categorical-physics computation requiring the full Hoefsmit seminormal-form action on multi-dim irreps.",
   "auditOnly": "docs/audits/2026-05-06-close-321-weinberg-gap.md",
   "scriptFile": "beta_ew_delta_I_eigenvalues.py",
-  "scriptHash": "bcba8a049a89",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
+  "scriptHash": "fb2018bcfc7a",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

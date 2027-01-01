@@ -1,13 +1,13 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T03:12:31.120093+00:00",
-  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
-  "durationMs": 24,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:46:48.446731+00:00",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "durationMs": 8,
   "computation": "hh-trefoil-corrected",
   "scriptFile": "hh-trefoil-corrected.py",
-  "scriptHash": "f3a05656355d",
-  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "scriptHash": "43eb10a1b8d5",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
