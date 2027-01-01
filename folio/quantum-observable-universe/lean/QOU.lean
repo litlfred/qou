@@ -6688,6 +6688,7 @@ import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.ChiralProbeSplitReduction
+import QOU.StandardModel.GaugeEmbeddingVsSAxioms
 import QOU.StandardModel.CkmCouplingLinePositivity
 import QOU.StandardModel.CkmCouplingLineStabiliser
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
@@ -6988,6 +6989,7 @@ import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.MWTopHelicityAndRTauBridge
 import QOU.StandardModel.MagneticCupTraceWeight
+import QOU.StandardModel.MajoranaFromAxioms
 import QOU.StandardModel.MajoranaPairDeterminant
 import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.LabelledStrandVolume

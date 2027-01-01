@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yoon2018-potential",
+  "type": "article",
+  "title": "On the potential functions for a link diagram",
+  "author": [
+    {
+      "family": "Yoon",
+      "given": "Seokbeom"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1810.09080",
+  "note": "arXiv:1810.09080. Section 2.1: the factors at a region are the cross-ratios around the edge of that region. Title, author and statement read in the arXiv version; journal data not checked."
+}
