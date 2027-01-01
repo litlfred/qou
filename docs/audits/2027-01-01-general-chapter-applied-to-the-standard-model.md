@@ -34,11 +34,11 @@ The list is kept by the thread "Derive the selected choices". **No piece removes
 
 I found no link from any piece to the other choices: the nuclear length, the smoothing, the pairing, the shell, the placement, the deformation, the Coulomb cell, the charm and bottom window, the framing in the quark mixing and the ones picked as nearest to the measurement.
 
-**One assumption that is not on the list.** Volume II uses one $q$ for the weak and the colour strand. S0 does not say this. I found it stated as a hypothesis on [one page](#meqou-foundations:thm:volume-form-root-of-q) and not among the named choices. It should be added to S0, derived, or listed.
+**One assumption that was not on the list.** Volume II uses one $q$ for the weak and the colour strand. When this note was written, S0 did not say so. Since the owner taps of 20:56 and 21:28 UTC it does: $V$ and $W$ are [coherent](#meqou-foundations:def:coherent-strands) (`docs/audits/2027-01-01-one-q-for-v-and-w.md`).
 
 ## D. What was checked
 
 - The turns in section 2 are new in this generality: [one page](#prop:uqsl3-colour-ribbon-twist) has the case of $W$. The argument is four lines. Put $\zeta = T_Y\,(r/q)^{k-1}$. On $\Lambda^i Y$ every crossing is $-r q^{-1}$, so the turn is $T_Y^i\,(r/q)^{i(i-1)} = \zeta^i\,(q/r)^{i(k-i)}$. Since $\Lambda^k Y$ is the vacuum, $\zeta^k = 1$. Since $\Lambda^{k-1} Y \cong Y^*$ has the turn of $Y$, $\zeta^{k-2} = 1$. So $\zeta^2 = 1$, and $\zeta = 1$ if $k$ is odd. This uses that the only endomorphisms of $Y$ are scalars, which act faithfully. There is no Lean for it.
-- For $k = 2$ and $k = 3$ the turns were also checked with the standard crossing, in exact fractions at one value of $q$. With $q_W = t^3$ the value $a$ is $t^8$, as on that page.
+- For $k = 2$ and $k = 3$ the turns were also checked with the standard crossing, in exact fractions at one value of $q$. With $q = t^3$ the value $a$ is $t^8$, as on that page.
 - For the line: $L \otimes L^*$ is the vacuum, so $\theta^2 \lambda^{-1} = 1$.
 - The other statements are instances of the linked pages and were not proved again.

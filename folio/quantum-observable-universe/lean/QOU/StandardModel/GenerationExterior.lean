@@ -307,7 +307,7 @@ theorem exists_standardModel_exterior {K : Type u} [CommRing K] (hK : IsField K)
     exact hs _ (Int.natAbs_pos.2 hm) (by rw [← Units.val_pow_eq_pow_val, h1, Units.val_one])
   have : Nontrivial K := hK.nontrivial
   let _ := hK.toField
-  let D := unitDatum s ![2, 3] (by decide)
+  let D := oneQDatum s
   let c : D.G := ⟨.ofAdd 1⟩
   have hc : D.χ c c = s := (show s ^ ((1 : ℤ) * 1) = s by rw [_root_.mul_one, zpow_one])
   have hg : ∀ m : ℕ, 0 < m → ((D.χ c c : K) ^ 2) ^ m ≠ 1 := fun m hm => by
@@ -317,13 +317,13 @@ theorem exists_standardModel_exterior {K : Type u} [CommRing K] (hK : IsField K)
     refine unit_of _ fun h => hz (2 * m) (mul_ne_zero two_ne_zero hm) (Units.ext ?_)
     rw [hc] at h
     rw [zpow_mul]; exact h
-  have g : ∀ j, (D.strand j).Generic := fun j => unitStrand_generic s hu _
+  have g : ∀ j, (D.strand j).Generic := oneQDatum_generic s hu
   have e2 : (D.strand (0 : Fin 2)).k = 2 := rfl
   have e3 : (D.strand (1 : Fin 2)).k = 3 := rfl
-  refine ⟨D, D.observability_of_isField hK fun l => qIntNeZero_unitStrand s hs _,
+  refine ⟨D, D.observability_of_isField hK (oneQDatum_qIntNeZero s hs),
     fun j => D.exists_fundamentalStrand_model j (g j).regular, (0 : Fin 2), (1 : Fin 2), c,
     generation D (g (0 : Fin 2)) (g (1 : Fin 2)) c (-2 * k) (3 * k), e2, e3,
-    axioms_of_datum D (D.flat_of_isField hK) (show (0 : Fin 2) ≠ 1 by decide) rfl rfl (g _) (g _) _ hg hk,
+    axioms_of_datum D (D.flat_of_isField hK) (show (0 : Fin 2) ≠ 1 by decide) rfl rfl (g _) (g _) (oneQDatum_q s) _ hg hk,
     fun x y => ⟨⟨levelStates D _ _ (g _).two (g _).two c x y e3 e2 _⟩, ⟨levelStates D _ _ (g _).two (g _).two c x y e3 e2 _⟩⟩,
     fun E => ⟨E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _) ≪≫ (matterIso D (g _) (g _) c _ _).symm⟩,
     fun E => ⟨E.iso (levelStates D _ _ (g _).two (g _).two c _ _ e3 e2 _) ≪≫ (antimatterIso D (g _) (g _) c _ _).symm⟩,
