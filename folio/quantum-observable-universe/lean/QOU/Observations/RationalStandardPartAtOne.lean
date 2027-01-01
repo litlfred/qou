@@ -1,5 +1,4 @@
 import QOU.Observations.PolynomialEval
-import QOU.Observations.StandardPartOfUniverse
 
 /-!
 # The standard part of a rational function at `1 + ε`
@@ -30,6 +29,28 @@ theorem standardPart_of_polySubstrateEval_mul_eq (p d : ℝ[X]) {x : K} (hx : Is
   rwa [standardPart_mul (polySubstrateEval_isFinite d) hx, standardPart_polySubstrateEval,
     standardPart_polySubstrateEval] at h'
 
+/-- A finite element whose standard part is not `0` has a finite inverse. -/
+private theorem isFinite_inv_of_standardPart_ne_zero {y : K} (hy : IsFinite y)
+    (h : standardPart y ≠ 0) : IsFinite y⁻¹ := by
+  have hr : (0 : ℝ) < |standardPart y| / 2 := by positivity
+  have h1 := standardPart_spec hy _ hr
+  have h2 : SurrealField.ofReal (K := K) |standardPart y| =
+      2 * SurrealField.ofReal (K := K) (|standardPart y| / 2) := by
+    rw [← map_ofNat (SurrealField.ofReal (K := K)) 2, ← map_mul]
+    congr 1; ring
+  have h3 : SurrealField.ofReal (K := K) (|standardPart y| / 2) < |y| := by
+    have h4 := abs_sub_abs_le_abs_sub (SurrealField.ofReal (K := K) (standardPart y)) y
+    rw [abs_sub_comm, SurrealField.ofReal_abs, h2] at h4
+    linarith
+  have hpos : (0 : K) < SurrealField.ofReal (K := K) (|standardPart y| / 2) := by
+    simpa using SurrealField.ofReal_strictMono (K := K) hr
+  obtain ⟨n, hn⟩ := exists_nat_ge (|standardPart y| / 2)⁻¹
+  refine ⟨n, ?_⟩
+  rw [abs_inv]
+  refine (inv_anti₀ hpos h3.le).trans ?_
+  rw [← map_inv₀, ← map_natCast (SurrealField.ofReal (K := K))]
+  exact (SurrealField.ofReal_strictMono (K := K)).monotone hn
+
 /-- Regularity at `1` gives finiteness: if `d(1) ≠ 0` and `d(1 + ε) * x = p(1 + ε)`, then `x` is
 finite. -/
 theorem isFinite_of_polySubstrateEval_mul_eq (p d : ℝ[X]) (hd : d.eval 1 ≠ 0) {x : K}
@@ -42,7 +63,7 @@ theorem isFinite_of_polySubstrateEval_mul_eq (p d : ℝ[X]) (hd : d.eval 1 ≠ 0
     rw [h0, standardPart_zero] at hst
     exact hst rfl
   have hinv : IsFinite (polySubstrateEval (K := K) d)⁻¹ :=
-    QOU.StandardPartOfUniverse.inv_isFinite hdfin hst
+    isFinite_inv_of_standardPart_ne_zero hdfin hst
   have hx : x = (polySubstrateEval (K := K) d)⁻¹ * polySubstrateEval p := by
     rw [← h, ← mul_assoc, inv_mul_cancel₀ hne, one_mul]
   rw [hx]
