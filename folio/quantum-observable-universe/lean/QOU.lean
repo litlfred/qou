@@ -3381,6 +3381,8 @@ import CompactQuantumMetrics.UniversesOverHopfAlgebras
 import CompactQuantumMetrics.OqSLCosemisimple
 import CompactQuantumMetrics.OqSLGeneration
 import CompactQuantumMetrics.OqSLSector
+import CompactQuantumMetrics.OqSLTower
+import CompactQuantumMetrics.OqSLStrandSector
 import CompactQuantumMetrics.OqSLCyclicWord
 import CompactQuantumMetrics.OqSLRaising
 import CompactQuantumMetrics.OqSLEndomorphisms
@@ -3405,6 +3407,7 @@ import CompactQuantumMetrics.OqSLExterior
 import CompactQuantumMetrics.OqSLElementary
 import CompactQuantumMetrics.RibbonHopfProduct
 import CompactQuantumMetrics.DatumUniverse
+import CompactQuantumMetrics.DatumSector
 import CompactQuantumMetrics.DatumObservability
 import CompactQuantumMetrics.DatumStrand
 import CompactQuantumMetrics.DatumExteriorDuality
