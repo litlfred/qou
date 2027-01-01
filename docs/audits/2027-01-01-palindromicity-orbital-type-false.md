@@ -2,7 +2,7 @@
 
 **Applied: option A** (owner, 2027-01-01: "A Restate, proved (Recommended)"). Bean qou-cj07.
 
-**Correction, needs the owner's yes.** An independent review found two sentences of the option A text below to be false. At the largest term count the histogram does determine $Z$: its total gives $\lceil Z/2\rceil$ and its least length gives $\lfloor Z/2\rfloor$. Only its symmetry is the same for $s$ and $p$.
+**Correction, approved** (owner, 2027-01-01: "A Apply all five (Recommended)"). An independent review found two sentences of the option A text below to be false. At the largest term count the histogram does determine $Z$: its total gives $\lceil Z/2\rceil$ and its least length gives $\lfloor Z/2\rfloor$. Only its symmetry is the same for $s$ and $p$.
 
 - Page. Before: "Where the term count is largest, the histogram cannot tell $s$ sub-shells from $p$ sub-shells." After: "Where the term count is largest, the histogram is symmetric for $s$ and $p$ sub-shells alike."
 - Introduction. Before: "So the first $p$-electron does not break the symmetry, and the normal form does not see orbital type." After: "So the first $p$-electron does not break the symmetry."

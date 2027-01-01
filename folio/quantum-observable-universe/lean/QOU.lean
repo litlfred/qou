@@ -6197,7 +6197,6 @@ import QOU.Observations.MolecularSelectionStatements
 import QOU.Observations.NeutralPairResponse
 import QOU.Observations.RingOfElectrons
 import QOU.Observations.NVTowerDepthNinetyBridge
-import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.PhotonPolarisationCount
 import QOU.Observations.PhotonPolarisationSum
 import QOU.Observations.QBirchSwinnertonDyer
