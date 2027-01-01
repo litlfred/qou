@@ -44,7 +44,11 @@ parameters of (z₁₂, z₂₃) are physical. So the rule fixes only the shape:
 The octant dichotomy (`pmns3_atmospheric_octant_dichotomy`: upper octant iff |z₁₂|² < 2 Re z₂₃) and the 2–3 flip
 identity (`f10_skew_cayley_23_octant_flip_identity`: z₂₃ → −z₂₃ flips the sign across sin²θ₂₃ = 1/2) give the two
 branches as two models that differ only in the sign of Re z₂₃; which one is shown was decided by the reactor angle.
-That choice remains open: no premise fixes the sign.
+That choice remains open: no premise fixes the sign. The flip z₂₃ → −z₂₃ is the diagonal rephasing diag(1, 1, −1) of the
+charged leptons, which preserves the single-step support rule, so both signs are models of the rule. It also moves the
+reactor angle (`pmns3_reactor_transfer_exact`: |u_e3|² = 4|z₁₂|²((1 + Re z₂₃)² + (Im z₂₃)²)), which is why matching the
+reactor angle picked a branch; that is a choice by data, so both branches should be shown until a rule stated without
+data fixes the sign.
 
 ## Net effect on the count
 
