@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-strong-cp-and-exotic-hadrons",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-strong-cp-and-exotic-hadrons",
+  "kind": "prose",
+  "title": "The strong CP angle, glueballs and exotic hadrons",
+  "text": "smc-strong-cp-and-exotic-hadrons.md",
+  "provenance": "authored"
+}
