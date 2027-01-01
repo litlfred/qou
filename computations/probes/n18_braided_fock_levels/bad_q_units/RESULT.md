@@ -2,7 +2,9 @@
 
 Preregistration: PREREGISTRATION.md (written before the run). q0 was not used.
 
-Q1/Q2/Q3 (odd depths, sign changes of det B_n on (1,3], 60-digit mpmath, grid 2000):
+Q1/Q2/Q3 (odd depths, sign changes of det B_n on (1,3], 60-digit mpmath, grid 2000; the floating-point
+scanner zprobe.py and its output odd.out are kept in the project files, not in the repository, because
+non-exact compute is not admitted here; the exact results below do not depend on them):
 - n=5: 1.556030
 - n=7: 1.445226, 1.663520
 - n=9: 1.372852, 1.572314, 1.705869

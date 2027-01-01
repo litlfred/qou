@@ -39,19 +39,19 @@ and the determinant, is unchanged. The top coefficient equals the lowest one: ±
 **Step 5 (rational root step).** Denominators are products of 1 − b^k, whose ends are ±1. So the
 numerator of the determinant (odd n) or of the chosen minor (even n) is an integer polynomial with end
 coefficients ±1; each irreducible factor has end coefficients ±1, so each root is an algebraic unit.
-Lean: MathlibExt.UnitEnds.isUnit_of_homogeneous_root (a root a : b with a, b coprime has a, b units) and
-MathlibExt.UnitEnds.isUnit_det_of_antiTriangular (Step 3's determinant), both over any commutative ring.
+Lean: UnitEnds.isUnit_of_homogeneous_root (a root a : b with a, b coprime has a, b units) and
+UnitEnds.isUnit_det_of_antiTriangular (Step 3's determinant), both over any commutative ring.
 
 **Transfer to λ = −1.** The proof of prop:verma-cube-lambda-minus-one needs the λ = n block of full
 rank, and otherwise only that q is not a root of unity. An algebraic non-unit is not a root of unity.
 
-**Lean status.**
-- Steps 1 and 2 (lowest term of every entry): `MathlibExt.QRacahLeads.qRacah_entry_lead`, over any commutative
-  ring with inverses of the 1 − X^k; built on `MathlibExt.LowestTerm.entry_lead`. Standard axioms only.
+**Lean status.** The Lean lives in the fork litlfred/mathlib4, MathlibContrib/RingTheory/LowestTerm and MathlibContrib/QuantumAlgebra/QRacah (fork PR 54), per the placement rule for general results; qou pins that head.
+- Steps 1 and 2 (lowest term of every entry): `QRacahLeads.qRacah_entry_lead`, over any commutative
+  ring with inverses of the 1 − X^k; built on `LowestTerm.entry_lead`. Standard axioms only.
   That the normalised coefficients there equal C/A and (A + C + μ)/A is checked as an identity of rational
   functions in independent symbols (`normalised_coeffs_check.py`).
 - Step 3 (lowest term of the block determinant, odd depth, and of the chosen minor, even depth):
-  `MathlibExt.QRacahBlock.odd_block_lead`, `even_minor_lead`, from `MathlibExt.LowestTerm.det_lead` (lowest term of a
-  determinant, by reduction modulo X) and `MathlibExt.UnitEnds.isUnit_det_of_antiTriangular`. Standard axioms only.
+  `QRacahBlock.odd_block_lead`, `even_minor_lead`, from `LowestTerm.det_lead` (lowest term of a
+  determinant, by reduction modulo X) and `UnitEnds.isUnit_det_of_antiTriangular`. Standard axioms only.
 - Step 4 (q → 1/q) is checked by computer algebra in independent symbols (`inv.py`), not in Lean.
-- Step 5: `MathlibExt.UnitEnds.isUnit_of_homogeneous_root`.
+- Step 5: `UnitEnds.isUnit_of_homogeneous_root`.

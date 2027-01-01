@@ -30,7 +30,7 @@
     "braided-exterior-algebra",
     "q-racah"
   ],
-  "leanRef": "qou:MathlibExt.QRacahBlock.odd_block_lead",
+  "leanRef": "qou:QRacahBlock.odd_block_lead",
   "text": "verma-cube-bad-q-algebraic-units.md",
   "provenance": "authored"
 }

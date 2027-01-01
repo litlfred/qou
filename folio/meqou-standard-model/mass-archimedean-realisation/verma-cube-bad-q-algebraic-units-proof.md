@@ -11,8 +11,8 @@ Now split the exponent as $xy - \binom{s}{2}_+ = \alpha(x) + \alpha(y) - \binom{
 The same holds for the highest power of $q$. The coefficients $P_y$ and $c_y$ are unchanged when $b$, $b^x$, $b^y$ and $b^n$ are all inverted, so every entry, and the determinant, is unchanged under $q \mapsto 1/q$. The denominators are products of factors $1 - q^{2k}$, whose end coefficients are $\pm 1$. So the numerator of the determinant is an integer polynomial whose leading and constant coefficients are both $\pm 1$. Each irreducible factor then also has end coefficients $\pm 1$, so each of its roots is an algebraic unit. A rational root $a/d$ in lowest terms would have $a$ dividing the constant coefficient and $d$ dividing the leading one, so it is $\pm 1$.
 
 Lean checks the core steps over any commutative ring, with the inverses of the $1 - X^k$ given.
-- `MathlibExt.QRacahLeads.qRacah_entry_lead` gives the lowest term of every entry, from the lowest terms of $P_y$ and $c_y$. That step is `coeffLeads`.
-- `MathlibExt.QRacahBlock.odd_block_lead` and `even_minor_lead` give the unit lowest coefficient of the block, using `MathlibExt.LowestTerm.det_lead` and `MathlibExt.UnitEnds.isUnit_det_of_antiTriangular`.
-- `MathlibExt.UnitEnds.isUnit_of_homogeneous_root` is the rational root step.
+- `QRacahLeads.qRacah_entry_lead` gives the lowest term of every entry, from the lowest terms of $P_y$ and $c_y$. That step is `coeffLeads`.
+- `QRacahBlock.odd_block_lead` and `even_minor_lead` give the unit lowest coefficient of the block, using `LowestTerm.det_lead` and `UnitEnds.isUnit_det_of_antiTriangular`.
+- `UnitEnds.isUnit_of_homogeneous_root` is the rational root step.
 
 Two identities of rational functions are checked by computer algebra in independent symbols rather than in Lean. One says that the normalised coefficients are those of the $q$-Racah recurrence. The other is the invariance under $q \mapsto 1/q$. $\square$
