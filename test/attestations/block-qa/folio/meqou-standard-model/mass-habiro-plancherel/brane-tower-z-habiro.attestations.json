@@ -856,6 +856,38 @@
         "severity": "minor",
         "evidence": "'rendering Z <-> N isospin symmetry exact' is asserted from a single 4-digit equality (tr_M = 0.0622 for both sub-braids) -- the standing rule forbids reporting limited-precision agreement as exact. 'each summand is enormous' is an unquantified intensifier where the two numbers are already given.",
         "notes": "proposed (structural): 'the two magic-shell sub-braids carry equal Markov-trace operator volume to the 4 digits computed (0.0622), consistent with exact Z <-> N isospin symmetry at this level'."
+      },
+      {
+        "field_hash": {
+          "md": "8bd6afad5005",
+          "ts": "4391dad79646",
+          "lean": "319b8fb0272d",
+          "lean_statement": "5bcc82427269"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: brane-tower-z-habiro.md:11,74 still retains 'show each summand is enormous' and asserts 'rendering Z <-> N isospin symmetry exact' from a 4-digit decimal match (0.0622)."
+      },
+      {
+        "field_hash": {
+          "md": "96bdbbf8c63e",
+          "ts": "4391dad79646",
+          "lean": "319b8fb0272d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced 'show each summand is enormous' with quantitative five-orders-of-magnitude phrasing and replaced 'rendering Z <-> N isospin symmetry exact' from 0.0622 with '\\approx 0.0622, preserving Z <-> N isospin symmetry at this level'."
       }
     ],
     "trap-nonspeakable": [

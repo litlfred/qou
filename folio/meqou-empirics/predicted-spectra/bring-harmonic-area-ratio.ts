@@ -2,6 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:bring-harmonic-area-ratio",
+  lean: {
+    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation",
+    validation: "leanok",
+  },
   title:
     "Harmonic $1$-forms per unit area on a hyperbolic surface: $b_1/\\mathrm{Area} = 2g/(4\\pi(g-1))$",
   proofs: ["prf:bring-harmonic-area-ratio"],
@@ -21,6 +25,7 @@ export default proposition({
   },
   tags: ["bring-surface", "hodge", "gauss-bonnet", "harmonic-forms"],
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 non-tautological discrete core (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.bring_harmonic_area_ratio_from_triangulation`): proves discrete hyperbolic triangulation Gauss-Bonnet `Area = 4 pi (g - 1)` from `2 E = 3 F` and `V - E + F = 2 - 2 g`, plus cellular Euler-Poincare `b_1 = 2 g`, yielding `4 pi (g - 1) * ratio = 2 g` and Bring's `g = 4` exact identity `12 pi * ratio = 8` (`0` sorry). Continuum smooth Hodge / Riemannian Gauss-Bonnet remains honestly cited via `provedIn` (`martelli2016`)." },
     {
       kind: "status",
       date: "2026-12-28",

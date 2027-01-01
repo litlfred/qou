@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/q-ilp-crystal-limit",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/q-ilp-crystal-limit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2958b3a044c7",
+          "ts": "ea5eac68360d",
+          "lean": "24c960a5a202",
+          "lean_statement": "bfe57a773ea7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:58:12.132Z",
+        "reviewed_sha": "41daa08832b05f141925fc8eb71824f200772f53",
+        "notes": "Narrative statement and proof checked item by item against the Lean (sorry-free, ring ℤ / ℤ[X]); same hypotheses, same conclusions."
+      },
+      {
+        "field_hash": {
+          "md": "2958b3a044c7",
+          "ts": "5969557183ac",
+          "lean": "67421c81cddd",
+          "lean_statement": "15cbfd4f58a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave5-lk0b-rlct-s4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b9a050edca17d4098db34751cb2c70494baa1e7",
+        "evidence": "Cold 4-key review (qou-lk0b): QOU.PreTranscription.ConfinementILPPartition.q_ilp_crystal_limit bundles all 3 clauses of prop:q-ilp-crystal-limit over Z[X] (X = q^-1): (1) coeff_partitionFn ((partitionFn S c).coeff m = |(S.filter (c = m))|), (2) coeff_partitionFn_eq_zero (m < c(s) for all s in S -> coeff m = 0), and (3) partitionFn_ground_state (coeff (c s0) = ground-state count >= 1 and natTrailingDegree = c s0). Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound]).",
+        "notes": "Cold Wave-5 review after library promotion / bundling under Lean v4.35.0."
+      }
+    ]
+  }
+}

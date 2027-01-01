@@ -20,6 +20,9 @@
     "papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-a2-from-three-strands",
+  "cites": [
+    "references/knutson-tao1999"
+  ],
   "leanRef": "qou:QOU.Eightfold.WeylInvarianceQDeformation.cartan_fixed_while_qSerre_moves",
   "text": "q-deformation-weight-lattice.md",
   "provenance": "authored"

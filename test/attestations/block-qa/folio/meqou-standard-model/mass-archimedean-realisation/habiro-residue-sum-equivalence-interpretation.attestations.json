@@ -741,6 +741,21 @@
         "reviewed_at": "2026-12-11T20:55:40.146Z",
         "reviewed_sha": "b1eede7b84ac7b4241f37615bab5c089fb8c8baa",
         "evidence": "R1: rem touched only by the label rename (interprets/uses prop:habiro-residue-sum-equivalence). Its text no longer reads correctly against the reworded proposition: it says the residue path is 'analytic (it requires the quantum dilogarithm Phi_q and complex-analytic residues at primitive roots of unity)' whereas the proposition's residue side is now the integer partial-fraction decomposition and the Phi_q identification is explicitly excluded; and it calls both handles 'the same underlying object in the Habiro ring', but item 3 of prop:full-pole-structure-mass-trace proves the trace is not in the Habiro ring (only the cleared numerator is). Needs rewording by the author (not a typo-level fix)."
+      },
+      {
+        "field_hash": {
+          "md": "dffb206f8249",
+          "ts": "1e31d76e4fc8"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind remark (rem:habiro-residue-sum-equivalence-interpretation); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

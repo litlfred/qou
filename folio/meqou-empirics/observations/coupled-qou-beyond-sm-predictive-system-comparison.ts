@@ -50,5 +50,10 @@ export default remark({
       body:
         "85-dps proton-pinned zero-fit coupled comparisons (`WORK_DPS = 95`, `fitted_parameters = 0`, `selected = 'none'`) certified in `computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json` against PDG 2024, NuFIT-6.0, AME2020, and NUBASE2020.",
     },
+    {
+      kind: "status",
+      date: "2026-12-30",
+      body: "Wave-19 Higgs stability-triviality and 2-loop RG metastability integration (PR #22123; 130-dps dual-engine 2-loop SM RG witness, 2.57e-9 RK4 step convergence, fake_retirements = 0): proves 4.7-decade instability collapse across r_V in {2, 3, 5, 7}, triviality ceiling 143.4 GeV at M_Pl, and QOU 2-loop near-critical metastability mu_inst = 10^{10.549} GeV, lambda(M_Pl) = -0.010763, S_E = 2377.29, tau_vac = 10^{+794.9} tau_univ with F4 UV boundary quarantined.",
+    },
   ],
 });

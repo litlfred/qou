@@ -18,6 +18,7 @@
     "papers/meqou-foundations/blocks/def-quantum-universe",
     "papers/meqou-foundations/blocks/def-snake-identity",
     "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree",
     "papers/meqou-foundations/blocks/prop-weight-model",
     "papers/meqou-foundations/blocks/thm-comodule-universe"
   ],

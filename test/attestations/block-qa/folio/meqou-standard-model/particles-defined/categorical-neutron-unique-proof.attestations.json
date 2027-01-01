@@ -707,6 +707,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: lean.ref CategoricalNeutron.unique_up_to_isotopy is structure extensionality under NeutronSameHeckeNF, whose fields assume every field equality (self-assuming). No H3(q), normal form or isotopy. Needs H3 normal-form infrastructure; not added.",
         "notes": "Gap: lean.ref CategoricalNeutron.unique_up_to_isotopy is structure extensionality under NeutronSameHeckeNF, whose fields assume every field equality (self-assuming). No H3(q), normal form or isotopy. Needs H3 normal-form infrastructure; not added."
+      },
+      {
+        "field_hash": {
+          "md": "7d989e4a41ca",
+          "ts": "730af6b7b704"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:categorical-neutron-unique, companion proof block for prop:categorical-neutron-unique); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

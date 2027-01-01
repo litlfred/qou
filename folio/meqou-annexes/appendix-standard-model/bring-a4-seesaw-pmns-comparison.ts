@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:bring-a4-seesaw-pmns-comparison",
   title:
-    "Weinberg-locked Type-I seesaw neutrino mass splittings $(\\Delta m_{31}^2, \\Delta m_{21}^2)$ and charged-lepton Clebsch-arm reactor--solar--CP PMNS mixing against NuFIT 6.0 and PDG 2024",
+    "Weinberg-locked Type-I seesaw neutrino mass splittings $(\\Delta m_{31}^2, \\Delta m_{21}^2)$ and charged-lepton Clebsch-branch reactor--solar--CP PMNS mixing against NuFIT 6.0 and PDG 2024",
   interprets: "thm:bring-a4-seesaw-pmns-weinberg-lock",
   uses: [
     "thm:bring-a4-seesaw-pmns-weinberg-lock",

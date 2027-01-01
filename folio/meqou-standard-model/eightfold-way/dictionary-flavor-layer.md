@@ -74,5 +74,16 @@ without fitted parameters.
 
 No entry in this table is a *fit*: nothing here was tuned to
 match data.  Neither is the table a derivation of the flavour
-quantum numbers.  It is a consistency ledger, and [the open-problems
+quantum numbers.  It is a consistency summary, and [the open-problems
 section](#sec:eightfold-open-problems) records what it still lacks.
+
+**Unitarity-triangle angle $\gamma$ and neutral-charm $D^0$ mixing.**
+Completing the neutral-meson mixing quartet alongside $K^0$ and $B_{d,s}^0$,
+the Bring $(V \to W)$ mixing matrix yields the zero-fit unitarity-triangle
+angle $\gamma = 65.50^\circ$ ($-0.036\sigma$ relative to the world average)
+satisfying exact tangent closure $\tan\alpha + \tan\beta + \tan\gamma =
+\tan\alpha\tan\beta\tan\gamma$. In the neutral $D^0\text{--}\bar{D}^0$ charm
+sector, down-type internal quark masses trigger exact quartic GIM cancellation
+of short-distance mixing while locking the direct CP asymmetry difference
+$\Delta A_{\mathrm{CP}} = A_{\mathrm{CP}}(K^+K^-) - A_{\mathrm{CP}}(\pi^+\pi^-)$
+to a strictly negative sign.

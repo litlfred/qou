@@ -233,7 +233,14 @@ def main():
     wb.add_data("measure_over_8", mp.nstr(meas4 / 8, 10))
     wb.add_data("measure_over_8pi", mp.nstr(meas4 / (8 * mp.pi), 10))
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure genus-4 Epstein det'Delta via block-diagonal Bring theta-factorization; never reads q0"
+            ),
+        }
+    )
     return 0 if all_ok else 1
 
 

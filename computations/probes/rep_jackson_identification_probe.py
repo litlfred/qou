@@ -198,7 +198,7 @@ def theta_translate_factor(q0: mpf, uu: mpf, k_max: int,
     u-INDEPENDENT: exactly q0^{k(k−1)/4}."""
     qt = mpsqrt(q0)
     J = 10
-    while float((J * (J + 1) / 2 - J * (k_max + 4)) * mp.log10(qt)) \
+    while (mpf(J * (J + 1)) / 2 - J * (k_max + 4)) * mp.log10(qt) \
             < tail_dps + 10:
         J += 10
     js = list(range(-J, J + 1))

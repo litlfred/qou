@@ -7,13 +7,13 @@ on-shell + gauge-invariance restricts the categorical action to a
 external measurements pin the three parameters is conventional but
 constrained by:
 
-1. **Dimensional analysis.** The modulus $q_0$ is pinned canonical by
+1. **Dimensional analysis.** The modulus $q_0$ is fixed canonically by
    the dimensionless ratio $m_{\mathfrak{p}}/m_e$ (the most precise proxy for $\mathrm{Cal}_q$,
    $P_{\mathrm{skew}}^{\beta}$); two dimensional proxies ($m_e$, $m_\pi$) pin the
    leptonic mass scale and the meson scale. The candidate hadronic energy scale
    $\mathfrak{E}_0$ (backup to the Convention U-1 class unit $m_e/f$; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
    is formed from $m_e$ and $q_0$ with no fourth empirical input; $\mathfrak{Q}_\beta$
-   is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)) — neither is an independent input.
+   is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)); neither is an independent input.
 
 2. **Precision.** $m_e$ has CODATA \cite{codata2022} precision $3.1 \times 10^{-10}$;
    $m_{\mathfrak{p}}/m_e$ has $1.7 \times 10^{-11}$; $m_\pi$
@@ -24,7 +24,7 @@ constrained by:
 
 3. **Naturality.** The electron is the simplest charged lepton; the
    relation between $m_{\mathfrak{p}}/m_e$ and $q_0$ has $\mathrm{Vol}(4_1)$, the
-   smallest volume of a hyperbolic link complement in $S^3$ \cite{kegel2024}, as its volume; the free-neutron decay is the
+   smallest volume of a hyperbolic link complement in $S^3$ \cite{cao-meyerhoff2001,kegel2024}, as its volume; the free-neutron decay is the
    simplest hadronic decay (one crossing change, no nuclear
    environment).
 
@@ -39,7 +39,7 @@ providing the symbolic-to-numeric bridge for the hadronic energy
 scale.
 
 The forbidden-substitution clauses are not mathematically
-necessary; they are *editorial* — they are the conditions under
-which the paper's "three-parameter" claim is honest.
+necessary; they are methodological conditions under
+which the paper's "three-parameter" count holds without circularity.
 
 $\square$

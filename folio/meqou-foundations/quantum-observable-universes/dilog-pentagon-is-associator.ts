@@ -2,12 +2,17 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:dilog-pentagon-is-associator",
+  lean: {
+    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.DilogPentagonIsAssociatorClass",
+    validation: "leanok",
+  },
   title: "The pentagon coherence descends to the $q$-dilogarithm five-term relation",
   uses: ["def:q-dilogarithm", "prop:q-dilogarithm-exists"],
   cites: ["faddeev_kashaev1994", "1172-4", "mcphail-snyder-reshetikhin2025"],
   tags: ["dilogarithm", "pentagon-identity", "associator", "monoidal", "conditional"],
   tracking: ["qou-61dc"],
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.DilogPentagonIsAssociatorClass`, `0` global instances, `fake_retirements = 0`) with proved cleared argument identity `dilog_pentagon_cleared_argument_identities`." },
     {
       kind: "note",
       date: "2026-12-08",

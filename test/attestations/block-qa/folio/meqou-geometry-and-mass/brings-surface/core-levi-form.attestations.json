@@ -1103,6 +1103,23 @@
         "severity": "minor",
         "evidence": "'tightly bounds', 'strictly equivalent', 'fails cleanly', 'mechanically enforces', 'holds rigidly' spread across (a)-(e)",
         "notes": "fixed: 'remains structurally inviolate' -> 'remains intact'. proposed: strip tightly/strictly/cleanly/mechanically/rigidly (5 sentences incl. equivalence-list items — structural, math-adjacent)"
+      },
+      {
+        "field_hash": {
+          "md": "6ed017e9a776",
+          "ts": "85580b09ed43",
+          "lean": "86d5717d989b",
+          "lean_statement": "51d5f051c31b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of core-levi-form.md: completely rewritten into sober ring-first vector/differential-form identities (a)-(e); all flagged intensifiers ('tightly bounds', 'strictly equivalent', 'fails cleanly', 'mechanically enforces', 'holds rigidly') removed.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-nonspeakable": [

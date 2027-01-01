@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import QOU.Core.QStep
 import QOU.StandardModel.Photon
@@ -692,26 +692,35 @@ theorem borromean_reading3Confined_iff_sq_le_three
     rw [t3, hfac]
     nlinarith
 
-theorem hq_sq_bounds {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) :
-    0 < hq q ^ 2 ∧ hq q ^ 2 ≤ 1 / 10 := by
-  have hq0 : 0 < q := by linarith
-  have hqinv_lt : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
-  have hqinv_ge : 20 / 23 ≤ q⁻¹ := by
-    have hinv := inv_anti₀ hq0 hq2
-    have hnum : ((23 : K) / 20)⁻¹ = 20 / 23 := by norm_num
-    rwa [hnum] at hinv
+private lemma ringInverse_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {a : K} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a := by
+  have e := Ring.mul_inverse_cancel a hu
+  by_contra h
+  push_neg at h
+  have : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le h
+  linarith
+
+theorem hq_sq_bounds {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) :
+    0 < hq q ^ 2 ∧ 10 * hq q ^ 2 ≤ 1 := by
+  have hq_pos : 0 < q := by linarith
+  have eq1 := Ring.mul_inverse_cancel q hq0
+  have hqi_pos : 0 < Ring.inverse q := ringInverse_pos hq_pos hq0
+  have hqi_lt1 : Ring.inverse q < 1 := by nlinarith
+  have hqi_ge : 20 ≤ 23 * Ring.inverse q := by
+    have hm := mul_le_mul_of_nonneg_right hq2 hqi_pos.le
+    rw [mul_assoc, eq1, mul_one] at hm
+    exact hm
   have hh_pos : 0 < hq q := by
-    simp only [hq, stepTwo, Ring.inverse_eq_inv']
-    linarith
-  have hh_ub : hq q ≤ 3 / 10 := by
-    simp only [hq, stepTwo, Ring.inverse_eq_inv']
-    linarith
+    simp only [hq, stepTwo]; linarith
+  have hh_ub : 460 * hq q ≤ 129 := by
+    simp only [hq, stepTwo]; linarith
+  have hsq : (460 * hq q) ^ 2 ≤ 129 ^ 2 := by nlinarith
   exact ⟨sq_pos_of_pos hh_pos, by nlinarith⟩
 
-/-- Pure polynomial sign bounds for the `(2,1)` vertex-power characters on `0 < x ≤ 1/10`. -/
-theorem vtx_poly_signs {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x : K} (hx0 : 0 < x) (hx1 : x ≤ 1 / 10) :
+/-- Pure polynomial sign bounds for the `(2,1)` vertex-power characters on `0 < x`, `10 * x ≤ 1`. -/
+theorem vtx_poly_signs {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x : K} (hx0 : 0 < x) (hx1 : 10 * x ≤ 1) :
     -(1 + x) < 0 ∧
       x ^ 2 + 2 * x - 1 < 0 ∧
       0 < -x ^ 3 - 3 * x ^ 2 + 2 ∧
@@ -724,30 +733,17 @@ theorem vtx_poly_signs {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRin
   have p5 : 0 ≤ x ^ 5 := pow_nonneg hx0.le 5
   have p6 : 0 ≤ x ^ 6 := pow_nonneg hx0.le 6
   have p7 : 0 ≤ x ^ 7 := pow_nonneg hx0.le 7
-  have h10 : (0 : K) ≤ 1 / 10 := by norm_num
-  have h100 : (0 : K) ≤ 1 / 100 := by norm_num
-  have hx2 : x ^ 2 ≤ x * (1 / 10) := by
-    calc x ^ 2 = x * x := sq x
-      _ ≤ x * (1 / 10) := mul_le_mul_of_nonneg_left hx1 hx0.le
-  have hx3 : x ^ 3 ≤ x * (1 / 100) := by
-    calc x ^ 3 = x * x ^ 2 := by ring
-      _ ≤ x * (x * (1 / 10)) := mul_le_mul_of_nonneg_left hx2 hx0.le
-      _ = x ^ 2 * (1 / 10) := by ring
-      _ ≤ (x * (1 / 10)) * (1 / 10) := mul_le_mul_of_nonneg_right hx2 h10
-      _ = x * (1 / 100) := by ring
-  have hx4 : x ^ 4 ≤ x * (1 / 1000) := by
-    calc x ^ 4 = x * x ^ 3 := by ring
-      _ ≤ x * (x * (1 / 100)) := mul_le_mul_of_nonneg_left hx3 hx0.le
-      _ = x ^ 2 * (1 / 100) := by ring
-      _ ≤ (x * (1 / 10)) * (1 / 100) := mul_le_mul_of_nonneg_right hx2 h100
-      _ = x * (1 / 1000) := by ring
+  have hx2 : 10 * x ^ 2 ≤ x := by nlinarith
+  have hx3 : 100 * x ^ 3 ≤ x := by nlinarith
+  have hx4 : 1000 * x ^ 4 ≤ x := by nlinarith
   exact ⟨by linarith, by linarith, by linarith, by linarith,
     by linarith, by linarith, by linarith⟩
 
-/-- **Sign table on `k = 0 … 7`** over any ordered field (`1 < q ≤ 23/20`, `y_{(2,1)} > 0`):
+/-- **Sign table on `k = 0 … 7`** over any strict ordered commutative ring
+(`IsUnit q`, `1 < q`, `20 * q ≤ 23`, `y_{(2,1)} > 0`):
 confined at `k = 0, 3, 6` and unconfined at `k = 1, 2, 4, 5, 7`. -/
-theorem vertexChain_table {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) (y : H3Block → K) (hy : 0 < y .std) :
+theorem vertexChain_table {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) (y : H3Block → K) (hy : 0 < y .std) :
     Reading3Confined (h3Chars q) y (vertexChain 0) ∧
       ¬ Reading3Confined (h3Chars q) y (vertexChain 1) ∧
       ¬ Reading3Confined (h3Chars q) y (vertexChain 2) ∧
@@ -756,8 +752,7 @@ theorem vertexChain_table {K : Type*} [Field K] [LinearOrder K] [IsStrictOrdered
       ¬ Reading3Confined (h3Chars q) y (vertexChain 5) ∧
       Reading3Confined (h3Chars q) y (vertexChain 6) ∧
       ¬ Reading3Confined (h3Chars q) y (vertexChain 7) := by
-  have hq0 : IsUnit q := isUnit_iff_ne_zero.mpr (by linarith)
-  obtain ⟨hx0, hx1⟩ := hq_sq_bounds hq1 hq2
+  obtain ⟨hx0, hx1⟩ := hq_sq_bounds hq0 hq1 hq2
   obtain ⟨s1, s2, s3, s4, s5, s6, s7⟩ := vtx_poly_signs hx0 hx1
   obtain ⟨t0, t1, t2, t3, t4, t5, t6, t7⟩ := vtx_traces_zero_to_seven hq0
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -773,11 +768,11 @@ theorem vertexChain_table {K : Type*} [Field K] [LinearOrder K] [IsStrictOrdered
 /-- **Tunnelling into `β_Bor = V³`**: `1 → V → V² → V³` is endpoint-confined while both
 interior steps `V` and `V²` are unconfined. -/
 theorem vertexChain_tunnel_vacuum_borromean
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) (y : H3Block → K) (hy : 0 < y .std) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) (y : H3Block → K) (hy : 0 < y .std) :
     EndpointConfined (h3Chars q) y vertexChain 3 ∧
       ∀ j, 0 < j → j < 3 → ¬ Reading3Confined (h3Chars q) y (vertexChain j) := by
-  obtain ⟨f0, n1, n2, f3, -, -, -, -⟩ := vertexChain_table hq1 hq2 y hy
+  obtain ⟨f0, n1, n2, f3, -, -, -, -⟩ := vertexChain_table hq0 hq1 hq2 y hy
   refine ⟨⟨f0, f3⟩, ?_⟩
   intro j hj0 hj3
   match j with
@@ -788,11 +783,11 @@ theorem vertexChain_tunnel_vacuum_borromean
 
 /-- **Tunnelling from `V³` to `V⁶`**: endpoint-confined across unconfined steps `V⁴, V⁵`. -/
 theorem vertexChain_tunnel_borromean_six
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) (y : H3Block → K) (hy : 0 < y .std) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) (y : H3Block → K) (hy : 0 < y .std) :
     EndpointConfined (h3Chars q) y (fun j => vertexChain (j + 3)) 3 ∧
       ∀ j, 0 < j → j < 3 → ¬ Reading3Confined (h3Chars q) y (vertexChain (j + 3)) := by
-  obtain ⟨-, -, -, f3, n4, n5, f6, -⟩ := vertexChain_table hq1 hq2 y hy
+  obtain ⟨-, -, -, f3, n4, n5, f6, -⟩ := vertexChain_table hq0 hq1 hq2 y hy
   refine ⟨⟨f3, f6⟩, ?_⟩
   intro j hj0 hj3
   match j with
@@ -804,26 +799,26 @@ theorem vertexChain_tunnel_borromean_six
 /-- **Stepwise confinement selects nothing nontrivial**: no stepwise-confined vertex path of
 positive length leaves the vacuum `1`. -/
 theorem vertexChain_not_stepwise
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) (y : H3Block → K) (hy : 0 < y .std)
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) (y : H3Block → K) (hy : 0 < y .std)
     {m : ℕ} (hm : 1 ≤ m) :
     ¬ StepwiseConfined (h3Chars q) y vertexChain m := by
-  obtain ⟨-, n1, -⟩ := vertexChain_table hq1 hq2 y hy
+  obtain ⟨-, n1, -⟩ := vertexChain_table hq0 hq1 hq2 y hy
   intro h
   exact n1 (h 1 hm)
 
 theorem confinedIsland_three
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) (y : H3Block → K) (hy : 0 < y .std) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) (y : H3Block → K) (hy : 0 < y .std) :
     ConfinedIsland (h3Chars q) y vertexChain 3 := by
-  obtain ⟨-, -, n2, f3, n4, -⟩ := vertexChain_table hq1 hq2 y hy
+  obtain ⟨-, -, n2, f3, n4, -⟩ := vertexChain_table hq0 hq1 hq2 y hy
   exact ⟨f3, n2, n4⟩
 
 theorem confinedIsland_six
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) (y : H3Block → K) (hy : 0 < y .std) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) (y : H3Block → K) (hy : 0 < y .std) :
     ConfinedIsland (h3Chars q) y vertexChain 6 := by
-  obtain ⟨-, -, -, -, -, n5, f6, n7⟩ := vertexChain_table hq1 hq2 y hy
+  obtain ⟨-, -, -, -, -, n5, f6, n7⟩ := vertexChain_table hq0 hq1 hq2 y hy
   exact ⟨f6, n5, n7⟩
 
 end VertexChain
@@ -879,12 +874,12 @@ theorem stdMat_fullTwistWord {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q) :
 /-- **Twist invariance of confinement**: prepending `Δ₃²` leaves `Reading3Confined` unchanged
 for every `q > 0` and every weight `y`. -/
 theorem reading3Confined_fullTwist_append_iff
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) (y : H3Block → K) (w : BraidWord3) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq_pos : 0 < q) (y : H3Block → K) (w : BraidWord3) :
     Reading3Confined (h3Chars q) y (fullTwistWord ++ w) ↔
       Reading3Confined (h3Chars q) y w := by
   have p6 : 0 < q ^ 6 := pow_pos hq_pos 6
-  have pi6 : 0 < (q⁻¹) ^ 6 := pow_pos (inv_pos.mpr hq_pos) 6
+  have pi6 : 0 < Ring.inverse q ^ 6 := pow_pos (ringInverse_pos hq_pos hq0) 6
   unfold Reading3Confined
   refine forall_congr' fun b => imp_congr_right fun _ => ?_
   cases b with
@@ -899,11 +894,11 @@ theorem reading3Confined_fullTwist_append_iff
     exact mul_nonneg_iff_of_pos_left p6
   | std =>
     have hst : (h3Chars q).char (fullTwistWord ++ w) .std = (h3Chars q).char w .std := by
-      simp [h3Chars, stdMat_append, stdMat_fullTwistWord (isUnit_iff_ne_zero.mpr hq_pos.ne')]
+      simp [h3Chars, stdMat_append, stdMat_fullTwistWord hq0]
     rw [hst]
   | sgn =>
     have hsg : (h3Chars q).char (fullTwistWord ++ w) .sgn =
-        (q⁻¹) ^ 6 * (h3Chars q).char w .sgn := by
+        Ring.inverse q ^ 6 * (h3Chars q).char w .sgn := by
       simp only [h3Chars]
       rw [sgnVal_append]
       congr 1
@@ -936,23 +931,23 @@ theorem oldT25MesonWord_chars_eq {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit 
 /-- The superseded `T(2,5)` word fails `Reading3Confined` at **every** `q > 0` with `y_{(2,1)} > 0`,
 and no endpoint-confined path ends at a word sharing its block characters. -/
 theorem oldT25MesonWord_not_reading3Confined
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) {y : H3Block → K} (hy : 0 < y .std) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq_pos : 0 < q) {y : H3Block → K} (hy : 0 < y .std) :
     ¬ Reading3Confined (h3Chars q) y oldT25MesonWord := by
-  rw [reading3Confined_congr y (oldT25MesonWord_chars_eq (isUnit_iff_ne_zero.mpr hq_pos.ne')),
-    reading3Confined_fullTwist_append_iff hq_pos]
+  rw [reading3Confined_congr y (oldT25MesonWord_chars_eq hq0),
+    reading3Confined_fullTwist_append_iff hq0 hq_pos]
   intro hc
   have hge := hc .std hy
-  simp only [h3Chars, stdMat_vtxWord, V_trace (isUnit_iff_ne_zero.mpr hq_pos.ne')] at hge
+  simp only [h3Chars, stdMat_vtxWord, V_trace hq0] at hge
   nlinarith [sq_nonneg (hq q)]
 
 theorem oldT25MesonWord_not_endpoint
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) {y : H3Block → K} (hy : 0 < y .std)
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq_pos : 0 < q) {y : H3Block → K} (hy : 0 < y .std)
     (x : ℕ → BraidWord3) (m : ℕ) (hx : EndpointConfined (h3Chars q) y x m) :
     ¬ ∀ b, (h3Chars q).char (x m) b = (h3Chars q).char oldT25MesonWord b := by
   intro hb
-  exact oldT25MesonWord_not_reading3Confined hq_pos hy ((reading3Confined_congr y hb).mp hx.2)
+  exact oldT25MesonWord_not_reading3Confined hq0 hq_pos hy ((reading3Confined_congr y hb).mp hx.2)
 
 /-- **Universal `q`-invariant zero-character boundary for electron and positron**:
 `χ_{(2,1)}(Δ₃) = 0 = χ_{(2,1)}(Δ₃⁻¹)` over every field `K` (`q ≠ 0`). -/
@@ -967,12 +962,11 @@ theorem positron_hook_char_zero {K : Type*} [CommRing K] {q : K} (hq0 : IsUnit q
 /-- At the two-row Markov weight (`y_{(1,1,1)} = 0`), both `Δ₃` (`e⁻`) and `Δ₃⁻¹` (`e⁺`) sit
 on the zero-character boundary for **every** `q > 0` — they never deconfine at high `q`. -/
 theorem electron_onZeroBoundary_markov
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq_pos : 0 < q) :
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronWord := by
-  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
-    (isUnit_iff_ne_zero.mpr (by positivity))
-  refine ⟨?_, ⟨.std, hstd, electron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')⟩⟩
+  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active hq0 hq2
+  refine ⟨?_, ⟨.std, hstd, electron_hook_char_zero hq0⟩⟩
   intro b hb
   cases b with
   | triv =>
@@ -980,24 +974,23 @@ theorem electron_onZeroBoundary_markov
     have heq : (h3Chars q).char electronWord .triv = q ^ 3 := by
       simp [h3Chars, electronWord, trivVal]; ring
     rw [heq]; exact hp.le
-  | std => rw [electron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')]
+  | std => rw [electron_hook_char_zero hq0]
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
 theorem positron_onZeroBoundary_markov
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq_pos : 0 < q) :
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) positronWord := by
-  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
-    (isUnit_iff_ne_zero.mpr (by positivity))
-  refine ⟨?_, ⟨.std, hstd, positron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')⟩⟩
+  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active hq0 hq2
+  refine ⟨?_, ⟨.std, hstd, positron_hook_char_zero hq0⟩⟩
   intro b hb
   cases b with
   | triv =>
-    have hp : 0 < (q⁻¹) ^ 3 := pow_pos (inv_pos.mpr hq_pos) 3
-    have heq : (h3Chars q).char positronWord .triv = (q⁻¹) ^ 3 := by
+    have hp : 0 < Ring.inverse q ^ 3 := pow_pos (ringInverse_pos hq_pos hq0) 3
+    have heq : (h3Chars q).char positronWord .triv = Ring.inverse q ^ 3 := by
       simp [h3Chars, positronWord, trivVal]; ring
     rw [heq]; exact hp.le
-  | std => rw [positron_hook_char_zero (isUnit_iff_ne_zero.mpr hq_pos.ne')]
+  | std => rw [positron_hook_char_zero hq0]
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
 /-- Neutral electron–positron pair `Δ₃ · Δ₃⁻¹ = 1` maps to `1` on all three blocks and equals
@@ -1084,12 +1077,11 @@ theorem hopfStabilisedPos_conj_electron {K : Type*} [CommRing K] {q : K} (hq0 : 
   exact ⟨hm, htr⟩
 
 theorem hopfStabilisedPos_onZeroBoundary_markov
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq_pos : 0 < q) :
     OnZeroBoundary (h3Chars q) (h3MarkovWeight q) hopfStabilisedPos := by
-  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
-    (isUnit_iff_ne_zero.mpr (by positivity))
-  have htr := (hopfStabilisedPos_conj_electron (isUnit_iff_ne_zero.mpr hq_pos.ne')).2
+  obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active hq0 hq2
+  have htr := (hopfStabilisedPos_conj_electron hq0).2
   refine ⟨?_, ⟨.std, hstd, htr⟩⟩
   intro b hb
   cases b with
@@ -1112,75 +1104,69 @@ theorem hopfStabilisedNeg_hook_char {K : Type*} [CommRing K] {q : K} (hq0 : IsUn
   grind
 
 theorem hopfStabilisedNeg_strictlyInterior_markov
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (hq1 : 1 < q) :
     StrictlyInterior (h3Chars q) (h3MarkovWeight q) hopfStabilisedNeg := by
   have hq_pos : 0 < q := by linarith
-  obtain ⟨_, _, hsgn⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
-    (isUnit_iff_ne_zero.mpr (by positivity))
-  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
-  have hh_pos : 0 < hq q := by simp only [hq, stepTwo, Ring.inverse_eq_inv']; linarith
+  obtain ⟨_, _, hsgn⟩ := h3MarkovWeight_active hq0 hq2
+  have eq1 := Ring.mul_inverse_cancel q hq0
+  have hqi_pos : 0 < Ring.inverse q := ringInverse_pos hq_pos hq0
+  have hqi : Ring.inverse q < 1 := by nlinarith
+  have hh_pos : 0 < hq q := by simp only [hq, stepTwo]; linarith
   intro b hb
   cases b with
   | triv =>
-    have heq : (h3Chars q).char hopfStabilisedNeg .triv = q⁻¹ := by
-      simp [h3Chars, hopfStabilisedNeg, trivVal, hq_pos.ne']
-    rw [heq]; exact inv_pos.mpr hq_pos
+    have heq : (h3Chars q).char hopfStabilisedNeg .triv = Ring.inverse q := by
+      simp [h3Chars, hopfStabilisedNeg, trivVal]
+      linear_combination Ring.inverse q * eq1
+    rw [heq]; exact hqi_pos
   | std =>
-    rw [hopfStabilisedNeg_hook_char (isUnit_iff_ne_zero.mpr hq_pos.ne')]
+    rw [hopfStabilisedNeg_hook_char hq0]
     have h2 : 0 < 2 + hq q ^ 2 := by nlinarith [sq_nonneg (hq q)]
     exact mul_pos hh_pos h2
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
 /-- **Master summary (`prop:gamma-gamma-endpoint-selection`)**: packages
-(1) Borromean vertex-chain endpoint tunnelling vs empty stepwise selection (`1 < q ≤ 23/20`),
+(1) Borromean vertex-chain endpoint tunnelling vs empty stepwise selection (`1 < q`, `20 * q ≤ 23`),
 (2) `H₂(q)` strict interior confinement and endpoint tunnelling of the Hopf mesons `σ₀^{±2}`,
 (3) `H₃(q)` two-row Markov zero-character boundary of `Δ₃^{±1}` and `σ₀²σ₁` alongside strict
 interior confinement of `σ₀⁻²σ₁`, and
 (4) exact two-photon conjugate-pair factorisation of the neutral Hopf meson sum `𝔐_+ + 𝔐_-`
 and the neutral lepton pair `Δ₃·Δ₃⁻¹ = 1` vs single-electron non-factorisation in `H₃(q)`. -/
 theorem gamma_gamma_endpoint_selection
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq0 : IsUnit q) (hq2u : IsUnit (q ^ 2 + 1))
+    (h1u : IsUnit (1 + stepTwo q (Ring.inverse q) ^ 2))
+    (hq1 : 1 < q) (hq2 : 20 * q ≤ 23) :
     (EndpointConfined (h3Chars q) (h3MarkovWeight q) vertexChain 3 ∧
       ¬ StepwiseConfined (h3Chars q) (h3MarkovWeight q) vertexChain 3) ∧
-    (StrictlyInterior (h2Chars (Units.mk0 q (by linarith))) (h2MarkovWeight (Units.mk0 q (by linarith))) 2 ∧
-      StrictlyInterior (h2Chars (Units.mk0 q (by linarith)))
-        (h2MarkovWeight (Units.mk0 q (by linarith))) (-2) ∧
-      EndpointConfined (h2Chars (Units.mk0 q (by linarith)))
-        (h2MarkovWeight (Units.mk0 q (by linarith))) (fun j : ℕ => (j : ℤ)) 2) ∧
+    (StrictlyInterior (h2Chars hq0.unit) (h2MarkovWeight hq0.unit) 2 ∧
+      StrictlyInterior (h2Chars hq0.unit) (h2MarkovWeight hq0.unit) (-2) ∧
+      EndpointConfined (h2Chars hq0.unit) (h2MarkovWeight hq0.unit) (fun j : ℕ => (j : ℤ)) 2) ∧
     (OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronWord ∧
       OnZeroBoundary (h3Chars q) (h3MarkovWeight q) positronWord ∧
       OnZeroBoundary (h3Chars q) (h3MarkovWeight q) hopfStabilisedPos ∧
       StrictlyInterior (h3Chars q) (h3MarkovWeight q) hopfStabilisedNeg) ∧
-    (((2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2)) •
-        (twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr (by linarith)),
-            s1inv_mul_s1 (isUnit_iff_ne_zero.mpr (by linarith))⟩ (stepTwo q q⁻¹) *
-          twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr (by linarith)),
-            s1inv_mul_s1 (isUnit_iff_ne_zero.mpr (by linarith))⟩ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2))) =
-      hopfMesonPos q q⁻¹ (s0 q) + hopfMesonNeg q q⁻¹ (s0 q)) := by
+    (((2 + stepTwo q (Ring.inverse q) ^ 2) * (1 + stepTwo q (Ring.inverse q) ^ 2)) •
+        (twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv hq0, s1inv_mul_s1 hq0⟩
+            (stepTwo q (Ring.inverse q)) *
+          twoStrandPhoton (s0 q) ⟨s1 q, s1inv q, s1_mul_s1inv hq0, s1inv_mul_s1 hq0⟩
+            (-stepTwo q (Ring.inverse q) * Ring.inverse (1 + stepTwo q (Ring.inverse q) ^ 2))) =
+      hopfMesonPos q (Ring.inverse q) (s0 q) + hopfMesonNeg q (Ring.inverse q) (s0 q)) := by
   have hq_pos : 0 < q := by linarith
-  obtain ⟨_, hstd, _⟩ := h3MarkovWeight_active (isUnit_iff_ne_zero.mpr hq_pos.ne')
-    (isUnit_iff_ne_zero.mpr (by positivity))
-  have h1_ne : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0 := by
-    have : 0 < 1 + stepTwo q q⁻¹ ^ 2 := by nlinarith [sq_nonneg (stepTwo q q⁻¹)]
-    exact this.ne'
-  refine ⟨⟨(vertexChain_tunnel_vacuum_borromean hq1 hq2 (h3MarkovWeight q) hstd).1,
-      vertexChain_not_stepwise hq1 hq2 (h3MarkovWeight q) hstd (by decide)⟩,
+  obtain ⟨_, hstd, _⟩ := h3MarkovWeight_active hq0 hq2u
+  refine ⟨⟨(vertexChain_tunnel_vacuum_borromean hq0 hq1 hq2 (h3MarkovWeight q) hstd).1,
+      vertexChain_not_stepwise hq0 hq1 hq2 (h3MarkovWeight q) hstd (by decide)⟩,
     ⟨h2_hopfMesonPos_strictlyInterior _ _,
       h2_hopfMesonNeg_strictlyInterior _ _,
-      (h2_hopf_endpoint_tunnel (q := Units.mk0 q hq_pos.ne') hq_pos
-        (isUnit_iff_ne_zero.mpr (by positivity))).1⟩,
-    ⟨electron_onZeroBoundary_markov hq_pos,
-      positron_onZeroBoundary_markov hq_pos,
-      hopfStabilisedPos_onZeroBoundary_markov hq_pos,
-      hopfStabilisedNeg_strictlyInterior_markov hq1⟩,
-    by
-      have k := hopfMeson_neutral_eq_two_photon q q⁻¹ (s0 q)
-        ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 (isUnit_iff_ne_zero.mpr hq_pos.ne')⟩
-        (by simpa only [hq, Ring.inverse_eq_inv'] using s0_quad (isUnit_iff_ne_zero.mpr hq_pos.ne'))
-        (isUnit_iff_ne_zero.mpr h1_ne)
-      simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using k⟩
+      (h2_hopf_endpoint_tunnel (q := hq0.unit) hq_pos hq2u).1⟩,
+    ⟨electron_onZeroBoundary_markov hq0 hq2u hq_pos,
+      positron_onZeroBoundary_markov hq0 hq2u hq_pos,
+      hopfStabilisedPos_onZeroBoundary_markov hq0 hq2u hq_pos,
+      hopfStabilisedNeg_strictlyInterior_markov hq0 hq2u hq1⟩,
+    hopfMeson_neutral_eq_two_photon q (Ring.inverse q) (s0 q)
+      ⟨s1 q, s1inv q, s1_mul_s1inv hq0, s1inv_mul_s1 hq0⟩
+      (by simpa only [hq] using s0_quad hq0) h1u⟩
 
 end TwistLeptonHopf
 

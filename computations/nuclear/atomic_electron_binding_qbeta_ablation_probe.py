@@ -46,6 +46,8 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 PRODUCER = HERE / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
@@ -97,7 +99,7 @@ def b_el_lpt_ev(z: int) -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = 110
+    set_compute_dps(110)
     keys = (
         "qbeta_1009_two_mass_subtraction_median_pct",
         "qbeta_1009_two_mass_subtraction_median_abs_keV",
@@ -173,7 +175,7 @@ def main() -> int:
     p2_delta = mp.mpf(deltas["qbeta_1009_two_mass_subtraction_median_pct"]["off_minus_tfsd_pp"])
     wb.add_assertion("P2_removing_term_raises_two_mass_median", 1 if p2_delta > 0 else 0, 1, 0,
                      source=f"median(off) - median(tfsd) = {mp.nstr(p2_delta, 8)} percentage points")
-    out = wb.save()
+    out = wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"witness -> {out}")
     print(f"P1 rel = {mp.nstr(p1_rel, 5)}; decision: {decision}")
     for k, v in deltas.items():

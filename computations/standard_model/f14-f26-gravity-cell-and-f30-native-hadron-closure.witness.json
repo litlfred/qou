@@ -1,0 +1,213 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T22:49:09.145729+00:00",
+  "commitSha": "b1228c2a869d1dd03151776e3f2e931f150cdae4",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_f14_f26_f30_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_120dps_parity",
+      "computed": "3.41037608699e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "f14_scell_koszul_KWW_equals_absQ_exact",
+      "computed": "2.72291619013e-122",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "f14_strict_contraction_ordering_0_lt_Scell_lt_hbar2_lt_absQ",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "stage1_qcd_closes_over_85pct_of_reduced_planck_log_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "f30_five_native_species_sub1pct_and_native_fB_H1_sub1pct_FLAG",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "f14-f26-gravity-cell-and-f30-native-hadron-closure",
+  "scriptFile": "standard_model/f14_f26_gravity_cell_and_f30_native_hadron_closure_probe.py",
+  "scriptHash": "1d1db4d06a40",
+  "scriptCommitSha": "b1228c2a869d1dd03151776e3f2e931f150cdae4",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f14_f26_gravity_cell_and_f30_native_hadron_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f14_f26_gravity_cell_and_f30_native_hadron_closure_probe.py"
+  },
+  "description": "120-dps dual-engine (FLINT arb + mpmath + SymPy) zero-fit audit closing F14's exact algebraic gravity-cell origin S_cell = (q-1)^2/q^3 = q^-1 hbar_q^2 = q^-2 |Q|, isolating F26's single irreducible O(2.6) Planck-clock dilation datum lambda_clock (keeping F26 honestly OPEN), and auditing native zero-fit QOU replacement across all 8 F30 external hadron/boson/nuclear species (M_K, M_rho, M_omega, M_Delta, M_D, M_B, M_Z, Q_alpha).",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Proton-pinned q_0 = 1.10997858275... from landed hadron-octet-decuplet witness determines F14's S_cell, hbar_{q_0}^2, |Q|, and #21804 Koszul m_rho.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "QOU.Gravity.F14F26GravityCellAndF30NativeHadronClosureBridge",
+  "f_table_closure_verdict": {
+    "F14_gravity_cell_S_cell": "DERIVED_RETIRED_INTO_N64 (q^2 S_cell = |Q| = K_WW, q S_cell = hbar_q^2)",
+    "F26_G_N_over_M_Pl": "HONESTLY_OPEN (narrowed from 38.2 decades to single O(2.61) Planck-clock dilation lambda_clock relative to 1/S_cell; fake_retirements = 0)",
+    "F30_external_hadron_boson_nuclear_masses": "PARTIALLY_DRAINED_HONESTLY_OPEN (5/8 species M_K, M_Z, M_rho, M_Delta, M_omega sub-1% native; M_D/M_B 2-5% native -> 1-3% on f_D/f_B; nuclear Q_alpha 11.7% -> 1.79 dex WKB remains open octupole bottleneck)"
+  },
+  "tier2_continuum_bridge_caveat": "Stage-T2 Lean proves exact [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R] F14 contraction, A_4^* Hodge-weight partition, dilation uniqueness, and F30 perturbation bounds. Determining the irreducible F26 Planck-clock dilation lambda_clock and sub-200 keV octupole nuclear Q_alpha remain explicit Tier-2 open targets.",
+  "symbolic_stage_t2_verification": {
+    "all_identities_exact": true,
+    "identities_detail": {
+      "f14_scell_equals_qinv_hbar_sq": true,
+      "f14_scell_equals_qinv2_absQ": true,
+      "f14_scell_equals_qinv2_koszul_K_WW": true,
+      "a4star_hodge_weight_partition": true,
+      "f30_hqet_perturbation_exact": true,
+      "f30_hvp_inverse_sq_perturbation_exact": true,
+      "f30_z_width_cubic_perturbation_exact": true,
+      "f30_kallen_phase_space_difference_exact": true
+    }
+  },
+  "pillar1_f14_gravity_cell_and_f26_dilation_decomposition": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122947",
+    "S_cell_q0": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494019",
+    "hbar_q0_squared": "0.009817186454275073810569057179564252889049284575397946170427499242360121525678616489151",
+    "absQ_equals_K_WW": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990753",
+    "thermal_step_ratio_absQ_over_Scell_equals_q0_sq": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+    "inv_S_cell": "113.0648366434988392790256666659686932091576979182160113300346497608674895525051527273",
+    "inv_hbar_q0_sq": "101.8621786045972130803300272147005417655680524276745303291619302198363333219558070686",
+    "inv_absQ": "91.76949914844696768922605685904315920185290605900662806436202491898697605498094443102",
+    "M_Pl_GeV": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+    "M_Pl_bar_GeV": "2435323460084288117.275817584584089359587953956787412904753049296216085798401718239044",
+    "R_QCD_M_GUT_over_mp": "8791980300625484.024106804885118890997822506376782589031325220272860461846221425457948",
+    "M_Pl_over_mp": "13012111756719392114.95842170576621437462824944902171121309013490646890643909532571706",
+    "M_Pl_bar_over_mp": "2595540768531963239.354628176087277181007301018338169535312225061366453898083755475702",
+    "decades_closed_fraction_reduced_MPl_bar": "0.8658569249854262150965817260643848676031370911627707378177342777831242310992306658198",
+    "decades_closed_fraction_full_MPl": "0.8341423356933905041549304926508601383150292812138834145215235434388717914472859435153",
+    "R_UV_bar_MPl_bar_over_MGUT": "295.2168544266767537301781243748540678060221094948739496679009940771552289576151470655",
+    "R_UV_full_MPl_over_MGUT": "1479.997828907063988446868653942997392195351817212975070737436400544205307736179297181",
+    "irreducible_planck_clock_dilation_lambda_arms": {
+      "lambda_over_inv_Scell": "2.611040383470553989537600865851447335662451663694780481572277274347285483417758143562",
+      "lambda_over_inv_hbar_q0_sq": "2.898198904351267388047955264446811680171390054489378340380390013134424279612965649958",
+      "lambda_over_inv_absQ": "3.216938712383424438601058958571997460531092528088417581156403241734438791336214103069",
+      "lambda_over_tree_Regge_Wilson_sqrt_inv_aGUT": "44.12426847308787041899923764897315371627870288960365699673084321981623928826084628830"
+    }
+  },
+  "pillar2_f30_native_qou_hadron_boson_replacement_audit": {
+    "sub_1pct_native_species": {
+      "M_K_QOU_MeV": "493.6770254092321900000000000000000000000000000000000000000000000000000000000000000000",
+      "M_K_rel_err_vs_PDG": "5.146934572605164915521687257052688296193665088711850055805719124042643266751337412924e-8",
+      "M_Z_QOU_GeV": "91.18740000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_Z_rel_err_vs_PDG": "-2.193280665353622641674964578517254538994336949322056946339195241458268448780316621997e-6",
+      "M_Z_alt_rel_err_vs_PDG": "4.386561330707245283349929157034509077988673898644113892678390482916536897560633243994e-5",
+      "Gamma_Z_cubic_rel_shift": "-6.579827564631187615879985885661588512601125010161031967922386578944507079038984288197e-6",
+      "M_rho_Koszul_MeV": "775.3109263744018565866497440164841966736033191246081180960827135573546539372839000647",
+      "M_rho_rel_err_vs_PDG": "6.568941310251604190819082176843468462621459201831397993281422665254745154386923699496e-5",
+      "HVP_rho_channel_rel_shift": "-0.0001313658820417830132548846513830543733468315433226430857271146675256475764237355784125",
+      "M_Delta_QOU_MeV": "1232.900000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_Delta_rel_err_vs_PDG": "0.0007305194805194805194805194805194805194805194805194805194805194805194805194805194805195",
+      "p_cm_Delta_to_Npi_QOU_MeV": "227.9962410222869832467085402190593018035752458478815752550370688230166634047259811934",
+      "p_cm_Delta_to_Npi_PDG_MeV": "227.1691723814629098291608973310479381584411923863651559805967903500661728579878136924",
+      "p_cm_Delta_rel_shift": "0.003640760901462713303737521832892139209672649501645033585258059822213275417949611494544",
+      "M_omega_ideal_nonet_MeV": "775.3109263744018565866497440164841966736033191246081180960827135573546539372839000647",
+      "M_omega_rel_err_vs_PDG": "-0.009389867408067543267000045975922882639200522417642248107629476966556801245388929976398",
+      "HVP_omega_channel_rel_shift": "0.01904759456197020982037085338023793029077603034728733585885810440058139148849407178194"
+    },
+    "heavy_light_noncircular_native_arms": {
+      "E_Dirac_1S_Bor_MeV": "522.7040955721970107294787861690175580477933808504225497057143976773898476983598832677",
+      "Arm_H1_Dirac_cavity": {
+        "M_D_H1_MeV": "2081.102646642437996744980584024397556543139061463328348894636259499575538991675773624",
+        "M_D_H1_rel_err_vs_PDG": "0.1130914961235935928163305542314632374566172787904369505121980785274197121357229515655",
+        "f_D_native_H1_MeV": "198.8945326843981942664827810506240635337218434943123254079925483063455717143110229163",
+        "f_D_native_H1_rel_vs_FLAG": "-0.06181824205472549874300574976120724748244413446079091788682760232855862398909894850806",
+        "M_B_H1_MeV": "5159.008677865698935272289825698390358458285024921957737605609722426962493601112721371",
+        "M_B_H1_rel_err_vs_PDG": "-0.02280582908588290447752877202217854675839061089743783157481428371220221698994533075268",
+        "f_B_native_H1_MeV": "190.9094797033749139131058350304791278541112185322484269401823511484160693660139911898",
+        "f_B_native_H1_rel_vs_FLAG": "0.004786735280920599542662289634100672916374834380254878632538690254821417715863111525237"
+      },
+      "Arm_H2_constituent_mu": {
+        "M_D_H2_MeV": "1909.822364529652653337948625108087716603598273712748899624582225769777822002149680404",
+        "M_D_H2_rel_err_vs_PDG": "0.02148110593886196064415381679454431105313173181901998204196603969158981954053126258483",
+        "f_D_native_H2_MeV": "207.6218749075191674879348174432056080874939741712555398899188476451850270466928955572",
+        "f_D_native_H2_rel_vs_FLAG": "-0.02065153345509826656634520073959618826653785768275688731170354884346685355333539831509",
+        "M_B_H2_MeV": "4994.457129442124386614618465096851851652061041149211061857669949818601181218025908465",
+        "M_B_H2_rel_err_vs_PDG": "-0.05397437792440360066472987225904942945290078983272542540593173293633167698321859668692",
+        "f_B_native_H2_MeV": "194.0289253952770245393791905513591646032771883758616246396058056455097070358728086177",
+        "f_B_native_H2_rel_vs_FLAG": "0.02120487050145802389146942395452191896461678092558749810318845076584056334669899272476"
+      }
+    },
+    "nuclear_Q_alpha_bottleneck_PR21852": {
+      "cohort_size": 507,
+      "native_W3_MM_Q_alpha_median_abs_err_MeV": "0.49",
+      "native_W3_MM_Q_alpha_median_rel_err_pct": "11.7",
+      "end_to_end_native_WKB_median_dex": "1.7922",
+      "AME2020_Q_alpha_WKB_median_dex": "0.4152",
+      "diagnosis": "Gamow WKB sensitivity d(log10 T_1/2)/dQ_alpha ~ -3 to -6 dex/MeV amplifies the 0.49 MeV bare Q_alpha residual (Ra-Rn Y_30 octupole island) into 1.79 dex; sub-200 keV octupole Q_alpha is required to retire F30 on nuclear decay chains."
+    }
+  },
+  "dual_engine_parity_summary": {
+    "quantities_checked": 48,
+    "max_rel_diff": "3.41037608699e-119",
+    "worst_quantity": "thermal_ratio_q0_sq",
+    "koszul_absQ_equals_KWW_err": "2.72291619013e-122"
+  },
+  "comparison_boundary_experimental": {
+    "note": "Descriptive empirical targets (PDG 2024, FLAG 2024, AME 2020, CODATA 2022) ONLY. Never used to fit parameters, select arms (selected = none), or gate mathematical assertions.",
+    "PDG_2024_hadron_boson_targets": {
+      "M_K_MeV": "493.677 +/- 0.013",
+      "M_rho_MeV": "775.26 +/- 0.23",
+      "M_omega_MeV": "782.66 +/- 0.13",
+      "M_Delta_MeV": "1232.0 +/- 2.0",
+      "M_D_MeV": "1869.66 +/- 0.05",
+      "M_B_MeV": "5279.41 +/- 0.07",
+      "M_Z_GeV": "91.1876 +/- 0.0021"
+    },
+    "FLAG_2024_decay_constant_targets": {
+      "f_D_MeV": "212.0 +/- 0.7",
+      "f_B_MeV": "190.0 +/- 1.3"
+    },
+    "AME2020_NUBASE2020_alpha_target": {
+      "507_emitters_AME_WKB_median_dex": "0.4152 (vs 1.7922 pure-QOU Q_alpha in #21852)"
+    }
+  },
+  "honest_f26_status": {
+    "F26_G_N_over_M_Pl": "OPEN",
+    "fake_retirements": 0,
+    "reason": "Combining F14's derived 1/S_cell = 113.065 with #21859's zero-fit Stage-1 QCD dimensional transmutation M_GUT/m_p = 8.79e15 closes 86.6% of the reduced Planck log-hierarchy and isolates a single O(2.61) (0.417 dex) irreducible dilation datum lambda_clock. F26 remains honestly OPEN until lambda_clock is derived to < 1%."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

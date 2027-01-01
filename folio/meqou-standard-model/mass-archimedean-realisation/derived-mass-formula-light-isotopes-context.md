@@ -1,4 +1,4 @@
-**categorical scorecard at $q_0 = 1.1099785955541805\ldots$ (50 dps; CODATA-2018 \cite{codata2018} muon pin, per a deprecated computation record):**
+**Categorical comparison at $q_0 = 1.1099785955541805\ldots$ (50 decimal digits; CODATA-2018 \cite{codata2018} muon calibration):**
 
 See [Table 1](#meqou-empirics:tbl:derived-mass-formula-light-isotopes-table1-data).
 

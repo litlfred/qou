@@ -109,7 +109,6 @@ def _ser(o):
 
 
 import json
-import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path

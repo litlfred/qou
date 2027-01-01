@@ -6,7 +6,7 @@ $$
 P = -\sum_{j \geq 1} t^{\,i_j}\,[3]_q^{-j}.
 $$
 
-Determining which infinite sequences $(i_j)$ sum to a finite Laurent polynomial in $q$ is open, and whether this question is more tractable than classical Collatz is unknown.
+Determining which infinite sequences $(i_j)$ sum to a finite Laurent polynomial in $q$ is open, and whether this question is more tractable than classical Collatz—for which almost all orbits in logarithmic density attain almost bounded values \cite{tao2022}—is unknown.
 
 2. **Characterising liftable integers.** For integers $n = P(1)$ admitting a domain-stable lift, $q$-Collatz implies classical convergence, yet liftable integers are sparse: an odd step into $[2]_q^k q^{-1}$ (lifting $2^k$) exists if and only if $[3]_q \mid ([2]_q^{k+1} - q)$, which evaluation at a primitive cube root of unity shows holds precisely for $k \equiv 1 \pmod{6}$ (so $85 = (2^8 - 1)/3$ lifts, whereas $5 = (2^4 - 1)/3$ and $3$ do not, and nonzero constants are not domain-stable).
 

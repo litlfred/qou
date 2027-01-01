@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_5two_route9_bloch_torsion_rationality_probe.py",
   "probe": "qbeta_5two_route9_bloch_torsion_rationality",
   "bean": "qou-b7cy",
   "parent_bean": "qou-0yqu",
@@ -116,5 +115,15 @@
     "still_open": "that the rational is exactly 1/2 (G5), and the -pi^2 branch constant (G6). A per-embedding branch formula was tried and is FALSE; only the sum is exact.",
     "significance": "Route 6 hoped the problem would stop being a transcendental evaluation and become a rationality statement, and failed. That is achieved here by a different mechanism. The sum rule is now one rational number away.",
     "sum_rule_status": "verified to 80 dps, unproved -- UNCHANGED"
-  }
+  },
+  "scriptFile": "qbeta_5two_route9_bloch_torsion_rationality_probe.py",
+  "scriptHash": "5afc6a3ceaf4",
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:29:25.706326+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

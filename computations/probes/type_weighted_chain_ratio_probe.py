@@ -101,9 +101,11 @@ def main():
     b2 = AME["D"]
     r = ((AME["3H"] + AME["3He"]) / 2 - 3 * b2) / b2
 
+    from decimal import Decimal
+    _fdec = lambda x: Decimal(x.numerator) / Decimal(x.denominator)
     print("Type-weighted chain: relocation, and whether non-uniformity escapes\n")
     print(f"  production weights (units of h): {dict((k, str(v)) for k, v in W.items())}")
-    print(f"  measured b3/b2 = {r} = {float(r):.10f}\n")
+    print(f"  measured b3/b2 = {r} = {_fdec(r):.10f}\n")
 
     check("production's weights are NOT uniform -- mu is a WEIGHTED count",
           len(set(W.values())) == 3,
@@ -160,8 +162,8 @@ def main():
 
     check("hence b3/b2 = -1 -- wrong sign, and h cannot move it",
           b3b2 == -1,
-          f"model {b3b2} vs measured {float(r):+.10f}, "
-          f"rel err {float((b3b2 - r) / r) * 100:.1f}%. h CANCELS in the ratio, "
+          f"model {b3b2} vs measured {_fdec(r):+.10f}, "
+          f"rel err {_fdec((b3b2 - r) / r) * 100:.1f}%. h CANCELS in the ratio, "
           "so no q0 pin, convention or normalisation changes it")
 
     check("and it is the SAME -1 the uniform chain gives",
@@ -211,7 +213,7 @@ def main():
         check("reaching the measured value would need delta > 1 -- UNPHYSICAL",
               d_need > 1 and (4 - d_need) / (2 - d_need) == 3 + r,
               f"solving (4-delta)/(2-delta) = 3 + r gives delta = {d_need} = "
-              f"{float(d_need):.10f}, i.e. {float(d_need) / float(dlt):.1f}x the "
+              f"{_fdec(d_need):.10f}, i.e. {Decimal(mp.nstr((mpf(d_need.numerator) / mpf(d_need.denominator)) / dlt, 15)):.1f}x the "
               f"physical {mp.nstr(dlt, 8)} -- and delta = (m_n - m_p)/M_N > 1 would "
               "need the mass difference to exceed the whole nucleon mass")
 

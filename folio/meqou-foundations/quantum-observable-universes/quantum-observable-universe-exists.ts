@@ -14,6 +14,8 @@ export default proposition({
     "prop:objects-with-duals",
     "prop:oq-su2-universal-frame",
     "prop:weight-model",
+    "def:universal-frame",
+    "def:fundamental-object",
   ],
   proofs: ["prf:quantum-observable-universe-exists"],
   tags: [

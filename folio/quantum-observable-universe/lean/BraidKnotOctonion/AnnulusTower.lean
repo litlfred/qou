@@ -16,7 +16,7 @@ For an object `E` with the Homfly skein relation, the images `row h H n` of the 
 the hypotheses of `AnnulusRowEigen` for `β⁻¹` with the factor `s⁻¹` (`Tower.ofNeg`) and for `β` with
 the factor `s` (`Tower.ofPos`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

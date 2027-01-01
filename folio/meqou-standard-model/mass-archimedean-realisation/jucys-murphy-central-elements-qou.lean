@@ -79,6 +79,7 @@ structure HeckeJMSpectrum (R : Type*) [CommRing R] (q : R) (n : ℕ) where
 attribute [instance] HeckeJMSpectrum.ring
 
 /-- Cell content c(□) = j − i for cell (i, j). -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (i j : ℤ) : ℤ := j - i
 
 /-- Canonical `cdup` bridge onto `QOU.MathlibExt.YoungDiagramCells.content` at `(i, j : ℕ)`. -/

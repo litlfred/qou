@@ -27,6 +27,8 @@ export default chapter({
         "qou-axioms-notes",
         "fundamental-strand-degree",
         "fundamental-strand-degree-proof",
+        "letters-of-degree-three",
+        "letters-of-degree-three-proof",
         "fundamental-strand-degree-scope",
         "volume-form-stationary",
         "volume-form-stationary-proof",
@@ -381,6 +383,21 @@ export default chapter({
         "universe-with-given-loop-value-proof",
         "positive-trace-real-parameter",
         "positive-trace-real-parameter-proof",
+      ],
+    }),
+
+    // ── Generic-QOU completeness and operator exhaustion ────────────────
+    // Established early for an arbitrary QOU (d, r_V, r_W, N_g, N_H, q > 1)
+    // before any Standard Model specialization; meqou-standard-model applies
+    // thm:generic-qou-completeness as a direct corollary at (4, 3, 2, 3, 1).
+    section({
+      title: "Generic-QOU completeness and operator exhaustion",
+      label: "sec:generic-qou-completeness",
+      blocks: [
+        "generic-qou-completeness-intro",
+        "generic-qou-completeness-theorem",
+        "generic-qou-completeness-theorem-proof",
+        "generic-qou-completeness-reader-guide",
       ],
     }),
 

@@ -278,6 +278,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation proves over any CommRing (q q^-1=1, [2] invertible): R-matrix trace of (s1^-1 s2)^3 on V^(x)3 (Kronecker 8x8) = 4 + 2(2-3h^4-h^6); seminormal chi^(2,1)(beta_Bor) = 2-3h^4-h^6 with h^4-coeff -3; H3 Markov trace at z=q^2/[2] = 1 + [2]^-2 (chi^(2,1)-2) with (h^2+4)[2]^-2 = 1; the power series of the closed form has X^4 coeff (-3)*(1/4), and [2]^-2 = 1/4 at q=1. Sorry-free. Schur-Weyl is not formalised as a functor; both sides of its trace identity are computed."
+      },
+      {
+        "field_hash": {
+          "md": "9da33b37d75c",
+          "ts": "e40ab6f448e9",
+          "lean": "6704c58a135f",
+          "lean_statement": "0f66eb2f8a70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation: exact 3-strand Hecke trace expansion of Borromean word (sig1inv*sig2)^3 and factorisation (-3)*(1/4) = -3/4 of its h^4 Markov-trace coefficient.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ],
     "proof-rater-strategy-clarity": [

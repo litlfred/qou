@@ -491,6 +491,23 @@
         "severity": "major",
         "evidence": "Full read at b7fc183094e: statement now explicit (algebraic direct sum of finite-dimensional Delta_q-stable V_j, solution = componentwise differentiable map) with the componentwise exponential formula.",
         "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      },
+      {
+        "field_hash": {
+          "md": "384114e9cb27",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.QHeatEquation.q_heat_equation_unique_every_item (q-heat-equation-unique.lean:150-170) proves every clause of items 1 and 2 over [CommRing R] [AddCommGroup V] [Module R V]: unique divided-power solution u_n = (-Delta)^n u_0, unique ordinary power-series solution when all n! are units, projection commutation decompose_comm for DirectSum.Decomposition W, and componentwise solution (-Delta|_{W j})^n (pi_j u_0). Zero sorry, standard axioms."
       }
     ],
     "proof-no-self-assuming-projection": [

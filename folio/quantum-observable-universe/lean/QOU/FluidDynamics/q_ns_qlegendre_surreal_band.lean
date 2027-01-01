@@ -54,7 +54,18 @@ theorem abs_lt_one_of_infinitesimal {x : K} (hx : Infinitesimal x) : |x| < 1 := 
 theorem Rc_ge_of_infinitesimal (q : Kˣ) (hq : 1 ≤ (q : K))
     (hδ : Infinitesimal ((q : K) - 1)) (s : ℕ) :
     ((s : K) + 1) ^ 2 / 32 ≤ Rc q s := by
-  have h := Rc_ge q hq s
+  have hP : 1 ≤ (q : K) * q := one_le_mul_of_one_le_of_one_le hq hq
+  have hPpos : 0 < (q : K) * q := zero_lt_one.trans_le hP
+  have h1' : 0 < QOU.AlgebraicSubstrate.OqSU2.jk ((q : K) * q) (2 * (s + 1) + 1) := QLegendreNorm.jk_pos hPpos _
+  have h2' : 0 < QOU.AlgebraicSubstrate.OqSU2.jk ((q : K) * q) (2 * (s + 1) + 2) := QLegendreNorm.jk_pos hPpos _
+  have h3' : 0 < QOU.AlgebraicSubstrate.OqSU2.jk ((q : K) * q) (2 * (s + 1) + 3) := QLegendreNorm.jk_pos hPpos _
+  have hu : IsUnit (QOU.AlgebraicSubstrate.OqSU2.jk ((q : K) * q) (2 * (s + 1) + 1) *
+      QOU.AlgebraicSubstrate.OqSU2.jk ((q : K) * q) (2 * (s + 1) + 2) ^ 2 *
+      QOU.AlgebraicSubstrate.OqSU2.jk ((q : K) * q) (2 * (s + 1) + 3)) :=
+    (mul_pos (mul_pos h1' (pow_pos h2' 2)) h3').ne'.isUnit
+  have h : ((s : K) + 1) ^ 2 / 16 ≤ Rc q s * ((q : K) * q) ^ (10 * s + 14) := by
+    rw [div_le_iff₀ (by norm_num : (0 : K) < 16)]
+    linarith [Rc_ge_cleared q hq s hu]
   set X : K := ((q : K) * q) ^ (10 * s + 14) with hX
   have hXeq : X = (1 + ((q : K) - 1)) ^ (2 * (10 * s + 14)) := by
     rw [hX, ← sq, ← pow_mul]; ring_nf
@@ -137,7 +148,30 @@ theorem raising_coupling_range {R : Type*} [CommRing R] :
       (1 ≤ (q : K) → (∀ n : ℕ, (n : K) * |(q : K) - 1| < 1) → ∀ s : ℕ,
         ((s : K) + 1) ^ 2 / 32 ≤ Rc q s ∧ ¬ ∀ n : ℕ, (n : K) * |Rc q s| < 1)) := by
   refine ⟨fun q s => ?_, fun q hu => ⟨H_isUnit q hu, fun s => ?_⟩, ?_, fun q hq => ⟨?_,
-    ⟨Rc_one_ge, Rc_ge q, fun h s => Rc_le q (by nlinarith) s⟩, ?_, ?_⟩⟩
+    ⟨fun s => by
+      have hd : 0 < (2 * (s : K) + 3) * (2 * (s : K) + 4) ^ 2 * (2 * (s : K) + 5) := by positivity
+      rw [div_le_iff₀ (by norm_num : (0 : K) < 16)]
+      linarith [Rc_one_ge_cleared (K := K) s hd.ne'.isUnit],
+     fun h1 s => by
+      have hP : 0 < (q : K) * q := mul_pos hq hq
+      have h1' : 0 < jk ((q : K) * q) (2 * (s + 1) + 1) := QLegendreNorm.jk_pos hP _
+      have h2' : 0 < jk ((q : K) * q) (2 * (s + 1) + 2) := QLegendreNorm.jk_pos hP _
+      have h3' : 0 < jk ((q : K) * q) (2 * (s + 1) + 3) := QLegendreNorm.jk_pos hP _
+      have hu : IsUnit (jk ((q : K) * q) (2 * (s + 1) + 1) * jk ((q : K) * q) (2 * (s + 1) + 2) ^ 2 *
+        jk ((q : K) * q) (2 * (s + 1) + 3)) := (mul_pos (mul_pos h1' (pow_pos h2' 2)) h3').ne'.isUnit
+      rw [div_le_iff₀ (by norm_num : (0 : K) < 16)]
+      linarith [Rc_ge_cleared q h1 s hu],
+     fun h s => by
+      have hP : 1 < (q : K) * q := by nlinarith
+      have h1 : IsUnit ((q : K) * q - 1) := (sub_pos.mpr hP).ne'.isUnit
+      have hz : 1 ≤ ((q : K) * q) ^ (s + 1) := one_le_pow₀ hP.le
+      have hz2 : 1 ≤ (((q : K) * q) ^ (s + 1)) ^ 2 := one_le_pow₀ hz
+      have hP2 : 1 < ((q : K) * q) ^ 2 := one_lt_pow₀ hP (by norm_num)
+      have hP3 : 1 < ((q : K) * q) ^ 3 := one_lt_pow₀ hP (by norm_num)
+      have a1 : 0 < (q : K) * q * (((q : K) * q) ^ (s + 1)) ^ 2 - 1 := by nlinarith
+      have a2 : 0 < ((q : K) * q) ^ 2 * (((q : K) * q) ^ (s + 1)) ^ 2 - 1 := by nlinarith
+      have a3 : 0 < ((q : K) * q) ^ 3 * (((q : K) * q) ^ (s + 1)) ^ 2 - 1 := by nlinarith
+      exact Rc_le q hP h1 s (mul_pos (mul_pos a1 (pow_pos a2 2)) a3).ne'.isUnit⟩, ?_, ?_⟩⟩
   · rw [Rc, kap, nfc, show 2 * (s + 1) + 2 = 2 * s + 4 by ring,
       show 2 * (s + 1) + 1 = 2 * s + 3 by ring, show 2 * (s + 1) + 3 = 2 * s + 5 by ring]
     ring

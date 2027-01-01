@@ -208,6 +208,39 @@
         "severity": "minor",
         "evidence": "The split has been computed for EVERY LIGHT NUCLEUS - a maximal quantifier over an unstated range, with only two points then exhibited (deuteron and 6Li). Compounded by the deuteron being called THE LEAST SATURATED, MOST DECAY-LIKE light binding in the same sentence.",
         "notes": "STRUCTURAL (the fix is to state the range and the witness, not to trim a word). Proposed: The split has been computed for the light nuclei 2H through 6Li, with the emitted/retained ratio rising from 0.96 to 1.00 - and cite the witness. RIGOR: (1) VERIFIED CORRECT - E = (E + sigma E)/2 + (E - sigma E)/2 is the standard char != 2 eigendecomposition of an order-2 involution, the bar-even/bar-odd assignment is right, and the vanishing criterion is immediate. (2) CAL LABELLING IS CORRECT: the width frakD is named as the CAL-2 datum, matching the decay-width ruling (CAL-2 = frakD_beta); this block does NOT commit the recurring Q_beta-as-CAL-3 error. (3) QUESTIONABLE PHYSICS: the deuteron is described as most decay-like ... matching its beta-threshold character. The deuteron is stable - it has no beta decay channel - so beta-threshold character needs support or removal. (4) UNVERIFIABLE HERE: B(2H) = 5g E_unit and the 0.96 -> 1.00 emitted/retained ratios carry no witness reference; g is not defined in the block."
+      },
+      {
+        "field_hash": {
+          "md": "8a4605c76fb7",
+          "ts": "f9b5e8fa5ff7",
+          "lean": "9f8104da7a27"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: frakD-energy-decomposition.md:35,38-40 still asserts 'The split has been computed for every light nucleus' while naming no table or witness, and calls the beta-stable deuteron 'the least saturated, most decay-like light binding, matching its beta-threshold character'."
+      },
+      {
+        "field_hash": {
+          "md": "e11dd5d95a51",
+          "ts": "f9b5e8fa5ff7",
+          "lean": "9f8104da7a27",
+          "lean_statement": "d8012d74c17a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Removed the unbacked 'computed for every light nucleus' claim and inaccurate 'most decay-like / beta-threshold' description of the stable deuteron, and removed em-dashes and stray newline.",
+        "notes": "Wave 1 block-QA drain: replaced superlative/inaccurate light-nucleus summary."
       }
     ],
     "trap-nonspeakable": [
@@ -331,6 +364,23 @@
         "reviewed_at": "2026-12-18T14:37:33.101047Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Change since last verdict: 'CAL-2' renamed 'Cal_q' in the interpretive section (335b8a7db81). Sibling frakD-energy-decomposition.lean compiles (EXIT 0); bar_parity_decomposition axioms propext/Classical.choice/Quot.sound. Lean (CommRing with Invertible 2, involutive ring endomorphism; generalises the stated field of char != 2) proves E = even + odd, even part sigma-fixed, odd part sigma-negated, odd part = 0 iff sigma E = E - exactly the italic statement. 'Canonically' (uniqueness of the split) is proved in prf .md Step 4 by a two-line computation, not in the Lean bundle (minor; could be added). Proof .md explains (even/odd function analogy, sigma fixes 1/2). The E_unit reading and light-nucleus ratios are outside the statement and labelled as reading/open input."
+      },
+      {
+        "field_hash": {
+          "md": "e11dd5d95a51",
+          "ts": "f9b5e8fa5ff7",
+          "lean": "9f8104da7a27",
+          "lean_statement": "d8012d74c17a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ]
   }

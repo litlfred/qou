@@ -9,6 +9,6 @@ export default introduction({
     "meqou-foundations:prop:bring-frobenius-traces",
     "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
   ],
-  cites: ["tate1974", "leitner2026"],
+  cites: ["tate1974", "leitner2026", "ulmer2002", "ulmer2011"],
   tags: ["birch-swinnerton-dyer", "elliptic-curve", "brings-surface", "rung-2b"],
 });

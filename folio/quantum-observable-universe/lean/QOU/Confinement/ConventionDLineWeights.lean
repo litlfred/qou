@@ -37,62 +37,67 @@ namespace QOU.QuarkState.ConventionDLines
 
 open QOU.QuarkState.Helicity
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 variable {q z : K} {s : A}
 
 /-- Trace of the `q`-line projector. -/
 theorem trace_Pp (τ : A →ₗ[K] K) (h1 : τ 1 = 1) (hz : τ s = z) :
-    τ (Pp q s) = (q + q⁻¹)⁻¹ * (z + q⁻¹) := by
+    τ (Pp q s) = Ring.inverse (q + Ring.inverse q) * (z + Ring.inverse q) := by
   unfold Pp
-  simp only [Ring.inverse_eq_inv']
   rw [map_smul, map_add, map_smul, hz, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
 /-- Trace of the `(−q⁻¹)`-line projector. -/
 theorem trace_Pm (τ : A →ₗ[K] K) (h1 : τ 1 = 1) (hz : τ s = z) :
-    τ (Pm q s) = (q + q⁻¹)⁻¹ * (q - z) := by
+    τ (Pm q s) = Ring.inverse (q + Ring.inverse q) * (q - z) := by
   unfold Pm
-  simp only [Ring.inverse_eq_inv']
   rw [map_smul, map_sub, map_smul, hz, h1, smul_eq_mul, smul_eq_mul, mul_one]
 
 /-- **Convention D weighs the lines `[3]_q : 1`.** -/
-theorem zD_line_ratio (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
-    (hz : τ s = q ^ 3 / (q ^ 2 + 1)) :
-    τ (Pp q s) = (q ^ 2 + 1 + q⁻¹ ^ 2) * τ (Pm q s) := by
+theorem zD_line_ratio (hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
+    (hz : τ s = q ^ 3 * Ring.inverse (q ^ 2 + 1)) :
+    τ (Pp q s) = (q ^ 2 + 1 + Ring.inverse q ^ 2) * τ (Pm q s) := by
   rw [trace_Pp τ h1 hz, trace_Pm τ h1 hz]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-(q + q⁻¹)⁻¹*(q^6*q⁻¹*(q ^ 2 + 1)⁻¹ + q^5*(q ^ 2 + 1)⁻¹
-      + q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹ + 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - q^4*q⁻¹ + 2*q^3*(q ^ 2 + 1)⁻¹ - q^3
-      + q^2*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 - q^2*q⁻¹ - q + q⁻¹)) * (mul_inv_cancel₀ hq)
-      + (q^2*q⁻¹^2*(q + q⁻¹)⁻¹*(q^3 + q*q⁻¹^2 + q - q⁻¹)) * (mul_inv_cancel₀ hq1)
+  have eq := Ring.mul_inverse_cancel q hq
+  have eq1 := Ring.mul_inverse_cancel (q ^ 2 + 1) hq1
+  grind
 
 /-- The `(−q⁻¹)`-line keeps a nonzero weight under convention D. -/
-theorem zD_trace_Pm (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
-    (hz : τ s = q ^ 3 / (q ^ 2 + 1)) :
-    τ (Pm q s) = q / ((q ^ 2 + 1) * (q + q⁻¹)) := by
+theorem zD_trace_Pm (_hq : IsUnit q) (hq1 : IsUnit (q ^ 2 + 1)) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
+    (hz : τ s = q ^ 3 * Ring.inverse (q ^ 2 + 1)) :
+    τ (Pm q s) = q * (Ring.inverse (q ^ 2 + 1) * Ring.inverse (q + Ring.inverse q)) := by
   rw [trace_Pm τ h1 hz]
-  have h2 : q + q⁻¹ ≠ 0 := by
-    intro h
-    apply hq1
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by linear_combination mul_inv_cancel₀ hq
-    rw [← this, h, mul_zero]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q*(q + q⁻¹)⁻¹) * (mul_inv_cancel₀ hq1)
+  have eq1 := Ring.mul_inverse_cancel (q ^ 2 + 1) hq1
+  grind
 
 /-- `[3]_q = q² + 1 + q⁻²` is invariant under `q ↦ q⁻¹`. -/
-theorem three_bar_invariant (q : K) :
-    q⁻¹ ^ 2 + 1 + q⁻¹⁻¹ ^ 2 = q ^ 2 + 1 + q⁻¹ ^ 2 := by
-  rw [inv_inv]; ring
+theorem three_bar_invariant (q : K) (hq : IsUnit q) :
+    Ring.inverse q ^ 2 + 1 + Ring.inverse (Ring.inverse q) ^ 2 =
+      q ^ 2 + 1 + Ring.inverse q ^ 2 := by
+  obtain ⟨u, rfl⟩ := hq
+  simp only [Ring.inverse_unit, inv_inv]
+  ring
 
 /-- … and under the root relabel `q ↦ −q⁻¹`. -/
-theorem three_relabel_invariant (q : K) :
-    (-q⁻¹) ^ 2 + 1 + (-q⁻¹)⁻¹ ^ 2 = q ^ 2 + 1 + q⁻¹ ^ 2 := by
-  rw [inv_neg, inv_inv]; ring
+theorem three_relabel_invariant (q : K) (hq : IsUnit q) :
+    (-Ring.inverse q) ^ 2 + 1 + Ring.inverse (-Ring.inverse q) ^ 2 =
+      q ^ 2 + 1 + Ring.inverse q ^ 2 := by
+  obtain ⟨u, rfl⟩ := hq
+  have hinv : Ring.inverse (-((u⁻¹ : Kˣ) : K)) = -(u : K) := by
+    have : ((-u⁻¹ : Kˣ) : K) = -((u⁻¹ : Kˣ) : K) := Units.val_neg _
+    rw [← this, Ring.inverse_unit]
+    have hmul : (-u⁻¹ : Kˣ) * (-u : Kˣ) = 1 := by
+      ext; rw [Units.val_mul, Units.val_neg, Units.val_neg, neg_mul_neg, Units.inv_mul, Units.val_one]
+    rw [inv_eq_of_mul_eq_one_right hmul, Units.val_neg]
+  rw [Ring.inverse_unit, hinv]
+  ring
 
 /-- At `q = 1`: `z_D = 1/2`, and the ratio is `3 : 1`. -/
-theorem zD_ratio_at_one (h2 : (2 : K) ≠ 0) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
-    (hz : τ s = (1 : K) ^ 3 / ((1 : K) ^ 2 + 1)) :
+theorem zD_ratio_at_one (h2 : IsUnit (2 : K)) (τ : A →ₗ[K] K) (h1 : τ 1 = 1)
+    (hz : τ s = (1 : K) ^ 3 * Ring.inverse ((1 : K) ^ 2 + 1)) :
     τ (Pp (1 : K) s) = 3 * τ (Pm (1 : K) s) := by
-  have := zD_line_ratio (q := (1 : K)) one_ne_zero (by norm_num; exact h2) τ h1 hz
-  rw [this]; norm_num
+  have hq1 : IsUnit ((1 : K) ^ 2 + 1) := by simpa [one_add_one_eq_two] using h2
+  have := zD_line_ratio (q := (1 : K)) isUnit_one hq1 τ h1 hz
+  rw [this, Ring.inverse_one]
+  ring
 
 end QOU.QuarkState.ConventionDLines

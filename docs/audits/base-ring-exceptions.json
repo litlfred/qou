@@ -1081,7 +1081,7 @@
    "pr": "lane 2, SU(2) representations (bean su2p) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean su2p). The group SL2 K, its product and its unipotents are over any commutative ring. A field is used for two things that fail over a general ring: the unipotents generate SL2 (an entry is divided by; false over general rings), and exp(t e) divides by factorials (characteristic 0)."
   },
-  "MathlibExt/SL2ClebschGordan.lean": {
+  "MathlibExt/SL2GroupClebschGordan.lean": {
    "field-class": 1,
    "pr": "lane 2, SU(2) representations (bean su2p) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-22 (bean su2p). Clebsch-Gordan for the group rests on the exponentials and on generation by unipotents of SL2BinaryForms; the ring-level statement for sl_2, with the units it needs, is Sl2Mod.su2_clebsch_gordan. Simplicity of V(n) is a statement about subspaces over a field."

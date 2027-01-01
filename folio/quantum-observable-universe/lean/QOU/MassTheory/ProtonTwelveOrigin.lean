@@ -1,9 +1,17 @@
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
+import Mathlib.Data.Fintype.Perm
 import Mathlib.LinearAlgebra.Trace
-import Mathlib.Tactic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import QOU.Core.GenericStrandPullbackFoundations
 import QOU.Core.QStep
+import QOU.MassTheory.CuspNeutralityAndCrossSectorKoszulBridge
+import QOU.MassTheory.ProtonTwelveKoszulAugmentationBridge
+import QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge
 
 /-!
 # Where does the `−12 m_e` in the proton identity come from?
@@ -196,27 +204,63 @@ theorem trace_scalar_square {n : ℕ} (R : Module.End K (Fin n → K)) (c : K)
   rw [hR, map_smul, Module.End.one_eq_id, LinearMap.trace_id, Module.finrank_fin_fun,
     smul_eq_mul]
 
-/-- **On the 3-dimensional proton weight space, `−12` forces Reeb weight `±2`.** -/
+omit [Invertible (2 : K)] in
+/-- **On the 3-dimensional proton weight space, `−12` forces Reeb weight `±2` (over `[CommRing K] [CharZero K]`, zero `ℚ`).** -/
 theorem weight_space_weight_eq_two (k : ℤ) :
-    -((k : ℚ) ^ 2) * 3 = -12 ↔ k = 2 ∨ k = -2 := by
+    -((k : K) ^ 2) * 3 = -12 ↔ k = 2 ∨ k = -2 := by
   constructor
   · intro h
-    have h4 : (k : ℚ) ^ 2 = 4 := by linarith
-    have : k ^ 2 = 4 := by exact_mod_cast h4
-    have : (k - 2) * (k + 2) = 0 := by ring_nf; linarith
-    rcases mul_eq_zero.mp this with h | h
-    · left; linarith
-    · right; linarith
+    have hZ : -(k ^ 2) * 3 = (-12 : ℤ) := by
+      apply Int.cast_injective (α := K)
+      push_cast
+      exact h
+    have hk2 : k ^ 2 = 4 := by omega
+    have hna2 : k.natAbs ^ 2 = 4 := by
+      have := congrArg Int.natAbs hk2
+      simpa [Int.natAbs_pow] using this
+    rcases lt_or_ge k.natAbs 3 with hlt | hge
+    · interval_cases hna : k.natAbs
+      · exfalso; omega
+      · exfalso; omega
+      · exact Int.natAbs_eq_iff.mp hna
+    · exfalso
+      have := Nat.pow_le_pow_left hge 2
+      omega
   · rintro (rfl | rfl) <;> norm_num
 
-/-- **With a normalised trace (`τ(𝟙) = 1`) no integer Reeb weight gives `−12`.** -/
+/-- **With a normalised trace (`τ(𝟙) = 1`) no integer Reeb weight gives `−12` (zero `nlinarith`).** -/
 theorem normalised_no_integer_weight (k : ℤ) : -(k ^ 2) ≠ (-12 : ℤ) := by
   intro h
-  have h12 : k ^ 2 = 12 := by linarith
+  have h12 : k ^ 2 = 12 := by omega
   have hk : k.natAbs ^ 2 = 12 := by
     have := congrArg Int.natAbs h12
     simpa [Int.natAbs_pow] using this
-  have hle : k.natAbs ≤ 3 := by nlinarith
-  interval_cases (k.natAbs) <;> omega
+  rcases lt_or_ge k.natAbs 4 with hlt | hge
+  · interval_cases k.natAbs <;> omega
+  · have := Nat.pow_le_pow_left hge 2
+    omega
+
+omit [CharZero K] in
+/-- **Koszul Cover-vs-Exterior Rank Uniqueness & `F31` Unit-Weight Weld for `12`:**
+Unifies `twelve_readings` (`2 F_Bor(1) = 4 F_e(1) = 2 |S_3| = 12`) with:
+1. `GenericStrandPullbackFoundations.generic_vw_cover_vs_exterior_rank_uniqueness_nat` at the
+   2-fold FKP cover (`d_cov = 2`) and weak rank `r_V = 2`: `N_cov = N_ext ↔ r_W ∈ {0, 3}`, yielding
+   `0` subtraction on colourless leptons (`r_W = 0`) and `2 · 2 · 3 = 12` on `SU(3)` baryons (`r_W = 3`);
+2. `ProtonTwelveKoszulAugmentationBridge.conserved_sum_and_per_tetrahedron_equivalence`:
+   `ħ² m_p = 2 Vol(4₁) F_Bor m_e - 12 ħ² m_e` becomes the conserved sum
+   `ħ² (m_p + 12 m_e) = 2 Vol(4₁) F_Bor m_e`;
+3. `SU3GoldstoneCloudAndF31UnitWeightBridge.tetUnitAugmentation_unique`:
+   every additive degree-0 boundary readout `φ : ℤ →+ K` normalized to unit electron mass on one
+   ideal tetrahedron (`φ 1 = m_e`) evaluates to `φ 12 = 12 m_e`. -/
+theorem twelve_koszul_cover_and_unit_weight_weld (me : K) (φ : ℤ →+ K) (hφ1 : φ 1 = me) :
+    (∀ rW : ℕ, 2 * rW * (rW + 1) = 2 * 2 * 2 * rW ↔ rW = 0 ∨ rW = 3) ∧
+      (2 * fBor (1 : Kˣ) uFour = 12 ∧ 4 * fE (1 : Kˣ) uTwo = 12) ∧
+      φ 12 = 12 * me := by
+  refine ⟨fun rW => ?_, ⟨twelve_readings.1, twelve_readings.2.1⟩, ?_⟩
+  · simpa using
+      QOU.Core.GenericStrandPullbackFoundations.generic_vw_cover_vs_exterior_rank_uniqueness_nat
+        2 2 rW (by decide) (by decide)
+  · rw [QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.tetUnitAugmentation_unique me φ hφ1 12]
+    simp [QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge.tetUnitAugmentation]
 
 end QOU.MassTheory.ProtonTwelveOrigin

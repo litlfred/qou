@@ -8,7 +8,7 @@ import { remark } from "../../schema/builders";
  */
 export default remark({
   label: "rem:assembly-emission-ledger",
-  title: "Net-emission ledger: photon (categorical) and phonon (archimedean)",
+  title: "Net-emission balance: photon (categorical) and phonon (archimedean)",
   interprets: "prop:co-lp-dual-binding",
   uses: [
     "rem:benzene-assembly-spine",

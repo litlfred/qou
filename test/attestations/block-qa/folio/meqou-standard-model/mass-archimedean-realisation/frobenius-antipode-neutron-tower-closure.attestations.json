@@ -424,6 +424,36 @@
         "severity": "major",
         "evidence": "The block's last two sentences restate and inflate what the three before them already said: THIS CONFIRMS the structural role of the antipode in mass generation. IT EXPLICITLY TIES the topological knot constraints to the algebraic trace invariant. Nothing new is asserted - the numerical claims are all above - and confirms upgrades a numerical agreement into structural confirmation.",
         "notes": "STRUCTURAL. Proposed: delete both sentences, or replace with the actual finding and its scope (a mixing parameter chosen at its optimum reaches sub-ppm; the antipode-symmetrised tower reduces the error by 4x). RIGOR (reported, not fixed - MAJOR, two distinct policy violations). (1) ABSOLUTE-MASS EXCISION. The whole block is about correcting THE NEUTRON MASS against THE EMPIRICAL MASS to a SUB-PPM MATCH. Per the owner ruling of 2026-08-11 the framework no longer claims an absolute nucleon mass as a prediction; m_n absolute is exactly the excised class, and the L2 dashboard lists m_n among the observables that MISS the 100x target. A sub-ppm absolute-m_n claim contradicts both. Proposed: restate as a ratio, a binding, or a splitting, or mark the block superseded. (2) ANTI-FIT / LAUNDERING. yields a sub-ppm match AT THE PRECISE OPTIMAL MIXING VALUE describes a one-parameter fit tuned to its optimum, and the next sentence reads that fit as CONFIRMING a structural role. Under the derive-then-check discipline a tuned mixing parameter is a fit and must be labelled one. (3) EVERY NUMBER IS MISSING: by a factor of four, sub-ppm, the precise optimal mixing value, significantly undershoots - no values, no witness, no q0 pin, so none of it is checkable. This is also the shape left by a de-numeralising sweep."
+      },
+      {
+        "field_hash": {
+          "md": "6a653c9aa601",
+          "ts": "98d92b8e6cd6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "major",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-antipode-neutron-tower-closure.md:5 still closes with 'This confirms the structural role of the antipode in mass generation. It ties the topological knot constraints to the algebraic trace invariant.'",
+        "notes": "Cold re-review (qou-vstf Batch 13): terminal restatement/confirmation closer remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "b2cc0ba80f5a",
+          "ts": "98d92b8e6cd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated frobenius-antipode-neutron-tower-closure.md:5: removed closing thesis-restatement paragraph."
       }
     ],
     "trap-performed-warmth": [
@@ -460,6 +490,36 @@
         "severity": "minor",
         "evidence": "De-hedging intensifier flood: DRAMATICALLY corrects, SIGNIFICANTLY undershoots, STRICTLY antipode-invariant, the PRECISE OPTIMAL mixing value, This CONFIRMS, EXPLICITLY ties - six in five sentences, in a block that supplies no numbers at all.",
         "notes": "STRUCTURAL - the fix is to restore the numbers and the witness, not to delete adverbs. Proposed: quote the actual relative errors and the mixing value, cite the witness JSON, and let the magnitudes carry the emphasis."
+      },
+      {
+        "field_hash": {
+          "md": "6a653c9aa601",
+          "ts": "98d92b8e6cd6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-antipode-neutron-tower-closure.md:3-5 still asserts 'strictly antipode-invariant determinant yields a sub-ppm match at the optimal mixing value. This confirms the structural role...' with no numbers or witness.",
+        "notes": "Cold re-review (qou-vstf Batch 13): unquantified 'strictly'/'optimal mixing value'/'confirms' claims remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "b2cc0ba80f5a",
+          "ts": "98d92b8e6cd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated frobenius-antipode-neutron-tower-closure.md:3-5: removed unwitnessed 'sub-ppm match at the optimal mixing value' and stated the open zero-fit mixing derivation honestly."
       }
     ],
     "trap-nonspeakable": [

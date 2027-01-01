@@ -1,4 +1,4 @@
-Let $q > 0$ and $s = q^2 + q^{-2}$. Let $A = \mathcal{O}(\mathrm{SU}_q(2))$, with $A_n$ its part of weight $n$: the matrix entries $\alpha, \gamma$ have weight $1$ and $\beta, \delta$ have weight $-1$. The algebra $A_0$ is the standard Podleś sphere $S^2_q$ \cite{podles1987}. The two invariant fields $X_\pm \colon A_n \to A_{n \pm 2}$ send $\alpha, \gamma$ to $\beta, \delta$ ($X_-$) and $\beta, \delta$ to $\alpha, \gamma$ ($X_+$), kill the other two generators, and satisfy
+Let $q > 0$ and $s = q^2 + q^{-2}$. Let $A = \mathcal{O}(\mathrm{SU}_q(2))$, with $A_n$ its part of weight $n$: the generators $\alpha, \gamma$ have weight $1$ and $\beta, \delta$ have weight $-1$. The algebra $A_0$ is the standard Podleś sphere $S^2_q$ \cite{podles1987}. The two invariant fields $X_\pm \colon A_n \to A_{n \pm 2}$ send $\alpha, \gamma$ to $\beta, \delta$ ($X_-$) and $\beta, \delta$ to $\alpha, \gamma$ ($X_+$), kill the other two generators, and satisfy
 $$
   X(ab) = q^{-n} X(a)\, b + a\, X(b) \qquad (b \in A_n).
 $$

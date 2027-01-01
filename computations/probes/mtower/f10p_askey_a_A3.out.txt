@@ -1,0 +1,4 @@
+word a, A = 3, b <= 60
+T1 window [-n, n] holds for every n <= 18 (at least 5 spare values each)
+T2 three-term, coefficient shape [al*u + al'/u + be, ga]: holds for n in [1] (1 values), fails for 46 values [2, 3, 4, 5, 6, 7, 8, 9]
+T2 three-term, coefficient shape [al*(u + 1/u) + be, ga]: holds for n in [] (0 values), fails for 47 values [1, 2, 3, 4, 5, 6, 7, 8]

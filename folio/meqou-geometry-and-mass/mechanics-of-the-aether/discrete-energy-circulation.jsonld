@@ -22,7 +22,7 @@
     "circulation",
     "discrete-exterior-calculus"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.DEC.Complex2.discrete_energy_circulation",
+  "leanRef": "qou:QOU.FluidDynamics.DEC.Complex2.discrete_energy_circulation_complete",
   "text": "discrete-energy-circulation.md",
   "provenance": "authored"
 }

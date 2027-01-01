@@ -176,6 +176,35 @@
         "severity": "minor",
         "evidence": "'the decomposition $I = \\tfrac12 \\otimes I = \\tfrac12 \\;=\\; (I{=}1) \\oplus (I{=}0)$ of dimensions $3 + 1 = 2 \\times 2$'.",
         "notes": "MALFORMED FORMULA, not a superlative but caught on this read. The intended statement is the isospin tensor decomposition 1/2 (x) 1/2 = 1 (+) 0; what is written reads as two equations 'I = 1/2' spliced with a tensor sign, and '2 x 2' should be '2 x 2 = 4' to match '3 + 1'. VERIFIED SOUND around it: Sym^2 of a 3-dim rep is 6-dim, Alt^2 is 3-dim, 6+3=9, A+H=6 with dim A=1 and dim H=5, and the 1/6 weights sum to 1 over the 6 ordered different-colour pairs -- the representation theory is right, only this line is garbled. Also minor: $p$ is used for a nucleon PAIR while $pp$/$pn$ use $p$ for the proton, and AGENTS.md reserves $p$ for a brane point."
+      },
+      {
+        "field_hash": {
+          "md": "918f9063a030",
+          "ts": "b718871c466e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: nucleon-pair-isospin-channel.md:17-18 still retains the malformed tensor equation 'I = 1/2 \\otimes I = 1/2 = (I=1) \\oplus (I=0) of dimensions 3 + 1 = 2 \\times 2'."
+      },
+      {
+        "field_hash": {
+          "md": "2e81b6e254ef",
+          "ts": "b718871c466e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced malformed tensor equation with well-formed '(I = 1/2) \\otimes (I = 1/2) = (I = 1) \\oplus (I = 0)' of dimensions 2 x 2 = 3 + 1."
       }
     ],
     "trap-nonspeakable": [
@@ -195,6 +224,35 @@
         "severity": "minor",
         "evidence": "'The hypothesis that the physical interface realises it is a named physical assumption, not a theorem --- nucleon-level Fermi statistics constrains the full wavefunction, space $\\otimes$ spin $\\otimes$ isospin $\\otimes$ colour, and not this sub-sector in isolation --- and it is carried as a conjecture class with no registered instance, so every consequence drawn from it stays conditional.'",
         "notes": "61-word sentence with a mid-sentence em-dash pair, a four-fold tensor list inside it, and the main clause resuming with 'and it is carried'. Stalls aloud. PROPOSED: split into two sentences at the second dash. Math-adjacent, so flagged."
+      },
+      {
+        "field_hash": {
+          "md": "918f9063a030",
+          "ts": "b718871c466e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: nucleon-pair-isospin-channel.md:35-40 still retains the 61-word sentence interrupted by a mid-sentence triple-hyphen parenthetical ('--- nucleon-level Fermi statistics constrains the full wavefunction, space \\otimes spin \\otimes isospin \\otimes colour, and not this sub-sector in isolation ---')."
+      },
+      {
+        "field_hash": {
+          "md": "2e81b6e254ef",
+          "ts": "b718871c466e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Split the 61-word triple-hyphen parenthetical sentence into clean declarative sentences with zero prose em-dashes."
       }
     ]
   }

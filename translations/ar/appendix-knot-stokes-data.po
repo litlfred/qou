@@ -1,0 +1,29 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.210Z\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:14
+msgctxt "title"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr "حقل الأثر المضبوط للعقدة $5_2$، وقاعدة جمع السروج، وطيف الكيرالية"
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:4
+msgctxt "title"
+msgid "The $q$-Series Stokes Data of $4_1$ and $5_2$"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:68
+msgctxt "title"
+msgid "The tetrahedron index and the Stokes constants of $4_1$ and $5_2$"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:35
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+msgstr "مصفوفات ستوكس أحادية المحدِّدة، والنقل من المستوى السابع، وشهادات ارتفاع التصادم"

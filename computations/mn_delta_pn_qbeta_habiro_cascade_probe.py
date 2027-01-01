@@ -44,8 +44,13 @@ only QUANTIFIES the cascade to inform the promotion-path priority.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import sys
 from pathlib import Path
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -154,7 +159,7 @@ def main() -> int:
     print("=" * 78)
     print(f"  q₀            = {mp.nstr(q, 14)}")
     print(f"  c_3 cal       = {mp.nstr(c3_cal, 16)}")
-    print(f"  c_3 Habiro    = {mp.nstr(c3_hab, 16)}  ({float(c3_residual_ppm):.3f} ppm)")
+    print(f"  c_3 Habiro    = {mp.nstr(c3_hab, 16)}  ({_d(c3_residual_ppm):.3f} ppm)")
     print()
     print(f"  Q_β CODATA    = {mp.nstr(q_codata, 12)} ± {mp.nstr(q_sigma, 3)} MeV")
     print(f"  Q_β N2        = {mp.nstr(q_n2, 16)} MeV")
@@ -181,7 +186,7 @@ def main() -> int:
         m_n_miss = miss_factor(m_n_pred, m_n_codata, m_n_sigma)
         d_miss = miss_factor(delta_pred, delta_codata, delta_sigma)
         miss_mp[name] = (q_miss, m_n_miss, d_miss)
-        flag = lambda m: "PASS" if m <= 1 else f"{float(m):.0f}x"  # noqa: E731
+        flag = lambda m: "PASS" if m <= 1 else f"{_d(m):.0f}x"  # noqa: E731
         print(f"  {name:<38} {flag(q_miss):>9} {flag(m_n_miss):>9} {flag(d_miss):>10}")
         results[name] = {
             "Q_beta_MeV": mp.nstr(q_beta, 24),
@@ -202,10 +207,10 @@ def main() -> int:
     n3c_q_miss, _, _ = miss_mp["N3-cal (c_3 cal-anchored)"]
     cascade_ratio_mn = n2_mn_miss / n2_q_miss
     print(f"  1. Cascade is 1:1 — at N2, m_n miss / Q_β miss = "
-          f"{float(cascade_ratio_mn):.3f} (≈ σ_exp ratio, NOT independent error).")
-    print(f"  2. c_3 rung closes Q_β from {float(n2_q_miss):.0f}x "
-          f"→ {float(n3c_q_miss):.2f}x (cal-anchored).")
-    print(f"  3. Habiro c_3 residual {float(c3_residual_ppm):.2f} ppm costs only "
+          f"{_d(cascade_ratio_mn):.3f} (≈ σ_exp ratio, NOT independent error).")
+    print(f"  2. c_3 rung closes Q_β from {_d(n2_q_miss):.0f}x "
+          f"→ {_d(n3c_q_miss):.2f}x (cal-anchored).")
+    print(f"  3. Habiro c_3 residual {_d(c3_residual_ppm):.2f} ppm costs only "
           f"{mp.nstr(abs(q_n3_habiro - q_n3_cal), 3)} MeV on Q_β "
           f"(≪ σ_exp = {mp.nstr(q_sigma, 3)} MeV).")
     print(f"  4. ⇒ IF the [3]_q/25 c_3 closure were DERIVED (not cal-anchored),")
@@ -247,7 +252,7 @@ def main() -> int:
     wb.add_data("interpretation", (
         "Cascade confirmed 1:1 — Q_β error propagates linearly into m_n + Δ_pn "
         "absolute errors via Path C. The c_3 rung closes Q_β to cal-anchored "
-        f"precision; the 3-rung [3]_q/25 Habiro near-match ({float(c3_residual_ppm):.2f} "
+        f"precision; the 3-rung [3]_q/25 Habiro near-match ({_d(c3_residual_ppm):.2f} "
         "ppm on c_3) reproduces it to "
         f"{mp.nstr(habiro_vs_cal_q_MeV, 3)} MeV (≪ σ_exp). IF derived, "
         "the [3]_q/25 closure would close all three observables. c_3 remains "

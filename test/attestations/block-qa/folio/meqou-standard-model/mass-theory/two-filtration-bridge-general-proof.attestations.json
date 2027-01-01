@@ -673,6 +673,35 @@
         "severity": "major",
         "evidence": "SWEEP DAMAGE, and it lands on the load-bearing step of the proof. The phrase \"non-by definition\" appears twice, as the verdict of two pairing computations: \"At $n = 2$: pairs with Vol (bar-fixed) --- non-by definition.\" and \"Bar-antisymmetric: $(e_\\lambda - e_{\\lambda'})/2$ --- pairs with depth-3 (CS-type) periods non-by definition.\" A third site in the same paragraph reads \"The bar-symmetric part pairs by definition with depth-2 of a chiral knot\", where \"by definition\" is doing no work and the sentence's own continuation (\"volume can be non-zero, but ...\") suggests the original said something about non-vanishing. This is the documented \"non-by definition\" garble class; at all three sites the substituted token IS the conclusion of the step - whether a pairing vanishes or not - so the proof's two key inferences currently read as nonsense.",
         "notes": "Reported, not edited: the original wording is not recoverable from the page and guessing it would be inventing the proof step. Route: recover the pre-sweep text for these three sentences (most likely \"non-trivially\" / \"non-degenerately\" / \"trivially\") and restore; until then the Step 3 pairing analysis cannot be checked. The surrounding structure does check out - bar(e_lambda) = e_{lambda'}, Vol bar-invariant in P_2^+, CS bar-anti-invariant in P_3^-, and the two-case conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "84dcf717ded5",
+          "ts": "22e99684db54"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: while two of the three 'non-by definition' sweep garbles were fixed and the block was demoted to rem:two-filtration-bridge-general-argument ('not a proof'), two-filtration-bridge-general-proof.md:68 still retains the third sweep-substituted phrase 'The bar-symmetric part pairs by definition with depth-2 of a chiral knot' (contradicting .md:77-80, which notes the pairing matching is an unproved assumption), alongside headings '**Proof — bar-eigenspace argument**' (.md:1) and '**Generality of the proof**' (.md:89)."
+      },
+      {
+        "field_hash": {
+          "md": "34dc587b98ae",
+          "ts": "22e99684db54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Renamed 'Proof'/'Generality of the proof' headings to 'Heuristic bar-eigenspace argument'/'Scope of the heuristic', replaced 'pairs by definition' sweep garble with conditional matching phrasing, and cleared prose em-dashes."
       }
     ],
     "trap-nonspeakable": [

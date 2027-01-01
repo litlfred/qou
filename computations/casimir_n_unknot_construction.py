@@ -239,7 +239,7 @@ def main() -> int:
             "per_n": [_ser_per_n(r) for r in per_n],
             "verdict": {
                 "bare_count": "n-STABLE (q-independent) → ADMISSIBLE, unique.",
-                "jones_unlink": f"rel-h² ∝ (n-1), slope≈{float(jones_linear_slope):.4f}, "
+                "jones_unlink": f"rel-h² ∝ (n-1), slope≈{__import__('decimal').Decimal(mp.nstr(jones_linear_slope, 15)):.4f}, "
                 f"grows={jones_grows} → INADMISSIBLE.",
                 "wenzl_unnorm": "rel-h² diverges in n → INADMISSIBLE.",
                 "normalized_trace": "≡ 1 for any identity → content-free.",
@@ -288,7 +288,7 @@ def main() -> int:
         "prefactor_pi2_over_720_from_disjoint_count",
         computed=mp.nstr(prefactor, 30),
         expected=mp.nstr(target, 30),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="(π²/6)·|ζ(-3)| with disjoint geometric n³ degeneracy",
     )
     # Was `computed="0", expected="0"` (bean `qou-26f2`) — two literals standing
@@ -304,7 +304,10 @@ def main() -> int:
         tolerance=0,
         unit="candidate mode-count functionals with n-flat rel-h² deviation",
         source="disjoint unknot count is q-independent; |rel-h²| spread over "
-        "n=2..8 — " + ", ".join(f"{k} {float(v):.3g}" for k, v in n_spread.items())
+        "n=2..8 — " + ", ".join(
+            f"{k} {int(v) if v == int(v) else format(__import__('decimal').Decimal(mp.nstr(v, 10)), '.3g')}"
+            for k, v in n_spread.items()
+        )
         + f" ⇒ n-stable set = {n_stable}",
     )
 
@@ -331,7 +334,7 @@ def main() -> int:
         "prefactor_n_sum_regulator_independent",
         computed=mp.nstr(reg_converged, 20),
         expected=mp.nstr(zeta_m3_reg, 20),
-        tolerance=1e-7,
+        tolerance="1e-07",
         source="S(ε) - 6/ε⁴ → ζ(-3) = 1/120 via exponential cutoff (physical "
         "regulator), independent of ζ-continuation",
     )
@@ -365,7 +368,7 @@ def main() -> int:
     print(f"wrote {out}")
 
     print("\n=== N_⊙ construction summary ===")
-    print(f"q0={float(q0):.8f}  h²={float(h2):.6f}  δ={float(delta):.7f}")
+    print(f"q0={mp.nstr(q0, 9)}  h²={mp.nstr(h2, 7)}  δ={mp.nstr(delta, 8)}")
     print("n-stability of candidate mode-count functionals (rel. h²-deviation):")
     print(f"{'n':>2} {'count':>8} {'Jones δ^(n-1)':>14} {'Σy_λ unnorm':>13} {'norm.trace':>11}")
     for r in per_n:

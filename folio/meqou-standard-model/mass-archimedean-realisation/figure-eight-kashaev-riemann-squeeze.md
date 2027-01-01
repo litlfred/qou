@@ -19,9 +19,7 @@ $$
 \frac{2\pi}{N}\,\log \langle 4_1 \rangle_N \;\longrightarrow\; 2\,\mathrm{Cl}_2(\pi/3) \qquad (N \to \infty).
 $$
 
-*Proof.* The bound compares each log-sine Riemann sum with the integral
-$-\tfrac12\mathrm{Cl}_2(2kh) = \int_0^{kh} \log(2\sin t)\,dt$; the error term $E(N)$ does not
-depend on $k$, which is the point. The grid bound is item 4 of the
+*Proof.* Write $f(t) = \log(2\sin t)$ and $c_N = h\bigl(\lvert f(h)\rvert + \log 2\bigr)$. Since $h = \pi/N \ge 0$ and $\log 2 \ge 0$, every summand of $E(N)$ is non-negative, giving $E(N) \ge 0$. As $N \to \infty$, $h \to 0^+$ so $\mathrm{Cl}_2(2h) \to \mathrm{Cl}_2(0) = 0$ by continuity of $\mathrm{Cl}_2$, while $\sin h / h \to 1$ implies $h\log(2\sin h) = h\log(2\sin h / h) + h\log h \to 0$; thus $c_N \to 0$ and $E(N) \to 0$. For the uniform Riemann-sum bound ($N \ge 4$, $1 \le k \le N - 1$), compare the log-sine sum with $-\tfrac12\mathrm{Cl}_2(2kh) = \int_0^{kh} f(t)\,dt$, noting that $\lvert f(t)\rvert \le \lvert f(h)\rvert + \log 2$ on $[h, \pi - h]$: on the rising half $(0, \pi/2]$ ($k + 1 \le \lfloor N/2\rfloor$), $f$ increases monotonically, so integral comparison leaves only the first cell $[0, h]$ and one endpoint term, bounded by $\bigl|\tfrac12\mathrm{Cl}_2(2h)\bigr| + h\lvert f(h)\rvert + c_N$; each of the two midpoint steps $k = \lfloor N/2\rfloor$ and $k = \lfloor N/2\rfloor + 1$ straddling $\pi/2$ adds at most $2c_N$; and on the falling half $[\pi/2, \pi)$ ($k \ge \lfloor N/2\rfloor + 2$), $f$ decreases monotonically, so comparing the tail from $\lfloor N/2\rfloor + 2$ to $k$ adds at most $2c_N$, giving $1 + 2 + 2 + 2 = 7$ copies of $c_N$ uniformly in $k$. The grid bound is item 4 of the
 [saddle lemma](#lem:figure-eight-kashaev-saddle). For the limit, the upper envelope uses
 $\log\langle 4_1 \rangle_N \le \log N + \log \max_k P_N(k)$ and
 $\log P_N(k) = 2\sum_{j \le k} \log(2\sin jh)$, so that

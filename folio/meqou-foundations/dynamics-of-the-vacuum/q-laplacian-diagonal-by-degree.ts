@@ -3,8 +3,8 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:q-laplacian-diagonal-by-degree",
   title: "The $q$-Laplacian on the quantum plane is diagonal by degree",
-  lean: { ref: "qou:QOU.QuantumGroup.QuantumPlaneCovariant.casimir_on_degree",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.QuantumGroup.QuantumPlaneCovariant.q_laplacian_diagonal_by_degree",
+    validation: "leanok",
   },
   uses: [
     "def:covariant-q-laplacian",

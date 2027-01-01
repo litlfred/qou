@@ -282,6 +282,22 @@
         },
         "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
         "evidence": "The remark now says that item 2 gives the trivial left radical of axiom W1, as the review asked. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "a47e3afc2e71",
+          "ts": "80bbf8e401fa",
+          "lean": "702b283816b0",
+          "lean_statement": "1a8ea86cfe70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1041,6 +1057,23 @@
         "severity": "major",
         "evidence": "block-final 'This property is required for consistency across the theoretical framework.' - a content-free closer appended to the one-sentence lemma; the same string is byte-identical in 4 .md files corpus-wide (qou-exists-axiom-1, qou-su2, hopf-structure-diagrams, stochastic-mechanics/markov-axioms-...-intro).",
         "notes": "FIXED. before: 'The Haar state on $\\mathcal{O}_q(\\mathrm{SU}(2))$ provides the faithful integration.\\n This property is required for consistency across the theoretical framework.' after: 'The Haar state on $\\mathcal{O}_q(\\mathrm{SU}(2))$ provides the faithful integration.'"
+      },
+      {
+        "field_hash": {
+          "md": "374ce91f6b68",
+          "ts": "80bbf8e401fa",
+          "lean": "702b283816b0",
+          "lean_statement": "1a8ea86cfe70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of qou-exists-axiom-1.md: rewritten into a 3-part ring-first statement over O_q(SU(2)) plus Woronowicz/2Z remark; filler closer 'This property is required for consistency across the theoretical framework.' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-meta-commentary": [

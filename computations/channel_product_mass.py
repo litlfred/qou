@@ -43,7 +43,7 @@ Usage:
 """
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
+from decimal import Decimal
 import sys
 from pathlib import Path
 from mpmath import mp
@@ -56,6 +56,10 @@ from witness_base import WitnessBuilder
 from _precision import set_compute_dps, fmt  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def _serialise(obj):
@@ -116,8 +120,8 @@ print(f"  α  = m_e × 8G = {ALPHA:.6f} MeV")
 print()
 print(f"  Proton channel sum:   a = -HA³/4 = {a_proton:.10f}")
 print(f"  Neutron channel sum:  b = -3(q²-1)(q²+1)²/(4q³) = {b_neutron:.10f}")
-print(f"  ln|a| = {float(mp.log(abs(a_proton))):.10f}")
-print(f"  ln|b| = {float(mp.log(abs(b_neutron))):.10f}")
+print(f"  ln|a| = {_d(mp.log(abs(a_proton))):.10f}")
+print(f"  ln|b| = {_d(mp.log(abs(b_neutron))):.10f}")
 print(f"  Ratio b/a = {b_neutron/a_proton:.6f}")
 print()
 
@@ -135,7 +139,7 @@ def channel_product_mass(Z, N):
     """
     A = Z + N
     if A < 1:
-        return 0.0
+        return mp.mpf(0)
 
     M_free = Z * M_P_MEV + N * m_n_derived_3input + Z * me
 
@@ -234,8 +238,8 @@ for name, Z, N, A, BperA_str in ATOMS:
         pct = mp.mpf(0)
 
     print(f"  {name:>3} {Z:>3} {N:>3} {A:>3}"
-          f"  {float(M_pred):>12.3f} {float(M_obs):>12.3f} {float(pct):>+7.3f}%"
-          f"  {float(B_pred):>10.3f} {float(B_obs):>10.3f}")
+          f"  {_d(M_pred):>12.3f} {_d(M_obs):>12.3f} {_d(pct):>+7.3f}%"
+          f"  {_d(B_pred):>10.3f} {_d(B_obs):>10.3f}")
 
     # These were `round(x, 3)` / `round(x, 4)`, which is WORSE than the f64 the
     # rest of this drain is about: it does not merely truncate to ~16 digits, it
@@ -258,8 +262,8 @@ mae = (mp.fsum(stats_errors) / len(stats_errors)) if stats_errors else mp.mpf(0)
 worst = max(stats_errors) if stats_errors else mp.mpf(0)
 
 print()
-print(f"  Mean absolute error: {float(mae):.3f}% ({len(stats_errors)} atoms)")
-print(f"  Worst prediction: {float(worst):.3f}%")
+print(f"  Mean absolute error: {_d(mae):.3f}% ({len(stats_errors)} atoms)")
+print(f"  Worst prediction: {_d(worst):.3f}%")
 print()
 
 # ══════════════════════════════════════════════════════════════
@@ -289,9 +293,9 @@ print()
 
 # B/A analysis
 print("Per-nucleon binding B/A from channel product:")
-print(f"  B/A_proton  = -α·ln|a| = {float(-ALPHA * mp.log(abs(a_proton))):.4f} MeV")
-print(f"  B/A_neutron = -α·ln|b| = {float(-ALPHA * mp.log(abs(b_neutron))):.4f} MeV")
-print(f"  B/A(56,56)  = {float(-ALPHA * (mp.log(abs(a_proton)) + mp.log(abs(b_neutron))) / 2):.4f} MeV")
+print(f"  B/A_proton  = -α·ln|a| = {_d(-ALPHA * mp.log(abs(a_proton))):.4f} MeV")
+print(f"  B/A_neutron = -α·ln|b| = {_d(-ALPHA * mp.log(abs(b_neutron))):.4f} MeV")
+print(f"  B/A(56,56)  = {_d(-ALPHA * (mp.log(abs(a_proton)) + mp.log(abs(b_neutron))) / 2):.4f} MeV")
 print(f"  B/A observed (Fe-56): 8.7904 MeV")
 
 # ══════════════════════════════════════════════════════════════

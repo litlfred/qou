@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-21T22:22:20.785291+00:00",
-  "commitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
+  "computedAt": "2027-01-01T13:50:25.946531+00:00",
+  "commitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "assertions": [
     {
       "name": "all_arity_sign_passers_fail_saturation",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 8,
   "computation": "sixj-recoupling-and-the-third-gate",
   "scriptFile": "sixj_recoupling_and_the_third_gate_probe.py",
-  "scriptHash": "d30b45c0cba0",
-  "scriptCommitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
+  "scriptHash": "1da33db0515a",
+  "scriptCommitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 60,
@@ -36,15 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

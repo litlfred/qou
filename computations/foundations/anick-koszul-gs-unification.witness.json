@@ -1,0 +1,525 @@
+{
+  "engine": "sympy+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T23:58:22.656436+00:00",
+  "commitSha": "fa57aabeb5dbd5188d7a9a7384547972ff2ea069",
+  "assertions": [
+    {
+      "name": "regime_I_total_anick_chains_r2_r3_r5",
+      "computed": 41,
+      "expected": 41,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact Anick chain counts (2+1) + (3+3+1) + (5+10+10+5+1) = 41 with 0 off-diagonal chains"
+    },
+    {
+      "name": "nc3_froberg_gap_b6",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact 1/H_{NC_3}(-t) power series (with b_4 = b_5 = 0)"
+    },
+    {
+      "name": "qserre_sl3_froberg_negative_b3",
+      "computed": -2,
+      "expected": -2,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact (1+t)^2(1-t^2) Froberg coefficient at t^3"
+    },
+    {
+      "name": "bring_hecke_hilbert_identity_defect",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact identity (1-t)^3(1+2t+2t^2+t^3) = (1-t)(1-t^2)(1-t^3) and convolution check"
+    },
+    {
+      "name": "nc3_anick_differential_rank_sum",
+      "computed": 23,
+      "expected": 23,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact integer differential matrix ranks rank(d1)+rank(d2)+rank(d3) = 5+7+11 = 23 on NC_3"
+    },
+    {
+      "name": "cubic_braid_spectral_lock_defect",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact SymPy polynomial verification over Z[delta,c,b,bp] on lambda=(2,1)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 21,
+  "computation": "anick-koszul-gs-unification",
+  "scriptFile": "anick_koszul_gs_unification_probe.py",
+  "scriptHash": "a5825926e4b3",
+  "scriptCommitSha": "3b32fd0690f7e1c0b70f4cc795b91c6e9f3d99dc",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 60,
+    "guard_digits": 60,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/foundations/anick_koszul_gs_unification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/foundations/anick_koszul_gs_unification_probe.py"
+  },
+  "description": "Exact integer, SymPy polynomial, and 85-dps canonical-q0 witness for Anick-Koszul Homological Unification over [CommRing R]: Regime I quadratic Koszul collapse (r_V=2, r_W=3, r=5), Regime II non-Koszul Anick survival (NC_3, NC_4, NC_5, U_q^+(sl_3) q-Serre), Bring-Hecke Hilbert identity H_Bring(t) = H_{H_3}(t)/(1-t)^2, explicit NC_3 Anick resolution & contracting homotopy, and cubic-braid (2,1) spectral quantization at q_0.",
+  "contentBlock": "thm:anick-koszul-homological-and-cubic-braid-unification",
+  "data": {
+    "q0Anchor": "proton",
+    "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "lean_module": "QOU.GrobnerShirshov.AnickKoszulUnification",
+    "regime_I_quadratic_koszul": {
+      "r_V_2_quantum_plane": {
+        "rank": 2,
+        "obstruction_count": 1,
+        "all_chains_on_koszul_diagonal": true,
+        "koszul_betti_numbers": [
+          1,
+          2,
+          1
+        ],
+        "hilbert_counts_deg_0_to_6": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "anick_chain_bidegrees": {
+          "0": {
+            "1": 2
+          },
+          "1": {
+            "2": 1
+          },
+          "2": {}
+        }
+      },
+      "r_W_3_colour_space": {
+        "rank": 3,
+        "obstruction_count": 3,
+        "all_chains_on_koszul_diagonal": true,
+        "koszul_betti_numbers": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "hilbert_counts_deg_0_to_6": [
+          1,
+          3,
+          6,
+          10,
+          15,
+          21,
+          28
+        ],
+        "anick_chain_bidegrees": {
+          "0": {
+            "1": 3
+          },
+          "1": {
+            "2": 3
+          },
+          "2": {
+            "3": 1
+          },
+          "3": {}
+        }
+      },
+      "r_5_coupled_VW": {
+        "rank": 5,
+        "obstruction_count": 10,
+        "all_chains_on_koszul_diagonal": true,
+        "koszul_betti_numbers": [
+          1,
+          5,
+          10,
+          10,
+          5,
+          1
+        ],
+        "hilbert_counts_deg_0_to_6": [
+          1,
+          5,
+          15,
+          35,
+          70,
+          126,
+          210
+        ],
+        "anick_chain_bidegrees": {
+          "0": {
+            "1": 5
+          },
+          "1": {
+            "2": 10
+          },
+          "2": {
+            "3": 10
+          },
+          "3": {
+            "4": 5
+          },
+          "4": {
+            "5": 1
+          },
+          "5": {}
+        }
+      }
+    },
+    "regime_II_nil_coxeter_and_hecke": {
+      "NC_3": {
+        "n": 3,
+        "top_coxeter_length": 3,
+        "factorial_dim": 6,
+        "obstruction_count": 3,
+        "obstructions_by_degree": {
+          "2": 2,
+          "3": 1
+        },
+        "hilbert_polynomial_coeffs": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "quadratic_quotient_hilbert_deg_0_to_3": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "degree_3_cubic_braid_drop": 1,
+        "inverse_signed_series_deg_0_to_12": [
+          1,
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        "anick_chain_bidegrees": {
+          "0": {
+            "1": 2
+          },
+          "1": {
+            "2": 2,
+            "3": 1
+          },
+          "2": {
+            "3": 2,
+            "4": 2,
+            "5": 1
+          },
+          "3": {
+            "4": 2,
+            "5": 3,
+            "6": 3,
+            "7": 1
+          },
+          "4": {
+            "5": 2,
+            "6": 4,
+            "7": 6,
+            "8": 4,
+            "9": 1
+          }
+        },
+        "off_diagonal_anick_chains": {
+          "1": {
+            "3": 1
+          },
+          "2": {
+            "4": 2,
+            "5": 1
+          },
+          "3": {
+            "5": 3,
+            "6": 3,
+            "7": 1
+          },
+          "4": {
+            "6": 4,
+            "7": 6,
+            "8": 4,
+            "9": 1
+          }
+        }
+      },
+      "NC_4": {
+        "n": 4,
+        "top_coxeter_length": 6,
+        "factorial_dim": 24,
+        "obstruction_count": 7,
+        "obstructions_by_degree": {
+          "2": 4,
+          "3": 2,
+          "4": 1
+        },
+        "hilbert_polynomial_coeffs": [
+          1,
+          3,
+          5,
+          6,
+          5,
+          3,
+          1
+        ],
+        "quadratic_quotient_hilbert_deg_0_to_3": [
+          1,
+          3,
+          5,
+          8
+        ],
+        "degree_3_cubic_braid_drop": 2,
+        "inverse_signed_series_deg_0_to_12": [
+          1,
+          3,
+          4,
+          3,
+          2,
+          3,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7
+        ],
+        "anick_chain_bidegrees": {
+          "0": {
+            "1": 3
+          },
+          "1": {
+            "2": 4,
+            "3": 2,
+            "4": 1
+          },
+          "2": {
+            "3": 5,
+            "4": 5,
+            "5": 5,
+            "6": 2,
+            "7": 1
+          },
+          "3": {
+            "4": 6,
+            "5": 9,
+            "6": 13,
+            "7": 10,
+            "8": 7,
+            "9": 3,
+            "10": 1
+          }
+        },
+        "off_diagonal_anick_chains": {
+          "1": {
+            "3": 2,
+            "4": 1
+          },
+          "2": {
+            "4": 5,
+            "5": 5,
+            "6": 2,
+            "7": 1
+          },
+          "3": {
+            "5": 9,
+            "6": 13,
+            "7": 10,
+            "8": 7,
+            "9": 3,
+            "10": 1
+          }
+        }
+      },
+      "NC_5": {
+        "n": 5,
+        "top_coxeter_length": 10,
+        "factorial_dim": 120,
+        "obstruction_count": 13,
+        "obstructions_by_degree": {
+          "2": 7,
+          "3": 3,
+          "4": 2,
+          "5": 1
+        },
+        "hilbert_polynomial_coeffs": [
+          1,
+          4,
+          9,
+          15,
+          20,
+          22,
+          20,
+          15,
+          9,
+          4,
+          1
+        ],
+        "quadratic_quotient_hilbert_deg_0_to_3": [
+          1,
+          4,
+          9,
+          18
+        ],
+        "degree_3_cubic_braid_drop": 3,
+        "inverse_signed_series_deg_0_to_12": [
+          1,
+          4,
+          7,
+          7,
+          5,
+          4,
+          4,
+          4,
+          5,
+          7,
+          8,
+          8,
+          9
+        ],
+        "anick_chain_bidegrees": {
+          "0": {
+            "1": 4
+          },
+          "1": {
+            "2": 7,
+            "3": 3,
+            "4": 2,
+            "5": 1
+          },
+          "2": {
+            "3": 10,
+            "4": 10,
+            "5": 10,
+            "6": 8,
+            "7": 4,
+            "8": 2,
+            "9": 1
+          }
+        },
+        "off_diagonal_anick_chains": {
+          "1": {
+            "3": 3,
+            "4": 2,
+            "5": 1
+          },
+          "2": {
+            "4": 10,
+            "5": 10,
+            "6": 8,
+            "7": 4,
+            "8": 2,
+            "9": 1
+          }
+        }
+      }
+    },
+    "regime_II_qserre_sl3": {
+      "hilbert_series_closed_form": "1 / ((1 - t)^2 * (1 - t^2))",
+      "inverse_signed_polynomial": "1 + 2*t - 2*t^3 - t^4",
+      "inverse_signed_coeffs_deg_0_to_4": [
+        1,
+        2,
+        0,
+        -2,
+        -1
+      ],
+      "first_strictly_negative_degree": 3,
+      "first_strictly_negative_value": -2,
+      "froberg_koszul_refuted": true
+    },
+    "bring_hecke_hilbert_unification": {
+      "polynomial_identity": "(1 - t)^3 * (1 + 2*t + 2*t^2 + t^3) = (1 - t)*(1 - t^2)*(1 - t^3)",
+      "rational_form": "H_Bring(t) = (1 - t)(1 - t^2)(1 - t^3) / (1 - t)^5 = H_{H_3}(t) / (1 - t)^2",
+      "bring_hilbert_deg_0_to_8": [
+        1,
+        4,
+        9,
+        15,
+        21,
+        27,
+        33,
+        39,
+        45
+      ],
+      "chiral_koszul_convolution_deg_0_to_8": [
+        1,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "degree": 6,
+      "arithmetic_genus": 4,
+      "exact_verified": true
+    },
+    "nc3_anick_resolution_homotopy": {
+      "d1_d2_zero": true,
+      "d2_d3_zero": true,
+      "d1_s0_eq_aug_id": true,
+      "d2_s1_add_s0_d1_eq_id": true,
+      "d3_s2_add_s1_d2_eq_id": true,
+      "ranks": {
+        "d1": 5,
+        "d2": 7,
+        "d3": 11
+      },
+      "rank_sum": 23
+    },
+    "cubic_braid_spectral_quantization": {
+      "unconstrained_band_identity": "(e1 + e2 - delta*I)^2 = (delta^2 * c) * I",
+      "braid_121_top_left_defect": "c*delta**3 - delta",
+      "overlap_lock_equation": "delta^2 * c = 1 (cos^2(theta) = 1 / [2]_q^2 = s_4^2)",
+      "quantized_spectral_polynomial": "(e1 + e2 - (delta + 1)*I)*(e1 + e2 - (delta - 1)*I) = 0",
+      "symbolic_defect_count": 0,
+      "qTwo_q0_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "s4_q0_85dps": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+      "c_overlap_q0_85dps": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+      "eig_plus_norm_q0_85dps": "1.497290545604915555995839231664869631848190730328513976348527555077607815289695433289",
+      "eig_minus_norm_q0_85dps": "0.5027094543950844440041607683351303681518092696714860236514724449223921847103045667110",
+      "exact_symbolic_verified": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "Evaluates the cubic-braid (2,1) overlap cos^2(theta) = 1/[2]_{q_0}^2 = s_4^2 at the canonical proton-anchored substrate parameter q_0."
+}

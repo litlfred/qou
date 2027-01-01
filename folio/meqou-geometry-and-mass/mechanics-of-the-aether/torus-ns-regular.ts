@@ -8,6 +8,7 @@ export default example({
     "def:ns-obstruction",
     "thm:ns-singularity-descartes",
   ],
+  cites: ["tao2016"],
   tags: [
     "example",
     "torus",
