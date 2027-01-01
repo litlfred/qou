@@ -57,6 +57,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of prop:knot-eigenbasis-spanning (.md, prf:knot-eigenbasis-spanning, and BraidKnotOctonion/TensorTowerLimit.lean): QOU.SchurWeyl.TensorTower.tensor_tower_spans proves all claims over [CommRing R] [Nontrivial R] with unit q and q^(2k)-1 (0 sorry): (1) injectivity of x ↦ x ⊗ v_0, H_n/H_{n+1} intertwining, and failure of Cartan equivariance; (2) spanning of V_phys = DirectLimit V^{⊗n} by two-row blocks M_λ ⊗ S_λ (ℓ(λ) ≤ 2) and finite single-level decomposition of every vector."
+      },
+      {
+        "field_hash": {
+          "md": "d763b91d7c9a",
+          "ts": "010f7431cbc0",
+          "lean": "6c80aadc8ed2",
+          "lean_statement": "08b157e9e640"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "3-RT cold check against QOU.SchurWeyl.TensorTower.tensor_tower_spans (BraidKnotOctonion/SchurWeylSeparatedRing.lean & TensorTowerLimit.lean): injective H_n-intertwining inclusions iota_n and two-row Schur-Weyl block spanning of V_phys = colim V^{\\otimes n} hold in a quantum universe with C = Rep(SU_q(2)) over [CommRing R].",
+        "notes": "Aligned monograph .md hypotheses to QuantumUniverse / archimedean quantum universe generality (qou-qdwi Wave 4, issue #22383)."
       }
     ]
   }

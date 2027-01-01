@@ -476,6 +476,25 @@
         "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
         "evidence": "Technical definition with equation + tikzcd; no prose trap constructions."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "67851d778ca8",
+          "ts": "e28ec8fbdccd",
+          "lean": "37468960dc6f",
+          "lean_statement": "9242bb7e2769"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "3-RT cold check of glossary-categorical-transport.md: categorical transport equation hbar_q pi_V(nabla psi) = hat{H}_q(psi) on tau(J^1(A)) uses only QuantumUniverse instanton nabla, d_q, and J^1(A) without QOU observability axioms.",
+        "notes": "Aligned monograph .md hypotheses to QuantumUniverse / archimedean quantum universe generality (qou-qdwi Wave 4, issue #22383)."
+      }
     ]
   }
 }

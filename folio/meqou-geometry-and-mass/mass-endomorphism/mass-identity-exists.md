@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe ([quantum observable universe](#meqou-foundations:def:quantum-observable-universe)) and $\varrho \colon \emptystrand \to A$ a closed cycle. The inertial mass
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#meqou-foundations:def:quantum-universe) and $\varrho \colon \emptystrand \to A$ a closed cycle. The inertial mass
 
 $$
   \mathfrak{m}(\varrho)

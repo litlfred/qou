@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} with :refterm[instanton]{#meqou-foundations:categorical-instanton} $\nabla$ and $q$-deformed exterior derivative $d_q$. The **:defterm[categorical transport equation]{#categorical-transport}** for a section $\psi \in \tau(J^1(A))$ is
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#meqou-foundations:def:quantum-universe) with :refterm[instanton]{#meqou-foundations:categorical-instanton} $\nabla$ and $q$-deformed exterior derivative $d_q$. The **:defterm[categorical transport equation]{#categorical-transport}** for a section $\psi \in \tau(J^1(A))$ is
 
 ```tex
 \begin{equation}\label{eq:categorical-transport}
