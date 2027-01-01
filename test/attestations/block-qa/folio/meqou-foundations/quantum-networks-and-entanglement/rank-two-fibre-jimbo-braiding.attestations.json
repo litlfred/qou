@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "320b459fd9a8",
+          "ts": "edaa64746261"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T15:48:10.000Z",
+        "reviewed_sha": "194d6eb313eb3fa68a20d028cefba49c29b4997c",
+        "evidence": "Read statement, inline proof and MathlibExt/UqRankTwoFibre.lean side by side.",
+        "notes": "Reviewed by the agent that wrote the block. rank_two_fibre: item 1 is the first conjunct (opE_cup, opF_cup, opK_cup, cap_cup, cap_opE, cap_opF, cap_opK); item 2 eq_add_smul and eq_braid; item 3 isCompl_iff; item 4 kerEquiv, toArray_E, toArray_F, toArray_K, sl2Coords. relations shows that the tensor square is a module over U_q(sl2)."
+      },
+      {
+        "field_hash": {
+          "md": "8a21355b618d",
+          "ts": "edaa64746261",
+          "lean": "fbf2167e15d0",
+          "lean_statement": "06aa091de082"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
+        "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+      }
+    ]
+  }
+}

@@ -31,5 +31,9 @@
     ]
   },
   "note": "arXiv:math/9804005. PDF library/arxiv-math-9804005v3/9804005v3.pdf (ingested 2026-09-05, owner upload a7d6a3b5). Noncommutative rings whose dualizing complexes satisfy the Auslander condition; the one derived-half Yekutieli item about noncommutative rings.",
-  "URL": "https://arxiv.org/abs/math/9804005"
+  "URL": "https://arxiv.org/abs/math/9804005",
+  "volume": "213",
+  "issue": "1",
+  "page": "1-51",
+  "DOI": "10.1006/jabr.1998.7657"
 }

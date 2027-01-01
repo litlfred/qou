@@ -18,6 +18,7 @@
       ]
     ]
   },
-  "ISBN": "978-0-521-46032-7",
-  "note": "Verified 2026-06-23 (doth): Majid, Foundations of Quantum Group Theory, CUP 1995, ISBN 0521460328 (978-0-521-46032-7) — confirmed via ISBN registries. Cited in QuaternionFromHecke.lean. See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §D."
+  "ISBN": "978-0-521-46032-3",
+  "note": "Verified 2026-06-23 (doth): Majid, Foundations of Quantum Group Theory, CUP 1995, ISBN 0521460328 (978-0-521-46032-7) — confirmed via ISBN registries. Cited in QuaternionFromHecke.lean. See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §D.",
+  "DOI": "10.1017/CBO9780511613104"
 }

@@ -9,7 +9,7 @@
     "pages": 30,
     "sections": 14
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Équations aux q-différences",
   "author": [
     {
@@ -29,5 +29,16 @@
       "given": "Changgui"
     }
   ],
-  "note": "PDF library/equations-aux-q-differences/ — French survey of q-difference equations. No year printed on the held copy."
+  "note": "PDF library/equations-aux-q-differences/ — SMF Gazette des Mathématiciens 96 (Avril 2003), pp. 20–49.",
+  "container-title": "Gazette des Mathématiciens",
+  "volume": "96",
+  "page": "20-49",
+  "issued": {
+    "date-parts": [
+      [
+        2003,
+        4
+      ]
+    ]
+  }
 }

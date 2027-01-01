@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:44:03.318322+00:00",
-  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T01:53:25.362609+00:00",
+  "commitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "assertions": [
     {
       "name": "max_contact_bounded_simplex_overshoots",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 10,
   "computation": "gap1-max-contact-a5plus",
   "scriptFile": "gap1_max_contact_a5plus.py",
-  "scriptHash": "1a5438beef5a",
-  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "scriptHash": "f2959754e764",
+  "scriptCommitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -114,5 +117,7 @@
         "residual_per_nucleon": "1.16212886872039259090751993265"
       }
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure deltahedral contact-count (3A-6) forward prediction anchored on AME2020 deuteron binding, independent of q0"
 }

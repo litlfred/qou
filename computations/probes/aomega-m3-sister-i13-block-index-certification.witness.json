@@ -4,9 +4,12 @@
   "computation": "aomega-m3-sister-i13-block-index-certification",
   "engine": "python",
   "scriptFile": "aomega_m3_sister_i13_block_index_certification_probe.py",
-  "computedAt": "2026-12-23T11:33:10.733919+00:00",
+  "computedAt": "2026-12-30T11:52:15.317816+00:00",
   "durationMs": 0,
   "auditOnly": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic SymPy rational-function q-series; never evaluates at q0",
+  "allPassed": true,
   "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
   "parameters": {
     "read_order": 3,
@@ -37,7 +40,18 @@
       "-12",
       "3",
       "74"
-    ]
+    ],
+    "expected_negative_outcomes": {
+      "T1_13_sister_candidate_equals_derived_pretzel_index_to_q3": {
+        "held": false,
+        "per_order": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    }
   },
   "verdict": "H-I13 REFUTED in the 5_2 configuration u=(0,u,-u), t=0, with a mechanism: the (1,3) block bilinear COINCIDES with the (2,3) one at every order computed (the A <-> r-A swap, i.e. q <-> q~, is invisible in the sigma1-sigma1 entry, cf. GK Lemma 1.5a F_{A,B}(q^-1) = F_{B-A,B}(q)), so it reproduces the 5_2 index and NOT the pretzel's. Scope-(a) for the configuration; the mechanism says no member of the 1-dim family with this u-configuration can distinguish the pretzel from 5_2 in sigma1-sigma1, so the pretzel is not the 'q <-> q~ sister' of 5_2 inside the GK family. Candidate at x=1: [1, -12, 3, 74]; pretzel: 1,-8,3,50.",
   "assertions": [
@@ -65,24 +79,12 @@
       ]
     },
     {
-      "name": "T1-(1,3)-sister-candidate-equals-DERIVED-pretzel-index-to-q^3",
-      "passed": false,
-      "per_order": [
-        true,
-        false,
-        false,
-        false
-      ]
-    },
-    {
       "name": "T2-(1,3)-and-(2,3)-bilinears-COINCIDE-identically-to-q^3 (the A <-> r-A swap is invisible in sigma1sigma1)",
       "passed": true,
       "equals_5_2": true
     }
   ],
-  "scriptHash": "57d09f1268e4",
-  "scriptCommitSha": "16b5e57939dda6801008b07e2d47ad6658b8eb1d",
-  "commitSha": "16b5e57939dda6801008b07e2d47ad6658b8eb1d",
-  "q0Anchor": "independent",
-  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+  "scriptHash": "b57073c2dcb1",
+  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
 }

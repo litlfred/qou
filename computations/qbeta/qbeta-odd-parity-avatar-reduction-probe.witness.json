@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T07:04:45.939542+00:00",
-  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T02:59:48.680862+00:00",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "assertions": [
     {
       "name": "reduction_c3_equals_g",
@@ -19,11 +19,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 6,
   "computation": "qbeta-odd-parity-avatar-reduction-probe",
   "scriptFile": "qbeta_odd_parity_avatar_reduction_probe.py",
-  "scriptHash": "f214043596a1",
-  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "scriptHash": "177446025097",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,12 +31,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -136,5 +139,11 @@
     "n_closures": 0,
     "verdict": "NEGATIVE_ODD_PARITY_REDUCES_TO_SATURATED_SEARCH",
     "structural_conclusion": "Ladder constraints c_1=0 + c_2=-1 (even) force the odd-parity avatar content into a single scalar g with c_3=g. Closure ⇒ a closed-form bar-antisymmetric g(q) matching c_3 at both anchors = the saturated single-formula search. Generating-function reframing opens no new c_3 search space: even slice empty (PR #1866), odd slice reduces to saturated search (this probe). Remaining: q-difference ODE (coupled recurrence, PR #1824 §3.b) + GAP-A-3/A-4."
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.1099785956427390466817951293800017527000655610290",
+    "proton": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "q0AnchorReason": "compares bar-antisymmetric g(q) candidates against c_3 target at BOTH proton and muon anchors"
 }

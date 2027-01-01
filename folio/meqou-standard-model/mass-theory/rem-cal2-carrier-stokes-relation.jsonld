@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-cal2-carrier-stokes-relation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:cal2-carrier-stokes-relation",
+  "kind": "remark",
+  "title": "The $\\mathrm{Cal}_q$ carrier $\\mathrm{Vol}(4_1)/\\hbar_q^{2}$ and the Stokes form $\\mathrm{Vol}(4_1)\\,q/(\\ln q)^{2}$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-calibration-inputs",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-geometry-and-mass/blocks/prop-log-mass-slope-not-volume"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-calibration-inputs",
+  "tags": [
+    "cal-q",
+    "muon",
+    "stokes",
+    "figure-eight",
+    "bernoulli",
+    "open-derivation"
+  ],
+  "text": "rem-cal2-carrier-stokes-relation.md",
+  "provenance": "authored"
+}

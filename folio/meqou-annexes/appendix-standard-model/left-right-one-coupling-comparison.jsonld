@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-left-right-one-coupling-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:left-right-one-coupling-comparison",
+  "kind": "remark",
+  "title": "Comparison: the value 3/8 run down to the Z mass",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+    "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free",
+    "papers/meqou-annexes/blocks/thm-weinberg-rg-and-strange-meson-channel",
+    "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
+    "papers/meqou-annexes/blocks/rem-weinberg-rg-and-strange-meson-channel-comparison",
+    "papers/meqou-annexes/blocks/conj-wz-carrier-fibre-surface-mass"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+  "cites": [
+    "references/pdg2024",
+    "references/chamseddine-connes-1997"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification",
+    "left-right",
+    "comparison"
+  ],
+  "text": "left-right-one-coupling-comparison.md",
+  "provenance": "authored"
+}

@@ -17,7 +17,7 @@ The Homfly skein needs units `s`, `v` and an element `δ` with `(s - s⁻¹) δ 
 * `UR.lift`: `UR D` maps to every commutative ring with `s`, `v`, `δ` in which the elements of `D` are invertible;
 * `UR.separate`: an element that is not zero stays non-zero for `s ↦ s`, `v ↦ s ^ (2 m)` with arbitrarily large `m`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.OS

@@ -150,23 +150,25 @@ theorem scAsymLowerErr_borromean (εLo εHi : K) (N l : ℕ) :
 
 end CommRingDefs
 
-section OrderedFieldTelescoping
+section OrderedRingTelescoping
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [Invertible (2 : K)] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Midpoint Telescoping Lower Bound on `h * prefixGridSum`:**
-Summing the cellwise midpoint upper bound `G((j + 1/2)h) - G((j - 1/2)h) ≤ h * g(j*h)` across
-`j = 1..k` telescopes cleanly to `G((k + 1/2)h) - G((1/2)h) ≤ h * prefixGridSum g h k` with
+Summing the cellwise midpoint upper bound `G((j + ⅟2)h) - G((j - ⅟2)h) ≤ h * g(j*h)` across
+`j = 1..k` telescopes cleanly to `G((k + ⅟2)h) - G((⅟2)h) ≤ h * prefixGridSum g h k` with
 zero turning-point split. -/
 theorem midpoint_telescoping_lower (G g : K → K) (h : K) {k : ℕ} (hk : 1 ≤ k)
     (hmid : ∀ j ∈ Finset.Icc 1 k,
-      G (((j : K) + 1 / 2) * h) - G (((j : K) - 1 / 2) * h) ≤ h * g ((j : K) * h)) :
-    G (((k : K) + 1 / 2) * h) - G ((1 / 2 : K) * h) ≤ h * prefixGridSum g h k := by
+      G (((j : K) + ⅟2) * h) - G (((j : K) - ⅟2) * h) ≤ h * g ((j : K) * h)) :
+    G (((k : K) + ⅟2) * h) - G ((⅟2 : K) * h) ≤ h * prefixGridSum g h k := by
+  have h2 : (2 : K) * ⅟2 = 1 := mul_invOf_self 2
   induction k, hk using Nat.le_induction with
   | base =>
     have h1 := hmid 1 (Finset.mem_Icc.mpr ⟨le_rfl, le_rfl⟩)
     rw [prefixGridSum_one]
-    have hsub : (((1 : ℕ) : K) - 1 / 2) * h = (1 / 2 : K) * h := by push_cast; ring
+    have hsub : (((1 : ℕ) : K) - ⅟2) * h = (⅟2 : K) * h := by
+      push_cast; linear_combination -h * h2
     have hmul : ((1 : ℕ) : K) * h = h := by push_cast; ring
     rw [hsub, hmul] at h1
     exact h1
@@ -175,25 +177,27 @@ theorem midpoint_telescoping_lower (G g : K → K) (h : K) {k : ℕ} (hk : 1 ≤
       hmid j (Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hj).1,
         le_trans (Finset.mem_Icc.mp hj).2 (Nat.le_succ m)⟩)
     have htop := hmid (m + 1) (Finset.mem_Icc.mpr ⟨by omega, le_rfl⟩)
-    have hlink : (((m + 1 : ℕ) : K) - 1 / 2) * h = ((m : K) + 1 / 2) * h := by
-      push_cast; ring
+    have hlink : (((m + 1 : ℕ) : K) - ⅟2) * h = ((m : K) + ⅟2) * h := by
+      push_cast; linear_combination -h * h2
     rw [hlink] at htop
     rw [prefixGridSum_succ, mul_add]
     linarith
 
 /-- **Trapezoid Telescoping Upper Bound on `h * prefixGridSum`:**
-Summing the cellwise trapezoid lower bound `h * (g(j*h) + g((j + 1)*h)) / 2 ≤ G((j + 1)*h) - G(j*h)`
+Summing the cellwise trapezoid lower bound `⅟2 * (h * (g(j*h) + g((j + 1)*h))) ≤ G((j + 1)*h) - G(j*h)`
 across `j = 1..(k - 1)` telescopes cleanly to
-`h * prefixGridSum g h k ≤ G(k*h) - G(h) + h * (g(h) + g(k*h)) / 2` with zero turning-point split. -/
+`h * prefixGridSum g h k ≤ G(k*h) - G(h) + ⅟2 * (h * (g(h) + g(k*h)))` with zero turning-point split. -/
 theorem trapezoid_telescoping_upper (G g : K → K) (h : K) {k : ℕ} (hk : 1 ≤ k)
     (htrap : ∀ j ∈ Finset.Icc 1 (k - 1),
-      h * (g ((j : K) * h) + g (((j : K) + 1) * h)) / 2 ≤
+      ⅟2 * (h * (g ((j : K) * h) + g (((j : K) + 1) * h))) ≤
         G (((j : K) + 1) * h) - G ((j : K) * h)) :
     h * prefixGridSum g h k ≤
-      G ((k : K) * h) - G h + h * (g h + g ((k : K) * h)) / 2 := by
+      G ((k : K) * h) - G h + ⅟2 * (h * (g h + g ((k : K) * h))) := by
+  have h2 : (2 : K) * ⅟2 = 1 := mul_invOf_self 2
   induction k, hk using Nat.le_induction with
   | base =>
     rw [prefixGridSum_one, Nat.cast_one, one_mul]
+    have hhalf : ⅟2 * (h * (g h + g h)) = h * g h := by linear_combination h * g h * h2
     linarith
   | succ m hm ih =>
     have ih' := ih fun j hj => by
@@ -203,52 +207,62 @@ theorem trapezoid_telescoping_upper (G g : K → K) (h : K) {k : ℕ} (hk : 1 �
     rw [prefixGridSum_succ, mul_add]
     have hcast : ((m + 1 : ℕ) : K) = (m : K) + 1 := by push_cast; ring
     rw [hcast]
+    have hhalf : ⅟2 * (h * (g h + g ((m : K) * h))) + h * g (((m : K) + 1) * h) =
+        ⅟2 * (h * (g ((m : K) * h) + g (((m : K) + 1) * h))) +
+          ⅟2 * (h * (g h + g (((m : K) + 1) * h))) := by
+      linear_combination -h * g (((m : K) + 1) * h) * h2
     linarith
 
 /-- **Hermite–Hadamard Prefix-Sum Sandwich (`hermiteHadamard_prefixSum_bounds`):**
-Over any strict ordered field `K`, for `1 ≤ k ≤ N - 1` and step `h = L / N`, cellwise midpoint
-and trapezoid inequalities simultaneously sandwich `h * prefixGridSum g h k` across the entire
-domain with **zero turning-point split**. -/
+Over any strict ordered commutative ring `K` with `Invertible (2 : K)`, for `1 ≤ k ≤ N - 1` and
+step `h = L * Ring.inverse N`, cellwise midpoint and trapezoid inequalities simultaneously sandwich
+`h * prefixGridSum g h k` across the entire domain with **zero turning-point split**. -/
 theorem hermiteHadamard_prefixSum_bounds (G g : K → K) {L : K} {N k : ℕ}
     (hk1 : 1 ≤ k) (_hkN : k ≤ N - 1)
     (hmid : ∀ j ∈ Finset.Icc 1 k,
-      G (((j : K) + 1 / 2) * (L / (N : K))) - G (((j : K) - 1 / 2) * (L / (N : K))) ≤
-        (L / (N : K)) * g ((j : K) * (L / (N : K))))
+      G (((j : K) + ⅟2) * (L * Ring.inverse (N : K))) -
+          G (((j : K) - ⅟2) * (L * Ring.inverse (N : K))) ≤
+        (L * Ring.inverse (N : K)) * g ((j : K) * (L * Ring.inverse (N : K))))
     (htrap : ∀ j ∈ Finset.Icc 1 (k - 1),
-      (L / (N : K)) * (g ((j : K) * (L / (N : K))) + g (((j : K) + 1) * (L / (N : K)))) / 2 ≤
-        G (((j : K) + 1) * (L / (N : K))) - G ((j : K) * (L / (N : K)))) :
-    G (((k : K) + 1 / 2) * (L / (N : K))) - G ((1 / 2 : K) * (L / (N : K))) ≤
-        (L / (N : K)) * prefixGridSum g (L / (N : K)) k ∧
-      (L / (N : K)) * prefixGridSum g (L / (N : K)) k ≤
-        G ((k : K) * (L / (N : K))) - G (L / (N : K)) +
-          (L / (N : K)) * (g (L / (N : K)) + g ((k : K) * (L / (N : K)))) / 2 :=
-  ⟨midpoint_telescoping_lower G g (L / (N : K)) hk1 hmid,
-    trapezoid_telescoping_upper G g (L / (N : K)) hk1 htrap⟩
+      ⅟2 * ((L * Ring.inverse (N : K)) *
+          (g ((j : K) * (L * Ring.inverse (N : K))) +
+            g (((j : K) + 1) * (L * Ring.inverse (N : K))))) ≤
+        G (((j : K) + 1) * (L * Ring.inverse (N : K))) -
+          G ((j : K) * (L * Ring.inverse (N : K)))) :
+    G (((k : K) + ⅟2) * (L * Ring.inverse (N : K))) -
+        G ((⅟2 : K) * (L * Ring.inverse (N : K))) ≤
+        (L * Ring.inverse (N : K)) * prefixGridSum g (L * Ring.inverse (N : K)) k ∧
+      (L * Ring.inverse (N : K)) * prefixGridSum g (L * Ring.inverse (N : K)) k ≤
+        G ((k : K) * (L * Ring.inverse (N : K))) - G (L * Ring.inverse (N : K)) +
+          ⅟2 * ((L * Ring.inverse (N : K)) *
+            (g (L * Ring.inverse (N : K)) + g ((k : K) * (L * Ring.inverse (N : K))))) :=
+  ⟨midpoint_telescoping_lower G g (L * Ring.inverse (N : K)) hk1 hmid,
+    trapezoid_telescoping_upper G g (L * Ring.inverse (N : K)) hk1 htrap⟩
 
 /-- Uniform slack form covering **all** `0 ≤ k ≤ N - 1` (including the `k = 0` boundary index needed
 by `borromeanWeights` when `2*l + 1 = N`, provided `G 0 = 0` and `0 ≤ εLo, 0 ≤ εHi`). -/
 theorem hermiteHadamard_prefixSum_slack_bounds (G g : K → K) (h εLo εHi : K) {N k : ℕ}
     (hkN : k ≤ N - 1) (hG0 : G 0 = 0) (hLo0 : 0 ≤ εLo) (hHi0 : 0 ≤ εHi)
     (hmid : ∀ j ∈ Finset.Icc 1 (N - 1),
-      G (((j : K) + 1 / 2) * h) - G (((j : K) - 1 / 2) * h) ≤ h * g ((j : K) * h))
+      G (((j : K) + ⅟2) * h) - G (((j : K) - ⅟2) * h) ≤ h * g ((j : K) * h))
     (htrap : ∀ j ∈ Finset.Icc 1 (N - 2),
-      h * (g ((j : K) * h) + g (((j : K) + 1) * h)) / 2 ≤
+      ⅟2 * (h * (g ((j : K) * h) + g (((j : K) + 1) * h))) ≤
         G (((j : K) + 1) * h) - G ((j : K) * h))
     (hlo_tail : ∀ m ∈ Finset.Icc 1 (N - 1),
-      -εLo ≤ G (((m : K) + 1 / 2) * h) - G ((m : K) * h) - G ((1 / 2 : K) * h))
+      -εLo ≤ G (((m : K) + ⅟2) * h) - G ((m : K) * h) - G ((⅟2 : K) * h))
     (hhi_tail : ∀ m ∈ Finset.Icc 1 (N - 1),
-      -G h + h * (g h + g ((m : K) * h)) / 2 ≤ εHi) :
+      -G h + ⅟2 * (h * (g h + g ((m : K) * h))) ≤ εHi) :
     -εLo ≤ h * prefixGridSum g h k - G ((k : K) * h) ∧
       h * prefixGridSum g h k - G ((k : K) * h) ≤ εHi := by
   rcases Nat.eq_zero_or_pos k with rfl | hk1
   · simp [hG0, hLo0, hHi0]
   · have hmem : k ∈ Finset.Icc 1 (N - 1) := Finset.mem_Icc.mpr ⟨hk1, hkN⟩
     have hmid_k : ∀ j ∈ Finset.Icc 1 k,
-        G (((j : K) + 1 / 2) * h) - G (((j : K) - 1 / 2) * h) ≤ h * g ((j : K) * h) :=
+        G (((j : K) + ⅟2) * h) - G (((j : K) - ⅟2) * h) ≤ h * g ((j : K) * h) :=
       fun j hj => hmid j (Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hj).1,
         le_trans (Finset.mem_Icc.mp hj).2 hkN⟩)
     have htrap_k : ∀ j ∈ Finset.Icc 1 (k - 1),
-        h * (g ((j : K) * h) + g (((j : K) + 1) * h)) / 2 ≤
+        ⅟2 * (h * (g ((j : K) * h) + g (((j : K) + 1) * h))) ≤
           G (((j : K) + 1) * h) - G ((j : K) * h) :=
       fun j hj => htrap j (Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hj).1,
         le_trans (Finset.mem_Icc.mp hj).2 (Nat.sub_le_sub_right hkN 1)⟩)
@@ -258,7 +272,7 @@ theorem hermiteHadamard_prefixSum_slack_bounds (G g : K → K) (h εLo εHi : K)
     have h4 := hhi_tail k hmem
     constructor <;> linarith
 
-end OrderedFieldTelescoping
+end OrderedRingTelescoping
 
 /-! ## §2. Unified Multi-Window Linear-Combination Squeeze (`scLinearComb_squeeze`) -/
 

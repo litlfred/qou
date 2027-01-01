@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/def-standard-model",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:standard-model",
+  "kind": "definition",
+  "title": "The Standard Model",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe-model",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-hecke-strand",
+    "papers/meqou-foundations/blocks/def-strand-sector",
+    "papers/meqou-foundations/blocks/def-independent-strands",
+    "papers/meqou-foundations/blocks/def-elementary-strand",
+    "papers/meqou-foundations/blocks/def-exterior-states-of-a-sum",
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum"
+  ],
+  "tags": [
+    "sector",
+    "force",
+    "weak",
+    "strong",
+    "hypercharge",
+    "axioms"
+  ],
+  "defines": [
+    "standard-model",
+    "sm-matter-object",
+    "sm-generation",
+    "weak-force",
+    "strong-force",
+    "hypercharge-force"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Axioms",
+  "text": "standard-model.md",
+  "provenance": "authored"
+}

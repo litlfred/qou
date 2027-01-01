@@ -25,7 +25,7 @@ Klein's quartic (`IsKlein.exists_quartic`). For `t = 0` and `t = 3` some Weierst
 weight 2, so there are fewer than 24 of them (`ncard_lt`). For the other values the 24 Weierstrass
 points are one orbit (`weierstrass_orbit`).
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, Theorem 2. The source omits the exceptions `t = 0` and
+-- Ref: [reyescarocca2022] Reyes-Carocca, Theorem 2. The source omits the exceptions `t = 0` and
    `t = 3`.
 -/
 

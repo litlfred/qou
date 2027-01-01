@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-aromaticity-as-symmetric-projection",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:aromaticity-as-symmetric-projection",
+  "kind": "remark",
+  "title": "Aromaticity, stability, and why breaking a ring releases a lot",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-molecular-assembly-projector",
+    "papers/meqou-standard-model/blocks/conj-ring-closure-barrier",
+    "papers/meqou-standard-model/blocks/def-threading-link"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-assembly-projector-exists",
+  "tags": [
+    "aromaticity",
+    "stability",
+    "binding-energy",
+    "resonance",
+    "irreducibility",
+    "ring-closure"
+  ],
+  "text": "aromaticity-as-symmetric-projection.md",
+  "provenance": "authored"
+}

@@ -13,18 +13,42 @@ Usage:
 "Lean proved" means the resolved .lean source is sorry-free; compile status
 is whatever the last CI build verified (this script does not run lake).
 """
-import hashlib, json, re, sys
+import hashlib, json, re, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import block_qa_store  # noqa: E402
+from paper_roots import paper_roots  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 ROOT = REPO / "folio/quantum-observable-universe"
 LEAN_ROOT = ROOT / "lean"
 
-PAPER_TS = ROOT / "quantum-observable-universe.ts"
-CHAPTERS = re.findall(r'dir: "([^"]+)"', PAPER_TS.read_text())
+MEQOU_ORDER = [
+    "meqou-foundations",
+    "meqou-geometry-and-mass",
+    "meqou-standard-model",
+    "meqou-empirics",
+    "meqou-annexes",
+]
+
+
+def _discover_chapters() -> list[tuple[Path, str]]:
+    out: list[tuple[Path, str]] = []
+    for pname in MEQOU_ORDER:
+        pdir = REPO / "folio" / pname
+        pts = pdir / f"{pname}.ts"
+        if pts.is_file():
+            for ch in re.findall(r'dir:\s*"([^"]+)"', pts.read_text(encoding="utf-8")):
+                out.append((pdir, ch))
+    if not out and (ROOT / "quantum-observable-universe.ts").is_file():
+        for ch in re.findall(r'dir:\s*"([^"]+)"', (ROOT / "quantum-observable-universe.ts").read_text(encoding="utf-8")):
+            out.append((ROOT, ch))
+    return out
+
+
+CHAPTER_ENTRIES = _discover_chapters()
+CHAPTERS = [ch for _, ch in CHAPTER_ENTRIES]
 
 PROVABLE = {"theorem", "lemma", "proposition", "corollary"}
 KINDS = PROVABLE | {"definition", "conjecture", "remark", "example", "prose",
@@ -97,31 +121,49 @@ def strip_comments(src: str) -> str:
     return "".join(out)
 
 
+_DECL_INDEX: dict | None = None
+
+
+def _decl_index() -> dict:
+    global _DECL_INDEX
+    if _DECL_INDEX is None:
+        proc = subprocess.run(
+            [sys.executable, "-I", str(REPO / "scripts" / "lean-decl-modules.py")],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+        )
+        _DECL_INDEX = json.loads(proc.stdout) if proc.returncode == 0 else {"decls": {}, "modules": [], "aliases": {}}
+    return _DECL_INDEX
+
+
 def resolve_lean(block_ts: Path, ts_src: str):
-    """Return the block's .lean path: sibling first, then the lean.ref
-    library file. Prefix-path candidates only count when the file actually
-    contains the declaration's final name segment (an aggregator module
-    like lean/QOU.lean must not swallow unresolved refs); otherwise fall
-    back to a declaration-name search over the library tree (mirrors the
-    pipeline's grep fallback), else None."""
+    """Return the block's .lean path: sibling first, then the namespace-qualified
+    declaration/module index (`scripts/lean-decl-modules.py`), then longest
+    module-prefix file under `lean/`. Never falls back to an unscoped bare-name
+    grep across unrelated modules (`qou-f4ej`)."""
     sib = block_ts.with_suffix(".lean")
     if sib.exists():
         return sib
     m = LEAN_REF_RE.search(ts_src)
     if not (m and m.group(1).startswith("qou:")):
         return None
-    parts = m.group(1)[4:].split(".")
+    fqn = m.group(1)[4:]
+    idx = _decl_index()
+    decls = idx.get("decls", {})
+    aliases = idx.get("aliases", {})
+    modules = set(idx.get("modules", []))
+    mod = fqn if fqn in modules else decls.get(fqn) or decls.get(aliases.get(fqn, ""))
+    if mod:
+        cand = LEAN_ROOT.joinpath(*mod.split(".")).with_suffix(".lean")
+        if cand.exists():
+            return cand
+    parts = fqn.split(".")
     decl = parts[-1]
     decl_re = re.compile(r"\b" + re.escape(decl) + r"\b")
     for cut in range(len(parts), 0, -1):
         cand = LEAN_ROOT.joinpath(*parts[:cut]).with_suffix(".lean")
         if cand.exists() and decl_re.search(cand.read_text(errors="ignore")):
-            return cand
-    decl_def_re = re.compile(
-        r"^\s*(?:noncomputable\s+)?(?:theorem|lemma|def|abbrev|structure|class|instance)\s+"
-        + re.escape(decl) + r"\b", re.M)
-    for cand in sorted(LEAN_ROOT.rglob("*.lean")):
-        if decl_def_re.search(cand.read_text(errors="ignore")):
             return cand
     return None
 
@@ -211,8 +253,8 @@ def masked_fail(e):
 
 def collect():
     rows, drill, sorries = [], {}, []
-    for num, ch in enumerate(CHAPTERS, 1):
-        d = ROOT / ch
+    for num, (paper_root, ch) in enumerate(CHAPTER_ENTRIES, 1):
+        d = paper_root / ch
         if not d.is_dir():
             continue
         s = dict(blocks=0, thm=0, lem=0, prop=0, cor=0, prov=0,
@@ -282,10 +324,11 @@ def collect():
 
 def fail_by_criterion():
     out = {}
-    for _br, data in block_qa_store.iter_blocks(ROOT.relative_to(REPO).as_posix(), REPO):
-        for c, e in (data.get("criteria") or {}).items():
-            if (latest_attributable(e) or {}).get("result") == "fail":
-                out[c] = out.get(c, 0) + 1
+    for base in paper_roots(REPO):
+        for _br, data in block_qa_store.iter_blocks(base.relative_to(REPO).as_posix(), REPO):
+            for c, e in (data.get("criteria") or {}).items():
+                if (latest_attributable(e) or {}).get("result") == "fail":
+                    out[c] = out.get(c, 0) + 1
     return out
 
 

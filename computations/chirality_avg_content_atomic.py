@@ -164,7 +164,7 @@ def main():
             "term7-alpha5-crystal-derivation.witness.json."
         )
         .set_audit_only(
-            "folio/quantum-observable-universe/braids-and-knots/"
+            "folio/meqou-foundations/braids-and-knots/"
             "derivation-audit-report.md (GAP-A-2 chiral residual at "
             "atomic level)"
         )

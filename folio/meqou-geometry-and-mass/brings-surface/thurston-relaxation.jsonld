@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/sec-thurston-relaxation",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:thurston-relaxation",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-q-product-zeros-not-cusps"
+  ],
+  "text": "thurston-relaxation.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/bloch-suslin-depth-two-models",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/bloch-suslin-depth-two-models"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbbe928b8615",
+          "ts": "e89b0273369c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin: matches identification of depth-2 regulator classes via Bloch-Suslin complex B(F) and hyperbolic volume."
+      },
+      {
+        "field_hash": {
+          "md": "4976711cf99f",
+          "ts": "da383e50b00b",
+          "lean": "bdd55da036fc",
+          "lean_statement": "de478dbbd262"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cb69ed8068e1b46ae923a1c61aa28bd4f0e9d99",
+        "evidence": "Moved verbatim from Annex D (appendix-surreals) to Vol 1 (mass-endomorphism) with renamedFrom, full scope sentences preserved, original kind and lean.validation preserved, and Annex D originals retired to cat/cat-harness/fsh-guts (b7a7ecac8df)."
+      }
+    ]
+  }
+}

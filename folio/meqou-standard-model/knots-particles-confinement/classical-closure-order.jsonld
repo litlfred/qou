@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-classical-closure-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:classical-closure-order",
+  "kind": "proposition",
+  "title": "At the classical point a word's Markov value returns to the identity's exactly at multiples of its order",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-twist-block-constraints",
+    "papers/meqou-standard-model/blocks/def-confined-particle"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "confinement",
+    "ilp",
+    "markov-trace",
+    "symmetric-group",
+    "classical-limit",
+    "twist-cost"
+  ],
+  "leanRef": "qou:QOU.ClassicalClosureOrder.classical_closure_order_every_item",
+  "text": "classical-closure-order.md",
+  "provenance": "authored"
+}

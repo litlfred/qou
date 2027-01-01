@@ -1,6 +1,6 @@
 {
   "$schema": "concern-groups/v1",
-  "_comment": "qou's additional process concern group(s) not already declared by cat-harness/folio-assistant-core (`content` is declared by cat-harness, so `processes/content/` is automatically a member without re-declaring it; `tools` is declared here). Story TOOLS T6, bean qou-kumy / qou-crwk.",
+  "_comment": "qou's additional process concern group(s) not already declared by cat-harness/folio-assistant-core (`content` is declared by cat-harness, so `processes/content/` is automatically a member without re-declaring it; `tools` is declared here, covering compute-qa.bpmn, precommit-content-lint.bpmn, prepare-merge.bpmn, and rust-crates-and-values.bpmn). Story TOOLS T6, bean qou-kumy / qou-crwk; updated 2026-12-30 for Process_PrecommitContentLint.",
   "groups": [
     "tools"
   ]

@@ -25,11 +25,17 @@ from __future__ import annotations
 import json
 import sys
 from datetime import datetime, timezone
-from math import gcd
 from pathlib import Path
 from typing import Any
 
 import sympy as sp
+
+
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 HERE = Path(__file__).parent
 REPO = HERE.parent.parent  # computations/probes/.. -> computations/.. -> repo root
@@ -270,20 +276,32 @@ def main() -> int:
     # original top-level key verbatim and adds the provenance block.
     sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
     from qou_substrate.witness import WitnessBuilder
-    _save_silent_witness(WitnessBuilder.wrap_legacy(
-        "habiro-frobenius-norm-probe", out, script_path=Path(__file__),
-        output_dir=HERE,
-    ))
+    _save_silent_witness(
+        WitnessBuilder.wrap_legacy(
+            "habiro-frobenius-norm-probe", out, script_path=Path(__file__),
+            output_dir=HERE,
+        ),
+        extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "evaluates symbolic Habiro polynomials a_m(q) at cyclotomic "
+                "roots of unity zeta_{2p} in Z[u]/Phi_{2p}(u); never evaluates "
+                "a numerical q0"
+            ),
+        },
+    )
     print(f"\nWrote: {WITNESS_OUT.name}")
     return 0
 
 
-def _save_silent_witness(_wb):
+def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

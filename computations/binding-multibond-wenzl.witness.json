@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T16:19:17.256729+00:00",
-  "commitSha": "34df18fb90d2fa1dca856dc3d8c62b44af8f4d1b",
+  "computedAt": "2027-01-01T17:26:36.620147+00:00",
+  "commitSha": "869de73f4aad590be989df8a7f1e43dee9b26388",
   "assertions": [
     {
       "name": "deuteron_single_bond_sum_equals_combined",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2103,
+  "durationMs": 7268,
   "computation": "binding-multibond-wenzl",
   "scriptFile": "binding_multibond_wenzl.py",
-  "scriptHash": "47d36c37c546",
-  "scriptCommitSha": "471e3815215a84a521019bbafa8383185b32ac1f",
+  "scriptHash": "881699eeb14d",
+  "scriptCommitSha": "869de73f4aad590be989df8a7f1e43dee9b26388",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -101,5 +101,8 @@
       "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates multi-bond Wenzl JM binding traces at canonical proton anchor q_parameter.Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

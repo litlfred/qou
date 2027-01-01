@@ -1,4 +1,4 @@
-*Let $L = \hat{\beta}$ be the closure of a braid $\beta$ encoding a decision instance \cite{cook1971,freedman2003}, and let $\mathcal{H}_c(L, q) = \overline{\mathcal{R}^\circ(L, q)} \setminus \mathcal{R}^\circ(L, q)$ denote the frontier of its polynomial observable skein-tree subcategory. The speculative boundary conjecture posits the dictionary correspondence*
+*Let $L = \hat{\beta}$ be the closure of a braid $\beta$ encoding a decision instance \cite{cook1971} (cf. the topological model of quantum computation \cite{freedman2003}), and let $\mathcal{H}_c(L, q) = \overline{\mathcal{R}^\circ(L, q)} \setminus \mathcal{R}^\circ(L, q)$ denote the frontier of its polynomial observable skein-tree subcategory. The speculative boundary conjecture posits the dictionary correspondence*
 
 $$
   \mathrm{P} = \mathrm{NP} \Longleftrightarrow \mathcal{H}_c(L, q) = \varnothing \text{ for every NP link family } L,

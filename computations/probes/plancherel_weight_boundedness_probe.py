@@ -34,10 +34,16 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-import math
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
@@ -78,7 +84,7 @@ def main() -> int:
     max_weight_seen = Fraction(0)
 
     for n in N_RANGE:
-        n_fact = math.factorial(n)
+        n_fact = _factorial(n)
         per_lambda = []
         total = Fraction(0)
         for shape in _partitions_of(n):
@@ -171,7 +177,7 @@ def main() -> int:
         print(f"  {r['n']:<3} {r['n_factorial']:<10} "
               f"{r['num_partitions']:<8} "
               f"{r['sum_of_squared_dims']:<10} {sum_str:<25} "
-              f"{float(r['normalisation_residue']):<12.2e}")
+              f"{r['normalisation_residue']:<12}")
     return 0
 
 

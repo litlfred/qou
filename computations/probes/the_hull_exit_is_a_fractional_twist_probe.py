@@ -115,6 +115,7 @@ from __future__ import annotations
 
 import sys
 import warnings
+from decimal import Decimal
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -148,6 +149,10 @@ with mp.workdps(max(40, mp.mp.dps)):
     R_EXP = AME_B_DEUTERON_MEV_VALIDATION / mp.mpf("0.066")
 
 
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
+
+
 def ratio_at_u(u):
     return (u + LQ) / (LQ - u) if u < LQ else None
 
@@ -167,18 +172,18 @@ def _main() -> int:
     det0 = (_Q + d0) * (-1 / _Q + d0)
     for c in (mp.mpf(1), mp.mpf("0.95"), mp.mpf("0.9")):
         prod = (c * (_Q + d0)) * (c * (-1 / _Q + d0))
-        print(f"     c = {float(c):.4f}:  |mu_sym . mu_anti| = "
-              f"{float(abs(prod)):.10f}   (= c^2 |det| = "
-              f"{float(c ** 2 * abs(det0)):.10f})")
+        print(f"     c = {_d(c):.4f}:  |mu_sym . mu_anti| = "
+              f"{_d(abs(prod)):.10f}   (= c^2 |det| = "
+              f"{_d(c ** 2 * abs(det0)):.10f})")
     p95 = abs((mp.mpf("0.95") * (_Q + d0)) * (mp.mpf("0.95") * (-1 / _Q + d0)))
     ok = abs(det0) >= 1 and p95 < 1
-    print(f"     |det| = {float(abs(det0)):.10f} >= 1 blocks every d in the hull,")
-    print(f"     but c = 0.95 already drops the product to {float(p95):.10f} < 1.")
+    print(f"     |det| = {_d(abs(det0)):.10f} >= 1 blocks every d in the hull,")
+    print(f"     but c = 0.95 already drops the product to {_d(p95):.10f} < 1.")
     print(f"     The obstruction was never about d. A scalar multiplies BOTH")
     print(f"     blocks, which is exactly what leaving the hull requires.")
     assertions.append(("A1_framing_scalar_scales_the_determinant", ok,
-                       f"|det| = {float(abs(det0)):.9f} >= 1; c=0.95 gives "
-                       f"{float(p95):.9f} < 1"))
+                       f"|det| = {_d(abs(det0)):.9f} >= 1; c=0.95 gives "
+                       f"{_d(p95):.9f} < 1"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A2. the window, in closed form ─────────────────────────────────
@@ -186,23 +191,23 @@ def _main() -> int:
     e_max = 2 * LQ / (-LW)
     print(f"     at beta = 0:  L(T=0) = u + log q,  L(T=1) = u - log q,  "
           f"u = -log c")
-    print(f"     log q = {float(LQ):.12f}")
-    print(f"     T=1 unbound <=> u < log q <=> c > 1/q = {float(1 / _Q):.12f}")
-    print(f"     window:  c in (1/q, 1]   <=>   e in [0, {float(e_max):.10f})")
+    print(f"     log q = {_d(LQ):.12f}")
+    print(f"     T=1 unbound <=> u < log q <=> c > 1/q = {_d(1 / _Q):.12f}")
+    print(f"     window:  c in (1/q, 1]   <=>   e in [0, {_d(e_max):.10f})")
     print(f"     {'c':>12s} {'u':>13s} {'ratio':>16s}")
     for cs in ("1.0", "0.98", "0.95", "0.92", "0.9009183"):
         c = mp.mpf(cs)
         u = -mp.log(c)
         r = ratio_at_u(u)
-        print(f"     {float(c):12.7f} {float(u):13.9f} "
-              f"{(f'{float(r):.5f}' if r else 'unbounded'):>16s}")
-    ok = ratio_at_u(mp.mpf(0)) == 1 and float(1 / _Q) < 1
+        print(f"     {_d(c):12.7f} {_d(u):13.9f} "
+              f"{(f'{_d(r):.5f}' if r else 'unbounded'):>16s}")
+    ok = ratio_at_u(mp.mpf(0)) == 1 and (1 / _Q) < 1
     print(f"     ratio(u) = (u + log q)/(log q - u) rises from 1 to unbounded")
     print(f"     across the window — one continuous parameter lifts the cap that")
     print(f"     no crossing count could.")
     assertions.append(("A2_window_is_c_between_inverse_q_and_one", ok,
-                       f"c in (1/q, 1] = ({float(1 / _Q):.10f}, 1]; "
-                       f"e in [0, {float(e_max):.8f})"))
+                       f"c in (1/q, 1] = ({_d(1 / _Q):.10f}, 1]; "
+                       f"e in [0, {_d(e_max):.8f})"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A3. the natural integer value is excluded ──────────────────────
@@ -224,25 +229,25 @@ def _main() -> int:
         # so the endpoint is excluded by definition, and that is what is now
         # printed. The assertion below never read this row.
         if lbl == "e_max":
-            tab[lbl] = (float(cc), False)
-            print(f"     {lbl:>8s} {float(cc):17.10f} {'boundary':>11s} "
+            tab[lbl] = (cc, False)
+            print(f"     {lbl:>8s} {_d(cc):17.10f} {'boundary':>11s} "
                   f"{'excluded':>12s}")
             continue
         r = ratio_at_u(uu)
-        tab[lbl] = (float(cc), r is not None)
-        print(f"     {lbl:>8s} {float(cc):17.10f} {str(r is not None):>11s} "
-              f"{(f'{float(r):.4f}' if r else 'T=1 BINDS'):>12s}")
+        tab[lbl] = (cc, r is not None)
+        print(f"     {lbl:>8s} {_d(cc):17.10f} {str(r is not None):>11s} "
+              f"{(f'{_d(r):.4f}' if r else 'T=1 BINDS'):>12s}")
     c1 = (1 - _H) ** mp.mpf("0.5")
     miss = 1 / _Q - c1
     ok = not tab["1"][1] and not tab["2"][1] and tab["1/2"][1] and miss > 0
-    print(f"     e = 1 gives c = {float(c1):.10f} against a threshold "
-          f"1/q = {float(1 / _Q):.10f},")
-    print(f"     OUTSIDE by {float(miss):.9f}. A full crossing's framing is too")
+    print(f"     e = 1 gives c = {_d(c1):.10f} against a threshold "
+          f"1/q = {_d(1 / _Q):.10f},")
+    print(f"     OUTSIDE by {_d(miss):.9f}. A full crossing's framing is too")
     print(f"     strong and the T=1 channel binds; every integer e >= 1 fails.")
     print(f"     **The admissible exponent is FRACTIONAL.**")
     assertions.append(("A3_integer_writhe_is_excluded", ok,
-                       f"e=1 gives c={float(c1):.9f}, outside 1/q by "
-                       f"{float(miss):.9f}; e=2 also excluded, e=1/2 admitted"))
+                       f"e=1 gives c={_d(c1):.9f}, outside 1/q by "
+                       f"{_d(miss):.9f}; e=2 also excluded, e=1/2 admitted"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A4. fractional exponent = twist, not writhe ────────────────────
@@ -253,7 +258,7 @@ def _main() -> int:
     print(f"       Tw  (1/2pi) integral tau ds -- CONTINUOUS, a property of the")
     print(f"           framed curve rather than of its diagram")
     print(f"     the admissible window excludes every integer >= 1 and admits a")
-    print(f"     continuum below {float(e_max):.6f}, so what it is asking for is")
+    print(f"     continuum below {_d(e_max):.6f}, so what it is asking for is")
     print(f"     twist. That is the ingredient the bond graph structurally lacks")
     print(f"     — and precisely the one the writhe-normalised convention")
     print(f"     divides out (qou-6pt7).")
@@ -262,9 +267,9 @@ def _main() -> int:
     ok = ints_excluded and frac_admitted and e_max < 1
     print(f"     every integer e >= 1 excluded: {ints_excluded};  "
           f"fractional admitted: {frac_admitted};  e_max = "
-          f"{float(e_max):.8f} < 1")
+          f"{_d(e_max):.8f} < 1")
     assertions.append(("A4_admissible_exponent_is_twist_not_writhe", ok,
-                       f"e_max = {float(e_max):.8f} < 1, so no integer writhe "
+                       f"e_max = {_d(e_max):.8f} < 1, so no integer writhe "
                        f"is admissible and the window is purely fractional"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
@@ -273,11 +278,11 @@ def _main() -> int:
     u_star = (R_EXP - 1) * LQ / (R_EXP + 1)
     c_star = mp.e ** (-u_star)
     e_star = 2 * mp.log(c_star) / LW
-    print(f"     target ratio {float(R_EXP):.4f}")
-    print(f"       u* = {float(u_star):.12f}   c* = {float(c_star):.12f}   "
-          f"e* = {float(e_star):.12f}")
-    print(f"       verify ratio = {float(ratio_at_u(u_star)):.6f}")
-    print(f"       e* sits at {float(100 * e_star / e_max):.2f} % of the window")
+    print(f"     target ratio {_d(R_EXP):.4f}")
+    print(f"       u* = {_d(u_star):.12f}   c* = {_d(c_star):.12f}   "
+          f"e* = {_d(e_star):.12f}")
+    print(f"       verify ratio = {_d(ratio_at_u(u_star)):.6f}")
+    print(f"       e* sits at {_d(100 * e_star / e_max):.2f} % of the window")
     cands = {"h": _H, "2h": 2 * _H, "3h": 3 * _H, "4h": 4 * _H, "z": _Z,
              "1/q": 1 / _Q, "q-1": _Q - 1, "1-h": 1 - _H, "(1-h)^2": (1 - _H) ** 2,
              "q/(q+1)": _Q / (_Q + 1), "1/(q+1)": 1 / (_Q + 1), "log q": LQ,
@@ -288,18 +293,18 @@ def _main() -> int:
              "D_PN": abs(pn_interface_offset(q_at(mp.mp.dps))),
              "1-h/2": 1 - _H / 2, "q-h": _Q - _H, "2z-h": 2 * _Z - _H,
              "5h/4": 5 * _H / 4}
-    scan = sorted(((abs(float(v - e_star)) / float(e_star), k, float(v))
+    scan = sorted(((abs(v - e_star) / e_star, k, v)
                    for k, v in cands.items()))
     print(f"     scanned against {len(cands)} corpus constants:")
     for rel, k, v in scan[:3]:
-        print(f"       {k:<12s} = {v:.10f}   rel {rel:.4%}")
-    ok = scan[0][0] > 1e-6 and 0 < float(e_star) < float(e_max)
-    print(f"     closest is {scan[0][1]} at {scan[0][0]:.2%} — NOT a match at this")
+        print(f"       {k:<12s} = {_d(v):.10f}   rel {_d(rel):.4%}")
+    ok = scan[0][0] > mp.mpf("1e-6") and 0 < e_star < e_max
+    print(f"     closest is {scan[0][1]} at {_d(scan[0][0]):.2%} — NOT a match at this")
     print(f"     arc's standards, which quote agreements at 1e-13. e* is a")
     print(f"     MEASUREMENT OF WHAT WOULD BE REQUIRED, not a derivation.")
     assertions.append(("A5_the_matching_exponent_is_a_fit_not_a_constant", ok,
-                       f"e* = {float(e_star):.10f}; nearest corpus constant "
-                       f"{scan[0][1]} at {scan[0][0]:.4%}, not a match"))
+                       f"e* = {_d(e_star):.10f}; nearest corpus constant "
+                       f"{scan[0][1]} at {_d(scan[0][0]):.4%}, not a match"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A6. what is and is not established ─────────────────────────────
@@ -381,17 +386,17 @@ def _main() -> int:
                      "e_max": mp.nstr(e_max, 15),
                      "log_q": mp.nstr(LQ, 15)})
         wb.add_data("integer_writhe_excluded",
-                    {k: {"c": f"{v[0]:.12f}", "in_window": v[1]}
+                    {k: {"c": f"{_d(v[0]):.12f}", "in_window": v[1]}
                      for k, v in tab.items()})
         wb.add_data("matching_nature",
                     {"target_ratio": mp.nstr(R_EXP, 8),
                      "u_star": mp.nstr(u_star, 14),
                      "c_star": mp.nstr(c_star, 14),
                      "e_star": mp.nstr(e_star, 14),
-                     "pct_of_window": f"{float(100 * e_star / e_max):.4f}",
+                     "pct_of_window": f"{_d(100 * e_star / e_max):.4f}",
                      "is_a_fit": True})
         wb.add_data("constant_scan",
-                    {k: {"value": f"{v:.12f}", "rel_diff": f"{rel:.6%}"}
+                    {k: {"value": f"{_d(v):.12f}", "rel_diff": f"{_d(rel):.6%}"}
                      for rel, k, v in scan[:6]})
         for name, passed, detail in assertions:
             wb.add_assertion(name=name, computed=str(int(bool(passed))),

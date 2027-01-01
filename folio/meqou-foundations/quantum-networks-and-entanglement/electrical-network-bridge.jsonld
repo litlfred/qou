@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-electrical-network-bridge",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:electrical-network-bridge",
+  "kind": "remark",
+  "title": "Ladders, the colour tower and Bring's graph as Kron reductions",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-kron-reduction",
+    "papers/meqou-foundations/blocks/prop-kron-tower-resistance",
+    "papers/meqou-foundations/blocks/rem-colour-tower-ladder"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-kron-reduction",
+  "cites": [
+    "references/baez-fong2018",
+    "references/lam-pylyavskyy2015"
+  ],
+  "tags": [
+    "electrical-network",
+    "kron-reduction",
+    "continued-fraction",
+    "brings-surface"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.Ladder.ladder_step_starMesh",
+  "text": "electrical-network-bridge.md",
+  "provenance": "authored"
+}

@@ -152,4 +152,40 @@ theorem reeb_operations_per_planck_real (q : ℝ) (hq : 1 < q) :
   rw [one_lt_div hq1]
   linarith
 
+/-- **Complete package for [`prop:reeb-operations-per-planck`]** (`qou-96s3`): unites the
+commutative-ring unit identities `IsUnit ℏ_q`, `n (q - 1) = q`, and
+`n = q (q - 1)⁻¹ = ℏ_q⁻¹` (`reeb_operations_per_planck_count`) with the strict ordering
+`0 < ℏ_q < 1 < n_R(q)` both for real `q > 1` (`reeb_operations_per_planck_real`) and over any
+strictly ordered commutative ring. -/
+theorem reeb_operations_per_planck_complete {R : Type*} [CommRing R] (q qinv : R)
+    (hqinv : q * qinv = 1) (hq1 : IsUnit (q - 1)) (n : R) (hn : n * ((q - 1) * qinv) = 1) :
+    (IsUnit ((q - 1) * qinv) ∧ n * (q - 1) = q ∧ n = q * Ring.inverse (q - 1) ∧
+      n = Ring.inverse ((q - 1) * qinv)) ∧
+    (∀ q_real : ℝ, 1 < q_real →
+      0 < (q_real - 1) / q_real ∧ (q_real - 1) / q_real < 1 ∧ 1 < q_real / (q_real - 1)) ∧
+    (∀ {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] (qs qsinv ns : S),
+      1 < qs → qs * qsinv = 1 → ns * ((qs - 1) * qsinv) = 1 →
+        0 < (qs - 1) * qsinv ∧ (qs - 1) * qsinv < 1 ∧ 1 < ns) := by
+  refine ⟨reeb_operations_per_planck_count q qinv hqinv hq1 n hn, reeb_operations_per_planck_real,
+    fun {S} _ _ _ qs qsinv ns hqs hqsinv hns => ?_⟩
+  have hqs0 : (0 : S) < qs := lt_trans zero_lt_one hqs
+  have hqs1 : (0 : S) < qs - 1 := sub_pos.mpr hqs
+  have hqsinv0 : (0 : S) < qsinv := by
+    by_contra h
+    have : qs * qsinv ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hqs0.le (not_lt.mp h)
+    linarith [hqsinv, @zero_lt_one S _ _ _]
+  have hhbar0 : (0 : S) < (qs - 1) * qsinv := mul_pos hqs1 hqsinv0
+  have hhbar1 : (qs - 1) * qsinv < 1 := by
+    have : (qs - 1) * qsinv = 1 - qsinv := by
+      rw [sub_mul, hqsinv, one_mul]
+    linarith
+  have hns0 : (0 : S) < ns := by
+    by_contra h
+    have : ns * ((qs - 1) * qsinv) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp h) hhbar0.le
+    linarith [hns, @zero_lt_one S _ _ _]
+  have hns1 : 1 < ns := by
+    have hlt : ns * ((qs - 1) * qsinv) < ns * 1 := mul_lt_mul_of_pos_left hhbar1 hns0
+    rwa [hns, mul_one] at hlt
+  exact ⟨hhbar0, hhbar1, hns1⟩
+
 end QOU.Information

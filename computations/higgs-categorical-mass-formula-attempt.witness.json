@@ -1,7 +1,7 @@
 {
-  "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "compute": "higgs_categorical_mass_formula_attempt",
-  "computedAt": "2026-12-23T03:12:32.926931+00:00",
+  "computedAt": "2026-12-29T18:10:42.632919+00:00",
   "description": "Constructs a categorical mass formula for the Higgs (T(2,8)) using substrate quantities: P_4/P_2 (binomial pattern from PR #1125), 6/5 (cardinality ratio), and 1 - h_0^4 \u00b7 2G (h^4 correction from this branch's probe). Tests whether m_H = m_W \u00b7 (P_4/P_2) \u00b7 (6/5) \u00b7 (1 - h_0^4 \u00b7 2G) matches the measured Higgs mass.",
   "durationMs": 0,
   "engine": "mpmath",
@@ -23,23 +23,23 @@
     "H_0": "0.2090602987956393154308462131296749438597574952630630782552146963416779",
     "M_H_GEV": "125.1",
     "M_W_GEV": "80.379",
-    "M_Z_GEV": "91.1876",
+    "M_Z_GEV": "91.188",
     "Q_0": "1.1099785827513808075916690956107688798744991218736",
     "dps": 50,
     "precision": "mpfr"
   },
   "predictions": {
     "deviation_from_W_pct": "-0.56780272868995189413",
-    "deviation_from_Z_pct": "0.48883729199491180341",
+    "deviation_from_Z_pct": "0.48927809244274460047",
     "m_H_from_W_GeV": "124.38967878640887018",
-    "m_H_from_Z_GeV": "125.71153545228563467",
+    "m_H_from_Z_GeV": "125.7120868936458735",
     "m_H_measured_GeV": "125.1"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "scriptFile": "higgs_categorical_mass_formula_attempt.py",
-  "scriptHash": "dd7dd472bbd8",
+  "scriptHash": "7d0a050e466e",
   "status": "exploratory",
   "tags": [
     "categorical-mass-formula",

@@ -122,31 +122,26 @@ theorem sum_rows_gt_eq_zero (r : ℕ) (Q : R) (s : Finset YoungDiagram) (f : You
 
 end CommRing
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## The cap -/
 
 /-- **The mass channel's two-row cap.**
 
 At convention D — Wenzl level `r = 2`, by `wenzlLevel_conventionD` — a
-partition with three or more rows carries weight exactly zero.
-
-This is the statement the mass channel posits in several places. It is a
-theorem: `schurPrincipal_eq_zero_iff` gives it for every `n` and every `λ`. -/
-theorem massWeight_eq_zero_of_three_rows_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0) (μ : YoungDiagram)
+partition with three or more rows carries weight exactly zero, over any commutative ring `R`. -/
+theorem massWeight_eq_zero_of_three_rows_of_wenzl (Q Z : R) (μ : YoungDiagram)
     (hμ : 3 ≤ μ.colLen 0) :
-    schurPrincipal 2 Q μ / Z = 0 :=
-  (conventionD_weight_eq_zero_iff hQ0 hQ hZ μ).mpr (by omega)
+    schurPrincipal 2 Q μ * Ring.inverse Z = 0 := by
+  rw [schurPrincipal_eq_zero_of_lt 2 Q (by omega), zero_mul]
 
 /-- The contrapositive in the form the sum lemmas consume: a nonzero weight
 forces at most two rows. -/
-theorem colLen_le_two_of_massWeight_ne_zero_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0) (μ : YoungDiagram)
-    (h : schurPrincipal 2 Q μ / Z ≠ 0) :
+theorem colLen_le_two_of_massWeight_ne_zero_of_wenzl {Q Z : R} (μ : YoungDiagram)
+    (h : schurPrincipal 2 Q μ * Ring.inverse Z ≠ 0) :
     μ.colLen 0 ≤ 2 := by
   by_contra hc
-  exact h (massWeight_eq_zero_of_three_rows_of_wenzl hQ0 hQ hZ μ (by omega))
+  exact h (massWeight_eq_zero_of_three_rows_of_wenzl Q Z μ (by omega))
 
 /-! ## Restriction to the two-row stratum is an identity
 
@@ -160,17 +155,15 @@ For any finite set `s` of Young diagrams and any per-block observable `χ`,
 
   `∑_{μ ∈ s} y_μ · χ_μ  =  ∑_{μ ∈ s, ℓ(μ) ≤ 2} y_μ · χ_μ`
 
-at convention D. `χ` is arbitrary — the Hoefsmit character is one instance,
-but nothing here depends on which observable is summed, because the dropped
-terms vanish through the *weight*, whatever multiplies it. -/
-theorem traceSum_eq_twoRow_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
+at convention D over any commutative ring `R`. -/
+theorem traceSum_eq_twoRow_of_wenzl (Q Z : R)
     (s : Finset YoungDiagram) (χ : YoungDiagram → R) :
-    ∑ μ ∈ s, (schurPrincipal 2 Q μ / Z) * χ μ
-      = ∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2), (schurPrincipal 2 Q μ / Z) * χ μ := by
+    ∑ μ ∈ s, (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ
+      = ∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2),
+          (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ := by
   refine (Finset.sum_filter_of_ne ?_).symm
   intro μ _ hne
-  refine colLen_le_two_of_massWeight_ne_zero_of_wenzl hQ0 hQ hZ μ ?_
+  refine colLen_le_two_of_massWeight_ne_zero_of_wenzl (Q := Q) (Z := Z) μ ?_
   intro h0
   exact hne (by rw [h0, zero_mul])
 
@@ -178,59 +171,39 @@ theorem traceSum_eq_twoRow_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
 
   `∑_{μ ∈ s} y_μ · χ_μ · Δ_μ  =  ∑_{μ ∈ s, ℓ(μ) ≤ 2} y_μ · χ_μ · Δ_μ`
 
-`Δ` is arbitrary, so this covers the proved value `Δ_λ = (−1)^{n(λ)}·dim V_λ`
-without depending on it. The point is that `Δ_λ` cannot reinstate a dropped
-block however large it is on many-row diagrams: it multiplies a weight that is
-already zero.
-
-This is the formal content of the claim in `def:two-row-stratum` that the
-binding sum "does inherit the restriction, at every `A`, exactly", and of the
-2026-08-09 withdrawal of the opposite reading. -/
-theorem bindingSum_eq_twoRow_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
+over any commutative ring `R`. -/
+theorem bindingSum_eq_twoRow_of_wenzl (Q Z : R)
     (s : Finset YoungDiagram) (χ Δ : YoungDiagram → R) :
-    ∑ μ ∈ s, (schurPrincipal 2 Q μ / Z) * χ μ * Δ μ
+    ∑ μ ∈ s, (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ * Δ μ
       = ∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2),
-          (schurPrincipal 2 Q μ / Z) * χ μ * Δ μ := by
+          (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ * Δ μ := by
   refine (Finset.sum_filter_of_ne ?_).symm
   intro μ _ hne
-  refine colLen_le_two_of_massWeight_ne_zero_of_wenzl hQ0 hQ hZ μ ?_
+  refine colLen_le_two_of_massWeight_ne_zero_of_wenzl (Q := Q) (Z := Z) μ ?_
   intro h0
   exact hne (by rw [h0, zero_mul, zero_mul])
 
 /-- The complementary statement, stated as the vanishing it really is: the
-`≥ 3`-row part of a Wedderburn sum is zero. Equivalent to
-`traceSum_eq_twoRow_of_wenzl`, but this is the form a "what is the residual
-share?" question wants — the answer is `0`, not "small". -/
-theorem threeRowPart_eq_zero_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
+`≥ 3`-row part of a Wedderburn sum is zero. -/
+theorem threeRowPart_eq_zero_of_wenzl (Q Z : R)
     (s : Finset YoungDiagram) (χ : YoungDiagram → R) :
-    ∑ μ ∈ s.filter (fun μ => ¬ μ.colLen 0 ≤ 2), (schurPrincipal 2 Q μ / Z) * χ μ = 0 := by
+    ∑ μ ∈ s.filter (fun μ => ¬ μ.colLen 0 ≤ 2),
+      (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ = 0 := by
   refine Finset.sum_eq_zero ?_
   intro μ hμ
   rw [Finset.mem_filter] at hμ
-  rw [massWeight_eq_zero_of_three_rows_of_wenzl hQ0 hQ hZ μ (by omega), zero_mul]
+  rw [massWeight_eq_zero_of_three_rows_of_wenzl Q Z μ (by omega), zero_mul]
 
 /-! ## The share is exactly one -/
 
-/-- **The two-row share of a nonzero Wedderburn sum is exactly `1`.**
-
-`prop:he4-two-row-dominance` asserts this ratio is `≥ 4/5`, with an empirical
-`86.6 %` pinned into a conditional-class instance. At convention D the ratio
-is `1` on the nose, for every braid word and every strand count — there is no
-dominance to measure, because there is no complement.
-
-A measured share strictly below `1` therefore does not refine this bound; it
-records a nonzero `≥ 3`-row contribution, which is exactly what convention D
-forbids. Such a measurement is convention-C data. -/
-theorem twoRow_share_eq_one_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
+/-- **The two-row share of a unit Wedderburn sum is exactly `1`.** -/
+theorem twoRow_share_eq_one_of_wenzl (Q Z : R)
     (s : Finset YoungDiagram) (χ : YoungDiagram → R)
-    (hne : ∑ μ ∈ s, (schurPrincipal 2 Q μ / Z) * χ μ ≠ 0) :
-    (∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2), (schurPrincipal 2 Q μ / Z) * χ μ)
-      / (∑ μ ∈ s, (schurPrincipal 2 Q μ / Z) * χ μ) = 1 := by
-  rw [← traceSum_eq_twoRow_of_wenzl hQ0 hQ hZ s χ]
-  exact div_self hne
+    (hne : IsUnit (∑ μ ∈ s, (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ)) :
+    (∑ μ ∈ s.filter (fun μ => μ.colLen 0 ≤ 2), (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ)
+      * Ring.inverse (∑ μ ∈ s, (schurPrincipal 2 Q μ * Ring.inverse Z) * χ μ) = 1 := by
+  rw [← traceSum_eq_twoRow_of_wenzl Q Z s χ]
+  exact Ring.mul_inverse_cancel _ hne
 
 /-! ## Non-vacuity
 
@@ -238,10 +211,7 @@ Both lemmas above would be trivially true if the filter kept everything. It
 does not. -/
 
 /-- The filter drops something: `(1,1,1)` has three rows, so it fails
-`colLen 0 ≤ 2`. Together with `conventionD_weight_ne_zero_of_two_rows`
-upstream — which shows the *surviving* diagrams have nonzero weight — this
-makes the restriction a genuine reduction of the index set that loses no
-mass, rather than a vacuous relabelling. -/
+`colLen 0 ≤ 2`. -/
 theorem exists_three_row_diagram :
     ¬ ((YoungDiagram.ofRowLens [1, 1, 1] (by decide)).colLen 0 ≤ 2) := by
   rw [colLen_ofRowLens_one_one_one]
@@ -254,56 +224,26 @@ theorem two_one_survives_filter :
   rw [colLen_ofRowLens_two_one]
 
 /-- The Wenzl/Schur route's value for the three-row weight at `n = 3`. -/
-theorem schur_route_three_row_eq_zero_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0) :
-    schurPrincipal 2 Q (YoungDiagram.ofRowLens [1, 1, 1] (by decide)) / Z = 0 := by
-  refine massWeight_eq_zero_of_three_rows_of_wenzl hQ0 hQ hZ _ ?_
+theorem schur_route_three_row_eq_zero_of_wenzl (Q Z : R) :
+    schurPrincipal 2 Q (YoungDiagram.ofRowLens [1, 1, 1] (by decide)) * Ring.inverse Z = 0 := by
+  refine massWeight_eq_zero_of_three_rows_of_wenzl Q Z _ ?_
   rw [colLen_ofRowLens_one_one_one]
 
-/-! ### The two routes agree
+/-! ### The two routes agree -/
 
-There are two independent derivations of `y₍₁³₎ = 0` at convention D, and they
-share no premise beyond convention D itself:
-
-* the **moment route**, `BraidsAndKnots.threeRow_eq_zero_of_jones_ocneanu` —
-  from the three Markov moment equations against the `H₃(q)` character table
-  plus the Ocneanu value `z·[2]_q = q²`. It never mentions Schur functions and
-  cites no external theorem.
-* the **Schur route**, proved above — from `schurPrincipal_eq_zero_iff` at the
-  level `wenzlLevel_conventionD` pins. It never mentions the moment equations,
-  and it costs one citation (Wenzl's weight formula).
-
-Neither is derivable from the other as stated, so their agreeing is a real
-check rather than a restatement. It is also the one place the Wenzl citation
-can be independently corroborated inside the corpus: the moment route reaches
-the same value without it. -/
-
-/-- **The moment route and the Schur route assign the same three-row weight.**
-
-Given a weight vector satisfying the `H₃(q)` Markov moment equations at
-convention D's Ocneanu value, its three-row entry equals the convention-D
-Schur weight of `(1,1,1)` — both being zero, each derived without reference to
-the other.
-
-The hypotheses are the *union* of the two routes' own hypotheses and nothing
-more: no step assumes the conclusion of the other route. In particular this is
-**not** a discharge of `markovWeights_eq_jones_of_threeRow_eq_zero`'s `hTL`;
-that lemma concludes `z·[2]_q = q²`, so feeding it a convention-D weight would
-assume what it proves. The direction here is safe because both sides are
-*consequences* of convention D rather than premises for it. -/
-theorem moment_and_schur_routes_agree_of_wenzl {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0)
+/-- **The moment route and the Schur route assign the same three-row weight** over any
+commutative ring `R` with `(q + qi)² − 1` a non-zero-divisor. -/
+theorem moment_and_schur_routes_agree_of_wenzl (Q Z : R)
     (q qi z y₃ y₂₁ y₁₃ : R)
     (hqi : q * qi = 1)
     (hnorm : y₃ + 2 * y₂₁ + y₁₃ = 1)
     (hsigma : q * y₃ + (q - qi) * y₂₁ + (-qi) * y₁₃ = z)
     (hsigmasigma : q ^ 2 * y₃ + (-1) * y₂₁ + qi ^ 2 * y₁₃ = z ^ 2)
     (hzD : z * (q + qi) = q ^ 2)
-    (hb2ne : q + qi ≠ 0)
-    (h3ne : (q + qi) ^ 2 - 1 ≠ 0) :
-    y₁₃ = schurPrincipal 2 Q (YoungDiagram.ofRowLens [1, 1, 1] (by decide)) / Z := by
-  rw [schur_route_three_row_eq_zero_of_wenzl hQ0 hQ hZ]
-  exact QOU.BraidsAndKnots.threeRow_eq_zero_of_jones_ocneanu
-    q qi z y₃ y₂₁ y₁₃ hqi hnorm hsigma hsigmasigma hzD hb2ne h3ne
+    (h3reg : (q + qi) ^ 2 - 1 ∈ nonZeroDivisors R) :
+    y₁₃ = schurPrincipal 2 Q (YoungDiagram.ofRowLens [1, 1, 1] (by decide)) * Ring.inverse Z := by
+  rw [schur_route_three_row_eq_zero_of_wenzl Q Z]
+  exact QOU.BraidsAndKnots.threeRow_eq_zero_of_regular
+    q qi z y₃ y₂₁ y₁₃ hqi hnorm hsigma hsigmasigma hzD h3reg
 
 end QOU.MassTheory.TwoRowCap

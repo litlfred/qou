@@ -139,7 +139,10 @@ def _main() -> None:
         "chiral coefficient is 1/√5. Connection established (same H₃ object, ζ₅ "
         "⇒ √5); the exact ζ₅-residue normalisation is the open monodromy step.",
     )
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact cos(2*pi/5)=(sqrt(5)-1)/4 and zeta_5 Gauss-sum sqrt(5) identities; never reads q0",
+    })
     print("\nDone. Witness saved (h2s-bring-zeta5-chiral-residue).")
 
 

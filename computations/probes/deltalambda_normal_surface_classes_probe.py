@@ -537,66 +537,69 @@ def main() -> int:
                   "n_tets_touched": t["n_tets_touched"],
                   "total_quads": t["total_quads"]} for t in table])
 
-    wb.add_assertion("m004_conventions_repinned", computed=float(conv_ok),
+    wb.add_assertion("m004_conventions_repinned", computed=1.0 if conv_ok else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="sigma=(1,2,0), eps=-1 re-pinned on m004 vs GHHR "
                             "Ex 10.23/A.10, matching the W9 frozen values")
-    wb.add_assertion("census_matches_w9_per_index", computed=float(per_index_ok),
+    wb.add_assertion("census_matches_w9_per_index", computed=1.0 if per_index_ok else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="quad_vector + boundary_slopes + chi equal to the "
                             "committed W9 witness for all 52 indices")
-    wb.add_assertion("census_summaries_match_w9", computed=float(summaries_ok),
+    wb.add_assertion("census_summaries_match_w9", computed=1.0 if summaries_ok else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="count / chi distribution / quad distribution / "
                             "cusps-touched pattern equal to W9 witness")
     wb.add_assertion("support_table_4_4_4_8_8_8_16",
-                     computed=float(support_table_ok), expected=1.0,
+                     computed=1.0 if support_table_ok else 0.0, expected=1.0,
                      tolerance=0.5,
                      source="1-cusp: 4 per cusp, 2-cusp: 8 per pair, "
                             "3-cusp: 16")
-    wb.add_assertion("isometry_group_order", computed=float(len(isos)),
+    wb.add_assertion("isometry_group_order", computed=len(isos) * 1.0,
                      expected=48.0, tolerance=0.5,
                      source="SnapPy is_isometric_to(return_isometries=True)")
     wb.add_assertion("full_s3_realized_on_cusps",
-                     computed=float(perms_realized == S3_ELEMENTS),
+                     computed=1.0 if (perms_realized == S3_ELEMENTS) else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="all 6 cusp permutations occur among the 48 "
                             "isometries")
-    wb.add_assertion("sign_kernel_order", computed=float(len(kernel)),
+    wb.add_assertion("sign_kernel_order", computed=len(kernel) * 1.0,
                      expected=8.0, tolerance=0.5,
                      source="isometries with trivial cusp permutation")
     wb.add_assertion("combinatorial_automorphisms_z2_only",
-                     computed=float(combi_ok), expected=1.0, tolerance=0.5,
+                     computed=1.0 if combi_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="16 combinatorial automorphisms realizing only "
                             "{id, (0 2)} — matches W9")
     wb.add_assertion("peripheral_action_convention_exists",
-                     computed=float(conv_exists), expected=1.0, tolerance=0.5,
+                     computed=1.0 if conv_exists else 0.0, expected=1.0, tolerance=0.5,
                      source="at least one cusp-map convention preserves the "
                             "census slope multiset under all 48 isometries")
-    wb.add_assertion("class_action_well_defined", computed=float(action_ok),
+    wb.add_assertion("class_action_well_defined", computed=1.0 if action_ok else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="induced map preserves (slope, chi) class set and "
                             "multiplicities for all 48 isometries")
     wb.add_assertion("s3_action_on_kernel_orbits_well_defined",
-                     computed=float(s3_well_defined), expected=1.0,
+                     computed=1.0 if s3_well_defined else 0.0, expected=1.0,
                      tolerance=0.5,
                      source="all isometries with the same cusp permutation "
                             "induce the same map on K-orbits (K normal)")
     wb.add_assertion("orbit_stabilizer_identity",
-                     computed=float(orbit_stab_ok), expected=1.0, tolerance=0.5,
+                     computed=1.0 if orbit_stab_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="|S3-orbit| * |stabilizer| = 6 for every orbit; "
                             "stabilizer orders constant along each orbit")
     wb.add_assertion("h_dof_count_cusp_independent",
-                     computed=float(h_dof_consistent), expected=1.0,
+                     computed=1.0 if h_dof_consistent else 0.0, expected=1.0,
                      tolerance=0.5,
                      source="H-orbit count identical for all 3 choices of "
                             "distinguished cusp (conjugate subgroups)")
     wb.add_assertion("pairwise_sum_extremality",
-                     computed=float(extremality_ok), expected=1.0, tolerance=0.5,
+                     computed=1.0 if extremality_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="no census quad-vector is the sum of two census "
                             "quad-vectors (vertex/extreme-ray property, "
                             "pairwise check)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure integer normal-surface topology and SnapPy isometry-group combinatorics; no q0 evaluation.",
+    })
     log("witness saved")
 
     print()

@@ -1,0 +1,595 @@
+{
+ "preregistration": "computations/probes/adelic_least_action_families/PREREGISTRATION.md",
+ "by_length": {
+  "4": {
+   "words": 16,
+   "hyperbolic": 0,
+   "scored": false
+  },
+  "5": {
+   "words": 32,
+   "hyperbolic": 0,
+   "scored": false
+  },
+  "6": {
+   "words": 64,
+   "hyperbolic": 0,
+   "scored": false
+  },
+  "7": {
+   "words": 128,
+   "hyperbolic": 0,
+   "scored": false
+  },
+  "8": {
+   "words": 256,
+   "hyperbolic": 0,
+   "scored": false
+  },
+  "9": {
+   "words": 512,
+   "hyperbolic": 18,
+   "scored": true,
+   "max_volume": "5.3334895668981195815934249252",
+   "selected": [
+    "111221122",
+    "112211122",
+    "112211221",
+    "112211222",
+    "112221122",
+    "122111221",
+    "122112211",
+    "122112221",
+    "122211221",
+    "211122112",
+    "211221112",
+    "211221122"
+   ],
+   "selected_count": 18,
+   "volumes": {
+    "112211222": "5.333489566898119581",
+    "112221122": "5.333489566898119581",
+    "122112221": "5.333489566898119581",
+    "122211221": "5.333489566898119581",
+    "211221122": "5.333489566898119581",
+    "211222112": "5.333489566898119581",
+    "221122112": "5.333489566898119581",
+    "221122211": "5.333489566898119581",
+    "222112211": "5.333489566898119581",
+    "111221122": "5.333489566898119581",
+    "112211122": "5.333489566898119581",
+    "112211221": "5.333489566898119581"
+   },
+   "cells": {
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi2": {
+     "status": "non-cancelling (up to the unit -1)",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi3": {
+     "status": "non-cancelling (up to the unit -1)",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "disagrees",
+     "min": 1,
+     "argmin_count": 38,
+     "selected_actions": [
+      2
+     ],
+     "action_values": [
+      1,
+      2
+     ]
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi6": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees",
+     "min": -1,
+     "argmin_count": 258,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      -1,
+      0
+     ]
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 512,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    }
+   }
+  },
+  "10": {
+   "words": 1024,
+   "hyperbolic": 190,
+   "scored": true,
+   "max_volume": "8.9293178230973615441078653858",
+   "selected": [
+    "1112211122",
+    "1122111221",
+    "1122211222",
+    "1221112211",
+    "1222112221",
+    "2111221112",
+    "2112221122",
+    "2211122111",
+    "2211222112",
+    "2221122211"
+   ],
+   "selected_count": 10,
+   "volumes": {
+    "1112211122": "8.929317823097361544",
+    "1122111221": "8.929317823097361544",
+    "1221112211": "8.929317823097361544",
+    "2111221112": "8.929317823097361544",
+    "2211122111": "8.929317823097361544",
+    "1122211222": "8.929317823097361544",
+    "1222112221": "8.929317823097361544",
+    "2112221122": "8.929317823097361544",
+    "2211222112": "8.929317823097361544",
+    "2221122211": "8.929317823097361544",
+    "1112221122": "8.536065347205608603",
+    "1122111222": "8.536065347205608603"
+   },
+   "cells": {
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi2": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi4": {
+     "status": "cancelling",
+     "verdict": "disagrees",
+     "min": 1,
+     "argmin_count": 182,
+     "selected_actions": [
+      2
+     ],
+     "action_values": [
+      1,
+      2
+     ]
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees",
+     "min": -1,
+     "argmin_count": 242,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      -1,
+      0
+     ]
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 1024,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    }
+   }
+  },
+  "11": {
+   "words": 2048,
+   "hyperbolic": 1012,
+   "scored": true,
+   "max_volume": "11.340719807024671173745615423",
+   "selected": [
+    "11122111222",
+    "11122211122",
+    "11122211222",
+    "11221112221",
+    "11222111221",
+    "11222111222",
+    "11222112221",
+    "12211122211",
+    "12221112211",
+    "12221112221",
+    "12221122211",
+    "21112211122"
+   ],
+   "selected_count": 22,
+   "volumes": {
+    "11122111222": "11.34071980702467117",
+    "11122211122": "11.34071980702467117",
+    "11221112221": "11.34071980702467117",
+    "11222111221": "11.34071980702467117",
+    "12211122211": "11.34071980702467117",
+    "12221112211": "11.34071980702467117",
+    "21112211122": "11.34071980702467117",
+    "21112221112": "11.34071980702467117",
+    "22111221112": "11.34071980702467117",
+    "22111222111": "11.34071980702467117",
+    "22211122111": "11.34071980702467117",
+    "11122211222": "11.34071980702467117"
+   },
+   "cells": {
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi2": {
+     "status": "non-cancelling (up to the unit -1)",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "disagrees",
+     "min": 1,
+     "argmin_count": 662,
+     "selected_actions": [
+      2
+     ],
+     "action_values": [
+      1,
+      2
+     ]
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "disagrees",
+     "min": -1,
+     "argmin_count": 990,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      -1,
+      0
+     ]
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "uninformative",
+     "min": 0,
+     "argmin_count": 2048,
+     "selected_actions": [
+      0
+     ],
+     "action_values": [
+      0
+     ]
+    }
+   }
+  }
+ },
+ "claims": {
+  "V1_tested_cells_hold": true,
+  "counts": {
+   "disagrees": 6,
+   "uninformative": 30
+  }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808",
+ "engine": "python",
+ "computedAt": "2026-12-29T23:49:51.725331+00:00",
+ "scriptFile": "volume_family_probe.py",
+ "scriptHash": "ee3990802d11",
+ "commitSha": "b5c3f673fcee079128a9b98b3bf6e2f604c928c2",
+ "q0AnchorReason": "q symbolic; volumes are invariants of the braid closures; no q0 evaluation",
+ "environment": {
+  "snappy": "3.3.2"
+ }
+}

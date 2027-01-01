@@ -80,7 +80,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import json
 import pathlib as _pl
@@ -124,8 +124,8 @@ record(
     "reality_is_a_condition_on_the_WHOLE_locus_with_exactly_four_solutions",
     sols_set == expected,
     f"Im[q^2-q] factors as {factored}; solveset on [0,2pi) gives "
-    f"{sorted(sols_set, key=lambda z: float(sp.N(z)))} — exactly the four "
-    f"expected {sorted(expected, key=lambda z: float(sp.N(z)))}. This is a "
+    f"{sorted(sols_set, key=lambda z: sp.N(z))} — exactly the four "
+    f"expected {sorted(expected, key=lambda z: sp.N(z))}. This is a "
     f"condition at EVERY point of |q|=1, not one imposed only at roots of "
     f"unity, so the non-rational phases are excluded by reality itself.",
 )
@@ -292,6 +292,7 @@ with mp.workdps(max(70, mp.dps)):
         "assertions": RESULTS,
         "allPassed": all(r["passed"] for r in RESULTS),
     }
+    WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="sympy")
     wpath = _HERE.parent / "qbeta-fibre-partial-projection-kills-whole-locus.witness.json"
     atomic_write_json(wpath, out, indent=2, ensure_ascii=True)
     print(f"witness -> {wpath}")

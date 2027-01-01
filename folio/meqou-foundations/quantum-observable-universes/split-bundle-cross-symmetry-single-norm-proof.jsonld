@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-split-bundle-cross-symmetry-single-norm",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:split-bundle-cross-symmetry-single-norm",
+  "kind": "proof",
+  "title": "Proof: one cross-block permutation fixes a single bilinear norm on $V_0$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm"
+  ],
+  "text": "split-bundle-cross-symmetry-single-norm-proof.md",
+  "provenance": "authored"
+}

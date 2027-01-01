@@ -128,7 +128,12 @@ sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
+from decimal import Decimal
 import mpmath as mp  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 from pyhecke.atom import nucleon_gen_chains  # noqa: E402
 from pyhecke.gram import _hm_mp  # noqa: E402
@@ -151,7 +156,7 @@ NAMES = ["gamma", "sigma_0", "sigma_1", "L+", "L-", "e-"]
 # (0.29 ppb apart). Caught by computations/codata_corpus_literal_scan.py as
 # the corpus's ONLY remaining executable stale-edition site.
 M_N_OVER_M_P = _codata_value_str("neutron-proton mass ratio")
-Q_TRITIUM_KEV = float(_nuclide("H3").ame2020("beta_decay_energy_keV"))
+Q_TRITIUM_KEV = Decimal(str(_nuclide("H3").ame2020("beta_decay_energy_keV"))).normalize()
 
 
 def substrate(dps: int):
@@ -235,12 +240,12 @@ def _main_impl() -> int:
     W, det, err = transition(vn, vp, h)
     ok = abs(det) > mp.mpf("1e-6") and err < mp.mpf("1e-30")
     print(f"     det of the multiplication map = {mp.nstr(det, 12)}  -> unique")
-    print(f"     verified v_n . W = v_p to {float(err):.2e}")
+    print(f"     verified v_n . W = v_p to {_d(err):.2e}")
     print(f"     W in NF coordinates:")
     for nm, c in zip(NAMES, W):
         print(f"        {nm:<8s} {mp.nstr(c, 14)}")
     assertions.append(("A2_transition_operator_unique_and_verified", ok,
-                       f"det {mp.nstr(det, 8)}, residual {float(err):.1e}"))
+                       f"det {mp.nstr(det, 8)}, residual {_d(err):.1e}"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A3. W is not a crossing ───────────────────────────────────────
@@ -272,8 +277,8 @@ def _main_impl() -> int:
         with mp.workdps(dps):
             qq, hh = substrate(dps)
             a, b = nf(B_P, hh), nf(B_N, hh)
-            Wf, _d, _e = transition(b, a, hh)
-            Wr, _d2, _e2 = transition(a, b, hh)
+            Wf, _det, _e = transition(b, a, hh)
+            Wr, _det2, _e2 = transition(a, b, hh)
             fwd[dps], rev[dps] = Wf[1], Wr[1]
             print(f"     dps {dps:2d}   W(n->p)[sigma_0] = {mp.nstr(Wf[1], 6):>14s}"
                   f"     W(p->n)[sigma_0] = {mp.nstr(Wr[1], 6)}")
@@ -295,7 +300,7 @@ def _main_impl() -> int:
     print("\n  5. how much of W is invisible to the 0th-order trace")
     q, h = substrate(50)
     vp, vn = nf(B_P, h), nf(B_N, h)
-    W, _d, _e = transition(vn, vp, h)
+    W, _det, _e = transition(vn, vp, h)
     chi = {
         "sym": [mp.mpf(1), q, q, q ** 2, q ** 2, q ** 3],
         "std": [mp.mpf(2), h, h, mp.mpf(-1), mp.mpf(-1), mp.mpf(0)],
@@ -304,19 +309,19 @@ def _main_impl() -> int:
     for lbl, v in (("proton", vp), ("neutron", vn), ("W", W)):
         c = {k: sum(a * b for a, b in zip(chi[k], v)) for k in chi}
         tot = sum(abs(x) for x in c.values())
-        frac[lbl] = float(abs(c["alt"]) / tot)
+        frac[lbl] = abs(c["alt"]) / tot
         print(f"     {lbl:<8s} sym {mp.nstr(c['sym'], 9):>14s}  "
               f"std {mp.nstr(c['std'], 9):>14s}  alt {mp.nstr(c['alt'], 9):>14s}"
-              f"   |alt|/tot {frac[lbl]:.4f}")
-    ok = 0.1 < frac["W"] < 0.3 and frac["W"] < frac["proton"] < frac["neutron"]
+              f"   |alt|/tot {_d(frac[lbl]):.4f}")
+    ok = mp.mpf("0.1") < frac["W"] < mp.mpf("0.3") and frac["W"] < frac["proton"] < frac["neutron"]
     print(f"     convention D has y_alt = 0 EXACTLY, so alt is annihilated:")
-    print(f"     {100 * frac['W']:.1f} % of W is invisible to the 0th-order trace")
+    print(f"     {_d(100 * frac['W']):.1f} % of W is invisible to the 0th-order trace")
     print(f"     but this is NOT 'weak lives in the radical' — the nucleons")
-    print(f"     carry more alt weight ({100 * frac['proton']:.1f} %, "
-          f"{100 * frac['neutron']:.1f} %) than W does")
+    print(f"     carry more alt weight ({_d(100 * frac['proton']):.1f} %, "
+          f"{_d(100 * frac['neutron']):.1f} %) than W does")
     assertions.append(("A5_fraction_invisible_to_trace", ok,
-                       f"|alt|/total: W {frac['W']:.4f}, p {frac['proton']:.4f}, "
-                       f"n {frac['neutron']:.4f}"))
+                       f"|alt|/total: W {_d(frac['W']):.4f}, p {_d(frac['proton']):.4f}, "
+                       f"n {_d(frac['neutron']):.4f}"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A6. orderings right, magnitudes not ───────────────────────────
@@ -340,7 +345,7 @@ def _main_impl() -> int:
           f"{mp.nstr(m3he, 9)}   3H heavier: {m3h > m3he}")
     print(f"          and 3H is the one that decays (Q = {Q_TRITIUM_KEV} keV)")
     print(f"          model difference {mp.nstr(m3h - m3he, 8)} on a scale of "
-          f"~3.5, i.e. {float(100 * (m3h - m3he) / m3h):.1f} %;")
+          f"~3.5, i.e. {_d(100 * (m3h - m3he) / m3h):.1f} %;")
     print(f"          experimentally Q/M is about 6.6e-6")
     print(f"     both ORDERINGS right, both MAGNITUDES wrong by orders — the")
     print(f"     usual position: dimensionless traces, no mass normalisation")
@@ -404,12 +409,12 @@ def _main_impl() -> int:
                                         "proton_uud": list(bp)})
         wb.add_data("W_nf_coords", [mp.nstr(c, 15) for c in W])
         wb.add_data("W_determinant", mp.nstr(det, 12))
-        wb.add_data("W_residual", f"{float(err):.2e}")
+        wb.add_data("W_residual", f"{_d(err):.2e}")
         wb.add_data("sigma0_forward", {str(k): mp.nstr(v, 6)
                                        for k, v in fwd.items()})
         wb.add_data("sigma0_reverse", {str(k): mp.nstr(v, 9)
                                        for k, v in rev.items()})
-        wb.add_data("alt_fraction", {k: f"{v:.6f}" for k, v in frac.items()})
+        wb.add_data("alt_fraction", {k: f"{_d(v):.6f}" for k, v in frac.items()})
         wb.add_data("orderings", {"minus_log_tr_p": mp.nstr(mp_, 12),
                                   "minus_log_tr_n": mp.nstr(mn, 12),
                                   "minus_log_tr_3H": mp.nstr(m3h, 12),

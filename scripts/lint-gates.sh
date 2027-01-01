@@ -69,7 +69,7 @@ BASELINE="$ROOT/scripts/lint-baseline.json"
 PAPER_LEAN="folio/quantum-observable-universe/lean"
 mapfile -t LEAN_LIBS < <(python3 "$ROOT/scripts/lib/qou_lean_libs.py" | grep -vx QOU)  # read from the lakefile
 ACTIONLINT_MIN="1.7.12"
-TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs block-layout lean-refs lean-kg references-bib)
+TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs block-layout lean-refs lean-kg references-bib ts-string-escapes)
 
 ONLY="" JSON_OUT="" WRITE_BASELINE=0
 while [ $# -gt 0 ]; do
@@ -388,6 +388,20 @@ run_references_bib() {
   esac
 }
 
+# Unescaped LaTeX backslashes in folio/**/*.ts block-manifest strings (owner,
+# 2026-12-30 12:27-12:28Z, issue #21695; Process_PrecommitContentLint).
+# ts-string-escapes:title is locked at 0 (crashes site-publish JSON.parse);
+# ts-string-escapes tracks all manifest strings (title + authorNotes/body).
+run_ts_string_escapes() {
+  local out t_cnt m_cnt
+  out=$($NICE python3 -I "$ROOT/scripts/check-ts-string-escapes.py" --count 2>"$WORK/ts-escapes.err") \
+    || { skip ts-string-escapes "check-ts-string-escapes.py failed: $(head -1 "$WORK/ts-escapes.err")"; return; }
+  t_cnt=$(printf '%s\n' "$out" | awk -F'\t' '$1=="ts-string-escapes:title"{print $2}')
+  m_cnt=$(printf '%s\n' "$out" | awk -F'\t' '$1=="ts-string-escapes"{print $2}')
+  [[ "$t_cnt" =~ ^[0-9]+$ ]] && put ts-string-escapes:title "$t_cnt" "unescaped LaTeX backslashes in folio/**/*.ts title strings (crashes site-publish)"
+  [[ "$m_cnt" =~ ^[0-9]+$ ]] && put ts-string-escapes "$m_cnt" "unescaped LaTeX backslashes across all folio/**/*.ts manifest strings"
+}
+
 want ruff       && run_ruff
 want clippy     && run_clippy
 want rustfmt    && run_rustfmt
@@ -404,6 +418,7 @@ want block-layout && run_block_layout
 want lean-refs  && run_lean_refs
 want references-bib && run_references_bib
 want lean-kg    && run_lean_kg
+want ts-string-escapes && run_ts_string_escapes
 
 # ---------------------------------------------------------------- compare
 python3 - "$RESULTS" "$BASELINE" "$WRITE_BASELINE" "${JSON_OUT:-}" <<'PY'

@@ -235,7 +235,7 @@ def main() -> int:
         # Reference READ from the owning witness (tracker #7735 item K), not
         # typed: was the superseded grouped/convention-C literal 0.38828647….
         expected=tr_m_nucleon("deuteron"),
-        tolerance=1e-10,
+        tolerance="1e-10",
         unit="tr_M(D) at q_0",
         source=("delta-lambda-empirical-tabulation.witness.json vs "
                 "atomic-tr-m-mpfr-50dps-proton.witness.json results[deuteron]"),

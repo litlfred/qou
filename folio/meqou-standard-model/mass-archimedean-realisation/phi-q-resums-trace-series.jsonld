@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-phi-q-resums-trace-series",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:phi-q-resums-trace-series",
+  "kind": "remark",
+  "title": "The q-dilogarithm resums a series in one Markov trace",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-six-term-mass-expression",
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation",
+    "papers/meqou-standard-model/blocks/conj-phi-q-aj-machinery-identification",
+    "papers/meqou-geometry-and-mass/blocks/prop-symmetric-dilogarithm-log-product"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-six-term-mass-expression",
+  "tags": [
+    "mass-tower",
+    "markov-trace",
+    "audit",
+    "exposition"
+  ],
+  "text": "phi-q-resums-trace-series.md",
+  "provenance": "authored"
+}

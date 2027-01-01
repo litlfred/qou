@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/predicted-spectra/bring-harmonic-area-ratio",
+    "path": "folio/meqou-empirics/predicted-spectra/bring-harmonic-area-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f5a80e2f81d5",
+          "ts": "2f454b21f207",
+          "lean": "bfc682517747",
+          "lean_statement": "1bef23d0c26b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0cf0518d0f466db7f141d23185ee3c800fb30e65",
+        "severity": "major",
+        "evidence": "photonZeroModeShiftP_eq unfolds betti1 g := 2*g and areaP p g := 4*p*(g-1) and closes by rfl. The statement is about the harmonic 1-forms and area of a hyperbolic surface; Hodge and Gauss-Bonnet, which carry it, are not in Lean. Same finding as agent:independent-review-2026-12-07 on this Lean declaration. The g = 4 value is a separate declaration, photonZeroModeShiftP_at_g4, not the referenced one. The mathematics is classical and correct."
+      },
+      {
+        "field_hash": {
+          "md": "f5a80e2f81d5",
+          "ts": "b5d5e1404794"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4b",
+          "version": "v1"
+        },
+        "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4B): converted 2026-12-28 (owner card 2026-12-28 01:04Z) to Case-(c) externally cited proposition (provedIn martelli2016 Props. 6.1.4/6.1.6/6.2.13 and farkas-kra1992 Sec. III.2, tracking bean qou-bh2a) with former tautological lean.ref photonZeroModeShiftP_eq removed; depends_on ['md', 'lean'] has no Lean companion until qou-bh2a formalises Hodge and Gauss-Bonnet."
+      }
+    ]
+  }
+}

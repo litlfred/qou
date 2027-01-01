@@ -946,6 +946,21 @@
         "severity": "minor",
         "evidence": "'it is precisely the q-deformation (q != 1) that forces the residual, unavoidable curvature' - a cleft plus two intensifiers ('precisely', 'unavoidable') on a claim the preceding clause already makes.",
         "notes": "fix applied: '; it is precisely the q-deformation (q != 1) that forces the residual, unavoidable curvature.' -> '; the residual curvature is present only when q != 1.' Separately: the Lean sibling structure QFlatConnection does not encode this definition - reported as ANOMALY 5."
+      },
+      {
+        "field_hash": {
+          "md": "05f6f4b37d01",
+          "ts": "da21c89fb994",
+          "lean": "00830850599f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten around QOU.QLanglands.flat_gauge; 'precisely the q-deformation ... forces the residual, unavoidable curvature' was removed."
       }
     ],
     "trap-nonspeakable": [

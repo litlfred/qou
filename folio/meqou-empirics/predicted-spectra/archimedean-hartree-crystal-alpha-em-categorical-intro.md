@@ -1,0 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#meqou-standard-model:chap:knots-particles-confinement), [*Mass Analysis*](#meqou-standard-model:chap:mass-theory) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#meqou-standard-model:chap:mass-habiro-plancherel).
+
+The projection formula gives $\alpha_{\mathrm{EM}}$ at one scale. This section asks how it changes between braid levels, and then tests a second, unrelated consequence of the same $q$, namely colour perception.
+
+The main identity is the [trace-ratio formula](#prop:alpha-em-categorical-trace-ratio), which writes $\alpha_{\mathrm{EM}}$ as $h^2$ over the categorical traces of the force-carrier knots, with a numerical check and an interpretation. The [multiplicative-chain identity](#prop:alpha-em-shift-multiplicative-chain) then composes the shifts across generations, and its comparison and significance remarks connect it to the atomic-braid shift framework. The section closes with [Schrödinger's colour metric](#rem:schrodinger-color-falsifiability) and four tables that turn the $q$-chromaticity metric into a falsifiable prediction of $q_0$.

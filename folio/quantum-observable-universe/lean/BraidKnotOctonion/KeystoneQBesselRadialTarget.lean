@@ -37,7 +37,7 @@ weight must return at the four `n = 5` conjugation classes.  This file makes bot
 
 The open construction — the actual `latticePt` map — is the owner-gated DG object (#2503).
 Nothing here asserts it exists; this file pins exactly what it must satisfy.  Base ring: generic
-`[Field R]` throughout (no archimedean construct).  No fit.
+`[CommRing R]` throughout (no archimedean construct).  No fit.
 
 -- Ref: [koelink1994] https://doi.org/10.1215/S0012-7094-94-07617-0 — Hahn–Exton q-Bessel =
 --      E_q(2) matrix coefficients, the second-order q-difference equation.
@@ -52,7 +52,7 @@ open QOU.BraidKnot (qIntGeo qFactorial)
 open _root_.QBesselContiguityRecurrence (qbesselSecondKindRatio qbessel_second_kind_coeff_closed_form)
 open _root_.QBesselContiguityRecurrence
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## The n = 5 shape identities (sorry-free) -/
 
@@ -105,11 +105,14 @@ theorem shape_311 (q : R) :
   rw [qFactorial_five, hookProd311, qIntGeo_one]; ring
 
 /-- The division form of the discriminating block:
-`d_q(3,1,1) = [5]_q!/∏hooks = [4]_q[3]_q/[2]_q`. -/
-theorem dq_311_div (q : R) (h2 : qIntGeo q 2 ≠ 0) (h311 : hookProd311 q ≠ 0) :
-    qFactorial q 5 / hookProd311 q = qIntGeo q 4 * qIntGeo q 3 / qIntGeo q 2 := by
-  rw [div_eq_div_iff h311 h2]
-  exact shape_311 q
+`d_q(3,1,1) = [5]_q! · (∏hooks)⁻¹ = [4]_q[3]_q · [2]_q⁻¹`. -/
+theorem dq_311_div (q : R) (h2 : IsUnit (qIntGeo q 2)) (h311 : IsUnit (hookProd311 q)) :
+    qFactorial q 5 * Ring.inverse (hookProd311 q) =
+      qIntGeo q 4 * qIntGeo q 3 * Ring.inverse (qIntGeo q 2) := by
+  linear_combination
+    Ring.inverse (hookProd311 q) * Ring.inverse (qIntGeo q 2) * shape_311 q
+    - qFactorial q 5 * Ring.inverse (hookProd311 q) * Ring.mul_inverse_cancel _ h2
+    + qIntGeo q 4 * qIntGeo q 3 * Ring.inverse (qIntGeo q 2) * Ring.mul_inverse_cancel _ h311
 
 /-! ## The obligation class (OPEN — bean s013; no instance) -/
 
@@ -151,13 +154,13 @@ This is the falsifiable content of the obligation — the `S0` values are not fr
 one orbit of the corpus's q-Bessel recurrence. -/
 theorem realization_on_orbit (q a : R) (h : VerlindeModularData R)
     [r : QBesselRadialPartRealization q a h]
-    (hD : ∀ k, (1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1)) ≠ 0)
+    (hD : ∀ k, IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ (k + 1))))
     (p : h.Part) (hp : p ∈ h.parts) :
     h.S0 p
       = r.weight 0
         * ∏ j ∈ Finset.range (r.latticePt p), qbesselSecondKindRatio q a j := by
   rw [← r.realizes p hp]
-  exact qbessel_second_kind_coeff_closed_form q a r.weight (fun k => (hD k).isUnit) r.weight_qbessel _
+  exact qbessel_second_kind_coeff_closed_form q a r.weight hD r.weight_qbessel _
 
 /-- **The discriminating test (machine-checked form of the s013 scope-note kill-test).**
 For any block whose q-dimension has the self-conjugate `(3,1,1)` shape
@@ -170,6 +173,7 @@ theorem realization_discriminating_block (q a : R) (h : VerlindeModularData R)
     (p : h.Part) (hp : p ∈ h.parts)
     (hdim : h.qDim p * qIntGeo q 2 = qIntGeo q 4 * qIntGeo q 3) :
     r.weight (r.latticePt p) * h.D * qIntGeo q 2 = qIntGeo q 4 * qIntGeo q 3 := by
-  rw [r.realizes p hp, h.S0_eq p hp, div_mul_cancel₀ _ h.D_ne, hdim]
+  rw [r.realizes p hp, h.S0_eq_mul_inverse p hp, mul_assoc (h.qDim p),
+    Ring.inverse_mul_cancel _ h.D_unit, mul_one, hdim]
 
 end QOU.BraidKnot.Keystone

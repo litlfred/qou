@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-quarks-borromean-picture",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quarks-borromean-picture",
+  "kind": "remark",
+  "title": "Quarks and hadrons in the Borromean picture",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-borromean-quark",
+    "papers/meqou-standard-model/blocks/prop-terminal-resolution"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-knot-particle-correspondence",
+  "tags": [
+    "quark",
+    "hadron",
+    "borromean",
+    "proton",
+    "neutron",
+    "mass"
+  ],
+  "text": "quarks-borromean-picture.md",
+  "provenance": "authored"
+}

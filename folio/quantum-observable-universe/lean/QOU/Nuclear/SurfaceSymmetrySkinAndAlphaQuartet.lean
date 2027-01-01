@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# FCC Surface-to-Volume Symmetry-Skin Partition, Fock–Slater Proton Exchange & Neutron-Skin Compression, Strutinsky `k²` Harmonic Stationary Peel, and `K_4` Quantum Star–Mesh Quartet Laws (`w9a2`)
+# FCC Surface-to-Volume Symmetry-Skin Partition, Fock–Slater Proton Exchange & Neutron-Skin Compression, `k²` Harmonic Stationary Peel, and `K_4` Quantum Star–Mesh Quartet Laws (`w9a2`)
 
 Stage-`T2` pure natural-number, commutative-ring, and strict-ordered-ring formalization for Wave-9
 Accuracy Slice B (`w9a2`), strictly adhering to the three-calibration anti-fit discipline
@@ -31,8 +31,8 @@ Accuracy Slice B (`w9a2`), strictly adhering to the three-calibration anti-fit d
    `(A - D) R_p + (A + D) R_n = 2 A R_0` (`2 Z = A - D`, `2 N = A + D`), a positive neutron skin
    `0 < D < A` strictly compresses the proton charge sphere below `R_0` while leaving `N = Z`
    (`D = 0`) unshifted (`R_p = R_0`).
-3. **Orthogonal `k = 1, 2` Strutinsky Harmonics & Discrete Hellmann–Feynman Midpoint Theorem (`M3`):**
-   The `k = 1` symmetric Strutinsky polynomial `P_1(f) = 1 - 6 f (1 - f)` and `k = 2` skew-harmonic
+3. **Orthogonal `k = 1, 2` Polynomials & Discrete Hellmann–Feynman Midpoint Theorem (`M3`):**
+   The `k = 1` symmetric orthogonal polynomial `P_1(f) = 1 - 6 f (1 - f)` and `k = 2` skew-harmonic
    polynomial `P_2(f) = -4 f (1 - f) (1 - 2 f)` have integer-coefficient polynomial antiderivatives
    `F_1`, `F_2`, and `F_{12}` over `[CommRing R]` satisfying exact Taylor-remainder derivative laws
    and zero definite integral `F(1) - F(0) = 0` (`L²([0, 1])` orthogonality), while coinciding at
@@ -166,13 +166,13 @@ theorem neutron_skin_proton_radius_balance
   have hprod_pos : 0 < (A + D) * D * dSkin := mul_pos hADD_pos hd_pos
   refine ⟨by ring, by ring, by ring, hprod_pos, by linarith⟩
 
-/-! ## §3. Orthogonal `k = 1, 2` Strutinsky Harmonics & Hellmann–Feynman Midpoint Peel (`M3`) -/
+/-! ## §3. Orthogonal `k = 1, 2` Polynomials & Hellmann–Feynman Midpoint Peel (`M3`) -/
 
-/-- First Strutinsky periodic-orbit polynomial `P_1(f) = 1 - 6 f (1 - f)`. -/
+/-- First orthogonal polynomial `P_1(f) = 1 - 6 f (1 - f)`. -/
 def strutinskyP1 {R : Type*} [CommRing R] (f : R) : R :=
   1 - 6 * f * (1 - f)
 
-/-- Second Strutinsky skew-harmonic polynomial `P_2(f) = -4 f (1 - f) (1 - 2 f)`. -/
+/-- Second (skew) orthogonal polynomial `P_2(f) = -4 f (1 - f) (1 - 2 f)`. -/
 def strutinskyP2 {R : Type*} [CommRing R] (f : R) : R :=
   -4 * f * (1 - f) * (1 - 2 * f)
 
@@ -348,7 +348,7 @@ def trivialModelSurfaceSymmetrySkinAndAlphaQuartet :
 /-- **Master Stage-`T2` Package Theorem (`thm:surface-symmetry-skin-and-alpha-quartet`):**
 Bundles the two-channel kinetic-vs-potential isobaric symmetry step & Danielewicz `α`-peel skin
 softening (`M1`), Fock–Slater `Z ∈ {0, 1}` self-interaction vanishing & Myers–Swiatecki neutron-skin
-proton-sphere compression (`M2`), `L²([0, 1])` Strutinsky `k ∈ {1, 2}` polynomial orthogonality &
+proton-sphere compression (`M2`), `L²([0, 1])` `k ∈ {1, 2}` polynomial orthogonality &
 Hellmann–Feynman stationary-midpoint deformation cancellation (`M3`), and 4-body surface `K_4`
 quantum star–mesh quartet closure vanishing & pre-lead/post-lead `α`-peel sign dichotomy (`M4`). -/
 theorem surface_symmetry_skin_and_alpha_quartet_package

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-self-dual-ses",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:self-dual-ses",
+  "kind": "remark",
+  "title": "Self-duality as a short exact sequence",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-instanton"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-q-hodge-star",
+  "tags": [
+    "self-duality",
+    "short-exact-sequence"
+  ],
+  "text": "self-dual-ses.md",
+  "provenance": "authored"
+}

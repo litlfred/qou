@@ -134,7 +134,7 @@ dispatchable route is `build.yml`, which calls the platform's
 `folio-staging.yml` with `build_command: bash scripts/build-site.sh`.
 
 - **Coordinate intent with sibling branches on every new workplan (2026-05-19).** When opening a new branch or starting a substantive new tranche of work:
-  - **List active sibling branches** via `mcp__github__list_pull_requests` (open PRs) + `mcp__github__list_branches` (active claude/* branches), filtered to recently-updated.
+  - **List active sibling branches** via `mcp__github__list_pull_requests` (open PRs) + `mcp__github__list_branches` (active claude/* branches), filtered to recently-updated. *(Operational trap, `2026-12-30`: on 100+ open-PR queues, `gh pr list --state open --limit 100 --json ...,files` or `statusCheckRollup` triggers GitHub GraphQL `HTTP 502/504` gateway timeouts; query paginated REST `gh api 'repos/litlfred/qou/pulls?state=open&sort=updated&direction=desc&per_page=50&page=1'` + `pulls/<n>/files?per_page=100` or GraphQL `first: 40` omitting `statusCheckRollup`.)*
   - **Post a brief intent comment** on each PR whose scope overlaps your planned work (same chapter / same Python or Lean file / same domain). 1-3 sentences max — "Starting <theme> on <branch>; will touch <file>; flag conflicts to me." Don't post on every sibling — only the genuinely-overlapping ones, and don't make too much noise on the PR.
   - **When critical findings land in your branch** that a sibling is waiting on (e.g. you discover the upload branch should use force-with-lease, and another sibling is about to push to a similar branch), proactively comment on the sibling PR with the finding. Don't wait for them to step on the rake.
   - **During idle (per the 5-min idle trigger)**, also check sibling PRs for coordination updates / relevant commits. Use `mcp__github__pull_request_read get_comments` on the active siblings; new comments addressed to "all watchers" or referencing your branch's scope are actionable backlog.
@@ -194,6 +194,15 @@ ephemeral.
    is a living document; update it as work progresses. **Never
    accumulate multiple commits before opening the PR** — the PR is
    the visibility artifact, not the code.
+
+   **Every PR body links its project thread** (owner card 2026-12-29). Keep the
+   attribution line your session was given, with its `?thread=cmsg_…` link, and do
+   not reword it into plain text. A session outside the QOU project writes
+   `<!-- no-project-thread -->` instead. On 2026-12-27, 16 of the 31 newest PRs had
+   neither. `scripts/pr-thread-link-check.py <n>` (or `--open`) warns on a PR that
+   has neither; the merge steward runs it before handing a PR to merge. It never
+   blocks a merge. The rule is the `origin` field of the cat-harness change-set
+   contract (requirement `pr-names-origin-thread`, skill `pr-description`).
 
    **For a non-math PR, do NOT ask "want me to open the PR?".**
    Branch + PR creation for process, tooling and docs carries a standing
@@ -301,7 +310,7 @@ ephemeral.
    rather than restating the policy in their own words.
 
 8b. **Generated indices are regenerated, never merged by hand.** On a
-   conflict in `folio/quantum-observable-universe/notation/definition-index.md`,
+   conflict in `folio/meqou-annexes/notation/definition-index.md`,
    `volume-index-*.md` or `notation-sources.md`, resolve the conflict, then run
    `bun scripts/gen-volume-indices.ts` and commit its output;
    `bun scripts/gen-volume-indices.ts --check` must exit 0 before the head
@@ -586,7 +595,7 @@ and must not weaken it.
   prepares the merge of) a PR whose author is not `litlfred`, it must, in the
   same PR or an immediate follow-up: add the contributor to
   `paperIdentity.authors` in
-  [`folio/quantum-observable-universe/identity.ts`](../../folio/quantum-observable-universe/identity.ts)
+  [`folio/meqou-foundations/identity.ts`](../../folio/meqou-foundations/identity.ts)
   and a row to [`CONTRIBUTORS.md`](../../CONTRIBUTORS.md) naming the PR. Ask the
   contributor how they want to be named; default to their GitHub login.
 - **Agent attribution is not authorship.** Commits and PRs written by agents

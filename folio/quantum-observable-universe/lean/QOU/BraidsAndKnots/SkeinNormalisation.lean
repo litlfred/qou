@@ -151,34 +151,32 @@ theorem sum_add_two_bar_invariant (q : K) (hq : IsUnit q) :
 
 end RingForms
 
-/-! ### Field forms through `twoQ` and `sSq` -/
+/-! ### Corollaries through `twoQR` and `sSqR` -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **`h₁² = [2]_q² − 4`.**  The (H) bridge squared is the fundamental
 quantum dimension squared minus its classical value squared — the
 square-root-free form of the factorisation above. -/
-theorem hOneSq_eq_twoQ_sq_sub_four (q : K) (hq : q ≠ 0) :
-    hOne q ^ 2 = twoQ q ^ 2 - 4 := by
-  rw [hOneSq_eq_sum_sq_sub_four q hq.isUnit, twoQ, Ring.inverse_eq_inv']
+theorem hOneSq_eq_twoQ_sq_sub_four (q : K) (hq : IsUnit q) :
+    hOne q ^ 2 = twoQR q ^ 2 - 4 := by
+  rw [hOneSq_eq_sum_sq_sub_four q hq, twoQR]
 
 /-- **`h₁² = s² · ([2]_q + 2)`** — the conversion factor between the two
 conventions, at the power the decay rate actually carries.
 
-`sSq` is `s²` (`WeakVertexSubstitutionScale.sSq`), and the decay-coupling rate
+`sSqR` is `s²` (`WeakVertexSubstitutionScale.sSqR`), and the decay-coupling rate
 carries it once, so converting a rate from (J) to (H) multiplies by
 `[2]_q + 2`.  That factor is `4.01089686671` at the proton pin. -/
-theorem hOneSq_eq_sSq_mul_twoQ_add_two (q : K) (hq : q ≠ 0) :
-    hOne q ^ 2 = sSq q * (twoQ q + 2) := by
-  rw [hOneSq_eq_sSqR_mul_sum_add_two q hq.isUnit, sSq, twoQ, Ring.inverse_eq_inv',
-    div_eq_mul_inv]
+theorem hOneSq_eq_sSq_mul_twoQ_add_two (q : K) (hq : IsUnit q) :
+    hOne q ^ 2 = sSqR q * (twoQR q + 2) := by
+  rw [hOneSq_eq_sSqR_mul_sum_add_two q hq, sSqR, twoQR]
 
 /-- The bridge-squared ratio `[2]_q + 2` is **bar-even**, so a bar-parity
 argument cannot tell the two conventions apart: the factor between them
 carries no sign under `q ↦ q⁻¹`. -/
-theorem twoQ_add_two_bar_invariant (q : K) (hq : q ≠ 0) :
-    twoQ q⁻¹ + 2 = twoQ q + 2 := by
-  have := sum_add_two_bar_invariant q hq.isUnit
-  simpa [twoQ, Ring.inverse_eq_inv'] using this
+theorem twoQ_add_two_bar_invariant (q : K) (hq : IsUnit q) :
+    twoQR (Ring.inverse q) + 2 = twoQR q + 2 := by
+  simpa [twoQR] using sum_add_two_bar_invariant q hq
 
 end QOU.Braiding.SkeinNormalisation

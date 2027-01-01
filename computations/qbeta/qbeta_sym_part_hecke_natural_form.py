@@ -168,7 +168,14 @@ def main() -> int:
         source="Exact algebraic identity verified via sympy after q→t² substitution",
     )
 
-    out = builder.save()
+    out = builder.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "symbolic SymPy polynomial identity in indeterminate q for sym(Delta tr_M)(q); never reads q0"
+            ),
+        }
+    )
     print(f"✓ Witness: {out.name}")
     return 0
 

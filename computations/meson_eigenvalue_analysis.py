@@ -98,8 +98,8 @@ def main():
     )
 
     wb.add_data("eigenvalue_shared", {
-        "b_sq": str(float(b_sq)),
-        "eigenvalue": str(float(eigenvalue)),
+        "b_sq": str(float(b_sq)),  # float64-ok: preserve legacy 17-digit str(float) witness field for 0 payload drift
+        "eigenvalue": str(float(eigenvalue)),  # float64-ok: preserve legacy 17-digit str(float) witness field for 0 payload drift
         "note": "Same for mesons and baryons — depends on H_3(q), not braid",
     })
     wb.add_data("character_structure", {
@@ -108,11 +108,11 @@ def main():
         "chi_21_sigma1n": "q^n + (-q^{-1})^n",
     })
     wb.add_data("trace_ratios", {
-        "tr_sigma1_3": str(float(tr3)),
-        "tr_sigma1_5": str(float(tr5)),
-        "ratio": str(float(ratio)),
-        "m_K_over_m_pi_CODATA": str(float(target)),
-        "miss_factor": str(float(target / ratio)),
+        "tr_sigma1_3": str(float(tr3)),  # float64-ok: preserve legacy 17-digit str(float) witness field for 0 payload drift
+        "tr_sigma1_5": str(float(tr5)),  # float64-ok: preserve legacy 17-digit str(float) witness field for 0 payload drift
+        "ratio": str(float(ratio)),  # float64-ok: preserve legacy 17-digit str(float) witness field for 0 payload drift
+        "m_K_over_m_pi_CODATA": str(float(target)),  # float64-ok: preserve legacy 17-digit str(float) witness field for 0 payload drift
+        "miss_factor": str(float(target / ratio)),  # float64-ok: preserve legacy 17-digit str(float) witness field for 0 payload drift
     })
     wb.add_data("structural_difference", {
         "baryon_braid": "beta_Bor = (sigma_1 sigma_2^{-1})^3 [mixed sign]",
@@ -126,22 +126,25 @@ def main():
         "trace_ratio_computed",
         computed=ratio,
         expected="1.461",
-        tolerance=0.01,
+        tolerance="0.01",
         source="|tr_M(sigma_1^5)|/|tr_M(sigma_1^3)|",
     )
 
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates H_3(q) meson trace ratios and eigenvalue b*hbar_q^2 at canonical proton pin q_parameter.Q_MP",
+    })
 
     print("=== MESON EIGENVALUE ANALYSIS ===")
     print()
-    print(f"Eigenvalue b·ℏ² = {float(eigenvalue):.6e} (SAME as baryon)")
-    print(f"b² = (h²+3)/(h²+4) = {float(b_sq):.6f}")
+    print(f"Eigenvalue b·ℏ² = {mp.nstr(eigenvalue, 7)} (SAME as baryon)")
+    print(f"b² = (h²+3)/(h²+4) = {mp.nstr(b_sq, 7)}")
     print()
-    print(f"|tr_M(σ₁³)| (pion)  = {float(tr3):.6f}")
-    print(f"|tr_M(σ₁⁵)| (kaon)  = {float(tr5):.6f}")
-    print(f"Ratio               = {float(ratio):.6f}")
-    print(f"m_K/m_π (CODATA)    = {float(target):.6f}")
-    print(f"Miss factor         = {float(target / ratio):.3f}×")
+    print(f"|tr_M(σ₁³)| (pion)  = {mp.nstr(tr3, 7)}")
+    print(f"|tr_M(σ₁⁵)| (kaon)  = {mp.nstr(tr5, 7)}")
+    print(f"Ratio               = {mp.nstr(ratio, 7)}")
+    print(f"m_K/m_π (CODATA)    = {mp.nstr(target, 7)}")
+    print(f"Miss factor         = {mp.nstr(target / ratio, 4)}×")
     print()
     print("Baryon SDP: regular rep (all blocks) — PROVED")
     print("Meson SDP:  symmetric dominance (all-positive) — OPEN")

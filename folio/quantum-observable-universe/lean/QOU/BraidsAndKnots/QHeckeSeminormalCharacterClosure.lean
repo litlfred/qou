@@ -99,7 +99,9 @@ theorem character_closure_wenzl {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
             (seminormalRepEnd q hq0 hq2 n ν.2 x) := by
   rw [character_closure q hq0 hq2 hq21 hgen T n x]
   refine Finset.sum_congr rfl fun ν _ => ?_
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq0 hq21, ν.2]
+  have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq0.isUnit hq21.isUnit ν.1
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
+  rw [hbr, ν.2]
 
 /-! ### Removed 2026-08-30 — self-assuming projections
 

@@ -36,7 +36,11 @@ directly. (B) is the single remaining open Lean lemma; (A) is corpus infra.
 from __future__ import annotations
 
 import sys
-from math import factorial
+def factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
 from pathlib import Path
 
 import sympy as sp
@@ -164,7 +168,9 @@ def main() -> int:
           f"{'CONFIRMED' if ok else 'FAILED'} for |mu|<={N}.")
 
     try:
+        from _precision import set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps(70)
     except Exception:
         return 0 if ok else 1
     w = WitnessBuilder("fake-degree-addable-box-recursion", engine="sympy")

@@ -36,8 +36,14 @@ wired; no `c_k`; L2 unchanged (2/7).  In-sandbox (mpmath 40 dps).
 """
 from __future__ import annotations
 
-import math
 import sys
+
+
+def _ifac(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -82,7 +88,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _ifac(sum(l)) // d
 
 
 def C2(l):
@@ -111,7 +117,7 @@ def g_and_derivs(n):
 def nqd_bad_count(n):
     """#thresholds (s,t) with Hoeffding kernel H(s,t)>0 (NQD violation)."""
     Ck2 = n * (n - 1) // 2
-    fact = math.factorial(n)
+    fact = _ifac(n)
     data = [(mlog(mpf(dim(l))), mpf(C2(l) - Ck2), mpf(dim(l) ** 2) / fact)
             for l in partitions_of(n)]
     Xs = sorted(set(d[0] for d in data))
@@ -145,14 +151,14 @@ def main() -> int:
         all_bound &= bd
         all_main_neg &= (d1 < 0)
         rows.append((n, g1, d1, r, rem, bd, badc, worst))
-        print(f"{n:2d} | {float(g1):+.5f}   | {float(d1):+.5f}  | {float(r):.5f}     | "
-              f"{float(rem):.5f}         | {bd}    | {badc}")
+        print(f"{n:2d} | {mp.nstr(g1, 7):>9} | {mp.nstr(d1, 7):>8} | {mp.nstr(r, 7):>11} | "
+              f"{mp.nstr(rem, 7):>13} | {bd}    | {badc}")
 
     nqd_fails = any(badc > 0 for (_n, _g1, _d1, _r, _rem, _bd, badc, _w) in rows)
     max_rem = max(rem for (_n, _g1, _d1, _r, rem, _bd, _bc, _w) in rows)
     ok = all_bound and all_main_neg and nqd_fails
     print(f"\nmain term g'(0)=Cov_Planch(ln f,ω₃) < 0 all n≤{NMAX}: {all_main_neg}")
-    print(f"transfer-error bound |R| < |main| all n (max |r−1| = {float(max_rem):.3f} < 1): {all_bound}")
+    print(f"transfer-error bound |R| < |main| all n (max |r−1| = {mp.nstr(max_rem, 4)} < 1): {all_bound}")
     print(f"NQD (Hoeffding kernel ≤0 pointwise): ELIMINATED (bad points grow with n): {nqd_fails}")
     print(f"\nkernel cov(n)≤0 ⇐ [Cov_Planch(ln f,ω₃)≤0] AND [|Taylor remainder|<|linear term|] — both")
     print(f"verified numerically; rigorous bound needs Plancherel-cumulant control of g^(m)(0) (Kerov CLT).")
@@ -190,7 +196,10 @@ def main() -> int:
                     "=|r−1|<1 (max 0.46), all n≤14 at 40dps ⇒ non-Gaussian correction cannot flip the "
                     "sign. NQD eliminated (Hoeffding kernel >0 pointwise). Rigorous bound needs "
                     "Plancherel-cumulant control of g^(m)(0). No fit; no c_k."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Pure symmetric-group Plancherel measure transfer-error bound (beta=2+theta); reads no value of q0.",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

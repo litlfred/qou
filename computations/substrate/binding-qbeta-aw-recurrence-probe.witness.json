@@ -34,7 +34,7 @@
   "description": "Askey–Wilson three-term recurrence probe on the (binding, Q_beta) channel ladders: solve the multiplier c = (X(A+1)+X(A-1))/X(A) separately on the bar-even, bar-odd, and complex ladders along neutron-addition chains and test for ONE shared bar-even multiplier — the numerical counterpart of the Lean recurrence_invol_descent.",
   "discipline": "no fit — solve-and-compare; mpmath 65-dps compute / 50-dps serialization (strings); tiered verdict with (a)/(b) scope per AGENTS.md",
   "audit_only": true,
-  "lean_counterpart": "qou:QOU.MassEndomorphism.recurrence_invol_descent + AWDeformationPath.channel_ladders (folio/quantum-observable-universe/mass-endomorphism/binding-qbeta-complex-volume.lean)",
+  "lean_counterpart": "qou:QOU.MassEndomorphism.recurrence_invol_descent + AWDeformationPath.channel_ladders (folio/meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.lean)",
   "predecessor": "docs/audits/2026-06-30-complex-volume-bar-parity-binding-probe.md",
   "data_source": "recomputed via canonical binding path (binding_canonical fast path = tr_m_atom_zn) at q0 and q0^-1",
   "traces_available": true,

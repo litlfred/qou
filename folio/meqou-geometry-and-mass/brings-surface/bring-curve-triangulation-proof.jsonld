@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-curve-triangulation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-curve-triangulation",
+  "kind": "proof",
+  "title": "Proof: Bring's curve is triangulated by 24 vertices, 90 edges and 60 triangles",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-curve-triangulation"
+  ],
+  "cites": [
+    "references/weber2005"
+  ],
+  "leanRef": "qou:QOU.Brings.CurveChambers.IsModel.homeo",
+  "text": "bring-curve-triangulation-proof.md",
+  "provenance": "authored"
+}

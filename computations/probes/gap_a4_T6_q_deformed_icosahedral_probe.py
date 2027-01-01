@@ -246,7 +246,7 @@ def test_H_sector_closed_form() -> dict:
     print("  Comparison to Borromean H_3 (DIFFERENT group algebra):")
     print("    tr_M(β_Bor) h⁴ coefficient = −3/4   (on H_3)")
     print("    Q_H(q)      h⁴ coefficient = +2     (on H_5, dim_q-summed)")
-    print(f"    Ratio: (+2)/(−3/4) = {float(mp.mpf(2)/mp.mpf('-0.75'))}  "
+    print(f"    Ratio: (+2)/(−3/4) = {mp.nstr(mp.mpf(2)/mp.mpf('-0.75'), 16)}  "
           "= −8/3 (no clean structural interpretation)")
     return {
         "Q_H_closed_form": "2·[5]_q = 2h⁴ + 10h² + 10",
@@ -312,7 +312,7 @@ def main():
         computed=(mp.mpf(a4_result["actual_excess"])
                   - mp.mpf(a4_result["self_conjugate_dimq_sum"])),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance="1e-30",
         source=(
             "Σ_R Q_R(q_0) − Σ_λ dim_q(q_0) for A_4 equals "
             "dim_q of self-conjugate partition (2,2): Clifford theory "
@@ -327,7 +327,7 @@ def main():
         computed=(mp.mpf(a5_result["actual_excess"])
                   - mp.mpf(a5_result["self_conjugate_dimq_sum"])),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance="1e-30",
         source=(
             "Σ_R Q_R(q_0) − Σ_λ dim_q(q_0) for A_5 equals "
             "dim_q((3,1,1)) — the unique self-conjugate partition of 5, "

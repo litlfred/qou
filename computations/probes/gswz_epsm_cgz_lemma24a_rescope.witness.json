@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_cgz_lemma24a_rescope_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_cgz_lemma24a_rescope_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
  "beans": [
   "qou-w4gn",
   "qou-y3xv",
@@ -64,5 +64,11 @@
    ]
   }
  },
- "scope": "RE-SCOPE of my own merged Addenda 27-29. CGZ define P_zeta with values in H^x/(H^x)^n and prove root-independence (Lemma 2.4(a)) via the shift law this programme proved in Lean. Measured here in F = Q_5(mu_1872): every shift ratio IS an m-th power of F (Lemma 2.4(a) confirmed), but only one of four is an m-th power in the base B = Q_25 -- so the ambiguity Addenda 27-29 measured is introduced by MY extra step (descent to B, then chi_B), not by CGZ's invariant. Those computations stand; their SCOPE narrows to 'when the B-level composite is well defined'. They do NOT obstruct eps_m. Computing the class in F^x/(F^x)^n is the next increment and is not done here."
+ "scope": "RE-SCOPE of my own merged Addenda 27-29. CGZ define P_zeta with values in H^x/(H^x)^n and prove root-independence (Lemma 2.4(a)) via the shift law this programme proved in Lean. Measured here in F = Q_5(mu_1872): every shift ratio IS an m-th power of F (Lemma 2.4(a) confirmed), but only one of four is an m-th power in the base B = Q_25 -- so the ambiguity Addenda 27-29 measured is introduced by MY extra step (descent to B, then chi_B), not by CGZ's invariant. Those computations stand; their SCOPE narrows to 'when the B-level composite is well defined'. They do NOT obstruct eps_m. Computing the class in F^x/(F^x)^n is the next increment and is not done here.",
+ "scriptHash": "f5ef6d78ebb5",
+ "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+ "computedAt": "2026-12-30T17:29:27.697574+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

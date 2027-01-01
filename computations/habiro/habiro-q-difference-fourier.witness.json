@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T16:50:58.029580+00:00",
-  "commitSha": "4a61a1f577087e57d323a13730cc14b664498319",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:52:37.941491+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "habiro_pochhammer_reproduces_witness",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3850,
+  "durationMs": 632,
   "computation": "habiro-q-difference-fourier",
   "scriptFile": "habiro_q_difference_fourier.py",
-  "scriptHash": "9fd96278b769",
-  "scriptCommitSha": "4a61a1f577087e57d323a13730cc14b664498319",
+  "scriptHash": "c47b1c638378",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,13 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -166,5 +168,8 @@
         "computedAt": "2026-12-23T03:12:26.706913+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Habiro q-difference Fourier modes and u0 = sqrt(q0) at canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

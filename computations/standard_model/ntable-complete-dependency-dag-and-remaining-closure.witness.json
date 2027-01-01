@@ -1,0 +1,1238 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:01:40.209921+00:00",
+  "commitSha": "63caf9c93cc22c78cd799df6c4219c8fc8f893db",
+  "assertions": [
+    {
+      "name": "sympy_all_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "dual_engine_rel_diff_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=7.62135997723e-119"
+    },
+    {
+      "name": "rel_arb_radius_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rad=2.7625143554e-128"
+    },
+    {
+      "name": "dag_exact_66_nodes_88_edges_8_unused",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "nodes=66, edges=88"
+    },
+    {
+      "name": "dag_exact_partition_12_4_3_47",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "12+4+3+47=66"
+    },
+    {
+      "name": "dag_exact_10_node_minimal_root_kernel",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "roots=10"
+    },
+    {
+      "name": "direct_lean_coverage_100pct_66_of_66",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "covered=66/66"
+    },
+    {
+      "name": "n72_bring_24face_exact_to_1e-115",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "res=0e-126"
+    },
+    {
+      "name": "n32_root_flip_invariant_to_1e-115",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "res=0e-129"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 135,
+  "computation": "ntable-complete-dependency-dag-and-remaining-closure",
+  "scriptFile": "ntable_complete_dependency_dag_and_remaining_closure_probe.py",
+  "scriptHash": "b4f30e23b420",
+  "scriptCommitSha": "63caf9c93cc22c78cd799df6c4219c8fc8f893db",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_complete_dependency_dag_and_remaining_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_complete_dependency_dag_and_remaining_closure_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified Complete N1-N74 Master Dependency DAG (66 defined nodes, 88 edges, 0 cycles, max rank 6, 10-node minimal root kernel) and formal Stage-T2 Lean closures for all 8 previously unformalized N-rows (N6, N7, N22, N38, N39, N53, N72, N74), achieving 66/66 (100%) direct Lean coverage.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "source_provenance": {
+      "named_choices_md_path": "folio/meqou-foundations/introduction/intro-named-choices.md",
+      "named_choices_md_sha256": "59e639ac8d45f493288aad59ca0e23f6e5f6b71b72a8bbddbbb1efa3f2ac1ce1"
+    },
+    "sympy_stage_t2_certification": {
+      "n72_shared_vs_24face_defect": "0",
+      "n72_face_vs_6a_defect": "0",
+      "n72_shared_vs_144a_defect": "0",
+      "n32_delta_root_flip_defect": "0",
+      "n32_gap_root_flip_defect": "0",
+      "n65_helmholtz_gap_defect": "0",
+      "n38_slot_charges_distinct": "1",
+      "total_defects": "0"
+    },
+    "dag_summary": {
+      "total_id_slots_N1_to_N74": "74",
+      "defined_nodes": "66",
+      "unused_id_slots": [
+        "N55",
+        "N56",
+        "N57",
+        "N58",
+        "N59",
+        "N60",
+        "N61",
+        "N62"
+      ],
+      "directed_dependency_edges": "88",
+      "cycles_detected": "0",
+      "max_topological_rank": "6",
+      "active_counted_12": [
+        "N5",
+        "N18",
+        "N20",
+        "N28",
+        "N43",
+        "N44",
+        "N47",
+        "N48",
+        "N64",
+        "N69",
+        "N71",
+        "N73"
+      ],
+      "identifications_uncounted_4": [
+        "N12",
+        "N26",
+        "N72",
+        "N74"
+      ],
+      "conventions_uncounted_3": [
+        "N32",
+        "N37",
+        "N45"
+      ],
+      "retired_count": "47",
+      "minimal_root_kernel_10": [
+        "N1",
+        "N18",
+        "N21",
+        "N23",
+        "N29",
+        "N46",
+        "N48",
+        "N70",
+        "N72",
+        "N74"
+      ],
+      "active_roots_2": [
+        "N18",
+        "N48"
+      ],
+      "identification_roots_2": [
+        "N72",
+        "N74"
+      ],
+      "retired_derived_roots_6": [
+        "N1",
+        "N21",
+        "N23",
+        "N29",
+        "N46",
+        "N70"
+      ],
+      "previously_unformalized_8_closed_here": [
+        "N6",
+        "N7",
+        "N22",
+        "N38",
+        "N39",
+        "N53",
+        "N72",
+        "N74"
+      ],
+      "direct_lean_covered_nodes": "66",
+      "direct_lean_uncovered_nodes": []
+    },
+    "quantitative_ntable_constants_85dps": {
+      "q2_bracket_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3_bracket_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "n72_axis_cut_a_85dps": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+      "n72_single_face_6_over_q2_85dps": "2.983743273629493335975035389989217791089144381971083858091165330465646891738172599734",
+      "n72_shared_24face_144_over_q2_85dps": "71.60983856710784006340084935974122698613946516730601259418796793117552540171614239361",
+      "n72_24face_residual": "0e-126",
+      "n65_bulk_gap_Q_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "n32_root_flip_defect": "0e-129",
+      "n65_a_over_xi_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "n22_stretch_slot_m0_85dps": "0.1342871811954114550862195253865394734440607299624521851343076730512828687228813490610",
+      "n22_stretch_slot_m1_85dps": "0.1147394585885548857995649064895636104125110711768859717192596478940572477391783161173",
+      "n22_stretch_slot_m2_85dps": "0.09740918804624564259757964700238598259445313142159749340923357558234361308645344791777",
+      "n50_D_Thomas_q0_85dps": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618510"
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "14",
+      "max_rel_diff": "7.62135997723e-119",
+      "worst_key": "n65_bulk_gap_Q",
+      "max_rel_arb_radius": "2.7625143554e-128"
+    },
+    "master_n1_to_n74_ledger": [
+      {
+        "id": "N1",
+        "category": "retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "72",
+        "primary_lean_file": "BraidsAndKnots/N26BorromeanMilnorTrialityBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N2",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N1"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "47",
+        "primary_lean_file": "Core/FeffermanLorentzianHorizonEntropy.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N3",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N1"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "20",
+        "primary_lean_file": "Confinement/TPlusChargedCurrentElement.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N4",
+        "category": "retired",
+        "rank": "4",
+        "deps": [
+          "N12",
+          "N26",
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "15",
+        "primary_lean_file": "BraidsAndKnots/Weaving/Gen/N4/Open0.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N5",
+        "category": "active_counted",
+        "rank": "2",
+        "deps": [
+          "N1",
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "54",
+        "primary_lean_file": "BraidsAndKnots/N26BorromeanMilnorTrialityBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N6",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N5"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      },
+      {
+        "id": "N7",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N5"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      },
+      {
+        "id": "N8",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N5"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "8",
+        "primary_lean_file": "PreTranscription/PostLandingNTableClosures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N9",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N26",
+          "N71"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "5",
+        "primary_lean_file": "MassTheory/InvariantsBeyondMassTrace.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N10",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N26",
+          "N71"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "StandardModel/HadronBondMassTowerAndDiracSquareBridges.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N11",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "StandardModel/HadronBondMassTowerAndDiracSquareBridges.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N12",
+        "category": "identification_uncounted",
+        "rank": "2",
+        "deps": [
+          "N34",
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "38",
+        "primary_lean_file": "BraidsAndKnots/FibreCoamenabilityDischarge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N13",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "11",
+        "primary_lean_file": "Core/NamedChoiceWave2Closures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N14",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "Core/NamedChoiceWave2Closures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N15",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N16",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "StandardModel/HadronBondMassTowerAndDiracSquareBridges.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N17",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "4",
+        "primary_lean_file": "MassTheory/SlotLogTiedFugacity.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N18",
+        "category": "active_counted",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "43",
+        "primary_lean_file": "BraidsAndKnots/LeptonSlotRestartIndependence.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N19",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "StandardModel/HadronBondMassTowerAndDiracSquareBridges.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N20",
+        "category": "active_counted",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "18",
+        "primary_lean_file": "MassTheory/CentreAveragingRing.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N21",
+        "category": "retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N21"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "Nuclear/HydrogenFlavourSplit.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N22",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N18",
+          "N20"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      },
+      {
+        "id": "N23",
+        "category": "retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N23"
+        ],
+        "lean_file_count": "6",
+        "primary_lean_file": "Nuclear/N44AndN69AlgebraicClosures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N24",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "12",
+        "primary_lean_file": "BraidsAndKnots/LeptonSlotRestartIndependence.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N25",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N20"
+        ],
+        "transitive_roots": [
+          "N18"
+        ],
+        "lean_file_count": "7",
+        "primary_lean_file": "MassTheory/CentreAveragingRing.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N26",
+        "category": "identification_uncounted",
+        "rank": "1",
+        "deps": [
+          "N1"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "39",
+        "primary_lean_file": "BraidsAndKnots/N26BorromeanMilnorTrialityBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N27",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N28"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "Gravity/PalatiniFrameVariation.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N28",
+        "category": "active_counted",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "40",
+        "primary_lean_file": "Core/GenericGravityPlanckAndCosmologyPullback.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N29",
+        "category": "retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N29"
+        ],
+        "lean_file_count": "5",
+        "primary_lean_file": "Core/ChargeStepRootGauge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N30",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "16",
+        "primary_lean_file": "EightfoldWay/Sl3QuadraticCasimir.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N31",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "MassTheory/AnnularLabelStrandCount.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N32",
+        "category": "convention_uncounted",
+        "rank": "4",
+        "deps": [
+          "N26",
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "60",
+        "primary_lean_file": "BraidsAndKnots/N26BorromeanMilnorTrialityBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N33",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N26",
+          "N34"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "10",
+        "primary_lean_file": "Core/NamedChoiceWave2Closures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N34",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "51",
+        "primary_lean_file": "BraidsAndKnots/ColourRankThreeHecke.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N35",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "5",
+        "primary_lean_file": "MassTheory/MTower/SlotExclusionLevels.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N36",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "6",
+        "primary_lean_file": "StandardModel/FNTableMasterCrossRowDependencyBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N37",
+        "category": "convention_uncounted",
+        "rank": "3",
+        "deps": [
+          "N26",
+          "N34",
+          "N36"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "14",
+        "primary_lean_file": "BraidsAndKnots/N26BorromeanMilnorTrialityBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N38",
+        "category": "retired",
+        "rank": "4",
+        "deps": [
+          "N26",
+          "N34",
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      },
+      {
+        "id": "N39",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      },
+      {
+        "id": "N40",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N34"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "6",
+        "primary_lean_file": "StandardModel/BringCurveCKMClosure.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N41",
+        "category": "retired",
+        "rank": "4",
+        "deps": [
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "StandardModel/MatterHalfFromParity.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N42",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N12",
+          "N34",
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "8",
+        "primary_lean_file": "StandardModel/HiggsPrefactorDecomposition.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N43",
+        "category": "active_counted",
+        "rank": "3",
+        "deps": [
+          "N18",
+          "N34",
+          "N47",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "43",
+        "primary_lean_file": "Core/NamedChoiceWave2Closures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N44",
+        "category": "active_counted",
+        "rank": "2",
+        "deps": [
+          "N13",
+          "N18"
+        ],
+        "transitive_roots": [
+          "N18",
+          "N46"
+        ],
+        "lean_file_count": "32",
+        "primary_lean_file": "Core/GenericStrandPullbackFoundations.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N45",
+        "category": "convention_uncounted",
+        "rank": "4",
+        "deps": [
+          "N13",
+          "N37"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "6",
+        "primary_lean_file": "Core/NamedChoiceWave2Closures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N46",
+        "category": "retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "31",
+        "primary_lean_file": "BraidsAndKnots/ColourRankThreeHecke.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N47",
+        "category": "active_counted",
+        "rank": "1",
+        "deps": [
+          "N46",
+          "N48"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "30",
+        "primary_lean_file": "Core/NamedChoiceWave2Closures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N48",
+        "category": "active_counted",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N48"
+        ],
+        "lean_file_count": "9",
+        "primary_lean_file": "Nuclear/BorromeanPointReflection.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N49",
+        "category": "retired",
+        "rank": "2",
+        "deps": [
+          "N47"
+        ],
+        "transitive_roots": [
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N50",
+        "category": "retired",
+        "rank": "4",
+        "deps": [
+          "N43",
+          "N47"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "8",
+        "primary_lean_file": "Nuclear/N43N44N47AetherRingAndSpinOrbitUnificationBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N51",
+        "category": "retired",
+        "rank": "5",
+        "deps": [
+          "N43",
+          "N50"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "Nuclear/N43RmfKenyonReebSpinOrbitBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N52",
+        "category": "retired",
+        "rank": "4",
+        "deps": [
+          "N43",
+          "N47"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "Nuclear/N52StrutinskyArefSensitivityAndEliminationBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N53",
+        "category": "retired",
+        "rank": "5",
+        "deps": [
+          "N52"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      },
+      {
+        "id": "N54",
+        "category": "retired",
+        "rank": "6",
+        "deps": [
+          "N51"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46",
+          "N48"
+        ],
+        "lean_file_count": "2",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N63",
+        "category": "retired",
+        "rank": "4",
+        "deps": [
+          "N34",
+          "N37",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "8",
+        "primary_lean_file": "StandardModel/F18N63HeavyDoubletDecouplingAndPalatiniXiBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N64",
+        "category": "active_counted",
+        "rank": "2",
+        "deps": [
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "65",
+        "primary_lean_file": "Gravity/N28F26BlackHoleThermoKssAndAreaSpectrumBridge.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N65",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "8",
+        "primary_lean_file": "StandardModel/BringS5HyperplaneSchurQuadraticIsotropyN64.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N66",
+        "category": "retired",
+        "rank": "5",
+        "deps": [
+          "N18",
+          "N32",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N18",
+          "N46"
+        ],
+        "lean_file_count": "13",
+        "primary_lean_file": "PreTranscription/T2N66ThermalCircleWall.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N67",
+        "category": "retired",
+        "rank": "3",
+        "deps": [
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1"
+        ],
+        "lean_file_count": "4",
+        "primary_lean_file": "StandardModel/ConstituentStrandFibreGrowthAndFatComplex.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N68",
+        "category": "retired",
+        "rank": "1",
+        "deps": [
+          "N46"
+        ],
+        "transitive_roots": [
+          "N46"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "BraidsAndKnots/HeckeSelfBraidingIndecomposable.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N69",
+        "category": "active_counted",
+        "rank": "2",
+        "deps": [
+          "N1",
+          "N23",
+          "N26"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N23"
+        ],
+        "lean_file_count": "5",
+        "primary_lean_file": "Nuclear/N44AndN69AlgebraicClosures.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N70",
+        "category": "retired",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N70"
+        ],
+        "lean_file_count": "34",
+        "primary_lean_file": "StandardModel/AllElevenHardRootAndFrontierAttacksCapstone.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N71",
+        "category": "active_counted",
+        "rank": "2",
+        "deps": [
+          "N26",
+          "N34"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "StandardModel/N71FlavourDoubletAndCrossingLock.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N72",
+        "category": "identification_uncounted",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N72"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      },
+      {
+        "id": "N73",
+        "category": "active_counted",
+        "rank": "3",
+        "deps": [
+          "N12",
+          "N64"
+        ],
+        "transitive_roots": [
+          "N1",
+          "N46"
+        ],
+        "lean_file_count": "3",
+        "primary_lean_file": "Core/GenericGravityPlanckAndCosmologyPullback.lean",
+        "closed_in_this_pr": "0"
+      },
+      {
+        "id": "N74",
+        "category": "identification_uncounted",
+        "rank": "0",
+        "deps": [],
+        "transitive_roots": [
+          "N74"
+        ],
+        "lean_file_count": "1",
+        "primary_lean_file": "StandardModel/NTableCompleteDependencyDAGAndRemainingClosureBridge.lean",
+        "closed_in_this_pr": "1"
+      }
+    ],
+    "comparison_boundary_literature": [
+      {
+        "ref": "Bring, E. S. (1786); Klein, F. (1884), Lectures on the Icosahedron; Weber, M. (2005), J. Reine Angew. Math.",
+        "role": "Bring's genus-4 hyperbolic surface {5,4} tessellation (V=30, E=60, F=24, Aut=S_5)"
+      },
+      {
+        "ref": "Jones, V. F. R. (1987), Ann. Math. 126, 335; Ocneanu, A. (1988)",
+        "role": "Hecke algebra H_n(q) and Ocneanu-Jones Markov trace (N13, N46, N69)"
+      },
+      {
+        "ref": "Georgi, H., & Glashow, S. L. (1974), Phys. Rev. Lett. 32, 438",
+        "role": "SU(5) Lambda(5) exterior-algebra multiplet & unique slot-charge assignment (N34, N37, N38)"
+      },
+      {
+        "ref": "Nielsen, H. B., & Ninomiya, M. (1981), Nucl. Phys. B 185, 20",
+        "role": "Lattice fermion doubling no-go and domain-wall/overlap mechanism (N64, N66)"
+      },
+      {
+        "ref": "Cheeger, J., Muller, W., & Schrader, R. (1984), Comm. Math. Phys. 92, 405; Freudenthal, H. (1942)",
+        "role": "Uniformly fat periodic simplicial complexes and Kuhn triangulation (N64, N67)"
+      },
+      {
+        "ref": "Mayer, M. G. (1949), Phys. Rev. 75, 1969; Haxel, O., Jensen, J. H. D., & Suess, H. E. (1949), Phys. Rev. 75, 1766",
+        "role": "Nuclear spin-orbit magic numbers 2, 8, 20, 28, 50, 82, 126 (N43, N50)"
+      },
+      {
+        "ref": "Lipkin, H. J. (1960), Ann. Phys. 9, 272; Nogami, Y. (1964), Phys. Rev. 134, B313",
+        "role": "Number-projected BCS pairing gaps and removal of empirical cap (N52, N53)"
+      },
+      {
+        "ref": "Turaev, V. G., & Viro, O. Y. (1992), Topology 31, 865",
+        "role": "State-sum 3-manifold / simplicial cell gluing weights (N44)"
+      },
+      {
+        "ref": "Kahn, A. B. (1962), Commun. ACM 5, 558; Tarjan, R. (1972), SIAM J. Comput. 1, 146",
+        "role": "Directed acyclic graph topological rank & transitive-closure reduction to minimal roots"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(MP_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

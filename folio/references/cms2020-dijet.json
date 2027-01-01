@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cms2020-dijet",
+  "type": "article-journal",
+  "title": "Search for high mass dijet resonances with a new background prediction method in proton-proton collisions at $\\sqrt{s} = 13$ TeV",
+  "author": [
+    {
+      "family": "CMS Collaboration"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "2020",
+  "issue": "5",
+  "page": "33",
+  "DOI": "10.1007/JHEP05(2020)033",
+  "note": "arXiv:1911.03947 [hep-ex]"
+}

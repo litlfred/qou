@@ -59,26 +59,23 @@ def main():
     B_AME = mpf("2.22452")
 
     B_pred = m_e * VOL_B3 * delta_tr_D
-    # Exact mpf kept alongside the float: `float(...)` cut this to 17
-    # digits before it reached the witness, while every existing use of
-    # the float below is unchanged (bean qou-p77d).
+    from decimal import Decimal
     err_pct_exact_mpf = fabs(B_pred - B_AME) / B_AME * 100
-    err_pct = float(err_pct_exact_mpf)
-    err_ppm = err_pct * 1e4
+    err_ppm_mpf = err_pct_exact_mpf * mpf("1e4")
 
     print("=" * 70)
     print("BINDING ENDOMORPHISM (deuteron): B = m_e × Vol(B₃) × Δtr")
     print("=" * 70)
     print()
-    print(f"m_e (CAL-1)         = {float(m_e):.10f} MeV")
-    print(f"Vol(B₃) = 8G        = {float(VOL_B3):.10f}  (Borromean, proved)")
-    print(f"Δtr(D) (SDP H₆)     = {float(delta_tr_D):.10f}")
+    print(f"m_e (CAL-1)         = {mp.nstr(m_e, 12)} MeV")
+    print(f"Vol(B₃) = 8G        = {mp.nstr(VOL_B3, 12)}  (Borromean, proved)")
+    print(f"Δtr(D) (SDP H₆)     = {mp.nstr(delta_tr_D, 12)}")
     print()
     print(f"B(D) = m_e × Vol(B₃) × Δtr")
-    print(f"     = {float(m_e):.6f} × {float(VOL_B3):.6f} × {float(delta_tr_D):.6f}")
-    print(f"     = {float(B_pred):.6f} MeV")
-    print(f"AME    {float(B_AME):.6f} MeV")
-    print(f"err  = {err_pct:+.2f}% = {err_ppm:.0f} ppm")
+    print(f"     = {mp.nstr(m_e, 8)} × {mp.nstr(VOL_B3, 8)} × {mp.nstr(delta_tr_D, 8)}")
+    print(f"     = {mp.nstr(B_pred, 8)} MeV")
+    print(f"AME    {mp.nstr(B_AME, 8)} MeV")
+    print(f"err  = {Decimal(mp.nstr(err_pct_exact_mpf, 30)):+.2f}% = {Decimal(mp.nstr(err_ppm_mpf, 30)):.0f} ppm")
     print()
     print("Zero free parameters. m_e is CAL-1, 8G is the Borromean")
     print("knot complement volume (proved knot invariant), Δtr is")
@@ -86,14 +83,14 @@ def main():
 
     wb.set_description(
         "Deuteron binding from mass-endomorphism analogy: "
-        f"B = m_e × Vol(B₃) × Δtr = {float(B_pred):.4f} MeV vs AME "
-        f"{float(B_AME):.4f} ({err_pct:+.2f}%). Zero free parameters."
+        f"B = m_e × Vol(B₃) × Δtr = {Decimal(mp.nstr(B_pred, 30)):.4f} MeV vs AME "
+        f"{Decimal(mp.nstr(B_AME, 30)):.4f} ({Decimal(mp.nstr(err_pct_exact_mpf, 30)):+.2f}%). Zero free parameters."
     )
     wb.add_data("inputs", {
-        "m_e_MeV": str(float(m_e)),
-        "Vol_B3": str(float(VOL_B3)),
+        "m_e_MeV": mp.nstr(m_e, 11),
+        "Vol_B3": mp.nstr(VOL_B3, 16),
         "Vol_B3_exact": "8 × catalan",
-        "delta_tr_D": str(float(delta_tr_D)),
+        "delta_tr_D": mp.nstr(delta_tr_D, 16),
         "binding_link": "Hopf (SDP registry); volume scale from Vol(B₃)",
     })
     wb.add_data("prediction", {

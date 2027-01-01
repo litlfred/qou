@@ -24,6 +24,9 @@ the formula closes within numerical precision at h^6.
 
 Status: EXPLORATORY.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -61,7 +64,7 @@ G_CATALAN = mp.catalan
 VOL_B3 = 8 * G_CATALAN
 
 M_W_GEV = mpf("80.379")
-M_Z_GEV = mpf("91.1876")
+M_Z_GEV = mpf(_NI.str("M_Z_GEV_PDG2024"))
 M_H_GEV = mpf("125.10")
 
 

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T14:07:49.621867+00:00",
-  "commitSha": "0878e35848247b7f0b5195c5082a212c88c774d9",
+  "computedAt": "2026-12-30T20:04:34.857664+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "orbit_sum_K7_matches_closed_form",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 44,
   "computation": "cyclotomic-depth3-dimension-pslq",
   "scriptFile": "cyclotomic_depth3_dimension_pslq.py",
-  "scriptHash": "892b7bf9d95f",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "68f4f0dcddee",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -50,7 +51,7 @@
     "reproduce": "python3 -u computations/cyclotomic_depth3_dimension_pslq.py"
   },
   "description": "PSLQ certification at 50 dps that the genuinely-new depth-3 content over Q(zeta_K) for prime K has Borel-rank-saturated dimension (K-3)/2. Verified at K = 5 (dim 1, reproduces PR #634 round 12) and K = 7 (dim 2 — two antisymmetric generators Y_1, Y_2 certified mutually independent and independent of {zeta(3), pi^3} up to coefficient norm 1e8).",
-  "timestamp": "2026-08-30T14:07:49.431080+00:00",
+  "timestamp": "2026-12-30T20:04:34.782652+00:00",
   "precision_decimal_digits": 70,
   "K_5": {
     "borel_rank": 2,
@@ -72,5 +73,7 @@
     "pslq_Y1_vs_Y2_zeta3_pi3": "NONE FOUND",
     "saturated": true
   },
-  "conclusion": "Dimension synthesis (Theorem D) numerically certified at K = 5 and K = 7. Saturated to Borel-predicted (K - 3) / 2 in both cases."
+  "conclusion": "Dimension synthesis (Theorem D) numerically certified at K = 5 and K = 7. Saturated to Borel-predicted (K - 3) / 2 in both cases.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "70-dps PSLQ Borel-rank dimension test on cyclotomic depth-3 polylogarithms; never reads q0"
 }

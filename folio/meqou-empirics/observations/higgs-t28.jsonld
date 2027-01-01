@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/conj-higgs-t28",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:higgs-t28",
+  "kind": "conjecture",
+  "title": "$T(2,8)$ as the mass word of the Higgs, the link spanning three exceptional divisors",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus",
+    "papers/meqou-standard-model/blocks/def-confined-particle",
+    "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link",
+    "papers/meqou-standard-model/blocks/rem-fermion-boson-weight",
+    "papers/meqou-standard-model/blocks/def-borromean-quark"
+  ],
+  "tags": [
+    "tier:E",
+    "higgs",
+    "boson",
+    "torus-link",
+    "exceptional-divisor",
+    "mass-mechanism",
+    "scalar",
+    "genus-3"
+  ],
+  "leanRef": "qou:QOU.HiggsT28.HiggsAsT28",
+  "text": "higgs-t28.md",
+  "leanSource": "higgs-t28.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-confinement-frobenius-reciprocity-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-frobenius-reciprocity-interpretation",
+  "kind": "remark",
+  "title": "Master formula: ingredients, corollaries, computational protocol",
+  "uses": [
+    "papers/meqou-standard-model/blocks/ident-confinement-frobenius-reciprocity",
+    "papers/meqou-standard-model/blocks/conj-knot-factor-frobenius-pairing",
+    "papers/meqou-foundations/blocks/rem-yekutieli-stokes",
+    "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/ident-confinement-frobenius-reciprocity",
+  "tags": [
+    "frobenius-pairing",
+    "lp-duality",
+    "shadow-price",
+    "bound-state",
+    "axial-coupling",
+    "computational-protocol"
+  ],
+  "text": "confinement-frobenius-reciprocity-interpretation.md",
+  "provenance": "authored"
+}

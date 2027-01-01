@@ -27,5 +27,9 @@
   },
   "URL": "https://doi.org/10.1016/j.nuclphysb.2003.07.013",
   "DOI": "10.1016/j.nuclphysb.2003.07.013",
-  "note": "arXiv:hep-ph/0304220. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  "note": "arXiv:hep-ph/0304220; published in Nuclear Physics B 669(1-2) (2003), 128-158 (DOI 10.1016/j.nuclphysb.2003.07.013). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md).",
+  "volume": "669",
+  "issue": "1-2",
+  "page": "128-158",
+  "publisher": "Elsevier"
 }

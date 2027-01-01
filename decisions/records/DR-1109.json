@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L14",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L14"
+      "ref": "folio/meqou-foundations/introduction/intro-named-choices.md#L14",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/meqou-foundations/introduction/intro-named-choices.md#L14"
     }
   ],
   "history": [
@@ -42,7 +42,7 @@
     }
   ],
   "extensions": {
-    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "register": "folio/meqou-foundations/introduction/intro-named-choices.md",
     "order": 9,
     "groupCell": "Gravity",
     "group": "Gravity",
@@ -64,7 +64,7 @@
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L14",
+  "targetLabel": "folio/meqou-foundations/introduction/intro-named-choices.md#L14",
   "tags": {
     "roles": [
       "adjudicator",

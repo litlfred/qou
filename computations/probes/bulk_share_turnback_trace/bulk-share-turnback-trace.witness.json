@@ -1,5 +1,4 @@
 {
- "scriptFile": "probe.py",
  "tr_E_at_q0": "0.497290545604916",
  "z_D_at_q0": "0.612688037146465",
  "coulomb": "coulomb_energy_mev default cell",
@@ -117,5 +116,12 @@
   "rms_MeV": "31.24"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-29T08:51:24.737560+00:00",
+ "scriptFile": "probe.py",
+ "scriptHash": "45d2d907b7a7",
+ "commitSha": "9ec1a888f8a02458e91ecd8d23c518e7111674eb",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "durationMs": 0
 }

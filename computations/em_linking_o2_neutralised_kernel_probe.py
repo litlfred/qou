@@ -397,7 +397,10 @@ def main() -> None:
                 "incumbent reproduces the committed bound-only H_coth "
                 "scatter. If it does not, the admissible-family numbers "
                 "below are not comparable to the published contest."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic O2 compact-quotient neutrality kernel analysis; reads no value of q0.",
+    })
 
     print(f"bound mirror pairs re-scored: {len(bound)} "
           f"(A = {A_min} .. {A_max})\n")

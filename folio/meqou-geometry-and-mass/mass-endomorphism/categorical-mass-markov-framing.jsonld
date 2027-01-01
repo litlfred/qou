@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-categorical-mass-markov-framing",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-mass-markov-framing",
+  "kind": "remark",
+  "title": "Framing correction and the modulus in the single-level mass",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov",
+    "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov-framing-invariance",
+    "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
+    "papers/meqou-geometry-and-mass/blocks/thm-mass-of-a-closed-braid"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov",
+  "tags": [
+    "mass",
+    "markov-trace",
+    "framing",
+    "writhe",
+    "markov-moves"
+  ],
+  "text": "categorical-mass-markov-framing.md",
+  "provenance": "authored"
+}

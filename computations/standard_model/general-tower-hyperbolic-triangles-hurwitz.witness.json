@@ -1,0 +1,328 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-31T00:19:28.430333+00:00",
+  "commitSha": "17a23ceb29f0a3ba8f1ff34e3bc1f6589ccd91df",
+  "assertions": [
+    {
+      "name": "sympy_all_10_pillar_t29_identities_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of all 10 Pillar T29 Hurwitz & hyperbolic triangle identities"
+    },
+    {
+      "name": "right_triangle_hyperbolic_pythagorean_residual",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-122",
+      "source": "Exact hyperbolic Pythagorean identity cosh(a) cosh(b) = cosh(c) across all 6 top right-angled (2,q,r) triangles"
+    },
+    {
+      "name": "bring_245_hypotenuse_cosh_equals_sqrt_1_plus_2_over_sqrt5",
+      "computed": "1.23846593041752014e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-122",
+      "source": "Bring (2,4,5) hyperbolic triangle hypotenuse cosh(c) = cot(pi/5) = sqrt(1 + 2/sqrt(5))"
+    },
+    {
+      "name": "bring_g4_order_120_and_hurwitz_efficiency_10_over_21",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Bring's surface |S_5| = 120 = (10/21) * 84*(4-1)"
+    },
+    {
+      "name": "macbeath_first_three_hurwitz_genera_3_7_14",
+      "computed": "24",
+      "expected": "24",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Macbeath PSL(2,q) Hurwitz tower first three genera: g = 3 (q=7), g = 7 (q=8), g = 14 (q=13)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "3.28002857223e-125",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-118",
+      "source": "130-dps FLINT arb vs 125-dps mpmath cross-engine parity across all areas, efficiencies, and side lengths"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 70,
+  "computation": "general-tower-hyperbolic-triangles-hurwitz",
+  "scriptFile": "general_tower_hyperbolic_triangles_hurwitz_probe.py",
+  "scriptHash": "29a82583ef3d",
+  "scriptCommitSha": "17a23ceb29f0a3ba8f1ff34e3bc1f6589ccd91df",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_hyperbolic_triangles_hurwitz_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_hyperbolic_triangles_hurwitz_probe.py"
+  },
+  "mission": "General Tower Pillar T29: Hyperbolic Triangle Groups (p,q,r), Hurwitz 84(g-1) Ceiling, Hurwitz Gaps at g=2,4,5,6, & Bring's g=4 Maximal-Symmetry Surface",
+  "leanFile": "folio/quantum-observable-universe/lean/QOU/BringsSurface/GeneralTowerHyperbolicTriangleGroupsAndHurwitzMaximalSymmetryBridge.lean",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Anchor": "proton",
+  "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "precision": {
+    "flintDps": 130,
+    "mpmathWorkDps": 125,
+    "outputDps": 85,
+    "numericalQuadratureCalls": 0,
+    "maxRelDiffFlintVsMpmath": "3.28002857223e-125",
+    "maxFlintRelRad": "9.18352287124e-130",
+    "maxHyperbolicPythagoreanResid": "0",
+    "bringCotPi5AlgErr": "1.23846593042e-130"
+  },
+  "sympyExactChecks": {
+    "count": 10,
+    "allZero": true,
+    "identities": {
+      "sym_1_top6_triangle_excesses": "0",
+      "sym_2_exhaustive_top3_unique_le_50": "0",
+      "sym_3_riemann_hurwitz_census_g2_to_g14": "0",
+      "sym_4_bring_hurwitz_efficiency_10_over_21": "0",
+      "sym_5_macbeath_psl2_168_divisibility": "0",
+      "sym_6_psl2_hurwitz_gap_g2_g4_g5_g6": "0",
+      "sym_7_bring_gauss_bonnet_tiling_120_domains": "0",
+      "sym_8_klein_macbeath_triplet_psl2_orders": "0",
+      "sym_9_bring_245_cot_sq_pi_over_5_algebraic": "0",
+      "sym_10_right_triangle_hyperbolic_pythagorean": "0"
+    }
+  },
+  "top6_hyperbolic_triangle_ladder": [
+    {
+      "signature": "(2,3,7)",
+      "excess_exact": "1/42",
+      "automorphism_slope_per_gm1": 84,
+      "triangle_area_85dps": "0.07479982508547126758244389007808340200469450950893109097559391886447181919729069044352",
+      "orbifold_domain_area_85dps": "0.1495996501709425351648877801561668040093890190178621819511878377289436383945813808870",
+      "hypotenuse_c_85dps": "0.6206717375563858716351334893386536211852628648764419339766391533170065555322449076634",
+      "leg_a_85dps": "0.5452748317535430872304474502506687240860822234441927195243470668970461351932335821400",
+      "leg_b_85dps": "0.2831281533676573761665922036684044371982864970956588643451849412981973472970777798346",
+      "description": "Hurwitz ceiling (Klein g=3, Fricke-Macbeath g=7, triplet g=14)"
+    },
+    {
+      "signature": "(2,3,8)",
+      "excess_exact": "1/24",
+      "automorphism_slope_per_gm1": 48,
+      "triangle_area_85dps": "0.1308996938995747182692768076366459535082153916406294092072893580128256835952587082762",
+      "orbifold_domain_area_85dps": "0.2617993877991494365385536152732919070164307832812588184145787160256513671905174165523",
+      "hypotenuse_c_85dps": "0.8607063041637805403647035664068364303467233443068215834711115538261332368191846981835",
+      "leg_a_85dps": "0.7642854597404990806362280923968366966443416481179270623864994814012279844043785489278",
+      "leg_b_85dps": "0.3635199196752573546379513904110981398109009605665172194070939300722426436881736966080",
+      "description": "Second maximal family (Bolza g=2 |G|=48, g=5 |G|=192)"
+    },
+    {
+      "signature": "(2,4,5)",
+      "excess_exact": "1/20",
+      "automorphism_slope_per_gm1": 40,
+      "triangle_area_85dps": "0.1570796326794896619231321691639751442098584699687552910487472296153908203143104499314",
+      "orbifold_domain_area_85dps": "0.3141592653589793238462643383279502884197169399375105820974944592307816406286208998628",
+      "hypotenuse_c_85dps": "0.8424820814620074591113809411497112153101935716837554311052880479377455980529384885754",
+      "leg_a_85dps": "0.6268696629061778141444633762119364014776097856510327417726257886647326726567837692900",
+      "leg_b_85dps": "0.5306375309525178260165094581067867429033927494693168481986051407564304308558210280777",
+      "description": "Third maximal family -- Bring's surface (g=4 |S_5|=120)"
+    },
+    {
+      "signature": "(2,3,9)",
+      "excess_exact": "1/18",
+      "automorphism_slope_per_gm1": 36,
+      "triangle_area_85dps": "0.1745329251994329576923690768488612713442871888541725456097191440171009114603449443682",
+      "orbifold_domain_area_85dps": "0.3490658503988659153847381536977225426885743777083450912194382880342018229206898887364",
+      "hypotenuse_c_85dps": "1.035886138342373590378059230572855443719685425233908835658434599441692618010767963407",
+      "leg_a_85dps": "0.9275385676595436656116844820419284643601151014049410309778682250433137391937427510589",
+      "leg_b_85dps": "0.4095954984883568704226548667555007425002723887879866131486509253224674301883587693555",
+      "description": "Fourth maximal family (|G| = 36(g-1))"
+    },
+    {
+      "signature": "(2,3,10)",
+      "excess_exact": "1/15",
+      "automorphism_slope_per_gm1": 30,
+      "triangle_area_85dps": "0.2094395102393195492308428922186335256131446266250070547316629728205210937524139332419",
+      "orbifold_domain_area_85dps": "0.4188790204786390984616857844372670512262892532500141094633259456410421875048278664837",
+      "hypotenuse_c_85dps": "1.177332027077908733273416285031691254201428213580915483543214829597010611182945859242",
+      "leg_a_85dps": "1.061275061905035652033018916213573485806785498938633696397210281512860861711642056155",
+      "leg_b_85dps": "0.4395896404339777805300703807906633750119730404501699644519607538614495843146969776831",
+      "description": "Fifth maximal family (maximal g=6 surface |G|=150)"
+    },
+    {
+      "signature": "(2,4,6)",
+      "excess_exact": "1/12",
+      "automorphism_slope_per_gm1": 24,
+      "triangle_area_85dps": "0.2617993877991494365385536152732919070164307832812588184145787160256513671905174165523",
+      "orbifold_domain_area_85dps": "0.5235987755982988730771072305465838140328615665625176368291574320513027343810348331047",
+      "hypotenuse_c_85dps": "1.146215834780588843900393655674007715810934120007855123802508222415673927861928286742",
+      "leg_a_85dps": "0.8813735870195430252326093249797923090281603282616354107532956086533771842220260878337",
+      "leg_b_85dps": "0.6584789484624083543125231736539842220134909857337582398842361284602300927082219880371",
+      "description": "Sixth maximal family (|G| = 24(g-1))"
+    }
+  ],
+  "low_genus_maximal_symmetry_census_g2_to_g14": [
+    {
+      "genus_g": 2,
+      "surface": "Bolza surface",
+      "signature": "(2,3,8)",
+      "automorphism_order": 48,
+      "hurwitz_ceiling_84_gm1": 84,
+      "is_hurwitz": false,
+      "hurwitz_efficiency_exact": "4/7",
+      "hurwitz_efficiency_85dps": "0.5714285714285714285714285714285714285714285714285714285714285714285714285714285714286",
+      "hyperbolic_area_85dps": "12.56637061435917295385057353311801153678867759750042328389977836923126562514483599451",
+      "orbifold_area_85dps": "0.2617993877991494365385536152732919070164307832812588184145787160256513671905174165523",
+      "triangle_tiling_count": 96
+    },
+    {
+      "genus_g": 3,
+      "surface": "Klein quartic",
+      "signature": "(2,3,7)",
+      "automorphism_order": 168,
+      "hurwitz_ceiling_84_gm1": 168,
+      "is_hurwitz": true,
+      "hurwitz_efficiency_exact": "1",
+      "hurwitz_efficiency_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hyperbolic_area_85dps": "25.13274122871834590770114706623602307357735519500084656779955673846253125028967198902",
+      "orbifold_area_85dps": "0.1495996501709425351648877801561668040093890190178621819511878377289436383945813808870",
+      "triangle_tiling_count": 336
+    },
+    {
+      "genus_g": 4,
+      "surface": "Bring's surface",
+      "signature": "(2,4,5)",
+      "automorphism_order": 120,
+      "hurwitz_ceiling_84_gm1": 252,
+      "is_hurwitz": false,
+      "hurwitz_efficiency_exact": "10/21",
+      "hurwitz_efficiency_85dps": "0.4761904761904761904761904761904761904761904761904761904761904761904761904761904761905",
+      "hyperbolic_area_85dps": "37.69911184307751886155172059935403461036603279250126985169933510769379687543450798354",
+      "orbifold_area_85dps": "0.3141592653589793238462643383279502884197169399375105820974944592307816406286208998628",
+      "triangle_tiling_count": 240
+    },
+    {
+      "genus_g": 5,
+      "surface": "Maximal g=5 surface",
+      "signature": "(2,3,8)",
+      "automorphism_order": 192,
+      "hurwitz_ceiling_84_gm1": 336,
+      "is_hurwitz": false,
+      "hurwitz_efficiency_exact": "4/7",
+      "hurwitz_efficiency_85dps": "0.5714285714285714285714285714285714285714285714285714285714285714285714285714285714286",
+      "hyperbolic_area_85dps": "50.26548245743669181540229413247204614715471039000169313559911347692506250057934397805",
+      "orbifold_area_85dps": "0.2617993877991494365385536152732919070164307832812588184145787160256513671905174165523",
+      "triangle_tiling_count": 384
+    },
+    {
+      "genus_g": 6,
+      "surface": "Maximal g=6 surface",
+      "signature": "(2,3,10)",
+      "automorphism_order": 150,
+      "hurwitz_ceiling_84_gm1": 420,
+      "is_hurwitz": false,
+      "hurwitz_efficiency_exact": "5/14",
+      "hurwitz_efficiency_85dps": "0.3571428571428571428571428571428571428571428571428571428571428571428571428571428571429",
+      "hyperbolic_area_85dps": "62.83185307179586476925286766559005768394338798750211641949889184615632812572417997256",
+      "orbifold_area_85dps": "0.4188790204786390984616857844372670512262892532500141094633259456410421875048278664837",
+      "triangle_tiling_count": 300
+    },
+    {
+      "genus_g": 7,
+      "surface": "Fricke-Macbeath surface",
+      "signature": "(2,3,7)",
+      "automorphism_order": 504,
+      "hurwitz_ceiling_84_gm1": 504,
+      "is_hurwitz": true,
+      "hurwitz_efficiency_exact": "1",
+      "hurwitz_efficiency_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hyperbolic_area_85dps": "75.39822368615503772310344119870806922073206558500253970339867021538759375086901596707",
+      "orbifold_area_85dps": "0.1495996501709425351648877801561668040093890190178621819511878377289436383945813808870",
+      "triangle_tiling_count": 1008
+    },
+    {
+      "genus_g": 14,
+      "surface": "First Hurwitz triplet (PSL(2,13))",
+      "signature": "(2,3,7)",
+      "automorphism_order": 1092,
+      "hurwitz_ceiling_84_gm1": 1092,
+      "is_hurwitz": true,
+      "hurwitz_efficiency_exact": "1",
+      "hurwitz_efficiency_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hyperbolic_area_85dps": "163.3628179866692484000574559305341499782528087675055026906971188000064531268828679287",
+      "orbifold_area_85dps": "0.1495996501709425351648877801561668040093890190178621819511878377289436383945813808870",
+      "triangle_tiling_count": 2184
+    }
+  ],
+  "macbeath_psl2_hurwitz_tower": [
+    {
+      "q": 7,
+      "PSL2_q_order": 168,
+      "hurwitz_genus_g": 3,
+      "mod_7": 0
+    },
+    {
+      "q": 8,
+      "PSL2_q_order": 504,
+      "hurwitz_genus_g": 7,
+      "mod_7": 1
+    },
+    {
+      "q": 13,
+      "PSL2_q_order": 1092,
+      "hurwitz_genus_g": 14,
+      "mod_7": 6
+    },
+    {
+      "q": 27,
+      "PSL2_q_order": 9828,
+      "hurwitz_genus_g": 118,
+      "mod_7": 6
+    },
+    {
+      "q": 29,
+      "PSL2_q_order": 12180,
+      "hurwitz_genus_g": 146,
+      "mod_7": 1
+    },
+    {
+      "q": 41,
+      "PSL2_q_order": 34440,
+      "hurwitz_genus_g": 411,
+      "mod_7": 6
+    },
+    {
+      "q": 43,
+      "PSL2_q_order": 39732,
+      "hurwitz_genus_g": 474,
+      "mod_7": 1
+    }
+  ],
+  "honestQuarantine": {
+    "fake_retirements": 0,
+    "finite_group_classification_boundary": "Unconditional Hurwitz (2,3,7) #1 optimality, Bring (2,4,5) #3 optimality, exact Riemann-Hurwitz arithmetic across g = 2..14, and PSL(2, q) Macbeath 168-divisibility plus PSL(2, q) gap exclusion at g = 2, 4, 5, 6 are proved in pure Stage-T2 Lean. The full finite-group classification ruling out all non-PSL(2, q) (2,3,7) quotients of orders 84, 252, 336, 420 (Conder 1990; Breuer 2000) and the uniqueness of Bring's surface among all genus-4 curves of order >= 120 (Wiman 1895; Kuribayashi-Kimura 1990) are honestly quarantined as external finite-group classification results (fake_retirements = 0)."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
