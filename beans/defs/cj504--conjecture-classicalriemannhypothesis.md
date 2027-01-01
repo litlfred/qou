@@ -8,8 +8,8 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-29T10:24:31Z
-parent: qou-4fqg
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spm1
 ---
 
 §3b conjecture-class Lean carrier `instance : ClassicalRiemannHypothesis := sorry` at folio/quantum-observable-universe/lean/QOU/BraidKnot/ClassicalRiemannHypothesis.lean:43. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: famous-open (aspirational §3b encoding). Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.
@@ -29,3 +29,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
 The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm1` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

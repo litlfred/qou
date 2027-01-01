@@ -8,8 +8,8 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-28T14:27:46Z
-parent: qou-m9o4
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spm2
 ---
 
 §3b conjecture-class Lean carrier `instance : q_gl_classical_limit := sorry` at folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/q_gl_classical_limit.lean:50. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.
@@ -73,3 +73,7 @@ The owner approved the card. litlfred/qou#21274 is open, ready and with the merg
 
 ## 2026-12-28 14:28Z
 litlfred/qou#21274 merged. The bean stays open for the rest of the work.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm2` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

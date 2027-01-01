@@ -5,9 +5,9 @@ title: 'Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-pro
 status: todo
 type: task
 priority: normal
-parent: qou-spz0
+parent: qou-spm2
 created_at: 2026-12-08T20:06:35Z
-updated_at: 2026-12-22T17:22:39Z
+updated_at: 2027-01-01T05:22:00Z
 targets:
     - 'conj:three-phase-balmer-cutoff'
 ---
@@ -41,3 +41,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
 Stays open. Missing: a solved Fefferman-gravity and quantum-stress balance that yields the rebound radius. The redshift lever is already on main.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm2` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

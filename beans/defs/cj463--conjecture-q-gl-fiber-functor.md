@@ -8,8 +8,8 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T03:26:12Z
-parent: qou-m9o4
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spm2
 ---
 
 §3b conjecture-class Lean carrier `instance : q_gl_fiber_functor := sorry` at folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/q_gl_fiber_functor.lean:39. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.
@@ -46,3 +46,7 @@ Here GL means Geometric Langlands, not GL_N; the blocks are in folio/speculative
 
 ## 2026-12-27 03:26Z
 The corrected statement is merged in litlfred/qou#20367. This bean stays open, because the conjecture is open.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm2` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

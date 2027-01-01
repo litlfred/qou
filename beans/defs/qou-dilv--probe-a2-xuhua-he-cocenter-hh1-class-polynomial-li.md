@@ -2,13 +2,13 @@
 # qou-dilv
 $schema: bean/1.0.0
 title: 'PROBE A2: Xuhua He cocenter -> HH^1 class-polynomial lift'
-status: scrapped
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:20:59Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-01T05:22:00Z
 parent: qou-b1je
 ---
 
@@ -29,3 +29,7 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 ## Pass-2 Consolidation (2027-01-01, Owner Option B)
 
 Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qou-b1je` (P≠NP-in-QOU) per owner Option B (2027-01-01); key technical summary preserved in `b9cj` and `folio/speculative-open-problems/`.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Restored to `todo` and separated out of core `b9cj` into dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*, mirroring `folio/speculative-open-problems/`) per owner directive.

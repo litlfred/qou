@@ -2,12 +2,12 @@
 # qcz14
 $schema: bean/1.0.0
 title: 'q-Collatz on ℤ[q^{±1}]: convergence of domain-stable orbits (the finite Lean gaps are all closed)'
-status: scrapped
+status: todo
 type: epic
 priority: medium
 created_at: 2026-07-25T03:10:00Z
-updated_at: 2027-01-01T05:18:00Z
-parent: b9cj
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spec
 targets:
     - 'conj:q-collatz'
 ---
@@ -86,3 +86,7 @@ Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25
 ## Pass-2 Consolidation (2027-01-01, Owner Option B)
 
 Status set to `scrapped` (preserved/merged into `b9cj`). All 5 finite Lean gaps proved under `QOU/Observations/`; remaining Collatz-level open conjectures deprecated per owner Option B (2027-01-01) with full digest preserved in `b9cj` and `folio/speculative-open-problems/`.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Restored to `todo` and separated out of core `b9cj` into dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*, mirroring `folio/speculative-open-problems/`) per owner directive.

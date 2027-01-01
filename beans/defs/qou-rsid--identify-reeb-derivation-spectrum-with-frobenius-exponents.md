@@ -10,8 +10,8 @@ tags:
     - q-riemann-hypothesis
     - lean-formalisation
 created_at: 2026-12-18T18:00:00Z
-updated_at: 2026-12-27T16:24:45Z
-parent: qou-4fqg
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spm1
 ---
 
 Successor of `qou-qspc` (completed 2026-11-28 via PR #10077), which built the carrier but did not close the identification. Filed 2026-12-18 by fix14 thread f6 (owner's "Fix all 14 (standing rule)" card), because `cor:spectral-half-line` still cited the completed bean for an open hypothesis.
@@ -34,3 +34,7 @@ A sorry-free, ring-first Lean instance (or theorem constructing one) of `HasReeb
 
 ## 2026-12-27 16:25Z
 Gelfond–Schneider is now proved on main (litlfred/qou#20625 merged), so this bean no longer depends on an assumed theorem. Reported by 'Clear stalled milestone items, part 1'.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm1` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

@@ -2,13 +2,13 @@
 # qou-yi7h
 $schema: bean/1.0.0
 title: 'The conjectural step from counting to decision in the QOU P versus NP argument (JetHorizonTransfer.transfer)'
-status: scrapped
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:29:22Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-01T05:22:00Z
 parent: qou-b1je
 ---
 
@@ -49,3 +49,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Pass-2 Consolidation (2027-01-01, Owner Option B)
 
 Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qou-b1je` (P≠NP-in-QOU) per owner Option B (2027-01-01); key technical summary preserved in `b9cj` and `folio/speculative-open-problems/`.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Restored to `todo` and separated out of core `b9cj` into dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*, mirroring `folio/speculative-open-problems/`) per owner directive.

@@ -11,8 +11,8 @@ tags:
     - tier3
     - reorg-2026-10-04
 created_at: 2026-06-25T17:06:54Z
-updated_at: 2026-12-07T16:34:22Z
-parent: qou-rtxm
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spm2
 ---
 
 q_oper_hecke + q_gl_fiber_functor + q_gl_kummer_filtration + q_gl_classical_limit need geometric-Langlands objects absent from Mathlib AND QOU. Research-grade; keystones stay structurally abstracted (honest §3b). Document the gap; do not fake.
@@ -36,3 +36,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
 Applied the recorded recommendation (coordinator relay, 2026-12-07 16:33Z; reversible bookkeeping, no content change). Marked a documented wall: geometric-Langlands objects (q-opers, Bun_G, LocSys) are absent from Mathlib and QOU, and nothing on the current derivation chain reads the q-GL family. Status draft + tag documented-wall; reopen to todo if the q-GL family becomes load-bearing.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm2` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

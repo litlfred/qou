@@ -2,13 +2,13 @@
 # qou-hrom
 $schema: bean/1.0.0
 title: 'NEXT (bridge x new infra): (1) wire MagnitudeTraceCommutator.trace_comp_conjOp -> the bridge''s haltsObserved_of_halts converse-failure (obs=tr_M conjugation-invariant => observed-halting can''t separate conjugate states = the lossy shadow, the ALGEBRAIC reason observable easy/halting hard). (2) The shared descent measure mu on the Skein len-filtration is the JOINT q-Collatz + q-NS wall (regular_and_halts_of_len_orbit_descent); P-vs-NP = same descent + poly rate. Formalize a candidate mu ([2]_q-adic valuation) as the one-missing-lemma for both legs. Honest: don''t conflate q-NS(magnitude) with P-vs-NP(quantifier).'
-status: scrapped
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T15:42:49Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-01T05:22:00Z
 parent: qcz14
 ---
 
@@ -44,3 +44,7 @@ Item (1) is done on main: `haltsObserved_relabel_iff`, `obs_iterate_relabel` and
 ## Pass-2 Consolidation (2027-01-01, Owner Option B)
 
 Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qcz14` (q-Collatz) per owner Option B (2027-01-01); conjecture summary preserved in `b9cj` and `folio/speculative-open-problems/`.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Restored to `todo` and separated out of core `b9cj` into dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*, mirroring `folio/speculative-open-problems/`) per owner directive.

@@ -8,8 +8,8 @@ priority: deferred
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T07:04:17Z
-updated_at: 2027-01-01T05:18:00Z
-parent: qou-frv1
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spm1
 ---
 
 `QOU/Archimedean/HyperbolicVolumeIndependence.lean:39`.
@@ -34,3 +34,7 @@ Untouched by design: algebraic independence of the volumes is an open problem (B
 
 ## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P5-partial: P5 gives Vol of the glued manifold from its own ideal triangulation (IdealPoincarePolyhedron discharged); independence of the triangulation needs Mostow rigidity, not in the library plan. Stays open.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm1` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

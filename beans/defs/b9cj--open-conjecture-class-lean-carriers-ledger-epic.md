@@ -6,7 +6,7 @@ status: in-progress
 type: milestone
 priority: normal
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-01T05:22:00Z
 ---
 
 Ledger of all 23 open §3b conjecture-class Lean carriers (`instance : X := sorry`) across the QOU lean tree. Per AGENTS.md §3b/§1a these are HONEST conjecture placeholders — the `sorry` IS the conjecture, not missing proof; filling with a fabricated instance is an audit-dodge. Beans below track each for status/backing; famous-open encodings (RH/BSD/Collatz/…) are aspirational and NOT action items to 'prove'. Corpus also has ~153 conj: content-block labels (58 already bean-referenced); this epic scopes the open LEAN carriers specifically. One child bean per carrier.
@@ -69,3 +69,7 @@ Preserved before deprecating `qou-b1je` (P≠NP-in-QOU) and `qcz14` (q-Collatz) 
 ### 2. q-Collatz on $\mathbb{Z}[q^{\pm 1}]$ (`qcz14`, 5 conjecture items archived; `qcz15` proved)
 - **Proved on `origin/main` (`636d864766`):** All 5 finite Lean gaps under `QOU/Observations/` (`DomainStableOrbit`, `reaches_of_descent_of_forward`, `qTwoDvd_oddBranch`, `qcollatz_vTwo`) plus `qcz15` (Hecke algebra q-Collatz lift & Markov trace).
 - **Preserved open conjectures:** `cj317` (`QCollatz.lean` §3b conjecture carrier), `qcz6` / `qcz7` (`reaches_cycle` convergence over the domain-stable cone and affine $A\neq 1$ cycle exclusion), `qou-hrom` / `qou-i5so` (shared Skein length-filtration descent measure $\mu$, candidate $[2]_q$-adic valuation, linking q-Collatz halting and q-NS regularity).
+
+## Update (2027-01-01, Owner Speculative Separation)
+
+Per owner refinement (*"move SPECulative out of core QOU"*), `qou-b1je` (P≠NP-in-QOU + `qou-j0kz`), `qcz14` (q-Collatz), `qou-spm1` (RH/q-RH/Vol(4_1) transcendence), and `qou-spm2` (q-Geometric Langlands/Clay walls/speculative paper sections) have been restored to `todo` and moved cleanly out of core `b9cj` into dedicated 8th milestone **`qou-spec`**.

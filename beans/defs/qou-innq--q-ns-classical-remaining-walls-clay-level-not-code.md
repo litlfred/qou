@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-07-24T15:49:33Z
-updated_at: 2026-11-29T10:24:57Z
-parent: qou-a3n3
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-spm2
 targets:
     - 'conj:regularity-breakdown'
     - 'conj:levi-degeneracy'
@@ -65,3 +65,7 @@ Owner ruling: weaken property 3, keep Part A open. Done in Lean on the branch: `
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-spm2` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.

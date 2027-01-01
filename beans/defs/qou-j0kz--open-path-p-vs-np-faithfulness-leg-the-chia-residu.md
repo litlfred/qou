@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T20:37:26Z
-updated_at: 2026-12-15T12:40:00Z
-parent: b9cj
+updated_at: 2027-01-01T05:22:00Z
+parent: qou-b1je
 ---
 
 ## Round 73 Progress (PR #8503)
@@ -26,3 +26,7 @@ Theme: complexity programme (P vs NP, #P, GCT) (card G3, park).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## Moved to Speculative Milestone `qou-spec` (2027-01-01)
+
+Re-parented to `qou-b1je` under dedicated 8th milestone `qou-spec` (*Speculative & Off-Core Open Problems*) per owner directive.
