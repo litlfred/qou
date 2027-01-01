@@ -2,6 +2,7 @@ import CompactQuantumMetrics.OqMatLeibniz
 import CompactQuantumMetrics.OqSL
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import Mathlib.Algebra.Polynomial.Laurent
+import MathlibExt.DualQuasiBialgebra.LinearTensor
 import MathlibExt.DualQuasiBialgebra.OfBialgebra
 import MathlibExt.KoszulPair.QuantumStrand
 
@@ -17,9 +18,9 @@ volume form of degree `k` in the category of comodules.
   satisfy the snake identities (`snakes_two`).
 * `strandForm_coeff`: the coform has the coefficients of `quantumForm`.
 * `strand_exact`: the chain of the form is exact (N2), and its ring grows like a power (N0), over every nonzero algebra.
-* `state_weight`, `no_self_pairing`: the torus acts trivially on a state, so for `k ≥ 3` the strand has no pairing with
-  itself.
-* `strand_noetherAxioms`: N0 and N2 hold for every `k ≥ 3`.
+* `state_weight`, `no_self_pairing`, `pair_state_two`: the torus acts trivially on a state, so for `k ≥ 3` the strand has
+  no pairing with itself, and for `k = 2` a state of two strands uses two different letters.
+* `strand_noetherAxioms`: N0 and N2 hold for every `k ≥ 2`.
 
 No `q`-integer is inverted, `q = 1` and roots of unity are included, and no crossing is used.
 -/
@@ -295,37 +296,54 @@ theorem state_weight (t : Fin n → B) (ht : ∏ i, t i = 1) {m : ℕ} (c : 𝟙
   simp
 
 open LaurentPolynomial in
+/-- A state of a pair of strands has no part at the word `f`, if some letter is not in `f`. -/
+theorem pair_state_coord (c : 𝟙_ (SLCat R q n) ⟶ pow (strand R q n) 1) (f : Fin 2 → Fin n) {b : Fin n} (h0' : b ≠ f 0)
+    (h1' : b ≠ f 1) : (words R q n 1).repr (c.lin (1 : R)) f = 0 := by
+  let w : Fin n → ℤ := Pi.single (f 0) 1 - Pi.single b 1
+  have h := state_weight (B := LaurentPolynomial R) (fun i => T (w i)) (by
+    have : ∀ s : Finset (Fin n), ∏ i ∈ s, (T (w i) : LaurentPolynomial R) = T (∑ i ∈ s, w i) := fun s => by
+      induction s using Finset.cons_induction with
+      | empty => simp
+      | cons a s ha ih => rw [Finset.prod_cons, Finset.sum_cons, ih, T_add]
+    rw [this]
+    simp [w]) c f
+  rw [Fin.prod_univ_two, ← T_add] at h
+  have hw : w (f 0) + w (f 1) ≠ 0 := by
+    have h0 : w (f 0) = 1 := by simp [w, h0'.symm]
+    have h1 : 0 ≤ w (f 1) := by
+      simp only [w, Pi.sub_apply, Pi.single_eq_of_ne h1'.symm, sub_zero, Pi.single_apply]; split_ifs <;> simp
+    omega
+  have h2 := congrArg (fun p : LaurentPolynomial R => p.coeff 0) h
+  simp only [AddMonoidAlgebra.coeff_smul_apply, T, AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, Finsupp.single_apply,
+    ite_eq_right hw, ite_true, smul_eq_mul, _root_.mul_one] at h2
+  exact h2.symm.trans (MulZeroClass.mul_zero _)
+
 /-- **No pair of strands has a state** if there are three letters or more. -/
 theorem pair_state_eq_zero (hn : 3 ≤ n) (c : 𝟙_ (SLCat R q n) ⟶ pow (strand R q n) 1) : c = 0 := by
   have key : ∀ f, (words R q n 1).repr (c.lin (1 : R)) f = 0 := fun f => by
-    obtain ⟨b, hb⟩ : ∃ b : Fin n, b ≠ f 0 ∧ b ≠ f 1 := by
-      have : (({f 0, f 1} : Finset (Fin n))ᶜ).Nonempty := by
-        rw [← Finset.card_pos, Finset.card_compl, Fintype.card_fin]
-        have := Finset.card_le_two (a := f 0) (b := f 1)
-        omega
-      obtain ⟨b, hb⟩ := this
-      exact ⟨b, by simpa [not_or] using hb⟩
-    let w : Fin n → ℤ := Pi.single (f 0) 1 - Pi.single b 1
-    have h := state_weight (B := LaurentPolynomial R) (fun i => T (w i)) (by
-      have : ∀ s : Finset (Fin n), ∏ i ∈ s, (T (w i) : LaurentPolynomial R) = T (∑ i ∈ s, w i) := fun s => by
-        induction s using Finset.cons_induction with
-        | empty => simp
-        | cons a s ha ih => rw [Finset.prod_cons, Finset.sum_cons, ih, T_add]
-      rw [this]
-      simp [w]) c f
-    rw [Fin.prod_univ_two, ← T_add] at h
-    have hw : w (f 0) + w (f 1) ≠ 0 := by
-      have h0 : w (f 0) = 1 := by simp [w, hb.1.symm]
-      have h1 : 0 ≤ w (f 1) := by
-        simp only [w, Pi.sub_apply, Pi.single_eq_of_ne hb.2.symm, sub_zero, Pi.single_apply]; split_ifs <;> simp
+    obtain ⟨b, hb⟩ : (({f 0, f 1} : Finset (Fin n))ᶜ).Nonempty := by
+      rw [← Finset.card_pos, Finset.card_compl, Fintype.card_fin]
+      have := Finset.card_le_two (a := f 0) (b := f 1)
       omega
-    have h2 := congrArg (fun p : LaurentPolynomial R => p.coeff 0) h
-    simp only [AddMonoidAlgebra.coeff_smul_apply, T, AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, Finsupp.single_apply,
-      ite_eq_right hw, ite_true, smul_eq_mul, _root_.mul_one] at h2
-    exact h2.symm.trans (MulZeroClass.mul_zero _)
+    have hb' : b ≠ f 0 ∧ b ≠ f 1 := by simpa [not_or] using hb
+    exact pair_state_coord c f hb'.1 hb'.2
   refine Comod.Hom.ext (LinearMap.ext_ring ?_)
   exact (words R q n 1).repr.injective (Finsupp.ext fun f => (key f).trans (by
     rw [show (0 : 𝟙_ (SLCat R q n) ⟶ pow (strand R q n) 1).lin (1 : R) = 0 from rfl, map_zero]; rfl))
+
+/-- **With two letters**, a state of a pair of strands is a combination of the two words with different letters. -/
+theorem pair_state_two (c : 𝟙_ (SLCat R q 2) ⟶ pow (strand R q 2) 1) : ∃ u v : R, c.lin (1 : R) =
+    u • (Pi.basisFun R (Fin 2) 0 ⊗ₜ[R] Pi.basisFun R (Fin 2) 1) +
+      v • (Pi.basisFun R (Fin 2) 1 ⊗ₜ[R] Pi.basisFun R (Fin 2) 0) := by
+  refine ⟨(words R q 2 1).repr (c.lin (1 : R)) ![0, 1], (words R q 2 1).repr (c.lin (1 : R)) ![1, 0], ?_⟩
+  have hw : ∀ a b : Fin 2, words R q 2 1 ![a, b] = Pi.basisFun R (Fin 2) a ⊗ₜ[R] Pi.basisFun R (Fin 2) b := fun a b => by
+    rw [words_succ, words_zero]; rfl
+  refine ((words R q 2 1).sum_repr (c.lin (1 : R))).symm.trans ?_
+  rw [← (finTwoArrowEquiv (Fin 2)).symm.sum_comp, Fintype.sum_prod_type]
+  simp only [Fin.sum_univ_two, finTwoArrowEquiv_symm_apply]
+  rw [pair_state_coord c ![0, 0] (b := 1) (by simp) (by simp), pair_state_coord c ![1, 1] (b := 0) (by simp) (by simp)]
+  simp only [zero_smul, _root_.zero_add, _root_.add_zero]
+  exact congrArg₂ (· + ·) (congrArg (_ • ·) (hw 0 1)) (congrArg (_ • ·) (hw 1 0))
 
 /-- **The strand has no pairing with itself** if there are three letters or more. -/
 theorem no_self_pairing [Nontrivial R] (hn : 3 ≤ n) (e : strand R q n ⊗ strand R q n ⟶ 𝟙_ (SLCat R q n))
@@ -396,16 +414,6 @@ theorem snake_right_aux (j : Fin 2) : TensorProduct.lid R _ (TensorProduct.map f
 
 end Snake
 
-theorem assoc_inv_lin_apply {H : Type u} [Ring H] [Bialgebra R H] (X Y Z : Comod (ofBialgebra R H))
-    (t : X.carrier ⊗[R] (Y.carrier ⊗[R] Z.carrier)) :
-    (α_ X Y Z).inv.lin t = (TensorProduct.assoc R X.carrier Y.carrier Z.carrier).symm t := by
-  have h := congrArg (fun f => Comod.Hom.lin f ((TensorProduct.assoc R X.carrier Y.carrier Z.carrier).symm t))
-    (α_ X Y Z).hom_inv_id
-  have h1 := Comod.assocEquiv_ofBialgebra X.coaction Y.coaction Z.coaction
-    ((TensorProduct.assoc R X.carrier Y.carrier Z.carrier).symm t)
-  rw [LinearEquiv.apply_symm_apply] at h1
-  exact (congrArg (α_ X Y Z).inv.lin h1).symm.trans h
-
 theorem closing_two (a b : Fin 2) : (formP R q 0 ≫ (unitIso q 2 (-q)⁻¹).hom).lin
     (Pi.basisFun R (Fin 2) a ⊗ₜ[R] Pi.basisFun R (Fin 2) b) =
       (((-q)⁻¹ : Rˣ) : R) * quantumForm (K := R) (fun _ _ => q) [a, b] := by
@@ -432,7 +440,7 @@ theorem snakes_two : Snakes (Y := strand R q 2) (formP R q 0 ≫ (unitIso q 2 (-
         (Pi.basisFun R (Fin 2) j ⊗ₜ[R] (formC R q 0).lin (1 : R)))) = Pi.basisFun R (Fin 2) j
     rw [h0]
     refine (congrArg (fun z => TensorProduct.lid R _ (TensorProduct.map
-      (formP R q 0 ≫ (unitIso q 2 (-q)⁻¹).hom).lin .id z)) (assoc_inv_lin_apply _ _ _ _)).trans ?_
+      (formP R q 0 ≫ (unitIso q 2 (-q)⁻¹).hom).lin .id z)) (Comod.assoc_inv_lin_apply _ _ _ _)).trans ?_
     exact snake_right_aux q (Pi.basisFun R (Fin 2)) _ (closing_two q) j
 
 /-- **The volume form of the strand**, of degree `i + 2`. -/
@@ -519,12 +527,14 @@ theorem strand_exact (κ : Type u) [CommRing κ] [Nontrivial κ] [Algebra R κ] 
       (Algebra.TensorProduct.basis κ (letters q (i + 2))) (strandForm q i).coform) (i + 2)).Continuum :=
   Noether.exact_of_quantumForm _ (letters q (i + 2)) (strandForm q i) rfl (strandForm_coeff q i) κ
 
-/-- **N0 and N2 hold for the strand of degree `k ≥ 3` of `O_q(SL_k)`**, over every nonzero commutative ring and for
-every unit `q`. -/
-theorem strand_noetherAxioms [Nontrivial R] (hi : 1 ≤ i) :
-    Noether.NoetherAxioms (Comod.forget (ofBialgebra R (OqSL R q (i + 2)))) (strandForm (R := R) q i) :=
-  Noether.noetherAxioms_of_quantumForm _ (letters q (i + 2)) (strandForm q i) rfl (strandForm_coeff q i)
-    (no_self_pairing (by omega))
+/-- **N0 and N2 hold for the strand of every degree `k ≥ 2` of `O_q(SL_k)`**, over every nonzero commutative ring and
+for every unit `q`. -/
+theorem strand_noetherAxioms [Nontrivial R] :
+    Noether.NoetherAxioms (Comod.forget (ofBialgebra R (OqSL R q (i + 2)))) (strandForm (R := R) q i) := by
+  rcases i with _ | i
+  · exact Noether.noetherAxioms_of_two_letters _ (strandForm q 0) rfl (letters q 2) fun _ c _ => pair_state_two c
+  · exact Noether.noetherAxioms_of_quantumForm _ (letters q (i + 3)) (strandForm q (i + 1)) rfl (strandForm_coeff q (i + 1))
+      (no_self_pairing (by omega))
 
 end Axioms
 
