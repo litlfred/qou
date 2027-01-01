@@ -552,7 +552,9 @@ def main():
     }
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, os.path.join(here, "substrate"))
+    from _precision import set_compute_dps  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
+    set_compute_dps(70)
     _wb = WitnessBuilder.wrap_legacy(
         "markov-trace-weights-wenzl", witness,
         script_path=__file__, engine="python", start_time=_T0,

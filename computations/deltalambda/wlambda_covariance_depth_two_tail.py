@@ -81,7 +81,9 @@ def main(nmax=26):
     ok = ok and onset_ok
     try:
         sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "substrate"))
+        from _precision import set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps(70)
         w = WitnessBuilder("wlambda-covariance-depth-two-tail", engine="python-exact")
         w.set_description(
             "Depth-2 tail nu_{n-2}(n) = Cov_Planch(N_{n-2}, omega_3) = (n-2)(n-5)Q(n)C(2n-8,n-4)/(6(n-3)n!), "
