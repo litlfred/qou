@@ -2,14 +2,14 @@
 # qou-tcnr
 $schema: bean/1.0.0
 title: 'Settle conj:decay-energy-scale: C3: the nucleon mass-split scale'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:34:39Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T16:55:00Z
 parent: qou-dtg4
 targets:
     - 'conj:decay-energy-scale'
@@ -31,3 +31,6 @@ litlfred/qou#18642 proves that the first Markov move forces the neutron and prot
 
 ## 2026-12-26 16:15Z
 litlfred/qou#18642 (kink weights) is merged. The energy scale is still open.
+
+## Claim 2027-01-01 16:55Z
+Claimed by the thread "Derive generations, chirality and mixing" (session_01VQDpPeB3e8x3FGhd4Bq7v7), on the coordinator's relay of Carl's "drain open conjectures milestons" (2027-01-01 15:29Z). Plan: prove, refute, or sort under the one-rule ruling of 2027-01-01 (PR #22398). Any math PR waits for Carl's card.
