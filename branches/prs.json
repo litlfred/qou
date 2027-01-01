@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:36:58Z",
- "generatedBy": "preview-index.yml run 53210075912",
+ "generatedAt": "2027-01-01T22:40:03Z",
+ "generatedBy": "preview-index.yml run 53210558459",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,18 +80,175 @@
  },
  "prs": [
   {
+   "number": 22673,
+   "title": "Mass theory KG backfill, group 7: q-holonomic sums and products, dilogarithm terms, Frobenius counit",
+   "stage": "ready",
+   "labels": [],
+   "head": "7c99cb607122c4c597d95f9ed84d3e4ef859b2cd",
+   "branch": "claude/mass-kg-backfill-7-2027-01-01",
+   "updatedAt": "2027-01-01T22:39:41Z",
+   "createdAt": "2027-01-01T22:39:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22654,
+   "title": "State two small lemmas early: normal Hecke words, finite triple product",
+   "stage": "draft",
+   "labels": [],
+   "head": "46b4ea31d47a5c9079377f10de6988f71a764449",
+   "branch": "claude/two-early-lemmas-2027-01-01",
+   "updatedAt": "2027-01-01T22:39:18Z",
+   "createdAt": "2027-01-01T22:06:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22672,
+   "title": "A remark after the Standard Model; Tannaka\u2013Krein says only what is proved",
+   "stage": "draft",
+   "labels": [],
+   "head": "9d08f8c862a732c29882a67320e4cbc6ea8c8020",
+   "branch": "claude/standard-model-remark-and-tannaka-wording-2027-01-01",
+   "updatedAt": "2027-01-01T22:39:04Z",
+   "createdAt": "2027-01-01T22:39:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22552,
+   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e0e51ea6d2a4ec2e690ef8fa3da4b2073c3edd10",
+   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:38:42Z",
+   "createdAt": "2027-01-01T18:43:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
    "number": 22572,
    "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
    "stage": "ready",
    "labels": [],
    "head": "0369ad29c23b3c4b657ab26019d08230b8164a10",
    "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:36:37Z",
+   "updatedAt": "2027-01-01T22:38:32Z",
    "createdAt": "2027-01-01T19:25:46Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "031128cd20917db88325b2630099f168b70264f4",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:38:10Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22649,
+   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
+   "branch": "claude/observation-to-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T22:37:53Z",
+   "createdAt": "2027-01-01T21:58:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22652,
+   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "038388597d6c758a69ed57b79a7427908d51245c",
+   "branch": "claude/growth-and-vertex-2027-01-01",
+   "updatedAt": "2027-01-01T22:37:14Z",
+   "createdAt": "2027-01-01T22:03:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22671,
+   "title": "The Bloch class 3[y] of the 5\u2082 complement: forced shapes of its three tetrahedra",
+   "stage": "ready",
+   "labels": [],
+   "head": "6dfdc71131d736f565b5efe32c13f3efc2f4da41",
+   "branch": "claude/five-two-forced-shapes-2027-01-01",
+   "updatedAt": "2027-01-01T22:37:08Z",
+   "createdAt": "2027-01-01T22:37:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
+   }
+  },
+  {
+   "number": 22661,
+   "title": "m\u0304_b k_H = 2 display row no longer counted in summaries, headline, paper table (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "7c435b5328f95e176bb5129693eedd2e7ee3eaee",
+   "branch": "claude/mb-display-row-uncounted-2027-01-01",
+   "updatedAt": "2027-01-01T22:37:03Z",
+   "createdAt": "2027-01-01T22:19:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 22664,
+   "title": "One wording for four points the paper told two ways (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "9a366c296fb05ea75ec5c2b250afb731df861d8f",
+   "branch": "claude/two-ways-one-wording-2027-01-01",
+   "updatedAt": "2027-01-01T22:36:58Z",
+   "createdAt": "2027-01-01T22:22:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22549,
+   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
+   "stage": "ready",
+   "labels": [],
+   "head": "e0520cbafdb28f1090a551b7d691aca563d4de72",
+   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:36:55Z",
+   "createdAt": "2027-01-01T18:40:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -108,18 +265,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 21533,
-   "title": "tnz6 b12: split the punctured-torus bundle citations (owner-approved)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0939116c80c04857e5eb1a3aec89c4e6eb5f2ea1",
-   "branch": "claude/strangle-tnz6-b12",
-   "updatedAt": "2027-01-01T22:34:44Z",
-   "createdAt": "2026-12-29T11:03:37Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22647,
@@ -152,18 +297,6 @@
    }
   },
   {
-   "number": 22652,
-   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3ff4bbb92141858777a056b95facf505b121dd89",
-   "branch": "claude/growth-and-vertex-2027-01-01",
-   "updatedAt": "2027-01-01T22:33:44Z",
-   "createdAt": "2027-01-01T22:03:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22626,
    "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
    "stage": "ready",
@@ -176,23 +309,6 @@
    "thread": {}
   },
   {
-   "number": 22649,
-   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "193620859140f2151fbf3f787c21dab91abdd0b8",
-   "branch": "claude/observation-to-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T22:33:23Z",
-   "createdAt": "2027-01-01T21:58:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
    "number": 22545,
    "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
    "stage": "ready",
@@ -201,21 +317,6 @@
    "branch": "claude/dtg4-inner-box-reading-2027-01-01",
    "updatedAt": "2027-01-01T22:32:53Z",
    "createdAt": "2027-01-01T18:34:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22518,
-   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
-   "stage": "ready",
-   "labels": [],
-   "head": "bc16cbf8449918449df22269f7407d804d5d79a9",
-   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
-   "updatedAt": "2027-01-01T22:30:03Z",
-   "createdAt": "2027-01-01T17:27:48Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -328,21 +429,6 @@
    }
   },
   {
-   "number": 22664,
-   "title": "One wording for four points the paper told two ways (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b266cef48594b4bf0315be2c2f4e2445bdc577ea",
-   "branch": "claude/two-ways-one-wording-2027-01-01",
-   "updatedAt": "2027-01-01T22:22:55Z",
-   "createdAt": "2027-01-01T22:22:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
    "number": 22662,
    "title": "Move five chemistry results to the chapter that first uses them",
    "stage": "draft",
@@ -355,23 +441,6 @@
    "thread": {}
   },
   {
-   "number": 22661,
-   "title": "m\u0304_b k_H = 2 display row no longer counted in summaries, headline, paper table (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "a27ab31d64302d27d9b8c9d52ccd42fde95c2de0",
-   "branch": "claude/mb-display-row-uncounted-2027-01-01",
-   "updatedAt": "2027-01-01T22:19:22Z",
-   "createdAt": "2027-01-01T22:19:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
    "number": 22658,
    "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
    "stage": "draft",
@@ -380,33 +449,6 @@
    "branch": "claude/soliton-corrections-2027-01-01",
    "updatedAt": "2027-01-01T22:13:21Z",
    "createdAt": "2027-01-01T22:13:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "b52bb48f55a40c954be3a2f58f19b0f67e6fbc2e",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:13:02Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22654,
-   "title": "State two small lemmas early: normal Hecke words, finite triple product",
-   "stage": "draft",
-   "labels": [],
-   "head": "4c405b4b610851dea4c86afaa83ddc09eb024458",
-   "branch": "claude/two-early-lemmas-2027-01-01",
-   "updatedAt": "2027-01-01T22:06:07Z",
-   "createdAt": "2027-01-01T22:06:07Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -640,48 +682,6 @@
    "preview": "claude-circle-modes-miss-shells",
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22552,
-   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
-   "stage": "ready",
-   "labels": [],
-   "head": "335f9f3a5c5f82603e0cf9bacc0248bbc58280b1",
-   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:51:43Z",
-   "createdAt": "2027-01-01T18:43:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22549,
-   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
-   "stage": "ready",
-   "labels": [],
-   "head": "3e002deb7ab08dd3d4a25785322c1ed7cfb59226",
-   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:51:08Z",
-   "createdAt": "2027-01-01T18:40:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
