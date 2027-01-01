@@ -2,7 +2,10 @@
 
 2027-01-01. Question of the owner: are the axioms of a fundamental strand the analogue of (semi)simplicity, and
 can they be generalised? Direction chosen: closing rules other than the antisymmetric one, and whether the
-axioms force that one. No page text or definition is changed here. No measured value is used.
+axioms force that one. No definition changes and no measured value is used.
+
+**Outcome.** The owner decided on 2027-01-01 (21:40Z): the definition of a fundamental strand stays general, and the sentences that were too strong are corrected.
+Quotations from the pages below are the texts before that correction; they are in the Recycle Bin, `retired-blocks/strand-axioms-2027-01-01`.
 
 Axioms: N0, N1, N2, W2, W3 of `def:fundamental-object`; W0, W1 of `def:quantum-observable-universe`.
 *Closing form* means the coform `η` and the volume form `π` of degree `k`. `n` is the number of states.
@@ -308,14 +311,13 @@ simple types is **open** here.
 | Non-split pieces at a root of unity | not complete reducibility | allowed by the axioms (W1 does not ask `∫1` to be a unit); excluded for `q²` not a root of unity by #22509 |
 | "Semisimple" | every strand Hecke and elementary, with lines | the analogue holds under S0, not under N0 to W3 |
 
-## 8. Proposals (text only, for the swarm manager)
+## 8. What was changed, and what is left
 
-1. In `beyond-by-relation` and `sm-axioms-account`, give "elementary" as the reason why S0 excludes an elliptic `W`, and replace "is open" by example A.
-2. In `def:quantum-observable-universe` and `prop:tannaka-krein-reconstruction`, restrict the sentences of section 4b to degree two with a condition on `q`, or to Hecke elementary strands.
-3. In `fundamental-strand-degree-scope`, replace "Whether a strand with such a form has a crossing that satisfies W2 and W3 is not settled here" by a pointer to example A.
-4. State the theorem of section 4 as a proposition after `def:hecke-strand`, once the three facts it uses have a proof or a citation.
-5. If a fundamental strand is meant to be of type `SL_k`, "Hecke and elementary" has to be in its definition. Asking only that the crossings act on the
-   coform as on the volume form is not enough: it excludes A (Lean, `sklyanin_antisymmetric`) but not B. This is a decision for the owner.
+Changed on the pages, with the owner's decision of 2027-01-01: the sentences marked "too strong" and "needs a condition" in section 4b, the same claim in
+`def:fundamental-object` and its remark, the reason for the exclusion in `beyond-by-relation` and `sm-axioms-account`, and "not settled here" in
+`rem:fundamental-strand-degree-scope`.
+
+Left: the theorem of section 4 could be stated as a proposition after `def:hecke-strand`, once the three facts it uses have a proof or a citation.
 
 ## 9. Literature and limits
 
