@@ -21,3 +21,5 @@ Sub-epic under `qou-frzo` consolidating the 17 genuinely open volume-conjecture 
 - `qou-t7az`: McPhail-Snyder 2601.05136 diagrammatic state integrals relocates rather than closes `qnnq` braid->data gap.
 - `qou-v57s` (PR #7586): cusp shape parameter `tau_arch` is index-blind (scope-b pigeonhole).
 - `qou-zhep` (2026-09-04): knot convolution (44 files) vs quantum torus (9 files) have zero morphism overlap.
+
+_2027-01-01T16:55:00Z_ — Epic drain claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split". Leads in progress: 2szo, qsns, sib1, fl4t, thmb, mo1n; d8as to be re-scoped. Each item gets prove / refute / sort under the owner relabelling rule of 2027-01-01 (#22398). Builds on #21415.

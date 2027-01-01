@@ -2,7 +2,7 @@
 # qou-2szo
 $schema: bean/1.0.0
 title: 'Conjecture: kashaev_volume_conjecture (2 sorries)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -32,3 +32,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 P5-input: The volume target of KVC for 4_1 and 5_2 becomes unconditional at P5; the asymptotic side is out of library scope. Stays open.
+
+_2027-01-01T16:55:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (epic qou-frv1 drain, Carl 2027-01-01 "drain open conjectures milestones"). Builds on open PR #21415 (5₂ and connected sums), does not duplicate it.
