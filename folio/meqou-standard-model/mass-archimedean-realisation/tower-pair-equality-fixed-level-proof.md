@@ -5,7 +5,7 @@ the sum runs over each unordered pair once and that no step replaces an
 equality by a bound.
 
 *Where the pair terms come from.* By the Markov-trace factorization theorem
-([Exact factorization of the nuclear Markov trace](#thm:markov-trace-factorization)),
+([Exact factorization of the nuclear Markov trace](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)),
 the level-$n$ Markov trace of a product of factors decomposes as a sum over
 subset structures, each weighted by a power of the Markov parameter $z$.
 The pair contribution $\mathrm{pairs}_n$ is the part of this sum carried by

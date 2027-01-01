@@ -752,6 +752,20 @@
         "reviewed_tree": "17dde51f6cc4c7ee20a7e7fca9edf3937aa89359",
         "evidence": "StratifiedMass.mass_tower_coefficient_stratification",
         "notes": "Same steps and same hypotheses."
+      },
+      {
+        "field_hash": {
+          "md": "7ca55483d30b",
+          "ts": "4ce762dcffd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

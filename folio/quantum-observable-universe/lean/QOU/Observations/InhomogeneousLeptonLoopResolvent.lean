@@ -520,360 +520,300 @@ end RingFormOrdered
 
 section FieldForm
 
-/-! ### Field forms
+/-! ### Ring-inverse aliases and corollaries
 
-The original field statements, each proved from its ring form above through the `_eq_R`
-bridges.  The ordered statements carry `[LinearOrder K] [IsStrictOrderedRing K]` themselves. -/
+Each statement below is the `Ring.inverse` form over `[CommRing K]` corresponding to its `R`-suffixed
+ring form above. The ordered statements carry `[LinearOrder K] [IsStrictOrderedRing K]` themselves. -/
 
-variable {ι K : Type*} [Field K]
+variable {ι K : Type*} [CommRing K]
 
 /-- Convention-D trace `τ_e(q) = τ_D(σ₀ σ₁ σ₀)` of the 3-strand Hopf electron braid. -/
-def tauElectron (q : K) : K :=
-  tauD3 q (q ^ 3) (r21a q * r21b q * r21a q)
+noncomputable def tauElectron (q : K) : K :=
+  tauElectronR q
 
-theorem tauElectron_eq_R (q : K) : tauElectron q = tauElectronR q := by
-  simp only [tauElectron, tauElectronR, tauD3_eq_R, r21a_eq_R, r21b_eq_R]
+theorem tauElectron_eq_R (q : K) : tauElectron q = tauElectronR q := rfl
 
 /-- The `(2,1)` representation matrix `(ρ(σ₀) ρ(σ₁⁻¹))²` of the figure-eight braid `(σ₀ σ₁⁻¹)²`. -/
-def fig8Mat21 (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  (r21a q * inv21 q (r21b q)) ^ 2
+noncomputable def fig8Mat21 (q : K) : Matrix (Fin 2) (Fin 2) K :=
+  fig8Mat21R q
 
-theorem fig8Mat21_eq_R (q : K) : fig8Mat21 q = fig8Mat21R q := by
-  simp only [fig8Mat21, fig8Mat21R, r21a_eq_R, r21b_eq_R, inv21_eq_R]
+theorem fig8Mat21_eq_R (q : K) : fig8Mat21 q = fig8Mat21R q := rfl
 
 /-- Convention-D trace `τ_{4₁}(q) = τ_D((σ₀ σ₁⁻¹)²)` of the 3-strand figure-eight braid
 (writhe `0`, so the `(3)` character is `1`). -/
-def tauFigureEight (q : K) : K :=
-  tauD3 q 1 (fig8Mat21 q)
+noncomputable def tauFigureEight (q : K) : K :=
+  tauFigureEightR q
 
-theorem tauFigureEight_eq_R (q : K) : tauFigureEight q = tauFigureEightR q := by
-  simp only [tauFigureEight, tauFigureEightR, tauD3_eq_R, fig8Mat21_eq_R]
+theorem tauFigureEight_eq_R (q : K) : tauFigureEight q = tauFigureEightR q := rfl
 
-theorem hbarInvSq_eq_R (q : K) : hbarInvSq q = hbarInvSqR q := by
-  simp only [hbarInvSq, hbarInvSqR, hbarQR, QStep.stepBwd, Ring.inverse_eq_inv']
+theorem hbarInvSq_eq_R (q : K) : hbarInvSq q = hbarInvSqR q := rfl
 
 /-- Exact `(2,1)` character of `(σ₀ σ₁⁻¹)²`: `(q - q⁻¹)⁴ + 2(q - q⁻¹)² - 1`, non-vanishing at
 `q = 1` (`-1`), in contrast to `electron_21_trace_zero` (`0` on `σ₀ σ₁ σ₀`). -/
-theorem fig8_21_trace (q : K) (hq : q ≠ 0) :
-    (fig8Mat21 q).trace = (q - q⁻¹) ^ 4 + 2 * (q - q⁻¹) ^ 2 - 1 := by
-  have h := fig8_21_traceR q (isUnit_iff_ne_zero.mpr hq)
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [fig8Mat21_eq_R]
+theorem fig8_21_trace (q : K) (hq : IsUnit q) :
+    (fig8Mat21 q).trace = (q - Ring.inverse q) ^ 4 + 2 * (q - Ring.inverse q) ^ 2 - 1 :=
+  fig8_21_traceR q hq
 
-/-- Exact closed form `τ_{4₁}(q) = ((q - q⁻¹)⁴ + 3(q - q⁻¹)² + 1) / (q + q⁻¹)²`. -/
-theorem tauFigureEight_closed_form (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    tauFigureEight q = ((q - q⁻¹) ^ 4 + 3 * (q - q⁻¹) ^ 2 + 1) / (q + q⁻¹) ^ 2 := by
-  rw [tauFigureEight_eq_R, tauFigureEight_closed_formR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2)]
-  simp only [Ring.inverse_eq_inv', div_eq_mul_inv]
+/-- Exact closed form `τ_{4₁}(q) = ((q - q⁻¹)⁴ + 3(q - q⁻¹)² + 1) · ((q + q⁻¹)²)⁻¹`. -/
+theorem tauFigureEight_closed_form (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    tauFigureEight q =
+      ((q - Ring.inverse q) ^ 4 + 3 * (q - Ring.inverse q) ^ 2 + 1) *
+        Ring.inverse ((q + Ring.inverse q) ^ 2) :=
+  tauFigureEight_closed_formR q hq hq2
 
 /-- **Amphichiral bar-invariance of `τ_{4₁}(q)`:** `τ_{4₁}(q⁻¹) = τ_{4₁}(q)`. -/
-theorem tauFigureEight_bar (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    tauFigureEight q⁻¹ = tauFigureEight q := by
-  have h := tauFigureEight_barR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2)
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [tauFigureEight_eq_R, tauFigureEight_eq_R]
+theorem tauFigureEight_bar (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    tauFigureEight (Ring.inverse q) = tauFigureEight q :=
+  tauFigureEight_barR q hq hq2
+
+private theorem invOf_eq_ringInv {a : K} (ha : IsUnit a) [Invertible a] :
+    ⅟a = Ring.inverse a := by
+  rw [← one_mul (Ring.inverse a), ← invOf_mul_self a, mul_assoc,
+    Ring.mul_inverse_cancel a ha, mul_one]
 
 /-- Classical `q = 1` value of the Hopf electron trace: `τ_e(1) = 1/2`. -/
-theorem tauElectron_at_one (h2 : (2 : K) ≠ 0) :
-    tauElectron (1 : K) = 1 / 2 := by
-  letI := invertibleOfNonzero h2
-  rw [tauElectron_eq_R, tauElectron_at_oneR, invOf_eq_inv, one_div]
+theorem tauElectron_at_one (h2 : IsUnit (2 : K)) :
+    tauElectron (1 : K) = Ring.inverse 2 := by
+  let : Invertible (2 : K) := h2.invertible
+  simpa only [tauElectron_eq_R, invOf_eq_ringInv h2] using tauElectron_at_oneR (K := K)
 
 /-- Classical `q = 1` value of the figure-eight trace: `τ_{4₁}(1) = 1/4`. -/
-theorem tauFigureEight_at_one (h2 : (2 : K) ≠ 0) :
-    tauFigureEight (1 : K) = 1 / 4 := by
-  letI := invertibleOfNonzero h2
-  rw [tauFigureEight_eq_R, tauFigureEight_at_oneR, invOf_eq_inv]
-  norm_num
+theorem tauFigureEight_at_one (h2 : IsUnit (2 : K)) :
+    tauFigureEight (1 : K) = Ring.inverse 4 := by
+  let : Invertible (2 : K) := h2.invertible
+  have h := tauFigureEight_at_oneR (K := K)
+  rw [tauFigureEight_eq_R, h, invOf_eq_ringInv h2, show (4 : K) = 2 ^ 2 by norm_num,
+    Ring.inverse_pow]
 
-/-- **Pole-order-zero homogeneous trace ratio at `q = 1`:** `τ_{4₁}(1) / τ_e(1) = 1/2`, matching
+/-- **Pole-order-zero homogeneous trace ratio at `q = 1`:** `τ_{4₁}(1) · τ_e(1)⁻¹ = 1/2`, matching
 `FiniteJetNormPoleOrder.no_laurent_trace_ratio_pole_at_one`. -/
-theorem homogeneous_trace_ratio_at_one (h2 : (2 : K) ≠ 0) :
-    tauFigureEight (1 : K) / tauElectron (1 : K) = 1 / 2 := by
-  letI := invertibleOfNonzero h2
-  have h := homogeneous_trace_ratio_at_oneR (K := K)
-  simp only [Ring.inverse_eq_inv', invOf_eq_inv] at h
-  rw [tauFigureEight_eq_R, tauElectron_eq_R, div_eq_mul_inv, h, one_div]
+theorem homogeneous_trace_ratio_at_one (h2 : IsUnit (2 : K)) :
+    tauFigureEight (1 : K) * Ring.inverse (tauElectron (1 : K)) = Ring.inverse 2 := by
+  let : Invertible (2 : K) := h2.invertible
+  simpa only [tauFigureEight_eq_R, tauElectron_eq_R, invOf_eq_ringInv h2] using
+    homogeneous_trace_ratio_at_oneR (K := K)
 
-/-- **Generic-field polynomial obstruction to `R(q) = τ_e(q) / ℏ_q² = 1`:**
-equality at `q ∉ {0, 1}` with `q² + 1 ≠ 0` forces `q⁵(q⁴ + 1) - (q - 1)²(q² + 1)² = 0`. -/
-theorem unit_ratio_eq_one_poly_obstruction (q : K) (hq : q ≠ 0) (hq1 : q ≠ 1)
-    (hq2 : q ^ 2 + 1 ≠ 0) (heq : tauElectron q / hbarQ q ^ 2 = 1) :
-    q ^ 5 * (q ^ 4 + 1) - (q - 1) ^ 2 * (q ^ 2 + 1) ^ 2 = 0 := by
-  refine unit_ratio_eq_one_poly_obstructionR q (isUnit_iff_ne_zero.mpr hq)
-    (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hq1)) (isUnit_iff_ne_zero.mpr hq2) ?_
-  rw [← tauElectron_eq_R, ← hbarQ_eq_R, Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  exact heq
+/-- **Generic-ring polynomial obstruction to `R(q) = τ_e(q) · (ℏ_q²)⁻¹ = 1`:**
+equality at unit `q, q - 1, q² + 1` forces `q⁵(q⁴ + 1) - (q - 1)²(q² + 1)² = 0`. -/
+theorem unit_ratio_eq_one_poly_obstruction (q : K) (hq : IsUnit q) (hq1 : IsUnit (q - 1))
+    (hq2 : IsUnit (q ^ 2 + 1)) (heq : tauElectron q * Ring.inverse (hbarQ q ^ 2) = 1) :
+    q ^ 5 * (q ^ 4 + 1) - (q - 1) ^ 2 * (q ^ 2 + 1) ^ 2 = 0 :=
+  unit_ratio_eq_one_poly_obstructionR q hq hq1 hq2 heq
 
 /-- **Universal lower bound on the electron unit ratio (`q > 1`):** for **every** `q > 1` in any
-ordered field, `6 < τ_e(q) / ℏ_q²`. -/
+strict ordered commutative ring with `2, q, q - 1, q² + 1` units, `6 < τ_e(q) · (ℏ_q²)⁻¹`. -/
 theorem unit_ratio_gt_six [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) :
-    6 < tauElectron q / hbarQ q ^ 2 := by
-  have hq0 : 0 < q := by linarith
-  letI := invertibleOfNonzero (two_ne_zero : (2 : K) ≠ 0)
-  have h := unit_ratio_gt_sixR hq (isUnit_iff_ne_zero.mpr hq0.ne')
-    (isUnit_iff_ne_zero.mpr (sub_pos.mpr hq).ne') (isUnit_iff_ne_zero.mpr (by positivity))
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [tauElectron_eq_R, hbarQ_eq_R, div_eq_mul_inv]
+    {q : K} (hq : 1 < q) (h2 : IsUnit (2 : K)) (huq : IsUnit q)
+    (hq1 : IsUnit (q - 1)) (hq2 : IsUnit (q ^ 2 + 1)) :
+    6 < tauElectron q * Ring.inverse (hbarQ q ^ 2) := by
+  let : Invertible (2 : K) := h2.invertible
+  exact unit_ratio_gt_sixR hq huq hq1 hq2
 
-/-- **Universal homogeneous obstruction (`R(q) ≠ 1`):** `τ_e(q) / ℏ_q² ≠ 1` for every `q > 1`. -/
+/-- **Universal homogeneous obstruction (`R(q) ≠ 1`):** `τ_e(q) · (ℏ_q²)⁻¹ ≠ 1` for every `q > 1`. -/
 theorem unit_ratio_ne_one [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) :
-    tauElectron q / hbarQ q ^ 2 ≠ 1 := by
-  have h6 := unit_ratio_gt_six hq
+    {q : K} (hq : 1 < q) (h2 : IsUnit (2 : K)) (huq : IsUnit q)
+    (hq1 : IsUnit (q - 1)) (hq2 : IsUnit (q ^ 2 + 1)) :
+    tauElectron q * Ring.inverse (hbarQ q ^ 2) ≠ 1 := by
+  have h6 := unit_ratio_gt_six hq h2 huq hq1 hq2
   linarith
 
-/-- Strict positivity of `τ_{4₁}(q)` across all `q ≠ 0` in any ordered field. -/
+/-- Strict positivity of `τ_{4₁}(q)` across all units `q` (with `q² + 1` a unit) in any strict
+ordered commutative ring. -/
 theorem tauFigureEight_pos [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : q ≠ 0) :
-    0 < tauFigureEight q := by
-  rw [tauFigureEight_eq_R]
-  exact tauFigureEight_posR (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr (by positivity))
+    {q : K} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    0 < tauFigureEight q :=
+  tauFigureEight_posR hq hq2
 
 /-! ## Section 2: Inhomogeneous Habiro–Ohtsuki / Makeenko–Migdal Loop Resolvent -/
 
 namespace InhomogeneousLoopResolvent
 
 /-- Singular saddle-cut branch `ℛ_X^sing(q) = ℏ_q⁻² Vol(X) · (1 + c_tors(X) ℏ_q + c₂(X) ℏ_q²)`. -/
-def singPart (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
-  hbarInvSq q * R.vol X * (1 + R.cTors X * hbarQ q + R.cTwo X * hbarQ q ^ 2)
+noncomputable def singPart (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
+  R.singPartR X q
 
 theorem singPart_eq_R (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) :
-    R.singPart X q = R.singPartR X q := by
-  simp only [singPart, singPartR, hbarInvSq_eq_R, hbarQ_eq_R]
+    R.singPart X q = R.singPartR X q := rfl
 
 /-- Full inhomogeneous loop functional `W(X; q) = ℛ_X^reg(q) + ℛ_X^sing(q)`. -/
-def eval (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
-  R.wAlg X q + R.singPart X q
+noncomputable def eval (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
+  R.evalR X q
 
 theorem eval_eq_R (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) :
-    R.eval X q = R.evalR X q := by
-  simp only [eval, evalR, singPart_eq_R]
+    R.eval X q = R.evalR X q := rfl
 
 /-- **Toroidal / Zero-Volume Contact Branch (singular vanishing):** on any zero-volume knot or link
 (`Vol(e) = 0`, including the Hopf link and torus links `T(a,b)`), `ℛ_e^sing(q) = 0` identically. -/
 theorem singPart_eq_zero_of_vol_zero (R : InhomogeneousLoopResolvent ι K) {e : ι}
     (hve : R.vol e = 0) (q : K) :
-    R.singPart e q = 0 := by
-  rw [singPart_eq_R]; exact R.singPartR_eq_zero_of_vol_zero hve q
+    R.singPart e q = 0 :=
+  R.singPartR_eq_zero_of_vol_zero hve q
 
 /-- **Toroidal / Zero-Volume Contact Branch (exact reduction):** when `Vol(e) = 0`, the resolvent
 reduces identically to its regular algebraic branch `W(e; q) = W_alg(e; q)`. -/
 theorem eval_eq_wAlg_of_vol_zero (R : InhomogeneousLoopResolvent ι K) {e : ι}
     (hve : R.vol e = 0) (q : K) :
-    R.eval e q = R.wAlg e q := by
-  rw [eval_eq_R]; exact R.evalR_eq_wAlg_of_vol_zero hve q
+    R.eval e q = R.wAlg e q :=
+  R.evalR_eq_wAlg_of_vol_zero hve q
 
-/-- **Hyperbolic / Saddle-Cut Branch (`O(ℏ_q)` asymptotic factorization):** for `q ≠ 1`,
+/-- **Hyperbolic / Saddle-Cut Branch (`O(ℏ_q)` asymptotic factorization):** for unit `ℏ_q`,
 `ℏ_q² W(X; q) - Vol(X) = ℏ_q · (Vol(X) c_tors(X) + ℏ_q (W_alg(X; q) + Vol(X) c₂(X)))`, proving
 purely algebraically that `ℏ_q² W(X; q)` recovers `Vol(X)` up to an explicit `ℏ_q`-multiple. -/
 theorem hbar_sq_mul_eval_sub_vol (R : InhomogeneousLoopResolvent ι K) (X : ι)
-    {q : K} (hq1 : q ≠ 1) :
+    {q : K} (hh : IsUnit (hbarQ q)) :
     hbarQ q ^ 2 * R.eval X q - R.vol X =
-      hbarQ q * (R.vol X * R.cTors X + hbarQ q * (R.wAlg X q + R.vol X * R.cTwo X)) := by
-  have hh : IsUnit (hbarQR q) := by
-    rw [← hbarQ_eq_R]; exact isUnit_iff_ne_zero.mpr (hbar_ne_zero q hq1)
-  rw [eval_eq_R, hbarQ_eq_R]
-  exact R.hbar_sq_mul_evalR_sub_vol X hh
+      hbarQ q * (R.vol X * R.cTors X + hbarQ q * (R.wAlg X q + R.vol X * R.cTwo X)) :=
+  R.hbar_sq_mul_evalR_sub_vol X hh
 
-/-- **Joint Lepton Ratio Decomposition:** when `Vol(e) = 0` and `W_alg(e; q) ≠ 0`,
-`W(μ; q) / W(e; q)` splits into the regular ratio `W_alg(μ; q) / W_alg(e; q)` plus the
+/-- **Joint Lepton Ratio Decomposition:** when `Vol(e) = 0`,
+`W(μ; q) · W(e; q)⁻¹` splits into the regular ratio `W_alg(μ; q) · W_alg(e; q)⁻¹` plus the
 `W_alg(e; q)⁻¹`-weighted hyperbolic saddle cut. -/
 theorem carrier_ratio_decomp (R : InhomogeneousLoopResolvent ι K) {e mu : ι} {q : K}
-    (hve : R.vol e = 0) (hwe : R.wAlg e q ≠ 0) :
-    R.eval mu q / R.eval e q =
-      R.wAlg mu q / R.wAlg e q +
-        (R.wAlg e q)⁻¹ * (hbarInvSq q * R.vol mu *
-          (1 + R.cTors mu * hbarQ q + R.cTwo mu * hbarQ q ^ 2)) := by
-  have h := R.carrier_ratio_decompR (q := q) (mu := mu) hve
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [eval_eq_R, eval_eq_R, hbarInvSq_eq_R, hbarQ_eq_R, div_eq_mul_inv, div_eq_mul_inv]
+    (hve : R.vol e = 0) :
+    R.eval mu q * Ring.inverse (R.eval e q) =
+      R.wAlg mu q * Ring.inverse (R.wAlg e q) +
+        Ring.inverse (R.wAlg e q) * (hbarInvSq q * R.vol mu *
+          (1 + R.cTors mu * hbarQ q + R.cTwo mu * hbarQ q ^ 2)) :=
+  R.carrier_ratio_decompR hve
 
 /-- **Symmetric-Channel / Electron-Normalized Resolvent (`W_alg(e; q) = 1`):** when the regular
 branch is normalized by the `(3)` symmetric electron reference (`Ŵ_alg(X; q) = τ_X(q) / τ_e(q)` so
-`Ŵ_alg(e; q) = 1`), the leading `ℏ_q⁻²` pole of `W(μ; q) / W(e; q)` is **exact** `Vol(μ) / ℏ_q²`,
-with finite-`q` remainder `W_alg(μ; q) + (ℏ_q)⁻¹ Vol(μ) c_tors(μ) + Vol(μ) c₂(μ)`. -/
+`Ŵ_alg(e; q) = 1`), the leading `ℏ_q⁻²` pole of `W(μ; q) · W(e; q)⁻¹` is **exact** `Vol(μ) · ℏ_q⁻²`,
+with finite-`q` remainder `W_alg(μ; q) + ℏ_q⁻¹ Vol(μ) c_tors(μ) + Vol(μ) c₂(μ)`. -/
 theorem carrier_ratio_of_electron_unit_alg (R : InhomogeneousLoopResolvent ι K) {e mu : ι} {q : K}
-    (hq1 : q ≠ 1) (hve : R.vol e = 0) (hwe : R.wAlg e q = 1) :
-    R.eval mu q / R.eval e q - hbarInvSq q * R.vol mu =
-      R.wAlg mu q + (hbarQ q)⁻¹ * R.vol mu * R.cTors mu + R.vol mu * R.cTwo mu := by
-  have hh : IsUnit (hbarQR q) := by
-    rw [← hbarQ_eq_R]; exact isUnit_iff_ne_zero.mpr (hbar_ne_zero q hq1)
-  have h := R.carrier_ratio_of_electron_unit_algR (mu := mu) hh hve hwe
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [eval_eq_R, eval_eq_R, hbarInvSq_eq_R, hbarQ_eq_R, div_eq_mul_inv]
+    (hh : IsUnit (hbarQ q)) (hve : R.vol e = 0) (hwe : R.wAlg e q = 1) :
+    R.eval mu q * Ring.inverse (R.eval e q) - hbarInvSq q * R.vol mu =
+      R.wAlg mu q + Ring.inverse (hbarQ q) * R.vol mu * R.cTors mu + R.vol mu * R.cTwo mu :=
+  R.carrier_ratio_of_electron_unit_algR hh hve hwe
 
 end InhomogeneousLoopResolvent
 
 
 /-- **Why `QVolumeCarrier`'s constant-`c` unnormalized sum drifts below `Vol / ℏ_q²` for `q > 1`:**
 if `W_alg(e; q) = τ_e(q)` is left unnormalized and `c = τ_e(1) = 1/2` is held constant, then
-`τ_e(q) > 1/2` for every `q > 1`, forcing `(1/2) / τ_e(q) < 1` (at `q₀`, `0.5 / 0.6912 = 0.7234`,
-accounting for `QVolumeCarrier`'s `-27.3%` miss). -/
+`τ_e(q) > 1/2` for every `q > 1`, forcing `(1/2) · τ_e(q)⁻¹ < 1`. -/
 theorem half_div_tauElectron_lt_one [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) :
-    (1 / 2 : K) / tauElectron q < 1 := by
-  have hq0 : 0 < q := by linarith
-  letI := invertibleOfNonzero (two_ne_zero : (2 : K) ≠ 0)
-  have h := half_div_tauElectron_lt_oneR hq (isUnit_iff_ne_zero.mpr hq0.ne')
-    (isUnit_iff_ne_zero.mpr (by positivity))
-  simp only [Ring.inverse_eq_inv', invOf_eq_inv] at h
-  rwa [tauElectron_eq_R, one_div, div_eq_mul_inv]
+    {q : K} (hq : 1 < q) (h2 : IsUnit (2 : K)) (huq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    Ring.inverse 2 * Ring.inverse (tauElectron q) < 1 := by
+  let : Invertible (2 : K) := h2.invertible
+  simpa only [tauElectron_eq_R, invOf_eq_ringInv h2] using half_div_tauElectron_lt_oneR hq huq hq2
 
 /-! ## Section 3: `4₁` 1-Loop Reidemeister Torsion & Murakami Real-`q` Cone Window (`qou-mk7u`) -/
 
 /-- Bar-even meridian coordinate `w(m) = m + m⁻¹ - 2 = [2]_m - 2`. -/
-def wCoord (m : K) : K := m + m⁻¹ - 2
+noncomputable def wCoord (m : K) : K := wCoordR m
 
-theorem wCoord_eq_R (m : K) : wCoord m = wCoordR m := by
-  simp only [wCoord, wCoordR, Ring.inverse_eq_inv']
+theorem wCoord_eq_R (m : K) : wCoord m = wCoordR m := rfl
 
-theorem wCoord_eq_mul_hbar_sq (m : K) (hm : m ≠ 0) :
-    wCoord m = m * hbarQ m ^ 2 := by
-  rw [wCoord_eq_R, hbarQ_eq_R]; exact wCoord_eq_mul_hbar_sqR m (isUnit_iff_ne_zero.mpr hm)
+theorem wCoord_eq_mul_hbar_sq (m : K) (hm : IsUnit m) :
+    wCoord m = m * hbarQ m ^ 2 :=
+  wCoord_eq_mul_hbar_sqR m hm
 
-theorem wCoord_bar_inv (m : K) : wCoord m⁻¹ = wCoord m := by
-  by_cases hm : m = 0
-  · subst hm; simp
-  have h := wCoord_bar_invR m (isUnit_iff_ne_zero.mpr hm)
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [wCoord_eq_R, wCoord_eq_R]
+theorem wCoord_bar_inv (m : K) (hm : IsUnit m) : wCoord (Ring.inverse m) = wCoord m :=
+  wCoord_bar_invR m hm
 
 /-- Riley–Murakami `4₁` Reidemeister torsion discriminant `(m + m⁻¹ + 1)(m + m⁻¹ - 3)`
 (`[murakami-h2011]` Thm. 1.3 & §4.1–4.2, where `m = e^u`). -/
-def reidemeisterDisc41 (m : K) : K :=
-  (m + m⁻¹ + 1) * (m + m⁻¹ - 3)
+noncomputable def reidemeisterDisc41 (m : K) : K := reidemeisterDisc41R m
 
-theorem reidemeisterDisc41_eq_R (m : K) : reidemeisterDisc41 m = reidemeisterDisc41R m := by
-  simp only [reidemeisterDisc41, reidemeisterDisc41R, Ring.inverse_eq_inv']
+theorem reidemeisterDisc41_eq_R (m : K) : reidemeisterDisc41 m = reidemeisterDisc41R m := rfl
 
-/-- Cohomological twisted Reidemeister torsion squared `T_Reid(m)² = 4 / Δ_{4₁}(m)`
-(`[murakami-h2011]` Thm. 1.3: `T(u) = 2 / √((e^u + e⁻ᵘ + 1)(e^u + e⁻ᵘ - 3))`). -/
-def reidemeisterTorsionSq41 (m : K) : K :=
-  4 / reidemeisterDisc41 m
+/-- Cohomological twisted Reidemeister torsion squared `T_Reid(m)² = 4 · Δ_{4₁}(m)⁻¹`
+(`[murakami-h2011]` Thm. 1.3). -/
+noncomputable def reidemeisterTorsionSq41 (m : K) : K := reidemeisterTorsionSq41R m
 
 theorem reidemeisterTorsionSq41_eq_R (m : K) :
-    reidemeisterTorsionSq41 m = reidemeisterTorsionSq41R m := by
-  simp only [reidemeisterTorsionSq41, reidemeisterTorsionSq41R, reidemeisterDisc41_eq_R,
-    Ring.inverse_eq_inv', div_eq_mul_inv]
+    reidemeisterTorsionSq41 m = reidemeisterTorsionSq41R m := rfl
 
 /-- **Exact factorization in the bar-even `w`-coordinate:**
 `Δ_{4₁}(m) = (w(m) + 3)(w(m) - 1) = w(m)² + 2 w(m) - 3`. -/
 theorem reidemeisterDisc41_eq_wCoord (m : K) :
     reidemeisterDisc41 m = (wCoord m + 3) * (wCoord m - 1) ∧
-      reidemeisterDisc41 m = wCoord m ^ 2 + 2 * wCoord m - 3 := by
-  rw [reidemeisterDisc41_eq_R, wCoord_eq_R]; exact reidemeisterDisc41_eq_wCoordR m
+      reidemeisterDisc41 m = wCoord m ^ 2 + 2 * wCoord m - 3 :=
+  reidemeisterDisc41_eq_wCoordR m
 
 /-- **Exact bar-invariance (`4₁` amphichirality):** `Δ_{4₁}(m⁻¹) = Δ_{4₁}(m)`. -/
-theorem reidemeisterDisc41_bar_inv (m : K) :
-    reidemeisterDisc41 m⁻¹ = reidemeisterDisc41 m := by
-  by_cases hm : m = 0
-  · subst hm; simp
-  have h := reidemeisterDisc41_bar_invR m (isUnit_iff_ne_zero.mpr hm)
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [reidemeisterDisc41_eq_R, reidemeisterDisc41_eq_R]
+theorem reidemeisterDisc41_bar_inv (m : K) (hm : IsUnit m) :
+    reidemeisterDisc41 (Ring.inverse m) = reidemeisterDisc41 m :=
+  reidemeisterDisc41_bar_invR m hm
 
 /-- **Parabolic `m = 1` (`u = 0`) specialization:** `Δ_{4₁}(1) = -3` and `T_Reid(1)² = -4/3`,
 recovering `T(0) = 2 / √(-3)` and untwisted torsion norm `|4 / T(0)²| = 3 = (√3)²`. -/
-theorem reidemeisterDisc41_at_one (h3 : (3 : K) ≠ 0) :
-    reidemeisterDisc41 (1 : K) = -3 ∧ reidemeisterTorsionSq41 (1 : K) = -4 / 3 := by
-  letI := invertibleOfNonzero h3
-  obtain ⟨h1, h2⟩ := reidemeisterDisc41_at_oneR (K := K)
-  rw [reidemeisterDisc41_eq_R, reidemeisterTorsionSq41_eq_R, h1, h2, invOf_eq_inv, div_eq_mul_inv]
-  exact ⟨rfl, rfl⟩
+theorem reidemeisterDisc41_at_one (h3 : IsUnit (3 : K)) :
+    reidemeisterDisc41 (1 : K) = -3 ∧ reidemeisterTorsionSq41 (1 : K) = -4 * Ring.inverse 3 := by
+  let : Invertible (3 : K) := h3.invertible
+  simpa only [reidemeisterDisc41_eq_R, reidemeisterTorsionSq41_eq_R, invOf_eq_ringInv h3] using
+    reidemeisterDisc41_at_oneR (K := K)
 
 /-- **Riley–Murakami `4₁` Longitude Unit-Norm Identity (`[murakami-h2011]` §4.1):**
-over any field (`char K ≠ 2`, `m ≠ 0`),
-`((m² - m - 2 - m⁻¹ + m⁻²)² - (m - m⁻¹)² Δ_{4₁}(m)) / 4 = 1`, proving that on the cone-manifold
-window `Δ_{4₁}(m) < 0` (`2 < m + m⁻¹ < 3`) the complex longitude eigenvalue `ℓ(m)` satisfies
-`|ℓ(m)|² = 1` identically. -/
-theorem riley_longitude_unit_norm_identity (m : K) (hm : m ≠ 0) (h2 : (2 : K) ≠ 0) :
-    ((m ^ 2 - m - 2 - m⁻¹ + m⁻¹ ^ 2) ^ 2 - (m - m⁻¹) ^ 2 * reidemeisterDisc41 m) / 4 = 1 := by
-  letI := invertibleOfNonzero h2
-  have h := riley_longitude_unit_norm_identityR m (isUnit_iff_ne_zero.mpr hm)
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [reidemeisterDisc41_eq_R, div_eq_mul_inv]
+over any commutative ring with `2` and `m` units,
+`((m² - m - 2 - m⁻¹ + m⁻²)² - (m - m⁻¹)² Δ_{4₁}(m)) · 4⁻¹ = 1`. -/
+theorem riley_longitude_unit_norm_identity (m : K) (hm : IsUnit m) (h2 : IsUnit (2 : K)) :
+    ((m ^ 2 - m - 2 - Ring.inverse m + Ring.inverse m ^ 2) ^ 2 -
+        (m - Ring.inverse m) ^ 2 * reidemeisterDisc41 m) * Ring.inverse 4 = 1 := by
+  let : Invertible (2 : K) := h2.invertible
+  exact riley_longitude_unit_norm_identityR m hm
 
 /-- Every real substrate parameter in `(1, 3/2]` (in particular `q₀ ≈ 1.11`) lies strictly inside
 Murakami's hyperbolic cone-manifold window `0 < w(m) < 1` (`2 < m + m⁻¹ < 3`). -/
 theorem wCoord_in_cone_of_le_three_halves [LinearOrder K] [IsStrictOrderedRing K]
-    {m : K} (hm1 : 1 < m) (hm32 : m ≤ 3 / 2) :
-    0 < wCoord m ∧ wCoord m < 1 := by
-  rw [wCoord_eq_R]
-  exact wCoord_in_cone_of_le_three_halvesR hm1 (isUnit_iff_ne_zero.mpr (by linarith : (0:K) < m).ne')
-    (by linarith)
+    {m : K} (hm1 : 1 < m) (hm : IsUnit m) (hm32 : 2 * m ≤ 3) :
+    0 < wCoord m ∧ wCoord m < 1 :=
+  wCoord_in_cone_of_le_three_halvesR hm1 hm hm32
 
 /-- On the cone window `0 < w(m) < 1`, `-3 < Δ_{4₁}(m) < 0` and the squared Reidemeister torsion
 magnitude `4 / (-Δ_{4₁}(m))` strictly exceeds its `m = 1` value `4/3` (positive relative shift). -/
 theorem reidemeisterTorsionAbsSq_excess_pos [LinearOrder K] [IsStrictOrderedRing K]
-    {m : K} (hw0 : 0 < wCoord m) (hw1 : wCoord m < 1) :
+    {m : K} (hw0 : 0 < wCoord m) (hw1 : wCoord m < 1) (hdisc : IsUnit (-reidemeisterDisc41 m)) :
     -3 < reidemeisterDisc41 m ∧
       reidemeisterDisc41 m < 0 ∧
-      0 < (4 / (-reidemeisterDisc41 m)) / (4 / 3) - 1 := by
-  rw [wCoord_eq_R] at hw0 hw1
-  rw [reidemeisterDisc41_eq_R]
+      0 < 3 * Ring.inverse (-reidemeisterDisc41 m) - 1 := by
   obtain ⟨hgt, hneg⟩ := reidemeisterDisc41_bounds_of_coneR hw0 hw1
-  have h := reidemeisterTorsionAbsSq_excess_posR hw0 hw1 (isUnit_iff_ne_zero.mpr hneg.ne)
-  simp only [Ring.inverse_eq_inv'] at h
-  refine ⟨hgt, hneg, ?_⟩
-  have he : (4 / (-reidemeisterDisc41R m)) / (4 / 3) - 1 = 3 * (-reidemeisterDisc41R m)⁻¹ - 1 := by
-    ring
-  rw [he]; exact h
+  exact ⟨hgt, hneg, reidemeisterTorsionAbsSq_excess_posR hw0 hw1 (by simpa [reidemeisterDisc41] using hdisc.neg)⟩
 
 /-! ## Section 4: Differential Two-Term QED Self-Energy & Satellite Volume Additivity -/
 
 /-- **Universal multiplicative QED self-energy cancels in `m_μ / m_e`:** any topological-blind
-1-loop multiplicative factor `1 + δ ≠ 0` cancels identically between numerator and denominator. -/
-theorem universal_qed_self_energy_cancels (me0 mmu0 δ : K) (hδ : 1 + δ ≠ 0) :
-    (mmu0 * (1 + δ)) / (me0 * (1 + δ)) = mmu0 / me0 := by
-  have h := universal_qed_self_energy_cancelsR me0 mmu0 δ (isUnit_iff_ne_zero.mpr hδ)
-  simp only [Ring.inverse_eq_inv'] at h
-  rwa [div_eq_mul_inv, div_eq_mul_inv]
+1-loop multiplicative unit factor `1 + δ` cancels identically between numerator and denominator. -/
+theorem universal_qed_self_energy_cancels (me0 mmu0 δ : K) (hδ : IsUnit (1 + δ)) :
+    (mmu0 * (1 + δ)) * Ring.inverse (me0 * (1 + δ)) = mmu0 * Ring.inverse me0 :=
+  universal_qed_self_energy_cancelsR me0 mmu0 δ hδ
 
-/-- **Exact differential two-term radiative shift:** for `m_ℓ = m_ℓ⁽⁰⁾(1 + ε Σ_ℓ)` (`m_e⁽⁰⁾ ≠ 0`,
-`1 + ε Σ_e ≠ 0`), the shifted ratio satisfies
-`m_μ / m_e - m_μ⁽⁰⁾ / m_e⁽⁰⁾ = (m_μ⁽⁰⁾ / m_e⁽⁰⁾) · ε (Σ_μ - Σ_e) / (1 + ε Σ_e)`. -/
+/-- **Exact differential two-term radiative shift:** for `m_ℓ = m_ℓ⁽⁰⁾(1 + ε Σ_ℓ)` (`1 + ε Σ_e` a
+unit), the shifted ratio satisfies
+`m_μ · m_e⁻¹ - m_μ⁽⁰⁾ · (m_e⁽⁰⁾)⁻¹ = (m_μ⁽⁰⁾ · (m_e⁽⁰⁾)⁻¹) · ε (Σ_μ - Σ_e) · (1 + ε Σ_e)⁻¹`. -/
 theorem differential_two_term_ratio_shift (me0 mmu0 ε se smu : K)
-    (hme0 : me0 ≠ 0) (hden : 1 + ε * se ≠ 0) :
-    (mmu0 * (1 + ε * smu)) / (me0 * (1 + ε * se)) - mmu0 / me0 =
-      (mmu0 / me0) * (ε * (smu - se) / (1 + ε * se)) := by
-  have h := differential_two_term_ratio_shiftR me0 mmu0 ε se smu (isUnit_iff_ne_zero.mpr hden)
-  simp only [Ring.inverse_eq_inv'] at h
-  simp only [div_eq_mul_inv]
-  exact h
+    (hden : IsUnit (1 + ε * se)) :
+    (mmu0 * (1 + ε * smu)) * Ring.inverse (me0 * (1 + ε * se)) - mmu0 * Ring.inverse me0 =
+      (mmu0 * Ring.inverse me0) * (ε * (smu - se) * Ring.inverse (1 + ε * se)) :=
+  differential_two_term_ratio_shiftR me0 mmu0 ε se smu hden
 
 /-- **Satellite zero-volume pattern identity (`T(2,7) ⋈ 4₁`):** under simplicial volume additivity
 `volSat = volPattern + volCompanion`, any zero-volume torus pattern (`volPattern = 0`) leaves both
 the volume and the `ℏ_q⁻²` singular saddle carrier identical to the companion's (`Vol(4₁) / ℏ_q²`). -/
 theorem satellite_torus_volume_eq_companion (volSat volPattern volCompanion q : K)
     (hadd : volSat = volPattern + volCompanion) (hpat : volPattern = 0) :
-    volSat = volCompanion ∧ hbarInvSq q * volSat = hbarInvSq q * volCompanion := by
-  rw [hbarInvSq_eq_R]
-  exact satellite_torus_volume_eq_companionR volSat volPattern volCompanion q hadd hpat
+    volSat = volCompanion ∧ hbarInvSq q * volSat = hbarInvSq q * volCompanion :=
+  satellite_torus_volume_eq_companionR volSat volPattern volCompanion q hadd hpat
 
-/-- **Sign selection rule for lowering a positive bare carrier overshoot:** when `m_μ⁽⁰⁾ / m_e⁽⁰⁾ > 0`,
-`ε > 0`, and `1 + ε Σ_e > 0`, the radiative shift lowers `m_μ / m_e` strictly below `m_μ⁽⁰⁾ / m_e⁽⁰⁾`
-**if and only if** `Σ_μ < Σ_e`. -/
+/-- **Sign selection rule for lowering a positive bare carrier overshoot:** when `m_μ⁽⁰⁾, m_e⁽⁰⁾ > 0`,
+`ε > 0`, and `1 + ε Σ_e > 0` (with `m_e⁽⁰⁾` and `1 + ε Σ_e` units), the radiative shift lowers
+`m_μ / m_e` strictly below `m_μ⁽⁰⁾ / m_e⁽⁰⁾` **if and only if** `Σ_μ < Σ_e`. -/
 theorem differential_shift_neg_iff [LinearOrder K] [IsStrictOrderedRing K]
     {me0 mmu0 ε se smu : K}
-    (hme0 : 0 < me0) (hmmu0 : 0 < mmu0) (hε : 0 < ε) (hden : 0 < 1 + ε * se) :
-    (mmu0 * (1 + ε * smu)) / (me0 * (1 + ε * se)) < mmu0 / me0 ↔ smu < se := by
-  have h := differential_shift_neg_iffR hme0 hmmu0 hε hden (smu := smu)
-    (isUnit_iff_ne_zero.mpr hme0.ne') (isUnit_iff_ne_zero.mpr hden.ne')
-  simp only [Ring.inverse_eq_inv'] at h
-  simp only [div_eq_mul_inv]
-  exact h
+    (hme0 : 0 < me0) (hmmu0 : 0 < mmu0) (hε : 0 < ε) (hden : 0 < 1 + ε * se)
+    (hume : IsUnit me0) (huden : IsUnit (1 + ε * se)) :
+    (mmu0 * (1 + ε * smu)) * Ring.inverse (me0 * (1 + ε * se)) < mmu0 * Ring.inverse me0 ↔
+      smu < se :=
+  differential_shift_neg_iffR hme0 hmmu0 hε hden hume huden
 
 /-- **Opposite `(2,1)`-channel asymmetry on `1 < q ≤ 5/4`:** while the Hopf electron has `(2,1)`
 trace `0` (`electron_21_trace_zero`), the figure-eight `(2,1)` trace is strictly negative across
 `1 < q ≤ 5/4` (`(q - q⁻¹)² ≤ 81/400 < 1/3`, covering `q₀ ≈ 1.11`). -/
 theorem fig8_21_trace_neg_of_le_five_fourths [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq1 : 1 < q) (hq54 : q ≤ 5 / 4) :
-    (fig8Mat21 q).trace < (r21a q * r21b q * r21a q).trace := by
-  rw [fig8Mat21_eq_R, r21a_eq_R, r21b_eq_R]
-  exact fig8_21_trace_neg_of_le_five_fourthsR hq1
-    (isUnit_iff_ne_zero.mpr (by linarith : (0:K) < q).ne') (by linarith)
+    {q : K} (hq1 : 1 < q) (huq : IsUnit q) (hq54 : 4 * q ≤ 5) :
+    (fig8Mat21 q).trace < (r21aR q * r21bR q * r21aR q).trace :=
+  fig8_21_trace_neg_of_le_five_fourthsR hq1 huq hq54
 
 end FieldForm
 

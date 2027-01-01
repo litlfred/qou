@@ -213,6 +213,22 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
         "evidence": "Added sorry-free QOU.Archimedean.quantumDilogarithmVolume_eq_log_abs_prod in quantum-dilogarithm-volume.lean: with no factor zero, Phi = sum log|v| = log|prod v| (the proved core). The binding-energy identity remains the definitional unfolding (quantum_dilogarithm_volume is rfl), as it must while E_bind is conjectural."
+      },
+      {
+        "field_hash": {
+          "md": "c038f53f41a6",
+          "ts": "ed968711fbef",
+          "lean": "f11551c60e54",
+          "lean_statement": "6468c7f2e8ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-rater-strategy-clarity": [

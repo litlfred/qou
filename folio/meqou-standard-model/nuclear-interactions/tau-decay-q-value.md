@@ -25,4 +25,4 @@ the rewriting rules are $\sigma^{-1} \to \sigma - h$ and $\sigma\sigma \to 1 + h
 $h = q - q^{-1}$. Insert $\sigma\sigma^{-1}$ between $u$ and $v$. The first rule gives
 $u\sigma\sigma v - h\,u\sigma v$, and the second gives $uv + h\,u\sigma v$. The pieces
 $+h\,u\sigma v$ and $-h\,u\sigma v$ sit in two different terms of the reduction and cancel,
-leaving the reduced element $uv$ in $H_n(q)$.
+leaving the normal form $uv$.

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-y-lambda-recipe-from-partition",
     "papers/meqou-foundations/blocks/thm-jones-markov-trace",
-    "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity",
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-branching-three-term"
   ],
   "cites": [

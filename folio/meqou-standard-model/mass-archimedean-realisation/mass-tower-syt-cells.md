@@ -92,7 +92,7 @@ The pair weight $z^2$ in the cross sum matches the generator-indexed
 form of [the mass-endomorphism tower](#ident:mass-endomorphism-tower)
 and extends to every pair $k_1 < k_2$ (not just adjacent
 pairs) under the
-[Markov-trace factorization theorem](#thm:markov-trace-factorization):
+[Markov-trace factorization theorem](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation):
 two successive Markov peels of commuting elements each contribute a
 factor $z$, so $\mathrm{tr}_M(L_{k_1} L_{k_2}) = z^2$. Because
 $[L_i, L_j] = 0$, every pair in the JM / SYT reindexing behaves
@@ -151,7 +151,7 @@ should agree at the per-irrep level (change of basis within each
 $V_\lambda$), but the *pair-count* and *independence-claim*
 structure may differ, since JM pairs are always commuting and
 have no "adjacent vs far" ambiguity, a distinction now absorbed into the
-[Markov-trace factorization theorem](#thm:markov-trace-factorization).
+[Markov-trace factorization theorem](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation).
 The T/3He residual closure in the table above suggests the JM
 form is not only a basis change: it captures SYT-content
 correlations that the scalar factorization drops.

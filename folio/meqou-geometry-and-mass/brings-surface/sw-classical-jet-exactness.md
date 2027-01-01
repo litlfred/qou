@@ -1,4 +1,4 @@
-Let $\Sigma\colon F(X,z)=0$ be the colour spectral curve of [color elliptic](#prop:color-elliptic). On $\Sigma$ away from the branch points, where $\partial F/\partial X \neq 0$, the derivation $d/dz$ of the polynomials in $z$ extends in exactly one way to the functions of the curve. Let $X^{(n)}$ denote the $n$-th total $z$-derivative of the fibre variable $X$ obtained in this way, and let $\lambda_{\mathrm{SW}}^{(n)} = X^{(n)}(z)\,dz$ be the classical-jet prolongation of the Seiberg--Witten differential. For every $n \ge 1$,
+Let $\Sigma\colon F(X,z)=0$ be the colour spectral curve of [color elliptic](#prop:color-elliptic). On $\Sigma$ away from the branch points, where $\partial F/\partial X \neq 0$, the derivation $d/dz$ of the polynomials in $z$ extends in exactly one way to the functions of the curve. Let $X^{(n)}$ denote the $n$-th total $z$-derivative of the fibre coordinate $X$ obtained in this way, and let $\lambda_{\mathrm{SW}}^{(n)} = X^{(n)}(z)\,dz$ be the classical-jet prolongation of the Seiberg--Witten differential. For every $n \ge 1$,
 
 $$
 \lambda_{\mathrm{SW}}^{(n)} \;=\; d\bigl(X^{(n-1)}\bigr)

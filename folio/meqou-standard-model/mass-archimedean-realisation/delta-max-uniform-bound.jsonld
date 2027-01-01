@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-jet-tower-convergence",
     "papers/meqou-foundations/blocks/prop-descent-eigenspaces",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization",
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
     "papers/meqou-standard-model/blocks/rem-mass-endomorphism-jet-tower"
   ],
   "proofs": [
