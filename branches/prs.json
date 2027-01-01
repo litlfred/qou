@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T17:01:17Z",
- "generatedBy": "preview-index.yml run 53169778071",
+ "generatedAt": "2027-01-01T17:14:05Z",
+ "generatedBy": "preview-index.yml run 53171392924",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -129,10 +129,37 @@
    "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
    "stage": "ready",
    "labels": [],
-   "head": "8748a401530bb53f144808e11ca85c71049bccbb",
+   "head": "1ede2cfd555be6d69e6370ad9785c567c6ddc0ac",
    "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
-   "updatedAt": "2027-01-01T17:00:02Z",
+   "updatedAt": "2027-01-01T17:05:50Z",
    "createdAt": "2027-01-01T17:00:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22514,
+   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
+   "stage": "ready",
+   "labels": [],
+   "head": "f23971ec18d2111f399e3b8884bface99dda1828",
+   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
+   "updatedAt": "2027-01-01T17:05:27Z",
+   "createdAt": "2027-01-01T17:05:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22513,
+   "title": "One-rule: Form B becomes a definition plus a proved exclusivity proposition (qou-cuye)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c5c95709d2af9d85511a7cd9a8080dcbcc7f0f42",
+   "branch": "claude/dtg4-form-b-definition-2027-01-01",
+   "updatedAt": "2027-01-01T17:05:26Z",
+   "createdAt": "2027-01-01T17:05:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -1897,26 +1924,6 @@
    "branch": "claude/axp1-tranche-a6a-stokes-vol1-2026-12-31",
    "updatedAt": "2026-12-31T23:14:10Z",
    "createdAt": "2026-12-31T23:14:08Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22289,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A1): promote Annex I finite duality into Volume 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b7a59e7bbdc4280664a66c0ba3b160c2ad3c69cb",
-   "branch": "claude/axp1-tranche-a1-finite-duality-vol0-2026-12-31",
-   "updatedAt": "2026-12-31T22:58:09Z",
-   "createdAt": "2026-12-31T22:58:07Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
