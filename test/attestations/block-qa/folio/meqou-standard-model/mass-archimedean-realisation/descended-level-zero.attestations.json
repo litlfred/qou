@@ -70,6 +70,22 @@
         },
         "reviewed_tree": "612d0b3596c42a2f265af5996a00a66e7f94ccad",
         "evidence": "Read against the Lean statement habiro_transients: the statement names the invertible elements and the definition of the transient trace as a difference of levels; the remark states the proposition as proved for the regularised traces and names which trace each uses."
+      },
+      {
+        "field_hash": {
+          "md": "54c86b53c160",
+          "ts": "615d341f525d",
+          "lean": "98d688f9867c",
+          "lean_statement": "faeb93d8dda8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

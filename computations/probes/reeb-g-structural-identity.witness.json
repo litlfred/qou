@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T03:52:44.663704+00:00",
-  "commitSha": "6ca25f9fe2013bf138511d937c5b5147db990e52",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T03:16:08.143282+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "assertions": [
     {
       "name": "I1_polynomial_identity",
@@ -32,11 +32,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 2,
   "computation": "reeb-g-structural-identity",
   "scriptFile": "reeb_g_structural_identity_probe.py",
-  "scriptHash": "8d8b1b959a28",
-  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
+  "scriptHash": "05d652846bb7",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,12 +44,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

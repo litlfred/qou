@@ -1035,6 +1035,21 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/flavor-dressing-functor.md:37 still closes with 'Sums over flavors in hadronic mass formulas become natural transformations of functors rather than ad-hoc weighted sums.'",
         "notes": "Cold re-review (qou-vstf Batch 13): pejorative 'rather than ad-hoc weighted sums' negation-contrast over a discrete category remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d01d79ad0bf6",
+          "ts": "0c443d7d713b",
+          "lean": "267ed083a29c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced the closing negation-contrast sentence ('natural transformations ... rather than ad-hoc weighted sums') with a direct declarative statement."
       }
     ],
     "trap-rhetorical-pivot": [

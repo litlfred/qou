@@ -173,7 +173,7 @@ def main() -> int:
             "denom_full": fmt(denom_full),
             "per_partition": per_lam,
         })
-        print(f"  {name:<20} {float(c_full):>14.10f} {float(c_fold):>16.10f}")
+        print(f"  {name:<20} {fmt(c_full)[:14]:>14} {fmt(c_fold)[:16]:>16}")
 
     print()
     print("  Type-B fold drops the self-conjugate (2,1) channel;")

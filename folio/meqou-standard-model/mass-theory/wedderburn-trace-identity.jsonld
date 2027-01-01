@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Markov-trace normalization for $H_n(q)$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn",
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn",
     "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion"
   ],
   "proofs": [

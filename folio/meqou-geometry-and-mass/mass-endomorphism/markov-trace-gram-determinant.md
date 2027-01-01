@@ -21,7 +21,7 @@ $$
 
 **Remark on the degenerate values of $z$**
 
-Let $R$ be a field. By (3) the form on $H_n$ is degenerate exactly when $z\, q^c [c]_q = -1$ for some $c$ with $|c| \le n - 1$. If $[1]_q, \dots, [n-1]_q$ are not zero, this says that
+By (3) the form on $H_n$ fails to be perfect over $R$ precisely when $1 + z\, q^c [c]_q \notin R^\times$ for some $c$ with $|c| \le n - 1$ (in particular whenever a factor vanishes, $z\, q^c [c]_q = -1$). When $[1]_q, \dots, [n-1]_q$ are units of $R$, the vanishing values are
 
 $$
   z = \frac{q^{k}}{[k]_q} \qquad \text{or} \qquad z = -\frac{q^{-k}}{[k]_q}, \qquad 1 \le k \le n - 1 .
@@ -35,4 +35,4 @@ The array is $\begin{pmatrix} 1 & z \\ z & 1 + (q - q^{-1}) z \end{pmatrix}$, wi
 
 **Remark on the literature**
 
-In [the Markov trace as a functional](#prop:markov-trace-hecke-functional) the trace is $\tau(\,\cdot\,\kappa)$ for a central element $\kappa$; (1) gives $\kappa$ in closed form. The existence of the trace $\mathrm{tr}_z$ for every $z$ is due to Ocneanu, and is in Jones \cite{jones1987}. Tolmachov and Zhylinskyi \cite{tolmachov-zhylinskyi2025} construct Markov traces from products over Jucys–Murphy elements in types $A$, $B$ and $D$ over a generic ring. For a symmetric algebra over a field, the determinant of a trace form in terms of its weights on the simple characters is in Geck and Pfeiffer \cite{geckpfeiffer2000}.
+In [the Markov trace as a functional](#prop:markov-trace-hecke-functional) the trace is $\tau(\,\cdot\,\kappa)$ for a central element $\kappa$; (1) gives $\kappa$ in closed form. The existence of the trace $\mathrm{tr}_z$ for every $z$ is due to Ocneanu, and is in Jones \cite{jones1987}. Tolmachov and Zhylinskyi \cite{tolmachov-zhylinskyi2025} construct Markov traces from products over Jucys–Murphy elements in types $A$, $B$ and $D$ over a generic ring. For split semisimple symmetric algebras, the classical character-weight formula for the determinant of a trace form is in Geck and Pfeiffer \cite{geckpfeiffer2000}.

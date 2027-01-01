@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-figure-eight-borromean-volume-conjecture",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-borromean-volume-conjecture",
+  "kind": "proof",
+  "title": "Proof of the volume conjecture for the figure-eight knot and Borromean rings",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-borromean-volume-conjecture",
+    "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
+    "papers/meqou-geometry-and-mass/blocks/lem-figure-eight-kashaev-squeeze"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean",
+  "leanVerified": true,
+  "text": "figure-eight-borromean-volume-conjecture-proof.md",
+  "provenance": "authored"
+}

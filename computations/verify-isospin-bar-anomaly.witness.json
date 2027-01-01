@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:00:08.356273+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:41:08.272468+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "full_product_is_bar_anti_symmetric",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 5,
   "computation": "verify-isospin-bar-anomaly",
   "scriptFile": "verify_isospin_bar_anomaly.py",
-  "scriptHash": "0970f8db5c4c",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "764cd34fcf0f",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,15 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -104,11 +104,11 @@
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",
-        "sha256": "2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247",
+        "sha256": "d61e8b48f11dffdf3c79a78f0f5f9ef8b375ae4b7b6103bfadbf483ef9ddb3ea",
         "size_bytes": 6301,
-        "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-        "scriptCommitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-        "computedAt": "2026-11-24T09:08:52.109433+00:00"
+        "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+        "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+        "computedAt": "2026-12-22T23:47:59.702747+00:00"
       }
     ]
   },

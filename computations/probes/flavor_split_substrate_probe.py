@@ -130,7 +130,7 @@ def main() -> None:
     print(f"  δ_CODATA        = {mp.nstr(delta_codata, 18)}   (m_n−m_p)/M_N")
     print(f"    m_p           = {mp.nstr(m_p, 12)} MeV")
     print(f"    m_n           = {mp.nstr(m_n, 12)} MeV")
-    print(f"  rel error       = {mp.nstr(rel_err, 6)}  ({float(rel_err) * 100:.4f} %)")
+    print(f"  rel error       = {mp.nstr(rel_err, 6)}  ({mp.nstr(rel_err * 100, 6)} %)")
     print(f"  tolerance       = {mp.nstr(REL_ERR_TOLERANCE, 3)}  (0.2 %)")
     print("-" * 76)
     print(f"  VERDICT         = {'PASS' if passed else 'FAIL'}")
@@ -179,7 +179,7 @@ def main() -> None:
         "flavor_split_matches_codata",
         computed=mp.nstr(rel_err, 12),
         expected="0",
-        tolerance=float(REL_ERR_TOLERANCE),
+        tolerance=REL_ERR_TOLERANCE,
         source="Relative error of the leading substrate flavor split "
                "(m_n−m_p)/M_N = (q−1)²(1−q⁻⁴)/3 (via _li_2_q_util."
                "flavor_split_leading) vs the CODATA split "
@@ -191,7 +191,7 @@ def main() -> None:
         "two_algebraic_forms_agree_exactly",
         computed=mp.nstr(identity_gap, 12),
         expected="0",
-        tolerance=float(IDENTITY_TOLERANCE),
+        tolerance=IDENTITY_TOLERANCE,
         source="Exact identity (q−1)²(1−q⁻⁴)/3 == ℏ_q²·h_q·[2]_q/3 checked at "
                "compute precision; both are the same Laurent polynomial in q.",
     )

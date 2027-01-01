@@ -9,7 +9,6 @@ export default conjecture({
     ref: "qou:QOU.BraidsAndKnots.WeinbergAngleCategorical",
     validation: "not_checked",
   },
-  cites: ["pdg2024"],
   tags: [
     "tier:E",
     "weinberg-angle",

@@ -554,6 +554,20 @@
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
         "severity": "minor",
         "evidence": "About five spaced dashes in 1394 words, all appositive."
+      },
+      {
+        "field_hash": {
+          "md": "0f8074b12850",
+          "ts": "4ece64a8aa36"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Removed all four remaining prose em-dashes in calibration-inputs.md (lines 72, 75, 92, 137); zero prose em-dashes remain."
       }
     ],
     "trap-triples": [
@@ -678,6 +692,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: calibration-inputs.md:53-57 still retains the unqualified superlative 'its mass is the most precisely measured particle mass in the Standard Model' (and calls m_e 'The second input' after listing m_e first in .md:7), whereas CODATA-2022 m_p in MeV shares the same 3.1e-10 eV-conversion relative uncertainty."
+      },
+      {
+        "field_hash": {
+          "md": "0f8074b12850",
+          "ts": "4ece64a8aa36"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated calibration-inputs.md:53-58: fixed 'The second input' ordering for m_e (listed first in the inputs table) and replaced the unqualified superlative with the CODATA 2022 3.1e-10 relative uncertainty shared with m_p in MeV."
       }
     ],
     "trap-nonspeakable": [

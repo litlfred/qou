@@ -19,6 +19,6 @@ export default proposition({
     "L-R-split",
     "bridge",
   ],
-  uses: ["def:sign-sequence-of-braid"],
+  uses: ["meqou-foundations:def:braid-hecke-sign-sequence"],
   cites: ["gonshor1986", "conway1976"],
 });

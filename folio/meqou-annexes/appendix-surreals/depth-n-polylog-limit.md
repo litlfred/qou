@@ -2,7 +2,7 @@ Let $n \ge 2$. For $q > 0$ let $[k]_q = q^{k-1} + q^{k-3} + \dots + q^{1-k}$. A 
 $$
   \mathrm{Li}_m^q(z) = \sum_{k \ge 1} \frac{z^k}{k^{m-b}\,[k]_q^{\,b}}, \qquad 0 \le b \le m .
 $$
-For $m = 2$ and $b = 1$ it is the $q$-dilogarithm of the [depth-two limit](#prop:b1-soft-sharpness-theorem). In each weight $m \le n$ choose one value of $b$. Let $c = (c_0, \dots, c_n)$ be real numbers with $c_0 = 1$, and write $\Re_n$ for the imaginary part if $n$ is even and for the real part if $n$ is odd. For $0 < |z| \le 1$ let
+For $m = 2$ and $b = 1$ it is the $q$-dilogarithm of the [depth-two limit](#meqou-geometry-and-mass:prop:depth-two-regulator-nonvanishing). In each weight $m \le n$ choose one value of $b$. Let $c = (c_0, \dots, c_n)$ be real numbers with $c_0 = 1$, and write $\Re_n$ for the imaginary part if $n$ is even and for the real part if $n$ is odd. For $0 < |z| \le 1$ let
 $$
   f_c^q(z) = \Re_n\Bigl(\mathrm{Li}_n^q(z) + \sum_{r=1}^{n-1} c_r (\log|z|)^r\, \mathrm{Li}_{n-r}^q(z) + c_n (\log|z|)^n\Bigr),
 $$

@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Golden-ratio bar-involution dual: sub- vs super-classical nodes",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node"
+    "papers/meqou-foundations/blocks/prop-bar-dual-golden-node"
   ],
   "tags": [
     "golden-ratio",
