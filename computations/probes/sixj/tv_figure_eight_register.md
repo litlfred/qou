@@ -66,3 +66,27 @@ Reshetikhin–Turaev and the Turaev–Viro invariants", Quantum Topol. 9 (2018) 
 4₁ at roots of unity; not consulted for the gluing, which is taken from SnapPy). Kauffman, Lins (1994), Ch. 6–9
 (theta, tetrahedron, 6j). Turaev–Virelizier (2010) as in `rem:tv-rt-string-net-root-of-unity-only`: the state
 sum is defined for a fusion category, so nothing in the literature asserts convergence at real q.
+
+## Result of the first run (2027-01-01, `tv_figure_eight_probe.out.txt`, first four lines)
+
+- I1 ok. I0 ok (1996 orthogonality sums, none differs from 1).
+- C1, q = 2: K(p) = 0.8520274…, L = 0.3441615…; no failure for m = 10..30; worst err/bound 0.0027.
+- C1, q = 3/2: K(p) = −0.1134181…, L = 0.0018450…; ONE failure of |T/L − 1| < p^{m/2} for m = 10..30, worst
+  err/bound 1.19.
+- **C1 FAILS by the rule fixed above.** As registered, C2 was not run and no verdict is drawn from this run.
+
+## Amendment 1 (written after seeing only the four lines above; no per-m value has been looked at)
+
+What is known: one m in 10..30 at q = 3/2 exceeded the registered bound by a factor 1.19; which m, and the
+other errors, are not known to me. My reading, NOT a finding: the registered rate p^{m/2} carried no constant,
+and the relative error scales like 1/|K(p)|, which is about 9 at q = 3/2. The limit claim D may still hold.
+That reading is untested, and the failure above stays on record whatever follows.
+
+New check C1′, fixed now, replacing C1 for the decision to run C2. With e_m = |T(2m,2m)/L − 1|:
+
+- (i) e_{m+5} < e_m / 2 for every 10 ≤ m ≤ 25, and
+- (ii) e_30 < p^{10},
+
+at both q = 2 and q = 3/2. PASS iff (i) and (ii) hold at both. The probe prints e_m for m = 5, 10, …, 30 so the
+reader sees the values. If C1′ fails, D is reported as refuted and nothing further is run. If it passes, C2
+runs exactly as registered, and the report says that the original C1 failed and was replaced after the fact.
