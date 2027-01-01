@@ -683,6 +683,20 @@
         },
         "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
         "evidence": "Remediated jones-faithfulness-crossing-8.{md,ts}: corrected false claim about unique Jones polynomials <= 10 crossings (noting 5_1 and 10_132 share J_K, and unknot detection through 16 crossings) and removed 'strictly fails' / 'definitive falsification target' intensifiers."
+      },
+      {
+        "field_hash": {
+          "md": "f00664f0cb18",
+          "ts": "7d99f57eed37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "1bc02589cc2a75fd4e118b0f9382f20cd92a80d7",
+        "notes": "R2 review follow-up: fixed Kinoshita-Terasaka genus (3 -> 2) and spelling, dropped 'requires locating', and cleaned stale crossing<=10 claim from jones-faithfulness-crossing-8.ts authorNotes."
       }
     ],
     "trap-nonspeakable": [

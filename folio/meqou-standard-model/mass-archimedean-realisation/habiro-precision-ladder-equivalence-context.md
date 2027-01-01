@@ -1,4 +1,4 @@
-For each word in the Markov-trace pipeline, the Habiro expansion has integer coefficients and terminates at finite order $M$. Because the series terminates, evaluating the trace at $q = q_0$ requires no truncation choice and depends solely on the finite integral coefficients $a_m(u) \in \mathbb{Z}[u]$.
+For each word in the Markov-trace pipeline, the denominator-cleared numerator $p_w(u)$ of the Markov trace $\mathrm{tr}_M(T_w) = p_w(u)/d_w(u)$ has a Habiro expansion with integer coefficients $a_m(u) \in \mathbb{Z}[u]$ terminating at finite order $M$. Because this numerator expansion terminates, evaluating $p_w(u)$ (and hence the rational trace $p_w(u)/d_w(u)$) at $q = q_0$ requires no truncation choice.
 
 **Proton Habiro coefficients (verified integral)**
 
@@ -38,7 +38,7 @@ $\mathrm{tr}_M$ at $q_0$ is determined.
 
 **Scope of the exact evaluation**
 
-Since the Habiro expansion is **finite** ($M = 8$ for proton), the
+Since the numerator Habiro expansion is **finite** ($M = 8$ for proton), the
 evaluation $\mathrm{tr}_M(\beta_K, q_0)$ is **exact**: a
 well-defined element of $\mathbb{Q}(q_0)$, not a truncated series.
 
