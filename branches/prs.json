@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:00:57Z",
- "generatedBy": "preview-index.yml run 53205980478",
+ "generatedAt": "2027-01-01T22:04:32Z",
+ "generatedBy": "preview-index.yml run 53206265361",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,105 @@
  },
  "prs": [
   {
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: audit, Lean, and page corrections",
+   "stage": "ready",
+   "labels": [],
+   "head": "dcc3d7be5d466dd96a2e522c212a960f5d58e22b",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T22:03:29Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
+   }
+  },
+  {
+   "number": 22652,
+   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "bfc8ec70324a4ce968928e054da8220c1dedf34d",
+   "branch": "claude/growth-and-vertex-2027-01-01",
+   "updatedAt": "2027-01-01T22:03:23Z",
+   "createdAt": "2027-01-01T22:03:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22563,
+   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
+   "stage": "ready",
+   "labels": [],
+   "head": "9d0c12a2c1ae57338909cb86ac2f5f710759194e",
+   "branch": "claude/scorecard-show-every-version-2027-01-01",
+   "updatedAt": "2027-01-01T22:03:00Z",
+   "createdAt": "2027-01-01T19:06:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "22985ea28473d9027c61c11762c1907716fb2472",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T22:02:25Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22651,
+   "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
+   "stage": "draft",
+   "labels": [],
+   "head": "7821c2c534929f2b35f9df3b1d22fca996608d1d",
+   "branch": "claude/mathlib-contrib-batch8-2027-01-01",
+   "updatedAt": "2027-01-01T22:02:00Z",
+   "createdAt": "2027-01-01T22:02:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22650,
+   "title": "KG backfill: Bring family, Bring's curve at each prime, cuts through cables, q-dimensions (MassTheory group 3)",
+   "stage": "ready",
+   "labels": [],
+   "head": "60ec0e0f9bdea7c20c4adc1fb35b061f2575123f",
+   "branch": "claude/mass-kg-backfill-3-2027-01-01",
+   "updatedAt": "2027-01-01T22:01:45Z",
+   "createdAt": "2027-01-01T22:01:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
+   }
+  },
+  {
+   "number": 22508,
+   "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
+   "stage": "ready",
+   "labels": [],
+   "head": "dcfcb3c0e25787d3ca8660cea52d29311cfd07c4",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-01T22:01:29Z",
+   "createdAt": "2027-01-01T16:49:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
+  {
    "number": 22588,
    "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
    "stage": "ready",
@@ -92,36 +191,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22644,
-   "title": "The Standard Model: every object with a dual is built from V, W and L",
-   "stage": "draft",
-   "labels": [],
-   "head": "ab3b8231b754d2911e3770ad29f9ab095a5d686e",
-   "branch": "claude/standard-model-every-dualisable-object-2027-01-01",
-   "updatedAt": "2027-01-01T21:59:48Z",
-   "createdAt": "2027-01-01T21:48:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22523,
-   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
-   "stage": "ready",
-   "labels": [],
-   "head": "0c2ed39b4a72512515d95c35d2f48a9bb52a36e2",
-   "branch": "claude/bond-share-pages-2027-01-01",
-   "updatedAt": "2027-01-01T21:59:20Z",
-   "createdAt": "2027-01-01T17:38:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
@@ -180,36 +249,6 @@
    "thread": {}
   },
   {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: audit, Lean, and page corrections",
-   "stage": "draft",
-   "labels": [],
-   "head": "dcc3d7be5d466dd96a2e522c212a960f5d58e22b",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T21:57:40Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
-   }
-  },
-  {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "f6f69d58efd0ad2cc4b35e35df9cfb8fbddef9a7",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T21:57:01Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
    "number": 22610,
    "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
    "stage": "draft",
@@ -233,21 +272,6 @@
    "branch": "claude/selected-choices-lean-2027-01-01",
    "updatedAt": "2027-01-01T21:52:57Z",
    "createdAt": "2027-01-01T20:47:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22563,
-   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
-   "stage": "ready",
-   "labels": [],
-   "head": "4da4a616f98873cdb348a63612947aa411bba09b",
-   "branch": "claude/scorecard-show-every-version-2027-01-01",
-   "updatedAt": "2027-01-01T21:52:56Z",
-   "createdAt": "2027-01-01T19:06:16Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -399,18 +423,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 21032,
-   "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
-   "stage": "ready",
-   "labels": [],
-   "head": "0fe531568eb4c001555767941140200213e0e1ec",
-   "branch": "claude/m8gh-unverified-keys-2026-12-27",
-   "updatedAt": "2027-01-01T21:29:03Z",
-   "createdAt": "2026-12-27T21:54:54Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22567,
@@ -588,21 +600,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
-   "number": 22579,
-   "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
-   "stage": "ready",
-   "labels": [],
-   "head": "5fb043f8e784a580b3183170a877375acb50d842",
-   "branch": "claude/open-trace-bundle-class-2027-01-01",
-   "updatedAt": "2027-01-01T20:08:12Z",
-   "createdAt": "2027-01-01T19:38:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
    }
   },
   {
@@ -910,21 +907,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22508,
-   "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
-   "stage": "draft",
-   "labels": [],
-   "head": "0e1a0e7b7f5db703e13896ef3ae0ef88cdb2fbf7",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-01T17:37:30Z",
-   "createdAt": "2027-01-01T16:49:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
@@ -2012,27 +1994,6 @@
    }
   },
   {
-   "number": 21433,
-   "title": "Link three proved cited results to their theorems (qou-im0j)",
-   "stage": "ready",
-   "labels": [],
-   "head": "523138f361700b099e88b80b35a634dc229eb20c",
-   "branch": "claude/cited-results-proved-links-2026-12-28",
-   "updatedAt": "2026-12-29T08:32:33Z",
-   "createdAt": "2026-12-28T22:09:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21410,
    "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
    "stage": "draft",
@@ -2324,24 +2285,6 @@
    "preview": "claude-project-thread-kgqssd"
   },
   {
-   "number": 21338,
-   "title": "Lean: braid words walk on triangulated surfaces; closing the proton strip gives Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "43a3267fe2773398756fa791b11909eae07c09b6",
-   "branch": "claude/project-thread-he1xi8",
-   "updatedAt": "2026-12-28T20:14:20Z",
-   "createdAt": "2026-12-28T17:02:33Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21378,
    "title": "Define the photon as a natural operator, with chart forms in one section",
    "stage": "draft",
@@ -2627,27 +2570,6 @@
    "thread": {},
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20933,
-   "title": "Lean: no \u03a6_{2p} divides a factor of the atomic Markov trace, every prime p (qou-uf8n)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5b57f2a136a66d7486bc0e6e6960fa8b7a8aff6c",
-   "branch": "claude/uf8n-trace-factor-cyclotomic-2026-12-27",
-   "updatedAt": "2026-12-27T18:23:46Z",
-   "createdAt": "2026-12-27T18:23:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -2974,27 +2896,6 @@
    "branch": "claude/proton-permutation-factor",
    "updatedAt": "2026-12-26T12:34:35Z",
    "createdAt": "2026-12-26T12:34:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19820,
-   "title": "Lean: how much mass a relation of degree d removes from a dressed state",
-   "stage": "ready",
-   "labels": [],
-   "head": "5f107b1934b37d13af02dd6e8b4b9a5d88e685b6",
-   "branch": "claude/mu-p-muon-relation-degree-lean",
-   "updatedAt": "2026-12-26T12:06:42Z",
-   "createdAt": "2026-12-26T12:06:41Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
