@@ -8,7 +8,7 @@ export default remark({
     "prop:no-skein-mass-relation",
     "meqou-standard-model:rem:skein-decomposition",
     "meqou-foundations:thm:weight-decomposition-exists",
-    "meqou-foundations:conj:categorical-reeb-exists",
+    "meqou-foundations:prop:categorical-reeb-exists",
     "meqou-foundations:thm:aether-parameter-exists",
   ],
   computation: {

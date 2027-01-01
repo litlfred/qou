@@ -1,17 +1,20 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:germ-commutator-q-curvature-conjecture",
+export default proposition({
+  label: "prop:germ-commutator-determinant",
+  renamedFrom: ["conj:germ-commutator-q-curvature-conjecture"],
   lean: {
-    ref: "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.fermionic_germ_curvature_class_of_independent_probes",
+    ref: "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.specht_probe_commutator_exact",
     validation: "leanok",
   },
-  title: "Independent fermionic observations at a point disagree",
+  title: "When two observations at a point disagree",
   uses: ["prop:germ-commutator-q-curvature", "def:observation", "rem:two-observer-parallelogram"],
-  tags: ["observation", "q-connection", "curvature", "fermion", "conditional"],
-  tracking: ["qou-a0bs"],
+  proofs: ["prf:germ-commutator-determinant"],
+  tags: ["observation", "q-connection", "curvature", "fermion", "hecke-algebra"],
   authorNotes: [
+    { kind: "refined-framing", date: "2027-01-01", body: "Restated from conj:germ-commutator-q-curvature-conjecture (bean qou-a0bs). Independence of the two directions does not force a non-zero commutator: sigma_1^2 and sigma_2 sigma_1^2 sigma_2 are independent and commute for every q. Lean: specht_probe_commutator_exact and fermionic_germ_curvature_ne_zero (the criterion), CommutingBraidPairs.jucysMurphy_commute and jucysMurphy_independent (item 2)." },
     { kind: "status", date: "2026-12-31", body: "Constructive Stage-T2 proof over [CommRing R] (`QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.fermionic_germ_curvature_class_of_independent_probes`, `specht_probe_commutator_exact`, `specht_braid_relation`, `specht_symmetric_iff_h_zero`, `hecke_commuting_braid_collapse`) unconditionally discharges `GermCommutatorQCurvatureClass` on H_3(R, q) whenever h^2 (a1 b2 - a2 b1) != 0 and q != 1; extension to arbitrary non-Hecke probe embeddings remains open." },
     { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.GermCommutatorQCurvatureClass`, `0` global instances, `fake_retirements = 0`) with proved consequence `germ_commutator_reverse_ne_zero`." },
+  
   ],
 });

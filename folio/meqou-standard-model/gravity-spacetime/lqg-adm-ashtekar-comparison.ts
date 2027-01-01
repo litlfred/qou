@@ -22,7 +22,7 @@ export default remark({
     "meqou-foundations:def:categorical-instanton",
     "meqou-foundations:prop:reeb-u1-chart-swap",
     "meqou-foundations:def:contact-affine-chart",
-    "meqou-foundations:conj:categorical-reeb-exists",
+    "meqou-foundations:prop:categorical-reeb-exists",
     "meqou-foundations:ex:categorical-reeb-brings",
     "meqou-foundations:def:frobenius-hopf-aether",
     "meqou-foundations:def:adelic-base-ring",

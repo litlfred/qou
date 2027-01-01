@@ -5,18 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-foundations/blocks/conj-least-action-principle",
+  "@id": "papers/meqou-foundations/blocks/prop-least-action-principle",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:least-action-principle",
-  "kind": "conjecture",
-  "title": "Least-action principle for the word selection rules",
+  "label": "prop:least-action-principle",
+  "kind": "proposition",
+  "title": "Least action is fewest crossings for positive words",
   "uses": [
     "papers/meqou-foundations/blocks/def-dequantised-action",
-    "papers/meqou-foundations/blocks/lem-degree-max-plus-homomorphism",
+    "papers/meqou-foundations/blocks/prop-positive-word-degree",
     "papers/meqou-foundations/blocks/def-categorical-action"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-least-action-principle"
   ],
   "tags": [
     "least-action",
@@ -25,7 +28,7 @@
     "tropical",
     "selection-rule"
   ],
-  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.LeastActionPrincipleClass",
+  "leanRef": "qou:PositiveWordTraceDegree.fewest_crossings_least_degree",
   "text": "least-action-principle.md",
   "provenance": "authored"
 }

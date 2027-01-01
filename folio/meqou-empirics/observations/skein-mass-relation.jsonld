@@ -17,7 +17,7 @@
     "papers/meqou-empirics/blocks/prop-no-skein-mass-relation",
     "papers/meqou-standard-model/blocks/rem-skein-decomposition",
     "papers/meqou-foundations/blocks/thm-weight-decomposition-exists",
-    "papers/meqou-foundations/blocks/conj-categorical-reeb-exists",
+    "papers/meqou-foundations/blocks/prop-categorical-reeb-exists",
     "papers/meqou-foundations/blocks/thm-aether-parameter-exists"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-vacuum-volume-scale",

@@ -24,7 +24,7 @@ export default proposition({
   uses: [
     "def:contact-affine-chart",
     "rem:affine-chart-origin-of-i-and-q",
-    "conj:categorical-reeb-exists",
+    "prop:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
     "ex:reeb-su2",
     "def:frobenius-hopf-aether",

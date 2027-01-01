@@ -10,7 +10,7 @@ export default remark({
     "prop:super-time-meeting",
     "prop:priced-least-action",
     "prop:alternating-word-degree",
-    "conj:least-action-principle",
+    "prop:least-action-principle",
     "thm:woronowicz-3d-kostant-quillen-bismut-spinor",
     "def:fixed-strand-q-ilp",
     "prop:braiding-dirac-twist-defect",

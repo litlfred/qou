@@ -1,19 +1,21 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:least-action-principle",
+export default proposition({
+  label: "prop:least-action-principle",
+  renamedFrom: ["conj:least-action-principle"],
   lean: {
-    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.LeastActionPrincipleClass",
+    ref: "qou:PositiveWordTraceDegree.fewest_crossings_least_degree",
     validation: "leanok",
   },
-  title: "Least-action principle for the word selection rules",
-  tracking: ["qou-0fgy"],
+  title: "Least action is fewest crossings for positive words",
   uses: [
     "def:dequantised-action",
-    "lem:degree-max-plus-homomorphism",
+    "prop:positive-word-degree",
     "def:categorical-action",
   ],
+  proofs: ["prf:least-action-principle"],
   authorNotes: [
+    { kind: "refined-framing", date: "2027-01-01", body: "Restated from conj:least-action-principle (bean qou-0fgy). Proved for positive words on any number of strands. Dropped: the selection postulate, whose rule is least size of the trace; it has no set of braid words as feasible set, and item 2 shows that the two rules differ. Lean: PositiveWordTraceDegree.trace_degree, fewest_crossings_least_degree, least_trace_ne_least_degree. The Hecke relations and the Markov trace are hypotheses there; that the trace exists on every number of strands is Ocneanu's theorem." },
     { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.LeastActionPrincipleClass`, `0` global instances, `fake_retirements = 0`) with proved uniqueness theorem `least_action_minimizer_value_unique`." },
     {
       kind: "status",
@@ -27,6 +29,7 @@ export default conjecture({
       body:
         "Owner card 2026-12-20, \"Definition, lemma, conjecture\" (issue #16232, PR #16259). Evidence: preregistered exact test in H_3(q), z = q^3/(q^2+1): for all 511 positive words of length <= 8, deg_q tr_M(T_w) equals the crossing count; over all 5,461 words of length <= 6 in sigma_1^{+-1}, sigma_2^{+-1} the two-sided degree is not the crossing count (14 distinct offsets). For the bond words V^k, deg_q tr_M = 2k - 2 for 2 <= k <= 10; V^1 (deg -2) is outside the feasible set. Agreement of optimisers on the rebuilt ILP feasible sets is untested. Tracking bean qou-0fgy.",
     },
+  
   ],
   tags: ["least-action", "categorical-action", "integer-program", "tropical", "selection-rule"],
 });

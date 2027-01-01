@@ -6,7 +6,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.LeastAction.AdelicLeastAction.LeastActionAtEveryPlace" },
   tracking: ["qou-0fgy"],
   uses: [
-    "conj:least-action-principle",
+    "prop:least-action-principle",
     "def:dequantised-action",
     "lem:degree-max-plus-homomorphism",
   ],

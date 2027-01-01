@@ -30,4 +30,4 @@ consequences follow.
 2. **Antisymmetry.** Swapping the two observers negates the curvature,
    $F_q \mapsto -F_q$: the curvature is a genuine $2$-form on the loop.
 
-Whether the non-cocommutativity of the Hopf structure generically forces $F_q \neq 0$ for fermionic observations is the [observer-disagreement conjecture](#conj:germ-commutator-q-curvature-conjecture).
+For probes that are single crossings of neighbouring strands, [a determinant decides](#prop:germ-commutator-determinant) whether $F_q \neq 0$; independence of the two directions does not.

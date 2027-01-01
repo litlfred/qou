@@ -15,7 +15,7 @@
   "title": "Which minimisations in the paper the least-action principle covers",
   "uses": [
     "papers/meqou-foundations/blocks/prop-positive-word-degree",
-    "papers/meqou-foundations/blocks/conj-least-action-principle",
+    "papers/meqou-foundations/blocks/prop-least-action-principle",
     "papers/meqou-foundations/blocks/def-dequantised-action",
     "papers/meqou-foundations/blocks/prop-max-plus-composition",
     "papers/meqou-standard-model/blocks/prop-even-twist-action-convexity",
@@ -28,7 +28,7 @@
     "papers/meqou-standard-model/blocks/rem-operator-selection-lp-degeneracy",
     "papers/meqou-foundations/blocks/def-categorical-hamiltonian"
   ],
-  "interprets": "papers/meqou-foundations/blocks/conj-least-action-principle",
+  "interprets": "papers/meqou-foundations/blocks/prop-least-action-principle",
   "text": "least-action-families.md",
   "provenance": "authored"
 }

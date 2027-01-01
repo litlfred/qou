@@ -1,4 +1,4 @@
-The paper optimises in about seventy places. Read through the [dequantised action](#def:dequantised-action), they fall into a few kinds, and [the least-action conjecture](#conj:least-action-principle) speaks to only some of them.
+The paper optimises in about seventy places. Read through the [dequantised action](#def:dequantised-action), they fall into a few kinds, and [the least-action principle](#prop:least-action-principle) speaks to only some of them.
 
 *Linear programs over the ground ring.* The confinement programs minimise the Markov trace, which is the categorical action, over a cone. Over the ground ring itself the objective is linear and bounded by its own positivity constraint, so these programs degenerate ([the confinement program](#meqou-standard-model:prop:confinement-lp), [its degeneracy](#meqou-standard-model:rem:operator-selection-lp-degeneracy)); nothing is optimised at the level of degrees. [The semidefinite program](#meqou-standard-model:prop:confinement-sdp) is a different case: its optimum is the least eigenvalue of its cost operator.
 
