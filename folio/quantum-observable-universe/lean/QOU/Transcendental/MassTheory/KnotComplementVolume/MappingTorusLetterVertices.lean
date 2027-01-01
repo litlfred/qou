@@ -60,7 +60,8 @@ theorem DV_vertex_spec (i : Fin 4) (m : Fin 4) :
     Subtype.ext (funext fun a => funext fun b => e a b)
   have tmul : ∀ s r : ℂ, tSL s * tSL r = tSL (r + s) := fun s r => by
     refine ext _ _ fun a b => ?_
-    fin_cases a <;> fin_cases b <;> simp [tSL, translation, add_comm]
+    show (translation s * translation r) a b = translation (r + s) a b
+    fin_cases a <;> fin_cases b <;> simp [translation, add_comm]
   have hg : DV.g i = tSL (ιC (zV i)) * D41.g (kV i) := by
     have hD : D41.g (kV i) = placeAt (mV (kV i)) := by fin_cases i <;> rfl
     rw [hD]
