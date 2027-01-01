@@ -1,5 +1,4 @@
 {
- "scriptFile": "loop_half_rows.py",
  "Delta": "0.49998531771376191518",
  "Delta_rel_dev_from_half_pct": "0.00293646",
  "cell_MeV": "6.35188062737522",
@@ -95,5 +94,12 @@
   "QL-L2": true
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "scriptFile": "loop_half_rows.py",
+ "scriptHash": "d750b5fea510",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "9ec1a888f8a02458e91ecd8d23c518e7111674eb",
+ "engine": "python",
+ "computedAt": "2026-12-29T08:51:38.586219+00:00",
+ "durationMs": 0
 }

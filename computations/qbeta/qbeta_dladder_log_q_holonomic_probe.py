@@ -29,10 +29,15 @@ log D (decisive positive). auditOnly; no c_k; no fit; no wiring.
 """
 from __future__ import annotations
 
-import json
 import sys
 import time
 from pathlib import Path
+
+for _qou_anc in Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 import sympy as sp
 
@@ -160,15 +165,15 @@ def main() -> int:
         ],
     }
     witness["allPassed"] = all(a["passed"] for a in witness["assertions"])
-    from witness_base import WitnessBuilder  # noqa: E402
-    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
+    from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
+    WitnessBuilder.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy", q0_anchor=False
+    )
     import os
     witness["scriptFile"] = os.path.basename(__file__)
     witness["durationMs"] = int((time.monotonic() - t0) * 1000)
     out = HERE / "qbeta-dladder-log-q-holonomic.witness.json"
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(witness, f, indent=2, ensure_ascii=False, default=str)
-        f.write("\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\n  Witness: {out.name}   ({time.monotonic() - t0:.1f}s wall)")
     return 0
 

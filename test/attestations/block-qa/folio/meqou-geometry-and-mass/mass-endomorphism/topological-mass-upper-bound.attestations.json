@@ -1,0 +1,114 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-upper-bound",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-upper-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dd0bd54acb19",
+          "ts": "f2f8f7a4b524",
+          "lean": "80cdeaf92e18",
+          "lean_statement": "4b760925427c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:05:24.096Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "minor",
+        "evidence": "[first review 2026-11-21] The statement bounds m(rho) by norm tr_desc + sum_i norm tr_trans(rho, p_i). lean.ref QOU.Torsion.mass_upper_bound_localised resolves to the sibling. It proves, over any seminormed additive commutative group, that hsplit : total = descended + sum transient implies norm total <= norm descended + sum norm transient (norm_add_le, norm_sum_le); it is sorry-free. This is the inequality the statement asserts, with the split as a hypothesis. Not encoded: the split itself (tr(alpha) = tr_desc + sum tr_trans, supplied by the cat-eigenspace and cat-transient lemmas), and the identification m(rho) = norm of tr(alpha). Both are disclosed in the ts scope note, so this is an honest partial formalisation rather than a mismatch. The extra lemma transient_trace_eq_zero_of_global_compat is correct and relevant: under global trace compatibility every transient term vanishes. The module docstring calls the descent map an idempotent, a small slip; it is an involution whose +1 projection is idempotent."
+      },
+      {
+        "field_hash": {
+          "md": "e4aa7493e295",
+          "ts": "2868437bc2be",
+          "lean": "693cfd99f06f",
+          "lean_statement": "a092c8d6f6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:31:50.488Z",
+        "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
+        "evidence": "TopologicalMassBoundData.mass_le: hypotheses (N) transcription R ->+* K into a seminormed ring, (T) mass = tr alpha, (K) alpha - descent alpha = sum_i x_i are the structure fields, exactly the statement's three named hypotheses; mass_split proves the ring identity by linearity of tr, and mass_upper_bound_localised applies the triangle inequality after phi. Narrative is the same two steps (split in R, norm after phi). Compiled rc=0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "f497efd1705c",
+          "ts": "2170d9fbc32a",
+          "lean": "d148f1d88ed0",
+          "lean_statement": "a092c8d6f6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "81bf583e6731f8f9396874bd2c8624abbca80f35",
+        "notes": "Reviewed with the replacement of conj:topological-mass by prop:topological-mass: statement, narrative proof and Lean agree, and the edited sentences hold."
+      },
+      {
+        "field_hash": {
+          "md": "7dcd97d0d9a5",
+          "ts": "2170d9fbc32a",
+          "lean": "d148f1d88ed0",
+          "lean_statement": "a092c8d6f6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:independent-reviewer-ab121d28 at None (md d3a1c6fcbcf9) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "edcf99886f52",
+          "ts": "cd62fc8626d6",
+          "lean": "d148f1d88ed0",
+          "lean_statement": "a092c8d6f6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against topological-mass-upper-bound.lean :: mass_le over [CommRing R] [AddCommGroup E] [Module R E] [SeminormedRing K]: under transient kernel splitting (K), trace-mass hypothesis (T), and seminormed ring homomorphism phi : R -> K (N), ||phi(m(rho))|| <= ||phi(tr_desc(rho))|| + sum_i ||phi(tr_trans(rho, p_i))||.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "87489e6f19a9",
+          "ts": "cd62fc8626d6",
+          "lean": "d148f1d88ed0",
+          "lean_statement": "a092c8d6f6b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.Torsion.TopologicalMassBoundData.mass_le: model of a quantum universe (C, A, tau) over CommRing R equipped with invariant integral int_A : A -> 1 and dualisable tower level A_{n+1} supporting categorical trace tr satisfies triangle inequality under (K), (T), (N).",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
+      }
+    ]
+  }
+}

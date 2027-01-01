@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-madelung-divisor-topology",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:madelung-divisor-topology",
+  "kind": "remark",
+  "title": "Divisor topology of the wavefunction zero-locus",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-madelung-fluid",
+    "papers/meqou-geometry-and-mass/blocks/prop-mass-not-holonomy-plus-dilogarithm"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-madelung-fluid",
+  "tags": [
+    "divisor",
+    "vortex",
+    "blowup",
+    "linking"
+  ],
+  "text": "madelung-divisor-topology.md",
+  "provenance": "authored"
+}

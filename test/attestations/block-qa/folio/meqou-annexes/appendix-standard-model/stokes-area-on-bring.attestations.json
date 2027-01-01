@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/stokes-area-on-bring",
+    "path": "folio/meqou-annexes/appendix-standard-model/stokes-area-on-bring"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "707a8859c451",
+          "ts": "ec07294a1a18",
+          "lean": "f1858e6ca7e9",
+          "lean_statement": "709865da0eaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "f6734a2e3965a9b1539e9f914d7ac71b9db1f49a",
+        "evidence": "Items 1-3 are the conjuncts of BringStokesArea.stokes_area_on_bring, including centrality of each face and the edge direction of the map. Signs of the commutator centre xy'-x'y checked; the identity recomputed in exact arithmetic on closed fields with nonzero sums.",
+        "notes": "Blind review in three rounds; faults of the first two rounds fixed before this verdict."
+      }
+    ]
+  }
+}

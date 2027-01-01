@@ -7,7 +7,7 @@ qbeta_c3_wall_branch_structure_probe.py) is the DERIVED q-Reeb rotation angle
 θ of the figure-eight operator, rather than an unconstrained fit.
 
 THE REEB OBJECT (derived, parameter-free; content block
-`folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-rotation.md`):
+`folio/meqou-foundations/braids-and-knots/figure-eight-reeb-rotation.md`):
 the figure-eight knot operator `M_{4₁} = (σ₀ σ₁⁻¹)²` acting on the 2-dim lepton
 channel `V_{(2,1)}` of `H₃(q)` has eigenvalues `λ_{4₁} = e^{±iθ}`, `|λ|=1`. The
 phase θ is the accumulated q-Reeb rotation angle (rotates between the symmetric
@@ -242,7 +242,7 @@ def _main() -> int:
                      computed=1.0 if unit_circle else 0.0, expected=1.0, tolerance=0.5,
                      source="det M_{4₁}=1 and |tr M_{4₁}|<2 at q₀ (seminormal V_{(2,1)} block)")
     wb.add_assertion("theta_classical_2pi_over_3",
-                     computed=fmt(mp.degrees(th1)), expected=120.0, tolerance=1e-6,
+                     computed=fmt(mp.degrees(th1)), expected=120.0, tolerance="1e-06",
                      source="θ(q=1)=120°: (σ₀σ₁)² is an S₃ 3-cycle, eigenvalue e^{2πi/3}")
     wb.add_data("degeneration_loci", {
         "theta_0_at_golden": {"q": mp.nstr(phi, 12), "tr": mp.nstr(tr_phi, 12), "ok": bool(golden_ok)},
@@ -254,7 +254,14 @@ def _main() -> int:
     wb.add_assertion("reeb_degenerates_at_cusp_shape",
                      computed=1.0 if cusp_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="tr M_{4_1}(sqrt(omega))=-2 (theta=pi) at q^2=omega=e^{i pi/3}, the figure-8 cusp shape (Phi_6 root, barEven=1/barOdd^2=-3)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "proton": "1.1099785827513808075916690956107688798744991218736",
+            "muon": Q_MUON_LIVE_STR,
+        },
+        "q0AnchorReason": "deliberate two-pin comparison of figure-8 Reeb rotation angle theta(q0) across muon and proton pins",
+    })
 
     print("\n  RESULT: Reeb θ derived (117.087°, θ(1)=120° exact); arg(u)=θ negative (smooth);")
     print("          θ pins the wall's carrier scale + the S seed Δθ, not the open residue.")

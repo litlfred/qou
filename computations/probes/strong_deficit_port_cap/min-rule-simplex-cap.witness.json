@@ -1,5 +1,4 @@
 {
-  "scriptFile": "min_rule_probe.py",
   "description": "P = 3 with the MIN of the vertex caps on every simplex (edges, faces, tets, hinges) vs production's\ngeometric mean (diagnostic; thread \"Test the nuclear binding conjectures\", 2026-12-04).",
   "exploratory": false,
   "q0Anchor": "proton",

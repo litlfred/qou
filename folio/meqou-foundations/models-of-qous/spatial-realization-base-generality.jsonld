@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-spatial-realization-base-generality",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:spatial-realization-base-generality",
+  "kind": "remark",
+  "title": "The base of the spatial realisation: the properties used and the case excluded",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-spatial-realization-functor",
+    "papers/meqou-foundations/blocks/def-categorical-point",
+    "papers/meqou-foundations/blocks/def-categorical-reeb"
+  ],
+  "foreshadows": [
+    "papers/meqou-foundations/blocks/rem-hkr-theorem",
+    "papers/meqou-foundations/blocks/rem-yekutieli-setting-explicit"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-spatial-realization-functor",
+  "cites": [
+    "references/hartshorne-1977",
+    "references/hkr-1962",
+    "references/orlik-wagreich1971"
+  ],
+  "tags": [
+    "spatial-realization",
+    "smoothness",
+    "kahler-differentials",
+    "base-manifold",
+    "generality",
+    "singular-base"
+  ],
+  "text": "spatial-realization-base-generality.md",
+  "provenance": "authored"
+}

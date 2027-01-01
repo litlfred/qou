@@ -126,6 +126,20 @@
         "severity": "major",
         "evidence": "'### Significance - Bridge to analytic number theory': the leading label announces the passage's importance rather than placing it. ('## Significance' alone is a 30-file corpus template and is NOT flagged; only the dash-appended meta-label is.)",
         "notes": "fix applied: '### Significance - Bridge to analytic number theory' -> '### Bridge to analytic number theory'"
+      },
+      {
+        "field_hash": {
+          "md": "4783148de0af",
+          "ts": "c368a2edca2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'Significance - Bridge to analytic number theory' was simplified to '**Bridge to analytic number theory**' (.md:27)."
       }
     ],
     "trap-thesis-restatement": [
@@ -181,6 +195,35 @@
         "severity": "minor",
         "evidence": "'Classical L-value identities are theorems of our framework' and the bolded 'depth-n cyclotomic content **IS** the Dirichlet L-value content' are unqualified maximum-strength claims. Chased per the campaign brief: the parent block's inversion formula evaluates to 2.1e-61 (i.e. 0) at the very (K,n)=(4,3) instance cited, so the superlative sits on a claim the corpus does not support.",
         "notes": "proposed (NOT applied - math-adjacent): scope to 'is Q(zeta_K)-linearly equivalent to' and drop the bold IS. Numeric defects reported as ANOMALIES 37 and 38."
+      },
+      {
+        "field_hash": {
+          "md": "4783148de0af",
+          "ts": "c368a2edca2b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: while item 1 (.md:33-36) was hedged ('Theorem A gives a uniform route to them, not new values'), cyclotomic-l-value-decomposition-details.md:29-30 still retains all-caps bolded 'depth-n cyclotomic content **IS** the Dirichlet L-value content'."
+      },
+      {
+        "field_hash": {
+          "md": "cd446ec0cd9b",
+          "ts": "c368a2edca2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced all-caps bold '**IS**' with 'coincides with' on line 30 and cleaned all 3 U+2014 em-dashes."
       }
     ],
     "trap-nonspeakable": [

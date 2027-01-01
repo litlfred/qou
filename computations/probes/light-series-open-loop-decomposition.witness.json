@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12 + mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:20:42.187769+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2027-01-01T15:14:52.635023+00:00",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "assertions": [
     {
       "name": "deuteron_calibrates_to_AME",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 10,
   "computation": "light-series-open-loop-decomposition",
   "scriptFile": "light_series_open_loop_decomposition.py",
-  "scriptHash": "50465b763d77",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptHash": "0480693dbcf6",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

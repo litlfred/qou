@@ -1,0 +1,1 @@
+The $q$-vorticity estimate is an algebraic counterpart of the classical Beale--Kato--Majda criterion. Classically the criterion tests whether a PDE solution survives. At the $q \to 1$ :refterm[aether]{#meqou-annexes:aether} boundary it becomes an indicator of an obstruction, and in the observable universe the bound serves as a diagnostic check on that limit.

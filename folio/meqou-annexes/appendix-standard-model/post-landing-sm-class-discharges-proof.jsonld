@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-post-landing-sm-class-discharges",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:post-landing-sm-class-discharges",
+  "kind": "proof",
+  "title": "Proof of the pre-fibre Standard Model hypothesis reductions and generic-parameter exclusions",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-post-landing-sm-class-discharges",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/def-hecke-normal-form",
+    "papers/meqou-empirics/blocks/ident-borromean-diquark-quadrupole-split"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PostLandingSmClassDischarges.post_landing_sm_class_discharges_package",
+  "leanVerified": true,
+  "text": "post-landing-sm-class-discharges-proof.md",
+  "provenance": "authored"
+}

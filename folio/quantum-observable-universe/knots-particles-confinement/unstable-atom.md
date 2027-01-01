@@ -1,1 +1,0 @@
-*An atom word $K$ is **:defterm[unstable at $q$]{#unstable-atom}** if and only if it fails the [stable atom](#def:stable-atom) condition: with $x(K, q)$ the normal-form coordinate vector of its element $T_K$ and $\mathrm{G}(q)$ the Markov-trace Gram matrix, some coordinate of $\mathrm{G}(q)\,x(K, q)$ is negative.*

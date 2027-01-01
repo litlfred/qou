@@ -1,0 +1,13 @@
+Every word can be sorted, with all $X$ to the left, by carrying each $Y$ past the $X$ on its right. The mixed rule says that $f_w$ is $f$ on the sorted word after this sorting. What is left is antisymmetry in the $X$ and in the $Y$ separately.
+
+*Item 1.* Let $w$ have $i$ letters $X$ and $j$ letters $Y$, and let $\beta_w \colon w \to X^{\otimes i} \otimes Y^{\otimes j}$ carry every $Y$ to the right past every $X$ that follows it, each pair crossing once by $\beta_{Y,X}$. The order in which this is done does not matter, by the braid relation. The mixed rule gives $f_w = f_{ij} \circ \beta_w$, where $f_{ij}$ is the value on the sorted word. So the family is determined by the $f_{ij}$, and $f_{ij}$ is antisymmetric in the first $i$ factors with scalar $c$ and in the last $j$ factors with scalar $c'$.
+
+Conversely, take any such $f_{ij}$ and put $f_w = f_{ij} \circ \beta_w$. The mixed rule holds: if $w'$ arises from $w$ by exchanging a neighbouring pair $YX$, then $\beta_w$ is $\beta_{w'}$ after the crossing of that pair. Let two neighbours in $w$ be $X$ and $X$. The strands that cross them pass both, so by naturality of the crossing $\beta_w$ carries the crossing of these two to the crossing of two neighbours among the first $i$ factors, where $f_{ij}$ picks up $c$. The same holds for $Y$ and $Y$ with $c'$.
+
+So a universal family is a universal morphism on $X^{\otimes i} \otimes Y^{\otimes j}$ that is antisymmetric in both groups, for each $i + j = n$. Tensoring with an object that has a dual keeps universal quotients, because it has an adjoint. So $\pi_i \otimes \pi_j \colon X^{\otimes i} \otimes Y^{\otimes j} \to \Lambda^i X \otimes \Lambda^j Y$ is this universal morphism.
+
+*Item 2.* If $n > k + l$ and $i + j = n$, then $i > k$ or $j > l$, and $\Lambda^i X = 0$ or $\Lambda^j Y = 0$. An exterior power above a vanishing one vanishes, because an antisymmetric morphism on $i + 1$ factors is, after moving one factor to the other side by duality, an antisymmetric morphism on $i$ factors. For $n = k + l$ only $i = k$, $j = l$ is left. A product of two lines is a line.
+
+*Item 3.* On $X^{\otimes i} \otimes Y^{\otimes j}$ the family acts by $x^i y^j$, and it commutes with $\pi_i \otimes \pi_j$.
+
+*Item 4.* If $g \colon Y \otimes X \to X \otimes Y$ is a morphism, then $g \circ \beta_{Y,X}^{-1}$ is an endomorphism of $X \otimes Y$, hence a scalar. For the second claim, multiply $f_w$ by $z$ to the power of the number of pairs in $w$ with a $Y$ to the left of an $X$. This turns a family for the rule with $\beta_{Y,X}$ into one for the rule with $z\,\beta_{Y,X}$, and back. $\square$

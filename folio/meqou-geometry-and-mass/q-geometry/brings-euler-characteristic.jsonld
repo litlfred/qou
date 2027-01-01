@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/lem-brings-euler-characteristic",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:brings-euler-characteristic",
+  "kind": "lemma",
+  "title": "Euler characteristic of Bring's surface",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-euler-char-stability",
+    "papers/meqou-foundations/blocks/rem-hkr-theorem"
+  ],
+  "foreshadows": [
+    "papers/meqou-geometry-and-mass/blocks/rem-three-euler-characteristics",
+    "papers/meqou-geometry-and-mass/blocks/rem-euler-characteristic-of-the-regular-representation"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-brings-euler-characteristic"
+  ],
+  "tags": [
+    "euler-characteristic",
+    "brings-surface",
+    "categorical-trace",
+    "descartes-substrate"
+  ],
+  "leanRef": "qou:QOU.ArchimedeanUniverse.brings_euler_characteristic",
+  "text": "brings-euler-characteristic.md",
+  "provenance": "authored"
+}

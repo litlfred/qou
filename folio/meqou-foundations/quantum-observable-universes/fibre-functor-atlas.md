@@ -1,0 +1,6 @@
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) and put $G = \mathrm{Aut}^{\otimes}(\tau)$. Regard fibre functors as charts and monoidal natural isomorphisms between them as changes of chart.
+
+1. *Torsor.* In any category, and in particular for two fibre functors $\tau', \tau''$ with monoidal natural isomorphisms, once one isomorphism $\eta_0 \colon \tau' \Rightarrow \tau''$ is fixed, the map $g \mapsto \eta_0 \circ g$ is a bijection from the automorphisms of $\tau'$ onto the isomorphisms $\tau' \Rightarrow \tau''$. So the set of such isomorphisms is either empty or a torsor under $\mathrm{Aut}^{\otimes}(\tau')$.
+2. *Cocycle consequences.* Let $(g_{ij})_{i,j \in I}$ be transition elements of a group, here $G$, indexed by a family of charts and satisfying the cocycle condition $g_{ik} = g_{jk}\, g_{ij}$ for all $i, j, k$. Then $g_{ii} = 1$ and $g_{ji} = g_{ij}^{-1}$ for all $i, j$.
+
+The [fibre-functor gerbe](#prop:fibre-functor-gerbe) shows that the transitions of fibre functors, written in $G$ through a reference chart, satisfy the cocycle condition exactly when the changes of chart compose, and that the fibre functors form a trivial $G$-gerbe exactly when every one of them is isomorphic to $\tau$.

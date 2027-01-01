@@ -61,7 +61,7 @@ neutral-atomic comparison-boundary operators:
 -- Ref: [chetyrkin-kniehl-steinhauser1997] K. G. Chetyrkin, B. A. Kniehl, and M. Steinhauser, Phys. Rev. Lett. 79 (1997), 2184-2187
 -- Ref: [babu-leung-pantaleone1993] K. S. Babu, C. N. Leung, and J. Pantaleone, Phys. Lett. B 319 (1993), 191-195
 -- Ref: [antusch-drees-kersten-lindner-ratz2001] S. Antusch, M. Drees, J. Kersten, M. Lindner, and M. Ratz, Phys. Lett. B 519 (2001), 238-242
--- Ref: [thomas1927] L. H. Thomas, Proc. Cambridge Philos. Soc. 23 (1927), 542-548
+-- Ref: [thomas1927-tf] L. H. Thomas, Proc. Cambridge Philos. Soc. 23 (1927), 542-548
 -- Ref: [froman1957] P. O. Froman, Mat. Fys. Skr. Dan. Vid. Selsk. 1, no. 3 (1957), 1-76
 -/
 

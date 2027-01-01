@@ -1,0 +1,95 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/tannaka-krein-equivalence",
+    "path": "folio/meqou-foundations/quantum-observable-universes/tannaka-krein-equivalence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "49424883d009",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T09:26:20.000Z",
+        "reviewed_sha": "473cbd82504fab21e31b3632486d3425ace9edb6",
+        "evidence": "Compared the changed paragraphs of the proof with TannakaCriterion.lean and FibreIsomFlat.lean; the statement is unchanged.",
+        "notes": "Statement and tannaka_krein_equivalence are unchanged: conjuncts 1 to 4 are items 1 to 4. The criterion coeff_eq_zero_iff and flat are now derived from tc_eq_zero_iff and FibreIsom.flat through the isomorphism toIso of the coend with Iso F F, and the narrative says the same: the case of two equal functors. The remaining paragraphs follow exists_subobject, compare_full, exists_kill / exists_embedding / compare_essSurj, coact_mu, existsUnique_bialgHom, antipode_coeff and rForm."
+      },
+      {
+        "field_hash": {
+          "md": "dc3da17d82b0",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23",
+          "lean_statement": "7c9ae89fde7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "593f0f8fa8313d3adce1207182f47b1d29721a01",
+        "notes": "RT-3 pass 47 fix (owner card 2026-12-23 'Fix all, one PR'), re-read after merging main (Tannaka-Krein criterion now derived through toIso): the added sentence (C nonzero forces R von Neumann regular) is a remark beside the statement; tannaka_krein_equivalence is unchanged and conjuncts 1 to 4 are items 1 to 4."
+      },
+      {
+        "field_hash": {
+          "md": "609228bbad5f",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23",
+          "lean_statement": "7c9ae89fde7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
+        "evidence": "Carried over, not a fresh review. The pass of agent:illustrations-thread-2026-12-22 at None (md dc3da17d82b0) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "21fb821650cc",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23",
+          "lean_statement": "7c9ae89fde7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/TannakaKrein.lean :: tannaka_krein_equivalence over {R : Type w} [CommRing R]: monoidal equivalence with finitely generated projective right H-comodules, universal bialgebra coaction property, rigid antipode formula, and braided coquasitriangular form r match all four Lean conjuncts.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      },
+      {
+        "field_hash": {
+          "md": "ccfdbc291d6f",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23",
+          "lean_statement": "7c9ae89fde7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

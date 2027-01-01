@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/kl-bar-hecke-anti-involution-proof",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/kl-bar-hecke-anti-involution-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8c99f087872",
+          "ts": "aec1ab9638b9",
+          "lean": "313bbfb743c8",
+          "lean_statement": "c91714e96d67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "40307647469e9a3640cc30225ff4b2a153100a61",
+        "evidence": "Read each item against kl_bar_hecke_anti_involution (BarAntiLaurent): existence, uniqueness, involution and values on scalars; no linear version, by the character sigma -> q; the trace of S(x) for every x with values in the localisation; fixed elements. The narrative proof follows the same steps as the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "eb4f7cc2d13c",
+          "ts": "aec1ab9638b9",
+          "lean": "313bbfb743c8",
+          "lean_statement": "c91714e96d67"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e4fcb7226b3f1b57ec66b40d1bbddbd58cda5d60",
+        "evidence": "Two wording changes suggested by the reader: 'for even one i', and the numbering of generators where the Markov trace is cited. The statement and the Lean agree as before."
+      }
+    ]
+  }
+}

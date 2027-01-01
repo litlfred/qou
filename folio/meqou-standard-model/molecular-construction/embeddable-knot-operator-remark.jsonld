@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-embeddable-knot-operator-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:embeddable-knot-operator-remark",
+  "kind": "remark",
+  "title": "Axial and transverse channels in an order-k bond",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-embeddable-knot-operator",
+    "papers/meqou-foundations/blocks/prop-bond-order-le-three"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-embeddable-knot-operator",
+  "tags": [
+    "definition-commentary"
+  ],
+  "text": "embeddable-knot-operator-remark.md",
+  "provenance": "authored"
+}

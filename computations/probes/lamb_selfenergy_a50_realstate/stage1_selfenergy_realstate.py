@@ -93,9 +93,19 @@ def main():
                      "gap_bound_A": upper(ga).str(3, radius=False),
                      "gap_bound_B": upper(gb).str(3, radius=False)})
     out = {"probe": "lamb_selfenergy_a50_realstate/stage1",
+           "scriptFile": "computations/probes/lamb_selfenergy_a50_realstate/stage1_selfenergy_realstate.py",
            "photon_mass": "0.001", "subtraction_point": "p2=0.5 m^2",
            "rows": rows, "worst_gap_bound": worst.str(3, radius=False),
            "P1_held": bool(held and worst < arb("1e-30"))}
+    import flint  # noqa: PLC0415
+    from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
+    WitnessBuilder.stamp_staleness_metadata(
+        out,
+        script_path=__file__,
+        engine="python-flint",
+        engine_version=f"python-flint {getattr(flint, '__version__', 'unknown')}",
+        q0_anchor=False,
+    )
     print(json.dumps(out, indent=1))
     with open(__file__.replace(".py", ".witness.json"), "w") as fh:
         json.dump(out, fh, indent=1)

@@ -15,9 +15,9 @@
   "title": "Shared $\\mathbb{G}_m$-torsion and quantum-pressure coupling between Rung 3a gauge gaps and Rung 3b $q$-hydrodynamics",
   "uses": [
     "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
-    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
-    "papers/quantum-observable-universe/blocks/def-qns-unit-layers",
-    "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion"
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
+    "papers/meqou-geometry-and-mass/blocks/def-qns-unit-layers",
+    "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion"
   ],
   "tags": [
     "yang-mills",

@@ -113,7 +113,7 @@
   "allPassed": true,
   "parameters": {
     "lean_source": "folio/quantum-observable-universe/lean/QOU/HeckeAlgebra/Wedderburn.lean",
-    "block": "folio/quantum-observable-universe/mass-theory/unified-iterative-correction-proof.md",
+    "block": "folio/meqou-standard-model/mass-theory/unified-iterative-correction-proof.md",
     "construction": "folio/quantum-observable-universe/lean/QOU/HeckeAlgebra/WedderburnConstruction.lean",
     "axiom_footprint_before_2026_09_05": "[propext, Classical.choice, Quot.sound, QOU.HeckeAlgebra.Wedderburn.wedderburnEmbed]",
     "axiom_footprint_now": "[propext, Classical.choice, Quot.sound]",

@@ -113,7 +113,7 @@ def fit_linear_exponent(samples):
     resid = max(abs(sum(rounded[j] * A[i, j] for j in range(6)) - y[i])
                 for i in range(len(samples)))
     names = ["1", "m", "e", "m^2", "e^2", "m*e"]
-    return {names[j]: float(rounded[j]) for j in range(6) if rounded[j] != 0}, float(resid)
+    return {names[j]: int(mp.nint(2 * rounded[j])) * 0.5 for j in range(6) if rounded[j] != 0}, resid
 
 
 def green_check(relabel, sgn, kexp, tgt, q, cases, tol=mp.mpf(10) ** -25):
@@ -165,7 +165,7 @@ def main() -> int:
             fit, resid = fit_linear_exponent(samples)
             fits.append((qs, fit, resid))
             expo = " ".join(f"{v:+g}·{n}" for n, v in fit.items()) or "0"
-            print(f"  {label:24} q={qs}: k = {expo:14}  resid {resid:.1e}")
+            print(f"  {label:24} q={qs}: k = {expo:14}  resid {mp.nstr(resid, 2)}")
         extracted[label] = fits[0][1]
 
     # ---- Step 2: pin the closed forms and VERIFY both generators green ----------

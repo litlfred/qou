@@ -9,7 +9,7 @@
     "pages": 12,
     "sections": 12
   },
-  "type": "article",
+  "type": "chapter",
   "title": "A Hierarchy of Linking Integrals",
   "author": [
     {
@@ -21,5 +21,18 @@
       "given": "M.A."
     }
   ],
-  "note": "PDF library/1992evansberger/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/1992evansberger/ — registered from library intake; Bibliographic fields verified 2026-12-29 against zbMATH Zbl 0799.57004.",
+  "container-title": "Topological Aspects of the Dynamics of Fluids and Plasmas",
+  "collection-title": "NATO ASI Series E: Applied Sciences",
+  "collection-number": 218,
+  "publisher": "Kluwer Academic Publishers",
+  "publisher-place": "Dordrecht",
+  "page": "237-248",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  }
 }

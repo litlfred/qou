@@ -1,0 +1,44 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.806Z\n"
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/sm-weak-force/sm-weak-force.ts:42
+msgctxt "title"
+msgid "Further reading"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-weak-force/sm-weak-force.ts:27
+msgctxt "title"
+msgid "Handedness"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-weak-force/sm-weak-force.ts:37
+msgctxt "title"
+msgid "In this paper"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-weak-force/sm-weak-force.ts:32
+msgctxt "title"
+msgid "Mass"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-weak-force/sm-weak-force.ts:17
+msgctxt "title"
+msgid "Reading guide"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-weak-force/sm-weak-force.ts:4
+msgctxt "title"
+msgid "The Weak Force"
+msgstr ""
+
+#: folio/meqou-standard-model/sm-weak-force/sm-weak-force.ts:22
+msgctxt "title"
+msgid "W and Z"
+msgstr ""

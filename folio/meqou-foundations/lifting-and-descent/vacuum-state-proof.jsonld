@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-vacuum-state",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:vacuum-state",
+  "kind": "proof",
+  "title": "Proof of Existence and Uniqueness of the Vacuum State",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-vacuum-state",
+    "papers/meqou-foundations/blocks/lem-descent",
+    "papers/meqou-foundations/blocks/def-direct-limit-algebra",
+    "papers/meqou-foundations/blocks/def-quantum-gauge-group"
+  ],
+  "text": "vacuum-state-proof.md",
+  "provenance": "authored"
+}

@@ -177,30 +177,32 @@ def audit() -> list[dict]:
         for fq, (ln, sig, _k) in declarations(p).items():
             lib[fq].append((str(p.relative_to(REPO)), ln, sig))
 
+    sibling_roots = [r for r in [PAPER, *sorted((REPO / "folio").glob("meqou-*"))] if r.is_dir()]
     rows: list[dict] = []
-    for p in sorted(PAPER.rglob("*.lean")):
-        if ".lake" in p.parts or "/lean/" in str(p):
-            continue
-        ref = block_ref(p)
-        for fq, (ln, sig, kind) in declarations(p).items():
-            if fq not in lib:
+    for root in sibling_roots:
+        for p in sorted(root.rglob("*.lean")):
+            if ".lake" in p.parts or "/lean/" in str(p):
                 continue
-            lp, ll, ls = lib[fq][0]
-            rows.append(
-                {
-                    "fqn": fq,
-                    "kind": kind,
-                    "sibling": str(p.relative_to(REPO)),
-                    "sibling_line": ln,
-                    "sibling_sig": sig,
-                    "library": lp,
-                    "library_line": ll,
-                    "library_sig": ls,
-                    "faithful": norm(sig) == norm(ls),
-                    "ref": ref,
-                    "live": ref == fq,
-                }
-            )
+            ref = block_ref(p)
+            for fq, (ln, sig, kind) in declarations(p).items():
+                if fq not in lib:
+                    continue
+                lp, ll, ls = lib[fq][0]
+                rows.append(
+                    {
+                        "fqn": fq,
+                        "kind": kind,
+                        "sibling": str(p.relative_to(REPO)),
+                        "sibling_line": ln,
+                        "sibling_sig": sig,
+                        "library": lp,
+                        "library_line": ll,
+                        "library_sig": ls,
+                        "faithful": norm(sig) == norm(ls),
+                        "ref": ref,
+                        "live": ref == fq,
+                    }
+                )
     return rows
 
 

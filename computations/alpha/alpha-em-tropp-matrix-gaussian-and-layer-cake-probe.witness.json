@@ -1,0 +1,101 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T19:04:58.398973+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "assertions": [
+    {
+      "name": "symmetric_tropp_variance_beats_union_denom_by_over_11x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "sigma_sym^2=0.074053617 vs 25*G*R_4^2 (reduction=11.015792x)"
+    },
+    {
+      "name": "unconditional_layer_cake_window_exceeds_0p072_and_1p54e6x_over_pr21784",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "t_*^uncond(4^4, 14-shell)=0.072277027 (78.818% of t_phys=0.091701237, 1544574.2x sharper than PR #21784, 1.2687x below t_phys)"
+    },
+    {
+      "name": "outer_large_field_complement_tail_obliterated_below_1e_minus_5_at_t_phys",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Outer large-field complement (C_sup - C_K)*p_K*t_phys/c1 = 2.72678e-6 << 1e-5 (total ratio@t_phys=2.01385)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 10,
+  "computation": "alpha-em-tropp-matrix-gaussian-and-layer-cake-probe",
+  "scriptFile": "alpha_em_tropp_matrix_gaussian_and_layer_cake_probe.py",
+  "scriptHash": "3f1bdca499e3",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_tropp_matrix_gaussian_and_layer_cake_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_tropp_matrix_gaussian_and_layer_cake_probe.py"
+  },
+  "description": "Symmetric Tropp Matrix-Gaussian (11.02x Variance Reduction) & 14-Shell Chebyshev-Midpoint Layer-Cake Unconditional Window on 4^4 AP (t_*^uncond = 0.07228, 78.8% of t_phys, 1.545e6x over #21784)",
+  "auditOnly": "docs/audits/2026-12-30-alpha-tropp-matrix-gaussian-and-layer-cake.md",
+  "data": {
+    "q0Comparison": {
+      "sigma_sym0_sq_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.07405361636558077183448174225588808955408952025666270",
+          "proton": "0.07405361708265774757715839409135937985236760929126850"
+        },
+        "q0AnchorReason": "Exact symmetric Tropp Matrix-Gaussian variance sigma_sym^2 on 4^4 AP"
+      },
+      "t_star_uncond_layer_cake_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.07227702834604933196012087790792708961374606113582838",
+          "proton": "0.07227702721621489069757935335724911299527039968574828"
+        },
+        "q0AnchorReason": "Unconditional all-field 14-shell Chebyshev-Tropp threshold on 4^4 AP"
+      }
+    },
+    "troppLayerCakeBenchmarks": {
+      "t_phys_4pi_alpha_CODATA22": "0.09170123682703297573264479816314457824992458548985929",
+      "sigma_sym0_sq_proton": "0.07405361708265774757715839409135937985236760929126850",
+      "union_over_tropp_proton": "11.01579174707909812721937367471631068542366292117390",
+      "t_sup_old_PR21784_proton": "0.00000004679414356855947770679410658848015613477760340867767",
+      "t_uncond_14shell_4to4_proton": "0.07227702721621489069757935335724911299527039968574828",
+      "t_uncond_frac_t_phys_proton": "0.7881794152083677860850986759376548538617854939664747",
+      "t_phys_over_t_uncond_proton": "1.268746659332170033255804873799515619993546969678573",
+      "gain_vs_PR21784_proton": "1544574.207460805212829274307476762663153235651491690",
+      "total_ratio_at_t_phys_proton": "2.013850960528611434721327400814048836613117097696583",
+      "outer_tail_ratio_at_t_phys_proton": "0.000002726780306643167247204095096510102320406657401811448"
+    }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873579",
+    "muon": "1.109978595642739046681795129380001752700065561029012"
+  },
+  "q0AnchorReason": "evaluates both canonical proton and muon q0 pins via q0_comparison"
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-fundamental-strand-degree-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fundamental-strand-degree-scope",
+  "kind": "remark",
+  "title": "Every degree is allowed",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
+  "cites": [
+    "references/phung-ho-hai1997-poincare",
+    "references/lu-palmieri-wu-zhang2007",
+    "references/zhang1998",
+    "references/artin-tate-vandenbergh1991",
+    "references/artin-tate-vandenbergh1990",
+    "references/bocklandt-schedler-wemyss2010"
+  ],
+  "tags": [
+    "fundamental-strand",
+    "volume-form",
+    "scope"
+  ],
+  "text": "fundamental-strand-degree-scope.md",
+  "provenance": "authored"
+}

@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_field_bracketing_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_field_bracketing_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
  "beans": [
   "qou-w4gn",
   "qou-y3xv",
@@ -36,5 +36,11 @@
   },
   "base_arguments_tested": 23
  },
- "scope": "scope-(a) BRACKETING, not a value. Computing CGZ's class in F^x/(F^x)^m (read on the Teichmuller part) gives 0 for xi, and 0 for all NINE root choices -- Lemma 2.4(a) confirmed by measurement. But the class is identically 0 on ALL 23 admissible base arguments, while being nonzero on an element off the base, so the invariant carries no information about xi in F and the 0 is vacuous. Bracket: B = Q_25 is too small (root-independence fails) and F = Q_5(mu_1872) too large (the class collapses). Reading CGZ, the invariant is likely not this bare class at all -- their Lemma 2.4(d),(e) keep Galois structure that a quotient of units discards. No eps_m value is claimed at m >= 3; the m = 2 result of PR #4968 is untouched."
+ "scope": "scope-(a) BRACKETING, not a value. Computing CGZ's class in F^x/(F^x)^m (read on the Teichmuller part) gives 0 for xi, and 0 for all NINE root choices -- Lemma 2.4(a) confirmed by measurement. But the class is identically 0 on ALL 23 admissible base arguments, while being nonzero on an element off the base, so the invariant carries no information about xi in F and the 0 is vacuous. Bracket: B = Q_25 is too small (root-independence fails) and F = Q_5(mu_1872) too large (the class collapses). Reading CGZ, the invariant is likely not this bare class at all -- their Lemma 2.4(d),(e) keep Galois structure that a quotient of units discards. No eps_m value is claimed at m >= 3; the m = 2 result of PR #4968 is untouched.",
+ "scriptHash": "8ef6936cb6da",
+ "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+ "computedAt": "2026-12-30T18:04:04.204640+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact p-adic unit-class bracketing over Q_5(mu_1872); never reads q0"
 }

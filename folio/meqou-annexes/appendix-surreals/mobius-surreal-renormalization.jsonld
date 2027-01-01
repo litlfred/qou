@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-mobius-surreal-renormalization",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mobius-surreal-renormalization",
+  "kind": "remark",
+  "title": "Möbius energy as a difference of infinite surreals",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-mobius-energy",
+    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
+    "papers/meqou-annexes/blocks/rem-conway-normal-form"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-mobius-energy",
+  "cites": [
+    "references/ohara1991",
+    "references/freedman1994"
+  ],
+  "text": "mobius-surreal-renormalization.md",
+  "provenance": "authored"
+}

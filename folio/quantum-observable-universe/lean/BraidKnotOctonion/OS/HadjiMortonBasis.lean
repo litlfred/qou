@@ -16,7 +16,7 @@ set_option linter.unusedSectionVars false
 * `hadji_morton_basis`: over the ring of the paper they are a basis, and every one of them is an
   eigenvector of both meridian maps.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.4
 -/
 

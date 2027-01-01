@@ -1,0 +1,209 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.849Z\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:1
+msgctxt "title"
+msgid "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits"
+msgstr "Пересуммирование $\\varphi_q$, очищенная структура полюсов и градуированные расщепления вычетов"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:409
+msgctxt "title"
+msgid "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures"
+msgstr "Постановка эфирной связи, вставка трилистника и канонические замыкания торических цепочек"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:16
+msgctxt "title"
+msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
+msgstr "Архимедова реализация ($\\tau_{\\mathrm{arch}}$) и гиперболический объём Кашаева"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:472
+msgctxt "title"
+msgid "Canonical Link Closures and Subset Cumulant Recursion"
+msgstr "Канонические замыкания зацеплений и кумулянтная рекурсия по подмножествам"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:746
+msgctxt "title"
+msgid "Compléments sur la filtration de Vassiliev: Complements on Mass Towers"
+msgstr "Compléments sur la filtration de Vassiliev: Дополнения о башнях масс"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:818
+msgctxt "title"
+msgid "Compléments sur les bases cristallines: Complements on Crystal Bases"
+msgstr "Compléments sur les bases cristallines: Дополнения о кристаллических базисах"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:780
+msgctxt "title"
+msgid "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals"
+msgstr "Compléments sur les éléments de Jucys-Murphy: Дополнения о двойственных задачах линейного программирования"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:152
+msgctxt "title"
+msgid "Crossings, monodromy and cocentre descent"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:394
+msgctxt "title"
+msgid "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$"
+msgstr "Круговое удвоение нитей и свидетель Верлинде уровня два в точке $\\zeta_8$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:357
+msgctxt "title"
+msgid "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums"
+msgstr "Мнимые части кругового трилогарифма и орбитальные суммы Клаузена"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:451
+msgctxt "title"
+msgid "Deformed Exchange Criticality and Frobenius LP-Dual Extraction"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:89
+msgctxt "title"
+msgid "Framed Colour-Tower Invariance and $K_0$-Valued Mass States"
+msgstr "Оснащённая инвариантность цветовой башни и состояния массы со значениями в $K_0$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:338
+msgctxt "title"
+msgid "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges"
+msgstr "Эквивалентность Хабиро и вычетов, борромеева $h^4$-факторизация и мосты Похгаммера"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:708
+msgctxt "title"
+msgid "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector"
+msgstr "Мезонные отношения Гекке–Зейферта и мюон–электронная связка Артина в $B_3$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:119
+msgctxt "title"
+msgid "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity"
+msgstr "Склейка идеальных тетраэдров, поля форм и вогнутость по Ривину"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:432
+msgctxt "title"
+msgid "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons"
+msgstr "Фильтрованные по струям узловые множители, спаривание Вигнера и сравнение масс лёгких изотопов"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:184
+msgctxt "title"
+msgid "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals"
+msgstr "Хвостовые оценки башни струй, коммутирование прослеженных пар и равномерные остатки"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:547
+msgctxt "title"
+msgid "Joint-tower confinement and nucleon addition"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:376
+msgctxt "title"
+msgid "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis"
+msgstr "Тейтова рациональность Жонкьера и синтез круговых размерностей на всех глубинах"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:204
+msgctxt "title"
+msgid "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion"
+msgstr "Индексированная узлами решётка свёртки и некоммутативное обращение Фурье"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:263
+msgctxt "title"
+msgid "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity"
+msgstr "Слоевые веса Коидэ, башня масс лептонов и чётность Дональдсона–Томаса"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:483
+msgctxt "title"
+msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
+msgstr "LP-двойственная инвариантность и центральные элементы Юциса–Мёрфи"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:64
+msgctxt "title"
+msgid "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities"
+msgstr "Слотовые отношения башни Маркова, логарифмы следа Джексона и двусторонние тождества Роте"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:251
+msgctxt "title"
+msgid "Markov-Trace Ratio Resummation and Recursive Ascent"
+msgstr "Пересуммирование отношений следов Маркова и рекурсивный подъём"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:733
+msgctxt "title"
+msgid "Open Problems: Mass-Tower Structure and Crystal Basis"
+msgstr "Открытые проблемы: структура башни масс и кристаллический базис"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:627
+msgctxt "title"
+msgid "Parity Classification, Atomic Atlas, and Discrepancy Resolution"
+msgstr "Классификация по чётности, атомный атлас и устранение расхождений"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:42
+msgctxt "title"
+msgid "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses"
+msgstr "Факторизация периодов через $\\tau_{\\mathrm{arch}}$ и стратифицированные по глубине свидетели"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:687
+msgctxt "title"
+msgid "Physical Spectrum: Hadron Masses, Binding ($\\operatorname{Re}\\mathfrak{V}$), and Decay ($\\operatorname{Im}\\mathfrak{V}$)"
+msgstr "Физический спектр: массы адронов, связь ($\\operatorname{Re}\\mathfrak{V}$) и распад ($\\operatorname{Im}\\mathfrak{V}$)"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:223
+msgctxt "title"
+msgid "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure"
+msgstr "Фотонные сдвиги Пьери, дилогарифмические пределы и борромеево замыкание Блоха"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:507
+msgctxt "title"
+msgid "Plancherel Knot-Factor and Mass-Tower Closure"
+msgstr "Узловой множитель Планшереля и замыкание башни масс"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:4
+msgctxt "title"
+msgid "Post-Wall Archimedean Period and Three-Calibration Realisation"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:616
+msgctxt "title"
+msgid "Pre-Archimedean Mass and Binding Derivation Synthesis"
+msgstr "Синтез доархимедова вывода масс и энергии связи"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:134
+msgctxt "title"
+msgid "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets"
+msgstr "Пятичленные тождества Роджерса–Абеля, вычеты интеграла состояний и полиструи"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:300
+msgctxt "title"
+msgid "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums"
+msgstr "Положительность масс по Шуру–Вейлю и круговые суммы вычетов"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:666
+msgctxt "title"
+msgid "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality"
+msgstr "Шестичленная формула массы, кристаллический изоспин и антиподная двойственность"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:1
+msgctxt "title"
+msgid "The $\\alpha_k$ Derivation Procedure"
+msgstr "Процедура вывода $\\alpha_k$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:598
+msgctxt "title"
+msgid "The Littlewood–Richardson Tensor Character Bridge"
+msgstr "Мост Литтлвуда–Ричардсона для тензорных характеров"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:646
+msgctxt "title"
+msgid "The Partition-Sum Proton Residual and Pair-Graph Regimes"
+msgstr "Протонная невязка суммы по разбиениям и режимы парных графов"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:719
+msgctxt "title"
+msgid "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas"
+msgstr "Трёхканальная связь башни бран и атлас масс для $Z = 1$–$20$"
+
+#: folio/meqou-standard-model/mass-archimedean-realisation/mass-archimedean-realisation.ts:562
+msgctxt "title"
+msgid "Wenzl Bridge, Cyclotomic Factorisation, and Explicit $\\alpha_k$"
+msgstr "Мост Венцля, круговая факторизация и явные $\\alpha_k$"

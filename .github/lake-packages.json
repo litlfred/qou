@@ -16,6 +16,10 @@
     {
       "package": "leitner2005",
       "lake-root": "folio/leitner2005-formal-groups/lean"
+    },
+    {
+      "package": "fothleitner2003",
+      "lake-root": "folio/fothleitner2003-quaternionic-flags/lean"
     }
   ]
 }

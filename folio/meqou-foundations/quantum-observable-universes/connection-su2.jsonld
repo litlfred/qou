@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-connection-su2",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:connection-su2",
+  "kind": "example",
+  "title": "Connection and curvature on $\\mathcal{O}(\\mathrm{SU}(2))$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-connection",
+    "papers/meqou-foundations/blocks/def-categorical-module-connection",
+    "papers/meqou-foundations/blocks/ex-fiber-adjoint-su2"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-module-connection",
+  "cites": [
+    "references/woronowicz1987-twisted-su2"
+  ],
+  "tags": [
+    "su2",
+    "connection"
+  ],
+  "leanRef": "qou:QOU.Examples.su2Connection",
+  "text": "connection-su2.md",
+  "leanSource": "connection-su2.lean",
+  "provenance": "authored"
+}

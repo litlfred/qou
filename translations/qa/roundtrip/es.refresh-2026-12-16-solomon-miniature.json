@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-16 (Section 0.4 Solomon-link worked miniature: sec:introduction-worked-miniature + prose:intro-worked-miniature, 9 segments). Agent translations back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.ts",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.ts",
    "line": 1,
    "segment": "S01",
    "locale": "es",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 1,
    "segment": "S02",
    "locale": "es",
@@ -49,7 +49,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 3,
    "segment": "S03",
    "locale": "es",
@@ -71,7 +71,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 67,
    "segment": "S04",
    "locale": "es",
@@ -93,7 +93,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 69,
    "segment": "S05",
    "locale": "es",
@@ -115,7 +115,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 71,
    "segment": "S06",
    "locale": "es",
@@ -137,7 +137,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 79,
    "segment": "S07",
    "locale": "es",
@@ -159,7 +159,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 81,
    "segment": "S08",
    "locale": "es",
@@ -181,7 +181,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "block": "folio/meqou-foundations/introduction/intro-worked-miniature.md",
    "line": 83,
    "segment": "S09",
    "locale": "es",

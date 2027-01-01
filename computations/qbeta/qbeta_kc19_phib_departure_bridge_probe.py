@@ -195,7 +195,7 @@ def _main() -> int:
                      computed=1.0 if repro else 0.0, expected=1.0, tolerance=0.5,
                      source="S(anchor) from c3_target_at matches the committed saddle witness S_target to 1e-6")
     wb.add_assertion("handles_anchor_blind",
-                     computed=1.0 if float(handle_stats["vol_deficit"]["rel_spread"]) < 1e-5 else 0.0,
+                     computed=1.0 if mp.mpf(str(handle_stats["vol_deficit"]["rel_spread"])) < mp.mpf("1e-5") else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="vol_deficit rel spread < 1e-5 across anchors: the geometric handles are anchor-blind")
     # Measured outcome at the live CODATA 2022 pins (re-derived, not a prior expectation):
@@ -204,7 +204,14 @@ def _main() -> int:
                      computed=1.0 if s_flip else 0.0, expected=0.0, tolerance=0.5,
                      source="S(p)*S(mu) < 0 measured at live pins; the old flip was a CODATA-2018 c_3 artifact "
                             "(PR 12428 withdrew the claim)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "muon": mp.nstr(qm, 50),
+            "proton": mp.nstr(qp, 50),
+        },
+        "q0AnchorReason": "Deliberate cross-anchor probe comparing Phi_b departure and geometric handle spread across proton (q_at) and muon (q_muon_at) pins.",
+    })
     print("\n  RESULT: bridge exact; handles = scale only; swing needs a bar-odd meridian object.")
     return 0
 

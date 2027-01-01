@@ -1,3 +1,0 @@
-For any standard real $\delta > 0$, a term scaling as $\delta^2 \cdot \Omega_q \asymp \delta^2 \cdot \varepsilon^{-1}$ sits at strictly higher Conway $\omega$-order than an infinitesimal scaling as $\Delta_q \asymp \varepsilon^3$. The [surreal squeeze](#lem:surreal-squeeze) expresses that dominance directly inside the ordered field $\mathbb{R}(\varepsilon) \subset \mathbf{No}$, without taking an analytic limit $\varepsilon \to 0^+$.
-
-In the fluid-dynamics chapter ([fluid dynamics](#chap:fluid-dynamics)), a related rate comparison is examined for [Navier--Stokes surreal scaling](#rem:ns-surreal-bound).

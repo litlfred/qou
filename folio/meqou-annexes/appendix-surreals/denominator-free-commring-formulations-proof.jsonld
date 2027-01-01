@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-denominator-free-commring-formulations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:denominator-free-commring-formulations",
+  "kind": "proof",
+  "title": "Proof of the denominator-free commutative-ring formulations",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-denominator-free-commring-formulations",
+    "papers/meqou-annexes/blocks/thm-garoufalidis-zagier-torsion-denominators",
+    "papers/meqou-standard-model/blocks/thm-huygens-abel-catalan-period-bridge",
+    "papers/meqou-annexes/blocks/thm-all-orders-saddle-and-knot-cut-separation"
+  ],
+  "leanVerified": true,
+  "text": "denominator-free-commring-formulations-proof.md",
+  "provenance": "authored"
+}

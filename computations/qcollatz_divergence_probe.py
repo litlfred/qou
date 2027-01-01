@@ -21,6 +21,13 @@ q=3 value trajectory (a real-q>1 descent diagnostic).
 """
 import sys, json
 from itertools import product
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+_SUBSTRATE_PY = HERE.parent / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE_PY.is_dir() and str(_SUBSTRATE_PY) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE_PY))
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 TWO = {1: 1, 0: 1}          # q + 1
 THREE = {2: 1, 1: 1, 0: 1}  # q^2 + q + 1
@@ -175,18 +182,81 @@ def run(exp_lo=-2, exp_hi=4, cmax=2, max_steps=400):
 
 
 if __name__ == '__main__':
-    lo = int(sys.argv[1]) if len(sys.argv) > 1 else -2
-    hi = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    lo = int(sys.argv[1]) if len(sys.argv) > 1 else -3
+    hi = int(sys.argv[2]) if len(sys.argv) > 2 else 5
     cm = int(sys.argv[3]) if len(sys.argv) > 3 else 2
     # sanity: the two attractor elements converge at step 0
     for a in (ATTR_A, ATTR_B):
         print("sanity", a, "->", classify(a)['outcome'])
     r = run(lo, hi, cm)
+    r["escape_depth_histogram"] = {
+        str(k): v for k, v in r["escape_depth_histogram"].items()
+    }
     print(json.dumps({k: v for k, v in r.items()
                       if k not in ('rogue_cycles', 'unresolved_sample')}, indent=2))
     if r['rogue_cycles']:
         print("!!! ROGUE CYCLES:", json.dumps(r['rogue_cycles'], indent=2))
     if r['unresolved_sample']:
         print("UNRESOLVED sample:", json.dumps(r['unresolved_sample'], indent=2))
-    with open('qcollatz_divergence.json', 'w') as f:
-        json.dump(r, f, indent=2)
+    esc_count = r["tally"].get("ESCAPE_DOMAIN", 0)
+    esc_step1 = r["escape_depth_histogram"].get("1", 0)
+    payload = {
+        "schema": "qou-probe/v0",
+        "scriptFile": "computations/qcollatz_divergence_probe.py",
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact Z[q^{+-1}] Laurent polynomial forward-orbit scan; never evaluates at q0",
+        "description": (
+            "q-Collatz divergence-half probe: forward-orbit classification of the "
+            "Skein-Collatz map from positive Laurent seeds. Exact \u2124[q^\u00b11] "
+            "arithmetic. Exploratory research probe (NOT canonical production)."
+        ),
+        "map": {
+            "even": "C(P)=P/[2]_q when P(-1)=0",
+            "odd": "C(P)=([3]_q P+1)/[2]_q when P(-1)=-1",
+            "undefined_off": "P(-1) \u2209 {0,-1}",
+            "attractor_cycle": ["q^-1", "1+q^-1"],
+        },
+        "result": r,
+        "findings": [
+            (
+                f"The map's domain {{P : P(-1) \u2208 {{0,-1}}}} is NOT forward-invariant: "
+                f"{esc_count}/{r['seeds']} positive Laurent seeds leave the domain "
+                f"(C_q undefined at some iterate), {esc_step1} of them after a single step; "
+                f"max in-domain prefix before escape = {r['max_indomain_prefix_before_escape']}."
+            ),
+            (
+                "No divergent orbit and no rogue cycle found: all non-escaping orbits "
+                "reach the fundamental 2-cycle {q^-1, 1+q^-1}. The only convergents are "
+                "the cycle elements and backward-tree preimages (e.g. q+2+q^-1 -> 1+q^-1)."
+            ),
+            (
+                "Structural consequence for conj:q-collatz: the convergence claim 'for all "
+                "P in \u2124[q^\u00b11]_{>0}' is ill-posed on the naive positive cone "
+                "(C_q is undefined on ~all of it). The correct hypothesis is the "
+                "DOMAIN-STABLE cone \u2014 elements whose entire forward orbit stays in "
+                "{P(-1) \u2208 {0,-1}} \u2014 a Cantor-thin set (the backward orbit of the "
+                "cycle). This partiality has NO classical analog: over \u2124 every integer "
+                "is even or odd, so the domain is everything."
+            ),
+        ],
+        "scope": (
+            f"Bounded forward probe (window q^{lo}..q^{hi}, coeffs 0..{cm}, "
+            f"{r['max_steps']} steps). Evidence for domain non-invariance + absence "
+            "of divergence in this family; NOT a proof."
+        ),
+        "provenance": {
+            "producer": "computations/qcollatz_divergence_probe.py",
+            "runtime": "seconds, exact deterministic (no RNG)",
+        },
+    }
+    WitnessBuilder.stamp_staleness_metadata(
+        payload, script_path=__file__, engine="python", q0_anchor=False
+    )
+    payload["provenance"]["scriptHash"] = payload.get("scriptHash", "")
+    payload["provenance"]["scriptCommitSha"] = payload.get("scriptCommitSha", "unknown")
+    atomic_write_json(
+        HERE / "qcollatz_divergence_probe.witness.json",
+        payload,
+        indent=2,
+        ensure_ascii=False,
+    )

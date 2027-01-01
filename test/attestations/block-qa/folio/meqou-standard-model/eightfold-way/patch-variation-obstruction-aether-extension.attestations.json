@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/patch-variation-obstruction-aether-extension",
+    "path": "folio/meqou-standard-model/eightfold-way/patch-variation-obstruction-aether-extension"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4bfab7fd8956",
+          "ts": "c64a75824153",
+          "lean": "218f8a8b0144",
+          "lean_statement": "cc772cf9088d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Items 1-3 match patch_variation_obstruction_and_aether_quadratic_extension (two failures, two roots, discriminant identity, positivity, monotone)."
+      },
+      {
+        "field_hash": {
+          "md": "9a46087f699e",
+          "ts": "c64a75824153",
+          "lean": "03ebe017e246",
+          "lean_statement": "cc772cf9088d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave5-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 3 items of patch-variation-obstruction-aether-extension.md match QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.patch_variation_obstruction_and_aether_quadratic_extension (lines 357-441) over strict ordered CommRing R for 1 < q_1 < q_2 < q_3 with q_1, q_2 units and D_Σ > 0: 3-patch quadratic and 2-patch linear obstructions, roots q_1 and q_1^(-1) of X^2 - δ X + 1, and strict positivity and monotonicity of δ^2 - 4 = (q - q^(-1))^2 (0 sorry)."
+      }
+    ]
+  }
+}

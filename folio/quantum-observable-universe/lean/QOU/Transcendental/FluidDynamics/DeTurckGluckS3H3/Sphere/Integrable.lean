@@ -8,5 +8,5 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Integrable.QMul
 
 A function on `S³` that is at most a multiple of `1/‖im z‖²` is integrable. The kernels satisfy such bounds.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
 -/
