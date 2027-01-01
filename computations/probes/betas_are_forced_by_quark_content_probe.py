@@ -135,7 +135,7 @@ sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: frozen Gram-margin transition bisection probe (zero-drift)
 
 from _precision import set_compute_dps  # noqa: E402
 from pyhecke.atom import atom_gen_chains, nucleon_gen_chains  # noqa: E402
@@ -151,10 +151,10 @@ except Exception:  # pragma: no cover
 
 set_compute_dps(85)
 _QH = q_at(mp.mp.dps)
-H_Q0 = float(_QH - 1 / _QH)
+H_Q0 = float(_QH - 1 / _QH)  # float64-ok: frozen Gram-margin transition bisection probe (zero-drift)
 _PREV_WIT = json.loads((HERE / "nucleon_chain_sets_the_transition_probe.witness.json").read_text(encoding="utf-8"))
-PREV_P = float(_PREV_WIT["data"]["transitions_margin_root"]["proton"])
-PREV_N = float(_PREV_WIT["data"]["transitions_margin_root"]["neutron"])
+PREV_P = float(_PREV_WIT["data"]["transitions_margin_root"]["proton"])  # float64-ok: frozen upstream witness float64 comparison (zero-drift)
+PREV_N = float(_PREV_WIT["data"]["transitions_margin_root"]["neutron"])  # float64-ok: frozen upstream witness float64 comparison (zero-drift)
 
 _CACHE: dict = {}
 
@@ -166,8 +166,8 @@ def base(hv: float):
     q = mp.mpf(hv) / 2 + mp.sqrt(mp.mpf(hv) ** 2 + 4) / 2
     h = q - 1 / q
     z = q ** 3 / (q ** 2 + 1)
-    gram = np.array([[float(x) for x in row] for row in gram_matrix_mp(30, q=q)])
-    cost = np.array([float(x) for x in
+    gram = np.array([[float(x) for x in row] for row in gram_matrix_mp(30, q=q)])  # float64-ok: frozen Gram-margin float64 matrix (zero-drift)
+    cost = np.array([float(x) for x in  # float64-ok: frozen Gram-margin float64 cost vector (zero-drift)
                      [mp.mpf(1), z, z, z ** 2, z ** 2, h * z ** 2 + z]])
     _CACHE[key] = (gram, cost, h, cost[2] / gram[2, 2])
     return _CACHE[key]
@@ -182,7 +182,7 @@ def chain(betas, h):
         nf = _hm_mp(nf, mp.mpf(1), -mp.mpf(c) * h, g, h)
     nf = _hm_mp(nf, mp.mpf(1), mp.mpf(0), 0, h)
     nf = _hm_mp(nf, mp.mpf(1), mp.mpf(0), 0, h)
-    return np.array([float(x) for x in nf])
+    return np.array([float(x) for x in nf])  # float64-ok: frozen Gram-margin float64 NF vector (zero-drift)
 
 
 def margin(betas, hv: float) -> float:
@@ -191,7 +191,7 @@ def margin(betas, hv: float) -> float:
     return lam * gv[2] - gv[0]
 
 
-SCAN = [0.02 * ((211 / 200) ** i) for i in range(80)]
+SCAN = [0.02 * ((211 / 200) ** i) for i in range(80)]  # float64-ok: frozen transition-bracket scan grid (zero-drift)
 SCAN = [x for x in SCAN if x < 1.3]
 
 
@@ -217,7 +217,7 @@ def betas_of(quarks):
     h = _QH - 1 / _QH
     g0, g1 = nucleon_gen_chains(list(quarks))
     mid = list(g0[3:-2]) + list(g1[3:])       # strip B_3 prefix, gluon suffix
-    return tuple(round(float(-mp.mpf(d) / h), 10) for _c, d in mid)
+    return tuple(round(float(-mp.mpf(d) / h), 10) for _c, d in mid)  # float64-ok: frozen witness beta tuple float64 (zero-drift)
 
 
 def main() -> int:
@@ -249,9 +249,9 @@ def main() -> int:
     g0_pn, _ = atom_gen_chains(1, 1)
     per_p = len(nucleon_gen_chains(["u", "u", "d"])[0])
     per_n = len(nucleon_gen_chains(["u", "d", "d"])[0])
-    b_pp = float(-mp.mpf(g0_pp[2 * per_p][1]) / h)
-    b_nn = float(-mp.mpf(g0_nn[2 * per_n][1]) / h)
-    b_pn = float(-mp.mpf(g0_pn[per_p + per_n][1]) / h)
+    b_pp = float(-mp.mpf(g0_pp[2 * per_p][1]) / h)  # float64-ok: frozen witness nucleon-scale beta float64 (zero-drift)
+    b_nn = float(-mp.mpf(g0_nn[2 * per_n][1]) / h)  # float64-ok: frozen witness nucleon-scale beta float64 (zero-drift)
+    b_pn = float(-mp.mpf(g0_pn[per_p + per_n][1]) / h)  # float64-ok: frozen witness nucleon-scale beta float64 (zero-drift)
     like_exact = abs(b_pp) < 1e-15 and abs(b_nn - 1) < 1e-15
     pn_shifted = abs(b_pn - 0.5) > 1e-6
     print(f"     like-flavour, EXACT at both scales:")

@@ -3410,6 +3410,8 @@ import CompactQuantumMetrics.OqSLDividedPowers
 import CompactQuantumMetrics.OqSLLatticeWords
 import CompactQuantumMetrics.OqSLStrandEndomorphisms
 import CompactQuantumMetrics.OqSLChannels
+import CompactQuantumMetrics.OqSLTrace
+import CompactQuantumMetrics.OqSLShapeChannels
 import CompactQuantumMetrics.OqSLCrossingBasis
 import CompactQuantumMetrics.OqSLCrossingKernel
 import CompactQuantumMetrics.OqSLVacuumForm
@@ -6068,6 +6070,7 @@ import QOU.Nuclear.NucleonSU4Characters
 import QOU.Nuclear.NucleonSU4TwoCoupling
 import QOU.Nuclear.NucleonSectorCountRigidity
 import QOU.Nuclear.NucleonSplitScale
+import QOU.Nuclear.DecayScaleLiteralH
 import QOU.Nuclear.NucleonSplitScaleRatio
 import QOU.Nuclear.CVCWardReading
 import QOU.Nuclear.NucleonSplitTwoScale
@@ -6968,6 +6971,7 @@ import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.LabelledStrandVolume
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
+import QOU.StandardModel.MatterWithoutRoots
 import QOU.StandardModel.MirrorInvariantNeutron
 import QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG
 import QOU.StandardModel.MolienWeylSeriesKaonChannelAndDim6QOrder
@@ -7244,6 +7248,7 @@ import QOU.StandardModel.StrandGrid
 import QOU.StandardModel.StandardModelCharges
 import QOU.StandardModel.StandardModelComplete
 import QOU.StandardModel.StandardModelOfDatum
+import QOU.StandardModel.CoherentRootsAndTurns
 import QOU.StandardModel.CoherentStrands
 import QOU.StandardModel.StandardModelObservable
 import QOU.StandardModel.StandardModelStrands

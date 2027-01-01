@@ -6,7 +6,7 @@ be kept separate**:
 
 **Mechanism 1 — bar projection (real-q phenomenon)**
 
-Per [bar-involution.md](../../meqou-foundations/braids-and-knots/bar-involution.md), every Hecke-algebra
+Per [bar-involution.md](../../meqou-foundations/quantum-observable-universes/bar-involution.md), every Hecke-algebra
 element decomposes as $x = P_{\mathrm{avg}}(x) + P_{\mathrm{skew}}(x)$
 under the bar involution $q \mapsto q^{-1}$ (equivalently
 $\eta = \log q \mapsto -\eta$). The framework's **canonical
@@ -85,5 +85,5 @@ Quantitative consequences differ between the two mechanisms:
 - [Lusztig bar vs Hermitian-$\ast$](../mass-theory/lusztig-vs-hermitian-bar.md) — bar vs Hermitian * involutions; this remark interprets/refines its complex-q discussion
 - [The pre-Archimedean aether is polymorphic in its base ring](../mass-theory/q-zero-complex-extension.md) — aether polymorphism (admits complex q)
 - [Categorical mass as Markov trace](../../meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.md) — the mass as the Markov trace
-- [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/braids-and-knots/bar-involution.md) — bar projection definition
+- [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/quantum-observable-universes/bar-involution.md) — bar projection definition
 - [Physical interpretation: strong binding and Coulomb repulsion](../../meqou-empirics/observations/crossing-energy-interpretation.md) — $\sinh(\log q)$ = Coulomb channel identification

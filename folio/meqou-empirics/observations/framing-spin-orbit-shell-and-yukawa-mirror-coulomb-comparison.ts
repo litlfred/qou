@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
   uses: [
     "meqou-standard-model:prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
-    "meqou-standard-model:conj:framing-spin-orbit-and-yukawa-mirror-coulomb",
+    "meqou-standard-model:def:framing-spin-orbit-and-yukawa-mirror-coulomb",
     "conj:folded-yukawa-shell-term",
   ],
   cites: [
@@ -37,7 +37,7 @@ export default remark({
   ],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): OneDensity" },
-    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [the framing spin--orbit and Yukawa mirror-Coulomb conjecture](#conj:framing-spin-orbit-and-yukawa-mirror-coulomb) | forward-link [the folded-Yukawa shell-term conjecture](#conj:folded-yukawa-shell-term)" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [the framing spin--orbit and Yukawa mirror-Coulomb conjecture](#def:framing-spin-orbit-and-yukawa-mirror-coulomb) | forward-link [the folded-Yukawa shell-term conjecture](#conj:folded-yukawa-shell-term)" },
     {
       kind: "status",
       date: "2026-12-08",

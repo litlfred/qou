@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:thm:composite-beta-shape-and-benchmark-upgrade",
   uses: [
     "meqou-standard-model:thm:composite-beta-shape-and-benchmark-upgrade",
-    "meqou-standard-model:conj:composite-beta-fns-and-3d-benchmark-qbeta",
+    "meqou-standard-model:def:composite-beta-fns-and-3d-benchmark-qbeta",
     "rem:fcc-gamow-teller-halflife-benchmarks",
     "rem:borromean-diquark-quadrupole-split-comparison",
   ],
