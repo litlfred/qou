@@ -159,62 +159,39 @@ theorem ocneanuWeight_conventionD_eq_schurPrincipal_ring (q : R) (hq : IsUnit q)
 
 end RingForm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- **The per-cell identity.**  At `z = q³/(q²+1)` the numerator factor of the cell `(i,j)`
-collapses to `(q^{2j+4} − q^{2i})/(q²+1)` — a difference of two monomials over the fixed
-denominator `q²+1`.  This is the whole content of the bridge; everything else is bookkeeping. -/
-theorem ocneanuNumFactor_conventionD (q : R) (hq2 : q ^ 2 + 1 ≠ 0) (i j : ℕ) :
-    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
-        + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
-      = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
-  have e : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
-  simp only [div_eq_mul_inv]
-  linear_combination (-(q ^ (2 * i) * (q ^ 2 - 1))) * e
+/-- **The per-cell identity**, over any commutative ring `R`. -/
+theorem ocneanuNumFactor_conventionD (q : R) (hq2 : IsUnit (q ^ 2 + 1)) (i j : ℕ) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+        + q ^ (2 * j + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+      = (q ^ (2 * j + 4) - q ^ (2 * i)) * Ring.inverse (q ^ 2 + 1) :=
+  ocneanuNumFactor_conventionD_ring q hq2 i j
 
-/-- The `schurPrincipal` numerator factor of the cell `(i,j)`, with the `Q^{n(λ)}` prefactor
-distributed one power per cell: `Q^i · (1 − Q^{2 + c}) = q^{2i} − q^{2j+4}`. -/
-theorem schurPrincipalNumFactor (q : R) (hq : q ≠ 0) (i j : ℕ) :
-    (q ^ 2) ^ i * (1 - (q ^ 2) ^ ((2 : ℤ) + content (i, j))) = q ^ (2 * i) - q ^ (2 * j + 4) := by
-  have hq2 : (q ^ 2 : R) ≠ 0 := pow_ne_zero _ hq
-  have hc : (2 : ℤ) + content (i, j) = ((j + 2 : ℕ) : ℤ) - ((i : ℕ) : ℤ) := by
-    unfold content; push_cast; ring
-  rw [hc, zpow_sub₀ hq2, zpow_natCast, zpow_natCast, div_eq_mul_inv]
-  have e : (q ^ 2) ^ i * ((q ^ 2) ^ i)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq2)
-  linear_combination (-(q ^ 2) ^ (j + 2)) * e
+/-- The `schurPrincipal` numerator factor of the cell `(i,j)`, over any commutative ring `R`. -/
+theorem schurPrincipalNumFactor (q : R) (hq : IsUnit q) (i j : ℕ) :
+    (q ^ 2) ^ i * (1 - QOU.QInteger.ringZpow (q ^ 2) ((2 : ℤ) + content (i, j)))
+      = q ^ (2 * i) - q ^ (2 * j + 4) :=
+  schurPrincipalNumFactor_ring q hq i j
 
-/-- **The bridge.**  The derived general-`n` Ocneanu weight, evaluated at convention D's Markov
-parameter, is the level-2 principal Schur specialisation up to the normalisation `[2]_{q²}^{|μ|}`:
-
-`ocneanuWeight q (q³/(q²+1)) μ = schurPrincipal 2 (q²) μ / (q²+1)^{|μ|}`
-
-for every Young diagram — no genericity hypothesis on `q` beyond `q ≠ 0` and `q² + 1 ≠ 0`.
-
-See the module docstring for what this settles (the two objects are the same) and what it does not
-(the Markov property of either at general `n`). -/
-theorem ocneanuWeight_conventionD_eq_schurPrincipal (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
+/-- **The bridge**, over any commutative ring `R`. -/
+theorem ocneanuWeight_conventionD_eq_schurPrincipal (q : R) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
     (mu : YoungDiagram) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu
-      = schurPrincipal 2 (q ^ 2) mu / (q ^ 2 + 1) ^ mu.cells.card := by
-  have h := ocneanuWeight_conventionD_eq_schurPrincipal_ring q (Ne.isUnit hq) (Ne.isUnit hq21) mu
-  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu
+      = schurPrincipal 2 (q ^ 2) mu * Ring.inverse ((q ^ 2 + 1) ^ mu.cells.card) :=
+  ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21 mu
 
-/-- **The two-row cap for the derived weight, as an `iff`.**
-
-`ocneanuWeight q (q³/(q²+1)) μ = 0 ↔ μ has more than two rows.`
-
-Not proved here: it is `QBeta.WenzlWeight.schurPrincipal_eq_zero_iff` transported along the bridge.
-`OcneanuWeight.ocneanuWeight_conventionD_eq_zero_of_three_rows` proves the forward direction
-directly and needs no root-of-unity hypothesis; this is the sharper statement and needs `hgen`,
-exactly as the corpus theorem does — at a root of unity a hook length can kill a denominator and the
-`iff` is false. -/
-theorem ocneanuWeight_conventionD_eq_zero_iff (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ k : ℤ, k ≠ 0 → (q ^ 2 : R) ^ k ≠ 1) (mu : YoungDiagram) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu = 0 ↔ 2 < mu.colLen 0 := by
-  have hQ0 : (q ^ 2 : R) ≠ 0 := pow_ne_zero _ hq
-  have hden : ((q ^ 2 + 1 : R)) ^ mu.cells.card ≠ 0 := pow_ne_zero _ hq21
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21 mu, div_eq_zero_iff]
+/-- **The two-row cap for the derived weight, as an `iff`**, over any integral domain `R`. -/
+theorem ocneanuWeight_conventionD_eq_zero_iff [IsDomain R] (q : R) (hq : IsUnit q)
+    (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ k : ℤ, k ≠ 0 → QOU.QInteger.ringZpow (q ^ 2) k ≠ 1)
+    (hhook : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : R) ^ i)) (mu : YoungDiagram) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu = 0 ↔ 2 < mu.colLen 0 := by
+  have hQ0 : IsUnit (q ^ 2) := hq.pow 2
+  have hden : Ring.inverse ((q ^ 2 + 1) ^ mu.cells.card) ≠ 0 :=
+    ((hq21.pow mu.cells.card).ringInverse).ne_zero
+  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21 mu, mul_eq_zero]
   simp only [hden, or_false]
-  exact schurPrincipal_eq_zero_iff hQ0 hgen 2 mu
+  exact schurPrincipal_eq_zero_iff_ring hQ0 hgen hhook 2 mu
 
 end QOU.SchurWeyl
