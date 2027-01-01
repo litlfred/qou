@@ -16,7 +16,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
     "papers/speculative-open-problems/blocks/rem-q-bsd-rank-zero",
-    "papers/meqou-annexes/blocks/def-categorical-mordell-weil",
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
     "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
     "papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation",
     "papers/meqou-foundations/blocks/thm-qu-to-qou"
