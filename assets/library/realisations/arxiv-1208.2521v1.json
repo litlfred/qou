@@ -102,17 +102,17 @@
     {
      "path": "folio/meqou-foundations/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/meqou-foundations/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-foundations/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine"
+     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine"
     }
    ]
   }

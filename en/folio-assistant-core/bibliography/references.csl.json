@@ -45221,6 +45221,34 @@
     "note": "arXiv:hep-ph/0302176. Phys. Lett. B 562(3-4) (2003), 307-315 (verified 2026-12-30 against Crossref DOI 10.1016/S0370-2693(03)00564-1). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
   },
   {
+    "id": "goldberger-treiman1958",
+    "type": "article-journal",
+    "title": "Decay of the Pi Meson",
+    "author": [
+      {
+        "family": "Goldberger",
+        "given": "M. L."
+      },
+      {
+        "family": "Treiman",
+        "given": "S. B."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1958
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "110",
+    "issue": "5",
+    "page": "1178-1184",
+    "DOI": "10.1103/PhysRev.110.1178",
+    "note": "Primary source of the Goldberger–Treiman relation. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+  },
+  {
     "id": "goldblatt1998",
     "type": "book",
     "title": "Lectures on the Hyperreals",
@@ -53378,6 +53406,54 @@
     "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1958, DOI)."
   },
   {
+    "id": "hughes1980",
+    "type": "article-journal",
+    "title": "Some comments on asymptotic freedom",
+    "author": [
+      {
+        "family": "Hughes",
+        "given": "Richard J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "volume": "97",
+    "issue": "2",
+    "page": "246-248",
+    "DOI": "10.1016/0370-2693(80)90593-6",
+    "note": "Reading of the sign of the one-loop beta function through the spin of the particle in the loop. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/. The DOI 10.1016/0370-2693(80)90594-8 quoted in bean qou-au8c belongs to a different paper (Fröhlich, Morchio and Strocchi, pp. 249-252)."
+  },
+  {
+    "id": "hughes1981",
+    "type": "article-journal",
+    "title": "More comments on asymptotic freedom",
+    "author": [
+      {
+        "family": "Hughes",
+        "given": "Richard J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1981
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "volume": "186",
+    "issue": "2",
+    "page": "376-396",
+    "DOI": "10.1016/0550-3213(81)90076-6",
+    "note": "Sequel to hughes1980. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+  },
+  {
     "id": "huke2007",
     "type": "article-journal",
     "title": "Measurement of the Enhanced Screening Effect of the d+d Reactions in Metals",
@@ -57882,7 +57958,7 @@
     "issue": "1",
     "page": "2033-2036",
     "DOI": "10.1023/A:1022608131142",
-    "note": "Cited in q-geometric-langlands/modular-s-transform-q-q-tilde for the Volume Conjecture. The citing key says 2014, but the sole Kashaev-Tirkkonen paper is the torus-knot VC proof: Zap. Nauchn. Sem. POMI 269 (2000) 262-268, English transl. J. Math. Sci. 115 (2003) 2033-2036. Key year is wrong; entry carries the true year. No DOI asserted this session."
+    "note": "Cited in q-geometric-langlands/modular-s-transform-q-q-tilde for the Volume Conjecture. The citing key says 2014, but the sole Kashaev-Tirkkonen paper is the torus-knot VC proof: Zap. Nauchn. Sem. POMI 269 (2000) 262-268, English transl. J. Math. Sci. 115 (2003) 2033-2036. Key year is wrong; entry carries the true year. DOI verified against Crossref on 2026-12-31: it resolves to the English translation, there titled \"Proof of the Volume Conjecture for Torus Knots\", J. Math. Sci. 115(1) (2003) 2033-2036."
   },
   {
     "id": "arxiv-solv-int-9801015v1",
@@ -76527,6 +76603,42 @@
     "note": "Checked 2026-12-29 against the reference list of the 2018 Comptes Rendus Mécanique article on Moreau and helicity (10.1016/j.crme.2017.12.006); full text not read. Conservation of helicity, before moffatt1969."
   },
   {
+    "id": "morel2020",
+    "type": "article-journal",
+    "title": "Determination of the fine-structure constant with an accuracy of 81 parts per trillion",
+    "author": [
+      {
+        "family": "Morel",
+        "given": "Léo"
+      },
+      {
+        "family": "Yao",
+        "given": "Zhibin"
+      },
+      {
+        "family": "Cladé",
+        "given": "Pierre"
+      },
+      {
+        "family": "Guellati-Khélifa",
+        "given": "Saïda"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Nature",
+    "volume": "588",
+    "issue": "7836",
+    "page": "61-65",
+    "DOI": "10.1038/s41586-020-2964-7",
+    "note": "Rb-87 atom-recoil determination of the fine-structure constant. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+  },
+  {
     "id": "morishita2002",
     "type": "article-journal",
     "title": "On certain analogies between knots and primes",
@@ -80024,6 +80136,30 @@
     "note": "Verified 2026-12-10 by web search (doi.org unreachable from the sandbox); DOI from the MaRDI portal; volume, issue and pages from the Utah TCS bibliography. Configurations of event structures."
   },
   {
+    "id": "nielsen1981",
+    "type": "article-journal",
+    "title": "Asymptotic freedom as a spin effect",
+    "author": [
+      {
+        "family": "Nielsen",
+        "given": "N. K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1981
+        ]
+      ]
+    },
+    "container-title": "American Journal of Physics",
+    "volume": "49",
+    "issue": "12",
+    "page": "1171-1178",
+    "DOI": "10.1119/1.12565",
+    "note": "Reading of the sign of the one-loop beta function through the spin of the particle in the loop. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+  },
+  {
     "id": "nikolaus-waldorf2013",
     "type": "article-journal",
     "title": "Four equivalent versions of nonabelian gerbes",
@@ -82814,6 +82950,46 @@
     "page": "47-83",
     "DOI": "10.1515/crll.2000.030",
     "note": "Bibliographic fields verified 2026-12-29 against the DOI record (DOI 10.1515/crll.2000.030): J. reine angew. Math. 521, 47-83 (2000). Used for: tubular braid groups and the kernel of collapsing tubes."
+  },
+  {
+    "id": "parker2018",
+    "type": "article-journal",
+    "title": "Measurement of the fine-structure constant as a test of the Standard Model",
+    "author": [
+      {
+        "family": "Parker",
+        "given": "Richard H."
+      },
+      {
+        "family": "Yu",
+        "given": "Chenghui"
+      },
+      {
+        "family": "Zhong",
+        "given": "Weicheng"
+      },
+      {
+        "family": "Estey",
+        "given": "Brian"
+      },
+      {
+        "family": "Müller",
+        "given": "Holger"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Science",
+    "volume": "360",
+    "issue": "6385",
+    "page": "191-195",
+    "DOI": "10.1126/science.aap7706",
+    "note": "Cs-133 atom-recoil determination of the fine-structure constant. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
   },
   {
     "id": "parkinson2011",
@@ -88416,6 +88592,30 @@
         "given": "RUBI E."
       }
     ]
+  },
+  {
+    "id": "roberts1968",
+    "type": "article-journal",
+    "title": "Upper- and Lower-Bound Energy Calculations for Atoms and Molecules in the Thomas-Fermi Theory",
+    "author": [
+      {
+        "family": "Roberts",
+        "given": "Robert E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "170",
+    "issue": "1",
+    "page": "8-11",
+    "DOI": "10.1103/PhysRev.170.8",
+    "note": "Cited for a variational trial-density constant of the Thomas–Fermi functional. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/. The attribution of the constant 1225/(144(12π)^{2/3}) to this paper is as stated in bean qou-au7c item 4; the paper itself was not read in this session."
   },
   {
     "id": "arxiv-1108.0687v3",
@@ -101230,6 +101430,30 @@
     "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
   },
   {
+    "id": "veneziano1979",
+    "type": "article-journal",
+    "title": "U(1) without instantons",
+    "author": [
+      {
+        "family": "Veneziano",
+        "given": "G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "volume": "159",
+    "issue": "1-2",
+    "page": "213-224",
+    "DOI": "10.1016/0550-3213(79)90332-8",
+    "note": "Witten–Veneziano relation (with witten1979-u1). Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+  },
+  {
     "id": "venkatesh2019-derived-hecke-algebra",
     "type": "article-journal",
     "title": "Derived Hecke algebra and cohomology of arithmetic groups",
@@ -104424,6 +104648,30 @@
     "URL": "https://doi.org/10.1090/gsm/204",
     "collection-title": "Graduate Studies in Mathematics",
     "publisher-place": "Providence, RI"
+  },
+  {
+    "id": "witten1979-u1",
+    "type": "article-journal",
+    "title": "Current algebra theorems for the U(1) \"Goldstone boson\"",
+    "author": [
+      {
+        "family": "Witten",
+        "given": "E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "volume": "156",
+    "issue": "2",
+    "page": "269-283",
+    "DOI": "10.1016/0550-3213(79)90031-2",
+    "note": "Witten–Veneziano relation (with veneziano1979). Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
   },
   {
     "id": "arxiv-1001.2933v4",

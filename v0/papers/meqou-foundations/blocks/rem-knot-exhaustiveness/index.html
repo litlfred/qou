@@ -28,6 +28,9 @@
     "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete",
+  "cites": [
+    "references/livingston-moore-knotinfo"
+  ],
   "tags": [
     "knot",
     "completeness",
@@ -74,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Remark</span> <strong>Exhaustiveness of the QOU knots in the Descartes space (open).</strong> Every irreducible summand of <code class="language-math math-inline">V^{\otimes n}</code> is detected by a knotted braid closure via the Markov trace (<a href="../../../../../en/meqou-foundations/#prop:knot-eigenbasis-detection">detection by a knotted closure</a>), so detection is surjective.</p>
 <p>Do the knot types appearing in the Descartes universe exhaust the space of states?</p>
 <p>The generation completeness theorem shows that every knot with Seifert genus <code class="language-math math-inline">g \leq 4</code> appears in the spectrum. <a class="refterm" href="../../../../../en/meqou-foundations/#term-brings-surface">Bring's surface</a> captures all embeddable knots in that range, while the spectral filter excludes knots with <code class="language-math math-inline">g > 4</code>.</p>
-<p>This does not establish whether the Jones polynomial itself is faithful. If two distinct knots share the same Jones polynomial, they would be physically indistinguishable in the Descartes universe, representing the same particle. The framework only requires the Jones polynomial for detection (non-degeneracy on irreducibles) rather than full classification. Faithfulness therefore remains an open question inherited from classical knot theory.</p>
+<p>The Jones polynomial is not faithful on this range: the knots <code class="language-math math-inline">5_1</code> and <code class="language-math math-inline">10_{132}</code> have the same Jones polynomial up to mirror image <span class="cite" data-keys="livingston-moore-knotinfo">[<a href="../../../../../en/folio-assistant-core/bibliography/references/livingston-moore-knotinfo/">Livingston and Moore</a>]</span>, and both have genus at most <code class="language-math math-inline">4</code>. The Jones polynomial alone therefore does not tell every pair of knots in the Descartes universe apart. The framework requires the Jones polynomial only for detection (non-degeneracy on irreducibles), not for classification. Whether the Jones polynomial detects the unknot is open.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -87,6 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Exhaustiveness of the QOU knots in the Descartes space (open)</dd>
 <dt>uses</dt><dd><ul><li>papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete</li><li>papers/meqou-foundations/blocks/thm-jones-markov-trace</li></ul></dd>
 <dt>interprets</dt><dd>papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete</dd>
+<dt>cites</dt><dd>references/livingston-moore-knotinfo</dd>
 <dt>tags</dt><dd><ul><li>knot</li><li>completeness</li><li>exhaustive</li><li>jones-polynomial</li><li>open-question</li><li>descartes</li></ul></dd>
 <dt>text</dt><dd>knot-exhaustiveness.md</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -18,6 +18,9 @@
     "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete",
+  "cites": [
+    "references/livingston-moore-knotinfo"
+  ],
   "tags": [
     "knot",
     "completeness",

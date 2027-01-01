@@ -184,12 +184,12 @@
     {
      "path": "folio/meqou-annexes/appendix-standard-model",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/meqou-annexes/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/meqou-annexes/appendix-standard-model"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8f384ca3a63014d5512bf78046960dae62ac8089/folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction"
+     "href": "https://github.com/litlfred/qou/tree/632d68ace901d57fa5f188099b2a6cef9180842c/folio/quantum-observable-universe/lean/QOU/StandardModel/RankTwoColourJunction"
     }
    ]
   }

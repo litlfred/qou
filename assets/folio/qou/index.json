@@ -3829,8 +3829,8 @@
         },
         {
           "path": "meqou-annexes/appendix-closed-access-index/closed-access-reference-index.md",
-          "bytes": 229955,
-          "size": "224.6 KB"
+          "bytes": 234096,
+          "size": "228.6 KB"
         },
         {
           "path": "meqou-annexes/appendix-closed-access-index/closed-access-reference-index.ts",
@@ -7439,18 +7439,18 @@
         },
         {
           "path": "meqou-annexes/appendix-standard-model/heat-step-and-reflection-form-scope.jsonld",
-          "bytes": 1147,
-          "size": "1.1 KB"
+          "bytes": 1235,
+          "size": "1.2 KB"
         },
         {
           "path": "meqou-annexes/appendix-standard-model/heat-step-and-reflection-form-scope.md",
-          "bytes": 3093,
-          "size": "3.0 KB"
+          "bytes": 3134,
+          "size": "3.1 KB"
         },
         {
           "path": "meqou-annexes/appendix-standard-model/heat-step-and-reflection-form-scope.ts",
-          "bytes": 1007,
-          "size": "1007 B"
+          "bytes": 1050,
+          "size": "1.0 KB"
         },
         {
           "path": "meqou-annexes/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog-comparison.jsonld",
@@ -8009,13 +8009,13 @@
         },
         {
           "path": "meqou-annexes/appendix-standard-model/lepton-ladder-details.md",
-          "bytes": 8976,
-          "size": "8.8 KB"
+          "bytes": 9428,
+          "size": "9.2 KB"
         },
         {
           "path": "meqou-annexes/appendix-standard-model/lepton-ladder-details.ts",
-          "bytes": 860,
-          "size": "860 B"
+          "bytes": 1694,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-annexes/appendix-standard-model/lepton-word-gauge-ledger.jsonld",
@@ -10499,8 +10499,8 @@
         },
         {
           "path": "meqou-annexes/appendix-surreals/b1-current-status-table1-data.md",
-          "bytes": 4580,
-          "size": "4.5 KB"
+          "bytes": 4729,
+          "size": "4.6 KB"
         },
         {
           "path": "meqou-annexes/appendix-surreals/b1-current-status-table1-data.ts",
@@ -13184,8 +13184,8 @@
         },
         {
           "path": "meqou-annexes/appendix-surreals/transcendental-accounting-table-data.md",
-          "bytes": 5515,
-          "size": "5.4 KB"
+          "bytes": 5595,
+          "size": "5.5 KB"
         },
         {
           "path": "meqou-annexes/appendix-surreals/transcendental-accounting-table-data.ts",
@@ -13194,18 +13194,18 @@
         },
         {
           "path": "meqou-annexes/appendix-surreals/transcendental-accounting.jsonld",
-          "bytes": 1297,
-          "size": "1.3 KB"
+          "bytes": 1451,
+          "size": "1.4 KB"
         },
         {
           "path": "meqou-annexes/appendix-surreals/transcendental-accounting.md",
-          "bytes": 8411,
-          "size": "8.2 KB"
+          "bytes": 9321,
+          "size": "9.1 KB"
         },
         {
           "path": "meqou-annexes/appendix-surreals/transcendental-accounting.ts",
-          "bytes": 1986,
-          "size": "1.9 KB"
+          "bytes": 2249,
+          "size": "2.2 KB"
         },
         {
           "path": "meqou-annexes/appendix-surreals/transseries-instanton-beyond-all-orders-proof.jsonld",
@@ -14194,8 +14194,8 @@
         },
         {
           "path": "meqou-annexes/notation/definition-index.md",
-          "bytes": 873695,
-          "size": "853.2 KB"
+          "bytes": 873587,
+          "size": "853.1 KB"
         },
         {
           "path": "meqou-annexes/notation/definition-index.ts",
@@ -16634,8 +16634,8 @@
         },
         {
           "path": "meqou-annexes/notation/volume-index-1.md",
-          "bytes": 21439,
-          "size": "20.9 KB"
+          "bytes": 21129,
+          "size": "20.6 KB"
         },
         {
           "path": "meqou-annexes/notation/volume-index-1.ts",
@@ -16674,8 +16674,8 @@
         },
         {
           "path": "meqou-annexes/notation/volume-index-i.md",
-          "bytes": 60419,
-          "size": "59.0 KB"
+          "bytes": 60109,
+          "size": "58.7 KB"
         },
         {
           "path": "meqou-empirics/latex/layout.tex",
@@ -17419,8 +17419,8 @@
         },
         {
           "path": "meqou-empirics/observations/bw-mass-decomposition-dictionary.md",
-          "bytes": 3589,
-          "size": "3.5 KB"
+          "bytes": 3702,
+          "size": "3.6 KB"
         },
         {
           "path": "meqou-empirics/observations/bw-mass-decomposition-dictionary.ts",
@@ -18844,7 +18844,7 @@
         },
         {
           "path": "meqou-empirics/observations/fine-structure-data.md",
-          "bytes": 7577,
+          "bytes": 7569,
           "size": "7.4 KB"
         },
         {
@@ -19479,18 +19479,18 @@
         },
         {
           "path": "meqou-empirics/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.jsonld",
-          "bytes": 2452,
+          "bytes": 2482,
           "size": "2.4 KB"
         },
         {
           "path": "meqou-empirics/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
-          "bytes": 8975,
+          "bytes": 8987,
           "size": "8.8 KB"
         },
         {
           "path": "meqou-empirics/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts",
-          "bytes": 3223,
-          "size": "3.1 KB"
+          "bytes": 3242,
+          "size": "3.2 KB"
         },
         {
           "path": "meqou-empirics/observations/jucys-murphy-four-row-wigner-cusp-benchmark.jsonld",
@@ -27114,7 +27114,7 @@
         },
         {
           "path": "meqou-foundations/authors-note/authors-note-open-access.md",
-          "bytes": 8758,
+          "bytes": 8772,
           "size": "8.6 KB"
         },
         {
@@ -30049,18 +30049,18 @@
         },
         {
           "path": "meqou-foundations/braids-and-knots/knot-exhaustiveness.jsonld",
-          "bytes": 841,
-          "size": "841 B"
+          "bytes": 902,
+          "size": "902 B"
         },
         {
           "path": "meqou-foundations/braids-and-knots/knot-exhaustiveness.md",
-          "bytes": 989,
-          "size": "989 B"
+          "bytes": 1026,
+          "size": "1.0 KB"
         },
         {
           "path": "meqou-foundations/braids-and-knots/knot-exhaustiveness.ts",
-          "bytes": 443,
-          "size": "443 B"
+          "bytes": 483,
+          "size": "483 B"
         },
         {
           "path": "meqou-foundations/braids-and-knots/knot-fundamental-groups-intro.jsonld",
@@ -62294,8 +62294,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/p2-critical-exponent.md",
-          "bytes": 2818,
-          "size": "2.8 KB"
+          "bytes": 2968,
+          "size": "2.9 KB"
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/p2-critical-exponent.ts",
@@ -62639,8 +62639,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/regularity-breakdown.md",
-          "bytes": 6055,
-          "size": "5.9 KB"
+          "bytes": 6205,
+          "size": "6.1 KB"
         },
         {
           "path": "meqou-geometry-and-mass/fluid-dynamics/regularity-breakdown.ts",
@@ -64201,6 +64201,51 @@
           "path": "meqou-geometry-and-mass/mass-endomorphism/descent-physical.ts",
           "bytes": 380,
           "size": "380 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-q-version.jsonld",
+          "bytes": 978,
+          "size": "978 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-q-version.md",
+          "bytes": 1421,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-q-version.ts",
+          "bytes": 1095,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral-proof.jsonld",
+          "bytes": 790,
+          "size": "790 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral-proof.md",
+          "bytes": 3831,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral-proof.ts",
+          "bytes": 421,
+          "size": "421 B"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral.jsonld",
+          "bytes": 1121,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral.md",
+          "bytes": 1521,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral.ts",
+          "bytes": 1684,
+          "size": "1.6 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/drinfeld-kohno-theorem.jsonld",
@@ -65909,8 +65954,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-complements-markov-intro.md",
-          "bytes": 1788,
-          "size": "1.7 KB"
+          "bytes": 1682,
+          "size": "1.6 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-complements-markov-intro.ts",
@@ -65939,8 +65984,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-opener-intro.md",
-          "bytes": 2334,
-          "size": "2.3 KB"
+          "bytes": 2413,
+          "size": "2.4 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-opener-intro.ts",
@@ -65964,8 +66009,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism.ts",
-          "bytes": 17459,
-          "size": "17.0 KB"
+          "bytes": 17525,
+          "size": "17.1 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-geometric-drag.jsonld",
@@ -65984,8 +66029,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-identity-C.jsonld",
-          "bytes": 928,
-          "size": "928 B"
+          "bytes": 1001,
+          "size": "1001 B"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-identity-C.lean",
@@ -65994,13 +66039,13 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-identity-C.md",
-          "bytes": 1690,
-          "size": "1.7 KB"
+          "bytes": 2350,
+          "size": "2.3 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-identity-C.ts",
-          "bytes": 1668,
-          "size": "1.6 KB"
+          "bytes": 2004,
+          "size": "2.0 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/mass-identity-exists.jsonld",
@@ -67574,43 +67619,13 @@
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-decomposition-intro.md",
-          "bytes": 2809,
-          "size": "2.7 KB"
+          "bytes": 2899,
+          "size": "2.8 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-decomposition-intro.ts",
           "bytes": 130,
           "size": "130 B"
-        },
-        {
-          "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm-proof.jsonld",
-          "bytes": 628,
-          "size": "628 B"
-        },
-        {
-          "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm-proof.md",
-          "bytes": 445,
-          "size": "445 B"
-        },
-        {
-          "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm-proof.ts",
-          "bytes": 1123,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm.jsonld",
-          "bytes": 1091,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm.md",
-          "bytes": 744,
-          "size": "744 B"
-        },
-        {
-          "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-dilogarithm.ts",
-          "bytes": 2683,
-          "size": "2.6 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mass-endomorphism/topological-mass-eigenspace-decomp-proof.jsonld",
@@ -69474,8 +69489,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/kelvin-dispersion-derivation.md",
-          "bytes": 1584,
-          "size": "1.5 KB"
+          "bytes": 1667,
+          "size": "1.6 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/kelvin-dispersion-derivation.ts",
@@ -70004,8 +70019,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness.md",
-          "bytes": 1166,
-          "size": "1.1 KB"
+          "bytes": 1316,
+          "size": "1.3 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts",
@@ -70659,13 +70674,13 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-navier-stokes-archimedean.md",
-          "bytes": 884,
-          "size": "884 B"
+          "bytes": 1099,
+          "size": "1.1 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-navier-stokes-archimedean.ts",
-          "bytes": 489,
-          "size": "489 B"
+          "bytes": 1198,
+          "size": "1.2 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-navier-stokes-viscosity.jsonld",
@@ -70694,13 +70709,13 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-navier-stokes.md",
-          "bytes": 2889,
-          "size": "2.8 KB"
+          "bytes": 2626,
+          "size": "2.6 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-navier-stokes.ts",
-          "bytes": 1613,
-          "size": "1.6 KB"
+          "bytes": 2387,
+          "size": "2.3 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-ns-proof-details.jsonld",
@@ -70769,8 +70784,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-ns-wellposedness.md",
-          "bytes": 2529,
-          "size": "2.5 KB"
+          "bytes": 2679,
+          "size": "2.6 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/q-ns-wellposedness.ts",
@@ -70834,8 +70849,8 @@
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/qns-unit-layers.md",
-          "bytes": 2022,
-          "size": "2.0 KB"
+          "bytes": 2172,
+          "size": "2.1 KB"
         },
         {
           "path": "meqou-geometry-and-mass/mechanics-of-the-aether/qns-unit-layers.ts",
@@ -74929,18 +74944,18 @@
         },
         {
           "path": "meqou-standard-model/eightfold-way/chiral-relations-leave-pion-decay-constant-free.jsonld",
-          "bytes": 1208,
-          "size": "1.2 KB"
+          "bytes": 1313,
+          "size": "1.3 KB"
         },
         {
           "path": "meqou-standard-model/eightfold-way/chiral-relations-leave-pion-decay-constant-free.md",
-          "bytes": 2908,
+          "bytes": 2886,
           "size": "2.8 KB"
         },
         {
           "path": "meqou-standard-model/eightfold-way/chiral-relations-leave-pion-decay-constant-free.ts",
-          "bytes": 1073,
-          "size": "1.0 KB"
+          "bytes": 1133,
+          "size": "1.1 KB"
         },
         {
           "path": "meqou-standard-model/eightfold-way/chiral-sum-rules-leave-rho-mass-free-proof.jsonld",
@@ -78944,18 +78959,18 @@
         },
         {
           "path": "meqou-standard-model/information-theory/mass-energy-equivalence-interpretation.jsonld",
-          "bytes": 1186,
-          "size": "1.2 KB"
+          "bytes": 1137,
+          "size": "1.1 KB"
         },
         {
           "path": "meqou-standard-model/information-theory/mass-energy-equivalence-interpretation.md",
-          "bytes": 2691,
+          "bytes": 2701,
           "size": "2.6 KB"
         },
         {
           "path": "meqou-standard-model/information-theory/mass-energy-equivalence-interpretation.ts",
-          "bytes": 607,
-          "size": "607 B"
+          "bytes": 579,
+          "size": "579 B"
         },
         {
           "path": "meqou-standard-model/information-theory/mass-energy-equivalence-proof.jsonld",
@@ -87264,18 +87279,18 @@
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/conway-kt-vol-injectivity-test.jsonld",
-          "bytes": 1011,
-          "size": "1011 B"
+          "bytes": 1099,
+          "size": "1.1 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/conway-kt-vol-injectivity-test.md",
-          "bytes": 791,
-          "size": "791 B"
+          "bytes": 1237,
+          "size": "1.2 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/conway-kt-vol-injectivity-test.ts",
-          "bytes": 1423,
-          "size": "1.4 KB"
+          "bytes": 1703,
+          "size": "1.7 KB"
         },
         {
           "path": "meqou-standard-model/mass-archimedean-realisation/crossed-module-euler-characteristic-proof.jsonld",
@@ -111654,17 +111669,17 @@
         },
         {
           "path": "meqou-standard-model/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.jsonld",
-          "bytes": 1708,
+          "bytes": 1738,
           "size": "1.7 KB"
         },
         {
           "path": "meqou-standard-model/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md",
-          "bytes": 2891,
+          "bytes": 2903,
           "size": "2.8 KB"
         },
         {
           "path": "meqou-standard-model/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.ts",
-          "bytes": 1923,
+          "bytes": 1942,
           "size": "1.9 KB"
         },
         {
@@ -112274,17 +112289,17 @@
         },
         {
           "path": "meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.jsonld",
-          "bytes": 1736,
+          "bytes": 1766,
           "size": "1.7 KB"
         },
         {
           "path": "meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md",
-          "bytes": 3244,
+          "bytes": 3256,
           "size": "3.2 KB"
         },
         {
           "path": "meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts",
-          "bytes": 2218,
+          "bytes": 2237,
           "size": "2.2 KB"
         },
         {
@@ -147884,7 +147899,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 1139795,
+          "bytes": 1139910,
           "size": "1.1 MB"
         },
         {
@@ -166788,6 +166803,11 @@
           "size": "9.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MultiplicativeToAdditive.lean",
+          "bytes": 1925,
+          "size": "1.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MultiplicityCountingBound.lean",
           "bytes": 387,
           "size": "387 B"
@@ -168054,7 +168074,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/SketchSpecialCases.lean",
-          "bytes": 8801,
+          "bytes": 8810,
           "size": "8.6 KB"
         },
         {
@@ -179973,6 +179993,11 @@
           "size": "35.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N5LogTraceRuleKoideObstruction.lean",
+          "bytes": 8651,
+          "size": "8.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N5N26F15F16YukawaOrientationAndJMUniquenessBridge.lean",
           "bytes": 49780,
           "size": "48.6 KB"
@@ -179981,6 +180006,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N5N26KoideEquipartitionAndMassDirectionBridge.lean",
           "bytes": 38496,
           "size": "37.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N5SingleTraceRuleKoideObstruction.lean",
+          "bytes": 5695,
+          "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/N63CouplingCutFiniteness.lean",
@@ -289593,6 +289623,11 @@
           "size": "900 B"
         },
         {
+          "path": "references/goldberger-treiman1958.json",
+          "bytes": 662,
+          "size": "662 B"
+        },
+        {
           "path": "references/goldblatt1998.json",
           "bytes": 570,
           "size": "570 B"
@@ -290743,6 +290778,16 @@
           "size": "700 B"
         },
         {
+          "path": "references/hughes1980.json",
+          "bytes": 786,
+          "size": "786 B"
+        },
+        {
+          "path": "references/hughes1981.json",
+          "bytes": 575,
+          "size": "575 B"
+        },
+        {
           "path": "references/huke2007.json",
           "bytes": 1047,
           "size": "1.0 KB"
@@ -291414,8 +291459,8 @@
         },
         {
           "path": "references/kashaev-tirkkonen2014.json",
-          "bytes": 895,
-          "size": "895 B"
+          "bytes": 1054,
+          "size": "1.0 KB"
         },
         {
           "path": "references/kashaev1995.json",
@@ -294198,6 +294243,11 @@
           "size": "793 B"
         },
         {
+          "path": "references/morel2020.json",
+          "bytes": 844,
+          "size": "844 B"
+        },
+        {
           "path": "references/morishita2002.json",
           "bytes": 509,
           "size": "509 B"
@@ -294758,6 +294808,11 @@
           "size": "863 B"
         },
         {
+          "path": "references/nielsen1981.json",
+          "bytes": 645,
+          "size": "645 B"
+        },
+        {
           "path": "references/nikolaus-waldorf2013.json",
           "bytes": 970,
           "size": "970 B"
@@ -295191,6 +295246,11 @@
           "path": "references/paris-rolfsen2000.json",
           "bytes": 727,
           "size": "727 B"
+        },
+        {
+          "path": "references/parker2018.json",
+          "bytes": 895,
+          "size": "895 B"
         },
         {
           "path": "references/parkinson2011.json",
@@ -296071,6 +296131,11 @@
           "path": "references/rizo-schaeffer-fry-vallejo2020.json",
           "bytes": 950,
           "size": "950 B"
+        },
+        {
+          "path": "references/roberts1968.json",
+          "bytes": 835,
+          "size": "835 B"
         },
         {
           "path": "references/robinson1966.json",
@@ -298068,6 +298133,11 @@
           "size": "574 B"
         },
         {
+          "path": "references/veneziano1979.json",
+          "bytes": 591,
+          "size": "591 B"
+        },
+        {
           "path": "references/venkatesh2019-derived-hecke-algebra.json",
           "bytes": 1003,
           "size": "1003 B"
@@ -298586,6 +298656,11 @@
           "path": "references/witherspoon2019.json",
           "bytes": 560,
           "size": "560 B"
+        },
+        {
+          "path": "references/witten1979-u1.json",
+          "bytes": 620,
+          "size": "620 B"
         },
         {
           "path": "references/witten1982.json",
@@ -299144,8 +299219,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 199837,
-          "size": "195.2 KB"
+          "bytes": 200072,
+          "size": "195.4 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

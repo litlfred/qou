@@ -22301,6 +22301,21 @@ DO  - 10.1016/S0370-2693(03)00564-1
 UR  - https://doi.org/10.1016/S0370-2693(03)00564-1
 ER  - 
 
+TY  - JOUR
+ID  - goldberger-treiman1958
+AU  - Goldberger, M. L.
+AU  - Treiman, S. B.
+TI  - Decay of the Pi Meson
+T2  - Physical Review
+PY  - 1958
+DA  - 1958
+VL  - 110
+IS  - 5
+SP  - 1178
+EP  - 1184
+DO  - 10.1103/PhysRev.110.1178
+ER  - 
+
 TY  - BOOK
 ID  - goldblatt1998
 AU  - Goldblatt, Robert
@@ -26274,6 +26289,34 @@ SP  - 363
 EP  - 376
 DO  - 10.1016/S0031-8914(58)95281-9
 UR  - https://doi.org/10.1016/S0031-8914(58)95281-9
+ER  - 
+
+TY  - JOUR
+ID  - hughes1980
+AU  - Hughes, Richard J.
+TI  - Some comments on asymptotic freedom
+T2  - Physics Letters B
+PY  - 1980
+DA  - 1980
+VL  - 97
+IS  - 2
+SP  - 246
+EP  - 248
+DO  - 10.1016/0370-2693(80)90593-6
+ER  - 
+
+TY  - JOUR
+ID  - hughes1981
+AU  - Hughes, Richard J.
+TI  - More comments on asymptotic freedom
+T2  - Nuclear Physics B
+PY  - 1981
+DA  - 1981
+VL  - 186
+IS  - 2
+SP  - 376
+EP  - 396
+DO  - 10.1016/0550-3213(81)90076-6
 ER  - 
 
 TY  - JOUR
@@ -37048,6 +37091,23 @@ UR  - https://comptes-rendus.academie-sciences.fr/mecanique/articles/10.1016/j.c
 ER  - 
 
 TY  - JOUR
+ID  - morel2020
+AU  - Morel, Léo
+AU  - Yao, Zhibin
+AU  - Cladé, Pierre
+AU  - Guellati-Khélifa, Saïda
+TI  - Determination of the fine-structure constant with an accuracy of 81 parts per trillion
+T2  - Nature
+PY  - 2020
+DA  - 2020
+VL  - 588
+IS  - 7836
+SP  - 61
+EP  - 65
+DO  - 10.1038/s41586-020-2964-7
+ER  - 
+
+TY  - JOUR
 ID  - morishita2002
 AU  - Morishita, Masanori
 TI  - On certain analogies between knots and primes
@@ -38870,6 +38930,20 @@ UR  - https://doi.org/10.1016/0304-3975(81)90112-2
 ER  - 
 
 TY  - JOUR
+ID  - nielsen1981
+AU  - Nielsen, N. K.
+TI  - Asymptotic freedom as a spin effect
+T2  - American Journal of Physics
+PY  - 1981
+DA  - 1981
+VL  - 49
+IS  - 12
+SP  - 1171
+EP  - 1178
+DO  - 10.1119/1.12565
+ER  - 
+
+TY  - JOUR
 ID  - nikolaus-waldorf2013
 AU  - Nikolaus, Thomas
 AU  - Waldorf, Konrad
@@ -40326,6 +40400,24 @@ VL  - 521
 SP  - 47
 EP  - 83
 DO  - 10.1515/crll.2000.030
+ER  - 
+
+TY  - JOUR
+ID  - parker2018
+AU  - Parker, Richard H.
+AU  - Yu, Chenghui
+AU  - Zhong, Weicheng
+AU  - Estey, Brian
+AU  - Müller, Holger
+TI  - Measurement of the fine-structure constant as a test of the Standard Model
+T2  - Science
+PY  - 2018
+DA  - 2018
+VL  - 360
+IS  - 6385
+SP  - 191
+EP  - 195
+DO  - 10.1126/science.aap7706
 ER  - 
 
 TY  - JOUR
@@ -43153,6 +43245,20 @@ ID  - the-period-matrix-of-bring-s-curve-1hik02mwva
 AU  - RlERA, GONZALO
 AU  - RODRIGUEZ, RUBI E.
 TI  - The period matrix of Bring’s curve
+ER  - 
+
+TY  - JOUR
+ID  - roberts1968
+AU  - Roberts, Robert E.
+TI  - Upper- and Lower-Bound Energy Calculations for Atoms and Molecules in the Thomas-Fermi Theory
+T2  - Physical Review
+PY  - 1968
+DA  - 1968
+VL  - 170
+IS  - 1
+SP  - 8
+EP  - 11
+DO  - 10.1103/PhysRev.170.8
 ER  - 
 
 TY  - JOUR
@@ -49801,6 +49907,20 @@ UR  - https://doi.org/10.1016/0550-3213(77)90342-X
 ER  - 
 
 TY  - JOUR
+ID  - veneziano1979
+AU  - Veneziano, G.
+TI  - U(1) without instantons
+T2  - Nuclear Physics B
+PY  - 1979
+DA  - 1979
+VL  - 159
+IS  - 1-2
+SP  - 213
+EP  - 224
+DO  - 10.1016/0550-3213(79)90332-8
+ER  - 
+
+TY  - JOUR
 ID  - venkatesh2019-derived-hecke-algebra
 AU  - Venkatesh, Akshay
 TI  - Derived Hecke algebra and cohomology of arithmetic groups
@@ -51448,6 +51568,20 @@ VL  - 204
 DO  - 10.1090/gsm/204
 SN  - 978-1-4704-4931-5
 UR  - https://doi.org/10.1090/gsm/204
+ER  - 
+
+TY  - JOUR
+ID  - witten1979-u1
+AU  - Witten, E.
+TI  - Current algebra theorems for the U(1) "Goldstone boson"
+T2  - Nuclear Physics B
+PY  - 1979
+DA  - 1979
+VL  - 156
+IS  - 2
+SP  - 269
+EP  - 283
+DO  - 10.1016/0550-3213(79)90031-2
 ER  - 
 
 TY  - JOUR
