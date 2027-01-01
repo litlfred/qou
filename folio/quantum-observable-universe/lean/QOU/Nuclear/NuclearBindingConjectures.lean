@@ -223,8 +223,8 @@ theorem UniformSphereFccCharge.he3 {K : Type*} [CommRing K] {κ ℓ r0 sqrt2 : K
     5 * (coulomb 2 3 * R 3) = 6 := by
   rw [h.coulomb_eq 2 3 (by norm_num)]; push_cast; norm_num
 
-/-- **Conjecture (no instance): the α-cluster formation probability is at most one**
-(`conj:alpha-preformation-unity`, restated as a bound by the owner, 2026-12-04). The width of an
+/-- **Model choice (no instance): the α-cluster formation probability is at most one**
+(`def:alpha-preformation-unity`, restated as a bound by the owner, 2026-12-04). The width of an
 α-cluster channel is `S·Γ_WKB` with `0 ≤ S ≤ 1`; `S = 1` is the largest value, and the quasi-spin
 rule `S = κ W_p W_n` is a refinement inside the bound. -/
 class AlphaPreformationUnity (K : Type*) [CommRing K] [LinearOrder K] where

@@ -15,7 +15,7 @@
   "title": "Reading the port matrix $\\mathcal{L}_A$ as what remains of the $3A$ quark strands",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
-    "papers/meqou-standard-model/blocks/prop-ckm-web-port-cap-and-mode-sum"
+    "papers/meqou-foundations/blocks/prop-sl3-web-port-budget-and-polylog-moment"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
   "tags": [

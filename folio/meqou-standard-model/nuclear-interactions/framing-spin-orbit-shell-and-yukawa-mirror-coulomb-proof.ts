@@ -10,7 +10,7 @@ export default proof({
     "meqou-foundations:def:aether-parameter",
     "prop:framing-spin-orbit-belt-scale",
     "conj:strong-charge-symmetric",
-    "conj:site-packed-charge",
+    "def:site-packed-charge",
   ],
   lean: {
     ref: "qou:QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package",

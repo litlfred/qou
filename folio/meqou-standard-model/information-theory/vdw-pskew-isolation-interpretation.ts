@@ -19,7 +19,7 @@ export default remark({
     "meqou-foundations:def:bar-involution",
     "rem:im-q-vs-p-skew",
     "thm:em-spectral-completeness",
-    "cor:gauge-coupling-uniqueness",
+    "meqou-geometry-and-mass:cor:two-channel-symmetric-vanishing-functional-uniqueness",
     "meqou-foundations:prop:alpha-em-habiro-bar-involution",
   ],
 });

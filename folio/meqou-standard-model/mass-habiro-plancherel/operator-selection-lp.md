@@ -1,4 +1,4 @@
-*Let $n \geq 2$, let $\{b_1, \ldots, b_d\}$ be a free generating family of $H_n(q)$ (the reduced-word family, with $d = n!$), let $t_i = \mathrm{tr}_M(b_i)$ be the Markov traces, let $G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)$ be the $d \times d$ Frobenius Gram pairing, and let $n_{\mathrm{target}} \in \mathbb{R}_{>0}$ be a target net value. Consider the linear program*
+*Let $n \geq 2$, let $\{b_1, \ldots, b_d\}$ be a basis of $H_n(q)$ (the NF basis, with $d = n!$), let $t_i = \mathrm{tr}_M(b_i)$ be the Markov traces, let $G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)$ be the $d \times d$ Frobenius Gram matrix, and let $n_{\mathrm{target}} \in \mathbb{R}_{>0}$ be a target net value. Consider the linear program*
 
 $$
   \min_{x \in \mathbb{R}^d} \quad \sum_{i=1}^{d} t_i \, x_i
@@ -32,7 +32,7 @@ $$
    primal optimum equals the dual value $0$ of the certificate in 3, and every
    dual-feasible point with $w = 0$ has $n_{\mathrm{target}}\, y_0 \le 0$.*
 
-*Items 1–4 use only that the generating family contains the identity, $b_1 = \mathbf{1}$, and they hold with the reals replaced by any ordered commutative ring.*
+*Items 1–4 use only that the basis contains the identity, $b_1 = \mathbf{1}$, and they hold with the reals replaced by any ordered commutative ring.*
 
 **Dual program (demand pricing)**
 

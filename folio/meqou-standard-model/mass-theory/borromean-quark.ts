@@ -4,7 +4,7 @@ export default definition({
   label: "def:borromean-quark",
   renamedFrom: ["conj:borromean-quark"],
   title:
-    "Quarks as Borromean-linked unknots in the exceptional divisor",
+    "Quarks as Borromean-linked unknots over the exceptional divisor",
   lean: {
     ref: "qou:QOU.Archimedean.BorromeanBaryon",
     validation: "not_checked",

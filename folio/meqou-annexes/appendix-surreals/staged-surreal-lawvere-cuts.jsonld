@@ -15,7 +15,7 @@
   "title": "Laurent pole-jet grades, staged rational Lawvere cuts, and the $W_0$-to-$W_2$ morphism obstruction",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-hyperreal-standard-part-transfer",
-    "papers/meqou-standard-model/blocks/thm-huygens-abel-catalan-period-bridge"
+    "papers/meqou-geometry-and-mass/blocks/thm-abel-catalan-ballot-period-bridge"
   ],
   "cites": [
     "references/lawvere1973",

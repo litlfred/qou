@@ -42,8 +42,6 @@ export default chapter({
         "tm-interaction-completeness-table-data",
         "qvalue-derivation-chain",
         "tm-inductive-construction",
-        "tm-gs-normal-form",
-        "tm-gs-normal-form-proof",
         "witness-4he",
         "witness-8be",
         "witness-12c",

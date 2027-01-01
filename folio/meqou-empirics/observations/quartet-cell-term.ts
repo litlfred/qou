@@ -1,17 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-/**
- * Hypothesis behind the conditional rows binding_quartet_cell_law_h and binding_quartet_cell_law_l2
- * (owner tap 2026-12-18 15:45Z, "Derive W4 in Lean, then wire"). Axiomatised as a content-bearing
- * Lean class with no instance.
- */
-export default conjecture({
-  label: "conj:quartet-cell-term",
-  title: "Each complete quartet carries half its bond energy as a cell term",
+export default definition({
+  label: "def:quartet-cell-term",
+  renamedFrom: ["conj:quartet-cell-term"],
+  title: "The quartet cell term: half the bond energy of a complete quartet",
   lean: { ref: "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm" },
   uses: ["prop:quartet-weight-not-port-share"],
   tags: ["nuclear-binding", "wigner-quartet"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card of 2027-01-01, option tapped \"A Yes, one rule (Recommended)\": a choice of the model becomes a definition, and the accuracy rows that rest on it are Selected (rule of 2026-12-10). Kind conjecture -> definition; no number changed. Whether the closed loops of `conj:quartet-bonds-close-loop` produce such a term stays a conjecture there. The Lean class holds only 2 w_4 = (4 + 2w) b; the count n_q is not in it. That the term equals the step from share 1/2 to share 1 on the six bonds is `cell_eq_k4_increment`. Bean qou-h1e0. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-density/`." },
     {
       kind: "status",
       date: "2026-12-18",

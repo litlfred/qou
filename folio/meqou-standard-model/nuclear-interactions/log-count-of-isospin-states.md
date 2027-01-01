@@ -3,7 +3,7 @@ $$
   -\frac{s^2}{M - s + 1} \;\le\; L\binom{2M}{M - s} - L\binom{2M}{M} \;\le\; -\frac{s^2}{M + s} .
 $$
 
-For $K = \mathbb{R}$ the natural logarithm has these properties. Among the $2^{2M}$ product spin-projection states of $2M$ strands with isospin $\tfrac12$, exactly $\binom{2M}{M-s}$ have $T_z = s$. So the logarithm of the number of states, compared with its value at $s = 0$, falls like $-s^2/M$ as long as $s$ is small against $M$, and both bounds hold for every $s \le M$, without a limit $M \to \infty$. On the $3A = 2M$ quark strands of a nucleus of even $A$, $2s = N - Z$ up to sign, and
+For $K = \mathbb{R}$ the natural logarithm has these properties. Among the $2^{2M}$ basis states of $2M$ strands with isospin $\tfrac12$, exactly $\binom{2M}{M-s}$ have $T_z = s$. So the logarithm of the number of states, compared with its value at $s = 0$, falls like $-s^2/M$ as long as $s$ is small against $M$, and both bounds hold for every $s \le M$, without a limit $M \to \infty$. On the $3A = 2M$ quark strands of a nucleus of even $A$, $2s = N - Z$ up to sign, and
 $$
   \frac{s^2}{M} = \frac{(N-Z)^2}{6A} .
 $$

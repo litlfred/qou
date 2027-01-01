@@ -89,8 +89,8 @@ the binding series.
 > $$G(qx) = \bigl(1 + (q-1)x + (q-1)x^2\bigr)\,G(x).$$
 >
 > **What survives.** The recurrence and its confluent limit are unaffected and the depth-$2$
-> prediction stands, yet *depth $2$ means rank $2$*: the kernel is a rank-$2$
-> endomorphism $A(q,x)$ acting on $(G, \sigma G)$, whose $\tau$-image is a first-order
+> prediction stands, yet *depth $2$ means rank $2$*: the kernel is a $2\times2$
+> matrix $A(q,x)$ acting on $(G, \sigma G)$, whose $\tau$-image is a first-order
 > two-component system, which is what "Dirac-type" already asks for. Restated
 > in rank $2$ the proposition is intact; restated in rank $1$ it is vacuous.
 > The exclusion is over $K(x)$: after a degree-$2$ **ramified** base change

@@ -22,6 +22,20 @@
         "reviewed_at": "2026-12-18T16:37:57.601922Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Scope remark item 2 now says the theorem establishes (0,-r,-r,0) only for r=2 and r=4 and records r=1 (garoufalidis-le-2005 coloured-Jones companion) as expected but not shown; tracking bean qou-kbr1 present on cat/cat-harness/beans. Numerical q0 evaluations are in a remark, not a proof or Lean."
+      },
+      {
+        "field_hash": {
+          "md": "09e661685db0",
+          "ts": "ed0b6eb6e61d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

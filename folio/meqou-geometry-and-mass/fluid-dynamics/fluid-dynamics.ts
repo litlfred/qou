@@ -182,6 +182,7 @@ export default chapter({
         "vorticity-lower-bound",
         "vorticity-lower-bound-argument",
         "root-of-unity-truncation",
+        "root-of-unity-truncation-fluid-reading",
         "root-of-unity-truncation-interpretation",
         "six-j-hyperbolic-asymptotics-real-q",
         "six-j-volume-root-of-unity",

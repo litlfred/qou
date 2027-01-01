@@ -1,4 +1,4 @@
-Let $\Omega$ be an associative ring of differential forms with an additive map $d$, let $\tau \colon \Omega \to R$ be additive, with values in a commutative ring, and let $\Omega^1 \subset \Omega$ be the set of allowed variations. Let $A \in \Omega$ be a potential, $F = dA + A A$ its curvature and $G = \star_q F$. For a sign $s = \pm 1$ and an element $\theta(A) \in \Omega$ suppose that for all $a \in \Omega^1$
+Let $\Omega$ be a ring of matrix-valued forms with an additive map $d$, let $\tau \colon \Omega \to R$ be additive, with values in a commutative ring, and let $\Omega^1 \subset \Omega$ be the set of allowed variations. Let $A \in \Omega$ be a potential, $F = dA + A A$ its curvature and $G = \star_q F$. For a sign $s = \pm 1$ and an element $\theta(A) \in \Omega$ suppose that for all $a \in \Omega^1$
 
 - $d(a\,G) = da\,G - a\,dG$ and $\tau(d(a\,G)) = 0$;
 - $\tau(A\,a\,G) = s\,\tau(a\,G\,\theta(A))$: passing $A$ through $\tau$ costs a sign and a twist.

@@ -1,4 +1,4 @@
-*Let $\beta_{\mathrm{Bor}} = (\sigma_1 \sigma_2^{-1})^3$ be the Borromean braid. Send its six letters to the two-dimensional complex quaternion representation by $\sigma_1 \mapsto i$ and $\sigma_2^{-1} \mapsto j^{-1} = -j$, so the crossing images are $c_1, \dots, c_6 = i, -j, i, -j, i, -j$, with crossing signs $s_1, \dots, s_6 = +1, -1, +1, -1, +1, -1$. Then the $h^2$ coefficient of the multiplicative surface integral, traced over the two-dimensional quaternion representation, is*
+*Let $\beta_{\mathrm{Bor}} = (\sigma_1 \sigma_2^{-1})^3$ be the Borromean braid. Send its six letters to $2 \times 2$ quaternion matrices by $\sigma_1 \mapsto i$ and $\sigma_2^{-1} \mapsto j^{-1} = -j$, so the crossing images are $c_1, \dots, c_6 = i, -j, i, -j, i, -j$, with crossing signs $s_1, \dots, s_6 = +1, -1, +1, -1, +1, -1$. Then the $h^2$ coefficient of the multiplicative surface integral, traced over the $2 \times 2$ quaternion representation, is*
 
 $$
   \mathrm{tr}\!\bigl(\textstyle\sum_{k < l}
