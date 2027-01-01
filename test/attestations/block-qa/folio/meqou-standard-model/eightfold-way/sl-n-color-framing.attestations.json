@@ -59,6 +59,22 @@
         },
         "reviewed_tree": "8da561658e3379617de33a7e10e1937e6d617ab4",
         "evidence": "Items 1 to 5 against channels, slN_colour_framing (with casimir_VV, exchange, dual_gT), monodromy_eq_iff and forced_framing_eq_inv, over commutative rings. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fix (each hypothesis on its own item) and notes are applied. Axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "a42252640c25",
+          "ts": "b5172e2850fe",
+          "lean": "a7d711aea75b",
+          "lean_statement": "792f1000f2c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

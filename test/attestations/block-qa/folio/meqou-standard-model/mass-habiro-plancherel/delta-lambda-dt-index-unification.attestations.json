@@ -76,6 +76,21 @@
         },
         "reviewed_tree": "1d23629faf95cc3d96f088eece4928ff54dc7f19",
         "notes": "Remark matches DeltaLambdaJetOrderDegreeSelection.lean: generic witness [d+2] vs [d+1,1] = valuation_and_totalDim_do_not_determine_gradedEuler; n=5 blockwise = jetorder_valuation_cannot_force_single_degree, fakeCoeff_at_valuation_eq_one; concentration by definition = gradedDimG."
+      },
+      {
+        "field_hash": {
+          "md": "fe42149074f9",
+          "ts": "582938892e2b",
+          "lean": "a60b1f45e650"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

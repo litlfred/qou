@@ -1,4 +1,4 @@
-*Let $T_w \in H_n(q)$ be a closed braid word, let $u = q^{1/2}$, and let
+*Let $T_w \in H_n(q)$ be a closed braid word, let $u$ satisfy $u^2 = q$, and let
 $f_w(u) = \mathrm{tr}_M(T_w)\big|_{q = u^2} \in \mathbb{Q}(u)$ be its Markov
 trace at $z = q^3/(q^2+1)$. Then $f_w = \widetilde N / D$ with
 $\widetilde N \in \mathbb{Z}[u]$ and $D(u) = u^{e}(u^4+1)^{n-1}$ for some $e \ge 0$, and
@@ -15,7 +15,7 @@ $\widetilde N$ has two exact rewritings:*
    $\deg A < e$, $\deg B < 4(n-1)$: the entire part, the principal part at $u = 0$, and the
    cyclotomic part of the [residue spectral sum](#prop:gb-residue-spectral-sum).*
 
-*For every $q_0 > 0$, with $u_0 = q_0^{1/2}$, the two values agree:*
+*For every $q_0 > 0$, with $u_0 > 0$ satisfying $u_0^2 = q_0$, the two values agree:*
 
 $$
   \frac{\sum_{m<M} a_m(u_0)\,(u_0;u_0)_m}{D(u_0)}
@@ -36,7 +36,7 @@ decomposition into entire, origin-polar and cyclotomic parts on the residue-sum 
 
 **Numerical cross-validation.** Under the level-$2$ Wenzl Markov parameter
 $z_0 = q_0^3 / (q_0^2 + 1)$ evaluated at the calibrated
-:refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0$ ($u_0 = q_0^{1/2}$),
+:refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0$ ($u_0 > 0$, $u_0^2 = q_0$),
 three independent evaluations of $\mathrm{tr}_M(T_w, q_0)$ --- the Habiro
 cyclotomic series, the exact $\mathbb{Q}(u)$ Mittag-Leffler polar residue
 decomposition, and the direct Hoefsmit seminormal matrix trace --- agree

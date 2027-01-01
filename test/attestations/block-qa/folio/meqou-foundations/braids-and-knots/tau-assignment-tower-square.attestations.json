@@ -206,6 +206,22 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/braids-and-knots/tau-assignment-tower-square.md:21-56 remains a single ~350-word paragraph chaining absolute participial constructions ('the indicator state of the longest cell element of one pair being read into the isotypic slot by that pair's assignment and annihilated by the other's')."
+      },
+      {
+        "field_hash": {
+          "md": "7dacb06bf6f4",
+          "ts": "e8e58fba031a",
+          "lean": "f98689e860d7",
+          "lean_statement": "d4db0860bbce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Split lines 21-56 into three speakable paragraphs with finite verbs, eliminating chained absolute participial clauses, not-X-but-Y framing, and all 6 U+2014 em-dashes while preserving every mathematical statement."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -240,6 +256,22 @@
         "reviewed_at": "2026-12-07T20:56:34.781Z",
         "reviewed_sha": "8e6d914c30c5d398cdb4e1bb2118123f2b11652e",
         "notes": "Independent re-review at 8e6d914c30. tauAssignment_tower_square conjoins iota34_mulσ₀/σ₁, iota34_monodromyN, trM4_iota34_stabilizes, tauAssignment_tower_natural(_bar), tauAssignmentH4_surjective and tauAssignmentH4_not_injective_on_coker: items 1-5 exactly. Non-injectivity checked by hand: (Nw)(6) + i(Nw)(8) = 0 rules out Nw = e_6, and tau_4(e_6) = 0. The general-Coxeter paragraph is formalised in the declarations the proof's closing paragraph now names (pair_dependent, diagram/conj_coherent, swap_no_target_transition, groupoid naturality, paste, cellMarkovTrace_pairCoherent). Compiles; standard axioms only."
+      },
+      {
+        "field_hash": {
+          "md": "7dacb06bf6f4",
+          "ts": "e8e58fba031a",
+          "lean": "f98689e860d7",
+          "lean_statement": "d4db0860bbce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after paragraph split of post-statement exposition: items 1-5 (generator intertwining, q=i nilpotent intertwining, Markov trace restriction, H^{1,0}/H^{0,1} assignment restriction, and rank-4 surjectivity + non-injectivity on coker N_4) match QOU.Machinery.HeckeGeneral.tauAssignment_tower_square 1-to-1."
       }
     ]
   }

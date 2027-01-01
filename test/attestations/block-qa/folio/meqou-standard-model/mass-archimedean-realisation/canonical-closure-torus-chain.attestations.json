@@ -41,6 +41,20 @@
         "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
         "evidence": "conjecture(), tracking qou-72du; lean ref and lean-formalised tag removed from .ts; statement 'What is proved' and proof.md last paragraph say chain form, component count, bridge bound unformalised and topological inputs cited with unchecked locators. No proved-claim backed only by curvature_floor.",
         "notes": "Pass as honest conjecture. Stale: canonical-closure-torus-chain.jsonld:34,37 still carry lean-formalised + leanRef curvature_floor (regenerate); .ts JSDoc lines 10-14 still say bookkeeping is in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "099782922651",
+          "ts": "8ca0e35dbb42"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

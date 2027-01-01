@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/thm-jones-markov-trace",
     "papers/meqou-geometry-and-mass/blocks/prop-q-hecke-seminormal-character-closure",
     "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula",
-    "papers/meqou-standard-model/blocks/prop-curvature-rank-no-gb-stratification"
+    "papers/meqou-geometry-and-mass/blocks/prop-bmw-section-infinite-curvature-rank"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-spectral-sequence-collapse",
   "tags": [

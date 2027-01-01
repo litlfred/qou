@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Classical Plancherel weights $w_\\lambda = (\\dim V_\\lambda)^2/n!$ and partition depths at $n = 3$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness"
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights"
   ],
   "tags": [
     "extracted-table"

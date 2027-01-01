@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/light-nuclei-v3-bond-deficit-proof",
+    "path": "folio/meqou-standard-model/nuclear-interactions/light-nuclei-v3-bond-deficit-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "66ae689d929b",
+          "ts": "ca5eec210565",
+          "lean": "b19018d0af72",
+          "lean_statement": "6d849bd7e827"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.Nuclear.LightNucleiV3BondDeficitClosedForm (trV3Core_closed_form, trV3TwoBond_closed_form, convD_hecke_quadratic_defect, v3_bond_deficit_closed_form_field): permutation-basis Markov expansion and polynomial ideal certificate over [CommRing R] and ratio expansion over F.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      }
+    ]
+  }
+}

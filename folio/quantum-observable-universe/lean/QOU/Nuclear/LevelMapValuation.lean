@@ -166,16 +166,16 @@ theorem qPoch_prod_dvd_coeff (q : S) {Cn c num : S} (hu : IsUnit num)
 
 end CommRingCase
 
-section FieldCompat
+section RingCompat
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `qPochC` is `HabiroTailStar.qPoch`'s formula — the two agree
-definitionally wherever both typecheck. -/
+definitionally over any commutative ring. -/
 lemma qPochC_eq_qPoch (q : R) (m : ℕ) :
     qPochC q m = QOU.QBeta.HabiroTailStar.qPoch q m := rfl
 
-end FieldCompat
+end RingCompat
 
 section DegreeBound
 

@@ -1,4 +1,6 @@
-# Target 5 Mission 5 Audit: Mean-Zero Strutinsky-Renormalized Collective ZPE ($\delta E_{\mathrm{ZPE}} = E_{\mathrm{ZPE}} - \bar{E}_{\mathrm{ZPE}}^{\mathrm{LDM}}$) Shattering the Zero-Fit Global `RMS (A >= 50) < 1.500 MeV` Barrier
+# Target 5 Mission 5 Audit: Mean-Zero Strutinsky-Renormalized Collective ZPE ($\delta E_{\mathrm{ZPE}} = E_{\mathrm{ZPE}} - \bar{E}_{\mathrm{ZPE}}^{\mathrm{LDM}}$) Against the Global `RMS (A >= 50) < 1.500 MeV` Barrier (comparison only, not zero fit)
+
+> **Status (owner card 2027-01-01 15:48:48Z, "Keep, label as not derived").** Not derived from QOU; comparison only. The shell table in this probe uses a Strutinsky smoothing of order 4 (Hermite–Gaussian) and width $\gamma = 6/5\,\hbar\omega_0$. QOU derives neither. The owner ruling of 2026-12-15 says: *"No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it."* So no derivation may cite this page, its probe, its witness or its Lean bridge. The "zero fit" claim below is withdrawn: besides the chosen smoothing order and width, the zero-point baseline is a mean over nuclei with $A$ from 50 to 270, which overlaps the $A \ge 50$ nuclei the RMS is scored on. The numbers below are kept as a record.
 
 **Date:** 2026-12-30  
 **Scope:** Target 5 (Nuclear Binding & Mass Table) — Mission 5  

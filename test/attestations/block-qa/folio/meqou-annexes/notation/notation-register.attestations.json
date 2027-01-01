@@ -195,6 +195,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-annexes/notation/notation-register.md:1 still opens with the unqualified universal 'Every mathematical symbol used in this paper belongs to exactly one register.'"
+      },
+      {
+        "field_hash": {
+          "md": "6f33ae208f25",
+          "ts": "3cd70e346858"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r12",
+          "version": "v1"
+        },
+        "reviewed_tree": "c6c66b55198c049ac5b4cb722de89857213896d5",
+        "notes": "R12: Replaced unqualified universals 'Every mathematical symbol used in this paper belongs to exactly one register' and 'fixes the ground ring of every statement' with bounded register descriptions."
       }
     ],
     "trap-nonspeakable": [

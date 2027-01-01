@@ -312,6 +312,23 @@
         "reviewed_at": "2026-12-23T00:35:33.000Z",
         "reviewed_sha": "6584280b516fc84531194dd032f61340812f75d8",
         "evidence": "Re-read .md, .ts, -proof.md, JetProlongationTheorem.lean and HopfIntegralAntipode.lean; compiled both, jet_prolongation uses only propext, Classical.choice, Quot.sound. The four differences reported at 2eeb052370 are closed: the reductivity clause is dropped, naturality, pull-backs and the Lie(G) base change are in jet_prolongation, right integrals are proved by the antipode, and the note states the Lean setting. The smooth case and J1(A) = A + Omega are separate declarations and the note names them. The smooth case takes A and R in the same universe."
+      },
+      {
+        "field_hash": {
+          "md": "3ebda409ec27",
+          "ts": "1d5789280947",
+          "lean": "6c30ad806e19",
+          "lean_statement": "73a6ecefcdca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against MathlibExt.JetProlongation.jet_prolongation: tangent algebra T(A)=Sym_A(Omega^1_{A/R}) truncates in degree <=1 to J^1(A) = A oplus Omega^1_{A/R} with retraction r o ell = id_A and affine group tangent-Hopf specialisation.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ],
     "proof-rater-strategy-clarity": [

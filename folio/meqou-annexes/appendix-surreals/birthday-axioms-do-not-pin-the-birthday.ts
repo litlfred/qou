@@ -16,6 +16,6 @@ export default theorem({
     ref: "qou:QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday",
     validation: "leanok",
   },
-  uses: ["thm:hyperreal-limit-transfer"],
+  uses: ["meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer"],
   cites: ["conway1976", "gonshor1986"],
 });

@@ -20,8 +20,7 @@ theorem hasSum_inv_pow_inv_hbarQ {q : ℝ} (hq : 1 < q) :
   have h0 : 0 ≤ q⁻¹ := inv_nonneg.2 (by linarith)
   have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   have h := hasSum_geometric_of_lt_one h0 h1
-  simp only [hbarQ, hbarQAlg_eq_one_sub_div]
-  rw [one_div]
+  simp only [hbarQ, hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv']
   exact h
 
 end QOU.Observations.ConnectorStokesJacobian

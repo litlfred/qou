@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T17:54:10.664084+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:52:47.510798+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "torus_knot_h_expansion_unified_binomial_pattern_proved",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18776,
+  "durationMs": 8588,
   "computation": "torus-knot-h-expansion-pattern",
   "scriptFile": "torus_knot_h_expansion_pattern.py",
-  "scriptHash": "354a51e265ec",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "f1081b4b0fb6",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -29,15 +29,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -803,5 +803,7 @@
       }
     ],
     "verdict": "unified-binomial-pattern-proved"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic torus-knot h-expansion binomial-pattern verification over Z[h]; never evaluates numerical q0"
 }

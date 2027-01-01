@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, let $q \in R$ be a unit, let $d \geq 1$, and let $V = R^d$ with basis $e_1, \dots, e_d$. The braiding of $V$ is the operator $\check R$ on $V \otimes V$ of Jimbo \cite{jimbo1986},*
+*Let $R$ be a commutative ring, let $q \in R$ be a unit, let $d \geq 1$, and let $V = R^d$ be the free $R$-module on standard generators $e_1, \dots, e_d$. The braiding of $V$ is the operator $\check R$ on $V \otimes V$ of Jimbo \cite{jimbo1986},*
 
 $$
   \check R(e_a \otimes e_b) =

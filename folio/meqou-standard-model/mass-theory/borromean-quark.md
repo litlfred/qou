@@ -1,6 +1,6 @@
 Quarks are not fundamental knots. A quark is a neutrino (an unknot) trapped in a :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. It links Borromean-style with two other unknots in the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor}.
 
-The **colour-tube realisation** of a [Borromean baryon](#def:borromean-baryon) threads its three unknots through the color tubes $(r, g, b)$ of the Bring's surface ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)), bound by the Hopf link $\mathcal{L}_H$:
+The **colour-tube realisation** of a [Borromean baryon](#def:borromean-baryon) threads its three unknots through the color tubes $(r, g, b)$ of the Bring's surface ([color tube parametrisations](#meqou-geometry-and-mass:def:color-tube-coordinates)), bound by the Hopf link $\mathcal{L}_H$:
 
 $$
   \mathfrak{p}
@@ -31,7 +31,7 @@ The $\pm$ labels denote the exponent sign of the braid generator at each crossin
 
 **The exceptional divisor as quark habitat.**
 
-Borromean linking occurs in the exceptional divisor of the :refterm[brane]{#meqou-annexes:brane} tower, the blow-up locus where the color tubes of Bring's surface meet. The unknots (neutrinos) lie over the pair coordinates. Their Borromean linking is a fiber phenomenon existing exclusively in the exceptional divisor. A free neutrino (an unknot outside a color tube) lacks Borromean partners and acquires no mass from linking.
+Borromean linking occurs in the exceptional divisor of the :refterm[brane]{#meqou-annexes:brane} tower, the blow-up locus where the color tubes of Bring's surface meet. The unknots (neutrinos) lie over the pair loci. Their Borromean linking is a fiber phenomenon existing exclusively in the exceptional divisor. A free neutrino (an unknot outside a color tube) lacks Borromean partners and acquires no mass from linking.
 
 This framework explains why quarks never appear in isolation. The Borromean structure requires the exceptional divisor. Pulling a quark out of the baryon means extracting an unknot from $\mathcal{B}_3$. This action unlinks the remaining two components and destroys the baryon. The energy required for this separation exceeds the threshold to create a new quark-antiquark pair (a new Borromean triple). Consequently, the extracted quark immediately re-confines.
 
