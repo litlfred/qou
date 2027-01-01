@@ -184,6 +184,8 @@ export default chapter({
         "exclusion-channel-distinct-level-minimum-proof",
         "q-plancherel-measure-conjugation-identities",
         "q-plancherel-measure-conjugation-identities-proof",
+        "q-hook-product-divides-q-factorial",
+        "q-hook-product-divides-q-factorial-proof",
         "q-plancherel-row-column-concentration",
         "q-plancherel-row-column-concentration-proof",
         "sl4-fundamental-quartet-zero-weight-closure",

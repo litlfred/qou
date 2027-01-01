@@ -1,0 +1,3 @@
+This comparison goes with [The weak force: in this paper](#meqou-standard-model:prose:sm-wk-this-paper) in Volume II.
+
+**Neutral $B_{d,s}$ oscillations and time-dependent CP violation.** Propagating the Bring $(V \to W)$ mixing matrix into $\Delta B = 2$ top-quark box amplitudes with zero fitted parameters reproduces the neutral-meson oscillation frequencies $\Delta m_{B_d}$ ($-0.51\sigma$), $\Delta m_{B_s}$ ($-0.86\sigma$, saturating the integrated mixing probability $\chi_s \to 1/2$), and their hadronic golden ratio ($-0.44\sigma$). The pure-flavour CP-violating phases evaluate directly to $\sin(2\beta) = 0.7193$ ($-0.01\sigma$ against Belle II) and $\phi_s = -0.0376\;\mathrm{rad}$ ($+0.60\sigma$ against LHCb).

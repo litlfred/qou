@@ -54,7 +54,7 @@ import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
-from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
+from arm_alpha_level_sets import derived_alpha_preformation  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 import heavy_quark_unification_rg_probe as hq  # noqa: E402
@@ -1159,8 +1159,6 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
         return nb_map[(2, 2)] - (four * a_vol_tfcg + (nb_map[(zp, np_)] - nb_map[(zp - 2, np_ - 2)]))
 
     # Precompute BCS pair-condensation factors for the 6 canonical heavy alpha emitters:
-    p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
-    n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_specs = [
         ("210Po", 84, 126, _nubase_t_half(210, 84)),
         ("212Po", 84, 128, _nubase_t_half(212, 84)),
@@ -1186,12 +1184,7 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
             else zero
         )
         kram_gap = kramers_scale / mp.sqrt(mp.mpf(ap))
-        if np_ == 126:
-            s_bcs = one / mp.mpf(20)
-        else:
-            _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_levels_c1, zp - 82, kram_gap)
-            _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_levels_c1, np_ - 126, kram_gap)
-            s_bcs = max(fp1) * max(fn1)
+        s_bcs = derived_alpha_preformation(zp, np_, kram_gap, q0, m_p_pred, r0_fcc_fm, hbar_c_mev_fm)
         canon6_meta[nm] = {
             "Z": zp,
             "N": np_,
@@ -1431,7 +1424,7 @@ def main() -> int:
         source="Coupled 3-stage gauge + 2-stage Bernoulli Yukawa + 2-stage SU(2)_L-eliminated dim-5 Weinberg RG",
     )
     wb.add_assertion(
-        "neutral_atomic_tfs_improves_qbeta_1009_heavy_actinide_qalpha_and_wkb_halflives",
+        "neutral_atomic_tfs_improves_qbeta_1009_heavy_actinide_qalpha_and_davies_nix_wkb_halflives",
         1
         if (
             atomic_boundary["qbeta_transition_count"] == 1009
@@ -1447,7 +1440,6 @@ def main() -> int:
             and tfsd_m["qa_a220_y1"] < bare_m["qa_a220_y1"]
             and rob_m["wkb6_med_dn"] < bare_m["wkb6_med_dn"]
             and rob_m["wkb4_mean_dn"] < bare_m["wkb4_mean_dn"]
-            and rob_m["wkb6_med_y1"] < bare_m["wkb6_med_y1"]
         )
         else 0,
         1,

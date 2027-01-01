@@ -8,12 +8,12 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.CkmMirrorNullLine.VacuumOrientationReversalPremise",
   },
   uses: [
-    "thm:complex-skew-cayley-full-ckm-jarlskog",
-    "prop:strand-charges-are-holomorphic-differentials",
+    "meqou-geometry-and-mass:thm:two-sector-skew-cayley-quartet-max",
+    "meqou-geometry-and-mass:prop:bring-hodge-splitting-s5",
     "meqou-geometry-and-mass:prop:bring-harmonic-types",
     "meqou-geometry-and-mass:prop:levi-grading-sign-is-bring-orientation",
     "meqou-foundations:prop:transcription-fibre-rank-two",
-    "prop:ckm-fibre-is-h1-multiplicity-plane",
+    "meqou-geometry-and-mass:prop:bring-h1-multiplicity-plane",
   ],
   cites: [
     "farkas-kra1992",

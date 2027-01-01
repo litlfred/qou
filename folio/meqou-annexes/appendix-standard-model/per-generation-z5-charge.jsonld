@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-annexes/blocks/conj-ckm-three-plus-one-lines",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
-    "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3",
     "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
   ],
   "cites": [
