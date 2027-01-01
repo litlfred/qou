@@ -407,6 +407,16 @@ It depends on the sign, and in neither case may the paper keep both terms.
 | D | ℏ_q/(2m) | M, time asymmetry | M | med | later |
 | B′ | 1/(2qd) physical layer | dimension d | S | — | inside B |
 
+## 3b. Reversibility no-go (2027-01-01; owner card "a b c", step 1)
+
+**Corpus grep first.** Paths 0–7 found no time-reversal statement for the q-NS or Madelung system. The corpus's "time reversal" surfaces are all braid-level: word reversal 𝖳 in `rem:braiding-induced-ordering-interpretation`, `lem:full-turn-reversal`, and the bar involution as damping sign in `braid-mechanics-reading`. None of them concerns a flow equation.
+
+**Statement** (Lean `QOU.FluidDynamics.ReversibleViscosityNoGo.viscous_term_vanishes`; axioms `propext` only; no ring, no module, no analysis). Take additive groups M (states) and G (times), an involution θ : M →+ M, and a time derivative D on trajectories G → M such that D of the reversed trajectory t ↦ θ(x(−t)) at t is −θ(D x(−t)). Consider an equation D x = F(x) + N(L(x)) with F odd under θ and L, N commuting with θ. If M has no 2-torsion, and both a trajectory and its reversal solve the equation, then N(L(x(t))) = 0 at every time. The contrapositive (`reversal_not_solution`): wherever the viscous term of a solution is nonzero, its reversal is not a solution.
+
+**Why it is not a restatement of "reversible".** The hypotheses fix the parity of each part separately: F odd, L even. The conclusion is that one specific term vanishes. It is falsifiable: any equation set with an even term N L that is nonzero on some solution, and whose solution set is still closed under θ, would contradict it. `madelung_reversal_odd` and `laplacian_reversal_even` check the parities for the Madelung shape. There θ(ρ, v) = (ρ, −v); continuity is additive in v, advection biadditive in v, and the pressure/potential term depends on ρ only, so the inviscid field is odd. The viscous term (0, Δv) is even.
+
+**Consequence for N75.** A closed real-time Madelung system cannot produce ν_q Δ_q v by itself. The term has to come from an input that breaks reversal: an open system, a bath, coarse-graining, or an averaged equation. The theorem does not exclude any of these, because there the reversed trajectory need not solve the same equation (hypothesis `hxr`). This fixes the question for step 2: in each quantum Navier–Stokes paper, identify which irreversible input is assumed.
+
 ## 4. Side observations (no edits made; owner-gated)
 
 1. **Sign of the viscous term.** `def:q-navier-stokes` writes `+½(1−q⁻¹)Δ_q v`

@@ -185,6 +185,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-chain-convergence-mechanisms-table-data.md:6 row N=3 still claims '**Hopf-Jones rung — clears 1 ppb on Q_beta**' next to '**0.0094 ppm**' (0.0094 ppm = 9.4 ppb > 1 ppb; 1 ppb is cleared at N=4).",
         "notes": "Cold re-review (qou-vstf Batch 11): self-refuted 'clears 1 ppb' annotation on N=3 row remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "48ec254e15ce",
+          "ts": "7190a2d6628b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Fixed self-contradictory 'clears 1 ppb' annotation on the N=3 row (0.0094 ppm = 9.4 ppb > 1 ppb) and removed spaced em-dashes."
       }
     ],
     "trap-nonspeakable": [
