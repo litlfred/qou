@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4421459b787b",
+          "ts": "0310f6d6cf85",
+          "lean": "3b5dacdd1c92",
+          "lean_statement": "bd46cad01c3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:10:26.232Z",
+        "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
+        "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "b378c910c555",
+          "ts": "0310f6d6cf85",
+          "lean": "3b5dacdd1c92",
+          "lean_statement": "bd46cad01c3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T23:28:55.235Z",
+        "reviewed_sha": "99dccec8c03332d8822dfb2bdfcb2b3b11608ee2",
+        "notes": "RT-3 pass 28 fix (owner card 2026-12-22 23:07Z): the scalars that cancel are now named (C(n,q) and the writhe factor) with the same-strand-count, same-writhe condition; the Lean statement is unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T23:28:55.235Z"
+}
