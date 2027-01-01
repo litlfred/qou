@@ -9,7 +9,7 @@ export default proposition({
   title:
     "Two-port transfer-channel calculus: commutator gyrator of reciprocal steps, Kirchhoff-preserving Kron elimination, $K_4$ star--mesh elimination, and the non-reciprocal elimination term",
   uses: [
-    "meqou-standard-model:prop:transfer-matrix-identities",
+    "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",
   ],
   proofs: ["prf:two-port-transfer-channel-calculus"],

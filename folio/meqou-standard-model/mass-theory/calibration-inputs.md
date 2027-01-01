@@ -169,7 +169,7 @@ No further parameters exist because:
 
 **From $q_0$ + $m_e$ (in MeV):**
 - Muon mass: $m_\mu = m_e \times \mathrm{Vol}(4_1)/\hbar_q^2$
-  (:refterm[conditional]{#meqou-annexes:estimate-status-conditional} on the [lepton relation](#meqou-empirics:conj:muon-lepton-relation); at the proton pin it is
+  (:refterm[selected]{#meqou-annexes:estimate-status-selected}, by the choice in the [lepton relation](#meqou-empirics:def:muon-lepton-relation); at the proton pin it is
   $211$ ppb above the measured value)
 - Proton mass: not a prediction, since $m_{\mathfrak{p}}/m_e$ is the $\mathrm{Cal}_q$ input; the Skein pair
   formula with dressed quark masses would be a cross-check (tractable computation)

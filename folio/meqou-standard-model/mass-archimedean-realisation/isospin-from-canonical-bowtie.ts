@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "prop:crystal-isospin-degeneracy",
-    "conj:inter-nucleon-channel-color-tube",
+    "def:inter-nucleon-channel-color-tube",
     "ident:flavor-split-aether-mass",
     "meqou-foundations:def:bar-involution",
   ],

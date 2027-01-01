@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-geometry-and-mass/blocks/prop-log-mass-slope-not-volume"
   ],
   "tags": [

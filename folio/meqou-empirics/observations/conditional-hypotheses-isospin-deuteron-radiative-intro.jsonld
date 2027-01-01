@@ -13,7 +13,7 @@
   "label": "prose:conditional-hypotheses-isospin-deuteron-radiative-intro",
   "kind": "prose",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation"
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation"
   ],
   "text": "conditional-hypotheses-isospin-deuteron-radiative-intro.md",
   "provenance": "authored"

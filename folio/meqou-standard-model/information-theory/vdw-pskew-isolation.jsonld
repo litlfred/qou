@@ -21,7 +21,7 @@
     "papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew",
     "papers/meqou-foundations/blocks/prop-alpha-em-habiro-bar-involution",
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
-    "papers/meqou-standard-model/blocks/cor-gauge-coupling-uniqueness"
+    "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness"
   ],
   "tags": [
     "van-der-waals",
