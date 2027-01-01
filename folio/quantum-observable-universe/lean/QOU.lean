@@ -1122,6 +1122,7 @@ import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
 import MathlibExt.BlochSuslinAndGoncharovB3
 import MathlibExt.BlockEmbedding
+import MathlibExt.BogomolnyReduction
 import MathlibExt.BoundedOrderWronskian
 import MathlibExt.BoxIsotopy
 import MathlibExt.BraidBlocks
@@ -3851,6 +3852,7 @@ import QOU.Core.DLadderRadiusAlgebraicity
 import QOU.Core.DenominatorFreeCommRingFormulations
 import QOU.Core.DerivationInstanton
 import QOU.Core.DevelopedTets
+import QOU.Core.DimensionalReduction
 import QOU.Core.DigitTower
 import QOU.Core.DilogArgumentMaps
 import QOU.Core.DilogPartBSchedule
@@ -18195,6 +18197,7 @@ import MathlibExt.InvariantConnectionForm
 import MathlibExt.InvariantFormsSimple
 import MathlibExt.LeastTraceVersusDegree
 import MathlibExt.PositiveWordTraceDegree
+import MathlibExt.PowerSumConeRoots
 import QOU.Transcendental.MathlibExt.StateAxis.Defs
 import QOU.Transcendental.MathlibExt.StateAxis.DiagBound
 import QOU.Transcendental.MathlibExt.StateAxis.DilogArg

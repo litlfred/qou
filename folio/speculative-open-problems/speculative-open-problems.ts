@@ -57,6 +57,7 @@ export default paper({
     chapterRef({ dir: "vol41-transcendence-framing" }),
     chapterRef({ dir: "q-geometric-langlands" }),
     chapterRef({ dir: "yang-mills-framing" }),
+    chapterRef({ dir: "solitons-framing" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });
