@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Standard-part as the exact classical-limit substitute",
   "uses": [
-    "papers/meqou-annexes/blocks/def-birthday-grading"
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-standard-part-functor",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
   "tags": [
     "archimedean-bridge",
     "surreal-numbers",

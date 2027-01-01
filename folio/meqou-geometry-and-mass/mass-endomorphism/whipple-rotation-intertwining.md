@@ -57,7 +57,7 @@ Two consequences are *derived from* the conjecture (conditional on it):
   involution);
 - the winding-grading map
   $x \mapsto (\mu(x), \nu(x))$ intertwines the channel rotation with the
-  argument swap: $(\mu(\mathrm{rot}\,x), \nu(\mathrm{rot}\,x)) =
+  coordinate swap: $(\mu(\mathrm{rot}\,x), \nu(\mathrm{rot}\,x)) =
   \mathrm{swap}(\mu(x), \nu(x))$. This is the exact discrete shadow of the
   Whipple degree–order exchange $(\mu, \nu) \mapsto (\nu, \mu)$, and a
   consequence of the two swap components of the conjecture.

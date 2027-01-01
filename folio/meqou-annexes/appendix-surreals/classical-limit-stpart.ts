@@ -13,7 +13,7 @@ export default conjecture({
     "substrate-parameter",
     "open-problem",
   ],
-  foreshadows: ["def:standard-part-functor"],
+  foreshadows: ["meqou-foundations:def:surreal-standard-part-functor"],
   uses: [
     "meqou-foundations:def:classical-limit-functor",
     "meqou-foundations:def:aether-parameter",

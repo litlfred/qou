@@ -70,6 +70,22 @@
         },
         "reviewed_tree": "425f6f518cfa48dfa74b26369ee0931f9568766d",
         "evidence": "Independent review 2026-12-29 (separate read-only reviewing agent, own calculation, Lean statement read): p_from_braid_mirror_package proves items 1 to 3 as stated. The review failed one sentence outside the statement (the positron's word); it was then corrected as the review proposed."
+      },
+      {
+        "field_hash": {
+          "md": "2a15ae3ce1d5",
+          "ts": "c3427c880d9a",
+          "lean": "ab292a5ce13e",
+          "lean_statement": "983b12be38cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [
