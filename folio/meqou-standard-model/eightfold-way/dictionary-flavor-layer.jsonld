@@ -18,10 +18,10 @@
     "papers/meqou-foundations/blocks/prop-a2-from-three-strands",
     "papers/meqou-standard-model/blocks/rem-flavor-charge-assignments",
     "papers/meqou-standard-model/blocks/prop-meson-octet-decomposition",
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+    "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
     "papers/meqou-standard-model/blocks/prop-color-su3-from-g2"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold",
+  "interprets": "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
   "leanRef": "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
   "text": "dictionary-flavor-layer.md",
   "provenance": "authored"
