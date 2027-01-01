@@ -145,12 +145,12 @@ def _main() -> int:
             h2_normalized = h2_coeff / norm_for_5_2
             print(f"      / ({norm_for_5_2}) = 5/2 + ({h2_normalized})·h² (target: -G ≈ -0.916)")
             try:
-                h2_num = float(h2_normalized.subs(q, float(Q_NUM)))
+                h2_num = float(h2_normalized.subs(q, float(Q_NUM)))  # float64-ok: frozen witness JSON float field
             except Exception:
-                h2_num = float(h2_normalized)
+                h2_num = float(h2_normalized)  # float64-ok: frozen witness JSON float field
             results.append({"n": n, "at_q1": str(at_1),
-                            "h2_coeff_normalized": float(h2_num),
-                            "matches_neg_G": abs(h2_num - (-float(G_NUM))) < 0.01})
+                            "h2_coeff_normalized": float(h2_num),  # float64-ok: frozen witness JSON float field
+                            "matches_neg_G": abs(h2_num - (-float(G_NUM))) < 0.01})  # float64-ok: frozen witness JSON float field
 
     w.add_data("results_by_n", results)
     print()
@@ -162,7 +162,11 @@ def _main() -> int:
     else:
         print("  No level gives h² ≈ -G with the simple Σ dim_q normalization.")
 
-    out = _save_silent_witness(w)
+    out = _save_silent_witness(w, {
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates normalized H_n quantum-dimension h^2 coefficients at proton-pinned Q_NUM",
+        "q0Value": mp.nstr(Q_NUM, 50),
+    })
     print(f"\nWitness emitted: {out.name}")
     return 0
 
