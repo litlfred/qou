@@ -37,6 +37,22 @@
         },
         "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
         "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (mechanics-of-the-aether) with renamedFrom, full scope/caveat and 'What is not claimed' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (8 leanok, 3 not_checked), 1 live sibling .lean file moved via git mv, and 83 superseded Annex D files retired to cat/cat-harness/fsh-guts (3e6836b535f)."
+      },
+      {
+        "field_hash": {
+          "md": "6106b34cc4b4",
+          "ts": "ba5c95316b1b",
+          "lean": "8b5a5f06215b",
+          "lean_statement": "ecbebaa51bdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "91c87c16e64a5de94267299112ea66fe7f51cc74",
+        "evidence": "Re-attested after clean merge reconciliation with #22352 and #22385 on origin/main."
       }
     ]
   }
