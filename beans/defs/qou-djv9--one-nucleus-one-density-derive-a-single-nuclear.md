@@ -2,7 +2,7 @@
 # qou-djv9
 $schema: bean/1.0.0
 title: 'One nucleus, one density: derive a single nuclear length'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -58,3 +58,9 @@ Preregistered, exact arithmetic: at A = 4 with S = T = 0 the states split [1111]
 Read from computations/binding_block_multiplicative.py on main (run 2026-12-27; numbers are in its dimensionless units, times U_N21 = 4.5004 MeV). Pair part T2: D 0.5895, ⁴He 2.7138, ratio 4.60. ⁴He also has a cell part T_cell = 3.7556 (faces, tetrahedra), so the strong total is 6.4694, a ratio of 10.97 to the deuteron. So production already supplies the missing factor through non-pair cell terms, consistent with items 1, 3 and 4 above. Deriving those cell weights is tracked by qou-6ldx (conj:three-strand-port-cap) and docs/audits/2026-12-13-g4-production-binding-identification-vs-choice.md; not duplicated here.
 
 2027-01-01 18:15Z: claimed by thread "Settle the Coulomb lattice conjectures" to sort conj:one-nuclear-density under the one-rule ruling of 2027-01-01.
+
+## 2027-01-01 result (branch claude/nuclear-density-radius-laws-2027-01-01, on top of PR 22529; not merged, waits for the owner's card)
+conj:one-nuclear-density is a choice: now def:one-nuclear-density, with rem:one-nuclear-density-reading.
+- New prop:yukawa-profile-second-moment: the unit Yukawa profile of range a has second moment 6a^2, so at a = half the pion length c(A)^2 = c_fcc^2 + (5/2) A^(-2/3), which is 1.374^2 at A = 3. Law H takes q0^2 = 1.232 there, so the two pages cannot use the same profile.
+- Open tension found: thm:half-twist-dihedral-framing-and-pion-sphere-ladder and conj:tfcg-half-twist-k2-pion-sphere-unification cite this density but use the radius coefficient 1, not c_fcc.
+This bean stays open: no single length is derived.

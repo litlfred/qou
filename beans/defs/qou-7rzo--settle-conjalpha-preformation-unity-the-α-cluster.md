@@ -22,3 +22,6 @@ Either (a) the carrier is proved from the QOU axioms with no measured input and 
 Created by the observations result-completeness drain (epic qou-dtrs).
 
 2027-01-01 18:15Z: claimed by thread "Settle the Coulomb lattice conjectures" to sort conj:alpha-preformation-unity under the one-rule ruling of 2027-01-01.
+
+## 2027-01-01 result (branch claude/nuclear-density-radius-laws-2027-01-01, on top of PR 22529; not merged, waits for the owner's card)
+conj:alpha-preformation-unity is a choice: now def:alpha-preformation-unity (S in [0,1], the model takes S = 1). Proved part: prop:alpha-width-below-wkb (width <= barrier width). Comparison: rem:alpha-preformation-reading; the 8Be width does not test S = 1, because it lies above the barrier width. No number changed. Close when merged.
