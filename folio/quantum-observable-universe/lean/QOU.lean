@@ -3178,6 +3178,7 @@ import QOU.BraidsAndKnots.HeckeWordTransferEngine
 import QOU.BraidsAndKnots.HeckeWordTransferSecondOrder
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HomflySplit
+import QOU.BraidsAndKnots.LadderProductFitsAnySeries
 import QOU.BraidsAndKnots.Weaving.PositivityN5
 import QOU.BraidsAndKnots.MarkovToCox
 import QOU.BraidsAndKnots.WhiteheadCarrier
@@ -4588,6 +4589,7 @@ import QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3
 import QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges
 import QOU.EightfoldWay.HeckeSignChannelIsFermi
 import QOU.EightfoldWay.HookBlockOfThreeStrands
+import QOU.EightfoldWay.HookWeightTwoTwo
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.HyperbolicVolumeFormType
 import QOU.EightfoldWay.HyperchargeUniqueness
