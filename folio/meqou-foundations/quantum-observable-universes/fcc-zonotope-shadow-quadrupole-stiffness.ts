@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fcc-zonotope-shadow-quadrupole-stiffness",
+  renamedFrom: ["prop:fcc-missing-bond-quadrupole-stiffness"],
   title: "Quadrupole stiffness of the six-axis face-centred cubic shadow functional about the ball and one-sided cusp slopes at the Wulff zonotope",
   lean: {
     ref: "qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form",

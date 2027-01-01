@@ -31,5 +31,6 @@
   ],
   "leanRef": "qou:QOU.Archimedean.generator_volume_decomposition_complete",
   "text": "ordered-hecke-word-transfer-factorisation.md",
+  "leanSource": "ordered-hecke-word-transfer-factorisation.lean",
   "provenance": "authored"
 }

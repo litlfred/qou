@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:rational-wedderburn-sdp-semialgebraic-loci",
+  renamedFrom: ["prop:confinement-phase-boundaries-semialgebraic"],
   title: "Semialgebraic feasible loci, finite boundary points, and real-analytic dual optima of rational-parameter Wedderburn SDPs",
   lean: {
     ref: "qou:QOU.Confinement.confinement_phases",

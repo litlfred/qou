@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/nuclear-interactions/generator-volume-decomposition-proof",
-    "path": "folio/meqou-standard-model/nuclear-interactions/generator-volume-decomposition-proof"
+    "id": "folio/meqou-foundations/quantum-observable-universes/ordered-hecke-word-transfer-factorisation-proof",
+    "path": "folio/meqou-foundations/quantum-observable-universes/ordered-hecke-word-transfer-factorisation-proof"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -579,6 +579,20 @@
         "reviewed_at": "2026-12-07T18:30:08Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Steps 1-2 match generator-volume-decomposition.lean: hecke_transfer_step, generator_volume_decomposition_ordered (any CommRing, Markov trace) and _log, verified sorry-free; ordering is the stated hypothesis in both. Step 3 (binomial step count, locality) is elementary arithmetic not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "de5dbd71c0de",
+          "ts": "40f093f13705"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "323ab6e92951442258166f6402dc319086c18244",
+        "evidence": "Verified moved Vol 0 statements/proofs (renamedFrom, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22406)."
       }
     ]
   }

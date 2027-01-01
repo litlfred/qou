@@ -13,6 +13,13 @@
   "label": "prf:braid-crossing-mirror-markov-shift",
   "kind": "proof",
   "title": "Proof of prop:braid-crossing-mirror-markov-shift",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-braid-crossing-mirror-markov-shift"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel1995"
+  ],
   "tags": [
     "braid-group",
     "crossing-mirror",
@@ -20,6 +27,8 @@
     "markov-trace",
     "bar-involution"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.p_from_braid_mirror_package",
+  "leanVerified": true,
   "text": "braid-crossing-mirror-markov-shift-proof.md",
   "provenance": "authored"
 }

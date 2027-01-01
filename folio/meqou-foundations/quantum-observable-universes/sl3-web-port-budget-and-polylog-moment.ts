@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:sl3-web-port-budget-and-polylog-moment",
+  renamedFrom: ["prop:ckm-web-port-cap-and-mode-sum"],
   title: "Cautis--Kamnitzer--Morrison $\\mathfrak{sl}_3$ web port budgets, elliptic meridian reductions, and the division-free $\\mathrm{Li}_{-2}$ moment sum",
   lean: {
     ref: "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",

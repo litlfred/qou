@@ -24,3 +24,5 @@ Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$, an
    $$
      s^6(1 + s^2) - s(s^4 + 1) \;=\; s(s - 1)\bigl(s^6 + s^5 + 2s^4 + s^3 + s^2 + s + 1\bigr) \;>\; 0.
    $$
+
+Thus $z(s^2) > z_{\mathrm{sym}}(s)$ throughout $s > 1$, and passing from $z_{\mathrm{sym}}$ to $z(q)$ collapses the $H_3(q)$ Markov support from three Wedderburn blocks to the two-row Temperley--Lieb quotient.

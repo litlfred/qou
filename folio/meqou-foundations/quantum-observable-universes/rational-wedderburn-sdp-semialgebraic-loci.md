@@ -2,3 +2,5 @@
 
 1. *$\Omega$ is an open semialgebraic subset of $\mathcal{G}$, and therefore a finite union of open intervals with finitely many boundary points in $\mathcal{G}$.*
 2. *On any connected open component $\Omega_\alpha \subseteq \Omega$ where every $q \in \Omega_\alpha$ admits a primal--dual optimal pair that is primal non-degenerate, dual non-degenerate, and strictly complementary, the dual optimum $q \mapsto \sigma_F(q)$ is real-analytic on $\Omega_\alpha$.*
+
+*Scope.* Item 1 establishes finiteness of the boundary set in $\mathcal{G}$ without claiming that each boundary stratum is the zero locus of a single principal minor. Item 2 is conditional on primal non-degeneracy, dual non-degeneracy, and strict complementarity on $\Omega_\alpha$, and does not settle whether those non-degeneracy hypotheses hold at any specific parameter value.

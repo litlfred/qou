@@ -13,6 +13,10 @@
   "label": "prf:sl3-web-port-budget-and-polylog-moment",
   "kind": "proof",
   "title": "Proof of prop:sl3-web-port-budget-and-polylog-moment",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-sl3-web-port-budget-and-polylog-moment",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
   "tags": [
     "sl3-webs",
     "port-cap",
@@ -20,6 +24,9 @@
     "polylogarithm",
     "commutative-ring"
   ],
+  "leanRef": "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",
+  "leanVerified": true,
   "text": "sl3-web-port-budget-and-polylog-moment-proof.md",
+  "leanSource": "sl3-web-port-budget-and-polylog-moment-proof.lean",
   "provenance": "authored"
 }

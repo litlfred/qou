@@ -13,6 +13,10 @@
   "label": "prf:fcc-zonotope-shadow-quadrupole-stiffness",
   "kind": "proof",
   "title": "Proof of prop:fcc-zonotope-shadow-quadrupole-stiffness",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fcc-zonotope-shadow-quadrupole-stiffness",
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
+  ],
   "tags": [
     "fcc-lattice",
     "zonotope",
@@ -21,6 +25,8 @@
     "spherical-design",
     "convex-geometry"
   ],
+  "leanRef": "qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form",
+  "leanVerified": true,
   "text": "fcc-zonotope-shadow-quadrupole-stiffness-proof.md",
   "provenance": "authored"
 }

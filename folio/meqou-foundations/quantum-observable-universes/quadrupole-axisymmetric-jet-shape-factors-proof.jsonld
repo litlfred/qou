@@ -13,6 +13,9 @@
   "label": "prf:quadrupole-axisymmetric-jet-shape-factors",
   "kind": "proof",
   "title": "Proof of prop:quadrupole-axisymmetric-jet-shape-factors",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quadrupole-axisymmetric-jet-shape-factors"
+  ],
   "tags": [
     "jet-calculus",
     "legendre-polynomials",
@@ -20,6 +23,8 @@
     "shape-factors",
     "quadrupole-stiffness"
   ],
+  "leanRef": "qou:QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor",
+  "leanVerified": true,
   "text": "quadrupole-axisymmetric-jet-shape-factors-proof.md",
   "provenance": "authored"
 }

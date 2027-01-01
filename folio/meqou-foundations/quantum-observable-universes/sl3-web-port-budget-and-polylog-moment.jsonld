@@ -33,5 +33,6 @@
   ],
   "leanRef": "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",
   "text": "sl3-web-port-budget-and-polylog-moment.md",
+  "leanSource": "sl3-web-port-budget-and-polylog-moment.lean",
   "provenance": "authored"
 }

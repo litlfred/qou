@@ -13,6 +13,10 @@
   "label": "prf:hecke-interface-band-excludes-branching-weights",
   "kind": "proof",
   "title": "Proof of cor:hecke-interface-band-excludes-branching-weights",
+  "uses": [
+    "papers/meqou-foundations/blocks/cor-hecke-interface-band-excludes-branching-weights",
+    "papers/meqou-foundations/blocks/prop-hecke-h2-h3-bratteli-branching-weights"
+  ],
   "tags": [
     "hecke-algebra",
     "bratteli-diagram",
@@ -20,6 +24,8 @@
     "impossibility",
     "temperley-lieb"
   ],
+  "leanRef": "qou:QOU.QBeta.GramSignature.interface_never_equals_isospin_weight",
+  "leanVerified": true,
   "text": "hecke-interface-band-excludes-branching-weights-proof.md",
   "provenance": "authored"
 }

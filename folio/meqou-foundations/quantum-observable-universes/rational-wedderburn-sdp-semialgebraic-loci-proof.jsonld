@@ -13,6 +13,13 @@
   "label": "prf:rational-wedderburn-sdp-semialgebraic-loci",
   "kind": "proof",
   "title": "Proof of prop:rational-wedderburn-sdp-semialgebraic-loci",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-rational-wedderburn-sdp-semialgebraic-loci"
+  ],
+  "cites": [
+    "references/bochnak-coste-roy1998",
+    "references/alizadeh-haeberly-overton-1997"
+  ],
   "tags": [
     "semidefinite-programming",
     "semialgebraic-geometry",

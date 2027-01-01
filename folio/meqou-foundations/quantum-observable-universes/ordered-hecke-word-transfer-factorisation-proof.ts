@@ -5,4 +5,5 @@ export default proof({
   title: "Proof of prop:ordered-hecke-word-transfer-factorisation",
   proves: "prop:ordered-hecke-word-transfer-factorisation",
   tags: ["hecke-algebra", "transfer-matrix", "markov-trace", "factorisation", "chebyshev"],
+  uses: ["prop:ordered-hecke-word-transfer-factorisation", "thm:markov-trace-ring-level"],
 });

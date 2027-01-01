@@ -4,3 +4,5 @@ $$
   \qquad\text{and}\qquad
   \mu \;\neq\; \mu_+.
 $$
+
+*Scope.* The obstruction is strict rather than approximate: the reachable affine interval $[z - h, z]$ strictly separates $\mu_-$ and $\mu_+$ without containing either endpoint, so varying $d \in [-h, 0]$ or flipping the crossing sign never realises either two-strand branching weight.

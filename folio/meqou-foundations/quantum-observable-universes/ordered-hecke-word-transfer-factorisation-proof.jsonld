@@ -13,6 +13,10 @@
   "label": "prf:ordered-hecke-word-transfer-factorisation",
   "kind": "proof",
   "title": "Proof of prop:ordered-hecke-word-transfer-factorisation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ordered-hecke-word-transfer-factorisation",
+    "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
+  ],
   "tags": [
     "hecke-algebra",
     "transfer-matrix",

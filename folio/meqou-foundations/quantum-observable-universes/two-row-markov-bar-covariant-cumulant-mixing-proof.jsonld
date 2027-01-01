@@ -13,6 +13,9 @@
   "label": "prf:two-row-markov-bar-covariant-cumulant-mixing",
   "kind": "proof",
   "title": "Proof of prop:two-row-markov-bar-covariant-cumulant-mixing",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-row-markov-bar-covariant-cumulant-mixing"
+  ],
   "tags": [
     "bar-involution",
     "markov-trace",
@@ -20,6 +23,8 @@
     "wedderburn-weights",
     "cumulants"
   ],
+  "leanRef": "qou:QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete",
+  "leanVerified": true,
   "text": "two-row-markov-bar-covariant-cumulant-mixing-proof.md",
   "provenance": "authored"
 }

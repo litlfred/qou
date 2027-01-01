@@ -15,3 +15,5 @@ Let $R$ be a commutative ring with invertible unit $q \in R^\times$ ($q\,q^{-1} 
      (1 - p)^3 \sum_{n=1}^N n^2 p^n \;=\; p(1 + p) - p^{N+1}\bigl((N + 1)^2 - (2N^2 + 2N - 1)p + N^2 p^2\bigr).
    $$
    In $\mathbb{Q}[[X]]$, $(1 - X)^3 \sum_{n \ge 1} n^2 X^n = X(1 + X)$ and $\sum_{n \ge 1} n^2 X^n = X(1 + X) \sum_{k \ge 0} \frac{(k + 1)(k + 2)}{2} X^k$; over $K$ at $p = q^{-1}$ ($q \neq 0, 1$, $\hbar_q := 1 - q^{-1}$, [aether deformation parameter](#def:aether-parameter)), $\mathrm{Li}_{-2}(p) := p(1 + p)/(1 - p)^3$ satisfies $q\,\mathrm{Li}_{-2}(q^{-1}) = (1 + q^{-1})/\hbar_q^3$.
+
+*Scope.* Numerical evaluations of $\mathrm{Li}_{-2}(q^{-1})$ and $q\,\mathrm{Li}_{-2}(q^{-1})$ at any particular real deformation value are specialisations of the closed form in Item 3 rather than part of the algebraic identity.

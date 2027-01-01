@@ -33,5 +33,6 @@
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.p_from_braid_mirror_package",
   "text": "braid-crossing-mirror-markov-shift.md",
+  "leanSource": "braid-crossing-mirror-markov-shift.lean",
   "provenance": "authored"
 }

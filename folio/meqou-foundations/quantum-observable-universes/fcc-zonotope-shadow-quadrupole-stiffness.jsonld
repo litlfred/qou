@@ -35,5 +35,6 @@
   ],
   "leanRef": "qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form",
   "text": "fcc-zonotope-shadow-quadrupole-stiffness.md",
+  "leanSource": "fcc-zonotope-shadow-quadrupole-stiffness.lean",
   "provenance": "authored"
 }

@@ -13,3 +13,5 @@
      y_{(1^3)}\,(q^2 + 1)(q^4 + q^2 + 1) \;=\; q^2(z - q)\bigl(z(q^2 + 1) - q^3\bigr).
    $$
    *In particular, at the two-row Temperley--Lieb Markov locus $z(q^2 + 1) = q^3$, one has $y_{(1^3)} = 0$ and $\mu_- = y_{(2,1)} = q^2(q^2 + 1)^{-2}$ exactly.*
+
+*Scope.* The identity $\mu_+ + \mu_- = 1$ carries no constraint beyond normalisation: on the two-strand side $z$ cancels unconditionally, and on the three-strand side $y_{(3)} + 2y_{(2,1)} + y_{(1^3)} = \mathrm{tr}_M(1) = 1$ holds for every normalised Markov trace.

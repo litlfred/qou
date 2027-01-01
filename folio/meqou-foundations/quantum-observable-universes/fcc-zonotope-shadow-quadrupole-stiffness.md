@@ -21,3 +21,5 @@ which governs the leading broken-bond surface functional $h(\nu) = \sum_d |d \cd
      \qquad
      s(u) = \tfrac{3}{8},\; \tfrac{1}{4},\; \tfrac{1}{4} \text{ along } \langle 100 \rangle,\; \langle 110 \rangle,\; \langle 111 \rangle.
    $$
+
+*Scope.* The statement rests on the cited convex-geometric premises (Matheron's covariogram identity, Cauchy's planar shadow formula and second-order support function, the zonotope Wulff shape and shadow formula, and the one-sided slopes of $|\cdot|$), and the isotropic average in Item 2 is specifically the $26$-point Lebedev quadrature rule.
