@@ -137,6 +137,27 @@ theorem step_z (v : Rˣ) {n m k e f z z' : ℕ} (h1 : z + 1 ≤ k) (h2 : z + 1 �
   rw [q1 e h3, q1 f h4, q2, q3, brFact_sub v h1]
   ring
 
+/-- The summand of the closed trace of `σ₀ⁿ` on two strands of colour `k`: the eigenvalue and the quantum dimension of the
+channel `2e` (Rosso-Jones). By one Markov move this is also the closed trace of `σ₀ⁿ σ₁⁻¹`. -/
+def closedTerm (v : Rˣ) (n e : ℕ) : R := (eig v e : R) ^ n * br (v ^ (2 * e + 1))
+
+/-- **The closed trace has no shapes.** Raising `e` multiplies the summand by a power of `-(v^(e+1))²` and a ratio of
+brackets that is `1` at `v = 1`. There is no `q`-factorial in the summand. -/
+theorem closed_step (v : Rˣ) (n e : ℕ) :
+    closedTerm v n (e + 1) * br (v * (v ^ e) ^ 2) =
+      closedTerm v n e * ((-((v * v ^ e) ^ 2 : Rˣ)) ^ n * br (v ^ 3 * (v ^ e) ^ 2)) := by
+  have q4 : br (v ^ (2 * (e + 1) + 1)) = br (v ^ 3 * (v ^ e) ^ 2) := br_congr (by rw [← pow_mul, ← pow_add]; congr 1; ring)
+  have q5 : br (v ^ (2 * e + 1)) = br (v * (v ^ e) ^ 2) := br_congr (by rw [← pow_mul, ← pow_succ']; congr 1; ring)
+  simp only [closedTerm]
+  rw [q4, q5, eig_succ]; ring
+
+/-- **A stationary point of the closed sum is a root of unity**: `(-E)ⁿ = 1`, with no shape in the equation. -/
+theorem closed_saddle {n : ℕ} {x : Rˣ} (hx : IsUnit (br (x ^ 2)))
+    (e : (-((1 * x) ^ 2 : Rˣ) : R) ^ n * br (1 ^ 3 * x ^ 2) = br (1 * x ^ 2)) : (-(x : R) ^ 2) ^ n = 1 := by
+  rw [one_pow, one_mul, one_mul] at e
+  rw [Units.val_pow_eq_pow_val] at e
+  exact hx.mul_right_cancel (by rw [one_mul, e])
+
 end Ring
 
 section Saddle
