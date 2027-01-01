@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:04:32Z",
- "generatedBy": "preview-index.yml run 53206265361",
+ "generatedAt": "2027-01-01T22:07:43Z",
+ "generatedBy": "preview-index.yml run 53206750594",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,18 +80,102 @@
  },
  "prs": [
   {
+   "number": 22619,
+   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
+   "stage": "ready",
+   "labels": [],
+   "head": "5227f553c51001af3a53037dd34ba730dd5a2df2",
+   "branch": "claude/selected-choices-lean-2027-01-01",
+   "updatedAt": "2027-01-01T22:07:20Z",
+   "createdAt": "2027-01-01T20:47:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22611,
+   "title": "Sinh row premise and q\u00b2 note; figure-eight Habiro variable is v\u00b2",
+   "stage": "ready",
+   "labels": [],
+   "head": "90f57f827cb4bba345ac95b4781ee5fc17d693c6",
+   "branch": "claude/sinh-row-named-premise-2027-01-01",
+   "updatedAt": "2027-01-01T22:07:17Z",
+   "createdAt": "2027-01-01T20:33:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPbuAr2vwW73j7mSpqu"
+   }
+  },
+  {
    "number": 22618,
    "title": "Closing forms of a fundamental strand: audit, Lean, and page corrections",
    "stage": "ready",
    "labels": [],
-   "head": "dcc3d7be5d466dd96a2e522c212a960f5d58e22b",
+   "head": "91f3e03304db91c5b96f4e320231b87656ac73c7",
    "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T22:03:29Z",
+   "updatedAt": "2027-01-01T22:06:58Z",
    "createdAt": "2027-01-01T20:45:51Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
+   }
+  },
+  {
+   "number": 22654,
+   "title": "State two small lemmas early: normal Hecke words, finite triple product",
+   "stage": "draft",
+   "labels": [],
+   "head": "4c405b4b610851dea4c86afaa83ddc09eb024458",
+   "branch": "claude/two-early-lemmas-2027-01-01",
+   "updatedAt": "2027-01-01T22:06:07Z",
+   "createdAt": "2027-01-01T22:06:07Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "9e3b7752811f81718851bacea49f9b83f0b1ba44",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:05:59Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "bad0d01f7908af453f87b9e49dd740a7f8fdf301",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T22:05:58Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "dcb8470f258f2c135ec3dbf7c77a4e9b37f8b0d9",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T22:05:58Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
    }
   },
   {
@@ -107,36 +191,6 @@
    "thread": {}
   },
   {
-   "number": 22563,
-   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
-   "stage": "ready",
-   "labels": [],
-   "head": "9d0c12a2c1ae57338909cb86ac2f5f710759194e",
-   "branch": "claude/scorecard-show-every-version-2027-01-01",
-   "updatedAt": "2027-01-01T22:03:00Z",
-   "createdAt": "2027-01-01T19:06:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "22985ea28473d9027c61c11762c1907716fb2472",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T22:02:25Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
    "number": 22651,
    "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
    "stage": "draft",
@@ -147,21 +201,6 @@
    "createdAt": "2027-01-01T22:02:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22650,
-   "title": "KG backfill: Bring family, Bring's curve at each prime, cuts through cables, q-dimensions (MassTheory group 3)",
-   "stage": "ready",
-   "labels": [],
-   "head": "60ec0e0f9bdea7c20c4adc1fb35b061f2575123f",
-   "branch": "claude/mass-kg-backfill-3-2027-01-01",
-   "updatedAt": "2027-01-01T22:01:45Z",
-   "createdAt": "2027-01-01T22:01:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
   },
   {
    "number": 22508,
@@ -179,48 +218,6 @@
    }
   },
   {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "0c04920733614636efa09adca7e5e3a5f516a419",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:00:26Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "1c44b1489a01ab1d4b862bc018070846c8d38a85",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T21:58:58Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "699ec77beeff61f2d678d2149c56203de20991b7",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T21:58:54Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22649,
    "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
    "stage": "draft",
@@ -231,20 +228,6 @@
    "branch": "claude/observation-to-volume-0-2027-01-01",
    "updatedAt": "2027-01-01T21:58:25Z",
    "createdAt": "2027-01-01T21:58:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22648,
-   "title": "Explain the force carriers once and state the octet for every n",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "b4bf3245c6fac6002ef3e8ffb6216be783038cdd",
-   "branch": "claude/guides-carriers-once-2027-01-01",
-   "updatedAt": "2027-01-01T21:58:03Z",
-   "createdAt": "2027-01-01T21:58:01Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -262,35 +245,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    }
-  },
-  {
-   "number": 22619,
-   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
-   "stage": "ready",
-   "labels": [],
-   "head": "5227f553c51001af3a53037dd34ba730dd5a2df2",
-   "branch": "claude/selected-choices-lean-2027-01-01",
-   "updatedAt": "2027-01-01T21:52:57Z",
-   "createdAt": "2027-01-01T20:47:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22646,
-   "title": "Move the measured values of the Volume II guides to Volume III",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "31a33e7feeacb711ae5c64d830e94abddb25a04e",
-   "branch": "claude/guides-measured-values-2027-01-01",
-   "updatedAt": "2027-01-01T21:51:18Z",
-   "createdAt": "2027-01-01T21:51:17Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22623,
@@ -318,21 +272,6 @@
    "createdAt": "2027-01-01T21:44:04Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22611,
-   "title": "Sinh row premise and q\u00b2 note; figure-eight Habiro variable is v\u00b2",
-   "stage": "ready",
-   "labels": [],
-   "head": "25d88caf1d587bb608cc1c8f5b4e5d2e6918e0fa",
-   "branch": "claude/sinh-row-named-premise-2027-01-01",
-   "updatedAt": "2027-01-01T21:39:35Z",
-   "createdAt": "2027-01-01T20:33:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPbuAr2vwW73j7mSpqu"
-   }
   },
   {
    "number": 22553,
@@ -1213,26 +1152,6 @@
    "createdAt": "2027-01-01T03:55:38Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22342,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A8): promote 9 Bring-cohomology & skew-Cayley theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6521261b737b31b92c83bb03645452bad4573ec0",
-   "branch": "claude/axp1-tranche-a8-bring-cayley-vol1-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T00:44:38Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22266,
