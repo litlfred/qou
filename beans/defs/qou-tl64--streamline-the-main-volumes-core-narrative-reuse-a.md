@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T21:53:03Z
-updated_at: 2027-01-01T22:34:44Z
+updated_at: 2027-01-01T23:16:37Z
 ---
 Owner, 2027-01-01: is it a core point of the narrative? does it have broad reuse? assess existing content to streamline and move to MathlibContrib or speculations. Assessment only; no page moves before an owner card. Document: docs/audits/2027-01-01-streamline-core/core-narrative.md. Steps: (1) list of core claims, to the owner first; (2) support and reuse, with text links and Lean imports; (3) read the rest by chapter, one proposal and one reason per block; (4) blocks and words per chapter. Order: nuclear-interactions, mass-habiro-plancherel, mass-archimedean-realisation, knots-particles-confinement.
 
@@ -31,3 +31,10 @@ _2027-01-01T21:54:16Z_ — Step 1 done: 35 claims and five themes for the owner,
 - Before any move: check that every conjecture proposed for the speculations has its work item (12, 28 and 24 in the last three chapters).
 - Three conjectures that the flavour audit would put in the Recycle Bin are proposed for the speculations instead: `isospin-from-canonical-bowtie`, `qbeta-trace-counit-convergence`, `periodic-table-demand`.
 - Next: Observations, because the choices of the production binding model are spread over it and nuclear-interactions.
+
+### 2027-01-01, Observations is read; pause
+
+- The owner accepted the plans of the first four chapters, and the main results of the five themes as listed (cards, relayed by the swarm manager). https://github.com/litlfred/qou/pull/22664 is accepted subject to a second reader.
+- Fifth proposal, Observations: 430 blocks to 56, for the owner to read. 32 conjectures would go to the speculations and stay open; their beans are not checked.
+- Finding: the paper has no single model of nuclear binding. Proposal: the baseline of `ACCURACY.md` (`tetrahedral_3d_simplicial`) with its premises on one page; the other rules for the share of a bond to the speculations.
+- Paused here. Next, after the owner's answer: one small section as the first moving draft, read in full, so that the owner sees what a cut looks like.
