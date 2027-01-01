@@ -2,7 +2,7 @@
 # qou-ef88
 $schema: bean/1.0.0
 title: 'State "the neutron-proton split is strong term + EM self-energy + recoil" as an identification that names the model quantity in Lean'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -27,3 +27,5 @@ Split out of qou-y4ay (Cottingham half) on the swarm manager's instruction, 2027
 **Rules.** This is a paper and Lean change: owner's approval before any PR is merged. No new fitted or selected quantity. Do not add an instance with chosen numbers.
 
 Filed by the scorecard-audit session (session_01EucfRoPjLK5N2ghvXT4GRo).
+
+- 2027-01-01 18:3xZ: claimed by the dtg4 thread ("Derive generations, chirality and mixing") to sort under the one-rule ruling of 2027-01-01; owner card pending.

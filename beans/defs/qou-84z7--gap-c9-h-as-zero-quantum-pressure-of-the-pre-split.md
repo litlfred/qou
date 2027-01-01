@@ -2,7 +2,7 @@
 # qou-84z7
 $schema: bean/1.0.0
 title: 'GAP: C9-H as zero quantum pressure of the pre-split gamma-gamma sector (preregistered test)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -20,3 +20,5 @@ Report: /mnt/project-files/quantum-pressure/2026-12-03-gist-review.md
 
 
 Also tracks the paper block conj:nine-strand-hopf-quantum (C9-H: the electron's Hopf quantum is carried through), linked 2026-12-22 when the owner chose "File all of them".
+
+- 2027-01-01 18:3xZ: claimed by the dtg4 thread ("Derive generations, chirality and mixing") to sort under the one-rule ruling of 2027-01-01; owner card pending.

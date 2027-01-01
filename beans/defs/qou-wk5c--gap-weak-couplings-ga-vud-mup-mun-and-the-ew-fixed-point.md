@@ -2,7 +2,7 @@
 # qou-wk5c
 $schema: bean/1.0.0
 title: 'GAP: weak couplings g_A, |V_ud|, mu_p/mu_n and the electroweak fixed point (ACCURACY frontier #5)'
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
@@ -27,3 +27,5 @@ Opened 2026-12-07 by the thread "Staff every remaining open gap" (owner, 15:34Z:
 **Done when.** Each conjecture above is proved, refuted, or reduced to a named premise in Lean; the one-weight no-go is resolved by a derived second weight or recorded as a theorem with the rows relabelled; ACCURACY rows regenerated. Literature first (corpus-grep-checklist). No measured value enters a formal proof.
 
 Related beans: qou-serz (inner gamma-W box), qou-jbnv (radiative factor on ft), qou-tcl1 (EM rank-one nucleon scale).
+
+- 2027-01-01 18:3xZ: claimed by the dtg4 thread ("Derive generations, chirality and mixing") to sort under the one-rule ruling of 2027-01-01; owner card pending.
