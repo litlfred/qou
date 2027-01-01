@@ -73,6 +73,22 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against MathlibExt/TannakaKrein.lean :: tannaka_krein_equivalence over {R : Type w} [CommRing R]: monoidal equivalence with finitely generated projective right H-comodules, universal bialgebra coaction property, rigid antipode formula, and braided coquasitriangular form r match all four Lean conjuncts.",
         "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      },
+      {
+        "field_hash": {
+          "md": "ccfdbc291d6f",
+          "ts": "679bc3fa5c91",
+          "lean": "abdd7bbeda23",
+          "lean_statement": "7c9ae89fde7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }
