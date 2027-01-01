@@ -5,3 +5,4 @@ Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-iden
 | Date | Original path | Source commit | Reason | Owner words | Status |
 |---|---|---|---|---|---|
 | 2027-01-01 | `folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley-proof.ts` | b55da116324 | proof misstated a rule; last clause claimed more than the Lean proves | none recorded | kept |
+| 2027-01-01 | `folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley-proof.md` | 2231b9e919a | proof left out the length condition of rule I_9 | none recorded | kept |
