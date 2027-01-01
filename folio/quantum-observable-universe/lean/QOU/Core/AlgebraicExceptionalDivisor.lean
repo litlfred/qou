@@ -16,21 +16,26 @@ Pure `[CommRing R]` formalization backing `def:exceptional-divisor` (`\mathcal{S
 `\mathcal{O}_q(\mathbb{P}^1_R) = \mathcal{O}_q(\mathrm{SL}_{2,R})^{R^\times}`):
 
 1. **Veronese & Killing null conic (`veronese_on_conic`, `chevalley_on_killing_null_conic`,
-   `nilpotent_square_zero`):** The Veronese map `(u, v) ↦ (u², u·v, v²)` satisfies
-   `x₀·x₂ - x₁² = 0` and scales homogeneously of degree `2`; in Chevalley/Killing coordinates
-   `(h, e, f) = (2uv, u², -v²)`, it lies on the Killing null conic `h² + 4ef = 0` and corresponds
-   to the trace-zero, determinant-zero, square-zero `2 × 2` nilpotent matrix `N(u, v)`.
+   `nilpotent_square_zero`):** Over every commutative ring `R`, the Veronese map
+   `(u, v) ↦ (u², u·v, v²)` satisfies `x₀·x₂ - x₁² = 0` and scales homogeneously of degree `2`,
+   and the `2 × 2` nilpotent matrix `N(u, v)` is traceless, determinant-zero, and square-zero.
+   In Chevalley/Killing coordinates `(h, e, f) = (2uv, u², -v²)`, it lies on the Killing null
+   conic `h² + 4ef = 0` (which identifies with the Veronese conic when `2` is invertible in `R`;
+   when `2 = 0`, `h = 2uv` vanishes and the Chevalley map is not an embedding).
 2. **Segre quadric cone (`segre_det_zero`, `segre_bihomog`):** The Segre map
    `((u₁, v₁), (u₂, v₂)) ↦ (u₁u₂, u₁v₂, v₁u₂, v₁v₂)` satisfies `ad - bc = 0` identically over
    `[CommRing R]` and scales bihomogeneously of bidegree `(1, 1)`.
 3. **Diagonal torus (`Rˣ`) invariance & quantum projective line (`torusAct_xMinus`,
    `torusAct_xPlus`, `torusAct_z0`, `torusAct_z1`, `torusAct_qDet`, `podles_quadric_rel`):**
-   Over any `[CommRing R]`, `q : Rˣ`, and associative `R`-algebra `A`, under the diagonal
-   `Rˣ`-action with weights `(u, u⁻¹)` on `(α, δ)` and `(u, u⁻¹)` on `(β, γ)`, the weight-0
-   generators `x₋ = αγ`, `x₊ = βδ`, `z₀ = αδ`, `z₁ = βγ` and the quantum determinant
-   `det_q = αδ - q·βγ` are strictly `Rˣ`-invariant. Under the `\mathcal{O}_q(\mathrm{SL}_{2,R})`
-   relations, they satisfy the exact Podleś quantum projective line relations
-   `x₋·z₁ = q²·z₁·x₋`, `z₁·x₊ = q²·x₊·z₁`, and `x₋·x₊ = q²·z₁·(1 + q·z₁)`.
+   Over any `[CommRing R]`, `q : Rˣ`, and associative `R`-algebra `A`, the Podleś quantum
+   projective line `\mathcal{O}_q(\mathbb{P}^1_R) = \mathcal{O}_q(\mathrm{SL}_{2,R})^{R^\times}`
+   is a `q`-deformation of the coordinate algebra of `\mathbb{P}^1_R` (reducing to the
+   commutative classical algebra at `q = 1`). Under the diagonal `Rˣ`-action with weights
+   `(u, u⁻¹)` on `(α, δ)` and `(u, u⁻¹)` on `(β, γ)`, the weight-0 generators `x₋ = αγ`,
+   `x₊ = βδ`, `z₀ = αδ`, `z₁ = βγ` and the quantum determinant `det_q = αδ - q·βγ` are strictly
+   `Rˣ`-invariant. Under the `\mathcal{O}_q(\mathrm{SL}_{2,R})` relations, they satisfy the exact
+   Podleś quantum projective line relations `x₋·z₁ = q²·z₁·x₋`, `z₁·x₊ = q²·x₊·z₁`, and
+   `x₋·x₊ = q²·z₁·(1 + q·z₁)`.
 -/
 
 set_option autoImplicit false
@@ -58,7 +63,8 @@ theorem veronese_homog (lam u v : R) :
   unfold veronese
   refine Prod.ext (by ring) (Prod.ext (by ring) (by ring))
 
-/-- Chevalley/Killing coordinates `(h, e, f) = (2uv, u², -v²)` on `Ad(V) = sl₂(R)`. -/
+/-- Chevalley/Killing coordinates `(h, e, f) = (2uv, u², -v²)` on `Ad(V) = sl₂(R)`.
+Identifies with the Veronese conic when `2` is invertible in `R` (collapses `h = 0` when `2 = 0`). -/
 def chevalleyFromSpinor (u v : R) : R × R × R :=
   (2 * u * v, u ^ 2, -(v ^ 2))
 

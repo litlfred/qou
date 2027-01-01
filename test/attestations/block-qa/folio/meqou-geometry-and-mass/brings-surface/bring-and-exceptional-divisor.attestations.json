@@ -35,6 +35,20 @@
         },
         "reviewed_tree": "b951137a4fbb3276d3f3b3cb6169ce9515df4f37",
         "notes": "Added Cover A (deg-3 Segre, e=-3 spin cover, 2I on V x V') vs Cover B (deg-6 pair projections, e=-6 cone link, V_pair + W_col) synthesis, arctan/arctanh chart transition, and exact 4-column tikzcd pullback diagram; all Archimedean/spacetime readings explicitly unadopted."
+      },
+      {
+        "field_hash": {
+          "md": "ee102317c9cd",
+          "ts": "3d393a1bc742"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "b95f206d0f488ecf75f894523a4d32b819bf9bd2",
+        "notes": "Fixed merge-lane review point (3): removed false K_B^{-1/2} / 2:1 spin double cover claim from prose and tikzcd; accurately states the two distinct g^1_3 Segre pencils satisfy g^1_3 + (g^1_3)' = K_B (not 2 g^1_3 = K_B), so S(pi_3^* O(-1)) has e = -3 = -deg(pi_3) without being a spin cover of UT(Sigma_4)."
       }
     ]
   }

@@ -10,7 +10,6 @@ export default remark({
   interprets: "prop:brings-smoothness-resolution",
   uses: [
     "meqou-foundations:def:exceptional-divisor",
-    "meqou-foundations:rem:jet-tower-splitting-bring",
     "prop:brings-smoothness-resolution",
     "prop:color-elliptic",
     "rem:brings-intrinsic-resolution",

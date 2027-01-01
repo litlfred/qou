@@ -15,7 +15,6 @@
   "title": "Bring's surface and the exceptional divisors",
   "uses": [
     "papers/meqou-foundations/blocks/def-exceptional-divisor",
-    "papers/meqou-foundations/blocks/rem-jet-tower-splitting-bring",
     "papers/meqou-geometry-and-mass/blocks/prop-brings-smoothness-resolution",
     "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic",
     "papers/meqou-geometry-and-mass/blocks/rem-brings-intrinsic-resolution",
