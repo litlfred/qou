@@ -2,11 +2,14 @@
 # qou-1j0b
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.MassTheory (621 modules)
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-28T20:58:26Z
-updated_at: 2026-11-28T20:58:26Z
+updated_at: 2027-01-01T21:01:00Z
 parent: qou-qm2d
 ---
 
 Library modules in topic `QOU.MassTheory` with no block in the paper: 621 need a block, 56 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic QOU.MassTheory`. Definition of done and conventions: parent epic qou-qm2d.
+
+## 2027-01-01T21:01Z — claimed
+- The project thread "Write paper blocks for the physics clusters" takes the 789 uncovered QOU.MassTheory modules, in groups by theme. Branches claude/mass-kg-backfill-*. No earlier claim, branch or open backfill PR was found. If another agent has already started on this topic, please write it here. Each PR waits for the owner card.
