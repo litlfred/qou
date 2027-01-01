@@ -6470,6 +6470,11 @@ import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
 import QOU.QuantumGroup.QuantumPlaneSchurPairing
 import QOU.QuantumGroup.Route4BraidedJet
+import QOU.QuantumGroup.SUqThreeConjugate
+import QOU.QuantumGroup.SUqThreeHaarExists
+import QOU.QuantumGroup.SUqThreeHaarState
+import QOU.QuantumGroup.SUqThreeHaarWords
+import QOU.QuantumGroup.SUqThreeStarAlgebra
 import QOU.QuantumGroup.SUq2Weitzenbock
 import QOU.QuantumGroup.SUq2WeitzenbockStatements
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
@@ -6618,6 +6623,16 @@ import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.CubicalNeighbourhoods
+import MathlibExt.GroupRingLinkModel
+import MathlibExt.LocalWeightAreaBound
+import MathlibExt.NoncommutingAreaBound
+import MathlibExt.CoordinateProjection
+import MathlibExt.InvariantFunctionalPositive
+import MathlibExt.InvariantVectors
+import MathlibExt.PresentedFunctional
+import MathlibExt.StateOnWords
+import MathlibExt.WordLinkModel
+import QOU.StandardModel.CubicalNoncommutingAreaLaw
 import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.AStarAreaLaw
 import QOU.StandardModel.CupLineWordArtefacts
@@ -7070,6 +7085,7 @@ import QOU.StandardModel.RhoMassUndetermined
 import QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range
 import QOU.StandardModel.RunningQEDAlphaMZAndLeptonicVPBridge
 import QOU.StandardModel.S3CirculantKoideTraceIdentity
+import QOU.StandardModel.SUqThreeAreaLaw
 import QOU.StandardModel.SO10HeavyThresholdAndWeinbergAlphaSClosure
 import QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge
 import QOU.StandardModel.ScaleLadderCoverage
