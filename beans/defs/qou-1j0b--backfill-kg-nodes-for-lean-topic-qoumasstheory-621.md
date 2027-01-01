@@ -16,3 +16,6 @@ Library modules in topic `QOU.MassTheory` with no block in the paper: 621 need a
 
 ## 2027-01-01T21:42Z — groups 1 and 2
 - PR 22638 (4 results, 298 internal labels) and PR 22639 on top of it (4 results, 53 internal labels), both ready. About 430 modules are left. Next: cuts through cables, the family through Bring's curve, the threshold for the three-strand nucleon.
+
+## 2027-01-01T21:55Z — group 3
+- Branch claude/mass-kg-backfill-3-2027-01-01 on top of PR 22639: 4 results (family through Bring's curve, Bring's curve at each prime, cut through a cable, q-hook divisibility), 64 internal labels, checks pass. The PR waits for the owner card. About 360 modules are left.
