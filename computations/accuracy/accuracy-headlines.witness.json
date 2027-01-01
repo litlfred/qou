@@ -253,10 +253,6 @@
     "mucap_Lambda_S_pred_s_inv": "712.86323236258823933",
     "mucap_Lambda_S_sigma": "0.36983300000000000000",
     "muon_route2_typeB_alpha_obstruction_sigma": "518.55349770000000000",
-    "muon_route3_eta_screened_MeV": "105.65837553929755790",
-    "muon_route3_eta_screened_ppb": "0.41288045208300000000",
-    "muon_route3_eta_screened_sigma": "0.017085894740000000000",
-    "muon_route3_gap_collapse_factor": "511.54241720000000000",
     "muon_three_pin_route1_alpha_sigma": "3520.5100000000000000",
     "muon_three_pin_route2b_alpha_sigma": "520.14300000000000000",
     "muonic_H_lamb_shift_bracket_half_width_rel_pct": "0.016740159460000000000",
@@ -499,14 +495,9 @@
         "pull_sigma": "0.0020"
       },
       "m_mu": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "9.7025"
-      },
-      "m_mu_eta_screened": {
-        "derivation_status": "conditional",
-        "agreement": "within-1-sigma",
-        "pull_sigma": "0.0171"
       },
       "m_n": {
         "derivation_status": "selected",
@@ -529,7 +520,7 @@
         "pull_sigma": "0.0000"
       },
       "m_tau_over_m_e": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "within-1-sigma",
         "pull_sigma": "0.9231"
       },
@@ -569,7 +560,7 @@
         "pull_sigma": "21220.4960"
       },
       "tetrahedral_3d_simplicial": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "not-compared",
         "pull_sigma": null
       }

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-three-strand-mixed-cable-recoupling-defect",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:three-strand-mixed-cable-recoupling-defect",
+  "kind": "proposition",
+  "title": "Three-strand $(2,1)$ recoupling trace identity and multiplicativity defect criterion",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-three-strand-mixed-cable-recoupling-defect"
+  ],
+  "cites": [
+    "references/kirillov-reshetikhin1989",
+    "references/kauffman-lins1994",
+    "references/temperley-lieb1971"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "recoupling",
+    "three-strand",
+    "multiplicativity-defect"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff",
+  "text": "three-strand-mixed-cable-recoupling-defect.md",
+  "provenance": "authored"
+}

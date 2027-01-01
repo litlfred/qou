@@ -1286,7 +1286,7 @@ lesson, and this is its fourth instance in the arc.
 
 ⚠ This covers what `rothConstant_step_source` does not — that one's `u² ≤ 4Ψ` is the `√Ψ`
 branch alone, which is the max only when `Ψ ≤ 1`. -/
-theorem rothConstant_step_lemma4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem rothConstant_step_lemma4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {m : ℕ} (hm : 1 ≤ m) {s Ψ w θ : K}
     (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
     (hΨ : Ψ ≤ ((rothConstant m : K) + 1) * s ^ 2)

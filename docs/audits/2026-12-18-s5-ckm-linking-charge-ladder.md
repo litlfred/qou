@@ -89,3 +89,76 @@ So the two readings agree: the spurion of the CKM selection rule carries the cha
 carrier, which is what a Yukawa spurion should be. This is a consistency check, not a derivation of
 `LinkingChargeBridge`, and nothing is scored. The open item of §4, why the charge is additive in linking
 number, is unchanged.
+
+## 7. Update 2026-12-27: additivity from a braid character
+
+Owner tap 2026-12-27 03:11:29Z, "Lean + audit PR, ready". Lean: `QOU/StandardModel/LinkingChargeFromCharacter.lean`
+(no sorry; Mathlib only). A homomorphism from B_n to an abelian group factors through the exponent sum (Artin 1925;
+Kassel–Turaev, *Braid Groups*, §1.1).
+- `rungCharge_additive`: if the C₅ charge of `T(2,2k)` is a character φ of B₂ ≅ ℤ evaluated on σ₀^{2k}, then
+  charge(k) = k·charge(1). So the `additive` clause of `LinkingChargeBridge` holds for every character.
+- `rungCharge_one_ne_zero_iff`: the `nontrivial` clause is exactly φ(σ₀) ≠ 0.
+- `stabilised_not_additive`: on the three-strand lepton words σ₁^{2k}σ₂^{-1} (writhe 2k−1) a character is additive
+  only when it is zero.
+
+So the bridge is equivalent to one qualitative statement: the charge is a non-trivial B₂ character read on the
+two-strand rung word. Why the reading is on the two-strand representative and not a link invariant stays open.
+Nothing is adopted, and no block changes.
+
+## 8. Update 2026-12-27: framing repairs the three-strand failure
+
+Owner tap 2026-12-27 10:42:53Z, "Lean + audit PR, ready". Lean: `QOU/StandardModel/FramedLinkingCharge.lean` (no
+sorry; Mathlib only). The writhe is 2·lk plus the self-writhe (the blackboard framing), and only lk is an isotopy
+invariant (Rolfsen, *Knots and Links*, §5.D).
+- `character_eq`: character = u·(sum of inter-component signs) + u·framing.
+- `corrected_stabilise` and `character_stabilise`: a Markov stabilisation adds one self-crossing, so the
+  framing-corrected charge 2u·lk does not change, while the bare character moves by ±u.
+- `corrected_lepton_additive`: on σ₁^{2k}σ₂^{-1} the corrected charge is 2ku, the same as on the rung σ₀^{2k}, so the
+  bridge holds on the three-strand lepton words too.
+
+So the "two-strand word" premise of §7 is dropped. The charge is u′·lk(L) mod 5, a link invariant. Still open: why
+the charge is linear in the linking number. Modelling caveat: the Lean takes the inter/self labels of the crossings
+as data.
+
+## 9. Update 2026-12-28: why the charge is linear in the linking number
+
+Owner tap 2026-12-28 21:02:00Z, "Add to PR 20390, ready". Lean: `QOU/StandardModel/SymmetricPureBraidCharge.lean` (no
+sorry; Mathlib only). The pure braid group has abelianisation ℤ^{C(n,2)}, with the pairwise linking numbers as
+coordinates (Artin 1947; Kassel–Turaev, *Braid Groups*, §1.4; cited).
+- A charge that adds up under stacking of pure braids is a homomorphism P_n → ℤ/5. So it is Σ u_ij·lk_ij.
+- `symmetric_charge_eq`: if the charge is also blind to strand labels, all the u_ij are equal, and the charge is
+  u·(total linking number). That is the `additive` clause of `LinkingChargeBridge`.
+
+So the bridge is restated as "the C₅ charge is a strand-symmetric character of the pure braid group, read after the
+framing is removed (§8)". Still open: why the charge is a character, i.e. why it adds up under stacking. Consistent
+with #21329 (`prop:categorical-linking-operation`): a general linking rule on H_n(q), n ≥ 2, does not survive the
+trace, so linearity must come from a character. Cross-check still to run: #21216's positivity bit against the T(2,8)
+rung of §3.
+
+## 10. Update 2026-12-28: rung against positivity bit, and what forces stacking
+
+Owner tap 2026-12-28 21:13:50Z, "Add to PR 20390, ready". Lean: `QOU/StandardModel/RungPositivityCompat.lean` (no
+sorry; Mathlib only).
+- **Cross-check with #21216** (`prop:ckm-coupling-line-positivity-bit`). The rung rule marks the line −u; the
+  positivity bit with orientation o = ±1 marks e with t·e = o, where t is the weak offset. `rung_eq_positivity_iff`:
+  they agree for some orientation exactly when u·t = ±1. For each t, two of the four u pass (`two_compatible`). So the
+  rules are compatible, neither implies the other, and together they fix the electron's C₅ charge up to the
+  orientation. They give the same texture.
+- **Stacking.** #21329 (`prop:categorical-linking-operation`, item 3): linking adds up after the trace exactly when the
+  braiding is a scalar. Axiom 5 makes it a scalar on Λ²V (π ∘ β_{V,V} = −s⁻¹π). So a charge read through the Λ²V
+  channel adds up under stacking, which is derived. On the full fibre it does not. The last premise is restated as
+  "the C₅ charge is read through the Λ²V channel". The map ⟨−s⁻¹⟩ → ℤ/5 (the u of the bridge) stays free unless the
+  positivity bit is adopted.
+
+## 11. Update 2026-12-28: the charge-reading premise is named
+
+Owner tap 2026-12-28 21:19:07Z, "Keep it as a named premise". Lean: `QOU/StandardModel/ChannelCharacter.lean` (no
+sorry; Mathlib only).
+- `character_forces_one_channel`: the closed rung reads f(k) = A·x^k + B·y^k over the two Hecke channels. If
+  f(0)·f(2) = f(1)², then A·B·(x − y)² = 0. For generic q both weights are nonzero, so the full trace does not add up
+  under stacking.
+- `one_channel_character`: each channel alone does add up.
+- The premise, now named in `conj:ckm-three-plus-one-lines`: *the C₅ charge of a closed link is read on the summand of
+  the strand pair that is isomorphic to the unit object (the antisymmetric channel of axiom 5), not on its full trace.*
+- What would settle it: a definitional clause to that effect, or, as a no-go, a proof that every admissible charge is a
+  function of the full Markov trace. Nothing on main does either. No definition changes.

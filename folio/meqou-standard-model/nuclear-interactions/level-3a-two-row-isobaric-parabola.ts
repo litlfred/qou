@@ -8,7 +8,7 @@ export default proposition({
   title:
     "Level-$3A$ two-row $[3A - k, k]$ Casimir parabola, ballot completeness, writhe scaling, and $\\Lambda_{\\mathrm{FCC}}$ Pauli kinetic symmetry slope",
   uses: [
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
     "def:skein-binding-lagrangian",
     "prop:beta-stability",
   ],

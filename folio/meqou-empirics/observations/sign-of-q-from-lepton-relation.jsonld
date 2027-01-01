@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "What distinguishes $q$ from $-q$",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
     "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
     "papers/meqou-foundations/blocks/prop-positive-trace-real-parameter",

@@ -81,10 +81,9 @@ coproduct $\Delta(E_i) = E_i \otimes K_i + 1 \otimes E_i$,
 $\Delta(F_i) = F_i \otimes 1 + K_i^{-1} \otimes F_i$ and the antipode, with the generators in the
 vector representation. By item 3 it is irreducible.
 
-**Conditional on $N = 3$.**
-This decomposition requires a three-dimensional fundamental
-($N = 3$): the rank-three object $W$, read as the colour triple, or the derived approximate flavour triple.  The $N = 3$ question is
-the chapter's central open problem.  The tensor decomposition itself
-is a theorem of $\mathrm{SU}(3)$ representation theory; its applicability
-to QOU depends on resolving how the three-dimensional flavor space
-arises from the multi-fibre groupoid or octonionic stabilization.
+**Where the number three comes from.**
+For colour, $W$ has degree three by [axiom S0](#def:standard-model), and
+[it has three states for that reason](#meqou-foundations:prop:fundamental-strand-degree)
+when its fibre is free of finite rank. For flavour, the triple $(u, d, s)$
+is not one of the strands of the Standard Model. Why quarks should be grouped
+in threes by flavour is open, and the meson table above depends on it.

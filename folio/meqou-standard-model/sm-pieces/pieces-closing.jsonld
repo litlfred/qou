@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-pieces-closing",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pieces-closing",
+  "kind": "prose",
+  "title": "Closing up",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-strand-dimension-duality"
+  ],
+  "text": "pieces-closing.md",
+  "provenance": "authored"
+}

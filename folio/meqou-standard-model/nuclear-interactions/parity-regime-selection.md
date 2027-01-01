@@ -1,4 +1,4 @@
-The parity of the mass number $A$ fixes the sign of the spectator factor in the [branching Q-value factorization](#prop:branching-qvalue-factorization).
+The parity of the mass number $A$ fixes the sign of the spectator factor in the [branching Q-value factorization](#meqou-foundations:prop:independent-product-single-site-flip-factorisation).
 
 **Statement**
 
