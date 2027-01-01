@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "The coloured Jones polynomials of the torus knots",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones",
     "papers/meqou-standard-model/blocks/prop-habiro-trefoil-cyclotomic-expansion",
     "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion"
   ],

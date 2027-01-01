@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:cp-character-ratio-writhe",
   renamedFrom: ["conj:cp-violation-spectral-form"],
   title: "The alternating-to-symmetric character ratio of a braid depends only on its length and writhe",
-  uses: ["meqou-geometry-and-mass:prop:braid-exclusion-symmetric-character-ratio", "prop:pauli-factor-wedderburn", "prop:antiparticle-crossing-reversal"],
+  uses: ["prop:pauli-factor-wedderburn", "prop:antiparticle-crossing-reversal"],
   tags: ["cp-violation", "delta-cp", "alternating-block", "writhe", "one-dimensional-character"],
   proofs: ["prf:cp-character-ratio-writhe"],
   lean: { ref: "qou:QOU.Observations.CPWritheRatio.cp_character_ratio_writhe_bundle", validation: "leanok" },

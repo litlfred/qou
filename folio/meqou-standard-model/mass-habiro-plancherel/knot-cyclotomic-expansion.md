@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* Habiro's universal cyclotomic expansion, Habiro-ring element $\Phi_K$, and Kashaev agreement at roots of unity are proved in Volume 1 ([Habiro's universal cyclotomic expansion](#meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion)).
-
 Let $K$ be the closure of a braid $\beta$ on $n + 1$ strands, and suppose that $K$ is a knot, that is, the strands of $\beta$ close up to one cycle. Every knot arises in this way. Let $J_N \in \mathbb{Z}[u^{\pm 1}]$ be its coloured Jones polynomial of dimension $N$, with $J_N = 1$ for the unknot, and put $q = u^4$.
 
 1. There are unique $a_0, a_1, a_2, \ldots \in \mathbb{Z}[q^{\pm 1}]$, which do not depend on $N$, such that for all $N \ge 1$

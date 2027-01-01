@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Standard basis words have infinite curvature rank",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-bmw-section-infinite-curvature-rank",
     "papers/meqou-foundations/blocks/def-curvature-rank",
     "papers/meqou-foundations/blocks/def-hecke-curvature-2-cocycle"
   ],

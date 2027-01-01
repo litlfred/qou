@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Brunnian property of $\\mathcal{B}_3$: every two-component sub-link is the unlink",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-borromean-brunnian-unlinking",
     "papers/meqou-standard-model/blocks/def-borromean-baryon",
     "papers/meqou-standard-model/blocks/rem-borromean-topological-confinement"
   ],

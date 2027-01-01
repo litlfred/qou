@@ -4,7 +4,7 @@ export default remark({
   label: "rem:em-spectral-singlet-unit-object",
   title: "The singlet summand $V_-$ and the unit object",
   interprets: "thm:em-spectral-completeness",
-  uses: ["meqou-geometry-and-mass:rem:two-strand-singlet-unit-trace", "thm:em-spectral-completeness", "meqou-foundations:def:quantum-observable-universe"],
+  uses: ["thm:em-spectral-completeness", "meqou-foundations:def:quantum-observable-universe"],
   lean: {
     ref: "qou:QOU.PreTranscription.T2SingletUnitObject.trace_singlet_eq_one",
     validation: "leanok",

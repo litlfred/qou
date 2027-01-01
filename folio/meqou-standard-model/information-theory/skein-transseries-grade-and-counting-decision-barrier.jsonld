@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-skein-transseries-counting-barrier",
     "papers/meqou-standard-model/blocks/prop-bounded-width-trace-cost",
     "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders",
     "papers/meqou-standard-model/blocks/def-computational-horizon",

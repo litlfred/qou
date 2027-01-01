@@ -39,20 +39,6 @@
         },
         "reviewed_tree": "7a76d911cb4d94229373bb2663a484ad43629a09",
         "evidence": "colouredJones_borromean states the displayed sum for the closed braid (σ₁σ₂⁻¹)³ over any commutative ring; the narrative follows the Lean route: vanishing for unequal colours, the diagonal value from the ring factor and the two clasp entries (habiroProp71, closure_clasp, brLin_sq_entry), Chebyshev expansion, cables as tensor powers, base change from Laurent polynomials."
-      },
-      {
-        "field_hash": {
-          "md": "ea94a5fc3dc9",
-          "ts": "f17e91aadb5d"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean and Vol 1 thm:borromean-n-dim-jones."
       }
     ]
   }

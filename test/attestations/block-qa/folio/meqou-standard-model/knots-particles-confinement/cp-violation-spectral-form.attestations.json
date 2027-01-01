@@ -7,70 +7,6 @@
     "path": "folio/meqou-standard-model/knots-particles-confinement/cp-violation-spectral-form"
   },
   "criteria": {
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
-        "reviewed_at": "2026-07-08T00:54:12.000Z",
-        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "ab67452dec19",
-          "ts": "ed7f15b9626c",
-          "lean": "55daaa885d6d",
-          "proof_md": "ea5327d8ebc2"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:cold-review-qou-9nf0-bf0z-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-31T15:28:00Z",
-        "reviewed_sha": "8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9",
-        "evidence": "Cold verification (qou-9nf0): bundled cp_character_ratio_writhe_bundle in QOU/Observations/CPWritheRatio.lean packages every clause of prop:cp-character-ratio-writhe over [CommRing R]: length split nPos + nNeg = length (nPos_add_nNeg), division-free writhe ratio chi_alt(beta) q^(2P) = (-1)^ell chi_sym(beta) q^(2N) (alt_mul_pow_pos), positive Markov stabilisation shifts (append_pos), and cleared -q^-2 ratio-multiplier identity chi_alt(beta sigma_j) chi_sym(beta) q^2 = -(chi_alt(beta) chi_sym(beta sigma_j)). Typechecked under Lean v4.35.0 (-DautoImplicit=false -DwarningAsError=true); 0 sorry, 0 custom axioms."
-      },
-      {
-        "field_hash": {
-          "md": "ab67452dec19",
-          "ts": "f903f086b27e",
-          "lean": "03178130a5eb",
-          "lean_statement": "7f83fc57701b"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:independent-reviewer",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-15T17:54:25.679Z",
-        "reviewed_sha": "a7c29649eb5e61dc4075c7a001f72c2202f5ebe9",
-        "evidence": "Statement and proof match QOU.Observations.CPWritheRatio.alt_mul_pow_pos (division-free chi_alt*q^(2P) = (-1)^(P+N) chi_sym q^(2N), over CommRing with q*qi=1, Hecke algebra of any symmetric Coxeter matrix) and append_pos (factors -qi and q, so ratio x -q^-2). Letter values q,-q^-1 / q^-1,-q checked by hand; induction steps in prose match the Lean cases. No measured values. Ratio form is valid because chi_sym(beta) is a product of q^{+-1}, a unit.",
-        "notes": "Explanatory, not a Lean transcript. Lean append_pos allows any generator j, more general than 'a new strand'; fine. The Pauli-factor/crossing-reversal paragraph is interpretive commentary, not claimed as proved. Compilation not rechecked: Mathlib oleans absent in .lake/packages/mathlib; QOU oleans present with mtimes matching sources, no sorry/axiom."
-      },
-      {
-        "field_hash": {
-          "md": "89a314f2ebb7",
-          "ts": "029c9b222020"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Observations.CPWritheRatio.cp_character_ratio_writhe_bundle and Vol 1 prop:braid-exclusion-symmetric-character-ratio."
-      }
-    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -658,6 +594,38 @@
           "ts": "bec8ef7e1704",
           "lean": "12fd365c1dd6"
         }
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ab67452dec19",
+          "ts": "ed7f15b9626c",
+          "lean": "55daaa885d6d",
+          "proof_md": "ea5327d8ebc2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-review-qou-9nf0-bf0z-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T15:28:00Z",
+        "reviewed_sha": "8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9",
+        "evidence": "Cold verification (qou-9nf0): bundled cp_character_ratio_writhe_bundle in QOU/Observations/CPWritheRatio.lean packages every clause of prop:cp-character-ratio-writhe over [CommRing R]: length split nPos + nNeg = length (nPos_add_nNeg), division-free writhe ratio chi_alt(beta) q^(2P) = (-1)^ell chi_sym(beta) q^(2N) (alt_mul_pow_pos), positive Markov stabilisation shifts (append_pos), and cleared -q^-2 ratio-multiplier identity chi_alt(beta sigma_j) chi_sym(beta) q^2 = -(chi_alt(beta) chi_sym(beta sigma_j)). Typechecked under Lean v4.35.0 (-DautoImplicit=false -DwarningAsError=true); 0 sorry, 0 custom axioms."
       }
     ],
     "proof-statement-integrity": [

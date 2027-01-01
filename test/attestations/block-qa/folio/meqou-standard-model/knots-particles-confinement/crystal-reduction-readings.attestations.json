@@ -41,20 +41,6 @@
         "reviewed_tree": "52cb3e3c84da7460e5db9113f24f1fc504c25c42",
         "evidence": "lean/BraidKnotOctonion/CrystalReductionReadings.lean",
         "notes": "Only the background sentence changed, now linking prop:restricted-partitions-crystal and prop:basic-module-crystal-base; the two readings still match not_strictReading and looseReading."
-      },
-      {
-        "field_hash": {
-          "md": "5e61046aed94",
-          "ts": "b0cec309e357"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.BraidKnot.CrystalReduction.crystal_reduction_readings and Vol 1 prop:gs-normal-form-crystal-readings."
       }
     ]
   }

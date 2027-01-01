@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The alternating-to-symmetric character ratio of a braid depends only on its length and writhe",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-braid-exclusion-symmetric-character-ratio",
     "papers/meqou-standard-model/blocks/prop-pauli-factor-wedderburn",
     "papers/meqou-standard-model/blocks/prop-antiparticle-crossing-reversal"
   ],

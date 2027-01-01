@@ -7,7 +7,7 @@ export default theorem({
     ref: "qou:QOU.BraidKnot.HabiroEveryKnot.habiro_theorem",
     validation: "leanok",
   },
-  uses: ["meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion", "prop:cyclotomic-expansion-criterion", "meqou-geometry-and-mass:thm:coloured-jones-twist-knots"],
+  uses: ["prop:cyclotomic-expansion-criterion", "meqou-geometry-and-mass:thm:coloured-jones-twist-knots"],
   cites: ["habiro2008"],
   proofs: ["prf:knot-cyclotomic-expansion"],
   tags: ["cyclotomic-expansion", "coloured-jones", "habiro", "habiro-ring", "kashaev", "knot-invariant", "classical", "commutative-ring"],
