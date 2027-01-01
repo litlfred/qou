@@ -64,3 +64,5 @@ All four nucleon-block closures have bridge number 3. L9n10 and L11n202 are non-
 - Taylor–Tomova 1606.03408: net extent is additive for knots, links, graphs, but only netext_{-2}(S^3,K) <= b(K)-1 is stated; no equality for links. Not usable as is.
 - Blair, arXiv 0712.1625: ABSTRACT says "Schubert proved that, given a composite LINK ... beta(K)=beta(K1)+beta(K2)-1"; its INTRO restates it for knots. Secondary and internally inconsistent; not citable for links without reading Schubert 1954 itself.
 Verdict: no published link statement verified. canonical-closure-torus-chain stays B. Next: meridional-rank route.
+
+2027-01-01T13:55Z (mass-tower worker): meridional-rank route, double-cover part. rank H_1(Sigma_2(L)) <= b(L) - 1 and H_1 of the double cover is additive under connected sum, so non-cyclic pieces would give b >= 2A+1. Measured (computations/probes/bridge/ on PR #22390): the Goeritz Smith forms are [1,1,1,50] for L9a21 and [1,1,1,124] for L11a252, so both are CYCLIC. This route gives only b >= A+1 (scope-(a) negative for this invariant alone). Higher covers and quandle colorings are untried.
