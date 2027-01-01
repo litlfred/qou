@@ -2,7 +2,7 @@
  "computation": "saturating-shared-channel-derive-or-refute",
  "description": "R9 derive-or-refute of a saturating/sub-additive/sign-changing shared-channel closure for the mixed multi-bond interface, on the t-ladder 7Li/11B/15N/19F (fixed light cluster = triton). Formalize-first interior-maximum invariant prunes the additive cone (P1) and the monotone-saturating 1-prod class (P2). Pre-registered candidates (a) 1-prod idempotent [excluded by P2], (c) resonance at k=A_light [reproduces peak + rising branch out-of-sample, fails the asymmetric fall], (b) parity/bar-graded [indicated missing term]. Closed-six regression: disjoint support, residuals unchanged. Scale V FITTED; b + deficits from committed witnesses; nothing recomputed, nothing wired.",
  "audit_only": true,
- "computedAt": "2027-01-01T13:20:44.530345+00:00",
+ "computedAt": "2027-01-01T02:01:26.206248+00:00",
  "engine": "mpmath (witness-fed; no new tr_M compute)",
  "inputs": {
   "model_G_source": "alpha-activation-brunnian.witness.json (committed; misses reproduced)",
@@ -198,8 +198,8 @@
  "allPassed": true,
  "scriptFile": "saturating_shared_channel_probe.py",
  "scriptHash": "64eae6e583cc",
- "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
- "commitSha": "8acede503fc052f745aeeddd6eddf04ebb3bdf2b",
+ "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
+ "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
