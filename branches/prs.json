@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:06:57Z",
- "generatedBy": "preview-index.yml run 53185179363",
+ "generatedAt": "2027-01-01T19:11:34Z",
+ "generatedBy": "preview-index.yml run 53185246450",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,92 @@
  },
  "prs": [
   {
+   "number": 22406,
+   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-8): Braid mirrors, Bratteli branching, sl_3 webs, Wedderburn SDPs, and zonotope stiffness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b5fc8ececec9c3caae485401356201e1b20b65b4",
+   "branch": "claude/vol2-pullup-general-math-tranche8-2027-01-01",
+   "updatedAt": "2027-01-01T19:11:11Z",
+   "createdAt": "2027-01-01T04:02:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22521,
+   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ca3f26635f52331034aaeab9d5b2032980394a70",
+   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
+   "updatedAt": "2027-01-01T19:11:09Z",
+   "createdAt": "2027-01-01T17:32:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22526,
+   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
+   "stage": "ready",
+   "labels": [],
+   "head": "4b827f75096f299e006e5f638559c1db891d87c0",
+   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
+   "updatedAt": "2027-01-01T19:09:01Z",
+   "createdAt": "2027-01-01T17:45:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22517,
+   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8d8fe26356bcc39c322c765b59c2c30ce099aa58",
+   "branch": "claude/dtg4-outer-dressing-2027-01-01",
+   "updatedAt": "2027-01-01T19:07:51Z",
+   "createdAt": "2027-01-01T17:24:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [],
+   "head": "4312b28351921ee13cabc4a00c3f6e4d0dc28284",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T19:07:17Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 19862,
+   "title": "beans: claim qou-v3oz",
+   "stage": "ready",
+   "labels": [],
+   "head": "f633e156a0dd6965c87286f385284f4bdc02e44d",
+   "branch": "claude/claim-qou-v3oz-20261226",
+   "updatedAt": "2027-01-01T19:06:44Z",
+   "createdAt": "2026-12-26T12:32:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22565,
    "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
    "stage": "draft",
@@ -164,18 +250,6 @@
    }
   },
   {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [],
-   "head": "0a328d947f311601b11df951d2708f70052bb822",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T19:06:04Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22408,
    "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
    "stage": "merge",
@@ -211,21 +285,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    },
    "preview": "claude-volume-conjecture-statement"
-  },
-  {
-   "number": 22526,
-   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
-   "stage": "ready",
-   "labels": [],
-   "head": "c7d9110e219c95dcd5a03a532eccafbf92e727ac",
-   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
-   "updatedAt": "2027-01-01T19:04:58Z",
-   "createdAt": "2027-01-01T17:45:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
   },
   {
    "number": 22558,
@@ -504,23 +563,6 @@
    }
   },
   {
-   "number": 22346,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A9): promote 10 Annex D/J positivity, Bloch & Hecke-NF theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b9eec4850709bae0862d077ab54488ec8afa6819",
-   "branch": "claude/axp1-tranche-a9-surreals-bloch-haar-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T18:58:03Z",
-   "createdAt": "2027-01-01T00:59:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22520,
    "title": "Record the ruling on the \"Proof (in Lean, no sorry)\" heading",
    "stage": "ready",
@@ -581,21 +623,6 @@
    }
   },
   {
-   "number": 22521,
-   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ce950b6fbe95008cdde0af728f3958ee492929b6",
-   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
-   "updatedAt": "2027-01-01T18:51:05Z",
-   "createdAt": "2027-01-01T17:32:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22547,
    "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
    "stage": "ready",
@@ -649,21 +676,6 @@
    "branch": "claude/dtg4-cottingham-def-2027-01-01",
    "updatedAt": "2027-01-01T18:49:44Z",
    "createdAt": "2027-01-01T18:49:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22517,
-   "title": "One-rule: outer radiative dressing becomes a reading plus a proved endpoint proposition (qou-lpih)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c79f0610e9027c9be07e0506b449e2154a18deb0",
-   "branch": "claude/dtg4-outer-dressing-2027-01-01",
-   "updatedAt": "2027-01-01T18:48:48Z",
-   "createdAt": "2027-01-01T17:24:10Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -1377,29 +1389,6 @@
    "thread": {}
   },
   {
-   "number": 22406,
-   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-8): Braid mirrors, Bratteli branching, sl_3 webs, Wedderburn SDPs, and zonotope stiffness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d7db95143161f1054360f6509e26738eab666009",
-   "branch": "claude/vol2-pullup-general-math-tranche8-2027-01-01",
-   "updatedAt": "2027-01-01T04:16:43Z",
-   "createdAt": "2027-01-01T04:02:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22409,
    "title": "Vol 3 -> Vol 1 pull-up (Tranche V3-1): q-Plancherel concentration, Bring lattices, and Habiro quotient obstructions",
    "stage": "merge",
@@ -1616,24 +1605,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19862,
-   "title": "beans: claim qou-v3oz",
-   "stage": "ready",
-   "labels": [],
-   "head": "4d11c8dd45bb5034baeac9502df2c791ac942de3",
-   "branch": "claude/claim-qou-v3oz-20261226",
-   "updatedAt": "2027-01-01T00:12:02Z",
-   "createdAt": "2026-12-26T12:32:33Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "",
     "qa": "",
