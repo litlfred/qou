@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T02:34:12Z",
- "generatedBy": "preview-index.yml run 53076435840",
+ "generatedAt": "2027-01-01T03:03:25Z",
+ "generatedBy": "preview-index.yml run 53079493379",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,134 @@
   }
  },
  "prs": [
+  {
+   "number": 22376,
+   "title": "Audit: hypothesis classes cited on the accuracy page (survey, no changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0ffb41dfe3f8a250eba91e85654683c4ca0fdbdb",
+   "branch": "claude/hypothesis-class-survey-2027-01-01",
+   "updatedAt": "2027-01-01T03:02:40Z",
+   "createdAt": "2027-01-01T03:02:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22375,
+   "title": "Lean: a closed time-reversible flow carries no viscous term (qou-0nqs step 1)",
+   "stage": "draft",
+   "labels": [],
+   "head": "afc22c3cb481409400c5b1047ceb8acc69a37ce2",
+   "branch": "claude/nu-q-reversible-viscosity-nogo-2026-12-31",
+   "updatedAt": "2027-01-01T03:00:35Z",
+   "createdAt": "2027-01-01T03:00:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22321,
+   "title": "Accuracy page: 'Selected input' on each figure that uses the Pathway A1 split; neutron lifetime Selected",
+   "stage": "ready",
+   "labels": [],
+   "head": "69c057c535d9d94704b55fb7da58c9ccd2a9db33",
+   "branch": "claude/pathway-a1-dependent-rows-2026-12-31",
+   "updatedAt": "2027-01-01T03:00:30Z",
+   "createdAt": "2026-12-31T23:42:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22374,
+   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
+   "stage": "draft",
+   "labels": [],
+   "head": "575c092a99e063aaaf518f864190067c2ac2cdf4",
+   "branch": "claude/xg15-tv-figure-eight-convergence",
+   "updatedAt": "2027-01-01T02:59:39Z",
+   "createdAt": "2027-01-01T02:59:38Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22325,
+   "title": "K\u2080 lift and 'rest mass' sentences \u2192 binding cost (five pages, draft for review)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1e1c95756f16839637c4744e5918ffe372c5671c",
+   "branch": "claude/k0-lift-and-rest-mass-binding-cost-2026-12-31",
+   "updatedAt": "2027-01-01T02:53:54Z",
+   "createdAt": "2026-12-31T23:43:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22372,
+   "title": "Promote 11 Vol 2 hyperbolic-tiling, dilogarithm-limit, volume-conjecture, and Milnor-bridge theorems to Vol 1 (Tranche V2-4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f470a5b1836b7e571ff386578b28aa8e16e47b3e",
+   "branch": "claude/vol2-pullup-general-math-tranche4-2027-01-01",
+   "updatedAt": "2027-01-01T02:50:42Z",
+   "createdAt": "2027-01-01T02:50:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22371,
+   "title": "docs(meqou-foundations,meqou-standard-model): align 25 unbundled-Lean statement hypotheses (qou-qdwi Wave 2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7b3a4c056aa0e4e84ca056884f1438932a2d1dec",
+   "branch": "claude/qdwi-hypothesis-alignment-w2-2027-01-01",
+   "updatedAt": "2027-01-01T02:50:42Z",
+   "createdAt": "2027-01-01T02:50:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22370,
+   "title": "chore(witness): Wave 39 \u2014 drain 300 float64 hits & stamp q0Anchor across 20 producers (zero-drift)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e9e06a4f99bf21685b0de55133791bd18c9582e5",
+   "branch": "claude/stabilize-witness-q0-wave39-2027-01-01",
+   "updatedAt": "2027-01-01T02:44:03Z",
+   "createdAt": "2027-01-01T02:44:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22369,
+   "title": "Promote 11 Vol 2 Habiro, spectral-collapse, Brunnian, crystal, and skein-barrier theorems to Vol 1 (Tranche V2-3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3aa6240f83c242d231e66268d42ff2298232ccc9",
+   "branch": "claude/vol2-pullup-general-math-tranche3-2027-01-01",
+   "updatedAt": "2027-01-01T02:34:59Z",
+   "createdAt": "2027-01-01T02:34:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22367,
    "title": "folio: align 25 monograph statement blocks to proved QU / braided-category / CommRing Lean hypotheses (qou-qdwi Wave 1)",
@@ -1055,30 +1183,6 @@
    }
   },
   {
-   "number": 22314,
-   "title": "Atomic-mass errors: the witnessed 0.49 % mean / 0.62 % max over Z = 1..10 (owner card 2026-12-31)",
-   "stage": "ready",
-   "labels": [],
-   "head": "bfc4fff0c35b202f997b17df4cf0fe897929377f",
-   "branch": "claude/rho-k-mass-errors-witnessed-2026-12-31",
-   "updatedAt": "2026-12-31T23:43:27Z",
-   "createdAt": "2026-12-31T23:34:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22325,
-   "title": "K\u2080 lift and 'rest mass' sentences \u2192 binding cost (five pages, draft for review)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1e1c95756f16839637c4744e5918ffe372c5671c",
-   "branch": "claude/k0-lift-and-rest-mass-binding-cost-2026-12-31",
-   "updatedAt": "2026-12-31T23:43:26Z",
-   "createdAt": "2026-12-31T23:43:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22324,
    "title": "N26: the Borromean word is not the cheapest zero-linking body in the colour-fidelity chart (preregistered probe)",
    "stage": "draft",
@@ -1142,21 +1246,6 @@
    }
   },
   {
-   "number": 22321,
-   "title": "Accuracy page: unified neutron lifetime follows Pathway A1 to Selected; trace of the rows built on A1",
-   "stage": "draft",
-   "labels": [],
-   "head": "85038a05b85a927e2f503d79b428e81c2906e28f",
-   "branch": "claude/pathway-a1-dependent-rows-2026-12-31",
-   "updatedAt": "2026-12-31T23:42:01Z",
-   "createdAt": "2026-12-31T23:42:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
    "number": 22319,
    "title": "docs(vol0+vol1): VSTF Phase-2 remediation Batch R10 (15 remaining Vol 0 + Vol I non-PROVABLE blocks + 17 pass attestations)",
    "stage": "merge",
@@ -1172,18 +1261,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22318,
-   "title": "Reference clean-up: retire duplicate record garoufalidis2013; np scattering lengths cited to their sources",
-   "stage": "draft",
-   "labels": [],
-   "head": "7a62f547014529139d6a2806c2ef31a2fdf7a704",
-   "branch": "claude/reference-cleanup-garoufalidis-np-scattering-2026-12-31",
-   "updatedAt": "2026-12-31T23:41:27Z",
-   "createdAt": "2026-12-31T23:41:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22311,
