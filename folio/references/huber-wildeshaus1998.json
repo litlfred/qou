@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huber-wildeshaus1998",
+  "type": "article-journal",
+  "title": "Classical motivic polylogarithm according to Beilinson and Deligne",
+  "author": [
+    {
+      "family": "Huber",
+      "given": "Annette"
+    },
+    {
+      "family": "Wildeshaus",
+      "given": "Jörg"
+    }
+  ],
+  "container-title": "Documenta Mathematica",
+  "volume": "3",
+  "page": "27-133",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "URL": "https://www.emis.de/journals/DMJDMV/vol-03/03.html",
+  "note": "Constructs the classical polylogarithm in motivic cohomology and identifies its regulator in Deligne and l-adic cohomology; at roots of unity this gives the compatibility of cyclotomic elements in motivic and absolute cohomology of abelian number fields. Title, volume and pages checked against the EMIS abstract page 2027-01-01."
+}
