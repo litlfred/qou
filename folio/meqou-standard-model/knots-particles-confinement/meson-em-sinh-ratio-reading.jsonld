@@ -12,7 +12,7 @@
   ],
   "label": "rem:meson-em-sinh-ratio-reading",
   "kind": "remark",
-  "title": "The meson mass ratio and its electromagnetic factor",
+  "title": "The meson mass ratio and its addend (a reading)",
   "interprets": "papers/meqou-foundations/blocks/prop-meson-em-sinh-closed-form",
   "tags": [
     "meson",

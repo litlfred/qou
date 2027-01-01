@@ -1,7 +1,7 @@
 {
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "commitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
   "compute": "rt_binomial_trace_evaluation_probe",
-  "computedAt": "2026-12-29T18:10:46.530591+00:00",
+  "computedAt": "2027-01-01T23:14:14.414366+00:00",
   "cross_particle_ratios": {
     "W/H": {
       "SM": "0.64251798561151079136690647482",
@@ -22,7 +22,7 @@
   "description": "Cherry-picks the unified binomial pattern from sibling PR #1125 (c_{2j}(T(2,2m)) = C(m+j, 2j)/2, sympy-proved) and evaluates the trace polynomial P_m(h_0) for W=T(2,4), Z=T(2,6), H=T(2,8). Reports cross-particle ratios + structural-limitation analysis. Honest follow-up to PR #1126's retraction of the W = \u221a[2]_q substrate-point fit.",
   "durationMs": 0,
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "honest_limits": [
     "Trace polynomial values P_m(h_0) are in [0.5, 0.75] range; actual masses span [80, 125] GeV",
     "Mass-to-trace ratio varies per particle (no clean single normalization)",
@@ -84,9 +84,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptCommitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
   "scriptFile": "rt_binomial_trace_evaluation_probe.py",
-  "scriptHash": "6bada4d999c5",
+  "scriptHash": "28f196811822",
   "status": "exploratory",
   "tags": [
     "rt-route",
