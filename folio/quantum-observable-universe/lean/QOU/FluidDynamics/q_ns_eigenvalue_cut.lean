@@ -68,7 +68,7 @@ namespace QOU.FluidDynamics.EigenvalueCut
 
 open Finset QOU.FluidDynamics.QLegendreClassical
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The **role coefficient** of mode `k` in the triad `(k; m, n)`. -/
 def roleCoeff (lk lm ln : K) : K := lk - lm - ln
@@ -121,94 +121,108 @@ theorem shallow_gain_from_shallow {ι : Type*} (S : Finset ι) (lk Λ : K)
   · exact deep_never_feeds_shallow (hn p hp) hk (not_lt.mp h)
 
 /-- **`λ` is strictly increasing in `w ≥ 1`** for `P > 1`. -/
-theorem lamz_strictMono {P w w' : K} (hP : 1 < P) (hw : 1 ≤ w) (hww : w < w') :
+theorem lamz_strictMono {P w w' : K} (hP : 1 < P) (hw : 1 ≤ w) (hww : w < w')
+    (hPu : IsUnit (P - 1)) (hwu : IsUnit w) (hw'u : IsUnit w') :
     lamz P w < lamz P w' := by
   have hw0 : 0 < w := by linarith
   have hw'0 : 0 < w' := by linarith
-  have hd : 0 < (P - 1) ^ 2 := by have : 0 < P - 1 := by linarith
-                                  positivity
-  -- lamz P w = P/(P−1)² · f w with f w = P w − (P+1) + 1/w
-  have hf : ∀ v : K, 0 < v → lamz P v = P / (P - 1) ^ 2 * (P * v - (P + 1) + 1 / v) := by
-    intro v hv
-    rw [lamz]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-P*(P - 1)⁻¹^2*(v*v⁻¹ - 1)*(P*v - P - 1)*(P*(P - 1)⁻¹ - (P - 1)⁻¹
-        + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hd.ne'))
-        + (P*(P - 1)⁻¹^4*(P - 1)^2*(P*v - P - 1)) * (mul_inv_cancel₀ hv.ne')
-  rw [hf w hw0, hf w' hw'0]
-  have hc : 0 < P / (P - 1) ^ 2 := div_pos (by linarith) hd
-  apply mul_lt_mul_of_pos_left _ hc
-  -- f w' − f w = (w' − w)(P − 1/(w w'))
-  have h1 : 1 / w' < 1 := by rw [div_lt_one hw'0]; linarith
-  have h2 : 1 / w ≤ 1 := by rw [div_le_one hw0]; exact hw
-  have key : P * w' - (P + 1) + 1 / w' - (P * w - (P + 1) + 1 / w)
-      = (w' - w) * (P - 1 / (w * w')) := by
-    simp only [one_div, mul_inv]
-    linear_combination w⁻¹ * mul_inv_cancel₀ hw'0.ne' - w'⁻¹ * mul_inv_cancel₀ hw0.ne'
-  have h3 : 1 / (w * w') < 1 := by
-    rw [div_lt_one (by positivity)]; nlinarith
-  have : 0 < (w' - w) * (P - 1 / (w * w')) := mul_pos (by linarith) (by linarith)
-  linarith
+  have hd : 0 < (P - 1) ^ 2 := by
+    have : 0 < P - 1 := by linarith
+    positivity
+  have hdu : IsUnit ((P - 1) ^ 2) := hPu.pow 2
+  have hdwu : IsUnit ((P - 1) ^ 2 * w) := hdu.mul hwu
+  have hdw'u : IsUnit ((P - 1) ^ 2 * w') := hdu.mul hw'u
+  have hDpos : 0 < (P - 1) ^ 2 * w * w' := mul_pos (mul_pos hd hw0) hw'0
+  have hmul : (P - 1) ^ 2 * w * w' * lamz P w < (P - 1) ^ 2 * w * w' * lamz P w' := by
+    rw [lamz, lamz]
+    have h1 : (P - 1) ^ 2 * w * w' * (P * (w - 1) * (P * w - 1) * Ring.inverse ((P - 1) ^ 2 * w)) =
+        P * w' * (w - 1) * (P * w - 1) := by
+      calc (P - 1) ^ 2 * w * w' * (P * (w - 1) * (P * w - 1) * Ring.inverse ((P - 1) ^ 2 * w))
+          = P * w' * (w - 1) * (P * w - 1) * (((P - 1) ^ 2 * w) * Ring.inverse ((P - 1) ^ 2 * w)) := by ring
+        _ = P * w' * (w - 1) * (P * w - 1) := by rw [Ring.mul_inverse_cancel _ hdwu, mul_one]
+    have h2 : (P - 1) ^ 2 * w * w' * (P * (w' - 1) * (P * w' - 1) * Ring.inverse ((P - 1) ^ 2 * w')) =
+        P * w * (w' - 1) * (P * w' - 1) := by
+      calc (P - 1) ^ 2 * w * w' * (P * (w' - 1) * (P * w' - 1) * Ring.inverse ((P - 1) ^ 2 * w'))
+          = P * w * (w' - 1) * (P * w' - 1) * (((P - 1) ^ 2 * w') * Ring.inverse ((P - 1) ^ 2 * w')) := by ring
+        _ = P * w * (w' - 1) * (P * w' - 1) := by rw [Ring.mul_inverse_cancel _ hdw'u, mul_one]
+    rw [h1, h2]
+    have hdiff : P * w * (w' - 1) * (P * w' - 1) - P * w' * (w - 1) * (P * w - 1) =
+        P * (w' - w) * (P * w * w' - 1) := by ring
+    have hpos : 0 < P * (w' - w) * (P * w * w' - 1) := by
+      have hw'1 : 1 < w' := lt_of_le_of_lt hw hww
+      have hPw : 1 < P * w := by nlinarith
+      have : 1 < P * w * w' := by nlinarith
+      exact mul_pos (mul_pos (by linarith) (by linarith)) (by linarith)
+    linarith
+  exact lt_of_mul_lt_mul_left hmul hDpos.le
 
 /-- `λ ≥ 0` for `P > 1` and `w ≥ 1`. -/
-theorem lamz_nonneg {P w : K} (hP : 1 < P) (hw : 1 ≤ w) : 0 ≤ lamz P w := by
+theorem lamz_nonneg {P w : K} (hP : 1 < P) (hw : 1 ≤ w)
+    (hPu : IsUnit (P - 1)) (hwu : IsUnit w) : 0 ≤ lamz P w := by
   rw [lamz]
-  apply div_nonneg
+  have hden : 0 < (P - 1) ^ 2 * w := by
+    have : 0 < P - 1 := by linarith
+    have : 0 < w := by linarith
+    positivity
+  apply mul_nonneg
   · apply mul_nonneg (mul_nonneg (by linarith) (by linarith))
     nlinarith
-  · have : 0 < w := by linarith
-    positivity
+  · exact (ring_inverse_pos hden ((hPu.pow 2).mul hwu)).le
 
 /-- **`λ_m` is strictly increasing in the index** for `P = q² > 1`. -/
-theorem lamz_pow_strictMono {P : K} (hP : 1 < P) {a b : ℕ} (hab : a < b) :
+theorem lamz_pow_strictMono {P : K} (hP : 1 < P) (hPu : IsUnit (P - 1)) (hP0 : IsUnit P)
+    {a b : ℕ} (hab : a < b) :
     lamz P (P ^ a) < lamz P (P ^ b) :=
-  lamz_strictMono hP (one_le_pow₀ hP.le) (pow_lt_pow_right₀ hP hab)
+  lamz_strictMono hP (one_le_pow₀ hP.le) (pow_lt_pow_right₀ hP hab) hPu (hP0.pow a) (hP0.pow b)
 
 /-- **The gainer has the top index.** If mode `k` gains in the triad `(k; m, n)`
     (eigenvalues `λ_j = lamz P (P^j)`), then `m < k` and `n < k`. -/
-theorem gainer_top_index {P : K} (hP : 1 < P) {k m n : ℕ}
+theorem gainer_top_index {P : K} (hP : 1 < P) (hPu : IsUnit (P - 1)) (hP0 : IsUnit P)
+    {k m n : ℕ}
     (hk : 0 < roleCoeff (lamz P (P ^ k)) (lamz P (P ^ m)) (lamz P (P ^ n))) :
     m < k ∧ n < k := by
-  obtain ⟨h1, h2⟩ := gainer_top (lamz_nonneg hP (one_le_pow₀ hP.le))
-    (lamz_nonneg hP (one_le_pow₀ hP.le)) hk
+  obtain ⟨h1, h2⟩ := gainer_top (lamz_nonneg hP (one_le_pow₀ hP.le) hPu (hP0.pow m))
+    (lamz_nonneg hP (one_le_pow₀ hP.le) hPu (hP0.pow n)) hk
   refine ⟨?_, ?_⟩
   · by_contra h
     rcases (not_lt.mp h).lt_or_eq with h' | h'
-    · exact absurd h1 (not_lt.mpr (lamz_pow_strictMono hP h').le)
+    · exact absurd h1 (not_lt.mpr (lamz_pow_strictMono hP hPu hP0 h').le)
     · rw [h'] at h1; exact lt_irrefl _ h1
   · by_contra h
     rcases (not_lt.mp h).lt_or_eq with h' | h'
-    · exact absurd h2 (not_lt.mpr (lamz_pow_strictMono hP h').le)
+    · exact absurd h2 (not_lt.mpr (lamz_pow_strictMono hP hPu hP0 h').le)
     · rw [h'] at h2; exact lt_irrefl _ h2
 
 /-- **Index jump of a gain.** With `0 < ν ≤ δ ≤ 12ν`, `0 < δ ≤ 1`, `1 ≤ m, n` and
-    `kδ ≤ 1/2`, if mode `k` gains in the triad `(k; m, n)` then `m² + n² < 576 k²`. -/
+    `2 kδ ≤ 1`, if mode `k` gains in the triad `(k; m, n)` then `m² + n² < 576 k²`. -/
 theorem gainer_index_jump {δ ν : K} {k m n : ℕ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hν : 0 < ν) (hν1 : ν ≤ δ) (hν2 : δ ≤ 12 * ν) (hm1 : 1 ≤ m) (hn1 : 1 ≤ n)
-    (hk1 : 1 ≤ k) (hkδ : (k : K) * δ ≤ 1 / 2)
+    (hk1 : 1 ≤ k) (hkδ : 2 * ((k : K) * δ) ≤ 1)
+    (hδu : IsUnit δ) (hPu : IsUnit (1 + δ))
     (hk : 0 < roleCoeff (lamz (1 + δ) ((1 + δ) ^ k)) (lamz (1 + δ) ((1 + δ) ^ m))
       (lamz (1 + δ) ((1 + δ) ^ n))) :
     ((m : K) ^ 2 + (n : K) ^ 2) < 576 * (k : K) ^ 2 := by
   have hP : (1 : K) < 1 + δ := by linarith
-  obtain ⟨hmk, hnk⟩ := gainer_top_index hP hk
+  have hP1u : IsUnit (1 + δ - 1) := by simpa using hδu
+  obtain ⟨hmk, hnk⟩ := gainer_top_index hP hP1u hPu hk
   have hmk' : (m : K) ≤ k := by exact_mod_cast hmk.le
   have hnk' : (n : K) ≤ k := by exact_mod_cast hnk.le
   have hm0 : (0 : K) ≤ m := Nat.cast_nonneg m
   have hn0 : (0 : K) ≤ n := Nat.cast_nonneg n
-  have hmδ : (m : K) * δ ≤ 1 / 2 := le_trans (mul_le_mul_of_nonneg_right hmk' hδ.le) hkδ
-  have hnδ : (n : K) * δ ≤ 1 / 2 := le_trans (mul_le_mul_of_nonneg_right hnk' hδ.le) hkδ
-  obtain ⟨-, hku⟩ := nu_lam_window_bounds k hδ hδ1 hν1 hν2 hk1 hkδ
-  obtain ⟨hml, -⟩ := nu_lam_window_bounds m hδ hδ1 hν1 hν2 hm1 hmδ
-  obtain ⟨hnl, -⟩ := nu_lam_window_bounds n hδ hδ1 hν1 hν2 hn1 hnδ
+  have hmδ : 2 * ((m : K) * δ) ≤ 1 := by
+    have := mul_le_mul_of_nonneg_right hmk' hδ.le; linarith
+  have hnδ : 2 * ((n : K) * δ) ≤ 1 := by
+    have := mul_le_mul_of_nonneg_right hnk' hδ.le; linarith
+  obtain ⟨-, hku⟩ := nu_lam_window_bounds k hδ hδ1 hν1 hν2 hk1 hkδ hδu (hPu.pow k)
+  obtain ⟨hml, -⟩ := nu_lam_window_bounds m hδ hδ1 hν1 hν2 hm1 hmδ hδu (hPu.pow m)
+  obtain ⟨hnl, -⟩ := nu_lam_window_bounds n hδ hδ1 hν1 hν2 hn1 hnδ hδu (hPu.pow n)
   unfold roleCoeff at hk
   have hgain : ν * lamz (1 + δ) ((1 + δ) ^ m) + ν * lamz (1 + δ) ((1 + δ) ^ n)
       < ν * lamz (1 + δ) ((1 + δ) ^ k) := by nlinarith
-  have h1 : ((m : K) ^ 2 + (n : K) ^ 2) * δ / 24 < 24 * ((k : K) ^ 2 * δ) := by
+  have h1 : ((m : K) ^ 2 + (n : K) ^ 2) * δ < (576 * (k : K) ^ 2) * δ := by
     have := add_le_add hml hnl
-    linarith [show ((m : K) ^ 2 + (n : K) ^ 2) * δ / 24
-      = (m : K) ^ 2 * δ / 24 + (n : K) ^ 2 * δ / 24 by ring]
-  have h2 : ((m : K) ^ 2 + (n : K) ^ 2) * δ < (576 * (k : K) ^ 2) * δ := by
-    linarith [show (576 * (k : K) ^ 2) * δ = 24 * (24 * ((k : K) ^ 2 * δ)) by ring]
-  exact lt_of_mul_lt_mul_right h2 hδ.le
+    linarith [show ((m : K) ^ 2 + (n : K) ^ 2) * δ = (m : K) ^ 2 * δ + (n : K) ^ 2 * δ by ring,
+      show (576 * (k : K) ^ 2) * δ = 24 * (24 * ((k : K) ^ 2 * δ)) by ring]
+  exact lt_of_mul_lt_mul_right h1 hδ.le
 
 end QOU.FluidDynamics.EigenvalueCut

@@ -132,14 +132,15 @@ def _letter_ints(kind: str, q: int) -> tuple[int, int, int, int]:
 
 # Precompute 30-bit primes (< 2^30 = 1073741824, so p*p < 2^60 < 2^63 in int64).
 def _gen_30bit_primes(count: int = 32) -> list[int]:
-    import math
     ps = []
     n = (1 << 30) - 1
     if n % 2 == 0:
         n -= 1
     while len(ps) < count:
         ok = True
-        r = math.isqrt(n)
+        r = 1 << ((n.bit_length() + 1) // 2)
+        while r * r > n:
+            r = (r + n // r) // 2
         d = 3
         while d <= r:
             if n % d == 0:

@@ -20,7 +20,7 @@ $$
   \gamma(\varphi_0, \varphi_1, \varphi_{01}) \;=\; \mathbf{1} + (\varphi_0 - h\varphi_{01})\,\sigma_0 + \varphi_1\,\sigma_1 + \varphi_{01}\,L_+ .
 $$
 
-In the reduced-word spanning set of $H_3(R,q)$ the support of $\gamma(\varphi)$ is therefore contained in $\{\mathbf{1}, \sigma_0, \sigma_1, L_+\}$.
+In the normal-form basis of $H_3(R,q)$ the support of $\gamma(\varphi)$ is therefore contained in $\{\mathbf{1}, \sigma_0, \sigma_1, L_+\}$.
 
 The :defterm[bare photon]{#bare-photon} is the class of $\gamma(0,0,0) = \mathbf{1}$, which is $\{\mathbf{1}\}$: the empty knot. Its representative is the identity element, not the unknot $\unknot$, which is a closed strand and denotes the :refterm[neutrino]{#neutrino-knot} ([notation](#meqou-annexes:prose:notation-collisions)).
 
@@ -28,4 +28,4 @@ Three consequences of the definition fix how the word is used elsewhere:
 
 1. A single crossing $\sigma_i$ is not a photon. It is the $\sigma_i$-term of the support of $\gamma(\varphi)$.
 2. The form $\mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1$ is the specialisation $\varphi_{01} = 0$, not a second definition.
-3. $L_- = \sigma_1\sigma_0$ and $e^- = \sigma_0\sigma_1\sigma_0$ do not occur in the reduced-word expansion of $\gamma(\varphi)$.
+3. $L_- = \sigma_1\sigma_0$ and $e^- = \sigma_0\sigma_1\sigma_0$ are not in the normal-form support of $\gamma(\varphi)$.

@@ -314,7 +314,10 @@ def main() -> int:
                      tolerance=0.5,
                      source="conjugate-pair amplitudes finite on both bar "
                             "sides via exact 2x2 solve")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 5_2 classical-strip action at canonical proton anchor qou_substrate.constants.q_at(50)",
+    })
     return 0 if ok else 1
 
 

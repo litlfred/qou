@@ -4,9 +4,9 @@ export default remark({
   label: "rem:y-lambda-sign-pattern",
   title:
     "Non-negativity and radical vanishing of Jones--Markov block weights $y_\\lambda$",
-  interprets: "prop:alpha-k-derivation-procedure",
+  interprets: "meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values",
   uses: [
-    "prop:alpha-k-derivation-procedure",
+    "meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values",
     "prop:explicit-alpha-k-h3",
   ],
   tags: [

@@ -18,6 +18,6 @@ $$
   8\,D(i) = 8G = 7.3277\ldots,
 $$
 *where $G$ is Catalan's constant.*
-4. *(the group) Let $\Gamma \subset \mathrm{SL}(2, \mathbb{Z}[i])$ be the image of the Borromean group under [its faithful representation](#prop:borromean-octahedral-tiling). There is a quotient map $\mathbb{H}^3 \to S^3 \setminus L$ whose fibres are the orbits of $\Gamma$. The volume of $\mathbb{H}^3/\Gamma$ is $8G$.*
+4. *(the group) Let $\Gamma \subset \mathrm{SL}(2, \mathbb{Z}[i])$ be the image of the Borromean group under [its faithful representation](#meqou-geometry-and-mass:prop:borromean-ideal-octahedra-volume). There is a quotient map $\mathbb{H}^3 \to S^3 \setminus L$ whose fibres are the orbits of $\Gamma$. The volume of $\mathbb{H}^3/\Gamma$ is $8G$.*
 
 The two octahedra are due to Thurston \cite[§3.4]{thurston1978}. In the paper $\mathrm{Vol}(\mathcal{B}_3)$ is the volume in items 3 and 4.

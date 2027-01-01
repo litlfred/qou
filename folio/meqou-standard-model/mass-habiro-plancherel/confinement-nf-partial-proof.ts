@@ -15,7 +15,7 @@ export default proposition({
   title:
     "Partial formal proof of $\\mathrm{conj}:\\mathrm{confinement\\text{-}nf\\text{-}structure\\text{-}forcing}$: $T_1$ and $T_3$ from standard LP duality; $T_2$ reduces to Sub-lemma 2.1",
   uses: [
-    "meqou-annexes:thm:lp-duality-ordered-ring",
+    "meqou-foundations:thm:lp-duality-ordered-ring",
     "def:lp-duality-hypothesis-class",
     "prop:alpha-shift-torus-knot",
   ],

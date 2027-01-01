@@ -5,7 +5,7 @@ export default proposition({
   title: "The Todd expansion of the logarithm of the infinite q-Pochhammer product",
   lean: { ref: "qou:QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion" },
   proofs: ["prf:q-pochhammer-todd-expansion"],
-  uses: ["thm:divided-power-generating-functions"],
+  uses: ["meqou-geometry-and-mass:thm:dp-generating-functions-and-cumulants"],
   cites: ["zagier-dilogarithm"],
   tags: ["dilogarithm", "bernoulli-numbers", "todd-series"],
   authorNotes: [

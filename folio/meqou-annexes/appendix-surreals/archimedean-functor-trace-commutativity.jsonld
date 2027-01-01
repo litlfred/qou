@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Archimedean realisation and binding-trace commutativity",
   "uses": [
-    "papers/meqou-annexes/blocks/def-standard-part-functor"
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-standard-part-functor",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
   "tags": [
     "archimedean-bridge",
     "surreal-numbers",
