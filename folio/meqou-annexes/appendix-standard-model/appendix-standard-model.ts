@@ -190,6 +190,8 @@ export default chapter({
         "sm-params-strong-coupling",
         "fixed-ratio-is-not-running-coupling",
         "fixed-ratio-is-not-running-coupling-proof",
+        "strong-scale-one-free-number",
+        "strong-scale-one-free-number-proof",
         "sm-params-higgs",
         "weinberg-rg-and-strange-meson-channel",
         "weinberg-rg-and-strange-meson-channel-proof",
