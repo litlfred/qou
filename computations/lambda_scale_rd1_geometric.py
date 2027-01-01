@@ -22,6 +22,12 @@ TEST: compute Σ_geom = (5/3)·h² + O(h⁴) (the candidate) and check if
 matches λ_p_target to better than 5.6 ppm.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -107,8 +113,8 @@ def main() -> int:
     print("Testing Σ_geom ansätze:")
     for name, sigma in candidates.items():
         pred = pi_alg - sigma
-        diff_ppm = float((pred - LAM_P_TARGET) / LAM_P_TARGET * mp.mpf("1e6"))
-        print(f"  Σ_geom = {name:35s} → λ_pred = {float(pred):.10f}  ({diff_ppm:+.3f} ppm)")
+        diff_ppm = _df((pred - LAM_P_TARGET) / LAM_P_TARGET * mp.mpf("1e6"))
+        print(f"  Σ_geom = {name:35s} → λ_pred = {_df(pred):.10f}  ({diff_ppm:+.3f} ppm)")
     print()
 
     # Try the FULL implicit Σ_geom: solve for it
@@ -147,13 +153,17 @@ def main() -> int:
     except Exception as e:
         print(f"PSLQ error: {e}")
 
-    w.add_data("pi_alg_at_q0", float(pi_alg))
-    w.add_data("lambda_p_target", float(LAM_P_TARGET))
+    w.add_data("pi_alg_at_q0", float(pi_alg))  # float64-ok: frozen witness JSON float field
+    w.add_data("lambda_p_target", float(LAM_P_TARGET))  # float64-ok: frozen witness JSON float field
     w.add_data("Sigma_geom_implied_h2_coeff", mp.nstr(sigma_h2_coeff, 25))
     w.add_data("Sigma_geom_minus_3_4_minus_G", mp.nstr(sigma_h2_coeff - mp.mpf(3)/4 - G, 25))
     w.add_caveat("R&D probe — Σ_geom structural origin is still open.")
 
-    out = _save_silent_witness(w)
+    out = _save_silent_witness(w, {
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates implied Sigma_geom h^2 coefficient at proton-pinned Q_MP",
+        "q0Value": mp.nstr(Q, 50),
+    })
     print(f"\nWitness emitted: {out.name}")
     return 0
 
