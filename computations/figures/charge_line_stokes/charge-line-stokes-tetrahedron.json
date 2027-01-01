@@ -1,0 +1,35 @@
+{
+  "walk": [
+    0,
+    1,
+    2,
+    3,
+    0
+  ],
+  "identity": "f012 f023 = f123 f013 = walk, in the free group on six edges; f123 based at 0 along 01",
+  "charge": [
+    "-2/5",
+    "-1/5"
+  ],
+  "pierced": {
+    "012": true,
+    "023": false,
+    "123": false,
+    "013": true
+  },
+  "heights": [
+    "-1/5",
+    "3/5"
+  ],
+  "word": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "turns": 1
+}
