@@ -56,3 +56,27 @@ Q4: the smallest bad q decreases on each parity (odd 1.556, 1.445, 1.373, 1.126,
 to depth 15 the smallest real bad q keeps moving toward 1. If that continues, no interval (1, 1 + c) is free
 of bad q and no size condition on q could exclude Z. This is not proved: inf (Z ∩ (1, oo)) = 1 is open.
 Leading and trailing coefficients are +-1 at every depth 4..15, as the theorem predicts.
+
+## Exact sign scan (2027-01-01, sign_scan_exact.py, preregistered in PREREGISTRATION.md addendum 2)
+
+det B_n evaluated exactly at rational q; each sign change between grid points certifies a real bad q there
+(grid 400 points on (1.001, 2) for n <= 17, 240 points on (1.001, 1.2) for n >= 19).
+
+| n | certified roots in range | first root in | n log r_n (label) |
+|---|---|---|---|
+| 5 | 1 | [1.5554, 1.5579] | 2.21 |
+| 7 | 2 | [1.4431, 1.4456] | 2.58 |
+| 9 | 3 | [1.3706, 1.3731] | 2.85 |
+| 11 | 5 | [1.1259, 1.1284] | 1.31 |
+| 13 | 7 | [1.1109, 1.1134] | 1.39 |
+| 15 | 9 | [1.1009, 1.1034] | 1.45 |
+| 17 | 12 | [1.0609, 1.0634] | 1.02 |
+| 19 | 7 in (1.001, 1.2) | [1.0566, 1.0574] | 1.05 |
+| 21 | 9 in (1.001, 1.2) | [1.0532, 1.0541] | 1.09 |
+| 23 | 12 in (1.001, 1.2) | [1.0383, 1.0391] | 0.87 |
+
+Q5 again: at n = 5..15 the certified intervals contain the isolated roots of the exact table above.
+Q6: the smallest bad q keeps falling through n = 23 (1.039), and the count below 1.2 grows.
+Q7: n log r_n does not settle; it drops each time a new root enters near 1 (2.85 -> 1.31, 1.45 -> 1.02, 1.09 -> 0.87).
+So on this data r_n - 1 falls at least as fast as a constant over n, and a clean scaling limit q = e^{s/n} with
+one fixed first root s* is not what the data show. Still not proved: inf (Z ∩ (1, oo)) = 1.
