@@ -104,6 +104,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against brane-boundary.lean :: QOU.braneBoundary over [CommRing R] [Module R M] [Module R N]: LinearMap.ker restriction realizes the defining boundary dA_n = {S hookrightarrow A_n | ker(r_n|_S) != 0} of a recursive brane tower in a quantum universe without requiring QOU observability/positivity axioms.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "b4c680d0564a",
+          "ts": "4a31252ab5b4",
+          "lean": "c46fac11c027",
+          "lean_statement": "35ffdc36d4b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on brane-boundary.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against brane-boundary.lean :: QOU.braneBoundary over [CommRing R] [Module R M] [Module R N]: LinearMap.ker restriction realizes the defining boundary dA_n = {S hoo)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-statement-integrity": [

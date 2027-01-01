@@ -104,6 +104,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against yekutieli-triple.lean & QOU.LiftingDescent.YekutieliTriple :: quantum lifting triple (x_{ij}^{(n)}, g_{ij}^{(n)}, a_{ij}^{(n)}) of local trivialisations, transition 1-automorphisms, and band-valued deformation 2-morphisms along a recursive brane tower in a quantum universe.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "3b2e0476c003",
+          "ts": "d7a3cfdbafa1",
+          "lean": "b83690114000",
+          "lean_statement": "d3ce1f76275c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on yekutieli-triple.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against yekutieli-triple.lean & QOU.LiftingDescent.YekutieliTriple :: quantum lifting triple (x_{ij}^{(n)}, g_{ij}^{(n)}, a_{ij}^{(n)}) of local trivialisations, tr)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-statement-integrity": [

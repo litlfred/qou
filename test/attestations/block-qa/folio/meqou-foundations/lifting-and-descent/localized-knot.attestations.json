@@ -633,6 +633,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against localized-knot.lean :: LocalizedKnot over LaurentPolynomial R_q: pair (p, K) consisting of a categorical basepoint of A^{co T} and an ambient-isotopy knot class with crossing number, writhe, co-location equivalence, and intrinsic angular momentum in a quantum universe carrying P(V) = G/T.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "e5f216baa9c1",
+          "ts": "fafa5adc3707",
+          "lean": "9ac11dbb7fb9",
+          "lean_statement": "a7070e157bcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on localized-knot.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against localized-knot.lean :: LocalizedKnot over LaurentPolynomial R_q: pair (p, K) consisting of a categorical basepoint of A^{co T} and an ambient-isotopy knot c)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-statement-integrity": [
@@ -996,6 +1013,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold full-text check of folio/meqou-foundations/lifting-and-descent/localized-knot.md after QuantumUniverse hypothesis alignment: zero superlatives, promotional inflation, or unsupported intensifiers.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "e5f216baa9c1",
+          "ts": "fafa5adc3707",
+          "lean": "9ac11dbb7fb9",
+          "lean_statement": "a7070e157bcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on localized-knot.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (Cold full-text check of folio/meqou-foundations/lifting-and-descent/localized-knot.md after QuantumUniverse hypothesis alignment: zero superlatives, promotional inflation, or unsup)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "trap-nonspeakable": [

@@ -296,6 +296,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against weak-equiv-invariance.lean :: WeakEquivalence, LinearVacuumState, and weak_equiv_transitive over [CommRing R]: zigzag of prolongation and descent maps preserves the descent-compatible vacuum expectation functional tau : A_infty -> R in a quantum universe under hypotheses (H) and (C).",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "69d7d1a5f58f",
+          "ts": "b925709a7c96",
+          "lean": "60265f0e7feb",
+          "lean_statement": "dbb5eef4d4fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on weak-equiv-invariance.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against weak-equiv-invariance.lean :: WeakEquivalence, LinearVacuumState, and weak_equiv_transitive over [CommRing R]: zigzag of prolongation and descent maps prese)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-rater-strategy-clarity": [

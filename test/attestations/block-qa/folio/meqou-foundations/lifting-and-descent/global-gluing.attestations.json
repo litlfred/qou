@@ -277,6 +277,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against global-gluing.lean & QOU.LiftingDescent.GlobalGluing (QOU.Torsion.global_algebra_is_ring over [CommRing R]): Yekutieli twisted associative R-deformations of O_M glue uniquely up to gauge equivalence and commute with the direct limit algebra A_infty in any quantum universe.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "125d8ccdf4b5",
+          "ts": "f7d77a5042a5",
+          "lean": "58b8615ff509",
+          "lean_statement": "8fc429939e88"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on global-gluing.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against global-gluing.lean & QOU.LiftingDescent.GlobalGluing (QOU.Torsion.global_algebra_is_ring over [CommRing R]): Yekutieli twisted associative R-deformations of)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-rater-strategy-clarity": [

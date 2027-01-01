@@ -116,6 +116,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against mass-energy-equivalence.lean :: mass_energy_equivalence over R (1 < q, |v| < lightconeSpeed q): Legendre transform E(v) = p(v)v - L(v) = m_in c_q^2 / sqrt(1 - v^2/c_q^2), mass-shell E(v)^2 - p(v)^2 c_q^2 = (m_in c_q^2)^2, rest energy E(0) = m_in/(q-1)^2, and q -> 1 divergence in an archimedean quantum universe.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "fa54fdbcd8c2",
+          "ts": "6083628d07cb",
+          "lean": "c50a1519e9c7",
+          "lean_statement": "768d55010c24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on mass-energy-equivalence.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against mass-energy-equivalence.lean :: mass_energy_equivalence over R (1 < q, |v| < lightconeSpeed q): Legendre transform E(v) = p(v)v - L(v) = m_in c_q^2 / sqrt(1)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-statement-integrity": [

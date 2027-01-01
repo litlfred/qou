@@ -680,6 +680,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against recursive-brane-tower.lean :: QOU.RecursiveBraneTower over [CommRing R]: tower of levels connected by R-linear ascent embeddings and descent retractions satisfying (descent n).comp (ascent n) = LinearMap.id in a quantum universe, with zero em-dashes.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "20032f83c75d",
+          "ts": "3726214a089c",
+          "lean": "73c6c1231dbd",
+          "lean_statement": "70ab3bc19b87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on recursive-brane-tower.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against recursive-brane-tower.lean :: QOU.RecursiveBraneTower over [CommRing R]: tower of levels connected by R-linear ascent embeddings and descent retractions sat)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-statement-integrity": [
@@ -922,6 +939,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold full-text check of folio/meqou-foundations/lifting-and-descent/recursive-brane-tower.md: zero U+2014 em-dashes present across the entire block.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "20032f83c75d",
+          "ts": "3726214a089c",
+          "lean": "73c6c1231dbd",
+          "lean_statement": "70ab3bc19b87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on recursive-brane-tower.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (Cold full-text check of folio/meqou-foundations/lifting-and-descent/recursive-brane-tower.md: zero U+2014 em-dashes present across the entire block.)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "trap-triples": [

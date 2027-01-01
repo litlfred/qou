@@ -88,6 +88,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against QOU.Core.CategoricalHamiltonianLegendre (canonicalHamiltonian_unit_clock_rest, dirac_lightcone_speed_eq_cq_ring, braidInertialMass) & mass_energy_equivalence over R (q > 1): rest energy E(beta) = m(beta) c_q^2 = m(beta)/(q - 1)^2 in an archimedean quantum universe.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "1febcf7f8320",
+          "ts": "481f526779ff",
+          "lean": "090b8193e7d9",
+          "lean_statement": "3b697bd89c32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w2-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b1d0c8b53436e406183078b0dab5a14019260a5",
+        "evidence": "Cold 3-RT remediation check on braid-rest-energy.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring R hypotheses where used. (3-RT cold check against QOU.Core.CategoricalHamiltonianLegendre (canonicalHamiltonian_unit_clock_rest, dirac_lightcone_speed_eq_cq_ring, braidInertialMass) & mass_energy_equivalenc)",
+        "notes": "Merge-lane review remediation on #22371: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ]
   }
