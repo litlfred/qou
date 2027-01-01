@@ -50,7 +50,8 @@ rank, and otherwise only that q is not a root of unity. An algebraic non-unit is
   ring with inverses of the 1 − X^k; built on `MathlibExt.LowestTerm.entry_lead`. Standard axioms only.
   That the normalised coefficients there equal C/A and (A + C + μ)/A is checked as an identity of rational
   functions in independent symbols (`normalised_coeffs_check.py`).
-- Step 3's determinant: `MathlibExt.UnitEnds.isUnit_det_of_antiTriangular`; the reduction of the lowest term of
-  the determinant to it is not yet in Lean.
+- Step 3 (lowest term of the block determinant, odd depth, and of the chosen minor, even depth):
+  `MathlibExt.QRacahBlock.odd_block_lead`, `even_minor_lead`, from `MathlibExt.LowestTerm.det_lead` (lowest term of a
+  determinant, by reduction modulo X) and `MathlibExt.UnitEnds.isUnit_det_of_antiTriangular`. Standard axioms only.
 - Step 4 (q → 1/q) is checked by computer algebra in independent symbols (`inv.py`), not in Lean.
 - Step 5: `MathlibExt.UnitEnds.isUnit_of_homogeneous_root`.
