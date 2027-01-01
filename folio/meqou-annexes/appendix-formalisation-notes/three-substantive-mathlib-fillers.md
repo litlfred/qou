@@ -47,15 +47,9 @@ along $q \to 1$, $n \to \infty$, and $n(1-q) \to \infty$. The file adds:
 - `FaddeevKashaevQuasiClassicalLimit x`, a typeclass for the upstream `ArchimedeanLimit` class. It formalizes the limit from Faddeev (1994) and Kashaev (1997).
 - `faddeev_kashaev_at_zero`, a boundary theorem holding by definition at $x = 0$.
 
-**Closed content**
+**Remaining tasks**
 
-The three class hooks provide named carrier infrastructure. The synthesis class `HasAllSubstantiveFillers F` provides a single hypothesis for downstream results. The consistency theorem confirms the synthesis is well-formed.
+Two explicit typeclass instances remain open:
 
-**Remaining content**
-
-The open content comprises two tasks:
-
-1. **An explicit `HasBlochGroup F` instance.** This requires the full `FreeAbelianGroup` quotient construction.
-2. **An explicit `FaddeevKashaevQuasiClassicalLimit x` instance for $x \in (0, 1)$.** This requires a uniform Tauberian theorem proof.
-
-The structural scaffolding for these tasks is complete.
+1. **`HasBlochGroup F`:** constructing the full `FreeAbelianGroup` quotient by the five-term pentagon subgroup.
+2. **`FaddeevKashaevQuasiClassicalLimit x` for $x \in (0, 1)$:** proving the uniform Tauberian limit.

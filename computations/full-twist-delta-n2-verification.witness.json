@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:31:17.369440+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2026-12-31T23:46:24.347129+00:00",
+  "commitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "assertions": [
     {
       "name": "burnside_plancherel_dim_sq_sum_n1_to_12",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 12,
   "computation": "full-twist-delta-n2-verification",
   "scriptFile": "full_twist_delta_n2_verification.py",
-  "scriptHash": "57baac14464c",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "a9dfb80ca348",
+  "scriptCommitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

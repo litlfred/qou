@@ -22,6 +22,7 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps, fmt  # noqa: E402 — raise dps before any mpmath value
 import sys
+from decimal import Decimal
 from pathlib import Path
 from mpmath import mp
 
@@ -149,21 +150,24 @@ def main() -> None:
                "convention, satula1997)",
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "compares hardcoded m_cat ratios against AME2020 and Borromean volume without reading substrate q0",
+    })
     print(f"Witness: {out}")
     print(f"\nIsospin collapse:")
-    print(f"  T raw ratio:           {float(raw['T']):.4f}")
-    print(f"  3He raw ratio:         {float(raw['3He']):.4f}")
-    print(f"  3He Coulomb-corrected: {float(corrected_3He):.4f}")
+    print(f"  T raw ratio:           {Decimal(mp.nstr(raw['T'], 20)):.4f}")
+    print(f"  3He raw ratio:         {Decimal(mp.nstr(raw['3He'], 20)):.4f}")
+    print(f"  3He Coulomb-corrected: {Decimal(mp.nstr(corrected_3He, 20)):.4f}")
     print(f"  T vs 3He_corr diff:    "
-          f"{float(t_minus_he3_pct):.4f}%")
+          f"{Decimal(mp.nstr(t_minus_he3_pct, 20)):.4f}%")
     print(f"\nBranch-phase fits:")
-    print(f"  D   (A=2):           obs={float(raw['D']):.4f}  "
-          f"pred={float(D_pred_value):.4f}  "
-          f"err={float(d_err_pct):+.2f}%")
-    print(f"  T=3He_corr (A=3):    obs={float(A3_value):.4f}  "
-          f"pred={float(T_3He_pred_value):.4f}  "
-          f"err={float(a3_err_pct):+.2f}%")
+    print(f"  D   (A=2):           obs={Decimal(mp.nstr(raw['D'], 20)):.4f}  "
+          f"pred={Decimal(mp.nstr(D_pred_value, 20)):.4f}  "
+          f"err={Decimal(mp.nstr(d_err_pct, 20)):+.2f}%")
+    print(f"  T=3He_corr (A=3):    obs={Decimal(mp.nstr(A3_value, 20)):.4f}  "
+          f"pred={Decimal(mp.nstr(T_3He_pred_value, 20)):.4f}  "
+          f"err={Decimal(mp.nstr(a3_err_pct, 20)):+.2f}%")
 
 
 if __name__ == "__main__":

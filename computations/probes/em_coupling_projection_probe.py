@@ -116,7 +116,7 @@ def main() -> None:
     print(f"  α_pred      = {mp.nstr(alpha_pred, 18)}")
     print(f"  α_CODATA    = {mp.nstr(alpha_codata, 18)}   (1/{CODATA_ALPHA_INV})")
     print(f"  α_pred⁻¹    = {mp.nstr(alpha_inv_pred, 15)}")
-    print(f"  rel error   = {mp.nstr(rel_err, 6)}  ({float(rel_err) * 100:.4f} %)")
+    print(f"  rel error   = {mp.nstr(rel_err, 6)}  ({mp.nstr(rel_err * 100, 5)} %)")
     print(f"  tolerance   = {mp.nstr(REL_ERR_TOLERANCE, 3)}  (0.5 %)")
     print("-" * 76)
     print(f"  VERDICT     = {'PASS' if passed else 'FAIL'}")
@@ -161,7 +161,7 @@ def main() -> None:
         "alpha_em_matches_codata",
         computed=mp.nstr(rel_err, 12),
         expected="0",
-        tolerance=float(REL_ERR_TOLERANCE),
+        tolerance="0.005",
         source="Relative error of α_EM(q₀) = q₀⁻¹/([9]_q·[10]_q) vs CODATA "
                "α_EM = 1/137.035999206 (Rb-87), evaluated at the canonical PROTON-anchored "
                "substrate q₀ (50 dps). q-integers [9]_q = dim_q T_{2,9}, "
