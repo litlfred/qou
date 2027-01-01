@@ -142,3 +142,66 @@ the verdict.
   agrees in determinant with the independent bracket computation, and a wrong
   relative sign between σ₁ and σ₂ would change the determinant (for example
   4₁ → 3).
+
+## Cyclic branched covers: a bridge lower bound without bridge additivity (2027-01-01)
+
+Script: `computations/probes/bridge/nucleon_links_cyclic_cover_rank.py`, output
+`nucleon_links_cyclic_cover_rank.out.txt`. Exact integers only (sympy Smith
+normal form over ZZ). Bean `qou-72du`.
+
+**Goal.** Bound b(N_0 # ... # N_{A-1}) from below without Schubert/Doll
+additivity, using two standard facts:
+(i) if b(L) = b, the n-fold cyclic cover Σ_n(L) branched over L (every meridian
+↦ 1 ∈ Z/n) has a Heegaard splitting of genus (n−1)(b−1) (Birman–Hilden,
+*Heegaard splittings of branched coverings of S³*, Trans. AMS 213, 1975; not in
+`library/` and not in `folio/references/`), so dim_{F_p} H₁(Σ_n; F_p) ≤ (n−1)(b−1);
+(ii) Σ_n(L₁ # L₂) = Σ_n(L₁) # Σ_n(L₂), so F_p-dimensions add. This needs the
+connected sum to respect the braid orientation of both summands, which holds for
+the chain decomposition of a closed braid; it was not re-checked here.
+
+So if every piece had dim_{F_p} H₁(Σ_n) = 2(n−1) at one common (n,p), the sum
+would have b ≥ 2A+1.
+
+**Method.** Artin presentation π = ⟨x₁,x₂,x₃ | β(x_i)x_i⁻¹⟩, Fox Jacobian in the
+regular representation of Z/n, H₁(Σ_n) = ker ∂₁ / (im ∂₂ + ⟨N e_i⟩), where
+N = Σ_g g is the lift of the meridian power x_iⁿ killed by the branching.
+
+**Validation (all pass).** Trefoil Σ₂ = Z/3, Σ₃ = (Z/2)², Σ₆ = Z²; figure-eight
+Σ₂ = Z/5, Σ₃ = (Z/4)²; Hopf link Σ_n = Z/n (n = 2,3,4); T(2,4) Σ₂ = Z/4; the
+Markov-stabilised trefoil agrees. For six 3-braid knots and n = 2..6,
+|H₁(Σ_n)| equals |Res(Δ, 1+t+…+t^{n−1})| with Δ from a separate Fox determinant
+(30/30). For each nucleon piece, H₁ is unchanged under Markov stabilisation (both
+signs) and conjugation, and at n = 2 it is Z/det with det = 28, 124, 50, 24, as in
+the earlier probes.
+
+**Results** (words: a = σ₁, b = σ₂, capital = inverse; names unverified):
+
+| piece | word | Σ₂ | Σ₃ | Σ₄ | Σ₅ | Σ₆ |
+|---|---|---|---|---|---|---|
+| proton σ ("L9n10") | aBaBaBaabaa | Z/28 | Z/7⊕Z/21 | (Z/2)²⊕Z/56 | Z/5 | (Z/7)²⊕Z/84 |
+| neutron σ ("L11a252") | aBaBaBaaBaa | Z/124 | Z/7⊕Z/21 | (Z/2)²⊕Z/248 | Z/41⊕Z/205 | Z/7⊕Z/2604 |
+| proton σ⁻¹ ("L9a21") | aBaBaBaABaa | Z/50 | Z/7⊕Z/21 | Z/100 | Z/11⊕Z/55 | Z/7⊕Z/1050 |
+| neutron σ⁻¹ ("L11n202") | aBaBaBAABaa | Z/24 | Z² | (Z/2)²⊕Z/48 | (Z/5)³ | Z⁴⊕Z/8 |
+
+Over n ≤ 6 and p ∈ {2,3,5,7,11,13}, the largest value of dim_{F_p}/(n−1) is
+**exactly 1 for every piece** (e.g. (n,p) = (4,2) gives 3/3 on the σ pieces,
+(6,2) gives 5/5 on the neutron σ⁻¹ piece). The 3-bridge cap 2(n−1) is never
+reached, so no common (n,p) attains it. **The route to 2A+1 fails in this range.**
+
+**What it does prove.** At (n,p) = (3,7), every one of the four pieces has
+dim_{F_7} H₁(Σ₃) = 2 = n−1 (at (2,2), each has dimension 1, which gives the same
+bound). So for any connected sum L of A pieces drawn from these four, in any
+flavour sequence and on either uniform branch (or mixing these four pieces),
+dim_{F_7} H₁(Σ₃(L)) = 2A ≤ 2(b(L)−1), hence
+
+  **b(L) ≥ A + 1**, using only (i) and (ii), without bridge additivity.
+
+Together with the elementary upper bound b(L) ≤ 2A+1, this leaves the gap
+A+1 ≤ b ≤ 2A+1. This gap is open on this route. The σ-branch meridian count
+(proof Step 1) is a separate argument and is not affected.
+
+**Not established.** That no (n,p) outside the measured range attains 2(n−1).
+Reaching it would need the presentation of H₁(Σ_n) over F_p[t]/(1+…+t^{n−1}) to
+vanish identically, i.e. the 2-dimensional (reduced Burau-type) module to be free
+of rank 2 mod p. That is a strong condition and was not searched beyond n = 6,
+p = 13.
