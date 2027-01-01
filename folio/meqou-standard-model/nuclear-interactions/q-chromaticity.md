@@ -8,7 +8,7 @@ This reflects the intrinsic geometry of the color space rather than a deficient 
 
 **The $q$-deformed color space.**
 
-In the Descartes universe, the Skein module $\mathrm{Sk}_q(\mathbf{C})$ constitutes the color space. The three color tubes $(r, g, b) = (x_2/x_1 - z, x_3/x_1 - z, x_4/x_1 - z)$ supply the primary directions. Every element of $\mathrm{Sk}_q$ expands as a formal linear combination of knot types with $q$-polynomial coefficients.
+In the Descartes universe, the Skein module $\mathrm{Sk}_q(\mathbf{C})$ constitutes the color space. The three color tubes $(\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z) = (x_2/x_1 - z, x_3/x_1 - z, x_4/x_1 - z)$ ([color tube fibers](#meqou-geometry-and-mass:def:color-tube-fibers)) supply the primary directions. Every element of $\mathrm{Sk}_q$ expands as a formal linear combination of knot types with $q$-polynomial coefficients.
 
 The Skein relation (with $\check{q}^2 = q$)
 
@@ -25,9 +25,9 @@ The automorphism group $S_5$ of Bring's surface contains the subgroup $S_3$ that
 
 | Color | Trefoil copy | Color coordinate |
 |-------|-------------|-----------------|
-| Red | $T_{2,3}^{(r)}$ | $c_r = x_2/x_1 - z$ |
-| Green | $T_{2,3}^{(g)}$ | $c_g = x_3/x_1 - z$ |
-| Blue | $T_{2,3}^{(b)}$ | $c_b = x_4/x_1 - z$ |
+| Red | $T_{2,3}^{(r)}$ | $\mathbf{r}_z = x_2/x_1 - z$ |
+| Green | $T_{2,3}^{(g)}$ | $\mathbf{g}_z = x_3/x_1 - z$ |
+| Blue | $T_{2,3}^{(b)}$ | $\mathbf{b}_z = x_4/x_1 - z$ |
 
 This one $S_3$ permutes the three color sectors. It is read as the color permutation symmetry of QCD.
 
