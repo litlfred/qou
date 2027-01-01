@@ -798,6 +798,7 @@ import CompactQuantumMetrics.OqSU2TimeSymmetricHaar
 import QOU.Core.AlternatingSquare
 import QOU.Core.AlternatingSquareExterior
 import QOU.Core.ExtendedBlochRing
+import QOU.Core.ExtendedBlochTurn
 import QOU.Core.GluingLattice
 import QOU.Core.LogDataNearOne
 import QOU.Core.QuantumUniverseThreeAxioms
@@ -4922,6 +4923,7 @@ import QOU.MassTheory.AggregatorFamilyExclusions
 import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.MassTheory.FigureEightUniversalClass
+import QOU.MassTheory.FiveTwoUniversalClass
 import QOU.MassTheory.LabelledMassClosure
 import QOU.MassTheory.Archimedean
 import QOU.MassTheory.ArchimedeanMassFormula
@@ -8582,6 +8584,18 @@ import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.TendstoRayRe
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Compare
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ComplexLog
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.RingRogers
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.LiftOfFlat
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Turn
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Conj
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.DilogConj
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.FlatConj
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Mirror
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Volume
+import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.Value
+import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.LogChoice
+import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.ComplexVolume
+import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.Mirror
+import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.ExistsPoint
 import QOU.Transcendental.RadoBridge.InterOpenLocPath
 import QOU.Transcendental.RadoBridge.PuncturedLift
 import QOU.Transcendental.RadoBridge.FaceMap
