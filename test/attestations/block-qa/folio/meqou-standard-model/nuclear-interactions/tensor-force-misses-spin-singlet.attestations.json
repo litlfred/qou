@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/tensor-force-misses-spin-singlet",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/tensor-force-misses-spin-singlet"
+    "id": "folio/meqou-standard-model/nuclear-interactions/tensor-force-misses-spin-singlet",
+    "path": "folio/meqou-standard-model/nuclear-interactions/tensor-force-misses-spin-singlet"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

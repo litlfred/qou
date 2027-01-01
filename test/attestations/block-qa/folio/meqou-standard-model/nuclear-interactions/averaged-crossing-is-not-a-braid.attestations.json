@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/averaged-crossing-is-not-a-braid",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/averaged-crossing-is-not-a-braid"
+    "id": "folio/meqou-standard-model/nuclear-interactions/averaged-crossing-is-not-a-braid",
+    "path": "folio/meqou-standard-model/nuclear-interactions/averaged-crossing-is-not-a-braid"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

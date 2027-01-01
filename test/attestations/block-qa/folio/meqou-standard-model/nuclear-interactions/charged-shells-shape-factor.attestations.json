@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/charged-shells-shape-factor",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/charged-shells-shape-factor"
+    "id": "folio/meqou-standard-model/nuclear-interactions/charged-shells-shape-factor",
+    "path": "folio/meqou-standard-model/nuclear-interactions/charged-shells-shape-factor"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "e7602ce7f90ee2a80218f96450361e5d7ae13428",
         "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement, proof and the two-shell example correct in exact arithmetic; Lean names match. No error found. The sentence on what a discrete shift fixes was made more exact afterwards, not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "7c5ebb352f6c",
+          "ts": "48b3b5231d2c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4483bc369a00b52da4554078bf59ec3d0a1ccdbc",
+        "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement, proof and the two-shell example correct in exact arithmetic; Lean names match. No error found. The sentence on what a discrete shift fixes was made more exact afterwards, not re-reviewed. Carried over 2027-01-01, not a new review: after the split into volumes only link targets in the text changed (diff checked by the author session), no formula, hypothesis or Lean reference."
       }
     ]
   }

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/odd-even-difference-misses-parity-term",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/odd-even-difference-misses-parity-term"
+    "id": "folio/meqou-standard-model/nuclear-interactions/odd-even-difference-misses-parity-term",
+    "path": "folio/meqou-standard-model/nuclear-interactions/odd-even-difference-misses-parity-term"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

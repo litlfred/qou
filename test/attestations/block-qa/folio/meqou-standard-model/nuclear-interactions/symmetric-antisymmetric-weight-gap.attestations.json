@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/symmetric-antisymmetric-weight-gap",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/symmetric-antisymmetric-weight-gap"
+    "id": "folio/meqou-standard-model/nuclear-interactions/symmetric-antisymmetric-weight-gap",
+    "path": "folio/meqou-standard-model/nuclear-interactions/symmetric-antisymmetric-weight-gap"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "470641b13caa1c3471aa7f7653d9ea0964b5ecad",
         "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement, proof and commentary correct, also symbolically; Lean names match. No error found. One clause added afterwards (N is an integer), not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "4922f1651a36",
+          "ts": "0a9b07c783a7",
+          "lean": "b9c14057685c",
+          "lean_statement": "2a28d61f7636"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4483bc369a00b52da4554078bf59ec3d0a1ccdbc",
+        "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement, proof and commentary correct, also symbolically; Lean names match. No error found. One clause added afterwards (N is an integer), not re-reviewed. Carried over 2027-01-01, not a new review: after the split into volumes only link targets in the text changed (diff checked by the author session), no formula, hypothesis or Lean reference. The link for the N = 2 weight now points to the proposition that states that weight on main, because the earlier target was renamed."
       }
     ]
   }

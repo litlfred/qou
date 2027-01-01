@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/chain-cumulants-no-surface-term",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/chain-cumulants-no-surface-term"
+    "id": "folio/meqou-standard-model/nuclear-interactions/chain-cumulants-no-surface-term",
+    "path": "folio/meqou-standard-model/nuclear-interactions/chain-cumulants-no-surface-term"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

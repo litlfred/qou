@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/colour-factor-of-borromean-core",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/colour-factor-of-borromean-core"
+    "id": "folio/meqou-standard-model/nuclear-interactions/colour-factor-of-borromean-core",
+    "path": "folio/meqou-standard-model/nuclear-interactions/colour-factor-of-borromean-core"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
