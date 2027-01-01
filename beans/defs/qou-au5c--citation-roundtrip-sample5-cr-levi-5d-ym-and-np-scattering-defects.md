@@ -9,7 +9,7 @@ tags:
   - citations
   - stabilization
 created_at: 2026-12-30T03:05:00Z
-updated_at: 2026-12-31T23:41:47Z
+updated_at: 2027-01-01T03:02:56Z
 parent: qou-5vkl
 ---
 
@@ -77,3 +77,6 @@ PROSE vs WITNESS mismatch, not fixed: `rho-k-graded-expansion-accuracy.md:15` sa
 
 ## Update 2026-12-31T23:41:47Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
 Owner card 2026-12-31 ~23:30Z (relayed by the swarm manager). Draft PR #22314 (@ `bfc4fff0c35b`): the block's error figures now come from the witness through the value template (0.49 % mean, 0.62 % max, Z = 1..10; '60 decimal places'). Draft PR #22318 (@ `7a62f5470145`): item 3, the dashboard cites `ericson-weise1988`, `dumbrajs1983` for the np scattering lengths. Items 1 and 2 stay parked (dimension research first).
+
+## Update 2027-01-01T03:02:56Z (editor session_01EucfRqm6G9mfzrAwgFGDgH)
+PR #22314 merged as `71ab6d7d1d` (error figures from the witness; line 11 says the residual is open) and PR #22318 as `76f8466a9e` (item 3: dashboard np scattering lengths cite `ericson-weise1988`, `dumbrajs1983`). Item 4 is settled (prose accurate; recompute question noted above). STILL OPEN, parked by owner card "B Settle dimension first": items 1 and 2. A wording proposal for "receives full coverage" (same block, line 11) is with the swarm manager. This bean stays in-progress for items 1 and 2 only.
