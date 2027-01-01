@@ -131,6 +131,8 @@ export default chapter({
             "gs-normal-form-basis",
             "gs-composition-diamond",
             "gs-composition-diamond-proof",
+            "hecke-normal-words-basis",
+            "hecke-normal-words-basis-proof",
             "hecke-groebner-shirshov-basis",
             "hecke-groebner-shirshov-basis-proof",
             "gs-composition-diamond-converse",
