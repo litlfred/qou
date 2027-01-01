@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-weak-mixing-bidoublet",
     "papers/meqou-annexes/blocks/prop-joint-volume-form-charges",
-    "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5",
     "papers/meqou-foundations/blocks/prop-braid-swap-split-bundle-ratio",
     "papers/meqou-foundations/blocks/prop-split-bundle-label-trading-one-factor",
     "papers/meqou-foundations/blocks/prop-weighted-trace-action-exchange",
@@ -29,12 +29,12 @@
     "papers/meqou-foundations/blocks/prop-s5-twisted-bilinear-form-lengths",
     "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm",
     "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
-    "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+    "papers/meqou-annexes/blocks/def-higgs-pair-scale",
     "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector",
     "papers/meqou-geometry-and-mass/blocks/prop-flat-nonabelian-stokes-on-bring",
     "papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension",
     "papers/meqou-foundations/blocks/prop-qou-canonical-action",
-    "papers/meqou-annexes/blocks/conj-wz-carrier-fibre-surface-mass",
+    "papers/meqou-annexes/blocks/def-wz-carrier-fibre-surface-mass",
     "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-standard-model/blocks/def-standard-model"
   ],

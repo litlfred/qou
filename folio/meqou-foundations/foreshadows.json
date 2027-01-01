@@ -861,12 +861,12 @@
     },
     "prop:brane-boundary": {
       "derived": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ],
       "declared": [],
       "effective": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ]
     },
@@ -1351,7 +1351,7 @@
       "derived": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
@@ -1360,7 +1360,7 @@
         "rem:neutron-lifetime-weak-bridge",
         "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
-        "conj:nine-strand-hopf-quantum",
+        "rem:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
         "conj:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",
@@ -1374,7 +1374,7 @@
       "effective": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
@@ -1383,7 +1383,7 @@
         "rem:neutron-lifetime-weak-bridge",
         "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
-        "conj:nine-strand-hopf-quantum",
+        "rem:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
         "conj:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-multiplicity-plane",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-h1-multiplicity-plane",
+  "kind": "proposition",
+  "title": "The rank-two multiplicity plane of Bring's first cohomology",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "cites": [
+    "references/riera-rodriguez-1992",
+    "references/farkas-kra1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "cohomology",
+    "hodge",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:MathlibExt.BringMirrorCohomology.multiplicity_plane",
+  "text": "bring-h1-multiplicity-plane.md",
+  "provenance": "authored"
+}

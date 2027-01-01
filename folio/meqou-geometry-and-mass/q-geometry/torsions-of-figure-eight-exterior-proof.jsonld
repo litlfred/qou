@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-torsions-of-figure-eight-exterior",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torsions-of-figure-eight-exterior",
+  "kind": "proof",
+  "title": "Proof: Six exact torsions of the figure-eight knot",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-torsions-of-figure-eight-exterior"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MuonConditional.Fig8ExactTorsion.torsion_plus_two",
+  "text": "torsions-of-figure-eight-exterior-proof.md",
+  "provenance": "authored"
+}

@@ -16,9 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-he4-two-row-dominance",
     "papers/meqou-standard-model/blocks/def-two-row-stratum",
-    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
-    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope",
-    "papers/meqou-geometry-and-mass/blocks/prop-convention-d-kills-antisymmetriser"
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "text": "he4-two-row-dominance-proof.md",
   "provenance": "authored"

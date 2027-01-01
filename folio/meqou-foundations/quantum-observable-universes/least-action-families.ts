@@ -1,12 +1,12 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:least-action-principle",
+  interprets: "prop:least-action-principle",
   label: "rem:least-action-families",
   title: "Which minimisations in the paper the least-action principle covers",
   uses: [
     "prop:positive-word-degree",
-    "conj:least-action-principle",
+    "prop:least-action-principle",
     "def:dequantised-action",
     "prop:max-plus-composition",
     "meqou-standard-model:prop:even-twist-action-convexity",
