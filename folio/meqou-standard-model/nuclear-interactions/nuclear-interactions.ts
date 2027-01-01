@@ -419,7 +419,6 @@ export default chapter({
       label: "sec:qbeta-spectral-bridge-silver-null",
       blocks: [
         "transfer-beta-decay-q-beta-spectral-intro",
-        "archimedean-remainder-exponential-decay",
         "q-beta-form-a-n1-symbolic-table-data",
         "q-value-transition",
         "beta-decay-interpretation",

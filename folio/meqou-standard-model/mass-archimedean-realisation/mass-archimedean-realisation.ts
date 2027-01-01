@@ -256,7 +256,6 @@ export default chapter({
         "markov-trace-ratio-exact",
         "markov-trace-ratio-exact-proof",
         "markov-axiom-recursive-ascent",
-        "per-braid-mass-tower",
       ],
     }),
     section({

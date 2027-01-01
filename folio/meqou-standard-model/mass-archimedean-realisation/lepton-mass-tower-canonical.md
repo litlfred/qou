@@ -8,7 +8,7 @@ $$
   m_e \cdot \xi_\ell(q) \cdot \mathrm{Vol}_q^{\mathrm{tower}}(K_\ell).
 $$
 
-*The evaluation occurs entirely within the canonical per-braid mass tower, without invoking the superseded scalar density $\rho_q$.*
+*The factor $\mathrm{Vol}_q^{\mathrm{tower}}$ was to be read in a per-braid mass tower, and no such tower gives the mass: by [the mass identity](#meqou-geometry-and-mass:def:mass-identity) the mass of a word is the modulus of its closed Markov trace, and a tower of positive singlet corrections subtracted from it cannot equal it. So $\mathrm{Vol}_q^{\mathrm{tower}}$ has no definition and the displayed formula is not yet meaningful.*
 
 The atomic graded expansion evaluates nuclear mass by adding constituent nucleon masses to binding-energy corrections. Leptons lack nucleon constituents. The isolated lepton mass requires a separate canonical formula.
 
