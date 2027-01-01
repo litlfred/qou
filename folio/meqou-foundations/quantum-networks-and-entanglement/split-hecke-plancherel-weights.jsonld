@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-hecke-plancherel-weights",
+  "kind": "proposition",
+  "title": "Plancherel rank sum and boundedness for a split Hecke algebra over a commutative ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-split-hecke-plancherel-weights"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/wedderburn1908"
+  ],
+  "tags": [
+    "plancherel",
+    "boundedness",
+    "probability-distribution",
+    "wedderburn",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.SplitTraceWeights.hecke_plancherel",
+  "text": "split-hecke-plancherel-weights.md",
+  "provenance": "authored"
+}

@@ -221,8 +221,8 @@ def main() -> int:
     wb.save(extra={"auditOnly": True})
 
     print("=== light-series open/loop decomposition + collective-det crossover ===")
-    print(f"  g={float(g):.6f}  5g={float(five_g):.6f}  E0={float(E0):.4f}  "
-          f"E_unit(²H-cal)={float(E_unit):.5f} MeV")
+    print(f"  g={mp.nstr(g, 7)}  5g={mp.nstr(five_g, 7)}  E0={mp.nstr(E0, 6)}  "
+          f"E_unit(²H-cal)={mp.nstr(E_unit, 6)} MeV")
     print(f"  {'iso':>4} {'B_openloop':>10} {'err%':>8} {'B_fulldet':>9} "
           f"{'fd/AME':>7} {'AME':>8}")
     for r in rows:

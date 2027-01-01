@@ -162,6 +162,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/quantum-bloch-group-framework-connection.md:79-83 still closes with 'This refines the discussion in Borromean rings...: the framework's working object is the pre-archimedean B(Zhat[q]), and the Beilinson regulator r_2 is the archimedean realization of the graded rho_K', restating the preceding paragraph.",
         "notes": "Cold re-review (qou-vstf Batch 12): terminal restatement paragraph remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "ed3263781b47",
+          "ts": "85c56913ac29"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Deleted the redundant terminal restatement paragraph (lines 79-83) already covered by lines 63-77."
       }
     ],
     "trap-performed-warmth": [

@@ -69,8 +69,11 @@ noncomputable abbrev W21 (q : R) : R :=
 theorem trace_weight_ratio_n3 (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) :
     W21 q * (q ^ 2 + q⁻¹ ^ 2) = W3 q := by
-  have h3 := ocneanuWeight_twoRow_conventionD q hq hq21 hgen (m := 3) (k := 0) (by omega)
-  have h21 := ocneanuWeight_twoRow_conventionD q hq hq21 hgen (m := 2) (k := 1) (by omega)
+  have hgenU : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : R) ^ i) :=
+    fun i hi => (sub_ne_zero.mpr (hgen i hi).symm).isUnit
+  have h3 := ocneanuWeight_twoRow_conventionD q hq.isUnit hq21.isUnit hgenU (m := 3) (k := 0) (by omega)
+  have h21 := ocneanuWeight_twoRow_conventionD q hq.isUnit hq21.isUnit hgenU (m := 2) (k := 1) (by omega)
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h3 h21
   norm_num at h3 h21
   have hq1 : q ^ 2 ≠ 1 := by simpa using hgen 1 one_pos
   have hsub : q - q⁻¹ ≠ 0 := by

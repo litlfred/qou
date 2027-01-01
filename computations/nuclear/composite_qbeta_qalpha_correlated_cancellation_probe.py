@@ -8,7 +8,18 @@
 # Nordheim odd-odd residual, 98-doublet Mayer-Jensen Lipkin-Nogami q_ln shell-gap quenching,
 # correlated shared-shape Hellmann-Feynman evaluation, and exact hydrogenic Dirac K+L + TFSD
 # relativistic atomic electron-binding corrections.
-"""Composite nuclear Q_beta & Q_alpha correlated cancellation and derived-Q_alpha WKB probe.
+"""
+STATUS (owner card 2027-01-01 16:29:01Z, "Do both"; follows the card of 15:48:48Z,
+"Keep, label as not derived"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither. Under the owner ruling of
+  2026-12-15 ("No standard fix (a Strutinsky order or plateau width, a textbook pairing
+  G) enters a derivation unless QOU itself drives it") no derivation may cite this
+  probe, its witness, its audit page or its Lean bridge, and any "zero fit" wording
+  below does not hold for numbers that pass through that table.
+
+Composite nuclear Q_beta & Q_alpha correlated cancellation and derived-Q_alpha WKB probe.
 
 Certifies all 18 Stage-T2 algebraic identities of
 `QOU.Nuclear.CompositeQBetaQAlphaCorrelatedCancellationBridge` and evaluates 6 strictly zero-fit
@@ -1035,6 +1046,7 @@ def _run_main(t0_ns: int) -> int:
     )
 
     # ── Stage 3: Build 95-dps Strutinsky + Octupole + 105-dps FLINT Axial+B4 Tables with Eigs ──
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_hvh, str_hvh_resid = _build_hermite4_strutinsky_95dps(c_so_hvh, d_thomas, gamma_str, 185)
     db_hvh_sym = _build_sym_binom_1d(db_sph_hvh)
     dchi3_tab = _build_strutinsky_octupole_excess_95dps(c_so_hvh, d_thomas, 185)

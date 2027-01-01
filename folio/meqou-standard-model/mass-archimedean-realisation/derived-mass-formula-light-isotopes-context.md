@@ -7,9 +7,9 @@ $\Delta\mathfrak{m}_{\mathfrak{n}-\mathfrak{p}} = 1.293332$ MeV
 matches CODATA exactly (preserved by inter-gen direct convention,
 since free nucleons have $\Phi = 0$).
 
-**Binding under-prediction.**
-*The same formula systematically under-predicts nuclear binding energies by $30\%$ to $76\%$ across light :refterm[isotopes]{#isotope-word}:*
+**Binding residual across light isotopes.**
+*In [Table 2](#tbl:derived-mass-formula-light-isotopes-table2-data), the same formula over-predicts the deuteron ($A = 2$) binding energy by $+41\%$ and under-predicts all heavier light :refterm[isotopes]{#isotope-word} ($A = 3$ to $7$) by $32\%$ to $76\%$:*
 
 See [Table 2](#tbl:derived-mass-formula-light-isotopes-table2-data).
 
-*The under-binding pattern reveals a structural omission: the formula misses an intra-shell binding mechanism present in nature. Closing the gap universally requires a new derived term rather than phenomenological patches.*
+*The under-binding across $A \ge 3$ indicates an omitted intra-shell binding mechanism; closing the gap requires a derived contribution rather than phenomenological patches.*

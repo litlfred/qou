@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-finite-duality/finite-duality-signpost",
+    "path": "folio/meqou-annexes/appendix-finite-duality/finite-duality-signpost"
+  },
+  "criteria": {
+    "voice-status-leak": [
+      {
+        "field_hash": {
+          "md": "b43de92b8fb1",
+          "ts": "9316bef5ef3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold review: timeless scholarly signpost prose with zero status, migration, or workflow narration."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "b43de92b8fb1",
+          "ts": "9316bef5ef3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold review: zero bean IDs, branch names, tranche labels, or agent jargon in .md or .ts."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "b43de92b8fb1",
+          "ts": "9316bef5ef3a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold review: scholarly monograph register listing the ten Volume 0 finite-duality results."
+      }
+    ]
+  }
+}

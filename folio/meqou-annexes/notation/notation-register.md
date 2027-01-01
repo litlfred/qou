@@ -1,4 +1,4 @@
-Every mathematical symbol used in this paper belongs to exactly one register. The tables below group symbols by the part of the paper that first introduces them. Notation that a single chapter fixes for its own use is listed in [Where each notation is introduced](#prose:notation-sources), and by volume in [the volume indices](#sec:definition-index). Within a chapter, one sorts entries alphabetically by concept name.
+Each recurring mathematical symbol in the paper is assigned to a primary register. The tables below group symbols by the part of the paper that first introduces them. Notation that a single chapter fixes for its own use is listed in [Where each notation is introduced](#prose:notation-sources), and by volume in [the volume indices](#sec:definition-index). Within a chapter, entries are sorted alphabetically by concept name.
 
 **Quantum universes**
 
@@ -38,6 +38,6 @@ See [Table 10](#tbl:notation-register-table10-data).
 
 **Base-ring convention (cross-chapter)**
 
-This convention fixes the ground ring of every statement in the paper.
+This convention records the default ground-ring register used across the paper.
 
 See [Table 9](#tbl:notation-register-table9-data).

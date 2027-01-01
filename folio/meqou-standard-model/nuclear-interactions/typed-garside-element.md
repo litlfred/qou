@@ -21,4 +21,4 @@ $$
   d(p, n) = d(n, p) = -\tfrac{1}{2}(q - q^{-1}).
 $$
 
-The result is reduced to Gröbner–Shirshov normal form under the braiding-induced ordering.
+The product defines an intrinsic element of the Hecke algebra $H_A(q)$, independent of any rewriting system or reduction path.

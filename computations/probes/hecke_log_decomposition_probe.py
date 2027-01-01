@@ -105,7 +105,7 @@ def main() -> int:
         .add_assertion(
             name="factorisation_h_equals_hbar_q_times_q_plus_1",
             computed=max_factor_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit="max over {q_0, 1.5, 2} of |h − ℏ_q · (q+1)|",
             source=(
                 "Direct algebraic chain: h = (q²−1)/q "
@@ -115,7 +115,7 @@ def main() -> int:
         .add_assertion(
             name="log_decomposition_identity",
             computed=max_log_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over {q_0, 1.5, 2} of "
                 "|log(1/h) − log(1/ℏ_q) + log(1+q)|"
@@ -132,10 +132,10 @@ def main() -> int:
     print()
     print(f"{'test':<25} {'q':<10} {'h':<15} {'ℏ_q':<15} {'factor_res':<12} {'log_res':<12}")
     for r in results:
-        print(f"  {r['label']:<23} {float(mp.mpf(r['q'])):<10.6f} "
-              f"{float(mp.mpf(r['h'])):<15.10f} {float(mp.mpf(r['hbar_q'])):<15.10f} "
-              f"{float(mp.mpf(r['factorisation_residue'])):<12.2e} "
-              f"{float(mp.mpf(r['log_form_residue'])):<12.2e}")
+        print(f"  {r['label']:<23} {mp.nstr(mp.mpf(r['q']), 7):<10} "
+              f"{mp.nstr(mp.mpf(r['h']), 11):<15} {mp.nstr(mp.mpf(r['hbar_q']), 11):<15} "
+              f"{mp.nstr(mp.mpf(r['factorisation_residue']), 3):<12} "
+              f"{mp.nstr(mp.mpf(r['log_form_residue']), 3):<12}")
     return 0
 
 

@@ -79,6 +79,38 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (51bd325bbe8b) is unchanged since prior pass (agent:format-carryforward-2026-12-18, md=13154d6266ec), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "87c44fee6c25",
+          "ts": "dfac25e06e5b",
+          "lean": "7eadf7a897d7",
+          "lean_statement": "51bd325bbe8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in fluid-dynamics (PR #22350); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "3acd347d42d6",
+          "ts": "dbc6f3cce863",
+          "lean": "7eadf7a897d7",
+          "lean_statement": "51bd325bbe8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

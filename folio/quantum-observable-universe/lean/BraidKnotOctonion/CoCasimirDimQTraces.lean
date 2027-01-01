@@ -141,8 +141,10 @@ theorem quantumDim_primIdem_twoRow
   have hgenN : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1 := fun i hi => by
     have := gen_of_notRootOfUnity hq2 (i : ℤ) (by exact_mod_cast hi.ne')
     rwa [zpow_natCast] at this
-  have hW := SpinSector.ocneanuWeight_twoRow_conventionD q hq0 (GenericParameter.sq_add_one_ne_zero hq2)
-    hgenN hkm
+  have hW := SpinSector.ocneanuWeight_twoRow_conventionD q hq0.isUnit
+    (GenericParameter.sq_add_one_ne_zero hq2).isUnit
+    (fun i hi => (sub_ne_zero.mpr (hgenN i hi).symm).isUnit) hkm
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hW
   rw [markov_primIdem, wD, hshape, ← hcard, ← hW]
   ring
 

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Per-partition $\\Delta_\\lambda$ value versus open super-pairwise many-body binding magnitude",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-delta-lambda-dt-index-unification",
+    "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic",
     "papers/meqou-standard-model/blocks/rem-term6-binding-density"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-delta-lambda-dt-index-unification",
+  "interprets": "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic",
   "cites": [
     "references/springer1976",
     "references/shoji2019",

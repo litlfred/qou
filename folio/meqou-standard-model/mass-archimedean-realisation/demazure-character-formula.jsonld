@@ -15,7 +15,7 @@
   "title": "Demazure's character formula over a commutative ring",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-demazure-standard-columns",
-    "papers/meqou-standard-model/blocks/prop-demazure-fiber-markov-trace"
+    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation"
   ],
   "cites": [
     "references/kashiwara1990-duke",

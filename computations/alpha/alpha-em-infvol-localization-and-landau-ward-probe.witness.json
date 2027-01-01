@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T19:35:57.895058+00:00",
-  "commitSha": "29ee6955fd794780fda0c5d5f281cab9ea1284af",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:06:57.549679+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 460,
+  "durationMs": 18,
   "computation": "alpha-em-infvol-localization-and-landau-ward-probe",
   "scriptFile": "alpha_em_infvol_localization_and_landau_ward_probe.py",
-  "scriptHash": "1af6eecff436",
-  "scriptCommitSha": "29ee6955fd794780fda0c5d5f281cab9ea1284af",
+  "scriptHash": "abfffc6fe71e",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -74,13 +74,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -214,5 +216,7 @@
       "t_phys_4pi_alpha_CODATA22": "0.09170123682703297573264479816314457824992458548985928618796499388428190834458716368040",
       "c1_raw_reference": "0.002520126625393054260038538110430809457204567755252287969370131286528506856290985206543"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "evaluates infinite-volume localization and Landau-gauge Ward-Takahashi thresholds at both canonical proton and muon q0 pins in q0Comparison"
 }

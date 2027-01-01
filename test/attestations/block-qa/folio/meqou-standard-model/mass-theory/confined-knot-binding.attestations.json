@@ -89,6 +89,67 @@
           "reviewed_at": "2026-12-08T01:42:48.084Z",
           "md": "98daf1efbb59"
         }
+      },
+      {
+        "field_hash": {
+          "md": "14ac9218c086",
+          "ts": "4fb499b72ddd",
+          "lean": "8a928070fce4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "14ac9218c086",
+          "ts": "b0819190aed8",
+          "lean": "8a928070fce4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "14ac9218c086",
+          "ts": "a5fbbb18fe61",
+          "lean": "8a928070fce4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      },
+      {
+        "field_hash": {
+          "md": "14ac9218c086",
+          "ts": "91c23ae728e1",
+          "lean": "8a928070fce4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [
@@ -1060,6 +1121,22 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: while 'strict, empirically-independent character ratios' was removed, confined-knot-binding.md:10 still retains 'The extremal contributions exactly cancel ... The binding volume transfers entirely to the standard representation' despite the block's own .md:20-35 refutation showing the extremal ratio is unity rather than zero and the unregularised product diverges."
+      },
+      {
+        "field_hash": {
+          "md": "14ac9218c086",
+          "ts": "4fb499b72ddd",
+          "lean": "8a928070fce4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Scoped the cancellation explicitly to the equal-weight convention (W_sym = W_alt) without unqualified superlatives ('exactly cancel', 'transfers entirely'), matching the Markov-weight contrast below, and removed em-dashes.",
+        "notes": "Wave 1 block-QA drain: removed unqualified superlative overclaim."
       }
     ],
     "trap-nonspeakable": [

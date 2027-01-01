@@ -116,10 +116,10 @@ AME is a comparison target only.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import json
 import sys
 import warnings
-from math import comb
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -147,6 +147,20 @@ except Exception:  # pragma: no cover
     _HAVE_WB = False
 
 ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li")]
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - i + 1) // i
+    return r
 
 
 def ame():
@@ -272,12 +286,12 @@ def _run_main() -> int:
     d4 = alpha * 4 * dL
     ratio_vs = dL / sign_worth
     print(f"     the sign question    dL_pn = {mp.nstr(sign_worth, 8):>14s}  "
-          f"{float(100 * sign_worth / La['pn']):.4f} % of L_pn")
+          f"{_d(100 * sign_worth / La['pn']):.4f} % of L_pn")
     print(f"     exponent vs linear   dL_pn = {mp.nstr(dL, 8):>14s}  "
-          f"{float(100 * dL / La['pn']):.4f} % of L_pn")
+          f"{_d(100 * dL / La['pn']):.4f} % of L_pn")
     print(f"     ratio: {mp.nstr(ratio_vs, 6)}x")
     print(f"     on 4He's four p-n bonds: {mp.nstr(d4, 8)} MeV of 28.2957 "
-          f"({float(100 * d4 / mp.mpf('28.2957')):.2f} %)")
+          f"({_d(100 * d4 / mp.mpf('28.2957')):.2f} %)")
     ok = ratio_vs > 100 and dL > 0
     assertions.append(("A5_worth_two_orders_more_than_the_sign", ok,
                        f"dL_pn {mp.nstr(dL, 6)} vs sign {mp.nstr(sign_worth, 6)}, "
@@ -297,14 +311,14 @@ def _run_main() -> int:
           f" {'a %':>8s} {'b %':>8s} {'shift':>9s}")
     for lbl, Z, N in ISO:
         A = Z + N
-        m = {"pp": comb(Z, 2), "pn": Z * N, "nn": comb(N, 2)}
+        m = {"pp": _comb(Z, 2), "pn": Z * N, "nn": _comb(N, 2)}
         ba = alpha * sum(m[k] * La[k] for k in La)
         bb = alpha * sum(m[k] * Lb[k] for k in Lb)
         bam = B[(Z, A)]
         rows[lbl] = (ba, bb, bam)
-        print(f"     {lbl:<5s} {float(ba):10.5f} {float(bb):11.5f} "
-              f"{float(bam):10.5f} {float(100 * (ba / bam - 1)):7.2f}% "
-              f"{float(100 * (bb / bam - 1)):7.2f}% {float(bb - ba):9.5f}")
+        print(f"     {lbl:<5s} {_d(ba):10.5f} {_d(bb):11.5f} "
+              f"{_d(bam):10.5f} {_d(100 * (ba / bam - 1)):7.2f}% "
+              f"{_d(100 * (bb / bam - 1)):7.2f}% {_d(bb - ba):9.5f}")
     mir_a = rows["3H"][0] - rows["3He"][0]
     mir_b = rows["3H"][1] - rows["3He"][1]
     gaps = [abs(rows[k][0] - rows[k][1]) / rows[k][2] for k in rows]
@@ -315,12 +329,12 @@ def _run_main() -> int:
           f"  diff {mp.nstr(mir_b - mir_a, 4)}")
     print(f"     p-p and n-n sit at the exact endpoints and the p-n multiplicity")
     print(f"     is Z.N, symmetric under mirror exchange. So binding MAGNITUDES")
-    print(f"     move (up to {float(100 * max(gaps)):.2f} % of AME) and NO asymmetry")
+    print(f"     move (up to {_d(100 * max(gaps)):.2f} % of AME) and NO asymmetry")
     print(f"     observable moves at all — the mirror ordering and the 56 % spread")
     print(f"     compression both survive verbatim.")
     assertions.append(("A6_correction_is_confined_to_the_pn_bond", ok,
                        f"pp/nn/spread/mirror all shift 0.0 exactly; magnitudes "
-                       f"move up to {float(100 * max(gaps)):.2f}% of AME"))
+                       f"move up to {_d(100 * max(gaps)):.2f}% of AME"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     all_ok = all(p for _, p, _ in assertions)
