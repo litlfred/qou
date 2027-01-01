@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/lem-hecke-normal-words-basis",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:hecke-normal-words-basis",
+  "kind": "lemma",
+  "title": "Normal words are a basis of the Hecke algebra",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-normal-words-basis"
+  ],
+  "cites": [
+    "references/kangleeleeoh2002"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "normal-form",
+    "basis"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.HeckeGS.normalWords_basis_card",
+  "text": "hecke-normal-words-basis.md",
+  "provenance": "authored"
+}

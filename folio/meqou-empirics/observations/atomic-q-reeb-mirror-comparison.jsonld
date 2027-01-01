@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The $A = 3$ mirror comparison for the universal-$\\rho$ conjecture",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-atomic-q-reeb-universal-rho",
+    "papers/meqou-standard-model/blocks/rem-atomic-q-reeb-universal-rho",
     "papers/meqou-standard-model/blocks/prop-no-free-scale"
   ],
   "cites": [

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-no-five-term-relation-over-eisenstein-integers",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:no-five-term-relation-over-eisenstein-integers",
+  "kind": "proof",
+  "title": "Proof: No five-term relation over a ring that maps to the field with three elements",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-no-five-term-relation-over-eisenstein-integers",
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class"
+  ],
+  "leanRef": "qou:QOU.Archimedean.FigureEightUniversalClass.addOrderOf_gen_eq_zero",
+  "text": "no-five-term-relation-over-eisenstein-integers-proof.md",
+  "provenance": "authored"
+}
