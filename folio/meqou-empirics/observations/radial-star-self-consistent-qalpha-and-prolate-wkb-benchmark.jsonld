@@ -15,8 +15,8 @@
   "title": "Empirical comparison of radial-star self-consistent $Q_\\alpha^\\star$ across $1{,}051$ emitters and Fr\\\"oman prolate $\\Lambda_{\\mathrm{FCC}}$ WKB half-lives",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "papers/meqou-standard-model/blocks/conj-star-homogenized-one-cell-kinetic-binding",
-    "papers/meqou-standard-model/blocks/conj-prolate-fcc-quadrupole-wkb"
+    "papers/meqou-standard-model/blocks/def-star-homogenized-one-cell-kinetic-binding",
+    "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
   "cites": [

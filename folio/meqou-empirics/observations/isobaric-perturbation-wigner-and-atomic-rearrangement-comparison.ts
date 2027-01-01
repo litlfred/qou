@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:thm:isobaric-perturbation-wigner-and-atomic-rearrangement",
   uses: [
     "meqou-standard-model:thm:isobaric-perturbation-wigner-and-atomic-rearrangement",
-    "meqou-standard-model:conj:isobaric-qbeta-wigner-tfs",
+    "meqou-standard-model:def:isobaric-qbeta-wigner-tfs",
     "meqou-standard-model:thm:nilsson-deformed-shell-and-oddodd-pairing",
     "meqou-standard-model:prop:cottingham-np-split",
     "meqou-standard-model:prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",

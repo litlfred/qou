@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:lipkin-nogami-shared-core-qbeta-qalpha",
+export default definition({
+  label: "def:lipkin-nogami-shared-core-qbeta-qalpha",
+  renamedFrom: ["conj:lipkin-nogami-shared-core-qbeta-qalpha"],
   title:
-    "Conditional scale realization of Strutinsky-smoothed Lipkin--Nogami number projection on the $(1, C_K(q_0), \\tfrac{11}{500})$ Mayer--Jensen spectrum, Hartree--TFSD atomic rearrangement, and Pauli particle-core plus particle-hole symmetric pair blocking",
+    "The model's choice of Strutinsky-smoothed Lipkin--Nogami number projection on the $(1, C_K(q_0), \\tfrac{11}{500})$ Mayer--Jensen spectrum, Hartree--TFSD atomic rearrangement, and Pauli particle-core plus particle-hole symmetric pair blocking",
   lean: {
     ref: "qou:QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.LipkinNogamiIsobaricAndAlphaClass",
   },
@@ -44,6 +45,7 @@ export default conjecture({
     "alpha-decay",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     {
       kind: "status",
       date: "2026-12-09",

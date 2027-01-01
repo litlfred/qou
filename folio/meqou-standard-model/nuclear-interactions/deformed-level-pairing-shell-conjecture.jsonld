@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Shell and pairing energy on the $\\Delta N \\le 2$ deformed oscillator levels",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/meqou-standard-model/blocks/def-lipkin-nogami-shared-core-qbeta-qalpha",
     "papers/meqou-geometry-and-mass/blocks/def-q-angular-momentum"
   ],
   "cites": [

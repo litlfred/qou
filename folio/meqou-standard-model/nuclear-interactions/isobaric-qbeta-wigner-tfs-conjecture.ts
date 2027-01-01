@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:isobaric-qbeta-wigner-tfs",
+export default definition({
+  label: "def:isobaric-qbeta-wigner-tfs",
+  renamedFrom: ["conj:isobaric-qbeta-wigner-tfs"],
   title:
-    "Conditional identification of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator",
+    "The model's choice of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator",
   lean: {
     ref: "qou:QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.IsobaricQBetaWignerTFSClass",
   },
@@ -35,6 +36,7 @@ export default conjecture({
     "isobaric-perturbation",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     {
       kind: "status",
       date: "2026-12-09",

@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Proton-anchored zero-parameter shared-$(A - 4)$ octupole and hexadecapole $Q_\\alpha$ peel, signed Land\\'e--Nordheim Gallagher--Moszkowski composite $Q_{\\beta^-}$, and three-dimensional Behrens--B\\\"uhring half-life ablation across $1{,}051$ $\\alpha$-emitters, $1{,}009$ $\\beta^-$ transitions, and $2{,}542$ bindings",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-shared-cluster-octupole-alpha-and-gm-qbeta"
+    "papers/meqou-standard-model/blocks/def-shared-cluster-octupole-alpha-and-gm-qbeta"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta",
   "cites": [

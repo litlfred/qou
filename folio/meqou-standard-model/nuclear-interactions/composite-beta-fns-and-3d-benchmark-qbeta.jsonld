@@ -5,19 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "@id": "papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:composite-beta-fns-and-3d-benchmark-qbeta",
-  "kind": "conjecture",
+  "label": "def:composite-beta-fns-and-3d-benchmark-qbeta",
+  "kind": "definition",
   "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
     "papers/meqou-standard-model/blocks/prop-fcc-gamow-teller-selection",
     "papers/meqou-standard-model/blocks/prop-borromean-diquark-quadrupole-split",
-    "papers/meqou-standard-model/blocks/conj-star-homogenized-one-cell-kinetic-binding"
+    "papers/meqou-standard-model/blocks/def-star-homogenized-one-cell-kinetic-binding"
   ],
   "cites": [
     "references/behrens-buhring1971",

@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:thm:equatorial-polar-kinetic-and-simplicial-hodge",
   uses: [
     "meqou-standard-model:thm:equatorial-polar-kinetic-and-simplicial-hodge",
-    "meqou-standard-model:conj:star-homogenized-one-cell-kinetic-binding",
+    "meqou-standard-model:def:star-homogenized-one-cell-kinetic-binding",
     "meqou-standard-model:conj:one-cell-edge-share-rule",
     "meqou-standard-model:prop:level-3a-two-row-isobaric-parabola",
   ],
@@ -34,7 +34,7 @@ export default remark({
     {
       kind: "status",
       date: "2026-12-08",
-      body: "85-dps verified benchmark summary for `thm:equatorial-polar-kinetic-and-simplicial-hodge` and `conj:star-homogenized-one-cell-kinetic-binding`, backed by `QOU/Transcendental/FluidDynamics/EquatorialPolarViscosityRatioReal.lean` (`debt: 0`) and `computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json` (bean `qou-5p1k`).",
+      body: "85-dps verified benchmark summary for `thm:equatorial-polar-kinetic-and-simplicial-hodge` and `def:star-homogenized-one-cell-kinetic-binding`, backed by `QOU/Transcendental/FluidDynamics/EquatorialPolarViscosityRatioReal.lean` (`debt: 0`) and `computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json` (bean `qou-5p1k`).",
     },
   ],
 });

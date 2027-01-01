@@ -9,7 +9,7 @@ export default remark({
     "meqou-standard-model:thm:droplet-isobaric-and-davies-nix-slope-laws",
     "meqou-standard-model:conj:droplet-isobaric-and-davies-nix-slope",
     "meqou-standard-model:thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "meqou-standard-model:conj:prolate-fcc-quadrupole-wkb",
+    "meqou-standard-model:def:prolate-fcc-quadrupole-wkb",
   ],
   computation: {
     engine: "mpmath",

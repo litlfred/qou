@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "meqou-standard-model:thm:half-twist-dihedral-framing-and-pion-sphere-ladder",
     "meqou-standard-model:conj:tfcg-half-twist-k2-pion-sphere-unification",
-    "meqou-standard-model:conj:star-homogenized-one-cell-kinetic-binding",
+    "meqou-standard-model:def:star-homogenized-one-cell-kinetic-binding",
     "meqou-standard-model:prop:level-3a-two-row-isobaric-parabola",
   ],
   cites: [

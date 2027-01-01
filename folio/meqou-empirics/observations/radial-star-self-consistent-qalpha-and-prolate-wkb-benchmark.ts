@@ -7,8 +7,8 @@ export default remark({
   interprets: "meqou-standard-model:thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
   uses: [
     "meqou-standard-model:thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "meqou-standard-model:conj:star-homogenized-one-cell-kinetic-binding",
-    "meqou-standard-model:conj:prolate-fcc-quadrupole-wkb",
+    "meqou-standard-model:def:star-homogenized-one-cell-kinetic-binding",
+    "meqou-standard-model:def:prolate-fcc-quadrupole-wkb",
   ],
   computation: {
     engine: "mpmath",
@@ -39,7 +39,7 @@ export default remark({
     "actinides",
   ],
   authorNotes: [
-    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [the radial-star valence-homogenized one-cell kinetic binding functional](#conj:star-homogenized-one-cell-kinetic-binding)" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [the radial-star valence-homogenized one-cell kinetic binding functional](#def:star-homogenized-one-cell-kinetic-binding)" },
     {
       kind: "status",
       date: "2026-12-08",

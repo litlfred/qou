@@ -7,7 +7,7 @@ export default conjecture({
   uses: [
     "thm:droplet-isobaric-and-davies-nix-slope-laws",
     "thm:radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "conj:prolate-fcc-quadrupole-wkb",
+    "def:prolate-fcc-quadrupole-wkb",
   ],
   cites: [
     "davies-nix1976",

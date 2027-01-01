@@ -15,7 +15,7 @@
   "title": "Proton-anchored 85-dps magic-shell closure benchmarks across $2{,}542$ nuclides and single-Yukawa surface-diffuseness Coulomb across $36$ mirror pairs",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
-    "papers/meqou-standard-model/blocks/conj-framing-spin-orbit-and-yukawa-mirror-coulomb",
+    "papers/meqou-standard-model/blocks/def-framing-spin-orbit-and-yukawa-mirror-coulomb",
     "papers/meqou-empirics/blocks/conj-folded-yukawa-shell-term"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",

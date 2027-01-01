@@ -15,7 +15,7 @@
   "title": "Four-nucleon Wigner--Casimir invariance, Myers--\\'Swi\\k{a}tecki--Danielewicz droplet stiffening, Davies--Nix Yukawa-folded Maxwell $1/r$ sum-of-squares softening, and the actinide deformation sign-trap law",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "papers/meqou-standard-model/blocks/conj-prolate-fcc-quadrupole-wkb"
+    "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-droplet-isobaric-and-davies-nix-slope-laws"

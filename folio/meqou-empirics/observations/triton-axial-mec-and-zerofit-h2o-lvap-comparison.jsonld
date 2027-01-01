@@ -15,7 +15,7 @@
   "title": "Empirical comparison of ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ $D$-state and $\\Delta(1232)$ axial meson-exchange half-life variants and zero-fit Slater--Clementi--Coulson $\\mathrm{O\\text{--}H}$ bond energy and water $L_{\\mathrm{vap}}$ evaluations",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-triton-axial-mec-and-zerofit-h2o-lvap",
-    "papers/meqou-standard-model/blocks/conj-triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
+    "papers/meqou-standard-model/blocks/def-triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
     "papers/meqou-standard-model/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
     "papers/meqou-standard-model/blocks/prop-cottingham-np-split"
   ],

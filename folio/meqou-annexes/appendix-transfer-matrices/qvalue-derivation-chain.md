@@ -19,7 +19,7 @@ $$
 
 The decay is allowed when $Q_{\beta^-} > 0$. Over the $1009$ measured $\beta^-$ transitions of AME2020 \cite{ame2020} the median relative error is ${{ qou.computations.nuclear.lipkin-nogami-shared-core-qbeta-qalpha.data.ablation_arms.arm_4_combined_ln_shared_hf_pauli_y1.qbeta_1009_two_mass_subtraction_median_pct | precision: 3 }}\%$.
 
-**Step 3.** For the six benchmark decays the binding difference is split into its three-dimensional parts ([composite $\beta$ conjecture](#meqou-standard-model:conj:composite-beta-fns-and-3d-benchmark-qbeta)):
+**Step 3.** For the six benchmark decays the binding difference is split into its three-dimensional parts ([composite $\beta$ choice](#meqou-standard-model:def:composite-beta-fns-and-3d-benchmark-qbeta)):
 
 $$
   Q_{\beta^-} = Q_n + \Delta B_{\mathrm{sym}} + \Delta B_{\mathrm{pair}} + \Delta B_{\mathrm{shell}} - \Delta E_C ,

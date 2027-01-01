@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-t1-pairing-qbeta-shifts",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:t1-pairing-qbeta-shifts",
+  "kind": "proposition",
+  "title": "Beta-minus shifts from the like-pair pairing term",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-t1-interface-pairing"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "pairing",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.T1InterfacePairing.qbeta_shift_package",
+  "text": "t1-pairing-qbeta-shifts.md",
+  "provenance": "authored"
+}

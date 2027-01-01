@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # QOU.Nuclear.T1InterfacePairing — the conditional like-pair (T = 1) pairing term
 
-Conjecture carrier for `conj:t1-interface-pairing` (owner, 2026-12-05, card "Make the T=1 interface
+Formal statement of the model choice `def:t1-interface-pairing` (a conjecture until 2027-01-01) (owner, 2026-12-05, card "Make the T=1 interface
 pairing a Conditional β⁻ row?" answered "A: Yes, as a Conditional row"; standing rule 2026-12-03:
 a Conditional row needs a compiled Lean conjecture class first). Beans `qou-r6r0`, `qou-o16c`.
 
@@ -54,10 +54,10 @@ theorem pairCount_step_oddA_z (a b : ℕ) :
     pairCount (2 * a + 1) (2 * b + 2) = pairCount (2 * a + 2) (2 * b + 1) := by
   unfold pairCount; omega
 
-/-- **Conjecture (no instance).** Each completed like pair (T = 1, J = 0) adds one pair bonus `P`
+/-- **The model's pairing choice (no instance).** Each completed like pair (T = 1, J = 0) adds one pair bonus `P`
 common to all nuclei: the binding `correction N Z` missing from the bond network is
 `P·pairCount N Z` plus a function `ref A` of the mass number alone. The paper reads
-`P = −U₁·ln μ₊(q₀)` with `μ₊` the isospin-triplet interface scalar (`conj:t1-interface-pairing`);
+`P = −U₁·ln μ₊(q₀)` with `μ₊` the isospin-triplet interface scalar (`rem:t1-interface-pairing-reading`);
 that reading is not part of the class. `P` and `correction` are parameters, so an instance is a
 claim about that bonus and that correction, not a choice of them (2026-12-07, issue #12798). -/
 class PairBonus (R : Type*) [CommRing R] (P : R) (correction : ℕ → ℕ → R) where
@@ -102,5 +102,16 @@ theorem qbeta_shift_oddA_z [h : PairBonus R P correction] (a b : ℕ) :
   have := correction_isobar (P := P) (correction := correction) (2 * a + 1) (2 * b + 1)
   rw [this, show 2 * b + 1 + 1 = 2 * b + 2 by omega, show 2 * a + 1 + 1 = 2 * a + 2 by omega,
     pairCount_step_oddA_z]; ring
+
+/-- **Pair-bonus β⁻ shifts** (`prop:t1-pairing-qbeta-shifts`). Under the pairing term, a β⁻ step
+changes the missing binding by `+P` from an odd-odd parent, by `−P` from an even-even parent, and by
+`0` from either odd-`A` parent; the `A`-only part cancels. -/
+theorem qbeta_shift_package [h : PairBonus R P correction] (a b : ℕ) :
+    correction (2 * a) (2 * b + 1 + 1) - correction (2 * a + 1) (2 * b + 1) = P ∧
+    correction (2 * a + 1) (2 * b + 1) - correction (2 * a + 1 + 1) (2 * b) = -P ∧
+    correction (2 * a) (2 * b + 1) - correction (2 * a + 1) (2 * b) = 0 ∧
+    correction (2 * a + 1) (2 * b + 1 + 1) - correction (2 * a + 1 + 1) (2 * b + 1) = 0 :=
+  ⟨qbeta_shift_oddOdd a b, qbeta_shift_evenEven a b, qbeta_shift_oddA_n a b,
+    qbeta_shift_oddA_z a b⟩
 
 end QOU.Nuclear.T1InterfacePairing

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:qvalue-observation",
   title:
     "$\\beta^-$ $Q$-values from the binding difference vs experiment",
-  interprets: "meqou-standard-model:conj:composite-beta-fns-and-3d-benchmark-qbeta",
+  interprets: "meqou-standard-model:def:composite-beta-fns-and-3d-benchmark-qbeta",
   tags: [
     "q-value",
     "beta-decay",
@@ -14,7 +14,7 @@ export default remark({
   ],
   uses: [
     "meqou-standard-model:thm:lipkin-nogami-shared-core-qbeta-qalpha",
-    "meqou-standard-model:conj:composite-beta-fns-and-3d-benchmark-qbeta",
+    "meqou-standard-model:def:composite-beta-fns-and-3d-benchmark-qbeta",
     "meqou-standard-model:cor:spectral-decomposition-qvalue",
     "rem:mass-comparison-table",
   ],

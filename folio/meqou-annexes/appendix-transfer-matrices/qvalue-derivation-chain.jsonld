@@ -15,10 +15,10 @@
   "title": "Q-value derivation chain: $\\beta^-$ $Q$ from the binding difference",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
-    "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+    "papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "interprets": "papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta",
   "cites": [
     "references/ame2020"
   ],

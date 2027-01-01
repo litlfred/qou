@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Proton-anchored zero-parameter evaluation of Lipkin--Nogami number projection, shared-core isobaric shape relaxation with Hartree--TFSD atomic rearrangement, and Pauli pair-core blocking across $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and six trans-lead WKB half-lives",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/meqou-standard-model/blocks/def-lipkin-nogami-shared-core-qbeta-qalpha",
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-belt-scale",
     "papers/meqou-standard-model/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
     "papers/meqou-standard-model/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
