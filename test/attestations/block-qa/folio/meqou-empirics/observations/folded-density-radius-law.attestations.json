@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/folded-density-radius-law",
+    "path": "folio/meqou-empirics/observations/folded-density-radius-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e09f71c3900",
+          "ts": "62f5010853e7",
+          "lean": "001f30114b49",
+          "lean_statement": "576155baeaaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb3a1c5ace21a44e528691e3ca13bacb08c0134c",
+        "evidence": "Independent agent review 2027-01-01, text against the Lean statements: constants and theorems right; it asked for missing hypotheses (existence of the cube roots, a chosen sign of the coefficient, a total order), which were added afterwards."
+      },
+      {
+        "field_hash": {
+          "md": "5123cf594421",
+          "ts": "f19bdfa0cbd2",
+          "lean": "d8d595844235",
+          "lean_statement": "72c52c99b2a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d097535c1ac76440d043cb2dad95e38155083b33",
+        "evidence": "Independent agent review 2027-01-01, two passes, text against the Lean statements. First pass: no wrong theorem or constant; missing hypotheses named and added. Second pass, on the final Lean (density as an additive expectation): PASS. One optional wording change (independent displacements) applied after it."
+      }
+    ]
+  }
+}
