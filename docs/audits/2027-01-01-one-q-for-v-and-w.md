@@ -8,6 +8,14 @@
 **Outcome.** The axioms S0 to S2 did not give w = v. Carl added it to S0 by a tap on a decision card (20:56 UTC): "The self-crossings of V and W satisfy the quadratic
 relation with the same q, the aether deformation parameter." No number changes, because every formula already used one q.
 
+**Wording since 21:28 UTC.** S0 now says "V and W are coherent: one q, the aether deformation parameter, serves for both crossings", by a second tap. The general notion is `def:coherent-strands`, with `prop:coherent-strands` (**Lean**, `QOU/StandardModel/CoherentStrands.lean`):
+
+- The crossing ratio of a Hecke strand is t = q². Strands are coherent when their ratios agree.
+- Ratios pull back along every ring map, so coherent strands stay coherent. The coherent part of a family lives over R/(t_i − t_j).
+- A line that acts by scalars does not change the ratio.
+- Coherent strands have one common q, because a crossing knows q only up to a unit with square 1. So the new wording has the same content as the sentence above, and item 1 below is exactly coherence.
+- A quantum observable universe is not asked to have coherent strands.
+
 **The axiom in Lean.** `QOU.StandardModel.Axioms` has the field `one_q`: there is a unit q for which both crossings have two eigenvalues.
 
 - *It can be satisfied.* `exists_standardModel` and `exists_standardModel_objects` now use the datum `oneQDatum`, with q = s⁶ on both strands. Before, their model had q = s² on V and q = s³ on W.
@@ -76,7 +84,7 @@ Item 1 alone replaces the second, the third and the last link.
 
 ## The clause and the quark condition
 
-The clause implies item 1. Item 1 implies only w² = v², so the clause also fixes the sign. The clause speaks of the q of the crossings. `def:aether-parameter` finds q from the loop value of V; the two descriptions agree up to the sign convention for the loop.
+The clause implies item 1. Item 1 says w² = v². This gives one common q after changing the sign of r and q together for one strand, which does not change its crossing (**Lean** `HasTwoEigenvaluesAt.sign`). The clause speaks of the q of the crossings. `def:aether-parameter` finds q from the loop value of V; the two descriptions agree up to the sign convention for the loop.
 
 ## What one q gives
 
