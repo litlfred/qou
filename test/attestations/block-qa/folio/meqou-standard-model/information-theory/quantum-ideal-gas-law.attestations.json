@@ -204,6 +204,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against quantum-ideal-gas-law.lean :: IdealKnotGas, ideal_gas_leading_order, ideal_gas_full, and QOU.Information.IdealGasSiteCounting over ArchimedeanAetherField M: free-knot-gas equation of state P_q V_q = N T_q and conjectured boundary-anomaly term in an archimedean quantum universe.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "37f9dca65836",
+          "ts": "4f8a6b1366ad",
+          "lean": "789fe134777c",
+          "lean_statement": "7ef538e6d148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on quantum-ideal-gas-law.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (3-RT cold check against quantum-ideal-gas-law.lean :: IdealKnotGas, ideal_gas_leading_order, ideal_gas_full, and QOU.Information.IdealGasSiteCounting over ArchimedeanAetherField M:)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ],
     "proof-statement-integrity": [

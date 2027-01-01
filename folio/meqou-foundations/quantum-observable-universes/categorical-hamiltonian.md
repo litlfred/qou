@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) over a commutative ring $R$ with [categorical Dirac operator](#def:categorical-dirac-operator) $\mathcal{D}_\nabla = q^{-1}\nabla + \hbar_q\,\iota_\xi\nabla$ ($\hbar_q = 1 - q^{-1}$, [quantum Planck constant](#def:quantum-planck-constant)) and [categorical Lagrangian](#def:categorical-lagrangian) $\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A)$. Grouping terms by degree $(2, 1, 0)$ in the Reeb contraction $\iota_\xi\nabla$ decomposes $\mathcal{L}_q = \mathcal{L}_2 + \mathcal{L}_1 + \mathcal{L}_0$, where
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a commutative ring $R$ with [categorical Dirac operator](#def:categorical-dirac-operator) $\mathcal{D}_\nabla = q^{-1}\nabla + \hbar_q\,\iota_\xi\nabla$ ($\hbar_q = 1 - q^{-1}$, [quantum Planck constant](#def:quantum-planck-constant)) and [categorical Lagrangian](#def:categorical-lagrangian) $\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A)$. Grouping terms by degree $(2, 1, 0)$ in the Reeb contraction $\iota_\xi\nabla$ decomposes $\mathcal{L}_q = \mathcal{L}_2 + \mathcal{L}_1 + \mathcal{L}_0$, where
 
 $$
 \begin{aligned}
@@ -8,7 +8,7 @@ $$
 \end{aligned}
 $$
 
-Energy in a quantum universe is defined as the Legendre transform of $\mathcal{L}_q$ along the Reeb clock direction at two levels:
+Energy in a model of a quantum universe is defined as the Legendre transform of $\mathcal{L}_q$ along the Reeb clock direction at two levels:
 
 1. **Operator Reeb-velocity Legendre transform.** Over any commutative ring $R$, the directional Euler Legendre transform $D_v\mathcal{L}_q[v] - \mathcal{L}_q$ along $v = \iota_\xi\nabla$ defines the velocity-form Hamiltonian endomorphism
    $$

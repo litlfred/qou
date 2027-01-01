@@ -24,6 +24,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against QOU.Core.CategoricalHamiltonianLegendre (CategoricalHamiltonianVel, canonicalHamiltonian, categoricalHamiltonianVel_eq, phase_space_legendre_identity, three_unit_chart_bridge) over [CommRing R] / [Field K] and [BraidedCategory C]: velocity-form and canonical Reeb-momentum Legendre transforms and 3-unit energy charts in a quantum universe.",
         "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      },
+      {
+        "field_hash": {
+          "md": "3fec783ccc3c",
+          "ts": "c661b9e8ead2",
+          "lean": "36fe78f1baf9",
+          "lean_statement": "dac17bcf1d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w3-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "367eb8e061bf4c1660898f5e79446362470eba3f",
+        "evidence": "Cold 3-RT remediation check on categorical-hamiltonian.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / ring hypotheses where used. (3-RT cold check against QOU.Core.CategoricalHamiltonianLegendre (CategoricalHamiltonianVel, canonicalHamiltonian, categoricalHamiltonianVel_eq, phase_space_legendre_identity, three)",
+        "notes": "Merge-lane review remediation on #22381: model of a quantum universe (C, A, tau) + explicit invariant integral hypotheses."
       }
     ]
   }

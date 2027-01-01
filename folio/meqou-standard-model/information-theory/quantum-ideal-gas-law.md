@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be an [archimedean quantum universe](#meqou-foundations:ex:c-quantum-universe) containing $N$ non-interacting particle knots, each a nontrivial knot, in a region $U \subset M$, with single-fibre partition function independent of $V_q$. The unknot $\unknot$ is the vacuum loop and is not a particle, so it is not counted in $N$. Then the equation of state is
+Let $(\mathbf{C}, A, \tau)$ be an [archimedean](#meqou-foundations:ex:c-quantum-universe) [model of a quantum universe](#meqou-foundations:def:quantum-universe-model) containing $N$ non-interacting particle knots, each a nontrivial knot, in a region $U \subset M$, with single-fibre partition function independent of $V_q$. The unknot $\unknot$ is the vacuum loop and is not a particle, so it is not counted in $N$. Then the equation of state is
 $$
   P_q \, V_q = N \, T_q .
 $$
