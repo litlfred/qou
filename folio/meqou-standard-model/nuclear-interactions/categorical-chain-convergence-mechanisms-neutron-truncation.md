@@ -1,3 +1,1 @@
-This remark records the truncation depth that [Mechanism 1](#meqou-geometry-and-mass:rem:categorical-chain-convergence-mechanisms) gives for free-neutron $\beta$-decay at the :refterm[aether]{#meqou-annexes:aether} value $q_0$.
-
-For free-neutron $\beta$-decay, truncation at $N = 3$ suffices for 1 ppb precision. Physical predictions rely on this finite truncation, not the formal infinite product.
+No truncation depth for free-neutron $\beta$-decay follows from [inter-knot locality](#meqou-geometry-and-mass:rem:categorical-chain-convergence-mechanisms). A depth that suffices for $1$ ppb would need a bound on the remainder of a depth-$N$ truncation of the $\beta$-decay $Q$-value, and no truncated value, exact value or remainder bound is defined in this paper. So no such depth is claimed.
