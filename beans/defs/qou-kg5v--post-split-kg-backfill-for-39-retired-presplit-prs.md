@@ -1,4 +1,5 @@
 ---
+$schema: bean/1.0.0
 id: qou-kg5v
 title: Post-split KG backfill onto folio/meqou-* (non-nuclear only; nuclear files excluded)
 status: todo

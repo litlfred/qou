@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T18:30:16Z
-updated_at: 2027-01-01T19:30:04Z
+updated_at: 2027-01-01T20:53:18Z
 ---
 
 
@@ -15,3 +15,5 @@ _2027-01-01T18:54:28Z_ — Proposal note written: docs/audits/2027-01-01-schur-w
 _2027-01-01T19:04:44Z_ — Layer 1 (every commutative ring, q a unit, every k and n) is proved in draft PR #22562, isHom_iff_mem_crossings; proposal note updated. Item 1 waits for that merge.
 
 _2027-01-01T19:30:04Z_ — Kernel, change of ring and vacuum-ring form proved in draft PR #22562 (5e64dc66e0); proposal items 1 and 6 updated, both wait for that merge.
+
+_2027-01-01T20:53:18Z_ — 2027-01-01: step a approved by the owner (A Land), #22605 head 0b7f0b99e4 handed over. Step b text drafted on claude/schur-weyl-every-ring-2027-01-01: items 1 (every ring) and 3 (loop value) of prop:quantum-schur-weyl-duality. Needs owner card and one Lean theorem for all items (missing links: rank count, antisymmetriser as the T_w sum).
