@@ -6,7 +6,7 @@ One writes the trace scalar in polar form:
 $$
   \mathrm{tr}_M \;=\; \lVert\mathrm{tr}_M\rVert\,\exp\!\big(i\,\arg\mathrm{tr}_M\big).
 $$
-This is the multiplicative companion of the additive complex-volume reconstruction $\mathrm{Re}\mathfrak{V}+i\mathrm{Im}\mathfrak{V}=\mathfrak{V}$ ([Complex-volume unification](#conj:binding-qbeta-complex-volume)). One then has:
+This is the multiplicative companion of the additive complex-volume reconstruction $\mathrm{Re}\mathfrak{V}+i\mathrm{Im}\mathfrak{V}=\mathfrak{V}$ ([Complex-volume unification](#rem:binding-qbeta-complex-volume)). One then has:
 
 | reading | quantity | sector | character |
 |---|---|---|---|

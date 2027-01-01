@@ -12,11 +12,11 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Notation: the forgetful functor $\tau$ | [sec:tau-notation](#meqou-foundations:sec:tau-notation) | [Quantum Universes](#meqou-foundations:chap:qu) |
 | Notation: $\dagger$, $\ast$, and the physicist's adjoint | [rem:dagger-notation](#meqou-foundations:rem:dagger-notation) | [Quantum Universes](#meqou-foundations:chap:qu) |
 | Integral notation and the Frobenius form | [sec:frobenius-integration](#meqou-foundations:sec:frobenius-integration) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
+| Bar-involution | [def:bar-involution](#meqou-foundations:def:bar-involution) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Notation and special cases | [sec:notation-special-cases](#meqou-foundations:sec:notation-special-cases) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Notation for the categorical action | [sec:categorical-action-notation](#meqou-foundations:sec:categorical-action-notation) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Categorical-action notation for $\mathrm{SU}(2)$ | [ex:categorical-action-notation-su2](#meqou-foundations:ex:categorical-action-notation-su2) | [Quantum Observable Universes](#meqou-foundations:chap:qou) |
 | Tanaka–Webster inner product notation | [sec:webster-inner-product](#meqou-foundations:sec:webster-inner-product) | [Models of QOUs](#meqou-foundations:chap:models-qou) |
-| Bar-involution | [def:bar-involution](#meqou-foundations:def:bar-involution) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |
 | Knot and link notation | [sec:knot-notation-convention](#meqou-foundations:sec:knot-notation-convention) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#meqou-foundations:rem:markov-disambiguation) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#meqou-foundations:rem:bar-involution-properties) | [Braids and Knots](#meqou-foundations:chap:path-integrals-braiding) |

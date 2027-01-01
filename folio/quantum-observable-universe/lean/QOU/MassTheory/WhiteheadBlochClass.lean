@@ -12,7 +12,9 @@ when `ζ² = −1` and `2` is a unit:
 
 No `⊗ ℚ` is needed, because `ζ` is a root of unity of order dividing `4`. That
 the complement is four ideal tetrahedra of shape `i` is proved in
-`QOU/Transcendental/WhiteheadComplement/BlochClass.lean` (`whitehead_blochClass`).
+`QOU/Transcendental/WhiteheadComplement/BlochClass.lean` (`whitehead_blochClass`),
+and via layered gluing in `QOU.Transcendental.LayeredGluing.Whitehead`
+(`whitehead_complement`, `whitehead_shape`).
 
 Pre-Archimedean: no `ℝ`, `ℂ`, limit or regulator.
 

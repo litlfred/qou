@@ -44,6 +44,12 @@ Honest framing.
 
 
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -241,13 +247,13 @@ def main():
     # "Required correction" to close each anchor's residual:
     factor_W = m_H_measured / m_H_W_baseline
     factor_Z = m_H_measured / m_H_Z_baseline
-    print(f"  Baseline residuals: W = {float(dev_W):+.4f}%, Z = {float(dev_Z):+.4f}%")
+    print(f"  Baseline residuals: W = {_df(dev_W):+.4f}%, Z = {_df(dev_Z):+.4f}%")
     print(f"  Required multiplier from baseline → measured:")
-    print(f"    W: {float(factor_W):.6f} (anchor underestimates; need +{float((factor_W-1)*100):+.4f}%)")
-    print(f"    Z: {float(factor_Z):.6f} (anchor overestimates; need {float((factor_Z-1)*100):+.4f}%)")
+    print(f"    W: {_df(factor_W):.6f} (anchor underestimates; need +{_df((factor_W-1)*100):+.4f}%)")
+    print(f"    Z: {_df(factor_Z):.6f} (anchor overestimates; need {_df((factor_Z-1)*100):+.4f}%)")
     print()
-    print(f"  Mean factor: {float((factor_W + factor_Z) / 2):.6f}")
-    print(f"  W/Z asymmetry: {float((factor_W - factor_Z) * 100):+.4f}%")
+    print(f"  Mean factor: {_df((factor_W + factor_Z) / 2):.6f}")
+    print(f"  W/Z asymmetry: {_df((factor_W - factor_Z) * 100):+.4f}%")
     print()
 
     # Bridge candidates: structural cross-algebra factors that might fit
@@ -255,8 +261,8 @@ def main():
     print("§5. Structural bridge candidates (no fitting)")
     print("=" * 80)
     print()
-    print(f"  Required factor from W: {float(factor_W):.6f}")
-    print(f"  Required factor from Z: {float(factor_Z):.6f}")
+    print(f"  Required factor from W: {_df(factor_W):.6f}")
+    print(f"  Required factor from Z: {_df(factor_Z):.6f}")
     print()
     print(f"  Bridge candidate                            value      W-gap%    Z-gap%")
     print(f"  ----------------------------------------- ---------- --------- ---------")
@@ -290,7 +296,7 @@ def main():
         if abs(gap_W) < mpf("0.5") and abs(gap_Z) < mpf("0.5"):
             match = "  ← potential match"
             structural_matches.append((name, val_mp))
-        print(f"  {name:<42} {float(val_mp):>10.6f} {float(gap_W):+8.4f}%  {float(gap_Z):+8.4f}%{match}")
+        print(f"  {name:<42} {_df(val_mp):>10.6f} {_df(gap_W):+8.4f}%  {_df(gap_Z):+8.4f}%{match}")
     print()
 
     # =====================================================================
@@ -304,7 +310,7 @@ def main():
         print(f"  Found {len(structural_matches)} structural candidate(s)")
         print(f"  within 0.5% of the required factor for both anchors:")
         for name, val in structural_matches:
-            print(f"    - {name}: {float(val):.6f}")
+            print(f"    - {name}: {_df(val):.6f}")
         print()
         print("  These are CANDIDATES, not derivations. A categorical")
         print("  justification is required before any could be admitted")
@@ -336,10 +342,10 @@ def main():
     #   m_W · (P_4/P_2) = m_Z · (P_4/P_3)   ⇒   m_W/m_Z = P_2/P_3
     expected_WZ = P_dict[2] / P_dict[3]
     observed_WZ = m_W / m_Z
-    print(f"    expected:  P_2/P_3 at substrate = {float(expected_WZ):.6f}")
-    print(f"    observed:  m_W/m_Z (PDG)         = {float(observed_WZ):.6f}")
-    print(f"    ratio:     {float(observed_WZ/expected_WZ):.6f}")
-    print(f"    gap:       {float((observed_WZ - expected_WZ)/expected_WZ*100):+.4f}%   (relative)")
+    print(f"    expected:  P_2/P_3 at substrate = {_df(expected_WZ):.6f}")
+    print(f"    observed:  m_W/m_Z (PDG)         = {_df(observed_WZ):.6f}")
+    print(f"    ratio:     {_df(observed_WZ/expected_WZ):.6f}")
+    print(f"    gap:       {_df((observed_WZ - expected_WZ)/expected_WZ*100):+.4f}%   (relative)")
     print()
     print("  → The W/Z anchor asymmetry IS the residual.")
     print("    Per Path A: this gap reflects the SM electroweak mixing")
@@ -397,9 +403,9 @@ def main():
         "fundamental_obstruction": (
             "Higgs prediction consistency requires m_W/m_Z = P_2/P_3 "
             "(from PR #1159 theorem higgs_W_Z_predictions_consistent_hypothesis). "
-            f"Observed m_W/m_Z = {float(observed_WZ):.6f}; "
-            f"predicted P_2/P_3 = {float(expected_WZ):.6f}; "
-            f"relative gap = {float((observed_WZ - expected_WZ)/expected_WZ*100):.4f}%. "
+            f"Observed m_W/m_Z = {_df(observed_WZ):.6f}; "
+            f"predicted P_2/P_3 = {_df(expected_WZ):.6f}; "
+            f"relative gap = {_df((observed_WZ - expected_WZ)/expected_WZ*100):.4f}%. "
             "This ~1.1% gap IS the W/Z anchor asymmetry seen as the Higgs "
             "residual — reflecting SM electroweak mixing not in the H_2(q) "
             "trace formula."

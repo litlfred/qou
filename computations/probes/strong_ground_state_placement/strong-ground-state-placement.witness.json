@@ -1,35 +1,41 @@
 {
   "engine": "mpmath+numpy-search",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T14:07:00.065735+00:00",
-  "commitSha": "a3838676e2c64df67f3cb280b3a9f62413ff66e1",
+  "computedAt": "2027-01-01T21:54:50.182329+00:00",
+  "commitSha": "87469042802ecbe8fa5932706dd3bd0cbf592caf",
   "assertions": [
     {
       "name": "row_reproduced",
-      "computed": "4.678",
-      "expected": "4.768",
-      "passed": false,
-      "source": "one-density-octahedral-row.witness.json V5_TF_edges_plus_octahedra mean (4.76834 %)"
+      "computed": "5.114",
+      "expected": "5.114",
+      "passed": true,
+      "source": "one-density-octahedral-row.witness.json V5_TF_edges_plus_octahedra mean"
     }
   ],
-  "allPassed": false,
-  "durationMs": 18,
+  "allPassed": true,
+  "durationMs": 14,
   "computation": "strong-ground-state-placement",
   "scriptFile": "probe.py",
-  "scriptHash": "106d7dbb9d75",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "0d0c874e1d98",
+  "scriptCommitSha": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -38,6 +44,7 @@
     "reproduce": "python3 -u computations/probes/strong_ground_state_placement/probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "evaluator proton pin",
   "weight_family": "markov_y_lambda_convention_D",
   "description": "PROBE scope (a): proton placement in the strong count as (i) p_pref (the row), (ii) S_A average, (iii) strong ground state by swap search; one-density + octahedra + TF base, site-sum Coulomb; nothing wired.",
@@ -66,56 +73,56 @@
   },
   "variants": {
     "row_p_pref": {
-      "mean_abs_pct": "4.67805",
-      "median_abs_pct": "4.13942",
-      "weighted_abs_pct": "4.03482",
+      "mean_abs_pct": "5.11448",
+      "median_abs_pct": "4.66227",
+      "weighted_abs_pct": "4.32386",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "14.836",
-        "A_17_to_56": "1.651",
-        "A_57_to_150": "-3.5345",
-        "A_151_plus": "-4.1545"
+        "A_2_to_16": "12.577",
+        "A_17_to_56": "-2.7593",
+        "A_57_to_150": "-4.1082",
+        "A_151_plus": "-4.2157"
       },
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "1.4016",
-        "surf": "-3.357",
-        "asym": "-10.667",
-        "coul": "-0.02651"
+        "vol": "0.72435",
+        "surf": "-0.6617",
+        "asym": "-10.638",
+        "coul": "0.011698"
       },
       "err_4He_pct": "not in the row's set"
     },
     "S_A_average": {
-      "mean_abs_pct": "25.4511",
-      "median_abs_pct": "26.4647",
-      "weighted_abs_pct": "26.9576",
+      "mean_abs_pct": "25.6887",
+      "median_abs_pct": "26.603",
+      "weighted_abs_pct": "26.8621",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "7.1055",
-        "A_17_to_56": "-15.266",
-        "A_57_to_150": "-25.309",
-        "A_151_plus": "-28.359"
+        "A_2_to_16": "5.0577",
+        "A_17_to_56": "-18.277",
+        "A_57_to_150": "-25.379",
+        "A_151_plus": "-28.084"
       },
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "3.799",
-        "surf": "-5.7271",
-        "asym": "-17.389",
-        "coul": "-0.0021671"
+        "vol": "3.2704",
+        "surf": "-3.7398",
+        "asym": "-17.918",
+        "coul": "0.029882"
       },
       "err_4He_pct": "not in the row's set"
     },
     "ground_state": {
-      "mean_abs_pct": "4.4772",
-      "median_abs_pct": "3.34665",
-      "weighted_abs_pct": "3.25463",
+      "mean_abs_pct": "4.67234",
+      "median_abs_pct": "3.80797",
+      "weighted_abs_pct": "3.51619",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "26.362",
-        "A_17_to_56": "5.1494",
-        "A_57_to_150": "-2.6166",
-        "A_151_plus": "-2.9997"
+        "A_2_to_16": "23.945",
+        "A_17_to_56": "0.41846",
+        "A_57_to_150": "-3.2096",
+        "A_151_plus": "-3.0725"
       },
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "1.7855",
-        "surf": "-4.8961",
-        "asym": "-12.676",
-        "coul": "-0.05043"
+        "vol": "1.0475",
+        "surf": "-1.9928",
+        "asym": "-12.485",
+        "coul": "-0.0086243"
       },
       "err_4He_pct": "not in the row's set"
     }
@@ -298,6 +305,5 @@
   "search_iterations": {
     "max": 17,
     "mean": "4.686"
-  },
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  }
 }

@@ -15,7 +15,7 @@
   "title": "Bar-parity decomposition: sinh/cosh interpretation and the $c_k$ ladder",
   "uses": [
     "papers/meqou-foundations/blocks/prop-phi-b-bar-parity-decomposition",
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+    "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-phi-b-bar-parity-decomposition",
   "tags": [

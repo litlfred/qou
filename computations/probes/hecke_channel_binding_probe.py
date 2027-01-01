@@ -167,7 +167,14 @@ def main() -> int:
             d_best = (miss, name, E)
 
     # ── Per-nucleus channel-binding dashboard (B_sym-ch / m_sym-ch) ──
-    from math import comb
+    def comb(n: int, k: int) -> int:
+        if k < 0 or k > n:
+            return 0
+        k = min(k, n - k)
+        r = 1
+        for i in range(1, k + 1):
+            r = r * (n - k + i) // i
+        return r
     M_P = mp.mpf("938.27208943")
     M_N = mp.mpf("939.56542194")
     NUC = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
