@@ -18,7 +18,7 @@ The crossing energy
 eigenvalue sum
 $\mathfrak{E}_{\mathrm{cross}} = n_+ q - n_- q^{-1}$,
 and the Coulomb charge
-([Coulomb charge](#def:coulomb-charge)) is the crossing asymmetry
+([Coulomb charge](#meqou-foundations:def:writhe-character)) is the crossing asymmetry
 $Q = \tfrac{1}{2}(n_+ - n_-)$.
 These are **horizontal** invariants: they depend on the braiding
 pattern, not on the depth of the tower.

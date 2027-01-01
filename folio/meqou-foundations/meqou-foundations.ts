@@ -133,6 +133,7 @@ export default paper({
     }), // QU axioms
     chapterRef({ dir: "dynamics-of-the-vacuum" }), // Dynamics of the vacuum: (C, A) jet-rigid, no tau, no observability (owner taps 2026-12-18)
     chapterRef({ dir: "quantum-observable-universes" }), // QOU axioms, q-operators, substrate parameter, Reeb derivation
+    chapterRef({ dir: "one-strand-of-any-degree" }), // The general theory of a strand of degree k, one short section per piece (outline approved 2027-01-01)
     chapterRef({ dir: "models-of-qous" }), // Models of QOUs — FRAMING CHAPTER: 5-step arc (Cat→Alg→Geom→Arch→Phys); also model gallery + Bring's basics. Forward refs allowed (preview chapter — see docs/chapter-restructure-2026-05-25.md). Moved from Part II 2026-05-25.
     chapterRef({ dir: "lifting-and-descent" }), // Yekutieli tower / brane tower (descent, jets, Gröbner-Shirshov filtration)
     chapterRef({ dir: "braids-and-knots" }), // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
