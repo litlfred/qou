@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:46:25Z
-updated_at: 2027-01-01T17:05:00Z
+updated_at: 2027-01-01T18:00:00Z
 parent: qou-dtg2
 targets:
     - 'conj:uniform-sphere-fcc-charge'
@@ -39,3 +39,5 @@ UniformSphereVersusSites.lean: class UniformSphereFccCharge is empty over charac
 Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (epic qou-dtg2: af5p, ii93, jzsq, nkm8, x5zq). Plan: prove or refute, then sort under the one-rule ruling of 2027-01-01; no page change without the owner's card.
 
 Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): a choice of the model, so `def:uniform-sphere-fcc-charge`; for A <= 10 it disagrees with every placement on sites (proved earlier). Waits for the owner's card.
+
+2027-01-01 18:00Z: the owner tapped "Open it, all 14 rows Selected" (17:50:28Z). PR https://github.com/litlfred/qou/pull/22529 is open and ready; the Lean was split into smaller modules for the strangler checks, statements unchanged. Close this bean when it merges.

@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:58Z
-updated_at: 2027-01-01T17:05:00Z
+updated_at: 2027-01-01T18:00:00Z
 parent: qou-dtg2
 targets:
     - 'conj:tritium-mirror-coulomb-closure'
@@ -36,3 +36,5 @@ Lean `QOU/Nuclear/StrongBondFlavourBlind.lean`. The ruled bond word e = q − σ
 Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (epic qou-dtg2: af5p, ii93, jzsq, nkm8, x5zq). Plan: prove or refute, then sort under the one-rule ruling of 2027-01-01; no page change without the owner's card.
 
 Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): Lean `TritiumMirrorClosure.tritium_closure_of_lowering` proves chi_pp = chi_nn and the endpoint formula for a bond commuting with double isospin lowering. That the model's bond does so is the reading `rem:tritium-charge-symmetry-reading`. Waits for the owner's card.
+
+2027-01-01 18:00Z: the owner tapped "Open it, all 14 rows Selected" (17:50:28Z). PR https://github.com/litlfred/qou/pull/22529 is open and ready; the Lean was split into smaller modules for the strangler checks, statements unchanged. Close this bean when it merges.

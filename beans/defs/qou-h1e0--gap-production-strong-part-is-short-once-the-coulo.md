@@ -2,12 +2,12 @@
 # qou-h1e0
 $schema: bean/1.0.0
 title: 'GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)'
-status: todo
+status: in-progress
 type: task
 parent: qou-mfx1
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-27T11:00:00Z
+updated_at: 2027-01-01T18:15:00Z
 targets:
     - 'prop:vacuum-restriction-braided'
     - 'rem:transparency-does-not-give-restriction'
@@ -82,3 +82,5 @@ Preregistered, prediction held: [2]^2/[4] is bar-invariant, [4]/(q[2]^2) is not 
 
 ## 2026-12-27 T7 (branch 558ff2d187, PR 20557)
 [2]^2/[4] = <unknot>^2/<Hopf> (spin 1/2 S-matrix ratio) exactly; partner = q^-1 x inverse, q^-1 not a twist power. Identification only; why N44's tetrahedron carries it is open. Do not close.
+
+2027-01-01 18:15Z: claimed by thread "Settle the Coulomb lattice conjectures" to sort conj:coulomb-radius-law-h, conj:coulomb-radius-law-l2 and conj:quartet-cell-term (these three only, not the rest of this bean) under the one-rule ruling of 2027-01-01.
