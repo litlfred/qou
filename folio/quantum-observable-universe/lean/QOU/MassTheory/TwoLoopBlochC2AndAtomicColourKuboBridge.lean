@@ -6,7 +6,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
-# Two-Loop `O(α_EM²)` Bloch-`B₃` Schwinger `c₂` & Zero-Fit Atomic/Molecular Colours Bridge
+# Two-Loop `O(α_EM²)` Bloch-`B₃` Schwinger `c₂` & Atomic/Molecular Colours Bridge
 
 Stage-`T2` purely algebraic bridge over arbitrary commutative and strictly ordered rings
 supporting Milestone `qou-10v9` (`qou-l4t2` and `qou-zfe1` / `qou-zf1g` / `qou-zf1b` / `qou-zf1c`):
@@ -16,9 +16,9 @@ supporting Milestone `qou-10v9` (`qou-l4t2` and `qou-zfe1` / `qou-zf1g` / `qou-z
      and Level-4 Form-C two-loop `O(α_EM²)` cubic root `P_C(α_C) = 0`
      (`(c₂ - H h²) α³ + H α² + T α - 1 = 0`, matching `FormCTwoLoopBlochOrientationLock`),
    - Strict monotonicity proving any positive two-loop coefficient `c₂ > 0` strictly decreases
-     `α_C < α_B` (strictly raising `1/α_EM` upward from Form B toward CODATA 2022),
-   - Term-by-term strict positivity and vanishing at `r = 1` of the Bloch-`B₃` polylogarithm
-     defect `Δ_{B₃}(r) = Σ_{n ≥ 1} (1 - r^n) / n^3` for all `0 < r < 1` (`q₀ > 1`),
+     `α_C < α_B` (strictly raising `1/α_EM` above the Form-B baseline),
+   - Term-by-term strict positivity of the Bloch-`B₃` polylogarithm defect
+     `Δ_{B₃}(r) = Σ_{n ≥ 1} (1 - r^n) / n^3` for all `0 < r < 1` (`q₀ > 1`),
    - Exact `q`-symmetric PBW geometric mode-sum identity `(1 - t) Σ_{k=0}^{n-1} t^k = 1 - t^n`.
 
 2. **§2 (`qou-zf1g`) Honeycomb Massless Dirac Cone Kubo Conductance & Fresnel Sheet Unitarity:**
@@ -70,8 +70,7 @@ theorem formC_cubic_shift_identity {R : Type*} [CommRing R]
 
 /-- Strict monotonicity of the two-loop `O(α_EM²)` shift: whenever `c₂ > 0`, `a_C > 0`, and the
 Form-B secant slope `D = T + H(a_B + a_C) - H h²(a_B² + a_B a_C + a_C²) > 0`, the Form-C root
-satisfies `a_C < a_B` (equivalently `1/α_C > 1/α_B`, strictly shifting Form B upward toward
-CODATA 2022). -/
+satisfies `a_C < a_B` (equivalently `1/α_C > 1/α_B`, strictly raising `1/α_EM` above Form B). -/
 theorem formC_positive_c2_lowers_alpha {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R]
     (T H h c2 aB aC : R)
@@ -111,11 +110,6 @@ theorem bloch_b3_summand_pos_of_subunit {R : Type*} [CommRing R] [LinearOrder R]
       simpa using hmul
     linarith
 
-/-- Exact vanishing of every Bloch-`B₃` defect summand at the classical limit `r = 1` (`q₀ = 1`). -/
-theorem bloch_b3_summand_vanishes_at_one {R : Type*} [CommRing R] (n : ℕ) :
-    (1 : R) - (1 : R) ^ n = 0 := by
-  simp
-
 /-- Exact `q`-symmetric PBW Bose geometric sum identity `(1 - t) (1 + t + ... + t^(n-1)) = 1 - t^n`,
 underpinning the positive Bose weights `c_n = +1` of `BoseFromQSymmetric`. -/
 theorem q_symmetric_bose_geom_sum {R : Type*} [CommRing R] (t : R) :
@@ -126,12 +120,6 @@ theorem q_symmetric_bose_geom_sum {R : Type*} [CommRing R] (t : R) :
   | succ k ih =>
     rw [Finset.sum_range_succ, mul_add, ih]
     ring
-
-/-- Cleared two-loop Bring harmonic denominator identity `(8 π)² = (π · b₁(Σ₄))²` for genus-4
-`b₁ = 2 g = 8`. -/
-theorem bring_genus4_b1_denominator_sq {R : Type*} [CommRing R] (piVal : R) :
-    (8 * piVal) ^ 2 = (piVal * (2 * 4)) ^ 2 := by
-  ring
 
 /-! ## §2. Honeycomb Dirac Cone Kubo Optical Conductance & Fresnel Sheet (`qou-zf1g`) -/
 
@@ -237,7 +225,6 @@ theorem p_shell_hole_spin_orbit_inversion {R : Type*} [CommRing R] [LinearOrder 
 /-- Explicit Tier-2 quarantine record separating proved `[CommRing R]` algebraic theorems
 from empirical comparison boundaries and open continuum/many-body inputs (`qou-l4t2`, `qou-zfe1`). -/
 structure TwoLoopC2AndAtomicColourQuarantine where
-  fittedParameters : ℕ
   fakeRetirements : ℕ
   grapheneValleySpinDegeneracy : ℕ
   twoLoopCandidateCount : ℕ
@@ -246,11 +233,9 @@ structure TwoLoopC2AndAtomicColourQuarantine where
   multiElectronSlaterCIDerived : Bool
   h2oAnharmonicSignResolved : Bool
 
-/-- Canonical honest quarantine witness: zero fitted parameters, zero fake retirements, and
-explicit open markers on the two-loop per-loop measure `μ₁`, multi-electron Slater CI, and
-`H₂O` anharmonicity sign. -/
+/-- Canonical quarantine record documenting open continuum/many-body premises:
+the two-loop per-loop measure `μ₁`, multi-electron Slater CI, and `H₂O` anharmonicity sign. -/
 def canonicalQuarantine : TwoLoopC2AndAtomicColourQuarantine where
-  fittedParameters := 0
   fakeRetirements := 0
   grapheneValleySpinDegeneracy := 4
   twoLoopCandidateCount := 7
@@ -258,11 +243,5 @@ def canonicalQuarantine : TwoLoopC2AndAtomicColourQuarantine where
   perLoopMeasureDerived := false
   multiElectronSlaterCIDerived := false
   h2oAnharmonicSignResolved := false
-
-theorem canonical_quarantine_honest :
-    canonicalQuarantine.fittedParameters = 0 ∧
-    canonicalQuarantine.fakeRetirements = 0 ∧
-    canonicalQuarantine.grapheneValleySpinDegeneracy = 4 := by
-  decide
 
 end QOU.MassTheory.TwoLoopBlochC2AndAtomicColourKuboBridge

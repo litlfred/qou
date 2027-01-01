@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 130-dps python-flint arb ball-arithmetic + 120-dps mpmath
-# cross-checked (85-dps output, zero float64, zero numerical quadrature) zero-fit probe for
+# cross-checked (85-dps output, zero float64, zero numerical quadrature) dual-engine probe for
 # Milestone qou-10v9: (1) qou-l4t2 two-loop O(alpha_EM^2) Bloch-B_3(C)/zeta(3) Schwinger
-# coefficient c_2 and exact Level-4 quartic fixed-point root across all 7 pre-registered
-# candidates; (2) qou-zfe1 zero-fit atomic & molecular colours: qou-zf1g honeycomb Dirac-cone
-# Kubo universal conductance sigma_0 = e^2/(4 hbar) & Fresnel sheet absorbance pi*alpha/(1+pi*alpha/2)^2,
-# qou-zf1a/zf1b Hydrogen Balmer lines, Einstein-A ratio, & Dirac-Sommerfeld n=2..6 fine structure,
-# qou-zf1c O/C p^2<->p^4 particle-hole term ratios, and qou-zf1e H2O/D2O Born-Oppenheimer harmonic
-# isotopologue ratio.
-"""Two-loop Bloch-B_3 Schwinger c_2 (qou-l4t2) and zero-fit atomic/molecular colours (qou-zfe1).
+# coefficient c_2 and exact Level-4 quartic fixed-point root across all 7 candidates already
+# pre-registered on main (2026-11-24, selected = "none"); (2) qou-zfe1 atomic & molecular colours:
+# qou-zf1g honeycomb Dirac-cone Kubo universal conductance sigma_0 = e^2/(4 hbar) & Fresnel sheet
+# absorbance pi*alpha/(1+pi*alpha/2)^2, qou-zf1a/zf1b Hydrogen Balmer lines, Einstein-A ratio, &
+# Dirac-Sommerfeld n=2..6 fine structure, qou-zf1c O/C p^2<->p^4 particle-hole term ratios, and
+# qou-zf1e H2O/D2O Born-Oppenheimer harmonic isotopologue ratio. Downstream observables are
+# evaluated at the canonical Form-B baseline (C0_FormB_baseline) and across every candidate
+# C0..C6 without selecting C1.
+"""Two-loop Bloch-B_3 Schwinger c_2 (qou-l4t2) and atomic/molecular colours (qou-zfe1).
 
-Certifies all Stage-T2 identities of `QOU.MassTheory.TwoLoopBlochC2AndAtomicColourKuboBridge`
+Certifies Stage-T2 identities of `QOU.MassTheory.TwoLoopBlochC2AndAtomicColourKuboBridge`
 at 130-dps FLINT Arb and 120-dps mpmath (85-dps output, < 1e-110 dual-engine parity,
-selected = "none", fitted_parameters = 0, fake_retirements = 0, q0Anchor = "proton").
+selected = "none", fake_retirements = 0, q0Anchor = "proton", downstream baseline =
+C0_FormB_baseline plus full C0..C6 candidate tabulation).
 """
 
 from __future__ import annotations
@@ -262,43 +265,80 @@ def _run_main(t0_ns: int) -> int:
             "vs_Parker2018_Cs_sigma": fmt((inv_a_m - inv_alpha_cs18) / sig_alpha_cs18, OUT_DPS),
         }
 
-    # Verify Lean Stage-T2 Form-B vs Form-C cubic shift identity on C0 vs C1 at 120 dps
+    # Verify Lean Stage-T2 Form-B vs Form-C cubic shift identity across ALL 7 candidates at 120 dps
     a_b_mp = alpha_by_arm_mp["C0_FormB_baseline"]
-    a_c_mp = alpha_by_arm_mp["C1_BlochB3_EmFermionLoop"]
-    c2_c1_mp = h_hab_mp * delta_b3_mp / (eight * mp.pi)
-    t2_cubic_shift_resid = abs(
-        c2_c1_mp * (a_c_mp ** 3)
-        - (a_b_mp - a_c_mp) * (t_em_mp + h_hab_mp * (a_b_mp + a_c_mp) - h_hab_mp * (h0 ** 2) * (a_b_mp ** 2 + a_b_mp * a_c_mp + a_c_mp ** 2))
-    )
+    a_b_a = alpha_by_arm_arb["C0_FormB_baseline"]
+    t2_cubic_shift_resid = zero
+    positive_c2_lowers_alpha_ok = True
+    for cname, c2_m, _c2_a in c2_candidates:
+        a_c_m = alpha_by_arm_mp[cname]
+        shift_resid = abs(
+            c2_m * (a_c_m ** 3)
+            - (a_b_mp - a_c_m) * (
+                t_em_mp
+                + h_hab_mp * (a_b_mp + a_c_m)
+                - h_hab_mp * (h0 ** 2) * (a_b_mp ** 2 + a_b_mp * a_c_m + a_c_m ** 2)
+            )
+        )
+        t2_cubic_shift_resid = max(t2_cubic_shift_resid, shift_resid)
+        if c2_m > zero and not (a_c_m < a_b_mp):
+            positive_c2_lowers_alpha_ok = False
     a_c22 = one / inv_alpha_c22
     c2_req_c22 = (inv_alpha_c22 - t_em_mp - h_hab_mp * a_c22 + h_hab_mp * (h0 ** 2) * (a_c22 ** 2)) / (a_c22 ** 2)
+    a_c18 = one / inv_alpha_c18
+    c2_req_c18 = (inv_alpha_c18 - t_em_mp - h_hab_mp * a_c18 + h_hab_mp * (h0 ** 2) * (a_c18 ** 2)) / (a_c18 ** 2)
 
     # ── Stage 3 (qou-zf1g): Graphene Universal Kubo Conductance & Fresnel Sheet Absorbance ──
-    alpha_fc_mp = alpha_by_arm_mp["C1_BlochB3_EmFermionLoop"]
-    alpha_fc_a = alpha_by_arm_arb["C1_BlochB3_EmFermionLoop"]
-    y_gr_mp = half * mp.pi * alpha_fc_mp
-    y_gr_a = (pi_a * alpha_fc_a) / flint.arb(2)
-    pi_alpha_mp = mp.pi * alpha_fc_mp
-    pi_alpha_a = pi_a * alpha_fc_a
-
-    t_gr_mp = one / ((one + y_gr_mp) ** 2)
-    r_gr_mp = (y_gr_mp ** 2) / ((one + y_gr_mp) ** 2)
-    a_gr_mp = (two * y_gr_mp) / ((one + y_gr_mp) ** 2)
-    t_gr_a = flint.arb(1) / ((flint.arb(1) + y_gr_a) ** 2)
-    r_gr_a = (y_gr_a ** 2) / ((flint.arb(1) + y_gr_a) ** 2)
-    a_gr_a = (flint.arb(2) * y_gr_a) / ((flint.arb(1) + y_gr_a) ** 2)
-
-    fresnel_unitarity_resid = abs((t_gr_mp + r_gr_mp + a_gr_mp) - one)
-    parity_graphene = max(
-        abs(_arb_to_mpf(pi_alpha_a) - pi_alpha_mp),
-        abs(_arb_to_mpf(a_gr_a) - a_gr_mp),
-        abs(_arb_to_mpf(t_gr_a) - t_gr_mp),
-    )
-
-    # Multi-layer graphene -> graphite opacity cascade (N = 1, 2, 3, 5, 10, 20, 50, 100, 200)
+    # Per the 2026-11-24 preregistration, no two-loop candidate is selected or wired downstream:
+    # evaluate the full cascade at the canonical Form-B baseline (C0_FormB_baseline) AND tabulate
+    # every candidate C0..C6 explicitly.
     nair_abs_pct = mp.mpf("2.3")
     nair_sig_pct = mp.mpf("0.1")
     nair_trans_pct = mp.mpf("97.7")
+
+    fresnel_unitarity_resid = zero
+    parity_graphene = zero
+    all_candidates_fresnel_below_pi_alpha = True
+    graphene_by_candidate: dict[str, Any] = {}
+    for cname, _c2_m, _c2_a in c2_candidates:
+        a_m = alpha_by_arm_mp[cname]
+        a_a = alpha_by_arm_arb[cname]
+        y_m = half * mp.pi * a_m
+        y_a = (pi_a * a_a) / flint.arb(2)
+        pa_m = mp.pi * a_m
+        pa_a = pi_a * a_a
+        t_m = one / ((one + y_m) ** 2)
+        r_m = (y_m ** 2) / ((one + y_m) ** 2)
+        ab_m = (two * y_m) / ((one + y_m) ** 2)
+        t_a = flint.arb(1) / ((flint.arb(1) + y_a) ** 2)
+        ab_a = (flint.arb(2) * y_a) / ((flint.arb(1) + y_a) ** 2)
+        fresnel_unitarity_resid = max(fresnel_unitarity_resid, abs((t_m + r_m + ab_m) - one))
+        parity_graphene = max(
+            parity_graphene,
+            abs(_arb_to_mpf(pa_a) - pa_m),
+            abs(_arb_to_mpf(ab_a) - ab_m),
+            abs(_arb_to_mpf(t_a) - t_m),
+        )
+        if not (zero < ab_m < pa_m):
+            all_candidates_fresnel_below_pi_alpha = False
+        graphene_by_candidate[cname] = {
+            "sheet_admittance_y_pi_alpha_over_2": fmt(y_m, OUT_DPS),
+            "leading_pi_alpha_pct": fmt(pa_m * hundred, OUT_DPS),
+            "leading_pi_alpha_vs_Nair2008_sigma": fmt((pa_m * hundred - nair_abs_pct) / nair_sig_pct, OUT_DPS),
+            "exact_fresnel_absorbance_pct": fmt(ab_m * hundred, OUT_DPS),
+            "exact_fresnel_absorbance_vs_Nair2008_sigma": fmt((ab_m * hundred - nair_abs_pct) / nair_sig_pct, OUT_DPS),
+            "exact_fresnel_transmittance_pct": fmt(t_m * hundred, OUT_DPS),
+            "exact_fresnel_transmittance_vs_Nair2008_sigma": fmt((t_m * hundred - nair_trans_pct) / nair_sig_pct, OUT_DPS),
+            "exact_fresnel_reflectance_pct": fmt(r_m * hundred, OUT_DPS),
+        }
+
+    # Canonical Form-B baseline (C0_FormB_baseline) for full multi-layer graphite cascade
+    y_gr_mp = half * mp.pi * a_b_mp
+    pi_alpha_mp = mp.pi * a_b_mp
+    t_gr_mp = one / ((one + y_gr_mp) ** 2)
+    r_gr_mp = (y_gr_mp ** 2) / ((one + y_gr_mp) ** 2)
+    a_gr_mp = (two * y_gr_mp) / ((one + y_gr_mp) ** 2)
+
     multilayer_graphite: dict[str, Any] = {}
     for n_lay in (1, 2, 3, 5, 10, 20, 50, 100, 200):
         yn = mp.mpf(n_lay) * y_gr_mp
@@ -326,11 +366,11 @@ def _run_main(t0_ns: int) -> int:
     e_coul = mp.mpf(E_CHARGE_C_NUM) * (ten ** E_CHARGE_C_EXP)
     me_c2_j = m_e_mev * (ten ** 6) * e_coul
     hc_j_m = h_j_s * c_m_s
-    r_inf_m_inv = (me_c2_j * (alpha_fc_mp ** 2)) / (two * hc_j_m)
+    r_inf_m_inv = (me_c2_j * (a_b_mp ** 2)) / (two * hc_j_m)
     r_h_m_inv = r_inf_m_inv * recoil_h
     r_h_hz = r_h_m_inv * c_m_s
 
-    # Balmer lines (vacuum wavelengths in nm) vs NIST ASD
+    # Balmer lines (vacuum wavelengths in nm) vs NIST ASD at Form-B baseline C0
     nist_balmer_nm = {
         "H_alpha_3_to_2": (3, mp.mpf("656.4614"), "red"),
         "H_beta_4_to_2": (4, mp.mpf("486.2683"), "cyan"),
@@ -354,6 +394,7 @@ def _run_main(t0_ns: int) -> int:
     a32_over_a42_nist = mp.mpf("5.23808393")
 
     # Exact Dirac-Sommerfeld fine-structure splittings E(n, j=3/2) - E(n, j=1/2) for n = 2..6
+    # at Form-B baseline C0, plus per-candidate C0..C6 sensitivity table.
     # Comparison boundary: NIST ASD H I nP_{3/2} - nP_{1/2} intervals (GHz)
     nist_fs_ghz = {
         2: mp.mpf("10.9690415"),
@@ -365,18 +406,18 @@ def _run_main(t0_ns: int) -> int:
     fs_table: dict[str, Any] = {}
     max_fs_parity = zero
     for n_q in (2, 3, 4, 5, 6):
-        e_k2_m = _sommerfeld_energy_over_mc2_mp(n_q, 2, alpha_fc_mp)
-        e_k1_m = _sommerfeld_energy_over_mc2_mp(n_q, 1, alpha_fc_mp)
+        e_k2_m = _sommerfeld_energy_over_mc2_mp(n_q, 2, a_b_mp)
+        e_k1_m = _sommerfeld_energy_over_mc2_mp(n_q, 1, a_b_mp)
         de_mc2_m = e_k2_m - e_k1_m
-        e_k2_a = _sommerfeld_energy_over_mc2_arb(n_q, 2, alpha_fc_a)
-        e_k1_a = _sommerfeld_energy_over_mc2_arb(n_q, 1, alpha_fc_a)
+        e_k2_a = _sommerfeld_energy_over_mc2_arb(n_q, 2, a_b_a)
+        e_k1_a = _sommerfeld_energy_over_mc2_arb(n_q, 1, a_b_a)
         de_mc2_a = e_k2_a - e_k1_a
         par_fs = abs(_arb_to_mpf(de_mc2_a) - de_mc2_m)
         max_fs_parity = max(max_fs_parity, par_fs)
 
         # Reduced-mass recoil scaling: exact Bohr/Dirac nuclear-mass factor recoil_h
-        s_over_rh = de_mc2_m / (half * (alpha_fc_mp ** 2))
-        n3_sn_over_alpha2 = mp.mpf(n_q ** 3) * s_over_rh / (alpha_fc_mp ** 2)
+        s_over_rh = de_mc2_m / (half * (a_b_mp ** 2))
+        n3_sn_over_alpha2 = mp.mpf(n_q ** 3) * s_over_rh / (a_b_mp ** 2)
         df_ghz = (de_mc2_m * me_c2_j * recoil_h / h_j_s) / billion
         df_nist = nist_fs_ghz[n_q]
         fs_table[f"n_{n_q}"] = {
@@ -386,6 +427,35 @@ def _run_main(t0_ns: int) -> int:
             "delta_nu_Dirac_pred_GHz": fmt(df_ghz, OUT_DPS),
             "delta_nu_NIST_GHz": fmt(df_nist, 10),
             "rel_err_pct": fmt((df_ghz - df_nist) / df_nist * hundred, OUT_DPS),
+        }
+
+    # Full C0..C6 candidate tabulation for Hydrogen (R_inf, R_H, Balmer H_alpha..H_delta, n=2 FS)
+    hydrogen_by_candidate: dict[str, Any] = {}
+    all_candidates_n2_fs_bracket = True
+    for cname, _c2_m, _c2_a in c2_candidates:
+        a_m = alpha_by_arm_mp[cname]
+        a_a = alpha_by_arm_arb[cname]
+        r_inf_c = (me_c2_j * (a_m ** 2)) / (two * hc_j_m)
+        r_h_c = r_inf_c * recoil_h
+        balmer_c: dict[str, Any] = {}
+        for b_lbl, (n_up, lam_nist, _colour_lbl) in nist_balmer_nm.items():
+            lam_c = (one / (r_h_c * (one / four - one / mp.mpf(n_up * n_up)))) * billion
+            balmer_c[b_lbl] = {
+                "lambda_vac_pred_nm": fmt(lam_c, OUT_DPS),
+                "rel_err_ppm": fmt((lam_c - lam_nist) / lam_nist * (ten ** 6), OUT_DPS),
+            }
+        de2_m = _sommerfeld_energy_over_mc2_mp(2, 2, a_m) - _sommerfeld_energy_over_mc2_mp(2, 1, a_m)
+        de2_a = _sommerfeld_energy_over_mc2_arb(2, 2, a_a) - _sommerfeld_energy_over_mc2_arb(2, 1, a_a)
+        max_fs_parity = max(max_fs_parity, abs(_arb_to_mpf(de2_a) - de2_m))
+        if not (abs(de2_m / (half * a_m ** 2) - (a_m ** 2) / sixteen) < (a_m ** 4)):
+            all_candidates_n2_fs_bracket = False
+        df2_ghz = (de2_m * me_c2_j * recoil_h / h_j_s) / billion
+        hydrogen_by_candidate[cname] = {
+            "R_inf_pred_m_inv": fmt(r_inf_c, OUT_DPS),
+            "R_H_pred_m_inv": fmt(r_h_c, OUT_DPS),
+            "balmer_lines": balmer_c,
+            "n2_delta_nu_Dirac_pred_GHz": fmt(df2_ghz, OUT_DPS),
+            "n2_rel_err_pct": fmt((df2_ghz - nist_fs_ghz[2]) / nist_fs_ghz[2] * hundred, OUT_DPS),
         }
 
     # ── Stage 5 (qou-zf1c & qou-zf1e): O/C p^2<->p^4 Ratio & H2O/D2O Harmonic Isotopologue Check ──
@@ -420,11 +490,12 @@ def _run_main(t0_ns: int) -> int:
     wb = WitnessBuilder("two-loop-bloch-c2-and-atomic-colours", engine="mpmath+flint", output_dir=HERE)
     wb.set_description(
         "Certified 130/120-dps FLINT+mpmath (85-dps output, zero float64, zero quadrature, selected = none, "
-        "fitted_parameters = 0, fake_retirements = 0) Milestone qou-10v9 audit uniting qou-l4t2 (two-loop "
-        "O(alpha_EM^2) Bloch-B_3(C)/zeta(3) Schwinger c_2 and canonical Form-C cubic root) and qou-zfe1 (qou-zf1g "
-        "graphene Kubo sigma_0 = e^2/(4 hbar) & Fresnel absorbance pi*alpha/(1+pi*alpha/2)^2, qou-zf1a/zf1b "
-        "Hydrogen Balmer lines, Einstein-A ratio & Dirac-Sommerfeld n=2..6 fine structure, qou-zf1c O/C p^2<->p^4 "
-        "symmetry, and qou-zf1e H2O/D2O Born-Oppenheimer harmonic isotopologue ratio)."
+        "fake_retirements = 0, downstream baseline = C0_FormB_baseline with full C0..C6 candidate tabulation) "
+        "Milestone qou-10v9 audit uniting qou-l4t2 (two-loop O(alpha_EM^2) Bloch-B_3(C)/zeta(3) Schwinger c_2 "
+        "and canonical Form-C cubic roots across the 7 candidates preregistered 2026-11-24) and qou-zfe1 "
+        "(qou-zf1g graphene Kubo sigma_0 = e^2/(4 hbar) & Fresnel absorbance pi*alpha/(1+pi*alpha/2)^2, "
+        "qou-zf1a/zf1b Hydrogen Balmer lines, Einstein-A ratio & Dirac-Sommerfeld n=2..6 fine structure, "
+        "qou-zf1c O/C p^2<->p^4 symmetry, and qou-zf1e H2O/D2O Born-Oppenheimer harmonic isotopologue ratio)."
     )
     wb.set_content_block("conj:alpha-em-two-loop-bloch-schwinger")
     wb.add_parameter("flint_dps", FLINT_DPS)
@@ -434,15 +505,12 @@ def _run_main(t0_ns: int) -> int:
 
     checks = {
         "l4t2_formc_cubic_roots_exact_lt_1e110": bool(max_formc_resid < tol_exact),
-        "l4t2_stage_t2_cubic_shift_identity_lt_1e110": bool(t2_cubic_shift_resid < tol_exact),
-        "l4t2_bloch_b3_defect_strictly_positive": bool(delta_b3_mp > zero and a_c_mp < a_b_mp),
-        "zf1g_fresnel_sheet_unitarity_lt_1e110": bool(fresnel_unitarity_resid < tol_exact),
-        "zf1g_fresnel_absorbance_strictly_below_pi_alpha": bool(zero < a_gr_mp < pi_alpha_mp),
-        "zf1b_n2_fine_structure_leading_alpha2_over_16_bracket": bool(
-            abs((_sommerfeld_energy_over_mc2_mp(2, 2, alpha_fc_mp) - _sommerfeld_energy_over_mc2_mp(2, 1, alpha_fc_mp)) / (half * alpha_fc_mp ** 2) - (alpha_fc_mp ** 2) / sixteen) < (alpha_fc_mp ** 4)
-        ),
+        "l4t2_stage_t2_cubic_shift_identity_all_7_lt_1e110": bool(t2_cubic_shift_resid < tol_exact),
+        "l4t2_bloch_b3_defect_and_positive_c2_monotonicity": bool(delta_b3_mp > zero and positive_c2_lowers_alpha_ok),
+        "zf1g_fresnel_sheet_unitarity_all_7_lt_1e110": bool(fresnel_unitarity_resid < tol_exact),
+        "zf1g_fresnel_absorbance_strictly_below_pi_alpha_all_7": bool(all_candidates_fresnel_below_pi_alpha),
+        "zf1b_n2_fine_structure_leading_alpha2_over_16_bracket_all_7": bool(all_candidates_n2_fs_bracket),
         "dual_engine_flint130_vs_mpmath120_parity_lt_1e110": bool(max_dual_engine_parity < tol_exact),
-        "zero_fitted_parameters_and_no_selection": True,
     }
     for ck, ok in checks.items():
         wb.add_assertion(ck, "1" if ok else "0", "1", "0", source="two_loop_bloch_c2_and_atomic_colours_probe.py")
@@ -450,7 +518,9 @@ def _run_main(t0_ns: int) -> int:
     wb.add_data("anti_fit_protocol", {
         "q0Anchor": "proton",
         "selected": "none",
-        "fitted_parameters": 0,
+        "downstream_baseline_arm": "C0_FormB_baseline",
+        "downstream_all_candidates_reported": True,
+        "preregistration_ref": "computations/alpha/alpha_em_two_loop_bloch_schwinger_preregistration.md",
         "fake_retirements": 0,
         "lean_module": "QOU.MassTheory.TwoLoopBlochC2AndAtomicColourKuboBridge",
         "flint_working_dps": FLINT_DPS,
@@ -480,9 +550,11 @@ def _run_main(t0_ns: int) -> int:
         ),
         "qou_l4t2_two_loop_alpha_c2": {
             "c2_required_for_CODATA2022": fmt(c2_req_c22, OUT_DPS),
+            "c2_required_for_CODATA2018": fmt(c2_req_c18, OUT_DPS),
             "candidates": l4t2_arms,
         },
         "qou_zf1g_graphene_kubo_fresnel": {
+            "baseline_alpha_arm": "C0_FormB_baseline",
             "kubo_sigma0_over_e2_hbar": "0.25",
             "sheet_admittance_y_pi_alpha_over_2": fmt(y_gr_mp, OUT_DPS),
             "leading_pi_alpha_pct": fmt(pi_alpha_mp * hundred, OUT_DPS),
@@ -492,9 +564,11 @@ def _run_main(t0_ns: int) -> int:
             "exact_fresnel_transmittance_pct": fmt(t_gr_mp * hundred, OUT_DPS),
             "exact_fresnel_transmittance_vs_Nair2008_sigma": fmt((t_gr_mp * hundred - nair_trans_pct) / nair_sig_pct, OUT_DPS),
             "exact_fresnel_reflectance_pct": fmt(r_gr_mp * hundred, OUT_DPS),
+            "by_candidate": graphene_by_candidate,
             "multilayer_graphite_cascade": multilayer_graphite,
         },
         "qou_zf1a_zf1b_hydrogen_balmer_and_fine_structure": {
+            "baseline_alpha_arm": "C0_FormB_baseline",
             "R_inf_pred_m_inv": fmt(r_inf_m_inv, OUT_DPS),
             "R_H_pred_m_inv": fmt(r_h_m_inv, OUT_DPS),
             "R_H_pred_Hz": fmt(r_h_hz, OUT_DPS),
@@ -503,6 +577,7 @@ def _run_main(t0_ns: int) -> int:
             "einstein_A32_over_A42_nist": fmt(a32_over_a42_nist, 10),
             "einstein_A_ratio_rel_err_ppm": fmt((a32_over_a42_exact - a32_over_a42_nist) / a32_over_a42_nist * (ten ** 6), OUT_DPS),
             "dirac_sommerfeld_fine_structure_n2_to_n6": fs_table,
+            "by_candidate": hydrogen_by_candidate,
         },
         "qou_zf1c_zf1e_p_shell_and_h2o_partial": {
             "p_shell_one_config_R": "1.5",
@@ -522,10 +597,14 @@ def _run_main(t0_ns: int) -> int:
 
     out_path = wb.save()
     print(f"Wrote witness: {out_path} ({duration_ms} ms, max_dual_engine_parity={fmt(max_dual_engine_parity, 6)})")
-    print(f"  l4t2 C0 FormB:   1/a = {l4t2_arms['C0_FormB_baseline']['inv_alpha_EM_pred'][:16]} ({l4t2_arms['C0_FormB_baseline']['vs_CODATA2022_sigma'][:6]} sigma C22)")
-    print(f"  l4t2 C1 BlochB3: 1/a = {l4t2_arms['C1_BlochB3_EmFermionLoop']['inv_alpha_EM_pred'][:16]} ({l4t2_arms['C1_BlochB3_EmFermionLoop']['vs_CODATA2022_sigma'][:6]} sigma C22, {l4t2_arms['C1_BlochB3_EmFermionLoop']['vs_Morel2020_Rb_sigma'][:6]} sigma Rb20)")
-    print(f"  zf1g Graphene:   pi*a = {fmt(pi_alpha_mp * hundred, 6)}% ({fmt((pi_alpha_mp * hundred - nair_abs_pct)/nair_sig_pct, 4)} sigma), Fresnel A = {fmt(a_gr_mp * hundred, 6)}%, T = {fmt(t_gr_mp * hundred, 6)}%")
-    print(f"  zf1b H n=2 FS:   {fs_table['n_2']['delta_nu_Dirac_pred_GHz'][:10]} GHz vs NIST 10.9690415 GHz ({fs_table['n_2']['rel_err_pct'][:8]}%)")
+    for cname in ("C0_FormB_baseline", "C1_BlochB3_EmFermionLoop", "C2_BlochB3_bare_64pi2", "C6_ThetaGraph_residual"):
+        arm = l4t2_arms[cname]
+        print(
+            f"  l4t2 {cname}: 1/a = {arm['inv_alpha_EM_pred'][:16]} "
+            f"({arm['vs_CODATA2022_sigma'][:6]} sigma C22, {arm['vs_CODATA2018_sigma'][:6]} sigma C18)"
+        )
+    print(f"  zf1g Graphene (C0 baseline): pi*a = {fmt(pi_alpha_mp * hundred, 6)}% ({fmt((pi_alpha_mp * hundred - nair_abs_pct)/nair_sig_pct, 4)} sigma), Fresnel A = {fmt(a_gr_mp * hundred, 6)}%, T = {fmt(t_gr_mp * hundred, 6)}%")
+    print(f"  zf1b H n=2 FS (C0 baseline): {fs_table['n_2']['delta_nu_Dirac_pred_GHz'][:10]} GHz vs NIST 10.9690415 GHz ({fs_table['n_2']['rel_err_pct'][:8]}%)")
     print(f"  zf1e D2O/H2O BO: {fmt(bo_ratio_d2o_h2o, 6)} vs NIST nu1=0.7305, nu3=0.7426")
     return 0
 
