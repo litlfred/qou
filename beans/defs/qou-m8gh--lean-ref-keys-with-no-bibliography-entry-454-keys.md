@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-28T05:31:23Z
+updated_at: 2027-01-01T22:04:38Z
 parent: qou-1qhv
 ---
 
@@ -130,3 +130,6 @@ Comment-only. Repointed duplicate aliases to existing entries: biane2001 -> bian
 
 ## 2026-12-28T05:31:23Z — PR #20804 merged (thread "Drain public release and backlog epics")
 My commits for this bean are on main.
+
+## 2027-01-01 22:05Z (slice 3 thread) — PR #21032 merged
+#21032 is on main. Draft #21044 was closed by the owner after its changes were salvaged into main via #22635 (comma-locator parser and the WritheIndependence Ref fix). check-citation-keys.py on main after the merge: 139 lean-ref keys still dangling (was 455 at the start of this bean). Remaining keys have no verifiable record, are web resources, or need an author call (list in the #21032 body). Known main defect: references.bib carries hall-manzari-murgui2026 and volkas1995 with no folio/references JSON source (hand-added in #22600), so check-references-bib.ts fails on main. Bean stays open for the 139.
