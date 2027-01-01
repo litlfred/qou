@@ -1,0 +1,77 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/gs-normal-form-crystal-readings",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/gs-normal-form-crystal-readings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e932ab5a5213",
+          "ts": "69f2dfe6c56a",
+          "lean": "93d7a81f94d5",
+          "lean_statement": "32b5fac78280"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane1-crystal-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "c4b5365791d328b6d74eeb9ffcd5d9caa1857187",
+        "evidence": "Lean QOU.BraidKnot.CrystalReduction.crystal_reduction_readings = not_strictReading + looseReading",
+        "notes": "Read statement, proof and Lean. Item 1 = not_strictReading: StrictReading asks a rule r(k,a), every normal form (IsNF: run k has length <= k) spells a path of defined f-tilde operators from the empty partition (Follows), and every restricted partition is reached; refuted for e not in {1,2,4} by the residues of (2) and (1,1), contents {2,-1} vs {1,-2}, as in the proof. Item 2 = looseReading (e != 1): a map onto restricted partitions with each run an f-tilde; the proof's two facts are exists_low_add and Adds.row_le_nodes."
+      },
+      {
+        "field_hash": {
+          "md": "d2b0cd6459d6",
+          "ts": "d262da827a86",
+          "lean": "93d7a81f94d5",
+          "lean_statement": "32b5fac78280"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5-lane1",
+          "version": "v1"
+        },
+        "reviewed_tree": "52cb3e3c84da7460e5db9113f24f1fc504c25c42",
+        "evidence": "lean/BraidKnotOctonion/CrystalReductionReadings.lean",
+        "notes": "Only the background sentence changed, now linking prop:restricted-partitions-crystal and prop:basic-module-crystal-base; the two readings still match not_strictReading and looseReading."
+      },
+      {
+        "field_hash": {
+          "md": "5e8ea8f03f76",
+          "ts": "cb11c19458d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidKnot.CrystalReduction.crystal_reduction_readings: matches failure of strict step-only residue rule r(k,a) at n=3 and existence of loose tower-compatible map for e != 1."
+      },
+      {
+        "field_hash": {
+          "md": "e60d36734412",
+          "ts": "3d329b8ab79c",
+          "lean": "93d7a81f94d5",
+          "lean_statement": "32b5fac78280"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@
   "title": "The volume conjecture at infinite indices",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
-    "papers/meqou-standard-model/blocks/thm-volume-conjecture-figure-eight-borromean",
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-borromean-volume-conjecture",
     "papers/meqou-annexes/blocks/conj-surreal-limit-transfer"
   ],
   "cites": [

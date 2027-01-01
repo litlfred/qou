@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley-proof",
+    "path": "folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0c93bf221c9c",
+          "ts": "1cb22175f940"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1-generic-strands",
+          "version": "v1"
+        },
+        "reviewed_tree": "868276e1115f777be56451727d0145b42a9840bc",
+        "notes": "Proof mirrors QOU.Core.GenericQOUFundamentalStrandsAndCovers across all 3 layers step-for-step."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "14f06a9c39ea",
+          "ts": "1cb22175f940"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "cb22c4d3e5f741917f3e0de6e07939a393287082",
+        "notes": "Retitled item 3 honestly as integer-arithmetic degree and jet-class identities at g=4 matching proposition."
+      }
+    ]
+  }
+}

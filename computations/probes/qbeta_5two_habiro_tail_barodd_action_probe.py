@@ -127,7 +127,10 @@ def main() -> int:
     wb.add_data("pi2_over_5", mp.nstr(PI2_5, 10))
     wb.add_data("vol52_over_pi", mp.nstr(VOL52_OVER_PI, 10))
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure 5_2 Masbaum cyclotomic / Habiro-tail bar-odd archimedean action; reads no value of q0.",
+    })
     return 0 if all(p for _, p in assertions) else 1
 
 

@@ -1,0 +1,60 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/milnor-total-curvature-bridge-number",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/milnor-total-curvature-bridge-number"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "73348b751879",
+          "ts": "080ecb226f3f",
+          "lean": "983397c16a4f",
+          "lean_statement": "8c5d5865b1fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:spectral-unit-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:22:12.397Z",
+        "reviewed_sha": "beacb05ac42a03dcc280765a5ff6ffb986177bc2",
+        "notes": "Independent reading 2026-12-23 by the thread that fixed the unit behind the linear spectral measure: proof and Lean are right and match; its wording fixes are applied (recorded by backlog lane 2)."
+      },
+      {
+        "field_hash": {
+          "md": "91cc1b6faefe",
+          "ts": "8a19625f4921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three: matches infimum of total curvature over smooth representatives of tame link L in R^3 equals 2 pi b(L)."
+      },
+      {
+        "field_hash": {
+          "md": "4a0813afc552",
+          "ts": "7f3c8d4997c9",
+          "lean": "887fb273c30f",
+          "lean_statement": "345743482674"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

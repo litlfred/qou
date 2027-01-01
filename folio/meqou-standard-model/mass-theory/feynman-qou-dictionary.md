@@ -3,7 +3,7 @@ The structural correspondence between the Feynman path-integral formalism and th
 See [Table](#tbl:feynman-qou-dictionary-table-data).
 
 **Three algebraic tiers of the discrete transition amplitude.**
-By [folded-walk history sum vs two-row Schur--Weyl sector collapse](#thm:feynman-history-vs-spectral-collapse), evaluating the Markov trace of a braid word $W \in B_n$ of crossing length $L$ organises into three exact tiers:
+By [folded-walk history sum vs two-row Schur--Weyl sector collapse](#meqou-geometry-and-mass:thm:hecke-folded-walk-spectral-collapse), evaluating the Markov trace of a braid word $W \in B_n$ of crossing length $L$ organises into three exact tiers:
 
 1. **Local-crossing folded-history sum (permutation basis).**
    Expanding $\rho(W) = \sum_{u \in S_n} c_u(h_A)\,T_u$ via $\sigma_i^2 = h_A \sigma_i + 1$ ($h_A = q - q^{-1}$) generates a discrete Feynman sum over up to $2^{\lfloor L/2 \rfloor}$ positively and negatively folded Coxeter walks weighted by $(\pm h_A)^m$ \cite{ram2006}, mirroring continuum time-slice insertion in a local configuration basis that does not commute with the generator ($[x, H] \neq 0$). In the $N$-th jet quotient $R_N$ where $h_A^{N+1} = 0$, walks with $m > N$ folds vanish identically.

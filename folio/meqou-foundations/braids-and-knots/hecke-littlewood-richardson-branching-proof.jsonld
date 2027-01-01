@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-littlewood-richardson-branching",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-littlewood-richardson-branching",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-littlewood-richardson-branching",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-littlewood-richardson-branching",
+    "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion"
+  ],
+  "cites": [
+    "references/ram1991",
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "littlewood-richardson",
+    "branching",
+    "hecke-algebra",
+    "wedderburn"
+  ],
+  "text": "hecke-littlewood-richardson-branching-proof.md",
+  "provenance": "authored"
+}

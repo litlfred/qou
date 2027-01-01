@@ -15,8 +15,8 @@
   "title": "Argument for two filtration bridge general (not a proof)",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-two-filtration-bridge-general",
-    "papers/meqou-annexes/blocks/prop-chern-simons-orientation",
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign",
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-two-filtration-bridge-general",
   "text": "two-filtration-bridge-general-proof.md",

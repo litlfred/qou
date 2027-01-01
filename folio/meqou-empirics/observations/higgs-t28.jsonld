@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "$T(2,8)$ as the mass word of the Higgs, the link spanning three exceptional divisors",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-torus-link-t2n-genus",
+    "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus",
     "papers/meqou-standard-model/blocks/def-confined-particle",
     "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link",
     "papers/meqou-standard-model/blocks/rem-fermion-boson-weight",

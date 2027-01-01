@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Borromean baryon $\\lambda_{\\text{scale}}$ exact form $5/2 + (3/4)\\,h^2$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness"
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights"
   ],
   "cites": [
     "references/adams1985hyperbolic",

@@ -15,7 +15,7 @@
   "title": "The hypercharge sign in the complex volume",
   "uses": [
     "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation",
-    "papers/meqou-annexes/blocks/prop-braid-chirality-blind-to-hypercharge-sign"
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign"
   ],
   "tags": [
     "appendix",

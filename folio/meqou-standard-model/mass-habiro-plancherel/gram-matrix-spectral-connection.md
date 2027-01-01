@@ -21,7 +21,7 @@ The Gram matrix $G$ of the Markov pairing enters four parts of the construction:
 
 **Gram matrix for $H_3(R, q)$ over $R$.**
 
-Take the :refterm[standard basis]{#meqou-foundations:su2-basis} $\{1, \sigma_0, \sigma_1, \sigma_0 \sigma_1, \sigma_1 \sigma_0, \sigma_0 \sigma_1 \sigma_0\}$ of $H_3(R, q)$. By [Markov trace factorization](#thm:markov-trace-factorization), $\tau(T_w) = z^{\ell(w)}$ whenever the reduced word of $w$ uses each generator at most once, giving $\tau(1) = 1$, $\tau(\sigma_i) = z$, and $\tau(\sigma_i \sigma_j) = z^2$ for $i \neq j$. For the repeated-generator triple $\sigma_0\sigma_1\sigma_0$, the Ocneanu--Wenzl recursion gives $\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z$ (since $\sigma_1\sigma_0 \notin H_2$).
+Take the :refterm[standard basis]{#meqou-foundations:su2-basis} $\{1, \sigma_0, \sigma_1, \sigma_0 \sigma_1, \sigma_1 \sigma_0, \sigma_0 \sigma_1 \sigma_0\}$ of $H_3(R, q)$. By [Markov trace factorization](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation), $\tau(T_w) = z^{\ell(w)}$ whenever the reduced word of $w$ uses each generator at most once, giving $\tau(1) = 1$, $\tau(\sigma_i) = z$, and $\tau(\sigma_i \sigma_j) = z^2$ for $i \neq j$. For the repeated-generator triple $\sigma_0\sigma_1\sigma_0$, the Ocneanu--Wenzl recursion gives $\tau(\sigma_0\sigma_1\sigma_0) = hz^2 + z$ (since $\sigma_1\sigma_0 \notin H_2$).
 
 With pairing $G_{ij} = \tau(b_i b_j)$, the first row, first column, and leading diagonal entries are:
 
@@ -52,4 +52,4 @@ The quantum dimensions $\dim_q(\lambda)$ entering this Wedderburn block structur
 
 **Gram-matrix rank and the spectral sequence.**
 
-The filtration $J^\bullet(q)$ induces a block structure on $G$: entries $G_{ij}$ with $b_i \in J^p$ and $b_j \in J^q$ sit in the $(p, q)$-block. The filtered Gram matrix has block-triangular shape in the standard basis (since $\tau(J^p \cdot J^q) \subset J^{p+q}$ generically), and its diagonal blocks $G^{(p)} := G|_{J^p/J^{p+1}}$ give the pairings on $E_0^{p, *}$. The off-diagonal blocks of $G$ under filtered inversion encode the coupling data associated with higher spectral-sequence differentials $d_r$, as computed explicitly for $H_3(R, q)$ in [spectral-sequence H3 explicit](#prop:spectral-sequence-h3-explicit).
+The filtration $J^\bullet(q)$ induces a block structure on $G$: entries $G_{ij}$ with $b_i \in J^p$ and $b_j \in J^q$ sit in the $(p, q)$-block. The filtered Gram matrix has block-triangular shape in the standard basis (since $\tau(J^p \cdot J^q) \subset J^{p+q}$ generically), and its diagonal blocks $G^{(p)} := G|_{J^p/J^{p+1}}$ give the pairings on $E_0^{p, *}$. The off-diagonal blocks of $G$ under filtered inversion encode the coupling data associated with higher spectral-sequence differentials $d_r$, as computed explicitly for $H_3(R, q)$ in [spectral-sequence H3 explicit](#meqou-foundations:prop:hecke-h3-cocenter-length-filtration).

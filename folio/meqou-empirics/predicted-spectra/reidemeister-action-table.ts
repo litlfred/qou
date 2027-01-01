@@ -23,7 +23,7 @@ export default remark({
   lean: { ref: "qou:QOU.MassTheory.Backing.BraidMoveTraces.reidemeister_trace_column",
     validation: "leanok",
   },
-  uses: ["meqou-standard-model:thm:markov-trace-factorization"],
+  uses: ["meqou-foundations:thm:markov-trace-generator-ordered-factorisation"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/reidemeister-action-table-0.svg", blockIndex: 0, hash: "3a409e244182" },
   ],
