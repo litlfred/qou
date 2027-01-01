@@ -96,7 +96,7 @@ def main() -> int:
             S[c][name] = acc[c]
 
     results = {}
-    print(f"μ₀ = {float(mu0):.5f} MeV,  q₀ = {float(q0):.6f}\n")
+    print(f"μ₀ = {mp.nstr(mu0, 9)} MeV,  q₀ = {mp.nstr(q0, 8)}\n")
     for c in comps:
         # one global scale fit across the four isotopes
         num = sum(S[c][k] * AME_B[k] for k in CHI)
@@ -106,17 +106,17 @@ def main() -> int:
         for k in CHI:
             Bp = scale * S[c][k]
             err = (Bp - AME_B[k]) / AME_B[k]
-            per[k] = {"S": float(S[c][k]), "B_pred": float(Bp), "err": float(err)}
+            per[k] = {"S": float(S[c][k]), "B_pred": float(Bp), "err": float(err)}  # float64-ok: frozen witness JSON float fields (zero-drift)
             worst = max(worst, fabs(err))
         # T/³He difference, same scale, no isotope-fit
         diff = scale * (S[c]["T"] - S[c]["3He"])
         diff_err = (diff - (AME_B["T"] - AME_B["3He"])) / (AME_B["T"] - AME_B["3He"])
-        results[c] = {"global_scale": float(scale), "worst_err": float(worst),
-                      "per_isotope": per, "t_he3_diff_err": float(diff_err)}
-        print(f"── component |Δθ.{c}|  scale={float(scale):.3f} MeV/rad  "
-              f"worst|err|={float(worst)*100:.1f}%  T/³He diff err={float(diff_err)*100:+.1f}%")
+        results[c] = {"global_scale": float(scale), "worst_err": float(worst),  # float64-ok: frozen witness JSON float fields (zero-drift)
+                      "per_isotope": per, "t_he3_diff_err": float(diff_err)}  # float64-ok: frozen witness JSON float field (zero-drift)
+        print(f"── component |Δθ.{c}|  scale={mp.nstr(scale, 6)} MeV/rad  "
+              f"worst|err|={mp.nstr(worst * 100, 4)}%  T/³He diff err={mp.nstr(diff_err * 100, 4)}%")
         for k in CHI:
-            print(f"     {k:<4} B={per[k]['B_pred']:8.4f}  AME={float(AME_B[k]):8.4f}  "
+            print(f"     {k:<4} B={per[k]['B_pred']:8.4f}  AME={mp.nstr(AME_B[k], 6):>8}  "
                   f"err={per[k]['err']*100:+8.1f}%")
 
     best_c = min(results, key=lambda c: results[c]["worst_err"])
@@ -144,7 +144,10 @@ def main() -> int:
                 "with one global scale; full-order θ_λ (incl. growth) does not "
                 "close A≥3 absolute binding to 5% — the gate stands."),
     )
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates full-order per-block q-Reeb theta_lambda binding probe at proton-pinned substrate q0 = Q_MP",
+    })
     print(f"\nWitness: {out}")
     return 0
 

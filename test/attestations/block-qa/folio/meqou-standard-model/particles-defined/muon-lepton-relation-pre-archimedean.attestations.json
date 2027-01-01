@@ -42,6 +42,23 @@
         "reviewed_tree": "6e7abc1c001b933082153e0919247d0936acffdc",
         "evidence": "Cold review of prop:muon-lepton-relation-pre-archimedean (.md + -proof.md) against QOU.MassTheory.MuonRelation.muon_lepton_relation_pre_archimedean (QOU/MassTheory/MuonBlochRelation.lean, no sorry, axioms propext/Classical.choice/Quot.sound). Bundled theorem proves all three numbered items over [CommRing K]: Item 1 (Readout: K-homogeneous additive reg : E ->+ K maps MuonBlochRelation to MuonLeptonRelation with v = reg(iota(2[zeta])), via toLeptonRelation); Item 2 (Nothing is lost: over E = K with zeta^2 - zeta + 1 = 0, MuonLeptonRelation iff MuonBlochRelation, via of_leptonRelation and toLeptonRelation at id); Item 3 (Consistency: when IsUnit (hbarQ q) and zeta^2 - zeta + 1 = 0, mu = hbar_q^{-2} m_e iota(2[zeta]) satisfies MuonBlochRelation, via muonBlochRelation_of_isUnit). Narrative proof matches step-for-step and notes hypothesis status.",
         "notes": "Bundled Items 1-3 into muon_lepton_relation_pre_archimedean (Closes qou-1u28)"
+      },
+      {
+        "field_hash": {
+          "md": "120942157dba",
+          "ts": "dcb14b0a7f2d",
+          "lean": "3dc11851418d",
+          "lean_statement": "7d831a903bb1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-law-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "eda2a2a582820f90704ff70f90af6b9115579b06",
+        "evidence": "Carried forward from the verdict current on main 06c6940a03a. Since then only the link to the muon relation changed (conj: to def:) and, where present, the sentence outside the statement that called it a hypothesis now calls it a choice. Compared word by word with main: statement, hypotheses, items and proof text are unchanged, and the Lean declarations are unchanged (docstrings only).",
+        "notes": "Not a fresh independent reading."
       }
     ]
   }

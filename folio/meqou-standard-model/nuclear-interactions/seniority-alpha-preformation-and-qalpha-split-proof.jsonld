@@ -15,7 +15,7 @@
   "title": "Ring expansion, Kramers-pair algebra, and rational subshell evaluation",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-seniority-alpha-preformation-and-qalpha-split",
-    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization"
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation"
   ],
   "leanRef": "qou:QOU.Nuclear.SeniorityAlphaPreformation.seniority_alpha_preformation_and_qalpha_split_package",
   "text": "seniority-alpha-preformation-and-qalpha-split-proof.md",

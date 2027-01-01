@@ -14,8 +14,8 @@
   "kind": "conjecture",
   "title": "A Euclidean field theory with the Reeb thermal circle as time",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-thermal-reflection-positivity-haar",
-    "papers/meqou-annexes/blocks/def-thermal-reflection-positivity",
+    "papers/meqou-geometry-and-mass/blocks/prop-haar-state-thermal-reflection-positivity",
+    "papers/meqou-geometry-and-mass/blocks/def-reeb-reflection-positivity",
     "papers/meqou-foundations/blocks/def-reeb-thermal-circle"
   ],
   "cites": [
