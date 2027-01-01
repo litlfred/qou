@@ -12,6 +12,14 @@ import Mathlib.Tactic.Positivity
 # Pure Tier-1 `N48` FCC `K_4` Quartet Pairing, `U_q(sl_2)` Quantum-Dimension Wigner Cusp,
 Native HVH Spin-Orbit & `2π`-Diffuseness Oscillator Identities
 
+**Status (owner card 2027-01-01, "Do both").** Not derived from QOU; comparison only.
+The probe this file backs builds its shell table with a Strutinsky smoothing of order 4 and
+width 6/5 ħω₀, which QOU does not derive. Under the owner ruling of 2026-12-15 ("No standard
+fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless
+QOU itself drives it") no derivation may cite this module, its probe, its witness or its
+audit page. The theorems below are true algebra; any "zero fit" reading of the numbers they
+are attached to is withdrawn.
+
 Pure Tier-1 `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]` / `ℤ` / `ℕ` formalization
 (zero `ℝ`/`ℂ`/`ℚ` imports, zero division-ring or field typeclasses, zero `field_simp`, zero `Matrix`,
 zero `Classical` imports, zero `noncomputable`, zero `sorry`, zero custom axioms) backing
