@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-generic-fundamental-strand-incidence-and-cayley",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:generic-fundamental-strand-incidence-and-cayley",
+  "kind": "proposition",
+  "title": "Generic rank-$k$ fundamental-strand incidence flag, generalized Cayley sphere and hyperboloid, and rank-$2$ collapse",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-exceptional-divisor"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-generic-fundamental-strand-incidence-and-cayley"
+  ],
+  "tags": [
+    "exceptional-divisor",
+    "fundamental-strand",
+    "incidence-flag",
+    "cayley-sphere",
+    "killing-conic",
+    "segre-embedding"
+  ],
+  "leanRef": "qou:QOU.Core.GenericQOUFundamentalStrandsAndCovers.lrAct_mul_sympJ",
+  "text": "generic-fundamental-strand-incidence-and-cayley.md",
+  "provenance": "authored"
+}
