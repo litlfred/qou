@@ -49,6 +49,15 @@ open MathlibExt.KoszulPair MathlibExt.RegularRank
 universe u
 variable {R : Type u} [CommRing R] {n : ℕ} (q r : Rˣ) (hr : (r : R) ^ n * q = 1)
 
+/-- A left and a right inverse of an array over a ring agree. -/
+theorem array_inv_unique {ι B : Type*} [Fintype ι] [DecidableEq ι] [Ring B] {X P Q : ι → ι → B}
+    (h1 : ∀ i j, ∑ k, P i k * X k j = if i = j then 1 else 0) (h2 : ∀ i j, ∑ k, X i k * Q k j = if i = j then 1 else 0)
+    (i j : ι) : P i j = Q i j := by
+  calc P i j = ∑ k, P i k * ∑ m, X k m * Q m j := by simp [h2]
+    _ = ∑ m, (∑ k, P i k * X k m) * Q m j := by
+      simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]; exact Finset.sum_comm
+    _ = Q i j := by simp [h1]
+
 /-- **The antipode reverses the coproduct**: on generators both sides are inverse to the coproduct of the array. -/
 theorem comul_antipode_of_array {H : Type*} [Ring H] [HopfAlgebra R H] (x : Fin n → Fin n → H)
     (hc : ∀ i j, Coalgebra.comul (R := R) (x i j) = ∑ m, x i m ⊗ₜ[R] x m j)
@@ -65,21 +74,15 @@ theorem comul_antipode_of_array {H : Type*} [Ring H] [HopfAlgebra R H] (x : Fin 
   induction ha using Algebra.adjoin_induction with
   | mem a ha =>
     obtain ⟨⟨i, j⟩, rfl⟩ := ha
-    let X : Matrix (Fin n) (Fin n) (H ⊗[R] H) := .of fun i j => Coalgebra.comul (R := R) (x i j)
-    let P : Matrix (Fin n) (Fin n) (H ⊗[R] H) :=
-      .of fun i j => Coalgebra.comul (R := R) (HopfAlgebra.antipode R (x i j))
-    let Q : Matrix (Fin n) (Fin n) (H ⊗[R] H) :=
-      .of fun i j => ∑ m, HopfAlgebra.antipode R (x m j) ⊗ₜ[R] HopfAlgebra.antipode R (x i m)
-    have h1 : P * X = 1 := Matrix.ext fun i j => by
-      rw [Matrix.mul_apply, Matrix.one_apply]
-      simp only [P, X, Matrix.of_apply, ← Bialgebra.comul_mul]
+    have h1 : ∀ i j, ∑ k, Coalgebra.comul (R := R) (HopfAlgebra.antipode R (x i k)) * Coalgebra.comul (R := R) (x k j) =
+        if i = j then 1 else 0 := fun i j => by
+      simp only [← Bialgebra.comul_mul]
       rw [← map_sum, hS]
       split_ifs <;> simp
-    have h2 : X * Q = 1 := Matrix.ext fun i j => by
-      rw [Matrix.mul_apply, Matrix.one_apply]
-      simp only [X, Q, Matrix.of_apply, hc, Finset.sum_mul_sum, Algebra.TensorProduct.tmul_mul_tmul]
-      calc ∑ k, ∑ a, ∑ b, (x i a * HopfAlgebra.antipode R (x b j)) ⊗ₜ[R]
-              (x a k * HopfAlgebra.antipode R (x k b))
+    have h2 : ∀ i j, ∑ k, Coalgebra.comul (R := R) (x i k) *
+        ∑ m, HopfAlgebra.antipode R (x m j) ⊗ₜ[R] HopfAlgebra.antipode R (x k m) = if i = j then 1 else 0 := fun i j => by
+      simp only [hc, Finset.sum_mul_sum, Algebra.TensorProduct.tmul_mul_tmul]
+      calc ∑ k, ∑ a, ∑ b, (x i a * HopfAlgebra.antipode R (x b j)) ⊗ₜ[R] (x a k * HopfAlgebra.antipode R (x k b))
           = ∑ a, ∑ b, (x i a * HopfAlgebra.antipode R (x b j)) ⊗ₜ[R]
               ∑ k, x a k * HopfAlgebra.antipode R (x k b) := by
             simp only [TensorProduct.tmul_sum]
@@ -87,8 +90,7 @@ theorem comul_antipode_of_array {H : Type*} [Ring H] [HopfAlgebra R H] (x : Fin 
         _ = (∑ a, x i a * HopfAlgebra.antipode R (x a j)) ⊗ₜ[R] 1 := by
             rw [TensorProduct.sum_tmul]; simp [hS', TensorProduct.tmul_ite]
         _ = _ := by rw [hS']; split_ifs <;> simp [Algebra.TensorProduct.one_def]
-    have h3 : P = Q := left_inv_eq_right_inv h1 h2
-    have h := congrArg (fun M => M i j) h3
+    have h := array_inv_unique h1 h2 i j
     refine h.trans ?_
     rw [hc]
     simp only [map_sum]; rfl

@@ -10,7 +10,7 @@ functional `R` on `O_q(SL_n) ⊗ O_q(SL_n)`, multiplicative in the first slot an
 `y₁ x₁ R(x₂, y₂) = R(x₁, y₁) x₂ y₂`. On generators it is the crossing of `KoszulPair`:
 `R(x_ki, x_lj) = crossing q r i j l k`. So its comodules form a braided category.
 
-* `slotHom`: `x ↦ R(x, x_lj)` is an algebra map to matrices. The crossing matrices satisfy the FRT relations, and
+* `slotHom`: `x ↦ R(x, x_lj)` is an algebra map to the endomorphisms of `Rⁿ`. The crossing satisfies the FRT relations, and
   `r ^ n * q = 1` says that their quantum determinant is one.
 * `isFRT_slot`, `slot_det`: these functionals satisfy the FRT relations in the opposite convolution algebra, with
   quantum determinant one. Both sides are matrices of algebra maps, so generators are enough (`MulFam.intertwine`).
@@ -29,100 +29,175 @@ open MathlibExt.KoszulPair
 
 variable {R : Type*} [CommRing R] {n : ℕ} (q r : Rˣ)
 
-/-- The matrix of the crossing with the standard array: `(l, j) ↦ R(x_ki, x_lj)`. -/
-def crossMat (k i : Fin n) : Matrix (Fin n) (Fin n) R := Matrix.of fun l j => crossing q r i j l k
+/-! ### Endomorphisms of `Rⁿ` by their entries -/
 
-theorem crossMat_self (i : Fin n) : crossMat q r i i = Matrix.diagonal fun l => if l = i then (r * q : R) else r := by
-  ext l j
+section Entries
+
+/-- The endomorphism `e_j ↦ ∑ c_lj e_l`. -/
+def ofEntries (c : Fin n → Fin n → R) : Module.End R (Fin n → R) where
+  toFun v l := ∑ j, c l j * v j
+  map_add' v w := funext fun l => by simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+  map_smul' t v := funext fun l => by
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _
+
+/-- The coefficient of `e_l` in the image of `e_j`. -/
+def entry (l j : Fin n) : Module.End R (Fin n → R) →ₗ[R] R where
+  toFun f := f (Pi.single j 1) l
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+theorem entry_apply (l j : Fin n) (f : Module.End R (Fin n → R)) : entry l j f = f (Pi.single j 1) l := rfl
+
+theorem entry_ofEntries (c : Fin n → Fin n → R) (l j : Fin n) : entry l j (ofEntries c) = c l j := by
+  change ∑ m, c l m * (Pi.single j 1 : Fin n → R) m = _
+  rw [Finset.sum_eq_single j (fun m _ hm => by rw [Pi.single_eq_of_ne hm, mul_zero]) (by simp), Pi.single_eq_same, mul_one]
+
+theorem end_ext {f g : Module.End R (Fin n → R)} (h : ∀ l j, entry l j f = entry l j g) : f = g :=
+  (Pi.basisFun R (Fin n)).ext fun j => funext fun l => by rw [Pi.basisFun_apply]; exact h l j
+
+theorem entry_one (l j : Fin n) : entry l j (1 : Module.End R (Fin n → R)) = if l = j then 1 else 0 :=
+  Pi.single_apply _ _ _
+
+theorem entry_mul (l j : Fin n) (f g : Module.End R (Fin n → R)) :
+    entry l j (f * g) = ∑ m, entry l m f * entry m j g := by
+  have h : g (Pi.single j 1) = ∑ m, entry m j g • (Pi.single m 1 : Fin n → R) := by
+    conv_lhs => rw [← Finset.univ_sum_single (g (Pi.single j 1))]
+    exact Finset.sum_congr rfl fun m _ => by rw [← Pi.single_smul, smul_eq_mul, mul_one]; rfl
+  change f (g (Pi.single j 1)) l = _
+  rw [h, map_sum, Finset.sum_apply]
+  exact Finset.sum_congr rfl fun m _ => by rw [map_smul, Pi.smul_apply, smul_eq_mul, mul_comm]; rfl
+
+/-- The endomorphism `e_j ↦ d_j e_j`. -/
+def diagEnd (d : Fin n → R) : Module.End R (Fin n → R) := ofEntries fun l j => if l = j then d l else 0
+
+/-- The endomorphism `e_b ↦ c e_a`, zero on the other basis vectors. -/
+def unitEnd (a b : Fin n) (c : R) : Module.End R (Fin n → R) := ofEntries fun l j => if a = l ∧ b = j then c else 0
+
+theorem diagEnd_mul_diagEnd (d d' : Fin n → R) : diagEnd d * diagEnd d' = diagEnd fun l => d l * d' l :=
+  end_ext fun l j => by
+    rw [entry_mul]; simp only [diagEnd, entry_ofEntries]
+    rw [Finset.sum_eq_single l (fun m _ hm => by rw [ite_eq_right hm.symm, zero_mul]) (by simp), ite_eq_left rfl]
+    split_ifs <;> simp
+
+theorem diagEnd_one : diagEnd (fun _ => 1 : Fin n → R) = 1 :=
+  end_ext fun l j => by rw [diagEnd, entry_ofEntries, entry_one]
+
+theorem diagEnd_mul_unitEnd (d : Fin n → R) (a b : Fin n) (c : R) : diagEnd d * unitEnd a b c = unitEnd a b (d a * c) :=
+  end_ext fun l j => by
+    rw [entry_mul]; simp only [diagEnd, unitEnd, entry_ofEntries]
+    rw [Finset.sum_eq_single l (fun m _ hm => by rw [ite_eq_right hm.symm, zero_mul]) (by simp), ite_eq_left rfl]
+    split_ifs with h
+    · rw [h.1]
+    · rw [mul_zero]
+
+theorem unitEnd_mul_diagEnd (d : Fin n → R) (a b : Fin n) (c : R) : unitEnd a b c * diagEnd d = unitEnd a b (c * d b) :=
+  end_ext fun l j => by
+    rw [entry_mul]; simp only [diagEnd, unitEnd, entry_ofEntries]
+    rw [Finset.sum_eq_single j (fun m _ hm => by rw [ite_eq_right hm, mul_zero]) (by simp), ite_eq_left rfl]
+    split_ifs with h
+    · rw [h.2]
+    · rw [zero_mul]
+
+theorem unitEnd_mul_same (a b e : Fin n) (c c' : R) : unitEnd a b c * unitEnd b e c' = unitEnd a e (c * c') :=
+  end_ext fun l j => by
+    rw [entry_mul]; simp only [unitEnd, entry_ofEntries]
+    rw [Finset.sum_eq_single b (fun m _ hm => by rw [ite_eq_right fun h => hm h.2.symm, zero_mul]) (by simp)]
+    by_cases h1 : a = l <;> by_cases h2 : e = j <;> simp [h1, h2]
+
+theorem unitEnd_mul_of_ne {a b b' e : Fin n} (h : b ≠ b') (c c' : R) : unitEnd a b c * unitEnd b' e c' = 0 :=
+  end_ext fun l j => by
+    rw [entry_mul, map_zero]; simp only [unitEnd, entry_ofEntries]
+    refine Finset.sum_eq_zero fun m _ => ?_
+    by_cases hm : b = m
+    · rw [ite_eq_right fun h' : b' = m ∧ e = j => h (hm.trans h'.1.symm), mul_zero]
+    · rw [ite_eq_right fun h' : a = l ∧ b = m => hm h'.2, zero_mul]
+
+theorem smul_unitEnd (t : R) (a b : Fin n) (c : R) : t • unitEnd a b c = unitEnd a b (t * c) :=
+  end_ext fun l j => by
+    rw [map_smul]; simp only [unitEnd, entry_ofEntries]
+    split_ifs <;> simp
+
+@[simp] theorem unitEnd_zero (a b : Fin n) : unitEnd a b (0 : R) = 0 :=
+  end_ext fun l j => by rw [unitEnd, entry_ofEntries, map_zero, ite_self]
+
+end Entries
+
+/-- The crossing with a generator in the first slot, `e_j ↦ ∑ R(x_ki, x_lj) e_l`. -/
+def crossEnd (k i : Fin n) : Module.End R (Fin n → R) := ofEntries fun l j => crossing q r i j l k
+
+theorem crossEnd_self (i : Fin n) : crossEnd q r i i = diagEnd fun l => if l = i then (r * q : R) else r := by
+  refine end_ext fun l j => ?_
+  rw [crossEnd, diagEnd, entry_ofEntries, entry_ofEntries]
   rcases eq_or_ne l j with rfl | h
   · rcases eq_or_ne l i with rfl | h'
-    · simp [crossMat, crossing]
-    · simp [crossMat, crossing, h', h'.symm]
-  · rw [Matrix.diagonal_apply_ne _ h]
-    rcases eq_or_ne i j with rfl | h'
-    · simp [crossMat, crossing, h]
-    · simp [crossMat, crossing, h, h']
+    · simp [crossing]
+    · simp [crossing, h', h'.symm]
+  · rcases eq_or_ne i j with rfl | h'
+    · simp [crossing, h]
+    · simp [crossing, h, h']
 
 /-- The scale of the off-diagonal entries. -/
 def offScale (k i : Fin n) : R := if i < k then r * (q - (q⁻¹ : Rˣ)) else 0
 
 theorem offScale_eq_zero {k i : Fin n} (h : ¬ i < k) : offScale q r k i = 0 := ite_eq_right h
 
-theorem crossMat_ne {k i : Fin n} (h : k ≠ i) : crossMat q r k i = Matrix.single i k (offScale q r k i) := by
-  ext l j
-  rw [Matrix.single_apply]
-  simp only [crossMat, crossing, Matrix.of_apply, h, and_false, ite_false, zero_add, offScale]
+theorem crossEnd_ne {k i : Fin n} (h : k ≠ i) : crossEnd q r k i = unitEnd i k (offScale q r k i) := by
+  refine end_ext fun l j => ?_
+  rw [crossEnd, unitEnd, entry_ofEntries, entry_ofEntries]
+  simp only [crossing, h, and_false, ite_false, zero_add, offScale]
   by_cases h1 : l = i
   · by_cases h2 : k = j
     · subst h1 h2; simp
     · simp [h1, h2]
   · simp [h1, Ne.symm h1]
 
-section Single
-
-variable (d : Fin n → R) (a b : Fin n) (c : R)
-
-theorem diagonal_mul_single' : Matrix.diagonal d * Matrix.single a b c = Matrix.single a b (d a * c) := by
-  ext i j; rw [Matrix.diagonal_mul, Matrix.single_apply, Matrix.single_apply]
-  split_ifs with h
-  · rw [h.1]
-  · rw [mul_zero]
-
-theorem single_mul_diagonal' : Matrix.single a b c * Matrix.diagonal d = Matrix.single a b (c * d b) := by
-  ext i j; rw [Matrix.mul_diagonal, Matrix.single_apply, Matrix.single_apply]
-  split_ifs with h
-  · rw [h.2]
-  · rw [zero_mul]
-
-end Single
-
-/-- **The crossing matrices satisfy the FRT relations.** -/
-theorem isFRT_crossMat : IsFRT (R := R) (q := q) (crossMat (n := n) q r) where
+/-- **The crossing satisfies the FRT relations**, as an array of endomorphisms. -/
+theorem isFRT_crossEnd : IsFRT (R := R) (q := q) (crossEnd (n := n) q r) where
   row {i j l} h := by
     rcases eq_or_ne i j with rfl | hj
-    · rw [crossMat_ne q r h.ne, offScale_eq_zero q r h.not_gt]; simp
+    · rw [crossEnd_ne q r h.ne, offScale_eq_zero q r h.not_gt]; simp
     · rcases eq_or_ne i l with rfl | hl
-      · rw [crossMat_ne q r hj, crossMat_self, single_mul_diagonal', diagonal_mul_single', Matrix.smul_single]
+      · rw [crossEnd_ne q r hj, crossEnd_self, unitEnd_mul_diagEnd, diagEnd_mul_unitEnd, smul_unitEnd]
         congr 1; simp [hj.symm]; ring
-      · rw [crossMat_ne q r hj, crossMat_ne q r hl, Matrix.single_mul_single_of_ne _ _ _ _ hl,
-          Matrix.single_mul_single_of_ne _ _ _ _ hj, smul_zero]
+      · rw [crossEnd_ne q r hj, crossEnd_ne q r hl, unitEnd_mul_of_ne hl _ _,
+          unitEnd_mul_of_ne hj _ _, smul_zero]
   col {i k j} h := by
     rcases eq_or_ne i j with rfl | hi
-    · rw [crossMat_ne q r h.ne', crossMat_self, single_mul_diagonal', diagonal_mul_single', Matrix.smul_single]
+    · rw [crossEnd_ne q r h.ne', crossEnd_self, unitEnd_mul_diagEnd, diagEnd_mul_unitEnd, smul_unitEnd]
       congr 1; simp [h.ne']; ring
     · rcases eq_or_ne k j with rfl | hk
-      · rw [crossMat_ne q r h.ne, offScale_eq_zero q r h.not_gt]; simp
-      · rw [crossMat_ne q r hi, crossMat_ne q r hk, Matrix.single_mul_single_of_ne _ _ _ _ hi,
-          Matrix.single_mul_single_of_ne _ _ _ _ hk, smul_zero]
+      · rw [crossEnd_ne q r h.ne, offScale_eq_zero q r h.not_gt]; simp
+      · rw [crossEnd_ne q r hi, crossEnd_ne q r hk, unitEnd_mul_of_ne hi _ _,
+          unitEnd_mul_of_ne hk _ _, smul_zero]
   anti {i k j l} h h' := by
     rcases eq_or_ne i j with rfl | hi
-    · rw [crossMat_ne q r (h'.trans h).ne', crossMat_self, single_mul_diagonal', diagonal_mul_single']
+    · rw [crossEnd_ne q r (h'.trans h).ne', crossEnd_self, unitEnd_mul_diagEnd, diagEnd_mul_unitEnd]
       congr 1; simp [h'.ne, h.ne']; ring
     · by_cases hj : j < i
-      · rw [crossMat_ne q r hi, crossMat_ne q r (h'.trans (hj.trans h)).ne', Matrix.single_mul_single_of_ne _ _ _ _
-          (h'.trans hj).ne', Matrix.single_mul_single_of_ne _ _ _ _ (hj.trans h).ne']
-      · rw [crossMat_ne q r hi, offScale_eq_zero q r hj]; simp
+      · rw [crossEnd_ne q r hi, crossEnd_ne q r (h'.trans (hj.trans h)).ne', unitEnd_mul_of_ne (h'.trans hj).ne' _ _, unitEnd_mul_of_ne (hj.trans h).ne' _ _]
+      · rw [crossEnd_ne q r hi, offScale_eq_zero q r hj]; simp
   diag {i k j l} h h' := by
     rcases eq_or_ne i j with rfl | hi
-    · rw [crossMat_ne q r h'.ne, offScale_eq_zero q r h'.not_gt]
+    · rw [crossEnd_ne q r h'.ne, offScale_eq_zero q r h'.not_gt]
       rcases eq_or_ne k l with rfl | hk
-      · rw [crossMat_self, crossMat_self, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+      · rw [crossEnd_self, crossEnd_self, diagEnd_mul_diagEnd, diagEnd_mul_diagEnd]
         simp [mul_comm]
-      · rw [crossMat_ne q r hk, crossMat_self, single_mul_diagonal', diagonal_mul_single']
+      · rw [crossEnd_ne q r hk, crossEnd_self, unitEnd_mul_diagEnd, diagEnd_mul_unitEnd]
         simp [h'.ne', h.ne', mul_comm]
     · rcases eq_or_ne k l with rfl | hk
-      · rw [crossMat_ne q r h.ne, offScale_eq_zero q r h.not_gt, crossMat_ne q r hi, crossMat_self, single_mul_diagonal',
-          diagonal_mul_single']
+      · rw [crossEnd_ne q r h.ne, offScale_eq_zero q r h.not_gt, crossEnd_ne q r hi, crossEnd_self, unitEnd_mul_diagEnd,
+          diagEnd_mul_unitEnd]
         simp [h'.ne, h.ne, mul_comm]
       · by_cases hj : j < i
-        · rw [crossMat_ne q r hi, crossMat_ne q r hk, Matrix.single_mul_single_of_ne _ _ _ _ (hj.trans h).ne', zero_add]
+        · rw [crossEnd_ne q r hi, crossEnd_ne q r hk, unitEnd_mul_of_ne (hj.trans h).ne' _ _, zero_add]
           rcases eq_or_ne i l with rfl | hl
-          · rw [crossMat_ne q r (hj.trans h).ne', crossMat_self, Matrix.single_mul_single_same, diagonal_mul_single',
-              Matrix.smul_single]
+          · rw [crossEnd_ne q r (hj.trans h).ne', crossEnd_self, unitEnd_mul_same, diagEnd_mul_unitEnd,
+              smul_unitEnd]
             congr 1; simp [offScale, hj, h, hj.trans h, hj.ne]; ring
-          · rw [Matrix.single_mul_single_of_ne _ _ _ _ hl, crossMat_ne q r hl, crossMat_ne q r (hj.trans h).ne',
-              Matrix.single_mul_single_of_ne _ _ _ _ hi, smul_zero]
-        · rw [crossMat_ne q r hi, offScale_eq_zero q r hj, crossMat_ne q r (fun e => hj (e ▸ h') : i ≠ l),
+          · rw [unitEnd_mul_of_ne hl _ _, crossEnd_ne q r hl, crossEnd_ne q r (hj.trans h).ne',
+              unitEnd_mul_of_ne hi _ _, smul_zero]
+        · rw [crossEnd_ne q r hi, offScale_eq_zero q r hj, crossEnd_ne q r (fun e => hj (e ▸ h') : i ≠ l),
             offScale_eq_zero q r fun e => hj (h'.trans e)]
           simp
 
@@ -150,15 +225,15 @@ theorem det_of_lower {B : Type*} [Ring B] [Algebra R B] (y : Fin n → Fin n →
     rw [List.prod_eq_zero h0, smul_zero]
   · simp
 
-theorem crossMat_det (hr : (r : R) ^ n * q = 1) : minor q (crossMat (n := n) q r) Finset.univ Finset.univ = 1 := by
-  rw [det_of_lower q _ fun k i h => by rw [crossMat_ne q r h.ne, offScale_eq_zero q r h.not_gt, Matrix.single_zero]]
-  simp only [crossMat_self]
-  have h : ∀ (m : ℕ) (d : Fin m → Fin n → R), (List.ofFn fun i => Matrix.diagonal (d i)).prod =
-      Matrix.diagonal fun l => ∏ i, d i l := fun m d => by
+theorem crossEnd_det (hr : (r : R) ^ n * q = 1) : minor q (crossEnd (n := n) q r) Finset.univ Finset.univ = 1 := by
+  rw [det_of_lower q _ fun k i h => by rw [crossEnd_ne q r h.ne, offScale_eq_zero q r h.not_gt, unitEnd_zero]]
+  simp only [crossEnd_self]
+  have h : ∀ (m : ℕ) (d : Fin m → Fin n → R), (List.ofFn fun i => diagEnd (d i)).prod =
+      diagEnd fun l => ∏ i, d i l := fun m d => by
     induction m with
-    | zero => simp
-    | succ m ih => rw [List.ofFn_succ, List.prod_cons, ih, Matrix.diagonal_mul_diagonal]; simp [Fin.prod_univ_succ]
-  rw [h, ← Matrix.diagonal_one]
+    | zero => simp [diagEnd_one]
+    | succ m ih => rw [List.ofFn_succ, List.prod_cons, ih, diagEnd_mul_diagEnd]; simp [Fin.prod_univ_succ]
+  rw [h, ← diagEnd_one]
   congr 1
   funext l
   have h1 : ∀ i : Fin n, (if l = i then (r * q : R) else r) = r * if l = i then (q : R) else 1 := fun i => by
@@ -174,11 +249,11 @@ theorem lift_qdet {B : Type*} [Ring B] [Algebra R B] {y : Fin n → Fin n → B}
   rw [map_smul, map_list_prod, List.map_ofFn]
   simp only [Function.comp_def, lift_x]
 
-/-- **The first slot of the crossing form**: `x ↦ R(x, x_lj)`, an algebra map to matrices. -/
-noncomputable def slotHom (hr : (r : R) ^ n * q = 1) : OqSL R q n →ₐ[R] Matrix (Fin n) (Fin n) R :=
-  slLift (lift _ (isFRT_crossMat q r)) ((lift_qdet q _).trans (crossMat_det q r hr))
+/-- **The first slot of the crossing form**: `x ↦ R(x, x_lj)`, an algebra map to the endomorphisms of `Rⁿ`. -/
+noncomputable def slotHom (hr : (r : R) ^ n * q = 1) : OqSL R q n →ₐ[R] Module.End R (Fin n → R) :=
+  slLift (lift _ (isFRT_crossEnd q r)) ((lift_qdet q _).trans (crossEnd_det q r hr))
 
-theorem slotHom_slx (hr : (r : R) ^ n * q = 1) (k i : Fin n) : slotHom q r hr (slx R q n k i) = crossMat q r k i := by
+theorem slotHom_slx (hr : (r : R) ^ n * q = 1) (k i : Fin n) : slotHom q r hr (slx R q n k i) = crossEnd q r k i := by
   rw [slotHom, slx, slLift_toSL, lift_x]
 
 /-! ### Multiplicative families of functionals -/
@@ -260,16 +335,16 @@ variable (hr : (r : R) ^ n * q = 1)
 
 /-- The functional `x ↦ R(x, x_lj)`. -/
 noncomputable def slot (l j : Fin n) : Functional R (OqSL R q n) :=
-  Convolution.of (Matrix.entryLinearMap R R l j ∘ₗ (slotHom q r hr).toLinearMap)
+  Convolution.of (entry l j ∘ₗ (slotHom q r hr).toLinearMap)
 
-theorem slot_apply (l j : Fin n) (x : OqSL R q n) : slot q r hr l j x = slotHom q r hr x l j := rfl
+theorem slot_apply (l j : Fin n) (x : OqSL R q n) : slot q r hr l j x = entry l j (slotHom q r hr x) := rfl
 
 theorem slot_slx (l j k i : Fin n) : slot q r hr l j (slx R q n k i) = crossing q r i j l k := by
-  rw [slot_apply, slotHom_slx]; rfl
+  rw [slot_apply, slotHom_slx, crossEnd, entry_ofEntries]
 
 theorem mulFam_slot : MulFam (slot q r hr) where
-  one a b := by rw [slot_apply, map_one, Matrix.one_apply]
-  mul a b x y := by rw [slot_apply, map_mul, Matrix.mul_apply]; rfl
+  one a b := by rw [slot_apply, map_one, entry_one]
+  mul a b x y := by rw [slot_apply, map_mul, entry_mul]; rfl
 
 theorem conv_slx (u v : Functional R (OqSL R q n)) (k i : Fin n) :
     (u * v) (slx R q n k i) = ∑ m, u (slx R q n k m) * v (slx R q n m i) := by
@@ -277,24 +352,31 @@ theorem conv_slx (u v : Functional R (OqSL R q n)) (k i : Fin n) :
   simp only [map_sum]
   rfl
 
-/-- The values of a functional on the generators. -/
-noncomputable def genHom : (Functional R (OqSL R q n))ᵐᵒᵖ →ₐ[R] Matrix (Fin n) (Fin n) R :=
-  AlgHom.ofLinearMap
-    { toFun := fun u => Matrix.of fun i k => unop u (slx R q n k i)
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-    (by
-      refine Matrix.ext fun i k => ?_
+/-- The values of a functional on the generators, as a linear map. -/
+noncomputable def genLin : (Functional R (OqSL R q n))ᵐᵒᵖ →ₗ[R] Module.End R (Fin n → R) where
+  toFun u := ofEntries fun i k => unop u (slx R q n k i)
+  map_add' u v := end_ext fun i k => by rw [map_add]; simp only [entry_ofEntries]; rfl
+  map_smul' c u := end_ext fun i k => by rw [map_smul]; simp only [entry_ofEntries]; rfl
+
+theorem entry_genLin (u : (Functional R (OqSL R q n))ᵐᵒᵖ) (i k : Fin n) :
+    entry i k (genLin q u) = unop u (slx R q n k i) := entry_ofEntries _ _ _
+
+/-- The values of a functional on the generators, an algebra map to the endomorphisms of `Rⁿ`. -/
+noncomputable def genHom : (Functional R (OqSL R q n))ᵐᵒᵖ →ₐ[R] Module.End R (Fin n → R) :=
+  AlgHom.ofLinearMap (genLin q)
+    (end_ext fun i k => by
+      rw [entry_genLin, entry_one]
       change Coalgebra.counit (R := R) (slx R q n k i) = _
-      rw [sl_counit_x, Matrix.one_apply]; simp [eq_comm])
-    (fun u v => by
-      refine Matrix.ext fun i k => ?_
-      change (unop v * unop u) (slx R q n k i) = ∑ m, unop u (slx R q n m i) * unop v (slx R q n k m)
+      rw [sl_counit_x]; simp [eq_comm])
+    (fun u v => end_ext fun i k => by
+      rw [entry_mul]
+      simp only [entry_genLin]
+      change (unop v * unop u) (slx R q n k i) = _
       rw [conv_slx]
       exact Finset.sum_congr rfl fun _ _ => mul_comm _ _)
 
 theorem genHom_apply (u : (Functional R (OqSL R q n))ᵐᵒᵖ) (i k : Fin n) :
-    genHom q u i k = unop u (slx R q n k i) := rfl
+    entry i k (genHom q u) = unop u (slx R q n k i) := entry_genLin q u i k
 
 theorem crossing_symm (i j a b : Fin n) : crossing q r i j a b = crossing q r a b i j := by
   have e1 : (a = j ∧ b = i) ↔ (i = b ∧ j = a) := by rw [and_comm, eq_comm, @eq_comm _ a]
@@ -305,8 +387,10 @@ theorem crossing_symm (i j a b : Fin n) : crossing q r i j a b = crossing q r a 
   congr 1
   split_ifs with h h1 h2 h2 <;> first | rfl | (exfalso; omega)
 
-theorem genHom_slot (l j : Fin n) : genHom q (op (slot q r hr l j)) = crossMat q r j l :=
-  Matrix.ext fun i k => (slot_slx q r hr l j k i).trans (crossing_symm q r _ _ _ _)
+theorem genHom_slot (l j : Fin n) : genHom q (op (slot q r hr l j)) = crossEnd q r j l :=
+  end_ext fun i k => by
+    rw [genHom_apply, crossEnd, entry_ofEntries]
+    exact (slot_slx q r hr l j k i).trans (crossing_symm q r _ _ _ _)
 
 /-- **The functionals of the second slot satisfy the FRT relations**, in the opposite algebra. -/
 theorem isFRT_slot : IsFRT (R := R) (q := q) fun l j => op (slot q r hr l j) := by
@@ -327,8 +411,9 @@ theorem isFRT_slot : IsFRT (R := R) (q := q) fun l j => op (slot q r hr l j) := 
     ((mulFam_slot q r hr).conv (mulFam_slot q r hr)) T (adjoin_slx R q n) (by
       rintro _ ⟨⟨c, d⟩, rfl⟩ ⟨k, i⟩ ⟨l, j⟩
       rw [hT1, hT2]
-      have h1 := congrFun (congrFun ((isFRT_iff _).1 (isFRT_crossMat (n := n) q r).transpose i k j l) d) c
+      have h1 := congrArg (entry d c) ((isFRT_iff _).1 (isFRT_crossEnd (n := n) q r).transpose i k j l)
       simp only [← genHom_slot q r hr, ← map_mul, ← map_smul, ← map_add] at h1
+      rw [genHom_apply, genHom_apply] at h1
       exact h1.symm) x (k, i) (l, j)
   refine unop_injective (Convolution.ext fun x => ?_)
   have h2 := h x
@@ -381,18 +466,18 @@ theorem slot_det : minor q (fun l j => op (slot q r hr l j)) Finset.univ Finset.
   have h := (mulFam_slotWord q r hr n).intertwine hc
     (fun w _ => MathlibExt.RegularRank.quantumForm (fun _ _ => q) (List.ofFn w)) (adjoin_slx R q n) (by
       rintro _ ⟨⟨c, d⟩, rfl⟩ v -
-      have h1 := congrFun (congrFun (sum_quantumForm_row (isFRT_crossMat (n := n) q r).transpose
-        ((minor_transpose (isFRT_crossMat q r) _ _).trans (crossMat_det q r hr)) v) d) c
+      have h1 := congrArg (entry d c) (sum_quantumForm_row (isFRT_crossEnd (n := n) q r).transpose
+        ((minor_transpose (isFRT_crossEnd q r) _ _).trans (crossEnd_det q r hr)) v)
       simp only [← genHom_slot q r hr] at h1
       have h2 : ∀ w : Fin n → Fin n, (List.ofFn fun i => genHom q (op (slot q r hr (v i) (w i)))).prod =
           genHom q (op (slotWord q r hr n v w)) := fun w => by
         rw [slotWord, op_unop, map_list_prod, List.map_ofFn]; rfl
-      simp only [h2, Matrix.sum_apply, Matrix.smul_apply, genHom_apply, smul_eq_mul, unop_op] at h1
+      simp only [h2, map_sum, map_smul, genHom_apply, entry_one, smul_eq_mul, unop_op] at h1
       rw [Fintype.sum_unique (fun _ : Unit => _)]
       refine (Finset.sum_congr rfl fun w _ => mul_comm _ _).trans (h1.trans ?_)
       congr 1
       change _ = Coalgebra.counit (R := R) (slx R q n c d)
-      rw [sl_counit_x, Matrix.one_apply]; simp [eq_comm]) x id ()
+      rw [sl_counit_x]; simp [eq_comm]) x id ()
   rw [Fintype.sum_unique (fun _ : Unit => _)] at h
   have h3 : MathlibExt.RegularRank.quantumForm (fun _ _ => q) (List.ofFn (id : Fin n → Fin n)) = (1 : R) := by
     rw [MathlibExt.RegularRank.quantumForm_ofFn, ite_eq_left Function.injective_id, Finset.filter_false_of_mem,
