@@ -1,4 +1,4 @@
-*Let $\Lambda$ be the face-centred cubic lattice, the points of $\mathbb{Z}^3$ with even coordinate sum. Let $S$ be a set of points of space, any two of them at squared distance at least $2$, and say that two points touch when their squared distance is $2$. Suppose that*
+*Let $\Lambda$ be the face-centred cubic lattice, the index-$2$ sublattice of $\mathbb{Z}^3$ of integer triples with even sum. Let $S$ be a set of points of space, any two of them at squared distance at least $2$, and say that two points touch when their squared distance is $2$. Suppose that*
 
 - *every contact is matched by the opposite one: if $u, v \in S$ touch, then $2u - v \in S$;*
 - *any two points of $S$ are joined by a chain of contacts;*

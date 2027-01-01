@@ -114,14 +114,14 @@ def main() -> int:
           f"   vanishes: {root_D_is_golden}")
     print(f"  its root instead              = {mp.nstr(root_D, 20)}")
     print(f"  displacement from 1/phi^2     = {mp.nstr(root_D - q_golden, 8)}"
-          f"   ({float((root_D - q_golden) / q_golden) * 100:+.1f}% of the C value)")
+          f"   ({mp.nstr((root_D - q_golden) / q_golden * 100, 4)}% of the C value)")
 
     # At the substrate anchor: does the STABILITY VERDICT move, or only the number?
     c_at_q0, d_at_q0 = p77_published(Q0), z_D(Q0) + d_pp(Q0)
     print(f"\n  at q0 = {mp.nstr(Q0, 20)}")
     print(f"    published (C frame)  = {mp.nstr(c_at_q0, 12)}   positive: {c_at_q0 > 0}")
     print(f"    same recipe, z_D     = {mp.nstr(d_at_q0, 12)}   positive: {d_at_q0 > 0}")
-    print(f"    gap                  = {float((d_at_q0 - c_at_q0) / c_at_q0) * 100:+.1f}%"
+    print(f"    gap                  = {mp.nstr((d_at_q0 - c_at_q0) / c_at_q0 * 100, 4)}%"
           f"  — the VERDICT survives, the NUMBER and the THRESHOLD do not")
 
     gates_ok = recon_C and root_C_is_golden and not root_D_is_golden

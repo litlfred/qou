@@ -538,6 +538,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-foundations/quantum-universes/monoidal-justification.md:3-5 still states 'is the grammar of any physical system possessing inputs and outputs' and 'The category of superselection sectors is automatically rigid braided monoidal' without stating the DHR hypotheses (4D Minkowski, Haag duality, finite statistics).",
         "notes": "Cold re-review (qou-vstf Batch 11): unqualified universal/DHR force-claims remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "8c1e9718c6ae",
+          "ts": "cf2de759b551"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Replaced unqualified universal/DHR force-claims ('forces a monoidal category', 'automatically rigid braided monoidal', 'Locality and covariance force') with scoped DHR motivation."
       }
     ],
     "trap-nonspeakable": [

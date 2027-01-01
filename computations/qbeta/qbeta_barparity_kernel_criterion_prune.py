@@ -140,10 +140,10 @@ def main() -> int:
     w.add_data("bar_even_F_law", "c_k(q^-1) = q^(-2k) c_k(q)")
     w.add_data("candidates", results)
     w.add_data("any_candidate_satisfies", bool(any_pass))
-    w.add_assertion("b_is_bar_even", float(bsq_parity == "even"), 1.0,
+    w.add_assertion("b_is_bar_even", 1.0 if bsq_parity == "even" else 0.0, 1.0,
                     source="b²=(q⁴+q²+1)/(q²+1)²: function of h² (h bar-odd) ⇒ bar-even")
     w.add_assertion("no_documented_ck_satisfies_bar_even_law",
-                    float(not any_pass), 1.0,
+                    1.0 if not any_pass else 0.0, 1.0,
                     source="c₂=-1, c₃=-2-ℏ², c₃=J_Hopf all violate the (unsigned) law")
     w.save(extra={
         "q0Anchor": "independent",

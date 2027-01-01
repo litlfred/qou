@@ -48,6 +48,8 @@ export default chapter({
         "witness-8be",
         "witness-12c",
         "witness-computation-method",
+        "general-tower-clifford-bott-and-anomaly-parity-comparison",
+        "koszul-uv-cutoff-and-all-six-unwanted-terms-comparison",
       ],
     }),
     section({

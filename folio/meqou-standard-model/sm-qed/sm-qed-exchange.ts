@@ -4,7 +4,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-qed-exchange",
   title: "The photon",
-  cites: ["klute2020-mit-8701", "tong-sm-lectures"],
+  cites: ["klute2020-mit-8701", "tong-sm-lectures", "pdg2024"],
   authorNotes: [
     {
       kind: "status",

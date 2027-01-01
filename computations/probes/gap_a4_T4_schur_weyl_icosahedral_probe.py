@@ -435,33 +435,33 @@ def main() -> int:
     a4_class_total = sum(A4_CLASS_SIZES)
     w.add_assertion(
         "A4_class_sizes_sum_to_group_order",
-        computed=float(a4_class_total),
+        computed=a4_class_total + 0.0,
         expected=12.0,
-        tolerance=1e-10,
+        tolerance="1e-10",
         source="Σ |C| over A_4 conjugacy classes = |A_4| = 12."
     )
     a5_class_total = sum(A5_CLASS_SIZES)
     w.add_assertion(
         "A5_class_sizes_sum_to_group_order",
-        computed=float(a5_class_total),
+        computed=a5_class_total + 0.0,
         expected=60.0,
-        tolerance=1e-10,
+        tolerance="1e-10",
         source="Σ |C| over A_5 conjugacy classes = |A_5| = 60."
     )
     sum_sq_a4 = sum(d * d for d in A4_DIMS)
     w.add_assertion(
         "A4_sum_squares_equals_group_order",
-        computed=float(sum_sq_a4),
+        computed=sum_sq_a4 + 0.0,
         expected=12.0,
-        tolerance=1e-10,
+        tolerance="1e-10",
         source="Σ (dim_irrep)² = |A_4| = 12 (Burnside)."
     )
     sum_sq_a5 = sum(d * d for d in A5_DIMS)
     w.add_assertion(
         "A5_sum_squares_equals_group_order",
-        computed=float(sum_sq_a5),
+        computed=sum_sq_a5 + 0.0,
         expected=60.0,
-        tolerance=1e-10,
+        tolerance="1e-10",
         source="Σ (dim_irrep)² = |A_5| = 60 (Burnside)."
     )
 

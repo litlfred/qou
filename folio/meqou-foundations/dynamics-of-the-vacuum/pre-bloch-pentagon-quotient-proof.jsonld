@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-pre-bloch-pentagon-quotient",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pre-bloch-pentagon-quotient",
+  "kind": "proof",
+  "text": "pre-bloch-pentagon-quotient-proof.md",
+  "provenance": "authored"
+}

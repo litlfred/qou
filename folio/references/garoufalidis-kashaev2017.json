@@ -30,6 +30,13 @@
   "library": {
     "docId": "arxiv-1304.2705v1",
     "dir": "library/arxiv-1304.2705v1",
-    "stage": "candidates"
+    "pdf": "library/arxiv-1304.2705v1/1304.2705v1.pdf",
+    "stage": "candidates",
+    "pages": 16,
+    "sections": 14,
+    "arxiv": "1304.2705v1",
+    "alternates": [
+      "stateintegralsqseries"
+    ]
   }
 }

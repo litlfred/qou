@@ -1,4 +1,4 @@
-**Proof — bar-eigenspace argument**
+**Heuristic bar-eigenspace argument**
 
 **Step 1 (which involution transposes $\lambda$).** The bar involution does
 **not** transpose cells. It fixes every central primitive idempotent:
@@ -30,12 +30,12 @@ realization functor $\tau_{\mathrm{arch}}$
 ([Archimedean realization functor $\mathcal{R}_{\mathrm{top}}$](#def:archimedean-realization-functor)),
 the bar involution acts on the period side by:
 
-- **Hyperbolic volume**: $\mathrm{Vol}(K) = \mathrm{Vol}(\overline{K})$
- — bar-INVARIANT (orientation-reversal preserves the metric).
+- **Hyperbolic volume**: $\mathrm{Vol}(K) = \mathrm{Vol}(\overline{K})$,
+ bar-invariant (orientation-reversal preserves the metric).
  Lives in $\mathcal{P}_2^+$ (real, bar-fixed).
 - **Chern–Simons**: $\mathrm{CS}(K) = -\mathrm{CS}(\overline{K})$ mod
- $\pi^2 \mathbb{Z}$ — bar-ANTI-INVARIANT ([CS picks up the
- orientation sign](#meqou-annexes:prop:chern-simons-orientation)). Lives in $\mathcal{P}_2^-$: the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#meqou-annexes:thm:complex-volume-finite-volume).
+ $\pi^2 \mathbb{Z}$, bar-anti-invariant ([CS picks up the
+ orientation sign](#meqou-geometry-and-mass:prop:hyperbolic-cs-orientation-sign)). Lives in $\mathcal{P}_2^-$: the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume).
 
 Both bar-types occur at depth 2, so the depth of a period does not fix its
 sign. For odd depth the argument below assumes (H-parity), that every
@@ -44,7 +44,7 @@ depth-3 period is bar-anti-fixed; no knot invariant is offered as an example.
 **Step 3 (pairing analysis).**
 
 *Self-conjugate case $\lambda = \lambda'$.* $\#(e_\lambda) =
-e_\lambda$ — the cell is $\#$-fixed. Pairing with a depth-$n$ grouplike
+e_\lambda$, so the cell is $\#$-fixed. Pairing with a depth-$n$ grouplike
 $g \in G^{(n)}(\mathcal{H}_q)$ under Markov trace yields a value in
 the bar-fixed component of $\mathcal{P}_n / \mathcal{P}_{n - 1}$:
 
@@ -55,17 +55,17 @@ the bar-fixed component of $\mathcal{P}_n / \mathcal{P}_{n - 1}$:
 So bar-fixed cell $\Rightarrow$ $d_{\mathrm{II}}(\lambda) = 2$.
 
 *Chiral pair case $\lambda \neq \lambda'$.* $\#(e_\lambda) =
-e_{\lambda'}$ — $\#$ swaps the two cells, so $e_\lambda$ itself is not an
+e_{\lambda'}$, so $\#$ swaps the two cells and $e_\lambda$ itself is not an
 eigenvector: it is the sum of its symmetric and antisymmetric parts below,
 both nonzero. The bar-eigenspaces of the
 direct sum $e_\lambda + e_{\lambda'}$ decompose as:
 
-- Bar-symmetric: $(e_\lambda + e_{\lambda'})/2$ — pairs with bar-fixed
+- Bar-symmetric: $(e_\lambda + e_{\lambda'})/2$, pairing with bar-fixed
  periods, such as the volume.
-- Bar-antisymmetric: $(e_\lambda - e_{\lambda'})/2$ — pairs with
+- Bar-antisymmetric: $(e_\lambda - e_{\lambda'})/2$, pairing with
  bar-anti-fixed periods, if the matching holds.
 
-The bar-symmetric part pairs by definition with depth-2 of a chiral knot
+Under the assumed pairing matching, the bar-symmetric part pairs with depth-$2$ bar-fixed periods of a chiral knot
 (volume can be non-zero, but in the chiral pair the antisymmetric
 content carries the orientation-dependent signature). The
 bar-antisymmetric part is the natural pairing partner of
@@ -86,7 +86,7 @@ components, but not the non-vanishing that the values $2$ and $3$ require.
 Assigning a single depth to a chiral cell is not forced, because $e_\lambda$
 carries both a symmetric and an antisymmetric part.
 
-**Generality of the proof**
+**Scope of the heuristic**
 
 The argument is *structural*, not case-by-case:
 

@@ -2,7 +2,7 @@
 
 *(i) The pullback $\eta \mapsto q^*\eta$ is a linear bijection from the holomorphic differentials of $X/H$ onto the holomorphic differentials $\omega$ of $X$ with $h^*\omega = \omega$ for all $h \in H$. So the invariant differentials have dimension $g(X/H)$.*
 
-*Now let $X$ be a surface of [Bring's curve](#rem:brings-curve), on which $S_5$ permutes the coordinates.*
+*Now let $X$ be a surface of [Bring's curve](#rem:brings-curve), on which $S_5$ permutes the five homogeneous generators.*
 
 *(ii) For every subgroup $H$ of $S_5$, with $\operatorname{fix}(\pi)$ the number of symbols that $\pi$ fixes,*
 $$

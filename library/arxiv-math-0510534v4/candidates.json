@@ -1,0 +1,70 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0510534v4",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "sha256": "0497642766edfad4cf9d13abd4b26124b48a2be6790f545b70a5dcfe6281bfe0",
+  "file": "arxiv-math-0510534v4.pdf"
+ },
+ "provenance": {
+  "title": "Finite type invariants and Milnor invariants for Brunnian links",
+  "authors": "Kazuo Habiro and Jean-Baptiste Meilhan",
+  "arxiv": {
+   "id": "math/0510534",
+   "version": "4",
+   "primary_class": "math.GT",
+   "stamp_date": "4 Apr 2007"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (arXiv assumed licence, arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-q64u, 2026-12-31.",
+ "summary": {
+  "candidates": 2,
+  "by_kind": {
+   "theorem": 2
+  },
+  "formalization_candidates": 2
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.1",
+   "name": null,
+   "statement": "Restates Habiro (arXiv:math/0510460, Theorems 2 and 3): an (n+1)-component Brunnian link in a connected, oriented 3-manifold is C_n-equivalent to the unlink U, and for n >= 2 the difference L - U lies in J_{2n}(n+1).",
+   "section_file": null,
+   "section_title": "§1",
+   "pages": [
+    2
+   ],
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "See arxiv-math-0510460v1, Theorems 2 and 3; bean qou-q64u.",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.2",
+   "name": null,
+   "statement": "For a Z-valued Goussarov-Vassiliev invariant f of degree 2n there are integers f_{s,s'} indexed by pairs of permutations in S_{n-1} such that, for every (n+1)-component Brunnian link L in the 3-sphere, f(L) - f(U) is the sum of f_{s,s'} times the product of the two Milnor invariants of length n+1 attached to s and s'.",
+   "section_file": null,
+   "section_title": "§1",
+   "pages": [
+    2
+   ],
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Target of bean qou-q64u, stage S7. Not formalised. The class field `BrunnianVassilievBridge.muBar_realized` (separation by exactly ±1) is not this statement; see the audit §2.",
+   "route_to": null,
+   "added_by_hand": true,
+   "fair_use": "agent paraphrase locating a result; no text from the source beyond a sentence; read the source for the full statement"
+  }
+ ]
+}

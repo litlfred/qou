@@ -4,7 +4,7 @@ b_N (q - q_i) = a - a_i, \qquad
 b_{N-1} (q - q_i) = a q_i - a_i q, \qquad
 b_2 (q - q_i) = q^2 - q_i^2.
 $$
-Suppose further that a fundamental object $V$ has tensor-square channel quantum dimensions $d_S, d_L \in R$ satisfying $d_S + d_L = b_N^2$, $d_L b_2 = b_N b_{N-1}$, and the categorical exterior-unit condition $d_L = 1$ of [quantum observable universe](#def:quantum-observable-universe), while an $H_3(q)$ Markov trace with Ocneanu parameter $z \in R$ and Wedderburn weights $y_3, y_{2,1}, y_{1^3} \in R$ satisfies
+Suppose further that a fundamental object $V$ has tensor-square channel quantum dimensions $d_S, d_L \in R$ satisfying $d_S + d_L = b_N^2$, $d_L b_2 = b_N b_{N-1}$, and the categorical exterior-unit condition $d_L = 1$ of a [fundamental object](#def:fundamental-object), while an $H_3(q)$ Markov trace with Ocneanu parameter $z \in R$ and Wedderburn weights $y_3, y_{2,1}, y_{1^3} \in R$ satisfies
 $$
 z b_N^2 = q d_S - q_i d_L, \qquad
 y_3 + 2 y_{2,1} + y_{1^3} = 1, \qquad
@@ -25,7 +25,7 @@ Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\ma
    (q + q_i)^2 y_{2,1} = 1.
    $$
 
-2. **Aether coend polynomial growth forces $n = 2$, the [channel ranks](#thm:channel-ranks) $3$ and $1$, and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):** Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to [polynomial growth](#conj:fibre-polynomial-growth) on $d_k$, which the [continuum axiom](#def:quantum-observable-universe) (axiom N0) implies, and forces ([classical specialization and polynomial growth](#prop:transcription-fibre-rank-two)) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
+2. **Aether coend polynomial growth forces $n = 2$, the [channel ranks](#thm:channel-ranks) $3$ and $1$, and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):** Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to [polynomial growth](#conj:fibre-polynomial-growth) on $d_k$, which the [continuum axiom](#def:fundamental-object) (axiom N0) implies, and forces ([classical specialization and polynomial growth](#prop:transcription-fibre-rank-two)) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
    $$
    n = 2, \qquad
    \binom{n}{2} = 1, \qquad

@@ -39,6 +39,23 @@
         },
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "notes": "Fresh referee 2026-12-25: existence + spectrum under non-zero-divisor match; item 3 is qintOf_sq_injective. Nit: distinct lambda_k needs c non-zero-divisor."
+      },
+      {
+        "field_hash": {
+          "md": "028cc33c36ac",
+          "ts": "3968316fbb8f",
+          "lean": "442af9d0826f",
+          "lean_statement": "46f97c26f5c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

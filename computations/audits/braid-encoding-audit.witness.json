@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T19:09:14.399509+00:00",
-  "commitSha": "af99f7885d6771de71c1f0c2f6a62997de24d9f8",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:40:23.047262+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "axiomatic content block tracks the phase-1.6 closed form",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 149,
+  "durationMs": 167,
   "computation": "braid-encoding-audit",
   "scriptFile": "braid_encoding_audit.py",
-  "scriptHash": "fc2232739622",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "eeec03885277",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1249,8 +1249,8 @@
     "upstream_witness_hashes": [
       {
         "path": "option-b-proton-mass-full-chain.witness.json",
-        "sha256": "aed217c0a41de61296df00210320edc20bba2dcf4f764a62d975c598c4375fd8",
-        "size_bytes": 18429,
+        "sha256": "18698e98e77c8f75cbe3d36c60a36d501bbd7bb7cec08f9e89d6d807aa9c4c96",
+        "size_bytes": 18419,
         "commitSha": "e863b5b3232fbcfa383341a126606ba761205330",
         "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
         "computedAt": "2026-12-15T15:02:50.450753+00:00"
