@@ -1368,7 +1368,7 @@
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ],
       "declared": [],
       "effective": [
@@ -1391,7 +1391,7 @@
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ]
     },
     "prose:chapter-overview": {
