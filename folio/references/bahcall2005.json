@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bahcall2005",
+  "type": "article-journal",
+  "title": "New Solar Opacities, Abundances, Helioseismology, and Neutrino Fluxes",
+  "author": [
+    {
+      "family": "Bahcall",
+      "given": "John N."
+    },
+    {
+      "family": "Serenelli",
+      "given": "Aldo M."
+    },
+    {
+      "family": "Basu",
+      "given": "Sarbani"
+    }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "621",
+  "issue": "1",
+  "page": "L85-L88",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1086/428929",
+  "note": "Checked against Crossref (doi:10.1086/428929) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

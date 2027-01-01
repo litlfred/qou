@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid",
-    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-five-two-braid"
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/coloured-jones-five-two-braid",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/coloured-jones-five-two-braid"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "f9131eeec25947c9ce2739d678e2bb75cb07102b",
         "evidence": "Compared with fiveTwo_braid_diagram: J_N is coloredJones52 with cj (twistKnot 2) = [N] J_N, the braid s1^3 s2 s1^-1 s2 gives J_N at the inverse variable, every commutative ring, every unit. Step 1 value_word52 and h1 of trace_word52 (natE_kk_hookE, trace_kInvK); step 2 rCheck_mul_rotL_pow; step 3 h3 to h6 of trace_word52 (claspXbar_eq_rCheck_mul_claspX); step 4 normValue_word52 with writhe 4 and -6, then cj_word52 over Z[q,1/q] and evaluation."
+      },
+      {
+        "field_hash": {
+          "md": "a30d2ff92f61",
+          "ts": "b534543d90e2",
+          "lean": "ea81f37805ec",
+          "lean_statement": "73aee9d0cdea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-ab9ea18b",
+          "version": "v1"
+        },
+        "reviewed_tree": "0423d23daeb6aa1b7cadca7448f31fd500646a5d",
+        "evidence": "fiveTwo_braid_diagram = cj_fiveTwo and colouredJones_fiveTwo; steps are value_word52/trace_closed, natE_kk_hookE, rCheck_mul_rotL_pow (k = 2), trace_word52, normValue_word52 with qToS_injective, as in the narrative."
       }
     ]
   }

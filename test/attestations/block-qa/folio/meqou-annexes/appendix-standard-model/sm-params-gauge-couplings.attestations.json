@@ -205,6 +205,20 @@
         },
         "reviewed_tree": "9fa6b804c4218b8a49562aab411e53c62fb113fb",
         "evidence": "Verified moved Vol 0 blocks (renamedFrom, exact original validation marks, full scope incl. 'The index N is selected, not derived') and repointed inbound references under 5-point move-do-not-copy conversion (PR #22338)."
+      },
+      {
+        "field_hash": {
+          "md": "4c4c9d8fdf14",
+          "ts": "be162cb32e8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-agent:claude-opus-4-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f4e8d4bb0b5b7087140007b8ad99a1c5c9d7506a",
+        "evidence": "PR #22342 merge with origin/main: re-verified repointed cross-volume references to Vol 1 climax-volume-mass moved blocks."
       }
     ]
   }

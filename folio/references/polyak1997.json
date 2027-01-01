@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "polyak1997",
+  "type": "article-journal",
+  "title": "On Milnor's triple linking number",
+  "author": [
+    {
+      "family": "Polyak",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Comptes Rendus de l'Académie des Sciences - Series I - Mathematics",
+  "volume": "325",
+  "issue": "1",
+  "page": "77-82",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1016/s0764-4442(97)83937-7",
+  "note": "Checked against Crossref (doi:10.1016/s0764-4442(97)83937-7) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

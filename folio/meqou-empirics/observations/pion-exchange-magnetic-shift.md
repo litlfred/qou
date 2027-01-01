@@ -1,6 +1,6 @@
 Let $G_0 = 3 - 4/[3]_{q_0}$ be the spin–isospin element of one quark in the nucleon and $d = [3]_{q_0}/[2]_{q_0}^2$ the axial depletion, at the [deformation parameter](#meqou-foundations:def:aether-parameter) $q_0$. The model reads the axial coupling and the ratio of the magnetic moments as
 $$g_A = d\,G_0, \qquad \frac{\mu_p}{\mu_n} = \frac{1 + 3\,(G_0 + \delta G)}{1 - 3\,(G_0 + \delta G)}.$$
-The shift $\delta G$ stands for the pion exchanged between two quarks \cite{miyazawa1951,ericson-weise1988}. It enters the magnetic element only. This differs in two ways from the conjecture of [one shared element](#meqou-standard-model:conj:shared-spin-isospin-element): there the neutron element carries a factor $q^2$, which this ratio does not have, and the magnetic and axial channels read the same element, which a nonzero $\delta G$ prevents.
+The shift $\delta G$ stands for the pion exchanged between two quarks \cite{miyazawa1951,ericson-weise1988}. It enters the magnetic element only. This differs in two ways from the choice of [one shared element](#meqou-standard-model:def:shared-spin-isospin-element): there the neutron element carries a factor $q^2$, which this ratio does not have, and the magnetic and axial channels read the same element, which a nonzero $\delta G$ prevents.
 
 The model does not fix $\delta G$. With $\hbar_{q_0} = 1 - q_0^{-1}$, $h = q_0 - q_0^{-1}$ and $\varepsilon = m_{\pi^\pm}/m_p(q_0)$, four values are computed side by side and none is selected:
 

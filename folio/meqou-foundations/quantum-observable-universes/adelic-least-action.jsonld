@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Least action at every place of the function field",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-least-action-principle",
+    "papers/meqou-foundations/blocks/prop-least-action-principle",
     "papers/meqou-foundations/blocks/def-dequantised-action",
     "papers/meqou-foundations/blocks/lem-degree-max-plus-homomorphism"
   ],
