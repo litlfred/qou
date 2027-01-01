@@ -4,11 +4,11 @@
 
 Research only. No page, ruled choice or production number changes. Nothing is compared with a measured value, and no choice is made by its number. Continues [the binding cost of a strand](2027-01-01-binding-cost-of-a-strand.md).
 
-**Answer.** Yes, there is one definition (section 5). The chart needs no choice and applies to every object. From degree three on, which colours are summed depends on which of two requirements is taken, and they exclude each other (sections 2 and 2a). At degree two both give the present formula. Seven choices stay free (section 6).
+**Answer.** Yes, there is one definition (section 5). The chart needs no choice and applies to every object. From degree three on, which colours are summed depends on which of two requirements is taken, and they exclude each other (sections 2 and 2a). At degree two both give the present formula. Section 6 lists what is proved, chosen and open.
 
 The owner added, verbatim (relayed): "colors -> characters--> maybe not just one set"; "use shur-weyl on QOU pullback?"; "pullback to commring R", "or aether ring/vaccume ring". Sections 2a, 3a, 3b and 4a answer these.
 
-Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
+Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`, `StrandGeneralCost.lean`, and `Transcendental/…/StrandGeneralCostReal.lean`. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
 
 Notation: `Y` a strand of degree `k`, `L` a line, `[m]` the balanced quantum integer, `h = q − q⁻¹`, `p = q⁻¹`.
 
@@ -174,51 +174,79 @@ Each colour is over a ring before that.
 - *Average each factor:* `(c + c⁻¹)/2 · (u + u⁻¹)/2`, a multiple of the average on `F`. This gives the present cost when `c + c⁻¹` is a unit.
 - One requirement separates them: **a strand held in a sector where it acts by scalars must not change the cost.** Braid words satisfy it. Averaging each factor satisfies it, and averaging the whole crossing does not (on the singlet `c = −q⁻⁴`; the two letters are proportional only if `q⁸ = 1`).
 
-## 5. The general cost (proposed text, not on a page)
+## 5. The general cost
 
-> **Data.** A universe built from strands `Y_a` of degree `k_a` and crossing parameter `q_a`, and lines. A *piece* is a word `w` on `n` copies of a product `X` of strands and lines, with each strand type of `X` marked *coloured* or *held*, and a central idempotent `e` of the held part, the *sector*.
+Owner decisions, 2027-01-01 (verbatim in `docs/coordination/owner-rulings.md`): one number for each bound state; a strand that acts by a scalar leaves the cost unchanged; the slot function **stays open from degree three on**. The first two are choices. They are not derived.
+
+> **Data.** A universe built from strands `Y_a` of degree `k_a` and crossing parameter `q_a`, and lines. A *piece* is a word `w` on copies of a product of strands and lines. Each strand type of the piece is marked *coloured* or *held*. The held part is read on a named sector.
 >
-> **Colours.** A tuple of labels, one for each coloured type. On the rule of section 2a the label of `Y_a` is `l = (l_1, …, l_{k_a−1})` and the strand is replaced by `V_l`. On the one-row rule it is one number `j`, and the strand is replaced by `S^jY_a`. Lines are never coloured.
+> **Colours.** For each coloured type a list `l = (l_1, …, l_{k−1})` of whole numbers, one for each bound state `Λ^iY`. The strand is replaced by the simple object `V_l`. Lines are never coloured.
 >
-> **Chart.** `x_j(w)` is the chart of section 1 on the sector `e`.
+> **Chart.** `x_l(w)` is the chart of section 1 in colour `l`, on the sector. An average in a word is taken on the coloured part only.
 >
-> **Weight.** The product over `a` of `dim V_l / Π_i [k_a choose i]^{l_i}`. On the one-row rule, `dim S^jY_a / [k_a]^j`.
+> **Weight.** `w_l = Π_a dim V_{l_a} / Π_i (dim Λ^iY_a)^{l_{a,i}}`.
 >
-> **Cost.** `M(w) = Σ_j w_j ( f(x_j(w)) − f(1) )`, with `f` the slot function of the crossing. The cost of a composite is the sum over its prime pieces.
+> **Cost.** `M(w) = Σ_l w_l ( f(x_l(w)) − f(1) )`, and the cost of a composite is the sum over its prime pieces. Here `f` is the slot function. At degree two it is the present one. From degree three on it is open between the same function at every degree and the Verma function of section 3a.
+
+**Lean.** `generalCost` is this sum on a finite set of colours, for any family of coloured types. It is defined from the degrees and `q` alone, with the chart and `f` as arguments.
+
+| statement | theorem |
+|---|---|
+| one coloured strand of degree two gives the present formula, finite sums, any commutative ring | `generalCost_single_two` |
+| the same over all colours, real `q > 1`: equal to `towerMassS` | `strandCostReal_two` |
+| a held strand that acts by a scalar drops out | `generalCost_held` |
+| at degree three `[2] dim V_(a,b) = [a+1][b+1][a+b+2]` | `weylDim_three` |
+| the total weight of one strand is finite at **every** degree, `q > 1` | `strandWeight_summable` |
+| if `0 ≤ f ≤ B` and the charts lie in `[0, 1]`, the cost converges, and stopping early costs at most `B` times the weight left out | `strandCostReal_summable`, `strandCostReal_remainder` |
+
+The infinite sum is proved for one coloured strand type. For several types only finite sums are in Lean.
 
 **The Standard Model instance.**
 
 | object | coloured | held | cost |
 |---|---|---|---|
 | lepton `V` | `V` | none | the present formula |
-| quark `W ⊠ F`, three strands | `F` | `W`, on `Λ³W` | the present formula on `F`, for braid words |
-| `V ⊠ W`, colour held on `Λ³W` | `V` | `W` | the present formula on `V`, for braid words |
-| `V ⊠ W`, nothing held | `V` and `W` | none | `Σ_{i,j} w_i w'_j (f(x_i x'_j) − f(1))`, charts at degrees two and three |
+| quark `W ⊠ F`, three strands | `F` | `W`, on `Λ³W` | the present formula on `F`; averaged letters are averaged on `F` |
+| `V ⊠ W`, colour held on `Λ³W` | `V` | `W` | the present formula on `V` |
+| `V ⊠ W`, nothing held | `V` and `W` | none | `Σ w_i w'_l (f(x_i x'_l) − f(1))` for a word that is a product of words; `f` open |
 
-In the last row `V` and `W` may have different `q`. Then it is not defined which `q` the slot uses.
+No present number changes. Every coloured strand in them has degree two.
 
-## 6. Forced, proved, still a choice
+## 6. Proved, chosen, open
 
 | item | status |
 |---|---|
-| chart of an object on a named sector | no choice; formula and invariance in Lean |
-| a line costs nothing and is not summed over | proved, Lean |
-| colours from degree three on | one-row if (A) is required; every simple object once if colours must be closed under products and summands. Both are premises, and they exclude each other |
-| slot | the cut slot is excluded by degree two. The full slot if the function must be the same for every degree; the Verma slot if it must come from `M(−ρ)` of the strand's own degree |
-| **choice 1:** which strands are coloured and which held, and on which sector | fixed for hadrons by the definition; open for `V ⊠ W` |
-| **choice 2:** weight per unit of dimension | fixed if it is multiplicative and every bound state has weight one |
-| **choice 3:** averaged letters | open; factor by factor if held strands must not change the cost |
-| **choice 4:** slot parameter `q` when coloured strands have different `q` | open, new |
-| **choice 5:** sign of the slot cost (N18) | unchanged |
-| **choice 6:** sum over prime pieces (N18) | unchanged; no many-body coupler appears |
-| **choice 7:** colours of a product are pairs of colours of its factors | the symmetric powers of `V ⊠ W` itself would be a different family (`S^n(V ⊠ W)` contains every `S_λV ⊠ S_λW`) |
+| chart of an object on a named sector, and its invariance | proved |
+| a line costs nothing and is not summed over | proved |
+| finite total weight at every degree | proved |
+| the weight `w_l` | proved, given that it is multiplicative and every bound state has weight one |
+| colours: one number for each bound state | **chosen** (owner, 2027-01-01) |
+| a strand acting by a scalar does not change the cost; averages on the coloured part | proved for braid words; **chosen** for averaged letters (owner, 2027-01-01) |
+| sign of the slot cost, and the sum over prime pieces (N18) | **chosen**, unchanged |
+| colours of a product are pairs of colours | **chosen**; the alternative is the symmetric powers of the product itself |
+| slot function from degree three on | **open** (owner, 2027-01-01: "slot on degree >= 3... keep open") |
+| `V ⊠ W`: colour held, or both strands coloured | **open** |
+| which `q` the slot uses when two coloured strands have different `q` | **open** |
+| column removal for every colour | **open**; checked at colours 2 and 3 |
 
-## 7. Questions for the owner
+Since chosen ingredients enter, a number computed with this formula at degree three or more is a selected estimate, not a derived one.
 
-1. **Colours from degree three on.** *One number for each bound state* (recommended): every simple object is counted once. It uses only operations inside one universe and treats `Y` and `Y*` alike. *One number only:* the one-row tower, forced if the colours must be additive when a line is added to the strand. The present numbers are the same either way.
-2. **Slot from degree three on.** *The same function for every degree:* it is fixed by the crossing. *The Verma function of the strand's degree:* it is fixed by `M(−ρ)` and the quantum trace. No recommendation: I found no requirement that decides. The present numbers are the same either way.
-3. **Held strands.** Must a strand that acts only by scalars leave the cost unchanged, for averaged letters too? *Yes* means the average is taken on `F` and the present numbers stand. *No* leaves the whole-crossing average open, which changes the cost of `p` and `n`.
-4. **`V ⊠ W`.** Is colour held, or are both strands coloured? *Held* gives the present formula on `V`. *Both* needs a rule for which `q` the slot uses.
+## 7. Proposed page text (text only; no page is changed)
+
+**In `def:mass-tower-colour-fidelity`,** one paragraph after the definition:
+
+> *This is the degree-two case of a formula for strands of any degree.* For a [strand](#def:fundamental-object) $Y$ of degree $k$, a colour is a list $l = (l_1, \dots, l_{k-1})$, one number for each bound state $\Lambda^i Y$. The strand $V$ has degree two and one such number, written $k$ above. The weight of a colour is its quantum dimension divided by the dimensions of the bound states it contains, $w_l = \dim_q V_l / \prod_i (\dim_q \Lambda^i Y)^{l_i}$, and its total is finite for $q > 1$. Summing over these colours is a choice. Another choice is that a strand on which the word acts by a scalar, such as quark colour in the singlet, leaves the cost unchanged. The slot function $f$ is fixed here for degree two only; from degree three on it is open.
+
+**In `rem:mtower-assumed-principles`,** one item:
+
+> 12. **Colours and held strands (chosen).** Each bound state of a coloured strand carries one colour number. A strand that acts by a scalar does not change the cost, so averaged crossings of a quark are averaged on flavour. *Relaxing it:* at degree two nothing changes in the colours; averaging on the whole quark would change the costs of the proton and the neutron.
+
+**In the table of named choices,** two rows in the group *Binding cost*. Whether they get numbers, and whether they are counted, is for the owner.
+
+| Choice | Rests on |
+|---|---|
+| Colours of a strand of degree `k`: one number for each of its `k − 1` bound states | — |
+| A strand acting by a scalar leaves the binding cost unchanged; averages are taken on the coloured part | — |
 
 ## 8. Literature
 
@@ -232,4 +260,4 @@ Searched today; only search summaries were read, so none is quoted as a proof.
 
 - Existence of the centre average from the universe's own semisimplicity theorem (draft 22509), joined to `IsCentreAverage`.
 - Column removal for every colour.
-- A requirement from the universe that decides between the two slot functions.
+- A requirement from the universe that decides between the two slot functions. The owner keeps this open.
