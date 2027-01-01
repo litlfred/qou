@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-per-strand-framing-datum-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:per-strand-framing-datum-properties",
+  "kind": "remark",
+  "title": "Horizontal orbit invariance, bar parity, and total-twist factorization of the framing datum",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-per-strand-framing-datum",
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-foundations/blocks/def-writhe-character",
+    "papers/meqou-foundations/blocks/conj-framed-braid-levi-grading-invariant"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-per-strand-framing-datum",
+  "cites": [
+    "references/habiro2000",
+    "references/bilson-thompson2005",
+    "references/bilsonthompson2007",
+    "references/baez-huerta2010"
+  ],
+  "tags": [
+    "framing",
+    "writhe-character",
+    "levi-grading"
+  ],
+  "text": "per-strand-framing-datum-properties.md",
+  "provenance": "authored"
+}

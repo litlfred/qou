@@ -14,6 +14,7 @@
   "kind": "definition",
   "title": "Coulomb charge of a knot composite",
   "uses": [
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-standard-model/blocks/def-nuclear-isospin"
   ],

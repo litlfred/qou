@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-plancherel-quantum-dimension-and-spectral-quartic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:plancherel-quantum-dimension-and-spectral-quartic",
+  "kind": "proof",
+  "title": "Proof of the quantum-dimension identities, seven-term Lagrange identity, and cleared spectral quartic",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-plancherel-quantum-dimension-and-spectral-quartic"
+  ],
+  "text": "plancherel-quantum-dimension-and-spectral-quartic-proof.md",
+  "provenance": "authored"
+}

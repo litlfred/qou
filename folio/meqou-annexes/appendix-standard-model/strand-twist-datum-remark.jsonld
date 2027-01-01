@@ -14,12 +14,20 @@
   "kind": "remark",
   "title": "Properties of the per-strand framing datum and the hypercharge candidate",
   "uses": [
+    "papers/meqou-foundations/blocks/rem-per-strand-framing-datum-properties",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-annexes/blocks/def-strand-twist-datum",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-standard-model/blocks/def-coulomb-charge",
     "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant"
   ],
   "interprets": "papers/meqou-annexes/blocks/def-strand-twist-datum",
+  "cites": [
+    "references/habiro2000",
+    "references/bilson-thompson2005",
+    "references/bilsonthompson2007",
+    "references/baez-huerta2010"
+  ],
   "tags": [
     "framing",
     "hypercharge"

@@ -18,6 +18,8 @@ export default theorem({
     ],
   },
   uses: [
+    "meqou-foundations:thm:twisted-koszul-and-parametric-width-pullback",
+    "meqou-foundations:def:writhe-character",
     "rem:sm-lagrangian-selection-rules",
     "meqou-foundations:def:gauge-action-groupoid",
     "meqou-standard-model:def:coulomb-charge",

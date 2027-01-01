@@ -24,6 +24,21 @@
         "reviewed_tree": "f6734a2e3965a9b1539e9f914d7ac71b9db1f49a",
         "evidence": "Items 1-3 are conjuncts of QuadraticExtensionTriplet.weak_triplet_quadratic_extension, with signs (e1 f0 - e0 f1) N; the last clause is commutant_charged. Hypothesis 2 regular in both.",
         "notes": "Blind review in three rounds; faults of the first two rounds fixed before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "d82a713eebe5",
+          "ts": "298258d29b5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a5-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "MathlibContrib.Algebra.Regular.QuadraticExtensionTriplet:115 (weak_triplet_quadratic_extension); delegates general proof to meqou-foundations:prop:adjoint-triplet-quadratic-extension.",
+        "notes": "3-RT pass (qou-axp1 Tranche A5-prep Annex C specialization). RT1/RT2: States all 3 items over [CommRing R] on E = R[x]/(x² - d x + 1) matching weak_triplet_quadratic_extension. RT3: Companion proof delegates cleanly to prop:adjoint-triplet-quadratic-extension."
       }
     ]
   }

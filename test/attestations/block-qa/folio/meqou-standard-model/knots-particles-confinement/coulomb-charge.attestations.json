@@ -587,6 +587,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c96cc3946c97",
+          "ts": "05dfd6068bfb",
+          "lean": "7dfce67b7776",
+          "lean_statement": "f7533ad89e9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a5-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "folio/meqou-standard-model/knots-particles-confinement/coulomb-charge.lean (QOU.Braiding.CoulombCharge); links Q(β) = w(β)/2 to Volume 0 meqou-foundations:def:writhe-character.",
+        "notes": "3-RT pass (qou-axp1 Tranche A5-prep Vol 2 specialization). Opening sentence explicitly connects Q(β) = (n_+ - n_-)/2 to Volume 0 def:writhe-character w(β) = n_+ - n_-; all mathematical claims, channel multiplicities, and non-derivation caveats unchanged and consistent with CoulombCharge.lean."
       }
     ],
     "proof-statement-integrity": [

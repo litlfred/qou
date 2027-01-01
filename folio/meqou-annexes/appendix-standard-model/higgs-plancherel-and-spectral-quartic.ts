@@ -10,6 +10,7 @@ export default theorem({
   },
   proofs: ["prf:higgs-plancherel-and-spectral-quartic"],
   uses: [
+    "meqou-foundations:thm:plancherel-quantum-dimension-and-spectral-quartic",
     "meqou-foundations:def:categorical-lagrangian",
     "meqou-foundations:def:gauge-action-groupoid",
     "prop:even-strand-generation",

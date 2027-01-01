@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-twisted-koszul-and-parametric-width-pullback",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:twisted-koszul-and-parametric-width-pullback",
+  "kind": "theorem",
+  "title": "Unit-twisted Koszul commutator dichotomy, two-component exact-sequence hierarchy, and parametric quadratic square completion",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-foundations/blocks/def-writhe-character"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-twisted-koszul-and-parametric-width-pullback"
+  ],
+  "cites": [
+    "references/yang-mills1954"
+  ],
+  "tags": [
+    "koszul-duality",
+    "writhe-character",
+    "ordered-rings",
+    "square-completion"
+  ],
+  "leanRef": "qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package",
+  "text": "twisted-koszul-and-parametric-width-pullback.md",
+  "provenance": "authored"
+}

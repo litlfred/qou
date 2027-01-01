@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the weak triplet on the quadratic extension",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-weak-triplet-quadratic-extension"
+    "papers/meqou-annexes/blocks/prop-weak-triplet-quadratic-extension",
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension"
   ],
   "text": "weak-triplet-quadratic-extension-proof.md",
   "provenance": "authored"

@@ -23,6 +23,21 @@
         "reviewed_at": "2026-12-27T13:12:50.000Z",
         "reviewed_sha": "d2764cd49873282102a9619e1fa3bae6d48df450",
         "evidence": "Read at d2764cd498. Every clause of the preamble and of items 1 to 5 has a conjunct in weak_triplet_vertex, with the hypotheses of the statement (q a unit; q^2+1 not a zero divisor in item 3; [2] a unit for the sum of triplet and singlet). The proof steps were checked by hand against the Lean. The statement calls X as a triplet exchange a reading, and Lean does not prove it. Compiled; axioms propext, Classical.choice, Quot.sound. The reviewer supplied cross_charge, exchange_values and triplet_add_singlet; the rest was read independently."
+      },
+      {
+        "field_hash": {
+          "md": "ad1da39195cb",
+          "ts": "d0460cb6a6ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a5-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "MathlibContrib.Data.Fin.WeakTripletVertex:393 (weak_triplet_vertex); delegates general proof to meqou-foundations:prop:adjoint-triplet-two-strand-vertex.",
+        "notes": "3-RT pass (qou-axp1 Tranche A5-prep Vol 2 specialization). RT1/RT2: States two-strand decomposition and all 5 items over [CommRing R] under (e_0, e_1) = (u, d), keeping W-exchange reading explicitly marked as interpretation. RT3: Companion proof delegates cleanly to prop:adjoint-triplet-two-strand-vertex."
       }
     ]
   }

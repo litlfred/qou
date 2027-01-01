@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Identities for the quantum integer $[3]_q$, equal-entry power sums, a seven-term Lagrange identity, and a cleared quadratic relation",
   "uses": [
+    "papers/meqou-foundations/blocks/thm-plancherel-quantum-dimension-and-spectral-quartic",
     "papers/meqou-foundations/blocks/def-categorical-lagrangian",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",

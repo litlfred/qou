@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/adjoint-triplet-quadratic-extension",
+    "path": "folio/meqou-foundations/quantum-universes/adjoint-triplet-quadratic-extension"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "50307021eb3d",
+          "ts": "6d2d8fad4ad0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a5-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "MathlibContrib.Algebra.Regular.QuadraticExtensionTriplet:115 (weak_triplet_quadratic_extension) over [CommRing R] on E = R[x]/(x² - d x + 1).",
+        "notes": "3-RT pass (qou-axp1 Tranche A5-prep Vol 0 pull-up). RT1/RT2: All 3 items and 7 conjuncts (c(xv) = x⁻¹ c(v), c(N(v)) = -N(c(v)); [N, W_e] = W_{2(x-x⁻¹)e} and [W_e, W_f] = (e_1 f_0 - e_0 f_1)N; c = W_1, N = 2x - d, and scalar commutant under IsRegular(2 : R) for {x, c} and for {W_e}) match weak_triplet_quadratic_extension. RT3: Proof companion matches conj_mulX, neutral_charged, charged_charged, commutant, and commutant_charged."
+      }
+    ]
+  }
+}

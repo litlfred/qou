@@ -7,6 +7,7 @@ export default proof({
     "Symmetric inverse-sum expansion, commutator right-cancellation, and parametric Weinberg square completion",
   uses: [
     "thm:photon-twisted-koszul-and-generic-bsm-pullback",
+    "meqou-foundations:thm:twisted-koszul-and-parametric-width-pullback",
     "rem:sm-lagrangian-selection-rules",
   ],
   lean: {

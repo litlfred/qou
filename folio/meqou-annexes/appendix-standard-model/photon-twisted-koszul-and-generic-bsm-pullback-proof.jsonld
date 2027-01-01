@@ -15,6 +15,7 @@
   "title": "Symmetric inverse-sum expansion, commutator right-cancellation, and parametric Weinberg square completion",
   "uses": [
     "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+    "papers/meqou-foundations/blocks/thm-twisted-koszul-and-parametric-width-pullback",
     "papers/meqou-annexes/blocks/rem-sm-lagrangian-selection-rules"
   ],
   "leanRef": "qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package",

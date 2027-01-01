@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "The weak triplet on the quadratic extension by $q$",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension",
     "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-weak-triplet-quadratic-extension"
   ],
   "tags": [
     "electroweak",

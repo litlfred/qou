@@ -1,7 +1,1 @@
-Let $\beta$ be an $n$-strand state of the gauge-action groupoid. A :defterm[per-strand framing datum]{#strand-twist-datum} on $\beta$ is a function
-
-$$
-  t \colon \{1, \dots, n\} \longrightarrow \mathbb{Z},
-$$
-
-assigning to each strand an integer ribbon twist, together with the total twist $T(t) = \sum_i t_i$. The pair $(\beta, t)$ is a framed state. The datum is an independent label on $\beta$, not the twist the ambient ribbon structure already carries.
+In the Standard Model specialization of [the Volume 0 per-strand framing datum](#meqou-foundations:def:per-strand-framing-datum), let $\beta$ be an $n$-strand state of [the gauge-action groupoid](#meqou-foundations:def:gauge-action-groupoid). A :defterm[per-strand framing datum]{#strand-twist-datum} on $\beta$ is a function $t \colon \{1, \dots, n\} \to \mathbb{Z}$ assigning an integer ribbon twist to each strand, with total twist $T(t) = \sum_i t_i$, forming a framed state $(\beta, t)$ as an independent label alongside [the writhe character](#meqou-foundations:def:writhe-character) and [Coulomb charge](#meqou-standard-model:def:coulomb-charge) \cite{habiro2000, bilson-thompson2005, bilsonthompson2007, baez-huerta2010}.

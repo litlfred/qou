@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-adjoint-triplet-two-strand-vertex",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:adjoint-triplet-two-strand-vertex",
+  "kind": "proof",
+  "title": "Proof of existence, uniqueness, and exchange identities for the two-strand adjoint triplet vertex",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex"
+  ],
+  "text": "adjoint-triplet-two-strand-vertex-proof.md",
+  "provenance": "authored"
+}

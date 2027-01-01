@@ -7,7 +7,13 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.HyperchargeInvariant",
     validation: "not_checked",
   },
-  uses: ["meqou-foundations:def:gauge-action-groupoid", "meqou-standard-model:def:coulomb-charge"],
+  uses: [
+    "meqou-foundations:conj:framed-braid-levi-grading-invariant",
+    "meqou-foundations:def:writhe-character",
+    "meqou-foundations:def:gauge-action-groupoid",
+    "meqou-standard-model:def:coulomb-charge",
+  ],
+  cites: ["bilson-thompson2005", "finkelstein2008", "baez-huerta2010", "todorov2018"],
   computation: {
     engine: "python+mpmath",
     script:

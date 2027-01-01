@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/twisted-koszul-and-parametric-width-pullback",
+    "path": "folio/meqou-foundations/quantum-universes/twisted-koszul-and-parametric-width-pullback"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "128131aabd65",
+          "ts": "f10bedb97c1a",
+          "lean": "1fae0ebedf1d",
+          "lean_statement": "15834939c81c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a5-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "QOU/Core/GenericBSMDeformationAndPhotonKoszulBridge.lean:612 (photon_twisted_koszul_and_generic_bsm_package) over [CommRing R], associative [Algebra R A], and [IsStrictOrderedRing R].",
+        "notes": "3-RT pass (qou-axp1 Tranche A5-prep Vol 0 pull-up). RT1/RT2: All 4 items and every conjunct (unit-twisted Koszul gap, adjoint Laplacian/Koszul self-neutrality, h⁴ square, commutator criterion; weight-covariant K_ch laws, 1/r_W doublet splitting, trace sum rule, strict ordering; two-component exact-sequence identities, strict hierarchy Q_S < Q_A < Q_V, parity screening; cleared W_{8r_W} square completion, strict minimum, N_gen monotonicity, zero/covering offsets) match photon_twisted_koszul_and_generic_bsm_package. RT3: Proof companion matches every algebraic and ordered-ring step."
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/conj-framed-braid-levi-grading-invariant",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:framed-braid-levi-grading-invariant",
+  "kind": "conjecture",
+  "title": "Writhe-independent balanced Levi-grading invariant on the state-action groupoid",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-foundations/blocks/def-writhe-character",
+    "papers/meqou-foundations/blocks/def-per-strand-framing-datum"
+  ],
+  "cites": [
+    "references/bilson-thompson2005",
+    "references/finkelstein2008",
+    "references/baez-huerta2010",
+    "references/todorov2018"
+  ],
+  "tags": [
+    "levi-grading",
+    "writhe-character",
+    "framing",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeInvariant",
+  "text": "framed-braid-levi-grading-invariant.md",
+  "provenance": "authored"
+}

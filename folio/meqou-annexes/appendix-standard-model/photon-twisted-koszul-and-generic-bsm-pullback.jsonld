@@ -14,6 +14,8 @@
   "kind": "theorem",
   "title": "Photon-twisted Koszul gauge dichotomy, unified axial exact-sequence hierarchy, and parametric $Z$-width square completion",
   "uses": [
+    "papers/meqou-foundations/blocks/thm-twisted-koszul-and-parametric-width-pullback",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-annexes/blocks/rem-sm-lagrangian-selection-rules",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-standard-model/blocks/def-coulomb-charge"

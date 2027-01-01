@@ -244,5 +244,25 @@ export default chapter({
         "poisson-hkr-connection",
       ],
     }),
+
+    section({
+      title: "Writhe character, framing data, the adjoint triplet, and the Plancherel spectral quartic",
+      label: "sec:writhe-character-adjoint-triplet-spectral-quartic",
+      blocks: [
+        "writhe-framing-triplet-quartic-intro",
+        "writhe-character",
+        "per-strand-framing-datum",
+        "framed-braid-levi-grading-invariant",
+        "per-strand-framing-datum-properties",
+        "twisted-koszul-and-parametric-width-pullback",
+        "twisted-koszul-and-parametric-width-pullback-proof",
+        "adjoint-triplet-two-strand-vertex",
+        "adjoint-triplet-two-strand-vertex-proof",
+        "adjoint-triplet-quadratic-extension",
+        "adjoint-triplet-quadratic-extension-proof",
+        "plancherel-quantum-dimension-and-spectral-quartic",
+        "plancherel-quantum-dimension-and-spectral-quartic-proof",
+      ],
+    }),
   ],
 });

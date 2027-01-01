@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-plancherel-quantum-dimension-and-spectral-quartic",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:plancherel-quantum-dimension-and-spectral-quartic",
+  "kind": "theorem",
+  "title": "Plancherel quantum-dimension identities, seven-term Lagrange identity, and cleared spectral quartic",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-lagrangian",
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-plancherel-quantum-dimension-and-spectral-quartic"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/chamseddine-connes-marcolli2007"
+  ],
+  "tags": [
+    "plancherel",
+    "spectral-quartic",
+    "quantum-dimensions",
+    "lagrange-identity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsPlancherelAndSpectralTrace.higgs_plancherel_and_spectral_quartic_package",
+  "text": "plancherel-quantum-dimension-and-spectral-quartic.md",
+  "provenance": "authored"
+}

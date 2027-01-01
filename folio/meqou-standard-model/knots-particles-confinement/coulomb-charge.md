@@ -1,7 +1,7 @@
-Let $\beta$ be a braid word, and let $n_+(\beta)$ and $n_-(\beta)$ denote the number of positive and negative crossings in $\beta$. One defines the **:defterm[Coulomb charge]{#coulomb-charge}** of $\beta$ as the half-writhe:
+Let $\beta$ be a braid word, with $n_+(\beta)$ positive crossings, $n_-(\beta)$ negative crossings, and integer :refterm[writhe character]{#meqou-foundations:writhe-character} $w(\beta) = n_+(\beta) - n_-(\beta)$ ([writhe-character definition](#meqou-foundations:def:writhe-character)). One defines the **:defterm[Coulomb charge]{#coulomb-charge}** of $\beta$ as the half-writhe:
 
 $$
-  Q(\beta) =  \tfrac{1}{2}\bigl(n_+(\beta) - n_-(\beta)\bigr).
+  Q(\beta) = \tfrac{1}{2}\,w(\beta) = \tfrac{1}{2}\bigl(n_+(\beta) - n_-(\beta)\bigr).
 $$
 
 For a knot composite $\mathfrak{H}$ with braid word $\beta$, write $Q(\mathfrak{H}) = Q(\beta)$.

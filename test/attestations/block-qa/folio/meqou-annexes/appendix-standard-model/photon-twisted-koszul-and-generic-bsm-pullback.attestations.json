@@ -22,6 +22,22 @@
         },
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "evidence": "Cold-reviewed 1-to-1 equivalence between Items 1-4 of photon-twisted-koszul-and-generic-bsm-pullback.md and all 6 conjuncts of QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package ([CommRing R] [Ring A] [Algebra R A], [CommRing R], and [IsStrictOrderedRing R]; 0 sorry, 0 custom axioms, 0 [Field] binders, 0 empirical literals) plus step-by-step verification of photon-twisted-koszul-and-generic-bsm-pullback-proof.md and 85-dps witness parity."
+      },
+      {
+        "field_hash": {
+          "md": "abb87cfe993b",
+          "ts": "813f99425ef8",
+          "lean": "78d601dfc64d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a5-prep-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "QOU/Core/GenericBSMDeformationAndPhotonKoszulBridge.lean:612 (photon_twisted_koszul_and_generic_bsm_package); delegates general proof to meqou-foundations:thm:twisted-koszul-and-parametric-width-pullback.",
+        "notes": "3-RT pass (qou-axp1 Tranche A5-prep Annex C specialization). RT1/RT2: States all 4 items and every conjunct of photon_twisted_koszul_and_generic_bsm_package in SM variables. RT3: Companion proof delegates cleanly to thm:twisted-koszul-and-parametric-width-pullback."
       }
     ]
   }

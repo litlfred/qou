@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "The weak triplet has one vertex with a strand",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex",
     "papers/meqou-foundations/blocks/prop-hecke-relations-from-braiding"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-weak-triplet-vertex"
   ],
   "tags": [
     "w-boson",

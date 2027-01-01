@@ -14,8 +14,10 @@
   "kind": "proof",
   "title": "Proof of the identities for $[3]_q$, the equal-entry power sums, the seven-term Lagrange identity and the cleared quadratic relation",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-higgs-plancherel-and-spectral-quartic"
+    "papers/meqou-annexes/blocks/thm-higgs-plancherel-and-spectral-quartic",
+    "papers/meqou-foundations/blocks/thm-plancherel-quantum-dimension-and-spectral-quartic"
   ],
+  "leanVerified": true,
   "text": "higgs-plancherel-and-spectral-quartic-proof.md",
   "provenance": "authored"
 }

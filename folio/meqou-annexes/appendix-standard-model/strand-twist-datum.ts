@@ -7,7 +7,12 @@ export default definition({
     ref: "qou:QOU.StandardModel.TwistDatum",
     validation: "not_checked",
   },
-  uses: ["meqou-foundations:def:gauge-action-groupoid", "meqou-standard-model:def:coulomb-charge"],
+  uses: [
+    "meqou-foundations:def:per-strand-framing-datum",
+    "meqou-foundations:def:writhe-character",
+    "meqou-foundations:def:gauge-action-groupoid",
+    "meqou-standard-model:def:coulomb-charge",
+  ],
   cites: ["habiro2000", "bilson-thompson2005", "bilsonthompson2007", "baez-huerta2010"],
   defines: ["strand-twist-datum"],
   tags: ["appendix", "standard-model", "framing", "ribbon", "hypercharge"],

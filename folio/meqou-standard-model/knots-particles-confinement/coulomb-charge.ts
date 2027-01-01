@@ -31,6 +31,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
+    "meqou-foundations:def:writhe-character",
     "def:crossing-energy",
     "def:nuclear-isospin",
   ],

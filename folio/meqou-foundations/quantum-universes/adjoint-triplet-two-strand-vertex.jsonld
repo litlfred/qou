@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:adjoint-triplet-two-strand-vertex",
+  "kind": "proposition",
+  "title": "The two-strand symmetric-channel adjoint triplet admits a unique equivariant strand vertex",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-relations-from-braiding"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-adjoint-triplet-two-strand-vertex"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "adjoint-triplet",
+    "exclusion-channel",
+    "symmetric-channel",
+    "vertex"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeakTripletVertex.weak_triplet_vertex",
+  "text": "adjoint-triplet-two-strand-vertex.md",
+  "provenance": "authored"
+}

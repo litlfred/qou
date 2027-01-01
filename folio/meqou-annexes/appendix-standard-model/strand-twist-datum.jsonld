@@ -14,6 +14,8 @@
   "kind": "definition",
   "title": "Per-strand framing (twist) datum",
   "uses": [
+    "papers/meqou-foundations/blocks/def-per-strand-framing-datum",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-standard-model/blocks/def-coulomb-charge"
   ],

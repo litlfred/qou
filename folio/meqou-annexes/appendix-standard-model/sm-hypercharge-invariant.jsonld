@@ -14,8 +14,16 @@
   "kind": "conjecture",
   "title": "The hypercharge invariant",
   "uses": [
+    "papers/meqou-foundations/blocks/conj-framed-braid-levi-grading-invariant",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-standard-model/blocks/def-coulomb-charge"
+  ],
+  "cites": [
+    "references/bilson-thompson2005",
+    "references/finkelstein2008",
+    "references/baez-huerta2010",
+    "references/todorov2018"
   ],
   "tags": [
     "appendix",
