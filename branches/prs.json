@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T14:19:28Z",
- "generatedBy": "preview-index.yml run 53150547912",
+ "generatedAt": "2027-01-01T14:43:27Z",
+ "generatedBy": "preview-index.yml run 53153444668",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,87 @@
  },
  "prs": [
   {
+   "number": 22481,
+   "title": "The strand of degree k from O_q(SL_k): N0 and N2 for every k and every unit q (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "411535941f325c2b0c2af926a4ae43ec2d77de77",
+   "branch": "claude/strand-of-degree-k-comodules-2027-01-01",
+   "updatedAt": "2027-01-01T14:37:37Z",
+   "createdAt": "2027-01-01T14:37:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "draft",
+   "labels": [],
+   "head": "dda80ed54823f1dcfd28f5166e22bcafa1dd5a42",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T14:25:23Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22464,
+   "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
+   "stage": "draft",
+   "labels": [],
+   "head": "2231b9e919aea3fb0b7e12288ef844276ae203dc",
+   "branch": "claude/conj-shells-words-lean-2027-01-01",
+   "updatedAt": "2027-01-01T14:25:23Z",
+   "createdAt": "2027-01-01T13:41:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T14:24:44Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22480,
+   "title": "Remark: the convolution action read as backscatter (no coframe definition)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a08df3f16e57629f83967e852694b23c992e8f29",
+   "branch": "claude/convolution-action-backscatter-remark-2027-01-01",
+   "updatedAt": "2027-01-01T14:23:51Z",
+   "createdAt": "2027-01-01T14:20:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22479,
+   "title": "Quark: a strand labelled W \u22a0 F, so mesons are covered (owner-approved)",
+   "stage": "ready",
+   "labels": [],
+   "head": "78629b87ede5e4959577ec77ac6be6aad4fd99fc",
+   "branch": "claude/quark-strand-definition-2027-01-01",
+   "updatedAt": "2027-01-01T14:20:42Z",
+   "createdAt": "2027-01-01T14:20:42Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 20394,
    "title": "N18: slot clause is a log readout of the joint factor; additivity over levels follows (Lean)",
    "stage": "ready",
@@ -122,21 +203,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "draft",
-   "labels": [],
-   "head": "8e9f17da365978d35d25df913888b7f3fcceb6a9",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T14:16:54Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -154,36 +220,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T14:13:08Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22464,
-   "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
-   "stage": "draft",
-   "labels": [],
-   "head": "72bd2937bfeac7f67c0723cea86486d5315cb216",
-   "branch": "claude/conj-shells-words-lean-2027-01-01",
-   "updatedAt": "2027-01-01T14:12:49Z",
-   "createdAt": "2027-01-01T13:41:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
