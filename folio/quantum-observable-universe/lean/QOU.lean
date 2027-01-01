@@ -795,6 +795,11 @@ import CompactQuantumMetrics.OqSU2ObservableUniverse
 import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import CompactQuantumMetrics.OqSU2QuantumUniverse
 import CompactQuantumMetrics.OqSU2TimeSymmetricHaar
+import QOU.Core.AlternatingSquare
+import QOU.Core.AlternatingSquareExterior
+import QOU.Core.ExtendedBlochRing
+import QOU.Core.GluingLattice
+import QOU.Core.LogDataNearOne
 import QOU.Core.QuantumUniverseThreeAxioms
 import MathlibExt.UniversalFrame
 import QOU.Core.UniverseFromStrands
@@ -2075,6 +2080,10 @@ import MathlibExt.ThreeSymmetricJet
 import BraidKnotOctonion.ButruilleHomogeneousNearlyKahler
 import BraidKnotOctonion.ButruilleActionCharts
 import BraidKnotOctonion.CemeteryGroupModules
+import QOU.Transcendental.Bridges.Periods.Rogers
+import QOU.Transcendental.Bridges.Periods.Rogers.FiveTerm
+import QOU.Transcendental.Bridges.Periods.Rogers.Reflection
+import QOU.Transcendental.Bridges.Periods.Rogers.ZetaTwo
 import QOU.Transcendental.MathlibExt.KillingRigidity.EqZeroOfNormFderivLe
 import QOU.Transcendental.MathlibExt.KillingRigidity.ExistsLowerBound
 import QOU.Transcendental.MathlibExt.KillingRigidity.NormLeOfSymm
@@ -4894,6 +4903,7 @@ import QOU.MassTheory.AffineCumulantSecondDifference
 import QOU.MassTheory.AggregatorFamilyExclusions
 import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
+import QOU.MassTheory.FigureEightUniversalClass
 import QOU.MassTheory.LabelledMassClosure
 import QOU.MassTheory.Archimedean
 import QOU.MassTheory.ArchimedeanMassFormula
@@ -5296,6 +5306,7 @@ import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
 import QOU.MassTheory.PreBlochPlace
 import QOU.MassTheory.PreBlochPrincipalPlace
+import QOU.MassTheory.PreBlochRingHom
 import QOU.MassTheory.PreBlochSymmetry
 import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.PretzelFiveTwoComparison
@@ -5392,6 +5403,8 @@ import QOU.MassTheory.TwoRowTwoColumnCollision
 import QOU.MassTheory.TwoTermTowerCounts
 import QOU.MassTheory.TypedGarsideElement
 import QOU.MassTheory.UICPerBlockLogPairTerm
+import QOU.MassTheory.UniversalExtendedClass
+import QOU.MassTheory.UniversalGluingRing
 import QOU.MassTheory.VertexLocalTauModel
 import QOU.MassTheory.VolTHe3RadialHandle
 import QOU.MassTheory.WStdSuperExponential
@@ -8521,6 +8534,9 @@ import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.DualValue
 import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.Expansion
 import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.FlipPower
 import QOU.Transcendental.MassTheory.CrewPartialTheta.KashaevGrowth.TendstoRayRealZero
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Compare
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ComplexLog
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.RingRogers
 import QOU.Transcendental.RadoBridge.InterOpenLocPath
 import QOU.Transcendental.RadoBridge.PuncturedLift
 import QOU.Transcendental.RadoBridge.FaceMap
@@ -16932,6 +16948,7 @@ import QOU.Transcendental.Radial.StepA
 import QOU.Transcendental.Radial.StepB
 import QOU.Transcendental.Radial.ThetaIter
 import QOU.Transcendental.RealAlgebraic.RealLine
+import QOU.Transcendental.Realisation.AgreeOfTendsto
 import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
