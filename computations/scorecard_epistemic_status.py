@@ -751,11 +751,11 @@ CONJECTURES: dict[str, list[str]] = {
     "beta_tm_rows": ["conj:beta-transfer-matrix-per-quark-scale"],
     "beta_3d_sylvester_rows": ["conj:composite-beta-fns-and-3d-benchmark-qbeta"],
     "ft_00_superallowed": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                           "conj:fcc-gamow-teller-halflife-selection"],
+                           "rem:fcc-gamow-teller-halflife-selection"],
     "t_half_3h_mirror": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                         "conj:fcc-gamow-teller-halflife-selection"],
+                         "rem:fcc-gamow-teller-halflife-selection"],
     "t_half_137cs_1u": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                        "conj:fcc-gamow-teller-halflife-selection"],
+                        "rem:fcc-gamow-teller-halflife-selection"],
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
