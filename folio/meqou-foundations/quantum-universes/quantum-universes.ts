@@ -153,6 +153,8 @@ export default chapter({
         "mirror-frobenius-from-antipode-proof",
         "frobenius-form-scale-free",
         "frobenius-form-scale-free-proof",
+        "counit-is-the-frobenius-form",
+        "counit-is-the-frobenius-form-proof",
         "frobenius-pairing-exact-pairing",
         "higman-norm-map",
         "higman-norm-map-proof",

@@ -93,6 +93,8 @@ export default chapter({
         "rogers-abel-five-term",
         "rogers-five-term-one-complex-argument",
         "rogers-five-term-one-complex-argument-proof",
+        "higher-dilogarithm-terms-fail-five-term",
+        "higher-dilogarithm-terms-fail-five-term-proof",
       ],
     }),
     section({

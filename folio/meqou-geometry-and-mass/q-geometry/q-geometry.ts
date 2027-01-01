@@ -287,6 +287,8 @@ export default chapter({
         "torsions-of-figure-eight-exterior",
         "torsions-of-figure-eight-exterior-proof",
         "coloured-jones-q-holonomic",
+        "sums-and-products-of-q-holonomic-sequences",
+        "sums-and-products-of-q-holonomic-sequences-proof",
         "coloured-jones-of-knots-at-one",
         "coloured-jones-of-knots-at-one-proof",
         "coloured-jones-twist-knots",
