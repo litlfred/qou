@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T18:13:37Z",
- "generatedBy": "preview-index.yml run 53178619733",
+ "generatedAt": "2027-01-01T18:16:45Z",
+ "generatedBy": "preview-index.yml run 53179024712",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -124,6 +124,21 @@
   }
  },
  "prs": [
+  {
+   "number": 22535,
+   "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
+   "stage": "ready",
+   "labels": [],
+   "head": "ede2b6910551be4b7cb8e6e48ba16f5d7fbe608e",
+   "branch": "claude/b9cj-t2-braid-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T18:15:18Z",
+   "createdAt": "2027-01-01T18:15:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
   {
    "number": 22533,
    "title": "Lean: every strand of a datum satisfies N0, N1, N2, W2 and W3 in its quantum universe",
@@ -1799,26 +1814,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22322,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A4): promote 10 Annex C exterior-algebra, Levi-grading, and split-bundle invariance theorems into Volume 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "62eccf57aaf9aeb99aefaa4af714401cef11bd38",
-   "branch": "claude/axp1-tranche-a4-exterior-anomaly-vol0-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2026-12-31T23:42:40Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "ok",
     "qa": "",
