@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T12:03:13.387781+00:00",
-  "commitSha": "eaac2dba3fe499b6c3732a3bf3c021ae77b7b7c8",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T16:37:21.892237+00:00",
+  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "assertions": [
     {
       "name": "colored_residue_character_derived_and_pure_sign",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 168,
+  "durationMs": 24,
   "computation": "keystone-valuemap-qbessel-gate-s013",
   "scriptFile": "keystone_valuemap_qbessel_gate_s013.py",
-  "scriptHash": "06c8ba980265",
-  "scriptCommitSha": "eaac2dba3fe499b6c3732a3bf3c021ae77b7b7c8",
+  "scriptHash": "3524feb79f19",
+  "scriptCommitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

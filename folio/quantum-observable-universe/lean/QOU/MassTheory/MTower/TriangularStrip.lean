@@ -320,7 +320,10 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
         simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using
           cos_rate (q ^ 2) k hQ1.isUnit (hQn _ (by omega)).isUnit,
       rate _ (by omega), rate _ (by omega)⟩,
-    ?_, ?_, ?_, ?_, ?_, fun n N => colour_ladder_ne_lapM q hq0' n N,
+    ?_, ?_, ?_, ?_, ?_, fun n N => by
+      have h : lapEntry N = N.lapM := rfl
+      rw [← h]
+      simpa only [Ring.inverse_eq_inv'] using colour_ladder_ne_lapM q hq0' hu n N,
     fun N S a ha => lapM_partial_row_sum N S ha, hpos,
     fun k => ⟨flat_strip_gap q hu k, step_decrease_gap q hu hu1 k, by
         simpa only [Ring.inverse_eq_inv', inv_pow] using step_limit_gap q k,
@@ -354,7 +357,10 @@ theorem colour_ladder_massive_kenyon_chain (q : K) (hq : 1 < q) :
       · right; left; rw [if_neg a2]
     · left; rw [if_neg a1]
   · intro n t ht ht2
-    refine ⟨fun k l => strip_dirichlet_eq_ladder n q t ht ht2 k l, ?_⟩
+    refine ⟨fun k l => by
+      simpa only [lapEntry, Network.lapM, Ring.inverse_eq_inv'] using
+        strip_dirichlet_eq_ladder n q t ht ht.ne'.isUnit
+          (by simpa only [Ring.inverse_eq_inv'] using ht2) k l, ?_⟩
     have hb : (0 : K) < q + q⁻¹ := by linarith
     rw [div_eq_div_iff (by positivity) hb.ne']
     linear_combination -ht2

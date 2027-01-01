@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:y-lambda-recipe-from-partition",
     "meqou-foundations:thm:jones-markov-trace",
-    "prop:wedderburn-trace-identity",
+    "meqou-foundations:prop:hecke-wedderburn-trace-normalisation",
     "meqou-geometry-and-mass:prop:markov-branching-three-term",
   ],
   cites: ["wenzl1988", "macdonald1995"],

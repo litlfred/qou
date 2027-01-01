@@ -59,6 +59,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the run-in label \"Proposition (conditional).\" is removed from the .md and \"(conditional)\" moves into the .ts title (\"Five strands if strand relabellings are Bring's symmetries (conditional)\"). The statement still opens with its \"If ...\" hypothesis; the conditional status is unchanged.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "8964c24b1253",
+          "ts": "c93f03036dfa",
+          "lean": "5a4e67231d42",
+          "lean_statement": "1c78ccdb0c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

@@ -59,7 +59,7 @@ analogous to the gluon condensate.*
 
 **The curvature-rank mass as a sum over layers.**
 
-*The [curvature-rank mass](#prop:unified-curvature-rank-mass-formula)
+*The [curvature-rank mass](#meqou-foundations:prop:orthogonal-idempotent-stratified-functional)
 $\mathfrak{m}_{q,\mathcal{K}} = \sum_k \alpha_k \cdot
 \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
 is by definition a sum over the strata, which are read as confinement

@@ -5,9 +5,9 @@ export default proposition({
   title: "The diagram fold of the Hecke algebra cannot take the place of parity in CPT",
   proofs: ["prf:type-b-fold-not-parity"],
   uses: [
-    "prop:diagram-fold-fixed-subgroup",
-    "prop:type-b-folding-half-twist",
-    "prop:cpt-d6-d7-d8-closure",
+    "meqou-foundations:prop:coxeter-diagram-involution-fixed-subgroup",
+    "meqou-foundations:prop:hecke-diagram-fold-half-twist",
+    "meqou-foundations:prop:hecke-braid-inversion-markov-trace-law",
     "prop:p-from-braid-mirror",
     "meqou-geometry-and-mass:prop:t-from-trace-cyclicity",
     "rem:breit-wheeler-vertex",

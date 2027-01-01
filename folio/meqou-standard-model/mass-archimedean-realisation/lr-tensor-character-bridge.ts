@@ -11,7 +11,7 @@ export default corollary({
   tags: ["hecke-algebra", "littlewood-richardson", "symmetric-functions",
          "markov-trace", "compute-bridge", "atomic-physics-specialisation"],
   uses: [
-    "prop:lr-coefficient-hecke",
+    "meqou-foundations:prop:hecke-littlewood-richardson-branching",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
     "meqou-foundations:prop:hecke-separable-quantum-integers",
     "meqou-geometry-and-mass:prop:hecke-branching-trace-decomposition",

@@ -8,7 +8,7 @@ export default proof({
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
     "prop:canonical-closure-nucleon-chain",
-    "prop:milnor-total-curvature-bridge",
+    "meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number",
   ],
   cites: ["milnor1950", "schubert1954"],
   authorNotes: [

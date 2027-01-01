@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-infinitesimal-axiom-collapse",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:infinitesimal-axiom-collapse",
+  "kind": "proof",
+  "title": "Proof that infinitesimal relaxations collapse to the strict axioms",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-infinitesimal-axiom-collapse"
+  ],
+  "text": "infinitesimal-axiom-collapse-proof.md",
+  "provenance": "authored"
+}

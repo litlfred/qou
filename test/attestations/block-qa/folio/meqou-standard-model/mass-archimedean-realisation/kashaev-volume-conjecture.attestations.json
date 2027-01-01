@@ -52,6 +52,22 @@
         },
         "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
         "evidence": "LHS stated as v3||S^3\\K|| (Murakami-Murakami); equals Vol_hyp on hyperbolic, 0 on torus knots."
+      },
+      {
+        "field_hash": {
+          "md": "ab0cd118affb",
+          "ts": "6640fee10fa9",
+          "lean": "a3cb02604e15",
+          "lean_statement": "8e3720f7cdc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "proof-statement-integrity": [
