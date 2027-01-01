@@ -2,7 +2,7 @@
 # qou-x3iv
 $schema: bean/1.0.0
 title: 'M3 Part 8: the (-2,3,7) holomorphic blocks from its 2-dim state integral (GK q-series route) — the tranche that answers item 1'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -136,3 +136,9 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
 
 ## 2027-01-01T21:50Z — claimed (thread "5₂ Kashaev: algebraic route and horn split", b9cj lane)
+
+## 2027-01-01T22:05Z — settled: done on main; bean was never updated (thread "5₂ Kashaev: algebraic route and horn split")
+- Goal (item 1, the (−2,3,7) holomorphic blocks from the state integral): done. #9778 (merged 2026-11-28) gives the six closed-form blocks, certified against the index at every flux, with Lean PretzelLevelTwoBlockFactorization.lean (0 sorry). #11762 (merged 2026-12-05) gives block orthogonality (unimodular Hankel form, det −1 in Lean).
+- The last open input from Part 18, the region matrices behind S⁺(x;0), was done in thread "Derive the pretzel (−2,3,7) Stokes blocks": #13586 (regions I and II, exact checker), #15585 (region IV and the 1.247 row), #15625 (exact Bloch identity 2[−ε]+[ε²]+6[ε] = −([ε]+[1−ε])), all merged on 2026-12-18. GZ's large-order matrix is reproduced at x ≠ 1.
+- Residual, not this bean's goal: the IV→I gluing for rows 0.755 and 1.247 is analytic only (audit docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md). It belongs in QOU/Transcendental, with one archimedean step.
+- Closed as completed.
