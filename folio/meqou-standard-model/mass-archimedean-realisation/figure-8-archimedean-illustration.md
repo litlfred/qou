@@ -1,6 +1,6 @@
 The figure-8 knot $4_1$ is the hyperbolic knot whose complement has the smallest volume
-\cite{cao-meyerhoff2001} and serves as the cleanest illustration of the
-dual existence forced by
+\cite{cao-meyerhoff2001} and illustrates the
+dual existence implied by
 [Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
 *algebraic / motivic in the :refterm[aether]{#meqou-annexes:aether}, transcendental in the
 laboratory*.
@@ -8,7 +8,7 @@ laboratory*.
 **Embedding in :refterm[Bring's surface]{#meqou-foundations:brings-surface}.** The figure-8 knot embeds smoothly
 into Bring's surface (genus $4$) as the amphichiral mass mechanism.
 Its braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$ realises
-on $4$ strands and the braid closure reproduces $4_1$ inside the
+on $3$ strands and the braid closure reproduces $4_1$ inside the
 genus-$4$ handlebody. The amphichirality
 $4_1 \cong 4_1^{\,\text{mirror}}$, equivalently invariance under
 the :refterm[bar involution]{#meqou-foundations:bar-involution} $q \mapsto q^{-1}$, is what selects the
@@ -28,12 +28,12 @@ $$
   \mathbb{Z}[q^{\pm 1/2}],
 $$
 
-with the $\hat{V}_i(q)$ explicitly determined by the four-strand
+with the $\hat{V}_i(q)$ explicitly determined by the three-strand
 braid word above (cf.
-[Exact factorization of the nuclear Markov trace](#thm:markov-trace-factorization)).
+[Exact factorization of the nuclear Markov trace](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)).
 At this level no $\pi$, no $\zeta$-values, no real-analytic
 transcendentals appear: the entire object is a Laurent polynomial
-in $q^{\pm 1/2}$ and lives strictly in the aether ring $R$.
+in $q^{\pm 1/2}$ and lies in the aether ring $R$.
 
 **Archimedean (laboratory) image.**
 Apply the archimedean realization functor $\tau_{\text{arch}} =
@@ -77,9 +77,9 @@ measurement. Both pictures are needed:
 | Pre-archimedean | $\mathrm{Vol}_q(4_1) = \prod_i \hat{V}_i(q)$ | $\mathbb{Z}[q^{\pm 1/2}]$ | Exact algebraic identities, mass-formula state sum, Hecke trace |
 | Archimedean | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ | $\mathbb{R}$ (transcendental) | Laboratory mass-scale, Higgs-like amphichiral mechanism |
 
-The bridge between the two columns is uniquely determined by
-[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
-no other archimedean image is admissible.
+Conditionally on
+[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness),
+the bridge between the two columns factors through the Bloch--Wigner dilogarithm $D$.
 
 The value ${{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}\ldots =
 2\,\mathrm{Cl}_2(\pi/3)$ is the volume of the standard triangulation

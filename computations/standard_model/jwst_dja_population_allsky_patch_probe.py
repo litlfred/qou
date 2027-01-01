@@ -725,9 +725,10 @@ def _format_stack_record(
     hbar_eV_a: flint.arb | None = None,
     cl95_a: flint.arb | None = None,
 ) -> dict[str, str]:
+    from decimal import Decimal
     rec: dict[str, str] = {
         "label": label,
-        "n": str(int(float(st_a["n"].mid().str(10, radius=False)))),
+        "n": str(int(Decimal(st_a["n"].mid().str(10, radius=False)))),
         "mean_85dps": fmt_arb(st_a["mean"], OUT_DPS),
         "se_stat_85dps": fmt_arb(st_a["se_stat"], OUT_DPS),
         "se_infl_85dps": fmt_arb(st_a["se_infl"], OUT_DPS),

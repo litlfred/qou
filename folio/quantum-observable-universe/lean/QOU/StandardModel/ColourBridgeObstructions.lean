@@ -41,7 +41,7 @@ records (`OctonionColourActionBaseModule`) that the abstract class is satisfied 
 ## Base ring (§7c)
 
 Results 1 and 3 over `ℚ` (the corpus's octonion carrier); result 2 over a generic linearly
-ordered field `K`, since it needs only `det(J)² ≥ 0`.
+ordered commutative ring `K` and finite free module `V`, since it needs only `det(J)² ≥ 0`.
 
 LaTeX label: `prop:colour-bridge-obstructions`
 -/
@@ -85,11 +85,11 @@ theorem colourStabilizerAction_on_three
 
 /-! ### 2. No complex structure in odd dimension -/
 
-/-- **No complex structure on an odd-dimensional space** over a linearly ordered field:
-`det(J)² = det(J ∘ J) = det(−1) = (−1)^{dim} = −1` is impossible. -/
+/-- **No complex structure on an odd-rank finite free module** over a linearly ordered commutative
+ring: `det(J)² = det(J ∘ J) = det(−1) = (−1)^{rank} = −1` is impossible. -/
 theorem no_complex_structure_of_odd_finrank
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {V : Type*} [AddCommGroup V] [Module K V] [Module.Free K V] [Module.Finite K V]
     (hodd : Odd (finrank K V)) (J : V →ₗ[K] V) :
     J ∘ₗ J ≠ -LinearMap.id := by
   intro hJ

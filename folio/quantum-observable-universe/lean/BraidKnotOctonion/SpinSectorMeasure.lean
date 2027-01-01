@@ -62,67 +62,68 @@ namespace QOU.SchurWeyl.SpinSector
 
 open Finset QOU.SchurWeyl QOU.QBeta.WenzlWeight QOU.Mathlib QOU.SchurWeyl.TwoRowSYTBallot
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- **The two-row Ocneanu weight at convention D is `[n − 2k + 1]_q / [2]_qⁿ`.**
+/-- **The two-row Ocneanu weight at convention D is `[n − 2k + 1]_q / [2]_qⁿ`**, over any
+commutative ring `R` with `q`, `q² + 1`, and `1 − (q²)ⁱ` units.
 
 Stated with the denominators cleared:
 `W_(m,k) · (q − q⁻¹) · (q + q⁻¹)^{m+k} = q^{d+1} − q^{−(d+1)}`, `d = m − k`. -/
-theorem ocneanuWeight_twoRow_conventionD (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) {m k : ℕ} (h : k ≤ m) :
-    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k h) * (q - q⁻¹) * (q + q⁻¹) ^ (m + k)
-      = q ^ (m - k + 1) - q⁻¹ ^ (m - k + 1) := by
+theorem ocneanuWeight_twoRow_conventionD (q : R) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : R) ^ i)) {m k : ℕ} (h : k ≤ m) :
+    ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m k h)
+        * (q - Ring.inverse q) * (q + Ring.inverse q) ^ (m + k)
+      = q ^ (m - k + 1) - Ring.inverse q ^ (m - k + 1) := by
   rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21, schurPrincipal_twoRow _ hgen h,
     card_twoRow]
   obtain ⟨d, rfl⟩ : ∃ d, m = k + d := ⟨m - k, by omega⟩
   rw [show k + d - k + 1 = d + 1 by omega]
   have hgeo := geom_oneSub (q ^ 2) (d + 1)
   set S := ∑ i ∈ range (d + 1), (q ^ 2) ^ i with hS
-  have hqk : q ^ (k + d + k) ≠ 0 := pow_ne_zero _ hq
-  have hden : (q ^ 2 + 1) ^ (k + d + k) ≠ 0 := pow_ne_zero _ hq21
-  have hsum : q + q⁻¹ = (q ^ 2 + 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
-  have hdiff : q - q⁻¹ = (q ^ 2 - 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination (-q) * mul_inv_cancel₀ hq
-  rw [hsum, hdiff, div_pow, inv_pow, ← one_div]
-  have eY0 : (q ^ k) ^ 2 * q ^ (d + 1) * q⁻¹ = q ^ (k + d + k) := by
+  have hsum : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
+    linear_combination (-q) * Ring.mul_inverse_cancel _ hq
+  have hdiff : q - Ring.inverse q = (q ^ 2 - 1) * Ring.inverse q := by
+    linear_combination (-q) * Ring.mul_inverse_cancel _ hq
+  rw [hsum, hdiff, mul_pow]
+  have eY0 : (q ^ k) ^ 2 * q ^ (d + 1) * Ring.inverse q = q ^ (k + d + k) := by
     have h0 : q ^ (k + d + k) * q = (q ^ k) ^ 2 * q ^ (d + 1) := by ring
-    linear_combination (-q⁻¹) * h0 + q ^ (k + d + k) * mul_inv_cancel₀ hq
-  have eY : (q ^ k) ^ 2 * q ^ (d + 1) * q⁻¹ * (q ^ (k + d + k))⁻¹ = 1 := by
-    rw [eY0]; exact mul_inv_cancel₀ hqk
-  have eD : (q ^ 2 + 1) ^ (k + d + k) * ((q ^ 2 + 1) ^ (k + d + k))⁻¹ = 1 := mul_inv_cancel₀ hden
-  have eZ : q ^ (d + 1) * (q ^ (d + 1))⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq)
-  simp only [div_eq_mul_inv, one_mul]
-  linear_combination (-(q ^ k) ^ 2 * ((q ^ 2 + 1) ^ (k + d + k))⁻¹ * (q ^ 2 + 1) ^ (k + d + k)
-      * q⁻¹ * (q ^ (k + d + k))⁻¹) * hgeo
-    + (q ^ (d + 1) - (q ^ (d + 1))⁻¹) * eD + ((q ^ 2 + 1) ^ (k + d + k)*q ^ (d + 1)*((q ^ 2 + 1) ^ (k + d + k))⁻¹ - (q ^ 2 + 1) ^ (k + d + k)*((q ^ 2 + 1) ^ (k + d + k))⁻¹*(q ^ (d + 1))⁻¹) * eY + ((q ^ 2 + 1) ^ (k + d + k)*(q ^ k)^2*((q ^ 2 + 1) ^ (k + d + k))⁻¹*(q ^ (k + d + k))⁻¹*q⁻¹) * eZ
+    linear_combination (-Ring.inverse q) * h0 + q ^ (k + d + k) * Ring.mul_inverse_cancel _ hq
+  have eY : (q ^ k) ^ 2 * q ^ (d + 1) * Ring.inverse q * Ring.inverse q ^ (k + d + k) = 1 := by
+    rw [eY0, ← mul_pow, Ring.mul_inverse_cancel _ hq, one_pow]
+  have eD : (q ^ 2 + 1) ^ (k + d + k) * Ring.inverse ((q ^ 2 + 1) ^ (k + d + k)) = 1 :=
+    Ring.mul_inverse_cancel _ (hq21.pow _)
+  have eZ : q ^ (d + 1) * Ring.inverse q ^ (d + 1) = 1 := by
+    rw [← mul_pow, Ring.mul_inverse_cancel _ hq, one_pow]
+  linear_combination (-(q ^ k) ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ (k + d + k))
+      * (q ^ 2 + 1) ^ (k + d + k) * Ring.inverse q * Ring.inverse q ^ (k + d + k)) * hgeo
+    + (q ^ (d + 1) - Ring.inverse q ^ (d + 1)) * eD
+    + ((q ^ 2 + 1) ^ (k + d + k) * q ^ (d + 1) * Ring.inverse ((q ^ 2 + 1) ^ (k + d + k))
+        - (q ^ 2 + 1) ^ (k + d + k) * Ring.inverse ((q ^ 2 + 1) ^ (k + d + k))
+          * Ring.inverse q ^ (d + 1)) * eY
+    + ((q ^ 2 + 1) ^ (k + d + k) * (q ^ k) ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ (k + d + k))
+        * Ring.inverse q ^ (k + d + k) * Ring.inverse q) * eZ
 
-/-- **The Markov measure on the two-row shape `(m, k)` at convention D.**
-
-`f^(m,k) · W_(m,k) · (q − q⁻¹) · [2]^{m+k} = m_k(m+k) · (q^{d+1} − q^{−(d+1)})`, i.e.
-`μ_(n−k,k) = m_k(n) · [n − 2k + 1]_q / [2]_qⁿ`: the spin-`(n−2k)/2` sector's share of the quantum
-dimension of `n` qubits. -/
-theorem markovMeasure_twoRow_conventionD (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) {m k : ℕ} (h : k ≤ m) :
+/-- **The Markov measure on the two-row shape `(m, k)` at convention D.** -/
+theorem markovMeasure_twoRow_conventionD (q : R) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : R) ^ i)) {m k : ℕ} (h : k ≤ m) :
     (numStandardYoungTableaux (twoRow m k h) : R)
-        * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (twoRow m k h) * (q - q⁻¹) * (q + q⁻¹) ^ (m + k)
-      = (ballot (m + k) k : R) * (q ^ (m - k + 1) - q⁻¹ ^ (m - k + 1)) := by
+        * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (twoRow m k h)
+        * (q - Ring.inverse q) * (q + Ring.inverse q) ^ (m + k)
+      = (ballot (m + k) k : R) * (q ^ (m - k + 1) - Ring.inverse q ^ (m - k + 1)) := by
   have hf : ((numStandardYoungTableaux (twoRow m k h) : ℤ) : R) = (ballot (m + k) k : R) :=
     congrArg (Int.cast : ℤ → R) (numSYT_twoRow_eq_ballot m k h)
   push_cast at hf
   rw [← ocneanuWeight_twoRow_conventionD q hq hq21 hgen h, ← hf]
   ring
 
-/-- **The classical limit `q = 1`** of the sector weight, stated without dividing by `q − q⁻¹`:
-`[j]_q → j`, so `W_(n−k,k)(1) = (n − 2k + 1)/2ⁿ`. Here: the numerator
-`(q^j − q^{−j})/(q − q⁻¹)` is the sum `∑_{i<j} q^{j−1−2i}`, which at `q = 1` is `j`. -/
-theorem qint_numerator_eq_sum (q : R) (hq : q ≠ 0) (j : ℕ) :
-    q ^ j - q⁻¹ ^ j = (q - q⁻¹) * ∑ i ∈ range j, q ^ (j - 1 - i) * q⁻¹ ^ i := by
+/-- **The classical limit `q = 1`** of the sector weight, stated without dividing by `q − q⁻¹`. -/
+theorem qint_numerator_eq_sum (q : R) (j : ℕ) :
+    q ^ j - Ring.inverse q ^ j = (q - Ring.inverse q) * ∑ i ∈ range j, q ^ (j - 1 - i) * Ring.inverse q ^ i := by
   induction j with
   | zero => simp
   | succ j ih =>
-    have hstep : ∑ i ∈ range (j + 1), q ^ (j + 1 - 1 - i) * q⁻¹ ^ i
-        = q * ∑ i ∈ range j, q ^ (j - 1 - i) * q⁻¹ ^ i + q⁻¹ ^ j := by
+    have hstep : ∑ i ∈ range (j + 1), q ^ (j + 1 - 1 - i) * Ring.inverse q ^ i
+        = q * ∑ i ∈ range j, q ^ (j - 1 - i) * Ring.inverse q ^ i + Ring.inverse q ^ j := by
       rw [Finset.sum_range_succ, Finset.mul_sum]
       congr 1
       · refine Finset.sum_congr rfl fun i hi => ?_
@@ -130,13 +131,12 @@ theorem qint_numerator_eq_sum (q : R) (hq : q ≠ 0) (j : ℕ) :
         rw [show j + 1 - 1 - i = (j - 1 - i) + 1 by omega, pow_succ]
         ring
       · simp
-    rw [hstep, mul_add, ← mul_assoc, mul_comm (q - q⁻¹) q, mul_assoc, ← ih]
+    rw [hstep, mul_add, ← mul_assoc, mul_comm (q - Ring.inverse q) q, mul_assoc, ← ih]
     rw [pow_succ, pow_succ]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · ring
+    ring
 
 theorem sector_sum_at_one (j : ℕ) :
-    ∑ i ∈ range j, (1 : R) ^ (j - 1 - i) * (1 : R)⁻¹ ^ i = j := by
-  simp
+    ∑ i ∈ range j, (1 : R) ^ (j - 1 - i) * Ring.inverse (1 : R) ^ i = j := by
+  simp [Ring.inverse_one]
 
 end QOU.SchurWeyl.SpinSector

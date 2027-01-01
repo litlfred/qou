@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "def:q-pochhammer-partial-product",
     "meqou-foundations:def:categorical-dirac-operator",
-    "thm:dilogarithm-archimedean-limit",
+    "meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit",
     "def:archimedean-realization-functor",
     "rem:kashaev-as-archimedean-realization",
     "meqou-foundations:def:categorical-instanton",

@@ -12,12 +12,12 @@
   ],
   "label": "rem:y-lambda-sign-pattern",
   "kind": "remark",
-  "title": "Jones–Markov block weights $y_\\lambda$ are not individually non-negative for $n \\geq 4$",
+  "title": "Non-negativity and radical vanishing of Jones--Markov block weights $y_\\lambda$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-alpha-k-derivation-procedure",
+    "papers/meqou-geometry-and-mass/blocks/prop-hecke-stratum-ideal-markov-values",
     "papers/meqou-standard-model/blocks/prop-explicit-alpha-k-h3"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-alpha-k-derivation-procedure",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-hecke-stratum-ideal-markov-values",
   "tags": [
     "jones-markov",
     "y-lambda",

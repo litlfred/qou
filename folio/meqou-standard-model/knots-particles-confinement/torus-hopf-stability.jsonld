@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-standard-model/blocks/def-hadron",
-    "papers/meqou-standard-model/blocks/rem-skein-crossing-asymmetry"
+    "papers/meqou-standard-model/blocks/rem-skein-crossing-asymmetry",
+    "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus"
   ],
   "tags": [
     "stability",

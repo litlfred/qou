@@ -25,6 +25,7 @@ predicts. No fit; audit-only witness.
 """
 from __future__ import annotations
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -34,6 +35,10 @@ for _d in ("hecke", "habiro", "substrate"):
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
+
+
+def _dec(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 from mass_at_3A_proper import (  # noqa: E402
     atom_braid_word_3A, chi_lambda_of_word, _cached_seminormal,
 )
@@ -96,7 +101,7 @@ def char_profile(Z, N, mode):
 
 def main() -> None:
     set_compute_dps(40)
-    print(f"q0 = {float(mp.mpf(str(Q0))):.6f}    [³H = (Z=1,N=2), ³He = (Z=2,N=1)]")
+    print(f"q0 = {_dec(mp.mpf(str(Q0))):.6f}    [³H = (Z=1,N=2), ³He = (Z=2,N=1)]")
     print("Per-λ character mismatch between mirror partners ³H and ³He (n=9):\n")
     rows = {}
     for mode, label in (("full", "full (all d kept)"),
@@ -108,13 +113,13 @@ def main() -> None:
         maxd = max(diffs)
         sumd = sum(diffs)
         rows[mode] = {"max_abs_diff": maxd, "sum_abs_diff": sumd}
-        print(f"  {label:42s}  max|Δχ_λ| = {float(maxd):.3e}   Σ|Δχ_λ| = {float(sumd):.3e}")
+        print(f"  {label:42s}  max|Δχ_λ| = {_dec(maxd):.3e}   Σ|Δχ_λ| = {_dec(sumd):.3e}")
 
     identical = rows["alld0"]["max_abs_diff"] < mp.mpf("1e-25")
     print("\n--- verdict ---")
     print(f"  full / inter-zeroed: ³H ≠ ³He  (mirror partners differ → nonzero split contribution)")
     print(f"  all-d-zeroed       : ³H {'≡' if identical else '≠'} ³He  "
-          f"(max|Δχ_λ| = {float(rows['alld0']['max_abs_diff']):.2e})")
+          f"(max|Δχ_λ| = {_dec(rows['alld0']['max_abs_diff']):.2e})")
     if identical:
         print("  ⇒ The TRUE charge-symmetric cosh channel gives ³H ≡ ³He: ZERO split.")
         print("    The 5.9% 'cosh asymmetry' is a pure ARTIFACT of strong_channel_rho's")

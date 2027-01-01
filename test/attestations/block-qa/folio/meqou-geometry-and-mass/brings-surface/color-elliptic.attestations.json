@@ -349,6 +349,22 @@
         "reviewed_tree": "90a7c3a90473736404f23b862060f0b9fbac41b1",
         "evidence": "Only change vs main: the name of z = x0/x1, 'spacetime ratio' -> 'weak ratio' (one word, no mathematical content); statement and Lean unchanged and previously agreeing.",
         "notes": "Owner attestation: Carl's card tap 2026-12-26 14:16:58Z 'Attest the reworded statements' (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMMEF6WjUSeJ37ZZFp4dPKUH), PR #19872."
+      },
+      {
+        "field_hash": {
+          "md": "6c56bdfa4ab0",
+          "ts": "eaf206dc5364",
+          "lean": "fbe541aeb661",
+          "lean_statement": "1be8232da3c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "cfa931b81737ed62bcf6322dd6333e1943435254",
+        "notes": "Re-review by the editor of PR #22488, not an independent review. Only the name changed: weak ratio and coordinates -> pair ratio and coordinates. The displayed claims, the hypotheses and the Lean theorem are unchanged from the text whose agreement passed, so that pass carries over."
       }
     ],
     "proof-rater-strategy-clarity": [

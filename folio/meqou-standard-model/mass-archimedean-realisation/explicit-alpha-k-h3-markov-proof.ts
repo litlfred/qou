@@ -5,6 +5,6 @@ export default proof({
   title: "Proof of the explicit $\\alpha_k$ at $H_3(R, q)$",
   uses: [
     "prop:explicit-alpha-k-h3",
-    "prop:spectral-sequence-h3-explicit",
+    "meqou-foundations:prop:hecke-h3-cocenter-length-filtration",
   ],
 });

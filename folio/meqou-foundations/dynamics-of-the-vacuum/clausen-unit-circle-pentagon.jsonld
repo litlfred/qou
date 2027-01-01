@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-clausen-unit-circle-pentagon",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:clausen-unit-circle-pentagon",
+  "kind": "proposition",
+  "title": "The unit-circle five-term relation reduces to the Clausen duplication formula",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-clausen-unit-circle-pentagon"
+  ],
+  "cites": [
+    "references/zagier1986"
+  ],
+  "tags": [
+    "dilogarithm",
+    "clausen",
+    "five-term-relation"
+  ],
+  "leanRef": "qou:QOU.Archimedean.Cl2PentagonUnitCircle.pentagonSum_eq",
+  "text": "clausen-unit-circle-pentagon.md",
+  "provenance": "authored"
+}

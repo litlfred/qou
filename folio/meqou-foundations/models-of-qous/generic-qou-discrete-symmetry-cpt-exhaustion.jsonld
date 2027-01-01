@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:generic-qou-discrete-symmetry-cpt-exhaustion",
+  "kind": "theorem",
+  "title": "$\\mathbb{Z}_2^3$ sign-triple products, simplex power-sum parity, $q$-plane anti-automorphism, and unitary rephasing counts",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-symmetric-point-channel-collapse",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-generic-qou-discrete-symmetry-cpt-exhaustion"
+  ],
+  "cites": [
+    "references/wick-wightman-wigner1952",
+    "references/kobayashi-maskawa1973"
+  ],
+  "tags": [
+    "discrete-symmetry",
+    "cpt",
+    "central-inversion",
+    "quantum-plane",
+    "rephasing"
+  ],
+  "leanRef": "qou:QOU.Foundations.GenericQOUDiscreteSymmetryCPTAndUnwantedOperatorExhaustionBridge.generic_qou_discrete_symmetry_cpt_exhaustion_package",
+  "text": "generic-qou-discrete-symmetry-cpt-exhaustion.md",
+  "leanSource": "generic-qou-discrete-symmetry-cpt-exhaustion.lean",
+  "provenance": "authored"
+}

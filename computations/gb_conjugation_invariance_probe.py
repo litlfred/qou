@@ -209,7 +209,13 @@ def main() -> int:
     wb.add_assertion("cases_were_actually_tested", str(bool(any_tested)), "True")
     wb.add_data("result_is_reported_either_way", {
         "S_conjugation_invariant": str(bool(all_inv))})
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic sympy test of conjugation invariance on "
+            "Hecke/braid normal forms; no substrate q0 read"
+        ),
+    })
     print("\nwitness → gb-conjugation-invariance.witness.json")
     # The probe asserts only what it verified structurally; the invariance result
     # itself is REPORTED, not asserted, so a negative is a valid outcome and does

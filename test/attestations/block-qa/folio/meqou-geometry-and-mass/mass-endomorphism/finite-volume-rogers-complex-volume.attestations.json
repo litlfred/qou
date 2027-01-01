@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/finite-volume-rogers-complex-volume",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/finite-volume-rogers-complex-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ab9ac9a15ea8",
+          "ts": "964f6034cdfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume: matches existence of combinatorial flattening for finite-volume hyperbolic 3-manifold with Rogers dilogarithm sum equal to complex volume modulo i pi^2/2."
+      },
+      {
+        "field_hash": {
+          "md": "ab9ac9a15ea8",
+          "ts": "8224124a49a4",
+          "lean": "8c8a9bc44ec2",
+          "lean_statement": "600655b2a744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cb69ed8068e1b46ae923a1c61aa28bd4f0e9d99",
+        "evidence": "Moved verbatim from Annex D (appendix-surreals) to Vol 1 (mass-endomorphism) with renamedFrom, full scope sentences preserved, original kind and lean.validation preserved, and Annex D originals retired to cat/cat-harness/fsh-guts (b7a7ecac8df)."
+      }
+    ]
+  }
+}

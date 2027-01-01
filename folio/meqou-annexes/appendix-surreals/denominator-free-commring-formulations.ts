@@ -20,8 +20,8 @@ export default theorem({
     validation: "leanok",
   },
   uses: [
-    "meqou-standard-model:thm:huygens-abel-catalan-period-bridge",
-    "thm:garoufalidis-zagier-torsion-denominators",
+    "meqou-geometry-and-mass:thm:abel-catalan-ballot-period-bridge",
+    "meqou-geometry-and-mass:thm:torsion-rescaling-24k-denominators",
   ],
   cites: [
     "habiro2008",

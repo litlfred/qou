@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/neumann-exact-constant",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/neumann-exact-constant"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6c81eb0217c2",
+          "ts": "37bac785f66d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact: matches exact prefactor 1/i without undetermined normalization constant in Neumann complex-volume formula."
+      },
+      {
+        "field_hash": {
+          "md": "6c81eb0217c2",
+          "ts": "86772a76cacb",
+          "lean": "97aedefe8cb7",
+          "lean_statement": "7b51b8633cbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cb69ed8068e1b46ae923a1c61aa28bd4f0e9d99",
+        "evidence": "Moved verbatim from Annex D (appendix-surreals) to Vol 1 (mass-endomorphism) with renamedFrom, full scope sentences preserved, original kind and lean.validation preserved, and Annex D originals retired to cat/cat-harness/fsh-guts (b7a7ecac8df)."
+      }
+    ]
+  }
+}

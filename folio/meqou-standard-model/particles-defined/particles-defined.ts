@@ -84,6 +84,8 @@ export default chapter({
         "trivial-knot-photon-interpretation-table3-data",
         "trivial-knot-photon-interpretation-table2-data",
         "trivial-knot-photon-interpretation-table1-data",
+        "euler-heisenberg-vacuum-birefringence-and-schwinger",
+        "euler-heisenberg-vacuum-birefringence-and-schwinger-proof",
       ],
     }),
     section({
@@ -131,6 +133,7 @@ export default chapter({
         "lepton-continuant-recurrence-proof",
         "lepton-connector-monodromy",
         "lepton-connector-monodromy-proof",
+        "lepton-layers-on-bring-handle",
         "muon-lepton-relation-pre-archimedean",
         "muon-lepton-relation-pre-archimedean-proof",
         "muon-cone-bloch-mass",

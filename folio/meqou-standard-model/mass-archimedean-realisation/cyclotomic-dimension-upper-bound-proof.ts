@@ -6,7 +6,7 @@ export default proof({
   title: "Upper bound for the cyclotomic dimension count",
   uses: [
     "prop:cyclotomic-dimension-upper-bound",
-    "prop:jonquiere-cyclotomic-tate-rationality",
+    "meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality",
     "prop:cyclotomic-orbit-sum-all-depths",
   ],
   cites: ["lewin1981"],

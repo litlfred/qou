@@ -8,6 +8,17 @@
 # predictions for the superheavy Island of Stability (298Fl Z=114, 304_120 Z=120, 310_126 Z=126,
 # N=184). Zero external Walecka fields; zero fitted parameters; selected = "none".
 """
+STATUS (owner card 2027-01-01 16:29:01Z, "Do both"; follows the card of 15:48:48Z,
+"Keep, label as not derived"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither. Under the owner ruling of
+  2026-12-15 ("No standard fix (a Strutinsky order or plateau width, a textbook pairing
+  G) enters a derivation unless QOU itself drives it") no derivation may cite this
+  probe, its witness, its audit page or its Lean bridge, and any "zero fit" wording
+  below does not hold for numbers that pass through that table.
+
+
 native_n43_2548_atlas_and_superheavy_dirac_ws_probe.py
 ======================================================
 Mission 2 certified 85-dps probe eliminating the last Walecka QHD-I RMF dependency from the
@@ -1164,12 +1175,15 @@ def main() -> int:
     coul_c0, coul_c2 = _project_two_term_95dps(u2s_h, ys_coul)
 
     gamma_str = six / five
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_nat_n44, str_nat_n44_resid = _build_hermite4_strutinsky_95dps(
         nat_n44["C_SO"], d_thomas, gamma_str, 185
     )
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_nat_21816, str_nat_21816_resid = _build_hermite4_strutinsky_95dps(
         nat_21816["C_SO"], d_thomas, gamma_str, 185
     )
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_wal_n44, str_wal_n44_resid = _build_hermite4_strutinsky_95dps(
         c_so_wal_n44, d_thomas, gamma_str, 185
     )

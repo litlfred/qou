@@ -7,4 +7,4 @@ $$
   \mathrm{rank}\text{-content}(\Phi) \in \mathbb{Z}_{\ge 0}^{|\mathcal{S}|}.
 $$
 
-*Solve this Mixed-Integer Semidefinite Program (MISDP) via continuous SDP relaxation combined with branch-and-cut. This strictly matches the confinement framework at every level of the hierarchy.*
+*Restricting rank contents to non-negative integers turns the confinement SDP into a Mixed-Integer Semidefinite Program (MISDP), which can be approached via continuous SDP relaxation and branch-and-cut; no numerical MISDP solver is yet wired for higher levels of the hierarchy.*

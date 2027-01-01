@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-one-nuclear-density-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:one-nuclear-density-reading",
+  "kind": "remark",
+  "title": "Reading: one nucleus has one volume",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-one-nuclear-density",
+    "papers/meqou-empirics/blocks/prop-yukawa-profile-second-moment",
+    "papers/meqou-empirics/blocks/def-coulomb-radius-law-h"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-one-nuclear-density",
+  "tags": [
+    "coulomb",
+    "nuclear-radius",
+    "binding"
+  ],
+  "text": "one-nuclear-density-reading.md",
+  "provenance": "authored"
+}

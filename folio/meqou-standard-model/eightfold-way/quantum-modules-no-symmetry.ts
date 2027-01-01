@@ -8,6 +8,6 @@ export default proposition({
     ref: "qou:QuantumWeight.quantum_modules_no_symmetry",
     validation: "leanok",
   },
-  uses: ["prop:quantum-weight-multiplicities"],
+  uses: ["meqou-foundations:prop:quantum-group-weight-multiplicities"],
   tags: ["drinfeld-jimbo", "quantum-group", "highest-weight", "braiding"],
 });

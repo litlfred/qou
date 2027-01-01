@@ -20,6 +20,9 @@
     "papers/meqou-standard-model/blocks/rem-kashaev-volume-density"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-calibration-inputs",
+  "cites": [
+    "references/codata2022"
+  ],
   "tags": [
     "calibration",
     "mass-scale",

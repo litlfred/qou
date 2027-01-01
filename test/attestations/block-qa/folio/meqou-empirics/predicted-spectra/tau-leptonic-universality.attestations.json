@@ -87,6 +87,22 @@
           "reviewed_at": "2026-12-07T18:40:34.688Z",
           "md": "dc935370e193"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bf81d013a94a",
+          "ts": "1aa2466e1746",
+          "lean": "fddc40946bf1",
+          "lean_statement": "2859a4f86cb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after prose cleanup: phase-space polynomial-log formula f(x) and common weak-vertex trace cancellation BR_e * f(x_mu) = BR_mu * f(x_e) match QOU.Archimedean.tau_leptonic_universality 1-to-1."
       }
     ],
     "proof-statement-integrity": [
@@ -860,6 +876,22 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 9): while 'unique cross-family mediator' was softened, folio/meqou-empirics/predicted-spectra/tau-leptonic-universality.md:32 still states 'The matrix-element ratio evaluates exactly to 1' immediately after defining |M_e|^2 = |M_mu|^2."
+      },
+      {
+        "field_hash": {
+          "md": "bf81d013a94a",
+          "ts": "1aa2466e1746",
+          "lean": "fddc40946bf1",
+          "lean_statement": "2859a4f86cb0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced redundant 'evaluates exactly to 1' sentence on line 32 with direct cancellation of the common factor |tr_Markov(T_{3,5})|^2."
       }
     ],
     "trap-nonspeakable": [

@@ -1,4 +1,4 @@
-The determinant locus and facial rank drop analyzed for the auxiliary $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ Gram pencil in [Spectrahedral collapse and conformal rigidity](#meqou-standard-model:prop:spectrahedral-phase-collapse), together with the permanent rank-$5$ Temperley–Lieb quotient geometry at $z = q^3/(q^2+1)$, belong to a general convex-algebraic mechanism studied across algebraic optimization, quantum many-body physics, and high-dimensional conic geometry.
+The determinant locus and facial rank drop analyzed for the auxiliary $z_{\mathrm{aux}} = u/(u^2+1)$ ($u > 0$, $u^2 = q$) Gram pencil in [Spectrahedral collapse and conformal rigidity](#meqou-standard-model:prop:spectrahedral-phase-collapse), together with the permanent rank-$5$ Temperley–Lieb quotient geometry at $z = q^3/(q^2+1)$, belong to a general convex-algebraic mechanism studied across algebraic optimization, quantum many-body physics, and high-dimensional conic geometry.
 
 **Algebraic boundaries and theta-body hierarchies of spectrahedra**
 
