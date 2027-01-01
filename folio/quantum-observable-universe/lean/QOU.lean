@@ -11423,7 +11423,6 @@ import QOU.Transcendental.MassTheory.KohnoThm128.KZTransportFlipBCD
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoSoProof
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoSpProof
-import QOU.Transcendental.MassTheory.KohnoThm128.KohnoThm128TypeAProof
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAAll
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull
 import QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeATwo
@@ -18365,3 +18364,17 @@ import QOU.StandardModel.Root5KKDispersionAndFaddeevDilogAttackBridge
 import QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge
 import QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge
 import QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge
+import QOU.PreTranscription.T2HyperchargeLineFromLevi
+import QOU.MassTheory.WhiteheadFillingPhoton
+import QOU.Core.LayeredGluing.WhiteheadWord
+import QOU.Transcendental.LayeredGluing.Whitehead.Complement
+import QOU.Transcendental.LayeredGluing.Whitehead.Shape
+import QOU.Transcendental.LayeredGluing.Whitehead.Critical
+import QOU.Transcendental.LayeredGluing.Whitehead.Volume
+import QOU.Transcendental.LayeredGluing.Whitehead.Jones
+import QOU.BringsSurface.HiddenLoops
+import QOU.Transcendental.AetherVolume.Inv
+import QOU.Transcendental.AetherVolume.RealShape
+import QOU.Transcendental.AetherVolume.LoopValue
+import QOU.Transcendental.AetherVolume.NotVacuum
+import QOU.Transcendental.AetherVolume.RegularShape
