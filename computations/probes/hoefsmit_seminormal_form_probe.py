@@ -146,7 +146,7 @@ def main() -> int:
         .add_assertion(
             name="hecke_quadratic_all_irreps_n_2_to_6",
             computed=max_hecke_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over partitions λ ⊢ n (2 ≤ n ≤ 6) and generators "
                 "σ_i of |σ_i² − (q−q⁻¹) σ_i − 𝟙|_∞"
@@ -160,7 +160,7 @@ def main() -> int:
         .add_assertion(
             name="braid_relation_all_irreps_n_3_to_6",
             computed=max_braid_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over partitions λ ⊢ n (3 ≤ n ≤ 6) and adjacent "
                 "pairs (i, i+1) of "
@@ -180,15 +180,15 @@ def main() -> int:
     print(f"Tested {total_irreps_tested} irreducible reps "
           f"across n = 2…6.")
     print(f"  max Hecke quadratic residue:  "
-          f"{float(max_hecke_residue):.2e}")
+          f"{mp.nstr(max_hecke_residue, 3)}")
     print(f"  max braid relation residue:   "
-          f"{float(max_braid_residue):.2e}")
+          f"{mp.nstr(max_braid_residue, 3)}")
     print()
     print(f"{'n':<3} {'shape':<22} {'dim':<5} {'hecke_res':<12} {'braid_res':<12}")
     for r in results:
         print(f"  {r['n']:<3} {r['shape']:<20} {r['dim_hoefsmit']:<5} "
-              f"{float(mp.mpf(r['hecke_quadratic_max_residue'])):<12.2e} "
-              f"{float(mp.mpf(r['braid_relation_max_residue'])):<12.2e}")
+              f"{mp.nstr(mp.mpf(r['hecke_quadratic_max_residue']), 3):<12} "
+              f"{mp.nstr(mp.mpf(r['braid_relation_max_residue']), 3):<12}")
     return 0
 
 
