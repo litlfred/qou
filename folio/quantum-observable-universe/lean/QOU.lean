@@ -8390,9 +8390,6 @@ import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormTpowHalfSubOne
 import QOU.Transcendental.BraidsAndKnots.TorusKnotKashaev
 import QOU.Transcendental.BraidsAndKnots.TwoRoutesProtonMass
 import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimedean
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealRefutable
-import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealSatisfiable
 import QOU.Transcendental.BraidsAndKnots.WindingParticles
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton.MomentsDoNotImplyA2
@@ -16998,6 +16995,7 @@ import MathlibExt.BringSchottkyLine
 import MathlibExt.BringSchottkyPolynomial
 import MathlibExt.BringTessellationCentres
 import MathlibExt.KleinLinInjective
+import MathlibExt.KroneckerSLTwo
 import MathlibExt.FormChannels
 import MathlibExt.BraidedExteriorSelfDual
 import MathlibExt.NormalizerQuotient
