@@ -6634,6 +6634,8 @@ import MathlibExt.StateOnWords
 import MathlibExt.WordLinkModel
 import QOU.StandardModel.CubicalNoncommutingAreaLaw
 import QOU.StandardModel.CubicalPlaquetteWords
+import MathlibExt.CentralFluxSum
+import QOU.StandardModel.SlabCentralFlux
 import QOU.StandardModel.AStarAreaLaw
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
@@ -8669,6 +8671,7 @@ import QOU.Transcendental.ConeJacksonLimit.FigureEightConeSum
 import QOU.Transcendental.Confinement.BondRuleGeneralN
 import QOU.Transcendental.Confinement.ColourWeightAreaLaw
 import QOU.Transcendental.Confinement.CompactGaugeHaarModel
+import QOU.Transcendental.Confinement.CompactGaugeSlabAreaLaw
 import QOU.Transcendental.Confinement.ConfinementPhases
 import QOU.Transcendental.Confinement.ExpQuadraticBounds
 import QOU.Transcendental.Confinement.ExponentialTilt
@@ -8714,6 +8717,7 @@ import QOU.Transcendental.Confinement.SU3Susceptibility
 import QOU.Transcendental.Confinement.SU3SusceptibilityExact
 import QOU.Transcendental.Confinement.SU3SusceptibilityUpper
 import QOU.Transcendental.Confinement.SU3TraceBound
+import QOU.Transcendental.Confinement.SU3SlabAreaLaw
 import QOU.Transcendental.Confinement.SU3TraceMoments
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
