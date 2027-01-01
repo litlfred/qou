@@ -7,23 +7,6 @@
     "path": "folio/speculative-open-problems/solitons-framing/bring-cone-colour-roots"
   },
   "criteria": {
-    "proof-narrative-lean-equiv": [
-      {
-        "field_hash": {
-          "md": "c70cc8860446",
-          "ts": "bdce6c6816f7",
-          "lean": "4e12ac09a0a8",
-          "lean_statement": "8046b45ef5cd"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:solitons-lot",
-          "version": "v1"
-        },
-        "reviewed_tree": "7aa9421e2eaa94263ff7eeed17033a755dafabcf",
-        "evidence": "cone_iff_prod: same equivalence over any commutative ring where 2 and 3 cancel. Proof block uses the same three identities as the two linear_combination steps."
-      }
-    ]
+    "proof-narrative-lean-equiv": []
   }
 }
