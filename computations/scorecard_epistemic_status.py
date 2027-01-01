@@ -813,7 +813,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "instance; PR #12799 (merged) restates it with its data as parameters (owner card 2026-12-07 07:46Z)."),
     "A5": ("`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
            "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
-           "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."),
+           "Open. Its Conditional row (one density + octahedra + TF edges) merged in PR #12792."),
     "A6": ("`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap", "`QOU/Nuclear/OctahedralCellTerm.lean`",
            "Open. PR #12802 (merged): no-go, the face and tetrahedron pattern does not force b·ρ⁴ (per-vertex rule class "
            "`PerVertexKenyonFactor` gives ρ⁴, per-dimension `PerDimensionKenyonFactor` gives ρ²; no instances); "

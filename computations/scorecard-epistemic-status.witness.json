@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T20:27:25.999643+00:00",
-  "commitSha": "3a73851416f412098669b1e5d79fda07c67cb96c",
+  "computedAt": "2027-01-01T21:20:07.134283+00:00",
+  "commitSha": "a0e32899a8aaed11e7bbc4b34bf4eeef1c21517c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8821e77f2611",
-  "scriptCommitSha": "134bca81fe8409a99679b0243249d89e3fe16d3a",
+  "scriptHash": "7f3adaec9b23",
+  "scriptCommitSha": "3a43431afd95df127e969635f600bf633ab7b3d7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -2230,7 +2230,7 @@
         "A5": {
           "item": "`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
           "where": "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
-          "status": "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."
+          "status": "Open. Its Conditional row (one density + octahedra + TF edges) merged in PR #12792."
         },
         "A6": {
           "item": "`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap",
