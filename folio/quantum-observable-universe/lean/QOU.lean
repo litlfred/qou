@@ -5096,6 +5096,7 @@ import QOU.MassTheory.MTower.StrandBindingCostGeneral
 import QOU.MassTheory.MTower.StrandColourCharacters
 import QOU.MassTheory.MTower.StrandColourFamily
 import QOU.MassTheory.MTower.StrandGeneralCost
+import QOU.MassTheory.MTower.StrandWeightBound
 import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
 import QOU.MassTheory.MTower.SymmetricRunTail
@@ -11366,6 +11367,9 @@ import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound.TailLe
 import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.CostRemainder
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.CostSummable
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.GeometricSummable
 import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.WeightSummable
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity.LogRatioIndependentOfGrowth

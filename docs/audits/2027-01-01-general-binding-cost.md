@@ -8,7 +8,7 @@ Research only. No page, ruled choice or production number changes. Nothing is co
 
 The owner added, verbatim (relayed): "colors -> characters--> maybe not just one set"; "use shur-weyl on QOU pullback?"; "pullback to commring R", "or aether ring/vaccume ring". Sections 2a, 3a, 3b and 4a answer these.
 
-Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`, `StrandGeneralCost.lean`, and `Transcendental/…/StrandGeneralCostReal.lean`. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
+Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`, `StrandGeneralCost.lean`, `StrandWeightBound.lean`, and `Transcendental/…/StrandGeneralCostReal.lean` with its parts. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
 
 Notation: `Y` a strand of degree `k`, `L` a line, `[m]` the balanced quantum integer, `h = q − q⁻¹`, `p = q⁻¹`.
 
@@ -209,11 +209,12 @@ Owner decisions, 2027-01-01 (verbatim in `docs/coordination/owner-rulings.md`): 
 | statement | theorem |
 |---|---|
 | one coloured strand of degree two gives the present formula, finite sums, any commutative ring | `generalCost_single_two` |
-| the same over all colours, real `q > 1`: equal to `towerMassS` | `strandCostReal_two` |
+| the same over all colours, real `q > 1`: equal to `towerMassS` | `tsum_strandCost_two` |
 | a held strand that acts by a scalar drops out | `generalCost_held` |
 | at degree three `[2] dim V_(a,b) = [a+1][b+1][a+b+2]` | `weylDim_three` |
+| the dimension of a colour grows at most like `Π (q^{c_m})^{l_m}`, and each bound state is larger than `q^{c_m}`; any ordered commutative ring, no fractions | `weylDim_le`, `lt_weylDim_single` |
 | the total weight of one strand is finite at **every** degree, `q > 1` | `strandWeight_summable` |
-| if `0 ≤ f ≤ B` and the charts lie in `[0, 1]`, the cost converges, and stopping early costs at most `B` times the weight left out | `strandCostReal_summable`, `strandCostReal_remainder` |
+| if `0 ≤ f ≤ B` and the charts lie in `[0, 1]`, the cost converges, and stopping early costs at most `B` times the weight left out | `strandCost_summable`, `strandCost_remainder` |
 
 The infinite sum is proved for one coloured strand type. For several types only finite sums are in Lean.
 
