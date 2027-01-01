@@ -13,7 +13,7 @@
   "label": "prose:conditional-hypotheses-ew-nine-strand-intro",
   "kind": "prose",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-fcc-discrete-poisson-coulomb"
+    "papers/meqou-empirics/blocks/rem-fcc-discrete-poisson-coulomb"
   ],
   "text": "conditional-hypotheses-ew-nine-strand-intro.md",
   "provenance": "authored"

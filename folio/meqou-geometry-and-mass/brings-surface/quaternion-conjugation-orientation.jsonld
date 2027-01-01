@@ -14,8 +14,8 @@
   "kind": "proposition",
   "title": "Quaternion conjugation, orientation and the cone chirality",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation",
-    "papers/meqou-annexes/blocks/prop-complex-volume-sign-placement"
+    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
+    "papers/meqou-geometry-and-mass/blocks/prop-complex-volume-levi-sign-placement"
   ],
   "tags": [
     "brings-surface",
