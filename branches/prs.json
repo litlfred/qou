@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:23:01Z",
- "generatedBy": "preview-index.yml run 53157979016",
+ "generatedAt": "2027-01-01T15:26:22Z",
+ "generatedBy": "preview-index.yml run 53158194804",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,32 +115,35 @@
  },
  "prs": [
   {
+   "number": 22483,
+   "title": "Restore standard mathematical words after the qou-x2v3 waves",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "9528610b54060ad8f1baa3ddbce52e8fa5530b78",
+   "branch": "claude/restore-standard-words-2027-01-01",
+   "updatedAt": "2027-01-01T15:24:46Z",
+   "createdAt": "2027-01-01T14:50:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   }
+  },
+  {
    "number": 22486,
    "title": "Lean: Bring's surface contains an embedded torus with one hole",
    "stage": "draft",
    "labels": [],
    "head": "1edb9ee14e5bb5fb351247fee8521cf632a5c93a",
    "branch": "claude/bring-embedded-handle-2027-01-01",
-   "updatedAt": "2027-01-01T15:22:32Z",
+   "updatedAt": "2027-01-01T15:23:14Z",
    "createdAt": "2027-01-01T15:22:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22485,
-   "title": "stabilize(witnesses): Wave 53 zero-drift float64 & q0Anchor drain (20 pairs, -55 float64 hits, +2 q0Anchor)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0aa5a9e4b43492b005fad26985b76e36367ff7c2",
-   "branch": "claude/stabilize-witness-q0-wave53-2027-01-01",
-   "updatedAt": "2027-01-01T15:22:22Z",
-   "createdAt": "2027-01-01T15:22:20Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRpATPmS5f9QqjhyG6t"
    }
   },
   {
@@ -154,23 +157,6 @@
    "createdAt": "2027-01-01T14:43:27Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22483,
-   "title": "Restore standard mathematical words after the qou-x2v3 waves",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
-   "branch": "claude/restore-standard-words-2027-01-01",
-   "updatedAt": "2027-01-01T15:12:26Z",
-   "createdAt": "2027-01-01T14:50:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   }
   },
   {
    "number": 22458,
