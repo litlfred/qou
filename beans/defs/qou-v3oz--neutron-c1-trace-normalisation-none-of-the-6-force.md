@@ -2,11 +2,11 @@
 # qou-v3oz
 $schema: bean/1.0.0
 title: 'Neutron C1 trace normalisation: none of the 6 forced candidates works; open step is the β-decay reduction'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T16:44:48Z
-updated_at: 2026-12-26T12:35:00Z
+updated_at: 2027-01-01T19:10:00Z
 parent: qou-myts
 ---
 
@@ -40,3 +40,6 @@ Main's ACCURACY.md row 25 now gives Q_β = 0.76509 MeV (−2.20 %, Conditional),
 ## 2026-12-26 — the −1.33 % residual against the 2026-12-23 bounds, and the divisor
 - `2026-12-23-np-trace-reading-bound` (NPTraceReadingBound.lean): no mixture of block characters can do better than −1.14 % at q₀. `2026-12-23-np-second-order-classification`: the cell is 2 + 4u + (5 + 2m)u² for one integer m, and m is independent of every listed condition. The needed m_eff = 1.395 is not an integer (`NPSecondOrderObstructions`). So no bar-even integer second-order term closes the residual, and anything that does lies outside the single-scale trace structure.
 - On the divisor (owner, 2026-12-18: keep K as density, derive the count): on a weight space W_μ, K acts as the scalar q^μ. Any trace on the matrix algebra End(W_μ) is a scalar multiple of Tr, so there is exactly one normalised trace, Tr/rank. That derives the classical count 3 = rank W_μ. But Tr(K·)/Tr(K) = Tr(·)/rank on W_μ, so the consistently normalised K-density reading cancels q^μ and gives m_n = m_p. The scored cell q^μ·t/3 keeps K in the numerator and not in the denominator. So "K as density" and "derived count" together give split 0, and the scored −1.33 % cell rests on the mixed normalisation. Owner choice, card in the thread.
+
+## Closed 2027-01-01
+PR #19865 merged: the placement of K^{⊗3} in the observable (the mixed cell) is now named as a choice in def:sector-labelled-mass (owner card 2026-12-26 12:39Z, "Keep the mixed cell, named"). The density reading gives m_n = m_p. Nothing left open here.
