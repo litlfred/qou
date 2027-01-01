@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-single-valued-polylog-zeros",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:single-valued-polylog-zeros",
+  "kind": "proof",
+  "title": "Proof of the sign law and zero locus for single-valued polylogarithms",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-single-valued-polylog-zeros"
+  ],
+  "cites": [
+    "references/zagier1990"
+  ],
+  "leanVerified": true,
+  "text": "single-valued-polylog-zeros-proof.md",
+  "provenance": "authored"
+}

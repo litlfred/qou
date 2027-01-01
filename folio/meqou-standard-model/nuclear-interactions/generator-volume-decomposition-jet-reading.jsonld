@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Jet reading of the generator volumes: beta decay, jet bundle, Reeb flow",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-generator-volume-decomposition"
+    "papers/meqou-foundations/blocks/prop-ordered-hecke-word-transfer-factorisation"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-generator-volume-decomposition",
+  "interprets": "papers/meqou-foundations/blocks/prop-ordered-hecke-word-transfer-factorisation",
   "tags": [
     "jet-expansion",
     "beta-decay",

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/hecke-folding-web-zonotope-sdp-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "hecke-folding-web-zonotope-sdp-intro",
+  "kind": "prose",
+  "title": "Braid mirrors, Bratteli branching, $\\mathfrak{sl}_3$ webs, Wedderburn SDPs, and zonotope stiffness",
+  "tags": [
+    "hecke-algebra",
+    "braid-mirror",
+    "markov-trace",
+    "sl3-webs",
+    "semidefinite-programming",
+    "zonotope",
+    "foundations"
+  ],
+  "text": "hecke-folding-web-zonotope-sdp-intro.md",
+  "provenance": "authored"
+}

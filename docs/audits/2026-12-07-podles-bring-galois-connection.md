@@ -110,6 +110,8 @@ Lean: `QOU/QuantumGroup/GaloisOuterSwap.lean`.
   (cited). So on it the Galois automorphism `q ↦ q³` acts exactly as conjugation by an odd
   permutation. On Bring's cone the odd permutations reverse orientation
   (`BringConeTwoIAction.twist_det_eq_sign`).
+  *Correction, 2027-01-01:* the lemma concerns the real 4-dimensional space `std`, not the complex
+  cone over the curve, on which `S₅` acts holomorphically and preserves orientation.
 
 **Where the equivalence holds, precisely.**
 

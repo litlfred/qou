@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/s5-index-five-subgroups-are-point-stabilisers",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/s5-index-five-subgroups-are-point-stabilisers"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a073c435eb7d",
+          "ts": "18bf33d6bb5c",
+          "lean": "7e75b8030e22",
+          "lean_statement": "14c400cb563b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "OrderTwentyFourSubgroupsArePointStabilisers.lean:125 (eq_stab_of_index_five): (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)] (h : H.index = 5) : ∃ i : Fin 5, ∀ g, g ∈ H ↔ g ∈ stab i.",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: Hypothesis H.index = 5 (card 24 via card_of_index_five) and conclusion H = stab i for some i ∈ Fin 5 match eq_stab_of_index_five. RT3: Proof companion matches orbit-stabiliser divisibility |O| | 24, exclusion of |O| ∈ {2,3} via |SetStab(O)| = 12 < 24, and singleton/complement singleton point-stabiliser equality by cardinality 24."
+      },
+      {
+        "field_hash": {
+          "md": "09af759b267c",
+          "ts": "92cdfa174a34",
+          "lean": "7e75b8030e22",
+          "lean_statement": "14c400cb563b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): every statement item, ring/group hypothesis, proof step, and scope caveat matches the linked Lean theorem."
+      }
+    ]
+  }
+}

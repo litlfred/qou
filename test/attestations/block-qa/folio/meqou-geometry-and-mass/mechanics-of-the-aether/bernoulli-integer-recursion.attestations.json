@@ -53,6 +53,22 @@
         },
         "reviewed_tree": "9c270f03e6cc18ddce35459ae1020e1521cffadc",
         "evidence": "Re-attested after clean merge reconciliation with #22350 on origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "4f9ec3eb564d",
+          "ts": "b7086861a4f7",
+          "lean": "1831e3081bd4",
+          "lean_statement": "f7d6008c2140"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "91c87c16e64a5de94267299112ea66fe7f51cc74",
+        "evidence": "Re-attested after clean merge reconciliation with #22352 and #22385 on origin/main."
       }
     ]
   }

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-jonquiere-cyclotomic-bernoulli-rationality",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jonquiere-cyclotomic-bernoulli-rationality",
+  "kind": "proposition",
+  "title": "Jonquière cyclotomic polylogarithm identity and Bernoulli rationality at roots of unity",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-jonquiere-cyclotomic-bernoulli-rationality"
+  ],
+  "cites": [
+    "references/lewin1981",
+    "references/zagier-dilogarithm"
+  ],
+  "tags": [
+    "polylogarithm",
+    "jonquiere",
+    "bernoulli-polynomial",
+    "cyclotomic"
+  ],
+  "leanRef": "qou:QOU.Transcendental.BraidKnotOctonion.JonquiereCyclotomicTateRationalityReal.jonquiere_tate_rationality_complex",
+  "text": "jonquiere-cyclotomic-bernoulli-rationality.md",
+  "provenance": "authored"
+}
