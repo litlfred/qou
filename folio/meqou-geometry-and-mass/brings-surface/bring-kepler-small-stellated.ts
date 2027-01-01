@@ -6,7 +6,7 @@ export default remark({
   tags: ["brings-surface", "icosahedral", "kepler-poinsot", "regular-map"],
   uses: [
     "meqou-foundations:def:brings-surface",
-    "conj:klein-bring-icosahedral-bridge",
+    "prop:klein-bring-icosahedral-bridge",
     "prop:bring-cone-2i-action",
   ],
   cites: ["weber2005", "klein1884ikosaeder"],

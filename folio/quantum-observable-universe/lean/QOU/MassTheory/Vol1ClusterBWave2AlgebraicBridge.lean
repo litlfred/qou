@@ -14,7 +14,7 @@ Proves unconditionally over pure `[CommRing R]` / `ℕ` / `ℤ` / `Equiv.Perm (F
 the exact algebraic, group-theoretic, and representation-theoretic cores of four
 Volume 1 (`meqou-geometry-and-mass`) conjecture blocks:
 
-1. **`conj:klein-bring-icosahedral-bridge`:**
+1. **`prop:klein-bring-icosahedral-bridge`:**
    - Exact `S_5` parity and `A_5` closure obstruction (`klein_bring_S5_parity_and_A5_closure`):
      the pentad 5-cycle `s = (0 1 2 3 4)` and trefoil 3-cycle `t = (0 1 2)` are even
      (`sign = 1`), the EM transposition `e = (0 1)` is odd (`sign = -1`), NO even permutation
@@ -65,7 +65,7 @@ Volume 1 (`meqou-geometry-and-mass`) conjecture blocks:
 
 namespace QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge
 
-/-! ## §1. `conj:klein-bring-icosahedral-bridge`: `S_5` Parity Obstruction & Klein Degree-60 Syzygy -/
+/-! ## §1. `prop:klein-bring-icosahedral-bridge`: `S_5` Parity Obstruction & Klein Degree-60 Syzygy -/
 
 section KleinBringIcosahedral
 
@@ -81,7 +81,7 @@ def trefoilCycle : Equiv.Perm (Fin 5) :=
 def emTransposition : Equiv.Perm (Fin 5) :=
   Equiv.swap 0 1
 
-/-- **Theorem 1 (`conj:klein-bring-icosahedral-bridge` — `S_5` Parity & `A_5` Closure Obstruction):**
+/-- **Theorem 1 (`prop:klein-bring-icosahedral-bridge` — `S_5` Parity & `A_5` Closure Obstruction):**
 1. The pentad 5-cycle (`order = 5`) and trefoil 3-cycle (`order = 3`) are both even (`sign = 1`).
 2. The EM involution `e = (0 1)` (`order = 2`) is odd (`sign = -1`).
 3. Consequently, NO even permutation `g ∈ A_5` can equal the odd EM involution `e`, and
@@ -129,7 +129,7 @@ def kleinH20 (x y : R) : R :=
 def kleinT30 (x y : R) : R :=
   (x ^ 30 + y ^ 30) + 522 * (x ^ 25 * y ^ 5 - x ^ 5 * y ^ 25) - 10005 * (x ^ 20 * y ^ 10 + x ^ 10 * y ^ 20)
 
-/-- **Theorem 2 (`conj:klein-bring-icosahedral-bridge` — Klein Degree-60 Syzygy & `ζ_5` Pentad Invariance):**
+/-- **Theorem 2 (`prop:klein-bring-icosahedral-bridge` — Klein Degree-60 Syzygy & `ζ_5` Pentad Invariance):**
 Over ANY commutative ring `[CommRing R]` (zero divisions, zero `ℝ`):
 1. **Exact degree-60 Klein syzygy:** `T_30(x, y)^2 + H_20(x, y)^3 = 1728 * f_12(x, y)^5`.
 2. **Exact `ζ_5` pentad invariance:** whenever `ζ^5 = 1`,

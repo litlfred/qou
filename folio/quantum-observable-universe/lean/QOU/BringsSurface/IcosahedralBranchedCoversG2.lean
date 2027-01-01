@@ -16,7 +16,7 @@ parent `qou-6qbv`, sibling `qou-w8es`).
 
 ## Mathematical Context & Anti-Fit Honesty (`NO FITTING`, §13a)
 
-In `conj:klein-bring-icosahedral-bridge`, the icosahedral group `A₅` acts faithfully on the
+In `prop:klein-bring-icosahedral-bridge`, the icosahedral group `A₅` acts faithfully on the
 categorical base `ℙ(V) ≅ S²` with orbifold quotient `S²(2, 3, 5)` (`12` vertices of stabiliser
 order `5`, `30` edge midpoints of order `2`, `20` face centres of order `3`). Lifting the `A₅`
 action from `ℙ(V)` to a base curve `M₀` is equivalent to constructing a connected `A₅`-equivariant

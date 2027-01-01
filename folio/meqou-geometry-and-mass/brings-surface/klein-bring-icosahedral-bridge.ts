@@ -1,14 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:klein-bring-icosahedral-bridge",
-  lean: {
-    ref: "qou:QOU.KleinBringBridge.KleinBringIcosahedralBridge",
-    validation: "leanok",
-  },
+export default proposition({
+  label: "prop:klein-bring-icosahedral-bridge",
+  renamedFrom: ["conj:klein-bring-icosahedral-bridge"],
+  proofs: ["prf:klein-bring-icosahedral-bridge"],
+  lean: { ref: "qou:QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge.klein_bring_S5_parity_and_A5_closure" },
   title:
-    "Klein icosahedral–quintic bridge: the $(2,3,5)$ force symmetries assemble the Bring ED into the icosahedral $\\mathbb{P}^1$ with quotient $S^2(2,3,5)$",
-  tracking: ["qou-kle6"],
+    "The icosahedral action on $\\mathbb{P}(V)$, its quotient $S^2(2,3,5)$, and the parity of Bring's coordinate symmetries",
   uses: [
     "thm:klein-icosahedral-quotient",
     "meqou-foundations:def:brings-surface",
@@ -29,6 +27,7 @@ export default conjecture({
     "poincare-sphere",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Split by owner card (relayed by swarm manager #2), verbatim option \"A Yes, one rule (Recommended)\": a cited proposition plus the identification remark rem:klein-bring-icosahedral-reading. Was conj:klein-bring-icosahedral-bridge. The action, quotient and stabilisers are thm:klein-icosahedral-quotient (Klein); the parities are Lean (klein_bring_S5_parity_and_A5_closure); that the pentad and trefoil generate A5 was checked by computing the group (order 60), not in Lean. The sibling's class KleinBringIcosahedralBridge and its instance with KB = Unit, which asserted nothing about ℙ(V), were removed (copy in the Recycle Bin). The sentence 'the exchange z ↦ 1/z of ℙ(V) is not one of the sixty icosahedral maps' was replaced by the cited fact that S5 has no faithful Möbius action on ℙ¹. x0, x1 are called pair coordinates (ruling 2026-12-28). Bean qou-kle6 keeps the open identification w ↔ η, now in the remark." },
     {
       kind: "status",
       date: "2026-12-31",

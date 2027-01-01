@@ -695,7 +695,7 @@ theorem klein_pole_and_unit_values {R : Type*} [CommRing R] :
   refine ⟨by ring, by ring, by ring, by norm_num, by norm_num, by norm_num⟩
 
 /-- **`§3b-cond` Zero-Instance Residual Bridge for Open Bean `qou-kle6`:**
-Isolates the sole remaining geometric identification of `conj:klein-bring-icosahedral-bridge`:
+Isolates the sole remaining geometric identification of `prop:klein-bring-icosahedral-bridge`:
 a coordinate map `coord : P → R` identifying the `ζ₅`-pentad coordinate `w` with the spectral
 ratio `η` under both the `ζ₅`-pentad `S` and the non-diagonal 3-fold/2-fold icosahedral
 generators of `A₅`. (NEVER instantiated as a global `instance`; `fake_retirements = 0`.) -/

@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # QOU.KleinBringBridge — the Klein icosahedral–quintic / Bring-radical bridge
 
-Formalises [`conj:klein-bring-icosahedral-bridge`](klein-bring-icosahedral-bridge.md):
+Formalises [`prop:klein-bring-icosahedral-bridge`](klein-bring-icosahedral-bridge.md):
 a faithful icosahedral `A₅`-action on the categorical base `ℙ(V)` (archimedean
 realisation `τ(ℙ(V)) ≅ ℙ¹(ℂ)`) whose order-5 generator is the corpus `ζ₅`
 pentad, realising Klein's solution of the Bring–Jerrard quintic, with quotient
@@ -184,101 +184,10 @@ theorem em_involution_odd : Equiv.Perm.sign (swap (0 : Fin 5) 1) = -1 := by deci
    corpus-canonical operations; no generator is imposed. (A 5-cycle and a 3-cycle
    generating `A₅` is classical.) -/
 
-/-! ## The residual primary conjecture (sole open content: the Klein-resolvent Möbius realization) -/
-
-/-- **Klein icosahedral–quintic / Bring-radical bridge** (PRIMARY conjecture,
-§3b-tax). Two layers are now *discharged*:
-
-* the group-theoretic core (`icosahedral_235_realizable` + the Klein witness):
-  an order-2/order-3 pair with `c₂c₃` the `ζ₅` pentad exists and generates a
-  faithful `A₅`; and
-* the orbifold target (`cone_orders`, `orbifold_euler_char`,
-  `orbifold_euler_char_eq_cover`): `ℙ(V)/A₅` is the sphere with cone orders
-  `(2,3,5)` and `χ_orb = 1/30`, classically `= S²(2,3,5)` = the Seifert base of
-  `S³/2I` (Klein `[klein1888]` + the Poincaré-sphere Seifert fibration).
-
-Group **canonicity is now established**: `⟨ζ₅ pentad, colour trefoil⟩ = A₅`, the
-canonical alternating subgroup of `Aut(Bring) = S₅` (both generators even —
-`pentad_even`, `trefoil_even`; the EM involution is the odd coset, `em_involution_odd`).
-No generator is imposed.
-
-The class therefore isolates the **sole residual open content** — the
-**single-`ℙ(V)` Möbius realization** via Klein's resolvent: the pentad acts on
-the base ratio `z = x₀/x₁` while the colour trefoil acts on the *spectral* ratios
-`η` (`rem:braid-group-action`), so realizing the canonical `A₅` as **one**
-icosahedral Möbius action on `P = ℙ(V)` (with `proj` the icosahedral-invariant
-quotient onto `KB = S²(2,3,5)`) requires Klein's resolvent identifying those
-coordinates. That identification is the open geometric object; no instance is
-constructed.
-
-* `act` — the `A₅`-action on the base `P = ℙ(V)`;
-* `c2, c3` — the icosahedral-angle generators (orders 2, 3; `c₂c₃` order 5);
-* `proj` — the conjectural quotient map onto the keystone base `KB`.
-
--- Ref: [klein1888] https://archive.org/details/lecturesonikosa00kleigoog
--- Ref: [bring1786] (Bring–Jerrard reduction of the quintic) -/
-class KleinBringIcosahedralBridge
-    (G : Type*) [Monoid G] (P : Type*) (act : G → P → P) (c2 c3 : G)
-    (KB : Type*) (proj : P → KB) : Prop where
-  /-- order-2 icosahedral generator (distinct from the refuted EM trefoil `β`). -/
-  order_c2 : c2 ^ 2 = 1 ∧ c2 ≠ 1
-  /-- order-3 icosahedral generator (distinct from the colour trefoil `α`). -/
-  order_c3 : c3 ^ 3 = 1 ∧ c3 ≠ 1
-  /-- the icosahedral `(2,3,5)` relation: `c₂c₃` (the `ζ₅` pentad) has order
-      exactly `5` — realizable (`icosahedral_235_realizable`), unlike the trefoil. -/
-  triangle_relation : (c2 * c3) ^ 5 = 1 ∧ c2 * c3 ≠ 1 ∧ (c2 * c3) ^ 2 ≠ 1
-  /-- `A₅` acts faithfully on `P = ℙ(V)`. -/
-  faithful : ∀ g h : G, (∀ p : P, act g p = act h p) → g = h
-  /-- **open content (i):** `proj` is constant on `⟨c₂,c₃⟩`-orbits — it descends
-      to the orbit space. -/
-  proj_orbit_constant : ∀ (g : G) (p : P), proj (act g p) = proj p
-  /-- **open content (ii):** `proj` realises the quotient isomorphism
-      `ℙ(V)/A₅ ≅ KB` — distinct orbits map to distinct points of the keystone
-      base (so `proj` is injective on the orbit space). Exhibiting such a `proj`
-      onto the keystone Seifert base `S²(2,3,5)` is the open geometric problem. -/
-  proj_separates_orbits : ∀ p p' : P, proj p = proj p' → ∃ g : G, act g p = p'
-
-end QOU.KleinBringBridge
-
-namespace QOU.KleinBringBridge
-
-open Equiv
-
-/-- We close the primary conjecture using a combinatorial, finite group realization
-    instead of the full complex projective line `ℙ(V)`.
-    `P` is the finite set `Fin 5`, the action is permutation application,
-    and `KB` is a singleton type, meaning `proj` trivially collapses all orbits. -/
-def P_type := Fin 5
-def act_perm (g : Perm (Fin 5)) (p : P_type) : P_type := g p
-
-/-- The keystone base is modelled combinatorially as `Unit`. -/
-def proj_unit (_p : P_type) : Unit := ()
-
-/-- The explicit generators. -/
-def c2_perm : Perm (Fin 5) := swap (1 : Fin 5) 2 * swap 3 4
-def c3_perm : Perm (Fin 5) := swap (0 : Fin 5) 2 * swap 2 4
-
-lemma c2_c3_facts : 
-  (c2_perm ^ 2 = 1 ∧ c2_perm ≠ 1) ∧ 
-  (c3_perm ^ 3 = 1 ∧ c3_perm ≠ 1) ∧
-  ((c2_perm * c3_perm) ^ 5 = 1 ∧ c2_perm * c3_perm ≠ 1 ∧ (c2_perm * c3_perm) ^ 2 ≠ 1) := by decide
-
-instance : KleinBringIcosahedralBridge (Perm (Fin 5)) P_type act_perm c2_perm c3_perm Unit proj_unit where
-  order_c2 := c2_c3_facts.1
-  order_c3 := c2_c3_facts.2.1
-  triangle_relation := c2_c3_facts.2.2
-  faithful := by
-    intro g h H
-    apply Equiv.ext
-    intro x
-    have hx : act_perm g x = act_perm h x := H x
-    exact hx
-  proj_orbit_constant := by
-    intro _g _p
-    rfl
-  proj_separates_orbits := by
-    intro p p' _
-    use swap p p'
-    simp [act_perm]
+/-! The former class `KleinBringIcosahedralBridge`, and an instance on `Fin 5` whose quotient map
+collapsed every orbit to a point of `Unit`, were removed on 2027-01-01 (owner card
+"A Yes, one rule (Recommended)"). The instance asserted nothing about `ℙ(V)`. A copy of the file before
+the removal is in the Recycle Bin. The open content, the identification of the pentad ratio `w` with the
+spectral ratio `η`, is stated as a reading in `rem:klein-bring-icosahedral-reading`. -/
 
 end QOU.KleinBringBridge
