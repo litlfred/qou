@@ -10,8 +10,8 @@ definition, and the colour-singlet channel rule is named choice N30, carried her
 conjecture class `ColourSingletChannelRule` (no instance). `def:mass-identity` is unchanged.
 
 **Model.** Strands carry a label `X ⊠ Y` in the Deligne product `C_colour ⊠ C_weak`: a lepton
-`𝟙 ⊠ V`, a quark `W ⊠ V`, an antiquark `W̄ ⊠ V`, a `W`/`Z` boson `𝟙 ⊠ (V ⊗ V*)`. The
-Reshetikhin–Turaev invariant of a Deligne product factorises, so the labelled mass of a word is
+`𝟙 ⊠ V`, a quark `W ⊠ F`, an antiquark `W̄ ⊠ F`, a `W`/`Z` boson `𝟙 ⊠ (V ⊗ V*)`. Here `F` is the
+module `V` under a label of its own, the flavour label. The labelled mass of a word is
 `F_colour · m_weak`: the colour factor of the quark sub-braid times the current mass of the
 weak-labelled link (a `V ⊗ V*` strand read as its 2-cable).
 
@@ -42,9 +42,12 @@ inductive ColourLabel
   | antifund
   deriving DecidableEq
 
-/-- The weak part of a strand label: `V`, or the boson label `V ⊗ V*` (read as a 2-cable). -/
+/-- The second part of a strand label: the weak label `V`, the flavour label `F` of a quark, or the boson label
+`V ⊗ V*` (read as a 2-cable). `F` carries the same module as `V` and is a label of its own: the flavour weight of a quark
+is not its weak weight. -/
 inductive WeakLabel
   | fund
+  | flavour
   | adjointCable
   deriving DecidableEq
 
@@ -55,15 +58,18 @@ structure StrandLabel where
   deriving DecidableEq
 
 def lepton : StrandLabel := ⟨.trivial, .fund⟩
-def quark : StrandLabel := ⟨.fund, .fund⟩
-def antiquark : StrandLabel := ⟨.antifund, .fund⟩
+def quark : StrandLabel := ⟨.fund, .flavour⟩
+def antiquark : StrandLabel := ⟨.antifund, .flavour⟩
 def boson : StrandLabel := ⟨.trivial, .adjointCable⟩
 
 /-- A word is colourless when no strand carries colour. -/
 def colourless (labels : List StrandLabel) : Bool :=
   labels.all (fun l => l.colour == .trivial)
 
-/-- The labelled mass: colour factor times weak mass (Deligne-product factorisation). -/
+/-- The labelled mass: colour factor times weak mass. `QOU.MassTheory.LabelledMassClosure` derives this product: it is
+the closure of the labelled word with `p ≫ s` inserted on the colour strands. That theorem holds for any `p` and `s`, and
+`p ≫ s` is a projector only if `s ≫ p = 𝟙`. Its two factors are `channelScalar` and `Comod.scalar`. It does not identify
+them with the colour factor `F` of `ColourSingletChannelRule`, or with the mass of `def:mass-identity`. -/
 def labelledMass {K : Type*} [CommRing K] (colourFactor weakMass : K) : K :=
   colourFactor * weakMass
 

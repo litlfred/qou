@@ -55,8 +55,25 @@ from __future__ import annotations
 import json
 import sys
 from fractions import Fraction as F
-from math import comb, factorial
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = den = 1
+    for i in range(1, k + 1):
+        num *= n - i + 1
+        den *= i
+    return num // den
 
 import mpmath as mp
 
@@ -107,14 +124,14 @@ def L_neg(m: int, B: list[F]) -> F:
         if not c:
             continue
         x = F(a, PERIOD)
-        poly = sum(comb(m + 1, i) * B[i] * x ** (m + 1 - i) for i in range(m + 2))
+        poly = sum(_comb(m + 1, i) * B[i] * x ** (m + 1 - i) for i in range(m + 2))
         tot += c * poly
     return -F(PERIOD ** m, m + 1) * tot
 
 
 def a_exact(kmax: int) -> list[F]:
     B = bernoulli_numbers(2 * kmax + 2)
-    return [L_neg(2 * k, B) * F(-1, 120) ** k / factorial(k) for k in range(kmax)]
+    return [L_neg(2 * k, B) * F(-1, 120) ** k / _factorial(k) for k in range(kmax)]
 
 
 def series_mul(a, b, n):
@@ -139,7 +156,7 @@ def ohtsuki_from_false_theta(n: int) -> list[F]:
     # e^{t/120}
     e = [F(0)] * m
     for k in range(m):
-        ck = F(1, 120 ** k * factorial(k))
+        ck = F(1, 120 ** k * _factorial(k))
         e = [e[i] + ck * pw[k][i] for i in range(m)]
     f = [F(0)] * m
     for k in range(m):
@@ -220,10 +237,9 @@ def main() -> int:
     # poles via sympy CRootOf (refined by Newton steps at working dps), and exact
     # analytic Borel-Laplace transform:
     #   int_0^inf e^{-u} [c_0 + sum_k r_k / (u - u_k)] du = c_0 + sum_k r_k e^{-u_k} E_1(-u_k).
-    import math as _math
     import sympy as _sp
     L = PADE_ORDER
-    b_ex = [_sp.Rational(v.numerator, v.denominator * _math.factorial(k))
+    b_ex = [_sp.Rational(v.numerator, v.denominator * _factorial(k))
             for k, v in enumerate(a_ex)]
     A_mat = _sp.Matrix(L, L, lambda i, j: b_ex[L + i - j])
     rhs_vec = _sp.Matrix(L, 1, lambda i, _: -b_ex[L + 1 + i])

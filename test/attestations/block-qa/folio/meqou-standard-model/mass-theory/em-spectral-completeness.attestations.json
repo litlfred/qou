@@ -171,6 +171,38 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT check against QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand: uniqueness of non-zero orthogonal central idempotents {e_+, e_-} on rank-2 End_C(A otimes A), rank-1 corners, spectral decomposition c_{A,A} = q^{1/2} e_+ - q^{-1/2} e_-, and trace completeness [3]_q + 1 = [2]_q^2.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
+      },
+      {
+        "field_hash": {
+          "md": "e4c6f940089f",
+          "ts": "4d52b3b246d4",
+          "lean": "85ab04775efc",
+          "lean_statement": "26387f86ce84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "e4c6f940089f",
+          "ts": "d6454a17eceb",
+          "lean": "85ab04775efc",
+          "lean_statement": "26387f86ce84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [
