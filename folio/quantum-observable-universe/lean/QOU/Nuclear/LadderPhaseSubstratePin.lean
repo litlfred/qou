@@ -64,11 +64,11 @@ theorem quartic_neg_on_Icc_one_two (q : ℝ) (h1 : 1 ≤ q) (h2 : q ≤ 2) :
     than pushed onto the caller. -/
 theorem zD_loopMean_ne_two_on_Icc (q : ℝ) (h1 : 1 ≤ q) (h2 : q ≤ 2) :
     2 * zD q - (q - q⁻¹) ≠ 2 := by
-  have hq : q ≠ 0 := by positivity
-  have hd : q ^ 2 + 1 ≠ 0 := by positivity
+  have hq : IsUnit q := (by positivity : q ≠ 0).isUnit
+  have hd : IsUnit (q ^ 2 + 1) := (by positivity : q ^ 2 + 1 ≠ 0).isUnit
   intro hEq
   have hnum := zD_loopMean_sub_two_num q hq hd
-  rw [hEq] at hnum
+  rw [Ring.inverse_eq_inv', hEq] at hnum
   simp only [sub_self, zero_mul] at hnum
   exact absurd hnum.symm (ne_of_lt (quartic_neg_on_Icc_one_two q h1 h2))
 

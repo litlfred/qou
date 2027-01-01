@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-intro-nucleon-sectors-strands-and-counting",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-nucleon-sectors-strands-and-counting",
+  "kind": "prose",
+  "text": "intro-nucleon-sectors-strands-and-counting.md",
+  "provenance": "authored"
+}

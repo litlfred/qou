@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kruppa1998",
+  "type": "article-journal",
+  "title": "Calculation of the continuum level density",
+  "author": [
+    {
+      "family": "Kruppa",
+      "given": "A.T."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "431",
+  "issue": "3-4",
+  "page": "237-241",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1016/s0370-2693(98)00573-5",
+  "note": "Checked against Crossref (doi:10.1016/s0370-2693(98)00573-5) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Crossref gives pp. 237-241; the Lean comment says 237-242."
+}

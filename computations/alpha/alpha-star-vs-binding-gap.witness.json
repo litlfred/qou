@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:53:02.002259+00:00",
-  "commitSha": "4e09c05d9d0e567148704af0acbcfb2fe89f1d15",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:03:01.440965+00:00",
+  "commitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "assertions": [
     {
       "name": "dominant_partition_obstruction_tracks_binding_gap",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 6,
   "computation": "alpha-star-vs-binding-gap",
   "scriptFile": "alpha_star_vs_binding_gap.py",
-  "scriptHash": "b44c90edf717",
-  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
+  "scriptHash": "86a831965790",
+  "scriptCommitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -111,5 +111,8 @@
   },
   "caveats": [
     "Sample size n=4. With only 4 atoms (D, T, ³He, ⁴He), Spearman ρ has 24 possible permutations; |ρ|=1 corresponds to p≈1/12 (weak significance). Treat as exploratory diagnostic, not rigorous statistical evidence. The structural question — does the dominant Wedderburn block carry the gap — needs Probe (1) (project mass on (4,4,4)) for direct verification."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "correlates proton-pinned joint-tower-sdp-rust alpha_star with mass-table-ppb binding gaps",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

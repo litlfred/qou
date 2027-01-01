@@ -14,8 +14,8 @@
   "kind": "conjecture",
   "title": "Three-plus-one lines: three face-rotation eigenlines of Bring's holomorphic differentials are the quark generations, the fourth is the coupling line",
   "uses": [
-    "papers/meqou-annexes/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
-    "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5",
     "papers/meqou-geometry-and-mass/blocks/prop-bring-harmonic-types"
   ],
   "cites": [

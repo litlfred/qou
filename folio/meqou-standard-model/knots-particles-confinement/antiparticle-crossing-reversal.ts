@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:antiparticle-crossing-reversal",
   lean: { ref: "qou:QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_items_1_3" },
   title: "Crossing reversal gives the mirror picture of the antiparticle",
-  uses: ["def:knot-particle-generation", "def:coulomb-charge", "def:antiparticle", "def:crossing-energy", "def:electron-knot", "def:positron-knot", "meqou-annexes:rem:lepton-word-gauge-ledger"],
+  uses: ["def:knot-particle-generation", "meqou-foundations:def:writhe-character", "def:antiparticle", "def:crossing-energy", "def:electron-knot", "def:positron-knot", "meqou-annexes:rem:lepton-word-gauge-ledger"],
   tags: [
     "trefoil", "chirality", "electron", "positron",
     "antiparticle", "crossing-energy",

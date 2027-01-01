@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-foundations/blocks/prop-categorical-dq-squared",
-    "papers/meqou-foundations/blocks/prop-categorical-dq-squared-curvature",
     "papers/meqou-foundations/blocks/prop-dirac-square-varying-parameter"
   ],
   "proofs": [

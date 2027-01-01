@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-tensor-force-misses-spin-singlet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tensor-force-misses-spin-singlet",
+  "kind": "proposition",
+  "title": "The tensor force does not act on the spin singlet and lowers the lowest triplet state",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-isospin-singlet-binds-more"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-tensor-force-misses-spin-singlet"
+  ],
+  "tags": [
+    "tensor-force",
+    "deuteron",
+    "spin-singlet",
+    "two-nucleon"
+  ],
+  "leanRef": "qou:QOU.QBeta.TensorCouplingSinglet.tensorOp_mulVec_singlet",
+  "text": "tensor-force-misses-spin-singlet.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-cut-of-markov-trace-through-cable",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cut-of-markov-trace-through-cable",
+  "kind": "proposition",
+  "title": "The Markov trace cut through a cable of strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-foundations/blocks/thm-markov-trace-ring-level",
+    "papers/meqou-geometry-and-mass/blocks/prop-three-strand-mixed-cable-recoupling-defect"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-cut-of-markov-trace-through-cable"
+  ],
+  "tags": [
+    "markov-trace",
+    "cable",
+    "hecke-algebra",
+    "matrix-units"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.CableTransferCut.transfer_cut",
+  "text": "cut-of-markov-trace-through-cable.md",
+  "provenance": "authored"
+}

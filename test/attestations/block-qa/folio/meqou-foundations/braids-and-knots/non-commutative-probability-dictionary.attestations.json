@@ -17,6 +17,20 @@
           "id": "local/branch-jargon-sweep",
           "agent_skill": "local/one-voice-audit"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified voice-branch-jargon after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "voice-scholarly-default": [
@@ -34,6 +48,20 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified voice-scholarly-default after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "voice-ai-slop": [
@@ -51,6 +79,20 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified voice-ai-slop after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "fit-section-chapter": [
@@ -91,6 +133,20 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified fit-section-chapter after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-false-claim": [
@@ -119,6 +175,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-false-claim after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-vacuous": [
@@ -147,6 +217,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-vacuous after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-circular": [
@@ -175,6 +259,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-circular after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-overclaim": [
@@ -203,6 +301,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-overclaim after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-hidden-dof": [
@@ -231,6 +343,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-hidden-dof after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-non-sequitur": [
@@ -259,6 +385,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-non-sequitur after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -287,6 +427,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-lean-narrative-divergence after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-citation-misuse": [
@@ -315,6 +469,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-citation-misuse after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-definitional-ambiguity": [
@@ -343,6 +511,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-definitional-ambiguity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-empirical-fragility": [
@@ -371,6 +553,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-empirical-fragility after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-physical-implausibility": [
@@ -399,6 +595,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-physical-implausibility after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-reproducibility": [
@@ -427,6 +637,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-reproducibility after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-referee-verdict": [
@@ -455,6 +679,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-referee-verdict after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "expo-milnor-clarity": [
@@ -470,6 +708,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-19"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified expo-milnor-clarity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "milnor-brevity": [
@@ -498,6 +750,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified milnor-brevity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "trap-negation-contrast": [
@@ -529,6 +795,20 @@
         },
         "reviewed_at": "2026-08-19T21:48:47.164Z",
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
+        "evidence": "No denial constructions in 127 words."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "No denial constructions in 127 words."
       }
     ],
@@ -562,6 +842,20 @@
         "reviewed_at": "2026-08-19T21:48:47.228Z",
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
         "evidence": "Table pointer, three consequences, equivalence, tools; no reframe."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Table pointer, three consequences, equivalence, tools; no reframe."
       }
     ],
     "trap-em-dash": [
@@ -593,6 +887,20 @@
         },
         "reviewed_at": "2026-08-19T21:48:47.310Z",
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
+        "evidence": "Zero em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "Zero em-dashes."
       }
     ],
@@ -627,6 +935,20 @@
         "reviewed_at": "2026-08-19T21:48:47.363Z",
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
         "evidence": "'Three structural consequences' heads three genuinely distinct claims (invariants as moments, idempotents as events, Jucys--Murphy elements as random variables)."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "'Three structural consequences' heads three genuinely distinct claims (invariants as moments, idempotents as events, Jucys--Murphy elements as random variables)."
       }
     ],
     "trap-closing-aphorism": [
@@ -659,6 +981,20 @@
         "reviewed_at": "2026-08-19T21:48:47.428Z",
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
         "evidence": "Ends on a list of imported tools."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Ends on a list of imported tools."
       }
     ],
     "trap-meta-commentary": [
@@ -690,6 +1026,20 @@
         },
         "reviewed_at": "2026-08-19T21:48:47.502Z",
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
+        "evidence": "No narrated emphasis."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "No narrated emphasis."
       }
     ],
@@ -724,6 +1074,20 @@
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
         "evidence": "'The Hecke algebra under the Markov trace operates as a (W*, tr) probability space' restates the opening sentence, but adds the W*-algebra qualifier.",
         "notes": "Minor: the 'Formal equivalence' line could be merged into the opening."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "'The Hecke algebra under the Markov trace operates as a (W*, tr) probability space' restates the opening sentence, but adds the W*-algebra qualifier."
       }
     ],
     "trap-performed-warmth": [
@@ -755,6 +1119,20 @@
         },
         "reviewed_at": "2026-08-19T21:48:47.609Z",
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
+        "evidence": "'We utilize ...' is institutional."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "'We utilize ...' is institutional."
       }
     ],
@@ -789,6 +1167,20 @@
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
         "evidence": "No unqualified maxima.",
         "notes": "Citation flags reported separately: the sentence attributing the q-deformed result to Feray--Meliot carries the key marsh2006, which is Marsh--Fuentes--Moyano--Tsallis, 'Influence of global correlations on central limit theorems and entropic extensivity' (Physica A) -- not Feray--Meliot; and the .ts cites [biane1998, blitvic2012] does not list marsh2006 while the .md never cites blitvic2012."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "No unqualified maxima."
       }
     ],
     "trap-nonspeakable": [
@@ -822,6 +1214,20 @@
         "reviewed_sha": "e8b1ffa45a759b4016dde4f73b89525367f3a66a",
         "evidence": "Short entries parse aloud.",
         "notes": "Register note: 'operates as' is used twice where 'is' would serve ('The Kashaev volume conjecture operates as a free-entropy log-asymptotic'; 'The Hecke algebra ... operates as a (W*, tr) probability space') -- the mild end of the verb-substitution pattern seen in ns-kummer-specialisation."
+      },
+      {
+        "field_hash": {
+          "md": "08c5f839bf4a",
+          "ts": "c4395c23fec7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Short entries parse aloud."
       }
     ]
   }

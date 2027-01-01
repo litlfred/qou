@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values",
   uses: [
     "meqou-geometry-and-mass:prop:hecke-stratum-ideal-markov-values",
-    "prop:explicit-alpha-k-h3",
+    "meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors",
   ],
   tags: [
     "jones-markov",

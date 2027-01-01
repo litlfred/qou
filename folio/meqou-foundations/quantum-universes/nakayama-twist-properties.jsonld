@@ -13,9 +13,6 @@
   "label": "lem:nakayama-twist-properties",
   "kind": "lemma",
   "title": "The Nakayama twist preserves the form and is compatible with a bar map",
-  "uses": [
-    "papers/meqou-foundations/blocks/prop-sweedler-frobenius-nakayama"
-  ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-nakayama-twist-properties"
   ],

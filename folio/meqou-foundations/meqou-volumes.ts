@@ -68,6 +68,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "quantum-universes",
       "dynamics-of-the-vacuum",
       "quantum-observable-universes",
+      "one-strand-of-any-degree",
       "models-of-qous",
       "lifting-and-descent",
       "braids-and-knots",
@@ -121,6 +122,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "sm-qcd",
       "sm-weak-force",
       "sm-one-generation",
+      "sm-pieces",
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",
@@ -143,8 +145,8 @@ export const meqouVolumes: MeqouVolume[] = [
     // Volumes 0-2 may cite it.
     number: "3",
     title: "Empirics",
-    chapters: ["predicted-spectra", "observations", "predictions-and-falsifiers"],
-    comparison: ["predicted-spectra", "observations", "predictions-and-falsifiers"],
+    chapters: ["predicted-spectra", "observations", "standard-model-comparisons", "predictions-and-falsifiers"],
+    comparison: ["predicted-spectra", "observations", "standard-model-comparisons", "predictions-and-falsifiers"],
   },
 ];
 
