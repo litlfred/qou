@@ -14,7 +14,7 @@ Each factor comes from the exterior states of $Y$ itself. When $Y$ is linked wit
 $$
   \chi(v^j)\, \chi(-v^j) = -v^{2j}\, \{N - j\}\{N + j\} .
 $$
-The points $\pm v^j$ are forced. Since $\chi(x) = (1 - x\, v^{N})(1 - x\, v^{-N})$, the row at $x = v^j$ is zero on the colour with $j$ states, and the product over $j \le n$ is the only monic polynomial of degree $n$ in $v^{2N} + v^{-2N}$ that is zero on the colours with $1, \dots, n$ states, if the differences of these values are units.
+This product is forced. Since $\chi(x) = (1 - x\, v^{N})(1 - x\, v^{-N})$, the row at $x = v^j$ is zero on the colour with $j$ states, and the product over $j \le n$ is the only monic polynomial of degree $n$ in $v^{2N} + v^{-2N}$ that is zero on the colours with $1, \dots, n$ states, if the differences of these values are units.
 
 [Every knot has a value of this form](#meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion), $\sum_n a_n \prod_{j \le n} \{N - j\}\{N + j\}$ with unique coefficients $a_n$. So the products belong to the strand, and the knot enters only through the $a_n$. For the figure-eight knot all $a_n$ are $1$. If $q$ is an $N$-th root of unity $\zeta$, the value of the figure-eight knot becomes Kashaev's sum $\sum_n \prod_{j \le n} (1 - \zeta^j)(1 - \zeta^{-j})$. Kashaev's conjecture says that for a hyperbolic knot the growth rate of these values is the hyperbolic volume. It is [a theorem for the figure-eight knot and the Borromean rings](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture), and [for torus knots the rate is zero](#meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero). For hyperbolic knots in general it is open.
 
