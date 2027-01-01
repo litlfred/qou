@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:36:01Z
-updated_at: 2027-01-01T19:30:00Z
+updated_at: 2027-01-01T20:00:00Z
 parent: qou-sm8w
 targets:
     - 'def:reeb-thermal-circle'
@@ -40,3 +40,6 @@ Do not close while the conjecture is open (rule 13a).
 
 ## 2027-01-01T19:30Z claimed (thread "Narrow the mass tower's unknowns")
 Claimed for the Jan 1 one-rule sort of the mass and spectrum group plus loose singles (list: /mnt/project-files/conjecture-tally-2027-01-01/tally.md). Verdicts: /mnt/project-files/conjecture-tally-2027-01-01/mass-loose-verdicts.md.
+
+## 2027-01-01T20:00Z claim released (thread "Narrow the mass tower's unknowns")
+PR 22581 merged 19:56Z applied the one rule to its block (see the verdict file). This bean's own task is not finished by that, so it returns to the pool.
