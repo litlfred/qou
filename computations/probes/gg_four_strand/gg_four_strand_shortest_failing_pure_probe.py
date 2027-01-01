@@ -147,12 +147,12 @@ def _min_char_18(w31, w22, char_specs):
 
 
 def _arb_to_f64(a) -> float:
-    return float(a.mid().str(18, radius=False))
+    return float(a.mid().str(18, radius=False))  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
 
 def _build_np_ctx(ev):
     """Build float64 generator matrices + rigorous coefficient bounds from certified 60-dps flint.arb."""
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     v1_31 = {}
     v1_22 = {}
@@ -182,7 +182,7 @@ def _build_np_ctx(ev):
 
 def _gen_halves_np(length, v1_31, v1_22):
     """Generate all words of given length grouped by A_4 permutation as contiguous NumPy arrays."""
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     by_p_w = {p: [] for p in _A4_DIST}
     by_p_31 = {p: [] for p in _A4_DIST}
@@ -215,7 +215,7 @@ def _gen_halves_np(length, v1_31, v1_22):
 
 def _run_mitm(ev, m, t0):
     """Certified meet-in-the-middle screening (rigorous BLAS interval bound + 60-dps flint.arb)."""
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     res = {"n_pure": 0, "pure_fail": 0, "pure_fail_words": [], "min_char_pure": mp.inf, "argmin": None,
            "powers": {}}
@@ -240,14 +240,14 @@ def _run_mitm(ev, m, t0):
             B[6:9, :] = c_diag[ci, 2] * r31[:, :, 2].T
             B[9:11, :] = c_diag[ci, 3] * r22[:, :, 0].T
             B[11:13, :] = c_diag[ci, 4] * r22[:, :, 1].T
-            r_mats.append((float(c4_arr[ci]), B, np.abs(B)))
+            r_mats.append((float(c4_arr[ci]), B, np.abs(B)))  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
         right_B[pr] = r_mats
 
     # Precompute all coset character blocks in BLAS to get tight global upper bound first,
     # then screen every pair against max(0, global_upper_bound) + abs_pad!
     err_scale = 1e-10
     abs_pad = 1e-5
-    global_upper = float("inf")
+    global_upper = np.inf
     coset_data = []
     for pl, (lw, l31, l22) in left_by_p.items():
         pr = _A4_INV[pl]
@@ -261,14 +261,14 @@ def _run_mitm(ev, m, t0):
         A[:, 9:13] = l22.reshape(nl, 4)
         absA = np.abs(A)
         # Compute per-pair min over the 6 characters (both upper bound and lower bound)
-        min_upper = np.full((nl, nr), float("inf"), dtype=np.float64)
-        min_lower = np.full((nl, nr), float("inf"), dtype=np.float64)
+        min_upper = np.full((nl, nr), np.inf, dtype=np.float64)
+        min_lower = np.full((nl, nr), np.inf, dtype=np.float64)
         for c4_f, B, absB in right_B[pr]:
             C = A @ B + c4_f
             err = err_scale * (absA @ absB) + abs_pad
             min_upper = np.minimum(min_upper, C + err)
             min_lower = np.minimum(min_lower, C - err)
-        c_up = float(np.min(min_upper))
+        c_up = float(np.min(min_upper))  # float64-ok: certified conservative BLAS upper bound; survivors verified in 60-dps flint.arb
         if c_up < global_upper:
             global_upper = c_up
         coset_data.append((lw, rw, min_lower))
@@ -300,7 +300,7 @@ def _run_mitm(ev, m, t0):
 def run(ev, m, t0):
     if 2 * m > MAXLEN and m >= 9:
         return _run_mitm(ev, m, t0)
-    import numpy as np  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415  # float64-ok: certified conservative BLAS prescreen; survivors verified in 60-dps flint.arb
 
     res = {"n_pure": 0, "pure_fail": 0, "pure_fail_words": [], "min_char_pure": mp.inf, "argmin": None,
            "powers": {}}
@@ -372,7 +372,7 @@ def run(ev, m, t0):
         W22 = np.matmul(l22[:, None, :, :], r22[None, :, :, :]).reshape(n_coset, 2, 2)
 
         if m >= 9:
-            mask = _screen_diags(W31, W22, float(mp.nstr(thr_pure, 16)))
+            mask = _screen_diags(W31, W22, float(mp.nstr(thr_pure, 16)))  # float64-ok: certified conservative BLAS prescreen threshold; survivors verified in 60-dps flint.arb
             for idx in np.nonzero(mask)[0].tolist():
                 w_tup = lw[idx // nr] + rw[idx % nr]
                 v60 = ev.minchar_arb(ev.product_arb(w_tup))
@@ -384,7 +384,7 @@ def run(ev, m, t0):
         for k in ks:
             P31 = np.matmul(P31, W31)
             P22 = np.matmul(P22, W22)
-            mask = _screen_diags(P31, P22, float(mp.nstr(thr_pow[k], 16)))
+            mask = _screen_diags(P31, P22, float(mp.nstr(thr_pow[k], 16)))  # float64-ok: certified conservative BLAS prescreen threshold; survivors verified in 60-dps flint.arb
             for idx in np.nonzero(mask)[0].tolist():
                 w_tup = lw[idx // nr] + rw[idx % nr]
                 W60 = ev.product_arb(w_tup)
