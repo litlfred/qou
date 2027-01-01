@@ -262,6 +262,8 @@ export default chapter({
         "figure-eight-complement",
         "figure-eight-complement-proof",
         "figure-eight-bloch-class",
+        "no-five-term-relation-over-eisenstein-integers",
+        "no-five-term-relation-over-eisenstein-integers-proof",
         "m004-angle-structure-symmetric-optimum",
         "m004-angle-structure-symmetric-optimum-proof",
         "l6a4-angle-structure-symmetric-point",
