@@ -2,8 +2,9 @@
 
 Work items `qou-5mph`, `qou-incu`, `qou-e2gh`, `qou-z5p7` (epic `qou-dtg1`). Rule applied: owner ruling of
 2027-01-01, a choice becomes a definition, a reading becomes a remark, a proved fact plus a reading becomes a
-proposition with a remark, and real open questions stay conjectures. Page texts below are proposals until the
-owner approves them.
+proposition with a remark, and real open questions stay conjectures. The owner approved all
+four on 2027-01-01 (17:26Z, two card taps, in the rulings ledger). Sections 4.1, 4.2 and 4.4 are applied in the PR
+that carries this note; section 4.3 follows in its own PR after #22468.
 
 ## 1. Verdicts
 

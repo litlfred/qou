@@ -4758,15 +4758,6 @@
       "status": "candidate"
     },
     {
-      "id": "row-binding-edge-share-unknown-mechanism",
-      "prefLabel": "binding with unknown-mechanism bulk share",
-      "definition": "| binding with unknown-mechanism bulk share | `binding_edge_share_unknown_mechanism` | Selected | binding with one-cell edge share (same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2) |",
-      "notation": "row-binding-edge-share-unknown-mechanism",
-      "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
-      "source": "folio/meqou-foundations/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
-      "status": "candidate"
-    },
-    {
       "id": "row-binding-light-full-bond-share",
       "prefLabel": "binding with full bond share on A<=4",
       "definition": "| binding with full bond share on A<=4 | `binding_light_full_bond_share` | Conditional | 3D tetrahedral production binding (production binding with bond share 1 (the cap3Strand occupancy) on every A<=4 edge) |",

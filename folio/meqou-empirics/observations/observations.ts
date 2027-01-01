@@ -148,7 +148,6 @@ export default chapter({
         "modular-level-weight-proof",
         "coulomb-radius-law-h",
         "coulomb-radius-law-l2",
-        "edge-share-unknown-mechanism",
         "folded-yukawa-shell-term",
         "folded-yukawa-well-volume-and-matching",
         "folded-yukawa-well-volume-and-matching-proof",

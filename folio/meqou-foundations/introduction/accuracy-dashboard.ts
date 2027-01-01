@@ -41,7 +41,6 @@ export default prose({
     "row-binding-quartet-cell-law-l2",
     "row-binding-turnback-bulk-share",
     "row-binding-light-full-bond-share",
-    "row-binding-edge-share-unknown-mechanism",
     "row-q-beta-pauli-ladder",
     "row-q-beta-pauli-pairing",
     "row-nuclear-rest-mass-3d",

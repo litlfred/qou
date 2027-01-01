@@ -755,7 +755,6 @@ export default chapter({
         "nuclear-length-unit",
         "fcc-simplicial-dihedral-closure-and-geometric-ratios",
         "fcc-simplicial-dihedral-closure-and-geometric-ratios-proof",
-        "colour-fidelity-bond-premise",
       ],
     }),
 
