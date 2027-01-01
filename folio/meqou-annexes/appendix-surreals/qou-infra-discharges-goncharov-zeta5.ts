@@ -1,11 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:qou-infra-discharges-goncharov-zeta5",
+export default definition({
+  label: "def:qou-infra-discharges-goncharov-zeta5",
+  renamedFrom: ["conj:qou-infra-discharges-goncharov-zeta5"],
   title:
-    "QOU's Hecke-NF + Bring-$S_5$ infrastructure discharges Goncharov's depth-3 conjecture at $F = \\mathbb{Q}(\\zeta_5)$",
+    "Goncharov's weight-3 relations at $F = \\mathbb{Q}(\\zeta_5)$ from QOU's Hecke-NF + Bring-$S_5$ infrastructure (research programme)",
   lean: { ref: "qou:QOU.AppendixSurreals.QouInfraDischargesGoncharovZeta5", validation: "stub" },
   uses: [
+    "prop:beilinson-cyclotomic-zeta5-span",
     "meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models",
     "meqou-standard-model:rem:conway-kt-vol-injectivity-test",
     "meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume",
@@ -19,10 +21,10 @@ export default conjecture({
     "hecke-NF",
     "qou-infra-program",
     "graded-mikusinski",
-    "research-program",
-    "open-problem",
+    "research-programme",
   ],
   authorNotes: [
+    { kind: "note", date: "2027-01-01", body: "Relabelled from `conj:qou-infra-discharges-goncharov-zeta5` under the owner's one rule of 2027-01-01 (card tap \"Apply all, one PR per group\", decision cmsg_01CLiYvjTLE97k3bqmy2GDQMTYxy6EDPi1j9JpaMqRgHPy): \"QOU infrastructure discharges it\" is a programme, so a definition. The known part, that the cyclotomic elements span $K_5(\\mathbb{Q}(\\zeta_5)) \\otimes \\mathbb{Q}$ (rank 2), is the cited `prop:beilinson-cyclotomic-zeta5-span`. The Lean class is the programme's target, with no instance: at $V = K_5(\\mathbb{Q}(\\zeta_5)) \\otimes \\mathbb{Q}$ and the Beilinson elements an instance is the cited theorem (not built here); at $V = \\mathcal{P}_3/\\mathcal{P}_2$ and the numbers $\\mathrm{Li}_3(\\zeta_5^k)$ it is a transcendence statement, open. Pre-edit text in fsh-guts `retired-text/claude/surreals-relabels-2027-01-01`." },
     { kind: "status", date: "2026-12-22", body: "Chern--Simons moved from depth 3 to depth 2 (owner card 2026-12-22, \"Correct it everywhere\"; bean qou-k63a). Avenue A as described below (Jones-coincident pairs) gives weight-2 relations only, so it does not reach K_5." },
     {
       kind: "note",
@@ -40,7 +42,7 @@ This acknowledgement exists because \`check-base-ring\` flags bare \`ℚ\` in an
     },
     {
       kind: "status",
-      body: "**Open.** Both avenues require non-trivial new computation:\n\n- Avenue A: need to enumerate Jones-coincident pairs in the\n  Bring-embeddable class. The recursive atom-word atlas already\n  has the braid words; the Hecke NF reduction would highlight\n  pairs with identical NF tail but different head. The\n  Anstee–Przytycki–Rolfsen 1989 construction provides explicit\n  examples to start from.\n- Avenue B: need to express the Goncharov 22-term relation at\n  $\\zeta_5$ as a Markov trace of an explicit Hecke element. The\n  key technical step is identifying the right $H_n(q)$ and the\n  The right braid word.\n\nBoth are concrete projects of approximately 1–2 weeks of focused\nwork for a contributor familiar with both QOU's Hecke / NF\ninfrastructure and Goncharov's depth-3 polylogarithm machinery.",
+      body: "**Programme status.** Both avenues require non-trivial new computation:\n\n- Avenue A: need to enumerate Jones-coincident pairs in the\n  Bring-embeddable class. The recursive atom-word atlas already\n  has the braid words; the Hecke NF reduction would highlight\n  pairs with identical NF tail but different head. The\n  Anstee–Przytycki–Rolfsen 1989 construction provides explicit\n  examples to start from.\n- Avenue B: need to express the Goncharov 22-term relation at\n  $\\zeta_5$ as a Markov trace of an explicit Hecke element. The\n  key technical step is identifying the right $H_n(q)$ and the\n  The right braid word.\n\nBoth are concrete projects of approximately 1–2 weeks of focused\nwork for a contributor familiar with both QOU's Hecke / NF\ninfrastructure and Goncharov's depth-3 polylogarithm machinery.",
     },
   ],
 });
