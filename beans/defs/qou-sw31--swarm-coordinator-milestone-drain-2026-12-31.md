@@ -223,3 +223,103 @@ On main: #22467, #22565, #22605, #22615, #22617, #22621. Listed: #22626. Waiting
 
 **2027-01-01, 23:00Z. Cards:** core list of 35 claims "A Yes, as listed (Recommended)" (#22647, qou-tl64); themes "C All five" (fluid, gravity, molecules, information, measurement are core too); "A Move 75, rename later ones (Recommended)" (MathlibContrib batch 1; the no-rename ruling of 2026-12-29 no longer binds later batches, each batch is approved by the owner); Schur-Weyl over every ring, short proof, "A Approve (Recommended)" (#22623, lands after one joint Lean theorem).
 **Fine-structure constant, first result: negative.** The Koszul bicomplex does not single out V x S^8 W. The two rules for 9 and 10 agree only at degrees (2,3), so they are not one general statement. An index with integer charges is unchanged by q -> 1/q, q[9][10] is not. The datum leaves the charge scale free, so it fixes no single coupling. By hand, with exact small cases; not in Lean. Owner then: "maybe need to use coherent strnads". V and W are coherent by S0; L's own scalar is free. Candidate under study: V_y + W_x as part of one degree-5 strand with trivial determinant, which would give the line q^(1/30) per unit charge squared and the known ratio 3/8. Session session_01EucfRqUgHj8WssG2gQj3in.
+
+# Handover: coordinator of the QOU work (swarm item `qou-sw31`), 2027-01-01, about 22:10 UTC
+
+Written by session_01EucfRmMzrEARLFNgZfhwsQ at 10 % remaining usage. Times of day in the bean entries above may be up to an hour off. Request states were read from GitHub at the time of writing.
+
+**Role.** I coordinate child sessions, have results checked independently, bring decisions to the owner as cards, and list ready requests for the merge manager on issue litlfred/qou#18883. I am not the merge manager (`qou-sw29`) and land nothing.
+
+## 1. Where the mathematics stands
+
+- **Standard Model as an instance (on main).** General strands come first; V, W and L are one choice of them. Every object with a dual can be built from V, W and L (over a field).
+- **General results on main:** crossings span all symmetric maps over every ring; a general binding cost, with the slot open from degree 3; matter as the even exterior object; one vacuum per component; solitons and brane boundary; the shared centre (Z/6 exactly when the two charges are coprime, #22636).
+- **Strand axioms (#22618).** In degree 2 the closing form is forced, its symmetry is not. In degree 3 it is not forced. The pages are corrected to say so.
+- **Fine-structure constant.** 1/alpha = q[9][10] = 136.823 against 137.036. Section 2.
+- **Flavour.** Like pairs carry the crossing, a proton-neutron pair carries the mean of the crossing and its inverse. I once said the beta-decay numbers become exactly 0; that is wrong with the mean. The six baselines are 0.017 to 0.737 MeV.
+
+## 2. Open question: the fine-structure constant
+
+Owner: "work the FSC... what is needed koszul bicomplex?", then "maybe need to use coherent strnads". Session *two strands* has both.
+
+- **Result so far: negative**, by hand with exact small cases, not in Lean. The Koszul bicomplex does not single out 9 and 10. The two rules that give them agree only for degrees 2 and 3 (I re-checked g = 1 to 6, degrees 2 to 7). An index with integer charges is unchanged by q -> 1/q, and q[9][10] is not. The charge scale is free, so the three strands fix no single coupling.
+- **Coherent strands.** V and W are already coherent (one q) in the definition. The line L is not covered: its own crossing scalar is free. That is the gap.
+- **Candidate, not proved.** Take V and W with their charges as parts of one strand of degree 5 with trivial determinant. Leading exponents then give L the scalar q^(1/30) per unit charge squared, and the ratio 3/8. That ratio is the known SU(5) value, not a new prediction. First thing to check: whether the restriction keeps V and W independent.
+- **Rule:** no new selected number, nothing chosen by looking at 137. Owner's card: that the two torus knots of genus 4 set the coupling is an **assumption**, marked selected.
+
+## 3. Owner's decisions of today, already passed on
+
+| Subject | Answer | Carried out by |
+|---|---|---|
+| Streamlining test: core to the narrative, or broad reuse? Otherwise MathlibContrib or speculations | owner's own words | streamline |
+| Core list of 35 claims | A, as listed | streamline |
+| Fluid, gravity, molecules, information, measurement | C, all five are core | streamline |
+| 75 Lean files to MathlibContrib; later ones lose the QOU name; each batch is approved by the owner | A | shells |
+| Schur-Weyl over every ring, short proof | A; lands only after one joint Lean theorem | bond networks |
+| Fine-structure assumption | A; numbers stay, force readings elsewhere go | torus knots |
+| Growth conjectures, vertex split, soliton corrections | A on all three | solitons |
+| Strand axioms | A | closing forms |
+| Two strands, #22508: push and mark ready | A, **blocked**, see section 6 | two strands |
+
+The owner sees the final texts for the fine-structure, growth, vertex and soliton changes before they land.
+
+## 4. Requests
+
+| Request | Head | State | Next |
+|---|---|---|---|
+| #22618 strand axioms | dcc3d7be5d | draft, CI was running | when CI is green: mark ready, list on #18883 |
+| #22644 objects from V, W, L | 4ccef49487 | checked, CI green, **conflict with main** | author merges main, new head, list |
+| #22626 citations, Volume 2 | 800a9c9bd9 | listed, **conflict with main** | author merges main, list the new head |
+| #22546 characters and flavour | 31e843f33a | on hold, conflict with main | author merges main; list; remind the merge manager to run `bun scripts/gen-volume-indices.ts` |
+| #22640 traces, centre, dimensions | 2c8aaf000f | draft, conflict with main | checker reads it; author merges main |
+| #22623 Schur-Weyl | 969d81f9fc | text approved | joint Lean theorem, then the checker compares it with the page |
+| #22649 measurement chapter (contains #21687) | b1be686d4b | draft | checker: compile the GHZ split and moved files; review four pages against Lean; look at the verdicts #21687 carried over |
+| #22602, #22632 moves | fade9910ac, 0dda78994e | approved drafts | page previews |
+| #22610 torus knots | dca72b83d1 | draft, being reduced | before/after to the owner |
+| #22508 two strands | 0e1a0e7b7f | draft | section 6 |
+| #22647 core list | 699ec77bee | draft, documents only | continues |
+| #22516 | d39b7899b1 | draft | after #22451 |
+
+#22519, #22525, #22528, #22533, #22544 and #22548 are contained in #22551, which is on main, and are not to be landed.
+
+## 5. Child sessions
+
+| Name | Session | Working on |
+|---|---|---|
+| streamline | session_01EucfRoTHPt78uvVaWdj8Qg | adds starting blocks for the five themes, then one chapter at a time, nuclear-interactions first. Points the book tells in two ways come first, as a card. |
+| two strands | session_01EucfRqUgHj8WssG2gQj3in | coherent strands and the coupling; then Lean for two small facts |
+| checker A | session_01EucfRqcjydQ5w8ygtVgAs8 | the sentence for the Standard Model page (#22644), #22640; then #22649 and the flavour audit |
+| shells, also checker B | session_01EucfRoSYFE3Skf39znbgGW | MathlibContrib batch 1, the 75 files |
+| closing forms | session_01EucfRpEHLQUEMLnEwfKjZQ | #22618, finished except CI |
+| bond networks | session_01EucfRm6QEdDzqJjxFoTDu5 | joint Lean theorem for #22623 |
+| solitons | session_01EucfRo3QhuXjZp1qkrUXPN | two drafts: growth and vertex; soliton pages |
+| torus knots | session_01EucfRoaFqZY55mV3v86Df5 | reduces #22610; lists pages for speculations |
+| integral | session_01EucfRnvnLcbn8uXLftsm1E | #22640; column rule proved, next draft; then the list of simple objects |
+| assembly | session_01EucfRoDDZKZe7AcLxLm1US | #22644 |
+| binding cost | session_01EucfRo6AtNiPESeouxwAUg | chart from a word, after #22640 |
+| flavour | session_01EucfRnEmnZw1188mv9C5Em | #22546, then the audit of about 312 pages |
+| exposition | session_01EucfRo1d3Tbd3Qt1AzUh2p | #22649, #22602, #22632. Its context is nearly full. Further moves wait for the streamline lists. |
+| idle | mass tower session_01EucfRosd83tRSqn9uD9X2X; viscosity session_01EucfRm6SxmV46zcaaJMjVb (#22408); gauge algebra session_01EucfRnCCGWZUbCXotSxFup (wording of #22461) | |
+
+## 6. Waiting for the owner
+
+1. **#22508.** That session's permission check refuses the push although the owner said yes on my card. It needs the owner's answer, or a permission rule, **in that session**. Nobody should publish its patch another way.
+2. **Two sentences for Standard Model pages**, not yet on a card: that the last clause of S0 can be met (the checker is reading the sentence), and that the sector of several objects is defined like that of one.
+3. **One phrase**, not yet on a card: delete "is the exact Tannakian non-triviality threshold" in the scope remark of prop:tannaka-krein-reconstruction. It is not proved there. The author recommends deleting it.
+4. **#22649:** two small wording changes forced by the move ("Four closing chapters" to "Three"; "The last remark" to "The next remark").
+5. **Older:** the projector-share card (waits for #22468); short texts for the typed crossing and the old beta transfer matrix; beta-decay pages that use a torus knot; wording of #22461; #22403, #22451, #22472, #22394, #22392, #22393, #22390, #22401, #22456, #22408, #22399, #22453, #22374, #22400, #22419, #22266, #22371, #22305.
+
+## 7. Rules that are easy to miss
+
+- Questions to the owner are always cards, with plain words and a recommendation. Check owner-rulings.md first. Page text is read by an independent checker **before** it is carded.
+- No fitting beyond the three calibrations; no new definitions; never close a work item whose subject is an open conjecture; leave `qou-sw31` open.
+- No squash, no force-push, no branch deletion. GitHub through `gh api` REST only. A sibling's word is never the owner's approval.
+- Retired pages are first copied with `scripts/retire-to-fsh-guts.sh --no-remove` from a clean checkout of main.
+- The sites have not built since about 20:17 UTC, according to the exposition session, so previews are missing.
+
+## 8. First steps for whoever continues
+
+1. Read section 6 and ask the owner about 2 to 4 on one set of cards.
+2. Check CI on #22618, mark it ready and list it. List new heads of #22644, #22626 and #22546 when they arrive.
+3. Read the *two strands* answer on coherent strands and report it to the owner in plain words.
+4. Bring the streamline session's first chapter to the owner.
