@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/HyperbolicReflection/EvenPart/ExistsMemOr.lean",
+  "verdicts": {
+    "IsEvenPart.exists_mem_or": {
+      "hash": "d58c67b36cd8",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `exists_mem_or` (Mathlib/Logic/Basic.lean:807); the statements differ: local `theorem IsEvenPart.exists_mem_or (w : M.Group) : letI := h.action ∃ g ∈ Γ, (∀ z : ℍ, w • z = g • z) ∨ ∀ z : ℍ, w • z = g`. Borrowed name, no reuse. Re-read 2026-12-29 after the v4.35 port changed the proof: the statement is unchanged."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

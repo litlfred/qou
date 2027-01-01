@@ -1,18 +1,35 @@
 {
   "$schema": "folio-reference/v1",
   "id": "gorbounov-talalaev2019",
-  "type": "article",
+  "type": "article-journal",
   "title": "Electrical varieties as vertex integrable statistical models",
   "author": [
-    { "family": "Gorbounov", "given": "Vassily" },
-    { "family": "Talalaev", "given": "Dmitry" }
+    {
+      "family": "Gorbounov",
+      "given": "Vassily"
+    },
+    {
+      "family": "Talalaev",
+      "given": "Dmitry"
+    }
   ],
-  "issued": { "date-parts": [[2019]] },
-  "note": "arXiv:1905.03522v1 [math-ph]. Authors and title verified from the owner upload (2026-12-18). Uses: Theorem 3.6 (the Ohm-law operator solves the local Yang–Baxter equation). Later journal publication not verified.",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "note": "J. Phys. A: Math. Theor. 53(45) (2020), 454001, DOI 10.1088/1751-8121/abb54e (verified 2026-12-30 against Crossref); arXiv:1905.03522v1 [math-ph] held from owner upload (2026-12-18). Uses: Theorem 3.6 (the Ohm-law operator solves the local Yang–Baxter equation).",
   "URL": "https://arxiv.org/abs/1905.03522",
   "library": {
     "docId": "arxiv-1905.03522v1",
     "dir": "library/arxiv-1905.03522v1",
     "stage": "candidates"
-  }
+  },
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "53",
+  "issue": "45",
+  "page": "454001",
+  "DOI": "10.1088/1751-8121/abb54e"
 }

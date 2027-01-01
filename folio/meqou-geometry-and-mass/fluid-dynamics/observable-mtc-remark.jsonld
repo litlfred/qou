@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-observable-mtc-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:observable-mtc-remark",
+  "kind": "remark",
+  "title": "Semisimplicity, simple objects and modularity at $q = e^{i\\pi/N}$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
+    "papers/meqou-geometry-and-mass/blocks/prop-observable-mtc-modular",
+    "papers/meqou-geometry-and-mass/blocks/prop-truncated-category-every-root"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-observable-mtc",
+  "cites": [
+    "references/moore-seiberg1989"
+  ],
+  "text": "observable-mtc-remark.md",
+  "provenance": "authored"
+}

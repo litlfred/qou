@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:07:33.580247+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:53:15.922804+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "det_control_holds",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 29,
+  "durationMs": 14,
   "computation": "qbeta-l15q-rank3-generalization",
   "scriptFile": "qbeta_l15q_rank3_generalization_probe.py",
-  "scriptHash": "fd34bca60e42",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "2aa8931cecd7",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -88,5 +88,7 @@
     "scope_limitation_on_4447": "the exact q-independence of A_omega = 3 is rank-2-specific; #4447's result stands for 4_1 but is not a general law",
     "method_note": "at q=0.25 the ratio is 4.079816, within 0.0798 of 4 — a single-point test would have falsely confirmed a constant 4",
     "verdict": "THE 4₁ STRUCTURE CONSTANT DOES NOT GENERALIZE TO RANK 3. For 5₂ the direct transcription (S₀₁+S₁₀)/S₀₀ varies across q (spread 2.522 over q ∈ [0.10, 0.40]) — it is not a constant, so GGM's eq-65 symmetry is genuinely rank-2-specific and there is no rank-3 'symmetry constant'. det S⁺ = 1 DOES generalize (control passed). CONSEQUENCE FOR #4447: the q-independence that made A_ω = 3 an exact structure constant is a rank-2 property, NOT a general feature — that result stands for 4₁ but must not be read as a general law. Under the one rank-general reading (the classical q→0 (σ₁,σ₂) entry: 3 for 4₁, 4 for 5₂), BOTH 'why 3' candidates are REFUTED — |disc| predicts 23, |Alexander mid coeff| predicts 3, and the entry is 4. Scope: that reading is the natural one but is a reading, not a derivation; the refutation is conditional on it. Method note: at q=0.25 the ratio is 4.08, so a single-point test would have falsely read as a constant-4 hit. No fit; nothing wired."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "evaluates rank-3 Stokes ratios across generic q in [0.10, 0.40] and q=0 classical limit; never evaluates physical q0"
 }

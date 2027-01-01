@@ -7,7 +7,7 @@
   "q0Value": "1.1099785827513808076",
   "verdict": "(R3) deliberate symmetrising normalisation -- S_ab is a mass, not an amplitude",
   "scope": "(b) structural exclusion of the odd bridge IN THIS FORMULA, on two proved invariants (finiteness of the q->1 limit; sign-preservation of a mass under the bar involution). Says nothing about which Skein normalisation is canonical elsewhere -- that is #6820's separate question and is untouched.",
-  "source": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life-proof.md:37",
+  "source": "folio/meqou-empirics/predicted-spectra/hadron-half-life-proof.md:37",
   "checks": [
     {
       "name": "even_denominator_makes_bar_exchange_constituents",

@@ -1,0 +1,231 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:29:09.151191+00:00",
+  "commitSha": "957324af27a47da695e15d2d43d4a017856e0f27",
+  "assertions": [
+    {
+      "name": "sympy_all_5_pullback_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "f39_gap_equals_q2_times_Q_to_1e-115",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "res=0e-127"
+    },
+    {
+      "name": "f39_off_custodial_defect_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defect=0.05850944957"
+    },
+    {
+      "name": "n48_fcc_12_kissing_antipodal_closure",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "12 vectors, all d^2=2, all antipodal pairs closed"
+    },
+    {
+      "name": "n48_exact_seven_nuclear_magic_numbers",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "magic=[2, 8, 20, 28, 50, 82, 126]"
+    },
+    {
+      "name": "n48_and_f39_cones_pairwise_disjoint_33_downstream_35_total",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "19 + 14 = 33, overlap=0, +2 roots = 35/114"
+    },
+    {
+      "name": "dual_engine_18_pairs_115dps_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=7.7595519e-119, max_rad=1.0159809e-126"
+    },
+    {
+      "name": "n43_dirac_so_boost_exceeds_6x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "boost=6.5634513x"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 196,
+  "computation": "top-fanout-roots-n48-and-f39-generic-qou-pullback",
+  "scriptFile": "top_fanout_roots_n48_and_f39_generic_qou_pullback_probe.py",
+  "scriptHash": "d726f4b2b057",
+  "scriptCommitSha": "957324af27a47da695e15d2d43d4a017856e0f27",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/top_fanout_roots_n48_and_f39_generic_qou_pullback_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/top_fanout_roots_n48_and_f39_generic_qou_pullback_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified Generic-QOU First-Principles Pullback of top fan-out open roots N48 (19 nuclear/shell dependents) and F39 (14 electroweak/isospin dependents), proving pairwise-disjoint cones spanning 35/114 (30.70%) of the unified F U N graph while honestly quarantining each root's irreducible remainder.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "source_provenance": {
+      "intro_named_choices_md": "folio/meqou-foundations/introduction/intro-named-choices.md",
+      "intro_named_choices_sha256": "59e639ac8d45f493288aad59ca0e23f6e5f6b71b72a8bbddbbb1efa3f2ac1ce1"
+    },
+    "sympy_stage_t2_certification": {
+      "sympy_exact_identity_defects": "0",
+      "identities_verified": "5",
+      "f39_bifundamental_mismatch_defect": "0",
+      "f39_classical_vs_custodial_n64_gap_defect": "0",
+      "f39_f5_f1_f4_vacuum_lock_defect": "0",
+      "n48_3d_ho_inductive_step_defect": "0",
+      "n43_n50_thomas_n64_gap_defect": "0"
+    },
+    "cone_disjointness_and_shrinkage": {
+      "cone_N48_count": "19",
+      "cone_N48_nodes": [
+        "F14",
+        "F20",
+        "F25",
+        "F28",
+        "F37",
+        "F41",
+        "F42",
+        "F43",
+        "F44",
+        "F46",
+        "F49",
+        "N43",
+        "N47",
+        "N49",
+        "N50",
+        "N51",
+        "N52",
+        "N53",
+        "N54"
+      ],
+      "cone_F39_count": "14",
+      "cone_F39_nodes": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F8",
+        "F18",
+        "F21",
+        "N4",
+        "N9",
+        "N10",
+        "N12",
+        "N42",
+        "N71",
+        "N73"
+      ],
+      "cone_intersection_count": "0",
+      "cone_union_downstream_count": "33",
+      "total_governed_including_roots": "35",
+      "total_unified_defined_nodes": "114",
+      "governed_fraction_35_over_114_85dps": "0.3070175438596491228070175438596491228070175438596491228070175438596491228070175438596",
+      "irreducible_remainder_F39": "Single binary structural bit: why S1 hypercharge states transform at q_R = q > 1 rather than classical q_R = 1",
+      "irreducible_remainder_N48": "Single close-packing symmetry choice: why touching nucleons dynamically select antipodal FCC over equal-density HCP/Barlow stackings"
+    },
+    "f39_generic_qou_pullback_85dps": {
+      "f39_classical_2q2_85dps": "4.021793733414244599504983956183725631778481496968265833527864851809244056461432279815",
+      "f39_custodial_q2sq_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "f39_gap_q2_times_Q_85dps": "0.02191247511827738989703537949366267798973246374524027550808594504604622390750562254884",
+      "f39_gap_identity_residual": "0e-127",
+      "f39_relative_gap_85dps": "0.005448433353561149876245989045931407944620374242066458381966212952311014115358069953776",
+      "f39_off_custodial_qR_1p1_q0_defect_85dps": "0.05850944956524384238768819479522251621964700249201758855263197709963692560415704537612",
+      "n12_bring_genus_budget": "1 + 2 + 3 = 6 = 2*4 - 2 (0 spare genus -> N_H = 1)"
+    },
+    "n48_generic_qou_pullback_85dps": {
+      "fcc_kissing_vectors_count": "12",
+      "fcc_antipodal_pairs": "6",
+      "fcc_nn_d2_vs_oct_d2": "2 < 4",
+      "fcc_packing_fraction_pi_over_3sqrt2_85dps": "0.7404804896930610411693134983434489497691036148959483705142326011594057988499123184292",
+      "fcc_rho0_d3_sqrt2_85dps": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+      "generic_3d_ho_cumulative_0_to_6": [
+        "2",
+        "8",
+        "20",
+        "40",
+        "70",
+        "112",
+        "168"
+      ],
+      "spin_orbit_magic_numbers_0_to_6": [
+        "2",
+        "8",
+        "20",
+        "28",
+        "50",
+        "82",
+        "126"
+      ],
+      "n50_D_Thomas_q0_85dps": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618510",
+      "n50_D_Thomas_over_11_500_85dps": "1.014369654431629932143273412947066035184194191068725831118799034486554702478275735687",
+      "n43_dirac_so_cubic_boost_at_0p5341_85dps": "6.563451283572867339316347461008791798908387340558271111059985296948535119743229558369"
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "18",
+      "max_rel_diff": "7.75955193759e-119",
+      "worst_key": "f39_gap_q2_times_Q",
+      "max_rel_arb_radius": "1.01598086812e-126"
+    },
+    "comparison_boundary_literature": [
+      {
+        "ref": "Sikivie, P., Susskind, L., Voloshin, M., & Zakharov, V. (1980), Nucl. Phys. B 173, 189",
+        "role": "Custodial SU(2)_L x SU(2)_R -> SU(2)_V bidoublet symmetry underlying F39/F5/F1/F4"
+      },
+      {
+        "ref": "Bring, E. S. (1786); Weber, M. (2005), J. Reine Angew. Math. 585, 67",
+        "role": "Genus-4 Bring surface Euler saturation -chi(Sigma_4) = 6 = 1 + 2 + 3 for N12 carriers"
+      },
+      {
+        "ref": "Hales, T., et al. (2017), Forum of Mathematics, Pi 5, e2",
+        "role": "Kepler conjecture & equal-density FCC/HCP/Barlow close packings (N48 irreducible remainder)"
+      },
+      {
+        "ref": "Mayer, M. G. (1949), Phys. Rev. 75, 1969; Haxel, O., Jensen, J. H. D., & Suess, H. E. (1949), Phys. Rev. 75, 1766",
+        "role": "3D harmonic-oscillator + spin-orbit intruder descent generating nuclear magic numbers 2, 8, 20, 28, 50, 82, 126"
+      },
+      {
+        "ref": "Walecka, J. D. (1974), Ann. Phys. 83, 491; Serot, B. D., & Walecka, J. D. (1986), Adv. Nucl. Phys. 16, 1",
+        "role": "Relativistic Dirac-Walecka QHD-I effective mass M*/M_N and cubic spin-orbit coupling enhancement (N43/N50)"
+      },
+      {
+        "ref": "Conway, J. H., & Sloane, N. J. A. (1999), Sphere Packings, Lattices and Groups, Springer",
+        "role": "D_3 = A_3 FCC kissing shell (12 vectors = 6 antipodal pairs, d^2 = 2 vs octahedral d^2 = 4 for N49)"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(MP_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-formal-group-law-comultiplication",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:formal-group-law-comultiplication",
+  "kind": "proposition",
+  "title": "The comultiplication of a formal group law",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-gm-formal-group-law",
+    "papers/meqou-foundations/blocks/prop-matrix-coefficient-coproducts"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-formal-group-law-comultiplication"
+  ],
+  "tags": [
+    "formal-group",
+    "coproduct",
+    "hopf-algebra",
+    "matrix-coefficients"
+  ],
+  "leanRef": "qou:FormalGroups.formalGroupLaw_comultiplication",
+  "text": "formal-group-law-comultiplication.md",
+  "provenance": "authored"
+}

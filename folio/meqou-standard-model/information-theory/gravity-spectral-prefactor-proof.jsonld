@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-gravity-spectral-prefactor",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gravity-spectral-prefactor",
+  "kind": "proof",
+  "title": "Proof that the tail prefactor is not the Borromean energy scale",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-gravity-spectral-prefactor",
+    "papers/meqou-standard-model/blocks/prop-plancherel-term-7-rescaling",
+    "papers/meqou-standard-model/blocks/prop-molien-weight-probability",
+    "papers/meqou-standard-model/blocks/thm-borromean-complement"
+  ],
+  "text": "gravity-spectral-prefactor-proof.md",
+  "provenance": "authored"
+}

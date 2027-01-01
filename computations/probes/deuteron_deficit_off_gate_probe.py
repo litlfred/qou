@@ -77,7 +77,14 @@ import sys as _sys
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 import sys  # noqa: E402
-from math import comb  # noqa: E402
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - i + 1) // i
+    return res
 
 import mpmath as mp  # noqa: E402
 

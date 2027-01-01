@@ -1,0 +1,415 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:43:34.702355+00:00",
+  "commitSha": "de3665683e7fef2f62254b02db9a81e43959dfd5",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_ring_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonMetrologyTriangleBridge (SymPy exact polynomial verification)"
+    },
+    {
+      "name": "flint_160dps_vs_mpmath_150dps_cross_engine_agreement_below_1e_minus_135",
+      "computed": "8.66648204e-141",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Independent python-flint (160 dps) vs mpmath (150 dps) cross-check across 73 quantities (worst: Form_C_Z0_pull_vs_CODATA2022)"
+    },
+    {
+      "name": "si2019_qmt_closure_kj2_rk_h_equals_4_to_1e_minus_135",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "QuantumHallJosephsonMetrologyTriangleBridge.qmt_triangle_exact_four"
+    },
+    {
+      "name": "si2019_josephson_flux_quantum_product_kj_phi0_equals_1_to_1e_minus_135",
+      "computed": "0e-160",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Exact SI 2019 K_J * Phi_0 = (2e/h) * (h/(2e)) = 1"
+    },
+    {
+      "name": "si2019_conductance_quantum_product_g0_rk_equals_2_to_1e_minus_135",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Exact SI 2019 G_0 * R_K = (2e^2/h) * (h/e^2) = 2"
+    },
+    {
+      "name": "si2019_rk_and_kj_exact_digits_bracketed",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SI 2019 R_K = 25812.8074593045... Ohm and K_J = 483597.848416984... GHz/V"
+    },
+    {
+      "name": "laughlin_and_jain_hall_ratios_exact_3_5_and_5_over_2_to_1e_minus_135",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "QuantumHallJosephsonMetrologyTriangleBridge.integer_and_laughlin_hall_plateau_ladder"
+    },
+    {
+      "name": "integer_jain_laughlin_plateau_strict_monotonic_ladder",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonMetrologyTriangleBridge.integer_and_laughlin_hall_plateau_ladder"
+    },
+    {
+      "name": "vacuum_impedance_lock_z0_2_alpha_rk_and_mu0_eps0_c2_eq_1_to_1e_minus_135",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "QuantumHallJosephsonMetrologyTriangleBridge.qmt_closure_and_impedance_lock_cleared"
+    },
+    {
+      "name": "qou_arm_strict_ordering_form_b_lt_form_c_lt_form_a_and_reversed_z0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact inverse proportionality Z_0 = 2 R_K / alpha_inv across QOU #21857 Forms A, B, C"
+    },
+    {
+      "name": "upstream_form_c_and_q0_cross_certified_across_21857_21813_21837",
+      "computed": "0e-160",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness lock between #21857, #21813, and #21837 on proton-pinned q_0 and Form C alpha_inv"
+    },
+    {
+      "name": "exact_nonlinear_recoil_half_error_transfer_identity_to_1e_minus_135",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "QuantumHallJosephsonMetrologyTriangleBridge.alpha_recoil_half_error_transfer_cleared"
+    },
+    {
+      "name": "exact_qmt_closure_defect_expansion_identity_to_1e_minus_135",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "QuantumHallJosephsonMetrologyTriangleBridge.qmt_closure_defect_additive_expansion"
+    },
+    {
+      "name": "qmt_linear_defect_dominates_nonlinear_cross_terms_by_over_1e9",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Linearized QMT closure dominance d_J + d_K + d_S >> bilinear/trilinear cross-terms at PTB/LNE bounds"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 55,
+  "computation": "quantum-hall-josephson-metrology-triangle",
+  "scriptFile": "quantum_hall_josephson_metrology_triangle_probe.py",
+  "scriptHash": "cd106ee0cfa0",
+  "scriptCommitSha": "de3665683e7fef2f62254b02db9a81e43959dfd5",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/quantum_hall_josephson_metrology_triangle_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/quantum_hall_josephson_metrology_triangle_probe.py --write"
+  },
+  "description": "Mission 19 zero-fit Quantum Metrology Triangle (R_K, K_J, K_J^2 R_K h = 4), Vacuum Impedance-Fine-Structure Lock (Z_0 = 2 alpha R_K), Integer & Laughlin/Jain Quantum Hall Topological Plateaus, and QOU alpha Precision Cross-Check (160/150/105-dps)",
+  "data": {
+    "q0Anchor": "proton",
+    "q0AnchorReason": "Reads proton-pinned q_0 and zero-fit Bring-Schwinger alpha_em_inv (Forms A, B, C) strictly from merged upstream witnesses #21857, #21813, and #21837 without calling q_at.",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.QuantumHallJosephsonMetrologyTriangleBridge",
+    "upstream_witnesses": {
+      "21857": "computations/standard_model/quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+      "21813": "computations/standard_model/electron-ge2-and-koszul-mrho-hvp.witness.json",
+      "21837": "computations/standard_model/lamb-rydberg-nucleon-moments-and-discrete-hvp-f47.witness.json",
+      "q0_proton_pinned": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "Form_C_rel_diff_21857_vs_21813": "0e-160",
+      "Form_C_rel_diff_21857_vs_21837": "0e-160"
+    },
+    "precision_contract": {
+      "flint_internal_dps": 160,
+      "mpmath_internal_dps": 150,
+      "witness_output_dps": 105,
+      "dual_engine_certified_quantities": 73,
+      "flint_vs_mpmath_max_rel_err": "8.66648204e-141",
+      "flint_vs_mpmath_worst_quantity": "Form_C_Z0_pull_vs_CODATA2022"
+    },
+    "sympy_stage_t2_defects": {
+      "qmt_closure_kj2_rk_h_eq_4_defect": 0,
+      "qmt_defect_additive_expansion_defect": 0,
+      "laughlin_and_jain_hall_ladder_defect": 0,
+      "alpha_recoil_half_error_transfer_defect": 0
+    },
+    "pillar1_si2019_qmt_and_qhe_plateaus_105dps": {
+      "h_exact_J_s": "6.62607015e-34",
+      "e_exact_C": "1.602176634e-19",
+      "c_exact_m_per_s": "299792458",
+      "R_K_Ohm": "25812.8074593045066600455167060874430424572732214034217683297160732289657685727165322821716348843190002171",
+      "K_J_Hz_per_V": "483597848416983.632447658285054528135353351186600401446096974992032041797806804082809174605554093024505634",
+      "K_J_GHz_per_V": "483597.848416983632447658285054528135353351186600401446096974992032041797806804082809174605554093024505634",
+      "Phi_0_Wb": "2.06783384846192932308111541214749734017154565493432355224324161501908409431965289789640010440946175975751e-15",
+      "G_0_S": "7.74809172986365064668082332330876394358728604767337091956383830316073547757413947692660633844934466925316e-5",
+      "QMT_closure_residual_KJ2_RK_h_minus_4_flint": "0e-159",
+      "QMT_closure_residual_KJ2_RK_h_minus_4_mpmath": "0.0",
+      "KJ_Phi0_minus_1_residual_flint": "0e-160",
+      "KJ_Phi0_minus_1_residual_mpmath": "0.0",
+      "G0_RK_minus_2_residual_flint": "0e-159",
+      "G0_RK_minus_2_residual_mpmath": "0.0",
+      "hall_plateaus_105dps": {
+        "nu_4_integer": {
+          "nu": "4",
+          "R_H_over_R_K": "1/4",
+          "R_H_Ohm": "6453.20186482612666501137917652186076061431830535085544208242901830724144214317913307054290872107975005429",
+          "sigma_xy_S": "0.000154961834597273012933616466466175278871745720953467418391276766063214709551482789538532126768986893385063"
+        },
+        "nu_2_integer": {
+          "nu": "2",
+          "R_H_over_R_K": "1/2",
+          "R_H_Ohm": "12906.4037296522533300227583530437215212286366107017108841648580366144828842863582661410858174421595001086",
+          "sigma_xy_S": "7.74809172986365064668082332330876394358728604767337091956383830316073547757413947692660633844934466925316e-5"
+        },
+        "nu_1_integer": {
+          "nu": "1",
+          "R_H_over_R_K": "1",
+          "R_H_Ohm": "25812.8074593045066600455167060874430424572732214034217683297160732289657685727165322821716348843190002171",
+          "sigma_xy_S": "3.87404586493182532334041166165438197179364302383668545978191915158036773878706973846330316922467233462658e-5"
+        },
+        "nu_2_over_3_jain": {
+          "nu": "2/3",
+          "R_H_over_R_K": "3/2",
+          "R_H_Ohm": "38719.2111889567599900682750591311645636859098321051326524945741098434486528590747984232574523264785003257",
+          "sigma_xy_S": "2.58269724328788354889360777443625464786242868255779030652127943438691182585804649230886877948311488975105e-5"
+        },
+        "nu_2_over_5_jain": {
+          "nu": "2/5",
+          "R_H_over_R_K": "5/2",
+          "R_H_Ohm": "64532.0186482612666501137917652186076061431830535085544208242901830724144214317913307054290872107975005429",
+          "sigma_xy_S": "1.54961834597273012933616466466175278871745720953467418391276766063214709551482789538532126768986893385063e-5"
+        },
+        "nu_1_over_3_laughlin_m1": {
+          "nu": "1/3",
+          "R_H_over_R_K": "3",
+          "R_H_Ohm": "77438.4223779135199801365501182623291273718196642102653049891482196868973057181495968465149046529570006514",
+          "sigma_xy_S": "1.29134862164394177444680388721812732393121434127889515326063971719345591292902324615443438974155744487553e-5"
+        },
+        "nu_1_over_5_laughlin_m2": {
+          "nu": "1/5",
+          "R_H_over_R_K": "5",
+          "R_H_Ohm": "129064.037296522533300227583530437215212286366107017108841648580366144828842863582661410858174421595001086",
+          "sigma_xy_S": "7.74809172986365064668082332330876394358728604767337091956383830316073547757413947692660633844934466925316e-6"
+        },
+        "nu_1_over_7_laughlin_m3": {
+          "nu": "1/7",
+          "R_H_over_R_K": "7",
+          "R_H_Ohm": "180689.652215131546620318616942612101297200912549823952378308012512602760380009015725975201444190233001520",
+          "sigma_xy_S": "5.53435123561689331905773094522054567399091860548097922825988450225766819826724248351900452746381762089512e-6"
+        }
+      }
+    },
+    "pillar2_qou_vacuum_impedance_lock_105dps": {
+      "Form_A": {
+        "alpha_em_inv": "137.035999313169007502203657864918198371507442685533058031975982368007082181058518744100000000000000000000",
+        "alpha_em": "0.00729735255708024095409785697398265600624518336108770614482017660589741129917496041893620296127624736002297",
+        "Z_0_Ohm": "376.730313037151318831571108180838591780666551188049575291694522208722833576757082475344501415594024529891",
+        "mu_0_N_per_A2": "1.25663706001953964709669616899047737812225600147702706814490484016353351216312814138688072471654381822338e-6",
+        "eps_0_F_per_m": "8.85418782760010007683660928586889888097250413377774383188783701499167214540571078970819804750556828210720e-12",
+        "mu_0_over_4pi_1em7_minus_1": "-1.12711752004983335709536841695064403107717163731473831344507530218247913894974664857664807212009167959319e-9"
+      },
+      "Form_B": {
+        "alpha_em_inv": "137.035999126950912420172700496420006739955675505718045793751721546455552758022947411200000000000000000000",
+        "alpha_em": "0.00729735256699660673373929531974301392348432181921277881073929797797436505605618706610516522146404270289517",
+        "Z_0_Ohm": "376.730313549089799963412047181398308915728685101849214210832724679683960970301864357668123139414389263330",
+        "mu_0_N_per_A2": "1.25663706172718260965528374693601634540028583741706141990681007952402845628058416452113723000801570953239e-6",
+        "eps_0_F_per_m": "8.85418781556815227466702455643851803555810003490101208270600611797792666443872874591300674387264736201859e-12",
+        "mu_0_over_4pi_1em7_minus_1": "2.31781572586604460635247191010326331527192510538952209837625685826548266097454766331194307371591756589916e-10"
+      },
+      "Form_C": {
+        "alpha_em_inv": "137.035999173695760684870828881654900936967455230097130529063728614693573600186237489100000000000000000000",
+        "alpha_em": "0.00729735256450738024920150844822983354318404489538518248670143100833218193996355747299909420988230290169632",
+        "Z_0_Ohm": "376.730313420581952027461408846896025612237568960209509782451465747658202111050174548602542288565234412560",
+        "mu_0_N_per_A2": "1.25663706129852656942911288597825908486409477639430645644344884002271398739140453809749457502551726772446e-6",
+        "eps_0_F_per_m": "8.85418781858843649620536950753316923895905256390639573999772103383843035319164183382950406261402462795148e-12",
+        "mu_0_over_4pi_1em7_minus_1": "-1.09332065854362645514437302214090248828115193834438705438980517391400662544355324208539357019602037388000e-10"
+      }
+    },
+    "pillar3_recoil_transfer_and_qmt_defect_identities": {
+      "recoil_transfer_Rb_vs_Cs_d_alpha": "-1.16757641004594172025217990806e-9",
+      "recoil_transfer_Rb_vs_Cs_d_recoil_exact": "-2.33515281872864876720859077851e-9",
+      "recoil_transfer_quadratic_term_d_alpha_sq": "1.363234673295769037604640e-18",
+      "recoil_transfer_identity_residual": "0e-159",
+      "qmt_defect_eval_inputs": {
+        "dK_PTB_LNE_graphene_GaAs": "8.6e-11",
+        "dJ_NIST_PTB_Josephson": "1e-10",
+        "dS_Scherer2019_SET_pump": "1.6e-7"
+      },
+      "qmt_defect_full": "1.60186000029768600001376000000e-7",
+      "qmt_defect_linear_sum": "1.60186000000000000000000000000e-7",
+      "qmt_defect_nonlinear_cross_terms": "2.976860000137600000000000e-17",
+      "qmt_defect_linear_to_nonlinear_ratio": "5381039081.1995085501",
+      "qmt_defect_expansion_residual": "0e-159"
+    },
+    "comparison_boundary_experimental": {
+      "note": "All external metrology measurements (CODATA 2022, Morel+2020 Rb recoil, Parker+2018 Cs recoil, Fan+2023 electron g-2, PTB/LNE graphene-vs-GaAs R_K universality, Scherer & Schumacher 2019 QMT closure) are strictly isolated here and never enter any assertion.",
+      "experimental_Rb_vs_Cs_recoil_tension": {
+        "Morel_2020_Rb87_alpha_inv": "137.035999206 +/- 0.000000011",
+        "Parker_2018_Cs133_alpha_inv": "137.035999046 +/- 0.000000027",
+        "Rb_minus_Cs_sigma": "5.48795472456028",
+        "Rb_minus_Cs_alpha_inv_ppb": "1.16757641140918",
+        "equivalent_h_over_m_recoil_shift_ppb": "-2.33515281872865"
+      },
+      "qou_arms_vs_experimental_alpha_inv": {
+        "Form_A": {
+          "CODATA_2022": {
+            "reference": "Tiesinga et al., CODATA 2022",
+            "exp_alpha_inv": "137.035999177 +/- 0.000000021",
+            "QOU_minus_exp_ppb": "0.99367325607867091580",
+            "pull_sigma": "6.4842384524858884698"
+          },
+          "Morel_2020_Rb87_recoil": {
+            "reference": "Morel et al., Nature 588, 61 (2020)",
+            "exp_alpha_inv": "137.035999206 +/- 0.000000011",
+            "QOU_minus_exp_ppb": "0.78205003154755964063",
+            "pull_sigma": "9.7426370456548779877"
+          },
+          "Parker_2018_Cs133_recoil": {
+            "reference": "Parker et al., Science 360, 191 (2018)",
+            "exp_alpha_inv": "137.035999046 +/- 0.000000027",
+            "QOU_minus_exp_ppb": "1.9496264438698392051",
+            "pull_sigma": "9.8951484260075428839"
+          },
+          "Fan_2023_electron_g_minus_2": {
+            "reference": "Fan et al., PRL 130, 071801 (2023)",
+            "exp_alpha_inv": "137.035999166 +/- 0.000000015",
+            "QOU_minus_exp_ppb": "1.0739441343725230299",
+            "pull_sigma": "9.8112671668135771910"
+          }
+        },
+        "Form_B": {
+          "CODATA_2022": {
+            "reference": "Tiesinga et al., CODATA 2022",
+            "exp_alpha_inv": "137.035999177 +/- 0.000000021",
+            "QOU_minus_exp_ppb": "-0.36522583759310081907",
+            "pull_sigma": "-2.3832898847536809287"
+          },
+          "Morel_2020_Rb87_recoil": {
+            "reference": "Morel et al., Nature 588, 61 (2020)",
+            "exp_alpha_inv": "137.035999206 +/- 0.000000011",
+            "QOU_minus_exp_ppb": "-0.57684906183663748651",
+            "pull_sigma": "-7.1862806890752090458"
+          },
+          "Parker_2018_Cs133_recoil": {
+            "reference": "Parker et al., Science 360, 191 (2018)",
+            "exp_alpha_inv": "137.035999046 +/- 0.000000027",
+            "QOU_minus_exp_ppb": "0.59072734889902355108",
+            "pull_sigma": "2.9981819414878777962"
+          },
+          "Fan_2023_electron_g_minus_2": {
+            "reference": "Fan et al., PRL 130, 071801 (2023)",
+            "exp_alpha_inv": "137.035999166 +/- 0.000000015",
+            "QOU_minus_exp_ppb": "-0.28495495940832872858",
+            "pull_sigma": "-2.6032725053218199669"
+          }
+        },
+        "Form_C": {
+          "CODATA_2022": {
+            "reference": "Tiesinga et al., CODATA 2022",
+            "exp_alpha_inv": "137.035999177 +/- 0.000000021",
+            "QOU_minus_exp_ppb": "-0.024112199239422568467",
+            "pull_sigma": "-0.15734472929186529135"
+          },
+          "Morel_2020_Rb87_recoil": {
+            "reference": "Morel et al., Nature 588, 61 (2020)",
+            "exp_alpha_inv": "137.035999206 +/- 0.000000011",
+            "QOU_minus_exp_ppb": "-0.23573542355514680391",
+            "pull_sigma": "-2.9367490286481064653"
+          },
+          "Parker_2018_Cs133_recoil": {
+            "reference": "Parker et al., Science 360, 191 (2018)",
+            "exp_alpha_inv": "137.035999046 +/- 0.000000027",
+            "QOU_minus_exp_ppb": "0.93184098757879047135",
+            "pull_sigma": "4.7294726179581788475"
+          },
+          "Fan_2023_electron_g_minus_2": {
+            "reference": "Fan et al., PRL 130, 071801 (2023)",
+            "exp_alpha_inv": "137.035999166 +/- 0.000000015",
+            "QOU_minus_exp_ppb": "0.056158678972731013346",
+            "pull_sigma": "0.51305071232472192544"
+          }
+        }
+      },
+      "qou_arms_Z0_vs_CODATA2022": {
+        "Form_A": {
+          "Z_0_QOU_Ohm": "376.730313037151318831571108181",
+          "Z_0_CODATA2022_Ohm": "376.730313412 +/- 0.000000059",
+          "rel_diff_ppb": "-0.99500536013009041682",
+          "pull_sigma": "-6.3533674774309981664"
+        },
+        "Form_B": {
+          "Z_0_QOU_Ohm": "376.730313549089799963412047181",
+          "Z_0_CODATA2022_Ohm": "376.730313412 +/- 0.000000059",
+          "rel_diff_ppb": "0.36389373268587449536",
+          "pull_sigma": "2.3235559315832550370"
+        },
+        "Form_C": {
+          "Z_0_QOU_Ohm": "376.730313420581952027461408847",
+          "Z_0_CODATA2022_Ohm": "376.730313412 +/- 0.000000059",
+          "rel_diff_ppb": "0.022780094199842129605",
+          "pull_sigma": "0.14545681402476964147"
+        }
+      },
+      "derived_Z0_from_experimental_alpha_Ohm": {
+        "CODATA_2022": "376.7303134114981556507342",
+        "Morel_2020_Rb87_recoil": "376.7303133317732720271973",
+        "Parker_2018_Cs133_recoil": "376.7303137716346993361638",
+        "Fan_2023_electron_g_minus_2": "376.7303134417386287581442"
+      },
+      "topological_universality_and_qmt_closure_bounds": {
+        "PTB_LNE_NIST_graphene_vs_GaAs_R_K_rel_bound": "8.6e-11 (Ribeiro-Palau+2015; Lafont+2015; Janssen+2011)",
+        "direct_QMT_closure_rel_bound": "1.6e-7 (Scherer & Schumacher 2019, Ann. Phys. 531, 1800371)"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads proton-pinned q_0 and zero-fit Bring-Schwinger alpha_em_inv (Forms A, B, C) strictly from merged upstream witnesses #21857, #21813, and #21837 without calling q_at.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

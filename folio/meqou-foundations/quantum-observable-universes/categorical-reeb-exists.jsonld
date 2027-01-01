@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/conj-categorical-reeb-exists",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:categorical-reeb-exists",
+  "kind": "conjecture",
+  "title": "Existence of the categorical Reeb derivation",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-reeb"
+  ],
+  "tags": [
+    "existence",
+    "reeb",
+    "derivation"
+  ],
+  "leanRef": "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.split_calculus_reeb_exists",
+  "text": "categorical-reeb-exists.md",
+  "leanSource": "categorical-reeb-exists.lean",
+  "provenance": "authored"
+}

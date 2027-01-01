@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-weak-vertex-left-projector-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:weak-vertex-left-projector-scope",
+  "kind": "remark",
+  "title": "Scope of the weak vertex insertion: the knot level and the origin of the vertex",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-weak-vertex-left-projector",
+    "papers/meqou-standard-model/blocks/rem-force-knot-identification"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-weak-vertex-left-projector",
+  "tags": [
+    "weak",
+    "chirality",
+    "left-line",
+    "markov-trace",
+    "conditional-identification"
+  ],
+  "text": "weak-vertex-left-projector-scope.md",
+  "provenance": "authored"
+}

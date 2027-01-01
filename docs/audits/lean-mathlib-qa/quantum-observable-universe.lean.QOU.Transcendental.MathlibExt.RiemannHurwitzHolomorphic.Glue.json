@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/RiemannHurwitzHolomorphic/Glue.lean",
+  "verdicts": {
+    "Balanced.union": {
+      "hash": "0cef23de7d7c",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `Balanced.union` (Mathlib/Analysis/LocallyConvex/Basic.lean:84); the statements differ: local `theorem Balanced.union {p : C(E, B)} {d : ℕ} {w : E → ℕ} (hw : (Function.support w).Finite) {A B' : Set B} (hA : IsOpen `. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

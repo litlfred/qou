@@ -44,11 +44,11 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling.md"
+      "ref": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-identity-kz-every-coupling.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling-proof.md"
+      "ref": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-identity-kz-every-coupling-proof.md"
     }
   ],
   "decidedAt": "2026-12-24",

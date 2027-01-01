@@ -30,42 +30,43 @@ namespace QOU.Observations.AxisKashaevReading
 
 open QOU.Observations.KnotConvolutionOperator QOU.Observations.AxisConvolutionOperator
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **Cut versus closed axis**: `[N]·[aN]/[N] = [a]·[aN]/[a]`, before dividing by `q − q⁻¹`. -/
-theorem cut_closed (v : F) (hv : v ≠ 0) (N a : ℕ) :
-    (v ^ (2 * (N : ℤ)) - v ^ (-(2 * (N : ℤ)))) * charSum v N a =
-      (v ^ (2 * (a : ℤ)) - v ^ (-(2 * (a : ℤ)))) * charSum v a N := by
-  rw [charSum_mul v hv, charSum_mul v hv, mul_comm (N : ℤ)]
+theorem cut_closed (v : Fˣ) (N a : ℕ) :
+    (((v ^ (2 * (N : ℤ)) : Fˣ) : F) - ((v ^ (-(2 * (N : ℤ))) : Fˣ) : F)) * charSum v N a =
+      (((v ^ (2 * (a : ℤ)) : Fˣ) : F) - ((v ^ (-(2 * (a : ℤ))) : Fˣ) : F)) * charSum v a N := by
+  rw [charSum_mul v, charSum_mul v, mul_comm (N : ℤ)]
 
 /-- **The cut axis at the root**: if `q^N = −1` then `[aN]/[N] = a·(−1)^{a−1}`. -/
-theorem charSum_at_root (v : F) (N a : ℕ) (h : v ^ (2 * (N : ℤ)) = -1) :
-    charSum v N a = a * (-1 : F) ^ ((a : ℤ) - 1) := by
+theorem charSum_at_root (v : Fˣ) (N a : ℕ) (h : v ^ (2 * (N : ℤ)) = -1) :
+    charSum v N a = a * ((((-1 : Fˣ) ^ ((a : ℤ) - 1) : Fˣ) : F)) := by
   unfold charSum
   have hterm : ∀ m ∈ Finset.range a,
-      v ^ (2 * (N : ℤ) * ((a : ℤ) - 1 - 2 * m)) = (-1 : F) ^ ((a : ℤ) - 1) := by
+      ((v ^ (2 * (N : ℤ) * ((a : ℤ) - 1 - 2 * m)) : Fˣ) : F) =
+        (((-1 : Fˣ) ^ ((a : ℤ) - 1) : Fˣ) : F) := by
     intro m _
-    rw [zpow_mul, h, zpow_sub₀ (by norm_num : (-1 : F) ≠ 0), zpow_mul]
-    have h2 : ((-1 : F) ^ (2 : ℤ)) = 1 := by norm_num
-    rw [h2, one_zpow, div_one]
+    rw [zpow_mul, h, zpow_sub, zpow_mul]
+    have h2 : ((-1 : Fˣ) ^ (2 : ℤ)) = 1 := by simp
+    rw [h2, one_zpow, inv_one, mul_one]
   rw [Finset.sum_congr rfl hterm, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
 /-- The cut axis as a convolution operator: scalar `[aN]/[N]` on the block of dimension `a`. -/
-def cutAxisOp (v : F) (N : ℕ) : ConvOp F := ⟨fun a => charSum v N a⟩
+def cutAxisOp (v : Fˣ) (N : ℕ) : ConvOp F := ⟨fun a => charSum v N a⟩
 
 /-- The cut invariant of `closure(β) ∪ axis` from the multiplicity traces `μ_a(β)`. -/
-def cutAxis (v : F) (N : ℕ) (blocks : Finset ℕ) (μ : ℕ → F) (frame : F) : F :=
+def cutAxis (v : Fˣ) (N : ℕ) (blocks : Finset ℕ) (μ : ℕ → F) (frame : F) : F :=
   frame * ∑ a ∈ blocks, μ a * (cutAxisOp v N).c a
 
 /-- **At the root the cut axis weights each block by its signed dimension.** -/
-theorem cutAxis_at_root (v : F) (N : ℕ) (h : v ^ (2 * (N : ℤ)) = -1) (blocks : Finset ℕ)
+theorem cutAxis_at_root (v : Fˣ) (N : ℕ) (h : v ^ (2 * (N : ℤ)) = -1) (blocks : Finset ℕ)
     (μ : ℕ → F) (frame : F) :
     cutAxis v N blocks μ frame =
-      frame * ∑ a ∈ blocks, μ a * (a * (-1 : F) ^ ((a : ℤ) - 1)) := by
+      frame * ∑ a ∈ blocks, μ a * (a * ((((-1 : Fˣ) ^ ((a : ℤ) - 1) : Fˣ) : F))) := by
   simp only [cutAxis, cutAxisOp, charSum_at_root v N _ h]
 
 /-- At `q = 1` the cut axis is `a` on the block of dimension `a`. -/
-theorem cutAxis_at_one (N a : ℕ) : (cutAxisOp (1 : F) N).c a = a := by
+theorem cutAxis_at_one (N a : ℕ) : (cutAxisOp (1 : Fˣ) N).c a = a := by
   simp [cutAxisOp, charSum_at_one]
 
 end QOU.Observations.AxisKashaevReading

@@ -45,35 +45,38 @@ open QOU.Mathlib (StandardYoungTableau)
 
 variable {μ : YoungDiagram}
 
-/-- **The partial Murphy product is diagonal**, with entry `q^{2 Σ_{j ≤ k} content}` read
-along the tableau. -/
-theorem seminormalRep_murphyProd_partial {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+/-- **The partial Murphy product is diagonal**, with entry `rzpow q (2 Σ_{j ≤ k} content)` read
+along the tableau, over any commutative ring `K` with `q * qi = 1` and `GenericUnits q`. -/
+theorem seminormalRep_murphyProd_partial {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : QOU.SchurWeyl.GenericParameter.GenericUnits q) (n : ℕ)
     (hN : μ.cells.card = n + 1) :
     ∀ k : ℕ, k ≤ n →
-      seminormalRep q hq0 hq2 n hN (murphyProd K q q⁻¹ n k)
+      seminormalRepOf q qi hqi hq2 n hN (murphyProd K q qi n k)
         = Matrix.diagonal (fun T : StandardYoungTableau μ =>
-            q ^ (2 * ∑ j ∈ Finset.range (k + 1), cellContent (cellOf T (j + 1))))
+            QOU.SchurWeyl.GenericParameter.rzpow q
+              (2 * ∑ j ∈ Finset.range (k + 1), cellContent (cellOf T (j + 1))))
   | 0, _ => by
-      rw [murphyProd, seminormalRep_qJM q hq0 hq2 n hN 0 (Nat.zero_le _), jmDiagVal]
+      rw [murphyProd, seminormalRepOf_qJM q qi hqi hq2 n hN 0 (Nat.zero_le _), jmDiagValR]
       simp
   | (k + 1), hk => by
-      rw [murphyProd, map_mul, seminormalRep_murphyProd_partial q hq0 hq2 n hN k (by omega),
-        seminormalRep_qJM q hq0 hq2 n hN (k + 1) hk, jmDiagVal, Matrix.diagonal_mul_diagonal]
+      have hqu : IsUnit q := IsUnit.of_mul_eq_one qi hqi
+      rw [murphyProd, map_mul, seminormalRep_murphyProd_partial q qi hqi hq2 n hN k (by omega),
+        seminormalRepOf_qJM q qi hqi hq2 n hN (k + 1) hk, jmDiagValR, Matrix.diagonal_mul_diagonal]
       congr 1
       funext T
-      rw [← zpow_add₀ hq0, Finset.sum_range_succ (n := k + 1), mul_add]
+      rw [← QOU.SchurWeyl.GenericParameter.rzpow_add hqu,
+        Finset.sum_range_succ (n := k + 1), mul_add]
 
-/-- **The Murphy product acts by the scalar `q^{2 c(μ)}`** on the seminormal representation,
-with `c(μ) = Σ_{□ ∈ μ} content(□)`.  Independent of the tableau: the representation sees one
+/-- **The Murphy product acts by the scalar `rzpow q (2 c(μ))`** on the seminormal representation,
+with `c(μ) = Σ_{□ ∈ μ} content(□)`. Independent of the tableau: the representation sees one
 number per diagram. -/
-theorem seminormalRep_murphyProd {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem seminormalRep_murphyProd {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : QOU.SchurWeyl.GenericParameter.GenericUnits q) (n : ℕ)
     (hN : μ.cells.card = n + 1) :
-    seminormalRep q hq0 hq2 n hN (murphyProd K q q⁻¹ n n)
-      = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c))
+    seminormalRepOf q qi hqi hq2 n hN (murphyProd K q qi n n)
+      = (QOU.SchurWeyl.GenericParameter.rzpow q (2 * ∑ c ∈ μ.cells, cellContent c))
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  rw [seminormalRep_murphyProd_partial q hq0 hq2 n hN n le_rfl]
+  rw [seminormalRep_murphyProd_partial q qi hqi hq2 n hN n le_rfl]
   ext T U
   by_cases h : T = U
   · subst h
@@ -308,15 +311,16 @@ namespace QOU.SchurWeyl.SeminormalRep
 open QOU.Mathlib (StandardYoungTableau)
 open TableauCells
 
-/-- **The full twist `Δ²` acts on every seminormal representation by `q^{2c(μ)}`.** -/
-theorem seminormalRep_fullTwist {μ : YoungDiagram} {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+/-- **The full twist `Δ²` acts on every seminormal representation by `rzpow q (2c(μ))`** over
+any commutative ring `K` with `q * qi = 1` and `GenericUnits q`. -/
+theorem seminormalRep_fullTwist {μ : YoungDiagram} {K : Type*} [CommRing K] (q qi : K)
+    (hqi : q * qi = 1) (hq2 : QOU.SchurWeyl.GenericParameter.GenericUnits q) (n : ℕ)
     (hN : μ.cells.card = n + 1) :
-    seminormalRep q hq0 hq2 n hN (QOU.SchurWeyl.FullTwist.fullTwist K q q⁻¹ n n)
-      = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c))
+    seminormalRepOf q qi hqi hq2 n hN (QOU.SchurWeyl.FullTwist.fullTwist K q qi n n)
+      = (QOU.SchurWeyl.GenericParameter.rzpow q (2 * ∑ c ∈ μ.cells, cellContent c))
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  rw [QOU.SchurWeyl.FullTwist.fullTwist_eq_murphyProd K q q⁻¹ n n le_rfl]
-  exact seminormalRep_murphyProd q hq0 hq2 n hN
+  rw [QOU.SchurWeyl.FullTwist.fullTwist_eq_murphyProd K q qi n n le_rfl]
+  exact seminormalRep_murphyProd q qi hqi hq2 n hN
 
 end QOU.SchurWeyl.SeminormalRep
 

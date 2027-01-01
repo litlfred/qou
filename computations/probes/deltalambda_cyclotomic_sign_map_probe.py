@@ -143,7 +143,7 @@ def masbaum_c52_sign(n, q0):
         binom = qfact(n) / (qfact(k) * qfact(n - k))
         s += a ** (k ** 2 - 2 * k - 3 * n * k) * binom
     cval = (-1) ** n * a ** sp.Rational(5 * n ** 2 + 7 * n, 2) * s
-    return 1 if float(sp.N(cval)) > 0 else -1
+    return 1 if sp.N(cval) > 0 else -1
 
 
 def main() -> int:

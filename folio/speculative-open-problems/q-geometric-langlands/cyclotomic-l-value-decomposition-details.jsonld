@@ -15,8 +15,8 @@
   "title": "Cyclotomic $L$-value decomposition — verification, $N=5$ instance, and analytic-number-theory bridge",
   "uses": [
     "papers/speculative-open-problems/blocks/prop-cyclotomic-l-value-decomposition",
-    "papers/quantum-observable-universe/blocks/prop-jonquiere-cyclotomic-tate-rationality",
-    "papers/quantum-observable-universe/blocks/conj-cyclotomic-dimension-synthesis-all-depths"
+    "papers/meqou-standard-model/blocks/prop-jonquiere-cyclotomic-tate-rationality",
+    "papers/meqou-standard-model/blocks/conj-cyclotomic-dimension-synthesis-all-depths"
   ],
   "interprets": "papers/speculative-open-problems/blocks/prop-cyclotomic-l-value-decomposition",
   "cites": [

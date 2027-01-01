@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/sim-double-slit-analytical",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:double-slit-analytical",
+  "kind": "simulator",
+  "title": "Double-Slit Analytical Simulator",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-local-aether-q",
+    "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
+    "papers/meqou-foundations/blocks/prop-variational-equations"
+  ],
+  "cites": [
+    "references/merli-missiroli-pozzi1976",
+    "references/tonomura1989",
+    "references/arndt1999",
+    "references/bach2013",
+    "references/eibenberger2013"
+  ],
+  "tags": [
+    "double-slit",
+    "q-deformation",
+    "analytical",
+    "simulation"
+  ],
+  "text": "double-slit-analytical.md",
+  "provenance": "authored"
+}

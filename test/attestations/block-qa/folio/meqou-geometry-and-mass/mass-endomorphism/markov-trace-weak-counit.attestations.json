@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-weak-counit",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-weak-counit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6b92435221cc",
+          "ts": "addebf3487ea",
+          "lean": "577919ce8f3b",
+          "lean_statement": "8f3ed6c62cb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ae945aa43f9754556197865446ffc9263fd9fc9",
+        "notes": "Independent review of statement, narrative proof and Lean at 78ed48828b0: every item matches the Lean theorem and the proof follows the same argument. Later edits: Lean module paths, one sentence split in the proof of the closed-braid theorem."
+      },
+      {
+        "field_hash": {
+          "md": "a649379e5d36",
+          "ts": "c8ec463c198b",
+          "lean": "577919ce8f3b",
+          "lean_statement": "8f3ed6c62cb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against BraidKnotOctonion/QuantumTraceWeakCounit.lean :: exists_isWeakBialgebra_iff_quantumDim over {R : Type*} [CommRing R] (q : Rˣ): weak-bialgebra counit existence iff (z - q)(z + q^{-1}) = 0, and equivalence to [d-1][d+1] = 0 whenever z*[d] = q^d.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      }
+    ]
+  }
+}

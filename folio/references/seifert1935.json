@@ -19,5 +19,8 @@
       ]
     ]
   },
-  "note": "Seifert's algorithm (front F7, prop:braid-closure-geometry, 2026-11-30)."
+  "note": "Seifert's algorithm (front F7, prop:braid-closure-geometry, 2026-11-30).",
+  "issue": "1",
+  "DOI": "10.1007/BF01448044",
+  "URL": "https://doi.org/10.1007/BF01448044"
 }

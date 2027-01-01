@@ -1,21 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
--/
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Nat.Cast.Order.Basic
-import Mathlib.Tactic.Linarith
-
-set_option autoImplicit false
+import MathlibContrib.Data.Nat.PositiveLevel
 
 /-!
-# The level `k (r - 2) + 2` is positive for `r > 2`
+# `MathlibExt.PositiveLevel` (import shim)
+
+This module moved to `MathlibContrib.Data.Nat.PositiveLevel` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import MathlibExt.PositiveLevel` lines keep working.
 -/
-
-namespace MathlibExt
-
-theorem level_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {r : R} (hr : 2 < r)
-    (k : ℕ) : 0 < (k : R) * (r - 2) + 2 := by
-  have : 0 ≤ (k : R) * (r - 2) := mul_nonneg k.cast_nonneg (by linarith)
-  linarith
-
-end MathlibExt

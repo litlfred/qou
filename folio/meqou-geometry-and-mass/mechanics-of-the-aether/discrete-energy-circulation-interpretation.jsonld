@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-discrete-energy-circulation-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:discrete-energy-circulation-interpretation",
+  "kind": "remark",
+  "title": "The finite complex as a model of the $q$-Navier--Stokes system",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-energy-circulation",
+    "papers/meqou-geometry-and-mass/blocks/def-q-navier-stokes",
+    "papers/meqou-foundations/blocks/def-categorical-q-ext-deriv",
+    "papers/meqou-foundations/blocks/prop-categorical-dq-squared"
+  ],
+  "cites": [
+    "references/mohamed-hirani-samtaney2016"
+  ],
+  "tags": [
+    "navier-stokes",
+    "discrete-exterior-calculus",
+    "kelvin-circulation"
+  ],
+  "text": "discrete-energy-circulation-interpretation.md",
+  "provenance": "authored"
+}

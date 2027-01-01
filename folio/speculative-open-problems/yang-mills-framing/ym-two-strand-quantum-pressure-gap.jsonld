@@ -15,9 +15,9 @@
   "title": "Commutative-ring derivation of the two-strand skein gradient and crossing-energy gap from bulk quantum pressure",
   "uses": [
     "papers/speculative-open-problems/blocks/sec-yang-mills-framing-intro",
-    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
-    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap"
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
+    "papers/meqou-annexes/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/meqou-foundations/blocks/prop-crossing-energy-gap"
   ],
   "proofs": [
     "papers/speculative-open-problems/blocks/prf-ym-two-strand-quantum-pressure-gap"

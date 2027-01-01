@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
+  "@type": [
+    "folio-assistant-sci:Identification",
+    "doco:Section"
+  ],
+  "label": "ident:electroweak-higgs-torus-link-triplet",
+  "kind": "identification",
+  "title": "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-electroweak-triplet-bring-embedding",
+    "papers/meqou-standard-model/blocks/thm-ew-triplet-far-commuting-minimal",
+    "papers/meqou-standard-model/blocks/thm-ew-triplet-charge-spin-from-involution",
+    "papers/meqou-standard-model/blocks/prop-higgs-doublet-one-strand",
+    "papers/meqou-standard-model/blocks/def-spin-involution",
+    "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness",
+    "papers/meqou-standard-model/blocks/prop-torus-knot-genus-four-unique",
+    "papers/meqou-foundations/blocks/def-hecke-normal-form",
+    "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
+    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+  ],
+  "tags": [
+    "electroweak",
+    "higgs",
+    "torus-link",
+    "non-bring",
+    "psd-feasibility",
+    "weak-sector",
+    "force-carrier",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.EWHiggsTorusLinkTriplet",
+  "text": "electroweak-higgs-torus-link-triplet.md",
+  "leanSource": "electroweak-higgs-torus-link-triplet.lean",
+  "provenance": "authored"
+}

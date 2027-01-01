@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-proton-residual-not-partition-sum",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:proton-residual-not-partition-sum",
+  "kind": "proposition",
+  "title": "The proton tower residual is not a sum of inverse quantum dimensions",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-standard-model/blocks/prop-h3-frobenius-casimir-markov-trace"
+  ],
+  "tags": [
+    "proton",
+    "residual",
+    "partition-sum",
+    "quantum-dimension"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ProtonResidualPartitionSum.residual_add_le_partitionSum",
+  "text": "proton-residual-not-partition-sum.md",
+  "provenance": "authored"
+}

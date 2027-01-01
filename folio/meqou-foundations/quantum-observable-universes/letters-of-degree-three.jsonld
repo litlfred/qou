@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/cor-letters-of-degree-three",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:letters-of-degree-three",
+  "kind": "corollary",
+  "title": "Three letters from degree three under N0 and N2",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-letters-of-degree-three"
+  ],
+  "tags": [
+    "fundamental-strand",
+    "volume-form",
+    "noetherian"
+  ],
+  "leanRef": "qou:MathlibExt.Noether.NoetherAxioms.letters_of_degree_three",
+  "text": "letters-of-degree-three.md",
+  "provenance": "authored"
+}

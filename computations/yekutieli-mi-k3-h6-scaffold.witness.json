@@ -1,7 +1,7 @@
 {
-  "commitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "compute": "yekutieli_mi_k3_structural_h6_scaffold",
-  "computedAt": "2026-12-23T02:55:50.292401+00:00",
+  "computedAt": "2026-12-29T18:12:02.336744+00:00",
   "description": "Path B scaffold step 1: extract the structural h\u2076 coefficient of the Borromean Markov trace closed form, and solve for the C_6 required to close each anchor's Higgs residual with the augmented formula m_H = m_anchor \u00b7 (P/P) \u00b7 (6/5) \u00b7 (1 - h\u2074\u00b72G - h\u2076\u00b7C_6). Confirms PR #1167's negative finding that no single C_6 closes both anchors, and identifies the research-grade ~1 month CBH expansion needed for full closure.",
   "durationMs": 0,
   "engine": "sympy",
@@ -11,14 +11,14 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "required_C_6": {
-    "difference": "-126.22063343475659069702265655431187306222470104741",
+    "difference": "-126.27273522390493686202989948134720684176256338573",
     "from_W_anchor": "-68.158275888973480051609578578209970012287122387896",
-    "from_Z_anchor": "58.06235754578311064541307797610190304993757865951",
+    "from_Z_anchor": "58.114459334931456810420320903137236829475440997835",
     "single_coefficient_works": false
   },
-  "scriptCommitSha": "0170730070073a537ea20fe5dc618a3bc023e208",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "scriptFile": "yekutieli_mi_k3_h6_scaffold.py",
-  "scriptHash": "61e1d73db2d8",
+  "scriptHash": "60aee8f143fe",
   "status": "exploratory",
   "structural_candidates_tested": [
     {
@@ -71,5 +71,5 @@
     "path-b-scaffold",
     "higgs-residual-research-grade"
   ],
-  "verdict": "Single C_6 FAILS to close both anchors (confirms PR #1167). Required C_6 differs by -126.221 between W and Z. The structural Borromean Markov h\u2076 = -1/16 does not match either anchor. Full Path B closure requires the 64-cell CBH expansion (research-grade ~1 month) to capture cross-cell h\u2076 contributions beyond the bare Borromean term."
+  "verdict": "Single C_6 FAILS to close both anchors (confirms PR #1167). Required C_6 differs by -126.273 between W and Z. The structural Borromean Markov h\u2076 = -1/16 does not match either anchor. Full Path B closure requires the 64-cell CBH expansion (research-grade ~1 month) to capture cross-cell h\u2076 contributions beyond the bare Borromean term."
 }

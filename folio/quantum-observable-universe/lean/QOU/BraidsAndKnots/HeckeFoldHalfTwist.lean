@@ -14,8 +14,8 @@ letters, the Garside element `Δ_n` (the positive half twist) satisfies
 
 Only the braid and far-commutation relations are used; the quadratic relation is not.
 On the corpus Iwahori–Hecke algebra `H = IwahoriHecke K q n` (generators `σ_0, …, σ_{n-1}`)
-this gives, for every algebra map `θ` with `θ σ_i = σ_{n-1-i}` (the diagram fold of
-`conj:type-b-folding-cpt`):
+this gives, for every algebra map `θ` with `θ σ_i = σ_{n-1-i}` (the diagram fold;
+that it is not parity is `prop:type-b-fold-not-parity`):
 
   `Δ · x = θ x · Δ`  for every `x ∈ H`               (`halfTwist_mul_eq_fold_mul`),
 
@@ -29,7 +29,6 @@ The same relation is proved on the Hecke tower as `garsideWord_mul_twGen` in
 stated for any braid family with the index bounds carried along.
 
 -- Ref: [garside1969] Garside, "The braid group and other groups", Quart. J. Math. 20 (1969)
--- Ref: [leitner2026] conj:type-b-folding-cpt
 -/
 
 namespace QOU.BraidsAndKnots.HalfTwist
@@ -249,6 +248,48 @@ theorem fold_fixed_iff_commute [Invertible q]
   obtain ⟨u, hu⟩ := halfTwist_isUnit K q n
   rw [← hu]
   exact ⟨fun h => by rw [h], fun h => u.mul_left_inj.mp h⟩
+
+/-- **Complete package for `prop:type-b-folding-half-twist`** (`qou-96s3`):
+1. `Δ σ_a = σ_{n-1-a} Δ` for every `a < n` (`halfTwist_mul_σ`);
+2. For every diagram-fold algebra map `θ` with `θ(σ_i) = σ_{n-1-i}`, `Δ x = θ(x) Δ` for all `x ∈ H`
+   (`halfTwist_mul_eq_fold_mul`) and `Δ²` is central (`halfTwist_sq_commute`);
+3. If `q` is invertible, `Δ` is a unit (`halfTwist_isUnit`), `θ(x) = Δ x Δ⁻¹`, and
+   `θ(x) = x ↔ x Δ = Δ x` (`fold_fixed_iff_commute`). -/
+theorem halfTwist_folding_complete :
+    ((∀ i : Fin n, halfTwist K q n * σ K q n i = σ K q n i.rev * halfTwist K q n) ∧
+      (∀ (a : ℕ) (ha : a < n),
+        halfTwist K q n * σ K q n ⟨a, ha⟩ = σ K q n ⟨n - 1 - a, by omega⟩ * halfTwist K q n)) ∧
+    (∀ (θ : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n),
+      (∀ i : Fin n, θ (σ K q n i) = σ K q n i.rev) →
+      (∀ x : IwahoriHecke K q n, halfTwist K q n * x = θ x * halfTwist K q n) ∧
+      (∀ x : IwahoriHecke K q n,
+        halfTwist K q n * halfTwist K q n * x = x * (halfTwist K q n * halfTwist K q n))) ∧
+    (∀ [Invertible q],
+      IsUnit (halfTwist K q n) ∧
+      ∃ u : (IwahoriHecke K q n)ˣ,
+        (u : IwahoriHecke K q n) = halfTwist K q n ∧
+        ∀ (θ : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n),
+          (∀ i : Fin n, θ (σ K q n i) = σ K q n i.rev) →
+          (∀ x : IwahoriHecke K q n,
+            θ x = (u : IwahoriHecke K q n) * x * ((u⁻¹ : (IwahoriHecke K q n)ˣ) : IwahoriHecke K q n)) ∧
+          (∀ x : IwahoriHecke K q n,
+            θ x = x ↔ x * halfTwist K q n = halfTwist K q n * x)) := by
+  refine ⟨⟨halfTwist_mul_σ K q n, fun a ha => ?_⟩,
+    fun θ hθ => ⟨halfTwist_mul_eq_fold_mul K q n θ hθ, halfTwist_sq_commute K q n θ hθ⟩,
+    fun [_] => ⟨halfTwist_isUnit K q n, ?_⟩⟩
+  · have h := halfTwist_mul_σ K q n ⟨a, ha⟩
+    have hrev : (⟨a, ha⟩ : Fin n).rev = ⟨n - 1 - a, by omega⟩ := by
+      ext; simp [Fin.val_rev]; omega
+    rwa [hrev] at h
+  · obtain ⟨u, hu⟩ := halfTwist_isUnit K q n
+    refine ⟨u, hu, fun θ hθ => ⟨fun x => ?_, fun x => ?_⟩⟩
+    · have hm := halfTwist_mul_eq_fold_mul K q n θ hθ x
+      rw [← hu] at hm
+      calc θ x = θ x * (u : IwahoriHecke K q n) * ((u⁻¹ : (IwahoriHecke K q n)ˣ) : IwahoriHecke K q n) := by
+            rw [mul_assoc, Units.mul_inv, mul_one]
+        _ = (u : IwahoriHecke K q n) * x * ((u⁻¹ : (IwahoriHecke K q n)ˣ) : IwahoriHecke K q n) := by
+            rw [hm]
+    · exact (fold_fixed_iff_commute K q n θ hθ x).trans eq_comm
 
 end Hecke
 

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-collision-lagrangian-height",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:collision-lagrangian-height",
+  "kind": "remark",
+  "title": "The LP dual of reading 3 as a collision height",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-collision-transition",
+    "papers/meqou-standard-model/blocks/prop-collision-gap-threshold",
+    "papers/meqou-standard-model/blocks/prop-collision-no-metastability",
+    "papers/meqou-standard-model/blocks/def-confined-particle",
+    "papers/meqou-annexes/blocks/alg-collision-height-sdp-certificate",
+    "papers/meqou-standard-model/blocks/prop-live-blocks-audible"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-collision-no-metastability",
+  "tags": [
+    "confinement",
+    "collision",
+    "lp-dual",
+    "shadow-price",
+    "legendre-transform",
+    "negative-result"
+  ],
+  "text": "collision-lagrangian-height.md",
+  "provenance": "authored"
+}

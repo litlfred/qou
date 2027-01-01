@@ -1,20 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import MathlibContrib.LowDimTopology.ExtendedBloch.Coherent.LogOfExp
 
 /-!
-# A logarithm up to sign
+# `QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.LogOfExp` (import shim)
 
-Archimedean step: T3 exists_eq_log_add
+This module moved to `MathlibContrib.LowDimTopology.ExtendedBloch.Coherent.LogOfExp` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.LogOfExp` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace ExtendedBloch
-
-open Complex
-
-theorem exists_eq_log_add {u z : ℂ} (hz : z ≠ 0) (h : exp (2 * u) = z ^ 2) : ∃ p : ℤ, u = log z + p * (Real.pi * I) := by
-  have h1 : exp (2 * u) = exp (2 * log z) := by rw [h, two_mul, exp_add, exp_log hz, sq]
-  obtain ⟨n, hn⟩ := exp_eq_exp_iff_exists_int.1 h1
-  exact ⟨n, by linear_combination hn / 2⟩
-
-end ExtendedBloch

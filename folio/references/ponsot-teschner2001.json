@@ -24,6 +24,7 @@
     ]
   },
   "DOI": "10.1007/PL00005590",
-  "URL": "https://arxiv.org/abs/math/0007097",
-  "note": "Non-compact Askey-Wilson/Racah level of the modular double ($q = e^{i\\pi b^2}$, $\\tilde q = e^{-i\\pi/b^2}$); the b <-> 1/b duality is the 6j-level form of the channel rotation."
+  "URL": "https://doi.org/10.1007/PL00005590",
+  "note": "Non-compact Askey-Wilson/Racah level of the modular double ($q = e^{i\\pi b^2}$, $\\tilde q = e^{-i\\pi/b^2}$); the b <-> 1/b duality is the 6j-level form of the channel rotation.",
+  "issue": "3"
 }

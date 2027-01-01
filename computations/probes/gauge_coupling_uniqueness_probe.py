@@ -159,14 +159,14 @@ def main() -> int:
         # and no cast. Bean qou-58zw.
             name="completeness_e_plus_plus_e_minus_eq_1",
             computed=sp.N(sp.Abs(completeness_a) + sp.Abs(completeness_b), 50),
-            expected=0, tolerance=1e-30,
+            expected=0, tolerance="1e-30",
             unit="|residue of (e_+ + e_-) − 1|",
             source="Idempotent completeness in H_2(q).",
         )
         .add_assertion(
             name="orthogonality_e_plus_e_minus_eq_0",
             computed=sp.N(sp.Abs(orth_a) + sp.Abs(orth_b), 50),
-            expected=0, tolerance=1e-30,
+            expected=0, tolerance="1e-30",
             unit="|residue of e_+ · e_-|",
             source="Central-idempotent orthogonality.",
         )
@@ -176,7 +176,7 @@ def main() -> int:
                 sp.Abs(idem_plus_a) + sp.Abs(idem_plus_b) +
                 sp.Abs(idem_minus_a) + sp.Abs(idem_minus_b), 50
             ),
-            expected=0, tolerance=1e-30,
+            expected=0, tolerance="1e-30",
             unit="|sum of (e_±² − e_±) residues|",
             source="e_+² = e_+ and e_-² = e_-.",
         )

@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/colour-free-projector",
+    "path": "folio/meqou-annexes/appendix-standard-model/colour-free-projector"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1f67a53ab60e",
+          "ts": "f7a278cf5ce2",
+          "lean": "14e18ba3b245",
+          "lean_statement": "37ca6457cfec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "352ada992fd51a6419eeaba07c8739c9baa83588",
+        "evidence": "Blind review 2026-12-28 of commit 282089f80a and recheck at 2744fe1e9c: every numbered item compared with the Lean theorem, claims recomputed independently",
+        "notes": "Pass for the statement and the proof. In swap-pair-flat-direction only one sentence outside the items changed since the earlier verdict."
+      },
+      {
+        "field_hash": {
+          "md": "763a6f3a469d",
+          "ts": "f7a278cf5ce2",
+          "lean": "14e18ba3b245",
+          "lean_statement": "37ca6457cfec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (37ca6457cfec) is unchanged since prior pass (blind-agreement-review, md=1f67a53ab60e), and the .md diff is purely non-mathematical citation/attribution prose."
+      }
+    ]
+  }
+}

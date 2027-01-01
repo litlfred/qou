@@ -3,7 +3,7 @@
 Re-scope: c_3 does NOT converge to -Vol(4_1); the continuum-geometry claim is
 anchor-blind and WORSE at the muon (CAL-2) anchor than the keystone near-match.
 
-`folio/quantum-observable-universe/mass-theory/q-beta-c3-continuum-geometry.md`
+`folio/meqou-standard-model/mass-theory/q-beta-c3-continuum-geometry.md`
 claims (pushed by a Gemini session) that "the true analytical evaluation of c_3
 in the infinite-order continuum limit is therefore EXACTLY c_3 -> -Vol(4_1) ~
 -2.02988", that this "structurally generates c_3 ... rigorously banishing all
@@ -30,6 +30,7 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 import datetime
+from decimal import Decimal
 import hashlib
 import os
 import subprocess
@@ -51,6 +52,10 @@ for _p in (os.path.join(_ROOT, "computations"),
            os.path.join(_ROOT, "tools", "qou-substrate", "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def _repo_head_sha():
@@ -91,18 +96,18 @@ def main():
 
     # actual c_3 SWINGS -> no fixed value is its continuum limit.
     check("actual_c3_swings", abs(swing) > 1,
-          f"c3(proton)={mp.nstr(c3_p,8)} c3(muon)={mp.nstr(c3_m,8)} swing={float(swing):.3f}%")
+          f"c3(proton)={mp.nstr(c3_p,8)} c3(muon)={mp.nstr(c3_m,8)} swing={_d(swing):.3f}%")
 
     # -Vol(4_1) is anchor-blind and misses BOTH anchors.
     check("neg_vol41_misses_both_anchors",
           abs(miss_p) > mp.mpf("0.1") and abs(miss_m) > mp.mpf("0.1"),
-          f"-Vol(4_1)={mp.nstr(v,8)}: muon miss {float(miss_m):+.3f}%, proton miss {float(miss_p):+.3f}%")
+          f"-Vol(4_1)={mp.nstr(v,8)}: muon miss {_d(miss_m):+.3f}%, proton miss {_d(miss_p):+.3f}%")
 
     # At the MUON (CAL-2) anchor, -Vol(4_1) is WORSE than the keystone near-match.
     check("neg_vol41_worse_at_muon_than_keystone",
           abs(miss_m) > mp.mpf("0.1") and abs(key_miss_m) > mp.mpf("0.1"),  # CODATA-2022: both miss; ratio reported
-          f"muon: -Vol(4_1) {float(miss_m):+.3f}% vs keystone {float(key_miss_m):+.3f}% "
-          f"({float(abs(miss_m)/max(abs(key_miss_m),mp.mpf('1e-9'))):.1f}x worse)")
+          f"muon: -Vol(4_1) {_d(miss_m):+.3f}% vs keystone {_d(key_miss_m):+.3f}% "
+          f"({_d(abs(miss_m)/max(abs(key_miss_m),mp.mpf('1e-9'))):.1f}x worse)")
 
     # c_3 = -2 = J_Hopf(1) is the CANONICAL shadow, not a hallucination.
     check("shadow_neg2_is_canonical_not_hallucination",
@@ -112,10 +117,10 @@ def main():
     all_passed = all(a["passed"] for a in assertions)
     verdict = (
         f"RE-SCOPE (scope-(a)): c_3 does NOT converge to -Vol(4_1). -Vol(4_1) = "
-        f"{mp.nstr(v,8)} is anchor-blind and misses BOTH anchors (muon {float(miss_m):+.3f}%, "
-        f"proton {float(miss_p):+.3f}%) while the actual c_3 SWINGS {float(swing):.2f}%. At the muon "
-        f"(CAL-2) anchor it is {float(abs(miss_m)/max(abs(key_miss_m),mp.mpf('1e-9'))):.0f}x WORSE than the "
-        f"keystone's own -Vol(4_1)+u-(10/3)u^2 near-match ({float(key_miss_m):+.3f}%). The claim "
+        f"{mp.nstr(v,8)} is anchor-blind and misses BOTH anchors (muon {_d(miss_m):+.3f}%, "
+        f"proton {_d(miss_p):+.3f}%) while the actual c_3 SWINGS {_d(swing):.2f}%. At the muon "
+        f"(CAL-2) anchor it is {_d(abs(miss_m)/max(abs(key_miss_m),mp.mpf('1e-9'))):.0f}x WORSE than the "
+        f"keystone's own -Vol(4_1)+u-(10/3)u^2 near-match ({_d(key_miss_m):+.3f}%). The claim "
         "'the continuum limit is EXACTLY -Vol(4_1) ... rigorously banishing all finite "
         "algebraic truncations' is unsupported (it makes the muon fit worse, still "
         "anchor-blind, still fails cross-anchor). And c_3 = -2 = J_Hopf(1) is the CANONICAL "
@@ -155,7 +160,7 @@ def main():
             "verdict": verdict,
         },
         "context": {
-            "corrects": "folio/quantum-observable-universe/mass-theory/q-beta-c3-continuum-geometry.md (+.lean docstring)",
+            "corrects": "folio/meqou-standard-model/mass-theory/q-beta-c3-continuum-geometry.md (+.lean docstring)",
             "sibling_rescope": "docs/audits/2026-07-11-qbeta-c3-keystone-rescope-anchor-blind.md (#3501); #3503",
             "canonical_shadow": "registry KC10 (c_3->-2=J_Hopf(1)); KC20 (C_Hopf(2)=-2)",
             "kept": "Vol(4_1)=2*Cl_2(pi/3) hyperbolic geometry + Lobachevsky saddle at pi/3 (real)",

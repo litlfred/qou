@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T07:04:51.488721+00:00",
-  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T20:04:48.258917+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "genuine_2loop_is_quantum_dilog_not_classical_potential",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 12,
   "computation": "qbeta-phib-genuine-4one-2loop-is-quantum-dilog",
   "scriptFile": "qbeta_phib_genuine_4one_2loop_is_quantum_dilog.py",
-  "scriptHash": "fdbe66071f16",
-  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "scriptHash": "d984709bd0b7",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -60,5 +63,7 @@
     "naive_2loop_distinct_of_4": 4,
     "t_coord_is_pure_imaginary": true,
     "convention_kappa1_eq_2pi_times_dg": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "figure-8 4_1 Kashaev quantum-dilogarithm 2-loop asymptotic 11/(72*sqrt(3)); never reads q0"
 }

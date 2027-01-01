@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "estermann1961",
+  "type": "article-journal",
+  "title": "On Kloosterman's sum",
+  "author": [
+    {
+      "family": "Estermann",
+      "given": "Theodor"
+    }
+  ],
+  "container-title": "Mathematika",
+  "volume": "8",
+  "issue": "1",
+  "page": "83-86",
+  "issued": {
+    "date-parts": [
+      [
+        1961
+      ]
+    ]
+  },
+  "DOI": "10.1112/S0025579300002187",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex) and zbMATH Zbl 0114.26302."
+}

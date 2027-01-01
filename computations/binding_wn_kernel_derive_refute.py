@@ -136,12 +136,12 @@ ZA = {"D": (1, 2), "T": (1, 3), "3He": (2, 3), "4He": (2, 4)}
 
 
 def main() -> int:
-    print(f"  q₀ = {float(q):.6f}   m_e = {float(M_E):.6f} MeV\n")
+    print(f"  q₀ = {mp.nstr(q, 7)}   m_e = {mp.nstr(M_E, 7)} MeV\n")
 
     aD = {n: a_D(n) for n in (2, 3, 4)}
     print("  na-Stokes SW periods (derived extensive kernel):")
     for n in (2, 3, 4):
-        print(f"     a_D^({n}) = lw({n-1}) = {float(aD[n]):.6f}")
+        print(f"     a_D^({n}) = lw({n-1}) = {mp.nstr(aD[n], 7)}")
 
     # ── 1. Coulomb-correct: B_strong = B_AME + E_Coulomb ──────────────────────
     print("\n  Coulomb correction  B_strong = B_AME + E_Coulomb:")
@@ -149,15 +149,15 @@ def main() -> int:
     for K, (Z, A) in ZA.items():
         ec = mp.mpf(str(coulomb_energy_mev(Z, A)))
         Bstrong[K] = AME_B[K] + ec
-        print(f"     {K:<4} B_AME={float(AME_B[K]):8.4f}  +E_C={float(ec):.4f}"
-              f"  ⇒ B_strong={float(Bstrong[K]):8.4f}")
+        print(f"     {K:<4} B_AME={mp.nstr(AME_B[K], 6):>8s}  +E_C={mp.nstr(ec, 5)}"
+              f"  ⇒ B_strong={mp.nstr(Bstrong[K], 6):>8s}")
 
     # ── 2. Universality: A=3 mirror nuclei ³H vs ³He after Coulomb ─────────────
     csb = (Bstrong["3He"] - Bstrong["T"]) / ((Bstrong["3He"] + Bstrong["T"]) / 2)
     print(f"\n  A=3 mirror check (universality of a body-order-only w_n):")
-    print(f"     B_strong(³H) = {float(Bstrong['T']):.4f}   "
-          f"B_strong(³He) = {float(Bstrong['3He']):.4f}")
-    print(f"     charge-symmetry-breaking residual = {float(csb)*100:+.2f}%  "
+    print(f"     B_strong(³H) = {mp.nstr(Bstrong['T'], 6)}   "
+          f"B_strong(³He) = {mp.nstr(Bstrong['3He'], 6)}")
+    print(f"     charge-symmetry-breaking residual = {mp.nstr(csb * 100, 4)}%  "
           f"({'admissible — CSB is a small separate effect' if abs(csb) < 0.05 else 'LARGE — w_n is not A-universal'})")
 
     # ── 3. Extract universal w_2, w_3, w_4 (no per-isotope fit) ────────────────

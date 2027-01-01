@@ -79,6 +79,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts/lib"))
+import mathlib_contrib_src as CONTRIB  # noqa: E402
 
 # Mirrors schemas/lean-packages.ts (LEAN_PACKAGES). Kept here, not parsed out
 # of TypeScript, because that file is the registry and this is a reader of it.
@@ -86,7 +88,24 @@ PACKAGES = {
     "qou": "folio/quantum-observable-universe",
     "ugb": "folio/unital-groebner-bases",
     "leitner2005": "folio/leitner2005-formal-groups",
+    "fothleitner2003": "folio/fothleitner2003-quaternionic-flags",
 }
+EXTRA_PAPERS = ("folio/speculative-open-problems",)
+LOCAL_ROOT_PREFIXES = (
+    "QOU",
+    "UGB",
+    "Leitner2005",
+    "FothLeitner2003",
+    "MathlibExt",
+    "QCalculus",
+    "TwistedFrobeniusHopf",
+    "ToricConicOpt",
+    "CompactQuantumMetrics",
+    "HeckeTemperleyLieb",
+    "BraidKnotOctonion",
+    "ElectricalNetworks",
+    "MathlibContrib",
+)
 
 DECL_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*"
@@ -101,7 +120,7 @@ END_RE = re.compile(r"^\s*end\b\s*(\S*)")
 # Lean block comments can nest; strip them before scanning lines.
 BLOCK_COMMENT_RE = re.compile(r"/-.*?-/", re.S)
 
-REF_RE = r"(?:(?:qou|ugb|leitner2005):)?[A-Z][A-Za-z0-9_']*(?:\.[A-Za-z0-9_'₀-₉]+)+"
+REF_RE = r"(?:(?:qou|ugb|leitner2005|fothleitner2003):)?[A-Z][A-Za-z0-9_']*(?:\.[A-Za-z0-9_'₀-₉]+)+"
 TAG_RE = re.compile(r"lean-ref:\s*(" + REF_RE + r")(?:\s+(defines|computes|approximates))?")
 SOURCE_KINDS = ("defined-in", "term", "cite", "satisfies", "data-ref")
 # A bare tag line: optional comment leader, `kind: value`, nothing else.
@@ -109,9 +128,14 @@ SOURCE_TAG_RE = re.compile(
     r"^\s*(?://[/!]?|#|\*|--)?\s*(" + "|".join(SOURCE_KINDS) + r"):\s*(\S+)\s*$"
 )
 BIB_KEY_RE = re.compile(r"^@[A-Za-z]+\s*\{\s*([^,\s]+)\s*,", re.M)
-DOC_NAME_RE = re.compile(r"`((?:QOU|UGB|Leitner2005)\.[A-Za-z0-9_.']+)`")
-BLOCK_REF_RE = re.compile(r'lean\s*:\s*\{[^}]*?ref\s*:\s*"([^"]+)"', re.S)
-LABEL_RE = re.compile(r'label\s*:\s*"([^"]+)"')
+DOC_NAME_RE = re.compile(r"`((?:QOU|UGB|Leitner2005|FothLeitner2003|ElectricalNetworks)\.[A-Za-z0-9_.']+)`")
+BLOCK_REF_RE = re.compile(
+    r"""\blean\s*:\s*\{[^}]*?\bref\s*:\s*["'`]((?<=")[^"\r\n]+(?=")|(?<=')[^'\r\n]+(?=')|(?<=`)[^`\r\n]+(?=`))["'`]""",
+    re.S,
+)
+LABEL_RE = re.compile(
+    r"""\blabel\s*:\s*["'`]((?<=")[^"\r\n]+(?=")|(?<=')[^'\r\n]+(?=')|(?<=`)[^`\r\n]+(?=`))["'`]"""
+)
 SCOPE_LEAN_RE = re.compile(r"Lean: (\S+?)\.?$")
 
 
@@ -131,9 +155,10 @@ class Index:
         self.short: dict[str, set[str]] = collections.defaultdict(set)
         self.files = 0
 
-    def add_file(self, path: Path, lake_root: Path | None) -> None:
+    def add_file(self, path: Path, lake_root: Path | None, rel: str | None = None) -> None:
         self.files += 1
-        rel = str(path.relative_to(ROOT))
+        if rel is None:
+            rel = str(path.relative_to(ROOT)) if ROOT in path.parents else str(path)
         if lake_root is not None and lake_root in path.parents:
             mod = str(path.relative_to(lake_root).with_suffix("")).replace("/", ".")
             self.modules.add(mod)
@@ -174,7 +199,7 @@ class Index:
         # namespace (`FormalGroups.FormalGroupLaw`), and those are checkable.
         if name in self.decls:
             return "duplicate" if len(self.decls[name]) > 1 else "decl"
-        if not name.startswith(("QOU", "UGB", "Leitner2005", "HeckeTemperleyLieb", "MathlibExt")):
+        if not name.startswith(LOCAL_ROOT_PREFIXES):
             return "external"
         if name in self.namespaces:
             return "namespace"
@@ -187,20 +212,29 @@ class Index:
 
 def build_index() -> Index:
     idx = Index()
-    for paper in PACKAGES.values():
+    for paper in (*PACKAGES.values(), *EXTRA_PAPERS):
         base = ROOT / paper
+        if not base.is_dir():
+            continue
         lake_root = base / "lean"
         for f in sorted(base.rglob("*.lean")):
             if "/.lake/" in str(f):
                 continue
             idx.add_file(f, lake_root)
+    contrib_dir = CONTRIB.source_dir(ROOT)
+    for mod, f in sorted(CONTRIB.modules(ROOT).items()):
+        rel = str(f.relative_to(ROOT)) if ROOT in f.parents else f"MathlibContrib:{mod}"
+        idx.add_file(f, contrib_dir, rel=rel)
     return idx
 
 
 def block_refs():
     labels, paths = {}, {}
-    for paper in PACKAGES.values():
-        for f in sorted((ROOT / paper).rglob("*.ts")):
+    for paper in (*PACKAGES.values(), *EXTRA_PAPERS):
+        base = ROOT / paper
+        if not base.is_dir():
+            continue
+        for f in sorted(base.rglob("*.ts")):
             text = f.read_text(errors="ignore")
             ref = BLOCK_REF_RE.search(text)
             lab = LABEL_RE.search(text)
@@ -513,6 +547,31 @@ def coverage():
     return packages, uncovered
 
 
+def selftest() -> int:
+    import tempfile
+    m1 = BLOCK_REF_RE.search('lean: { ref: "qou:QOU.AppendixSurreals.VacuumEpsilon\'", validation: "stub" }')
+    assert m1 and m1.group(1) == "qou:QOU.AppendixSurreals.VacuumEpsilon'"
+    m2 = BLOCK_REF_RE.search("lean: { ref: 'fothleitner2003:FothLeitner2003.Bruhat.main', validation: 'leanok' }")
+    assert m2 and m2.group(1) == "fothleitner2003:FothLeitner2003.Bruhat.main"
+    with tempfile.TemporaryDirectory() as td:
+        lr = Path(td)
+        mf = lr / "MathlibContrib/Algebra/TestMod.lean"
+        mf.parent.mkdir(parents=True)
+        mf.write_text("namespace QOU.MovedMod\ntheorem pkg_thm.{u} : True := trivial\nend QOU.MovedMod\n")
+        ef = lr / "ElectricalNetworks/Kron.lean"
+        ef.parent.mkdir(parents=True)
+        ef.write_text("namespace ElectricalNetworks\ntheorem schur_eq : True := trivial\nend ElectricalNetworks\n")
+        idx = Index()
+        idx.add_file(mf, lr, rel="MathlibContrib:MathlibContrib.Algebra.TestMod")
+        idx.add_file(ef, lr, rel="folio/quantum-observable-universe/lean/ElectricalNetworks/Kron.lean")
+        assert idx.resolve("qou:QOU.MovedMod.pkg_thm") == "decl"
+        assert idx.resolve("qou:MathlibContrib.Algebra.TestMod") == "module"
+        assert idx.resolve("qou:ElectricalNetworks.schur_eq") == "decl"
+        assert idx.resolve("fothleitner2003:FothLeitner2003.Missing") == "missing"
+    print("selftest ok")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--list", metavar="KIND", help="print unresolved references of this kind")
@@ -520,7 +579,10 @@ def main() -> int:
     ap.add_argument("--coverage", action="store_true",
                     help="list every public API item with no source link, own or inherited (warn only)")
     ap.add_argument("--out", default="test/results/lean-ref-check/report.json")
+    ap.add_argument("--selftest", action="store_true", help="run unit selftests and exit")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest()
 
     idx = build_index()
     refs = list(block_refs())

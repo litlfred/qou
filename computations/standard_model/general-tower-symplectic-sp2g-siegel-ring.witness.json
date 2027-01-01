@@ -1,0 +1,197 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-31T00:08:10.344190+00:00",
+  "commitSha": "2af74f2ab0f35bb3c4e19f11755fa571088fcf1a",
+  "assertions": [
+    {
+      "name": "sympy_all_10_pillar_t14_identities_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of all 10 Pillar T14 symplectic & Siegel modular ring identities"
+    },
+    {
+      "name": "bring_E50a_j_invariant_exact_neg121945_over_32",
+      "computed": "2.23789103319495673e-124",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Bring conductor-50 elliptic curve j(tau_A) = -121945/32 via Cardano + AGM"
+    },
+    {
+      "name": "schottky_igusa_J8_vanishes_on_bring_genus4_jacobian_flint",
+      "computed": "2.47213336034256252e-124",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "Direct 136-characteristic 130-dps FLINT certification of J_8(Omega_Bring) = 0 on Bring's curve (M_4 subset H_4)"
+    },
+    {
+      "name": "schottky_igusa_J8_vanishes_on_bring_genus4_jacobian_mpmath",
+      "computed": "1.37591698378348903e-124",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "Independent 136-characteristic 125-dps mpmath certification of J_8(Omega_Bring) = 0"
+    },
+    {
+      "name": "schottky_igusa_J8_strictly_nonzero_on_non_jacobian_siegel_matrix",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Non-Jacobian S_5-symmetric Siegel period matrix Omega_nonJac = (-1/2 + 2 i Im tau_0) M has |J_8| = 0.000184297 > 0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "1.34176797734e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "130-dps FLINT arb/acb vs 125-dps mpmath cross-engine parity across Delta_12, S_8, S_16, and J_8"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 300,
+  "computation": "general-tower-symplectic-sp2g-siegel-ring",
+  "scriptFile": "general_tower_symplectic_sp2g_siegel_ring_probe.py",
+  "scriptHash": "c9e458993e6f",
+  "scriptCommitSha": "2af74f2ab0f35bb3c4e19f11755fa571088fcf1a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_symplectic_sp2g_siegel_ring_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_symplectic_sp2g_siegel_ring_probe.py"
+  },
+  "mission": "General Tower Pillar T14: Symplectic Modular Groups Sp(2g, F_2) & Siegel Modular Form Rings (g = 1..5) + Direct Bring J_8 = 0 Certification",
+  "leanFile": "folio/quantum-observable-universe/lean/QOU/BringsSurface/GeneralTowerSymplecticSp2gAndSiegelModularFormRingBridge.lean",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Anchor": "proton",
+  "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "precision": {
+    "flintDps": 130,
+    "mpmathWorkDps": 125,
+    "outputDps": 85,
+    "numericalQuadratureCalls": 0,
+    "maxRelDiffFlintVsMpmath": "1.34176797734e-121",
+    "maxFlintRelRad": "3.82361887197e-123"
+  },
+  "sympyExactChecks": {
+    "count": 10,
+    "allZero": true,
+    "identities": {
+      "sym_1_sp2g_even_orbit_stabilizer_g1_to_g5": "0",
+      "sym_2_sp2g_odd_orbit_stabilizer_g1_to_g5": "0",
+      "sym_3_sp2g_exact_orders_g1_to_g5": "0",
+      "sym_4_accidental_isos_bitangents_and_bring_S5_index": "0",
+      "sym_5_sl2z_hilbert_series_weight12": "0",
+      "sym_6_sp4z_igusa_ring_hilbert_series_weight12": "0",
+      "sym_7_sp6z_chi18_equals_half_N_even_3": "0",
+      "sym_8_schottky_igusa_uniform_amplitude_obstruction": "0",
+      "sym_9_schottky_igusa_g4_136_constant_neg16320": "0",
+      "sym_10_bring_7_S5_orbits_sum_to_136": "0"
+    }
+  },
+  "sp2g_F2_order_and_orbit_stabilizer_tower_g1_to_g5": [
+    {
+      "genus_g": 1,
+      "Sp_2g_F2_order": "6",
+      "N_even_theta": "3",
+      "N_odd_theta": "1",
+      "O_plus_2g_F2_order": "2",
+      "O_minus_2g_F2_order": "6",
+      "notes": "Sp(2, F_2) ~= S_3; minimal cusp form Delta_12 (weight 12)"
+    },
+    {
+      "genus_g": 2,
+      "Sp_2g_F2_order": "720",
+      "N_even_theta": "10",
+      "N_odd_theta": "6",
+      "O_plus_2g_F2_order": "72",
+      "O_minus_2g_F2_order": "120",
+      "notes": "Sp(4, F_2) ~= S_6; Igusa even ring C[psi_4, psi_6, chi_10, chi_12]"
+    },
+    {
+      "genus_g": 3,
+      "Sp_2g_F2_order": "1451520",
+      "N_even_theta": "36",
+      "N_odd_theta": "28",
+      "O_plus_2g_F2_order": "40320",
+      "O_minus_2g_F2_order": "51840",
+      "notes": "28 bitangents of plane quartic (|O^-(6,2)| = |W(E_6)| = 51,840); hyperelliptic chi_18"
+    },
+    {
+      "genus_g": 4,
+      "Sp_2g_F2_order": "47377612800",
+      "N_even_theta": "136",
+      "N_odd_theta": "120",
+      "O_plus_2g_F2_order": "348364800",
+      "O_minus_2g_F2_order": "394813440",
+      "notes": "Bring's genus: N_odd(4) = 120 = |S_5| divides |Sp(8, F_2)| with index 394,813,440; unique weight-8 Schottky-Igusa J_8"
+    },
+    {
+      "genus_g": 5,
+      "Sp_2g_F2_order": "24815256521932800",
+      "N_even_theta": "528",
+      "N_odd_theta": "496",
+      "O_plus_2g_F2_order": "46998591897600",
+      "O_minus_2g_F2_order": "50030759116800",
+      "notes": "Higher-genus Schottky ideal (codim 3 in H_5); analytic generators quarantined"
+    }
+  ],
+  "siegel_modular_ring_weight_ladder_g1_to_g4": {
+    "g1_SL2Z": {
+      "hilbert_series": "1 / ((1 - t^4)(1 - t^6))",
+      "minimal_cusp_form": "Delta_12 (weight 12)",
+      "bring_E50a_tA_85dps": "1.339215435635360429517305028854102963971669292029233105805036404868539218631316757199",
+      "bring_E50a_abs_Delta12_85dps": "0.0002228032204193021654046588727319027043290666678871152970546146048035134720198757454251",
+      "bring_E50a_j_err_upper": "2.23789103319e-124"
+    },
+    "g2_Sp4Z": {
+      "even_ring_hilbert_series": "1 / ((1 - t^4)(1 - t^6)(1 - t^10)(1 - t^12))",
+      "cusp_forms": "chi_10 (reducible E_1 x E_2 locus), chi_12"
+    },
+    "g3_Sp6Z": {
+      "hyperelliptic_discriminant": "chi_18 (weight 18 = N_even(3)/2 = 36/2; vanishes iff C in H_3)"
+    },
+    "g4_Sp8Z_schottky_igusa_J8": {
+      "definition": "J_8 = (1 / 2^10) * [2^4 * sum_{even m} theta_m^16 - (sum_{even m} theta_m^8)^2]",
+      "even_characteristics_summed": 136,
+      "bring_Im_tau0_85dps": "0.1866764624628099232061628813631240294636952522188336235626909204896225324768988309773",
+      "bring_abs_S8_85dps": "342.7938745255810608831944252198571791284611845908036421727202212179704785034681657300",
+      "bring_abs_S16_85dps": "7344.227525766238262412225536983775842914577343646767283304831615137489111879734081943",
+      "bring_J8_rel_abs_flint_upper": "2.47213336034e-124",
+      "bring_J8_rel_abs_mpmath": "1.37591698378e-124",
+      "non_jacobian_2ImTau0_abs_S8_85dps": "17.51622581803711632352230265235882421219243301455777111502499298717975214530629527208",
+      "non_jacobian_2ImTau0_abs_J8_85dps": "0.0001842971064147477816319085634818604967593107316112627572123254795638490096908716417169",
+      "non_jacobian_2ImTau0_J8_rel_85dps": "0.0006150882096398181160564437514761246101820659064897143828292352317357839299342578616207",
+      "witt_igusa_lattice_separation": "Theta_{E_8 + E_8}^{(g)} = Theta_{D_16^+}^{(g)} identically for g = 1, 2, 3 (dim M_8 = 1); g = 4 is UNIQUELY the first genus where they separate via c_4 J_8 (dim M_8 = 2), yet they coincide on Bring's curve and the entire Torelli locus M_4 because J_8|_{M_4} = 0."
+    }
+  },
+  "honestQuarantine": {
+    "fake_retirements": 0,
+    "analytic_boundaries": "The analytic theorem that J_8 vanishes identically across the entire 9-dimensional Torelli locus M_4 (Igusa 1981) and the explicit Schottky ideal generators for g >= 5 are honestly quarantined as analytic/transcendental results; here we prove the exact ring-level identities in Lean and directly verify J_8(Omega_Bring) = 0 to < 10^-118 (vs J_8 != 0 off M_4) across all 136 even theta characteristics."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

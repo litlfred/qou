@@ -182,7 +182,7 @@ def main() -> int:
         rhs = fk ** (s1 + s2)
         ok = abs(lhs / rhs - 1) < mp.mpf("1e-45")
         comp_ok = comp_ok and ok
-        print(f"   (k={kk}) (k!)^{float(s1)}·(k!)^{float(s2)} = (k!)^{float(s1+s2)} : "
+        print(f"   (k={kk}) (k!)^{mp.nstr(s1, 6)}·(k!)^{mp.nstr(s2, 6)} = (k!)^{mp.nstr(s1+s2, 6)} : "
               f"relerr={mp.nstr(abs(lhs/rhs-1),3)}  {ok}")
     print("   ⇒ composition stays in the additive monoid of Borel–Leroy orders;")
     print("     no fixed-order iteration reaches a new critical time ⇒ genuine")
@@ -370,7 +370,11 @@ def main() -> int:
     wb.add_assertion(name="perturbative_resummation_anchor_blind",
                      computed="1" if anchor_blind_pert else "0", expected="1", tolerance="0.5",
                      source="optimal-truncation D(ũ) identical muon vs proton (<1e-6) while S sign-flips ⇒ anchor-dependence is non-perturbative (A_ω)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Deliberate cross-anchor comparison of optimal-truncation D(ũ) across muon and proton q_0 pins.",
+        "q0Values": {"proton": mp.nstr(q_at(60), 50), "muon": mp.nstr(q_muon_at(60), 50)},
+    })
     print(" witness saved: qbeta-dladder-ecalle-phib-resummation.witness.json")
     return 0
 
