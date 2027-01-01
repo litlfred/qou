@@ -15,7 +15,7 @@
   "title": "Empirical comparison of finite-nuclear-size and radiatively dressed composite $\\beta^-$ half-lives and three-dimensional Wigner--Sylvester / radial-star $Q_{\\beta^-}$ benchmarks",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
-    "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+    "papers/meqou-standard-model/blocks/def-composite-beta-fns-and-3d-benchmark-qbeta",
     "papers/meqou-empirics/blocks/rem-fcc-gamow-teller-halflife-benchmarks",
     "papers/meqou-empirics/blocks/rem-borromean-diquark-quadrupole-split-comparison"
   ],

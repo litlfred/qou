@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-added-strand-keeps-the-sector-ratio",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:added-strand-keeps-the-sector-ratio",
+  "kind": "proposition",
+  "title": "A strand added on the right keeps the ratio of the two nucleon sectors",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-sector-labelled-mass",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin",
+    "papers/meqou-standard-model/blocks/prop-colour-factor-nucleon-blind"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-added-strand-keeps-the-sector-ratio"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "isospin",
+    "nucleon",
+    "partial-trace"
+  ],
+  "leanRef": "qou:QOU.QBeta.HydrogenFlavourSplit.left_ratio",
+  "text": "added-strand-keeps-the-sector-ratio.md",
+  "provenance": "authored"
+}

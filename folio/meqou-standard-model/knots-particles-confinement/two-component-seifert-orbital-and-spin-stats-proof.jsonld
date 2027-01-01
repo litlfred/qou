@@ -12,7 +12,7 @@
   ],
   "label": "prf:two-component-seifert-orbital-and-spin-stats",
   "kind": "proof",
-  "title": "Proof of direct braid-word Seifert orbital readout, Chebyshev eigenvalues, and Reshetikhin–Turaev spin–statistics",
+  "title": "Proof of the two-cycle permutation, Euler-relation arithmetic, Chebyshev eigenvalues and spin parity",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-two-component-seifert-orbital-and-spin-stats"
   ],

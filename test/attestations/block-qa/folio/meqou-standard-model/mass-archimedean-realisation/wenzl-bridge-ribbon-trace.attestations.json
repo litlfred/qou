@@ -104,6 +104,22 @@
         },
         "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
         "evidence": "Carried over, not a fresh review. The pass by agent:rt3-rank6bc-review-2026-12-29 (md 2b4a7ba22fdb) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      },
+      {
+        "field_hash": {
+          "md": "0b8243cb07c7",
+          "ts": "bdf4a0d17ffb",
+          "lean": "b1f9c9c6e2e3",
+          "lean_statement": "3d74345dd501"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

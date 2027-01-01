@@ -8,8 +8,8 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.ThreePlusOneLinesPremise",
   },
   uses: [
-    "thm:complex-skew-cayley-full-ckm-jarlskog",
-    "prop:strand-charges-are-holomorphic-differentials",
+    "meqou-geometry-and-mass:thm:two-sector-skew-cayley-quartet-max",
+    "meqou-geometry-and-mass:prop:bring-hodge-splitting-s5",
     "meqou-geometry-and-mass:prop:bring-harmonic-types",
   ],
   cites: [
@@ -27,6 +27,11 @@ export default conjecture({
     "generations",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-28",
+      body: "Named premise (owner tap 2026-12-28 21:19:07Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM2kMeJyfG77UvDqKqFVot3a, \"Keep it as a named premise\"): the C5 charge of a closed link is read on the summand of the strand pair isomorphic to the unit object (the antisymmetric channel of axiom 5), not on its full trace. Lean: QOU.StandardModel.ChannelCharacter (character_forces_one_channel, one_channel_character), RungPositivityCompat (rung_eq_positivity_iff). Audit docs/audits/2026-12-18-s5-ckm-linking-charge-ladder.md sections 7 to 11. No definition changes.",
+    },
     {
       kind: "status",
       date: "2026-12-18",

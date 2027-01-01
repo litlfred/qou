@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lampylyavskyy2015",
+  "type": "article-journal",
+  "title": "Electrical networks and Lie theory",
+  "author": [
+    {
+      "family": "Lam",
+      "given": "Thomas"
+    },
+    {
+      "family": "Pylyavskyy",
+      "given": "Pavlo"
+    }
+  ],
+  "container-title": "Algebra & Number Theory",
+  "volume": "9",
+  "issue": "6",
+  "page": "1401-1418",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.2140/ant.2015.9.1401",
+  "note": "Checked against Crossref (doi:10.2140/ant.2015.9.1401) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

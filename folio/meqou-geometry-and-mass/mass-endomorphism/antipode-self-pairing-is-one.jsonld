@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-antipode-self-pairing-is-one",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:antipode-self-pairing-is-one",
+  "kind": "remark",
+  "title": "The Frobenius self-pairing $\\tau(\\beta\\beta^{\\ast})/\\tau(1)$ with the antipode is $1$ for every braid",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-chirality-self-pairing-values"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "chirality",
+    "frobenius",
+    "self-pairing",
+    "antipode"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ChiralitySelfPairing.selfPairing_inverse",
+  "text": "antipode-self-pairing-is-one.md",
+  "leanSource": "antipode-self-pairing-is-one.lean",
+  "provenance": "authored"
+}

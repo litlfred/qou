@@ -20,7 +20,8 @@ theorem volChart_eq_zero_of_not_mem
     {p : ℝ × ℝ} (hp : p ∈ closedSimplex) (hnot : p ∉ angleSimplex) :
     volChart p = 0 := by
   obtain ⟨h1, h2, h3⟩ := hp
-  simp only [angleSimplex, Set.mem_setOf_eq, not_and_or, not_lt] at hnot
+  simp only [angleSimplex, QOU.Core.AngleSimplex.angleSimplexR, Set.mem_setOf_eq, not_and_or,
+    not_lt] at hnot
   unfold volChart
   rcases hnot with h | h | h
   · -- α = 0

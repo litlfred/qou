@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-tau-decays",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-tau-decays",
+  "kind": "prose",
+  "title": "Exclusive decays of the tau",
+  "cites": [
+    "references/pdg2024"
+  ],
+  "text": "smc-tau-decays.md",
+  "provenance": "authored"
+}
