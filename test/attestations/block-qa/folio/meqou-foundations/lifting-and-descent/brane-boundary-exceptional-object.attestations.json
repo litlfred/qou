@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "aaeb4b68753c2125d83576923dca3efd4d73e2f0",
         "evidence": "sl2_simple, sl2_char_two_not_simple and tangent_not_simple match items 1 and 2; the duality with the adjoint module is argued in the proof. The conic paragraph and one proof step were corrected as the review required."
+      },
+      {
+        "field_hash": {
+          "md": "ca293f94ae31",
+          "ts": "ca3812435e64",
+          "lean": "f6d2ad289320",
+          "lean_statement": "1820ae70535c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "2b81fff5561dc209dfc952faec7b9a46c5f32f72",
+        "evidence": "Two-pass independent review 2027-01-01. Items 1 and 2, proof and Lean agree; the identification of S with the Lie algebra by the Killing form was added to the closing paragraph and re-read."
       }
     ]
   }

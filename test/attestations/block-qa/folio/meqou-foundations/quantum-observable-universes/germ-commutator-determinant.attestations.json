@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "aaeb4b68753c2125d83576923dca3efd4d73e2f0",
         "evidence": "probes_commute_iff, jucysMurphy_commute and jucysMurphy_independent_of_hom match items 1 and 2; quad, quad_second and braid give the representation they assume."
+      },
+      {
+        "field_hash": {
+          "md": "86b845060d27",
+          "ts": "9270d1207b23",
+          "lean": "000e53e38995",
+          "lean_statement": "ad3c5a861bc9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "2b81fff5561dc209dfc952faec7b9a46c5f32f72",
+        "evidence": "Two-pass independent review 2027-01-01. Items 1 and 2: probes_commute_iff, jucysMurphy_commute, jucysMurphy_independent_of_hom, given the two-dimensional representation the narrative supplies. Item 3: HeckeH3Model.probes_commute_iff_dependent in the left regular representation, without the factor h."
       }
     ]
   }
