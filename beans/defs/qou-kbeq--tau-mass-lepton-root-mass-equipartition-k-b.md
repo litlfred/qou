@@ -67,3 +67,5 @@ The muon's volume rule does not follow from the lepton classes (N5). Two words o
 ## 2027-01-01: claimed (thread "Explain the muon–proton 211 ppb gap")
 
 Claimed at the coordinator's request; the earlier thread is no longer active and no open PR names this bean. Result: not an open question inside the model. Given the electron and the muon, exactly one tau above the muon satisfies K-b and every other premise holds for all of them (already on main). New: K-b makes the largest root more than three times the sum of the other two, so the ring masses of the lepton words are not in equipartition for q > 1, q^2 <= 8. Lean `LeptonEquipartitionIsAChoice.lean` (local branch `claude/settle-lepton-equipartition`). Proposal: a proposition plus a definition. Page changes and the PR wait for the owner's card.
+
+2027-01-01 18:04Z: owner tapped "Split it and open the PR". PR #22532 (on top of #22524 and #22503). The target is now def:lepton-equipartition with prop:equipartition-chooses-the-tau. Close when it merges.

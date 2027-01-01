@@ -27,3 +27,5 @@ Owner card 19:37Z "Label as derived leading order". Vol(4_1) comes from the conn
 
 ## 2027-01-01 — claimed (thread "Explain the muon–proton 211 ppb gap")
 Claimed 16:55Z at the coordinator's request; no earlier claim found in open PRs or on this bean. Working branch `claude/settle-muon-lepton-relation`. Plan: sort the block under the relabelling rule of 2027-01-01 (proved part as a proposition with Lean, the rest as a choice or a reading). PR #22468 left this block out. Page and status changes wait for the owner's card.
+
+2027-01-01 17:26Z: owner tapped "Split it, mark the row Selected"; 17:50Z "Yes, mark the tau Selected". PR #22524 (on top of #22503). The target is now def:muon-lepton-relation with prop:muon-law-and-its-unit. Close when it merges.
