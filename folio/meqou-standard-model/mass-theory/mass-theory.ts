@@ -265,6 +265,8 @@ export default chapter({
         "feynman-qou-dictionary",
         "feynman-classical-limit",
         "feynman-qou-dictionary-table-data",
+        "generic-qou-supertrace-diophantine-and-veltman",
+        "generic-qou-supertrace-diophantine-and-veltman-proof",
       ],
     }),
     section({
