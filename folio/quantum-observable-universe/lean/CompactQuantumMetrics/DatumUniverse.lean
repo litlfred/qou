@@ -2,6 +2,7 @@ import CompactQuantumMetrics.RibbonHopfProduct
 import CompactQuantumMetrics.OqSLElementary
 import MathlibExt.DualQuasiBialgebra.LettersEigenvalues
 import MathlibExt.DualQuasiBialgebra.LineStrand
+import MathlibExt.StrandDuality
 
 /-!
 # The quantum universe of a datum
@@ -50,6 +51,46 @@ structure StrandDatum (R : Type u) [CommRing R] where
   /-- The scale of the crossing. -/
   r : Rˣ
   det : (r : R) ^ k * q = 1
+
+/-- **Conditions on a strand**: `q² - 1` is no zero divisor, `q` is not a root of unity, and the quantum integers from two to
+`k` are units. All three follow if `q ^ m - 1` is a unit for every `m > 0` (`generic_of_isUnit`). -/
+structure StrandDatum.Generic {R : Type u} [CommRing R] (s : StrandDatum R) : Prop where
+  not_zero_divisor : ∀ x : R, x * ((s.q : R) ^ 2 - 1) = 0 → x = 0
+  not_root : ∀ m : ℕ, 0 < m → (s.q : R) ^ m ≠ 1
+  quantum_integers : ∀ i : ℕ, 2 ≤ i → i ≤ s.k → IsUnit (qnum (s.q : R) ((s.q⁻¹ : Rˣ) : R) i)
+
+section Generic
+
+variable {R : Type u} [CommRing R]
+
+/-- `1 + q²` is `q` times the quantum integer two. -/
+theorem StrandDatum.Generic.two {s : StrandDatum R} (h : s.Generic) : IsUnit (1 + (s.q : R) ^ 2) := by
+  have h1 := s.q.isUnit.mul (h.quantum_integers 2 le_rfl s.two_le)
+  have h2 : (s.q : R) * qnum (s.q : R) ((s.q⁻¹ : Rˣ) : R) 2 = 1 + (s.q : R) ^ 2 := by
+    simp only [qnum]
+    linear_combination Units.mul_inv s.q
+  rwa [h2] at h1
+
+/-- A strand satisfies the conditions if every `q ^ m - 1` with `m > 0` is a unit. Over a field this says that `q` is not a
+root of unity. -/
+theorem StrandDatum.generic_of_isUnit [Nontrivial R] {s : StrandDatum R}
+    (h : ∀ m : ℕ, 0 < m → IsUnit ((s.q : R) ^ m - 1)) : s.Generic where
+  not_zero_divisor _ hx := ((h 2 two_pos).mul_left_eq_zero).1 hx
+  not_root m hm e := not_isUnit_zero (M₀ := R) (sub_eq_zero.2 e ▸ h m hm)
+  quantum_integers i hi _ := by
+    have hqq : (s.q : R) * ((s.q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv s.q
+    have h1 := qnum_geom (s.q : R) ((s.q⁻¹ : Rˣ) : R) i
+    have h2 : (s.q : R) ^ i * ((s.q⁻¹ : Rˣ) : R) ^ i = 1 := by rw [← mul_pow, hqq, one_pow]
+    have h3 : (s.q : R) ^ i * ((s.q : R) - ((s.q⁻¹ : Rˣ) : R)) * qnum (s.q : R) ((s.q⁻¹ : Rˣ) : R) i =
+        (s.q : R) ^ (2 * i) - 1 := by
+      rw [two_mul, pow_add]
+      linear_combination (s.q : R) ^ i * h1 - h2
+    exact isUnit_of_mul_isUnit_right (h3 ▸ h (2 * i) (by omega))
+
+/-- The antisymmetry scalar `-(r q⁻¹)` of a strand. -/
+def StrandDatum.antiScalar (s : StrandDatum R) : R := -((s.r : R) * ((s.q⁻¹ : Rˣ) : R))
+
+end Generic
 
 /-- **The datum of a quantum universe**: finitely many strands, and lines with charges in a commutative group. -/
 structure UniverseDatum (R : Type u) [CommRing R] where
@@ -138,7 +179,7 @@ theorem strand_letters : Comod.QuantumLetters (D.Y j) (D.letters j) (D.strand j)
 
 /-- **The strand has degree `k` and trivial determinant.** -/
 theorem strand_hasTrivialDet (hq : IsUnit (1 + ((D.strand j).q : R) ^ 2)) :
-    HasTrivialDet (-((D.strand j).r * ((D.strand j).q⁻¹ : Rˣ)) : R) (D.Y j) (D.strand j).k :=
+    HasTrivialDet (D.strand j).antiScalar (D.Y j) (D.strand j).k :=
   Comod.along_hasTrivialDet (D.strandIncl_crossing j)
     (QOU.AlgebraicSubstrate.OqMat.strand_letters (D.strand j).det) hq (volume_covariant (D.strand j).q)
 
@@ -154,8 +195,16 @@ theorem strand_elementary (hq : ∀ x : R, x * (((D.strand j).q : R) ^ 2 - 1) = 
 
 /-- The exterior powers of the strand, for every degree `i`. -/
 noncomputable def strandExterior (hq : IsUnit (1 + ((D.strand j).q : R) ^ 2)) (i : ℕ) :
-    ExteriorPower (-((D.strand j).r * ((D.strand j).q⁻¹ : Rˣ)) : R) (D.Y j) i :=
+    ExteriorPower (D.strand j).antiScalar (D.Y j) i :=
   Comod.exteriorPower (D.strand_letters j) hq i
+
+/-- An exterior power of a strand has a dual. -/
+theorem exterior_dual (j : Fin D.n) (hq : IsUnit (1 + ((D.strand j).q : R) ^ 2)) (a : ℕ) :
+    ∃ X : D.Cat, Nonempty (ExactPairing (D.strandExterior j hq a).obj X) := by
+  obtain ⟨⟨b⟩, _⟩ := Comod.wedge_basis (D.strand_letters j) hq a
+  obtain ⟨_, ⟨h⟩⟩ := D.ribbon.rigid (D.strandExterior j hq a).obj (Module.Finite.of_basis b)
+    (Module.Projective.of_basis b)
+  exact ⟨h.rightDual, ⟨h.exact⟩⟩
 
 end Strand
 
@@ -199,6 +248,9 @@ end Line
 
 section Independence
 
+/-- The algebra of every strand is flat. Over a field this always holds. -/
+def Flat : Prop := ∀ j, Module.Flat R (OqSL R (D.strand j).q (D.strand j).k)
+
 /-- The sector of a set of factors. The factor `0` is that of the lines, and `j + 1` is that of the strand `j`. -/
 abbrev Sector (I : Set (Fin (D.n + 1))) : D.Cat → Prop := Comod.Sector (RibbonHopf.quot D.factor) I
 
@@ -221,7 +273,7 @@ theorem sector_line (g : D.G) {I : Set (Fin (D.n + 1))} (h : 0 ∈ I) : D.Sector
 /-- **Different factors are independent**: every map between words in strands of the sector of `I` and words in strands of
 the sector of `J` passes through the unit object, in one way. -/
 theorem separated [IsDomain R] [IsPrincipalIdealRing R]
-    (hf : ∀ j, Module.Flat R (OqSL R (D.strand j).q (D.strand j).k)) {I J : Set (Fin (D.n + 1))} (hIJ : Disjoint I J)
+    (hf : D.Flat) {I J : Set (Fin (D.n + 1))} (hIJ : Disjoint I J)
     {S T : D.Cat → Prop} (hS : ∀ X, S X → D.Sector I X) (hT : ∀ X, T X → D.Sector J X) : Separated R S T := by
   have : Module.Flat R (RibbonHopf.total D.factor).H := RibbonHopf.flat_total D.factor fun j => by
     induction j using Fin.cases with
@@ -253,5 +305,43 @@ theorem observability (hf : ∀ j, Module.Free R (OqSL R (D.strand j).q (D.stran
       | succ j => exact hd j)
 
 end UniverseDatum
+
+section Unit
+
+variable {R : Type u} [CommRing R]
+
+/-! ### One unit is enough -/
+
+/-- The strand of degree `k` with `q = s ^ k` and `r = s⁻¹`, for a unit `s`. -/
+def unitStrand (s : Rˣ) (k : ℕ) (hk : 2 ≤ k) : StrandDatum R where
+  k := k
+  two_le := hk
+  q := s ^ k
+  r := s⁻¹
+  det := by rw [← Units.val_pow_eq_pow_val, ← Units.val_mul, inv_pow, inv_mul_cancel, Units.val_one]
+
+theorem unitStrand_generic [Nontrivial R] (s : Rˣ) (hs : ∀ m : ℕ, 0 < m → IsUnit ((s : R) ^ m - 1)) {k : ℕ} (hk : 2 ≤ k) :
+    (unitStrand s k hk).Generic := StrandDatum.generic_of_isUnit fun m hm => by
+  change IsUnit (((s ^ k : Rˣ) : R) ^ m - 1)
+  rw [Units.val_pow_eq_pow_val, ← pow_mul]
+  exact hs _ (Nat.mul_pos (by omega) hm)
+
+/-- **A datum with one unit**: strands of the degrees `k j` with `q = s ^ k`, and whole charges that cross by `s ^ (m n)`. -/
+def unitDatum (s : Rˣ) {n : ℕ} (k : Fin n → ℕ) (hk : ∀ j, 2 ≤ k j) : UniverseDatum R where
+  n := n
+  strand j := unitStrand s (k j) (hk j)
+  G := ULift (Multiplicative ℤ)
+  χ a b := s ^ (a.down.toAdd * b.down.toAdd)
+  χ_mul_left a b c := by rw [ULift.mul_down, toAdd_mul, add_mul, zpow_add]
+  χ_mul_right a b c := by rw [ULift.mul_down, toAdd_mul, mul_add, zpow_add]
+  t a := s ^ (a.down.toAdd * a.down.toAdd)
+  t_one := by simp
+  t_mul a b := by
+    rw [ULift.mul_down, toAdd_mul, ← zpow_add, ← zpow_add, ← zpow_add]
+    congr 1
+    ring
+  t_inv a := by rw [ULift.inv_down, toAdd_inv, neg_mul_neg]
+
+end Unit
 
 end QOU.QuantumUniverse
