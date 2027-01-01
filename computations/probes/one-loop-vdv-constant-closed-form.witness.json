@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:36:03.312122+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2027-01-01T19:29:51.123418+00:00",
+  "commitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "assertions": [
     {
       "name": "closed_form_matches_Q_N_on_every_chain",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 35,
+  "durationMs": 51,
   "computation": "one-loop-vdv-constant-closed-form",
   "scriptFile": "one_loop_vdv_constant_closed_form_probe.py",
-  "scriptHash": "58388a8dc2d2",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "e3c5308f3067",
+  "scriptCommitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,15 +66,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -506,12 +506,14 @@
     "upstream_witness_hashes": [
       {
         "path": "one-loop-c-sigma-percusp-dissolution.witness.json",
-        "sha256": "9a148a00706c1b3b38e6dd398eee4adad241da8740231a7c2eb0447523ea94e8",
-        "size_bytes": 4345,
-        "commitSha": null,
-        "scriptCommitSha": null,
-        "computedAt": null
+        "sha256": "4d25b2ad973377310cb63c7d374d9ea480934152dc033493f07fddca03f76fc0",
+        "size_bytes": 4819,
+        "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+        "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+        "computedAt": "2026-12-22T18:54:55.606880+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "asymptotic N->inf closed-form one-loop van der Veen / Kashaev constants at roots of unity; no substrate q0 read"
 }

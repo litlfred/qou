@@ -37,6 +37,21 @@
         },
         "reviewed_tree": "17aefbd27246e8eb0aee54da6300fe0cbd6cdec6",
         "notes": "Matches qcd_running_alpha_s_cks_and_r_ratio_package 1-to-1 (Lean EXIT 0, 0 sorry)."
+      },
+      {
+        "field_hash": {
+          "md": "329b3e21b92b",
+          "ts": "b708416f7951",
+          "lean": "aac7fcc23137"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ],
     "voice-scholarly-default": [

@@ -1,4 +1,7 @@
-# Target 5 Mission 8 Audit — Hexadecapole Convexity, Centered Octupole Softening, `T_d` Tetrahedral `4alpha` Cluster Correlation, and First Zero-Fit Sub-`1.35 MeV` Global Nuclear Mass Table
+# Target 5 Mission 8 Audit — Hexadecapole Convexity, Centered Octupole Softening, `T_d` Tetrahedral `4alpha` Cluster Correlation, and First Zero-Fit Sub-`1.35 MeV` Global Nuclear Mass Table (comparison only)
+
+> **Status (owner card 2027-01-01 16:46:30Z, "Move them to comparisons").** Not derived from QOU; comparison only. The probe behind this page builds its shell table with a Strutinsky smoothing of order 4 (Hermite–Gaussian) and width $\gamma = 6/5\,\hbar\omega_0$, which QOU does not derive, so its numbers carry two selected parameters. The owner ruling of 2026-12-15 says: *"No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it."* So no derivation may cite this page, its probe, its witness or its Lean bridge, and any "zero fit" wording below does not hold for numbers that pass through that table. Its scorecard rows now sit in the comparison section (§3.8) of `ACCURACY.md`. The numbers below are kept as a record.
+
 
 - **Date:** 2026-12-30
 - **Branch:** `antigravity/target5-actinide-octupole-alpha-cluster-2026-12-30`

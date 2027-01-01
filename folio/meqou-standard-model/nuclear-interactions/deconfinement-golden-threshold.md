@@ -1,12 +1,12 @@
 The quark-gluon plasma (QGP) deconfinement transition corresponds to the **golden-ratio point** of the Descartes elliptic curve ([golden ratio threshold](#rem:golden-ratio-degeneration)). Hadrons dissolve into free quarks and gluons.
 
 **Deconfinement mechanism.**
-Color confinement in QOU is enforced by the $S_5$-invariance of the Skein module on :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([chromaticity](#rem:q-chromaticity)). Only $S_5$-invariant combinations of knots in the three color tubes yield positive $\tau$-evaluation. This $S_5$-invariance is a property of the **smooth elliptic fiber** $\mathcal{E}_q$. The fiber relates the three color tubes.
+Color confinement in QOU is enforced by the $S_3$-invariance of the Skein module on :refterm[Bring's surface]{#meqou-foundations:brings-surface} ([chromaticity](#rem:q-chromaticity)). Only $S_3$-invariant combinations of knots in the three color tubes are conjectured to yield positive $\tau$-evaluation. This $S_3$-invariance is a property of the **smooth elliptic fiber** $\mathcal{E}_q$. The fiber relates the three color tubes.
 
 At $q_{\mathrm{gold}} = 1/\varphi^2 \approx 0.382$, the constant Weierstrass coefficient $r$ of the elliptic fiber vanishes and changes sign. The fiber stays smooth: it is $y^2 = x^3 + x$, with $j = 1728$ and an extra symmetry of order $4$ that fixes the real root and exchanges the two complex roots. At this point:
-1. The $S_5$ symmetry that enforces color neutrality **breaks**.
+1. The $S_3$ symmetry that enforces color neutrality **breaks**.
 2. The $q$-chromaticity gamut **expands to fill the entire triangle**.
-3. Individual quarks acquire **positive probability**. They are no longer confined.
+3. On this picture, individual quarks acquire **positive probability**. They are no longer confined.
 
 This is deconfinement. It is a phase transition at the point where the coefficient $r$ of the fiber that enforces confinement changes sign.
 
@@ -51,7 +51,7 @@ The QGP phase transition is not at a new scale or coupling constant. It is the s
 **Phase diagram.**
 | $q_{\mathrm{eff}}$ | Phase | Fiber | Color | Hadrons |
 |---------------------|-------|-------|-------|---------|
-| $q > 1$ (low $T$) | Confined hadronic | Smooth, $\Delta < 0$, $r > 0$ | Confined ($S_5$-inv only) | Stable baryons, mesons |
+| $q > 1$ (low $T$) | Confined hadronic | Smooth, $\Delta < 0$, $r > 0$ | Confined ($S_3$-inv only) | Stable baryons, mesons |
 | $q_{\mathrm{gold}} < q < 1$ | Intermediate | Smooth, $\Delta < 0$, $r > 0$ | Partially confined | Unstable resonances |
 | $q = q_{\mathrm{gold}}$ | Critical | Smooth, $r = 0$, $j = 1728$ | Deconfining | QGP onset |
 | $q < q_{\mathrm{gold}}$ | Deconfined QGP | Smooth, $\Delta < 0$, $r < 0$ | Free quarks | No stable hadrons |

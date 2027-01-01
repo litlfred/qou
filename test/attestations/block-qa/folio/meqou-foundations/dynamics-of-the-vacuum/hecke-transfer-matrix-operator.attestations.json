@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/hecke-transfer-matrix-operator",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/hecke-transfer-matrix-operator"
+  },
+  "criteria": {
+    "chart-in-definition": [
+      {
+        "field_hash": {
+          "md": "cd007540561f",
+          "ts": "f11eae7bf36b",
+          "lean": "7f4df0342277",
+          "lean_statement": "2ae9f2195aad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Explicit 2x2 matrix / basis coordinates are the algebraic regular-representation object being defined on the ordered Hecke basis (sigma, 1), not an unannounced coordinate chart on an abstract manifold."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd007540561f",
+          "ts": "f11eae7bf36b",
+          "lean": "7f4df0342277",
+          "lean_statement": "2ae9f2195aad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): all matrix entries, ring/unit hypotheses, and identities match the linked Lean declaration."
+      }
+    ]
+  }
+}

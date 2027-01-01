@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Target 5 Mission 8: Hexadecapole Convexity, Centered Octupole Softening, and `T_d` Tetrahedral `4alpha` Cluster Probe.
+"""STATUS (owner card 2027-01-01 16:46:30Z, "Move them to comparisons"; follows the cards of
+15:48:48Z, "Keep, label as not derived", and 16:29:01Z, "Do both"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither, so every number that passes
+  through that table carries 2 selected parameters. Under the owner ruling of 2026-12-15
+  ("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") no derivation may cite this probe or its
+  witness. Its scorecard rows now sit in ACCURACY.md section 3.8, not in the derived tables or the key results. Any "zero fit" or "selected = none" wording below does not hold
+  for numbers that pass through that table. No value changed with this label.
+
+Target 5 Mission 8: Hexadecapole Convexity, Centered Octupole Softening, and `T_d` Tetrahedral `4alpha` Cluster Probe.
 
 Pure Tier-1, zero-fit (`selected = "none"`, `fitted_parameters = 0`, `fake_retirements = 0`),
 zero-Walecka-RMF, zero-CM-recoil (`cm = 0`), `95`-dps mpmath + `105`-dps python-flint Arb
@@ -864,6 +875,7 @@ def _run_main(t0_ns: int) -> int:
     )
 
     # ── Stage 3: Build 95-dps Strutinsky + Octupole Excess + 105-dps FLINT Multi-Multipole Tables ──
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_hvh, str_hvh_resid = _build_hermite4_strutinsky_95dps(c_so_hvh, d_thomas, gamma_str, 185)
     db_hvh_sym = _build_sym_binom_1d(db_sph_hvh)
     dchi3_tab = _build_strutinsky_octupole_excess_95dps(c_so_hvh, d_thomas, 185)

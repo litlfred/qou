@@ -419,7 +419,7 @@
         "pull_sigma": null
       },
       "be8_wkb_width": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "19.3780"
       },
@@ -429,12 +429,12 @@
         "pull_sigma": "0.0529"
       },
       "dd_mirror_split_fcc": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "572566.8591"
       },
       "dd_mirror_split_watson_fcc": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "13252.4478"
       },
@@ -499,12 +499,12 @@
         "pull_sigma": "0.0020"
       },
       "m_mu": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "9.7025"
       },
       "m_mu_eta_screened": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "within-1-sigma",
         "pull_sigma": "0.0171"
       },
@@ -529,7 +529,7 @@
         "pull_sigma": "0.0000"
       },
       "m_tau_over_m_e": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "within-1-sigma",
         "pull_sigma": "0.9231"
       },

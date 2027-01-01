@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 105/95/85-dps proton-pinned zero-fit python-flint Arb + mpmath certification of nuclear neutron and proton drip lines (O, Ca, Ni, Sn, Pb), odd-even pairing staggering, Saha (n,gamma)<->(gamma,n) r-process waiting points along N = 50, 82, 126 predicting solar abundance peaks A_1 = 80 (80Zn), A_2 = 130 (130Cd), A_3 = 195 (194Er/195Tm/196Yb), and neutron-induced fission-cycling termination at Z = 98..102.
 """
+STATUS (owner card 2027-01-01 16:46:30Z, "Move them to comparisons"; follows the cards of
+15:48:48Z, "Keep, label as not derived", and 16:29:01Z, "Do both"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither, so every number that passes
+  through that table carries 2 selected parameters. Under the owner ruling of 2026-12-15
+  ("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") no derivation may cite this probe or its
+  witness. Its scorecard rows now sit in ACCURACY.md section 3.8, not in the derived tables or the key results. Any "zero fit" or "selected = none" wording below does not hold
+  for numbers that pass through that table. No value changed with this label.
+
 drip_lines_and_rprocess_waiting_points_probe.py — Certified 105-dps python-flint Arb /
 95-dps mpmath / 85-dps output, zero-float64 evaluator for N43 Wave-8 backing Stage-T2
 Lean module `QOU/Nuclear/NuclearDripLinesAndRProcessPeaks.lean`.
@@ -264,6 +275,7 @@ def main() -> int:
         a_c_cont_mp = (three_m / five_m) * e2_mp / r0_fcc_mp
 
         # 95-dps Hermite-4 Strutinsky spherical shell table up to N = 212
+        # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
         db_sph_mp, strut_res_mp = _build_hermite4_strutinsky_95dps(
             c_so_n43_mp, d_thomas_mp, six_m / five_m, max_m=212
         )

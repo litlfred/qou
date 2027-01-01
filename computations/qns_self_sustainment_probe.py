@@ -25,7 +25,7 @@ Scope (a), model-level, exploratory tier (float64 RK2).
 Run: python3 -u computations/qns_self_sustainment_probe.py 2>&1 | tee /tmp/qns_sf.log
 """
 from __future__ import annotations
-import math, sys
+import math, sys  # float64-ok: exploratory float64 RK2 shell-model diagnostic (no substrate q0)
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -46,7 +46,7 @@ def run(eps: float):
     om0 = sum(k[n]**2 * u[n]**2 for n in range(N))
     t_eddy = 1.0 / (k[0] * u[0])
     T = T_TURNOVERS * t_eddy
-    dt = min(0.5 / (nu * k[N-1]**2 + 1e-30), 0.02 * t_eddy, 1e-3)
+    dt = min(0.5 / (nu * k[N-1]**2 + 1e-30), 0.02 * t_eddy, 1e-3)  # float64-ok: exploratory float64 RK2 timestep
     steps = int(T / dt)
     om_max, om = om0, om0
     for s in range(steps):
@@ -109,7 +109,13 @@ def main() -> None:
     )
     w.add_data("tier", "exploratory")
     w.add_data("n_shells", N)
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS shell-model RK2 self-sustainment diagnostic "
+            "over q = 1 + eps ladder; no substrate q0 read"
+        ),
+    })
     print("Saved witness: qns-self-sustainment-probe.witness.json")
 
 if __name__ == "__main__":

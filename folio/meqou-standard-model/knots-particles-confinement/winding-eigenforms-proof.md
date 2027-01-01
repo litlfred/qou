@@ -8,4 +8,4 @@ The winding form is a matrix coefficient of $V^{\otimes m}$, with row label $c$ 
 
 *Knots.* For a knot all strands carry the same sign, so the column label is constant. A column label with $m$ entries has the extreme weight $\pm m$ only if all its entries agree. So the constant label is the only column with its weight, the sum above has one term, and $\Delta$ multiplies the winding form by a scalar. This step uses no inner product and holds over every commutative ring.
 
-*Fermions and bosons.* For odd $n$ the closure $T(2,n)$ is a knot, so its winding form is an eigenform, and it has [non-zero weight](#prop:winding-form). For antiparallel strands the winding $w$ is zero, so by the first clause every eigenform in the sum has weight zero. $\square$
+*Fermions and bosons.* For odd $n$ the closure $T(2,n)$ is a knot, so its winding form is an eigenform, and it has [non-zero weight](#meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form). For antiparallel strands the winding $w$ is zero, so by the first clause every eigenform in the sum has weight zero. $\square$

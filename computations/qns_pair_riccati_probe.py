@@ -31,7 +31,7 @@ Run: python3 -u computations/qns_pair_riccati_probe.py 2>&1 | tee /tmp/qns_pair_
 """
 from __future__ import annotations
 
-import math
+import math  # float64-ok: exploratory 6-digit q-NS pair Riccati ODE diagnostic (no substrate q0)
 import sys
 from pathlib import Path
 
@@ -91,7 +91,7 @@ def main() -> None:
 
     c_early = cprimes[len(cprimes) // 10]
     c_late = cprimes[-1]
-    decay_ratio = c_late / c_early if c_early else float("inf")
+    decay_ratio = c_late / c_early if c_early else math.inf
     w.add_data("t_star_inviscid", T_STAR)
     w.add_data("t_overlap", t_overlap if t_overlap is not None else -1.0)
     w.add_data("c_prime_early", c_early)
@@ -137,7 +137,13 @@ def main() -> None:
                f"Phase 1: Riccati HOLDS, c' exactly uniform (invariant d^2*Omega). Overlap "
                f"saturation kills it (decay {decay_ratio:.2e}) engaging ~0.2% before t*. "
                "Sharpened question: does overlap always engage before d->0? Scope (a).")
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS pair Riccati ODE scaling diagnostic; "
+            "no substrate q0 read"
+        ),
+    })
     print("Saved witness: qns-pair-riccati-probe.witness.json")
 
 

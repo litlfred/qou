@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:38:48.824111+00:00",
-  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T04:56:08.872546+00:00",
+  "commitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "assertions": [
     {
       "name": "all_exact_pass",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 4,
   "computation": "mass-table-l1-full-crosscheck",
   "scriptFile": "mass_table_l1_full_crosscheck.py",
-  "scriptHash": "1b57c6357841",
-  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "scriptHash": "9abe24e98dec",
+  "scriptCommitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -44,5 +47,8 @@
   "data": {
     "exact_identities_passed": 5,
     "cross_path_ppb": "0.06"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Cross-checks L1 mass-table identities at proton-pinned Q_MP.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

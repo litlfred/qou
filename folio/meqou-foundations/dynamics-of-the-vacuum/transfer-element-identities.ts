@@ -7,6 +7,6 @@ export default proposition({
   uses: ["prop:hecke-relations-from-braiding", "prop:transfer-matrix-difference-equation"],
   tags: ["transfer-matrix", "hecke-algebra", "identity", "ring-first"],
   authorNotes: [
-    { kind: "status", date: "2026-12-18", body: "Lean: `QOU.DynamicsOfTheVacuum.TransferElements.transfer_element_identities` (sibling `.lean`, any commutative ring $R$ and any $R$-algebra, $q$ a unit, no Matrix, no sorry; axioms propext, Classical.choice, Quot.sound). Vol I plan, Dynamics of the vacuum, hub 5: the ring-first form of prop:transfer-matrix-identities." },
+    { kind: "status", date: "2026-12-18", body: "Lean: `QOU.DynamicsOfTheVacuum.TransferElements.transfer_element_identities` (sibling `.lean`, any commutative ring $R$ and any $R$-algebra, $q$ a unit, no Matrix, no sorry; axioms propext, Classical.choice, Quot.sound). Vol I plan, Dynamics of the vacuum, hub 5: the algebra-level counterpart of prop:hecke-transfer-matrix-identities." },
   ],
 });

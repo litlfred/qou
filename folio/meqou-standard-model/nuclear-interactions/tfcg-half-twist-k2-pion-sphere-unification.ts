@@ -11,7 +11,7 @@ export default conjecture({
     "thm:half-twist-dihedral-framing-and-pion-sphere-ladder",
     "conj:star-homogenized-one-cell-kinetic-binding",
     "conj:pauli-ladder-fermi-spacing",
-    "conj:one-nuclear-density",
+    "def:one-nuclear-density",
     "conj:t1-interface-pairing",
     "conj:three-strand-port-cap",
     "conj:linear-spectral-measure",
