@@ -1,8 +1,12 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:borromean-bloch-group-element",
+  interprets: "prop:borromean-bloch-group-element",
   label: "rem:borromean-bloch-group-element-significance",
-  title: "Consequences of the Borromean Bloch-group element",
-  uses: ["conj:borromean-bloch-group-element"],
+  title: "The Borromean complement as a Bloch-group class (cited facts)",
+  uses: [
+    "prop:borromean-bloch-group-element",
+    "meqou-annexes:thm:complex-volume-finite-volume",
+  ],
+  cites: ["thurston1978", "neumann2004", "goncharov1999", "kegel2024"],
 });
