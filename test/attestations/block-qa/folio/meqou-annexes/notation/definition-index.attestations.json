@@ -1159,6 +1159,20 @@
         },
         "reviewed_tree": "0f3e76db7a6d6a1d9c40e96b1d781db0be82af78",
         "evidence": "PR #22592 merge with origin/main: updated definition-index.md for 6 relabelled mass/organic conjectures and 3 new propositions."
+      },
+      {
+        "field_hash": {
+          "md": "d9df54ed0302",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4d3d890c64c691d8b321732f285a9f1bb1cdf957",
+        "evidence": "PR #22408 merge with origin/main: updated definition-index.md for prop:helicity-conservation, rem:ns-obstruction-computation, rem:ns-obstruction-tower."
       }
     ]
   }

@@ -5,7 +5,7 @@ export default remark({
   label: "rem:vortex-reconnection",
   title: "Vortex reconnection as divisor surgery",
   uses: [
-    "conj:helicity-conservation",
+    "prop:helicity-conservation",
     "rem:trefoil-vortex-chirality-flip",
   ],
   cites: ["enciso2017", "scheeler2014"],
