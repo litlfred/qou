@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-is-two-colour-trace",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/mass-is-two-colour-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ee2daf861485",
+          "ts": "a680962d829f",
+          "lean": "b65a9d15e858",
+          "lean_statement": "25e8faa07ffb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17060e5e27799e86b4f2d6a65ed276ed22f3d3d4",
+        "evidence": "Page statement = mass_eq_colouredJones multiplied by [2]^c (c = n+1, u = [2]^-1); knot case n = 0; framing-corrected form = jonesFn_eq_colouredJones. Proof steps: crossing = jonesOp_two, writhe factor = mat_rep with braidWritheZ_toMass, weights = mat_tens, loop normalisation = jonesFn_eq_colouredJones.",
+        "notes": "Recorded by the author of the page and of the Lean, not by a cold reader. The Lean takes the component count as the exponent n + 1; the page takes it from the definition of the mass."
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+Both sides are traces of a representation of the braid group on $V^{\otimes n}$, where $V = R^2$ and $n$ is the number of strands, weighted by a diagonal operator. So it is enough to compare three things: the crossing, the weight and the framing correction.
+
+*The crossing.* In the basis $v_0, v_1$ of $V$, the crossing of the coloured trace at $N = 2$ has the entry $r$ on $v_i \otimes v_i$, the entry $r^{-1}$ where it exchanges $v_0 \otimes v_1$ and $v_1 \otimes v_0$, and one further diagonal entry $r - r^{-3}$. The crossing $\check R$ of the mass has the entries $q$, $1$ and $q - q^{-1}$ in the same places. Since $q = r^2$, the first is $r^{-1}\check R$. Each representation sends a generator to its crossing on two neighbouring strands and the identity elsewhere. So the two representations differ by one factor $r^{-1}$ for each positive crossing and $r$ for each negative one: on $\beta$ they differ by $r^{-w(\beta)}$, with $w(\beta)$ the writhe.
+
+*The framing.* The coloured trace removes the framing with $r^{-3}$ per crossing, counted with sign. Together with the factor from the crossing this is $r^{-4w(\beta)} = q^{-2w(\beta)}$, which is the framing factor of the mass.
+
+*The weight.* On each strand the coloured trace has the weights $(q^{-1}, q)$ and the mass has $(1, q^2)$, which is $q$ times as large. Over $n$ strands this gives a factor $q^{-n}$. The mass uses the normalised trace, which divides by $(1 + q^2)^n$, and its prefactor $(1 + q^2)^n q^{-n}$ restores exactly $q^{-n}$.
+
+So the framing-corrected form of $\beta$ is the full weighted trace of the coloured side. By definition $J_2(\beta)$ is that trace divided once by its value on one strand, $q^{-1} + q = [2]$. Hence the framing-corrected form is $[2]\, J_2(\beta)$. The mass is the same form divided by $[2]$ once for each of the $c$ components, and multiplying by $[2]^{c-1}$ leaves $J_2(\beta)$. $\square$

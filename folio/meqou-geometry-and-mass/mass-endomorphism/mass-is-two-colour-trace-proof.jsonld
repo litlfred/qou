@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-mass-is-two-colour-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-is-two-colour-trace",
+  "kind": "proof",
+  "title": "Proof that the mass is the coloured Jones polynomial at two colours",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-mass-is-two-colour-trace"
+  ],
+  "text": "mass-is-two-colour-trace-proof.md",
+  "provenance": "authored"
+}
