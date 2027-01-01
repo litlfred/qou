@@ -494,6 +494,22 @@
         "evidence": "Full-context read of sec:branching-qvalue-intro (2-para section roadmap). Cross-checked every roadmap item against the section 9 block list in nuclear-interactions.ts (253-272): positron-correction, tritium-qvalue-symbolic, frobenius-positivity-filter, categorical-quantity-map, b3-local-minimum, parity-regime-selection all exist as named. The '\u00a78' citation for the Wedderburn mass formula checks out under sequential rendering: the manifest comment calls it \u00a77 but a separate \u00a73b sits above it, so it renders as the eighth section - NOT a stale cross-reference.",
         "notes": "No trap of this category."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80b682dac3de",
+          "ts": "6e68bae5c17e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "323ab6e92951442258166f6402dc319086c18244",
+        "evidence": "Verified moved Vol 0 statements/proofs (renamedFrom, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22406)."
+      }
     ]
   }
 }

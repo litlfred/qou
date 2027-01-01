@@ -16,7 +16,7 @@ export default remark({
     "conj:q-birch-swinnerton-dyer",
     "conj:yang-mills-mass-gap",
     "meqou-geometry-and-mass:rem:ns-surreal-bound",
-    "meqou-annexes:lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
     "meqou-annexes:rem:conway-normal-form",
   ],

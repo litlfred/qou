@@ -223,10 +223,14 @@ theorem bring_intrinsic_resolution : BringIntrinsicResolution := by
   intro x i j
   refine ⟨by ring, sub_eq_zero⟩
 
-/-- **Claim 3 (Regular $C_5$ foliation without fixed points).**
+/-- **Claim 3 (multiplication by $\zeta$ moves every non-zero number).**
     For any non-trivial fifth root of unity $\zeta \in \mathbb{C}$ ($\zeta^5 = 1$,
     $\zeta \neq 1$) and any non-zero resolvent coordinate $w_1 \neq 0$, the cyclic
-    action $w_1 \mapsto \zeta w_1$ has no fixed points ($\zeta w_1 \neq w_1$). -/
+    action $w_1 \mapsto \zeta w_1$ has no fixed points ($\zeta w_1 \neq w_1$).
+
+    This is a statement about the number $w_1$, not about the points of the curve. On the curve
+    the rotation $w_k \mapsto \zeta^k w_k$ has exactly four fixed points, those where only one
+    $w_k$ is non-zero; it acts freely elsewhere. -/
 def BringRegularC5Foliation : Prop :=
   ∀ ζ w₁ : ℂ, ζ ^ 5 = 1 → ζ ≠ 1 → w₁ ≠ 0 → ζ * w₁ ≠ w₁
 
@@ -248,7 +252,7 @@ structure BringSurfaceSmoothness
   /-- At each branch point $z_c$, the local color coordinate $\delta = x_i - x_j$
       satisfies the quadratic perturbation identity $x_i^2 + x_j^2 - 2 x_c^2 = \delta^2 / 2$. -/
   intrinsic_resolution : IntrinsicResolution
-  /-- The $C_5$ orbits $w_1 \mapsto \zeta w_1$ act without fixed points on $w_1 \neq 0$. -/
+  /-- Multiplication by $\zeta$ has no fixed point among the non-zero numbers $w_1$. -/
   regular_foliation : RegularFoliation
 
 /-- Concrete proved inhabitant of `BringSurfaceSmoothness` for the three Bring surface
