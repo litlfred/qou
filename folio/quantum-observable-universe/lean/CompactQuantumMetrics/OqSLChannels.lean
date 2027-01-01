@@ -13,7 +13,7 @@ import BraidKnotOctonion.HeckeSplitQuantumIntegers
   multiple of one fixed isomorphism `E λ s t`, and from a channel to itself it is a scalar.
 
 The vanishing of channels is not read off these labels: the crossing acts on two equal letters by `-q⁻¹`, not by `q`. In
-`OqSLCentre` the channels are labelled so that, over a nonzero ring, a channel is zero exactly when its shape has more than `n` rows.
+`OqSLShapeChannels` the channels are labelled so that, over a nonzero ring, a channel is zero exactly when its shape has more than `n` rows.
 -/
 
 set_option autoImplicit false
