@@ -6,7 +6,7 @@ Each exposes different structure:
 | Form | Inputs | Status |
 |---|---|---|
 | **(GB-NF)** $\mathfrak{m} = m_e \cdot \rho_K \cdot \lvert\!\mathrm{tr}_M\!\bigl(\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)\bigr)\!\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $\rho_K$ | algebraic |
-| **(constituent)** $\mathfrak{m} = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e + \alpha \sum_i \ln\lvert\hat{V}_i^{\mathrm{full}}\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $m_\mu$ | $0.18\%$ mean error, $Z\!=\!1\!\dots\!20$, utilizing the exact muon-anchored Hecke energy |
+| **(constituent)** $\mathfrak{m} = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e + \alpha \sum_i \ln\lvert\hat{V}_i^{\mathrm{full}}\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $m_\mu$ | ${{ qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2 }}\%$ mean error, $Z\!=\!1\!\dots\!10$, constituent masses at the muon-anchored $q_0$ |
 | **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Reproduces CODATA \cite{codata2022} by construction: $q_0$ is pinned on this identity, and the offset $12 = 2 \cdot 6$ is a [fitted integer](#rem:proton-residual-constant-fitted) |
 
 The (GB-NF) form constitutes the abstract algebraic statement. The
@@ -77,7 +77,7 @@ The single-gen binding correction $\tfrac{\alpha}{2} \sum_i \ln\bigl(\hat V_i^{\
 at the archimedean specialization with real $q_0$ and real $\hat V_i$,
 this equals $\alpha \sum_i \ln|\hat V_i^{\mathrm{full}}|$)
 with the chosen scale $\alpha = m_e \cdot 8G$ ([Borromean energy scale](#def:binding-scale-catalan))
-takes $\rho_K$ to $0.18\%$ mean accuracy across $Z = 1..20$
+takes $\rho_K$ to ${{ qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2 }}\%$ mean error across $Z = 1..10$
 ([atomic braid mass](#sec:atomic-braid-mass-foundations)). The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure
 (open work; see [graded ρ_K expansion](#rem:rho-k-graded-expansion)).
@@ -95,7 +95,7 @@ mirror-symmetric quantity, equal to $\mathfrak{m}(K)/m_e$).
 the nucleon-mass anchors $m_{\mathfrak{p}}$ and $m_{\mathfrak{n}}$ from $H_3(q_0)$ data alone.
 Once these anchors become categorically self-determined, the
 constituent decomposition plus binding correction recovers atomic
-mass ratios to sub-percent across the full $A = 1..20$ range
+mass ratios to sub-percent for $Z = 1..10$
 ([Wedderburn functional read as an atomic mass](#rem:wedderburn-functional-atomic-reading)). The identity used is
 $m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)$. It is the calibration
 that pins $q_0$: the proton-to-electron mass ratio is the input, the offset
@@ -116,7 +116,7 @@ With $q_0$ pinned on the proton identity, $\rho_K$ is a function of $q_0$ and ad
 The three forms encode the same physical mass $\mathfrak{m}(K)$
 parameterised by different calibration data:
 
-* **(constituent)** anchors at the nucleon level but evaluates the exact constituent masses through the identity $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$, on which $q_0$ is pinned. Sub-percent for $Z = 1$..$20$.
+* **(constituent)** anchors at the nucleon level but evaluates the exact constituent masses through the identity $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$, on which $q_0$ is pinned. Sub-percent for $Z = 1$..$10$.
 * **(muon-anchored)** is the identity on which $q_0$ is calibrated; it reproduces the proton-to-electron ratio by construction and is not a prediction of it. The MeV figure follows from the $m_e$ scale and is a rendering, not an absolute-mass claim.
 * **(GB-NF)** states the algebraic statement. The atomic mass is
   proportional to the Markov trace of the normal form, with the
