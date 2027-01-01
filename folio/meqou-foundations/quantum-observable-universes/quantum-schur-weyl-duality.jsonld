@@ -29,7 +29,7 @@
     "quantum-group",
     "classical"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality",
+  "leanRef": "qou:QuantumSchurWeyl.schur_weyl_and_loop_value",
   "text": "quantum-schur-weyl-duality.md",
   "provenance": "authored"
 }
