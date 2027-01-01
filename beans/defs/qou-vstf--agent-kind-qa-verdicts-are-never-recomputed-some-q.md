@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-09-04T22:05:10Z
-updated_at: 2027-01-01T00:00:02Z
+updated_at: 2027-01-01T00:43:42Z
 parent: qou-5vkl
 ---
 
@@ -376,3 +376,10 @@ Key findings:
 - **Remaining `meqou-annexes` VSTF Fail Inventory (after R12):**
   - Allowed 5 dirs (`appendix-surreals`, `appendix-formalisation-notes`, `appendix-knot-periodic-table`, `appendix-mass-binding-algorithms`, `notation`): **0 non-`PROVABLE` remaining** (2 Lean-backed `PROVABLE` theorems skipped in `appendix-surreals`: `birthday-axioms-do-not-pin-the-birthday`, `diophantine-birthday-trajectory`).
   - Excluded dirs: `appendix-standard-model/` (`0`), `appendix-finite-duality/` (`0`), `appendix-knot-stokes-data/` (`2` `PROVABLE` propositions: `fivetwo-envelope-transport`, `fivetwo-saddle-sum-rule`), `appendix-transfer-matrices/` (`2` non-`PROVABLE` tables avoided per coordination scope: `tm-heavy-atom-examples-table7-data`, `tm-notation-table1-data`).
+### Phase-2 Stub Restoration — Final 3 Destroyed Blocks! (2027-01-01, PR #22341)
+- **PR:** `litlfred/qou#22341` (branch `claude/vstf-restore-3-stubs-2027-01-01`, HEAD `51708d3a2e5470199f3f1e2e583a385d1d0c867d`, `ready-to-merge`, `10/10 merge-guard --gate strict PASS`).
+- **Scope:** Restored ALL **3 historically destroyed stubs** (overwritten at `a35390773c6`) from git history + **live `origin/main` witnesses & proved conventions** (+6 fresh-hash `pass` attestations via `agent:vstf-phase2-restore3`):
+  1. `folio/meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-table1-data.{md,ts,jsonld}` (`trap-thesis-restatement`, `trap-superlative`): replaced 1-line stub (whose pre-destruction `dbd21026eed` cited 3 retired witnesses) with live 10-nuclide ($Z=1..10$) table interpolated from `computations/rho-k-graded-atomic-mass.witness.json` (mean `0.494%`, max `0.620%`, open pair-gen+ residual).
+  2. `folio/meqou-standard-model/mass-archimedean-realisation/tau-M-asymptotic-rep-theory-interpretation.{md,ts,jsonld}` (`trap-thesis-restatement`, `trap-superlative`): restored Section 2 (Jucys–Murphy elements) using exact proved multiplicative JM convention ($L_k v_T = q^{2 c_T(k)} v_T$, symmetric polynomials generate $Z(H_n(q))$, wired `meqou-geometry-and-mass:thm:explicit-central-idempotent-cross-checks` in `uses[]`), fixed Anchor 1 SSYT vs SYT distinction, and grounded $c_3$ Hahn–Exton $q$-Bessel exclusion.
+  3. `folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table4-data.{md,ts,jsonld}` (`trap-thesis-restatement`, `trap-superlative`): replaced 1-line stub (whose pre-destruction `d4c43529829` cited retired float64 `10^{-14}` timings) with live 3-path performance summary (`atomic-tr-m-mpfr-50dps-proton`, `tr-m-q-hecke-seminormal` at 80 dps / `4.8 s` / max rel. err. `9.85e-49`, `low-isotope-mass-table` at `7 ms`).
+- **Cumulative Phase-2 Totals (R1–R12 + Restore-3: `#22256..#22341`, 13 PRs):** **162 remediated non-`PROVABLE` blocks / 213 fresh-hash `pass` attestations** (`13/13` first-try `10/10 merge-guard PASS`). Quarantined destroyed stubs reduced from `3 -> 0` (only 6 remaining blocked/author-hold items across Vols 0–III outside active `qou-axp1`/excluded Annex dirs).
