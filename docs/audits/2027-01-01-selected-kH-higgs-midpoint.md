@@ -8,7 +8,15 @@ needs the owner's tap first.
 verbatim option "k_H free, show the family" on "k_H is proved independent; how should its two rows read?".
 Applied on branch `claude/kH-free-family-2027-01-01`: the "sin2 thetaW (3 stage)" row shows the k_H = 1..k_R range
 (selected = none) and the m̄_b row labels its value the k_H = 2 display row and lists the k_H family. Part (B), the Higgs
-midpoint, is still research only: no Higgs row changes here.
+midpoint, was research only at that point.
+
+**Owner tap, part (B).** Carl, 2027-01-01 20:47:31Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM1qTusCVtozQs8PujM16EXV,
+verbatim option "Tree, as the premise reads" on "Drop the Higgs midpoint; which Higgs mass should the row show?"
+(consequence: "Show 124.9034 GeV: the Plancherel premise read on-shell, as its Lean class states; no scale or loop order
+chosen."). This is rule R-lit below. Applied on the same branch: the m_H (Plancherel) row shows 124.9034 GeV (-2.70σ, was
+the midpoint 125.2474 GeV at +0.43σ), the other versions are listed as computed members, and the row stays Selected
+because the reading is independent of the premise (`higgs_reading_independent`). The producer still emits the key
+`m_H_tree_1loop_midpoint_*`; no reader uses it now.
 
 - Preregistration (committed before any Lean was compiled):
   [`docs/audits/2027-01-01-selected-kH-higgs-midpoint/PREREGISTRATION.md`](2027-01-01-selected-kH-higgs-midpoint/PREREGISTRATION.md)
