@@ -3338,6 +3338,9 @@ import MathlibExt.StrandDimension
 import MathlibExt.ExteriorStatesOfASum
 import MathlibExt.StrandDuality
 import MathlibExt.StrandVolumeRetract
+import MathlibExt.StrandBraidStep
+import MathlibExt.StrandRightWhisker
+import MathlibExt.StrandRightRecursion
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
