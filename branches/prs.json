@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:05:44Z",
- "generatedBy": "preview-index.yml run 53199213455",
+ "generatedAt": "2027-01-01T21:08:54Z",
+ "generatedBy": "preview-index.yml run 53199518394",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -89,6 +89,38 @@
   }
  },
  "prs": [
+  {
+   "number": 22630,
+   "title": "The strand of degree two over the vacuum ring is the aether ring",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7d2258a590cd343c62970c8688b0bd2fcd029139",
+   "branch": "claude/vacuum-ring-strand-2027-01-01",
+   "updatedAt": "2027-01-01T21:08:16Z",
+   "createdAt": "2027-01-01T21:08:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8bCRuShh6aEQjunEUE7ggR"
+   }
+  },
+  {
+   "number": 22606,
+   "title": "Settle twelve Standard Model and eightfold-way conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "c2a73d2e5ba3cff7204d5eed11f8d3bfd7445e52",
+   "branch": "claude/sm-annex-conjectures-2027-01-01",
+   "updatedAt": "2027-01-01T21:07:32Z",
+   "createdAt": "2027-01-01T20:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
   {
    "number": 22629,
    "title": "The volume form of a sum of two strands, from the two forms and the crossing",
@@ -375,21 +407,6 @@
    }
   },
   {
-   "number": 22606,
-   "title": "Settle twelve Standard Model and eightfold-way conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "75aaad21d56ccf77ab79f81d4919b61eaf17e3b4",
-   "branch": "claude/sm-annex-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T20:37:48Z",
-   "createdAt": "2027-01-01T20:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
    "number": 22512,
    "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
    "stage": "ready",
@@ -545,21 +562,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJaUpbc3CELWjd8izDQyp3M"
-   }
-  },
-  {
-   "number": 22600,
-   "title": "F19 window note (stays Selected) and CKM framing citation fix",
-   "stage": "ready",
-   "labels": [],
-   "head": "86c1482844247c8c077f32ce07d51d008ab89347",
-   "branch": "claude/f19-window-note-2027-01-01",
-   "updatedAt": "2027-01-01T20:19:41Z",
-   "createdAt": "2027-01-01T20:19:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -1493,29 +1495,6 @@
    "createdAt": "2027-01-01T00:34:42Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22336,
-   "title": "folio(foundations): pull writhe character, adjoint triplet, and spectral quartic to Vol 0 (qou-axp1 Tranche A5-prep)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "15c3c429d4f350a358187666140077b1b879cbea",
-   "branch": "claude/axp1-tranche-a5-prep-writhe-quartic-vol0-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:40Z",
-   "createdAt": "2027-01-01T00:10:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
