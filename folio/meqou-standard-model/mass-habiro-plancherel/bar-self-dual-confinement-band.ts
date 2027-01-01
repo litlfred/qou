@@ -24,6 +24,5 @@ export default proposition({
   },
   uses: [
     "meqou-foundations:prop:bar-dual-golden-node",
-    "rem:deconfinement-golden-threshold",
   ],
 });

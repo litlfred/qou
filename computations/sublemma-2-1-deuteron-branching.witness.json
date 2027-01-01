@@ -6,7 +6,7 @@
     "prop:atomic-mass-gb-nf",
     "prop:alpha-shift-torus-knot"
   ],
-  "computedAt": "2026-12-27T17:25:35.597055+00:00",
+  "computedAt": "2027-01-01T22:46:52.719673+00:00",
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "n_strands": 6,
@@ -909,9 +909,9 @@
     "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
   },
   "scriptFile": "sublemma_2_1_deuteron_branching.py",
-  "scriptHash": "710a1d2fde31",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
-  "commitSha": "dfb3ef47496edd3a471af2e335bab4eb20e72fe2",
+  "scriptHash": "02bc9ba0930c",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "engine": "python",
   "durationMs": 0,
   "q0Anchor": "proton",

@@ -406,6 +406,8 @@ export default chapter({
         "three-strand-mixed-cable-recoupling-defect-proof",
         "cut-of-markov-trace-through-cable",
         "cut-of-markov-trace-through-cable-proof",
+        "gluing-defect-of-a-sum-cable",
+        "gluing-defect-of-a-sum-cable-proof",
         "two-channel-symmetric-vanishing-functional-uniqueness",
         "two-channel-symmetric-vanishing-functional-uniqueness-proof",
       ],

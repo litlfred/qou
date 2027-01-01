@@ -36,6 +36,12 @@ docs/audits/2026-05-28-mu-p-tension-substrate-floor.md).
 Audit-only; no production wiring. E₀ = m_e/(q₀(q₀−1)) (CAL-1 + CAL-2).
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -113,7 +119,7 @@ def main() -> int:
     E0 = mp.mpf(str(_ME)) / (q0 * (q0 - 1))
 
     print("\n  HOLOMORPHIC-TIE PROBE (bean 1jrh): one 3-term recurrence, two parity ladders?")
-    print(f"  q₀ = {float(q0):.10f}   E₀ = {float(E0):.4f} MeV   forms: D = tr_free−tr_atom, L = ln(tr_free/tr_atom)\n")
+    print(f"  q₀ = {_df(q0):.10f}   E₀ = {_df(E0):.4f} MeV   forms: D = tr_free−tr_atom, L = ln(tr_free/tr_atom)\n")
 
     witness_chains = {}
     for Z, Ns in CHAINS:
@@ -138,11 +144,11 @@ def main() -> int:
             c_ev = implied_c(even[form])
             c_od = implied_c(odd[form])
             print(f"    form {form}:")
-            print(f"      V(q₀)      = {[f'{float(v):.6e}' for v in rows[form + '0']]}")
-            print(f"      c(q₀)      = {[f'{float(c):.6f}' for c in c_q0]}   (test 1: constant?)")
-            print(f"      c(q₀⁻¹)    = {[f'{float(c):.6f}' for c in c_qi]}   (test 2: = c(q₀)?)")
-            print(f"      c^even     = {[f'{float(c):.6f}' for c in c_ev]}   (binding face)")
-            print(f"      c^odd      = {[f'{float(c):.6f}' for c in c_od]}   (Q_β face; test 3: = c^even?)")
+            print(f"      V(q₀)      = {[f'{_df(v):.6e}' for v in rows[form + '0']]}")
+            print(f"      c(q₀)      = {[f'{_df(c):.6f}' for c in c_q0]}   (test 1: constant?)")
+            print(f"      c(q₀⁻¹)    = {[f'{_df(c):.6f}' for c in c_qi]}   (test 2: = c(q₀)?)")
+            print(f"      c^even     = {[f'{_df(c):.6f}' for c in c_ev]}   (binding face)")
+            print(f"      c^odd      = {[f'{_df(c):.6f}' for c in c_od]}   (Q_β face; test 3: = c^even?)")
             chain_w[form] = {
                 "V_q0": [str(v) for v in rows[form + "0"]],
                 "V_qinv": [str(v) for v in rows[form + "i"]],
@@ -164,8 +170,8 @@ def main() -> int:
                     # as binding_bar_even_odd_probe.py.
                     v0_mev = E0 * v0_even
                     resid_mev = mp.mpf(MU_P_RESIDUAL_PPB) * mp.mpf("1e-9") * mp.mpf(M_P_MEV_CODATA)
-                    print(f"      V₀^even backextrap (bare p defect, {form}) = {float(v0_even):.6e}"
-                          f"  → E₀·V₀ = {float(v0_mev):.6e} MeV  vs μ–p residual {float(resid_mev):.3e} MeV")
+                    print(f"      V₀^even backextrap (bare p defect, {form}) = {_df(v0_even):.6e}"
+                          f"  → E₀·V₀ = {_df(v0_mev):.6e} MeV  vs μ–p residual {_df(resid_mev):.3e} MeV")
                     chain_w[form]["E0_V0_even_MeV"] = str(v0_mev)
                     chain_w[form]["mu_p_residual_MeV"] = str(resid_mev)
         witness_chains[f"Z{Z}"] = chain_w

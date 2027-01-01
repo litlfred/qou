@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/prop-meson-octet-decomposition",
     "papers/meqou-standard-model/blocks/prop-magnetic-axial-joint-closure",
     "papers/meqou-standard-model/blocks/rem-magnetic-axial-g-tension",
-    "papers/meqou-standard-model/blocks/conj-weinberg-angle-categorical"
+    "papers/meqou-standard-model/blocks/rem-weinberg-angle-categorical"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
   "cites": [

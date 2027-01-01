@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Beta decay: the weak vertex is not a nucleon word",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-beta-decay-skein"
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein",
+    "papers/meqou-empirics/blocks/prop-gamma-gamma-generates-particles"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-beta-decay-skein",
   "text": "beta-decay-skein-separation.md",

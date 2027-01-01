@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The proton identity before the archimedean step",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly",
     "papers/meqou-standard-model/blocks/prop-muon-lepton-relation-pre-archimedean",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
