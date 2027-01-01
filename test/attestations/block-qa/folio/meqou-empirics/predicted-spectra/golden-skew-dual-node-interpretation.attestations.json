@@ -672,6 +672,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/golden-skew-dual-node-interpretation.md:1 still pairs 'The reciprocal node bar-duality ... functions as a two-sided stability margin' with 'provides a boundary condition for bounding spectral gaps'."
+      },
+      {
+        "field_hash": {
+          "md": "386c5f3dc1b1",
+          "ts": "7aa13eb9d85e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Rewrote 'functions as a two-sided stability margin. This margin provides a boundary condition for bounding spectral gaps' into one clear sentence."
       }
     ]
   }
