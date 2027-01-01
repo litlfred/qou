@@ -6,7 +6,7 @@ import QOU.Nuclear.NucleonSplitScale
 /-!
 # C3 reduces exactly to two premises, N and E
 
-Proof attempt for `conj:decay-energy-scale` (bean `qou-tcnr`), preregistration
+Proof attempt for `def:decay-energy-scale` (bean `qou-tcnr`), preregistration
 `computations/probes/np_c3_proof/PREREGISTRATION.md` (commit `8bdcd8f26`).
 
 The carrier `QOU.Nuclear.SplitScale.NucleonSplitScale` says `Δ_np = |ε|·Λ`, with the covariant unit
