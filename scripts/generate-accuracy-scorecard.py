@@ -155,7 +155,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
     ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_corpus_quark_thresholds: alpha_s(M_Z) = 0.11824 at 4 loops with the corpus m_c(m_c), m_b(m_b) thresholds & alpha_s(m_tau) = 0.3230, no measured threshold, selected)"),
-    ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.12 GeV -0.69 sigma 2L H_3, conditional)"),
+    ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass, tree reading 124.90 GeV -2.70 sigma (owner tap 2027-01-01, midpoint dropped) / 125.12 GeV -0.69 sigma 2L H_3, conditional)"),
     ("computations/standard_model/heavy-quark-unification-rg.witness.json", "§3.1a, §4 (Pendleton-Ross 2L GBGS m_t^pole = 172.5135 GeV -0.033% -0.19 sigma & Georgi-Jarlskog m_c = 1.2757 GeV +0.21%, m_b = 4.0966 GeV -2.07%, conditional)"),
     ("computations/standard_model/ckm-full-3gen-jarlskog.witness.json", "§3.4a, §4 (common-2 GeV 3-gen skew-Cayley CKM, one framing (unframed arm) for all four: |V_ub| -3.41 sigma, |V_cb| +0.09 sigma, delta_CKM 64.18 deg, J_CP -1.65 sigma, selected)"),
     ("computations/standard_model/seesaw-pmns-weinberg-lock.witness.json", "§3.1a, §4 (Weinberg-locked M_R^(k=14) Type-I seesaw, excluded: -19 % on the mass with running, +0.80 % without & Bring-A_4 PMNS theta_13 = 8.48 deg -0.36 sigma, sin^2 theta_12 = 0.2978 -0.85 sigma, conditional)"),
@@ -3070,6 +3070,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mh_mid_rel = _m(hq_deg["m_H_tree_1loop_midpoint_rel_err_pct_vs_pdg"]) / HUNDRED
     mh_mid_pull = _m(hq_deg["m_H_tree_1loop_midpoint_pull_sigma_vs_pdg"])
     mh_pl = _m(hq_a["m_H_plancherel_bare_GeV_85dps"])
+    # Owner tap 2027-01-01 20:47:31Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM1qTusCVtozQs8PujM16EXV),
+    # "Tree, as the premise reads": the row shows the Plancherel premise 6m = [3]_q v read on-shell
+    # (the tree value); the tree/one-loop midpoint is dropped (higgs_midpoint_neither_reading).
+    mh_pl_rel = _m(hq_a["m_H_plancherel_bare_rel_err_pct_vs_pdg"]) / HUNDRED
+    mh_pl_pull = _m(hq_a["m_H_plancherel_bare_pull_sigma_vs_pdg"])
+    mh_1l_mt = _m(hq_deg["m_H_pole_1loop_GeV_85dps"])
+    mh_2l_mt = _m(hq_deg["m_H_pole_2loop_GeV_85dps"])
+    _hq_deg_ms = hq_a["degrassi_threshold_dressing_at_mu_eq_mt_msbar"]
+    mh_1l_ms = _m(_hq_deg_ms["m_H_pole_1loop_GeV_85dps"])
+    mh_2l_ms = _m(_hq_deg_ms["m_H_pole_2loop_GeV_85dps"])
     mh_h3 = _m(hq_h3["m_H_h3_pole_2loop_at_Mt_GeV_85dps"])
     mh_h3_pull = _m(hq_h3["m_H_h3_pole_2loop_pull_sigma_vs_pdg"])
     mh_exp = _m(hqpr["comparison_boundary_inputs"]["pdg2024_mh_gev"])
@@ -3187,14 +3197,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"agreement {_ag(None, npa_dm_pull)} |"
         ),
         (
-            f"| Higgs boson mass $m_H$ ($U_q(\\mathfrak{{su}}_2)$ spin-1 Plancherel + 1L/2L Degrassi) | `{_fmt_fixed(mh_mid, 4)} GeV` | "
+            f"| Higgs boson mass $m_H$ ($U_q(\\mathfrak{{su}}_2)$ spin-1 Plancherel, tree reading) | `{_fmt_fixed(mh_pl, 4)} GeV` | "
             f"`{_fmt_fixed(mh_exp, 2)} ± {_fmt_fixed(mh_unc, 2)} GeV` | "
-            f"`—` | `{_fmt_rel_human(mh_mid_rel)}` | `{_fmt_ppq(mh_mid_rel)}` | "
-            f"**`{_fmt_fixed(mh_mid_pull, 2, signed=True)}σ`** | No | "
-            f"**[Selected]({gl_rel})** (the value shown is the closest of the six computed, a midpoint of the tree and one-loop results): [`thm:higgs-plancherel-and-spectral-quartic`](folio/meqou-annexes/appendix-standard-model/higgs-plancherel-and-spectral-quartic.md) "
-            f"($\\lambda_{{\\mathrm{{Pl}}}} = [3]_{{q_0}}^2/72$: bare spin-1 Plancherel `{_fmt_fixed(mh_pl, 4)} GeV`, `-0.24%`; 1L Degrassi midpoint `{_fmt_fixed(mh_mid, 4)} GeV`, **`+0.43σ`**; "
+            f"`—` | `{_fmt_rel_human(mh_pl_rel)}` | `{_fmt_ppq(mh_pl_rel)}` | "
+            f"**`{_fmt_fixed(mh_pl_pull, 2, signed=True)}σ`** | No | "
+            f"**[Selected]({gl_rel})** (`selected = none` of the six versions: the value is the premise $6m = [3]_q v$ read on-shell, as its Lean class states, with no scale or loop order chosen (owner tap 2027-01-01); the tree–one-loop midpoint is dropped because it solves neither relation (`QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence.higgs_midpoint_neither_reading`); the premise does not fix its own reading (`higgs_reading_independent`), so the row stays Selected): [`thm:higgs-plancherel-and-spectral-quartic`](folio/meqou-annexes/appendix-standard-model/higgs-plancherel-and-spectral-quartic.md) "
+            f"($\\lambda_{{\\mathrm{{Pl}}}} = [3]_{{q_0}}^2/72$: tree (on-shell) `{_fmt_fixed(mh_pl, 4)} GeV`, shown; other computed members: 1L at $\\mu_0 = M_t$ `{_fmt_fixed(mh_1l_mt, 4)} GeV`, 2L at $\\mu_0 = M_t$ `{_fmt_fixed(mh_2l_mt, 4)} GeV`, 1L at $\\mu_0 = \\overline{{m}}_t$ `{_fmt_fixed(mh_1l_ms, 4)} GeV`, 2L at $\\mu_0 = \\overline{{m}}_t$ `{_fmt_fixed(mh_2l_ms, 4)} GeV`; "
             f"single-sheet $H_3$ 2L `{_fmt_fixed(mh_h3, 4)} GeV`, **`{_fmt_fixed(mh_h3_pull, 2, signed=True)}σ`**; 2L CW downward flow from $\\lambda(M_R)=h_A^2/24$: `{_fmt_fixed(_m(hqpr['arm_b_two_loop_coleman_weinberg_downward_flow']['pre_existing_MR_thresholds']['MR_Sweedler_k12_seesaw']['m_H_pole_2loop_match_GeV_85dps']), 2)}–{_fmt_fixed(_m(hqpr['arm_b_two_loop_coleman_weinberg_downward_flow']['pre_existing_MR_thresholds']['MR_Sweedler_k14_7hop']['m_H_pole_2loop_match_GeV_85dps']), 2)} GeV`; $m_t^{{\\mathrm{{pole}}}}$ is the QOU `{_fmt_fixed(_m(hqpr['calibration_and_electroweak_scales']['m_t_pole_input_GeV_85dps']), 4)} GeV` of `heavy-quark-unification-rg`); "
-            f"agreement {_ag(None, mh_mid_pull)} |"
+            f"agreement {_ag(None, mh_pl_pull)} |"
         ),
         (
             f"| Higgs boson mass $m_H$ (custodial $\\mathrm{{SU}}(2)_L \\times \\mathrm{{SU}}(2)_R$ 1-loop Bring–Goldstone excess) | `{_fmt_fixed(_m(ewf145['f4_higgs_custodial_channels_85dps']['zero_fit_1loop_arms_selected_none']['mH_bring_goldstone_GeV']), 4)} GeV` | "
@@ -3863,14 +3873,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mb2_unc = _m(mm_d1["pdg2024_mb_msbar_unc_gev"])
     mb2_rel = _m(mb2_r2["rel_pct_vs_pdg2024"]) / HUNDRED
     mb2_pull = _m(mb2_r2["pull_sigma_vs_pdg2024"])
+    # k_H is free (owner tap 2027-01-01 20:47Z, "k_H free, show the family"; kH_independent): list the
+    # k_H = 1..k_U rungs of the two-stage producer at k_U = 7, none selected.
+    _mb2_fam = [(int(rk.split("_")[1]), _m(rv["mb_msbar_mb_gev"])) for rk, rv in mm_d1_k7.items()
+                if rk.split("_")[1].isdigit() and int(rk.split("_")[1]) >= 1]
+    _mb2_fam.sort()
+    mb2_family = ", ".join(f"$k_H = {k}$ `{_fmt_fixed(v, 5)}`" for k, v in _mb2_fam)
+    mb2_fam_lo = min(v for _k, v in _mb2_fam)
+    mb2_fam_hi = max(v for _k, v in _mb2_fam)
+    cb_rungs_mb14 = cbsp["coupled_beyond_sm_system"]["rungs"]["kH_14_MR_full_desert_1HDM_endpoint"]["mb_msbar_mb_GeV"]
     elem_rows.append(
-        f"| Bottom-quark mass $\\overline{{m}}_b(\\overline{{m}}_b)$ (two-stage Sweedler $M_{{H_2}}^{{(k_H)}}$ running) | `{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']), 5)} GeV` | "
+        f"| Bottom-quark mass $\\overline{{m}}_b(\\overline{{m}}_b)$ (two-stage Sweedler $M_{{H_2}}^{{(k_H)}}$ running, $k_H = 2$ display row) | `{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']), 5)} GeV` | "
         f"`{_fmt_fixed(mb2_exp, 3)} ± {_fmt_fixed(mb2_unc, 3)} GeV` | `{_fmt_sci(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']) * (_m(obs['m_e_MeV']['sigma_pred']) / _m(obs['m_e_MeV']['pred'])), 3)} GeV` | "
         f"`{_fmt_rel_human(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']) / HUNDRED)}` | `{_fmt_ppq(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']) / HUNDRED)}` | "
         f"**`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']), 2, signed=True)}σ`** | No | "
         f"{_st('mb_twostage_sweedler')}: [`thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales`](folio/meqou-standard-model/particles-defined/miyazawa-mec-twostage-mb-and-cat6-pion-scales.md) & "
         f"`QOU.StandardModel.FlavorVubVusKaonPionAndTwoStageMbClosureBridge` ([witness](computations/standard_model/flavor-vub-vus-mkmpi-and-twostage-mb-closure.witness.json)): "
-        f"`+3 y_t^2` 1HDM Higgs-leg cancellation + unified 4-loop QCD + CKS $n_f = 5 \\to 4$ matching at $k_H = 2$ ($M_{{H_2}} = 1.6910\\;\\mathrm{{TeV}}$) yields "
+        f"`selected = none`: $k_H$ is free, proved independent (`QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence.kH_independent`), and the value column is the $k_H = 2$ display row, not a prediction; "
+        f"the $k_H$ family at $k_U = 7$ is {mb2_family} (range `{_fmt_fixed(mb2_fam_lo, 5)}–{_fmt_fixed(mb2_fam_hi, 5)} GeV` over $k_H = 1..7$; a rung $k_H \\ge k_U$ reads the one-doublet endpoint, and the coupled $k_H = 14$ member is `{_fmt_fixed(_m(cb_rungs_mb14), 5)} GeV`); "
+        f"`+3 y_t^2` 1HDM Higgs-leg cancellation + unified 4-loop QCD + CKS $n_f = 5 \\to 4$ matching at the $k_H = 2$ display row ($M_{{H_2}} = 1.6910\\;\\mathrm{{TeV}}$) yields "
         f"**`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']), 5)} GeV`** (`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']), 3, signed=True)}%`, **`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']), 2, signed=True)}σ`**), "
         f"alongside $m_c = {_fmt_fixed(_m(_flvc_p2['mc_k7_GeV_85dps']), 5)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(_flvc_p2['mc_k7_pull_sigma']), 2, signed=True)}σ`) and $m_t^{{\\mathrm{{pole}}}} = {_fmt_fixed(_m(_flvc_p2['mt_pole_GeV_85dps']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(_flvc_p2['mt_pole_pull_sigma']), 2, signed=True)}σ`), `0` fit; "
         f"agreement {_ag('mb_twostage_sweedler', _m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']))} |"
@@ -4418,11 +4439,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cb_dm = _m(cb_k2["sqrt_dm31_seesaw_arms_meV"]["SO10_LambdaEWB_over_q3_2stage_Weinberg_RG_meV"])
     cb_dm_rel = _m(cb_k2["sqrt_dm31_seesaw_arms_meV"]["SO10_2stage_rel_pct_vs_nufit60"])
     charge_rows.append(
-        f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ | `{_fmt_fixed(cb_s2w, 6)}` | "
-        f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | `{_fmt_rel_human(cb_s2w_rel)}` | "
-        f"`{_fmt_ppq(cb_s2w_rel)}` | `{_fmt_fixed(cb_s2w_pull, 2, signed=True)}σ` | "
-        f"**[Selected]({gl_rel})** (`selected = none`: no rung is chosen in this table; the value column is the $k_H = 2$ member and the $k_H$ family is listed ({cb_family}); the row stays Selected because $k_H$ is fixed by no premise and $k_U = 7$, $k_R = 14$ rest on named choices F19 and F2, both Fit); stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md), with the rung a choice of the model, [`def:second-doublet-threshold`](folio/meqou-empirics/observations/second-doublet-threshold.md): [`thm:coupled-qou-beyond-sm-predictive-system`](folio/meqou-standard-model/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md) "
-        f"(simultaneous 3-stage gauge + Bernoulli Yukawa + $\\mathrm{{SU}}(2)_L$-eliminated dim-5 Weinberg RG at $k_H=2$: $\\overline{{m}}_b = {_fmt_fixed(cb_mb, 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(cb_mb_rel, 3, signed=True)}%` **`{_fmt_fixed(cb_mb_pull, 2, signed=True)}σ`**, $\\overline{{m}}_c = {_fmt_fixed(_m(cb_k2['mc_msbar_mc_GeV']), 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(_m(cb_k2['mc_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $m_s = {_fmt_fixed(_m(cb_k2['ms_2GeV_MeV']), 2)}\\;\\mathrm{{MeV}}$ `{_fmt_fixed(_m(cb_k2['ms_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $\\sqrt{{\\Delta m_{{31}}^2}} = {_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ `{_fmt_fixed(cb_dm_rel, 2, signed=True)}%` / LR tree `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_meV']), 2)}\\;\\mathrm{{meV}}` `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_rel_pct_vs_nufit60']), 2, signed=True)}%`, `0` fit) |"
+        f"| Coupled 3-stage $M_{{H_2}}^{{(k_H)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ | `{_fmt_fixed(s2w_khs_lo, 6)}–{_fmt_fixed(s2w_khs_hi, 6)}` | "
+        f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | — | — | — | "
+        f"**[Selected]({gl_rel})** (`selected = none`: $k_H$ is free, proved independent of every premise the row uses (`QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence.kH_independent`), so no rung is chosen; the value column is the range of the $k_H = 1..k_R$ family ($k_R = {_khs['k_R']}$, one-loop three-stage scan over every rung, whose endpoints equal the coupled $k_H = 1$ and $k_H = 14$ members) and the computed family is listed ({cb_family}); the row stays Selected because $k_U = 7$, $k_R = 14$ rest on named choices F19 and F2, both Fit); stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md), with the rung a free integer of the model, [`def:second-doublet-threshold`](folio/meqou-empirics/observations/second-doublet-threshold.md): [`thm:coupled-qou-beyond-sm-predictive-system`](folio/meqou-standard-model/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.md) "
+        f"(simultaneous 3-stage gauge + Bernoulli Yukawa + $\\mathrm{{SU}}(2)_L$-eliminated dim-5 Weinberg RG at the $k_H = 2$ display row ({_fmt_fixed(cb_s2w_rel * HUNDRED, 2, signed=True)} %, {_fmt_fixed(cb_s2w_pull, 2, signed=True)}σ for $\\sin^2\\theta_W$, not a prediction): $\\overline{{m}}_b = {_fmt_fixed(cb_mb, 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(cb_mb_rel, 3, signed=True)}%` **`{_fmt_fixed(cb_mb_pull, 2, signed=True)}σ`**, $\\overline{{m}}_c = {_fmt_fixed(_m(cb_k2['mc_msbar_mc_GeV']), 5)}\\;\\mathrm{{GeV}}$ `{_fmt_fixed(_m(cb_k2['mc_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $m_s = {_fmt_fixed(_m(cb_k2['ms_2GeV_MeV']), 2)}\\;\\mathrm{{MeV}}$ `{_fmt_fixed(_m(cb_k2['ms_pull_sigma_vs_pdg']), 2, signed=True)}σ`, $\\sqrt{{\\Delta m_{{31}}^2}} = {_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ `{_fmt_fixed(cb_dm_rel, 2, signed=True)}%` / LR tree `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_meV']), 2)}\\;\\mathrm{{meV}}` `{_fmt_fixed(_m(cb_k2['sqrt_dm31_seesaw_arms_meV']['LR_k14_ribbon_q0_tree_rel_pct_vs_nufit60']), 2, signed=True)}%`, `0` fit) |"
     )
     _f5_p31 = ewf145["f5_weinberg_period_5_partitions_85dps"]["p31_bosonic_Phi_c1_tF"]
     _f5_s2w_mes = _m(_f5_p31["sin2_W_A_mesonic_ref"])
