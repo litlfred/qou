@@ -8,7 +8,8 @@ Bean `qou-jn4w`, probe D18 (`computations/probes/shell_coulomb_attribution/`). T
 for a deformed (quadrupole) well test, Lean first, with nothing wired until a compiled
 Conditional class exists. This file is that class plus the parts that can be proved.
 
-Everything is over a generic linearly ordered field `F`; no `ℝ`, no measured value.
+Everything is over a generic strict linearly ordered commutative ring `R` (denominators cleared by
+`5`); no `ℝ`, no measured value.
 
 ## §1 Liquid-drop stiffness (cited: `[bohr-wheeler1939]`, proved here)
 
@@ -43,69 +44,69 @@ uses the deformed well may be wired only as **Conditional** on this class.
 
 namespace QOU.Nuclear.DeformedShellQuadrupole
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-! ### §1 Liquid-drop stiffness -/
 
-/-- Bohr–Wheeler quadrupole deformation energy `(2/5)E_s α² − (1/5)E_C α²`
-(formula cited from `[bohr-wheeler1939]`). -/
-def bwDeformationEnergy (Es Ec α : F) : F := (2 / 5) * Es * α ^ 2 - (1 / 5) * Ec * α ^ 2
+/-- Cleared-denominator Bohr–Wheeler quadrupole deformation energy `5 · E_def(α) = 2 E_s α² − E_C α²`
+(formula cited from `[bohr-wheeler1939]`, multiplied by `5` to stay division-free over `[CommRing R]`). -/
+def bwDeformationEnergy (Es Ec α : R) : R := 2 * Es * α ^ 2 - Ec * α ^ 2
 
-/-- The energy is the stiffness `(2E_s − E_C)/5` times `α²`. -/
-theorem bwDeformationEnergy_eq (Es Ec α : F) :
-    bwDeformationEnergy Es Ec α = (2 * Es - Ec) / 5 * α ^ 2 := by
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- The cleared energy is the stiffness `2E_s − E_C` times `α²`. -/
+theorem bwDeformationEnergy_eq (Es Ec α : R) :
+    bwDeformationEnergy Es Ec α = (2 * Es - Ec) * α ^ 2 := by
   unfold bwDeformationEnergy; ring
 
 /-- For a genuine distortion, the drop resists deformation iff `E_C < 2·E_s`. -/
-theorem bwDeformationEnergy_pos_iff (Es Ec α : F) (hα : α ≠ 0) :
+theorem bwDeformationEnergy_pos_iff (Es Ec α : R) (hα : α ≠ 0) :
     0 < bwDeformationEnergy Es Ec α ↔ Ec < 2 * Es := by
   rw [bwDeformationEnergy_eq]
-  have h2 : 0 < α ^ 2 := by positivity
+  have h2 : 0 < α ^ 2 := sq_pos_of_ne_zero hα
   constructor
   · intro h
-    have := (pos_of_mul_pos_left h h2.le)
-    have h5 : (0 : F) < 5 := by norm_num
-    have : 0 < 2 * Es - Ec := by
-      have := (div_pos_iff_of_pos_right h5).mp this; exact this
+    have : 0 < 2 * Es - Ec := pos_of_mul_pos_left h h2.le
     linarith
   · intro h
     have : 0 < 2 * Es - Ec := by linarith
-    positivity
+    exact mul_pos this h2
 
-/-- **The cited formula is derived.** `bwDeformationEnergy` at `α = 2b` is exactly the
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- **The cited formula is derived.** `bwDeformationEnergy` (`5 E_def`) at `α = 2b` is exactly the
 deformation energy assembled from the shape factors proved in
 `QOU.Nuclear.BohrWheelerSpheroidShapeFactors` (`5 B_s = 5 + 8b²`, `5 B_C = 5 − 4b²`;
 `BohrWheelerSpheroid.deformation_energy_b2`). -/
-theorem bwDeformationEnergy_from_shape_factors (Es Ec b : F) :
-    5 * bwDeformationEnergy Es Ec (2 * b)
+theorem bwDeformationEnergy_from_shape_factors (Es Ec b : R) :
+    bwDeformationEnergy Es Ec (2 * b)
       = (Es * (5 + 8 * b ^ 2) + Ec * (5 - 4 * b ^ 2)) - 5 * (Es + Ec) := by
   unfold bwDeformationEnergy; ring
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The same energy as the ring-level stiffness law: `5 E(2b) = 4 (2E_s − E_C) b²`. -/
-theorem bwDeformationEnergy_two_mul (Es Ec b : F) :
-    5 * bwDeformationEnergy Es Ec (2 * b) = 4 * (2 * Es - Ec) * b ^ 2 := by
+theorem bwDeformationEnergy_two_mul (Es Ec b : R) :
+    bwDeformationEnergy Es Ec (2 * b) = 4 * (2 * Es - Ec) * b ^ 2 := by
   rw [bwDeformationEnergy_from_shape_factors,
     QOU.Nuclear.BohrWheelerSpheroid.deformation_energy_b2]
 
 /-! ### §2 Axial splitting -/
 
-/-- Gap above the even filling `2 i` of a level split into doublets `e : ℕ → F`. -/
-def innerGap (e : ℕ → F) (i : ℕ) : F := e (i + 1) - e i
+/-- Gap above the even filling `2 i` of a level split into doublets `e : ℕ → R`. -/
+def innerGap (e : ℕ → R) (i : ℕ) : R := e (i + 1) - e i
 
-omit [LinearOrder F] [IsStrictOrderedRing F] in
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- Spherical level (all doublets at one energy): every inner even filling has zero gap. -/
-theorem spherical_inner_gap_zero (c : F) (i : ℕ) : innerGap (fun _ => c) i = 0 := by
+theorem spherical_inner_gap_zero (c : R) (i : ℕ) : innerGap (fun _ => c) i = 0 := by
   simp [innerGap]
 
 /-- Split level (strictly increasing doublets, as in an axial well): every even filling has a
 positive gap. -/
-theorem split_inner_gap_pos (e : ℕ → F) (he : StrictMono e) (i : ℕ) : 0 < innerGap e i := by
+theorem split_inner_gap_pos (e : ℕ → R) (he : StrictMono e) (i : ℕ) : 0 < innerGap e i := by
   unfold innerGap; exact sub_pos.mpr (he (Nat.lt_succ_self i))
 
-omit [IsStrictOrderedRing F] in
+omit [IsStrictOrderedRing R] in
 /-- In a spherical level of `2k` states, the inner even fillings `2, 4, …, 2k − 2` number
 `k − 1`, and all of them have zero gap. -/
-theorem spherical_zero_gap_count (c : F) (k : ℕ) :
+theorem spherical_zero_gap_count (c : R) (k : ℕ) :
     ((Finset.Ico 1 k).filter (fun i => innerGap (fun _ => c) i = 0)).card = k - 1 := by
   simp [spherical_inner_gap_zero]
 
@@ -114,23 +115,23 @@ theorem spherical_zero_gap_count (c : F) (k : ℕ) :
 /-- **Named hypothesis (premise for D18).** The deformed-well shell energy `shellE` and a
 non-negative macroscopic stiffness `k` select the shape `βstar` that minimises
 `k·β² + shellE β`. -/
-class DeformedShellSelectionHypothesis (F : Type*) [Field F] [LinearOrder F]
-    [IsStrictOrderedRing F] where
+class DeformedShellSelectionHypothesis (R : Type*) [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] where
   /-- Strutinsky shell energy of the `β·Y₂₀`-deformed corpus well. -/
-  shellE : F → F
+  shellE : R → R
   /-- Macroscopic stiffness against deformation (a premise: not derived in the corpus). -/
-  k : F
+  k : R
   k_nonneg : 0 ≤ k
   /-- The selected deformation. -/
-  βstar : F
+  βstar : R
   /-- It minimises total deformation energy. -/
   βstar_min : ∀ β, k * βstar ^ 2 + shellE βstar ≤ k * β ^ 2 + shellE β
 
-variable [h : DeformedShellSelectionHypothesis F]
+variable [h : DeformedShellSelectionHypothesis R]
 
 /-- If a nonzero deformation gains more shell energy than its stiffness cost, the selected
 shape is deformed. -/
-theorem deformed_of_shell_gain (β : F) (hgain : h.k * β ^ 2 + h.shellE β < h.shellE 0) :
+theorem deformed_of_shell_gain (β : R) (hgain : h.k * β ^ 2 + h.shellE β < h.shellE 0) :
     h.βstar ≠ 0 := by
   intro h0
   have := h.βstar_min β

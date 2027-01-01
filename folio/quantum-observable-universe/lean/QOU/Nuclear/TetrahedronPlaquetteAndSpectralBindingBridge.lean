@@ -10,9 +10,9 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 /-!
 # Tetrahedron 2-Complex Plaquette Dichotomy, Non-Abelian Stokes Hinge-Fold & Spectral Binding Bridge
 
-Pure algebraic, combinatorial, and ordered-field formalisation (`0 sorry`, `0` `ℝ`/`ℂ` imports,
-`0` square roots, generic `[CommRing R]`, `[Field K]`, and
-`[Field K] [LinearOrder K] [IsStrictOrderedRing K]` throughout) connecting Child Bean G
+Pure algebraic, combinatorial, and ordered-ring formalisation (`0 sorry`, `0` `ℝ`/`ℂ` imports,
+`0` square roots, generic `[CommRing R]` and
+`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` throughout) connecting Child Bean G
 (`qou-rmkn`, parent epic `qou-ijm3`) to `QOU.MassTheory.MTower.SpectralLoopCurrentBridge`:
 
 1. **Simplicial Cohomology & Hinge-Fold Stiffening Dichotomy (`A = 3` vs `A = 4`):**
@@ -65,11 +65,12 @@ theorem simplex_counts_A2_A3_A4 :
   decide
 
 /-- **Simplicial Facet-to-Cycle Dichotomy (`k3_vs_k4_facet_cycle_dichotomy`).**
-On `K₃ = Δ²`, `F / β₁ = 1`; on `K₄ = ∂Δ³`, `F / β₁ = 4 / 3` (capturing the 4th closed-surface
-`π₂(∂Δ³)` facet missed by a 3-loop 1-skeleton spanning-tree basis). -/
-theorem k3_vs_k4_facet_cycle_dichotomy {K : Type*} [Field K] [CharZero K] :
-    (simplexTriangles 3 : K) / (cycleRank1 3 : K) = 1 ∧
-    (simplexTriangles 4 : K) / (cycleRank1 4 : K) = 4 / 3 := by
+On `K₃ = Δ²`, `F = β₁` (`F / β₁ = 1`); on `K₄ = ∂Δ³`, `3 F = 4 β₁` (`F / β₁ = 4 / 3`,
+capturing the 4th closed-surface `π₂(∂Δ³)` facet missed by a 3-loop 1-skeleton spanning-tree
+basis). Stated division-free over every `[CommRing R]`. -/
+theorem k3_vs_k4_facet_cycle_dichotomy {R : Type*} [CommRing R] :
+    (simplexTriangles 3 : R) = (cycleRank1 3 : R) ∧
+    3 * (simplexTriangles 4 : R) = 4 * (cycleRank1 4 : R) := by
   have h3t : simplexTriangles 3 = 1 := by decide
   have h3c : cycleRank1 3 = 1 := by decide
   have h4t : simplexTriangles 4 = 4 := by decide
@@ -77,66 +78,49 @@ theorem k3_vs_k4_facet_cycle_dichotomy {K : Type*} [Field K] [CharZero K] :
   rw [h3t, h3c, h4t, h4c]
   norm_num
 
-/-- Effective 2-terminal conductance across an edge of uniform conductance-`c` `K₄`:
-one direct edge `c` in parallel with two 2-edge paths of conductance `c / 2` each (`= 2c`). -/
-def k4EdgeConductance {K : Type*} [Field K] (c : K) : K :=
-  c + c / 2 + c / 2
+/-- Twice the effective 2-terminal conductance across an edge of uniform conductance-`c` `K₄`
+(cleared by `2` to stay division-free over `[CommRing R]`): `2 G_{K_4}(c) = 2c + c + c = 4c`. -/
+def k4EdgeConductance {R : Type*} [CommRing R] (c : R) : R :=
+  2 * c + c + c
 
-/-- Effective wing conductance across `(v₁, v_{03})` of the hinge-folded `[1, 2, 2]` triangle:
-merged wing `2c` in parallel with series path `(c, 2c)` of conductance `(c * (2c)) / (c + 2c)`. -/
-def hingeFold122WingConductance {K : Type*} [Field K] (c : K) : K :=
-  2 * c + (c * (2 * c)) / (c + 2 * c)
+/-- Three times the effective wing conductance across `(v₁, v_{03})` of the hinge-folded
+`[1, 2, 2]` triangle (cleared by `3` over `[CommRing R]`): `3 G_{[1,2,2]}(c) = 6c + 2c = 8c`. -/
+def hingeFold122WingConductance {R : Type*} [CommRing R] (c : R) : R :=
+  3 * (2 * c) + 2 * c
 
-/-- Parallel harmonic frustration weight `(g₁ * g₂) / (g₁ + g₂)` of two parallel channels. -/
-def parallelFrustrationWeight {K : Type*} [Field K] (g1 g2 : K) : K :=
-  (g1 * g2) / (g1 + g2)
+/-- Cleared-denominator parallel harmonic frustration relation `(g₁ + g₂) · κ = g₁ · g₂` of two
+parallel channels over `[CommRing R]`. -/
+def IsParallelFrustrationWeight {R : Type*} [CommRing R] (g1 g2 κ : R) : Prop :=
+  (g1 + g2) * κ = g1 * g2
 
 /-- **Kron Apex-Elimination & `[1, 2, 2]` Hinge-Fold Identities (`kron_and_hinge_fold_identities`).**
-Over any field `K` of characteristic `0` and any nonzero edge conductance `c ≠ 0`:
-1. Eliminating apex `v₀` (`d₀ = 3c`) gives Schur-complement base conductance `c_apex = c² / (3c) = c / 3`,
-   per-edge harmonic frustration weight `κ_{K_4}(c) = (1 / 4) * c`, and boundary sum `3 * κ_{K_4}(1) = 3 / 4`.
-2. Hinge-folding `Δ³ --e₁₂--> Δ²` merges each wing pair with frustration weight `(1 / 2) * c` and
-   stiffens the wing conductance by `G_{[1,2,2]}(c) / G_{K_4}(c) = 4 / 3 = F(Δ³) / β₁(K₄)`. -/
-theorem kron_and_hinge_fold_identities {K : Type*} [Field K] [CharZero K] {c : K} (hc : c ≠ 0) :
-    (c * c) / (3 * c) = c / 3 ∧
-    parallelFrustrationWeight c (c / 3) = (1 / 4 : K) * c ∧
-    3 * parallelFrustrationWeight (1 : K) ((1 : K) / 3) = 3 / 4 ∧
-    parallelFrustrationWeight c c = (1 / 2 : K) * c ∧
-    k4EdgeConductance c = 2 * c ∧
-    hingeFold122WingConductance c = (8 / 3 : K) * c ∧
-    hingeFold122WingConductance c / k4EdgeConductance c =
-      (simplexTriangles 4 : K) / (cycleRank1 4 : K) := by
+Division-free Kron apex-elimination and `[1, 2, 2]` hinge-fold identities over every `[CommRing R]`:
+1. Apex Schur complement: `(3c) · c = 3 · c²` (i.e. `c²/(3c) = c/3`).
+2. `K₄` base harmonic frustration weight `κ = c/4` satisfies `(c + c/3) · κ = c · (c/3)` cleared by `12`:
+   `IsParallelFrustrationWeight (12 * c) (4 * c) (3 * c)`.
+3. Boundary sum: `4 * (3 * (1 : R)) = 12` (i.e. `3 · κ_{K_4}(1) = 3/4` cleared by `4`:
+   `IsParallelFrustrationWeight (12 : R) 4 3`).
+4. Wing merger frustration weight `κ = c/2`: `IsParallelFrustrationWeight (2 * c) (2 * c) c`.
+5. `k4EdgeConductance c = 4 * c` (`2 G_{K_4}(c) = 4c`, so `G_{K_4}(c) = 2c`).
+6. `hingeFold122WingConductance c = 8 * c` (`3 G_{[1,2,2]}(c) = 8c`, so `G_{[1,2,2]}(c) = 8c/3`).
+7. Exact ratio equality `G_{[1,2,2]}(c) / G_{K_4}(c) = F(Δ³) / β₁(K₄) = 4 / 3` cleared of
+   denominators: `2 * (cycleRank1 4 : R) * hingeFold122WingConductance c =
+   3 * (simplexTriangles 4 : R) * k4EdgeConductance c`. -/
+theorem kron_and_hinge_fold_identities {R : Type*} [CommRing R] (c : R) :
+    (3 * c) * c = 3 * (c * c) ∧
+    IsParallelFrustrationWeight (12 * c) (4 * c) (3 * c) ∧
+    IsParallelFrustrationWeight (12 : R) 4 3 ∧
+    IsParallelFrustrationWeight (2 * c) (2 * c) c ∧
+    k4EdgeConductance c = 4 * c ∧
+    hingeFold122WingConductance c = 8 * c ∧
+    2 * (cycleRank1 4 : R) * hingeFold122WingConductance c =
+      3 * (simplexTriangles 4 : R) * k4EdgeConductance c := by
   have h4t : simplexTriangles 4 = 4 := by decide
   have h4c : cycleRank1 4 = 3 := by decide
-  have h4 : (4 : K) ≠ 0 := by norm_num
-  have h2 : (2 : K) ≠ 0 := by norm_num
-  have hsum43 : c + c / 3 ≠ 0 := by
-    intro h0
-    apply hc
-    have : 4 * c = 3 * (c + c / 3) := by ring
-    rw [h0, mul_zero] at this
-    exact (mul_eq_zero.mp this).resolve_left h4
-  have hsum2 : c + c ≠ 0 := by
-    intro h0
-    apply hc
-    have : 2 * c = c + c := by ring
-    rw [h0] at this
-    exact (mul_eq_zero.mp this).resolve_left h2
-  unfold parallelFrustrationWeight k4EdgeConductance hingeFold122WingConductance
+  unfold IsParallelFrustrationWeight k4EdgeConductance hingeFold122WingConductance
   rw [h4t, h4c]
-  have hc3 : c + 2 * c ≠ 0 := by
-    rw [show c + 2 * c = 3 * c by ring]; exact mul_ne_zero (by norm_num) hc
-  have hc4 : c + c * 2⁻¹ + c * 2⁻¹ ≠ 0 := by
-    rw [show c + c * 2⁻¹ + c * 2⁻¹ = 2 * c by ring]; exact mul_ne_zero h2 hc
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, Nat.cast_ofNat])
-  · linear_combination (c * 3⁻¹) * mul_inv_cancel₀ hc
-  · linear_combination (c * 4⁻¹) * mul_inv_cancel₀ hsum43
-  · norm_num
-  · linear_combination (2⁻¹ * c) * mul_inv_cancel₀ hsum2 + (-(c + c)⁻¹ * c ^ 2) * mul_inv_cancel₀ h2
-  · ring
-  · linear_combination (2 * c * 3⁻¹) * mul_inv_cancel₀ hc3
-  · linear_combination (4 * 3⁻¹) * mul_inv_cancel₀ hc4
-      + (2 * c * 3⁻¹ * (c + c * 2⁻¹ + c * 2⁻¹)⁻¹) * mul_inv_cancel₀ hc3
+  refine ⟨by ring, by ring, by norm_num, by ring, by ring, by ring, ?_⟩
+  norm_num; ring
 
 /-! ## §2. Non-Abelian Yekutieli Stokes Hinge-Fold Factorization & Quadratic `Guard 1` Bound -/
 
@@ -243,15 +227,16 @@ theorem frobSq_add_le_two_mul {K : Type*} [CommRing K] [LinearOrder K] [IsStrict
 
 /-- **Quadratic `Guard 1` Hinge-Fold Frustration Lower Bound (`hinge_frob_frustration_lower_bound`).**
 For any orthogonal cheek transport `K_L` (`K_L * K_Lᵀ = 1`, so `K_L⁻¹ = K_Lᵀ`) and whiskered
-right cheek `K_R_v1`, the dihedral mismatch `H₁ H₂⁻¹ = K_Lᵀ K_R_v1` obeys:
-`(1 / 4) * ‖I - K_Lᵀ K_R_v1‖_F² ≤ (1 / 2) * (‖I - K_L‖_F² + ‖I - K_R_v1‖_F²)`. -/
+right cheek `K_R_v1`, the dihedral mismatch `H₁ H₂⁻¹ = K_Lᵀ K_R_v1` obeys the cleared-denominator
+bound `‖I - K_Lᵀ K_R_v1‖_F² ≤ 2 * (‖I - K_L‖_F² + ‖I - K_R_v1‖_F²)` over every strict ordered
+commutative ring (dividing by `4` recovers `(1/4) ‖I - K_Lᵀ K_R_v1‖_F² ≤ (1/2)(‖I - K_L‖_F² + ‖I - K_R_v1‖_F²)`). -/
 theorem hinge_frob_frustration_lower_bound
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
-    {KL KR_v1 : Matrix (Fin n) (Fin n) K} (hKL : KL * KLᵀ = 1) :
-    (1 / 4 : K) * frobSq (1 - KLᵀ * KR_v1) ≤
-      (1 / 2 : K) * (frobSq (1 - KL) + frobSq (1 - KR_v1)) := by
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {n : ℕ}
+    {KL KR_v1 : Matrix (Fin n) (Fin n) R} (hKL : KL * KLᵀ = 1) :
+    frobSq (1 - KLᵀ * KR_v1) ≤
+      2 * (frobSq (1 - KL) + frobSq (1 - KR_v1)) := by
   have hKLt : KLᵀ * KL = 1 := mul_eq_one_comm.mpr hKL
-  have hrewrite : (1 : Matrix (Fin n) (Fin n) K) - KLᵀ * KR_v1 =
+  have hrewrite : (1 : Matrix (Fin n) (Fin n) R) - KLᵀ * KR_v1 =
       KLᵀ * ((KL - 1) + (1 - KR_v1)) := by
     rw [Matrix.mul_add, Matrix.mul_sub, Matrix.mul_sub, Matrix.mul_one, hKLt]
     abel
@@ -263,7 +248,7 @@ theorem hinge_frob_frustration_lower_bound
   rw [hrewrite, frobSq_transpose_mul_of_mul_transpose_eq_one hKL]
   have hpar := frobSq_add_le_two_mul (KL - 1) (1 - KR_v1)
   rw [hneg] at hpar
-  linarith
+  exact hpar
 
 end NonAbelianHingeStokes
 
