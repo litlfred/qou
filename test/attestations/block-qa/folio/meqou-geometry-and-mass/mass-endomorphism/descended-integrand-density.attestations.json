@@ -24,6 +24,23 @@
         "reviewed_tree": "238bf42c298bd9202eb104dd76550e53f0922b0c",
         "evidence": "QOU.MassTheory.DescendedIntegrand.descent_iff_density",
         "notes": "Ring homomorphisms l, r with r l = id; iff r(u)=u0. Remark on polynomial rings is no_dual_basis_polynomial in the same file."
+      },
+      {
+        "field_hash": {
+          "md": "ca3e5ed9b1dd",
+          "ts": "a9cc5ece10a9",
+          "lean": "352238e450a3",
+          "lean_statement": "33b84d71a9d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/MassTheory/DescendedIntegrand.lean :: descent_iff_density: for ring retraction r o l = id, r(u * p * l(x)) = u_0 * r(p) * x for all p, x holds iff r(u) = u_0.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

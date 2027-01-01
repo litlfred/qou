@@ -623,6 +623,20 @@
         "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-formalisation-notes/bloch-wigner-mathlib-filler.md:19 still restates the opening carrier-assignment claim as a closing summary after three See Table lines and immediately undercuts it."
+      },
+      {
+        "field_hash": {
+          "md": "51e6075a3312",
+          "ts": "93c547c21404"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r12",
+          "version": "v1"
+        },
+        "reviewed_tree": "c6c66b55198c049ac5b4cb722de89857213896d5",
+        "notes": "R12: Replaced closing carrier-restatement and self-undercutting paragraph with a concise statement of the remaining formalisation tasks across the Cl_2 -> D -> hyperbolic volumes hierarchy."
       }
     ],
     "trap-performed-warmth": [

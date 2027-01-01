@@ -107,9 +107,9 @@ def main() -> None:
     print("=" * 72)
     print("H₂O angle — higher-order GB + active-set weighting")
     print("=" * 72)
-    print(f"  q₀={float(q0):.6f}  z={float(z):.6f}  h={float(h):.6f}")
-    print(f"  tr_M(σ)={float(w_sigma):.5f}  tr_M(e⁻)={float(w_eminus):.5f}  "
-          f"tr_M(L₊)={float(w_Lplus):.5f}  tr_M(invTrefoil)={float(w_invtref):.5f}")
+    print(f"  q₀={mp.nstr(q0, 7)}  z={mp.nstr(z, 7)}  h={mp.nstr(h, 7)}")
+    print(f"  tr_M(σ)={mp.nstr(w_sigma, 6)}  tr_M(e⁻)={mp.nstr(w_eminus, 6)}  "
+          f"tr_M(L₊)={mp.nstr(w_Lplus, 6)}  tr_M(invTrefoil)={mp.nstr(w_invtref, 6)}")
     print()
 
     models = {}
@@ -139,7 +139,7 @@ def main() -> None:
         rows[name] = {"wH": _fmt(wH), "wL": _fmt(wL),
                       "ratio": _fmt(ratio), "theta": _fmt(th)}
         mark = "closer" if abs(th - THETA_OBS) < abs(ref_leading - THETA_OBS) else ""
-        print(f"  {name:<34}{float(ratio):>10.4f}{float(th):>9.2f}°{mark:>12}")
+        print(f"  {name:<34}{mp.nstr(ratio, 5):>10}{mp.nstr(th, 5):>9}°{mark:>12}")
     print()
     print(f"  observed = {THETA_OBS_STR}°. NO tuning — every weight is a derived")
     print(f"  Markov trace; angles reported as computed.")
@@ -198,7 +198,7 @@ def main() -> None:
         "operator identity. This validates the mechanism the residual needs.",
     )
     w.save()
-    print(f"\n  closest derived model: {best_name} → {float(best_th):.2f}°")
+    print(f"\n  closest derived model: {best_name} → {mp.nstr(best_th, 5)}°")
     print("Done. Witness saved (h2o-angle-activeset-gb).")
 
 

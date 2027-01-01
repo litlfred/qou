@@ -60,7 +60,7 @@ no `workflow_call:` trigger.
 
 ## Elsewhere
 
-- **How to build & verify** — [`HOW-TO-BUILD.md`](HOW-TO-BUILD.md) (companion `MathlibContrib` guide: [`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md))
-- **The papers** — `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/` and companion `folio/*` papers
+- **How to build & verify** — [`HOW-TO-BUILD.md`](HOW-TO-BUILD.md) · [`litlfred.github.io/qou/how-to-build/`](https://litlfred.github.io/qou/how-to-build/) (companion `MathlibContrib` guide: [`litlfred.github.io/mathlib4/how-to-build/`](https://litlfred.github.io/mathlib4/how-to-build/) · [`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md))
+- **The papers** — unified 5-volume edition `folio/compilations/meqou-complete.ts`, standalone volumes `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/`, and companion `folio/*` papers
 - **The work plan** — `beans/defs/`, via the `beans` CLI
 - **Agent instructions** — [`AGENTS.md`](https://github.com/litlfred/qou/blob/main/AGENTS.md)

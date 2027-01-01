@@ -338,6 +338,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "652bedf972da",
+          "ts": "47bc265eb755",
+          "lean": "1a93cdedd6a5",
+          "lean_statement": "9eea4ac943c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling braiding-eigenvalue-extraction.lean :: QOU.BraidingHecke.braiding_hecke_extraction over [CommRing R] [Nontrivial R] [Ring A] [Algebra R A] with rank-2 free R-generators {1, beta}: unique quadratic relation beta^2 = a beta + b, unit q with q^{-1} = q - a for b = 1, spectrum equivalence l in spectrum R beta <-> not IsUnit ((l - q)(l + q^{-1})), and Hecke relation (beta - q)(beta + q^{-1}) = 0.",
+        "notes": "Restated rank-2 free generation of End(V tensor V) by {1, beta} without basis wording (qou-x2v3 Wave 4, issue #22430)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1213,6 +1230,23 @@
           "id": "agent:independent-review-a8e203de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "652bedf972da",
+          "ts": "47bc265eb755",
+          "lean": "1a93cdedd6a5",
+          "lean_statement": "9eea4ac943c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified braiding-eigenvalue-extraction.lean :: braiding_hecke_extraction: full commutative-ring proof of uniqueness, unit construction, resolvent/spectrum characterization, and Hecke polynomial vanishing.",
+        "notes": "Refreshed alongside coordinate-free restatement (qou-x2v3 Wave 4, issue #22430)."
       }
     ]
   }

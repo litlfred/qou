@@ -20,7 +20,7 @@
     "papers/meqou-geometry-and-mass/blocks/rem-color-tube-interpretation",
     "papers/meqou-foundations/blocks/def-recursive-brane-tower",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
-    "papers/meqou-standard-model/blocks/prop-one-variable-alexander-torus-links"
+    "papers/meqou-foundations/blocks/prop-one-variable-alexander-torus"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "text": "torus-knot-generators-interpretation.md",

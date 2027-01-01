@@ -64,6 +64,22 @@
         "reviewed_at": "2026-11-17T18:13:36.239Z",
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "evidence": "Re-read 2026-11-17. Conjecture block; its Lean is a conjecture carrier, not a proof, so statement-to-Lean equivalence does not apply."
+      },
+      {
+        "field_hash": {
+          "md": "52d492cf388a",
+          "ts": "2abf838084d6",
+          "lean": "03ce3c32bbd9",
+          "lean_statement": "bb324dd55396"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "milnor-amalgamated-flow": [

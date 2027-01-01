@@ -30,7 +30,7 @@
 For item 2, if $\hbar_q^2$ is a unit then multiplying $\mathfrak{m}\,\hbar_q^{2} = \Phi_1$ by its inverse gives $\mathfrak{m} = \Phi_1 \hbar_q^{-2}$, and conversely; so the closed form is the only solution. The displayed identity is thus a well-defined definition of
 $\mathfrak{m}_{\mathrm{alg}}$, and item 1 says its only pre-$\tau$
 input is algebraic. The tower terms $-\mathrm{Li}_2^q(-|\hat V_i|)$ of the
-[unified knot mass formula](#conj:knot-mass-formula-unified) are not used: they
+[mass endomorphism tower](#ident:mass-endomorphism-tower) are not used: they
 contain an absolute value and are themselves archimedean.
 
 The identification of $\Phi_1(\beta)$ with the hyperbolic volume

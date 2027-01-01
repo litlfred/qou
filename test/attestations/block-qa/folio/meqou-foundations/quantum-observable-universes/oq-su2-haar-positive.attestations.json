@@ -24,6 +24,23 @@
         "reviewed_tree": "073ea6a537045246cf2b868df50cb844759ba6cd",
         "evidence": "Statement matches haarState_star_mul_self_nonneg: linearly ordered field (Field+LinearOrder+IsStrictOrderedRing), q unit with 0<q, q!=1, compactStar values (delta, -q gamma, -q^-1 beta, alpha), h = haarState. Proof follows Lean outline: monoMap_cyclic, haarState_star_mono_mul_ne, star_mono_mul_mono, haarState_normSq (blkC,blkR,blkA=|a|+1,denQ), gram_isWSOS via isWSOS_qPick at points q^(n+m+2i+1), invHom/isOqSU2Quadruple_inv/invHom_compactStar/haarMoment_inv/haarState_invHom. Context: faithfulness and q=1 correctly excluded.",
         "notes": "Non-blocking: the linked Haar functional result assumes every [k+1]_{q^2} is a unit; here it holds because [k+1]_{q^2}>0 for q>0, worth one clause. Step 3 reuses rho for both rho_a and -q rho_a; consider a different letter."
+      },
+      {
+        "field_hash": {
+          "md": "8d9bc2c4c011",
+          "ts": "85a9929d9670",
+          "lean": "03bcd9c9b4db",
+          "lean_statement": "9be39e30655e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-substantive": [

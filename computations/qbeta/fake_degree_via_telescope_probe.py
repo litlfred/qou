@@ -36,8 +36,14 @@ Nat.Partition <-> YoungDiagram carrier bridge (PartitionsOfBridge / SYTEnum).
 from __future__ import annotations
 
 import sys
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 
 import sympy as sp
 
@@ -144,7 +150,9 @@ def main() -> int:
           f"qou-3quc closes by the telescope route; addable-box (B) is a second proof.")
 
     try:
+        from _precision import set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps(70)
     except Exception:
         return 0 if ok else 1
     w = WitnessBuilder("fake-degree-via-telescope", engine="sympy")

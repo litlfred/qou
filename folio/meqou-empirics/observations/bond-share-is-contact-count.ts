@@ -9,7 +9,7 @@ export default conjecture({
   label: "conj:bond-share-is-contact-count",
   title: "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)",
   lean: { ref: "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount" },
-  uses: ["meqou-standard-model:conj:three-strand-port-cap"],
+  uses: ["meqou-standard-model:conj:three-strand-port-cap", "meqou-standard-model:prop:bond-share-closed-strands"],
   tags: ["nuclear-binding"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `BondShareIsContactCount` and theorems `totalShare_bulk`, `totalShare_lt_budget`, `totalShare_strictMono` in [`ContactDependentBudgetConjecture.lean`](../../quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean)." },
@@ -20,5 +20,6 @@ export default conjecture({
       date: "2026-12-07",
       body: "Tracked by bean qou-iqgk: what proves, refutes or supersedes this conjecture.",
     },
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 20:43:24Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM2FAhwwGx8bUpehhKPfvTBn), option \"Also rewrite the bond-share page\". The named choice is now that a bond is read on a closed tetrahedron, from which the share 1/2 follows by `prop:bond-share-closed-strands`; a bond in no tetrahedron stays a second choice. No number changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/bond-share-2027-01-01/`." },
   ],
 });

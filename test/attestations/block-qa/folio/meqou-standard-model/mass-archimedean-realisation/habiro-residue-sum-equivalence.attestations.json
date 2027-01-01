@@ -154,6 +154,23 @@
         },
         "reviewed_tree": "ef1e7d3f6f46f7fa826e87a34230c642cefa8a88",
         "notes": "Statement, narrative proof and Lean theorem habiro_residue_sum_equivalence compared again after the pointer to the retired conjecture was removed from the last paragraph: cleared numerator, finite Habiro expansion with deg a_k <= k, partial fractions with the degree bounds, and both evaluated forms agree with the trace. The statement did not change."
+      },
+      {
+        "field_hash": {
+          "md": "ff31c4b12ded",
+          "ts": "a7c4dc3728ac",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w2",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
       }
     ],
     "proof-statement-integrity": [

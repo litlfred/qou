@@ -35,6 +35,21 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ef4821b107ae",
+          "ts": "408fdae9532e",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "b95f206d0f488ecf75f894523a4d32b819bf9bd2",
+        "notes": "Fixed merge-lane review points (1) and (2): separated classical Veronese/Segre constructions from the q-deformed Podles coordinate algebra O_q(P^1_R), explicitly noted 2 in R^x for the Chevalley Killing-conic identification (h=2uv vanishes when 2=0), and fixed the conormal module ring to I/I^2 = (R/I) tensor_R V^vee."
       }
     ],
     "voice-ai-slop": [
@@ -616,6 +631,36 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3bf7c01d2d4a",
+          "ts": "519f21746cbc",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Cold verify: QOU.Foundations.AlgebraicExceptionalDivisor proves veronese_on_conic, chevalley_on_killing_null_conic, nilpotent_square_zero, segre_det_zero, torusAct_{xMinus,xPlus,z0,z1,qDet}, podles_{xMinus_z1,z1_xPlus,quadric_rel} over pure [CommRing R] (0 sorry, 0 axioms), matching def:exceptional-divisor; R=C spherical coordinates explicitly scoped as Archimedean specialization."
+      },
+      {
+        "field_hash": {
+          "md": "3bf7c01d2d4a",
+          "ts": "408fdae9532e",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "b951137a4fbb3276d3f3b3cb6169ce9515df4f37",
+        "notes": "Updated lean.ref to canonical QOU.Core.AlgebraicExceptionalDivisor.algebraic_exceptional_divisor_invariants (BP009 0/0/0, 0 sorry, 0 axioms)."
       }
     ],
     "proof-statement-integrity": [
@@ -971,6 +1016,51 @@
         "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
         "evidence": "Full read of the 2-sentence definition of the exceptional divisor S_p = P^1(C) at a brane point. No negation-contrast, pivot, dash, triple, aphorism, meta-commentary, restatement, warmth, superlative; the one long noun phrase ('the geometric locus of scaled tangent vectors parameterized by angles phi, psi') still parses aloud.",
         "notes": "Separate flag (not a trap): the defining clause is under-specified for a definition block - 'the geometric locus of scaled tangent vectors parameterized by angles phi, psi' names no equation, no range for phi and psi, and never uses the normal N or the frame (T_1, T_2) it introduces in the first sentence. The blow-up identification S_p = P(T_p M) would be the concrete statement."
+      },
+      {
+        "field_hash": {
+          "md": "3bf7c01d2d4a",
+          "ts": "519f21746cbc",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Clean algebraic definition over [CommRing R] with explicit Archimedean R=C scope; zero overclaims."
+      },
+      {
+        "field_hash": {
+          "md": "3bf7c01d2d4a",
+          "ts": "408fdae9532e",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "b951137a4fbb3276d3f3b3cb6169ce9515df4f37",
+        "notes": "Re-stamped after moving Lean module to canonical QOU/Core/."
+      },
+      {
+        "field_hash": {
+          "md": "ef4821b107ae",
+          "ts": "408fdae9532e",
+          "lean": "e21af781ac69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "b95f206d0f488ecf75f894523a4d32b819bf9bd2",
+        "notes": "No overclaims: exact ring/invertibility hypotheses stated for Veronese, Chevalley (2 in R^x), Segre, Podles q-deformation, and normal cone base change to R/I."
       }
     ],
     "trap-nonspeakable": [

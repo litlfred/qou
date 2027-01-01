@@ -20,8 +20,7 @@ $\gamma\bar\gamma$ / bar-skew (sinh) channel. Reading the deuteron law
 $B({}^2\mathrm{H}) = 5g \cdot E_{\text{unit}}$ through this split makes the
 "$E_{\text{unit}} \in P_{\mathrm{skew}}$" reinterpretation precise: *if* the
 unit is a bar-odd energy, then it is its own emitted part with
-zero retained part — a purely decay-channel energy
-. This keeps $E_{\text{unit}}$ inside the three
+zero retained part (a purely decay-channel energy). This keeps $E_{\text{unit}}$ inside the three
 calibrations (the bar-skew channel $P_{\mathrm{skew}}^{\beta}$ is the $\mathrm{Cal}_q$ datum), rather than a
 fourth calibration.
 
@@ -30,11 +29,9 @@ character is empirically open (the available data weakly favour a bar-even unit)
 proposition states the *decomposition itself*, which holds regardless;
 the parity assignment of the physical $E_{\text{unit}}$ is the open input.
 
-**The split across the light nuclei**
+**Behaviour across the light nuclei**
 
-The split has been computed for every light nucleus: the retained energy is
-$E_0 \cdot (\cosh\text{-channel})$ and the emitted energy is
-$E_0 \cdot |\sinh\text{-channel}|$. The
-emitted/retained ratio rises from $0.96$ at the deuteron — the least
-saturated, most decay-like light binding, matching its $\beta$-threshold
-character — toward $1.00$ by ${}^6\mathrm{Li}$.
+Evaluating the split on the model binding expressions for the light nuclei gives retained energy
+$E_0 \cdot (\cosh\text{-channel})$ and emitted energy
+$E_0 \cdot |\sinh\text{-channel}|$. Across the light-nucleus evaluations from the deuteron to ${}^6\mathrm{Li}$, the
+emitted-to-retained ratio rises from $0.96$ at ${}^2\mathrm{H}$ (the most weakly bound nucleus in this set) toward $1.00$ by ${}^6\mathrm{Li}$.

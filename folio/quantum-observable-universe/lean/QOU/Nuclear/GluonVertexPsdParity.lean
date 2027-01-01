@@ -63,14 +63,16 @@ selection principle. Bean `qou-1qsw`.
 
 ## Base ring
 
-`symEigenPow` is stated over a generic `DivisionRing` — it is pure algebra. The
-parity statement needs an ordering to say `0 ≤ ·`, so it is stated over an
-ordered field — `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`, this
-Mathlib's decomposition of the former `LinearOrderedField` (AGENTS.md §7c:
-archimedean only where genuinely needed; the ordering is genuinely needed and
-nothing stronger is).
+`symEigenPow` and `altEigenPow` are stated over a generic `CommRing` using
+`Ring.inverse` — pure algebra. The parity statement needs an ordering to say
+`0 ≤ ·` and a unit hypothesis `IsUnit q`, so it is stated over a linearly ordered
+commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
+(AGENTS.md §7c: archimedean only where genuinely needed).
 -/
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Algebra.Ring.Parity
 import Mathlib.Algebra.Group.Even
 
 namespace QOU.QBeta.GluonVertexPsdParity
@@ -78,40 +80,46 @@ namespace QOU.QBeta.GluonVertexPsdParity
 variable {R : Type*}
 
 section Algebra
-variable [DivisionRing R]
+variable [CommRing R]
 
 /-- The symmetric `(2)` block sends `σ₀ ↦ q`, so it sends `σ₀^k ↦ q^k`. -/
 def symEigenPow (q : R) (k : ℕ) : R := q ^ k
 
 /-- The alternating `(1,1)` block sends `σ₀ ↦ -q⁻¹`, so it sends
-`σ₀^k ↦ (-q⁻¹)^k`. Both projections are ring homomorphisms `H₂(q) → R`, which
+`σ₀^k ↦ (-Ring.inverse q)^k`. Both projections are ring homomorphisms `H₂(q) → R`, which
 is why a power of the generator maps to the power of its eigenvalue. -/
-def altEigenPow (q : R) (k : ℕ) : R := (-q⁻¹) ^ k
+noncomputable def altEigenPow (q : R) (k : ℕ) : R := (-Ring.inverse q) ^ k
 
 /-- The alternating projection splits into a sign and a magnitude. This is the
-whole content of the parity rule: the magnitude `(q⁻¹)^k` is positive for
-`0 < q`, so the sign of the projection is the sign of `(-1)^k`. -/
+whole content of the parity rule: the magnitude `(Ring.inverse q)^k` is positive for
+`0 < q` (unit), so the sign of the projection is the sign of `(-1)^k`. -/
 theorem altEigenPow_eq (q : R) (k : ℕ) :
-    altEigenPow q k = (-1 : R) ^ k * (q⁻¹) ^ k := by
+    altEigenPow q k = (-1 : R) ^ k * (Ring.inverse q) ^ k := by
   unfold altEigenPow
-  exact neg_pow q⁻¹ k
+  exact neg_pow (Ring.inverse q) k
 
 end Algebra
 
 section Ordered
-variable [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+private theorem ringInverse_pos {q : R} (hq : 0 < q) (hqu : IsUnit q) : 0 < Ring.inverse q := by
+  by_contra hle
+  have h1 : q * Ring.inverse q ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq.le (not_lt.mp hle)
+  rw [Ring.mul_inverse_cancel q hqu] at h1
+  exact not_lt.mpr h1 zero_lt_one
 
 /-- The symmetric block is never the binding constraint: it is positive at
 every crossing count. -/
 theorem symEigenPow_pos {q : R} (hq : 0 < q) (k : ℕ) : 0 < symEigenPow q k :=
   pow_pos hq k
 
-/-- **The gluon-vertex parity rule.** For `0 < q`, the alternating projection of
+/-- **The gluon-vertex parity rule.** For `0 < q` (unit), the alternating projection of
 `σ₀^k` is non-negative exactly when `k` is even — so the `H₂` vertex is PSD
 exactly at an even number of gluon crossings. -/
-theorem altEigenPow_nonneg_iff_even {q : R} (hq : 0 < q) (k : ℕ) :
+theorem altEigenPow_nonneg_iff_even {q : R} (hq : 0 < q) (hqu : IsUnit q) (k : ℕ) :
     0 ≤ altEigenPow q k ↔ Even k := by
-  have hinv : 0 < (q⁻¹) ^ k := pow_pos (inv_pos.mpr hq) k
+  have hinv : 0 < (Ring.inverse q) ^ k := pow_pos (ringInverse_pos hq hqu) k
   rw [altEigenPow_eq]
   constructor
   · intro h
@@ -125,45 +133,44 @@ theorem altEigenPow_nonneg_iff_even {q : R} (hq : 0 < q) (k : ℕ) :
 /-- An odd crossing count is excluded. Stated separately because it is the
 operative direction: it is what rules out the single `σ₀` that the
 convention-D integer-LP re-run returns as its optimum. -/
-theorem altEigenPow_neg_of_odd {q : R} (hq : 0 < q) {k : ℕ} (hk : Odd k) :
+theorem altEigenPow_neg_of_odd {q : R} (hq : 0 < q) (hqu : IsUnit q) {k : ℕ} (hk : Odd k) :
     altEigenPow q k < 0 := by
-  have hinv : 0 < (q⁻¹) ^ k := pow_pos (inv_pos.mpr hq) k
+  have hinv : 0 < (Ring.inverse q) ^ k := pow_pos (ringInverse_pos hq hqu) k
   rw [altEigenPow_eq, hk.neg_one_pow, neg_one_mul]
   exact neg_lt_zero.mpr hinv
 
 /-- The vertex `σ₀^k` is PSD (both blocks non-negative) iff `k` is even. -/
-theorem vertex_psd_iff_even {q : R} (hq : 0 < q) (k : ℕ) :
+theorem vertex_psd_iff_even {q : R} (hq : 0 < q) (hqu : IsUnit q) (k : ℕ) :
     (0 ≤ symEigenPow q k ∧ 0 ≤ altEigenPow q k) ↔ Even k := by
   constructor
   · rintro ⟨_, h⟩
-    exact (altEigenPow_nonneg_iff_even hq k).mp h
+    exact (altEigenPow_nonneg_iff_even hq hqu k).mp h
   · intro hk
     exact ⟨le_of_lt (symEigenPow_pos hq k),
-           (altEigenPow_nonneg_iff_even hq k).mpr hk⟩
+           (altEigenPow_nonneg_iff_even hq hqu k).mpr hk⟩
 
 /-- `σ₀²` — the shipped two-crossing gluon term — is admissible. -/
-theorem two_crossings_psd {q : R} (hq : 0 < q) :
+theorem two_crossings_psd {q : R} (hq : 0 < q) (hqu : IsUnit q) :
     0 ≤ symEigenPow q 2 ∧ 0 ≤ altEigenPow q 2 :=
-  (vertex_psd_iff_even hq 2).mpr ⟨1, rfl⟩
+  (vertex_psd_iff_even hq hqu 2).mpr ⟨1, rfl⟩
 
 /-- A single `σ₀` is **not** admissible — the convention-D LP's optimum is
 excluded by the vertex condition. -/
-theorem one_crossing_not_psd {q : R} (hq : 0 < q) :
+theorem one_crossing_not_psd {q : R} (hq : 0 < q) (hqu : IsUnit q) :
     ¬ (0 ≤ symEigenPow q 1 ∧ 0 ≤ altEigenPow q 1) := by
   intro h
-  have : Even 1 := (vertex_psd_iff_even hq 1).mp h
+  have : Even 1 := (vertex_psd_iff_even hq hqu 1).mp h
   exact (Nat.not_even_iff_odd.mpr ⟨0, rfl⟩) this
 
 /-- **Four-crossing neutron gluon vertex is PSD and two-crossing product is unity (`qou-1qsw`).**
-For `0 < q`, `k = 4` is PSD (`0 ≤ symEigenPow q 4 ∧ 0 ≤ altEigenPow q 4`), and at `k = 2`
+For `0 < q` (unit), `k = 4` is PSD (`0 ≤ symEigenPow q 4 ∧ 0 ≤ altEigenPow q 4`), and at `k = 2`
 the product of the symmetric and alternating eigenvalues `q² · (-q⁻¹)²` equals `1`. -/
-theorem four_crossings_psd_and_two_prod_one {q : R} (hq : 0 < q) :
+theorem four_crossings_psd_and_two_prod_one {q : R} (hq : 0 < q) (hqu : IsUnit q) :
     (0 ≤ symEigenPow q 4 ∧ 0 ≤ altEigenPow q 4) ∧
     symEigenPow q 2 * altEigenPow q 2 = 1 := by
-  refine ⟨(vertex_psd_iff_even hq 4).mpr ⟨2, rfl⟩, ?_⟩
+  refine ⟨(vertex_psd_iff_even hq hqu 4).mpr ⟨2, rfl⟩, ?_⟩
   unfold symEigenPow altEigenPow
-  have hq0 : q ≠ 0 := hq.ne'
-  rw [neg_sq, inv_pow, mul_inv_cancel₀ (pow_ne_zero 2 hq0)]
+  rw [neg_sq, ← mul_pow, Ring.mul_inverse_cancel q hqu, one_pow]
 
 end Ordered
 

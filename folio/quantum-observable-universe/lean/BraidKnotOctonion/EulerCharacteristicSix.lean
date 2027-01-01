@@ -105,11 +105,11 @@ theorem eulerChar_forced {g : ℕ} (h9 : Embeds 2 9 g) (h11 : ¬ Embeds 2 11 g) 
 /-- `dim_R H₃(q) = 6 = 3!`. The carrier is `R⁶`, so this is the product formula;
 it is stated here because the corpus lost its copy when `QOU.Hecke.InstanceH3`
 was retired (bean qou-ti7p) and nothing else records it. -/
-theorem finrank_H3Carrier (R : Type*) [Field R] :
+theorem finrank_H3Carrier (R : Type*) [CommRing R] [Nontrivial R] :
     Module.finrank R (H3Carrier R) = 6 := by
   simp [Module.finrank_prod, Module.finrank_self]
 
-theorem finrank_H3Carrier_eq_factorial (R : Type*) [Field R] :
+theorem finrank_H3Carrier_eq_factorial (R : Type*) [CommRing R] [Nontrivial R] :
     Module.finrank R (H3Carrier R) = Nat.factorial 3 := by
   rw [finrank_H3Carrier]; rfl
 
@@ -118,7 +118,7 @@ theorem finrank_H3Carrier_eq_factorial (R : Type*) [Field R] :
 Proved as a numerical identity. No mechanism is claimed — see the module
 docstring. -/
 
-theorem abs_eulerChar_eq_finrank_H3 (R : Type*) [Field R] {g : ℕ}
+theorem abs_eulerChar_eq_finrank_H3 (R : Type*) [CommRing R] [Nontrivial R] {g : ℕ}
     (h9 : Embeds 2 9 g) (h11 : ¬ Embeds 2 11 g) :
     (eulerChar g).natAbs = Module.finrank R (H3Carrier R) := by
   rw [eulerChar_forced h9 h11, finrank_H3Carrier]
@@ -134,7 +134,7 @@ theorem abs_eulerChar_four_eq_factorial_three :
 `constraints_satisfiable` supplies both cohomological constraints at `g = 4`, so
 this is `abs_eulerChar_eq_finrank_H3` with nothing left to assume: the two
 quantities are equal, full stop. Still no mechanism — see the module docstring. -/
-theorem finrank_H3_eq_abs_eulerChar (R : Type*) [Field R] :
+theorem finrank_H3_eq_abs_eulerChar (R : Type*) [CommRing R] [Nontrivial R] :
     Module.finrank R (H3Carrier R) = (eulerChar 4).natAbs :=
   (abs_eulerChar_eq_finrank_H3 R constraints_satisfiable.1 constraints_satisfiable.2).symm
 

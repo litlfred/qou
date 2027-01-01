@@ -7,9 +7,9 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:second-doublet-rung-not-fixed",
   title: "No structural route fixes the decoupling rung of the second doublet",
-  interprets: "meqou-empirics:conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+  interprets: "meqou-empirics:def:second-doublet-threshold",
   uses: [
-    "meqou-empirics:conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+    "meqou-empirics:def:second-doublet-threshold",
     "meqou-standard-model:def:bring-resolvent",
   ],
   tags: ["appendix", "standard-model", "two-higgs-doublet", "hecke-algebra", "no-go", "named-choice"],

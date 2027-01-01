@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "f1bdc6b5b944469771bdb0730f211d73f3c383c4",
         "evidence": "Only the target of one link changed, to the proof that counts the hyperplanes; text and Lean as reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "42db218d8aef",
+          "ts": "5d188ca65b49",
+          "lean": "e0581ddc513c",
+          "lean_statement": "bdeee8e005bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ]
   }

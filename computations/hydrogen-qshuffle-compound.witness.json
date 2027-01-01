@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-31T17:22:35.028554+00:00",
-  "commitSha": "d827a837bf62abe090446a71e9b68a74721f2117",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T06:03:57.600933+00:00",
+  "commitSha": "9440679134a4d7de6f85ed84b15fc3eda7a49e58",
   "assertions": [
     {
       "name": "T2_finite",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 6,
   "computation": "hydrogen-qshuffle-compound",
   "scriptFile": "hydrogen_qshuffle_compound.py",
-  "scriptHash": "8e267c6ec690",
-  "scriptCommitSha": "2472d11a6f6a7f4489bc052e6ddc3a659a09f796",
+  "scriptHash": "de546fc9b19b",
+  "scriptCommitSha": "9440679134a4d7de6f85ed84b15fc3eda7a49e58",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,13 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -189,6 +189,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-indexed-convolution-grid-context.md:3,5 still retains 'shift the knot-index axis strictly through structural translation' and 'as a strict depth-0 convolution'.",
         "notes": "Cold re-review (qou-vstf Batch 14): 'strictly'/'strict' intensifiers remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "25c4a6a1102a",
+          "ts": "2f2b413e1b61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated knot-indexed-convolution-grid-context.md:3,5: removed 'strictly through structural translation' and 'strict depth-0 convolution' intensifiers."
       }
     ],
     "trap-nonspeakable": [
@@ -224,6 +238,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/knot-indexed-convolution-grid-context.md:3-5 still retains 'shift the knot-index axis strictly through structural translation' and 'emerges at higher depths only post-realization via tau_{arch}'.",
         "notes": "Cold re-review (qou-vstf Batch 14): undefined 'structural translation' and 'only post-realization via' noun chains remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "25c4a6a1102a",
+          "ts": "2f2b413e1b61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated knot-indexed-convolution-grid-context.md:3-5: rewrote awkward 'post-realization via tau_{arch}' and jargon phrasing into clear declarative prose."
       }
     ]
   }

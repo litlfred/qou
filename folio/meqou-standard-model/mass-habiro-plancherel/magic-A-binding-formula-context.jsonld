@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Regime necessity and the $\\rho_F$ prefactor for the doubly-magic binding formula",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-magic-A-binding-formula"
+    "papers/meqou-standard-model/blocks/rem-magic-A-binding-formula"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-magic-A-binding-formula",
+  "interprets": "papers/meqou-standard-model/blocks/rem-magic-A-binding-formula",
   "tags": [
     "binding",
     "doubly-magic",

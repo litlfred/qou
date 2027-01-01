@@ -9,7 +9,7 @@ export default identification({
   title:
     "Canonical lepton-mass-tower factor $\\xi_m = [2m-1]_q \\cdot [m]_q / [2m]_q$",
   uses: [
-    "prop:three-parameters-wedderburn",
+    "meqou-foundations:prop:hecke-three-strand-wedderburn",
     "prop:three-halves-structural-factor",
   ],
   authorNotes: [

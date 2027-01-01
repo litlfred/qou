@@ -25,7 +25,7 @@ The only analytic input is $\zeta_N^{\,j} + \zeta_N^{-j} = 2\cos(2\pi j/N)$. Tru
 $\zeta_N$, bar invariance and the expansion at $q = 1 + h$ are statements about the Habiro
 element and need no embedding into $\mathbb{C}$. The same file fixes the exact volume constant
 $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ used as the limit in
-[the volume conjecture for $4_1$](#meqou-standard-model:thm:volume-conjecture-figure-eight-borromean).
+[the volume conjecture for $4_1$](#thm:figure-eight-borromean-volume-conjecture).
 
 The normalised coloured Jones :refterm[polynomial]{#meqou-annexes:polynomial} of $4_1$ at $\zeta_N$ is $\langle 4_1 \rangle_N$: this is the case $p = -1$ of
 [the formula for twist knots](#thm:coloured-jones-twist-knots) at $q = e^{\pi i/N}$, where

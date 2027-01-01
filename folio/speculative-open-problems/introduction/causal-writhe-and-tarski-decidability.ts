@@ -16,7 +16,7 @@ export default remark({
   ],
   uses: [
     "meqou-foundations:rem:no-goedel-closed-chains",
-    "meqou-annexes:prop:tarski-sign-decision-depth",
+    "meqou-foundations:prop:ordered-field-tarski-sign-depth",
     "meqou-annexes:thm:staged-surreal-lawvere-cuts",
   ],
   cites: ["conway1976", "gonshor1986", "tarski1951"],

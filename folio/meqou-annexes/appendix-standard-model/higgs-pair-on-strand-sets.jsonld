@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
-    "papers/meqou-annexes/blocks/prop-left-right-one-coupling"
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm"
   ],
   "cites": [
     "references/baez-huerta2010",

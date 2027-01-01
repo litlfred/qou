@@ -227,7 +227,13 @@ def main() -> int:
     wb.add_assertion("hecke_moment_recursion_exact", computed=1.0 if ok_hecke_m else 0.0,
                      expected=1.0, tolerance=0.5,
                      source="m2 = h*m1 + 1 exactly (algebra-level consistency of the moment map)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates exact symbolic Reshetikhin-Turaev vertex moments at "
+            "canonical proton pin Q_PROTON"
+        ),
+    })
     print(f"\n  ({time.monotonic() - t0:.1f}s wall)")
     return 0
 

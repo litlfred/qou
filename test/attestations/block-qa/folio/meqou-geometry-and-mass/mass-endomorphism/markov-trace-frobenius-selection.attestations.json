@@ -528,6 +528,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (b9cc82811e80) is unchanged since prior pass (agent:claude-opus-5-6, md=bf9ac5dd2207), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "b3d96ec30d4a",
+          "ts": "4a4fb1dbe5cb",
+          "lean": "b22ce09eddb8",
+          "lean_statement": "b9cc82811e80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "proof-no-decide-masking": [

@@ -210,6 +210,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-annexes/appendix-transfer-matrices/tm-heavy-atom-examples-table7-data.md:1-9 still pairs 'with no approximation or truncation' and max polynomial degree <= 44,099 across 21,945 matrix multiplications with 'Wall-clock time (modern hardware) | < 1 ms' without distinguishing numeric q_0 evaluation from symbolic polynomial arithmetic."
+      },
+      {
+        "field_hash": {
+          "md": "dba0dcc51b3b",
+          "ts": "77e897d7b9e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Distinguished the symbolic Laurent polynomial degree bound (<= 44,099) from the < 1 ms wall-clock time for numeric 2x2 matrix evaluation at fixed q_0."
       }
     ],
     "trap-nonspeakable": [

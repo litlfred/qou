@@ -126,64 +126,80 @@ end RingForm
 
 section FieldForm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
+private theorem inverse_inverse_of_isUnit {q : R} (hq : IsUnit q) :
+    Ring.inverse (Ring.inverse q) = q := by
+  calc Ring.inverse (Ring.inverse q)
+      = Ring.inverse (Ring.inverse q) * (Ring.inverse q * q) := by
+          rw [Ring.inverse_mul_cancel _ hq, mul_one]
+    _ = q := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hq.ringInverse, one_mul]
 
-theorem hbarQ_eq_R (q : R) : hbarQ q = hbarQR q := by
-  simp only [hbarQ, hbarQR, Ring.inverse_eq_inv']
+/-- `ℏ_q = 1 − q⁻¹` over any commutative ring (`Ring.inverse`). -/
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd (Ring.inverse q)
+
+theorem hbarQ_eq_R (q : R) : hbarQ q = hbarQR q := rfl
 
 /-- **The electron word has trace zero in the `(2,1)` block.** -/
-theorem electron_21_trace_zero (q : R) (hq : q ≠ 0) :
-    (r21a q * r21b q * r21a q).trace = 0 := by
-  rw [r21a_eq_R, r21b_eq_R]; exact electron_21_trace_zeroR q (isUnit_iff_ne_zero.mpr hq)
+theorem electron_21_trace_zero (q : R) (hq : IsUnit q) :
+    (r21aR q * r21bR q * r21aR q).trace = 0 :=
+  electron_21_trace_zeroR q hq
 
 /-- **`τ_e = q³ · y₍₃₎`**: framing times the one-row Ocneanu weight. -/
-theorem tau_electron_eq_framing_mul_y3 (q : R) (hq : q ≠ 0) :
-    tauD3 q (q ^ 3) (r21a q * r21b q * r21a q) = q ^ 3 * y3 q := by
-  rw [tauD3_eq_R, r21a_eq_R, r21b_eq_R, y3_eq_R]; exact tau_electron_eq_framing_mul_y3R q (isUnit_iff_ne_zero.mpr hq)
+theorem tau_electron_eq_framing_mul_y3 (q : R) (hq : IsUnit q) :
+    tauD3R q (q ^ 3) (r21aR q * r21bR q * r21aR q) = q ^ 3 * y3R q :=
+  tau_electron_eq_framing_mul_y3R q hq
+
+private theorem invOf_two_eq (h2 : IsUnit (2 : R)) [Invertible (2 : R)] :
+    ⅟(2 : R) = Ring.inverse (2 : R) := by
+  rw [← one_mul (Ring.inverse (2 : R)), ← invOf_mul_self (2 : R), mul_assoc,
+    Ring.mul_inverse_cancel (2 : R) h2, mul_one]
 
 /-- **`y₍₃₎ = 1/2 + h²/(2[2]²)`.** -/
-theorem y3_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
-    y3 q = 1 / 2 + (q - q⁻¹) ^ 2 / (2 * (q + q⁻¹) ^ 2) := by
-  letI := invertibleOfNonzero h2
-  rw [y3_eq_R, y3_splitR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2)]
-  simp only [Ring.inverse_eq_inv', invOf_eq_inv, div_eq_mul_inv, mul_inv, one_mul]
-
-/-- **`y₍₃₎` is bar-invariant.** -/
-theorem y3_bar (q : R) : y3 q⁻¹ = y3 q := by
-  unfold y3
-  rw [inv_inv, add_comm]
-
-/-- **The order-two part of `y₍₃₎` is `ℏ_q² · q²(q+1)²/(2(q²+1)²)`.** -/
-theorem y3_quantum_part_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
-    (q - q⁻¹) ^ 2 / (2 * (q + q⁻¹) ^ 2) =
-      hbarQ q ^ 2 * (q ^ 2 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2)) := by
-  letI := invertibleOfNonzero h2
-  have h := y3_quantum_part_eqR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2)
-  simp only [Ring.inverse_eq_inv', invOf_eq_inv] at h
-  rw [hbarQ_eq_R]
-  simp only [div_eq_mul_inv, mul_inv]
+theorem y3_split (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : R)) :
+    y3R q = Ring.inverse 2 +
+      (q - Ring.inverse q) ^ 2 * Ring.inverse (2 * (q + Ring.inverse q) ^ 2) := by
+  let : Invertible (2 : R) := h2.invertible
+  have h := y3_splitR q hq hq2
+  rw [Ring.mul_inverse_rev]
+  rw [invOf_two_eq h2] at h
   linear_combination h
 
-theorem hbar_ne_zero (q : R) (hq1 : q ≠ 1) : hbarQ q ≠ 0 := by
-  unfold hbarQ
+/-- **`y₍₃₎` is bar-invariant for every unit `q`.** -/
+theorem y3_bar (q : R) (hq : IsUnit q) : y3R (Ring.inverse q) = y3R q := by
+  unfold y3R
+  rw [inverse_inverse_of_isUnit hq, add_comm]
+
+/-- **The order-two part of `y₍₃₎` is `ℏ_q² · q²(q+1)²/(2(q²+1)²)`.** -/
+theorem y3_quantum_part_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (h2 : IsUnit (2 : R)) :
+    (q - Ring.inverse q) ^ 2 * Ring.inverse (2 * (q + Ring.inverse q) ^ 2) =
+      hbarQ q ^ 2 * (q ^ 2 * (q + 1) ^ 2 * Ring.inverse (2 * (q ^ 2 + 1) ^ 2)) := by
+  let : Invertible (2 : R) := h2.invertible
+  have h := y3_quantum_part_eqR q hq hq2
+  rw [hbarQ_eq_R, Ring.mul_inverse_rev, Ring.mul_inverse_rev]
+  rw [invOf_two_eq h2] at h
+  linear_combination h
+
+theorem hbar_ne_zero [IsDomain R] (q : R) (hq : IsUnit q) (hq1 : q ≠ 1) : hbarQ q ≠ 0 := by
+  unfold hbarQ QStep.stepBwd
   intro h
   apply hq1
-  have : q⁻¹ = 1 := by linear_combination -h
-  simpa using congrArg (·⁻¹) this
+  have hinv : Ring.inverse q = 1 := by linear_combination -h
+  have hmul : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  rw [hinv, mul_one] at hmul
+  exact hmul
 
 /-- **The unit ratio, exactly:** `τ_e/ℏ_q² = q³/(2ℏ_q²) + q⁵(q+1)²/(2(q²+1)²)`. -/
-theorem unit_ratio_split (q : R) (hq : q ≠ 0) (hq1 : q ≠ 1) (hq2 : q ^ 2 + 1 ≠ 0)
-    (h2 : (2 : R) ≠ 0) :
-    tauD3 q (q ^ 3) (r21a q * r21b q * r21a q) / hbarQ q ^ 2 =
-      q ^ 3 / (2 * hbarQ q ^ 2) + q ^ 5 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2) := by
-  letI := invertibleOfNonzero h2
-  have h := unit_ratio_splitR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hq1)) (isUnit_iff_ne_zero.mpr hq2)
-  simp only [Ring.inverse_eq_inv', invOf_eq_inv] at h
-  rw [tauD3_eq_R, r21a_eq_R, r21b_eq_R, hbarQ_eq_R]
-  simp only [div_eq_mul_inv, mul_inv]
+theorem unit_ratio_split (q : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1))
+    (hq2 : IsUnit (q ^ 2 + 1)) (h2 : IsUnit (2 : R)) :
+    tauD3R q (q ^ 3) (r21aR q * r21bR q * r21aR q) * Ring.inverse (hbarQ q ^ 2) =
+      q ^ 3 * Ring.inverse (2 * hbarQ q ^ 2) +
+        q ^ 5 * (q + 1) ^ 2 * Ring.inverse (2 * (q ^ 2 + 1) ^ 2) := by
+  let : Invertible (2 : R) := h2.invertible
+  have h := unit_ratio_splitR q hq hq1 hq2
+  rw [hbarQ_eq_R, Ring.mul_inverse_rev, Ring.mul_inverse_rev]
+  rw [invOf_two_eq h2] at h
   linear_combination h
 
 end FieldForm

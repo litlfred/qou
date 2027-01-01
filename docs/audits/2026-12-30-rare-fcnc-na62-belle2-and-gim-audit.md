@@ -1,5 +1,9 @@
 # Audit & Preregistration: Rare Electroweak Flavor-Changing Decays (`NA62 2024` 5σ $K^+ \to \pi^+\nu\bar\nu$, `KOTO 2024` $K_L \to \pi^0\nu\bar\nu$, `Belle II 2024` $B^+ \to K^+\nu\bar\nu$, & `LHCb/CMS/ATLAS` $B_{s,d} \to \ell^+\ell^-$) + Exact `[CommRing R]` GIM Cancellation & Grossman–Nir Bound
 
+> **Status (2027-01-01):** the `#21750` CKM input used here is *selected*, not derived (owner card
+> 2027-01-01 16:34:16Z, "Label it as selected"; see the status block of
+> `2026-12-30-unimodular-cup-ckm-gmo-heavy-quark-bridge.md`). Results here that use it inherit that label.
+
 - **Date:** 2026-12-30
 - **Branch:** `antigravity/w4-m14-rare-fcnc-na62-belle2-2026-12-30`
 - **Mission:** Rare Electroweak FCNC Collider & Intensity-Frontier Benchmarks Mission 14

@@ -4,13 +4,13 @@ The Bethe–Weizsäcker semi-empirical mass formula (SEMF) requires five fitted 
 
 See [Table 1](#tbl:feynman-qou-comparison-table1-data).
 
-The table pairs each SEMF term with a channel of the Wedderburn formula term by term. The Coulomb row is such a pairing, not a derivation: the determinant channel $\Phi_2$ is not shown to be a Coulomb pair term, and on two nucleon blocks no braid insertion or invariant pair coupling gives one at $n = 6$ (see [the Coulomb-charge definition](#meqou-standard-model:def:coulomb-charge)).
+The table pairs each SEMF term with a channel of the Wedderburn formula term by term. The Coulomb row is such a pairing, not a derivation: the determinant channel $\Phi_2$ is not shown to be a Coulomb pair term, and on two nucleon blocks no braid insertion or invariant pair coupling gives one on all flavour sectors at $n = 6$ (see [the Coulomb-charge definition](#meqou-standard-model:def:coulomb-charge)).
 
 **Comparison**
 
 See [Table 2](#tbl:feynman-qou-comparison-table2-data).
 
-The $\mathfrak{m}_{\mathrm{QOU}}$ column in Table 2 records the evaluation at the auxiliary loop parameter $z_{\mathrm{aux}} = 1/(q^{1/2}+q^{-1/2})$ ($938.910$ MeV for ${}^{1}\mathrm{H}$ and $3734.624$ MeV for ${}^{4}\mathrm{He}$, mean error $0.074\%$), whereas evaluating $\Phi_1$ at the canonical Markov parameter $z = q^{3}/(q^{2}+1)$ yields $935.352$ MeV for ${}^{1}\mathrm{H}$ and $3740.383$ MeV for ${}^{4}\mathrm{He}$, with mean error $0.183\%$ and maximum error $0.321\%$.
+The $\mathfrak{m}_{\mathrm{QOU}}$ column in Table 2 records the evaluation at the auxiliary loop parameter $z_{\mathrm{aux}} = 1/(u + u^{-1})$ ($u > 0$, $u^2 = q$; $938.910$ MeV for ${}^{1}\mathrm{H}$ and $3734.624$ MeV for ${}^{4}\mathrm{He}$, mean error $0.074\%$), whereas evaluating $\Phi_1$ at the canonical Markov parameter $z = q^{3}/(q^{2}+1)$ yields $935.352$ MeV for ${}^{1}\mathrm{H}$ and $3740.383$ MeV for ${}^{4}\mathrm{He}$, with mean error $0.183\%$ and maximum error $0.321\%$.
 
 Across $Z = 1\text{--}20$, the five-parameter SEMF achieves a mean error of $0.023\%$ using eight inputs and five fitted coefficients, while the Wedderburn formula at $z = q^3/(q^2+1)$ achieves $0.183\%$ (about $7.9\times$ the SEMF mean error) using two inputs ($q_0$, $m_e$) and zero fitted parameters.
 

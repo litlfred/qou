@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/lem-feynman-eigenbasis-decomposition",
     "papers/meqou-geometry-and-mass/blocks/prop-convention-d-kills-antisymmetriser",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-hecke-functional",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
     "papers/meqou-geometry-and-mass/blocks/thm-hecke-radical-is-tl-kernel"
   ],
   "cites": [

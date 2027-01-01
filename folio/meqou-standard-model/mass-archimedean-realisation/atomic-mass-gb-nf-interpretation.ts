@@ -3,6 +3,13 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:atomic-mass-gb-nf",
   label: "rem:atomic-mass-gb-nf-interpretation",
+  computation: {
+    engine: "mpmath",
+    script: "computations/rho_k_graded_atomic_mass.py",
+    witness: ["computations/rho-k-graded-atomic-mass.witness.json"],
+    status: "verified",
+    requires: ["numpy", "sympy", "mpmath"],
+  },
   title: "Three equivalent forms, the density factor $\\rho_K$, and Class-A discipline status",
   tags: [
     "mass",

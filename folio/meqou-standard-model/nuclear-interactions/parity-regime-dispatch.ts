@@ -7,7 +7,7 @@ export default remark({
   tags: ["parity", "regime-selection", "q-value", "empirical-comparison"],
   uses: [
     "thm:parity-regime-selection",
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
     "prop:confinement-lp",
     "def:Q-value-transition",
   ],

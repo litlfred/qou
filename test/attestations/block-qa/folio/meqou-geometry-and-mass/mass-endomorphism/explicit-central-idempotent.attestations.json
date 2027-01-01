@@ -135,6 +135,23 @@
           "reviewed_at": "2026-12-11T19:04:12.217Z",
           "md": "58b53d23bbc6"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5ebf38126cd2",
+          "ts": "44c125e5a0f6",
+          "lean": "19774a9d201f",
+          "lean_statement": "e9789c799673"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent: pairwise commutativity of Jucys-Murphy elements qJM, diagonal action by q-content c_T(k;q) on Hoefsmit seminormal weight vectors, and Lagrange central idempotent projector properties.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ],
     "proof-statement-integrity": [

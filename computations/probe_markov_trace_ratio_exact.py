@@ -191,7 +191,7 @@ def _main() -> int:
             f"J_i/J_j == tr_M_i/tr_M_j for all pairs at n={n} (q0, <=1e-25)",
             computed=mp.nstr(worst, 6),
             expected="0",
-            tolerance=float(TOL),
+            tolerance="1e-25",
             source=f"markov_trace_canonical, {len(pair_resids)} ordered pairs",
         )
 

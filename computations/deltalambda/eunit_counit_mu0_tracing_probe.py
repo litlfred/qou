@@ -118,7 +118,7 @@ def main() -> int:
     E_unit_over_mu0 = E_unit / mu0                         # 0.611 (the un-unified gap)
 
     # 5. first-order assessment: the −9% is the missing higher (co)unit order
-    mu0_form_deficit_pct = float(err_mu0_form)
+    mu0_form_deficit_pct = err_mu0_form
     first_order_plausible = abs(mu0_form_deficit_pct) < 15 and abs(mu0_form_deficit_pct) > 3
 
     result = {

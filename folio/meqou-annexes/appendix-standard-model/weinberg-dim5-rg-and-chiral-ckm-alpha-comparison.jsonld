@@ -20,7 +20,9 @@
     "papers/meqou-annexes/blocks/thm-weinberg-rg-and-strange-meson-channel",
     "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3",
     "papers/meqou-annexes/blocks/thm-higgs-plancherel-and-spectral-quartic",
-    "papers/meqou-annexes/blocks/prop-strange-ratio-from-kaon-pion-core"
+    "papers/meqou-annexes/blocks/prop-strange-ratio-from-kaon-pion-core",
+    "papers/meqou-foundations/blocks/prop-cleared-algebraic-ellipse-chain",
+    "papers/meqou-foundations/blocks/prop-cleared-skew-cayley-unitarity"
   ],
   "interprets": "papers/meqou-annexes/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
   "cites": [

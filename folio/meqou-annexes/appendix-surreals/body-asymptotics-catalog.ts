@@ -12,7 +12,7 @@ export default remark({
     "meqou-standard-model:rem:unified-iterative-correction",
     "meqou-standard-model:conj:feynman-classical-limit",
     "meqou-geometry-and-mass:prf:mobius-energy",
-    "def:surreal-blowup-calculus",
+    "meqou-foundations:def:surreal-named-blowup-calculus",
     "rem:calculus-up-to-epsilon",
     "meqou-geometry-and-mass:prop:universal-braid-branching",
     "meqou-standard-model:rem:mass-endomorphism-jet-tower",

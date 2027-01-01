@@ -134,10 +134,9 @@ def _main() -> None:
     # factorisation cplx^2 = cplx * cplx (one exchange per shared electron)
     factor_ok = sp.simplify(cplx ** 2 - cplx * cplx) == 0
 
-    q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q0 = mp.mpf(Q0)
     def ev(e):
-        return (mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 55)), 50))) if HAVE_MP
-                else float(sp.N(e.subs(q, q0))))
+        return mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 55)), 50)))
     cplx0, a0, rho0 = ev(cplx), ev(alpha), ev(rho)
 
     print("=" * 74)

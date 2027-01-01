@@ -15,7 +15,7 @@
   "title": "Proof of the cancellation in the ratio of parent and daughter Markov traces",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-trace-ratio-observable",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "text": "trace-ratio-observable-proof.md",
   "provenance": "authored"

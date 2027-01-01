@@ -64,7 +64,7 @@ This section evaluates the conjectural closed form $2\,L(\beta)\,\|\rho(\beta)\|
 
 For the deuteron representative
 $\beta_{\mathrm{D}} = \sigma_0 \in B_2$:
-$L = 1$, $\|\rho\|_{\mathrm{op}} = |q^{1/2}| \approx 1.0536$
+$L = 1$, $\|\rho\|_{\mathrm{op}} = |u| \approx 1.0536$ (where $u^2 = q$)
 at $q_0 \approx 1.1100$, and
 $\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}}) = z \approx 0.61269$
 (the level-0 Markov trace of the closure of $\sigma_0$, the unknot, at the canonical weight

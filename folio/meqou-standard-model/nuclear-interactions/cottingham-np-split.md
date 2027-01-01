@@ -1,4 +1,4 @@
-Let $R$ be a strictly ordered commutative ring in a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} ([Quantum Observable Universe](#meqou-foundations:def:quantum-observable-universe)), let $u_1, u_2, u_3, \tau, t, r, s, G_E, G_M, Q, \Lambda_D \in R$ satisfy the Pell-hyperbola relation $s^2 - r^2 = 1$ together with $0 < r < s$, $0 < Q$, and $0 < \Lambda_D$, and define the cleared diquark squared-charge quadrupole $Q_{\mathrm{iso}}^{\mathrm{cl}}(u_1, u_2, u_3) := u_1^2 + u_2^2 - 2u_3^2 \in R$:
+Let $R$ be a strictly ordered commutative ring, let $u_1, u_2, u_3, \tau, t, r, s, G_E, G_M, Q, \Lambda_D \in R$ satisfy the Pell-hyperbola relation $s^2 - r^2 = 1$ together with $0 < r < s$, $0 < Q$, and $0 < \Lambda_D$, and define the cleared diquark squared-charge quadrupole $Q_{\mathrm{iso}}^{\mathrm{cl}}(u_1, u_2, u_3) := u_1^2 + u_2^2 - 2u_3^2 \in R$:
 
 1. *Full $S_3$ symmetric-trace cancellation.* Over $R$, the sum of $Q_{\mathrm{iso}}^{\mathrm{cl}}$ across all six permutations of $(u_1, u_2, u_3)$ vanishes identically:
 $$

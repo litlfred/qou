@@ -15,7 +15,7 @@
   "title": "Transcendental period accounting by depth",
   "uses": [
     "papers/meqou-annexes/blocks/rem-transcendental-accounting",
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume"
   ],
   "tags": [
     "extracted-table"

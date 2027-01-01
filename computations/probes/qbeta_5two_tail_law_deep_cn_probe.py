@@ -291,7 +291,7 @@ def _run_main() -> int:
                      source="shared-triangle C_n == profile C52(n), integer "
                             "dict equality at n = 5, 20, 43")
     wb.add_assertion("overlap_with_a62_values",
-                     computed=g2_dev, expected=0.0, tolerance=1e-30,
+                     computed=g2_dev, expected=0.0, tolerance="1e-30",
                      source="T̂_n (n ≤ 43) matches the A6.2 profile-module "
                             "route")
     wb.add_assertion("deep_ranking_reproducible",
@@ -301,7 +301,7 @@ def _run_main() -> int:
     ok = all(a.passed for a in wb.assertions)
 
     wb.add_assertion("plateau_pole_extraction_stable",
-                     computed=pole_stab, expected=0.0, tolerance=0.02,
+                     computed=pole_stab, expected=0.0, tolerance="0.02",
                      source="Aitken plateau c∞ of (−1)^n·T̂_n stable across "
                             "offsets — simple pole at w = −1, residue c∞")
     ok = all(a.passed for a in wb.assertions)
@@ -343,7 +343,13 @@ def _run_main() -> int:
                   f"(stability {mp.nstr(pole_stab, 3)}); θ track "
                   f"{theta_track}. auditOnly.")
                  if ok else "A gate failed — inspect before use."))
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates deep Masbaum C_n q-Borel tail law at proton-pinned "
+            "substrate q0 = q_at(50)"
+        ),
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-tail-law-deep-cn.witness.json")

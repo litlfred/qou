@@ -191,7 +191,7 @@ def main() -> int:
     A_m = alpha_A * candidate_A(_Q_MUON_VALIDATION, q_pole_A)
     delta_A = (A_m - _C3_MUON_EMP_VALIDATION) / _C3_MUON_EMP_VALIDATION
     print(f"  {'A. α/(q-q_pole) [forced match]':<48} "
-          f"{mp.nstr(A_p, 7):<14} {mp.nstr(A_m, 7):<14} {float(delta_A):+.1e}")
+          f"{mp.nstr(A_p, 7):<14} {mp.nstr(A_m, 7):<14} {mp.nstr(delta_A, 3)}")
     distance_q_p_to_pole = _Q_PROTON_VALIDATION - q_pole_A
     print(f"    q_pole = {mp.nstr(q_pole_A, 12)} "
           f"(distance to q_p: {mp.nstr(distance_q_p_to_pole, 4)})")
@@ -217,7 +217,7 @@ def main() -> int:
     dC = (C_m - C_p) / (_Q_MUON_VALIDATION - _Q_PROTON_VALIDATION)
     print(f"  {'C. log(q) [neg control]':<48} "
           f"{mp.nstr(C_p, 7):<14} {mp.nstr(C_m, 7):<14}")
-    print(f"    dF/dq ≈ {float(dC):.3e}  (vs required 4.66e6)")
+    print(f"    dF/dq ≈ {mp.nstr(dC, 4)}  (vs required 4.66e6)")
     results.append({"name": "C_log_q_neg_control",
                     "dF_dq": fmt(dC),
                     "too_rigid": bool(abs(dC) < 1000)})
@@ -233,7 +233,7 @@ def main() -> int:
     print(f"  {'D. Σ cyclotomic partial fractions':<48} "
           f"{mp.nstr(D_p_real, 7):<14} {mp.nstr(D_m_real, 7):<14}")
     print(f"    Im at q_p: {mp.nstr(D_p_imag, 6)}  Im at q_μ: {mp.nstr(D_m_imag, 6)}")
-    print(f"    dF/dq ≈ {float(dD):.3e}  (vs required 4.66e6)")
+    print(f"    dF/dq ≈ {mp.nstr(dD, 4)}  (vs required 4.66e6)")
     print(f"    Im_part vanishes at real q: "
           f"{'✓' if mp.fabs(D_p_imag) < mp.mpf('1e-30') else '✗'}")
     results.append({"name": "D_cyclotomic_partial_fractions",
@@ -248,9 +248,9 @@ def main() -> int:
     print("=" * 78)
     print()
     print(f"  A. Generic pole: BY CONSTRUCTION matches both anchors,")
-    print(f"     but the pole sits at q_pole = {float(q_pole_A):.6f}, which is")
+    print(f"     but the pole sits at q_pole = {mp.nstr(q_pole_A, 7)}, which is")
     print(f"     NOT at a root of unity nor at the classical limit q=1.")
-    print(f"     Distance to q_p: {float(_Q_PROTON_VALIDATION - q_pole_A):.3e}.")
+    print(f"     Distance to q_p: {mp.nstr(_Q_PROTON_VALIDATION - q_pole_A, 4)}.")
     print(f"     CATEGORICAL MEANING: none derived. This is a 2-point")
     print(f"     fit, not a structural identification.")
     print()

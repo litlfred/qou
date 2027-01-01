@@ -22,6 +22,21 @@
         },
         "reviewed_tree": "0548f435ac430614ce8df644b1ea620a0cdb15fb",
         "evidence": "Cold review PASS (Classes A-E, REQ-NPE-1..4, Milnor H1-H8): exact 1-to-1 binder, helper-definition, hypothesis, and 28-conjunct equivalence between anick-koszul-homological-and-cubic-braid-unification.md (Items 1-4) and QOU.GrobnerShirshov.AnickKoszulUnification.anick_koszul_homological_and_cubic_braid_package over [CommRing R] and [Ring A] (0 sorry, 0 custom axioms, 0 [Field]/Matrix binders, 0 particle terms in Volume IB), with complete item-by-item derivations in -proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "e838aee9e574",
+          "ts": "7d4ff36b250c",
+          "lean": "740562589e99"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x78p-dangling-refs-w1-link-only",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Link/ref-only re-attestation (qou-x78p Wave 1): fixed broken relative .md link(s) or unqualified/dangling cross-volume :refterm anchor(s) only; mathematical statement, proof, and Lean theorem unchanged from prior verified PASS."
       }
     ]
   }

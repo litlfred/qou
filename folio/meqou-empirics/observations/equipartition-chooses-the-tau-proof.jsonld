@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-equipartition-chooses-the-tau",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:equipartition-chooses-the-tau",
+  "kind": "proof",
+  "title": "Proof that equipartition chooses the tau",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-equipartition-chooses-the-tau"
+  ],
+  "text": "equipartition-chooses-the-tau-proof.md",
+  "provenance": "authored"
+}

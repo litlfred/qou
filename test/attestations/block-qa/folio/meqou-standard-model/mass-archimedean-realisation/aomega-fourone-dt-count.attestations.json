@@ -58,6 +58,23 @@
         "reviewed_sha": "8003e5ff210f04a1eb305b98b2ca6ba7da483324",
         "evidence": "Diff vs origin/main: only link target conj:im-q-physical-role -> rem:im-q-physical-role (label exists, renamedFrom set). No mathematical change. Statement and two-step proof match QOU.MassTheory.Backing.AomegaFouroneDtCount.aomega_fourone_dt_count: hypothesis hGGM (-2*S(4_1) = sandwich 0 1, cited GGM eq. 59a), ggm_sandwich_qzero computes the A W B W^T C product to -2*S+(0), giving S=3, then stokes_eq_dt and dt_eq_bps transport to dtInvariant = bpsDim = 3. Conditional on StokesDTBPSBridge, as the prose says; the bridge carries no value.",
         "notes": "Re-review after link relabel; prior pass 2026-12-07 (agent:lean-backing-mass-theory). Not compiled."
+      },
+      {
+        "field_hash": {
+          "md": "cd323a1b9d6f",
+          "ts": "072b89405b5f",
+          "lean": "916f71e70358",
+          "lean_statement": "40abfef640a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "voice-branch-jargon": [
@@ -262,6 +279,23 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: aomega-fourone-dt-count.md:18-22 still retains the 60-word sentence stacking five pre-modifiers on 'off-diagonal' ('the Garoufalidis--Gu--Marino eq-(60) q -> 0 off-diagonal of the 4_1 Stokes matrix...')."
+      },
+      {
+        "field_hash": {
+          "md": "cd323a1b9d6f",
+          "ts": "072b89405b5f",
+          "lean": "916f71e70358",
+          "lean_statement": "40abfef640a4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Split the 60-word stacked-modifier sentence ('the Garoufalidis--Gu--Marino eq-(60) q -> 0 off-diagonal...') into two speakable sentences and removed em-dashes.",
+        "notes": "Wave 1 block-QA drain: broke up stacked pre-modifier sentence."
       }
     ]
   }

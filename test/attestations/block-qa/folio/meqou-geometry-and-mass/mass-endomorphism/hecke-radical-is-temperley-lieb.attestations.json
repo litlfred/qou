@@ -42,6 +42,20 @@
         "severity": "major",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/hecke-radical-is-temperley-lieb.md:1 ('does not annihilate... by accident'), :27-30 ('The quotient is not an amputation ... that reads as an ad hoc repair. It is not.'), and :35 ('is not an accidental defect..., it is what...') remain in live .md.",
         "notes": "Cold re-review (qou-vstf Batch 11): structural negation-contrast framing remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "cee7cefa0f2c",
+          "ts": "17e06989645f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Replaced structural negation-contrast framing ('does not annihilate ... by accident', 'The quotient is not an amputation', 'not an accidental defect') with direct affirmative prose."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -79,6 +93,20 @@
         "severity": "major",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/hecke-radical-is-temperley-lieb.md:29-36 retains both setup-then-reframe pivots ('taken on its own that reads as an ad hoc repair. It is not.' and 'Stated the other way: ...').",
         "notes": "Cold re-review (qou-vstf Batch 11): rhetorical setup-then-reframe pivots remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "cee7cefa0f2c",
+          "ts": "17e06989645f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Removed setup-then-reframe rhetorical pivots ('taken on its own that reads as an ad hoc repair. It is not.', 'Stated the other way:') and all prose em-dashes / triple-hyphens."
       }
     ],
     "trap-em-dash": [

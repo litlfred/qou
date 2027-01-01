@@ -536,7 +536,13 @@ def main() -> int:
             source=detail,
         )
 
-    out_path = wb.save()
+    out_path = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates N64 and remaining Wave-2 active N-table closures at "
+            "canonical proton pin q_at"
+        ),
+    })
     print(f"Wrote witness: {out_path}")
     return 0
 

@@ -243,7 +243,7 @@ def _format_channel(
     u95_infl = abs(st_aqp_a["mean"]) + cl95_a * st_aqp_a["se_infl"]
     return {
         "label": label,
-        "n": str(int(float(st_aqp_a["n"].mid().str(10, radius=False)))),
+        "n": str(int(mp.nint(mp.mpf(st_aqp_a["n"].mid().str(15, radius=False))))),
         "dv_kms_mean_24dps": fmt_short(st_dv_a["mean"]),
         "dv_kms_se_infl_24dps": fmt_short(st_dv_a["se_infl"]),
         "dv_z_infl_12dps": fmt_arb(st_dv_a["z_infl"], 12),

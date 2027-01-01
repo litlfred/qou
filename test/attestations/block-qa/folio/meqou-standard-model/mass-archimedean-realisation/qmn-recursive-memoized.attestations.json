@@ -1024,6 +1024,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: qmn-recursive-memoized.md:3,5 still asserts '10\\times speedup' (contradicting .ts title '50\\times speedup') alongside unmeasured 'drastically', 'essential', and 'efficient'."
+      },
+      {
+        "field_hash": {
+          "md": "20527b1737b1",
+          "ts": "b0c19b8acdb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated qmn-recursive-memoized.{md,ts}: removed contradictory unmeasured 10x (.md) vs 50x (.ts title) speedup claims and subjective intensifiers ('drastically', 'essential', 'efficient')."
       }
     ],
     "trap-nonspeakable": [

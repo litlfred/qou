@@ -4,7 +4,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-qed-example",
   title: "Worked example",
-  cites: ["klute2020-mit-8701"],
+  cites: ["klute2020-mit-8701", "codata2022"],
   authorNotes: [
     {
       kind: "status",

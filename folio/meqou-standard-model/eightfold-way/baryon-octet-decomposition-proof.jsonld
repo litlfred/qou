@@ -15,7 +15,7 @@
   "title": "Proof of the baryon octet decomposition and its weight degeneracy",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-baryon-octet-decomposition",
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-eightfold"
+    "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels"
   ],
   "leanRef": "qou:QOU.Eightfold.OctetWeightDegeneracy.octet_degeneracy_only_at_origin",
   "text": "baryon-octet-decomposition-proof.md",

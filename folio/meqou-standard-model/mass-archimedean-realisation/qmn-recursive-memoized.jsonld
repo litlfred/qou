@@ -12,7 +12,7 @@
   ],
   "label": "rem:qmn-recursive-memoized",
   "kind": "remark",
-  "title": "Recursive memoised q-Murnaghan-Nakayama: $50\\times$ speedup + storage reduction for batch character evaluation",
+  "title": "Recursive memoised $q$-Murnaghan--Nakayama rule for batch character evaluation",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-wenzl-qmn-synergy"
   ],

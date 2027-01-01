@@ -25,7 +25,7 @@ export default remark({
     "meqou-foundations:def:reeb-time-loop",
     "prop:fermion-boson-knot-link",
     "prop:closure-winding-weight",
-    "prop:winding-form",
+    "meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form",
     "prop:winding-eigenforms",
     "meqou-foundations:def:fermion-boson-decomposition",
     "meqou-foundations:def:weight-decomposition",

@@ -11,7 +11,7 @@ export default theorem({
     "thm:equatorial-polar-kinetic-and-simplicial-hodge",
     "prop:level-3a-two-row-isobaric-parabola",
     "conj:pauli-ladder-fermi-spacing",
-    "conj:one-nuclear-density",
+    "def:one-nuclear-density",
   ],
   cites: [
     "turaev-viro1992",

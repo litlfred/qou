@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T23:05:58.576047+00:00",
-  "commitSha": "8742a9ea4975ebc98ed406805ea9263f8a65415c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:01.296862+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 13,
   "computation": "f9-discrete-lift-arms-and-f23-nlo-tightening",
   "scriptFile": "f9_discrete_lift_arms_and_f23_nlo_tightening_probe.py",
-  "scriptHash": "87c8ad48abf3",
-  "scriptCommitSha": "8742a9ea4975ebc98ed406805ea9263f8a65415c",
+  "scriptHash": "171d10b21059",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 130,
     "output_dps": 85,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -326,5 +328,8 @@
     "F9_hodge_dual_phase": "RETIRED unconditionally via P=diag(1,-i,1) diagonal quark rephasing + J_CP > 0.",
     "F9_discrete_lift_arms": "Reduced to an honest 1-bit discrete selector between algebraic Bring-coupled arm4 (classical N_c=3, l4=v0) and arm6 (quantum-color [3]_q/3 * v0, separated by 3 q^2(l6-l4) = v(q^2-1)^2 > 0); arm3 is transcendental (ln q0) and arm5 decouples Bring's a_A.",
     "F23_groupB_tightening": "2 genuine zero-fit promotions into Group A (<= 1 sigma, upgrading Group A 12 -> 14): f_+(0) promoted from +4.60/+4.82 sigma to +0.62/+0.84 sigma via O(p^6) EGPR/SVZ at QOU sqrt(s_0), and HQET ratio f_B sqrt(M_B)/(f_D sqrt(M_D)) certified at +0.46 sigma. f_K/f_pi error slashed from -2.25% to [-0.96%, +0.35%] bracketing FLAG 2024, while honestly staying in Group B alongside f_pi, f_D, f_Ds, f_Bs, B_K, rho_D*^2 (fake_retirements = 0)."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates F9 discrete lift arms and F23 NLO tightening observables at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

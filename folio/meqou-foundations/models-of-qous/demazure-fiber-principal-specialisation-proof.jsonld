@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-demazure-fiber-principal-specialisation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:demazure-fiber-principal-specialisation",
+  "kind": "proof",
+  "title": "Proof of prop:demazure-fiber-principal-specialisation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation",
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope"
+  ],
+  "cites": [
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "demazure",
+    "markov-trace",
+    "schur-polynomial",
+    "tableaux"
+  ],
+  "text": "demazure-fiber-principal-specialisation-proof.md",
+  "provenance": "authored"
+}

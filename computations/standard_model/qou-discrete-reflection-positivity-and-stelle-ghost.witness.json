@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T23:31:47.858760+00:00",
-  "commitSha": "ed66b5e847f92ba2197836daa53e5b7ab902cc3b",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:11.972440+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 70,
+  "durationMs": 14,
   "computation": "qou-discrete-reflection-positivity-and-stelle-ghost",
   "scriptFile": "qou_discrete_reflection_positivity_and_stelle_ghost_probe.py",
-  "scriptHash": "71bdcaddcb9c",
-  "scriptCommitSha": "ed66b5e847f92ba2197836daa53e5b7ab902cc3b",
+  "scriptHash": "1382390f1467",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 130,
     "output_dps": 85,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -199,5 +201,8 @@
   "honest_regulator_verdict": {
     "ghost_obstruction_resolved": "Stelle's negative-residue (-1) spin-2 ghost at m_2 = 3.20e18 GeV (and its repulsive pure-Weyl core at r < 1.78e-33 cm) is an algebraic truncation artifact of finite-degree polynomial approximations (P_1(-1)=0, P_2(-1+/-i)=0) to an entire positive-definite cutoff exp(-p^2/Lambda^2). Discrete QOU positive self-adjoint transfer matrices preserve exact Osterwalder-Schrader reflection positivity (C(2t) >= 0, all Kallen-Lehmann weights c_i >= 0) and cap UV dispersion at 0 <= a_0^2 omega^2 <= 4 with zero ghost poles.",
     "remaining_open_problems_honest": "Finite UV lattice regularization does NOT solve the a_0 cosmological constant (120.53 decades at M_Pl, 112.19 at M_GUT, #21878 OPEN) or the a_2 quadratic Higgs hierarchy (32.58 decades at M_Pl, 27.73 at M_GUT), both kept honestly open (fake_retirements = 0)."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates QOU discrete reflection positivity and Stelle-ghost regulator analysis at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

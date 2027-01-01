@@ -7,7 +7,7 @@ and $\mathrm{Im}\,\mathrm{Li}_n(\zeta_K^j)$. Total: $K - 1$ candidate
 generators per depth.
 
 **Step 2 (eliminate wrong-parity via Jonquière).** By
-[General Jonquière Tate-rationality](#prop:jonquiere-cyclotomic-tate-rationality):
+[General Jonquière Tate-rationality](#meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality):
 
 - *$n$ odd:* All $(K - 1)/2$ imaginary parts are Tate-rational
   ($\in \pi^n \mathbb{Q}$) $\to$ collapse to 0 in

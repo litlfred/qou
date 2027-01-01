@@ -37,13 +37,13 @@ Four computational paths to close the $1.55 \times 10^{-3}$ gap are ruled out. T
 | Gram-det Plancherel-character product at $n=3$ | $\kappa \approx 7 \times 10^{-6}$ | Ruled out (need $\sim 1.888$) |
 | q-Plancherel sums on $H_5$ Wedderburn blocks | trivial or astronomical | Ruled out |
 | Scan $\hbar_q^k\cdot[a]_q\cdot[b]_q/([c]_q\cdot[d]_q)$, $a,b,c,d \le 12$ | 0 matches at $10^{-4}$ | Ruled out at this degree |
-| **PSLQ at 100 dps over 54-element basis incl. $\pi, \zeta(3), \log 2$** | **No non-trivial integer relation** | **Decisively ruled out** |
+| **PSLQ at 100 dps over 54-element basis incl. $\pi, \zeta(3), \log 2$** | **No non-trivial integer relation** | **Ruled out in this basis** |
 
 The closest single-term near-match is
 
 $$ F - 1 \;\approx\; \frac{\hbar_q^2}{\pi \cdot [2]_q} $$
 
-at $7.4 \times 10^{-4}$ relative residual. This structure relates to $\mathrm{Vol}(S^3_q) = \pi^2[2]_q$ geometry, but it is not exact. A direct closed-form correction in any natural $q$-arithmetic basis at low degree is impossible.
+at $7.4 \times 10^{-4}$ relative residual. This structure relates to $\mathrm{Vol}(S^3_q) = \pi^2[2]_q$ geometry, but it is not exact. No low-degree closed-form correction exists in the scanned $q$-arithmetic basis.
 
 **Insufficiency of block-diagonal Gram deformations**
 
@@ -54,16 +54,15 @@ A natural ansatz deforms the Gram matrix by a framing correction $\mathcal{A}$ i
 
 Both sub-cases live in the multiplicative $q$-rational family. The 100-dps PSLQ scan over the 54-element basis ruled out this family. Any Gram deformation preserving block-diagonal structure on $V_{(2)} \oplus V_{(1,1)}$ cannot close the gap.
 
-Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form ([additive Bring zero-mode form of $1/\alpha_{EM}$](#conj:em-coupling-bring-zero-mode)) supplies the correction $2/(3\pi) = 2g/(4\pi(g-1))$ at $g=4$ as a summand. The aether pentagon-coherence factors the quantum observable universe mass-formula state sum through a class in the Bloch group $B(\mathbb{C})$. Bloch-Suslin pentagon-uniqueness forces every real-valued archimedean realization to coincide with the Bloch-Wigner dilogarithm $D$. The $\pi$ in $2/(3\pi)$ is the unique archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order $\alpha/(4\pi)$ term to a higher Bloch group $B_n(\mathbb{C})$.
+Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form ([additive Bring zero-mode form of $1/\alpha_{EM}$](#conj:em-coupling-bring-zero-mode)) supplies the correction $2/(3\pi) = 2g/(4\pi(g-1))$ at $g=4$ as a summand. Pentagon coherence of the aether factors the QOU mass-formula state sum through a class in the Bloch group $B(\mathbb{C})$. Bloch--Suslin pentagon uniqueness forces every real-valued archimedean realization to coincide with the Bloch--Wigner dilogarithm $D$, so the $\pi$ in $2/(3\pi)$ appears as an archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order $\alpha/(4\pi)$ term to a higher Bloch group $B_n(\mathbb{C})$.
 
 **Implications**
 
-**The correction is a genuine two-loop effect.**
-The additive photon zero-mode $2/(3\pi)$ has arithmetic weight $1$. It is $b_1/\mathrm{Area}$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. The remaining $\mathcal{O}(\alpha^2)$ correction has arithmetic weight $3$. Its home is $\zeta(3)$. Quantum electrodynamics first requires a two-loop diagram at this rung. Classical categorical or tree-level routes have weight $\le 2$. Conditionally on that conjecture, the parameter-free prediction is complete to $\approx 4\;\mathrm{ppm}$. The finer $\mathcal{O}(\alpha^2)$ correction is a genuine two-loop vacuum-polarisation effect. It is not a categorical-level closed form.
+The additive photon zero-mode $2/(3\pi) = b_1/\mathrm{Area}$ has arithmetic weight $1$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. Conditionally on that conjecture, the parameter-free prediction reaches $\approx 4\;\mathrm{ppm}$. The remaining $\mathcal{O}(\alpha^2)$ correction carries arithmetic weight $3$ (the level of $\zeta(3)$), where QED vacuum polarisation enters at two loops rather than at tree level (weight $\le 2$).
 
 **Promising lead: additive QED-style correction**
 
-An additive form yields a striking numerical match:
+An additive form yields the following numerical comparison:
 
 $$
   \frac{1}{\alpha_{EM}}
@@ -80,7 +79,7 @@ $$
 | Bare $q[9]_q[10]_q$ | 136.823220 | $-1.55 \times 10^{-3}$ |
 | $+ 2/(3\pi)$ | 137.035426 | $-4.2 \times 10^{-6}$ |
 | $+ \alpha/(4\pi)$ | 137.036007 | $+5.7 \times 10^{-8}$ |
-| CODATA 2022 | $137.035999177(21)$ | — |
+| CODATA 2022 | $137.035999177(21)$ | reference |
 
 The first correction is conjectural ([Photon IR zero-mode on Bring's surface](#conj:photon-ir-zero-mode-bring)). The conjecture identifies it with the photon infrared zero-mode on the 2-surface $M_{\text{Bring}}$. The harmonic $1$-form sector $b_1(M_g) = 2g$ normalises by the Gauss–Bonnet area $4\pi(g-1)$:
 

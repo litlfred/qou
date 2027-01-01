@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic",
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
-    "papers/meqou-annexes/blocks/prop-hypercharge-sign-is-bring-orientation"
+    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation"
   ],
   "cites": [
     "references/riera-rodriguez-1992",

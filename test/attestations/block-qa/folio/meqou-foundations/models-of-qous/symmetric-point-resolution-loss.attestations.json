@@ -636,6 +636,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md:23 still repeats 'The classical point is not an impoverished theory but an unresolved one.' after the stratification table."
+      },
+      {
+        "field_hash": {
+          "md": "4c4006d3fece",
+          "ts": "3a031e1820ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Removed redundant closing restatement 'The classical point is not an impoverished theory but an unresolved one.'"
       }
     ],
     "trap-performed-warmth": [

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:33:22.625211+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-01T20:46:56.950926+00:00",
+  "commitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "computation": "alpha-em-pi-origin-adjudication",
   "scriptFile": "alpha_em_pi_origin_adjudication_probe.py",
-  "scriptHash": "0fc3ab4e41a8",
-  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
-  "python": "3.13.18",
+  "scriptHash": "dfcf75883582",
+  "scriptCommitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
+  "python": "3.13.12",
   "parameters": {
     "genus": 4,
     "b1": 8,

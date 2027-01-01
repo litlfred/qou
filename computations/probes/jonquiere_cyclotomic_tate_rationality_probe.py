@@ -36,6 +36,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -47,6 +48,10 @@ from mpmath import (  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mpf(x), 20))
 
 
 def _serialise(obj):
@@ -185,11 +190,11 @@ def main() -> int:
         # `results` still carries the `mpf`s, and the witness took
         # them through `fmt` above.
         print(f"  {r['K']:<2} {r['n']:<2} {r['parity']:<6} "
-              f"{float(r['lhs_real']):<14.10f} "
-              f"{float(r['lhs_imag']):<14.10f} "
-              f"{float(r['residue']):<10.2e}")
+              f"{_d(r['lhs_real']):<14.10f} "
+              f"{_d(r['lhs_imag']):<14.10f} "
+              f"{_d(r['residue']):<10.2e}")
     print()
-    print(f"max residue across (K, n): {float(max_residue):.2e}")
+    print(f"max residue across (K, n): {_d(max_residue):.2e}")
     return 0
 
 

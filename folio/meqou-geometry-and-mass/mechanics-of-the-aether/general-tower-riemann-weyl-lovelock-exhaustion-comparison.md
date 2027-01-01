@@ -1,0 +1,15 @@
+The accompanying dual-engine numerical verification evaluates all $56$ exact curvature, transverse-traceless helicity, and Lovelock Euler-invariant counts from [the Riemann–Weyl–Lovelock component-count theorem](#meqou-foundations:thm:general-tower-riemann-weyl-lovelock-exhaustion) across spatial dimensions $d = 1, \dots, 9$ ($D = d + 1 = 2, \dots, 10$) with no anchor dependence. Every quantity is evaluated independently at $135$-digit ball precision and $130$-digit arbitrary-precision arithmetic, achieving a maximum dual-engine discrepancy of $0.0$ (against a $10^{-95}$ parity tolerance), while symbolic :refterm[polynomial]{#polynomial} verification confirms zero residuals for the cleared decomposition $12(N_{\mathrm{Riem}} - N_{\mathrm{Ric}} - N_{\mathrm{Weyl}}) = 0$, the Weyl–helicity factorization, the $D = 2$ Einstein-trace vanishing, and the $D = 3$ Weyl vanishing.
+
+| $d$ ($D$) | $N_{\mathrm{Riem}}$ | $N_{\mathrm{Ric}}$ | $N_{\mathrm{Weyl}}$ | $n_{\mathrm{TT}}$ | $1 - D/2$ | $N_{\mathrm{Lov}}^{\mathrm{extra}}$ | Curvature / Lovelock regime |
+|---|---:|---:|---:|---:|---:|---:|---|
+| $1$ ($2$) | $1$ | $3$ | $0$ | $0$ | $0.0$ | $0$ | Topological Einstein trace ($G_{\mu\nu} \equiv 0$) |
+| $2$ ($3$) | $6$ | $6$ | $0$ | $0$ | $-0.5$ | $0$ | Locally flat; zero propagating Weyl modes \cite{witten1988gravity} |
+| $3$ ($4$) | $20$ | $10$ | $10$ | $2$ | $-1.0$ | $0$ | Propagating Weyl $+$ zero extra Lovelock terms (satisfies both chosen criteria) |
+| $4$ ($5$) | $50$ | $15$ | $35$ | $5$ | $-1.5$ | $1$ | Dynamical Gauss–Bonnet $E_4$ enters |
+| $5$ ($6$) | $105$ | $21$ | $84$ | $9$ | $-2.0$ | $1$ | Dynamical Gauss–Bonnet $E_4$ enters |
+| $6$ ($7$) | $196$ | $28$ | $168$ | $14$ | $-2.5$ | $2$ | Dynamical $E_4, E_6$ enter |
+| $7$ ($8$) | $336$ | $36$ | $300$ | $20$ | $-3.0$ | $2$ | Dynamical $E_4, E_6$ enter |
+| $8$ ($9$) | $540$ | $45$ | $495$ | $27$ | $-3.5$ | $3$ | Dynamical $E_4, E_6, E_8$ enter |
+| $9$ ($10$) | $825$ | $55$ | $770$ | $35$ | $-4.0$ | $3$ | Dynamical $E_4, E_6, E_8$ enter |
+
+*Continuum boundary and open dynamical gaps.* The algebraic proof in [Foundations](#meqou-foundations:thm:general-tower-riemann-weyl-lovelock-exhaustion) establishes the exact component counts, Weyl propagation threshold \cite{weyl1923}, and Lovelock Euler-invariant counting across all $d \ge 1$. Identifying these algebraic counts with the unique second-order diffeomorphism-invariant gravitational field equations on a smooth Lorentzian four-manifold relies on two classical continuum inputs that are explicitly quarantined outside the formal proof: Lovelock's continuum variational classification of divergence-free second-order metric tensors and the Lanczos / Chern–Gauss–Bonnet theorem that $\int_{M_4} E_4 \sqrt{|g|}\,d^4x$ is a topological invariant. Likewise, deriving the full trace-free Einstein dynamics and the value of Newton's constant from the discrete substrate—beyond the contact-dimension-$3$ trace equation in [the trace field equation proposition](#prop:gravity-trace-equation-dim3)—remains an open dynamical problem.

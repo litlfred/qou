@@ -555,6 +555,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/lepton-number-categorical-properties.md:55,72,82,90 still retains four clause-appending '---' em-dashes ('--- violating conservation clause 3 above', '--- quite apart from sign(0) = 0 != +1')."
+      },
+      {
+        "field_hash": {
+          "md": "c4f671f7a4cd",
+          "ts": "b40a4455696c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Removed all four clause-appending triple-hyphen em-dashes at lines 55, 72, 82, and 90."
       }
     ],
     "trap-triples": [

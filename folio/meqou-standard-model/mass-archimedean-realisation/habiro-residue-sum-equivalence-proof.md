@@ -1,6 +1,6 @@
 The two constructions agree because they are two ways of writing out one rational
 function. The Markov trace of a fixed braid word is an element of $\mathbb{Q}(u)$,
-$u = q^{1/2}$, with a known integer denominator. The Habiro side expands its numerator in
+with $u^2 = q$, and a known integer denominator. The Habiro side expands its numerator in
 the cyclotomic basis $(u;u)_m$; the residue side splits the same function into its
 polynomial part and its principal parts. Both are exact identities of integer polynomials
 after clearing the denominator, so they remain equal after evaluation at any $u_0$ at
@@ -39,7 +39,7 @@ $f_w = u^{-e} C^{-1} \widetilde N$ wherever $u$ and $u^4+1$ are invertible, and
 substituting Step 2 gives the Habiro value. Substituting the decomposition
 $\widetilde N = P\,u^{e} C + A\,C + B\,u^{e}$ instead gives
 $f_w = P + A\,u^{-e} + B\,C^{-1}$, the residue value. Both are identities in any commutative
-ring where $u$ and $u^4+1$ are units, hence at the real number $u_0 = q_0^{1/2} > 0$, where
+ring where $u$ and $u^4+1$ are units, hence at the real number $u_0 > 0$ with $u_0^2 = q_0$, where
 $u_0^4 + 1 > 0$:
 $$
   \frac{\sum_m a_m(u_0)\,(u_0;u_0)_m}{D(u_0)}

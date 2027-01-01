@@ -19,8 +19,8 @@ export default conjecture({
   },
   uses: [
     "conj:gs-residue-at-root-existence",
-    "prop:graded-trace-block-sum",
-    "prop:graded-trace-residue-vanishing",
+    "meqou-foundations:prop:block-energy-graded-markov-trace",
+    "meqou-foundations:prop:graded-trace-additive-cutoff",
   ],
   tags: [
     "gs-filtration",
