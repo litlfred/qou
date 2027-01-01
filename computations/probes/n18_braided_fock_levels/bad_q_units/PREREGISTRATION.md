@@ -15,3 +15,18 @@ Questions fixed before running:
 Decision: if r_n decreases toward 1, no uniform interval argument settles whether a given q avoids Z,
 and the item stays open with that recorded. If r_n is bounded below by some c > 1, the next step is a proof of that bound.
 Sign changes miss even-multiplicity roots; that limitation is recorded with the result.
+
+## Addendum, 2027-01-01 (written before the exact run): exact isolation
+
+The float screen above is not admitted as compute. This addendum repeats Q1 to Q3 exactly.
+
+Method: the numerator N_n(q) in Z[q] of det B_n (odd n) or det(B_n^T B_n) (even n), built over Q(q) as in
+fixed_q_block_det.py; factored over Z (python-flint); each irreducible factor's real roots in (1, oo)
+isolated in rational intervals (sympy Poly.intervals, Vincent-Akritas-Strzebonski), refined to width 1e-6.
+No floating point enters the decision; decimals are printed only as labels of rational intervals.
+
+ Q4. For each odd n reached (target 5..17) and each even n reached (target 4..12): the real roots of N_n in (1, oo),
+     with multiplicity, and the smallest one r_n.
+ Q5. Does the exact r_n agree with the float screen at n = 5..13 (to 1e-5)?
+Decision: if r_n decreases with n (exact), record "Z accumulates toward 1 on the data" and attempt a proof
+that inf Z ∩ (1, oo) = 1; if r_n does not decrease, record the exact lower bound seen and attempt a proof of it.
