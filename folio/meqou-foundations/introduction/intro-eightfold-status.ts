@@ -17,7 +17,7 @@ export default table({
     "meqou-standard-model:chap:eightfold-way",
     "meqou-annexes:app:standard-model",
     "meqou-annexes:prop:neutral-lepton-fixes-charges",
-    "meqou-annexes:prop:fermi-pair-wedge",
+    "prop:exclusion-channel-exterior-square",
     "meqou-annexes:prop:even-strand-generation",
     "meqou-annexes:prop:strand-slot-separates-gen1",
     "meqou-annexes:prop:slot-from-even-shape",

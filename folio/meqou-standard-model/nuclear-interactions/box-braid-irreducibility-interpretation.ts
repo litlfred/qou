@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:box-braid-irreducibility",
+  interprets: "meqou-foundations:prop:positive-full-twist-braid-minimality",
   label: "rem:box-braid-irreducibility-interpretation",
   title: "Box-braid vertex structure and suppression of neutrino decay",
   tags: [
@@ -13,7 +13,7 @@ export default remark({
     "photon",
   ],
   uses: [
-    "prop:box-braid-irreducibility",
+    "meqou-foundations:prop:positive-full-twist-braid-minimality",
     "def:confined-particle",
     "ex:photon-wavefront",
     "rem:force-knot-identification",
