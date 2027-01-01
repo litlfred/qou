@@ -2,7 +2,7 @@
 # qou-qsns
 $schema: bean/1.0.0
 title: 'phi-q-tower-jsj-bridge: Open conjecture for Kashaev per-piece volume identification'
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -31,3 +31,6 @@ No change. The Round 74 note ("JSJ per-piece volume additivity") proves `V1+V2+V
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2027-01-01T16:55:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (epic qou-frv1 drain, Carl 2027-01-01 "drain open conjectures milestones"). Builds on open PR #21415 (5₂ and connected sums), does not duplicate it.
+
+## 2027-01-01T17:30:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Sorted: retired, the conjecture is gone from main.** `phi-q-tower-jsj-bridge` has no block on main: `folio/meqou-foundations/braids-and-knots/phi-q-tower-jsj-bridge.md` no longer exists, and the only mentions are archived (`docs/_archive/orphan-top-level/phi-q-tower-deprecation.md`) and audit JSON. The Φ_q tower is paused (that archive note). The surviving JSJ content is `conj:jsj-decomposition-linearity` (knots-particles-confinement, owner tap 2026-12-27), which is another bean's business. The Round 74 note (V₁+V₂+V₃ additivity for reals) was never the identification. Nothing to prove or refute.

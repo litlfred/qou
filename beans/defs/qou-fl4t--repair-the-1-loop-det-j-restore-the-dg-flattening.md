@@ -2,7 +2,7 @@
 # qou-fl4t
 $schema: bean/1.0.0
 title: 'REPAIR: restore the DG flattening + 1/2 so |det J| is triangulation-invariant, then re-derive the per-cusp factor'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -613,3 +613,6 @@ No change; repair done through the tenth pass. The latest note above points at b
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2027-01-01T16:55:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (epic qou-frv1 drain, Carl 2027-01-01 "drain open conjectures milestones"). Builds on open PR #21415 (5₂ and connected sums), does not duplicate it.
+
+## 2027-01-01T17:30:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Done: the last open item (5) is drained on main.** `computations/whitehead_c_sigma_torsion.py` reads shapes at high precision (bean qou-t0rf; the old `mp.mpc(complex(s))` float64 cap is gone). `computations/probes/borromean_nz_adjoint_torsion.py` is mpmath throughout, with `float(\u2026)` only in print formatting. Items 1–4 were done in the tenth pass (DG flattening and the 1/2 restored; 5₂, 6₂, L5a1, L6a4 collapse to one value; per-cusp factor re-derived: no per-cusp factor, theorem-backed by Garoufalidis–Yoon 2411.03801 and Pandey–Wong 2308.06643). One empirical literal remains, `c0_bor_measured = -1.38281`, as a labelled comparison and not an input.

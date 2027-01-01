@@ -2,7 +2,7 @@
 # qou-2szo
 $schema: bean/1.0.0
 title: 'Conjecture: kashaev_volume_conjecture (2 sorries)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -34,3 +34,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 P5-input: The volume target of KVC for 4_1 and 5_2 becomes unconditional at P5; the asymptotic side is out of library scope. Stays open.
 
 _2027-01-01T16:55:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (epic qou-frv1 drain, Carl 2027-01-01 "drain open conjectures milestones"). Builds on open PR #21415 (5₂ and connected sums), does not duplicate it.
+
+## 2027-01-01T17:30:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Sorted: the sorries are gone; the general conjecture stays a conjecture.** The two-sorry carrier `mass-theory/kashaev-volume-conjecture.lean` was moved to the Recycle Bin on 2026-12-27 (owner card, one definition per name). The only declaration is now `QOU/Transcendental/BraidKnotOctonion/Kashaev.lean`: KVC as the class `VolumeConjecture` (field `kvc_holds`), with no `sorry`, pinned by `kashaevLimit_spec` and the 4₁ and Borromean anchors. Block `conj:kashaev-volume-conjecture` is the general KVC, a real open question, so it stays a conjecture under the 2027-01-01 relabelling rule (#22398). Proved cases on main: 4₁, Borromean. 5₂ and connected sums: open PR #21415. Nothing left on this bean.

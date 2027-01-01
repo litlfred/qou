@@ -2,7 +2,7 @@
 # qou-mo1n
 $schema: bean/1.0.0
 title: 'B3: Andersen-Kashaev/GGM normalization literature check — evidence tier only (parent qou-yh67)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -41,3 +41,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
 
 _2027-01-01T16:55:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (epic qou-frv1 drain, Carl 2027-01-01 "drain open conjectures milestones"). Builds on open PR #21415 (5₂ and connected sums), does not duplicate it.
+
+## 2027-01-01T17:30:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Answered (evidence tier).** Andersen–Kashaev, *A TQFT from quantum Teichmüller theory* (arXiv 1109.6295), Conjecture 1(3): lim_{ħ→0} 2πħ·log|J_{M,K}(ħ, 0)| = −Vol(M∖K), with ħ = (b+b⁻¹)^{−2} (so ħ = b² + O(b⁴)); their Remark 2 notes that the sign is opposite to Kashaev's. AK Theorem 5 proves it for (S³, 4₁) and (S³, 5₂). The second argument x of J(ħ, x) is the meridian deformation. Kashaev/Ohtsuki: (2π/N)·log|⟨K⟩_N| → Vol. So both expand in **V = Vol, not Φ = 2V**, under ħ ↔ 1/N. The bridge constant is c = 1 (modulo the sign convention), with no factor 2. A factor 2 can only enter through a complex-volume potential convention (Vol + i CS versus 2× it); it is not in AK's normalization. This feeds qou-yh67 / OhtsukiNZBridgeScale as evidence only.
