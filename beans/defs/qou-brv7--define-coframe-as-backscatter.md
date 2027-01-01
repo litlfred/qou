@@ -16,3 +16,4 @@ Source of the finding: the ribbon mockups of 2027-01-01 (session 01EucfRmMzrEARL
 
 2027-01-01: before/after drafts written, no paper change: `beans/notes/qou-brv4-brv7-drafts-2027-01-01.md`. No open qou-x2v3 pull request touches def:quark. Waits on the owner.
 For qou-brv7: the paper already names the coaction the frame (def:universal-frame), and N28 uses coframe for the one-forms e^a. Three variants and a question for the owner are in section 2a of the note.
+2027-01-01: proposed wording is in draft PR #22452 (branch claude/brv-quark-coframe-drafts-2027-01-01, head ca45f7d3b7fd), on the owner tap "B Page text too". Not approved.
