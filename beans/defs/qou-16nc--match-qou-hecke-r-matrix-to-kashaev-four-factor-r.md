@@ -2,7 +2,7 @@
 # qou-16nc
 $schema: bean/1.0.0
 title: 'Folding dictionary (a): match the QOU Hecke R-matrix with Kashaev''s four-factor R-matrix through J_N = <K>_N'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -27,3 +27,5 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+_2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (b9cj drain, knot/volume/q-series lane; Carl 2027-01-01 "drain open conjectures milestons"). Settling under the owner relabelling rule of 2027-01-01 (#22398).
