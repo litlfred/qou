@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.BraidsAndKnots.WindingForm.winding_form",
     validation: "leanok",
   },
-  uses: ["prop:closure-winding-weight", "meqou-foundations:def:fermion-boson-decomposition", "meqou-foundations:def:reeb-time-loop", "meqou-foundations:def:reeb-thermal-circle"],
+  uses: ["meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form", "prop:closure-winding-weight", "meqou-foundations:def:fermion-boson-decomposition", "meqou-foundations:def:reeb-time-loop", "meqou-foundations:def:reeb-thermal-circle"],
   proofs: ["prf:winding-form"],
   tags: ["torus-weight", "winding", "closed-braid", "torus-knot"],
   authorNotes: [

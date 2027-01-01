@@ -8,7 +8,7 @@ export default corollary({
     ref: "qou:QOU.Archimedean.gauge_coupling_uniqueness",
     validation: "leanok",
   },
-  uses: ["thm:em-spectral-completeness", "rem:em-spectral-singlet-unit-object"],
+  uses: ["meqou-geometry-and-mass:cor:two-channel-symmetric-vanishing-functional-uniqueness", "thm:em-spectral-completeness", "rem:em-spectral-singlet-unit-object"],
   tags: [
     "uniqueness",
     "gauge-coupling",

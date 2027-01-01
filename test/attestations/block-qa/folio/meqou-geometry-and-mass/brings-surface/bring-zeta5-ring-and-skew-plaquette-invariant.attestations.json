@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/bring-zeta5-ring-and-skew-plaquette-invariant",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/bring-zeta5-ring-and-skew-plaquette-invariant"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4ac53eca62e8",
+          "ts": "a8301f0cf529"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
+        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.EightfoldWay.bring_zeta5_ring_and_357_plaquette_nonzero_jarlskog. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      }
+    ]
+  }
+}

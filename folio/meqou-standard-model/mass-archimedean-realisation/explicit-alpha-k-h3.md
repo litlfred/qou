@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors](#meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors); here we record its Standard Model reading.
+
 *Let $\mathrm{tr}$ be a Markov trace on $H_3(R, q)$ with parameter $z = q^{3}/(q^{2}+1)$, and let $h = q - q^{-1}$. On the representatives $r_0 = \mathbf{1}$, $r_1 = \sigma_1 - \sigma_2$, $r_2 = \sigma_1\sigma_2$, $r_3 = \sigma_1\sigma_2\sigma_1$, the prefactors $\alpha_k = \mathrm{tr}(r_k)$ are*
 
 $$

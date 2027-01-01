@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-sl2-adjoint-symmetric-square-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sl2-adjoint-symmetric-square-decomposition",
+  "kind": "proof",
+  "title": "Proof of prop:sl2-adjoint-symmetric-square-decomposition",
+  "tags": [
+    "sl2-representation",
+    "symmetric-square",
+    "clebsch-gordan"
+  ],
+  "text": "sl2-adjoint-symmetric-square-decomposition-proof.md",
+  "provenance": "authored"
+}

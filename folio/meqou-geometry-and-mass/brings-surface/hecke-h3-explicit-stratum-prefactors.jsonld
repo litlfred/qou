@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-hecke-h3-explicit-stratum-prefactors",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-h3-explicit-stratum-prefactors",
+  "kind": "proposition",
+  "title": "Explicit Markov-trace prefactors $\\alpha_0, \\alpha_1, \\alpha_2, \\alpha_3$ on $H_3(R, q)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hecke-h3-explicit-stratum-prefactors"
+  ],
+  "tags": [
+    "hecke-h3",
+    "markov-trace",
+    "stratum-prefactor"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3",
+  "text": "hecke-h3-explicit-stratum-prefactors.md",
+  "provenance": "authored"
+}

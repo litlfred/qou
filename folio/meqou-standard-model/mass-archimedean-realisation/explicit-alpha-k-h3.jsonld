@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Explicit $\\alpha_k$ at $H_3(R, q)$: closed-form structural prefactors",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hecke-h3-explicit-stratum-prefactors",
     "papers/meqou-standard-model/blocks/prop-spectral-sequence-h3-explicit"
   ],
   "proofs": [

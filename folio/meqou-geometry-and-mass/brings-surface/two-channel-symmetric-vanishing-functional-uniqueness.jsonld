@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:two-channel-symmetric-vanishing-functional-uniqueness",
+  "kind": "corollary",
+  "title": "Uniqueness of linear functionals vanishing on the symmetric channel of a two-idempotent split algebra",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-two-channel-symmetric-vanishing-functional-uniqueness"
+  ],
+  "tags": [
+    "two-strand",
+    "symmetric-channel",
+    "exclusion-channel",
+    "functional-uniqueness"
+  ],
+  "leanRef": "qou:QOU.Archimedean.gauge_coupling_uniqueness",
+  "text": "two-channel-symmetric-vanishing-functional-uniqueness.md",
+  "provenance": "authored"
+}

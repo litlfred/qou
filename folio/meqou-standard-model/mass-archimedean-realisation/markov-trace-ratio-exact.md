@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:braid-jones-ratio-writhe-and-gram-invariance](#meqou-geometry-and-mass:prop:braid-jones-ratio-writhe-and-gram-invariance); here we record its Standard Model reading.
+
 *Let $q > 0$ be real, let $\beta_1, \beta_2 \in B_n$ with $\mathrm{tr}_M(\beta_2) \neq 0$, and for a braid $\beta \in B_n$ write $J_{\beta}(q) = C(n, q)\,(-q^{-3/2})^{-w(\beta)}\,\mathrm{tr}_M(\beta)$ with $C(n, q) = (-q^{1/2} - q^{-1/2})^{n-1}$ and $w(\beta)$ the writhe. Then*
 
 $$

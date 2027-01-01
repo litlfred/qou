@@ -38,6 +38,20 @@
         "reviewed_at": "2026-12-28T07:10:42.864811Z",
         "reviewed_sha": "b68813026dd846d3a210d2620ba032884530f6cc",
         "notes": "Re-read after the time-loop rewording. The Lean statement is unchanged and the numbered claims are the text of the previous passing review; the diff touches only the names of the circle ('time loop' for 'charge circle', weights (0,1) unchanged, in the closing remark)."
+      },
+      {
+        "field_hash": {
+          "md": "eaab4b742938",
+          "ts": "333162568db0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
+        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.BraidsAndKnots.WindingForm.winding_form. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3",
     validation: "leanok",
   },
-  uses: ["prop:spectral-sequence-h3-explicit"],
+  uses: ["meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors", "prop:spectral-sequence-h3-explicit"],
   proofs: ["prf:explicit-alpha-k-h3"],
   tags: [
     "spectral-sequence",

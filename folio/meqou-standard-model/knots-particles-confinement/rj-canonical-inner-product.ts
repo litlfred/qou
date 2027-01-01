@@ -18,7 +18,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-geometry-and-mass:prop:cohomological-embedding",
+    "meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form", "meqou-geometry-and-mass:prop:cohomological-embedding",
   ],
   cites: [
     "rosso-jones1993",

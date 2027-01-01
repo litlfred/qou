@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/oriented-closed-braid-winding-form",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/oriented-closed-braid-winding-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "854ad21de353",
+          "ts": "42f6cbe4a39d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
+        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.BraidsAndKnots.WindingForm.winding_form. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      }
+    ]
+  }
+}

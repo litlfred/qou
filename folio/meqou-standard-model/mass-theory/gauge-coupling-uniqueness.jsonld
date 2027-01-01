@@ -14,6 +14,7 @@
   "kind": "corollary",
   "title": "Uniqueness of the scalar gauge coupling on $A \\otimes A$",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness",
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
     "papers/meqou-standard-model/blocks/rem-em-spectral-singlet-unit-object"
   ],

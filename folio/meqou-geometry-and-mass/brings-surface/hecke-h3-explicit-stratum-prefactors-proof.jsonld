@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hecke-h3-explicit-stratum-prefactors",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-h3-explicit-stratum-prefactors",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-h3-explicit-stratum-prefactors",
+  "tags": [
+    "hecke-h3",
+    "markov-trace",
+    "stratum-prefactor"
+  ],
+  "text": "hecke-h3-explicit-stratum-prefactors-proof.md",
+  "provenance": "authored"
+}

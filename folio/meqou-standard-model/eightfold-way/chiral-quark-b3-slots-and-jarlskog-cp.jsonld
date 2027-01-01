@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Non-commuting three-strand chiral quark half-slots on $V_{(2,1)}$, odd-winding commutator positivity breaking the shared-word determinant-square lock, orthogonal Jarlskog vanishing, and Bring $R[\\zeta_5]$ plaquette holonomy",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-bring-zeta5-ring-and-skew-plaquette-invariant",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
     "papers/meqou-standard-model/blocks/thm-bring-genus-adams-cabling-three-generations"

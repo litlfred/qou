@@ -56,6 +56,21 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Backing theorem: for every cyclic linear functional, tau(s1-s2)=0 and tau(s1s2s1)=h tau(s1s2)+tau(s1) (from Hecke+braid relations); for a Markov trace alpha_0..3 = 1,0,z^2,hz^2+z; with z(q+q^-1)=q^2, alpha_3 (q^2+1)^2 = q^3(q^4+1). Old ref lacked the every-trace claims and the closed form."
+      },
+      {
+        "field_hash": {
+          "md": "7686e1b427dc",
+          "ts": "56c8f28b95bc",
+          "lean": "aef246a95f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
+        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

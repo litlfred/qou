@@ -9,7 +9,7 @@ export default theorem({
   title:
     "Negative rational $j$-invariants of the Klein and Bring elliptic quotients",
   uses: [
-    "thm:bring-genus-adams-cabling-three-generations",
+    "meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants", "thm:bring-genus-adams-cabling-three-generations",
   ],
   cites: [
     "riera-rodriguez-1992",
