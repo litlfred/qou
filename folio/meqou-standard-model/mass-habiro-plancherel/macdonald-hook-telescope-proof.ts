@@ -5,7 +5,7 @@ export default proof({
   title: "Proof of the Macdonald hook-content telescope for $Z_n$",
   uses: [
     "prop:macdonald-hook-telescope",
-    "prop:y-lambda-closed-form-wenzl-bridge",
+    "meqou-foundations:prop:wenzl-markov-trace-weights",
   ],
   cites: ["stanley1999"],
 });

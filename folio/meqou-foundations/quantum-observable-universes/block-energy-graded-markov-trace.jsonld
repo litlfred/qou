@@ -12,7 +12,7 @@
   ],
   "label": "prop:block-energy-graded-markov-trace",
   "kind": "proposition",
-  "title": "Graded Markov trace decomposition by block level over any commutative ring",
+  "title": "The graded Markov trace on the energy blocks",
   "uses": [
     "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
   ],
@@ -20,6 +20,7 @@
     "papers/meqou-foundations/blocks/prf-block-energy-graded-markov-trace"
   ],
   "tags": [
+    "gs-filtration",
     "graded-trace",
     "markov-trace",
     "wedderburn-block",

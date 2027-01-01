@@ -12,7 +12,7 @@
   ],
   "label": "prop:fake-degree-euler-parity",
   "kind": "proposition",
-  "title": "Coinvariant fake-degree Euler characteristic is concentrated in one parity only for $\\lambda = (2, 2)$",
+  "title": "The coinvariant Euler characteristic of $V_\\lambda$ is concentrated only for $(2,2)$",
   "proofs": [
     "papers/meqou-foundations/blocks/prf-fake-degree-euler-parity"
   ],

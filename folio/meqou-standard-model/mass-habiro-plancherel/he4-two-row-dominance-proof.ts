@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:he4-two-row-dominance",
     "def:two-row-stratum",
-    "prop:y-lambda-closed-form-wenzl-bridge",
+    "meqou-foundations:prop:wenzl-markov-trace-weights",
     "prop:macdonald-hook-telescope",
     "meqou-geometry-and-mass:prop:convention-d-kills-antisymmetriser",
   ],

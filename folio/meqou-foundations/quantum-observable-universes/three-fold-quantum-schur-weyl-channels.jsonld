@@ -12,11 +12,12 @@
   ],
   "label": "prop:three-fold-quantum-schur-weyl-channels",
   "kind": "proposition",
-  "title": "Three-fold quantum Schur--Weyl channel dimensions and rank-$3$ exclusion-channel threshold",
+  "title": "Three-fold quantum Schur--Weyl channel dimensions and the rank-$3$ exclusion-channel threshold",
   "uses": [
     "papers/meqou-foundations/blocks/prop-a2-from-three-strands",
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality",
-    "papers/meqou-foundations/blocks/prop-weyl-module-dimension"
+    "papers/meqou-foundations/blocks/prop-weyl-module-dimension",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-three-fold-quantum-schur-weyl-channels"

@@ -2,7 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:volume-form-noetherian-degree-bound",
-  title: "Left Noetherianity of first-derivative quotients of a volume form forces degree at most three",
+  renamedFrom: ["prop:volume-form-degree-bound"],
+  title: "The first derivatives of a volume form bound its degree by three",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree",
     validation: "leanok",

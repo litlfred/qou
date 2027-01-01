@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.LinkCarrier.IsJones.eq_eval: matches commutativity of Jones invariant evaluation with ring homomorphism substitution s for sqrt(t) over any commutative ring."
+      },
+      {
+        "field_hash": {
+          "md": "b7ff4c564fb7",
+          "ts": "afee624aebd8",
+          "lean": "b0d8118a7e08",
+          "lean_statement": "dae46bb9850b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

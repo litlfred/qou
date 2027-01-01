@@ -12,6 +12,16 @@
   ],
   "label": "prf:volume-form-noetherian-degree-bound",
   "kind": "proof",
+  "title": "Proof that the first derivatives of a volume form bound its degree",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-volume-form-noetherian-degree-bound"
+  ],
+  "cites": [
+    "references/berger-marconnet2006",
+    "references/stephenson-zhang1997"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree",
+  "leanVerified": true,
   "text": "volume-form-noetherian-degree-bound-proof.md",
   "provenance": "authored"
 }

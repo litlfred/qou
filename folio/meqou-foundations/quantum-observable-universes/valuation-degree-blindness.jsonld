@@ -12,7 +12,7 @@
   ],
   "label": "rem:valuation-degree-blindness",
   "kind": "remark",
-  "title": "Bottom-degree valuations and total dimensions do not determine graded Euler characteristics",
+  "title": "The a-function gives the degree of $V_\\lambda$ but does not force its concentration",
   "uses": [
     "papers/meqou-foundations/blocks/prop-fake-degree-euler-parity"
   ],
@@ -22,6 +22,7 @@
   "tags": [
     "a-function",
     "fake-degree",
+    "springer-correspondence",
     "limitative"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.jetorder_valuation_cannot_force_single_degree",

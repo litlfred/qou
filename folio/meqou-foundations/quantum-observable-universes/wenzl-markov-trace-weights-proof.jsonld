@@ -12,6 +12,13 @@
   ],
   "label": "prf:wenzl-markov-trace-weights",
   "kind": "proof",
+  "title": "Proof of closed form for Jones--Markov $y_\\lambda$ via Wenzl Schur-element bridge",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MarkovTraceClosedForm.markov_coefficient_iff",
+  "leanVerified": true,
   "text": "wenzl-markov-trace-weights-proof.md",
   "provenance": "authored"
 }

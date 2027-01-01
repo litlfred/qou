@@ -17,4 +17,4 @@ $$
   \;}
 $$
 
-The sum in the denominator of the [closed form for $y_\lambda$](#prop:y-lambda-closed-form-wenzl-bridge) is gone. The cost of one coefficient falls from a sum over all partitions of $n$ to a single $O(n)$ product over the boxes of $\lambda$.
+The sum in the denominator of the [closed form for $y_\lambda$](#meqou-foundations:prop:wenzl-markov-trace-weights) is gone. The cost of one coefficient falls from a sum over all partitions of $n$ to a single $O(n)$ product over the boxes of $\lambda$.

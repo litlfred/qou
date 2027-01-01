@@ -90,6 +90,22 @@
         "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
         "evidence": "sum_dim_hookContent, ocneanuWeight_eq_hookContent, sum_dim_ocneanuWeight in BraidKnotOctonion/HookContentTelescope.lean; markov_coefficient_iff; block .md and -proof.md",
         "notes": "First box: sum_dim_hookContent, same hypotheses (1-Q^h units for 1<=h<=n, any X). Second box: ocneanuWeight_eq_hookContent with markov_coefficient_iff. Same route: box-adding identity at X=Q^r, induction on n, interpolation in X, specialisation from Z[Q,X] localised."
+      },
+      {
+        "field_hash": {
+          "md": "747acc8d57c7",
+          "ts": "c0b0a40fa166",
+          "lean": "958911aeffd2",
+          "lean_statement": "45fb5ba7cb6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

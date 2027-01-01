@@ -12,6 +12,12 @@
   ],
   "label": "prf:fake-degree-euler-parity",
   "kind": "proof",
+  "title": "Proof that the coinvariant Euler characteristic of $V_\\lambda$ is concentrated only for $(2,2)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fake-degree-euler-parity"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated",
+  "leanVerified": true,
   "text": "fake-degree-euler-parity-proof.md",
   "provenance": "authored"
 }

@@ -12,12 +12,13 @@
   ],
   "label": "rem:jones-invariant-base-change",
   "kind": "remark",
-  "title": "Base-change commutativity of the Jones invariant over any commutative ring",
+  "title": "Evaluating the Jones polynomial commutes with computing it",
   "cites": [
     "references/jones1987"
   ],
   "tags": [
     "jones-polynomial",
+    "archimedean-agreement",
     "base-change",
     "ring-first"
   ],

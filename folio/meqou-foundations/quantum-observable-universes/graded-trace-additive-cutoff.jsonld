@@ -12,7 +12,7 @@
   ],
   "label": "prop:graded-trace-additive-cutoff",
   "kind": "proposition",
-  "title": "Vanishing of every additive functional on graded Markov traces above the support level",
+  "title": "Every additive functional on the graded Markov trace stops at the block support level",
   "uses": [
     "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace"
   ],
@@ -20,8 +20,11 @@
     "papers/meqou-foundations/blocks/prf-graded-trace-additive-cutoff"
   ],
   "tags": [
-    "graded-trace",
+    "gs-filtration",
+    "spectral-sequence",
     "finiteness",
+    "graded-trace",
+    "habiro-evaluation",
     "ring-first"
   ],
   "leanRef": "qou:QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero",

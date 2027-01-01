@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-habiro-plancherel/fake-degree-euler-not-concentrated-proof",
-    "path": "folio/meqou-standard-model/mass-habiro-plancherel/fake-degree-euler-not-concentrated-proof"
+    "id": "folio/meqou-foundations/quantum-observable-universes/fake-degree-euler-parity-proof",
+    "path": "folio/meqou-foundations/quantum-observable-universes/fake-degree-euler-parity-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -39,6 +39,34 @@
         },
         "reviewed_tree": "7735ce7fd8dfedf6676cfba8bfba339370a4afab",
         "notes": "Narrative matches FakeDegreeParity.lean / its Lean ref after the qou-8tjd update."
+      },
+      {
+        "field_hash": {
+          "md": "580a56a046ef",
+          "ts": "b12a38e1ba09"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "580a56a046ef",
+          "ts": "b12a38e1ba09"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

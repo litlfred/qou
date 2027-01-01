@@ -10,6 +10,50 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "c25b5e277085",
+          "ts": "5a0919676f72",
+          "lean": "2463e59a141f",
+          "lean_statement": "68d164edd29c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "62e8edf25a0605c4b1ce354ba218fb7edcb98f1d",
+        "evidence": "Fresh reviewer compared statement and narrative proof with derivatives_bound_degree and its cone, 2026-12-29: quantifiers match under k = 1 + m and k = j + m, same chain of left ideals and same three cases; both directions have content. Its five wording corrections were applied before recording."
+      },
+      {
+        "field_hash": {
+          "md": "c86208150059",
+          "ts": "5a0919676f72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "5bf9abaf4937ba26e10c2014984bdf30c231d79f",
+        "evidence": "Fresh reviewer compared the four items and the narrative proof with the four conjuncts of derivatives_bound_degree and its cone, 2026-12-29: quantifiers match, the counting inequality, the reduction to a residue field and the Serre relations check by hand. Its wording corrections were applied before recording."
+      },
+      {
+        "field_hash": {
+          "md": "e1a0a838e754",
+          "ts": "5a0919676f72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: statement, narrative proof and the Lean theorem in lean.ref have the same items."
+      },
+      {
+        "field_hash": {
           "md": "179cbb58aaa2",
           "ts": "0a0fe2afe1ba"
         },
@@ -21,6 +65,68 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree: matches [Nontrivial R] [IsNoetherianRing R] k <= 3 iff for q-antisymmetric volume form, k <= j+2 for distinct-letter forms, k <= 3 for n >= 3, and degree-4 Serre counterexample for n=2."
+      },
+      {
+        "field_hash": {
+          "md": "60c795d07a41",
+          "ts": "d8e6f7cbe53e",
+          "lean": "fa5eb5726f96",
+          "lean_statement": "5e3b1df74466"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c25b5e277085",
+          "ts": "5a0919676f72",
+          "lean": "2463e59a141f",
+          "lean_statement": "68d164edd29c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "62e8edf25a0605c4b1ce354ba218fb7edcb98f1d",
+        "evidence": "Fresh reviewer compared statement and narrative proof with derivatives_bound_degree and its cone, 2026-12-29: quantifiers match under k = 1 + m and k = j + m, same chain of left ideals and same three cases; both directions have content. Its five wording corrections were applied before recording."
+      },
+      {
+        "field_hash": {
+          "md": "c86208150059",
+          "ts": "5a0919676f72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "5bf9abaf4937ba26e10c2014984bdf30c231d79f",
+        "evidence": "Fresh reviewer compared the four items and the narrative proof with the four conjuncts of derivatives_bound_degree and its cone, 2026-12-29: quantifiers match, the counting inequality, the reduction to a residue field and the Serre relations check by hand. Its wording corrections were applied before recording."
+      },
+      {
+        "field_hash": {
+          "md": "e1a0a838e754",
+          "ts": "5a0919676f72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
+        "evidence": "Independent review 2026-12-29: the proof was recomputed step by step; no gap."
       }
     ]
   }

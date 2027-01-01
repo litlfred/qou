@@ -12,6 +12,13 @@
   ],
   "label": "prf:graded-trace-additive-cutoff",
   "kind": "proof",
+  "title": "Proof that every additive functional on the graded Markov trace stops at the block support level",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-graded-trace-additive-cutoff",
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace"
+  ],
+  "leanRef": "qou:QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero",
+  "leanVerified": true,
   "text": "graded-trace-additive-cutoff-proof.md",
   "provenance": "authored"
 }

@@ -12,6 +12,12 @@
   ],
   "label": "prf:block-energy-graded-markov-trace",
   "kind": "proof",
+  "title": "Proof of the graded Markov trace on the energy blocks",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace"
+  ],
+  "leanRef": "qou:QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum",
+  "leanVerified": true,
   "text": "block-energy-graded-markov-trace-proof.md",
   "provenance": "authored"
 }

@@ -16,7 +16,7 @@ export default proposition({
     requires: ["sympy", "mpmath"],
   },
   uses: [
-    "prop:y-lambda-closed-form-wenzl-bridge",
+    "meqou-foundations:prop:wenzl-markov-trace-weights",
   ],
   proofs: ["prf:macdonald-hook-telescope"],
   cites: ["macdonald1995", "stanley1999", "wenzl1988"],

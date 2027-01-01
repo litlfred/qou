@@ -10,6 +10,23 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "e55f5e3e5ba5",
+          "ts": "26c182f7a6eb",
+          "lean": "fd8b65c58aaf",
+          "lean_statement": "8a82cb9c4dbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:58:39.132Z",
+        "reviewed_sha": "7c029c70e0de94dc151c23d5a2cba7c0a8b0a59a",
+        "notes": "Read against QuantumWeight.quantum_weight_multiplicities clause by clause: existence, uniqueness, classification, complete reducibility, weight multiplicities, reflection invariance, tensor rule. The Lean is more general (semisimple types, any field of characteristic 0). It encodes a type-1 module as a weight module (QWt), and the g-module as the case q = 1. Review by the session that wrote the Lean, not an independent one."
+      },
+      {
+        "field_hash": {
           "md": "3e685b328f61",
           "ts": "35cb580b2a11"
         },
@@ -21,6 +38,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QuantumWeight.quantum_weight_multiplicities: matches highest-weight classification, complete reducibility, and classical weight-multiplicity & tensor-product equality for U_q(g) at non-root-of-unity q in char 0."
+      },
+      {
+        "field_hash": {
+          "md": "53fca67bda53",
+          "ts": "c057c1eb98e1",
+          "lean": "646b7d7d2bff",
+          "lean_statement": "6f7372346386"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

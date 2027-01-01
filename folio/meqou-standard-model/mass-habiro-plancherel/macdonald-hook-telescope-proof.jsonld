@@ -15,7 +15,7 @@
   "title": "Proof of the Macdonald hook-content telescope for $Z_n$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-macdonald-hook-telescope",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
   "cites": [
     "references/stanley1999"

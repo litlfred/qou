@@ -12,7 +12,7 @@
   ],
   "label": "prop:wenzl-markov-trace-weights",
   "kind": "proposition",
-  "title": "Closed form for Jones--Markov trace weights $y_\\lambda$ via Wenzl Schur elements",
+  "title": "Closed form for Jones--Markov $y_\\lambda$ via Wenzl Schur-element bridge ($Q = q^2$, $z_{\\mathrm{GL}} = q z$)",
   "uses": [
     "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
   ],
@@ -25,10 +25,14 @@
     "references/chlouveraki2016"
   ],
   "tags": [
-    "markov-trace",
+    "y-lambda",
     "schur-element",
     "wenzl",
+    "orellana",
+    "convention-bridge",
     "closed-form",
+    "q-rational",
+    "principal-specialization",
     "ring-first"
   ],
   "leanRef": "qou:QOU.MassTheory.MarkovTraceClosedForm.markov_coefficient_iff",

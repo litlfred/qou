@@ -12,7 +12,7 @@
   ],
   "label": "prop:volume-form-noetherian-degree-bound",
   "kind": "proposition",
-  "title": "Left Noetherianity of first-derivative quotients of a volume form forces degree at most three",
+  "title": "The first derivatives of a volume form bound its degree by three",
   "proofs": [
     "papers/meqou-foundations/blocks/prf-volume-form-noetherian-degree-bound"
   ],
