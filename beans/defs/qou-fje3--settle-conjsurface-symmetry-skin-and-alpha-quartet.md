@@ -2,7 +2,7 @@
 # qou-fje3
 $schema: bean/1.0.0
 title: 'Settle conj:surface-symmetry-skin-and-alpha-quartet-hypothesis: Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses (conditional)'
-status: todo
+status: in-progress
 type: task
 tags:
     - conjecture
@@ -19,3 +19,5 @@ Tracking bean for the conjecture block conj:surface-symmetry-skin-and-alpha-quar
 ## 2026-12-22 drain lane D3: re-measured on main 7411057e3ee
 
 The conjecture block is live on main, still `conjecture`, with no `provedIn` or `refutedBy`, and no merged PR settles it. Its statement is a modelling identification, not a statement the algebra alone decides, so it stays open; no claim taken.
+
+2027-01-01 18:50Z: claimed by thread "Settle the Coulomb lattice conjectures" to sort under the one-rule ruling of 2027-01-01.
