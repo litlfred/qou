@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The trace mass obeys the skein relation; a mass proportional to volume does not",
   "uses": [
-    "papers/meqou-empirics/blocks/prop-no-skein-mass-relation",
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-volume-no-linear-skein-relation",
     "papers/meqou-standard-model/blocks/rem-skein-decomposition",
     "papers/meqou-foundations/blocks/thm-weight-decomposition-exists",
     "papers/meqou-foundations/blocks/conj-categorical-reeb-exists",

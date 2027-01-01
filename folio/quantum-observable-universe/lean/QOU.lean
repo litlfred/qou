@@ -6623,6 +6623,7 @@ import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.CubicalNeighbourhoods
+import QOU.StandardModel.CubicalTimeLayers
 import MathlibExt.GroupRingLinkModel
 import MathlibExt.LocalWeightAreaBound
 import MathlibExt.NoncommutingAreaBound
@@ -8674,10 +8675,14 @@ import QOU.Transcendental.Confinement.CompactGaugeHaarModel
 import QOU.Transcendental.Confinement.CompactGaugeSlabAreaLaw
 import QOU.Transcendental.Confinement.ConfinementPhases
 import QOU.Transcendental.Confinement.ExpQuadraticBounds
+import QOU.Transcendental.Confinement.ExpQuadraticBoundsOf
 import QOU.Transcendental.Confinement.ExponentialTilt
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
 import QOU.Transcendental.Confinement.HeatBathVarianceLimit
 import QOU.Transcendental.Confinement.KKTMap
+import QOU.Transcendental.Confinement.LayerAverage
+import QOU.Transcendental.Confinement.LayerDecay
+import QOU.Transcendental.Confinement.LayersBound
 import QOU.Transcendental.Confinement.LinkKernelLimit
 import QOU.Transcendental.Confinement.MostowRigidityReal
 import QOU.Transcendental.Confinement.OperatorPositiveTrace
@@ -8716,6 +8721,8 @@ import QOU.Transcendental.Confinement.SU3OverlapSecondMoment
 import QOU.Transcendental.Confinement.SU3Susceptibility
 import QOU.Transcendental.Confinement.SU3SusceptibilityExact
 import QOU.Transcendental.Confinement.SU3SusceptibilityUpper
+import QOU.Transcendental.Confinement.SU3TiltRange
+import QOU.Transcendental.Confinement.SU3TimeLayerAreaLaw
 import QOU.Transcendental.Confinement.SU3TraceBound
 import QOU.Transcendental.Confinement.SU3SlabAreaLaw
 import QOU.Transcendental.Confinement.SU3TraceMoments
@@ -8728,6 +8735,7 @@ import QOU.Transcendental.Confinement.SU3WilsonRatio
 import QOU.Transcendental.Confinement.SecondMomentPositive
 import QOU.Transcendental.Confinement.TorusChargeExact
 import QOU.Transcendental.Confinement.TorusChargeMean
+import QOU.Transcendental.Confinement.TimeLayerAreaLaw
 import QOU.Transcendental.Confinement.WeakChiralityRootLabelReal
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.Transcendental.Confinement.WedderburnCatalanBridge.CatalanDirichletSeriesLeibniz1213
