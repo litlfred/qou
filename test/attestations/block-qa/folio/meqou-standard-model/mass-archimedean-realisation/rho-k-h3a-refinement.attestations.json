@@ -105,6 +105,22 @@
         "reviewed_at": "2026-12-09T23:34:47.554Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "1-to-1 match verified: rho-k-h3a-refinement.lean proves the quotient form (rho_k_h3a_refinement / rho_k_eq_LO_add_div), collapse when Delta_lambda = 0 on the carried partition list Lambda (blockCorrectionSum_eq_zero_of_mem / rho_k_eq_LO_of_mem_partitions), degenerate-anchor vanishing and density freedom (rho_k_refinement_degenerate / refinementConsistent_at_zero_unconstrained), and refutation of universal list quantification (not_rhoKH3ARefinementNaive), matching rho-k-h3a-refinement-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "806fe313da00",
+          "ts": "ddc82b0ffa94",
+          "lean": "c215b5f0e7c5",
+          "lean_statement": "f50376f213c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

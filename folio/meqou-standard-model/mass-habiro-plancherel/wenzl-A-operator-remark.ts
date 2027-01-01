@@ -6,6 +6,6 @@ export default remark({
   interprets: "def:wenzl-A-operator",
   uses: [
     "def:wenzl-A-operator",
-    "prop:lr-coefficient-hecke",
+    "meqou-foundations:prop:hecke-littlewood-richardson-branching",
   ],
 });

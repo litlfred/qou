@@ -13,8 +13,8 @@ export default conjecture({
     "rem:collatz-substrate-and-kummer-clearance",
     "meqou-geometry-and-mass:rem:aether-gm-torsion",
     "meqou-foundations:def:reeb-bundle",
-    "meqou-annexes:prop:q-syracuse-lift",
-    "meqou-annexes:prop:balanced-holonomy-exclusion",
+    "meqou-foundations:prop:q-affine-syracuse-lift",
+    "meqou-foundations:prop:q-affine-balanced-holonomy",
     "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
   ],
   cites: [

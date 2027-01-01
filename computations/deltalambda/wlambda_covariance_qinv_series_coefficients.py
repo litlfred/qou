@@ -20,7 +20,25 @@ No fit; nothing wired. This measures; it proves nothing about the kernel for oth
 import sys
 from pathlib import Path as _Path
 import mpmath as mp
-from math import factorial, comb
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 
 _COMP = _Path(__file__).resolve().parents[1]
 if str(_COMP) not in sys.path:

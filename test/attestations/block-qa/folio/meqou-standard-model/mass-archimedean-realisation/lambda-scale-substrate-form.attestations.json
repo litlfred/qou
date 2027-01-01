@@ -90,6 +90,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "2541f13f0b30",
+          "ts": "db9e3f61de5e",
+          "lean": "fc14136005c3",
+          "lean_statement": "30ab7e3b616d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "voice-scholarly-default": [

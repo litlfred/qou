@@ -443,14 +443,14 @@ def main() -> int:
         "eigenphase_a1_equals_neg_sqrt3_over_12",
         computed=coeffs[1],
         expected=a1_target,
-        tolerance=1e-25,
+        tolerance="1e-25",
         source="Numeric u¹ coefficient matches the exact radical -√3/12.",
     )
     builder.add_assertion(
         "eigenphase_a2_equals_17_32_plus_sqrt3_over_4",
         computed=coeffs[2],
         expected=a2_target,
-        tolerance=1e-25,
+        tolerance="1e-25",
         source="Numeric u² coefficient matches the exact radical 17/32 + √3/4.",
     )
     builder.add_assertion(
@@ -471,7 +471,10 @@ def main() -> int:
                 "leading coefficients in radicals; each agrees with the "
                 "numeric path to < 1e-30."),
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates eigenphase u-Taylor expansion anchored to canonical proton pin Q_50_DIGIT_STR",
+    })
     print("\n  Witness: qbeta-eigenphase-taylor-in-u.witness.json")
     return 0
 
