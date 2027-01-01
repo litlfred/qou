@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T15:44:58.237269+00:00",
-  "commitSha": "1822a14a510cef53a23461019c41b941ab229708",
+  "computedAt": "2027-01-01T19:04:07.830165+00:00",
+  "commitSha": "12e700358ac919b82e2253fe97ed5ea2b1e26e0a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 144,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "baeb97c55593",
-  "scriptCommitSha": "2bddc8363488c85d7d7dca51f20d03a7f209a80a",
+  "scriptHash": "82ce3579b2d3",
+  "scriptCommitSha": "20d542a159a3bc406c060f08f90287a9234c0c9e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -36,7 +36,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -1361,19 +1361,13 @@
         "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 11.6823 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
         "conjectures": [
           {
-            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
-            "md": "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
-            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
-            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
-          },
-          {
             "label": "conj:fcc-discrete-poisson-coulomb",
             "md": "folio/meqou-empirics/observations/fcc-discrete-poisson-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
             "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
           }
         ],
-        "conjecture_missing": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)"
+        "conjecture_missing": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline); the annular blob and Sylvester port reading rem:annular-blob-coulomb-and-sylvester-decay-reading (Lean classes AnnularBlobBorromeanCoulombClass, SylvesterBoundaryDecayClass)"
       },
       "sylvester_blob_qbeta_qalpha": {
         "status": "Conditional",
@@ -1384,18 +1378,13 @@
         "gloss": "no fitted parameter, conditional on SylvesterBoundaryDecayClass, Jackson 0s wavepacket overlap f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction",
         "conjectures": [
           {
-            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
-            "md": "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
-            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
-            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
-          },
-          {
             "label": "conj:watson-fcc-thomson-blob-coulomb",
             "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
-        ]
+        ],
+        "conjecture_missing": "the annular blob and Sylvester port reading rem:annular-blob-coulomb-and-sylvester-decay-reading (Lean classes AnnularBlobBorromeanCoulombClass, SylvesterBoundaryDecayClass)"
       },
       "binding_min_port_budget": {
         "status": "Conditional",

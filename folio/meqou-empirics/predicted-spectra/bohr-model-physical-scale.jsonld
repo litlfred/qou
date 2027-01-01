@@ -15,7 +15,7 @@
   "title": "Hartree energy and Bohr radius under the scale hypotheses",
   "uses": [
     "papers/meqou-empirics/blocks/prop-bohr-model-from-scale-balance",
-    "papers/meqou-empirics/blocks/conj-bohr-model-closure"
+    "papers/meqou-empirics/blocks/rem-bohr-model-closure"
   ],
   "tags": [
     "hydrogen",

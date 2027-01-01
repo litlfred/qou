@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Scaling of $q$, $\\alpha_{\\mathrm{EM}}^{-1}$, and $\\alpha_{\\mathrm{EM}}$ under Hecke algebra automorphisms",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-e-hartree-categorical-derivation"
+    "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation"
   ],
   "tags": [
     "extracted-table"

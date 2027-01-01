@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Candidate $q$-rational prefactors for the molecular Hartree coefficient at $q_0$",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-e-hartree-categorical-derivation"
+    "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation"
   ],
   "tags": [
     "extracted-table"

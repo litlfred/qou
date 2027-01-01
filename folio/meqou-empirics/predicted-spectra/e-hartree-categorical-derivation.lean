@@ -8,7 +8,7 @@ Conjectural categorical derivation of the Hartree energy unit
 `E_h = m_e · c_q² · α_EM²` via `J^1`-vanishing in the molecular
 LP dual.
 
-LaTeX label: `conj:e-hartree-categorical-derivation`
+LaTeX label: `rem:e-hartree-categorical-derivation`
 
 ## Status
 
@@ -32,7 +32,7 @@ not missing proof.
 ## References
 
 - [leitner2026] §Hartree-energy categorical derivation,
-  `conj:e-hartree-categorical-derivation`
+  `rem:e-hartree-categorical-derivation`
 -/
 
 namespace QOU.Archimedean

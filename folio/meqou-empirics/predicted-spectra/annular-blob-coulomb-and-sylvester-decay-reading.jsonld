@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-annular-blob-coulomb-and-sylvester-decay-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:annular-blob-coulomb-and-sylvester-decay-reading",
+  "kind": "remark",
+  "title": "Reading the annular blob and Sylvester identities as the Coulomb holonomy and nuclear port transitions",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-annular-blob-coulomb-and-sylvester-decay",
+    "papers/meqou-standard-model/blocks/def-hadron-half-life"
+  ],
+  "interprets": "papers/meqou-empirics/blocks/prop-annular-blob-coulomb-and-sylvester-decay",
+  "tags": [
+    "annular-blob",
+    "coulomb-holonomy",
+    "sylvester-determinant",
+    "beta-decay",
+    "alpha-decay",
+    "reading"
+  ],
+  "text": "annular-blob-coulomb-and-sylvester-decay-reading.md",
+  "provenance": "authored"
+}

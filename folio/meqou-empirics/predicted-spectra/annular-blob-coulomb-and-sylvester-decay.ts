@@ -1,13 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:annular-blob-coulomb-and-sylvester-decay",
+export default proposition({
+  label: "prop:annular-blob-coulomb-and-sylvester-decay",
+  renamedFrom: ["conj:annular-blob-coulomb-and-sylvester-decay"],
   title:
-    "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization",
-  conjectureKind: "formal",
+    "Annular blob reduction, twelve-neighbour Poisson relation and Sylvester rank-$r$ determinant factorization",
   lean: {
-    ref: "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
-    validation: "validated",
+    ref: "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_rank_r_transition_ratio",
+    validation: "not_checked",
   },
   uses: [
     "rem:skein-coulomb-enhancement",
@@ -30,9 +30,13 @@ export default conjecture({
     "sylvester-determinant",
     "beta-decay",
     "alpha-decay",
-    "conditional-on-class",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Owner card tap 2027-01-01 18:37Z, verbatim option \"Apply all, one PR per group\" on \"Apply the verdicts for the Habiro-Plancherel, surreal and predicted-spectra conjectures?\" (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMTYxy6EDPi1j9JpaMqRgHPy), under the one rule of 2027-01-01 (ruling PR #22398): a proved fact plus a reading becomes a proposition with the reading in a remark. Was conj:annular-blob-coulomb-and-sylvester-decay. The proposition keeps the commutative-ring identities, all proved in QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean; the lattice spacing, the Coulomb potential with alpha_EM(q_0), the Watson value, the A = 3 holonomy identification and the nuclear-transition names moved to rem:annular-blob-coulomb-and-sylvester-decay-reading. The former lean.ref was the hypothesis class SylvesterBoundaryDecayClass (a reading), now named in the remark. Pre-edit text in fsh-guts retired-text/predicted-spectra-relabels-2027-01-01.",
+    },
     {
       kind: "status",
       date: "2026-12-02",

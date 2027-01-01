@@ -260,7 +260,7 @@ theorem h_sq_vacuum : (q δ - qinv δ) ^ 2 = ι δ (δ ^ 4 - 4 * δ ^ 2) := by
   rw [e, q_add_qinv, q_mul_qinv]
   simp only [map_sub, map_pow, map_mul, map_ofNat]; ring
 
-/-! ### The open Coulomb gap (item 4 of `conj:bohr-model-closure`, bean qou-okca)
+/-! ### The open Coulomb gap (former item 4 of `rem:bohr-model-closure`, a conjecture until 2027-01-01; bean qou-okca)
 
 Tracked as a named statement with no proof.  The Coulomb coefficient `κ` of the scale balance is
 an element of the aether ring, and `ħ c` a scalar of the vacuum ring; the gap is that the aether

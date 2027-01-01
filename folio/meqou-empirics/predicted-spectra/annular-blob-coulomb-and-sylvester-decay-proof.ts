@@ -2,13 +2,13 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:annular-blob-coulomb-and-sylvester-decay",
-  of: "conj:annular-blob-coulomb-and-sylvester-decay",
+  of: "prop:annular-blob-coulomb-and-sylvester-decay",
   title:
     "Commutative-ring derivation of the discrete Poisson, annular blob, and Sylvester determinant identities",
-  uses: ["conj:annular-blob-coulomb-and-sylvester-decay"],
+  uses: ["prop:annular-blob-coulomb-and-sylvester-decay"],
   lean: {
-    ref: "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_boundary_decay_factorization",
-    validation: "validated",
+    ref: "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_rank_r_transition_ratio",
+    validation: "not_checked",
   },
   computation: {
     engine: "mpmath",

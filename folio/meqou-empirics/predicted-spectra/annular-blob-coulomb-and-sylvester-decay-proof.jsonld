@@ -14,9 +14,9 @@
   "kind": "proof",
   "title": "Commutative-ring derivation of the discrete Poisson, annular blob, and Sylvester determinant identities",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-annular-blob-coulomb-and-sylvester-decay"
+    "papers/meqou-empirics/blocks/prop-annular-blob-coulomb-and-sylvester-decay"
   ],
-  "leanRef": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_boundary_decay_factorization",
+  "leanRef": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.sylvester_rank_r_transition_ratio",
   "text": "annular-blob-coulomb-and-sylvester-decay-proof.md",
   "provenance": "authored"
 }

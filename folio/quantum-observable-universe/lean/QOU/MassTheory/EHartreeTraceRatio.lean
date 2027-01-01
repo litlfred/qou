@@ -5,7 +5,7 @@ import BraidKnotOctonion.TorusKnotGenusFourUnique
 /-!
 # QOU.Archimedean.EHartreeTraceRatio
 
-**Round-20 algebraic core of `conj:e-hartree-categorical-derivation`.**
+**Round-20 algebraic core of `rem:e-hartree-categorical-derivation`.**
 
 Round 19 (`e_hartree_round19_dressed_scalar_block.py`) computed the dressed
 scalar `(2,2)`-block character at K-shell dressing `m = 5`:
@@ -120,7 +120,7 @@ theorem trace_ratio_eq_C_mul_alpha_sq
 /-- **Round-20 ↔ Hartree-class wiring (conditional on the q-dimension bridge).**
 
 The `EHartreeCategoricalDerivation` class (sibling block
-`conj:e-hartree-categorical-derivation`) posits
+`rem:e-hartree-categorical-derivation`) posits
 `E_h = c₂ · m_e · c_q² · α²`.  Round 20 identifies the candidate
 coefficient `c₂ = C(q) = h·(q²+q⁻²)²` (the dressed `(2,2)` trace-ratio
 coefficient).  The identification `c₂ = C(q)` is **the open q-dimension-layer

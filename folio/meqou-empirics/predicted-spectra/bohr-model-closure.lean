@@ -5,11 +5,12 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 
 /-!
-# Closure of the Bohr model (`conj:bohr-model-closure`)
+# Closure of the Bohr model (`rem:bohr-model-closure`)
 
-Draft conjecture carrier for owner review (bean qou-prop3b).
+Hypothesis carrier for the remark (bean qou-prop3b); the block was a conjecture until 2027-01-01.
 
-The class states hypotheses (2)–(4) of the conjecture on GIVEN real
+The class states items (2)–(3) of the remark, and the Coulomb coefficient
+`κ = α ħ c` (the former item (4), retired from the page), as hypotheses on GIVEN real
 constants: the kinetic coefficient is `τ n²`, the kinetic scale is
 `2 mₑ τ = ħ²`, and the Coulomb coefficient is `α ħ c` with
 `α = 1/(q [9]_q [10]_q)`. Hypothesis (1), that the kinetic term is the
@@ -30,8 +31,8 @@ noncomputable def qIntSym (q : ℝ) (n : ℕ) : ℝ :=
 /-- The scale balance `ℰ(s) = K/s² − κ/s`. -/
 noncomputable def bohrEnergy (K κ s : ℝ) : ℝ := K / s ^ 2 - κ / s
 
-/-- **Conjecture carrier** for `conj:bohr-model-closure`. -/
--- Ref: [leitner2026] conj:bohr-model-closure
+/-- **Carrier** for `rem:bohr-model-closure`. -/
+-- Ref: [leitner2026] rem:bohr-model-closure
 class BohrModelClosure (q ħ mₑ c α τ κ : ℝ) (K : ℕ → ℝ) : Prop where
   hbar_pos : 0 < ħ
   me_pos : 0 < mₑ
@@ -42,7 +43,7 @@ class BohrModelClosure (q ħ mₑ c α τ κ : ℝ) (K : ℕ → ℝ) : Prop whe
   kinetic_scale : 2 * mₑ * τ = ħ ^ 2
   coulomb : κ = α * ħ * c
 
-/-- Under the conjecture, the energy at the radius `rₙ = 2Kₙ/κ` is the
+/-- Under these hypotheses, the energy at the radius `rₙ = 2Kₙ/κ` is the
     hydrogen level `−α² mₑ c² / (2n²)`. -/
 theorem BohrModelClosure.level (q ħ mₑ c α τ κ : ℝ) (K : ℕ → ℝ)
     [h : BohrModelClosure q ħ mₑ c α τ κ K] (n : ℕ) (hn : 1 ≤ n) :

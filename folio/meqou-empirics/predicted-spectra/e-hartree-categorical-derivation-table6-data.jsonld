@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Alignment of $H_4(q)$ Wedderburn blocks $\\lambda \\vdash 4$ with force-carrier torus knots",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-e-hartree-categorical-derivation"
+    "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation"
   ],
   "tags": [
     "extracted-table"

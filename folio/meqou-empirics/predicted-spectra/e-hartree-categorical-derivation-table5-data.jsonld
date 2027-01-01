@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Quantum dimensions $\\dim_q(V_\\lambda)$ of the three-strand Schur–Weyl modules",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-e-hartree-categorical-derivation"
+    "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation"
   ],
   "tags": [
     "extracted-table"

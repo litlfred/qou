@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
- * Conjecture: the Hartree-energy scaling
+ * Remark (reading; a conjecture until 2027-01-01, owner's one rule): the Hartree-energy scaling
  * $E_h = m_e c_q^2 \alpha_{EM}^2$ used as input in the molecular
  * binding LP/SDP framework should arise from QOU/Hecke structure
  * rather than being an empirical conversion factor.
@@ -27,14 +27,11 @@ import { conjecture } from "../../schema/builders";
  * coefficient $c_2$ conjecturally inside
  * $R = \mathbb{Z}[q^{\pm 1/2}, (q-q^{-1})^{-1}]$.
  */
-export default conjecture({
-  label: "conj:e-hartree-categorical-derivation",
+export default remark({
+  label: "rem:e-hartree-categorical-derivation",
+  renamedFrom: ["conj:e-hartree-categorical-derivation"],
   title:
-    "Conjectured categorical derivation of $E_h = m_e c_q^2 \\alpha_{EM}^2$ via $J^1$-vanishing in the molecular LP dual",
-  lean: {
-    ref: "qou:QOU.Archimedean.EHartreeCategoricalDerivation",
-    validation: "not_checked",
-  },
+    "Reading $E_h = m_e c_q^2 \\alpha_{EM}^2$ as a categorical trace ratio via $J^1$-vanishing in the molecular LP dual",
   uses: ["meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank", 
     "meqou-standard-model:prop:em-coupling-projection",
     "prop:alpha-em-shift-multiplicative-chain",
@@ -63,9 +60,14 @@ export default conjecture({
     "j1-vanishing",
     "open-problem",
     "derivation-roadmap",
-    "conjecture",
+    "reading",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Owner card tap 2027-01-01 18:37Z, verbatim option \"Apply all, one PR per group\" on \"Apply the verdicts for the Habiro-Plancherel, surreal and predicted-spectra conjectures?\" (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMTYxy6EDPi1j9JpaMqRgHPy), under the one rule of 2027-01-01 (ruling PR #22398): a physical reading or undefined statement becomes a remark marked as a reading. Was conj:e-hartree-categorical-derivation. The dressed character chi^dressed_(2,2) and the coefficient C(q) are not defined objects, and the identity is matched to an empirical scale, so there is no statement to prove. The vacuous Lean ref (QOU.Archimedean.EHartreeCategoricalDerivation: every field 0, two defs return True) is dropped from the block; the sibling .lean file stays. Pre-edit text in fsh-guts retired-text/predicted-spectra-relabels-2027-01-01.",
+    },
     {
       kind: "status",
       date: "2026-12-07",

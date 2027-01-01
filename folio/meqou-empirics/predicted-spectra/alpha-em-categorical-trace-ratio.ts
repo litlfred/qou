@@ -25,7 +25,7 @@ import { proposition } from "../../schema/builders";
  *
  * Combined with conj:force-carrier-intertwining-correspondence, this
  * provides the post-round-18 closure path for
- * conj:e-hartree-categorical-derivation.
+ * rem:e-hartree-categorical-derivation.
  */
 export default proposition({
   label: "prop:alpha-em-categorical-trace-ratio",

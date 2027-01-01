@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/prop-dirac-coulomb-large-component",
     "papers/meqou-empirics/blocks/cor-bohr-model-physical-scale",
-    "papers/meqou-empirics/blocks/conj-bohr-model-closure",
+    "papers/meqou-empirics/blocks/rem-bohr-model-closure",
     "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
     "papers/meqou-foundations/blocks/cor-vacuum-ring",
     "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
