@@ -106,8 +106,8 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "reads no value of q0: exact Kratzer rational/algebraic anharmonicity ratios against NIST constants",
   "engine": "python",
-  "computedAt": "2026-12-22T18:56:32.871901+00:00",
+  "computedAt": "2027-01-01T23:23:45.019207+00:00",
   "scriptFile": "kratzer_zf3c.py",
-  "scriptHash": "557fbc9fa1cf",
-  "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+  "scriptHash": "6bdbc63f8278",
+  "commitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a"
 }
