@@ -30,3 +30,5 @@ Library modules in topic `QOU.MassTheory` with no block in the paper: 621 need a
 - 2027-01-01, group 8: PR 22679 open and ready, on top of group 7: one result (prop:traces-see-the-borromean-word-at-fourth-order), 46 labels. A page on additivity and volume was dropped, because prop:muon-law-and-its-unit has it. About 238 modules are left, mostly "...Bridge", muon, proton, cable and colour-strand files that belong to other threads.
 
 - 2027-01-01: groups 5 to 8 merged. Group 9 = PR 22690: 1 result (prop:no-five-term-relation-over-eisenstein-integers), 72 internal labels. 158 modules left.
+
+- 2027-01-01: group 9 (PR 22690) merged. Group 10 = PR 22699: 1 result (prop:multiplicative-families-of-shapes), 172 internal labels. 7 recent files are left to the threads that wrote them (charge forms, diagram Bloch classes). Close this bean when 22699 merges.
