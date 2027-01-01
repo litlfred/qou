@@ -1,6 +1,6 @@
 # The pieces, for V, W and L
 
-January 1, 2027. Part A is the new chapter of Volume II. Part B says which existing text it can shorten. Items 1 to 3 of Part B are not done. Items 4 and 5 are done. Part C says which selected choices each piece touches. Links with no volume name point to Volume II.
+January 1, 2027. Part A is the new chapter of Volume II. Part B says which existing text it can shorten. Item 3 of Part B is not done. The others are done. Part C says which selected choices each piece touches. Links with no volume name point to Volume II.
 
 ## A. The text
 
@@ -8,8 +8,8 @@ The text is now the chapter `folio/meqou-standard-model/sm-pieces/`. Section num
 
 ## B. What this shortens in Volume II
 
-1. **Carriers.** The count "pair $= 1 +$ carrier" is explained in five places: [forces](#prose:sm-fc-forces), [weak carriers](#prose:sm-wk-carriers), [colour](#prose:sm-qcd-colour), [gluon](#def:gluon) and [the octet](#prop:meson-octet-decomposition). Section 7 can hold it once. The gluon page keeps the part that is special: the vertex and its uniqueness.
-2. **The octet.** Its items 1 and 3 already hold for every number of states $n$, as its own scope note says. They can be stated once for $n$, with $n = 3$ as the example. Two more pages in the same chapter are general in the same way: [the neutral combinations](#prop:singlet-criterion) and [two strands with $n$ colours](#prop:strand-pair-submodules).
+1. **Carriers.** The count "pair $= 1 +$ carrier" is explained in five places: [forces](#prose:sm-fc-forces), [weak carriers](#prose:sm-wk-carriers), [colour](#prose:sm-qcd-colour), [gluon](#def:gluon) and [the octet](#prop:meson-octet-decomposition). Done: [forces](#prose:sm-fc-forces), the first of the guides, explains it, and the guides to colour and the weak force link there. The gluon page keeps its own formula, because it is a definition and comes earlier.
+2. **The octet.** Its items 1 and 3 already hold for every number of states $n$, as its own scope note says. Done: it is stated for $n$, in the text and in Lean, with $n = 3$ as the example. Two more pages in the same chapter were already stated for $n$: [the neutral combinations](#prop:singlet-criterion) and [two strands with $n$ colours](#prop:strand-pair-submodules).
 3. **The grid.** [The states](#prose:sm-og-states) and [the charges](#prose:sm-og-hypercharge) of one generation follow from sections 4 and 8.
 4. **Measured values.** In the three guides to light, colour and the weak force, about 1,970 of 4,840 words are comparisons with experiment or predictions. They break up the explanation. Done: they are now the chapter [Standard Model Comparisons](#meqou-empirics:chap:standard-model-comparisons) of Volume III.
 5. **Five places that no longer agree with the axioms.**
