@@ -15,7 +15,7 @@
   "title": "The $q$-dilogarithm pentagon as the monoidal associator axiom",
   "uses": [
     "papers/meqou-foundations/blocks/def-q-dilogarithm",
-    "papers/meqou-foundations/blocks/conj-dilog-pentagon-is-associator",
+    "papers/meqou-foundations/blocks/rem-dilog-pentagon-is-associator",
     "papers/meqou-foundations/blocks/prop-five-term-not-rank-one"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-q-dilogarithm",
