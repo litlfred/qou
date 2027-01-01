@@ -354,7 +354,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/proton-twelve-koszul-augmentation-bridge.witness.json", "§2e, §3.6a, §4 (coupled (V,W) Koszul bicomplex derivation of subtractive -12, (1-p)^2 cancellation, q_0-independence, & r_W in {0,3} uniqueness leaving ProtonKoszulAugmentationPremise, selected = none, conditional)"),
     ("computations/standard_model/su3-goldstone-cloud-and-f31-unit-weight-bridge.witness.json", "§2e, §3.6a, §4 (SU(6)xSU(3) Goldstone baryon cloud & F31 functorial unit-weight bridge w = 1, selected = none, conditional)"),
     ("computations/standard_model/discrete-fcc-koszul-1u-quenching-d0g4-and-pure-beta-closure.witness.json", "§3.4a, §4 (bag-free, VMD-free, Cloudy-Bag-free discrete beta closure & triple-identity FCC-bond / Jones-Wenzl 1u and GT quenching, selected = none, conditional)"),
-    ("computations/standard_model/proton12-and-muon-unconditional-closure.witness.json", "§2, §3.1a, §3.6a, §4 (Gauss-law ChargeConservation discharge of proton -12 & Route-III S-modular Dedekind-eta muon closure +0.413 ppb / +0.0171 sigma, 511.5x collapse, refuting Route-II Type-B at +518.55 sigma on Form-C 1/alpha, selected = none, conditional)"),
+    ("computations/standard_model/proton12-and-muon-unconditional-closure.witness.json", "§2, §3.1a, §3.6a, §4 (Gauss-law ChargeConservation discharge of proton -12 & assumed, unproved Dedekind-eta muon correction +0.413 ppb / +0.0171 sigma, obstructing Route-II Type-B at +518.55 sigma on Form-C 1/alpha, selected = none, conditional)"),
     ("computations/chemistry/molecular-h2s-lvap-vsepr-closure.witness.json", "§1c, §2, §3.3b, §4 (Derived T_d CH4 & D_inf_h CO2 exact vector-sum angles, Conditional Row-3 Schur l=1 Koszul H2S = 92.412 deg +0.328%, & pure-QOU zero-fit Wedderburn-Coulson-Bent L_vap(H2O) = 40.4791 kJ/mol -0.438%, 0 empirical E_OH, selected = none)"),
     ("computations/standard_model/flavor-vub-vus-mkmpi-and-twostage-mb-closure.witness.json", "§2, §3.1a, §3.4a, §4 (ribbon-framed 4-loop QCD CKM |V_ub| = 0.003737 +0.053 sigma & |V_us| = 0.22533 +0.46 sigma, two-stage Sweedler 4-loop m_b = 4.1758 GeV -1.03 sigma, & charged-meson strong core + 63.4 sigma FLAG Dashen threshold, selected = none, conditional)"),
     ("computations/standard_model/neutrino-seesaw-2loop-threshold-rg-koide-discharge.witness.json", "§2, §3.1a, §4 (KoideBalance discharge from OpenStrandTraceUniqueness & Wave-5 N_H=2 2-loop 3-threshold seesaw m_3 = 52.82 meV +5.36% vs NuFIT 6.0, sum m_nu = 61.87 meV clearing DESI <72 meV, selected = none, conditional)"),
@@ -708,7 +708,7 @@ def _within(pull_cell: str, rel_cell: str) -> str:
 
 
 _KEY_ROWS = [  # (table, first-cell prefix, label)
-    ("Table 3.1a", "Route-III $S$-modular Dedekind-$\\eta$ screened muon", "Muon mass $m_\\mu$ (Route-III $S$-modular Dedekind-$\\eta$)"),
+    ("Table 3.1a", "Muon $m_\\mu$", "Muon mass $m_\\mu$"),
     ("Table 3.1a", "Tau/electron", "Tau-to-electron mass ratio"),
     ("Table 3.1a", "Two-sector Pathway A1 split", "Neutron − proton mass difference (Pathway A1)"),
     ("Table 3.1a", "Higgs boson mass $m_H$ (custodial", "Higgs boson mass $m_H$ (custodial Bring–Goldstone)"),
@@ -2943,20 +2943,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     elem_rows = [
         _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input $\\mathrm{Cal}_e$", rid="m_e"),
-        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (treated as a calibration cross-check) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
+        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + ": the muon relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ is a choice of the model, and the proton identity fixes $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
         (
-            f"| Route-III $S$-modular Dedekind-$\\eta$ screened muon $m_\\mu$ | `{_fmt_mev_11sig(_m(_p12m_r3['m_mu_screened_MeV_85dps']))} MeV` | "
+            f"| Muon $m_\\mu$ with an assumed $\\eta$ correction (unproved) | `{_fmt_mev_11sig(_m(_p12m_r3['m_mu_screened_MeV_85dps']))} MeV` | "
             f"`{_fmt_mev_11sig(mmu_tb_exp)} ± {_fmt_sci(mmu_tb_sexp, 2)} MeV` | "
             f"`{_fmt_sci(_m(obs['m_mu_MeV']['sigma_pred']), 3)} MeV` | `{_fmt_rel_human(_m(_p12m_r3['rel_residual_vs_CODATA2022_ppb']) / TEN_9)}` | "
             f"`{_fmt_ppq(_m(_p12m_r3['rel_residual_vs_CODATA2022_ppb']) / TEN_9)}` | "
             f"**`{_fmt_fixed(_m(_p12m_r3['pull_MeV_sigma']), 4, signed=True)}σ`** | No | "
-            f"{_st('m_mu_eta_screened')}: `QOU.MassTheory.ProtonTwelveAndMuonUnconditionalClosureBridge` "
-            f"([witness](computations/standard_model/proton12-and-muon-unconditional-closure.witness.json)): "
-            f"decoupled Route-III $S$-modular Dedekind-$\\eta$ Koszul screening ($E_\\hbar = {_fmt_fixed(_m(_p12m_r3['E_hbar_ppb']), 3)}\\;\\mathrm{{ppb}}$, exact $S$-duality residual `0e-135`) "
-            f"keeps $c = 12$ (discharged from Gauss-law `ChargeConservation`), $q_0$, and Form-C $1/\\alpha$ (`{_fmt_fixed(_m(_p12m_r3['FormC_alpha_inv_base_sigma']), 3, signed=True)}σ`) strictly fixed "
-            f"while collapsing bare proton-pinned $+211.21\\;\\mathrm{{ppb}}$ (`9.70σ`) by **`{_fmt_fixed(_m(_p12m_r3['gap_collapse_factor']), 1)}x`** to "
-            f"**`{_fmt_fixed(_m(_p12m_r3['rel_residual_vs_CODATA2022_ppb']), 3, signed=True)} ppb`** (**`{_fmt_fixed(_m(_p12m_r3['pull_MeV_sigma']), 4, signed=True)}σ`** MeV; `{_fmt_fixed(_m(_p12m_r3['pull_ratio_sigma']), 4, signed=True)}σ` ratio), "
-            f"superseding Route-II Type-B boundary-pole $12 - \\delta k$ (obstructed at **`+{_fmt_fixed(_m(_p12m_r2['induced_FormC_alpha_inv_pull_sigma']), 2)}σ`** on Form-C $1/\\alpha$); "
+            f"{_st('m_mu_eta_screened')}: **assumed correction, not derived and not counted in the headline** ([audit](docs/audits/2027-01-01-muon-eta-correction-is-assumed.md)). "
+            f"It divides the muon law by $1 + E_\\hbar$ with $E_\\hbar = \\sqrt{{2\\hbar_q/(\\pi\\sqrt{{3}})}}\\,\\eta(q_0^{{-1}}) = {_fmt_fixed(_m(_p12m_r3['E_hbar_ppb']), 3)}\\;\\mathrm{{ppb}}$ "
+            f"and leaves the same factor in the proton law alone; `MuonKoszulEtaDressingPremise`, which states it, has no instance "
+            f"([witness](computations/standard_model/proton12-and-muon-unconditional-closure.witness.json)); "
             f"agreement {_ag('m_mu_eta_screened', _m(_p12m_r3['pull_MeV_sigma']))} |"
         ),
         (
@@ -2965,7 +2962,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_sci(mtau_pred * (_m(obs['m_mu_MeV']['sigma_pred']) / _m(obs['m_mu_MeV']['pred'])), 3)}` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/meqou-standard-model/mass-archimedean-realisation/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`, `QOU.StandardModel.KoideBalanceDischargeAndSeesawThresholdRGBridge`) discharges `KoideBalance` and forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/meqou-standard-model/mass-archimedean-realisation/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`, `QOU.StandardModel.KoideBalanceDischargeAndSeesawThresholdRGBridge`) gives $Q = 2/3$ at every $q$ once `KoideBalance` is assumed; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`), so it rests on two choices, `def:muon-lepton-relation` and `def:lepton-equipartition` (measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
         ),
         (
             f"| Three-pin $(m_p, m_\\mu, \\alpha^{{-1}})$ obstruction & Koide pole-mass radiative bridge | `{_fmt_fixed(_m(mlrb['koide_tau_radiative_bridge']['m_tau_over_m_e_R2a_qou_mu_85dps']), 4)}` (`R2a` $m_\\tau/m_e$) | "
@@ -6842,10 +6839,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     exec_rows = [
         (
-            f"| **1. Mass** (Elementary, Hadrons, Higgs & Neutrinos) | Route-III $\\eta$-screened $m_\\mu$, $m_\\tau/m_e$, $m_H$, $m_b$, $m_n$ & $\\Delta m_{{np}}$ (Pathway A1), Wave-5 $m_3$ (+ 3 pins) | `8` (+3 pins) | "
-            f"`+0.413 ppb` (Route-III $m_\\mu$), `+61.1 ppm` ($m_\\tau/m_e$), `-0.01%` ($m_H$), `-0.17%` ($m_b$), `+0.038 ppm` ($m_n$ A1), `+5.36%` ($m_3$) | `0.0027%` | `4.13e+05` to `5.36e+13` | "
-            f"**`3 / 8`** (Route-III $m_\\mu$, $m_\\tau/m_e$, $m_H$; $+m_b$ `-1.03σ`) | **`4 / 8`** ($m_\\mu^\\eta, m_\\tau/m_e, m_H, m_b$) | "
-            f"**Route-III Dedekind-$\\eta$ $m_\\mu$** (`+0.413 ppb`, **`+0.0171σ`**, `511.5×` collapse while keeping $c=12$ & Form-C $1/\\alpha$ `-0.157σ`), **$m_H = 125.193\\;\\mathrm{{GeV}}$** (`-0.064σ`), **$m_\\tau/m_e$** (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24, Koide balance discharged), **Pathway A1 $\\Delta m_{{np}}$** (`{_fmt_fixed(npa_ev, 1, signed=True)} eV`), **two-stage 4L $m_b$** (`-0.17%`, `-1.03σ`), & **Wave-5 $N_H=2$ $m_3 = 52.82\\;\\mathrm{{meV}}$** (`+5.36%`, $\\Sigma m_\\nu = 61.87\\;\\mathrm{{meV}}$) | "
+            f"| **1. Mass** (Elementary, Hadrons, Higgs & Neutrinos) | $m_\\mu$, $m_\\tau/m_e$, $m_H$, $m_b$, $m_n$ & $\\Delta m_{{np}}$ (Pathway A1), Wave-5 $m_3$ (+ 3 pins) | `8` (+3 pins) | "
+            f"`{_fmt_fixed(_m(obs['m_mu_MeV']['rel_ppb']), 2, signed=True)} ppb` ($m_\\mu$), `+61.1 ppm` ($m_\\tau/m_e$), `-0.01%` ($m_H$), `-0.17%` ($m_b$), `+0.038 ppm` ($m_n$ A1), `+5.36%` ($m_3$) | `0.0027%` | `3.8e+07` to `5.36e+13` | "
+            f"**`2 / 8`** ($m_\\tau/m_e$, $m_H$; $m_b$ at `-1.03σ`) | **`3 / 8`** ($m_\\tau/m_e, m_H, m_b$) | "
+            f"**$m_\\mu$ discrepant** (`{_fmt_fixed(_m(obs['m_mu_MeV']['rel_ppb']), 2, signed=True)} ppb`, `{_fmt_fixed(_m(obs['m_mu_MeV']['pull_exp']), 2, signed=True)}σ`), **$m_H = 125.193\\;\\mathrm{{GeV}}$** (`-0.064σ`), **$m_\\tau/m_e$** (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24, Koide balance discharged), **Pathway A1 $\\Delta m_{{np}}$** (`{_fmt_fixed(npa_ev, 1, signed=True)} eV`), **two-stage 4L $m_b$** (`-0.17%`, `-1.03σ`), & **Wave-5 $N_H=2$ $m_3 = 52.82\\;\\mathrm{{meV}}$** (`+5.36%`, $\\Sigma m_\\nu = 61.87\\;\\mathrm{{meV}}$) | "
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | Conditional (Gauss-law `-12` & Koide discharged; zero free fits) |"
         ),
         (
@@ -7444,10 +7441,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"${_fmt_fixed(_m(_mh2s_co2['exp_deg']), 2)}${_src('codata2022')} | $0$ (exact) | {_made('vsepr_co2')} | {_agree('vsepr_co2', mpf(0))} |"
         ),
         (
-            f"| Muon mass $m_\\mu$, Route-III $S$-modular Dedekind-$\\eta$ screened (MeV) | ${_fmt_fixed(_m(_p12m_r3['m_mu_screened_MeV_85dps']), 8)}$ | "
+            f"| Muon mass $m_\\mu$ (MeV) | ${_fmt_fixed(_m(obs['m_mu_MeV']['pred']), 8)}$ | "
             f"$105.65837550 \\pm 2.3\\times 10^{{-6}}${_src('codata2022')} | "
-            f"${_fmt_fixed(_m(_p12m_r3['rel_residual_vs_CODATA2022_ppb']), 2, signed=True)}$ ppb (${_fmt_fixed(_m(_p12m_r3['pull_MeV_sigma']), 3, signed=True)}\\sigma$) | "
-            f"{_made('m_mu_eta_screened')} | {_agree('m_mu_eta_screened', _m(_p12m_r3['pull_MeV_sigma']))} |"
+            f"${_fmt_fixed(_m(obs['m_mu_MeV']['rel_ppb']), 2, signed=True)}$ ppb (${_fmt_fixed(_m(obs['m_mu_MeV']['pull_exp']), 2, signed=True)}\\sigma$) | "
+            f"{_made('m_mu')} | {_agree('m_mu', _m(obs['m_mu_MeV']['pull_exp']))} |"
         ),
         (
             f"| Tau-to-electron mass ratio | ${_fmt_fixed(mtau_pred, 2)}$ | ${_fmt_fixed(mtau_exp_cod, 2)}${_src('codata2022')} | "

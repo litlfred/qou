@@ -15,7 +15,7 @@ export default remark({
     "prop:sm-bond-from-colour",
     "prop:sm-term-lists",
     "meqou-standard-model:conj:proton-borromean-assembly",
-    "meqou-empirics:conj:muon-lepton-relation",
+    "meqou-empirics:def:muon-lepton-relation",
     "meqou-empirics:rem:alpha-decay-gamow-tunneling",
     "meqou-standard-model:conj:decay-energy-scale",
     "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
