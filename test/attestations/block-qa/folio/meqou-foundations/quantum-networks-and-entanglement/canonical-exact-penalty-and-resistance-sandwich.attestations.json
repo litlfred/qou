@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (38eace5481d2) is unchanged since prior pass (agent:session, md=c6e5a6301a75), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "b6f44138aa9f",
+          "ts": "4b546668924c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

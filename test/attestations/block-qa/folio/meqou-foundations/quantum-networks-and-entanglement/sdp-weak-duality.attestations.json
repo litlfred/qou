@@ -55,6 +55,20 @@
         },
         "reviewed_tree": "c59c3e5ef138fa218168f5d6537f280426f40bcb",
         "evidence": "The page names the order hypothesis that the Lean theorem assumes as IsStrictOrderedRing"
+      },
+      {
+        "field_hash": {
+          "md": "552591240651",
+          "ts": "e8839c853299"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

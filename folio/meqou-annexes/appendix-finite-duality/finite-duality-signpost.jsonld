@@ -12,7 +12,7 @@
   ],
   "label": "prose:finite-duality-signpost",
   "kind": "prose",
-  "title": "Finite duality theorems promoted to Volume 0",
+  "title": "Finite duality over ordered rings in Volume 0",
   "uses": [
     "papers/meqou-foundations/blocks/prop-ordered-ring-farkas",
     "papers/meqou-foundations/blocks/prop-lp-weak-duality-ordered-ring",

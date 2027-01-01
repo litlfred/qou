@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:lp-duality-ordered-ring",
+  renamedFrom: ["meqou-annexes:thm:lp-duality-ordered-ring"],
   title: "Linear programming duality with strict complementarity over an ordered commutative ring",
   lean: { ref: "qou:ToricConicOpt.OrderedRing.lp_duality_ordered_ring" },
   uses: ["prop:ordered-ring-farkas", "prop:lp-strong-duality"],

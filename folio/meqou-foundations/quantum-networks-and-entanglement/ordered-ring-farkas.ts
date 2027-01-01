@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ordered-ring-farkas",
+  renamedFrom: ["meqou-annexes:prop:ordered-ring-farkas"],
   title: "Farkas' lemma and Motzkin's transposition over an ordered commutative ring",
   lean: { ref: "qou:ToricConicOpt.OrderedRing.farkas_motzkin_every_item",
     validation: "not_checked",

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:sdp-weak-duality",
+  renamedFrom: ["meqou-annexes:prop:sdp-weak-duality"],
   title: "Weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring",
   lean: { ref: "qou:MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality",
     validation: "not_checked",

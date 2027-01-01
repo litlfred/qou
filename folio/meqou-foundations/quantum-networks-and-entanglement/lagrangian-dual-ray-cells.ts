@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lagrangian-dual-ray-cells",
+  renamedFrom: ["meqou-annexes:prop:lagrangian-dual-ray-cells"],
   title: "Cells and monotonicity of the Lagrangian dual function along the ray to a maximiser, and two polynomial threshold bounds, over an ordered ring",
   lean: { ref: "qou:QOU.Optimization.EDMultiplier.lagrangian_dual_ray_cells",
     validation: "not_checked",

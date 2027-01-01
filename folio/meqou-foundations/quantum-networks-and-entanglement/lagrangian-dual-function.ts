@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lagrangian-dual-function",
+  renamedFrom: ["meqou-annexes:prop:lagrangian-dual-function"],
   title: "The Lagrangian dual function of a finite candidate set over an ordered ring: concavity, supergradients and a Polyak-type step",
   lean: { ref: "qou:QOU.Optimization.LagrangianCollisionFlow.lagrangian_dual_function",
     validation: "not_checked",

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lp-weak-duality-ordered-ring",
+  renamedFrom: ["meqou-annexes:prop:lp-weak-duality-ordered-ring"],
   title: "Weak duality for a standard-form linear program over an ordered commutative ring",
   lean: { ref: "qou:QOU.Optimization.lp_weak_duality",
     validation: "not_checked",

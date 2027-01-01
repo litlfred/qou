@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "1935a1a17b97cf99bcd7a3ab26795e5752ee10ef",
         "evidence": "Independent review agent compared statement and narrative proof against the Lean module named in authorNotes (2026-12-26, bean qou-tbue): statement matches hypotheses, quantifiers and base ring; every identity checked; narrative follows the Lean route; review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "ce69b852b23f",
+          "ts": "794825017aef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

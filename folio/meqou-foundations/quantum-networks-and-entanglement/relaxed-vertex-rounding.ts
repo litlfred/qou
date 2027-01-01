@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:relaxed-vertex-rounding",
+  renamedFrom: ["meqou-annexes:prop:relaxed-vertex-rounding"],
   title: "Comparing value-zero mixtures on edges by slopes, over an ordered ring",
   lean: { ref: "qou:QOU.Optimization.RelaxedVertexRounding.relaxed_vertex_rounding",
     validation: "not_checked",

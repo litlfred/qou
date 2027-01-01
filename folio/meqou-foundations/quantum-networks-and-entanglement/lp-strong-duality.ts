@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lp-strong-duality",
+  renamedFrom: ["meqou-annexes:prop:lp-strong-duality"],
   title: "Strong duality for a standard-form real linear program",
   lean: { ref: "qou:QOU.Optimization.lp_strong_duality_items",
     validation: "not_checked",

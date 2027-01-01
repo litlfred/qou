@@ -1,11 +1,9 @@
 The ten ordered-ring finite duality, linear and semidefinite programming,
 Lagrangian dual, exact-penalty resistance-sandwich, and cascade-termination
-results formerly collected in this annex depend on no particle species and no
-empirical inputs. They now live in Volume 0 (*Foundations*), in the section
+results used across the annexes and downstream models are established in
+Volume 0 (*Foundations*), in
 [Finite duality over ordered rings](#meqou-foundations:sec:finite-duality-ordered-rings)
-of [Quantum Networks and Entanglement](#meqou-foundations:chap:quantum-networks-entanglement),
-so that non-Standard-Model models and downstream applications can cite them
-directly from the foundations volume:
+of [Quantum Networks and Entanglement](#meqou-foundations:chap:quantum-networks-entanglement):
 
 - [Farkas' lemma and Motzkin's transposition over an ordered commutative ring](#meqou-foundations:prop:ordered-ring-farkas)
 - [Weak duality for a standard-form linear program over an ordered commutative ring](#meqou-foundations:prop:lp-weak-duality-ordered-ring)

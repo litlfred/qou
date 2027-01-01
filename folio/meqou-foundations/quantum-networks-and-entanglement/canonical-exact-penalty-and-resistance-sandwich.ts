@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:canonical-exact-penalty-and-resistance-sandwich",
+  renamedFrom: ["meqou-annexes:prop:canonical-exact-penalty-and-resistance-sandwich"],
   title: "An exact-penalty threshold over an ordered field, series and parallel resistance sandwiches, and a pair-count identity",
   lean: { ref: "qou:ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty.canonical_rho_makes_ilp_global_min",
     validation: "not_checked",

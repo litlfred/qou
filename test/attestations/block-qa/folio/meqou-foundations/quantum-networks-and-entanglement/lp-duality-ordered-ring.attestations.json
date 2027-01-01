@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "a14f0ab2b0bd78ca66344c4359d62eb2c6793b24",
         "evidence": "One Lean theorem states every item of the block, clause by clause as on the page; the written proof is unchanged and proves the same items."
+      },
+      {
+        "field_hash": {
+          "md": "13fb924e11bc",
+          "ts": "080808769ad4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c9196f70d3a2c2073cecd099b8ef6e31460d8d95",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

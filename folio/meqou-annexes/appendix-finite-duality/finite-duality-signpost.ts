@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:finite-duality-signpost",
-  title: "Finite duality theorems promoted to Volume 0",
+  title: "Finite duality over ordered rings in Volume 0",
   uses: [
     "meqou-foundations:prop:ordered-ring-farkas",
     "meqou-foundations:prop:lp-weak-duality-ordered-ring",
