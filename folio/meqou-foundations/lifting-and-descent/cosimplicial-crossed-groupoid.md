@@ -9,3 +9,5 @@ from the simplex category $\Delta$ to the $2$-category of gerbes on $M$ extends 
 1. The coface maps $\delta^i \colon \mathfrak{G}_{n+1} \to \mathfrak{G}_{n+2}$, $0 \le i \le n+1$, lift the maps dual to $T^i(r)$, which insert a zero tangent vector.
 2. The codegeneracy maps $\sigma^j \colon \mathfrak{G}_{n+2} \to \mathfrak{G}_{n+1}$, $0 \le j \le n$, lift the maps dual to $T^j(\nu)$, which add two tangent vectors.
 3. The crossed structure is furnished by the conjugation action of the $1$-morphisms $g_{ij}^{(n)}$ on the $2$-morphisms $a_{ij}^{(n)}$ via the adjoint representation of $\mathrm{SU}_{q_n}(2)$, and the maps $\delta^i$ and $\sigma^j$ respect it.
+
+For commutative $A$ and gerbes given by twisted cocycles on a cover, [the lift exists](#prop:twisted-cocycle-lift). The conjecture concerns the other cases.

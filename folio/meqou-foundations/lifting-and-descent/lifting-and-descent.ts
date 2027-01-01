@@ -214,6 +214,7 @@ export default chapter({
         "brane-boundary",
         "brane-boundary-structure",
         "brane-boundary-exceptional-object",
+        "brane-boundary-exceptional-object-proof",
         "brane-boundary-chirality-interface",
       ],
     }),

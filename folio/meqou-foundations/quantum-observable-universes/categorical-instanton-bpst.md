@@ -1,3 +1,5 @@
 There are :refterm[categorical instantons]{#categorical-instanton} with non-zero curvature on $\mathrm{SU}_q(2)$-bundles over the CR realisation ([example](#ex:c-quantum-observable-universe)), obtained by categorical :refterm[descent]{#descent} from the classical instanton of Belavin, Polyakov, Schwartz and Tyupkin \cite{belavin-polyakov-schwartz-tyupkin1975}.
 
 The instanton with non-zero curvature of the [existence proposition](#prop:categorical-instanton-exists) has a constant gauge field on a group algebra, so it does not settle this.
+
+On four-space itself the classical field exists over every commutative ring $R$. In $R[x_0, x_1, x_2, x_3, w]/(w(1 + |x|^2) - 1)$ let $\eta$ be the self-dual symbol of 't Hooft. The gauge field $2w\,\eta\,x$ has curvature $-4w^2\,\eta$, which is self-dual, and not zero when $4 \ne 0$ in $R$. What is open is its descent to an $\mathrm{SU}_q(2)$-bundle over the CR realisation, for which the bundle and the star operator on its two-forms are still to be fixed.
