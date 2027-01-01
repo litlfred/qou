@@ -40,6 +40,22 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and QOU/Nuclear/Level3ATwoRowIsobaricParabola.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. writhe_scaled_casimir_diff_cancel_two and _units need 2 regular, fccPauliKineticSym_cube_cleared needs 3 regular, as in the text; the other items are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "e4e14929d872",
+          "ts": "6f1783909e15",
+          "lean": "554b02a20a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package over [CommRing R]: cleared [3A-k,k] conjugate content shift -4T(T+1)+4T_0(T_0+1), two-row ballot partition of unity 2^N, writhe scaling, and FCC mod-2 four-colouring / Weyl kinetic slope.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ]
   }

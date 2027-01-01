@@ -1,4 +1,4 @@
-[The Alexander polynomial of a closed coloured braid](#thm:closed-braid-alexander) can be read off from one minor of its coloured Burau matrix. This is carried out here for the three lepton words $e = \sigma_0\sigma_1\sigma_0$, $\mu = \sigma_0^4\sigma_1^{-1}$ and $\tau = \sigma_0^6\sigma_1^{-1}$, and for all words $\sigma_0^{2k}\sigma_1^{-1}$ with $k \ge 0$.
+[The Alexander polynomial of a closed coloured braid](#meqou-foundations:thm:closed-labelled-braid-alexander) can be read off from one minor of its coloured Burau matrix. This is carried out here for the three lepton words $e = \sigma_0\sigma_1\sigma_0$, $\mu = \sigma_0^4\sigma_1^{-1}$ and $\tau = \sigma_0^6\sigma_1^{-1}$, and for all words $\sigma_0^{2k}\sigma_1^{-1}$ with $k \ge 0$.
 
 Each closure has two components. Colour each strand by its component, $t_1$ for the component of strand $0$ and $t_2$ for the other one. The colours of the three strands are $(t_1, t_2, t_1)$ for $e$ and $(t_1, t_2, t_2)$ for $\sigma_0^{2k}\sigma_1^{-1}$, and the word returns them to their places.
 

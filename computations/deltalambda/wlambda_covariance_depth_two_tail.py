@@ -10,8 +10,20 @@ Sign onset n_2 = 10 is proved in Lean (YoungDiagramTailThirdInstance.nuDepthTwo_
 Audit: docs/audits/2026-11-27-covariance-kernel-depth-two-tail.md.  No fit; nothing wired.
 """
 from fractions import Fraction as F
-from math import comb, factorial
 import sys
+
+
+def factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    return factorial(n) // (factorial(k) * factorial(n - k))
 
 
 def parts(n, m=None):
@@ -69,7 +81,9 @@ def main(nmax=26):
     ok = ok and onset_ok
     try:
         sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "substrate"))
+        from _precision import set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps(70)
         w = WitnessBuilder("wlambda-covariance-depth-two-tail", engine="python-exact")
         w.set_description(
             "Depth-2 tail nu_{n-2}(n) = Cov_Planch(N_{n-2}, omega_3) = (n-2)(n-5)Q(n)C(2n-8,n-4)/(6(n-3)n!), "

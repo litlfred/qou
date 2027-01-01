@@ -11,9 +11,15 @@ strict 2-step commitSha == scriptCommitSha).
 from __future__ import annotations
 
 import argparse
-import math
 from pathlib import Path
 import sys
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 import flint
 import mpmath as mp
@@ -104,7 +110,7 @@ def _rel_diff(a: flint.arb, b: mp.mpf) -> mp.mpf:
 
 
 def bring_genus(n: int) -> int:
-    num = math.factorial(n - 2) * (n * n - 5 * n + 2)
+    num = _factorial(n - 2) * (n * n - 5 * n + 2)
     assert num % 4 == 0
     return 1 + num // 4
 

@@ -19,6 +19,6 @@ export default proposition({
     "L-R-split",
     "bridge",
   ],
-  uses: ["meqou-geometry-and-mass:prop:hoefsmit-conway-sign-embedding", "def:sign-sequence-of-braid"],
+  uses: ["meqou-foundations:def:braid-hecke-sign-sequence"],
   cites: ["gonshor1986", "conway1976"],
 });

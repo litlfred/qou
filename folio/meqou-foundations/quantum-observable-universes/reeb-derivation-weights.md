@@ -7,4 +7,4 @@ $$
 2. *$c_n > 0$ for $n > 0$, $c_0 = 0$, and $c_n < 0$ for $n < 0$.*
 3. *$K$ is not archimedean. In particular $\mathbb{R}$ has no Reeb infinitesimal.*
 
-If $K$ is a field that contains $\mathbb{R}$, part 1 says that $c_n/\varepsilon$ is finite with [standard part](#meqou-annexes:def:standard-part-functor) $n$. So the standard part of $\xi_u/\varepsilon$ is the operator that multiplies weight $n$ by $n$, the derivative of the Reeb flow at time zero. That operator is an ordinary derivation of $A$; the infinitesimal is the number $\varepsilon$ in front of it.
+If $K$ is a field that contains $\mathbb{R}$, part 1 says that $c_n/\varepsilon$ is finite with [standard part](#def:surreal-standard-part-functor) $n$. So the standard part of $\xi_u/\varepsilon$ is the operator that multiplies weight $n$ by $n$, the derivative of the Reeb flow at time zero. That operator is an ordinary derivation of $A$; the infinitesimal is the number $\varepsilon$ in front of it.

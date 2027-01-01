@@ -17,8 +17,8 @@
     "papers/meqou-standard-model/blocks/prop-vol-through-tau",
     "papers/meqou-standard-model/blocks/rem-vol-as-motivic-period",
     "papers/meqou-standard-model/blocks/def-binding-scale-catalan",
-    "papers/meqou-standard-model/blocks/thm-dilogarithm-archimedean-limit",
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-limit",
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume"
   ],
   "cites": [
     "references/neumann2004",

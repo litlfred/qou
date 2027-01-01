@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The $5_2$ shape gives a class in the Bloch group, and its gluing rows put it there",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-bloch-group-quotient-construction",
+    "papers/meqou-foundations/blocks/prop-pre-bloch-pentagon-quotient",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
   ],
   "cites": [

@@ -5,4 +5,4 @@ The Wedderburn block labels of $H_n(q)$ are $q$-independent, but the Plancherel 
 An :refterm[atomic braid]{#atomic-braid} lives in $H_{3A}(q_0)$. Soft confinement implies no truncation for light atoms, exponential suppression for medium atoms, and effective truncation for heavy atoms. This transition is why $\alpha$-cluster unfolding is numerically necessary beyond $A \sim 4$.
 
 **3. Numerical estimate.**
-See [Table](#tbl:soft-confinement-at-q0-table-data). The weights saturate rapidly; this is the soft confinement. The cutoff $\ell_*(q_0) \approx 10$ is the horizon where grading effectively terminates.
+Explicit Plancherel-weight values across strand counts at $q_0 \approx 1.11$ are tabulated in [Table](#tbl:soft-confinement-at-q0-table-data), confirming the rapid decay beyond $\ell_*(q_0) \approx 9.6$.

@@ -235,6 +235,39 @@
         },
         "reviewed_tree": "ad7e08483d9ccc94fce983144a7d85d9b346c613",
         "evidence": "The label of the cited axiom of def:quantum-observable-universe changed (N1, W2, W3). As the review asked, the sentence on the volume pairing is now conditional, as in the gauge-coupling result. The commentary paragraph on where alpha_EM lives is not part of the Lean theorem. Statement, proof and Lean theorem are otherwise unchanged. Self-check 2026-12-29 by the agent that made the edit, by diff after an independent read-only review of the previous version; the edited text itself was not independently re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "9d94d2a57168",
+          "ts": "59834de538e0",
+          "lean": "5b6ceafe6331",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w2",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "6e9ed30a5a65",
+          "ts": "8daeafa7f890",
+          "lean": "5b6ceafe6331",
+          "lean_statement": "8c43ad8cbc57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "voice-branch-jargon": [

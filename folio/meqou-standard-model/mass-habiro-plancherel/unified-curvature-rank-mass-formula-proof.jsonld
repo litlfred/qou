@@ -15,7 +15,7 @@
   "title": "Proof that the curvature-rank mass is not the trace mass",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula",
-    "papers/meqou-standard-model/blocks/prop-curvature-rank-no-gb-stratification"
+    "papers/meqou-geometry-and-mass/blocks/prop-bmw-section-infinite-curvature-rank"
   ],
   "text": "unified-curvature-rank-mass-formula-proof.md",
   "provenance": "authored"

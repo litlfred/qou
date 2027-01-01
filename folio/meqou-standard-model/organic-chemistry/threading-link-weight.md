@@ -12,15 +12,15 @@ $$
 The threading link's reduced Alexander weight is **one less than the square** of the Hopf link energy quantum $|q + q^{-1}|_{\mathrm{mol}}$.
 
 **Contrast with pairwise Hopf links.**
-The pairwise picture bonds $N$ atoms with $N$ separate Hopf links, giving total reduced Alexander weight $N \cdot \tilde\Delta_{T(2,2)}(q) = N$. The threading link replaces all $N$ bonds with a single invariant:
+The pairwise picture bonds $N$ atoms with $N$ separate Hopf links, giving total reduced Alexander weight $N \cdot \tilde\Delta_{T(2,2)}(q) = N$. For the $N = 6$ ring ($m = 3$), replacing the six pairwise Hopf links with the single threading link $T(2,6)$ yields the ratio
 
 $$
-  \frac{\tilde\Delta_{T(2,2m)}(q)}{N}
-  = 
+  \frac{\tilde\Delta_{T(2,6)}(q)}{6}
+  =
   \frac{q^2 + 1 + q^{-2}}{6}
-   \approx 
+  \approx
   \frac{1}{2}
   \qquad (|q| \approx 1).
 $$
 
-The threading carries **half the reduced Alexander weight** of the pairwise construction. This propagates into the :refterm[crossing energy]{#crossing-energy}, halving the predicted ring-closure barrier.
+Because the ring-closure :refterm[crossing energy]{#crossing-energy} scales with the reduced Alexander weight, threading halves that weight relative to six pairwise Hopf links.

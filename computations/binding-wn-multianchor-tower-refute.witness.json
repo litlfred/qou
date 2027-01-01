@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:02:25.630084+00:00",
-  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T02:01:25.955690+00:00",
+  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "assertions": [
     {
       "name": "full_tower_overshoots_A_ge_5",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 4,
   "computation": "binding-wn-multianchor-tower-refute",
   "scriptFile": "binding_wn_multianchor_tower_refute.py",
-  "scriptHash": "ff237e79ae18",
-  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "scriptHash": "699bc7797683",
+  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,12 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -46,5 +49,8 @@
       "n^2": "2263587.22011561149041545876352",
       "[n]_q^2": "3481062.19023638544803538531275"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates full na-Stokes jet tower periods a_D^(n) at proton-anchored Q_MP from q_parameter",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

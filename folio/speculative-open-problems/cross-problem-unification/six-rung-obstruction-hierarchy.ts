@@ -32,7 +32,7 @@ export default remark({
     "rem:pnp-toda-valiant-counting-barriers",
     "rem:pnp-transseries-grade-vs-cancelled-surreal",
     "meqou-standard-model:prop:cocenter-trace-and-outer-derivation-wall",
-    "meqou-standard-model:prop:skein-transseries-grade-and-counting-decision-barrier",
+    "meqou-geometry-and-mass:prop:skein-transseries-counting-barrier",
     "rem:rh-kummer-padic-lim1",
     "rem:rh-fibre-functor-polarisation",
     "rem:bsd-bring-h1-and-kummer-torsion-wall",

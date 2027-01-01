@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, $q \in R$ a unit and $h = q - q^{-1}$. Let $\check R$ act on $R^2 \otimes R^2$ by $\check R(e_ie_i) = q\,e_ie_i$, $\check R(e_1e_2) = e_2e_1$ and $\check R(e_2e_1) = e_1e_2 + h\,e_2e_1$. For a $2 \times 2$ matrix $K$ over $R$ let $P_K(M) = (\mathrm{id} \otimes \operatorname{tr})\bigl((1 \otimes K)M\bigr)$ be the weighted partial trace over the second strand, and $P'_K$ the same over the first strand.*
+*Let $R$ be a commutative ring, $q \in R$ a unit and $h = q - q^{-1}$. Let $\check R$ act on $R^2 \otimes R^2$ by $\check R(e_ie_i) = q\,e_ie_i$, $\check R(e_1e_2) = e_2e_1$ and $\check R(e_2e_1) = e_1e_2 + h\,e_2e_1$. For an endomorphism $K \in \mathrm{End}_R(R^2)$ with components $(K_{ij})_{i,j \in \{1,2\}}$ on $(e_1, e_2)$, let $P_K(M) = (\mathrm{id} \otimes \operatorname{tr})\bigl((1 \otimes K)M\bigr)$ be the weighted partial trace over the second strand, and $P'_K$ the same over the first strand.*
 
 *(a) If $P_K(\check R) = z\,P_K(1)$ for some $z \in R$, then $K$ is diagonal,*
 $$

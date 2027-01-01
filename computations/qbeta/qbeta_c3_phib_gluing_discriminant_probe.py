@@ -32,10 +32,25 @@ Run: python3 -u computations/qbeta/qbeta_c3_phib_gluing_discriminant_probe.py \\
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
 import sympy as sp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
+
+
+def _lcm(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    if a == 0 or b == 0:
+        return 0
+    x, y = a, b
+    while y:
+        x, y = y, x % y
+    return (a // x) * b
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -101,14 +116,13 @@ def main() -> int:
         coeffs = [sp.Rational(c) for c in poly.all_coeffs()]
         try:
             import flint
-            from math import lcm
             work_dps = mp.mp.dps + 20
             old_dps = flint.ctx.dps
             flint.ctx.dps = work_dps
             try:
                 denom_lcm = 1
                 for c in coeffs:
-                    denom_lcm = lcm(denom_lcm, int(c.q))
+                    denom_lcm = _lcm(denom_lcm, int(c.q))
                 # flint.fmpz_poly takes ascending-degree integer coefficients
                 asc = [int(c * denom_lcm) for c in reversed(coeffs)]
                 roots_a = flint.fmpz_poly(asc).complex_roots()
@@ -127,7 +141,7 @@ def main() -> int:
     for r in disc_pts:
         if all(mp.fabs(r - s) > mp.mpf("1e-25") for s in uniq):
             uniq.append(r)
-    uniq.sort(key=lambda r: (float(mp.fabs(r - 1))))
+    uniq.sort(key=lambda r: mp.fabs(r - 1))
     print(f"\n[2] discriminant points in m ({len(uniq)} distinct):")
     for r in uniq[:12]:
         print(f"    m = {mp.nstr(r, 12):>36s}   |m−1| = {mp.nstr(mp.fabs(r - 1), 8)}"
@@ -155,7 +169,7 @@ def main() -> int:
         d = min(mp.fabs(r - mc) for r in uniq)
         dists[name] = d
         print(f"    locus → {name}: {mp.nstr(d, 8)}")
-    print(f"    (anchor separation scale: |Δq| = {float(dq):.3e})")
+    print(f"    (anchor separation scale: |Δq| = {_d(dq):.3e})")
     wb.add_data("distances", {
         "to_complete_m1": mp.nstr(d_complete, 15),
         "to_real_axis": mp.nstr(d_realaxis, 15),
@@ -169,7 +183,7 @@ def main() -> int:
                      computed=1 if not graze else 0, expected=1,
                      tolerance=0,
                      source=f"min distance {mp.nstr(min_all, 6)} >> anchor "
-                            f"separation {float(dq):.1e} => no branch-point graze")
+                            f"separation {_d(dq):.1e} => no branch-point graze")
     # Was `computed=d_complete, expected=d_complete` -- the distance as its own
     # expectation, so it passed even if the complete structure sat ON the
     # locus, which is the one outcome the name excludes (bean qou-3e5m). The
@@ -204,7 +218,12 @@ def main() -> int:
          if not graze else
          "BRANCH-POINT GRAZE FOUND — a discriminant point sits within 1e-6 of "
          "a canonical path; report the pair and STOP (do not fit m(q0)).")))
-    wb.save()
+    from qou_substrate._witness_q0 import q0_comparison
+    wb.save(extra=q0_comparison(
+        muon=anchors["muon"],
+        proton=anchors["proton"],
+        reason="compares 4_1 gluing discriminant distances against proton/muon anchor separation |q_proton - q_muon|",
+    ))
     print("\nwitness -> computations/qbeta/qbeta-c3-phib-gluing-discriminant.witness.json")
     return 0 if ok else 1
 

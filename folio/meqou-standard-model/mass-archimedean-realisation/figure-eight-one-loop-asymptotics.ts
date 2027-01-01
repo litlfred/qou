@@ -9,7 +9,7 @@ export default proposition({
   },
   uses: [
     "meqou-geometry-and-mass:prop:figure-eight-kashaev-habiro-reading",
-    "lem:figure-eight-kashaev-saddle",
+    "meqou-geometry-and-mass:lem:figure-eight-kashaev-saddle-analysis",
     "prop:two-bridge-one-loop-torsion",
   ],
   proofs: ["prf:figure-eight-one-loop-asymptotics"],

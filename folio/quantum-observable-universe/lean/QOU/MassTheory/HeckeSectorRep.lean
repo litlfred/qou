@@ -234,8 +234,8 @@ theorem transfer_Hn (n : ℕ) (q qi : K) (hqi : q * qi = 1) (a b c a' b' c' μ :
     Hn.toHecke_photon n q qi _ _ _ j hj, Hn.toHecke_word n q qi w hw] using this
 
 /-- Worked use of `transfer_Hn`: the sector result `noPair_V1V0V1_1_0` holds in `H₆(q)` itself. -/
-theorem noPair_V1V0V1_1_0_H6 {F : Type*} [Field F] (q qi : F) (hqi : q * qi = 1)
-    (hh : q - qi ≠ 0) (a b c a2 b2 c2 μ : F) (hμ : μ ≠ 0) :
+theorem noPair_V1V0V1_1_0_H6 [Nontrivial K] (q qi : K) (hqi : q * qi = 1)
+    (hh : IsUnit (q - qi)) (a b c a2 b2 c2 μ : K) (hμ : IsUnit μ) :
     Hn.photon 6 q qi a b c 1 * Hn.photon 6 q qi a2 b2 c2 0 ≠
       μ • Hn.word 6 q qi PhotonPairNoFactorSector.u0 :=
   transfer_Hn 6 q qi hqi a b c a2 b2 c2 μ 1 0 (by norm_num) (by norm_num) _

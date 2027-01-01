@@ -21,12 +21,11 @@ export default chapter({
       blocks: [
         "formalisation-coverage",
         "commring-constructivist-trust-boundary",
-        "q-step-identities",
-        "q-step-identities-proof",
-        "base-ring-normalisation-constraint",
         "mass-side-kernel-formalize-first-gates",
         "mass-tower-deeper-fillers",
         "confinement-nf-structure-forcing-table-data",
+        "strong-cp-real-q-orientation-and-edm-bounds-comparison",
+        "hochschild-koszul-cohomology-deformation-exhaustion-comparison",
       ],
     }),
     section({
@@ -42,8 +41,6 @@ export default chapter({
           blocks: [
             "intro-lean-mathlib-dilog",
             "three-substantive-mathlib-fillers",
-            "cl2-pentagon-unit-circle",
-            "cl2-pentagon-unit-circle-proof",
             "clausen-function-mathlib-filler",
             "clausen-function-mathlib-filler-table1-data",
             "clausen-function-mathlib-filler-table2-data",
@@ -64,11 +61,7 @@ export default chapter({
           renamedFrom: ["sec:lean-mathlib-algebraic-homological"],
           blocks: [
             "intro-lean-mathlib-bloch-pentagon",
-            "bloch-group-quotient-construction",
-            "bloch-group-quotient-construction-proof",
             "bloch-group-quotient-construction-table-data",
-            "li11-depth-reduction",
-            "li11-depth-reduction-proof",
             "type-b-folded-crystal-combinatorics-table-data",
             "mathlib-ext-jets-periods-homotopy-gerbes",
           ],
