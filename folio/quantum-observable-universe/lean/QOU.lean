@@ -7226,6 +7226,7 @@ import QOU.StandardModel.StrandGrid
 import QOU.StandardModel.StandardModelCharges
 import QOU.StandardModel.StandardModelComplete
 import QOU.StandardModel.StandardModelOfDatum
+import QOU.StandardModel.CoherentStrands
 import QOU.StandardModel.StandardModelObservable
 import QOU.StandardModel.StandardModelStrands
 import QOU.StandardModel.GenerationDuality
