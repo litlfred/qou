@@ -65,7 +65,7 @@ The file compiles on its own, with no `sorry` and the axioms propext, Classical.
 The three blocks ask how many low-energy operators lie outside the 27 of the Standard Model. They count two things.
 
 * *Operators from non-Markov averages*: "surviving at low energy" is not defined, so there is nothing to prove.
-* *Neutral braids*: precise. [The low-strand proposition] proves that none exist on two or three strands.
+* *Neutral braids*: precise. `prop:balanced-writhe-neutral-state-low-strands` proves that none exist on two or three strands.
 
 Proposed conjecture, in place of all three: **for every n ≥ 4 there is no balanced-writhe neutral state on n
 strands.** It follows if the map from the braid group to the Hecke algebra is injective. That is claimed for n = 4 in
@@ -90,7 +90,26 @@ Three rows rest on blocks that become definitions or on the choice between the t
 together" they go from Conditional to Selected. No number changes. This edit has to follow #22468, which edits the
 same table.
 
-## 7. Literature
+## 7. Which choices a Standard Model axiom fixes
+
+Owner, 2027-01-01 18:05Z, verbatim: *"selected from SM axioms should indicated SM axioms, not selected."* Checked
+against S0, S1 and S2 of `def:standard-model`. `sm-axioms-account` says what they leave open: "The three couplings,
+the masses, and the mixing angles are not decided by the axioms."
+
+| Block | Fixed by an axiom | Still a choice |
+|---|---|---|
+| `sm-gauge-truncation` | The three factors: **S0** has one strand of degree 3, one of degree 2 and one line, and each sector gives one factor | That they survive at observable scales (a reading) |
+| `shared-g-within-large-nc-band` | N_c = 3, the degree of W: **S0** | Which of the two elements a row reads |
+| `per-generation-z5-charge` | Three generations: **S2**. The multiplets of one generation: **S1** | The Z/5 charges and the single step |
+| `majorana-condensate-scale` | The state that carries the mass, the empty set: **S1** | The scale and its exponent |
+| `higgs-pair-scale` | The strand V of degree 2: **S0** | The Higgs field on sets of strands, SO(10), the scale |
+| `physics-sm-completeness-against-qou` | The states counted: **S0**, **S1**, **S2** | Nothing (the restated question is open) |
+| `bar-even-vertex-conjugate-mass`, `wz-carrier-fibre-surface-mass`, `gmo-size-witten-veneziano-premise`, `shared-spin-isospin-element` | Nothing beyond the strands themselves | The whole statement: each one is about a size |
+
+The pages name the axiom for the middle column. The three accuracy rows in section 6 rest on the last column, so no
+axiom replaces their label. The thread "Label results resting on SM axioms" owns the wording of the label.
+
+## 8. Literature
 
 No new search was made. The sources are those the pages already cite; the large-N_c relation is Dashen, Jenkins and
 Manohar (hep-ph/9405431). Nothing is claimed as new.
