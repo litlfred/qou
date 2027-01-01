@@ -6071,6 +6071,7 @@ import QOU.Nuclear.EmissionPositive
 import QOU.Nuclear.FilledLevelIsospinEnergy
 import QOU.Nuclear.NativeOnSiteExclusionSpinOrbitMagicBridge
 import QOU.Nuclear.N48QuartetWignerPairingAndNativeSpinOrbit
+import QOU.Nuclear.PairingChoicesIndependent
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
@@ -7175,6 +7176,7 @@ import QOU.StandardModel.SecondCrossingInvariant
 import QOU.StandardModel.Sector5QEDRunning
 import QOU.StandardModel.SectorLeptoquarkElimination
 import QOU.StandardModel.SectorTracialStateUniqueness
+import QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence
 import QOU.StandardModel.SignBitsAreConventions
 import QOU.StandardModel.SignBitsRelativeSigns
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
@@ -18580,3 +18582,8 @@ import QOU.Transcendental.VolumeConjecture.LinkInvariance
 import QOU.Transcendental.VolumeConjecture.OfFundamentalDomain
 import QOU.Transcendental.VolumeConjecture.Statement
 import QOU.Transcendental.VolumeConjecture.WellPosed
+import QOU.BraidsAndKnots.MuPProtonWordShift
+import QOU.StandardModel.KappaResidualC5Cusps
+import QOU.EightfoldWay.SpinMultiplicityThreeBraidNoGo
+import QOU.BringsSurface.ColourWeightToH1NoGo
+import QOU.StandardModel.GaStruckStrandClosure
