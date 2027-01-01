@@ -1,3 +1,5 @@
+*This definition records an identification and a choice of the model; the algebra behind it is proved, as stated below.*
+
 At fixed mass number, the strong part of the binding of a nucleus with $Z$ protons and $N$ neutrons equals that of its mirror, with $N$ protons and $Z$ neutrons.
 
 **Why it holds for a weight-space readout.** Every element of the Hecke algebra $H_n(q)$ acting on $(\mathbb{C}^2)^{\otimes n}$ commutes with $U_q(\mathfrak{sl}_2)$, by [quantum Schur–Weyl duality](#meqou-foundations:prop:quantum-schur-weyl-duality), so its trace on the weight space $T_z = (Z - N)/2$ is a sum over isotypic blocks of pair isospin $T \ge |T_z|$. That sum does not change under $T_z \mapsto -T_z$. A strong part that is such a readout, with block traces depending only on $A = Z + N$, is therefore charge symmetric; this is proved, and so is the triangle case $\chi_{pp} = \chi_{nn}$.

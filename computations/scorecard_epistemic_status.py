@@ -924,6 +924,37 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "O(delta^2) central-difference, raw-prefactor excess, and variable-mismatch algebra discharged; "
            "minimal identification leaf KashaevHbarVariableIdentificationLeaf remains open."),
 }
+# Owner cards 2027-01-01 ("A Yes, one rule (Recommended)"; "B Relabel both together"): a conjecture
+# block that states a choice of the model became a definition, and every row that rested on one is
+# Selected (rule of 2026-12-10: one selected ingredient makes the estimate selected). No number moved.
+# row id -> the definition block(s), formerly conjectures, that the row rests on.
+_ONE_RULE_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "binding_light_full_bond_share": ["def:strong-charge-symmetric"],
+    "binding_projector_bond_share": ["def:bond-share-is-projector-trace"],
+    "binding_two_ended_projector_share": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace"],
+    "binding_quartet_cell_law_h": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
+    "binding_quartet_loop_law_h": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace", "def:strong-charge-symmetric"],
+    "binding_quartet_loop_law_l2": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace", "def:strong-charge-symmetric"],
+    "binding_quartet_cell_law_l2": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
+    "binding_pauli_ladder_edge_share": ["def:edge-share-markov-power-uncapped"],
+    "tetrahedral_3d_simplicial": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
+    "nuclear_rest_mass_3d": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
+    "binding_contact_budget": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
+    "mirror_coulomb": ["def:coulomb-cell-fibre-steps"],
+    "q_beta_nine_strand": ["def:nine-strand-electron-anchor"],
+}
+_ONE_RULE_EXCERPT = "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected"
+# What each relabelled row was Conditional on before, kept for the record (the map below holds
+# Conditional rows only).
+ONE_RULE_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _defs in _ONE_RULE_CHOICES_2027_01_01.items():
+    _old = ROWS[_rid]
+    assert _old[0] == "Conditional", (_rid, _old[0])
+    ROWS[_rid] = ("Selected", RULINGS, _ONE_RULE_EXCERPT,
+                  "rests on a choice of the model, stated as " + ", ".join(_defs)
+                  + " (owner cards 2027-01-01); before that: " + _old[3])
+    ONE_RULE_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
 # placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717). A17 is the
 # production Coulomb (FCC site sum, owner card 2026-12-07, issue #12889).

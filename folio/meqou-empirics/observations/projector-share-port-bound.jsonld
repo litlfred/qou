@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The projector share is a partition of unity within the port bound",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-bond-share-is-projector-trace"
+    "papers/meqou-empirics/blocks/def-bond-share-is-projector-trace"
   ],
   "tags": [
     "nuclear-binding",

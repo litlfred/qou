@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-edge-share-markov-power-uncapped",
+  "@id": "papers/meqou-empirics/blocks/def-edge-share-markov-power-uncapped",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:edge-share-markov-power-uncapped",
-  "kind": "conjecture",
+  "label": "def:edge-share-markov-power-uncapped",
+  "kind": "definition",
   "title": "Edge share as an uncapped Markov power of completed cells",
   "tags": [
     "nuclear-binding",

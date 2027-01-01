@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The two-ended projector share is at most one half",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-bond-energy-counts-both-ends",
+    "papers/meqou-empirics/blocks/def-bond-energy-counts-both-ends",
     "papers/meqou-empirics/blocks/prop-projector-share-port-bound"
   ],
   "tags": [

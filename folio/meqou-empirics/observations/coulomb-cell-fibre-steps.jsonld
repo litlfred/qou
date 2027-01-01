@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-coulomb-cell-fibre-steps",
+  "@id": "papers/meqou-empirics/blocks/def-coulomb-cell-fibre-steps",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:coulomb-cell-fibre-steps",
-  "kind": "conjecture",
+  "label": "def:coulomb-cell-fibre-steps",
+  "kind": "definition",
   "title": "The Coulomb cell is two meridian steps",
   "tags": [
     "coulomb",

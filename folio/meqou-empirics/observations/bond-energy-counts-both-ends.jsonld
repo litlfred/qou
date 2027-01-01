@@ -5,16 +5,16 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-bond-energy-counts-both-ends",
+  "@id": "papers/meqou-empirics/blocks/def-bond-energy-counts-both-ends",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:bond-energy-counts-both-ends",
-  "kind": "conjecture",
+  "label": "def:bond-energy-counts-both-ends",
+  "kind": "definition",
   "title": "A bond's energy counts both of its ends",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-bond-share-is-projector-trace"
+    "papers/meqou-empirics/blocks/def-bond-share-is-projector-trace"
   ],
   "tags": [
     "nuclear-binding",

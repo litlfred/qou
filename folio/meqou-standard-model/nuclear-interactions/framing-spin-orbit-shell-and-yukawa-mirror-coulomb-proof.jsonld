@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-belt-scale",
-    "papers/meqou-standard-model/blocks/conj-strong-charge-symmetric",
+    "papers/meqou-standard-model/blocks/def-strong-charge-symmetric",
     "papers/meqou-standard-model/blocks/conj-site-packed-charge"
   ],
   "leanRef": "qou:QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package",

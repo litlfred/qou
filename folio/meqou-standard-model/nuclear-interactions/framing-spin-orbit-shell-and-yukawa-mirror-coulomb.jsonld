@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-belt-scale",
-    "papers/meqou-standard-model/blocks/conj-strong-charge-symmetric",
+    "papers/meqou-standard-model/blocks/def-strong-charge-symmetric",
     "papers/meqou-standard-model/blocks/conj-site-packed-charge"
   ],
   "proofs": [

@@ -1,3 +1,5 @@
+*This definition records a choice of the model, not a derived statement.*
+
 In the production complex with $n_e$ edges and $n_t$ triangles, every bond carries the share
 $$s \;=\; z^{\,n_t/n_e},\qquad z = \frac{q^3}{q^2+1},$$
 of its pair weight: the Markov weight raised to the number of completed cells per edge, with no cap. The capped form $z^{\min(1,\,n_t/n_e)}$ is the sibling hypothesis; it equals this one whenever $n_t \le n_e$.

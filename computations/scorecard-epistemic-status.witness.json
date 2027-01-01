@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-31T11:32:41.901584+00:00",
-  "commitSha": "e8cfbf95d7d83ad7c4c3767af66fe9241415e4fd",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2027-01-01T13:31:36.276021+00:00",
+  "commitSha": "e0b39097ccf558131465384330520cab6094a6ca",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "2da7f35d4792",
+  "scriptHash": "cc1d4c6308ee",
   "scriptCommitSha": "e8cfbf95d7d83ad7c4c3767af66fe9241415e4fd",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -639,44 +641,12 @@
         "name": "binding with Pauli ladder"
       },
       "binding_pauli_ladder_edge_share": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
-        "basis_excerpt": "class EdgeShareIsMarkovPowerOfCellsUncapped",
-        "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV (PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
-        "conjectures": [
-          {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
-          },
-          {
-            "label": "conj:edge-share-markov-power-uncapped",
-            "md": "folio/meqou-empirics/observations/edge-share-markov-power-uncapped.md",
-            "lean_ref": "qou:QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped",
-            "title": "Edge share as an uncapped Markov power of completed cells"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:edge-share-markov-power-uncapped (owner cards 2027-01-01); before that: conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV (PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -715,32 +685,12 @@
         "name": "binding with one-cell edge share"
       },
       "binding_projector_bond_share": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProjectorBondShare.lean",
-        "basis_excerpt": "class BondShareIsProjectorTrace",
-        "gloss": "bond share tr P0 = 1/[2]^2 on every edge (P0 = e/[2], the j=0 channel projector of the ruled cup-cap bond e = q - sigma); conditional on BondShareIsProjectorTrace (a share is the trace probability of its channel projector; no instance) and on the production spectral measure; proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); shell term fixed per nucleus; corpus Coulomb at its default cell",
-        "conjectures": [
-          {
-            "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
-            "title": "A bond's share is the trace of its channel projector"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-projector-trace (owner cards 2027-01-01); before that: bond share tr P0 = 1/[2]^2 on every edge (P0 = e/[2], the j=0 channel projector of the ruled cup-cap bond e = q - sigma); conditional on BondShareIsProjectorTrace (a share is the trace probability of its channel projector; no instance) and on the production spectral measure; proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); shell term fixed per nucleus; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -755,38 +705,12 @@
         "name": "binding with projector bond share"
       },
       "binding_two_ended_projector_share": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/TwoEndedProjectorShare.lean",
-        "basis_excerpt": "class BondEnergyCountsBothEnds",
-        "gloss": "bond share 2 tr P0 = 2/[2]^2 on every edge (the projector occupancy tr P0 at each end of the bond); conditional on BondEnergyCountsBothEnds (a bond's share is the sum of its two ends' occupancies; no instance), on BondShareIsProjectorTrace and on the production spectral measure; proved: the P1 + P2 end budget 3 at degree 12 is the bond budget 6 (W6), and 2u <= 1 for every q with equality only at q^2 = 1, so production's 1/2 is its classical limit; preregistered (commit 8b5f0581bc); shell term fixed per nucleus; corpus Coulomb at its default cell",
-        "conjectures": [
-          {
-            "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
-            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
-            "title": "A bond's energy counts both of its ends"
-          },
-          {
-            "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
-            "title": "A bond's share is the trace of its channel projector"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace (owner cards 2027-01-01); before that: bond share 2 tr P0 = 2/[2]^2 on every edge (the projector occupancy tr P0 at each end of the bond); conditional on BondEnergyCountsBothEnds (a bond's share is the sum of its two ends' occupancies; no instance), on BondShareIsProjectorTrace and on the production spectral measure; proved: the P1 + P2 end budget 3 at degree 12 is the bond budget 6 (W6), and 2u <= 1 for every q with equality only at q^2 = 1, so production's 1/2 is its classical limit; preregistered (commit 8b5f0581bc); shell term fixed per nucleus; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -802,68 +726,12 @@
         "name": "binding with two-ended projector share"
       },
       "binding_quartet_cell_law_h": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
-        "basis_excerpt": "class QuartetCellTerm",
-        "gloss": "production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
-        "conjectures": [
-          {
-            "label": "conj:quartet-cell-term",
-            "md": "folio/meqou-empirics/observations/quartet-cell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
-            "title": "Each complete quartet carries half its bond energy as a cell term"
-          },
-          {
-            "label": "conj:coulomb-radius-law-h",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-h.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
-            "title": "Coulomb radius law H: one density, read by its second moment"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric (owner cards 2027-01-01); before that: production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -887,80 +755,12 @@
         "name": "binding with quartet cell, Coulomb law H"
       },
       "binding_quartet_loop_law_h": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
-        "basis_excerpt": "class QuartetBondsCloseLoop",
-        "gloss": "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commit 38992a6721); production unchanged",
-        "conjectures": [
-          {
-            "label": "conj:quartet-bonds-close-loop",
-            "md": "folio/meqou-empirics/observations/quartet-bonds-close-loop.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
-            "title": "A complete quartet closes its bonds' cup–caps into loops"
-          },
-          {
-            "label": "conj:closes-only-on-zero-weight",
-            "md": "folio/meqou-empirics/observations/closes-only-on-zero-weight.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
-            "title": "Bond loops close only on a spin–isospin singlet"
-          },
-          {
-            "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
-            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
-            "title": "A bond's energy counts both of its ends"
-          },
-          {
-            "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
-            "title": "A bond's share is the trace of its channel projector"
-          },
-          {
-            "label": "conj:coulomb-radius-law-h",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-h.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
-            "title": "Coulomb radius law H: one density, read by its second moment"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace, def:strong-charge-symmetric (owner cards 2027-01-01); before that: bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commit 38992a6721); production unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -981,80 +781,12 @@
         "name": "binding with closed-loop quartet cell, Coulomb law H"
       },
       "binding_quartet_loop_law_l2": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
-        "basis_excerpt": "class QuartetBondsCloseLoop",
-        "gloss": "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged",
-        "conjectures": [
-          {
-            "label": "conj:quartet-bonds-close-loop",
-            "md": "folio/meqou-empirics/observations/quartet-bonds-close-loop.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
-            "title": "A complete quartet closes its bonds' cup–caps into loops"
-          },
-          {
-            "label": "conj:closes-only-on-zero-weight",
-            "md": "folio/meqou-empirics/observations/closes-only-on-zero-weight.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
-            "title": "Bond loops close only on a spin–isospin singlet"
-          },
-          {
-            "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
-            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
-            "title": "A bond's energy counts both of its ends"
-          },
-          {
-            "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
-            "title": "A bond's share is the trace of its channel projector"
-          },
-          {
-            "label": "conj:coulomb-radius-law-l2",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-l2.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
-            "title": "Coulomb radius law L2: a linear skin"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace, def:strong-charge-symmetric (owner cards 2027-01-01); before that: as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -1075,68 +807,12 @@
         "name": "binding with closed-loop quartet cell, Coulomb law L2"
       },
       "binding_quartet_cell_law_l2": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
-        "basis_excerpt": "class QuartetCellTerm",
-        "gloss": "production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
-        "conjectures": [
-          {
-            "label": "conj:quartet-cell-term",
-            "md": "folio/meqou-empirics/observations/quartet-cell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
-            "title": "Each complete quartet carries half its bond energy as a cell term"
-          },
-          {
-            "label": "conj:coulomb-radius-law-l2",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-l2.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
-            "title": "Coulomb radius law L2: a linear skin"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric (owner cards 2027-01-01); before that: production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -1181,32 +857,12 @@
         "name": "binding with turnback bulk share"
       },
       "binding_light_full_bond_share": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProductionBindingHypotheses.lean",
-        "basis_excerpt": "class ThreeStrandPortCap",
-        "gloss": "comparison column, A<=4 only (2H, 3H, 3He, 4He): bond share 1 on every edge, the cap3Strand occupancy min(1, 3/d) at degree <= 3 (occupancy_eq_cap3Strand, sorry-free, premises: one strand pair per bond from the K4-saturation reading of 4He, saturation by energy minimisation, symmetry; ThreeStrandPortCap has an instance only from those premises, whose class SymmetricSaturatedStrandPlacement has none); unpolarised pair weight; the spin-isospin split alone does NOT give share 1 (2H -45.2 %, PR 14128); the scored rows and the bulk 1/2 are unchanged and the jump from share 1 to the bulk 1/2 is underived; 3He uses the min(Z,N) mirror labelling; corpus Coulomb at its default cell",
-        "conjectures": [
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:strong-charge-symmetric (owner cards 2027-01-01); before that: comparison column, A<=4 only (2H, 3H, 3He, 4He): bond share 1 on every edge, the cap3Strand occupancy min(1, 3/d) at degree <= 3 (occupancy_eq_cap3Strand, sorry-free, premises: one strand pair per bond from the K4-saturation reading of 4He, saturation by energy minimisation, symmetry; ThreeStrandPortCap has an instance only from those premises, whose class SymmetricSaturatedStrandPlacement has none); unpolarised pair weight; the spin-isospin split alone does NOT give share 1 (2H -45.2 %, PR 14128); the scored rows and the bulk 1/2 are unchanged and the jump from share 1 to the bulk 1/2 is underived; 3He uses the min(Z,N) mirror labelling; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -1428,44 +1084,12 @@
         ]
       },
       "binding_contact_budget": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
-        "basis_excerpt": "class BondShareIsContactCount",
-        "gloss": "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
-        "conjectures": [
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric (owner cards 2027-01-01); before that: conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
         "rests_on": [
           "A1",
           "A2",
@@ -1493,50 +1117,12 @@
         "name": "Kashaev hbar-derivative readout of the muon relation"
       },
       "tetrahedral_3d_simplicial": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/tetrahedral_3d_simplicial_binding.py",
-        "basis_excerpt": "zero fitted parameters",
-        "gloss": "no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
-        "conjectures": [
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric (owner cards 2027-01-01); before that: no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
         "rests_on": [
           "A1",
           "A2",
@@ -1551,50 +1137,12 @@
         "name": "3D tetrahedral production binding"
       },
       "nuclear_rest_mass_3d": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/mass_table_comprehensive.py",
-        "basis_excerpt": "TetrahedralSimplicialEvaluator",
-        "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
-        "conjectures": [
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count, def:strong-charge-symmetric (owner cards 2027-01-01); before that: composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
         "depends_on": [
           {
             "row": "m_p",
@@ -1807,26 +1355,12 @@
         "name": "hydrogen Lamb shift, derived chain"
       },
       "mirror_coulomb": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
-        "basis_excerpt": "class SitePackedCharge",
-        "gloss": "production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
-        "conjectures": [
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:coulomb-cell-fibre-steps",
-            "md": "folio/meqou-empirics/observations/coulomb-cell-fibre-steps.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
-            "title": "The Coulomb cell is two meridian steps"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:coulomb-cell-fibre-steps (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
         "rests_on": [
           "C3",
           "A17"
@@ -2212,32 +1746,12 @@
         "name": "neutron beta-decay Q-value, Borromean diquark-quadrupole split"
       },
       "q_beta_nine_strand": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
-        "basis_excerpt": "C9-Lambda",
-        "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)",
-        "conjectures": [
-          {
-            "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/meqou-empirics/observations/nine-strand-saddle-factorises.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
-          },
-          {
-            "label": "conj:nine-strand-hopf-quantum",
-            "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
-            "title": "C9-H: the electron's Hopf quantum is carried through"
-          },
-          {
-            "label": "conj:nine-strand-electron-anchor",
-            "md": "folio/meqou-empirics/observations/nine-strand-electron-anchor.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor",
-            "title": "C9-Λe: the electron anchors the release temperature"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:nine-strand-electron-anchor (owner cards 2027-01-01); before that: 9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"
       },
       "q_beta_nine_strand_weyl_sinh": {
         "status": "Selected",
@@ -2956,8 +2470,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 13,
-      "Conditional": 84,
+      "Selected": 26,
+      "Conditional": 71,
       "Identification": 1,
       "Unclassified": 0
     },

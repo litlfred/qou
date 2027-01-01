@@ -1,6 +1,8 @@
+*This definition records a choice of the model, not a derived statement.*
+
 Every nuclear bond carries one share $s$, fixed by the saturated (bulk) port budget, whatever the degrees of the two nucleons it joins. A nucleon with $d$ contacts then hands out total share $d\,s$.
 
-Under the [three-strand port cap](../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md) a nucleon of degree at least three always hands out total share three, so the pair part of the binding has no surface term. Under this conjecture a fully surrounded nucleon hands out the bulk budget and every nucleon with fewer contacts hands out strictly less; both are proved.
+Under the [three-strand port cap](../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md) a nucleon of degree at least three always hands out total share three, so the pair part of the binding has no surface term. Under this rule a fully surrounded nucleon hands out the bulk budget and every nucleon with fewer contacts hands out strictly less; both are proved.
 
 **What the trace decides.** Read as the factor a bond puts on the Markov trace, degree independence is a theorem on every forest of bonds and false on a bond that closes a cycle ([tree and cycle bonds](../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md)). That a bond of the scored network, most of whose bonds close cycles, keeps the bulk share is therefore not derived from the trace.
 

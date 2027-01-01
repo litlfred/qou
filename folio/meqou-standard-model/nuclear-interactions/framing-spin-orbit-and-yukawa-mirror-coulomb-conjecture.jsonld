@@ -15,7 +15,7 @@
   "title": "Conditional identification of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
-    "papers/meqou-standard-model/blocks/conj-strong-charge-symmetric",
+    "papers/meqou-standard-model/blocks/def-strong-charge-symmetric",
     "papers/meqou-standard-model/blocks/conj-site-packed-charge"
   ],
   "cites": [
