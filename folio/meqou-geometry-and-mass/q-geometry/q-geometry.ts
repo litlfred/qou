@@ -282,6 +282,17 @@ export default chapter({
       ],
     }),
     section({
+      title: "Gluing equations and the Bloch group",
+      label: "sec:gluing-equations-bloch-group",
+      blocks: [
+        "intro-gluing-equations-bloch-group",
+        "gluing-equations-give-a-bloch-class",
+        "gluing-equations-give-a-bloch-class-proof",
+        "gluing-matrices-of-punctured-torus-bundles",
+        "gluing-matrices-of-punctured-torus-bundles-proof",
+      ],
+    }),
+    section({
       title: "$q$-difference modules over $K((z))$",
       label: "sec:q-difference-modules",
       blocks: [
