@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frodden-ghosh-perez2011",
+  "type": "article-journal",
+  "title": "Quasilocal first law for black hole thermodynamics",
+  "author": [
+    {
+      "family": "Frodden",
+      "given": "Ernesto"
+    },
+    {
+      "family": "Ghosh",
+      "given": "Amit"
+    },
+    {
+      "family": "Perez",
+      "given": "Alejandro"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "87",
+  "issue": "12",
+  "page": "121503",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevd.87.121503",
+  "note": "Checked against Crossref (doi:10.1103/physrevd.87.121503) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}
