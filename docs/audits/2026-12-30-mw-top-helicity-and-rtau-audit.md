@@ -1,5 +1,9 @@
 # Audit & Preregistration: Precision Electroweak Collider Benchmarks (`M_W` vs ATLAS/CMS/LHCb/LEP/CDF-II, Top-Quark `t → b W` Helicity Fractions, & Hadronic `τ` Decays `R_τ` / `α_s(m_τ)` Running Consistency)
 
+> **Status (2027-01-01):** the `#21750` CKM input used here is *selected*, not derived (owner card
+> 2027-01-01 16:34:16Z, "Label it as selected"; see the status block of
+> `2026-12-30-unimodular-cup-ckm-gmo-heavy-quark-bridge.md`). Results here that use it inherit that label.
+
 - **Date:** 2026-12-30
 - **Branch:** `antigravity/w4-m13-mw-top-helicity-rtau-2026-12-30`
 - **Mission:** Precision Electroweak Collider Benchmarks Mission 13 (`M_W`, Top Helicity $F_0, F_L, F_R$, & $R_\tau$ / 4-Loop $\alpha_s$ Running)
