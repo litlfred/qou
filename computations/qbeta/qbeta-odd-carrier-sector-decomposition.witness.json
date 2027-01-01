@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-31T22:39:11.126178+00:00",
-  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "computedAt": "2027-01-01T00:15:37.836277+00:00",
+  "commitSha": "d39b72eee812145c761578555743088dd6ddf80a",
   "assertions": [
     {
       "name": "num_reconstructs_audit_carrier",
@@ -69,18 +69,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "qbeta-odd-carrier-sector-decomposition",
   "scriptFile": "qbeta_odd_carrier_sector_decomposition.py",
-  "scriptHash": "b2e898e2172c",
-  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "scriptHash": "bb79d99d81fb",
+  "scriptCommitSha": "d39b72eee812145c761578555743088dd6ddf80a",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-31T22:39:14.054246+00:00",
-  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "computedAt": "2027-01-01T00:15:40.292525+00:00",
+  "commitSha": "d39b72eee812145c761578555743088dd6ddf80a",
   "assertions": [
     {
       "name": "R12_even_palindromic",
@@ -33,18 +33,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 15,
   "computation": "qbeta-r12-trace-variable",
   "scriptFile": "qbeta_r12_trace_variable_probe.py",
-  "scriptHash": "caf7bbc340ed",
-  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "scriptHash": "025314c54315",
+  "scriptCommitSha": "d39b72eee812145c761578555743088dd6ddf80a",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",

@@ -1,12 +1,12 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-31T22:38:47.644749+00:00",
-  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "computedAt": "2027-01-01T00:15:37.439099+00:00",
+  "commitSha": "d39b72eee812145c761578555743088dd6ddf80a",
   "assertions": [
     {
       "name": "dim_q_at_q_to_one_matches_integer_hook_length_formula",
-      "computed": "9.99999999999999999999999996325",
+      "computed": "10.0",
       "expected": "10",
       "passed": true,
       "tolerance": "1e-20",
@@ -30,7 +30,7 @@
     },
     {
       "name": "signed_content_weighted_sum_vanishes_by_bar_symmetry",
-      "computed": "2.67276471009219564614053646715e-51",
+      "computed": "0.0",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-45",
@@ -38,18 +38,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 35,
   "computation": "q-dirac-linking-weight-h4-50dps",
   "scriptFile": "q_dirac_linking_weight_probe_50dps.py",
-  "scriptHash": "8e7bb0792ff8",
-  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
+  "scriptHash": "29510d8a8fa4",
+  "scriptCommitSha": "d39b72eee812145c761578555743088dd6ddf80a",
   "precisionMetadata": {
-    "compute_dps": 50,
-    "output_dps": 50,
-    "guard_digits": 0,
-    "truncation_bound": "1e-50",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",
@@ -107,35 +105,35 @@
       "1_family_A": {
         "a_0": "2.5",
         "a_2": "0.75",
-        "a_4": "2.5347673298e-47",
+        "a_4": "2.25437745293e-67",
         "a_2_normalized": "0.75",
         "delta_vs_minus_G": "1.6659656"
       },
       "2_chirality_kernel_only": {
         "a_0": "2.0",
         "a_2": "1.0",
-        "a_4": "7.63678293722e-48",
+        "a_4": "-1.10835974717e-67",
         "a_2_normalized": "1.25",
         "delta_vs_minus_G": "2.1659656"
       },
       "3_non_chirality_over_4": {
         "a_0": "2.0",
         "a_2": "0.5",
-        "a_4": "2.42332819403e-47",
+        "a_4": "2.32026573598e-67",
         "a_2_normalized": "0.625",
         "delta_vs_minus_G": "1.5409656"
       },
       "4_family_A_minus_chirality": {
         "a_0": "2.0",
         "a_2": "0.5",
-        "a_4": "2.42332819403e-47",
+        "a_4": "2.85038107798e-67",
         "a_2_normalized": "0.625",
         "delta_vs_minus_G": "1.5409656"
       },
       "5_family_A_plus_2_chirality": {
         "a_0": "3.5",
         "a_2": "1.25",
-        "a_4": "3.85787951544e-47",
+        "a_4": "2.33802900031e-67",
         "a_2_normalized": "0.892857142857",
         "delta_vs_minus_G": "1.8088227"
       },
@@ -154,23 +152,23 @@
         "delta_vs_minus_G": "0.85753551"
       },
       "8_signed_content_weighted": {
-        "a_0": "-8.74664318224e-51",
-        "a_2": "7.42223219351e-49",
-        "a_4": "-1.10022150544e-47",
-        "a_2_normalized": "7.42223219351e-49",
+        "a_0": "2.65751976413e-71",
+        "a_2": "-3.39655186276e-69",
+        "a_4": "6.3782721675e-68",
+        "a_2_normalized": "-3.39655186276e-69",
         "delta_vs_minus_G": "0.91596559"
       },
       "9_abs_content_weighted": {
         "a_0": "6.0",
         "a_2": "1.0",
-        "a_4": "4.84665638805e-47",
+        "a_4": "4.64053147197e-67",
         "a_2_normalized": "0.416666666667",
         "delta_vs_minus_G": "1.3326323"
       },
       "10_dirac_index_alt": {
-        "a_0": "-1.90557930735e-50",
+        "a_0": "-3.42080460056e-70",
         "a_2": "0.5",
-        "a_4": "-1.6596499003e-47",
+        "a_4": "-3.42862143869e-67",
         "a_2_normalized": "0.5",
         "delta_vs_minus_G": "1.4159656"
       },
@@ -182,7 +180,7 @@
         "delta_vs_minus_G": "1.6897604"
       }
     },
-    "negative_a2_count": 2,
+    "negative_a2_count": 3,
     "closest_to_minus_G": {
       "scheme": "6_dirac_weighted_normalized",
       "absolute_delta": "0.12581263131",
@@ -194,7 +192,7 @@
         "delta_vs_minus_G": "0.12581263"
       }
     },
-    "verdict": "Tested 11 q-Dirac-derived linking-weight candidates at H_4 at mp.mpf 50 dps. Found 2 scheme(s) with negative h² coefficient. Closest to target -G after a_0 normalization: '6_dirac_weighted_normalized' at |Δ| = 0.12581263. Still far from -G — Dirac structure alone doesn't naturally produce Reading-A's h² coefficient via simple weighted-sum combinations.",
+    "verdict": "Tested 11 q-Dirac-derived linking-weight candidates at H_4 at mp.mpf 50 dps. Found 3 scheme(s) with negative h² coefficient. Closest to target -G after a_0 normalization: '6_dirac_weighted_normalized' at |Δ| = 0.12581263. Still far from -G — Dirac structure alone doesn't naturally produce Reading-A's h² coefficient via simple weighted-sum combinations.",
     "classical_hook_length_dims": {
       "(4,)": 1,
       "(3, 1)": 3,
@@ -232,7 +230,7 @@
       "(1, 1, 1, 1)": "(4,)"
     },
     "bar_symmetry_check": {
-      "signed_content_weighted_sum_at_q_mid": "2.67276471009e-51",
+      "signed_content_weighted_sum_at_q_mid": "0.0",
       "parts_4_closed_under_conjugation": true,
       "contents": {
         "(4,)": 6,
