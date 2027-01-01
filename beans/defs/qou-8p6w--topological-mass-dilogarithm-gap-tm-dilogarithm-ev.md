@@ -150,3 +150,6 @@ Order: Q10 compute fix, then 2, then 1.
 
 ## 2027-01-01T14:25Z: analytic core in Lean, draft PR #22463 (head d6a7b130f8)
 QOU.LiftingDescent.DilogSimplexIntegral.iterated_integral_eq_tsum: for 0<z<1, ∫₀ᶻ(1/t)∫₀ᵗ ds/(1+s) dt = ∑(−1)ⁿzⁿ⁺¹/(n+1)² (= −Li₂(−z)); lean-direct exit 0, axioms propext/Classical.choice/Quot.sound, re-checked by the parent. Still open here: Fubini form over the simplex, Yekutieli 2D Stokes, tangential base point limit. Stays in-progress.
+
+## 2027-01-01T14:45Z: Fubini form added to #22463 (head c9bbcaf405)
+setIntegral_simplex_eq_tsum (set integral over {0<s<t<z} of 1/((1+s)t) = ∑(−1)ⁿzⁿ⁺¹/(n+1)², 0<z<1) and integrableOn_simplex (all z). lean-direct exit 0, standard axioms, re-checked by the parent; KG PASS. Still open: Yekutieli 2D Stokes on the cut-off simplex, the tangential base point limit, identification with Mathlib's dilogarithm (none in Mathlib). Stays in-progress.
