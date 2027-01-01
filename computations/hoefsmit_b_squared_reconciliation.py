@@ -85,7 +85,7 @@ def main():
     # Verify Hecke relation: σ₂² = h·σ₂ + I
     s2_sq = sigma2 * sigma2
     hs2_I = h * sigma2 + matrix([[1, 0], [0, 1]])
-    hecke_residual = float(fabs(s2_sq[0, 0] - hs2_I[0, 0]) +
+    hecke_residual = float(fabs(s2_sq[0, 0] - hs2_I[0, 0]) +  # float64-ok: frozen witness JSON float residual (zero-drift)
                           fabs(s2_sq[0, 1] - hs2_I[0, 1]) +
                           fabs(s2_sq[1, 0] - hs2_I[1, 0]) +
                           fabs(s2_sq[1, 1] - hs2_I[1, 1]))
@@ -93,7 +93,7 @@ def main():
     # Verify braid relation: σ₁σ₂σ₁ = σ₂σ₁σ₂
     lhs = sigma1 * sigma2 * sigma1
     rhs = sigma2 * sigma1 * sigma2
-    braid_residual = float(fabs(lhs[0, 0] - rhs[0, 0]) +
+    braid_residual = float(fabs(lhs[0, 0] - rhs[0, 0]) +  # float64-ok: frozen witness JSON float residual (zero-drift)
                           fabs(lhs[0, 1] - rhs[0, 1]) +
                           fabs(lhs[1, 0] - rhs[1, 0]) +
                           fabs(lhs[1, 1] - rhs[1, 1]))
@@ -102,7 +102,7 @@ def main():
     # Borromean braid B₃ = (σ₁σ₂⁻¹)³
     s2_inv = matrix([[-a2p, b2], [b2, -a2]])  # σ⁻¹ = σ − h·I
     s2_inv_check = sigma2 * s2_inv
-    inv_residual = float(fabs(s2_inv_check[0, 0] - 1) + fabs(s2_inv_check[1, 1] - 1) +
+    inv_residual = float(fabs(s2_inv_check[0, 0] - 1) + fabs(s2_inv_check[1, 1] - 1) +  # float64-ok: frozen witness JSON float residual (zero-drift)
                         fabs(s2_inv_check[0, 1]) + fabs(s2_inv_check[1, 0]))
 
     s1s2inv = sigma1 * s2_inv
@@ -130,14 +130,14 @@ def main():
     )
 
     wb.add_data("b_squared_comparison", {
-        "b2_sq_proved": str(float(b2_sq_proved)),
-        "b2_sq_from_hecke": str(float(b2_sq_our)),
-        "b2_sq_as_ratio": str(float(b2_sq_alt)),
-        "b2_sq_pr1331_correct": str(float(b2_sq_pr1331)),
-        "b2_sq_pr1331_sign_err": str(float(b2_sq_sign_err)),
-        "match_proved_vs_hecke": float(fabs(b2_sq_proved - b2_sq_our)) < 1e-40,
-        "match_proved_vs_ratio": float(fabs(b2_sq_proved - b2_sq_alt)) < 1e-40,
-        "match_proved_vs_pr1331": float(fabs(b2_sq_proved - b2_sq_pr1331)) < 1e-40,
+        "b2_sq_proved": str(float(b2_sq_proved)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "b2_sq_from_hecke": str(float(b2_sq_our)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "b2_sq_as_ratio": str(float(b2_sq_alt)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "b2_sq_pr1331_correct": str(float(b2_sq_pr1331)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "b2_sq_pr1331_sign_err": str(float(b2_sq_sign_err)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "match_proved_vs_hecke": bool(fabs(b2_sq_proved - b2_sq_our) < mpf("1e-40")),
+        "match_proved_vs_ratio": bool(fabs(b2_sq_proved - b2_sq_alt) < mpf("1e-40")),
+        "match_proved_vs_pr1331": bool(fabs(b2_sq_proved - b2_sq_pr1331) < mpf("1e-40")),
         "reconciliation": "All four formulas give b²≈0.753. PR #1331's '1.167' is "
                           "a(a−h)+1 (sign error on the second factor). "
                           "The correct formula a(h−a)+1 gives 0.753.",
@@ -150,15 +150,15 @@ def main():
     })
 
     from fractions import Fraction
-    _pr1331_trace = float(Fraction(1994, 1000))
+    _pr1331_trace = float(Fraction(1994, 1000))  # float64-ok: frozen witness JSON float field (zero-drift)
     wb.add_data("proton_trace_crossval", {
-        "tr_B3_on_V21": str(float(tr_B3)),
-        "abs_tr_B3": str(float(fabs(tr_B3))),
-        "det_B3": str(float(det_B3)),
+        "tr_B3_on_V21": str(float(tr_B3)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "abs_tr_B3": str(float(fabs(tr_B3))),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "det_B3": str(float(det_B3)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
         "pr1331_untyped_trace": _pr1331_trace,
-        "match": float(fabs(fabs(tr_B3) - mpf("1.994"))) < 0.001,
-        "theta_spectral_phase": str(float(theta)),
-        "theta_over_hbar_sq": str(float(theta_over_hbar_sq)),
+        "match": bool(fabs(fabs(tr_B3) - mpf("1.994")) < mpf("0.001")),
+        "theta_spectral_phase": str(float(theta)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
+        "theta_over_hbar_sq": str(float(theta_over_hbar_sq)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
         "note": "Both conventions reproduce the untyped proton trace 1.994",
     })
 
@@ -166,28 +166,28 @@ def main():
         "b2_formulas_agree",
         computed=fabs(b2_sq_proved - b2_sq_pr1331),
         expected=0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="proved b² vs PR #1331 formula (correct sign)",
     )
     wb.add_assertion(
         "hecke_relation_exact",
         computed=hecke_residual,
         expected=0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="σ₂² = hσ₂ + I",
     )
     wb.add_assertion(
         "braid_relation_exact",
         computed=braid_residual,
         expected=0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="σ₁σ₂σ₁ = σ₂σ₁σ₂",
     )
     wb.add_assertion(
         "proton_trace_1994",
         computed=fabs(tr_B3),
         expected=_pr1331_trace,
-        tolerance=0.001,
+        tolerance="0.001",
         source="|tr(B₃)| on V_{(2,1)} = |χ^{(2,1)}((σ₁σ₂⁻¹)³)|",
     )
 
@@ -202,26 +202,26 @@ def main():
     print("=" * 70)
     print()
     print("b² VALUES:")
-    print(f"  Proved:  b² = (h²+3)/(h²+4) = [3]_q/[2]_q² = {float(b2_sq_proved):.10f}")
-    print(f"  Hecke:   b² = 1 + a₂·a₂'                   = {float(b2_sq_our):.10f}")
-    print(f"  PR1331:  b² = a(h−a)+1 (correct sign)       = {float(b2_sq_pr1331):.10f}")
-    print(f"  PR1331:  b² = a(a−h)+1 (sign error)         = {float(b2_sq_sign_err):.10f}")
-    print(f"  → The '1.167' is the sign-error value ({float(b2_sq_sign_err):.3f} ≈ 1.167)")
+    print(f"  Proved:  b² = (h²+3)/(h²+4) = [3]_q/[2]_q² = {mp.nstr(b2_sq_proved, 11)}")
+    print(f"  Hecke:   b² = 1 + a₂·a₂'                   = {mp.nstr(b2_sq_our, 11)}")
+    print(f"  PR1331:  b² = a(h−a)+1 (correct sign)       = {mp.nstr(b2_sq_pr1331, 11)}")
+    print(f"  PR1331:  b² = a(a−h)+1 (sign error)         = {mp.nstr(b2_sq_sign_err, 11)}")
+    print(f"  → The '1.167' is the sign-error value ({mp.nstr(b2_sq_sign_err, 4)} ≈ 1.167)")
     print()
     print("MATRIX VERIFICATION:")
-    print(f"  σ₁ = diag(q, −q⁻¹) = diag({float(q):.6f}, {float(-qi):.6f})")
-    print(f"  σ₂ diagonal: a₂ = {float(a2):.6f}, a₂' = {float(a2p):.6f}")
-    print(f"  σ₂ off-diag: b₂ = {float(b2):.6f}")
+    print(f"  σ₁ = diag(q, −q⁻¹) = diag({mp.nstr(q, 8)}, {mp.nstr(-qi, 8)})")
+    print(f"  σ₂ diagonal: a₂ = {mp.nstr(a2, 8)}, a₂' = {mp.nstr(a2p, 8)}")
+    print(f"  σ₂ off-diag: b₂ = {mp.nstr(b2, 8)}")
     print(f"  Hecke σ₂²=hσ₂+I residual: {hecke_residual:.2e}")
     print(f"  Braid σ₁σ₂σ₁=σ₂σ₁σ₂ residual: {braid_residual:.2e}")
     print()
     print("PROTON TRACE CROSS-VALIDATION:")
     print(f"  B₃ = (σ₁σ₂⁻¹)³ on V_{{(2,1)}}")
-    print(f"  tr(B₃)  = {float(tr_B3):.10f}")
-    print(f"  |tr(B₃)| = {float(fabs(tr_B3)):.6f} (PR #1331: 1.994) ✓")
-    print(f"  det(B₃) = {float(det_B3):.10f} (≈1: unitary)")
-    print(f"  θ = arccos(tr/2) = {float(theta):.10f}")
-    print(f"  θ/ℏ_q² = {float(theta_over_hbar_sq):.6f} (≈ 8 octahedra: {float(theta_over_hbar_sq/8):.4f})")
+    print(f"  tr(B₃)  = {mp.nstr(tr_B3, 12)}")
+    print(f"  |tr(B₃)| = {mp.nstr(fabs(tr_B3), 8)} (PR #1331: 1.994) ✓")
+    print(f"  det(B₃) = {mp.nstr(det_B3, 12)} (≈1: unitary)")
+    print(f"  θ = arccos(tr/2) = {mp.nstr(theta, 12)}")
+    print(f"  θ/ℏ_q² = {mp.nstr(theta_over_hbar_sq, 8)} (≈ 8 octahedra: {mp.nstr(theta_over_hbar_sq / 8, 6)})")
 
 
 if __name__ == "__main__":

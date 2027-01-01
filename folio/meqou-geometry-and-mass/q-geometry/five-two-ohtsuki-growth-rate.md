@@ -36,6 +36,6 @@ $\operatorname{Li}_2(1/(xy))$. Hence $2\pi\operatorname{Re}\zeta = 3D(y)$. The s
 $D(\bar z) = -D(z)$ and $D(1/z) = -D(z)$, and $V = 3D(\bar{y}^{-1})$ by (2). $\square$
 
 Hypothesis (1) is the leading term of Ohtsuki's asymptotic expansion of the Kashaev invariant of
-the knot $5_2$. It is cited \cite{ohtsuki2016} and not proved here. Hypothesis (2) holds when $V$ is the hyperbolic volume of the complement of
-$5_2$: that volume is $3\,D(\bar{y}^{-1})$ by [the triangulation by three ideal tetrahedra](#thm:five-two-complement). So the theorem is not a
+the knot $5_2$. It is cited \cite{ohtsuki2016} and not proved here. The limit itself, for the Kashaev invariant of $5_2$, is proved without it [by another route](#thm:volume-conjecture-five-two). Hypothesis (2) holds when $V$ is the hyperbolic volume of the complement of
+$5_2$: that volume is $3\,D(\bar{y}^{-1})$ by [the triangulation by three ideal tetrahedra](#thm:five-two-complement). So this theorem alone is not a
 proof of the volume conjecture for $5_2$. It shows that, given (1), the conjectured limit follows with no further input. The sequence $K_N$ is arbitrary in the statement; it is the Kashaev invariant of $5_2$ \cite{kashaev1997} only when (1) is read for that knot.

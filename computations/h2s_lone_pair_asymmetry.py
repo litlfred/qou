@@ -32,6 +32,10 @@ lones (defect 0,0 — symmetric), H₂S has one self-dual + one chiral (defect
 the atom is pure-p — exactly the third-row case. (H₂O, with s active, has no
 such mismatch.)
 
+Note (2027-01-01): the s-type and p-type labels of the words below are a choice.
+prop:palindromicity-orbital-type no longer supports them (the rule "l is half
+the palindromic defect" is withdrawn). No number changes.
+
 Refs: palindromicity-orbital-type (ℓ = ½·defect; s self-dual / p chiral);
 hybridization_sp_gap_braid.py (s inert for n≥3).
 """
