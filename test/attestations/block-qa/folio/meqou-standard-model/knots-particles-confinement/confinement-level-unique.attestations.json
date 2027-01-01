@@ -240,6 +240,21 @@
         "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
         "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
         "notes": "Least index with no nonzero term above equals the level; matches level_unique (h, hmin)."
+      },
+      {
+        "field_hash": {
+          "md": "47459235afb4",
+          "ts": "c3c1fe0b7537",
+          "lean": "b11da3d35f24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "63cbe879e82b7b9cc04d13b9ef7642de07d79824",
+        "notes": "Only the symbol for the image of the braid K changes, T_w to x_K, in the statement and its proof page. Read against QOU.HeckeTL.BlockEnergyLevel.level_unique, stated for an arbitrary element x: an index with no nonzero term above it, and at most every other such index, equals the level. Matches."
       }
     ],
     "proof-rater-strategy-clarity": [
