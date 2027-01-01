@@ -37,6 +37,22 @@
         },
         "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): all matrix entries, ring/unit hypotheses, and identities match the linked Lean declaration."
+      },
+      {
+        "field_hash": {
+          "md": "1e74a0f17f57",
+          "ts": "3451dea2520f",
+          "lean": "ef6eb59692bb",
+          "lean_statement": "3cfab691bf3c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "5f93e18089cc8ff5bdcaccdff2193823c7e18de7",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): Module.End R (R x R) regular-representation operators Tpp, Tnn, Tpn2, Tpn in QOU.Confinement.RingFirst.transfer_matrix_identities match all three items and hypotheses."
       }
     ]
   }

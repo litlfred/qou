@@ -1,86 +1,104 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.Prod
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
-# prop:transfer-matrix-identities, ring-first
+# prop:hecke-transfer-matrix-identities (`Module.End` ring-first form)
 
-The two identities of the proposition over any commutative ring `R` with `q` a unit and
-`h = q − q⁻¹` (`q⁻¹` the inverse of the unit, no division):
+Regular-representation transfer endomorphisms on the two-component normal-form
+module `R × R` (ordered basis `(σ, 1)` of `R[σ]/(σ² - hσ - 1)`) over any
+commutative ring `R` with unit `q : Rˣ`, `h = q - q⁻¹`, and `[2]_q = q + q⁻¹`:
 
-* (i) `T_pp T_nn = T_nn T_pp = I` for `T_pp = !![h, 1; 1, 0]`, `T_nn = !![0, 1; 1, −h]`;
-* (ii) cleared form, `(2T_pn)² = [2]_q² I` for `2T_pn = !![h, 2; 2, −h]`; and, where `2` has
-  an inverse `ι` in `R` (`2ι = 1`), `T_pn = !![hι, 1; 1, −hι]` satisfies `T_pn² = (ι²[2]_q²) I`.
+* `transferEnd h c d : Module.End R (R × R)` acts on `(a, b)` by left
+  multiplication by `c σ + d` reduced via `σ² = h σ + 1`:
+  `(a, b) ↦ (a (c h + d) + b c, a c + b d)`.
+* (1) `Tpp q * Tnn q = 1` and `Tnn q * Tpp q = 1` for `Tpp = transferEnd h 1 0`
+  (`T_+`) and `Tnn = transferEnd h 1 (-h)` (`T_-`);
+* (2) cleared symmetric square: `Tpn2 q * Tpn2 q = qtwo q ^ 2 • 1` for
+  `Tpn2 = transferEnd h 2 (-h)` (`2 T_0`);
+* (3) when `2` has an inverse `ι` (`2 * ι = 1`),
+  `Tpn q ι * Tpn q ι = (ι ^ 2 * qtwo q ^ 2) • 1` for
+  `Tpn = transferEnd h 1 (-(h * ι))` (`T_0`).
 
-The field version with `/ 4` is `QOU.Confinement.transfer_matrix_identities`
-(`lean/QOU/Confinement/transfer_matrix_identities.lean`).
-
-LaTeX: `\label{prop:transfer-matrix-identities}`
+LaTeX: `\label{prop:hecke-transfer-matrix-identities}`
 -/
 
 namespace QOU.Confinement.RingFirst
 
-open Matrix
-
 variable {R : Type*} [CommRing R]
 
-/-- `h = q − q⁻¹`. -/
+/-- Hecke amplitude `h = q - q⁻¹` over any commutative ring with unit `q`. -/
 def hq (q : Rˣ) : R := (q : R) - ↑q⁻¹
 
-/-- `[2]_q = q + q⁻¹`. -/
+/-- Quantum two-integer `[2]_q = q + q⁻¹` over any commutative ring with unit `q`. -/
 def qtwo (q : Rˣ) : R := (q : R) + ↑q⁻¹
 
-/-- `T_pp = T(1, 0) = !![h, 1; 1, 0]`. -/
-def Tpp (q : Rˣ) : Matrix (Fin 2) (Fin 2) R := !![hq q, 1; 1, 0]
+/-- Regular-representation endomorphism of `c σ + d` on `(a, b) ∈ R × R`
+(representing `a σ + b` modulo `σ² = h σ + 1`). -/
+def transferEnd (h c d : R) : Module.End R (R × R) where
+  toFun p := (p.1 * (c * h + d) + p.2 * c, p.1 * c + p.2 * d)
+  map_add' p₁ p₂ := by ext <;> simp <;> ring
+  map_smul' r p := by ext <;> simp <;> ring
 
-/-- `T_nn = T(1, −h) = !![0, 1; 1, −h]`. -/
-def Tnn (q : Rˣ) : Matrix (Fin 2) (Fin 2) R := !![0, 1; 1, -hq q]
+@[simp]
+theorem transferEnd_apply (h c d : R) (p : R × R) :
+    transferEnd h c d p = (p.1 * (c * h + d) + p.2 * c, p.1 * c + p.2 * d) := rfl
 
-/-- The cleared mixed crossing `2T_pn = !![h, 2; 2, −h]`, entries in `R`. -/
-def Tpn2 (q : Rˣ) : Matrix (Fin 2) (Fin 2) R := !![hq q, 2; 2, -hq q]
+/-- Positive crossing endomorphism `T_+ = T(h; 1, 0)`. -/
+def Tpp (q : Rˣ) : Module.End R (R × R) := transferEnd (hq q) 1 0
 
-/-- The mixed crossing `T_pn = T(1, −hι) = !![hι, 1; 1, −hι]`, where `ι` is an inverse of `2`. -/
-def Tpn (q : Rˣ) (ι : R) : Matrix (Fin 2) (Fin 2) R := !![hq q * ι, 1; 1, -(hq q * ι)]
+/-- Negative crossing endomorphism `T_- = T(h; 1, -h)`. -/
+def Tnn (q : Rˣ) : Module.End R (R × R) := transferEnd (hq q) 1 (-hq q)
+
+/-- Cleared symmetric crossing endomorphism `2 T_0 = T(h; 2, -h)`. -/
+def Tpn2 (q : Rˣ) : Module.End R (R × R) := transferEnd (hq q) 2 (-hq q)
+
+/-- Unscaled symmetric crossing endomorphism `T_0 = T(h; 1, -h ι)` for `2 ι = 1`. -/
+def Tpn (q : Rˣ) (ι : R) : Module.End R (R × R) := transferEnd (hq q) 1 (-(hq q * ι))
 
 theorem Tpp_mul_Tnn (q : Rˣ) : Tpp q * Tnn q = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Tpp, Tnn, Matrix.mul_apply, Fin.sum_univ_two]
+  ext ⟨a, b⟩ <;> simp [Tpp, Tnn, Module.End.mul_apply, Module.End.one_apply]
 
 theorem Tnn_mul_Tpp (q : Rˣ) : Tnn q * Tpp q = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Tpp, Tnn, Matrix.mul_apply, Fin.sum_univ_two]
+  ext ⟨a, b⟩ <;> simp [Tpp, Tnn, Module.End.mul_apply, Module.End.one_apply]
 
-/-- `h² + 4 = [2]_q²`, the one identity behind (ii): it uses only `q q⁻¹ = 1`. -/
+/-- `h² + 4 = [2]_q²`, using only `q * q⁻¹ = 1`. -/
 theorem hq_sq_add_four (q : Rˣ) : hq q ^ 2 + 4 = qtwo q ^ 2 := by
   have hu : (q : R) * ↑q⁻¹ = 1 := q.mul_inv
   unfold hq qtwo
   linear_combination (-4) * hu
 
-/-- (ii), cleared: `(2T_pn)² = [2]_q² I` over any commutative ring. -/
-theorem Tpn2_sq (q : Rˣ) : Tpn2 q * Tpn2 q = qtwo q ^ 2 • (1 : Matrix (Fin 2) (Fin 2) R) := by
+/-- Cleared symmetric square: `(2 T_0)² = [2]_q² • 1` in `Module.End R (R × R)`. -/
+theorem Tpn2_sq (q : Rˣ) : Tpn2 q * Tpn2 q = qtwo q ^ 2 • (1 : Module.End R (R × R)) := by
   have e := hq_sq_add_four q
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Tpn2, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first | ring1 | linear_combination e
+  ext ⟨a, b⟩
+  · simp only [Tpn2, Module.End.mul_apply, transferEnd_apply, LinearMap.smul_apply,
+      Module.End.one_apply, Prod.smul_fst, smul_eq_mul]
+    linear_combination a * e
+  · simp only [Tpn2, Module.End.mul_apply, transferEnd_apply, LinearMap.smul_apply,
+      Module.End.one_apply, Prod.smul_snd, smul_eq_mul]
+    linear_combination b * e
 
-/-- (ii), with `2` invertible: `T_pn² = (ι² [2]_q²) I`, i.e. `[2]_q²/4 · I`. -/
+/-- Unscaled symmetric square when `2 * ι = 1`: `T_0² = (ι² [2]_q²) • 1`. -/
 theorem Tpn_sq (q : Rˣ) (ι : R) (hι : 2 * ι = 1) :
-    Tpn q ι * Tpn q ι = (ι ^ 2 * qtwo q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+    Tpn q ι * Tpn q ι = (ι ^ 2 * qtwo q ^ 2) • (1 : Module.End R (R × R)) := by
   have e := hq_sq_add_four q
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Tpn, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first
-      | ring1
-      | linear_combination ι ^ 2 * e - (2 * ι + 1) * hι
+  ext ⟨a, b⟩
+  · simp only [Tpn, Module.End.mul_apply, transferEnd_apply, LinearMap.smul_apply,
+      Module.End.one_apply, Prod.smul_fst, smul_eq_mul]
+    linear_combination a * ι ^ 2 * e - (a * hq q ^ 2 + b * hq q + a * (1 + 2 * ι)) * hι
+  · simp only [Tpn, Module.End.mul_apply, transferEnd_apply, LinearMap.smul_apply,
+      Module.End.one_apply, Prod.smul_snd, smul_eq_mul]
+    linear_combination b * ι ^ 2 * e - (a * hq q + b * (1 + 2 * ι)) * hι
 
-/-- **prop:transfer-matrix-identities**, ring-first bundle. -/
+/-- **prop:hecke-transfer-matrix-identities** (`renamedFrom: prop:transfer-matrix-identities`),
+ring-first `Module.End R (R × R)` bundle. -/
 theorem transfer_matrix_identities (q : Rˣ) :
     Tpp q * Tnn q = 1 ∧ Tnn q * Tpp q = 1 ∧
-      Tpn2 q * Tpn2 q = qtwo q ^ 2 • (1 : Matrix (Fin 2) (Fin 2) R) ∧
+      Tpn2 q * Tpn2 q = qtwo q ^ 2 • (1 : Module.End R (R × R)) ∧
       ∀ ι : R, 2 * ι = 1 →
-        Tpn q ι * Tpn q ι = (ι ^ 2 * qtwo q ^ 2) • (1 : Matrix (Fin 2) (Fin 2) R) :=
+        Tpn q ι * Tpn q ι = (ι ^ 2 * qtwo q ^ 2) • (1 : Module.End R (R × R)) :=
   ⟨Tpp_mul_Tnn q, Tnn_mul_Tpp q, Tpn2_sq q, fun ι hι => Tpn_sq q ι hι⟩
 
 end QOU.Confinement.RingFirst
