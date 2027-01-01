@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:59Z
-updated_at: 2027-01-01T03:30:00Z
+updated_at: 2027-01-01T05:10:00Z
 parent: qou-qrrb
 targets:
     - 'rem:tv-rt-string-net-root-of-unity-only'
@@ -48,3 +48,11 @@ Owner cards (relayed, ledger row in docs/coordination/owner-rulings.md, 2026-12-
    - Run needs mpmath and python-flint (qou_substrate.constants.q_at needs both).
 
 Open after this: whether the paper should state the divergence (a result block would need a proof of the limit, at least narrative, ideally Lean), and whether any regularised or differently weighted sum is wanted. Both are owner decisions; nothing started.
+
+## 2027-01-01 05:10Z
+
+- PR 22317 (the page): main merged in, ledger conflict resolved keeping both sides; head 4f49cbceeb8d44458cdcf19ea3d24e2240a930fa; KG PASS, paper-preflight pass. Waiting to land.
+- PR 22374 (the probe): READY at 815863fcffa14462b13a85445ec15e1a2f8a7c05. Rewritten in exact rational intervals (amendment 2; the nonexact-compute ratchet counts a set mpmath precision as non-exact). Same verdict and values; the failed first check C1 is still on record. Added: certified sign table of K, eight sign changes on p = k/64 (zeros near q = 1.53, 1.20, 1.13, 1.094, 1.075, 1.056, 1.028, 1.02); q0 lies strictly between the ones near 1.13 and 1.094.
+- PR https://github.com/litlfred/qou/pull/22400 (DRAFT, as the coordinator asked), head e57fca176abcb82999813e83e28c761a2fad8da6, branch claude/xg15-tv-divergence-proof: docs/audits/2027-01-01-tv-figure-eight-divergence-proof.md (exact Pochhammer identity for T(2m,2m), dominating series p^{j(3j+1)/2}/(p;p)_inf^7, Tannery, limit ((p;p)_inf K(p))^2) and QOU/Transcendental/StateSum/NotSummableOfSubsequence.lean (abstract step, compiles on v4.35.0, axioms propext, Classical.choice, Quot.sound). The identity, the limit and the bound on K(p0) are NOT formalised.
+- Proposed replacement sentence for rem:tv-rt-string-net-root-of-unity-only is in PR 22400's description; it needs the owner's card and a home for the claim (a proposition block, or only "need not converge" with a pointer). Nothing applied.
+- Environment note: this container needed pip install mpmath python-flint (qou_substrate.constants.q_at needs both) and snappy only to read the gluing once (the probe hard-codes the gluing and recomputes the edge classes).
