@@ -24,6 +24,20 @@
         "severity": "major",
         "evidence": "'This is not timidity about $7^{-1}$' denied an objection nobody raised; 'not from an identity that happens to have a seven in it, but from the multiplicative structure of $(\\mathbb{Z}/7)^\\times$' IS the claim and is kept",
         "notes": "fix applied: 'This is not timidity about $7^{-1}$; the divided form is genuinely unavailable...' -> 'The divided form is genuinely unavailable...'"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "fix applied: 'This is not timidity about $7^{-1}$; the divided form is genuinely unavailable...' -> 'The divided form is genuinely unavailable...'"
       }
     ],
     "trap-rhetorical-pivot": [
@@ -42,6 +56,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -62,6 +90,20 @@
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-triples": [
@@ -80,6 +122,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -100,6 +156,20 @@
         "severity": "major",
         "evidence": "section-closing 'Clearing the denominator is the honest choice, not a convenience.' restates the preceding sentence as a maxim",
         "notes": "fix applied: sentence deleted; the preceding sentence ('the cleared form is true everywhere and carries content exactly where 7 is invertible') already states it"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "fix applied: sentence deleted; the preceding sentence ('the cleared form is true everywhere and carries content exactly where 7 is invertible') already states it"
       }
     ],
     "trap-meta-commentary": [
@@ -118,6 +188,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -138,6 +222,20 @@
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-performed-warmth": [
@@ -156,6 +254,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -176,6 +288,20 @@
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-nonspeakable": [
@@ -194,6 +320,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -265,6 +405,20 @@
         },
         "reviewed_tree": "255cebff061f5a0e14f706b72a8d6d3cdf9786bb",
         "evidence": "Re-review after PR 20540 changed only the certificate rows. Statement still matches level_seven_ladder (same 7 hypotheses, 7(T1+T2+T3)=21L1). New rows 7T1-17L1 = hA-4hB+2hC, 7T2-5L1 = 4hA-2hB+hC, 7T3+L1 = 2hA-hB+4hC (each h read as lhs-rhs) are exactly the linear_combination certificates of numerators_of_five_term in lean/MathlibExt/FiveTwoLevelSevenLadder.lean; the old rows omitted the L1 terms."
+      },
+      {
+        "field_hash": {
+          "md": "068f39cf1d15",
+          "ts": "c35d496840ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:tetrahedron-index-triality",
+  renamedFrom: ["meqou-annexes:prop:tetrahedron-index-triality"],
   title: "The threefold symmetry of the tetrahedron index",
   lean: { ref: "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_triality" },
   proofs: ["prf:tetrahedron-index-triality"],

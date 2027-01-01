@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-saddle-integral",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-saddle-integral"],
   title:
     "The three saddle values of $5_2$ as one real integral",
   tags: ["five-two", "dilogarithm", "integral", "trace-field"],

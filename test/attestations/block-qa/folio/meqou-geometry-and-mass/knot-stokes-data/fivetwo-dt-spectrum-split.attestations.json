@@ -76,6 +76,20 @@
         "reviewed_at": "2026-12-26T13:21:52.989437Z",
         "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
         "evidence": "Statement (.md) = Lean QOU/Nuclear/FiveTwoDTSpectrumSplit.lean:270 fiveTwo_dt_spectrum_split: for every symmetric g (hsym), g(dt+,dt-)=g(swap), barOddPair dtPair52 /= 0, and no decoder h recovers the ordered pair; dt+=Splus0 0 1=4, dt-=Sminus0 0 2=3 (decide). Proof steps 1-5 match symmetric_scalar_blind_to_chirality, no_symmetric_scalar_recovers, barGrading_faithful, readings_all_distinct. No hidden hypothesis; GGM matrices cited as input. Core-only file compiles (lean exit 0), no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-negation-contrast": [
@@ -95,6 +109,20 @@
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-rhetorical-pivot": [
@@ -113,6 +141,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -148,6 +190,20 @@
         "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 6): spaced em-dash count was reduced from 5 to 2 in ~490 words, recasting the appended 4_1 comparison dash as parentheses."
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-triples": [
@@ -166,6 +222,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -186,6 +256,20 @@
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-meta-commentary": [
@@ -204,6 +288,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "major",
         "evidence": "'Read positively, the same fact says...' narrates how to read the preceding claim",
+        "notes": "fix applied: -> 'The same fact says the DT count is a **bar-graded** object.'"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "fix applied: -> 'The same fact says the DT count is a **bar-graded** object.'"
       }
     ],
@@ -224,6 +322,20 @@
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-performed-warmth": [
@@ -242,6 +354,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -262,6 +388,20 @@
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-nonspeakable": [
@@ -280,6 +420,20 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "7eaa4a7424b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ]

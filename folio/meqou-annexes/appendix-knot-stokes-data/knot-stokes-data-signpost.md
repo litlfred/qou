@@ -1,7 +1,30 @@
-The particle-free $q$-series Stokes data, exact trace-field arithmetic, Borel resurgence theorems, and tetrahedron-index identities of the hyperbolic knots $4_1$ and $5_2$ formerly collected in Annex H have been promoted into Volume 1 ([*The $q$-Series Stokes Data of $4_1$ and $5_2$*](#meqou-geometry-and-mass:chap:knot-stokes-data)), where non-Standard-Model domains can cite them directly without depending on the Annexes.
+The $q$-series Stokes data, exact trace-field arithmetic, Borel resurgence theorems, and tetrahedron-index identities of the hyperbolic knots $4_1$ and $5_2$ are developed in Volume 1 ([*The $q$-Series Stokes Data of $4_1$ and $5_2$*](#meqou-geometry-and-mass:chap:knot-stokes-data)), across [Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum](#meqou-geometry-and-mass:sec:fivetwo-habiro-identities), [Unimodular Stokes matrices, level-seven transport, and Borel resurgence](#meqou-geometry-and-mass:sec:fivetwo-stokes-and-collision-sdp), and [The tetrahedron index and the Stokes constants of $4_1$ and $5_2$](#meqou-geometry-and-mass:sec:tetrahedron-index-stokes):
 
-- **Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum:** [Volume 1, exact $5_2$ trace-field and saddle identities](#meqou-geometry-and-mass:sec:fivetwo-habiro-identities).
-- **Unimodular Stokes matrices, level-seven transport, and Borel resurgence:** [Volume 1, unimodular Stokes matrices and Borel resurgence](#meqou-geometry-and-mass:sec:fivetwo-stokes-and-collision-sdp).
-- **The tetrahedron index and the Stokes constants of $4_1$ and $5_2$:** [Volume 1, tetrahedron index and Stokes constants](#meqou-geometry-and-mass:sec:tetrahedron-index-stokes).
-
-Annex H is retained as a thin signpost so existing references to `app:knot-stokes-data` remain valid.
+- [All singularities of the Borel transform of the $4_1$ state integral, with integer Stokes constants](#meqou-geometry-and-mass:thm:figure-eight-borel-all-singularities)
+- [The Borel transform of the $4_1$ state integral has its first singularity at $\\mathrm{Vol}(4_1)/\\pi$, with Stokes constant $3$](#meqou-geometry-and-mass:thm:figure-eight-borel-singularity)
+- [The figure-eight Stokes constant 3 from two index coefficients](#meqou-geometry-and-mass:prop:figure-eight-constant-from-index)
+- [The index of the figure-eight knot is its first Stokes entry, to all orders](#meqou-geometry-and-mass:prop:figure-eight-index-stokes-entry)
+- [The $4_1$ Stokes matrices are integral, unimodular and mutually inverse under transposition, with Stokes constants $\\pm 3$, and $\\det W_m(q) = 2$](#meqou-geometry-and-mass:prop:figure-eight-stokes-leading)
+- [The bar-odd channel of $5_2$ is confined to $\\mathbb{Q}(\\xi_3)\\cdot\\sqrt{-23}$, and chirality is why the question is asked on $5_2$ rather than $4_1$](#meqou-geometry-and-mass:rem:fivetwo-bar-odd-arithmetic-home)
+- [All singularities of the Borel transforms of the $5_2$ state integrals, with integer Stokes constants](#meqou-geometry-and-mass:thm:fivetwo-borel-singularities)
+- [The $5_2$ Stokes constants 4 and 3 from the tetrahedron index](#meqou-geometry-and-mass:prop:fivetwo-constants-from-index)
+- [The field of the $5_2$ saddle cubic: discriminant $-23$, one quadratic resolvent](#meqou-geometry-and-mass:prop:fivetwo-cubic-field)
+- [The GGM curve's discriminant vanishes on the unit circle — two root branches do collide on the arc](#meqou-geometry-and-mass:prop:fivetwo-discriminant-vanishes)
+- [The $5_2$ DT spectrum $\\{3,4\\}$ splits across chirality, and no $\\tau$-symmetric scalar can recover the ordered datum](#meqou-geometry-and-mass:prop:fivetwo-dt-spectrum-split)
+- [The $5_2$ envelope transports to $S(\\pi) - S(0) = \\pi^2$, tolerating the one point where the root labelling fails](#meqou-geometry-and-mass:prop:fivetwo-envelope-transport)
+- [The level-seven ladder: three five-term instances give the three $\\mathbb{Q}(\\zeta_7)^{+}$ numerators, with the $7$ the determinant of the reflected system](#meqou-geometry-and-mass:prop:fivetwo-level-seven-ladder)
+- [The three saddle values of $5_2$ as one real integral](#meqou-geometry-and-mass:prop:fivetwo-saddle-integral)
+- [The $5_2$ saddle sum rule: the dilogarithm trace over the three roots of the saddle cubic closes to $-\\pi^2/6 - \\tfrac12\\log^2 t + \\tfrac23(\\arg a - \\pi)^2$](#meqou-geometry-and-mass:prop:fivetwo-saddle-sum-rule)
+- [The third-order recursion of the $5_2$ series, for every integer index](#meqou-geometry-and-mass:prop:fivetwo-series-recursion)
+- [The Stokes matrix $S^{+}$ of $5_2$ connects its state integral with that of the mirror image](#meqou-geometry-and-mass:thm:fivetwo-stokes-connection)
+- [The $5_2$ Stokes matrices are integral, unimodular and mutually inverse under transposition, and $\\det W_m(q) = 2$](#meqou-geometry-and-mass:prop:fivetwo-stokes-unimodular)
+- [Three different sevens attach to $5_2$ — the determinant, the $\\tau$-even Stokes sum, and the cyclotomic level — and none of them is the trace field](#meqou-geometry-and-mass:rem:fivetwo-three-sevens)
+- [The $5_2$ invariant trace field and its one quadratic field](#meqou-geometry-and-mass:rem:fivetwo-trace-field-arithmetic)
+- [The $5_2$ saddle cubic is irreducible over $\\mathbb{Q}$ with discriminant $-23$, a non-square](#meqou-geometry-and-mass:prop:fivetwo-trace-field)
+- [Modularity of a pair of fundamental solutions is checked on $S$ and $T$, and a cocycle trivial at $T$ extends from $S$ to every $\\gamma$](#meqou-geometry-and-mass:prop:garoufalidis-wheeler-modularity-on-generators)
+- [Garoufalidis–Wheeler Theorem 1.5, monodromy part: the monodromy of the $q$-Pochhammer difference equation is $1$](#meqou-geometry-and-mass:prop:garoufalidis-wheeler-pochhammer-monodromy)
+- [The $4_1$ Wronskian for every integer index: the three-term recurrence, $\\det W_m = 2$, the cocycle $W_m J W_\\ell^{\\mathsf T} = 2P_{m,\\ell}$ with $P_{m,\\ell} \\in \\mathrm{SL}(2, \\mathbb{Z}[T^{\\pm 1}])$, and the symmetry $q \\mapsto q^{-1}$](#meqou-geometry-and-mass:prop:ggm-figure-eight-wronskian-all-indices)
+- [Habiro-tail star identity: the $5_2$ Masbaum cyclotomic datum equals its bar-inverted $q$-Borel transform, with the quadratic $k$-exponent collapsed to linear](#meqou-geometry-and-mass:prop:habiro-tail-star-identity)
+- [The tetrahedron index is the product of two infinite products](#meqou-geometry-and-mass:prop:tetrahedron-index-block-product)
+- [The lowest degree of the tetrahedron index](#meqou-geometry-and-mass:prop:tetrahedron-index-degree)
+- [The threefold symmetry of the tetrahedron index](#meqou-geometry-and-mass:prop:tetrahedron-index-triality)

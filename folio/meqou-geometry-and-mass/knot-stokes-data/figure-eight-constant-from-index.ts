@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:figure-eight-constant-from-index",
+  renamedFrom: ["meqou-annexes:prop:figure-eight-constant-from-index"],
   title: "The figure-eight Stokes constant 3 from two index coefficients",
   lean: { ref: "qou:QOU.QBeta.FourOneIndex.figure_eight_constant_from_index" },
   proofs: ["prf:figure-eight-constant-from-index"],

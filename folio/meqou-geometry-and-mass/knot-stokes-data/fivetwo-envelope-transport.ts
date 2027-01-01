@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-envelope-transport",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-envelope-transport"],
   lean: {
     ref: "qou:QOU.QBeta.FiveTwoDeformedSaddle.envelopeS_total",
     validation: "not_checked",

@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "ad28d46463cddec4eaeb500d773054038649d195",
         "evidence": "Independent review agent, 2026-12-26, compared statement and proof with the Lean theorem statements and recomputed the identities (partly in Python); it did not compile Lean. It found the statement and the proof correct. Changed afterwards: the commentary now says that the matrices also need the H-minus series. Changes made after the review were not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "5bdda0541b7a",
+          "ts": "a27d262ca62b",
+          "lean": "c37cef0b80a9",
+          "lean_statement": "215d452be086"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

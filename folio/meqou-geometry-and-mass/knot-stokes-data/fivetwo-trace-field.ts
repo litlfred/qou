@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-trace-field",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-trace-field"],
   lean: {
     ref: "qou:FiveTwo.fiveTwo_trace_field",
     validation: "not_checked",

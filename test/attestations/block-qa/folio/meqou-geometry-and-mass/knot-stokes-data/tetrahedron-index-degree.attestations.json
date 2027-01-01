@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "e8a87bc2422d8a7244585d79d4971e7f83f855a7",
         "evidence": "The theorem in lean.ref states every item of the page as one conjunction, and the proof page names the same theorem. I compared each item with its conjunct (quantifiers, hypotheses, ranges, finiteness of the sums) and each step of the narrative proof with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "06fbb37e232d",
+          "ts": "ac054a27189e",
+          "lean": "10759dae8a97",
+          "lean_statement": "db0873bef961"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

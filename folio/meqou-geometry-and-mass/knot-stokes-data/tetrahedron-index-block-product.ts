@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:tetrahedron-index-block-product",
+  renamedFrom: ["meqou-annexes:prop:tetrahedron-index-block-product"],
   title: "The tetrahedron index is the product of two infinite products",
   lean: { ref: "qou:QOU.QBeta.TetBlockFactorisation.tetrahedron_index_block_product" },
   proofs: ["prf:tetrahedron-index-block-product"],

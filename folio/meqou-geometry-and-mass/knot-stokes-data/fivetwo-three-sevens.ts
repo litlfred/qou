@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:fivetwo-three-sevens",
+  renamedFrom: ["meqou-annexes:rem:fivetwo-three-sevens"],
   interprets: "prop:fivetwo-trace-field",
   title:
     "Three different sevens attach to $5_2$ — the determinant, the $\\tau$-even Stokes sum, and the cyclotomic level — and none of them is the trace field",

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:habiro-tail-star-identity",
+  renamedFrom: ["meqou-annexes:prop:habiro-tail-star-identity"],
   lean: {
     ref: "qou:QOU.QBeta.HabiroTailStar.star",
     validation: "leanok",

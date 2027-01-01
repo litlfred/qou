@@ -49,6 +49,22 @@
         },
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "Statement unchanged (only cross-paper link prefix `#meqou-geometry-and-mass:thm:figure-eight-complement` stripped to local `#thm:figure-eight-complement` on promotion from Annex H to Volume 1 `knot-stokes-data`). Re-read `.md` against `QOU.QCalculus.FigureEightResurgence.figureEight_borel_singularity`: c_0 = 3^(-1/4), asymptotic bound on (0, 1/8], Borel convergence on |zeta| < 2*volR = V/pi, and singular part 3/(2*pi)(c_0/(V/pi - zeta) + B(V/pi - zeta) log(V/pi - zeta)) + h match."
+      },
+      {
+        "field_hash": {
+          "md": "9ed52f722dfd",
+          "ts": "afcda5c6c039",
+          "lean": "ec8df357fd9c",
+          "lean_statement": "34881cbcdccb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

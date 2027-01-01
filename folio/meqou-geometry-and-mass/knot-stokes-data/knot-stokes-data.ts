@@ -1,13 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * The $q$-Series Stokes Data of $4_1$ and $5_2$.
- *
- * Promoted from Annex H (`appendix-knot-stokes-data`) into Volume 1
- * (`meqou-geometry-and-mass`) under bean `qou-axp1` Tranche A6a: exact
- * trace-field, saddle sum rule, unimodular Stokes matrices, Borel
- * resurgence singularities, and tetrahedron-index Stokes constants of the
- * hyperbolic knots $4_1$ and $5_2$, particle-free for non-Standard-Model reuse.
+ * Volume 1 chapter: The $q$-Series Stokes Data of $4_1$ and $5_2$.
  */
 export default chapter({
   title: "The $q$-Series Stokes Data of $4_1$ and $5_2$",

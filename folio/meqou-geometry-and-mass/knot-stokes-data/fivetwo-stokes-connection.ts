@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:fivetwo-stokes-connection",
+  renamedFrom: ["meqou-annexes:thm:fivetwo-stokes-connection"],
   title:
     "The Stokes matrix $S^{+}$ of $5_2$ connects its state integral with that of the mirror image",
   lean: {

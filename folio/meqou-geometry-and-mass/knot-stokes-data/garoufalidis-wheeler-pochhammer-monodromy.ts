@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:garoufalidis-wheeler-pochhammer-monodromy",
+  renamedFrom: ["meqou-annexes:prop:garoufalidis-wheeler-pochhammer-monodromy"],
   title:
     "Garoufalidis–Wheeler Theorem 1.5, monodromy part: the monodromy of the $q$-Pochhammer difference equation is $1$",
   lean: {

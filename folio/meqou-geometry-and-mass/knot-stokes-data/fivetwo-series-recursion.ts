@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-series-recursion",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-series-recursion"],
   title: "The third-order recursion of the $5_2$ series, for every integer index",
   lean: { ref: "qou:QOU.QBeta.FiveTwoWSeries.H_rec" },
   proofs: ["prf:fivetwo-series-recursion"],

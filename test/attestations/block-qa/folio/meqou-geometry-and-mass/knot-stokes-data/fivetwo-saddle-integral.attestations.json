@@ -23,6 +23,22 @@
           "id": "agent:independent-review-a535bfd6",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a2a1c661af25",
+          "ts": "d758c7ae5e9c",
+          "lean": "a8a2df58e7bf",
+          "lean_statement": "8a34ce32d4ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Independent read by a reviewer agent that did not write the text, at ff7c95d41a. A first reviewer's wording corrections were applied before this read."
       }
     ],
     "proof-substantive": [
@@ -41,6 +57,22 @@
           "id": "agent:independent-review-a535bfd6",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a2a1c661af25",
+          "ts": "d758c7ae5e9c",
+          "lean": "a8a2df58e7bf",
+          "lean_statement": "8a34ce32d4ae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Independent read by a reviewer agent that did not write the text, at ff7c95d41a. A first reviewer's wording corrections were applied before this read."
       }
     ]
   }

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:tetrahedron-index-degree",
+  renamedFrom: ["meqou-annexes:prop:tetrahedron-index-degree"],
   title: "The lowest degree of the tetrahedron index",
   lean: { ref: "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_degree" },
   proofs: ["prf:tetrahedron-index-degree"],

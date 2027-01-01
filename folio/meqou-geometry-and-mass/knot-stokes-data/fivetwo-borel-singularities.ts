@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:fivetwo-borel-singularities",
+  renamedFrom: ["meqou-annexes:thm:fivetwo-borel-singularities"],
   title:
     "All singularities of the Borel transforms of the $5_2$ state integrals, with integer Stokes constants",
   lean: {

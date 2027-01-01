@@ -133,6 +133,20 @@
         },
         "reviewed_tree": "ab65bfed5913a6d3fc61efa4366a4ae77ab57afb",
         "evidence": "Statement unchanged; the Non-claims text now names the entries for which the analytic meaning is proved. Same content as figureEight_stokes_all_orders."
+      },
+      {
+        "field_hash": {
+          "md": "52581e2c5949",
+          "ts": "de920fdc6eab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:garoufalidis-wheeler-modularity-on-generators",
+  renamedFrom: ["meqou-annexes:prop:garoufalidis-wheeler-modularity-on-generators"],
   title:
     "Modularity of a pair of fundamental solutions is checked on $S$ and $T$, and a cocycle trivial at $T$ extends from $S$ to every $\\gamma$",
   lean: {

@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:fivetwo-bar-odd-arithmetic-home",
+  renamedFrom: ["meqou-annexes:rem:fivetwo-bar-odd-arithmetic-home"],
   interprets: "prop:fivetwo-trace-field",
   title:
     "The bar-odd channel of $5_2$ is confined to $\\mathbb{Q}(\\xi_3)\\cdot\\sqrt{-23}$, and chirality is why the question is asked on $5_2$ rather than $4_1$",

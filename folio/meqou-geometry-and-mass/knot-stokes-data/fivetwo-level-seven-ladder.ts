@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-level-seven-ladder",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-level-seven-ladder"],
   lean: {
     ref: "qou:FiveTwoLevelSevenLadder.level_seven_ladder",
     validation: "not_checked",

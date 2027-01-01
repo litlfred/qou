@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
         "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "52d06e22105a",
+          "ts": "5f606efbb9f1",
+          "lean": "88e9a266cf08",
+          "lean_statement": "933081fd09bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

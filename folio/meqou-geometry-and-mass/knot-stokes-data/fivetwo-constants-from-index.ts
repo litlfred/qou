@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-constants-from-index",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-constants-from-index"],
   title: "The $5_2$ Stokes constants 4 and 3 from the tetrahedron index",
   lean: { ref: "qou:QOU.QBeta.FiveTwoIndex.stokes52_matches_S0px52" },
   proofs: ["prf:fivetwo-constants-from-index"],

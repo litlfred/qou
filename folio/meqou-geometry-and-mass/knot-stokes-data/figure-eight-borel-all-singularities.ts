@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:figure-eight-borel-all-singularities",
+  renamedFrom: ["meqou-annexes:thm:figure-eight-borel-all-singularities"],
   title:
     "All singularities of the Borel transform of the $4_1$ state integral, with integer Stokes constants",
   lean: {

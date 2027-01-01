@@ -35,6 +35,20 @@
         },
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "Remark text unchanged (only cross-paper link prefixes `meqou-geometry-and-mass:` stripped to local Volume 1 refs for `prop:hyperbolic-knot-shape-fields`, `prop:gluing-criterion`, and `prop:shape-field-is-invariant-trace-field` on promotion from Annex H to Volume 1 `knot-stokes-data`). No `lean.ref`; cites classical results explicitly."
+      },
+      {
+        "field_hash": {
+          "md": "3ef4c921df70",
+          "ts": "6306df26297f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-stokes-unimodular",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-stokes-unimodular"],
   lean: {
     ref: "qou:QCalculus.FiveTwoStokesQSeries.fiveTwo_stokes_all_orders",
     validation: "not_checked",

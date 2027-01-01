@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-cubic-field",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-cubic-field"],
   title: "The field of the $5_2$ saddle cubic: discriminant $-23$, one quadratic resolvent",
   lean: { ref: "qou:QOU.FiveTwoCubicField.fivetwo_cubic_field" },
   uses: ["prop:fivetwo-trace-field"],

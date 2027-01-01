@@ -32,6 +32,20 @@
         "reviewed_at": "2026-11-28T22:55:41.698Z",
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
     ],
     "trap-negation-contrast": [
@@ -49,6 +63,20 @@
         "reviewed_at": "2026-08-15T20:34:55.148Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no negation-contrast trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -66,6 +94,20 @@
         "reviewed_at": "2026-08-15T20:34:55.190Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no rhetorical-pivot trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-em-dash": [
@@ -83,6 +125,20 @@
         "reviewed_at": "2026-08-15T20:34:55.231Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no load-bearing em-dash trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-triples": [
@@ -100,6 +156,20 @@
         "reviewed_at": "2026-08-15T20:34:55.292Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no compulsive-triple trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-closing-aphorism": [
@@ -117,6 +187,20 @@
         "reviewed_at": "2026-08-15T20:34:55.402Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no closing-aphorism trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-meta-commentary": [
@@ -134,6 +218,20 @@
         "reviewed_at": "2026-08-15T20:34:55.509Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no meta-commentary trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-thesis-restatement": [
@@ -151,6 +249,20 @@
         "reviewed_at": "2026-08-15T20:34:55.553Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no thesis-restatement trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-performed-warmth": [
@@ -168,6 +280,20 @@
         "reviewed_at": "2026-08-15T20:34:55.594Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no performed-warmth trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-superlative": [
@@ -185,6 +311,20 @@
         "reviewed_at": "2026-08-15T20:34:55.638Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "Full-text read in context; no superlative-inflation trap present."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-nonspeakable": [
@@ -202,6 +342,20 @@
         "reviewed_at": "2026-08-15T20:34:55.695Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "clean; exponent bookkeeping recomputed: lemma shift +2k(n-k) and -(5n^2+7n) offset give -2(n+1)(n+k) exactly as stated",
+        "notes": "verification: quoted exponent arithmetic recomputed, correct"
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "verification: quoted exponent arithmetic recomputed, correct"
       }
     ],
@@ -288,6 +442,20 @@
         },
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "Statement `.md` unchanged; only `uses[]` in `.ts` qualified `def:ecalle-borel-resummation` as `meqou-annexes:def:ecalle-borel-resummation` on promotion from Annex H to Volume 1 `knot-stokes-data`. Statement and `lean.ref` (`QOU.QBeta.HabiroTailStar.star`) unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "91434cbee1e5",
+          "ts": "e957a226854d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

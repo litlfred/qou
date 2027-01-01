@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:fivetwo-saddle-sum-rule",
+  renamedFrom: ["meqou-annexes:prop:fivetwo-saddle-sum-rule"],
   lean: {
     ref: "qou:QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule",
     validation: "not_checked",

@@ -63,6 +63,22 @@
         },
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "Statement unchanged (only cross-paper link prefix `#meqou-geometry-and-mass:prop:five-two-volume-constant` stripped to local `#prop:five-two-volume-constant` on promotion from Annex H to Volume 1 `knot-stokes-data`). Re-read `.md` against `QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel`: four slit continuations, IsBorelSum identities, conjugation symmetry, a = VOL_5_2 / pi, leading coefficients c_{1,0}, c_{3,0}, and local pole+log forms match."
+      },
+      {
+        "field_hash": {
+          "md": "be4aab336830",
+          "ts": "2834fec43cdd",
+          "lean": "1f7c1be97822",
+          "lean_statement": "7e661b231c29"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

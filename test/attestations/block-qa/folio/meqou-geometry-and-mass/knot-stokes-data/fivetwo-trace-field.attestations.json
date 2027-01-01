@@ -24,6 +24,22 @@
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-rhetorical-pivot": [
@@ -42,6 +58,22 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -79,6 +111,22 @@
         "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 6): all 5 spaced em-dashes were removed (0 em-dashes remain in fivetwo-trace-field.md)."
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ],
     "trap-triples": [
@@ -97,6 +145,22 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -117,6 +181,22 @@
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-meta-commentary": [
@@ -135,6 +215,22 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -155,6 +251,22 @@
         "severity": "major",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
     "trap-performed-warmth": [
@@ -173,6 +285,22 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -193,6 +321,22 @@
         "severity": "minor",
         "evidence": "'Among complex cubic fields, $-23$ is the smallest discriminant in absolute value.' is a superlative but a correct, checkable fact (verified), not inflation",
         "notes": "no fix"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "no fix"
       }
     ],
     "trap-nonspeakable": [
@@ -211,6 +355,22 @@
         "reviewed_sha": "7fb8fcfc1dbb2807b71f228072c268df9ff17611",
         "severity": "minor",
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
+        "notes": "no manufactured construction of this class found; no fix needed"
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
     ],
@@ -299,6 +459,22 @@
         },
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "Statement `.md` unchanged; only `uses[]` in `.ts` stripped `meqou-geometry-and-mass:` prefix to local Volume 1 ref `prop:hyperbolic-knot-shape-fields` on promotion from Annex H to Volume 1 `knot-stokes-data`. Re-read `.md` against `FiveTwo.fiveTwo_trace_field`: Vieta discriminant -23 over [CommRing R], irreducibility of X^3-2X^2+3X-1 over Q, and non-squareness of -23 and (-7)*(-23) = 161 in Q match."
+      },
+      {
+        "field_hash": {
+          "md": "5e591fd36fad",
+          "ts": "e406d5ff860f",
+          "lean": "e9890a0887d4",
+          "lean_statement": "0dfcbfbb2982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
       }
     ]
   }

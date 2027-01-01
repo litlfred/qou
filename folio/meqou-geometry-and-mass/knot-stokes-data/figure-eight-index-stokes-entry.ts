@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:figure-eight-index-stokes-entry",
+  renamedFrom: ["meqou-annexes:prop:figure-eight-index-stokes-entry"],
   title: "The index of the figure-eight knot is its first Stokes entry, to all orders",
   lean: { ref: "qou:QOU.QBeta.FourOneIndex.figure_eight_index_stokes_entry" },
   proofs: ["prf:figure-eight-index-stokes-entry"],

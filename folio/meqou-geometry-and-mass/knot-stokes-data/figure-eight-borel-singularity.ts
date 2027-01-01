@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:figure-eight-borel-singularity",
+  renamedFrom: ["meqou-annexes:thm:figure-eight-borel-singularity"],
   title:
     "The Borel transform of the $4_1$ state integral has its first singularity at $\\mathrm{Vol}(4_1)/\\pi$, with Stokes constant $3$",
   lean: {

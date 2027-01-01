@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:figure-eight-stokes-leading",
+  renamedFrom: ["meqou-annexes:prop:figure-eight-stokes-leading"],
   lean: {
     ref: "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_all_orders",
     validation: "not_checked",

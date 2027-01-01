@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ggm-figure-eight-wronskian-all-indices",
+  renamedFrom: ["meqou-annexes:prop:ggm-figure-eight-wronskian-all-indices"],
   title:
     "The $4_1$ Wronskian for every integer index: the three-term recurrence, $\\det W_m = 2$, the cocycle $W_m J W_\\ell^{\\mathsf T} = 2P_{m,\\ell}$ with $P_{m,\\ell} \\in \\mathrm{SL}(2, \\mathbb{Z}[T^{\\pm 1}])$, and the symmetry $q \\mapsto q^{-1}$",
   lean: {

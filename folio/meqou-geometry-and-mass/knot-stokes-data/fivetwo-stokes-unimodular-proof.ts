@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   sketch: false,
   label: "prf:fivetwo-stokes-unimodular",
+  renamedFrom: ["meqou-annexes:prf:fivetwo-stokes-unimodular"],
   title: "Proof that the $5_2$ Stokes matrices are integral, unimodular and mutually inverse under transposition",
   uses: ["prop:fivetwo-stokes-unimodular"],
   cites: ["garoufalidis-gu-marino2023peacock"],
