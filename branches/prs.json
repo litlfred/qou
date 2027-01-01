@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T17:14:05Z",
- "generatedBy": "preview-index.yml run 53171392924",
+ "generatedAt": "2027-01-01T17:18:13Z",
+ "generatedBy": "preview-index.yml run 53171898709",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -124,6 +124,101 @@
   }
  },
  "prs": [
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "07fd0dad37a707461fadaa683678beb10c2ea842",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T17:16:02Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22516,
+   "title": "Im Li\u2083(\u03b6\u2085) rows in the figure-eight witness and K-theory Rosetta tables (owner card)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3b2eec79fa7f7c9a412b05f5500303fa40a16e91",
+   "branch": "claude/trilog-imag-tate-rows-2027-01-01",
+   "updatedAt": "2027-01-01T17:15:49Z",
+   "createdAt": "2027-01-01T17:15:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "b678fc56992336eb0ca23ce764fd71c540b547ba",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T17:15:49Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
+  },
+  {
+   "number": 22515,
+   "title": "Re-render the compiled Lean pages every night",
+   "stage": "ready",
+   "labels": [],
+   "head": "dea09c6ad86b388628b4cacd9cf33046666c3029",
+   "branch": "claude/lean-docs-refresh-2027-01-01",
+   "updatedAt": "2027-01-01T17:15:43Z",
+   "createdAt": "2027-01-01T17:15:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
+   }
+  },
+  {
+   "number": 21436,
+   "title": "Retire four conjectures that have nothing left to prove",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "a310ccf653499e9be82c38ac7b556eac7bf5cbc1",
+   "branch": "claude/retire-four-settled-conjectures",
+   "updatedAt": "2027-01-01T17:15:22Z",
+   "createdAt": "2026-12-28T22:17:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-retire-four-settled-conjectures"
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "draft",
+   "labels": [],
+   "head": "f69a6ea7fd932c3caa8f209075894c97fd241e72",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T17:15:13Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
   {
    "number": 22512,
    "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
@@ -317,21 +412,6 @@
    }
   },
   {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "07fd0dad37a707461fadaa683678beb10c2ea842",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T16:48:06Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
    "number": 22506,
    "title": "Exterior powers of the strand of O_q(SL_k); trivial determinant and N0, N2 for every degree",
    "stage": "draft",
@@ -417,24 +497,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "3ea2926beb06d503f33add7805b879cba9ccaa45",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T16:38:34Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   },
-   "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
    "number": 21415,
@@ -642,21 +704,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "draft",
-   "labels": [],
-   "head": "a1ff81de45d91d195d6e8d25d2bc7d1613bdc114",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T16:25:49Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -2130,32 +2177,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-jones-prime-power-levels",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "ok",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21436,
-   "title": "Retire four conjectures that have nothing left to prove",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "d46197cca6ec6c261e1f49943125781e1e24cbab",
-   "branch": "claude/retire-four-settled-conjectures",
-   "updatedAt": "2026-12-30T12:08:24Z",
-   "createdAt": "2026-12-28T22:17:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-retire-four-settled-conjectures",
    "checks": {
     "preflight": "ok",
     "qa": "skip",
