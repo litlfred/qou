@@ -3,7 +3,6 @@ import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.Module
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -174,7 +173,7 @@ section R3
 
 open QOU.QBeta.PhotonVertexEigenphase
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **R3.** On the two-dimensional Hecke block (`det V = 1`, `tr V = −(1 + h²)`), the vertex
 is elliptic, on the boundary, or beyond it according as `h² < 1`, `h² = 1`, `h² > 1`. -/
@@ -193,13 +192,11 @@ of a unipotent or of the identity. -/
 theorem vertex_trace_le {h : K} (B : HeckeBlock h) : (vertex B).trace ≤ -1 := by
   rw [trace_vertex B]; nlinarith [sq_nonneg h]
 
-/-- For `q > 0`, `h = q − q⁻¹ < 1` exactly when `q² < q + 1`, that is, below the golden ratio. -/
-theorem h_lt_one_iff {q : K} (hq : 0 < q) : q - q⁻¹ < 1 ↔ q ^ 2 < q + 1 := by
-  have hq' : q ≠ 0 := ne_of_gt hq
-  have e : q - q⁻¹ = (q ^ 2 - 1) / q := by
-    rw [eq_div_iff hq']; linear_combination (-1) * mul_inv_cancel₀ hq'
-  rw [e, div_lt_one hq]
-  constructor <;> intro hh <;> linarith
+/-- For a unit `q > 0`, `h = q − q⁻¹ < 1` exactly when `q² < q + 1`, that is, below the golden ratio. -/
+theorem h_lt_one_iff {q : Kˣ} (hq : (0 : K) < q) :
+    (q : K) - ((q⁻¹ : Kˣ) : K) < 1 ↔ (q : K) ^ 2 < (q : K) + 1 := by
+  have hmul : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := q.mul_inv
+  constructor <;> intro hh <;> nlinarith
 
 end R3
 

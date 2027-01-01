@@ -334,6 +334,8 @@ export default chapter({
         "descartes-proof",
         "descartes-hopf-algebras",
         "descartes-hopf-algebras-proof",
+        "generalized-bring-tower-and-n5-uniqueness",
+        "generalized-bring-tower-and-n5-uniqueness-proof",
       ],
     }),
     section({

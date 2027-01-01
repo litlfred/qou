@@ -18,6 +18,8 @@
     "papers/meqou-foundations/blocks/thm-pre-transcription-functor-boundary-spine",
     "papers/meqou-foundations/blocks/def-quantum-universe",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/prop-ground-ring-q-step-identities",
+    "papers/meqou-foundations/blocks/rem-ground-ring-char-p-normalisations",
     "papers/meqou-annexes/blocks/prose-formalisation-coverage"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",

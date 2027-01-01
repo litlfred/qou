@@ -15,7 +15,7 @@
   "title": "Proof of the Demazure-fiber Markov-trace functional properties",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-demazure-fiber-markov-trace",
-    "papers/meqou-standard-model/blocks/prop-macdonald-hook-telescope"
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope"
   ],
   "cites": [
     "references/macdonald1995"
