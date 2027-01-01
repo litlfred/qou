@@ -197,7 +197,7 @@ def _main() -> int:
     ))
     w.add_assertion(
         "bring_color_tube_breaks_bar_symmetry",
-        computed=float(mp.fabs(bring(Q0) - bring(Q0_inv)) > threshold),
+        computed=1.0 if mp.fabs(bring(Q0) - bring(Q0_inv)) > threshold else 0.0,
         expected=1.0,
         tolerance=None,
         source=(
@@ -208,7 +208,7 @@ def _main() -> int:
     )
     w.add_assertion(
         "family_a_is_bar_symmetric",
-        computed=float(mp.fabs(family_a(Q0) - family_a(Q0_inv)) < threshold),
+        computed=1.0 if mp.fabs(family_a(Q0) - family_a(Q0_inv)) < threshold else 0.0,
         expected=1.0,
         tolerance=None,
         source=(

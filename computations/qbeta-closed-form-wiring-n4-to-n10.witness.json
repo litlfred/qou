@@ -101,5 +101,12 @@
   "scriptFile": "qbeta_closed_form_wiring_n4_to_n10.py",
   "q0Anchor": "muon",
   "q0Value_retired_pin_A": "1.10997859555733471989976322048322502665620840878015368660798114614493",
-  "q0Note": "Pin recovered 2026-10-10 by inverting the recorded hbar_q_squared_at_q0 (q = 1/(1 - sqrt(hbar_q^2)) agrees with this value to 1.8e-17): the RETIRED self-certified muon pin, not CODATA 2018 (2.8e-12 off) or 2022 (7.7e-11 off). Historical convention-C run; the producer now refuses (qou-5wuz). Recorded under q0Value_retired_pin_A, not q0Value, because it is a deliberate record of the retired pin (the q0-value drift audit's labelled-retired class), not a live anchor value."
+  "q0Note": "Pin recovered 2026-10-10 by inverting the recorded hbar_q_squared_at_q0 (q = 1/(1 - sqrt(hbar_q^2)) agrees with this value to 1.8e-17): the RETIRED self-certified muon pin, not CODATA 2018 (2.8e-12 off) or 2022 (7.7e-11 off). Historical convention-C run; the producer now refuses (qou-5wuz). Recorded under q0Value_retired_pin_A, not q0Value, because it is a deliberate record of the retired pin (the q0-value drift audit's labelled-retired class), not a live anchor value.",
+  "producerRetiredToFshGuts": {
+    "retiredInCommit": "72344334d821029c7f3d771ab38041d0a812d2fb",
+    "lastLiveCommit": "61e0c4df10546aef931ad24014415b1b7e96c202",
+    "originalPath": "computations/probes/qbeta_closed_form_wiring_n4_to_n10.py",
+    "reason": "producer retired to fsh-guts in 72344334d821 (qou-pr5b, 2026-12-27); frozen record kept in place",
+    "fshGutsLocation": "fsh-guts/retired-probes/qbeta (aabba7d35d)"
+  }
 }

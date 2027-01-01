@@ -1,0 +1,34 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.212Z\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts:33
+msgctxt "title"
+msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
+msgstr "مصفوفات التفاعل، والصيغ الناظمية الاستقرائية لغروبنر–شيرشوف، وشواهد باولي"
+
+#: folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts:72
+msgctxt "title"
+msgid "Shell-structure and heavy-atom transfer-matrix examples"
+msgstr "أمثلة على بنية القشرات ومصفوفات النقل للذرات الثقيلة"
+
+#: folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts:4
+msgctxt "title"
+msgid "Transfer Matrices, Interaction Matrices and Pauli Witnesses"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts:14
+msgctxt "title"
+msgid "Transfer-matrix notation, general form, and knot-pair operators"
+msgstr "ترميز مصفوفات النقل، والصيغة العامة، ومؤثرات أزواج العقد"
+
+#: folio/meqou-annexes/appendix-transfer-matrices/appendix-transfer-matrices.ts:54
+msgctxt "title"
+msgid "Worked light-nucleus transfer-matrix examples"
+msgstr "أمثلة محلولة لمصفوفات النقل للنوى الخفيفة"

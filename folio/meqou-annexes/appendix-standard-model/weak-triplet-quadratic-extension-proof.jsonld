@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-weak-triplet-quadratic-extension",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-triplet-quadratic-extension",
+  "kind": "proof",
+  "title": "Proof of the weak triplet on the quadratic extension",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-weak-triplet-quadratic-extension"
+  ],
+  "text": "weak-triplet-quadratic-extension-proof.md",
+  "provenance": "authored"
+}

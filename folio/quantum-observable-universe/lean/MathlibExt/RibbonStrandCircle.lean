@@ -22,7 +22,7 @@ also let the last strand `E` take part in the braid, `w : E ⊗ Y ⟶ E ⊗ Y`; 
   goes around `X` with one curl;
 * `Lam_comm`: `Lam` is cyclic in the part of the braid on the closed strands.
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators, §3.2, §4.2
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators, §3.2, §4.2
 -/
 
 namespace MathlibExt

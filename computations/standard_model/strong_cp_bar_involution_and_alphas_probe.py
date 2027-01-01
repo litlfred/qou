@@ -10,7 +10,7 @@ Companions:
   - Audit note:
       docs/audits/2026-12-26-strong-cp-bar-involution-and-alphas-audit.md
   - Volume III falsifier chapter:
-      folio/quantum-observable-universe/predictions-and-falsifiers/n2edm-strong-cp-falsifier.md
+      folio/meqou-empirics/predictions-and-falsifiers/n2edm-strong-cp-falsifier.md
 
 Scientific & Verification Discipline:
   - FLINT_DPS = 115, WORK_DPS = 115, OUT_DPS = 85 (`flint.ctx.dps = 115`, `with mp.workdps(115):`).

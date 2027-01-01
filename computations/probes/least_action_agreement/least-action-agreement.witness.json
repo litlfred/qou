@@ -748,13 +748,15 @@
   "nucleon=V^6,atom2=pe": 30,
   "nucleon=V^6,atom2=ep": 25
  },
- "allPassed": false,
+ "preregistered_all_claims_held": false,
+ "scriptFile": "computations/probes/least_action_agreement/least_action_agreement_probe.py",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-25T15:43:11.063073+00:00",
- "scriptFile": "least_action_agreement_probe.py",
- "scriptHash": "3ec1c51a3218",
- "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
- "q0AnchorReason": "the bond claims read the reading3_every_level flags from h2-ruled-electron.witness.json, which was computed at the proton pin; the Laurent-polynomial degrees themselves keep q symbolic"
+ "computedAt": "2026-12-30T11:52:02.617549+00:00",
+ "scriptHash": "dd90c08c6170",
+ "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "q0AnchorReason": "the bond claims read the reading3_every_level flags from h2-ruled-electron.witness.json, which was computed at the proton pin; the Laurent-polynomial degrees themselves keep q symbolic",
+ "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "durationMs": 0
 }

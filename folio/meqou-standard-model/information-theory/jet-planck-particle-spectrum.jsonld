@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-jet-planck-particle-spectrum",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:jet-planck-particle-spectrum",
+  "kind": "remark",
+  "title": "Particle spectrum per Planck step",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-jet-planck-steps",
+    "papers/meqou-standard-model/blocks/ex-photon-wavefront"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-jet-prolongation",
+  "tags": [
+    "jet-bundle",
+    "planck-time",
+    "particle-spectrum",
+    "crossing-number",
+    "big-bang",
+    "chiral-cubic",
+    "information-theory"
+  ],
+  "text": "jet-planck-particle-spectrum.md",
+  "provenance": "authored"
+}

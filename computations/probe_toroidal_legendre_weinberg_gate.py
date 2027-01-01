@@ -75,6 +75,9 @@ Cross-checks (all at 50-dps floor, tolerance 1e-40 << the 1e-25 minimum):
 Runtime: ~5 s. Witness: probe-toroidal-legendre-weinberg-gate.witness.json
 (audit-only; report = docs/audits/2026-07-06-toroidal-legendre-gates.md).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import time
@@ -97,7 +100,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 # rt_route_cross_particle_ratio_quantum_dim.py (exploratory tier; PDG values
 # are not in codata_constants / experimental_constants as of this probe).
 M_W_GEV = mp.mpf("80.379")
-M_Z_GEV = mp.mpf("91.1876")
+M_Z_GEV = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
 
 TOL_XCHECK = 1e-40  # 50-dps floor demands <= 1e-25; we hold 1e-40
 

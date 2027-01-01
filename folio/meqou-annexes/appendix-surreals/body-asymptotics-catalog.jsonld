@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-body-asymptotics-catalog",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:body-asymptotics-catalog",
+  "kind": "remark",
+  "title": "Catalog: body-paper analytic bounds in surreal $\\ordw$-form",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-hecke-convergence-bound",
+    "papers/meqou-standard-model/blocks/rem-hoefsmit-scattering-pipeline",
+    "papers/meqou-standard-model/blocks/prop-jet-tower-convergence",
+    "papers/meqou-standard-model/blocks/rem-unified-iterative-correction",
+    "papers/meqou-standard-model/blocks/conj-feynman-classical-limit",
+    "papers/meqou-geometry-and-mass/blocks/prf-mobius-energy",
+    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
+    "papers/meqou-annexes/blocks/rem-calculus-up-to-epsilon",
+    "papers/meqou-geometry-and-mass/blocks/prop-universal-braid-branching",
+    "papers/meqou-standard-model/blocks/rem-mass-endomorphism-jet-tower"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/rem-conway-normal-form",
+  "tags": [
+    "surreal-numbers",
+    "asymptotic",
+    "valuation",
+    "leading-exponent",
+    "back-reference",
+    "catalog",
+    "big-o"
+  ],
+  "text": "body-asymptotics-catalog.md",
+  "provenance": "authored"
+}

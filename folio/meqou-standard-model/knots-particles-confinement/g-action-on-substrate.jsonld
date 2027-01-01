@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/conj-g-action-on-aether",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:g-action-on-aether",
+  "kind": "conjecture",
+  "title": "Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-ew-triplet-charge-spin-from-involution",
+    "papers/meqou-standard-model/blocks/prop-weak-spectral-completeness",
+    "papers/meqou-foundations/blocks/def-frobenius-hopf-aether",
+    "papers/meqou-foundations/blocks/prop-knot-eigenbasis-complete",
+    "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
+    "papers/meqou-standard-model/blocks/prop-higgs-vacuum-residual-idempotent",
+    "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
+    "papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content"
+  ],
+  "tags": [
+    "tier:S",
+    "g-action",
+    "electroweak",
+    "frobenius-hopf-substrate",
+    "g-equivariance",
+    "categorical-higgs",
+    "n-sym",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.GActionOnSubstrate",
+  "text": "g-action-on-substrate.md",
+  "provenance": "authored"
+}

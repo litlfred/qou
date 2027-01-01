@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T11:55:19.798457+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "computedAt": "2026-12-29T15:20:57.621581+00:00",
+  "commitSha": "60baca37709f14160946f721d5305d5d7b057ea0",
   "assertions": [
     {
       "name": "stage_t2_ademollo_gatto_siegert_miyazawa_h3_symbolic_exact",
@@ -50,7 +50,7 @@
       "expected": "0",
       "passed": true,
       "tolerance": "0.15",
-      "source": "CODATA 2022 mu_p/mu_n = -1.45989804 (-0.0937% vs -2.262% Table 3.4a [16]; 24.15x reduction)"
+      "source": "CODATA 2022 mu_p/mu_n = -1.45989802 (-0.0937% vs -2.262% Table 3.4a [16]; 24.15x reduction)"
     },
     {
       "name": "h3_diquark_pure_q_mu_p_over_mu_n_within_0p2pct_codata",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 9,
   "computation": "cabibbo-flavor-breaking-and-exchange-moment-probe",
   "scriptFile": "cabibbo_flavor_breaking_and_exchange_moment_probe.py",
-  "scriptHash": "8f2b40fe26fd",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "78dd2c057632",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -75,7 +75,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -186,18 +186,18 @@
         "N_v_bring_schwinger_85dps": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
         "K_beta_s_85dps": "5968.862705634497690842917612916821419654804223293526769306861323847492688741367307724",
         "Delta_R_V_inner_used": "0.02467",
-        "Ft_exp_hardy_towner2020_s": "3072.270000",
-        "Ft_exp_hardy_towner2020_sigma_s": "0.7200000000",
+        "Ft_exp_hardy_towner2020_s": "3072.240000",
+        "Ft_exp_hardy_towner2020_sigma_s": "1.850000000",
         "Ft_bare_tree_s": "3113.459696945705150559261",
         "Ft_ademollo_gatto_tree_s": "3139.502318947783527762102",
         "Ft_bare_with_inner_RC_s": "3038.499904306464667218969",
-        "Ft_bare_with_inner_RC_rel_pct": "-1.0991903606628106508",
+        "Ft_bare_with_inner_RC_rel_pct": "-1.0982246078931116313",
         "Ft_ademollo_gatto_with_inner_RC_s": "3063.915522995484914911241597076887576808180519891360928535503284862740749126291067659",
-        "Ft_ademollo_gatto_with_inner_RC_rel_pct": "-0.27193173140756135004",
-        "Ft_ademollo_gatto_with_inner_RC_abs_rel_pct": "0.27193173140756135004",
-        "Ft_inner_RC_error_reduction_factor": "4.04215556225538",
+        "Ft_ademollo_gatto_with_inner_RC_rel_pct": "-0.27095790057140995133",
+        "Ft_ademollo_gatto_with_inner_RC_abs_rel_pct": "0.27095790057140995133",
+        "Ft_inner_RC_error_reduction_factor": "4.05311897374876",
         "Ft_oakes_type_b_with_inner_RC_s": "3069.774278760432957492731",
-        "Ft_oakes_type_b_with_inner_RC_rel_pct": "-0.081233786078926738446",
+        "Ft_oakes_type_b_with_inner_RC_rel_pct": "-0.080258093103632610319",
         "tau_n_vud_sq_scaling_factor": "1.008364528382245035372943",
         "tau_n_bare_fC_outer_s": "916.1648425275231355238729",
         "tau_n_ademollo_gatto_fC_outer_s": "923.8281293556596562009902",

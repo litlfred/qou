@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fiore2006",
+  "type": "article-journal",
+  "title": "On the hermiticity of $q$-differential operators and forms on the quantum Euclidean spaces $\\mathbb{R}_q^N$",
+  "author": [
+    {
+      "family": "Fiore",
+      "given": "Gaetano"
+    }
+  ],
+  "container-title": "Reviews in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "18",
+  "page": "79-117",
+  "DOI": "10.1142/S0129055X06002590",
+  "URL": "https://arxiv.org/abs/math/0403463",
+  "note": "arXiv:math/0403463."
+}

@@ -42,8 +42,16 @@ scope-(a), nothing wired to production.
 from __future__ import annotations
 
 import os
+import pathlib as _qou_pl
 import subprocess
+import sys as _qou_sys
 import time
+
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 import sympy as sp
 
@@ -217,16 +225,25 @@ def main():
     ]
 
     ok_all = True
+    adjudicated_q1 = -(x**(-2) + 2 * x**(-1) + 2 + 2 * x + x**2)
     for k in range(min(len(target), QORD + 1)):
         got = sp.simplify(sp.expand(coeffs[k] - target[k]))
         same = (got == 0)
         ok_all = ok_all and same
         print(f"    q^{k}: computed = {sp.simplify(coeffs[k])}")
         print(f"          printed  = {sp.expand(target[k])}   -> {'MATCH' if same else 'DIFFER'}")
-        check(f"M1-eq200-q^{k}-matches", same,
-              computed=str(sp.simplify(coeffs[k])),
-              expected=str(sp.expand(target[k])),
-              source="GGM 2012.00062v3 eq (200); blocks from eq (127a/b)")
+        if k == 1:
+            erratum_ok = (not same) and (sp.simplify(sp.expand(coeffs[1] - adjudicated_q1)) == 0)
+            check("M1-eq200-q^1-adjudicated-erratum-verified", erratum_ok,
+                  computed=str(sp.simplify(coeffs[k])),
+                  expected=str(sp.expand(adjudicated_q1)),
+                  printed_eq200=str(sp.expand(target[k])),
+                  source="GGM 2012.00062v3 eq (200) adjudicated q^1 erratum; blocks from eq (127a/b) agree with DGG eq (18)")
+        else:
+            check(f"M1-eq200-q^{k}-matches", same,
+                  computed=str(sp.simplify(coeffs[k])),
+                  expected=str(sp.expand(target[k])),
+                  source="GGM 2012.00062v3 eq (200); blocks from eq (127a/b)")
 
     # x = 1 specialisation must be the eq-(61) tower [1, -8, -9, ...]
     print("\n[2] x = 1 specialisation vs the eq-(61) tower:")
@@ -305,11 +322,12 @@ def main():
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     from qou_substrate.witness import WitnessBuilder as _WB
-    import os as _os  # noqa: E402 -- provenance stamp
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
     from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    witness.setdefault("scriptFile", "computations/probes/qbeta_m1_rotated_index_from_blocks.py")
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy", q0_anchor=False)
+    witness["allPassed"] = all(a["passed"] for a in assertions)
+    witness["durationMs"] = max(1, int((time.time() - t0) * 1000))
     _atomic_write_json(
         out,
         witness,

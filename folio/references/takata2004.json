@@ -11,13 +11,20 @@
     "arxiv": "math/0401068v1"
   },
   "type": "article",
-  "title": "THE COLORED JONES POLYNOMIAL AND THE A-POLYNOMIAL FOR TWIST KNOTS",
+  "title": "The colored Jones polynomial and the A-polynomial for twist knots",
   "author": [
     {
-      "family": "TAKATA",
-      "given": "TOSHIE"
+      "family": "Takata",
+      "given": "Toshie"
     }
   ],
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
   "URL": "https://arxiv.org/abs/math/0401068",
-  "note": "PDF library/arxiv-math-0401068v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "arXiv:math/0401068v1 [math.GT], 9 Jan 2004. Held copy at library/arxiv-math-0401068v1/0401068v1.pdf; author, title, and submission year verified from the held preprint."
 }

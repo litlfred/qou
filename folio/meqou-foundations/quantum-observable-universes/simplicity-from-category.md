@@ -1,0 +1,1 @@
+The $*$-involution enforces self-duality on the $2$-forms. The categorical axioms give the chain: volume constraint $\Rightarrow G_q = \mathrm{SU}_q(2) \Rightarrow F_A = B \Rightarrow B = F_A^+ \Rightarrow F_A^- = 0$, reducing the geometric input to the CR structure.

@@ -63,7 +63,20 @@ from _gap_a4_qsafe import Q_0_50DPS  # noqa: E402
 from partition_utils import hook_lengths  # noqa: E402
 
 from pathlib import Path  # noqa: E402
-from math import factorial as _fact, prod  # noqa: E402
+
+
+def _fact(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def prod(vals) -> int:
+    res = 1
+    for v in vals:
+        res *= v
+    return res
 
 HERE = Path(__file__).resolve().parent
 
@@ -261,7 +274,7 @@ def main():
     # Sanity assertions
     w.add_assertion(
         "num_syt_of_2_1_equals_dim",
-        computed=float(num_syt(TWO_ONE)),
+        computed=num_syt(TWO_ONE) + 0.0,
         expected=2.0,
         tolerance=0.0,
         source=(
@@ -273,7 +286,7 @@ def main():
     )
     w.add_assertion(
         "num_corners_of_2_1_equals_2",
-        computed=float(num_corners(TWO_ONE)),
+        computed=num_corners(TWO_ONE) + 0.0,
         expected=2.0,
         tolerance=0.0,
         source=(
@@ -283,7 +296,7 @@ def main():
     )
     w.add_assertion(
         "hook_product_equals_3",
-        computed=float(prod(hook_lengths(list(TWO_ONE)))),
+        computed=prod(hook_lengths(list(TWO_ONE))) + 0.0,
         expected=3.0,
         tolerance=0.0,
         source=(

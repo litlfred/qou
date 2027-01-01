@@ -391,7 +391,7 @@
           "ratio_relative_spread": "1.443e-101"
         }
       },
-      "C_method": "Rank-one Gram certificate: mu >= 0, v with sum v_i p_i = 0 and w_i w_j / |p_i - p_j|^3 = mu v_i v_j (i != j). The identity 2E(p) - 2E(p0) = sum_{i!=j} w_i w_j (d-e)^2 (d+2e)/(2 d e^3) + mu |sum v_i p_i|^2 proves p0 is the global minimum over all collision-free unit-vector configurations, unique up to isometry. Lean: folio/quantum-observable-universe/molecular-construction/weighted-repulsion-global-minimum.lean (QOU.Molecular.pairEnergy_global_min, QOU.Molecular.pairEnergy_eq_imp_dist_eq).",
+      "C_method": "Rank-one Gram certificate: mu >= 0, v with sum v_i p_i = 0 and w_i w_j / |p_i - p_j|^3 = mu v_i v_j (i != j). The identity 2E(p) - 2E(p0) = sum_{i!=j} w_i w_j (d-e)^2 (d+2e)/(2 d e^3) + mu |sum v_i p_i|^2 proves p0 is the global minimum over all collision-free unit-vector configurations, unique up to isometry. Lean: folio/meqou-standard-model/molecular-construction/weighted-repulsion-global-minimum.lean (QOU.Molecular.pairEnergy_global_min, QOU.Molecular.pairEnergy_eq_imp_dist_eq).",
       "statement": "Each symmetric stationary point is the GLOBAL minimum of the full energy on (S^2)^N (indeed on any sphere), unique up to isometry: PROVED by the rank-one Gram certificate (part C, Lean theorem + 100-dps check of the closed-form certificate). Part A (80-dps Hessian, strict local minimum mod rotations) and part B (exploratory coarse search) are consistent cross-checks."
     }
   },

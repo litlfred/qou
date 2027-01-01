@@ -1,0 +1,33 @@
+3x3 distinct Q: 9
+3x3 0.1 1 error/P(0) -0.053553 rel diff 0.0
+3x3 0.1 2 error/P(0) 0.0015855 rel diff 3.19e-49
+3x3 0.1 3 error/P(0) -3.3282e-5 rel diff 2.01e-47
+3x3 0.1 4 error/P(0) 5.2513e-7 rel diff 7.12e-46
+3x3 0.1 5 error/P(0) -4.7773e-9 rel diff 8.41e-44
+3x3 1.0 1 error/P(0) -0.41852 rel diff 1.74e-51
+3x3 1.0 2 error/P(0) 0.13287 rel diff 8.21e-51
+3x3 1.0 3 error/P(0) -0.029011 rel diff 3.29e-50
+3x3 1.0 4 error/P(0) 0.0047961 rel diff 2.23e-49
+3x3 1.0 5 error/P(0) -0.00050289 rel diff 3.67e-48
+3x3 5.0 1 error/P(0) -0.92596 rel diff 3.14e-51
+3x3 5.0 2 error/P(0) 1.831 rel diff 1.59e-51
+3x3 5.0 3 error/P(0) -2.216 rel diff 2.62e-51
+3x3 5.0 4 error/P(0) 2.01 rel diff 1.45e-51
+3x3 5.0 5 error/P(0) -1.3019 rel diff 2.23e-51
+cube distinct Q: 53
+cube 0.1 1 error/P(0) -0.044124 rel diff 1.93e-50
+cube 0.1 2 error/P(0) 0.0010638 rel diff 1.32e-48
+cube 0.1 3 error/P(0) -1.9401e-5 rel diff 8.0e-47
+cube 0.1 4 error/P(0) 3.4692e-7 rel diff 2.3e-45
+cube 0.1 5 error/P(0) -7.2384e-9 rel diff 1.22e-43
+cube 1.0 1 error/P(0) -0.36036 rel diff 5.67e-51
+cube 1.0 2 error/P(0) 0.091516 rel diff 1.13e-48
+cube 1.0 3 error/P(0) -0.016807 rel diff 4.56e-49
+cube 1.0 4 error/P(0) 0.0029414 rel diff 1.89e-47
+cube 1.0 5 error/P(0) -0.00060021 rel diff 4.25e-47
+cube 5.0 1 error/P(0) -0.88708 rel diff 1.53e-51
+cube 5.0 2 error/P(0) 1.3723 rel diff 3.97e-51
+cube 5.0 3 error/P(0) -1.3358 rel diff 6.11e-51
+cube 5.0 4 error/P(0) 1.1327 rel diff 7.21e-51
+cube 5.0 5 error/P(0) -1.0808 rel diff 5.04e-51
+ALL BELOW 1e-9: True

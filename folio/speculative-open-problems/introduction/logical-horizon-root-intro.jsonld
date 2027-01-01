@@ -14,10 +14,10 @@
   "kind": "prose",
   "title": "The causal--logical horizon root of the six-rung hierarchy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-no-goedel-closed-chains",
-    "papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
-    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
-    "papers/quantum-observable-universe/blocks/prop-tarski-sign-decision-depth"
+    "papers/meqou-foundations/blocks/rem-no-goedel-closed-chains",
+    "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
+    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
+    "papers/meqou-annexes/blocks/prop-tarski-sign-decision-depth"
   ],
   "tags": [
     "goedel-incompleteness",

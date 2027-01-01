@@ -7,5 +7,5 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff.IsCut
 solution of the Laplacian through the shell where `χ n` varies tends to `1`; this follows from the volume `2π²` of `S³`, since the Laplacian
 of that function is the constant `-1/(2π²)` off the pole.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
 -/

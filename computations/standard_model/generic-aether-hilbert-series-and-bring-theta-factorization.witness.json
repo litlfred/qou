@@ -1,0 +1,285 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T15:43:13.388302+00:00",
+  "commitSha": "a7d9c851eb8522a747e5ea5f00ed291a47e45896",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GenericAetherHilbertSeriesAndBringThetaFactorizationBridge.lean (29 exact SymPy identities)"
+    },
+    {
+      "name": "max_flint_400bit_vs_mpmath_120dps_rel_diff",
+      "computed": "2.533658989782699546668443792139218049145980854494489159347818606351033451049589504747e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Independent python-flint arb/acb (400-bit) vs mpmath (120-dps) cross-certification"
+    },
+    {
+      "name": "jacobi_triple_product_loop_koszul_matches_theta3_at_p0_and_bring_tau0",
+      "computed": "4.129632584215877002453796156177998224934955013012376124830669823371222409539674621635e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Loop-Koszul super-product convergence to Jacobi theta_3 at p_0 = q_0^{-1} and Bring (tau_B, tau_A)"
+    },
+    {
+      "name": "bring_16term_hadamard_and_5isogeny_and_cubic_exact",
+      "computed": "1.625018072564989948326578392132804244197293448814895124070909485752342686746781403233e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Bring E_{5tau_0}^3 x E_{tau_0} 16-term Hadamard factorization, t_B/t_A = 5, and t^3+5t-10=0"
+    },
+    {
+      "name": "gamma0_5_a4star_heat_kernel_hilbert_series_and_fricke_fixed_point",
+      "computed": "1.164976323484720619430219105508296037673854543071389348917511388825171079477553948075e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Level-5 Gamma_0(5) Theta_{A_4*} & Theta_{A_4} lattice-shell sum vs eta-quotient & Fricke self-duality"
+    },
+    {
+      "name": "bring_hilbert_coefficients_and_unique_g4_complete_intersection",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GenericAetherHilbertSeriesAndBringThetaFactorizationBridge.bring_curve_m3_unique_genus4_and_minimal_positive_genus"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 881,
+  "computation": "generic-aether-hilbert-series-and-bring-theta-factorization",
+  "scriptFile": "generic_aether_hilbert_series_and_bring_theta_probe.py",
+  "scriptHash": "061e2e16d9d2",
+  "scriptCommitSha": "a7d9c851eb8522a747e5ea5f00ed291a47e45896",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_aether_hilbert_series_and_bring_theta_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_aether_hilbert_series_and_bring_theta_probe.py"
+  },
+  "description": "Layer-1 Generic Aether Hilbert-Poincare Series, Bring Complete-Intersection Factorization H_Bring(t) = H_{H_3}(t)/(1 - t)^2, Jacobi Triple-Product Loop-Koszul Theta Bridge (at p_0 = q_0^{-1} and Bring's E_{5tau_0}^3 x E_{tau_0}), and Level-5 Gamma_0(5) A_4* Heat-Kernel Hilbert Series.",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Standard QOU proton-mass-ratio anchor m_p/m_e (CODATA 2022).",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "policy": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "uses_float64": false,
+    "uses_quadrature": false,
+    "flint_prec_bits": 400,
+    "mpmath_work_dps": 120,
+    "output_dps": 85
+  },
+  "sympy_exact_verification": {
+    "identities_checked": 31,
+    "defect_count": 0,
+    "defects": {}
+  },
+  "pillar1_bring_hilbert_and_generic_ci_curves": {
+    "bring_h0_k0_to_k10": [
+      {
+        "k": 0,
+        "h0_O_B_k": 1,
+        "riemann_roch_6k_minus_3": -3,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 1,
+        "h0_O_B_k": 4,
+        "riemann_roch_6k_minus_3": 3,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 2,
+        "h0_O_B_k": 9,
+        "riemann_roch_6k_minus_3": 9,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 3,
+        "h0_O_B_k": 15,
+        "riemann_roch_6k_minus_3": 15,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 4,
+        "h0_O_B_k": 21,
+        "riemann_roch_6k_minus_3": 21,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 5,
+        "h0_O_B_k": 27,
+        "riemann_roch_6k_minus_3": 27,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 6,
+        "h0_O_B_k": 33,
+        "riemann_roch_6k_minus_3": 33,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 7,
+        "h0_O_B_k": 39,
+        "riemann_roch_6k_minus_3": 39,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 8,
+        "h0_O_B_k": 45,
+        "riemann_roch_6k_minus_3": 45,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 9,
+        "h0_O_B_k": 51,
+        "riemann_roch_6k_minus_3": 51,
+        "matches_rr_for_k_ge_2": true
+      },
+      {
+        "k": 10,
+        "h0_O_B_k": 57,
+        "riemann_roch_6k_minus_3": 57,
+        "matches_rr_for_k_ge_2": true
+      }
+    ],
+    "generic_complete_intersection_curves_m1_to_m6": [
+      {
+        "N_strands": 3,
+        "m_equations": 1,
+        "ambient_proj_dim": 2,
+        "degree_m_fact": 1,
+        "four_times_genus": 0,
+        "genus_g": 0,
+        "is_bring_unique_g4": false
+      },
+      {
+        "N_strands": 4,
+        "m_equations": 2,
+        "ambient_proj_dim": 3,
+        "degree_m_fact": 2,
+        "four_times_genus": 0,
+        "genus_g": 0,
+        "is_bring_unique_g4": false
+      },
+      {
+        "N_strands": 5,
+        "m_equations": 3,
+        "ambient_proj_dim": 4,
+        "degree_m_fact": 6,
+        "four_times_genus": 16,
+        "genus_g": 4,
+        "is_bring_unique_g4": true
+      },
+      {
+        "N_strands": 6,
+        "m_equations": 4,
+        "ambient_proj_dim": 5,
+        "degree_m_fact": 24,
+        "four_times_genus": 196,
+        "genus_g": 49,
+        "is_bring_unique_g4": false
+      },
+      {
+        "N_strands": 7,
+        "m_equations": 5,
+        "ambient_proj_dim": 6,
+        "degree_m_fact": 120,
+        "four_times_genus": 1924,
+        "genus_g": 481,
+        "is_bring_unique_g4": false
+      },
+      {
+        "N_strands": 8,
+        "m_equations": 6,
+        "ambient_proj_dim": 7,
+        "degree_m_fact": 720,
+        "four_times_genus": 18724,
+        "genus_g": 4681,
+        "is_bring_unique_g4": false
+      }
+    ]
+  },
+  "pillar2_jacobi_triple_product_loop_koszul": {
+    "p0_nome_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+    "theta3_at_p0_z1_85dps": "5.487165017223338348766665645037805151403382307144951837432194772239840043855783324148",
+    "theta3_at_p0_z1_short": "5.4871650172233",
+    "err_loop_koszul_vs_jtheta_p0_z1": "4.1296325842159e-119",
+    "err_loop_koszul_vs_jtheta_p0_twist_pi6": "3.3002770679104e-119",
+    "theta3_at_p0_twist_pi6_real_short": "0.39649476587733",
+    "rational_vs_quadratic_boundary": "Finite-variable algebraic Hilbert series are rational in t^n with polynomial degree growth (Bring: h^0(k) = 6k - 3, Delta^2 = 0), whereas Jacobi/Riemann/lattice theta series require the infinite loop-tower / heat-kernel quadratic grading p^{m^2/2} (Delta^2(m^2) = 2 != 0)."
+  },
+  "pillar3_bring_tau0_hadamard_and_level5_a4star": {
+    "bring_im_tauB_85dps": "0.9333823123140496160308144068156201473184762610941681178134546024481126623844941548864",
+    "bring_im_tauB_short": "0.93338231231405",
+    "bring_im_tauA_85dps": "1.339215435635360429517305028854102963971669292029233105805036404868539218631316757199",
+    "bring_im_tauA_short": "1.3392154356354",
+    "isogeny_tB_over_tA_minus_5_err": "1.6250180725650e-120",
+    "bring_cubic_t_85dps": "1.423318344753072083963754924628291039601877066266196331172872301003778690834150688121",
+    "bring_cubic_t_short": "1.4233183447531",
+    "err_jtp_at_bring_qB": "2.1234026491315e-121",
+    "err_jtp_at_bring_qA": "2.1892332695183e-121",
+    "bring_16term_hadamard_abs_short": "2.9833364368282",
+    "err_bring_16term_hadamard_factorization": "1.4512910216599e-121",
+    "a4star_shells_n0_to_10": [
+      1,
+      0,
+      10,
+      20,
+      0,
+      20,
+      0,
+      60,
+      50,
+      0,
+      30
+    ],
+    "a4_shells_n0_to_10": [
+      1,
+      20,
+      30,
+      60,
+      60,
+      120,
+      40,
+      180,
+      150,
+      140,
+      130
+    ],
+    "fricke_fixed_Theta_A4_85dps": "2.326926552709529626186775175864374466768407836385010145814604835455494534009326429144",
+    "fricke_fixed_Theta_A4_short": "2.3269265527095",
+    "fricke_fixed_Theta_A4star5_85dps": "1.040633190101551139038833890852826541991328355248538041268186829614667991285918280206",
+    "fricke_fixed_Theta_A4star5_short": "1.0406331901016",
+    "err_a4_eta_vs_shell_sum": "0.0",
+    "err_a4star_eta_vs_shell_sum": "9.3034508981772e-121",
+    "err_fricke_fixed_point_sqrt5": "1.1649763234847e-120"
+  },
+  "cross_engine_max_rel_diff_85dps": "2.533658989782699546668443792139218049145980854494489159347818606351033451049589504747e-117",
+  "max_analytic_bridge_err_short": "4.1296325842159e-119"
+}

@@ -48,7 +48,7 @@ open QOU.Observations.QCltMarkovCumulantsAllOrders QOU.Observations.QCltMarkovCu
 
 section Tower
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- `W_{2k}(k)`: the sum of the joint cumulants of the words of length `2k` on the window
 `Fin k` that use every index of the window. -/

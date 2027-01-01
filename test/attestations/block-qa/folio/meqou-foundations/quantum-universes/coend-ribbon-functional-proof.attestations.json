@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/coend-ribbon-functional-proof",
+    "path": "folio/meqou-foundations/quantum-universes/coend-ribbon-functional-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b027d561b414",
+          "ts": "2c45aa31495b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:32:07.544Z",
+        "reviewed_sha": "84813c4f0e8d55b356faa25ed650bd98f535285c",
+        "evidence": "Coend, Hopf structure, universal form and items 1-4 compared with QOU.CoendRibbon.universal_form, coend_ribbon_functional and twist_functional_pairing; the proof follows the same steps (matrix coefficients, act, act2, conv = composition). Kassel's ribbon and Drinfeld elements are cited, not used."
+      },
+      {
+        "field_hash": {
+          "md": "47cd252ff1df",
+          "ts": "2c45aa31495b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:34:32.377Z",
+        "reviewed_sha": "089dfd788812caa3b5b910252e687a84d4a8e9ee",
+        "evidence": "After an independent reading: cocentrality for every natural endomorphism and the faithful case are now in Lean (coend_ribbon_functional clause 1, axioms_of_faithful); the ribbon-element convention stands outside the numbered statement and is cited."
+      },
+      {
+        "field_hash": {
+          "md": "a1318ccc48d6",
+          "ts": "f01fbb56f09b",
+          "lean": "758ed66612f2",
+          "lean_statement": "b751a28cf39d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "78d4ddef7db718f91d15f93e7adbfd3221212a23",
+        "evidence": "coend_ribbon_functional_every_item states the universal form with its uniqueness (rForm_unique), item 1 as a linear bijection that respects product and unit (act_linear), and items 2 to 4; the narrative proof gives the same steps."
+      }
+    ]
+  }
+}

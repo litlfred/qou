@@ -45,7 +45,7 @@ algebraic, representation-theoretic, and motivic bridges for conjecture-audit su
      sum `∑ f^λ = 26 = 1 + 10 + 15`, and `bringGenus = 4 = dim W_{(4,1)}`.
    - Connects the `ℤ[φ] ⊂ ℚ(√5)` trace ring of §1 to `MotivicPeriodFiltration` (`(SC5)`):
      `ℚ(√5)` (`sigRealQuadratic = ⟨2, 0⟩`) has `borelKRank ⟨2, 0⟩ 2 = 0` (collapsing weight-2
-     dilogarithms to `ℚ π²`) and `borelKRank ⟨2, 0⟩ 3 = 2`, while Bring's elliptic factor `50a1`/`50a2`
+     dilogarithms to `ℚ π²`) and `borelKRank ⟨2, 0⟩ 3 = 2`, while Bring's elliptic factor `50a1`/`50a3`
      is non-CM (`¬ IsIntegral ℤ (-25/2)` and `¬ IsIntegral ℤ (-121945/32)`, `galoisDim = 4`).
 
 3. **§3 Regulated Genus-4 AGS/Buffenoir–Roche Partition-Sum Ceiling, `g = 4` Decay Extremality (`qou-p49y`), & All-`k` Tetraplectic `PowerSeries R` Closed Form:**
@@ -456,7 +456,7 @@ Connects `BringFourValentUqLatticeGauge`, `TetraplecticYoungStateSum`, and `(SC5
    matches the `S₅` involution count `1 + 10 + 15 = 26` and `bringGenus = 4 = f^{(4,1)}`;
 2. The `ℤ[φ] ⊂ ℚ(√5)` trace field of `Δ(2, 4, 5)` (`sigRealQuadratic = ⟨2, 0⟩`) has weight-2
    Borel rank `0` (`K₃(ℚ(√5))_ℚ = 0`, collapsing weight-2 dilogarithms to `ℚ π²`) and weight-3
-   Borel rank `2`, while Bring's elliptic factor `50a1`/`50a2` has non-integral `j`-invariants
+   Borel rank `2`, while Bring's elliptic factor `50a1`/`50a3` has non-integral `j`-invariants
    (`¬ IsIntegral ℤ (-25/2)` and `¬ IsIntegral ℤ (-121945/32)`), locking its motivic Galois
    dimension at `ellipticNonCM50a1Datum.galoisDim = 4 > 2 = ellipticCMDatum.galoisDim`. -/
 theorem bring_tetraplectic_motivic_unification :

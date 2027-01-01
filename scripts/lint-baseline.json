@@ -24,8 +24,8 @@
     "eslint:error": 55,
     "eslint:warning": 0,
     "internal-refs": 0,
-    "lean-axiom": 45,
-    "lean-bp:QOU": 933,
+    "lean-axiom": 1,
+    "lean-bp:QOU": 839,
     "lean-bp:community": 15,
     "lean-callouts": 0,
     "lean-kg:needs-block": 3978,
@@ -35,6 +35,7 @@
     "lean-lint:TwistedFrobeniusHopf": 7,
     "lean-refs": 18,
     "lean-sorry": 3,
+    "references-bib": 0,
     "ruff:E9": 0,
     "ruff:F401": 2606,
     "ruff:F403": 2,
@@ -43,6 +44,8 @@
     "ruff:F82": 201,
     "rustfmt:files": 109,
     "shellcheck:error": 2,
-    "term-links:unlinked": 138
+    "term-links:unlinked": 138,
+    "ts-string-escapes": 0,
+    "ts-string-escapes:title": 0
   }
 }

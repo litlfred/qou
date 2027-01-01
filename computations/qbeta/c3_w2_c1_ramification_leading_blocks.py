@@ -39,10 +39,17 @@ prerequisite, not the closure. No fit, nothing wired.
 """
 from __future__ import annotations
 import hashlib
-import json
 import subprocess
+import sys as _qou_sys
 import time
 from pathlib import Path
+
+for _qou_anc in Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
 import sympy as sp
 
 
@@ -242,16 +249,12 @@ def main() -> None:
         "durationMs": int((time.perf_counter() - _t0) * 1000),
     }
     out = script_path.parent / "c3-w2-c1-ramification-leading-blocks.witness.json"
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    from qou_substrate.witness import WitnessBuilder as _WB
-    import os as _os  # noqa: E402 -- provenance stamp
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=1) + "\n")
+        witness, script_path=__file__, engine="sympy", q0_anchor=False)
+    witness["durationMs"] = max(1, int((time.perf_counter() - _t0) * 1000))
+    witness["computation"]["scriptCommitSha"] = witness.get("scriptCommitSha", sha)
+    witness["computation"]["scriptHash"] = witness.get("scriptHash", hashlib.sha256(src).hexdigest()[:12])
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
     n_pass = sum(1 for a in witness["assertions"] if a["passed"])
     print(f"\n  Witness: {out.name}  ({n_pass}/{len(witness['assertions'])} assertions passed)")
 

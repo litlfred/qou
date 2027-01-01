@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-crossing-energy-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crossing-energy-decomposition",
+  "kind": "proposition",
+  "title": "Crossing energy decomposes into strong and Coulomb channels",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-crossing-energy"
+  ],
+  "examples": [
+    "papers/meqou-empirics/blocks/rem-pair-creation-energy",
+    "papers/meqou-standard-model/blocks/rem-virtual-particles-exceptional-divisor",
+    "papers/meqou-standard-model/blocks/rem-electron-immortality"
+  ],
+  "tags": [
+    "crossing-energy",
+    "strong-force",
+    "coulomb",
+    "decomposition",
+    "hyperbolic"
+  ],
+  "leanRef": "qou:QOU.Braiding.crossing_energy_decomposition",
+  "text": "crossing-energy-decomposition.md",
+  "leanSource": "crossing-energy-decomposition.lean",
+  "provenance": "authored"
+}

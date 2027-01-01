@@ -229,7 +229,13 @@ def _main() -> int:
     wb.add_data("verdict_B", b_verdict)
     wb.add_data("scope", "(a); consistency-at-margin tier for (B); no wiring")
     wb.add_assertion("E_u_series_through_ORD", firstE is None, True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates bar-split order-17 net sign at canonical proton pin "
+            "q_parameter.Q_MP"
+        ),
+    })
     print(f"  Witness: {out}")
     return 0
 

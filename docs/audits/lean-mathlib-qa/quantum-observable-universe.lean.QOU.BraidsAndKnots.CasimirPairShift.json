@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CasimirPairShift.lean",
+  "verdicts": {
+    "General.FourT.add_of_commute": {
+      "hash": "c21295281989",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `IsTopologicallyNilpotent.add_of_commute` (Mathlib/Topology/Algebra/TopologicallyNilpotent.lean:104); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

@@ -6,7 +6,7 @@
   "author": [
     {
       "family": "Bohr",
-      "given": "N."
+      "given": "Niels"
     }
   ],
   "container-title": "Philosophical Magazine",
@@ -22,5 +22,6 @@
   },
   "DOI": "10.1080/14786441308634955",
   "URL": "https://doi.org/10.1080/14786441308634955",
-  "note": "Title, authors and venue confirmed by web search 2026-12-15; volume, pages and DOI recalled, not resolved against Crossref. Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740)."
+  "note": "Phil. Mag. Series 6, 26(151) (July 1913), 1-25, DOI 10.1080/14786441308634955; verified against the Taylor & Francis publisher record (2026-12-30). Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740).",
+  "series": "6"
 }

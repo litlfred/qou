@@ -38,6 +38,7 @@ deliberately NOT reproduced here — this probe is fibre-side only.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
@@ -126,8 +127,8 @@ def main() -> int:
             max_crossfactor_err = max(max_crossfactor_err, crossfac)
 
             print(f"     z = {mp.nstr(z, 4)}:  |Φ_b| = {mp.nstr(mag, 14)}  "
-                  f"d|Φ|/dz = {float(dmag):.2e}   d(arg)/dz = {float(dphase):.4f}   "
-                  f"|cross| − 1 = {float(crossfac):.2e}")
+                  f"d|Φ|/dz = {mp.nstr(dmag, 3)}   d(arg)/dz = {Decimal(mp.nstr(dphase, 18)):.4f}   "
+                  f"|cross| − 1 = {mp.nstr(crossfac, 3)}")
             pts.append({
                 "z": mp.nstr(mp.mpf(z), 6),
                 "abs_Phi_b_minus_1": mp.nstr(unimod, 4),
@@ -141,11 +142,11 @@ def main() -> int:
     min_phase = min_phase_deriv
     print()
     print("  READING:")
-    print(f"    magnitude channel FLAT :  max d|Φ_b|/dz = {float(max_mag_deriv):.2e}  "
+    print(f"    magnitude channel FLAT :  max d|Φ_b|/dz = {mp.nstr(max_mag_deriv, 3)}  "
           f"(want ≈ 0)")
-    print(f"    phase channel VARIES   :  min |d arg Φ_b/dz| = {float(min_phase):.4f}  "
+    print(f"    phase channel VARIES   :  min |d arg Φ_b/dz| = {Decimal(mp.nstr(min_phase, 18)):.4f}  "
           f"(want ≠ 0)")
-    print(f"    cross-factor σ-unitary :  max ||w| − 1| = {float(max_crossfactor_err):.2e}")
+    print(f"    cross-factor σ-unitary :  max ||w| − 1| = {mp.nstr(max_crossfactor_err, 3)}")
     print()
     print("  SCOPE (a): fibre-side structural confirmation only. The c_3 swing")
     print("  is thereby classified as a PHASE-channel (bar-odd) quantity; the")
@@ -176,7 +177,7 @@ def main() -> int:
     wb.add_assertion(
         "G2_phase_derivative_nonzero",
         computed="1" if min_phase > mp.mpf("1e-3") else "0", expected="1", tolerance="0.5",
-        source=f"|d arg Φ_b/dz| ≥ 1e-3 (min observed {float(min_phase):.4f}) — "
+        source=f"|d arg Φ_b/dz| ≥ 1e-3 (min observed {Decimal(mp.nstr(min_phase, 18)):.4f}) — "
                "phase channel carries the variation",
     )
     # G3 — cross-anchor connecting factor is σ-unitary (Lean crossFactor)
@@ -189,7 +190,13 @@ def main() -> int:
     ok = (max_unimod_err < mp.mpf("1e-25") and max_mag_deriv < mp.mpf("1e-20")
           and min_phase > mp.mpf("1e-3") and max_crossfactor_err < mp.mpf("1e-20"))
     print(f"\n  ALL GATES: {'OK' if ok else 'FAILURES'}")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "evaluates Faddeev Phi_b magnitude vs phase channel separation at "
+            "root-of-unity fibre points b^2 in {1/4, 1/6}; never evaluates q0"
+        ),
+    })
     return 0 if ok else 1
 
 

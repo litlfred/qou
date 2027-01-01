@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T11:21:55.930854+00:00",
-  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
+  "computedAt": "2026-12-29T18:11:36.364531+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_all_28_stage_t2_identities_exact",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 14,
   "computation": "f2-f6-seesaw-ceiling-multiplet-uniqueness",
   "scriptFile": "f2_f6_seesaw_ceiling_multiplet_uniqueness_probe.py",
-  "scriptHash": "225611adb443",
-  "scriptCommitSha": "aaa03ce0237836ccccf1dcb1958080944e173c10",
+  "scriptHash": "bf57eeb7e061",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -132,7 +132,7 @@
     "fake_retirements": 0,
     "measurement_based_pass_fail_gates": 0,
     "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F2F6SeesawCeilingAndMultipletUniquenessBridge.lean",
-    "lean_sha256": "bd379706c63cb838a6db1e2b9c11a3e4bd0ddc5fd25a74574db3f95c1a026a78",
+    "lean_sha256": "e4edde579e1eed27e1973de3d3294230c03a2fcdab190fe5ab101b0e89d697e2",
     "precision_config": {
       "mpmath_work_dps": 105,
       "cross_cert_dps": 95,
@@ -393,7 +393,7 @@
         "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
         "M_Z_GeV": "91.1880",
         "alpha_em_inv_MZ": "127.951",
-        "sin2_thetaW_MSbar_MZ": "0.23122",
+        "sin2_thetaW_MSbar_MZ": "0.23129",
         "alpha_s_MZ": "0.1180",
         "rho_0_custodial": "1.00031",
         "rho_0_custodial_unc": "0.00019"

@@ -15,10 +15,10 @@
   "title": "Lawvere diagonalisation, degree-zero jet horizons, and stratified Gödel consistency reflection",
   "uses": [
     "papers/speculative-open-problems/blocks/rem-causal-writhe-and-tarski-decidability",
-    "papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
-    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
-    "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
-    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
+    "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
+    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness",
+    "papers/meqou-standard-model/blocks/prop-incompleteness-implies-horizon",
+    "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical"
   ],
   "cites": [
     "references/goedel1931",

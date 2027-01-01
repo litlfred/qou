@@ -163,15 +163,29 @@ def main():
             "gate": "Δ_λ gate — structural narrowing, no fit, nothing wired",
         },
     }
+    import pathlib as _qou_pl  # noqa: E402
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
+    for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+        if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+            if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _sys.path:
+                _sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+            break
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "substrate"))
+    from qou_substrate.witness import atomic_write_json  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
     # Payload carries a top-level `assertions` mapping → stamp preserves it.
-    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
+    WitnessBuilder.stamp_staleness_metadata(
+        witness,
+        script_path=__file__,
+        engine="python",
+        q0_anchor="independent",
+        q0_anchor_reason=(
+            "exact SymPy rational linear algebra and q=i cyclotomic sign test; never reads q0"
+        ),
+    )
     witness["scriptFile"] = os.path.basename(__file__)
     out = os.path.join(_HERE, "deltalambda-sign-operator-narrowing.witness.json")
-    with open(out, "w") as f:
-        json.dump(witness, f, indent=2)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print("witness ->", out)
     return 0 if all_passed else 1
 

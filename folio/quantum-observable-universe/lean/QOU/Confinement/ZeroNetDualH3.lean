@@ -79,9 +79,8 @@ theorem y_0_eq_zero_of_scaled_gram [NoZeroDivisors R] (q c : R)
     y_0 = 0 := by
   have hcy : c * y_0 = 0 :=
     y_0_eq_zero_gramDScaled (t := fun j => c * t j) (s := s) q hq
-      (fun j => by simp only; rw [ht j, hG])
+      (fun j => by rw [ht j, hG])
       (fun j => by
-        simp only
         rw [dual j, mul_add, Finset.mul_sum]
         congr 1
         refine Finset.sum_congr rfl fun i _ => ?_

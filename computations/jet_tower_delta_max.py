@@ -30,7 +30,6 @@ from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
-import math
 import os
 import sys
 from datetime import datetime, timezone
@@ -129,7 +128,10 @@ def _d_cl(shape: tuple[int, ...]) -> int:
     prod = 1
     for h in hook_lengths_cached(shape):
         prod *= h
-    return math.factorial(sum(shape)) // prod
+    nfac = 1
+    for i in range(2, sum(shape) + 1):
+        nfac *= i
+    return nfac // prod
 
 
 def _eval_unified_lift_v2_mp(Z: int, N: int, *, include_inter: bool) -> list:
@@ -398,7 +400,10 @@ def main() -> int:
             tolerance=0.0,
             source="conj:jet-tower-uniform-delta-max",
         )
-        .save())
+        .save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates unified Markov-stab + Kähler jet-tower lift at canonical proton anchor q_parameter.Q_MP",
+        }))
     print(f"  Witness written to {out.name}")
     print(f"  aggregate_uniform_bound_pass = {aggregate_pass}")
     for m in measurements:

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-vacuum-algebra-quantum-plane",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:vacuum-algebra-quantum-plane",
+  "kind": "example",
+  "title": "The vacuum algebra of a rank-two cup is a quantum plane",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/prop-self-dual-loop-sign"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-fundamental-object",
+  "tags": [
+    "vacuum-algebra",
+    "quantum-plane",
+    "self-dual",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.VacuumAlgebra.quantumPlane_comm",
+  "text": "vacuum-algebra-quantum-plane.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,23 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  interprets: "meqou-standard-model:prop:schur-weyl-mass-decomposition",
+  label: "rem:bw-mass-decomposition-dictionary",
+  uses: [
+    "meqou-standard-model:def:coulomb-charge",
+    "meqou-standard-model:prop:wigner-2-coefficient",
+    "meqou-standard-model:prop:gb-residue-spectral-sum",
+    "meqou-standard-model:prop:markov-pair-z2",
+    "meqou-standard-model:prop:shell-schur-weyl-self-duality",
+  ],
+  title:
+    "Empirical Bethe–Weizsäcker terms as Schur–Weyl strata",
+  tags: [
+    "bethe-weizsacker",
+    "schur-weyl",
+    "mass-formula",
+    "dictionary",
+    "nuclear-physics",
+    "interpretation",
+  ],
+});

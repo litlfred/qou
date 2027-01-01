@@ -105,7 +105,7 @@ dl{{font-size:.9em;color:#555}} dt{{font-weight:600}} dd{{margin:0 0 .5rem 0}}
 @media (prefers-color-scheme: dark){{body{{background:#111;color:#eee}} .sub,dl{{color:#aaa}} a{{color:#8bf}}
 .ok{{color:#6d6}} .bad{{color:#f77}}}}
 </style></head><body>
-<p><a href="{base}/">← The Quantum Observable Universe</a></p>
+<p><a href="{base}/">← The Quantum Observable Universe</a> · <a href="{base}/how-to-build/">How to build PDFs locally</a></p>
 <h1>PDF build status</h1>
 <p>{summary}</p>
 <p class="sub">Written by <code>paper-pdf.yml</code> for the main commit dated {e(built_at)}. Machine-readable: <a href="status.json">status.json</a>.</p>

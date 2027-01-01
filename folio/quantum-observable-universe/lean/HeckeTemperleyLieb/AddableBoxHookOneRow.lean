@@ -34,7 +34,7 @@ open content.
 **The general case.** Identity (B) for every Young diagram is `HookProductAddBox.sum_balanced` in
 `BraidKnotOctonion/HookProductAddBox.lean`, proved from the branching rule of the Wenzl weights.
 
-Base ring: generic `[Field R]` with the standard non-degeneracy `q ≠ 0`, `q − q⁻¹ ≠ 0` (§7c —
+Base ring: generic `[CommRing R]` with the unit hypothesis `IsUnit (q - Ring.inverse q)` (§7c —
 purely algebraic, no ordering).
 
 -- Ref: content/.../QOU/MathlibExt/MolienFakeDegreeInduction.lean (the induction this feeds)
@@ -45,13 +45,13 @@ namespace QOU.MathlibExt.AddableBoxHookOneRow
 
 open QOU.MathlibExt.QPartitionCombinatorics
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **The one-row addable-box hook recurrence** `[n+1]_q = q·[n]_q + q^{−n}`, the content of the
-identity (B) at `μ = (n)`. Direct proof from the balanced formula; equivalently
-`qBracket_add q hq n 1` with `[1]_q = 1`. -/
-theorem oneRow_addable_hook_recurrence (q : R) (hq : q ≠ 0) (hden : q - q⁻¹ ≠ 0) (n : ℕ) :
-    qBracket q (n + 1) = q * qBracket q n + q ^ (-(n : ℤ)) := by
-  have h := qBracket_add q hq n 1
-  rw [qBracket_one hden] at h
+identity (B) at `μ = (n)`. Direct proof from the balanced formula over any commutative ring;
+equivalently `qBracket_add_inverse q n 1` with `[1]_q = 1`. -/
+theorem oneRow_addable_hook_recurrence (q : R) (hden : IsUnit (q - Ring.inverse q)) (n : ℕ) :
+    qBracket q (n + 1) = q * qBracket q n + Ring.inverse q ^ n := by
+  have h := qBracket_add_inverse q n 1
+  rw [qBracket_one_of_isUnit hden] at h
   simpa using h
