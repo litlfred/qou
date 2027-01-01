@@ -69,6 +69,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QOU.Mass.KohnoThm128.kohnoThm128TypeA",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoTypeAFull.lean",
+      "line": 19
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull/QOU.Mass.KohnoThm128.kohnoThm128TypeA",
+     "description": {
+      "layer": "L2",
+      "text": "**Kohno, Theorem 1.2.8, type A.**"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QOU.Mass.KohnoThm128.KohnoSo",
      "keyword": "def",
      "status": "stated",
@@ -101,25 +120,6 @@
      "description": {
       "layer": "L2",
       "text": "**Kohno, Thm 1.2.8 for `sp(N)`**, `N` even (type C), on `n + 2` strands."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.Mass.KohnoThm128.kohnoThm128TypeA",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KohnoThm128/KohnoTypeAFull.lean",
-      "line": 19
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull/QOU.Mass.KohnoThm128.kohnoThm128TypeA",
-     "description": {
-      "layer": "L2",
-      "text": "**Kohno, Theorem 1.2.8, type A.**"
      },
      "usedBy": []
     }
@@ -161,6 +161,11 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128/QOU.Mass.KohnoThm128.KohnoThm128TypeA"
      },
      {
+      "name": "QOU.Mass.KohnoThm128.kohnoThm128TypeA",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull/QOU.Mass.KohnoThm128.kohnoThm128TypeA"
+     },
+     {
       "name": "QOU.Mass.KohnoThm128.KohnoSo",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD/QOU.Mass.KohnoThm128.KohnoSo"
@@ -169,11 +174,6 @@
       "name": "QOU.Mass.KohnoThm128.KohnoSp",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoBCD/QOU.Mass.KohnoThm128.KohnoSp"
-     },
-     {
-      "name": "QOU.Mass.KohnoThm128.kohnoThm128TypeA",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeAFull/QOU.Mass.KohnoThm128.kohnoThm128TypeA"
      }
     ]
    },

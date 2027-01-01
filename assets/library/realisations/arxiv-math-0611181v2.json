@@ -118,25 +118,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Knot.WhiteheadChain.lemma_2a",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma2a.lean",
-      "line": 29
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a/QOU.Knot.WhiteheadChain.lemma_2a",
-     "description": {
-      "layer": "L2",
-      "text": "**van der Veen, Lemma 2 (a).** Let `1/2 < δ < 2/3`, and let `x = n − ⌊N/2⌋`, `y = k − ⌊N/4⌋` be\nthe signed distances from the centre. If `|x| + |y| < N^δ`, then `S_{n,k} / S̃_N = exp(−(π/N)(x² +\n2xy + 2y²)) + O(N^{3δ−2})`, uniformly in `n` and `k`.\n\nThe source writes this with the absolute values of `x` and `y`. That is correct only if `xy ≥ 0`:\nthe second derivative at the centre gives the term `2xy` with its sign."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.Knot.WhiteheadChain.lemma_2b",
      "keyword": "theorem",
      "status": "proved",
@@ -150,6 +131,25 @@
      "description": {
       "layer": "L2",
       "text": "**van der Veen, Lemma 2 (b).** Let `1/2 < δ < 1`. There are `C, ε > 0` such that\n`S_{n,k} / S̃_N < C exp(−ε N^{2δ−1})` for all large `N` and all `n`, `k` with\n`|n − ⌊N/2⌋| + |k − ⌊N/4⌋| ≥ N^δ`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.lemma_2a",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/Lemma2a.lean",
+      "line": 29
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a/QOU.Knot.WhiteheadChain.lemma_2a",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 2 (a).** Let `1/2 < δ < 2/3`, and let `x = n − ⌊N/2⌋`, `y = k − ⌊N/4⌋` be\nthe signed distances from the centre. If `|x| + |y| < N^δ`, then `S_{n,k} / S̃_N = exp(−(π/N)(x² +\n2xy + 2y²)) + O(N^{3δ−2})`, uniformly in `n` and `k`.\n\nThe source writes this with the absolute values of `x` and `y`. That is correct only if `xy ≥ 0`:\nthe second derivative at the centre gives the term `2xy` with its sign."
      },
      "usedBy": []
     }
@@ -273,25 +273,6 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Knot.WhiteheadChain.main_theorem_one_belt",
-     "keyword": "theorem",
-     "status": "proved",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/MainTheoremOneBelt.lean",
-      "line": 27
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt/QOU.Knot.WhiteheadChain.main_theorem_one_belt",
-     "description": {
-      "layer": "L2",
-      "text": "**van der Veen, Lemma 4 and the main theorem for one belt.** For every `a ∈ ℤ` and `c + d ≥ 1`,\n`J_N(W_{a,1,c,d})(e^{2πi/N}) = E' N^{3/2} exp((Vol + i CS) N/(2π)) (1 + o(1))` with the constant\n`E' = constOne a c d ≠ 0`."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
      "name": "QOU.Knot.WhiteheadChain.main_theorem_many_belts",
      "keyword": "theorem",
      "status": "proved",
@@ -305,6 +286,25 @@
      "description": {
       "layer": "L2",
       "text": "**van der Veen, Lemma 5 and the main theorem for at least two belts.** For `b ≥ 2`, every\n`a ∈ ℤ` and `c, d ≥ 0`, along the odd numbers `N = 2M + 1`,\n`J_N(W_{a,b,c,d})(e^{2πi/N}) = E' N^b exp((Vol + i CS) N/(2π)) (1 + o(1))` with the constant\n`E' = constMany a c d ≠ 0`. For even `N` the value is zero (`lemma_1_even`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Knot.WhiteheadChain.main_theorem_one_belt",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChains/MainTheoremOneBelt.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt/QOU.Knot.WhiteheadChain.main_theorem_one_belt",
+     "description": {
+      "layer": "L2",
+      "text": "**van der Veen, Lemma 4 and the main theorem for one belt.** For every `a ∈ ℤ` and `c + d ≥ 1`,\n`J_N(W_{a,1,c,d})(e^{2πi/N}) = E' N^{3/2} exp((Vol + i CS) N/(2π)) (1 + o(1))` with the constant\n`E' = constOne a c d ≠ 0`."
      },
      "usedBy": []
     }
@@ -341,14 +341,14 @@
     "number": "1",
     "lean": [
      {
-      "name": "QOU.Knot.WhiteheadChain.main_theorem_one_belt",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt/QOU.Knot.WhiteheadChain.main_theorem_one_belt"
-     },
-     {
       "name": "QOU.Knot.WhiteheadChain.main_theorem_many_belts",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremManyBelts/QOU.Knot.WhiteheadChain.main_theorem_many_belts"
+     },
+     {
+      "name": "QOU.Knot.WhiteheadChain.main_theorem_one_belt",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.MainTheoremOneBelt/QOU.Knot.WhiteheadChain.main_theorem_one_belt"
      }
     ]
    },
@@ -382,14 +382,14 @@
     "number": "2",
     "lean": [
      {
-      "name": "QOU.Knot.WhiteheadChain.lemma_2a",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a/QOU.Knot.WhiteheadChain.lemma_2a"
-     },
-     {
       "name": "QOU.Knot.WhiteheadChain.lemma_2b",
       "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2b/QOU.Knot.WhiteheadChain.lemma_2b"
+     },
+     {
+      "name": "QOU.Knot.WhiteheadChain.lemma_2a",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.WhiteheadChains.Lemma2a/QOU.Knot.WhiteheadChain.lemma_2a"
      }
     ]
    },
