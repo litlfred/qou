@@ -18,6 +18,8 @@ prefix carry the involution `u ↦ -u - δ`, which is `u ↦ u⁻¹`.
   is exactly one root at the empty prefix.
 * `isJoinSheaf_iff_descent`: so if the ring of the empty prefix is zero, then (G) holds exactly when the roots form
   a sheaf for all finite covers.
+* `mix_bijective`: so `e ↦ e x + (1 - e) x⁻¹` is a bijection from the idempotents to the roots.
+* `roots_torsor`: these statements together.
 * `descent_iff_binaryGluing`: in general (G) is the sheaf condition for covers by two prefixes, and nothing else.
 
 Neither the ring presheaf nor (G) needs `δ² - 4` to be a unit.
@@ -62,6 +64,14 @@ def mix {a : α} (e : V.ring a) (he : IsIdempotentElem e) (x : V.Root a) : V.Roo
     change (e * x.1 + (1 - e) * (-x.1 - V.δ a)) ^ 2 + V.δ a * (e * x.1 + (1 - e) * (-x.1 - V.δ a)) + 1 = 0
     linear_combination x.2 + (4 * x.1 ^ 2 + 4 * x.1 * V.δ a + V.δ a ^ 2) * h⟩
 
+/-- **The idempotents are in bijection with the roots**, where `δ² - 4` is a unit and `x` is a root. -/
+theorem mix_bijective {a : α} (hu : IsUnit (V.δ a ^ 2 - 4)) (x : V.Root a) :
+    Function.Bijective fun e : {e : V.ring a // IsIdempotentElem e} => V.mix e.1 e.2 x :=
+  ⟨fun e f h => Subtype.ext ((V.exists_unique_idempotent hu x (V.mix e.1 e.2 x)).unique ⟨e.2, rfl⟩
+    ⟨f.2, congrArg Subtype.val h⟩), fun y =>
+    let ⟨e, ⟨he, hy⟩, _⟩ := V.exists_unique_idempotent hu x y
+    ⟨⟨e, he⟩, Subtype.ext hy.symm⟩⟩
+
 /-- Two such changes compose by `e, f ↦ f e + (1 - f) (1 - e)`. -/
 theorem mix_mix {a : α} (e f : V.ring a) (he : IsIdempotentElem e) (hf : IsIdempotentElem f) (x : V.Root a) :
     (V.mix f hf (V.mix e he x)).1 = (f * e + (1 - f) * (1 - e)) * x.1 +
@@ -97,5 +107,21 @@ theorem isJoinSheaf_iff : V.roots.IsJoinSheaf ↔ V.roots.UniqueInitial ∧ V.Ch
 theorem isJoinSheaf_iff_descent [Subsingleton (V.ring ⊥)] : V.roots.IsJoinSheaf ↔ V.ChiralityDescent := by
   rw [PrefixPresheaf.isJoinSheaf_iff, descent_iff_binaryGluing]
   exact ⟨fun h => h.2, fun h => ⟨⟨⟨0, Subsingleton.elim _ _⟩, fun z => Subtype.ext (Subsingleton.elim _ _)⟩, h⟩⟩
+
+/-- **Chirality roots as a torsor.** Where `δ² - 4` is a unit and `x` is a root, `e ↦ e x + (1 - e) x⁻¹` is a bijection from the
+idempotents to the roots, and every root is `x` or `x⁻¹` exactly if `0` and `1` are the only idempotents. Chirality descent (G)
+is the sheaf condition for covers by two prefixes; the roots are a sheaf for all finite covers exactly if (G) holds and the empty
+prefix has exactly one root. -/
+theorem roots_torsor :
+    (∀ (a : α) (x : V.Root a), x.1 * (V.partner x).1 = 1 ∧ (IsUnit (V.δ a ^ 2 - 4) →
+      (∀ e : {e : V.ring a // IsIdempotentElem e}, (V.mix e.1 e.2 x).1 = e.1 * x.1 + (1 - e.1) * (V.partner x).1) ∧
+      (Function.Bijective fun e : {e : V.ring a // IsIdempotentElem e} => V.mix e.1 e.2 x) ∧
+      ((∀ y : V.Root a, y = x ∨ y = V.partner x) ↔ ∀ e : V.ring a, IsIdempotentElem e → e = 0 ∨ e = 1))) ∧
+    (V.ChiralityDescent ↔ V.roots.BinaryGluing) ∧
+    (V.roots.IsJoinSheaf ↔ V.roots.UniqueInitial ∧ V.ChiralityDescent) := by
+  refine ⟨fun a x => ⟨?_, fun hu => ⟨fun _ => rfl, V.mix_bijective hu x, V.root_or_partner_iff hu x⟩⟩,
+    V.descent_iff_binaryGluing, V.isJoinSheaf_iff⟩
+  change x.1 * (-x.1 - V.δ a) = 1
+  linear_combination -x.2
 
 end QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf
