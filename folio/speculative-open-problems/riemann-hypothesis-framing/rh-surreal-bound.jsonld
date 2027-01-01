@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/def-reeb-epsilon",
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
     "papers/meqou-foundations/blocks/thm-quantum-gap-collapse",
-    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
     "papers/meqou-annexes/blocks/lem-surreal-squeeze",
     "papers/meqou-annexes/blocks/rem-conway-normal-form"
   ],

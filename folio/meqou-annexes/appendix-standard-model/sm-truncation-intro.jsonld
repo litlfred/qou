@@ -12,6 +12,11 @@
   ],
   "label": "sec:sm-truncation",
   "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square",
+    "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality"
+  ],
   "text": "sm-truncation-intro.md",
   "meta": {
     "position": "opening"

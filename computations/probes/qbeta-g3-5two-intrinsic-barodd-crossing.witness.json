@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T13:44:59.318476+00:00",
-  "commitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T18:07:40.955020+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "pole_family_swap_derived",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 41,
+  "durationMs": 11,
   "computation": "qbeta-g3-5two-intrinsic-barodd-crossing",
   "scriptFile": "qbeta_g3_5two_intrinsic_barodd_crossing.py",
-  "scriptHash": "26bbc3122a03",
-  "scriptCommitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
+  "scriptHash": "428e95d1222b",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -101,5 +104,8 @@
       "S_proton": "-0.03945936"
     },
     "verdict": "INDEPENDENT CONFIRMATION + MECHANISM for the part-2c-2 obstruction (parallel-route per owner directive; cite audit 2026-07-18-5two-part2c-wall-crossing-barpair): (F1) the bar involution SWAPS the block pole families at the substrate lattice node — q-side A regular/B,C double-pole, bar-side reversed — the blockwise face of the (250) crossing (Abar is a determinant of B/C-type H's), which is WHY the classical prefactor strip hits 0/0 there; (F2) every significant block Laurent coefficient on both bar sides is REAL (worst 8.25e-62), so on the substrate ray the function-value intrinsic bar phase is exactly 0/pi — a genuine bar-odd phase must be a lateral/Stokes effect (the derived part-2b S±, qtilde-suppressed on-ray) or live in another structural slot, independently supporting phi_odd = -0.004145 as a ~1-sig-fig preliminary only; (F3) the intrinsic REAL bar data at the node is recorded as the matched-order swap-covariant cross-family ratios (B/C-degeneracy-checked to 1e-45), scope-(a), no identification. Method consequence: the derived-precision odd datum should be sought in the EXACT higher-loop saddle expansion (algebraic in the trace field) or the Masbaum cyclotomic face — not in on-ray block values. No fit; no c_k wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 5_2 GGM block Laurent coefficients at proton-pinned substrate q0 = q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

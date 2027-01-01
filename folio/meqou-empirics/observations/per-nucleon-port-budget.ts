@@ -9,6 +9,7 @@ export default conjecture({
   label: "conj:per-nucleon-port-budget",
   title: "Per-nucleon port budget of the binding network",
   lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget" },
+  uses: ["prop:min-rule-largest-local-budget"],
   tags: ["binding", "port-cap", "colour-ports"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(owner card 2026-12-04, \"Add it as a Conditional row\")\"" },

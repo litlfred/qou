@@ -35,6 +35,20 @@
         },
         "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
         "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
+      },
+      {
+        "field_hash": {
+          "md": "c66bd5ceae44",
+          "ts": "0f4344396bb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9c270f03e6cc18ddce35459ae1020e1521cffadc",
+        "evidence": "Re-attested after clean merge reconciliation with #22350 on origin/main."
       }
     ]
   }
