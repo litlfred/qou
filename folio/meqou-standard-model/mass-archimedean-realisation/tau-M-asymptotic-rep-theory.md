@@ -17,7 +17,7 @@ $$
 Here:
 
 - $\rho_\lambda$ is the Hoefsmit seminormal representation of $H_n(q)$ on $V_\lambda$.
-- $b_\lambda$ is the off-diagonal coupling of $\rho_\lambda(\sigma_i)$ on the standard-tableau decomposition. For $V_{(2,1)}$ of $H_3$, the scalar $b = \sqrt{q^4+q^2+1}/(q^2+1) = \sqrt{d_1 d_2 + 1}$.
+- $b_\lambda$ is the off-diagonal coupling of $\rho_\lambda(\sigma_i)$ in the standard-tableau basis. For $V_{(2,1)}$ of $H_3$, the scalar $b = \sqrt{q^4+q^2+1}/(q^2+1) = \sqrt{d_1 d_2 + 1}$.
 - $\alpha_\lambda$ is the single-wrap eigenphase on $V_\lambda$. The $\cos(\alpha_\lambda - b_\lambda\hbar_q^2/2)$ envelope carries the $N=1$ coupling $b_\lambda$.
 - $c_k^{(\lambda)}$ are the rung coefficients of the ladder, representing the higher Ohtsuki invariants of the correction factor.
 
@@ -25,13 +25,13 @@ The factorisation defines the correction factor $F_\lambda := \mathrm{tr}_M^{V_\
 
 The rung coefficients are conjectured to be determined by the recursion of [$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](#conj:q-beta-c-k-recursion-from-habiro-q-difference). The product is the Taylor expansion of the finite Habiro sum ([Precision-ladder coefficients are Habiro integer evaluations](#prop:habiro-precision-ladder-equivalence)).
 
-*Evidence.* Three parts of the table hold without the open inputs. At $q = 1$ one has $\hbar_q = 0$ and $\rho_\lambda(\sigma_i)$ becomes the permutation operator of the symmetric group, so the Markov-traced and bare characters agree and $F_\lambda = 1$, granted $\cos\alpha_\lambda = 1$ there. For the one-dimensional representations $V_{(n)}$ and $V_{(1^n)}$ each $\rho_\lambda(\sigma_i)$ is a scalar, the off-diagonal coupling $b_\lambda$ is $0$, so $u_\lambda = 0$ and $F_\lambda \equiv 1$. Writing the $N=2$ factor $(1 - b^2\hbar_q^4)$ as $1 + c_2 u^2$ with $u = b\hbar_q^2$ reads off $c_2 = -1$. The open parts are the eigenphase shift $-b\hbar_q^2/2$ from the Hoefsmit $\tilde f_1$ coupling element and its resummation into the cosine, and the derivation of the $N=2$ factor itself.
+*Evidence.* Three parts of the table hold without the open inputs. At $q = 1$ one has $\hbar_q = 0$ and $\rho_\lambda(\sigma_i)$ becomes the permutation matrix of the symmetric group, so the Markov-traced and bare characters agree and $F_\lambda = 1$, granted $\cos\alpha_\lambda = 1$ there. For the one-dimensional representations $V_{(n)}$ and $V_{(1^n)}$ each $\rho_\lambda(\sigma_i)$ is a scalar, the off-diagonal coupling $b_\lambda$ is $0$, so $u_\lambda = 0$ and $F_\lambda \equiv 1$. Writing the $N=2$ factor $(1 - b^2\hbar_q^4)$ as $1 + c_2 u^2$ with $u = b\hbar_q^2$ reads off $c_2 = -1$. The open parts are the eigenphase shift $-b\hbar_q^2/2$ from the Hoefsmit $\tilde f_1$ matrix element and its resummation into the cosine, and the derivation of the $N=2$ factor itself.
 
 | order | datum | status |
 |------:|:---:|:---|
-| $q = 1$ | $F_\lambda = 1$ | proved (permutation-operator limit) |
+| $q = 1$ | $F_\lambda = 1$ | proved (permutation-matrix limit) |
 | 1-d irreps | $F_\lambda \equiv 1$ | proved ($V_{(n)}, V_{(1^n)}$: $b_\lambda = 0$) |
-| $N=1$ envelope | $\cos(\alpha - b\hbar_q^2/2)$, coupling $b$ | open: the eigenphase shift $-b\hbar_q^2/2$ from the Hoefsmit $\tilde f_1$ coupling element and its resummation into the cosine are not computed |
+| $N=1$ envelope | $\cos(\alpha - b\hbar_q^2/2)$, coupling $b$ | open: the eigenphase shift $-b\hbar_q^2/2$ from the Hoefsmit $\tilde f_1$ matrix element and its resummation into the cosine are not computed |
 | $k = 2$ | $c_2 = -1$, factor $(1 - b^2\hbar_q^4)$ | structural: the $N=2$ factor rewritten as $1 + c_2 u^2$; the factor itself is not derived |
 | $k = 3$ | $c_3$ | open (recursion kernel open) |
 | $k \geq 4$ | $c_k^{(\lambda)}$ | recursion-generated; kernel open |

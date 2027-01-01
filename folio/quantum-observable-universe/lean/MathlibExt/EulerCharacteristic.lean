@@ -1,7 +1,7 @@
 -- Refuted (owner card 2026-12-25): `r* ≈ 1.585 ≈ log₂ 3` is the convention-C value at the retired literal c₃ = 0.297 MeV; at the producer's c₃ = 0.1915 MeV (convention D, canonical borromean word) r* ≈ 2.458 (owner ruling 2026-12-22). The coincidence r* ≈ log₂ 3 is recorded as refuted; statements about the literal 0.297 below are unchanged.
 import MathlibExt.PagedSpectralSequence
 import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.Tactic
 
 /-!
@@ -46,14 +46,13 @@ The two correction terms sit in adjacent total degrees, so under the sign
 bijection `prev` (`sum_sgn_imRank_prev`) turns it into minus the first, and they
 cancel. That cancellation is the whole of Euler–Poincaré.
 
-## Why a field, and why that is not a §7c violation
+## Base ring
 
-Ranks are `Module.finrank` over a field `K` with finite-dimensional pages.
-That is a genuine restriction — `R_q = ℤ[q, q⁻¹]` is not a field and its
-modules have no such dimension — and it is deliberate rather than sloppy: the
-statement being explained, `Δ_λ = (−1)^{n(λ)} dim V_λ`, is a dimension of a
-representation, so a field is where it lives. `K` is an arbitrary field, not
-`ℝ`, so nothing archimedean is smuggled in.
+Ranks are `Module.finrank` over an integral domain `[CommRing K] [IsDomain K]`
+with finite-rank pages (`[∀ c, Module.Finite K (pageK c)]`, hence
+`Module.rank K (pageK c) < ℵ₀`). Rank–nullity holds over any integral domain
+(`IsDomain.hasRankNullity`), so the theorem applies directly over
+`R_q = ℤ[q, q⁻¹]` as well as over arbitrary fields, with no archimedean input.
 
 ## What this does not do
 
@@ -146,18 +145,43 @@ theorem range_transport_le_ker {b c : CellIndex} (h : CellIndex.next b = c)
 
 /-! ### Ranks
 
-    Dimensions need a field; see the module docstring on why that is the right
-    home for a statement about `dim V_λ`. -/
+    Rank–nullity holds over any integral domain (`IsDomain.hasRankNullity`),
+    and finite-rank pages have `Module.rank K (pageK c) < ℵ₀`, which is
+    inherited by every kernel, range, and quotient without needing a field or
+    Noetherian hypothesis. -/
 
-variable {K : Type u} [Field K] {pageK : CellIndex → Type v}
+variable {K : Type u} [CommRing K] [IsDomain K] {pageK : CellIndex → Type v}
     [∀ c, AddCommGroup (pageK c)] [∀ c, Module K (pageK c)]
-    [∀ c, FiniteDimensional K (pageK c)]
+    [∀ c, Module.Finite K (pageK c)]
+
+private theorem finrank_range_add_finrank_ker_of_rank_lt {M N : Type v}
+    [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
+    (hM : Module.rank K M < Cardinal.aleph0) (f : M →ₗ[K] N) :
+    Module.finrank K (LinearMap.range f) + Module.finrank K (LinearMap.ker f)
+      = Module.finrank K M := by
+  have hrk := LinearMap.rank_range_add_rank_ker f
+  have h1 : Module.rank K (LinearMap.range f) < Cardinal.aleph0 :=
+    lt_of_le_of_lt (le_trans le_self_add hrk.le) hM
+  have h2 : Module.rank K (LinearMap.ker f) < Cardinal.aleph0 :=
+    lt_of_le_of_lt (le_trans le_add_self hrk.le) hM
+  have hnat := congrArg Cardinal.toNat hrk
+  rw [Cardinal.toNat_add h1 h2] at hnat
+  exact hnat
+
+private theorem finrank_quotient_add_finrank_of_rank_lt {M : Type v}
+    [AddCommGroup M] [Module K M]
+    (hM : Module.rank K M < Cardinal.aleph0) (N : Submodule K M) :
+    Module.finrank K (M ⧸ N) + Module.finrank K N = Module.finrank K M := by
+  have h := finrank_range_add_finrank_ker_of_rank_lt hM N.mkQ
+  rw [Submodule.range_mkQ, finrank_top, Submodule.ker_mkQ] at h
+  exact h
 
 /-- Rank of the image of the differential **out of** `c`. The two corrections in
     `finrank_bump_add` are both of this form, at adjacent cells. -/
 noncomputable def imRank (S : PagedSS K pageK) (c : CellIndex) : ℕ :=
   Module.finrank K (LinearMap.range (S.d c))
 
+omit [IsDomain K] [∀ c, Module.Finite K (pageK c)] in
 /-- The incoming subobject has the rank of the incoming image: the `comap` along
     `(ker d_c).subtype` is an isomorphism onto it because `d ∘ d = 0` puts that
     image inside the kernel, and `reindex` is an isomorphism. -/
@@ -185,19 +209,22 @@ theorem finrank_bump_add (S : PagedSS K pageK) (c : CellIndex) :
     Module.finrank K (pageK (CellIndex.bump c)) + imRank S c
         + imRank S (CellIndex.prev c)
       = Module.finrank K (pageK c) := by
+  have hfin : Module.rank K (pageK c) < Cardinal.aleph0 := Module.rank_lt_aleph0 K (pageK c)
+  have hker : Module.rank K (LinearMap.ker (S.d c)) < Cardinal.aleph0 :=
+    lt_of_le_of_lt (Submodule.rank_le _) hfin
   have h1 : Module.finrank K (pageK (CellIndex.bump c))
       = Module.finrank K ((LinearMap.ker (S.d c)) ⧸ incoming S.d c) :=
     (S.turn c).finrank_eq
   have h2 : Module.finrank K ((LinearMap.ker (S.d c)) ⧸ incoming S.d c)
         + Module.finrank K (incoming S.d c)
       = Module.finrank K (LinearMap.ker (S.d c)) :=
-    Submodule.finrank_quotient_add_finrank _
+    finrank_quotient_add_finrank_of_rank_lt hker _
   have h3 : Module.finrank K (incoming S.d c) = imRank S (CellIndex.prev c) :=
     finrank_incoming S c
   have h4 : Module.finrank K (LinearMap.range (S.d c))
         + Module.finrank K (LinearMap.ker (S.d c))
       = Module.finrank K (pageK c) :=
-    LinearMap.finrank_range_add_finrank_ker _
+    finrank_range_add_finrank_ker_of_rank_lt hfin _
   have h5 : imRank S c = Module.finrank K (LinearMap.range (S.d c)) := rfl
   omega
 
@@ -213,6 +240,7 @@ theorem finrank_bump_eq_iff (S : PagedSS K pageK) (c : CellIndex) :
   have := finrank_bump_add S c
   omega
 
+omit [IsDomain K] [∀ c, Module.Finite K (pageK c)] in
 /-- Consistency with `PagedSpectralSequence`: collapse gives an isomorphism, and
     an isomorphism gives equal ranks — the forward direction of
     `finrank_bump_eq_iff` reached the other way. -/
@@ -227,6 +255,7 @@ theorem finrank_bump_of_collapse (S : PagedSS K pageK) (r₀ : ℕ)
 noncomputable def eulerChar (s : Finset CellIndex) (f : CellIndex → ℕ) : ℤ :=
   ∑ c ∈ s, sgn c * (f c : ℤ)
 
+omit [IsDomain K] [∀ c, Module.Finite K (pageK c)] in
 /-- **The cancellation.** Reindexed along `prev`, the incoming corrections are
     exactly minus the outgoing ones.
 

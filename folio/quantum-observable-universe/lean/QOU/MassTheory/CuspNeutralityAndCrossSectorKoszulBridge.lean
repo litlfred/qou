@@ -249,22 +249,24 @@ def concreteMass : ℤ × ℤ →+ ℤ where
   map_add' x y := by dsimp; ring
 
 /-- Explicit concrete `AddCommGroup` non-vacuity witness certifying `cusp_neutral_canonical_decomposition`,
-`cusp_neutral_mass_subtraction_forced`, and `cusp_leakage_strict_energy_excess` on `b = (1836, 12)`. -/
-theorem concrete_cusp_neutral_proton_witness :
+`cusp_neutral_mass_subtraction_forced`, and `cusp_leakage_strict_energy_excess` on `b = (a, 12)` for every
+bulk integer `a`. The boundary charge `12` is the canonical count; the bulk entry is a free variable, so
+no measured value (such as a rounded proton-to-electron mass ratio) enters. -/
+theorem concrete_cusp_neutral_proton_witness (a : ℤ) :
     (∀ z : ℤ, concreteEps0 (concreteSig z) = z) ∧
-      (cuspNeutralProj concreteEps0 concreteSig (1836, 12) = (1836, 0)) ∧
-      (concreteMass (cuspNeutralProj concreteEps0 concreteSig (1836, 12)) = 1836) ∧
-      (concreteMass (1836, 12) = 1848) ∧
-      (concreteMass (cuspNeutralProj concreteEps0 concreteSig (1836, 12)) < concreteMass (1836, 12)) := by
+      (cuspNeutralProj concreteEps0 concreteSig (a, 12) = (a, 0)) ∧
+      (concreteMass (cuspNeutralProj concreteEps0 concreteSig (a, 12)) = a) ∧
+      (concreteMass (a, 12) = a + 12) ∧
+      (concreteMass (cuspNeutralProj concreteEps0 concreteSig (a, 12)) < concreteMass (a, 12)) := by
   refine ⟨fun _ => rfl, ?_, ?_, ?_, ?_⟩
-  · change ((1836 : ℤ) - 0, (12 : ℤ) - 12) = (1836, 0)
-    norm_num
-  · change (1836 : ℤ) - 0 + (12 - 12) = 1836
-    norm_num
-  · change (1836 : ℤ) + 12 = 1848
-    norm_num
-  · change (1836 : ℤ) - 0 + (12 - 12) < 1836 + 12
-    norm_num
+  · change (a - 0, (12 : ℤ) - 12) = (a, 0)
+    simp
+  · change a - 0 + ((12 : ℤ) - 12) = a
+    simp
+  · change a + 12 = a + 12
+    rfl
+  · change a - 0 + ((12 : ℤ) - 12) < a + 12
+    linarith
 
 /-! ## §5. Unconditional Bundled Monograph Package (`thm:proton-twelve-koszul-augmentation-and-cusp-neutrality`) -/
 

@@ -217,7 +217,10 @@ def main() -> int:
                         "subset counts (reducible triples are carried by the 2-body edges). The "
                         "overshoot measures the reducible over-count."
                         % ", ".join(mp.nstr(r, 4) for r in over3)))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "Combinatorial Borromean triple counts, Coulomb energy, and AME2020 binding ratios; independent of q0.",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

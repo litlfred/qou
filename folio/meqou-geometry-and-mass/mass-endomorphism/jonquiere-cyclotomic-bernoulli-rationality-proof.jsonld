@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-jonquiere-cyclotomic-bernoulli-rationality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jonquiere-cyclotomic-bernoulli-rationality",
+  "kind": "proof",
+  "title": "Proof of prop:jonquiere-cyclotomic-bernoulli-rationality",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-jonquiere-cyclotomic-bernoulli-rationality"
+  ],
+  "tags": [
+    "polylogarithm",
+    "jonquiere",
+    "bernoulli-polynomial",
+    "cyclotomic"
+  ],
+  "text": "jonquiere-cyclotomic-bernoulli-rationality-proof.md",
+  "provenance": "authored"
+}
