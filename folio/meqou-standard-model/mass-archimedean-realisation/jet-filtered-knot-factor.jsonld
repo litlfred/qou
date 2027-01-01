@@ -13,9 +13,6 @@
   "label": "prop:jet-filtered-knot-factor",
   "kind": "proposition",
   "title": "The pairs of nucleons do not determine a link",
-  "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-pair-counts-do-not-determine-link"
-  ],
   "cites": [
     "references/jones1987"
   ],

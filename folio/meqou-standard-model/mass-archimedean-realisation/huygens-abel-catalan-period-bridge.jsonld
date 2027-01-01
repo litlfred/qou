@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "Huygens's tautochrone, division-free Abel fractional inversion via Temperley–Lieb Catalan series, and the shared $X = 1/16$ period bridge",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/thm-abel-catalan-ballot-period-bridge",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-law-of-sines",
     "papers/meqou-standard-model/blocks/thm-state-integral-residue-holomorphic-blocks",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"

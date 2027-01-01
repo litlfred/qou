@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The Markov trace of a quantum observable universe is Wenzl's trace at rank two",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-chiral-qou-temperley-lieb-fullness",
     "papers/meqou-foundations/blocks/thm-crossing-from-loop-value",
     "papers/meqou-standard-model/blocks/prop-wenzl-bridge-jimbo-model",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe"

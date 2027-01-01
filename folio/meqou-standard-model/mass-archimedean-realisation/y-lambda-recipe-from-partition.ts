@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.SchurWeyl.MarkovWeights.y_lambda_recipe",
     validation: "leanok",
   },
-  uses: ["meqou-geometry-and-mass:prop:wenzl-level-two-markov-weight-formula", "prop:y-lambda-cyclotomic-factorization"],
+  uses: ["prop:y-lambda-cyclotomic-factorization"],
   proofs: ["prf:y-lambda-recipe-from-partition"],
   cites: ["wenzl1988", "macdonald1995"],
   tracking: ["qou-lby1"],

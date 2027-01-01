@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Where the pentagon $q$ comes from: $\\widehat U \\widehat V = q\\,\\widehat V \\widehat U$ between adjacent jet levels",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-graded-quantum-torus-adjacent-level-lifts",
     "papers/meqou-standard-model/blocks/def-jet-degree-operator",
     "papers/meqou-foundations/blocks/def-descent-involution",
     "papers/meqou-geometry-and-mass/blocks/def-quantum-bloch-group",

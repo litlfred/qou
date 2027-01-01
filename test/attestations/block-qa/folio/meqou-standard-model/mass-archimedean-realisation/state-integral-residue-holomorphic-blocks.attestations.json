@@ -125,20 +125,6 @@
         },
         "reviewed_tree": "c2b0c7086372f61d48c0fa3638ee8482ef5bd08a",
         "evidence": "Cold independent verification after clarifying single-tetrahedron Phi_b simple-pole residues at X=q^{-m} vs two-tetrahedron 4_1 double-pole residues under garoufalidis-kashaev2017 §1.3, §2.1 (qou-au7c Item 2): Items 1-3 of thm:state-integral-residue-holomorphic-blocks / prf:state-integral-residue-holomorphic-blocks match QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks and QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks (qPochhammerFinite_factor_pole, truncated_qPochhammer_pole_residue, two_tetrahedra_residue_sq_eq_hahnExton_block, hahnExton_twist_eq_gk_g0_numer, holomorphicBlockPairing_naStokes_invariant, stokesRotateLeft_comp, stokesRotateRight_comp, stokesShear41_q0_jump_and_invariance; 0 sorry, 0 custom axioms)."
-      },
-      {
-        "field_hash": {
-          "md": "a23b92665710",
-          "ts": "32ac62657879"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

@@ -11,7 +11,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-geometry-and-mass:prop:chiral-qou-temperley-lieb-fullness", "meqou-foundations:thm:crossing-from-loop-value",
+    "meqou-foundations:thm:crossing-from-loop-value",
     "prop:wenzl-bridge-jimbo-model",
     "meqou-foundations:def:quantum-observable-universe",
   ],

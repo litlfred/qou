@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts](#meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts); here we record its Standard Model reading.
-
 The pentagon identity of the quantum dilogarithm (:refterm[quantum Bloch group]{#meqou-geometry-and-mass:quantum-bloch-group})
 
 $$

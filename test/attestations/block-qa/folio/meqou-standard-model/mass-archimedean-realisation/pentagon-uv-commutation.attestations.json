@@ -36,20 +36,6 @@
         },
         "reviewed_tree": "ac6b60e7f6187239a4980bac6a667e3bc7fcec4a",
         "notes": "Narrative follows MathlibExt.GradedQuantumTorus volume_lifts, scalar_lift, scalar_lift_forces step by step"
-      },
-      {
-        "field_hash": {
-          "md": "56c12430e8ef",
-          "ts": "d4808d8d1947"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem MathlibExt.GradedQuantumTorus.volume_lifts. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

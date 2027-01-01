@@ -137,21 +137,6 @@
         },
         "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
         "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-delta (md a184c18a256b) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
-      },
-      {
-        "field_hash": {
-          "md": "4ed19453d096",
-          "ts": "d054adfaa4ae",
-          "lean": "36f5ce5f10a5"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.WenzlBridgeAether.wenzl_bridge_aether. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

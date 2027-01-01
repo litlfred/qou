@@ -26,7 +26,7 @@ export default theorem({
     status: "verified",
   },
   uses: [
-    "meqou-geometry-and-mass:thm:abel-catalan-ballot-period-bridge", "meqou-geometry-and-mass:thm:ideal-tetrahedron-law-of-sines",
+    "meqou-geometry-and-mass:thm:ideal-tetrahedron-law-of-sines",
     "thm:state-integral-residue-holomorphic-blocks",
     "meqou-geometry-and-mass:thm:figure-eight-complement",
   ],

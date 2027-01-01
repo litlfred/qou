@@ -9,7 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition", "prop:markov-pair-z2",
+    "prop:markov-pair-z2",
     "prop:shell-schur-weyl-self-duality",
   ],
   cites: ["wenzl1988", "jimbo1986", "macdonald1995"],

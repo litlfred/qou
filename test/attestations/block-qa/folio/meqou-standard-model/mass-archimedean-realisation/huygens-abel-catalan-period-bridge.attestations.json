@@ -138,20 +138,6 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of thm:huygens-abel-catalan-period-bridge (.md, prf:huygens-abel-catalan-period-bridge, and MathlibContrib/Algebra/Backing/HuygensAbelCatalanPeriodBridge.lean via QOU/MassTheory/Backing/HuygensAbelCatalanPeriodBridge.lean shim): huygens_abel_catalan_period_bridge proves all 3 italic parts over [CommRing R] (0 sorry): (1) Euler constant-term vanishing CT_z(ϑ_z f) = 0, central binomial and Catalan ballot constant terms, and Pascal/Catalan step recurrences; (2) generating-series identities (1-4X)B = 1-2XC, B(1-2XC) = 1, (1-4X)B^2 = 1, and discrete Abel half-integral inversion (1-4X) A_{1/2}(f) = T_0 ↔ f = T_0 B; and (3) cycloid tautochrone arc-length s_bot^2 = 8 R_0 h, curvature, Whewell s^2 + ρ^2 = 16 R_0^2, and congruent shifted evolute."
-      },
-      {
-        "field_hash": {
-          "md": "e7135ce9cadf",
-          "ts": "18e7e5c7574c"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge.huygens_abel_catalan_period_bridge. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

@@ -1,3 +1,1 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:pair-counts-do-not-determine-link](#meqou-geometry-and-mass:prop:pair-counts-do-not-determine-link); here we record its Standard Model reading.
-
 Let $\sigma_1, \sigma_2$ generate the braid group on three strands, and let $\beta = \sigma_2\sigma_1\sigma_2^{-1}$ be the crossing of the first and the third strand. The closed braids of $\sigma_1\sigma_2\beta$ and $\sigma_1\beta\sigma_2$ use each of the three pairs once, and their Jones polynomials at $\sqrt t = s$ differ by $s^3 - s^9$. So no function of $(Z, N)$ gives the Jones polynomial for both orders of the pairs.

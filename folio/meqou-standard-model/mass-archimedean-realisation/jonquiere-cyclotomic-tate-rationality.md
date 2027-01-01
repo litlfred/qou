@@ -1,5 +1,3 @@
-> *General Volume 1 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality](#meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality); here we record its Standard Model reading.
-
 *Let $K \geq 2$ and $\zeta_K = e^{2\pi i/K}$. For every depth $n \geq 2$, the wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ obeys a uniform Bernoulli-polynomial closed form:*
 
 $$

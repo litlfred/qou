@@ -107,21 +107,6 @@
         "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition (BraidKnotOctonion/SchurWeylMarkovWeights.lean:252-264) proves sorry-free over [CommRing R] (q and 1 - q^m units for m != 0, including Q(q)) existence of MarkovTraceFamily at z = q^3/(q^2+1), T.tr n x = sum_{lambda |- n+1} (s_lambda(q,q^-1)/[2]_q^{n+1}) chi^lambda(x), hook-content equality schurTwo_eq_hook_content, and >= 3-row vanishing schurTwo_eq_zero_of_three_rows."
-      },
-      {
-        "field_hash": {
-          "md": "5737383c6e8c",
-          "ts": "ff53d83245c0",
-          "lean": "a6ec75775d1c"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.MarkovWeights.schur_weyl_mass_decomposition. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "voice-scholarly-default": [

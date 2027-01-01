@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Recipe: $\\lambda \\mapsto y_\\lambda(q)$ — explicit q-rational construction over $\\mathbb{Q}(q)$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-wenzl-level-two-markov-weight-formula",
     "papers/meqou-standard-model/blocks/prop-y-lambda-cyclotomic-factorization"
   ],
   "proofs": [

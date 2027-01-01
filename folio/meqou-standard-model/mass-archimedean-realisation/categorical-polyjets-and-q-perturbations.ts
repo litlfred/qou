@@ -28,7 +28,7 @@ export default theorem({
     status: "verified",
   },
   uses: [
-    "meqou-geometry-and-mass:thm:frobenius-euler-polyjets-q-perturbations", "thm:state-integral-residue-holomorphic-blocks",
+    "thm:state-integral-residue-holomorphic-blocks",
     "thm:huygens-abel-catalan-period-bridge",
   ],
   proofs: ["prf:categorical-polyjets-and-q-perturbations"],
