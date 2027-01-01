@@ -177,7 +177,7 @@ def main() -> None:
         kh_at_q0[name] = v_q0
         kh_at_q1[name] = v_q1
         ratio = v_q0 / v_q1 if v_q1 != 0 else mpf("nan")
-        print(f"{name:12} {mp.nstr(v_q0, 12):>20} {mp.nstr(v_q1, 12):>20} {float(ratio):>10.6f}")
+        print(f"{name:12} {mp.nstr(v_q0, 12):>20} {mp.nstr(v_q1, 12):>20} {mp.nstr(ratio, 7):>10}")
 
     # ─────────────────────────────────────────────────────────────────
     # Test: does Kh(L)(q_0, -1) directly match empirical c_k?
@@ -191,22 +191,22 @@ def main() -> None:
     empirical_c4 = mpf("-1.143537")
     empirical_c5 = mpf("12.816990")
 
-    print(f"empirical c_3 = {float(empirical_c3):+.6f}")
-    print(f"  vs Kh(Hopf)(q_0, −1) = {float(kh_at_q0['Hopf+']):+.6f}")
-    print(f"  vs Kh(Hopf)(1, −1)   = {float(kh_at_q0['Hopf+']):+.6f} at q=1")
+    print(f"empirical c_3 = {mp.nstr(empirical_c3, 7)}")
+    print(f"  vs Kh(Hopf)(q_0, −1) = {mp.nstr(kh_at_q0['Hopf+'], 7)}")
+    print(f"  vs Kh(Hopf)(1, −1)   = {mp.nstr(kh_at_q0['Hopf+'], 7)} at q=1")
     print()
 
-    print(f"empirical c_4 = {float(empirical_c4):+.6f}")
+    print(f"empirical c_4 = {mp.nstr(empirical_c4, 7)}")
     print(f"  candidate: Kh(Hopf)(q_0, −1) / 2  = "
-          f"{float(kh_at_q0['Hopf+']/2):+.6f}")
-    print(f"  diff = {float(empirical_c4 - kh_at_q0['Hopf+']/2):+.6f}")
+          f"{mp.nstr(kh_at_q0['Hopf+']/2, 7)}")
+    print(f"  diff = {mp.nstr(empirical_c4 - kh_at_q0['Hopf+']/2, 7)}")
     print()
 
-    print(f"empirical c_5 = {float(empirical_c5):+.6f}")
+    print(f"empirical c_5 = {mp.nstr(empirical_c5, 8)}")
     sum_5 = kh_at_q0['Hopf+'] + kh_at_q0['Borromean']
     print(f"  candidate: Kh(Hopf)(q_0,−1) + Kh(Borromean)(q_0,−1) = "
-          f"{float(sum_5):+.6f}")
-    print(f"  diff = {float(empirical_c5 - sum_5):+.6f}")
+          f"{mp.nstr(sum_5, 7)}")
+    print(f"  diff = {mp.nstr(empirical_c5 - sum_5, 8)}")
     print()
 
     # Save witness
@@ -253,7 +253,7 @@ def main() -> None:
         "kh_hopf_at_q1_reproduces_abs_c_3",
         computed=mp.nstr(kh_at_q1["Hopf+"], 30),
         expected=mp.nstr(kh_at_q1["unknot"] * abs(empirical_c3), 30),
-        tolerance=1e-30,
+        tolerance="1e-30",
         source="unreduced Kh(Hopf+)(q=1, t=−1) = (q+q⁻¹)·Kh^red, and "
                "Kh^red(Hopf+)(1,−1) = |c_3| = 2; the (q+q⁻¹) factor is this "
                "run's Kh(unknot)(1,−1). Bracket normalisation is sign-free, so "

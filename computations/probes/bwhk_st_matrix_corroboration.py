@@ -278,16 +278,16 @@ def run():
 
 def report(res):
     print("# BW-localization = Hecke MTC — scope-(a) modular-data corroboration (n=5, q₀)\n")
-    print(f"q₀ = {res['q0']}   total quantum dimension D = {float(res['total_quantum_dimension_D']):.10f}\n")
+    print(f"q₀ = {res['q0']}   total quantum dimension D = {mp.nstr(mp.mpf(res['total_quantum_dimension_D']), 11)}\n")
 
     print("## (i) S-matrix vacuum row — WRT amplitude/McKay d vs Hecke q-hook d\n")
     print("| λ | rows | d(WRT amp) | d(Hecke qhook) | |Δd| | S_0λ(WRT) | S_0λ(Hecke) | |ΔS_0λ| |")
     print("|---|-----:|-----------:|---------------:|-----:|----------:|------------:|-------:|")
     for r in res["value_rows"]:
-        print(f"| {tuple(r['lambda'])} | {r['rows']} | {float(r['d_wrt_amplitude']):.8f} | "
-              f"{float(r['d_hecke_qhook']):.8f} | {float(r['abs_err_d']):.1e} | {float(r['S0_wrt']):.8f} | "
-              f"{float(r['S0_hecke']):.8f} | {float(r['abs_err_S0']):.1e} |")
-    print(f"\n- max |Δd| = {float(res['max_value_err']):.2e}. Value identified (⇒ S-rows agree): "
+        print(f"| {tuple(r['lambda'])} | {r['rows']} | {mp.nstr(mp.mpf(r['d_wrt_amplitude']), 9)} | "
+              f"{mp.nstr(mp.mpf(r['d_hecke_qhook']), 9)} | {mp.nstr(mp.mpf(r['abs_err_d']), 2)} | {mp.nstr(mp.mpf(r['S0_wrt']), 9)} | "
+              f"{mp.nstr(mp.mpf(r['S0_hecke']), 9)} | {mp.nstr(mp.mpf(r['abs_err_S0']), 2)} |")
+    print(f"\n- max |Δd| = {mp.nstr(mp.mpf(res['max_value_err']), 3)}. Value identified (⇒ S-rows agree): "
           f"**{res['value_identified']}**.\n")
 
     print("## (ii)+(iii) T-matrix / ribbon twist θ_λ (content-sum vs sl-Casimir)\n")
@@ -295,14 +295,14 @@ def report(res):
     print("|---|---------|-----:|----:|-----------:|---------:|")
     for r in res["st_table"]:
         print(f"| {tuple(r['lambda'])} | {tuple(r['conj'])} | {r['content_sum']} | "
-              f"{r['casimir_kappa']} | {float(r['theta_hecke']):.6f} | {float(r['theta_wrt']):.6f} |")
+              f"{r['casimir_kappa']} | {mp.nstr(mp.mpf(r['theta_hecke']), 7)} | {mp.nstr(mp.mpf(r['theta_wrt']), 7)} |")
     print(f"\n- twist exponent 2c(λ) vs κ_λ: max |err| = {res['max_twist_exp_err']} (exact int); "
-          f"max |θ_Hecke − θ_WRT| = {float(res['max_twist_err']):.2e}. Agree: **{res['twist_agrees']}**.")
+          f"max |θ_Hecke − θ_WRT| = {mp.nstr(mp.mpf(res['max_twist_err']), 3)}. Agree: **{res['twist_agrees']}**.")
     print(f"- conjugation antisymmetry θ_λ·θ_λ' = 1 over {res['conj_pairs']} pairs: "
-          f"max |err| = {float(res['max_conj_err']):.2e}. Holds: **{res['conj_antisymmetric']}**.\n")
+          f"max |err| = {mp.nstr(mp.mpf(res['max_conj_err']), 3)}. Holds: **{res['conj_antisymmetric']}**.\n")
 
     print("## (iv) Verlinde vacuum-row unitarity Σ_λ S_0λ² = 1\n")
-    print(f"- |Σ S_0λ² − 1| = {float(res['verlinde_vacuum_unitarity_err']):.2e}. "
+    print(f"- |Σ S_0λ² − 1| = {mp.nstr(mp.mpf(res['verlinde_vacuum_unitarity_err']), 3)}. "
           f"Unitary: **{res['verlinde_unitary']}**.\n")
 
     print("## Verdict (honest scope-(a))\n")

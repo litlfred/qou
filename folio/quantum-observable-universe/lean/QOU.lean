@@ -3171,6 +3171,7 @@ import QOU.BraidsAndKnots.PhotonSixJ
 import QOU.BraidsAndKnots.PlancherelViaRecipe
 import QOU.BraidsAndKnots.PoincareSphereBorelSectors
 import QOU.BraidsAndKnots.PositiveFullTwistCrossingNumber
+import QOU.BraidsAndKnots.PositiveWordPoleOrder
 import QOU.BraidsAndKnots.PureBraidGenerators
 import QOU.BraidsAndKnots.QBetaCanonicalMarkovWeightsInstance
 import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
@@ -4544,6 +4545,8 @@ import QOU.FluidDynamics.ElectronPhotonCrystalPressure
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.FluidDynamics.EuclideanColeHopf
 import QOU.FluidDynamics.NsKummerLevel
+import QOU.FluidDynamics.UniversalityZeroDatum
+import QOU.FluidDynamics.ReversibleViscosityNoGo
 import QOU.FluidDynamics.HeckeStochasticTick
 import QOU.FluidDynamics.IntegerSpin
 import QOU.FluidDynamics.KMOThreeDRGauge

@@ -86,7 +86,9 @@ def main() -> int:
     print("     of a GIVEN graph — not the graph itself.")
 
     try:
+        from _precision import set_compute_dps
         from witness_base import WitnessBuilder
+        set_compute_dps(70)
         wb = WitnessBuilder("binding-sdp-bondgraph-degenerate", engine="clarabel-mpfr-lp")
         wb.set_description(
             "EXPLORATORY: the SDP-active-set route to the nuclear bond graph is degenerate "
@@ -120,7 +122,13 @@ def main() -> int:
             "eq_gram_row` and bean qou/augu. It is a structural identity, "
             "not a solver artefact, and it is why this route cannot derive "
             "the bond graph.")
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": (
+                "evaluates H_3 Gram and Markov trace tr_m_mp_strings / "
+                "gram_matrix_mp_strings from pyhecke.gram at canonical proton pin"
+            ),
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")
