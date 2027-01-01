@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "humphreys1972lie",
+  "type": "book",
+  "title": "Introduction to Lie Algebras and Representation Theory",
+  "author": [
+    {
+      "family": "Humphreys",
+      "given": "James E."
+    }
+  ],
+  "publisher": "Springer New York",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4612-6398-2",
+  "note": "Checked against Crossref (doi:10.1007/978-1-4612-6398-2) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

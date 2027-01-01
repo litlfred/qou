@@ -1,5 +1,5 @@
 *Let $J_N(q) \in \mathbb{Z}[q^{\pm 1}]$ be the coloured Jones polynomial of the standard diagram of the knot $5_2$ in the $N$-dimensional representation, with
-value $1$ at the unknot. Let $\mathrm{Vol}(5_2)$ be the volume of [the hyperbolic structure on its complement](#thm:five-two-complement).*
+value $1$ at the unknot. Let $\mathrm{Vol}(5_2)$ be the volume of [the hyperbolic structure on its complement](#meqou-geometry-and-mass:thm:five-two-complement).*
 
 1. *There is a number $C > 0$ with*
 
@@ -19,7 +19,7 @@ figure-eight knot.
 
 **Proof.** Put $q = e^{2\pi i/N}$ and $(q)_l = (1-q)(1-q^2)\cdots(1-q^l)$. Write $(\bar q)_l$ for the complex conjugate of $(q)_l$.
 
-*Step 1: the starting point.* By [the formula for twist knots](#thm:coloured-jones-twist-knots), and because $q^N = 1$,
+*Step 1: the starting point.* By [the formula for twist knots](#meqou-geometry-and-mass:thm:coloured-jones-twist-knots), and because $q^N = 1$,
 
 $$
 J_N = \sum_{n<N} q^n (q)_n^2 \sum_{j \le n} q^{j^2+j} \binom{n}{j}_{\!q}.
@@ -39,10 +39,10 @@ $$
 |\varphi| \le N, \qquad |E| \le 2 N^5 \sum_{l<N} |(q)_l|^2 = 2N^5\, \langle 4_1 \rangle_N .
 $$
 
-The last sum is [the Kashaev invariant of the figure-eight knot](#thm:volume-conjecture-figure-eight-borromean). It grows like $e^{N\,\mathrm{Vol}(4_1)/2\pi}$ up to a power of $N$.
-Since [$\mathrm{Vol}(4_1) < \mathrm{Vol}(5_2)$](#prop:figure-eight-volume-below-five-two), the term $E$ will be negligible.
+The last sum is [the Kashaev invariant of the figure-eight knot](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture). It grows like $e^{N\,\mathrm{Vol}(4_1)/2\pi}$ up to a power of $N$.
+Since [$\mathrm{Vol}(4_1) < \mathrm{Vol}(5_2)$](#meqou-geometry-and-mass:prop:figure-eight-volume-below-five-two), the term $E$ will be negligible.
 
-*Step 3: the trefoil factor.* The sum $T$ is, up to a root of unity, [the Kashaev invariant of the trefoil knot](#thm:torus-knot-kashaev-invariants). For this knot the finite sum in
+*Step 3: the trefoil factor.* The sum $T$ is, up to a root of unity, [the Kashaev invariant of the trefoil knot](#meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero). For this knot the finite sum in
 the expansion has four terms, with equal phases, and the constant is $1$: $|T| \sim N^{3/2}$. Hence also $|T - \varphi| \sim N^{3/2}$.
 
 *Step 4: $S$ as a contour integral.* The quotient of two successive terms of $S$ is $-q^{-l}(1-q^l)^3$. This recursion has an analytic solution $f(z)$ on the strip $|\operatorname{Re} z| < 1$, built

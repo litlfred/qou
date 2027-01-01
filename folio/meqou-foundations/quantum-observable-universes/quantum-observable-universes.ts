@@ -124,6 +124,21 @@ export default chapter({
 
     // ── Vectors, Schur–Weyl duality, PawLei basis ────────────────────────────────
     section({
+      title: "The Hecke algebra",
+      label: "sec:hecke-algebra",
+      blocks: [
+        "hecke-algebra-intro",
+        "hecke-algebra-from-braiding",
+        "hecke-standard-basis",
+        "hecke-standard-basis-proof",
+        "hoefsmit-seminormal-form",
+        "hoefsmit-seminormal-form-proof",
+        "hecke-semisimple-criterion",
+        "hecke-semisimple-criterion-proof",
+        "bar-involution",
+      ],
+    }),
+    section({
       title: "Vectors, Schur--Weyl duality, and the PawLei basis",
       label: "sec:vectors-hadrons",
       blocks: [
@@ -195,7 +210,6 @@ export default chapter({
         "braiding-hecke-relation-proof",
         "spectral-chart-correspondence",
         "spectral-chart-correspondence-proof",
-        "quantum-su2",
         "tannaka-krein-reconstruction",
         "tannaka-krein-reconstruction-proof",
         "tannaka-krein-equivalence",
@@ -1072,8 +1086,6 @@ export default chapter({
         "q-difference-coefficient-recursions-proof",
         "quantum-group-weight-multiplicities",
         "quantum-group-weight-multiplicities-proof",
-        "three-fold-quantum-schur-weyl-channels",
-        "three-fold-quantum-schur-weyl-channels-proof",
         "volume-form-noetherian-degree-bound",
         "volume-form-noetherian-degree-bound-proof",
       ],

@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ma-et-al2024",
+  "type": "article-journal",
+  "title": "Lattice QCD Calculation of Electroweak Box Contributions to Superallowed Nuclear and Neutron Beta Decays",
+  "author": [
+    {
+      "family": "Ma",
+      "given": "Peng-Xiang"
+    },
+    {
+      "family": "Feng",
+      "given": "Xu"
+    },
+    {
+      "family": "Gorchtein",
+      "given": "Mikhail"
+    },
+    {
+      "family": "Jin",
+      "given": "Lu-Chang"
+    },
+    {
+      "family": "Liu",
+      "given": "Keh-Fei"
+    },
+    {
+      "family": "Seng",
+      "given": "Chien-Yeah"
+    },
+    {
+      "family": "Wang",
+      "given": "Bi-Geng"
+    },
+    {
+      "family": "Zhang",
+      "given": "Zhao-Long"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "132",
+  "issue": "19",
+  "page": "191901",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.132.191901",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.132.191901) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

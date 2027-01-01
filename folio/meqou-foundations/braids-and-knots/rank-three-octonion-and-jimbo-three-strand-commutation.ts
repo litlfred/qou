@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:rank-three-octonion-and-jimbo-three-strand-commutation",
   renamedFrom: ["prop:sm-colour-three-strand-action"],
-  title: "Jimbo U_q(𝔰𝔩₃) coproducts and the octonionic 𝔰𝔲(3) derivation action commute with three-strand crossings",
+  title: "Jimbo $U_q(\\mathfrak{sl}_3)$ coproducts and the octonionic $\\mathfrak{su}(3)$ derivation action commute with three-strand crossings",
   proofs: ["prf:rank-three-octonion-and-jimbo-three-strand-commutation"],
   uses: ["prop:skew-primitive-coproduct-braid-commutation"],
   lean: {
