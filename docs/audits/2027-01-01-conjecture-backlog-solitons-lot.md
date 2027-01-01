@@ -1,6 +1,6 @@
 # Conjecture backlog, solitons lot: twelve conjectures (2027-01-01)
 
-Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" text below is a proposal and needs the owner's card. The exact page text is the diff of two branches: `claude/reeb-least-action-germ-restated-2027-01-01` (3.1, 3.2, 3.6, 3.7) and `claude/fibre-instanton-vertex-restated-2027-01-01` (3.3, 3.4, 3.8, 3.10, 3.11). Where the wording here is shorter, the branch wins. The texts of 3.5 and 3.9 are not applied on a branch. Labels: **Lean** = proved in the files of this branch or already on main; **hand** = argued here, not in Lean; **cited** = classical result, source not re-read for this note; **reading** = physical identification.
+Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" text below is a proposal and needs the owner's card. The exact page text is the diff of the branch `claude/fibre-instanton-vertex-restated-2027-01-01` (3.1 to 3.4, 3.6 to 3.8, 3.10, 3.11). Where the wording here is shorter, the branch wins. The texts of 3.5 and 3.9 are not applied on a branch. Labels: **Lean** = proved in the files of this branch or already on main; **hand** = argued here, not in Lean; **cited** = classical result, source not re-read for this note; **reading** = physical identification.
 
 ## 1. Result
 
@@ -17,7 +17,7 @@ Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" t
 | `adelic-least-action` | false in general (on main), true on the stabiliser set | Φ₈ is cancelling (Lean); exact computation for the rest | stays a conjecture, known cases corrected |
 | `vertex-is-exceptional-divisor` | mixed | item 3 is a cited theorem; the crossing is not a map of points | item 3 a cited result, items 1 and 2 a reading |
 | `brane-boundary-exceptional-object` | item 1 false above level 1, item 2 not well posed | level 1 for SU(2); failure at every higher level | item 1 a proposition at level 1 |
-| `cosimplicial-crossed-groupoid` | settled for twisted cocycles | `prop:twisted-cocycle-lift` on main | stays a conjecture for general gerbes only |
+| `cosimplicial-crossed-groupoid` | partly settled | `prop:twisted-cocycle-lift` on main: transition functions and twist | stays a conjecture |
 
 ## 2. Lean files (all in `folio/quantum-observable-universe/lean/MathlibExt/`)
 
@@ -112,7 +112,7 @@ Two cautions from the pages themselves. The bond page says that fewest crossings
 
 On main, `AdelicCyclotomicObstruction` refutes the statement on general positive sets. For the stabiliser rule the set is fixed: 84 candidates, 52 distinct words. All 52 traces were factored exactly. The only cyclotomic factors are Φ₄ = q² + 1 and Φ₈ = q⁴ + 1, so at every other finite cyclotomic place every trace is a unit. At Φ₄ the pole orders are 1 and 2, and σ₀, σ₁ have order 1, the least. At Φ₈, σ₀² has a zero and σ₀ does not, so the statement would fail there, but that place is cancelling on every set containing both words (Lean, `phi8_cancelling`), so it is excluded by hypothesis. The Φ₄ count is an exact computation, not Lean.
 
-**After (kind unchanged):** the block stays a conjecture, because the count over the 52 words is not in Lean. Only its "What is known" paragraph changes: the bound n ≤ 12 is removed, Φ₈ is named as excluded, and the full twists are named as a counterexample on general positive sets.
+**After (kind unchanged):** the block stays a conjecture, because the count over the 52 words is not in Lean. It follows from the same kind of check that Φ₄ is cancelling as well: σ and σ² have initial coefficients −i and 2 there, and (2·(−i))² + 2² = 0. So on the stabiliser set both places with non-constant valuation are excluded by the hypothesis, and the content left is the place ∞. The definition now names the uniformiser Φ_n(q), because the condition depends on it. Otherwise only the "What is known" paragraph changes: the bound n ≤ 12 is removed, Φ₈ is named as excluded, and the full twists are named as a counterexample on general positive sets.
 
 ### 3.9 `conj:vertex-is-exceptional-divisor`
 
@@ -134,9 +134,9 @@ Item 2. The descent projection is defined on End(A_{n+1}), not on subobjects of 
 
 ### 3.11 `conj:cosimplicial-crossed-groupoid`
 
-The tower is defined only for commutative A. For commutative A and gerbes given by twisted cocycles, `prop:twisted-cocycle-lift` proves the statement: take the image of the level-0 cocycle under the zero sections, with the same twist. So "What is missing. For q ≠ 1 …" on the proof page describes a case outside the definition of the tower.
+The tower is defined only for commutative A. For gerbes given by twisted cocycles, `prop:twisted-cocycle-lift` lifts the transition functions and the twist, but not the crossed structure of item 3: take the image of the level-0 cocycle under the zero sections, with the same twist. So "What is missing. For q ≠ 1 …" on the proof page describes a case outside the definition of the tower.
 
-**After:** keep the block as a conjecture, restricted by "for gerbes on M that are not given by twisted cocycles on a cover", and cite the proposition for the other case.
+**After:** the block stays a conjecture, with a last paragraph that says which part the proposition covers.
 
 ## 4. Lean references that are weaker than the page
 

@@ -205,8 +205,9 @@ def main():
                                ("5/24", mp.mpf(5)/24)]:
                 if abs(c) > 1e-15:
                     ratio = c / val
-                    if abs(ratio - round(float(ratio))) < 0.01:
-                        print(f"        ≈ {round(float(ratio))} × {name}")
+                    _rn = int(mp.nint(ratio))
+                    if abs(ratio - _rn) < mp.mpf("0.01"):
+                        print(f"        ≈ {_rn} × {name}")
     except Exception as e:
         print(f"    Multi-term solve failed: {e}")
 

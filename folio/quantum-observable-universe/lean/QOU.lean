@@ -17910,11 +17910,11 @@ import MathlibExt.GammaZeroFiveQuotient
 import QOU.Transcendental.MathlibExt.StateAxis.AxisLineLe
 import MathlibExt.ImaginarySquareRoot
 import MathlibExt.AlgebraicBPST
+import MathlibExt.CommutingBraidPairs
 import MathlibExt.CrossingNotPointwise
 import MathlibExt.HaarForcesQuantumTwo
-import MathlibExt.InvariantFormsSimple
-import MathlibExt.CommutingBraidPairs
 import MathlibExt.InvariantConnectionForm
+import MathlibExt.InvariantFormsSimple
 import MathlibExt.LeastTraceVersusDegree
 import MathlibExt.PositiveWordTraceDegree
 import QOU.Transcendental.MathlibExt.StateAxis.Defs
