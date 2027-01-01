@@ -80,8 +80,24 @@
       },
       {
         "field_hash": {
-          "md": "72f1530024b3",
-          "ts": "f5b911e844eb",
+          "md": "6decb0d14394",
+          "ts": "1ec8017c812c",
+          "lean": "619484b298e2",
+          "lean_statement": "aea6995ec6af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "9d09998777ba",
+          "ts": "fd5652389713",
           "lean": "619484b298e2",
           "lean_statement": "aea6995ec6af"
         },
@@ -91,8 +107,8 @@
           "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
           "version": "v1"
         },
-        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
-        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+        "reviewed_tree": "13b5ecb8293f09245d989ad49ee99a22ddeaac7c",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location after syncing origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
       }
     ]
   }

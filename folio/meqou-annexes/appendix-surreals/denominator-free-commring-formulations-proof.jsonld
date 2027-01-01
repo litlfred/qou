@@ -15,9 +15,9 @@
   "title": "Proof of the denominator-free commutative-ring formulations",
   "uses": [
     "papers/meqou-annexes/blocks/thm-denominator-free-commring-formulations",
-    "papers/meqou-annexes/blocks/thm-garoufalidis-zagier-torsion-denominators",
+    "papers/meqou-geometry-and-mass/blocks/thm-torsion-rescaling-24k-denominators",
     "papers/meqou-geometry-and-mass/blocks/thm-abel-catalan-ballot-period-bridge",
-    "papers/meqou-annexes/blocks/thm-all-orders-saddle-and-knot-cut-separation"
+    "papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts"
   ],
   "leanVerified": true,
   "text": "denominator-free-commring-formulations-proof.md",

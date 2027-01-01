@@ -15,7 +15,7 @@
   "title": "Denominator-free commutative-ring formulations: divided-power Hurwitz cumulants, odd-Euler Picard–Fuchs operators, bar-symmetric Habiro series, and the universal localization subring",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-abel-catalan-ballot-period-bridge",
-    "papers/meqou-annexes/blocks/thm-garoufalidis-zagier-torsion-denominators"
+    "papers/meqou-geometry-and-mass/blocks/thm-torsion-rescaling-24k-denominators"
   ],
   "cites": [
     "references/habiro2008",
