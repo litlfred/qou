@@ -3,7 +3,7 @@
  "computation": "beta-error-floor",
  "scriptFile": "beta_error_floor_probe.py",
  "scriptHash": "abc8d8d22ac7",
- "computedAt": "2026-12-27T14:26:22.220983+00:00",
+ "computedAt": "2027-01-01T19:05:45.849782+00:00",
  "q0Anchor": "proton",
  "description": "Irreducible error floor of beta-minus Q from AME2020 uncertainties and CODATA 2022 calibration inputs; model error uses AME Q_n so only binding enters. Measured values are scoring inputs only.",
  "assertions": [
@@ -50,8 +50,8 @@
     "req_binding_for_1pct_med": "0.0026575339",
     "req_binding_for_1pct_p16": "0.00091066181",
     "N_model": 27,
-    "model_err_med": "0.71157575",
-    "irreducible_share_sq": "7.07001e-7"
+    "model_err_med": "0.73095835",
+    "irreducible_share_sq": "6.7000346e-7"
    },
    "17-56": {
     "N": 175,
@@ -70,8 +70,8 @@
     "req_binding_for_1pct_med": "0.00028898169",
     "req_binding_for_1pct_p16": "8.9187936e-5",
     "N_model": 175,
-    "model_err_med": "0.81506679",
-    "irreducible_share_sq": "4.5752213e-6"
+    "model_err_med": "0.98819628",
+    "irreducible_share_sq": "3.1125194e-6"
    },
    "57-150": {
     "N": 514,
@@ -90,8 +90,8 @@
     "req_binding_for_1pct_med": "5.6038634e-5",
     "req_binding_for_1pct_p16": "1.7449155e-5",
     "N_model": 514,
-    "model_err_med": "1.6984099",
-    "irreducible_share_sq": "8.5163417e-7"
+    "model_err_med": "1.7515813",
+    "irreducible_share_sq": "8.0071415e-7"
    },
    ">=151": {
     "N": 293,
@@ -110,15 +110,15 @@
     "req_binding_for_1pct_med": "1.2345064e-5",
     "req_binding_for_1pct_p16": "3.6301981e-6",
     "N_model": 293,
-    "model_err_med": "5.4590781",
-    "irreducible_share_sq": "5.4052373e-7"
+    "model_err_med": "5.5153015",
+    "irreducible_share_sq": "5.2955964e-7"
    }
   },
   "all": {
    "N": 1013,
    "F1_med": "0.002087344",
    "F1_below_1pct": "0.83810464",
-   "model_err_med": "1.8875832",
+   "model_err_med": "1.9423108",
    "N_model": 1009
   },
   "checks": {
@@ -127,5 +127,5 @@
    "E4_irreducible_share_lt_1e-3": true
   }
  },
- "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
+ "commitSha": "551020b9423c41b9191212088d1af967b76365d6"
 }

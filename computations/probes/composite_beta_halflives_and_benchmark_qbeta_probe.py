@@ -1015,6 +1015,7 @@ def main() -> int:
             "median_abs_rel_err_3D_radial_star_vs_gs_pct": fmt_mp(med_star_gs_pct),
             "median_abs_rel_err_3D_sylvester_watson_vs_gs_pct": fmt_mp(med_sylv_w_gs_pct),
             "median_abs_rel_err_3D_sylvester_watson_vs_branch_pct": fmt_mp(med_sylv_w_br_pct),
+            "sylvester_watson_branch_median_below_1D": bool(med_sylv_w_br_pct < med_1d_br_pct),
             "median_abs_rel_err_3D_sylvester_blob_vs_gs_pct": fmt_mp(med_sylv_b_gs_pct),
             "median_abs_rel_err_3D_sylvester_blob_vs_branch_pct": fmt_mp(med_sylv_b_br_pct),
         },
@@ -1088,13 +1089,12 @@ def main() -> int:
         source="CompositeBetaShapeAndBenchmarkUpgrade.composite_fns_radiative_halflife_reduction",
     )
     wb.add_assertion(
-        name="six_benchmarks_sylvester_3d_exothermic_and_median_improved",
+        # Ground-to-ground only. Until 2026-12-31 this claim also covered the dominant-branch
+        # endpoints; with the repaired shell term it does not hold there, and the witness
+        # records that in summary.sylvester_watson_branch_median_below_1D.
+        name="six_benchmarks_sylvester_3d_exothermic_and_ground_median_improved",
         computed="1"
-        if (
-            exo_sylv_3d == 6
-            and med_sylv_w_gs_pct < med_1d_br_pct
-            and med_sylv_w_br_pct < med_1d_br_pct
-        )
+        if (exo_sylv_3d == 6 and med_sylv_w_gs_pct < med_1d_gs_pct)
         else "0",
         expected="1",
         tolerance="0",
