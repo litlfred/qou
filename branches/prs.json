@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:33:38Z",
- "generatedBy": "preview-index.yml run 53202824591",
+ "generatedAt": "2027-01-01T21:36:48Z",
+ "generatedBy": "preview-index.yml run 53203198487",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -85,28 +85,64 @@
  },
  "prs": [
   {
-   "number": 22617,
-   "title": "feat(lean): the strands and lines of a datum generate its quantum universe (qou-vwl3, qou-sw31)",
-   "stage": "ready",
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "draft",
    "labels": [],
-   "head": "e14cb0d325a44b6e4b99659201de1e65de4613be",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T21:33:16Z",
-   "createdAt": "2027-01-01T20:44:35Z",
+   "head": "5f9b3a1a4f841c3126c47d775f5b4478e89fd34e",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T21:36:26Z",
+   "createdAt": "2027-01-01T19:25:46Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
   },
   {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
+   "stage": "draft",
+   "labels": [],
+   "head": "9732de6a109e773e3a927b9bfb00468bc7bc1e99",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T21:36:22Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
+   }
+  },
+  {
+   "number": 22521,
+   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
    "stage": "ready",
    "labels": [],
-   "head": "ca5628935a602859496d5218e707d92e79d16d13",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T21:33:14Z",
-   "createdAt": "2027-01-01T13:44:08Z",
+   "head": "5c3820ef7fbc7f5dbea53c5269cfb15ff572f7ac",
+   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
+   "updatedAt": "2027-01-01T21:35:01Z",
+   "createdAt": "2027-01-01T17:32:28Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22553,
+   "title": "One-rule: axial and Cabibbo values become a definition plus a proved consequences proposition (qou-wk5c)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3754dcbfe114a86328ed3cb4bfa4e40c550c40bf",
+   "branch": "claude/dtg4-axial-cabibbo-def-2027-01-01",
+   "updatedAt": "2027-01-01T21:33:33Z",
+   "createdAt": "2027-01-01T18:46:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
   },
   {
    "number": 22518,
@@ -177,21 +213,6 @@
    "branch": "claude/dtg4-nine-strand-hopf-reading-2027-01-01",
    "updatedAt": "2027-01-01T21:32:35Z",
    "createdAt": "2027-01-01T18:28:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22553,
-   "title": "One-rule: axial and Cabibbo values become a definition plus a proved consequences proposition (qou-wk5c)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d11ab3bc5f4e6028cc71543b1d0c08b7c2f5b0cf",
-   "branch": "claude/dtg4-axial-cabibbo-def-2027-01-01",
-   "updatedAt": "2027-01-01T21:32:08Z",
-   "createdAt": "2027-01-01T18:46:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -377,51 +398,6 @@
    "thread": {}
   },
   {
-   "number": 22621,
-   "title": "One vacuum for each connected component of a causal prefix",
-   "stage": "ready",
-   "labels": [],
-   "head": "4cf3fee635fae2715eea60a5ea0ff712467a088d",
-   "branch": "claude/one-vacuum-per-component-2027-01-01",
-   "updatedAt": "2027-01-01T21:23:00Z",
-   "createdAt": "2027-01-01T20:50:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22615,
-   "title": "Exposition plan A: drop 26 forward citations that are not used (Volumes 0 and 1)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c81f12d329da2a049a79646ecf558a6fe25fe7a4",
-   "branch": "claude/exposition-a1-citations-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T21:23:00Z",
-   "createdAt": "2027-01-01T20:41:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22565,
-   "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
-   "stage": "ready",
-   "labels": [],
-   "head": "7eb0034a682e796894f374a048d08978208f6a63",
-   "branch": "claude/generation-as-exterior-object-2027-01-01",
-   "updatedAt": "2027-01-01T21:23:00Z",
-   "createdAt": "2027-01-01T19:06:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22606,
    "title": "Settle twelve Standard Model and eightfold-way conjectures",
    "stage": "ready",
@@ -502,36 +478,6 @@
    "createdAt": "2027-01-01T20:25:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
-   "stage": "draft",
-   "labels": [],
-   "head": "7a9bdba4e1b694a6fee5567f58b5450480e6d0c5",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T20:58:20Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
-   }
-  },
-  {
-   "number": 22605,
-   "title": "Four proofs cite the Jones\u2013Markov theorem for the trace weights",
-   "stage": "ready",
-   "labels": [],
-   "head": "0b7f0b99e40f8ce752c75408c66cc7d3662fcd61",
-   "branch": "claude/trace-weights-cite-jones-markov-2027-01-01",
-   "updatedAt": "2027-01-01T20:53:44Z",
-   "createdAt": "2027-01-01T20:26:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 22560,
@@ -647,21 +593,6 @@
    "branch": "claude/shell-smoothing-width-order-2027-01-01",
    "updatedAt": "2027-01-01T20:30:49Z",
    "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "draft",
-   "labels": [],
-   "head": "a0e32899a8aaed11e7bbc4b34bf4eeef1c21517c",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T20:28:12Z",
-   "createdAt": "2027-01-01T19:25:46Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -804,27 +735,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22521,
-   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ca3f26635f52331034aaeab9d5b2032980394a70",
-   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
-   "updatedAt": "2027-01-01T19:11:09Z",
-   "createdAt": "2027-01-01T17:32:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
