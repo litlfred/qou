@@ -8,7 +8,7 @@ export default conjecture({
   title:
     "Common-scale two-sector complex skew-Cayley realization of the three-generation CKM flavor basis",
   uses: [
-    "thm:complex-skew-cayley-full-ckm-jarlskog",
+    "meqou-geometry-and-mass:thm:two-sector-skew-cayley-quartet-max",
     "prop:even-strand-generation",
     "prose:sm-params-ckm",
     "conj:ckm-hodge-dual-coupling",

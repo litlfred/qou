@@ -15,7 +15,7 @@
   "title": "80-configuration $\\mathrm{Str}(1)$ Diophantine census, $\\mathrm{SU}(7)_{\\mathrm{dark}}$ swap duality, and two-loop Veltman RG audit at 85 dps",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman",
-    "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+    "papers/meqou-foundations/blocks/thm-twisted-koszul-and-parametric-width-pullback",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman",

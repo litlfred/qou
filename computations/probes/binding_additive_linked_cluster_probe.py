@@ -27,7 +27,14 @@ factors are all canonical/derived; nothing is tuned to AME.
 """
 import json
 import sys
-from math import comb, log
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 
 import mpmath as mp

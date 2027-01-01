@@ -46,6 +46,12 @@ production compute). Per `local/production-vs-exploratory-discipline`.
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -81,7 +87,7 @@ def _fmt_deep(obj):
 
     The producers here build one dict that serves twice: as the witness payload
     AND as the thing their own prints/comparisons read. Downcasting with
-    `float()` at construction satisfied the printing but put raw binary64 into
+    `_df()` at construction satisfied the printing but put raw binary64 into
     the witness. Stringifying the float instead would be laundering — the
     serializer says so in as many words ("never to stringify the float ...
     Carry mpmath.mpf from the source and serialize with `_precision.fmt`").
@@ -252,20 +258,20 @@ def main() -> None:
     witness = run_probe()
 
     # Pretty-print key results
-    # float() here is DISPLAY ONLY (AGENTS.md NO-FLOAT64 §1). The witness itself
+    # _df() here is DISPLAY ONLY (AGENTS.md NO-FLOAT64 §1). The witness itself
     # carries these as mpf/str; nothing downstream reads what is printed.
     _r = witness['results']
-    print(f"linking_weight(q_0)  = {float(_r['linking_weight_at_q0']):.10f}")
-    print(f"λ_p_codata(q_0)      = {float(_r['lambda_p_codata_at_q0']):.10f}")
-    print(f"gap at q_0           = {float(_r['gap_ppm_at_q0']):.1f} ppm")
-    print(f"m_p_pred             = {float(_r['m_p_pred_MeV']):.4f} MeV")
-    print(f"m_p_codata           = {float(_r['m_p_codata_MeV']):.4f} MeV")
-    print(f"relative error       = {float(_r['relative_error_pct']):+.3f}%")
+    print(f"linking_weight(q_0)  = {_df(_r['linking_weight_at_q0']):.10f}")
+    print(f"λ_p_codata(q_0)      = {_df(_r['lambda_p_codata_at_q0']):.10f}")
+    print(f"gap at q_0           = {_df(_r['gap_ppm_at_q0']):.1f} ppm")
+    print(f"m_p_pred             = {_df(_r['m_p_pred_MeV']):.4f} MeV")
+    print(f"m_p_codata           = {_df(_r['m_p_codata_MeV']):.4f} MeV")
+    print(f"relative error       = {_df(_r['relative_error_pct']):+.3f}%")
     print("---")
     for r in witness['results']['slopes_by_delta']:
         verdict = "PASS" if r['pass_q_locality'] else "FAIL"
-        print(f"δ = {float(r['delta']):.4f}: "
-              f"slope = {float(r['slope_ppm_per_q']):+.3e} ppm/q  [{verdict}]")
+        print(f"δ = {_df(r['delta']):.4f}: "
+              f"slope = {_df(r['slope_ppm_per_q']):+.3e} ppm/q  [{verdict}]")
     print("---")
     print(f"Verdict: {witness['verdict']['interpretation']}")
 

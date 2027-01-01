@@ -6,7 +6,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.KnotOperatorTransition.knot_operator_nf",
     validation: "not_checked",
   },
-  uses: ["def:per-nucleon-channel-decomposition", "rem:knot-particle-dictionary", "def:atomic-braid", "meqou-foundations:def:hecke-normal-form"],
+  uses: ["rem:knot-particle-dictionary", "def:atomic-braid", "meqou-foundations:def:hecke-normal-form"],
   proofs: ["prf:knot-operator-transition"],
   tags: ["knot-operator", "nucleon-addition", "hecke-normal-form", "dominant-normal-form"],
   authorNotes: [

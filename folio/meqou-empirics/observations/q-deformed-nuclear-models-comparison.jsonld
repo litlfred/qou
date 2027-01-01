@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/def-q-angular-momentum",
     "papers/meqou-standard-model/blocks/prop-shell-schur-weyl-self-duality"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-magic-numbers-from-q",
+  "interprets": "papers/meqou-empirics/blocks/rem-magic-numbers-from-q",
   "cites": [
     "references/minkov1996",
     "references/raychev1998",

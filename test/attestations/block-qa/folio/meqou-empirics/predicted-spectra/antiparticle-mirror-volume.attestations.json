@@ -35,6 +35,20 @@
         },
         "reviewed_tree": "00ca84e2ee464a12e204c66aeb918c07350deffe",
         "evidence": "Merge of main: the page now states the vacuum volume scale (main) and refers to the proved invariance of the volume (this branch); both wordings kept, no claim changed"
+      },
+      {
+        "field_hash": {
+          "md": "99f035d73f91",
+          "ts": "c55235f966af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ]
   }

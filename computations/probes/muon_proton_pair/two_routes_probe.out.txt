@@ -1,0 +1,10 @@
+q 2 rewriting = blocks: True B = -298.01315402221337
+q 3/2 rewriting = blocks: True B = 47.45837076622926
+q 5/7 rewriting = blocks: True B = 3.0605699679041876
+turn first: True turn between: True
+muon + proton: 1515*x**4/8 + 54*x**3 + 45*x**2/2 + 1
+electron + proton: 1515*x**4/8 + 45*x**2/2 + 1
+tau + proton: 939*x**4/8 + 72*x**3 + 45*x**2/2 + 1
+no word + proton: 855*x**4/8 + 27*x**2/2 + 1
+no word + no word: 855*x**4/8 + 27*x**2/2 + 1
+muon+proton, turn reversed: 1515*x**4/8 + 54*x**3 + 45*x**2/2 + 1

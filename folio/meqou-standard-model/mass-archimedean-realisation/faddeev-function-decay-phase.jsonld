@@ -15,7 +15,7 @@
   "title": "Faddeev's function and the phase of a decay",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-phi-b-unitary-bar-odd",
-    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+    "papers/meqou-geometry-and-mass/blocks/rem-binding-qbeta-complex-volume"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-phi-b-unitary-bar-odd",
   "tags": [

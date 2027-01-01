@@ -14,8 +14,7 @@
   "kind": "definition",
   "title": "Electron",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-up-quark",
-    "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary"
+    "papers/meqou-standard-model/blocks/def-up-quark"
   ],
   "tags": [
     "electron",

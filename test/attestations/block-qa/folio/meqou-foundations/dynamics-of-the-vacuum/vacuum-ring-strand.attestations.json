@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-strand",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-ring-strand"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ec0c7ecf1ffe",
+          "ts": "05df82bf9c24",
+          "lean": "0702184548a9",
+          "lean_statement": "9d8a00dc7730"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-author-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "12a9f8eed7fc913b6d4f09c32aec2aeb653e6334",
+        "evidence": "Item by item against vacuum_ring_strand_every_item: items 1-3 are the same identities; item 4 is the DualForm structure (both snake identities), its loop sum and a Hopf algebra structure extending the universal bialgebra; items 5-8 have the same hypotheses and conclusions, with the basis of item 5 given by y a unit.",
+        "notes": "Reviewed by the author of the block, not by a second reader."
+      }
+    ]
+  }
+}

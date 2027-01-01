@@ -50,6 +50,12 @@ Honest framing.
 
 
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -105,11 +111,11 @@ def main():
     m_Z = mpf(_NI.str("M_Z_GEV_PDG2024"))
     m_H_measured = mpf("125.10")
 
-    print(f"  Substrate: q_0 = {q_0}, η_0 = {float(eta_0):.6f}, h_0 = {float(h_0):.6f}")
-    print(f"  [2]_q = 2 cosh η_0 = {float(bracket_2q):.6f}")
+    print(f"  Substrate: q_0 = {q_0}, η_0 = {_df(eta_0):.6f}, h_0 = {_df(h_0):.6f}")
+    print(f"  [2]_q = 2 cosh η_0 = {_df(bracket_2q):.6f}")
     print()
-    print(f"  SM anchors: m_W = {float(m_W)} GeV, m_Z = {float(m_Z)} GeV")
-    print(f"  Measured m_H = {float(m_H_measured)} GeV")
+    print(f"  SM anchors: m_W = {_df(m_W)} GeV, m_Z = {_df(m_Z)} GeV")
+    print(f"  Measured m_H = {_df(m_H_measured)} GeV")
     print()
 
     # P_m and Q_m at substrate
@@ -127,9 +133,9 @@ def main():
     for m in range(1, 6):
         ratio = Q[m] / P[m]
         pyth = P[m] ** 2 - Q[m] ** 2
-        print(f"  {m:>3}  {float(P[m]):>16.10f}  {float(Q[m]):>16.10f}  "
-              f"{float(ratio):>16.10f}  {float(pyth):>16.10f}")
-    print(f"\n  Verifying Pythagorean: 1/[2]_q² = {float(1/bracket_2q**2):.10f}")
+        print(f"  {m:>3}  {_df(P[m]):>16.10f}  {_df(Q[m]):>16.10f}  "
+              f"{_df(ratio):>16.10f}  {_df(pyth):>16.10f}")
+    print(f"\n  Verifying Pythagorean: 1/[2]_q² = {_df(1/bracket_2q**2):.10f}")
     print(f"  (should match P_m² − Q_m² for ALL m)")
     print()
 
@@ -154,7 +160,7 @@ def main():
     dev_Z = (m_H_Z - m_H_measured) / m_H_measured * 100
     print(f"  m_H from W anchor:  {mp.nstr(m_H_W, 7)} GeV  (deviation: {mp.nstr(dev_W, 5)}%)")
     print(f"  m_H from Z anchor:  {mp.nstr(m_H_Z, 7)} GeV  (deviation: {mp.nstr(dev_Z, 5)}%)")
-    print(f"  W/Z asymmetry:      {float((m_H_Z - m_H_W) / m_H_W * 100):+.3f}%")
+    print(f"  W/Z asymmetry:      {_df((m_H_Z - m_H_W) / m_H_W * 100):+.3f}%")
     print()
 
     # =====================================================================
@@ -172,7 +178,7 @@ def main():
     R = {m: R_m(m) for m in range(1, 6)}
     print(f"  R_m at substrate:")
     for m in range(1, 6):
-        print(f"    R_{m} = {float(R[m]):.10f}    (P_{m} = {float(P[m]):.10f})")
+        print(f"    R_{m} = {_df(R[m]):.10f}    (P_{m} = {_df(P[m]):.10f})")
     print()
     m_H_W_H1 = m_W * (R[4] / R[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
     m_H_Z_H1 = m_Z * (R[4] / R[3]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
@@ -180,7 +186,7 @@ def main():
     dev_Z_H1 = (m_H_Z_H1 - m_H_measured) / m_H_measured * 100
     print(f"  m_H from W (H1):    {mp.nstr(m_H_W_H1, 7)} GeV  ({mp.nstr(dev_W_H1, 5)}%)")
     print(f"  m_H from Z (H1):    {mp.nstr(m_H_Z_H1, 7)} GeV  ({mp.nstr(dev_Z_H1, 5)}%)")
-    print(f"  W/Z asymmetry:      {float((m_H_Z_H1 - m_H_W_H1) / m_H_W_H1 * 100):+.3f}%")
+    print(f"  W/Z asymmetry:      {_df((m_H_Z_H1 - m_H_W_H1) / m_H_W_H1 * 100):+.3f}%")
     print()
 
     # =====================================================================
@@ -198,7 +204,7 @@ def main():
     S = {m: S_m(m) for m in range(1, 6)}
     print(f"  S_m := P_m + Q_m = e^{{(2m+1)η_0}}/[2]_q at substrate:")
     for m in range(1, 6):
-        print(f"    S_{m} = {float(S[m]):.10f}")
+        print(f"    S_{m} = {_df(S[m]):.10f}")
     print()
     m_H_W_H2 = m_W * (S[4] / S[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
     m_H_Z_H2 = m_Z * (S[4] / S[3]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
@@ -218,7 +224,7 @@ def main():
     PSm = {m: mpsqrt(P[m] * S[m]) for m in range(1, 6)}
     print(f"  sqrt(P_m · S_m) at substrate:")
     for m in range(1, 6):
-        print(f"    sqrt(P_{m}·S_{m}) = {float(PSm[m]):.10f}")
+        print(f"    sqrt(P_{m}·S_{m}) = {_df(PSm[m]):.10f}")
     print()
     m_H_W_H3 = m_W * (PSm[4] / PSm[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
     m_H_Z_H3 = m_Z * (PSm[4] / PSm[3]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)
@@ -238,13 +244,13 @@ def main():
     print(f"  {'Hypothesis':<35} {'W-anchor':>12} {'Z-anchor':>12} {'W/Z gap':>10}")
     print(f"  {'-'*35} {'-'*12} {'-'*12} {'-'*10}")
     print(f"  {'baseline (P-only, PR #1159)':<35} {mp.nstr(dev_W, 5):>11}% {mp.nstr(dev_Z, 5):>11}% "
-          f"{float((m_H_Z - m_H_W)/m_H_W*100):>+9.3f}%")
+          f"{_df((m_H_Z - m_H_W)/m_H_W*100):>+9.3f}%")
     print(f"  {'H1: P → sqrt(P²+Q²)':<35} {mp.nstr(dev_W_H1, 5):>11}% {mp.nstr(dev_Z_H1, 5):>11}% "
-          f"{float((m_H_Z_H1 - m_H_W_H1)/m_H_W_H1*100):>+9.3f}%")
+          f"{_df((m_H_Z_H1 - m_H_W_H1)/m_H_W_H1*100):>+9.3f}%")
     print(f"  {'H2: P → P+Q':<35} {mp.nstr(dev_W_H2, 5):>11}% {mp.nstr(dev_Z_H2, 5):>11}% "
-          f"{float((m_H_Z_H2 - m_H_W_H2)/m_H_W_H2*100):>+9.3f}%")
+          f"{_df((m_H_Z_H2 - m_H_W_H2)/m_H_W_H2*100):>+9.3f}%")
     print(f"  {'H3: P → sqrt(P·(P+Q))':<35} {mp.nstr(dev_W_H3, 5):>11}% {mp.nstr(dev_Z_H3, 5):>11}% "
-          f"{float((m_H_Z_H3 - m_H_W_H3)/m_H_W_H3*100):>+9.3f}%")
+          f"{_df((m_H_Z_H3 - m_H_W_H3)/m_H_W_H3*100):>+9.3f}%")
     print()
 
     # Honest verdict logic

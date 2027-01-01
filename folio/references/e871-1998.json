@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "e871-1998",
+  "type": "article-journal",
+  "title": "New Limit on Muon and Electron Lepton Number Violation from K_L^0 → μ±e∓ Decay",
+  "author": [
+    {
+      "family": "Ambrose",
+      "given": "D."
+    },
+    {
+      "family": "Arroyo",
+      "given": "C."
+    },
+    {
+      "family": "Bachman",
+      "given": "M."
+    },
+    {
+      "family": "Connor",
+      "given": "D."
+    },
+    {
+      "family": "Eckhause",
+      "given": "M."
+    },
+    {
+      "family": "Graessle",
+      "given": "S."
+    },
+    {
+      "family": "Hancock",
+      "given": "A. D."
+    },
+    {
+      "family": "Hartman",
+      "given": "K."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "81",
+  "issue": "26",
+  "page": "5734-5737",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.81.5734",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.81.5734) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 28 authors are listed."
+}

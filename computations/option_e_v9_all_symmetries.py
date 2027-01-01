@@ -23,8 +23,18 @@ corrections from S3-S8. Goal: get below 2%.
 Output: option-e-v9-all-symmetries.witness.json
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -64,7 +74,7 @@ AME_MeV = {"T": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION}
 def dim_sn(lam):
     lam = list(lam)
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -121,7 +131,7 @@ def main() -> int:
     parts = list(cf_T.keys())
 
     diff_target = AME_MeV["T"] - AME_MeV["3He"]
-    print(f"Target: B_T - B_³He = {float(diff_target):.6f} MeV\n")
+    print(f"Target: B_T - B_³He = {_df(diff_target):.6f} MeV\n")
 
     # Compute the v8 baseline + all derived combinations
     base_sym = mpf(0)
@@ -185,7 +195,7 @@ def main() -> int:
 
     print(f"=== Base quantities ===")
     for name, val in inputs.items():
-        print(f"  {name:30s} = {float(val):+.6f}")
+        print(f"  {name:30s} = {_df(val):+.6f}")
     print()
 
     # Try all combinations
@@ -205,14 +215,14 @@ def main() -> int:
     print(f"  {'Formula':55s}  value      err")
     for name, r in sorted_results[:15]:
         marker = "  ✓✓" if fabs(r["err_pct"]) <= 2 else "  ✓" if fabs(r["err_pct"]) <= 10 else "   "
-        print(f"{marker} {name:55s}  {float(r['value_MeV']):+9.4f}  {float(r['err_pct']):+8.2f}%")
+        print(f"{marker} {name:55s}  {_df(r['value_MeV']):+9.4f}  {_df(r['err_pct']):+8.2f}%")
 
     # Also try the v8 base scaled by a correction factor derived from substrate
     print(f"\n=== v8 base + multiplicative correction ===")
     base_v8 = M_PI_MEV * H_Q * base_sym
-    print(f"  v8 base: {float(base_v8):.4f} MeV  (target {float(diff_target):.4f}, factor needed: {float(diff_target / base_v8):.4f})")
+    print(f"  v8 base: {_df(base_v8):.4f} MeV  (target {_df(diff_target):.4f}, factor needed: {_df(diff_target / base_v8):.4f})")
     correction_target = diff_target / base_v8
-    print(f"  Target multiplicative correction = {float(correction_target):.6f}")
+    print(f"  Target multiplicative correction = {_df(correction_target):.6f}")
     # Substrate candidates for the correction factor
     cands = [
         ("1 + h_q²", 1 + H_Q ** 2),
@@ -228,7 +238,7 @@ def main() -> int:
     for name, val in cands:
         err = (val - correction_target) / correction_target * 100
         marker = "  ✓✓" if fabs(err) <= 2 else "  ✓" if fabs(err) <= 10 else "   "
-        print(f"{marker} {name:25s} = {float(val):.6f}  (err vs target {float(err):+.2f}%)")
+        print(f"{marker} {name:25s} = {_df(val):.6f}  (err vs target {_df(err):+.2f}%)")
 
     witness = {
         "engine": "python",
@@ -278,7 +288,7 @@ def main() -> int:
         ensure_ascii=True,
     )
     print(f"\nWrote {out}")
-    print(f"\nBest: {sorted_results[0][0]} (err {float(sorted_results[0][1]['err_pct']):+.2f}%)")
+    print(f"\nBest: {sorted_results[0][0]} (err {_df(sorted_results[0][1]['err_pct']):+.2f}%)")
     return 0
 
 

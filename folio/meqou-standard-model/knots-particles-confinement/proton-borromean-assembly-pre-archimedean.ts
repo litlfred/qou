@@ -5,7 +5,7 @@ export default proposition({
   title: "The proton identity before the archimedean step",
   lean: { ref: "qou:QOU.MassTheory.ProtonRelation.ProtonBlochRelation.toProtonIdentity" },
   uses: [
-    "conj:proton-borromean-assembly",
+    "def:proton-borromean-assembly",
     "prop:muon-lepton-relation-pre-archimedean",
     "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class",
     "meqou-foundations:def:f-bor-borromean-observable",
@@ -18,7 +18,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-15",
-      body: "Owner \"go\" 2026-12-15 on the card option \"Restate small, then attack\" (thread \"Plan the attack on the proton mass law\"; plan https://claude.ai/artifact/W5YcsxqbHULaYF8rSXmrGd). Lean `QOU/MassTheory/ProtonBlochRelation.lean`, stacked on PR 14627. The restated identity has no instance; conj:proton-borromean-assembly stays a conjecture, 12 stays a fitted input, F_Bor stays a parameter. Bean qou-w9n2.",
+      body: "Owner \"go\" 2026-12-15 on the card option \"Restate small, then attack\" (thread \"Plan the attack on the proton mass law\"; plan https://claude.ai/artifact/W5YcsxqbHULaYF8rSXmrGd). Lean `QOU/MassTheory/ProtonBlochRelation.lean`, stacked on PR 14627. The restated identity has no instance; def:proton-borromean-assembly stays a conjecture, 12 stays a fitted input, F_Bor stays a parameter. Bean qou-w9n2.",
     },
   ],
 });

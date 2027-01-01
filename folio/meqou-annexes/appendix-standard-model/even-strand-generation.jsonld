@@ -15,7 +15,7 @@
   "title": "One generation is the even part of five odd strands",
   "uses": [
     "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square",
-    "papers/meqou-annexes/blocks/prop-hecke-sign-channel-is-fermi",
+    "papers/meqou-foundations/blocks/prop-two-strand-hecke-exclusion-and-symmetric-channels",
     "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "cites": [
