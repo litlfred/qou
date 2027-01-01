@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:56:26Z",
- "generatedBy": "preview-index.yml run 53085045923",
+ "generatedAt": "2027-01-01T03:59:55Z",
+ "generatedBy": "preview-index.yml run 53085293028",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,26 +110,67 @@
  },
  "prs": [
   {
+   "number": 22392,
+   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "edbb8ce73589c24f44ec938906cd5df0abb26447",
+   "branch": "claude/conjecture-lot-triage-2027-01-01",
+   "updatedAt": "2027-01-01T03:59:15Z",
+   "createdAt": "2027-01-01T03:39:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22402,
+   "title": "Vol 2 -> Vol 1 pull-up (Tranche V2-9): Bring and Klein elliptic quotients, Rosso--Jones forms, and recoupling algebra",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5a9115c0364126cdaeb0e0c3525615f10221a143",
+   "branch": "claude/vol2-pullup-general-math-tranche9-2027-01-01",
+   "updatedAt": "2027-01-01T03:58:58Z",
+   "createdAt": "2027-01-01T03:58:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22401,
+   "title": "audit: proposed S splits for three backlog conjectures (before/after, not applied)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7aa5f1aef054200f6ca668d085436a44e52c16af",
+   "branch": "claude/backlog-s-splits-2027-01-01",
+   "updatedAt": "2027-01-01T03:58:03Z",
+   "createdAt": "2027-01-01T03:58:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22400,
+   "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e57fca176abcb82999813e83e28c761a2fad8da6",
+   "branch": "claude/xg15-tv-divergence-proof",
+   "updatedAt": "2027-01-01T03:57:14Z",
+   "createdAt": "2027-01-01T03:57:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
    "number": 22399,
    "title": "Restate two conjectures as propositions: obstruction reduction; Kummer class of the unit tangent bundle",
    "stage": "draft",
    "labels": [],
    "head": "504f4c14261e072bcabc09e8b52aa7c88fc7651d",
    "branch": "claude/restate-two-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T03:55:38Z",
+   "updatedAt": "2027-01-01T03:56:55Z",
    "createdAt": "2027-01-01T03:55:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22392,
-   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "0ea858abd0f5a820b19ad5943414a5622b5d43ce",
-   "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T03:55:34Z",
-   "createdAt": "2027-01-01T03:39:05Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -848,23 +889,6 @@
    }
   },
   {
-   "number": 22354,
-   "title": "stabilize(witnesses): Wave 35 zero-drift float64-guard + q0Anchor drain (20 witnesses, -118 -> 0 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3cf0b36513505b2ef8b450a8fc89f7ea38264adb",
-   "branch": "claude/stabilize-witness-q0-wave35-2027-01-01",
-   "updatedAt": "2027-01-01T01:29:04Z",
-   "createdAt": "2027-01-01T01:29:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22343,
    "title": "audit(vacuum-aether): scan folio/meqou-*, fix CommRing/Field false positives, prune 301 exceptions",
    "stage": "merge",
@@ -981,40 +1005,6 @@
    }
   },
   {
-   "number": 22296,
-   "title": "stabilize(witness): drain 20 Wave-26 probes (8 q0-anchor + 12 float64, -15 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7d65e4418905dafa0327ab4cae1a6ba8749a6ff5",
-   "branch": "claude/stabilize-witness-q0-wave26-2026-12-31",
-   "updatedAt": "2027-01-01T00:19:17Z",
-   "createdAt": "2026-12-31T23:12:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22306,
-   "title": "stabilize(witness): drain 23 float64 hits across 20 Wave-27 stamped probes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cc4a8e64571bb4abc62491c420daa8b599ce29a3",
-   "branch": "claude/stabilize-witness-q0-wave27-2026-12-31",
-   "updatedAt": "2027-01-01T00:18:55Z",
-   "createdAt": "2026-12-31T23:20:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 21602,
    "title": "Bean qou-f2dd: tables merged, one check left",
    "stage": "ready",
@@ -1096,23 +1086,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22262,
-   "title": "stabilize(witness): drain 20 Wave-22 q0-anchor-missing probes (18 post-wave + 2 baselined)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "480752397c01bfd3e801ab32b7ccd65fa3757dda",
-   "branch": "claude/stabilize-witness-q0-wave22-2026-12-31",
-   "updatedAt": "2027-01-01T00:11:31Z",
-   "createdAt": "2026-12-31T22:12:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -3196,6 +3169,24 @@
     "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
    },
    "preview": "claude-project-thread-5nyo59"
+  },
+  {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2026-12-28T20:39:02Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
+   },
+   "preview": "claude-project-thread-kgqssd"
   },
   {
    "number": 21350,
