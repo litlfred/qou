@@ -24,3 +24,6 @@ All preregistered, exact; project folder bohr-kappa-2026-12-21/. Photon exchange
 - 2026-12-21 18:3xZ: owner card "Record and test both". Lean proves the no-go: kappa = alpha hbar c cannot hold in the vacuum ring when hbar c, delta are non-zero-divisors (AetherQuadraticExtension.coulomb_vacuum_forces). Round trip kappa kappabar = N(alpha)(hbar c)^2 is in k, N(alpha) = ([9][10])^-2, alpha^2/N(alpha) = q^-2; tree-level q fitting 1/alpha gives factor 1.23 (exploratory). Open: which bar-invariant Coulomb datum the balance uses. PR #16848.
 
 - 2026-12-21 18:4xZ: Coulomb gap is the Lean Prop AetherQuadraticExtension.CoulombScaleGap. CoulombReebReturn: Wick (bar) return = thermal step of the Reeb return at Reeb weight -1 (alpha_bar = q^2 alpha); Reeb round trip alpha^2 (hbar c)^2, no q^2. Open premise: the exchange element has Reeb weight -1. Next: route 2 (alpha q^-1 from the chiral aether element). Colour probe: selection rule only (RESULTS-colour). PR #16848.
+
+## 2027-01-01T18:30Z — claimed and sorted (thread "5₂ Kashaev: algebraic route and horn split")
+bohr-model-closure → remark (programme/reading); item (4) to Recycle Bin (the block shows it fails in the vacuum ring). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.

@@ -2,7 +2,7 @@
 # cj2d5
 $schema: bean/1.0.0
 title: 'Conjecture carrier: BorelZagierQouVolumes (BorelZagierQouVolumes.lean) — §3b, framework/substrate §3b carrier'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
@@ -58,3 +58,6 @@ This is the only work item that tracks conj:borel-zagier-qou-volumes (qou-9595 w
 
 ## 2026-12-27 12:19Z
 litlfred/qou#20609 is merged. This bean stays open: qou-9595 was folded into it, so it is the only item tracking the open conjecture QOUVolumesLinIndep. The claim of 'Prove Bloch group and Borel regulator results' is released.
+
+## 2027-01-01T18:30Z — claimed and sorted (thread "5₂ Kashaev: algebraic route and horn split")
+borel-zagier-qou-volumes → stays a conjecture (real open). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.

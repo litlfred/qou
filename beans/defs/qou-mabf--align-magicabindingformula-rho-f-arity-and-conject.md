@@ -2,7 +2,7 @@
 # qou-mabf
 $schema: bean/1.0.0
 title: "Align MagicABindingFormula.rho_F arity and conjecture carrier ref in magic-A-binding-formula.lean"
-status: todo
+status: in-progress
 type: bug
 priority: normal
 parent: qou-5vkl
@@ -39,3 +39,6 @@ In `folio/meqou-standard-model/mass-habiro-plancherel/magic-A-binding-formula.{t
 
 - Constrain `MagicABindingFormula` so `formula` is refutable on arbitrary `B : ℕ → ℕ → R` (either `rho_F : R` as a single doubly-magic regime constant matching `.md:14`, or explicit specialization `rho_F 2 2 = 2` matching `.md:17-23`, with a refutability witness `¬ Nonempty (MagicABindingFormula ...)` on non-scaling `B`).
 - Point `conj:magic-A-binding-formula` `lean.ref` at the conjecture carrier class `QOU.BraidKnot.MagicABindingFormula` (per §3b-tax) and re-run `qa-agent-entry.ts` on `proof-narrative-lean-equiv`.
+
+## 2027-01-01T18:30Z — claimed and sorted (thread "5₂ Kashaev: algebraic route and horn split")
+magic-A-binding-formula → remark (reading): empirical closed form, ρ_F set per regime, not derived. Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.

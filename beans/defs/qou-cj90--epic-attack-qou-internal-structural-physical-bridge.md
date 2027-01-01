@@ -100,3 +100,6 @@ No clean P. PR https://github.com/litlfred/qou/pull/22457 (draft), head 4c3bdea8
 **2027-01-01, lot "shells, normal forms, braid words":** Lean in PR #22464, Seifert wording in #22465, approved texts in #22490 (draft), palindromicity disproof in #22492 (draft). They are stacked in that order. `conj:homological-shell-condensation` stays open (owner: "B Keep it open").
 
 2027-01-01T16:50Z: owner approved the #22473 table row ("A Correct it (Recommended)", relayed by swarm manager #2). Rulings row added; main merged; KG PASS, paper-preflight (meqou-annexes) pass; head 97fa045357. The conj:bring-trilog-depth-3-witness narrowing awaits its own card after #22280; the conjecture stays open.
+
+## 2027-01-01T18:30Z — claimed and sorted (thread "5₂ Kashaev: algebraic route and horn split")
+Surreal-appendix blocks: bigbang-heatdeath → remark (reading) + definitions of the named surreal evaluations; os-reflection-positivity-from-reeb → stays conjecture; surreal-limit-transfer → cited proposition (ultrapower + universality of No). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.

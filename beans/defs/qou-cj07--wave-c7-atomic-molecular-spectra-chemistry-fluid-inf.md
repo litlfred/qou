@@ -36,3 +36,6 @@ Status spelling only (2026-12-23): `open` is not a status that the bean tools kn
 **2027-01-01, PR #22492 (draft, head 416a8c766c):** on the owner's card the palindromicity conjecture becomes `prop:palindromicity-orbital-type`, proved in Lean; review and checks pass. Two sentences of the approved text were false and have corrected versions in the draft, which wait for the owner's yes. The term-count conjecture is still open, so this bean stays open.
 
 **2027-01-01, ready to merge:** #22465 (01bb16cc1c), #22490 (3fe162d086), #22492 (eabf710938), in that order after #22464. The owner approved the corrected sentences. Main b095547ddb is merged in; the independent check passed on #22490 and #22492 before that merge and their Lean changes are unchanged since; the strangler check is clean on all three. The term-count conjecture is still open, so this bean stays open.
+
+## 2027-01-01T18:30Z — claimed and sorted (thread "5₂ Kashaev: algebraic route and horn split")
+e-hartree-categorical-derivation → remark (reading). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.
