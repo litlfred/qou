@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-s5-unit-characters-factor-through-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s5-unit-characters-factor-through-sign",
+  "kind": "proposition",
+  "title": "Unit-valued characters of S₅ see only the sign",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-orientation-twist-flips-levi-grading"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-s5-unit-characters-factor-through-sign"
+  ],
+  "tags": [
+    "brings-surface",
+    "chirality",
+    "alternating-group",
+    "no-go"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_even_odd_dichotomy",
+  "text": "s5-unit-characters-factor-through-sign.md",
+  "provenance": "authored"
+}

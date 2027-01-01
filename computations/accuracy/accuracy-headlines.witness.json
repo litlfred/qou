@@ -419,7 +419,7 @@
         "pull_sigma": null
       },
       "be8_wkb_width": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "19.3780"
       },
@@ -429,12 +429,12 @@
         "pull_sigma": "0.0529"
       },
       "dd_mirror_split_fcc": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "572566.8591"
       },
       "dd_mirror_split_watson_fcc": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "13252.4478"
       },

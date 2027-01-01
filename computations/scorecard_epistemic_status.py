@@ -937,6 +937,56 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "O(delta^2) central-difference, raw-prefactor excess, and variable-mismatch algebra discharged; "
            "minimal identification leaf KashaevHbarVariableIdentificationLeaf remains open."),
 }
+# Owner cards 2027-01-01 (one rule; relabel blocks and rows together), Coulomb lattice blocks, epic
+# qou-dtg2. Two blocks are choices of the model (sites or sphere for the nuclear charge). Two more are
+# readings that fix a length of the lattice; a chosen length is a selected ingredient, so the rows that
+# rest on them are Selected too (rule of 2026-12-10). No number moved.
+# row id -> the block(s), formerly conjectures, that the row rests on.
+_COULOMB_LATTICE_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "dd_mirror_split_fcc": ["def:uniform-sphere-fcc-charge"],
+    "be8_wkb_width": ["def:uniform-sphere-fcc-charge"],
+    "mirror_coulomb": ["def:site-packed-charge"],
+    "mirror_coulomb_site_sum": ["def:site-packed-charge"],
+    "binding_one_density": ["def:site-packed-charge"],
+    "binding_one_density_octahedral": ["def:site-packed-charge"],
+    "binding_one_density_octahedral_tf": ["def:site-packed-charge"],
+    "binding_one_density_octahedral_tf_ladder": ["def:site-packed-charge"],
+    "coulomb_3h_3he_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "mirror_coulomb_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "dd_mirror_split_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "sylvester_blob_qbeta_qalpha": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "coulomb_3h_3he_fcc_poisson": ["rem:fcc-discrete-poisson-coulomb"],
+    "rank_two_fermi_hop_qbeta": ["rem:fcc-discrete-poisson-coulomb"],
+}
+# What each relabelled row was Conditional on before, kept for the record.
+COULOMB_LATTICE_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _COULOMB_LATTICE_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        COULOMB_LATTICE_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
+# Owner card 2027-01-01 (one rule): the single density, the two radius laws, the quartet cell and the
+# unit formation probability are choices of the model, now definitions. No number changes.
+_NUCLEAR_DENSITY_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "binding_quartet_cell_law_h": ["def:quartet-cell-term", "def:coulomb-radius-law-h"],
+    "binding_quartet_cell_law_l2": ["def:quartet-cell-term", "def:coulomb-radius-law-l2"],
+    "binding_quartet_loop_law_h": ["def:coulomb-radius-law-h"],
+    "binding_quartet_loop_law_l2": ["def:coulomb-radius-law-l2"],
+}
+NUCLEAR_DENSITY_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _NUCLEAR_DENSITY_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        NUCLEAR_DENSITY_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
 # placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717). A17 is the
 # production Coulomb (FCC site sum, owner card 2026-12-07, issue #12889).
