@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T04:05:15Z",
- "generatedBy": "preview-index.yml run 53085943079",
+ "generatedAt": "2027-01-01T04:08:38Z",
+ "generatedBy": "preview-index.yml run 53086011293",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,25 +110,54 @@
  },
  "prs": [
   {
+   "number": 22408,
+   "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "93af4d80841f7b688f172d1f3b56fc0a965ca9a1",
+   "branch": "claude/b9cj-obstruction-remarks-helicity-2027-01-01",
+   "updatedAt": "2027-01-01T04:06:58Z",
+   "createdAt": "2027-01-01T04:06:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22407,
    "title": "Surreal appendix: four conjecture blocks restated under the one-rule card (proved parts as propositions, readings as remarks)",
    "stage": "draft",
    "labels": [],
-   "head": "98fc957552d04ce8590c3f363ea6ec9d32af2a43",
+   "head": "7697c62e937ee71841b803534d66841abb3fe199",
    "branch": "claude/conjecture-lot-surreals-2027-01-01",
-   "updatedAt": "2027-01-01T04:04:48Z",
+   "updatedAt": "2027-01-01T04:06:54Z",
    "createdAt": "2027-01-01T04:04:48Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 22394,
+   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
+   "stage": "draft",
+   "labels": [],
+   "head": "6c18d5da4e6549365c10582d8b0d78c5640998fc",
+   "branch": "claude/conjecture-lot-ntable-2027-01-01",
+   "updatedAt": "2027-01-01T04:06:33Z",
+   "createdAt": "2027-01-01T03:40:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
   },
   {
    "number": 22392,
    "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
    "stage": "draft",
    "labels": [],
-   "head": "9a7c0244095c9dfe20e9d6bedfffa9f75bdb4be0",
+   "head": "d0b2cea0664478b11bf4486248f55dbb15512669",
    "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T04:04:09Z",
+   "updatedAt": "2027-01-01T04:05:55Z",
    "createdAt": "2027-01-01T03:39:05Z",
    "author": "litlfred",
    "thread": {}
@@ -324,18 +353,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
-  },
-  {
-   "number": 22394,
-   "title": "Conjecture lot (N-table worker): bar-parity identity-readout lemma and verdict note",
-   "stage": "draft",
-   "labels": [],
-   "head": "c92031a5370de71d035c713402498f0564946dcc",
-   "branch": "claude/conjecture-lot-ntable-2027-01-01",
-   "updatedAt": "2027-01-01T03:47:54Z",
-   "createdAt": "2027-01-01T03:40:09Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22372,
