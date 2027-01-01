@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "cf91f61b10ed891a5b6c5367383919bc91c5f101",
         "notes": "Each clause matches a conjunct of winding_particles; the closing paragraph says which operators the hypotheses cover."
+      },
+      {
+        "field_hash": {
+          "md": "5c485f487f7a",
+          "ts": "a06e51375932",
+          "lean": "91784126cd0d",
+          "lean_statement": "b53860063330"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Separation of Markov-trace and $q$-dimension layers in the electromagnetic coupling $\\alpha_{\\mathrm{EM}}$",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-e-hartree-categorical-derivation"
+    "papers/meqou-empirics/blocks/rem-e-hartree-categorical-derivation"
   ],
   "tags": [
     "extracted-table"

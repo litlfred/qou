@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.companion3_char_poly_and_cayley_hamilton",
     validation: "not_checked",
   },
-  uses: ["thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes"],
+  uses: ["meqou-geometry-and-mass:thm:klein-and-bring-elliptic-quotient-j-invariants"],
   proofs: ["prf:rank3-companion-cayley-hamilton"],
   tags: ["eightfold-way", "q-difference", "companion-matrix"],
   authorNotes: [

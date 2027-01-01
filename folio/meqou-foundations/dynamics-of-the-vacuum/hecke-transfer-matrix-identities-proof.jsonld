@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-transfer-matrix-identities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-transfer-matrix-identities",
+  "kind": "proof",
+  "title": "Proof: ring-first Hecke transfer-matrix identities",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
+    "papers/meqou-foundations/blocks/def-hecke-transfer-matrix-operator",
+    "papers/meqou-foundations/blocks/prop-transfer-element-identities"
+  ],
+  "text": "hecke-transfer-matrix-identities-proof.md",
+  "provenance": "authored"
+}
