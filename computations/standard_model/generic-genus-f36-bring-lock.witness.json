@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T23:11:19.383864+00:00",
-  "commitSha": "446682f7367ac7c1eadc22319f1362b3662ff8ce",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:04.681679+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_ten_f36_f3_bring_identities_zero_defect",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 20,
   "computation": "generic-genus-f36-bring-lock",
   "scriptFile": "generic_genus_f36_bring_lock_probe.py",
-  "scriptHash": "5769e0576b84",
-  "scriptCommitSha": "446682f7367ac7c1eadc22319f1362b3662ff8ce",
+  "scriptHash": "9415f584ae79",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,13 +68,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -242,5 +244,8 @@
         "uniqueBringG4CorridorAndFourfoldLock": true
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates generic-genus F36 and Bring g=4 lock witnesses at canonical proton pin q_at",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

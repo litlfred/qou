@@ -300,7 +300,13 @@ def main() -> int:
     wb.add_assertion("substrate_evaluation_stable",
                      computed=1.0 if sub_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="I_Delta(0,0)(e^-t) stable to >= 8 digits under 10% truncation drop")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates exact tetrahedron index I_Delta(m,e)(e^-t) at canonical "
+            "proton pin t = log(q_at(50))"
+        ),
+    })
     return 0 if (triality_ok and cross_ok and sub_ok) else 1
 
 

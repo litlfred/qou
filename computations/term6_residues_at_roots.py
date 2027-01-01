@@ -66,7 +66,15 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import argparse
-import math
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def _lcm(a: int, b: int) -> int:
+    return 0 if a == 0 or b == 0 else abs(a * b) // _gcd(a, b)
 import sys
 import time
 from functools import reduce
@@ -504,11 +512,11 @@ def _tr_m_atomic_tl_flint(Z: int, N: int):
 
     # Clear denominators and content to canonical coprime Z[u] with LC(den_u) > 0
     all_c = num_u.coeffs() + den_u.coeffs()
-    lcm_d = reduce(math.lcm, (int(c.q) for c in all_c), 1)
+    lcm_d = reduce(_lcm, (int(c.q) for c in all_c), 1)
     num_u = num_u * lcm_d
     den_u = den_u * lcm_d
     int_c = [abs(int(c.p)) for c in num_u.coeffs() + den_u.coeffs() if int(c.p) != 0]
-    gcd_n = reduce(math.gcd, int_c, 0) or 1
+    gcd_n = reduce(_gcd, int_c, 0) or 1
     num_u = num_u / gcd_n
     den_u = den_u / gcd_n
     if den_u.coeffs() and int(den_u.coeffs()[-1].p) < 0:

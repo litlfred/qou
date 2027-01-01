@@ -15,7 +15,7 @@
   "title": "Zero-strand skein derivation of $\\mathcal{C}_q$ and level-$2$ Kummer clearance on Bring's surface",
   "uses": [
     "papers/speculative-open-problems/blocks/sec-collatz-intro",
-    "papers/meqou-annexes/blocks/prop-q-syracuse-lift",
+    "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift",
     "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
   ],
   "tags": [

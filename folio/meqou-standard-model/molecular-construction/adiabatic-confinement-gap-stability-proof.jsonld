@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of Reduced-cost fiber invariance, adiabatic gap stability, and cross-layer deconfinement flip",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-lp-weak-duality-ordered-ring",
+    "papers/meqou-foundations/blocks/prop-lp-weak-duality-ordered-ring",
     "papers/meqou-standard-model/blocks/thm-adiabatic-confinement-gap-stability",
     "papers/meqou-standard-model/blocks/def-iterated-confinement-layer"
   ],

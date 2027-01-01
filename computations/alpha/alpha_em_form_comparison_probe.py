@@ -28,10 +28,15 @@ _sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[
 import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 _ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(_ROOT / "computations" / "substrate"))
@@ -140,7 +145,7 @@ def main() -> int:
             v = fn(q)
             d22 = (v - c22) / c22 * 10 ** 9
             print(f"  {name:<18s} = {mp.nstr(v, 13):>16s}   "
-                  f"{float(d22):>12.1f} ppb   [{status}]")
+                  f"{_d(d22):>12.1f} ppb   [{status}]")
         print()
 
     # The specific claim the correction removes.
@@ -150,9 +155,9 @@ def main() -> int:
     q_mu = pins[1][1]
     v = pslq_ruled_out(q_mu)
     print(f"  45[3]_q(...) at the MUON pin vs CODATA-2018 : "
-          f"{float((v - c18) / c18 * 10 ** 9):.3f} ppb   <- the doc's '6.7 ppb'")
+          f"{_d((v - c18) / c18 * 10 ** 9):.3f} ppb   <- the doc's '6.7 ppb'")
     print(f"  same form   at the PROTON pin vs CODATA-2022: "
-          f"{float((pslq_ruled_out(pins[0][1]) - c22) / c22 * 10 ** 9):.3f} ppb")
+          f"{_d((pslq_ruled_out(pins[0][1]) - c22) / c22 * 10 ** 9):.3f} ppb")
     print()
     print("  Smallest residual belongs to the RULED-OUT form. That is the")
     print("  signature of a fit, not evidence for it.")
@@ -167,17 +172,17 @@ def main() -> int:
     for pin_name, q in pins:
         order2 = _alpha_em_inv_derived(q, order=2)
         exact = _alpha_em_inv_derived(q)
-        dt = float((order2 - c22) / c22 * 10 ** 9)
-        de = float((exact - c22) / c22 * 10 ** 9)
-        print(f"  {pin_name:<7s} order-2 {dt:9.2f} ppb   exact {de:9.2f} ppb   "
-              f"resummation shrinks |residual| by {abs(dt) - abs(de):.2f} ppb")
+        dt = (order2 - c22) / c22 * 10 ** 9
+        de = (exact - c22) / c22 * 10 ** 9
+        print(f"  {pin_name:<7s} order-2 {_d(dt):9.2f} ppb   exact {_d(de):9.2f} ppb   "
+              f"resummation shrinks |residual| by {_d(abs(dt) - abs(de)):.2f} ppb")
     # pins[0] is proton, pins[1] is muon -- going muon -> proton is [0] - [1].
     # An earlier draft had these the wrong way round and printed +79.17 under a
     # "muon -> proton" label.
     q_proton_pin, q_muon_pin = pins[0][1], pins[1][1]
-    dm = float((_alpha_em_inv_derived(q_proton_pin)
-                - _alpha_em_inv_derived(q_muon_pin)) / c22 * 10 ** 9)
-    print(f"  muon -> proton pin change: {dm:+.2f} ppb")
+    dm = (_alpha_em_inv_derived(q_proton_pin)
+          - _alpha_em_inv_derived(q_muon_pin)) / c22 * 10 ** 9
+    print(f"  muon -> proton pin change: {_d(dm):+.2f} ppb")
     # Solve for the kappa that would close the gap exactly, rather than
     # restating a figure: the block's "~1.8878" is the old pin + edition.
     q = pins[0][1]
@@ -187,21 +192,21 @@ def main() -> int:
     ratio = c22 / b
     kappa_needed = ((ratio - 1) - c1) / ((ratio - 1) * c1)
     witten = mp.mpf("1.722")
-    resid = abs(float((cs_tower_resummed(q) - c22) / c22 * 10 ** 9))
+    resid = abs((cs_tower_resummed(q) - c22) / c22 * 10 ** 9)
     # Recomputed for THIS pin rather than reusing dt/de, which leak from the
     # loop above holding the last iteration's (muon) values. They happen to
     # coincide -- the resummation gain is pin-invariant -- so the number was
     # right by luck while the sentence reported the proton residual beside it.
-    order2_ppb = abs(float((_alpha_em_inv_derived(q, order=2) - c22) / c22 * 10 ** 9))
+    order2_ppb = abs((_alpha_em_inv_derived(q, order=2) - c22) / c22 * 10 ** 9)
     gain = order2_ppb - resid
     print()
-    print(f"  Higher orders are worth {gain:.2f} ppb against a {resid:.0f} ppb "
-          f"residual — one part in {resid / gain:.0f} of")
+    print(f"  Higher orders are worth {_d(gain):.2f} ppb against a {_d(resid):.0f} ppb "
+          f"residual — one part in {_d(resid / gain):.0f} of")
     print("  the gap. The truncation is NOT the explanation, so by elimination within")
     print("  that block's own two options the defect is kappa (still a `sorry`).")
     print(f"  Exact closure at this pin needs kappa = "
           f"{mp.nstr(kappa_needed, 8)} against Witten's {witten} "
-          f"({float((kappa_needed - witten) / witten * 100):.1f}%).")
+          f"({_d((kappa_needed - witten) / witten * 100):.1f}%).")
 
     # ------------------------------------------------------------------
     # Witness emission, added 2026-09-05 (qou-i229).
@@ -253,9 +258,9 @@ def main() -> int:
             "codata_2022_uncertainty": entry.uncertainty_str,
         })
         wb.add_data("residual_ownership", {
-            "resummation_gain_ppb": mp.nstr(mp.mpf(gain), 8),
-            "cs_tower_residual_ppb": mp.nstr(mp.mpf(resid), 8),
-            "pin_change_muon_to_proton_ppb": mp.nstr(mp.mpf(dm), 8),
+            "resummation_gain_ppb": mp.nstr(gain, 8),
+            "cs_tower_residual_ppb": mp.nstr(resid, 8),
+            "pin_change_muon_to_proton_ppb": mp.nstr(dm, 8),
             "kappa_needed_for_exact_closure": mp.nstr(kappa_needed, 8),
             "kappa_witten_1988": mp.nstr(witten, 6),
         })
@@ -266,7 +271,7 @@ def main() -> int:
         wb.add_assertion(
             name="the resummation gain is pin-invariant, so higher orders do not "
                  "own the residual",
-            computed=f"{gain:.2f}", expected="11.06")
+            computed=f"{_d(gain):.2f}", expected="11.06")
         wb.add_caveat(
             "The smallest residual belongs to the RULED-OUT PSLQ-empirical form. "
             "That is the signature of a fit, not evidence for it; the form is "

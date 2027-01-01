@@ -719,6 +719,20 @@
         "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
         "severity": "minor",
         "evidence": "Cold re-review: hecke-charge-mass-duality.md:12-13 and lines 59-72 ('The Frobenius pairing as mediator.') still duplicate the same <a, b>_F = int_A mu(a otimes b) horizontal/vertical mediation equation and explanation."
+      },
+      {
+        "field_hash": {
+          "md": "86f9a751501f",
+          "ts": "072090d6f960"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed the duplicate early Frobenius-pairing mediation paragraph (retaining the dedicated mediator section), removed spaced em-dashes, and dropped 'exactly'."
       }
     ],
     "trap-performed-warmth": [
@@ -772,6 +786,22 @@
         "reviewed_sha": "772aff5906fa8b62a09bd028ef9293cdcb9f95e0",
         "evidence": "The Frobenius-comultiplication sentence carries two parenthetical glosses but reads aloud.",
         "notes": "Separate (non-trap) finding: uses[] declares only def:crossing-energy, prop:hecke-mass-trace, def:frobenius-pairing, but the prose links three further blocks that all exist and are immediate neighbours — def:coulomb-charge, def:hecke-mass-element, def:vertex-operator. Proposed fix: add the three to uses[]."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "937107acb7bc",
+          "ts": "62bf9a8f2b32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ]
   }

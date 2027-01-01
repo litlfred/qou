@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "The complement of the Borromean rings is two regular ideal octahedra, with volume $8G$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-borromean-octahedral-tiling",
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume"
   ],
   "proofs": [

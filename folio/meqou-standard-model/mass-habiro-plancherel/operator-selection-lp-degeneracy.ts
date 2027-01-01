@@ -4,7 +4,7 @@ export default remark({
   label: "rem:operator-selection-lp-degeneracy",
   title: "The operator-selection program: degeneracy, strong duality and complementary slackness",
   interprets: "prop:operator-selection-lp",
-  uses: ["meqou-annexes:thm:lp-duality-ordered-ring", "prop:operator-selection-lp"],
+  uses: ["meqou-foundations:thm:lp-duality-ordered-ring", "prop:operator-selection-lp"],
   tags: ["linear-programming", "lp-duality", "degeneracy"],
   authorNotes: [
     {

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T23:36:05.689904+00:00",
-  "commitSha": "d718e8408d9116c01b98a280f481d57e53843976",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T23:46:27.457978+00:00",
+  "commitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "assertions": [
     {
       "name": "qhankel_norm_at_q0",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 4,
   "computation": "coulomb-shape-factor-qbessel-probe",
   "scriptFile": "coulomb_shape_factor_qbessel_probe.py",
-  "scriptHash": "0b6f19fa15c6",
-  "scriptCommitSha": "d718e8408d9116c01b98a280f481d57e53843976",
+  "scriptHash": "0f2f621579c7",
+  "scriptCommitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -50,12 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-wedderburn-trace-normalisation",
+  "kind": "proposition",
+  "title": "Wedderburn character expansion and trace normalisation $\\sum_\\lambda d_\\lambda y_\\lambda = 1$ for split $H_n(R, q)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-wedderburn-trace-normalisation"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/jones1987"
+  ],
+  "tags": [
+    "wedderburn",
+    "markov-trace",
+    "plancherel",
+    "normalisation",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity_ring",
+  "text": "hecke-wedderburn-trace-normalisation.md",
+  "provenance": "authored"
+}

@@ -88,7 +88,7 @@ with mp.workdps(max(_WORK_DPS, mp.dps)):
 
     def old_float64(expr_str):
         """The pre-fix body, kept here so the defect is measured, not asserted."""
-        uu = float(u0)
+        uu = float(u0)  # float64-ok: intentionally reproduces pre-fix float64 evaluation defect to measure it
         return mp.mpf(eval(str(expr_str).replace("check_q", f"({uu})").replace("u", f"({uu})")))
 
 

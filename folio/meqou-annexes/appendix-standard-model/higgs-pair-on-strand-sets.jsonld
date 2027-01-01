@@ -15,7 +15,7 @@
   "title": "A left and a right doublet on the sets of isospin strands",
   "uses": [
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
-    "papers/meqou-annexes/blocks/prop-left-right-one-coupling"
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm"
   ],
   "cites": [
     "references/baez-huerta2010",

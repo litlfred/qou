@@ -26,7 +26,7 @@ Steps 3 and 4 are a choice. They keep the support bounded and avoid the $A!$ dim
 
 **Arithmetic**
 
-Intermediate computations use exact Laurent polynomials in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q} = q^{1/2}$ is the spinor information rate. No real-number specialization enters until final evaluation at $q_0$. The denominator $2^{p_n}$ (from the averaged $\mathfrak{p}\mathfrak{n}$ crossing) is tracked separately and cancels in the Pauli ratio $F_{\mathrm{Pauli}} = \chi_{(1^A)} / \chi_{(A)}$.
+Intermediate computations use exact Laurent polynomials in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q}$ is the spinor information rate satisfying $\check{q}^2 = q$. No real-number specialization enters until final evaluation at $q_0$. The denominator $2^{p_n}$ (from the averaged $\mathfrak{p}\mathfrak{n}$ crossing) is tracked separately and cancels in the Pauli ratio $F_{\mathrm{Pauli}} = \chi_{(1^A)} / \chi_{(A)}$.
 
 **Scalability**
 

@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe ([quantum observable universe](#meqou-foundations:def:quantum-observable-universe)) and $\varrho \colon \emptystrand \to A$ a closed cycle. The inertial mass
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#meqou-foundations:def:quantum-universe-model) over a commutative ring $R$ in which $A$ carries a Frobenius--Hopf [invariant integral](#meqou-foundations:def:quantum-universe) $\int_A \colon A \to \emptystrand$, and let $\varrho \colon \emptystrand \to A$ be a closed cycle. The inertial mass
 
 $$
   \mathfrak{m}(\varrho)
@@ -6,7 +6,7 @@ $$
   \textstyle\int_A \circ\, \bigl( (\int_A \otimes \mathrm{id}) \circ \Delta \bigr) \circ \varrho
 $$
 
-of the [mass identity](#def:mass-identity) is a well-defined element of $R$ for every $\varrho$, by construction. Each step of the composite is a morphism of $\mathbf{C}$ that the definition already supplies:
+of the [mass identity](#def:mass-identity) is a well-defined element of $R$ for every $\varrho$, by construction. Each step of the composite is a morphism of $\mathbf{C}$ that the hypotheses already supply:
 
 1. $\Delta \colon A \to A \otimes A$ is part of the Frobenius--Hopf
    structure on $A$.

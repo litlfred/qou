@@ -18,7 +18,7 @@
     "papers/meqou-standard-model/blocks/def-atomic-braid",
     "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition",
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
-    "papers/meqou-standard-model/blocks/prop-milnor-total-curvature-bridge"
+    "papers/meqou-geometry-and-mass/blocks/prop-milnor-total-curvature-bridge-number"
   ],
   "cites": [
     "references/milnor1950",

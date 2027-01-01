@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `convDFactor_pow_dvd_wClearedNumerator`, `cellClearedPoly_content_neg_two`, `wClearedNumerator_eval_eq_zero_of_convD` with the hypothesis $m_\\lambda \\ge 1$ (`QOU/Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12.lean`). Counts for $(3,3,3,3)$: `cabled_singlet_3333_and_444_invariants`."
+      },
+      {
+        "field_hash": {
+          "md": "ef04171d30ff",
+          "ts": "2cc84615ba59",
+          "lean": "e15eabe9a217",
+          "lean_statement": "a2dbdd516f2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

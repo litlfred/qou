@@ -6,7 +6,7 @@ Let $R$ be a commutative ring. Take the free module on the $32$ [sets of strands
 4. **The pair.** $X = \tfrac12$ exactly for the four states without a colour strand. Among these, the two states with one isospin strand have $T_3^R = 0$, $T_3^L = \pm\tfrac12$ and $Y = \tfrac12$. The empty set and the set $\{3, 4\}$, in this order, have $T_3^L = 0$ and $T_3^R = \mp\tfrac12$. The empty set is the only one of the four with $Y = 0$.
 5. **The conjugate exchange.** Changing the presence of the four strands $0, 1, 2, 4$ exchanges $T_3^L$ and $T_3^R$ and replaces $X$ by $-X$. It keeps the parity of the number of strands.
 6. **What the empty set leaves unbroken.** For $y \in R^5$ the charge $\sum_i y_i\,(2n_i - 1)$ vanishes on the empty set if and only if $\sum_i y_i = 0$.
-7. **A strand and its dual.** Take instead a single strand or its dual as a weight $\pm e_i$ of the charges in [the left--right proposition](#prop:left-right-one-coupling). If $Y = \pm\tfrac12$, then $X = 0$, $T_3^R = Y$, and $T_3^L$ is $\tfrac12$ or $-\tfrac12$.
+7. **A strand and its dual.** Take instead a single strand or its dual as a weight $\pm e_i$ of the charges in [the left--right proposition](#meqou-foundations:prop:split-bundle-reflection-single-norm). If $Y = \pm\tfrac12$, then $X = 0$, $T_3^R = Y$, and $T_3^L$ is $\tfrac12$ or $-\tfrac12$.
 
 By item 4 the exterior algebra of the two isospin strands, $\Lambda^\bullet V = \Lambda^1 V \oplus (\Lambda^0 V \oplus \Lambda^2 V)$, is a left doublet together with a right doublet. The left one has the charges of the Higgs doublet of the Standard Model. The $-1$ in $2T_3^R$ is not a choice: the commutator in item 1 produces it.
 

@@ -63,7 +63,7 @@ namespace QOU.Mass.C1KernelLevelReading
 open QOU.Mathlib.RamifiedShiftCalculus QOU.Mathlib.RamifiedShiftCalculusSum
   QOU.Mass.QDifferenceConfluentObstruction Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The residue tower of an operator `D` on a seed `X`: the `t⁻²` coefficient of the
 level-`n` jet. -/

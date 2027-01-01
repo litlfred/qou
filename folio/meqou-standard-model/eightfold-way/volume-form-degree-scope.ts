@@ -4,8 +4,8 @@ export default remark({
   label: "rem:volume-form-degree-scope",
   title: "What the degree bound explains and what it assumes",
   lean: { ref: "qou:QOU.BraidsAndKnots.DegreeThreeReason.pair_eq_antistrand_iff" },
-  interprets: "prop:volume-form-degree-bound",
-  uses: ["prop:volume-form-degree-bound", "def:flavoured-quantum-observable-universe", "meqou-foundations:def:fundamental-object", "meqou-foundations:prop:fundamental-strand-degree"],
+  interprets: "meqou-foundations:prop:volume-form-noetherian-degree-bound",
+  uses: ["meqou-foundations:prop:volume-form-noetherian-degree-bound", "def:flavoured-quantum-observable-universe", "meqou-foundations:def:fundamental-object", "meqou-foundations:prop:fundamental-strand-degree"],
   cites: ["gurevich-saponov2012-braided-algebras"],
   tags: ["eightfold-way", "volume-form", "scope"],
   authorNotes: [

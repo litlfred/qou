@@ -159,11 +159,11 @@ def main() -> int:
                     if "psd" in blk_data:
                         ok = blk_data["psd"]
                         val = blk_data.get("value", mp.mpf(0))
-                        blk_summary.append(f"{blk_name}={float(val):+.3f}{'✓' if ok else '✗'}")
+                        blk_summary.append(f"{blk_name}={mp.nstr(val, 5)}{'✓' if ok else '✗'}")
                     elif "psd_symmetric_part" in blk_data:
                         ok = blk_data["psd_symmetric_part"]
                         eig_min = blk_data.get("min_eigenvalue", mp.mpf(0))
-                        blk_summary.append(f"{blk_name}_min_eig={float(eig_min):+.3f}{'✓' if ok else '✗'}")
+                        blk_summary.append(f"{blk_name}_min_eig={mp.nstr(eig_min, 5)}{'✓' if ok else '✗'}")
             sum_str = " ".join(blk_summary)
             mark = "✓" if psd_all else "✗"
             print(f"  {name:<40s} {mark:<6s}  {sum_str}")

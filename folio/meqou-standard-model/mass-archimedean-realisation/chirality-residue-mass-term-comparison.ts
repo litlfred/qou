@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:chirality-residue-mass-term-comparison",
-  interprets: "prop:chirality-residue-mass-term",
+  interprets: "meqou-foundations:prop:partition-content-zero-stratified-split",
   title: "Comparison of the chirality residue with measured nuclear binding energies",
-  uses: ["prop:chirality-residue-mass-term"],
+  uses: ["meqou-foundations:prop:partition-content-zero-stratified-split"],
 });

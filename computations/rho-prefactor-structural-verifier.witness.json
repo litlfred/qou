@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T00:13:39.036189+00:00",
-  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "computedAt": "2027-01-01T13:13:31.905630+00:00",
+  "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "assertions": [
     {
       "name": "lp_feasible_all_atoms",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 309,
+  "durationMs": 221,
   "computation": "rho-prefactor-structural-verifier",
   "scriptFile": "rho_prefactor_structural_verifier.py",
-  "scriptHash": "365839c293d5",
-  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "scriptHash": "3b6802c4fcc1",
+  "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

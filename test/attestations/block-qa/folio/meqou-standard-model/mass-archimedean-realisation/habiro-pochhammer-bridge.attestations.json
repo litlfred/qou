@@ -127,6 +127,23 @@
         "reviewed_at": "2026-12-31T15:28:00Z",
         "reviewed_sha": "8238b4b1a4dbf77c2c2ee71b70ddd935461bc4c9",
         "evidence": "Cold verification (qou-bf0z): habiro_pochhammer_bridge_complete in habiro-pochhammer-bridge.lean formalises and bundles all clauses of prop:habiro-pochhammer-bridge over [CommRing R]: (1) 1 - (u^2)^k = (1 - u^k)(1 + u^k), (2) Pochhammer product factorisation (q;q)_m = (u;u)_m prod_{k=1}^m (1 + u^k), (3) a_m-weighted Habiro sum identity sum a_m (q;q)_m = sum (a_m (u;u)_m) prod (1 + u^k), and (4) Ring.inverse and cleared-denominator Habiro-weighted average ratio identity. Compiled directly with Lean v4.35.0 (-DautoImplicit=false -DwarningAsError=true) EXIT 0; 0 sorry, 0 custom axioms."
+      },
+      {
+        "field_hash": {
+          "md": "4e22216037d5",
+          "ts": "770ec57d17ad",
+          "lean": "d38ba01ba190",
+          "lean_statement": "c45b2940ccd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "proof-statement-integrity": [
@@ -624,6 +641,23 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: habiro-pochhammer-bridge.md:44 still retains the setup-then-reframe closer ('The identity relies on the elementary algebraic factorization ...; its framework-specific content lies in the application to the Habiro-weighted-average ratio, linking standard q-series identities to the physical structure.')."
+      },
+      {
+        "field_hash": {
+          "md": "4e22216037d5",
+          "ts": "770ec57d17ad",
+          "lean": "d38ba01ba190",
+          "lean_statement": "c45b2940ccd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Removed the setup-then-reframe closer ('The identity relies on ...; its framework-specific content lies in ...') and replaced it with a direct statement of the term-by-term factorization.",
+        "notes": "Wave 1 block-QA drain: removed rhetorical pivot."
       }
     ],
     "trap-em-dash": [
@@ -694,6 +728,23 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: habiro-pochhammer-bridge.md:44 still ends with the unproved significance aphorism 'linking standard q-series identities to the physical structure.'"
+      },
+      {
+        "field_hash": {
+          "md": "4e22216037d5",
+          "ts": "770ec57d17ad",
+          "lean": "d38ba01ba190",
+          "lean_statement": "c45b2940ccd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Removed the unproved significance closer ('linking standard q-series identities to the physical structure.').",
+        "notes": "Wave 1 block-QA drain: removed closing aphorism."
       }
     ],
     "trap-meta-commentary": [

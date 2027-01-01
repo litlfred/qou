@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "conj:q-birch-swinnerton-dyer",
     "rem:q-bsd-rank-zero",
-    "meqou-annexes:def:categorical-mordell-weil",
+    "meqou-foundations:def:categorical-invariant-hom-group",
     "meqou-geometry-and-mass:rem:aether-gm-torsion",
     "meqou-geometry-and-mass:conj:ns-kummer-specialisation",
     "meqou-foundations:thm:qu-to-qou",

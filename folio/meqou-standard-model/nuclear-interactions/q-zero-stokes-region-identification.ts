@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.BraidKnot.QZeroStokesRegionIdentification.QZeroStokesIdentification",
     validation: "not_checked",
   },
-  uses: ["conj:phi-q-aj-machinery-identification", "rem:dilog-saddle-regime"],
+  uses: ["rem:phi-q-aj-machinery-identification", "rem:dilog-saddle-regime"],
   cites: [
     "mostow1968",
     "prasad1973",
@@ -26,7 +26,6 @@ export default conjecture({
     "generating-function",
     "z-q-q-inverse-universal",
     "minimal-archimedean",
-    "100-percent-proved-track",
     "conditional-class-3b-cond",
   ],
   authorNotes: [

@@ -169,8 +169,8 @@ with mp.workdps(max(80, mp.dps)):
             "rel_error": mp.nstr(rel, 50),
             "all_ratios": {f"c{k+1}/c{k}": mp.nstr(v, 50) for k, v in ratios.items()},
         }
-        print(f"  tail ratio c_10/c_9 = {float(tail_ratio):.4f}  vs  "
-              f"1/u_substrate = {float(inv_u):.4f}  (rel err {float(rel):.4f})")
+        print(f"  tail ratio c_10/c_9 = {mp.nstr(tail_ratio, 5)}  vs  "
+              f"1/u_substrate = {mp.nstr(inv_u, 5)}  (rel err {mp.nstr(rel, 5)})")
     check("#1839 tail ratio c_{k+1}/c_k → 1/u_substrate (the q-difference pole) "
           "within 5%", tail_ok)
     results["cfinite_contrast"] = {

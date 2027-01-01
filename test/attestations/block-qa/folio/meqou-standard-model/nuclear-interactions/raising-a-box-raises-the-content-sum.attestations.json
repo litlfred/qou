@@ -23,6 +23,21 @@
         },
         "reviewed_tree": "0fc58f9ecc7529aa195ce494c9461980099937d0",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `WignerContentOrdering.energy_lt_boxMove`, `contentSum_lt_boxMove`, `heckeJM_lt_boxMove`. The Lean statement does not ask that f or f' be a partition."
+      },
+      {
+        "field_hash": {
+          "md": "7297d7190445",
+          "ts": "d3faccdf80f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

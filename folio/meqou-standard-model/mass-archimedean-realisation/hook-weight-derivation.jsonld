@@ -15,7 +15,7 @@
   "title": "Hook weight $\\beta_4 = -\\tfrac{1}{2} w_{[2,2]}(4)$ from baryon Wedderburn-Artin decomposition",
   "uses": [
     "papers/meqou-standard-model/blocks/def-degree-two-baryon-weight",
-    "papers/meqou-standard-model/blocks/conj-shell-transition-knot"
+    "papers/meqou-standard-model/blocks/rem-shell-transition-knot-interpretation"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-hook-weight-derivation-sketch"

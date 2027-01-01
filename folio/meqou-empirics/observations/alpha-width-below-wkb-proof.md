@@ -1,0 +1,1 @@
+Since $1 - S \ge 0$ and $\Gamma_{\mathrm{WKB}} \ge 0$, their product is nonnegative, so $\Gamma_{\mathrm{WKB}} - \Gamma = (1 - S)\,\Gamma_{\mathrm{WKB}} \ge 0$. If $\Gamma > \Gamma_{\mathrm{WKB}}$ held together with $\Gamma = S\,\Gamma_{\mathrm{WKB}}$ for some $S \le 1$, this inequality would be contradicted.

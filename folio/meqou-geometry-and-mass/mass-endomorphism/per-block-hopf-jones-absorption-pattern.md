@@ -36,7 +36,7 @@ $$
 y_{(3)}(1) (-2) + y_{(2,1)}(1) (-1) + y_{(1,1,1)}(1) (-2) = -\tfrac{5}{4}.
 $$
 
-This provides the Markov-trace leading-order coefficient $\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) \approx -\tfrac{5}{4}\varepsilon + O(\varepsilon^2)$. At the aether deformation parameter $q_0$, the $y_\lambda$ values constitute $q$-dependent rational functions rather than a probability measure. A direct computation gives $\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) \approx -0.142$, consistent with the $y_\lambda(q_0) \chi_\lambda(q_0)$ sum.
+This provides the Markov-trace leading-order coefficient $\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) \approx -\tfrac{5}{4}\varepsilon + O(\varepsilon^2)$. At the proton-pinned aether deformation parameter $q_0 \approx 1.109979$, the canonical Markov weights are $y_{(3)}(q_0) = (q_0^4 + 1)/(q_0^2 + 1)^2 \approx 0.505404$, $y_{(2,1)}(q_0) = q_0^2/(q_0^2 + 1)^2 \approx 0.247298$, and $y_{(1,1,1)}(q_0) = 0$. Evaluated against the displayed closed forms above, $\sum_\lambda y_\lambda(q_0)\,\chi_\lambda(q_0) \approx -0.158016$, whereas the direct Markov trace recorded in the witness (using the higher-degree $V_{(2,1)}$ character polynomial) is $\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) \approx -0.154195$.
 
 **Significance**
 

@@ -14,7 +14,7 @@ $$
 
 which is the Bloch-Wigner / Rogers Pentagon identity for the
 dilogarithm \cite[§1.1.4, §2.3.1]{kirillov1995}.  Bloch–Suslin showed $B(\mathbb{C}) \otimes \mathbb{Q}
-\cong K_3^{\text{ind}}(\mathbb{C}) \otimes \mathbb{Q}$. Walter D. Neumann \cite[§1, §14]{neumann2004} lifts the Bloch–Wigner map to an isomorphism $\lambda : H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z}) \xrightarrow{\sim} \widehat{\mathcal{B}}(\mathbb{C})$ onto the extended Bloch group, proves that the Rogers-dilogarithm homomorphism $R : \widehat{\mathcal{B}}(\mathbb{C}) \to \mathbb{C}/\pi^2\mathbb{Z}$ satisfies $(R \circ \lambda)([M]) = i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr)$ as the universal Cheeger–Chern–Simons class, and constructs the fundamental class $[M] \in H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z})$ for every complete finite-volume non-compact hyperbolic $3$-manifold (§14; surveyed in \cite[§3]{arxiv-2304.12545v1}). That $\widehat{\mathcal{B}}(\mathbb{C})$ contains a class with this value of $R$ is [proved for every such manifold](#meqou-annexes:thm:complex-volume-finite-volume).
+\cong K_3^{\text{ind}}(\mathbb{C}) \otimes \mathbb{Q}$. Walter D. Neumann \cite[§1, §14]{neumann2004} lifts the Bloch–Wigner map to an isomorphism $\lambda : H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z}) \xrightarrow{\sim} \widehat{\mathcal{B}}(\mathbb{C})$ onto the extended Bloch group, proves that the Rogers-dilogarithm homomorphism $R : \widehat{\mathcal{B}}(\mathbb{C}) \to \mathbb{C}/\pi^2\mathbb{Z}$ satisfies $(R \circ \lambda)([M]) = i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr)$ as the universal Cheeger–Chern–Simons class, and constructs the fundamental class $[M] \in H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z})$ for every complete finite-volume non-compact hyperbolic $3$-manifold (§14; surveyed in \cite[§3]{arxiv-2304.12545v1}). That $\widehat{\mathcal{B}}(\mathbb{C})$ contains a class with this value of $R$ is [proved for every such manifold](#meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume).
 
 The **Beilinson regulator** $r_2: B(\mathbb{C}) \to \mathbb{R}$ is
 given by the Bloch-Wigner dilogarithm:
@@ -75,7 +75,7 @@ $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$.
 
 The Beilinson regulator extends to higher orders via the formal
 $q$-expansion of $\Phi_q$ around $q = 1$ (the archimedean limit per
-[$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)):
+[$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit)):
 
 $$
   \log \Phi_q(z)

@@ -533,6 +533,20 @@
         "severity": "major",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/phi-n-global-section.md:1-10 still restates the global-vs-local negation contrast four times in the opening paragraph plus three more times downstream (:31, :56, :63-64).",
         "notes": "Cold re-review (qou-vstf Batch 12): fourfold opening negation-contrast cluster remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "9784e5e328c1",
+          "ts": "995aa964d7db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Eliminated the fourfold opening negation-contrast cluster ('acts globally, not locally', 'is not built...', 'Instead', 'not by an additive combination') and downstream 'rather than' contrasts."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -694,6 +708,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-geometry-and-mass/mass-endomorphism/phi-n-global-section.md:29-35 still asserts 'The only consistent reconciliation requires global topological neutrality at saturation' and 'cannot coexist with finite mass at saturated n' without a proved invariant.",
         "notes": "Cold re-review (qou-vstf Batch 12): unqualified uniqueness/impossibility claims remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "9784e5e328c1",
+          "ts": "995aa964d7db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Replaced unqualified uniqueness/impossibility claims ('Necessity of dropping locality', 'The only consistent reconciliation requires', 'cannot coexist') with scoped conjectural phrasing."
       }
     ],
     "trap-nonspeakable": [

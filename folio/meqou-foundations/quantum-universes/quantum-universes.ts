@@ -94,6 +94,7 @@ export default chapter({
         "closed-diagram-frame-coinvariant",
         "closed-diagram-frame-coinvariant-proof",
         "frame-vs-framing",
+        "convolution-action-backscatter-reading",
         "trace-prefix-causal-site",
         "trace-prefix-causal-site-proof",
         "trace-normal-form",
@@ -207,6 +208,31 @@ export default chapter({
       ],
     }),
 
+    // ── Cleared skew-Cayley unitaries, tetrahedral drift, and trace-action cores ──
+    // Promoted from Annex C (`appendix-standard-model`) under bean qou-axp1
+    // Tranche A5a: pure [CommRing R] / strictly ordered ring algebraic cores
+    // (cleared skew-Cayley unitarity, tetrahedral drift & Euler derivation,
+    // braided monodromy pressure, cleared algebraic ellipse chain, weighted
+    // trace-action exchange, and full-twist framing obstruction).
+    section({
+      title: "Cleared skew-Cayley unitaries, tetrahedral drift, and trace-action cores",
+      label: "sec:ring-first-cayley-drift-trace-cores",
+      blocks: [
+        "ring-first-cayley-drift-trace-cores-intro",
+        "cleared-skew-cayley-unitarity",
+        "cleared-skew-cayley-unitarity-proof",
+        "tetrahedral-drift-sweedler-euler",
+        "tetrahedral-drift-sweedler-euler-proof",
+        "braided-monodromy-pressure",
+        "cleared-algebraic-ellipse-chain",
+        "cleared-algebraic-ellipse-chain-proof",
+        "weighted-trace-action-exchange",
+        "weighted-trace-action-exchange-proof",
+        "framing-scalar-full-twist-obstruction",
+        "framing-scalar-full-twist-obstruction-proof",
+      ],
+    }),
+
     section({
       title: "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
       label: "sec:qu-zadachi",
@@ -242,6 +268,26 @@ export default chapter({
         "axiom-independence",
         "categorical-hodge-star-remark",
         "poisson-hkr-connection",
+      ],
+    }),
+
+    section({
+      title: "Writhe character, framing data, the adjoint triplet, and the Plancherel spectral quartic",
+      label: "sec:writhe-character-adjoint-triplet-spectral-quartic",
+      blocks: [
+        "writhe-framing-triplet-quartic-intro",
+        "writhe-character",
+        "per-strand-framing-datum",
+        "framed-braid-levi-grading-invariant",
+        "per-strand-framing-datum-properties",
+        "twisted-koszul-and-parametric-width-pullback",
+        "twisted-koszul-and-parametric-width-pullback-proof",
+        "adjoint-triplet-two-strand-vertex",
+        "adjoint-triplet-two-strand-vertex-proof",
+        "adjoint-triplet-quadratic-extension",
+        "adjoint-triplet-quadratic-extension-proof",
+        "plancherel-quantum-dimension-and-spectral-quartic",
+        "plancherel-quantum-dimension-and-spectral-quartic-proof",
       ],
     }),
   ],

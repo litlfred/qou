@@ -1,17 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-/**
- * Coulomb radius law H, used by the conditional row binding_quartet_cell_law_h (owner tap
- * 2026-12-18 15:45Z). Axiomatised as a content-bearing Lean class with no instance. Production's
- * Coulomb cell c = q0^2 is unchanged.
- */
-export default conjecture({
-  label: "conj:coulomb-radius-law-h",
+export default definition({
+  label: "def:coulomb-radius-law-h",
+  renamedFrom: ["conj:coulomb-radius-law-h"],
   title: "Coulomb radius law H: one density, read by its second moment",
   lean: { ref: "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH" },
-  uses: ["meqou-standard-model:conj:one-nuclear-density"],
+  uses: ["prop:folded-density-radius-law"],
   tags: ["nuclear-binding", "coulomb"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card of 2027-01-01, option tapped \"A Yes, one rule (Recommended)\": a choice of the model becomes a definition, and the accuracy rows that rest on it are Selected (rule of 2026-12-10). Kind conjecture -> definition; no number changed. Its form is no longer part of the choice: `prop:folded-density-radius-law` derives it from folding with one profile. What is chosen is the packing value of the core and the value at A = 3. Bean qou-h1e0. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-density/`." },
     {
       kind: "status",
       date: "2026-12-18",

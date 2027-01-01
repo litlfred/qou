@@ -1276,7 +1276,13 @@ def main() -> int:
         wb.add_data("q0Comparison", q0_comp_block)
         wb.add_data("infiniteVolumeAndLandauBenchmarks", benchmarks)
 
-        out_path = wb.save()
+        out_path = wb.save({
+            "q0Anchor": "comparison",
+            "q0AnchorReason": (
+                "evaluates infinite-volume localization and Landau-gauge Ward-Takahashi "
+                "thresholds at both canonical proton and muon q0 pins in q0Comparison"
+            ),
+        })
         witness_obj = wb.build()
         print(f"Wrote witness to {out_path} (allPassed={witness_obj['allPassed']}, checked={checked_count})")
         print(f"  max_rel_diff = {max_rel_diff_str}, max_arb_rad = {max_arb_rad_str}")

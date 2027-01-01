@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:tl-bratteli-walk",
   lean: { ref: "qou:QOU.Core.QStepIdentities.BratteliProcess.tl_bratteli_walk_statement" },
   title: "The Temperley–Lieb Bratteli walk: weights, the Markov trace at the first step, and recurrent reversals",
-  uses: ["meqou-annexes:prop:q-step-identities"],
+  uses: ["meqou-foundations:prop:ground-ring-q-step-identities"],
   proofs: ["prf:tl-bratteli-walk"],
   cites: ["mathlib2020"],
   tags: ["temperley-lieb", "bratteli", "markov-trace", "random-walk"],

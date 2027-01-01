@@ -1041,6 +1041,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-cocasimir-refuted-deuteron.md:5 still asserts 'This algebraic refutation eliminates the co-Casimir ansatz as a universal correction factor' (a universal exclusion from one numerical evaluation at q_0 on one isotope, mislabelled 'algebraic refutation').",
         "notes": "Cold re-review (qou-vstf Batch 14): universal 'algebraic refutation eliminates ... as a universal correction factor' overclaim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "6dc9bac77146",
+          "ts": "4b9878372bb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated frobenius-cocasimir-refuted-deuteron.md:5: narrowed 'algebraic refutation eliminates ... universal correction factor' to the single-isotope deuteron numerical check (+0.173 m_e vs -4.35 m_e) and positive-sum sign obstruction."
       }
     ],
     "trap-nonspeakable": [

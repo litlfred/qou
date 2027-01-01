@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:demazure-standard-columns",
   title: "Demazure characters as sums over standard column sequences",
-  uses: ["prop:demazure-fiber-markov-trace"],
+  uses: ["meqou-foundations:prop:demazure-fiber-principal-specialisation"],
   cites: ["lakshmibai-seshadri1991", "littelmann1995", "bjorner-brenti2005"],
   lean: { ref: "qou:QOU.MassArchimedean.DemazureStandardColumns.demazure_standard_columns" },
   authorNotes: [

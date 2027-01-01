@@ -110,8 +110,8 @@ theorem qWeight5_sixth (i : Fin 5) :
   · exact q0.trans (by norm_num)
   · exact q1.trans (by norm_num)
   · exact q2.trans (by norm_num)
-  · exact q3.trans (by norm_num)
-  · exact q4.trans (by norm_num)
+  · exact q3.trans (by simp only [invOf_eq_inv]; norm_num)
+  · exact q4.trans (by simp only [invOf_eq_inv]; norm_num)
 
 /-- **The strand charge of each shape is the slot charge.** -/
 theorem stateCharge_slotSubset (s : Slot) (c : Fin 3) :

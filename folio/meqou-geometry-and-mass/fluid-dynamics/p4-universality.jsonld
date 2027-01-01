@@ -24,7 +24,7 @@
     "phase-transition",
     "renormalization"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.p4_universality",
+  "leanRef": "qou:QOU.FluidDynamics.UniversalityZeroDatum.zero_datum_not_divergent",
   "text": "p4-universality.md",
   "provenance": "authored"
 }

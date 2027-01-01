@@ -54,6 +54,7 @@ layer — no straddle.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -70,6 +71,10 @@ from substrate import codata_constants as C  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
@@ -115,22 +120,22 @@ def main() -> int:
     print("=" * 78)
     print(" Does the h-frame fix the anchor-instability?  (matched magnification)")
     print("=" * 78)
-    print(f"\n  matched exponent: u³ = {float(up**3):.4e}   h^{k} = {float(hp**k):.4e}\n")
+    print(f"\n  matched exponent: u³ = {_d(up**3):.4e}   h^{k} = {_d(hp**k):.4e}\n")
     print(f"  {'frame':>8} {'proton':>16} {'muon':>16} {'rel swing':>12}")
     print("  " + "-" * 56)
-    print(f"  {'u^3':>8} {float(cu_p):>16.6f} {float(cu_m):>16.6f} {float(sw_u):>12.4%}")
-    print(f"  {'h^'+str(k):>8} {float(ch_p):>16.6f} {float(ch_m):>16.6f} {float(sw_h):>12.4%}")
-    print(f"\n  residual R      {float(Rp):>16.6e} {float(Rm):>16.6e} {float(sw_R):>12.4%}")
-    print(f"  u³ own swing  {float(rel_swing(up**3, um**3)):.3e}"
-          f"      h^{k} own swing  {float(rel_swing(hp**k, hm**k)):.3e}")
+    print(f"  {'u^3':>8} {_d(cu_p):>16.6f} {_d(cu_m):>16.6f} {_d(sw_u):>12.4%}")
+    print(f"  {'h^'+str(k):>8} {_d(ch_p):>16.6f} {_d(ch_m):>16.6f} {_d(sw_h):>12.4%}")
+    print(f"\n  residual R      {_d(Rp):>16.6e} {_d(Rm):>16.6e} {_d(sw_R):>12.4%}")
+    print(f"  u³ own swing  {_d(rel_swing(up**3, um**3)):.3e}"
+          f"      h^{k} own swing  {_d(rel_swing(hp**k, hm**k)):.3e}")
 
     print(f"""
 {'=' * 78}
  Verdict — NO. The reframe does not fix it.
 {'=' * 78}
 
-  Both frames swing {float(sw_u):.4%}, agreeing to five significant figures, and both
-  equal the swing of R itself ({float(sw_R):.4%}). The variables' own swings are ~1e-6.
+  Both frames swing {_d(sw_u):.4%}, agreeing to five significant figures, and both
+  equal the swing of R itself ({_d(sw_R):.4%}). The variables' own swings are ~1e-6.
   The instability is in the RESIDUAL, not the coordinate, so no change of
   expansion variable can remove it.
 

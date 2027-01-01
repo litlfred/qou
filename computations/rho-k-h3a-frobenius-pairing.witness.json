@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T16:07:26.598010+00:00",
-  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T23:57:09.858848+00:00",
+  "commitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "assertions": [
     {
       "name": "frobenius_pairing_closure_at_50dps",
@@ -29,11 +29,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 111,
+  "durationMs": 8,
   "computation": "rho-k-h3a-frobenius-pairing",
   "scriptFile": "rho_k_h3a_frobenius_pairing.py",
-  "scriptHash": "90950af7f560",
-  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "scriptHash": "659772ed62b6",
+  "scriptCommitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,13 +41,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

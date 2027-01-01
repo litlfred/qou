@@ -31,11 +31,16 @@ chi_lambda_numerical at H_9 is intractable). EXPLORATORY; no fit.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import json
 import sys
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -76,7 +81,7 @@ def _read_chi(iso: str):
 
 
 def main() -> int:
-    print(f"E_0 = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}\n")
+    print(f"E_0 = {_d(E0):.4f} MeV   q₀ = {_d(q0):.6f}\n")
     print(f"{'iso':<5}{'B_perblk':<11}{'B_scalar':<11}{'AME':<9}"
           f"{'perblk%':<10}{'scalar%':<9}")
     results = {}
@@ -110,8 +115,8 @@ def main() -> int:
             "AME_MeV": ame_s, "err_perblock": mp.nstr(epb, 25),
             "err_scalar": mp.nstr(esc, 25), "n_strands": n,
         }
-        print(f"{iso:<5}{float(Bpb):<11.4f}{float(Bsc):<11.4f}{float(A):<9.4f}"
-              f"{float(epb)*100:<+10.1f}{float(esc)*100:<+9.1f}")
+        print(f"{iso:<5}{_d(Bpb):<11.4f}{_d(Bsc):<11.4f}{_d(A):<9.4f}"
+              f"{_d(epb * 100):<+10.1f}{_d(esc * 100):<+9.1f}")
 
     wb = WitnessBuilder("binding-per-block-magnitude-a3", engine="mpmath")
     wb.data["q_0"] = str(Q0)
@@ -121,7 +126,7 @@ def main() -> int:
     # The percentages are read from this run. The figures first recorded
     # (A=2 +3.6 %, T -61.7 %, 3He -55.1 %) came from convention-C Markov
     # weights; y_lambda_at is convention D since 2026-08-09 (owner ruling).
-    pct = {k: f"{float(err_pb_mp[k]) * 100:+.1f}%" for k in results}
+    pct = {k: f"{_d(err_pb_mp[k] * 100):+.1f}%" for k in results}
     wb.data["verdict"] = (
         f"per-block magnitude: d {pct['d']}, T {pct['t']}, 3He {pct['3he']} "
         "against AME. It FAILS A=3. Operator-valued blockwise |.| is NOT the "

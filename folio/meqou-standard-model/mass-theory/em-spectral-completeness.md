@@ -44,4 +44,4 @@ $$
 
 The identification of $V_-$ with the unit object, and the integer-power Hecke
 normalisation, are discussed in
-[the singlet remark](#rem:em-spectral-singlet-unit-object).
+[the singlet remark](#meqou-geometry-and-mass:rem:two-strand-singlet-unit-trace).

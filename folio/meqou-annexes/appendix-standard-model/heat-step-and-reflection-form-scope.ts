@@ -4,7 +4,7 @@ export default remark({
   label: "rem:heat-step-and-reflection-form-scope",
   title: "Heat steps, the one-loop sign and a three-channel positive form: what they do not show",
   lean: { ref: "qou:QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3.qLaplacian_heat_step_monotone_and_casimir_screening" },
-  uses: ["prop:exact-two-loop-qcd-upward-compression", "conj:os-reflection-positivity-from-reeb", "prop:thermal-reflection-positivity-haar"],
+  uses: ["prop:exact-two-loop-qcd-upward-compression", "conj:os-reflection-positivity-from-reeb", "meqou-geometry-and-mass:prop:haar-state-thermal-reflection-positivity"],
   cites: ["gross-wilczek1973", "politzer1973", "nielsen1981", "hughes1980", "hughes1981"],
   tags: ["standard-model", "asymptotic-freedom", "heat-kernel", "reflection-positivity", "scope"],
   authorNotes: [

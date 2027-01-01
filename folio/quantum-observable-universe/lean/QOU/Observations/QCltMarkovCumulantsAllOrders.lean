@@ -511,7 +511,7 @@ open QOU.HeckeTemperleyLieb.TLCable QOU.Observations.QCltMarkovSecondMoment
 open QOU.Observations.QCltMarkovShift QOU.Observations.QCltMarkovGapFactor
 open QOU.Observations.QCltMarkovCumulants QOU.Observations.QCltMarkovCumulantsGeneral
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- The joint-moment functional of level `N`: `M(i₁ ⋯ i_k) = τ_N(X_{i₁} ⋯ X_{i_k})`. -/
 noncomputable def M (N : ℕ) (l : List (Fin N)) : K := T.τ N ((l.map (X (δ := δ) ε)).prod)
@@ -767,15 +767,57 @@ theorem mom_rec (n r : ℕ) : mom T n (r + 1)
   push_cast
   ring
 
+end Tower
+
 section Clt
 
-variable [LinearOrder K] [IsStrictOrderedRing K]
+open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
+open QOU.HeckeTemperleyLieb.TLCable QOU.Observations.QCltMarkovSecondMoment
+open QOU.Observations.QCltMarkovShift QOU.Observations.QCltMarkovGapFactor
+open QOU.Observations.QCltMarkovCumulants QOU.Observations.QCltMarkovCumulantsGeneral
+open AlgebraTowerColimit QOU.Core.CutLimit QOU.Core.QGaussianMoments
+open QOU.Core.CumulantGaussianLimit QOU.Observations.QCltCut
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [DenselyOrdered K]
+  [Algebra ℚ K] {δ ε : K} (T : MarkovTower δ ε)
+
+/-- Relative-rate convergence for `a n * Ring.inverse (b n)` over an ordered commutative ring
+when every `b n` (`n ≥ 1`) is a positive unit. -/
+private theorem convergesTo_mul_inv_of_rate [Archimedean K] {a b : ℕ → K} {L C : K}
+    (hb_pos : ∀ n : ℕ, 1 ≤ n → 0 < b n)
+    (hb_unit : ∀ n : ℕ, 1 ≤ n → IsUnit (b n))
+    (h : ∀ n : ℕ, 1 ≤ n → (n : K) * |a n - L * b n| ≤ C * b n) :
+    ConvergesTo (fun n => a n * Ring.inverse (b n)) L := by
+  refine convergesTo_of_mul_rate (C := 2 * |C| + |a 0 * Ring.inverse (b 0) - L|) fun n => ?_
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · rw [Nat.cast_zero, zero_add, one_mul]
+    linarith [abs_nonneg C]
+  · have hn1 : (1 : K) ≤ n := by exact_mod_cast hn
+    have hbn : 0 < b n := hb_pos n hn
+    have hmul : (a n * Ring.inverse (b n) - L) * b n = a n - L * b n := by
+      have hbu : Ring.inverse (b n) * b n = 1 := Ring.inverse_mul_cancel _ (hb_unit n hn)
+      linear_combination a n * hbu
+    have habs : |a n * Ring.inverse (b n) - L| * b n = |a n - L * b n| := by
+      calc |a n * Ring.inverse (b n) - L| * b n
+          = |a n * Ring.inverse (b n) - L| * |b n| := by rw [abs_of_pos hbn]
+        _ = |(a n * Ring.inverse (b n) - L) * b n| := (abs_mul _ _).symm
+        _ = |a n - L * b n| := by rw [hmul]
+    have h1 : (n : K) * |a n * Ring.inverse (b n) - L| ≤ |C| := by
+      refine le_of_mul_le_mul_right ?_ hbn
+      calc (n : K) * |a n * Ring.inverse (b n) - L| * b n
+          = (n : K) * (|a n * Ring.inverse (b n) - L| * b n) := by ring
+        _ = (n : K) * |a n - L * b n| := by rw [habs]
+        _ ≤ C * b n := h n hn
+        _ ≤ |C| * b n := mul_le_mul_of_nonneg_right (le_abs_self C) hbn.le
+    have h2 : |a n * Ring.inverse (b n) - L| ≤ (n : K) * |a n * Ring.inverse (b n) - L| :=
+      le_mul_of_one_le_left (abs_nonneg _) hn1
+    linarith [abs_nonneg (a 0 * Ring.inverse (b 0) - L)]
 
 /-- **Central limit theorem for the Markov trace.** The normalised even moments of
 the centred generator sum converge to the moments of a Gaussian of variance
 `δε − ε²`. -/
 theorem mom_convergesTo_gaussian [Archimedean K] (k : ℕ) :
-    ConvergesTo (fun n => mom T n (2 * k) / (n : K) ^ k)
+    ConvergesTo (fun n => mom T n (2 * k) * Ring.inverse ((n : K) ^ k))
       ((δ * ε - ε ^ 2) ^ k * (((qGaussMoment (2 * k)).eval 1 : ℤ) : K)) := by
   obtain ⟨C, -, h⟩ := grows_error (κ := fun n => kap (mom T n)) (v := δ * ε - ε ^ 2)
     (mom_zero T) (mom_rec T)
@@ -784,8 +826,13 @@ theorem mom_convergesTo_gaussian [Archimedean K] (k : ℕ) :
     (fun r => by
       obtain ⟨c, d, h⟩ := kap_affine T r
       exact grows_of_eventually_affine r c d fun n hn => h n (by omega)) k
-  refine convergesTo_div_of_rate (C := C)
-    (fun n hn => pow_pos (Nat.cast_pos.mpr hn) k) fun n hn => ?_
+  refine convergesTo_mul_inv_of_rate (C := C)
+    (fun n hn => pow_pos (Nat.cast_pos.mpr hn) k)
+    (fun n hn => by
+      have hq : IsUnit (n : ℚ) := isUnit_iff_ne_zero.mpr (by exact_mod_cast (show n ≠ 0 by omega))
+      have hnu : IsUnit (n : K) := by simpa only [map_natCast] using hq.map (algebraMap ℚ K)
+      exact hnu.pow k)
+    fun n hn => ?_
   have := h n hn
   rwa [abs_mul, Nat.abs_cast] at this
 
@@ -807,8 +854,6 @@ noncomputable def markovClassicalClt [Archimedean K] (hv : δ * ε - ε ^ 2 ≠ 
     exact mom_convergesTo_gaussian T k
 
 end Clt
-
-end Tower
 
 
 end QOU.Observations.QCltMarkovCumulantsAllOrders

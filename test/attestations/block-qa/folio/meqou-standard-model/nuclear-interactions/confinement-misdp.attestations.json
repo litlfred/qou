@@ -495,6 +495,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: confinement-misdp.md:10 still asserts 'Solve this Mixed-Integer Semidefinite Program (MISDP) via continuous SDP relaxation combined with branch-and-cut. This strictly matches the confinement framework at every level of the hierarchy.' with no live producer or witness."
+      },
+      {
+        "field_hash": {
+          "md": "e3c7d8ab4114",
+          "ts": "f5eb0998ef9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated confinement-misdp.md:10: removed unbacked claim that MISDP strictly matches every level of the hierarchy and noted no solver is yet wired."
       }
     ],
     "trap-nonspeakable": [

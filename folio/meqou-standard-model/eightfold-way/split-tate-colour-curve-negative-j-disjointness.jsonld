@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Real split-nome Tate curves and the colour spectral curve are disjoint from every negative rational $j$-invariant",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+    "papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants",
     "papers/meqou-standard-model/blocks/prop-color-su3-from-g2"
   ],
   "proofs": [

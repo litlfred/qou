@@ -1,6 +1,6 @@
 **What survives when continuum projection is withheld**
 
-Projecting sequences to $\mathbb{R}$ through the standard-part map examined in [hyperreal limit transfer](#thm:hyperreal-limit-transfer) collapses every finite nonzero scale onto a single Archimedean class of Conway order zero and discards the rate at which rational approximations tighten. Keeping the pre-limit structure inside Laurent polynomials and resource-graded rational cuts \cite{lawvere1973,conway1976} preserves three invariants that continuum projection erases: simultaneous pole and infinitesimal jet grades on the Pachner pentagon, morphism obstructions between torus-knot and hyperbolic-knot complexity classes, and exact integer Galois norms of Kashaev invariants.
+Projecting sequences to $\mathbb{R}$ through the standard-part map examined in [hyperreal limit transfer](#meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer) collapses every finite nonzero scale onto a single Archimedean class of Conway order zero and discards the rate at which rational approximations tighten. Keeping the pre-limit structure inside Laurent polynomials and resource-graded rational cuts \cite{lawvere1973,conway1976} preserves three invariants that continuum projection erases: simultaneous pole and infinitesimal jet grades on the Pachner pentagon, morphism obstructions between torus-knot and hyperbolic-knot complexity classes, and exact integer Galois norms of Kashaev invariants.
 
 *Let $R$ be a commutative ring. Then:*
 
@@ -26,7 +26,7 @@ $$
 
 **Constructive cross-stage soundness and exponential Catalan cuts**
 
-Cross-stage soundness $l_M \le u_N$ requires neither real limits nor non-constructive completeness: setting $K = \max(M, N)$ gives $l_M \le l_K$ by monotonicity of $l$, $l_K \le u_K$ by Lawvere's evaluation axiom inside stage $K$, and $u_K \le u_N$ by antitonicity of $u$. Applying this construction to the $X = 1/16$ Catalan series of [the Huygens–Abel–Catalan period bridge](#meqou-standard-model:thm:huygens-abel-catalan-period-bridge) produces rational staged cuts ($d_N = 1$ at every stage) for both $\pi$ and $\mathrm{Vol}(4_1)$ whose brackets tighten as $O(4^{-N})$: by stage $N = 133$ ($134$ Catalan summands), the certified rational interval width drops below $10^{-80}$, whereas Kashaev's root-of-unity sum with $O(N^{-1}\ln N)$ remainder requires $N$ of order $10^{80}$ to reach comparable resolution \cite{bettin-drappeau2019}.
+Cross-stage soundness $l_M \le u_N$ requires neither real limits nor non-constructive completeness: setting $K = \max(M, N)$ gives $l_M \le l_K$ by monotonicity of $l$, $l_K \le u_K$ by Lawvere's evaluation axiom inside stage $K$, and $u_K \le u_N$ by antitonicity of $u$. Applying this construction to the $X = 1/16$ Catalan series of [the Huygens–Abel–Catalan period bridge](#meqou-geometry-and-mass:thm:abel-catalan-ballot-period-bridge) produces rational staged cuts ($d_N = 1$ at every stage) for both $\pi$ and $\mathrm{Vol}(4_1)$ whose brackets tighten as $O(4^{-N})$: by stage $N = 133$ ($134$ Catalan summands), the certified rational interval width drops below $10^{-80}$, whereas Kashaev's root-of-unity sum with $O(N^{-1}\ln N)$ remainder requires $N$ of order $10^{80}$ to reach comparable resolution \cite{bettin-drappeau2019}.
 
 **Why no linear-distortion morphism connects $W_0$ to $W_2$**
 

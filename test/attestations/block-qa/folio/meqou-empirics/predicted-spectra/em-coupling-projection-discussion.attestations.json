@@ -389,6 +389,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-projection-discussion.md:8 still retains the padded denial triple 'no contour integrals, no factors of 2 pi i, and no renormalisation-group running are required.'"
+      },
+      {
+        "field_hash": {
+          "md": "4ad789c3fd6a",
+          "ts": "e2d503801923"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Replaced the padded denial triple ('no contour integrals, no factors of 2 pi i, and no renormalisation-group running') with concise algebraic phrasing."
       }
     ],
     "trap-closing-aphorism": [
@@ -508,6 +522,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/em-coupling-projection-discussion.md:6,58 still retains the stacked-modifier sentences 'The Bring-supported quantum observable universe has a forced force-carrier sector...' and 'structurally outside the pre-archimedean aether ring...'."
+      },
+      {
+        "field_hash": {
+          "md": "4ad789c3fd6a",
+          "ts": "e2d503801923"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Unpacked the stacked-modifier sentences on lines 6 and 57 into direct clause phrasing."
       }
     ]
   }

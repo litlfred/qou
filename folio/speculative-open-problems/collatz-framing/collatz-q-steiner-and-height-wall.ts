@@ -18,7 +18,7 @@ export default remark({
   uses: [
     "conj:q-collatz",
     "rem:collatz-eisenstein-backward-tree",
-    "meqou-annexes:prop:balanced-holonomy-exclusion",
+    "meqou-foundations:prop:q-affine-balanced-holonomy",
   ],
   cites: ["lagarias2010"],
   tags: ["collatz", "cycle-classification", "steiner-cycles", "archimedean-height", "rung-1a"],

@@ -62,7 +62,7 @@ no fitted parameter besides $\alpha$.*
 and $(1^n)$, through $\Phi_2$ and $\Phi_3$, together with the Markov-trace
 readout $\Phi_1$. For $n = 3$ the extremal blocks $(3)$, $(2,1)$, $(1^3)$ are
 all the Wedderburn blocks of $H_3(q)$
-([three-parameter decomposition](#prop:three-parameters-wedderburn)).
+([three-parameter decomposition](#meqou-foundations:prop:hecke-three-strand-wedderburn)).
 For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them: $(n-2, 2)$ and $(n-2, 1, 1)$ are further
 partitions of $n$, hence further blocks of the split semisimple $H_n(q)$ at
 generic $q$ \cite[Ch. 7–8]{geckpfeiffer2000}.*

@@ -64,8 +64,10 @@ theorem wtrace_eq_qtr (x : Hecke K q q⁻¹ m) :
   rw [JimboGL.jimboTrace_apply, wtraceW_apply, h2] at h
   rw [h, wtrace_apply]
   refine Finset.sum_congr rfl fun ν _ => ?_
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq (sq_add_one_ne_zero q hq2),
-    wenzlWeight, h2, add_comm (q ^ 2) 1]
+  have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq.isUnit
+    (sq_add_one_ne_zero q hq2).isUnit ν.1
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
+  rw [hbr, wenzlWeight, h2, add_comm (q ^ 2) 1]
 
 /-- The `ν`-component of the Markov trace, `W_ν · χ_ν(x)`. -/
 noncomputable def wtraceSummand (ν : {ν : YoungDiagram // ν.cells.card = m + 1})
@@ -82,8 +84,13 @@ theorem wtraceSummand_one_ne_zero_iff [CharZero K]
     wtraceSummand q hq hq2 m ν 1 ≠ 0 ↔ ν.1.colLen 0 ≤ 2 := by
   have : (Fintype.card (StandardYoungTableau ν.1) : K) ≠ 0 :=
     Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-  rw [wtraceSummand, map_one, Ne, mul_eq_zero, not_or,
-    ocneanuWeight_conventionD_eq_zero_iff q hq (sq_add_one_ne_zero q hq2) (sq_zpow_ne_one q hq2)]
+  have hiff := ocneanuWeight_conventionD_eq_zero_iff q hq.isUnit
+    (sq_add_one_ne_zero q hq2).isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact sq_zpow_ne_one q hq2 k hk)
+    (fun i hi => (sub_ne_zero.mpr (by
+      intro hc; rw [← pow_mul] at hc; exact hq2 (2 * i) (by omega) hc.symm)).isUnit) ν.1
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hiff
+  rw [wtraceSummand, map_one, Ne, mul_eq_zero, not_or, hiff]
   simp [this]
 
 /-! ### Spanning -/

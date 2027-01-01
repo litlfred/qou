@@ -668,6 +668,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/models-of-qous/archimedean-encounter-intro.md:3 still states 'Geometry and algebra independently force a unique outcome for the encounter', 'the Slater uniqueness condition ... ensures the selection problem has a single feasible interior point', and 'These two rigidities are equivalent' (Slater's condition guarantees strict feasibility/strong duality, not uniqueness)."
+      },
+      {
+        "field_hash": {
+          "md": "faee57813be3",
+          "ts": "7efbdb708ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Corrected Slater's condition from false 'uniqueness / single feasible interior point' to strict feasibility and strong duality, and scoped Mostow rigidity and the pairing honestly."
       }
     ],
     "trap-nonspeakable": [

@@ -162,6 +162,23 @@
         "reviewed_at": "2026-12-22T15:53:39.762Z",
         "reviewed_sha": "26055128f4d0f9432a828057173211f101ea15d6",
         "notes": "Re-review after ring-first restatement: statement and Step 5 narrative match hook1/hook2_specht_equiv; exterior_square_borromean_S10 discharges the unit and Specht-simplicity hypotheses over C."
+      },
+      {
+        "field_hash": {
+          "md": "d84c9d94877d",
+          "ts": "854c62ee2386",
+          "lean": "6592efc8a5f8",
+          "lean_statement": "31be83cf666c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.MassTheory.ExteriorSquareSpecht.exterior_square_borromean_S10: under the S_10 factor-permutation action on V_nat = C^{10}, Lambda^2 V_nat of dimension 45 splits into two S_10-irreducible subspaces of dimensions 9 and 36.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "milnor-amalgamated-flow": [

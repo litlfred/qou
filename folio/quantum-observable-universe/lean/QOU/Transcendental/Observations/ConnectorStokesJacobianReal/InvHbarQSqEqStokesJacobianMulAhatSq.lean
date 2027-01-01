@@ -19,7 +19,7 @@ theorem inv_hbarQ_sq_eq_stokesJacobian_mul_Ahat_sq {q : ℝ} (hq : 1 < q) :
   have hl : Real.log q ≠ 0 := (Real.log_pos hq).ne'
   have h := inv_one_sub_exp_neg_sq_eq hl
   rw [Real.exp_neg, Real.exp_log hq0] at h
-  simp only [hbarQ, hbarQAlg_eq_one_sub_div]
+  simp only [hbarQ, hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv', ← one_div]
   unfold stokesJacobian
   rw [one_div q, h]
 

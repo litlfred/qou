@@ -37,6 +37,20 @@
         "reviewed_at": "2026-12-18T17:18:33.863534Z",
         "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
         "evidence": "cyclotomic-l-value-decomposition-proof.md:24 Inversion paragraph claims only sufficiency of F_{K,n} (Gauss sums in Q(zeta_K,zeta_{K-1})=Q(zeta_{K(K-1)}), |G|^2=K, 1/(K-1), K^{1-n}-1 nonzero) and that Q(zeta_K) fails in general; both counterexamples check (quartic mod 5: coefficient i/G(chi) not in Q(zeta_5) by Galois probe; K=3,n=2: eps/G=1/sqrt3). Formulas verified K=3,5,7,11, n=2..5, 40 dps. Lean twisted_char_sum_eq_inv_mul_gaussSum compiles, axioms propext/Classical.choice/Quot.sound; analytic step tracked by open bean qou-u7cl (status todo)."
+      },
+      {
+        "field_hash": {
+          "md": "a4de1fb4eb11",
+          "ts": "ee40ce2ce503"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

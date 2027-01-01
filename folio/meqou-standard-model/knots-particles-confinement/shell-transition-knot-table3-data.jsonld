@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Spin-orbit intruder states $2(N+1)$ generating the higher magic closures $28, 50, 82, 126$",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-shell-transition-knot"
+    "papers/meqou-standard-model/blocks/prop-shell-transition-knot"
   ],
   "tags": [
     "extracted-table"

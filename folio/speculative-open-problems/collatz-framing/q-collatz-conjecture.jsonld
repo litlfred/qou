@@ -18,8 +18,8 @@
     "papers/speculative-open-problems/blocks/rem-collatz-substrate-and-kummer-clearance",
     "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
     "papers/meqou-foundations/blocks/def-reeb-bundle",
-    "papers/meqou-annexes/blocks/prop-q-syracuse-lift",
-    "papers/meqou-annexes/blocks/prop-balanced-holonomy-exclusion",
+    "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift",
+    "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy",
     "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
   ],
   "cites": [

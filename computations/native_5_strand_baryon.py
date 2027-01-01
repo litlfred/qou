@@ -260,7 +260,6 @@ def raw_trM_w5_at_q0():
     the destabilization relation to B_3 does not hold.
     """
     try:
-        import numpy as np  # noqa: F401
         from wedderburn_jones_markov import y_lambda_at  # noqa: E402
         from hoefsmit_mpmath import (BlockCacheMP,  # noqa: E402
                                      chi_lambda_of_word_sparse_mp,

@@ -21,14 +21,22 @@ theorem stokesJacobian_sub_hbar_bounds {x : ℝ} (hx : 0 < x) :
       (x ≤ 1 / 2 → Real.exp x / x ^ 2 - 1 / (1 - Real.exp (-x)) ^ 2 ≤ 1 / 12 + x / 4) := by
   have remainder_nonneg : 0 ≤ Real.exp x - 1 - taylor4 x := by
     have h := Real.sum_le_exp_of_nonneg hx.le 5
-    simp [Finset.sum_range_succ, Nat.factorial, taylor4] at h ⊢
+    simp [Finset.sum_range_succ, Nat.factorial, taylor4, Ring.inverse_eq_inv'] at h ⊢
     linarith
-  have remainder_le : x ≤ 1 / 2 → Real.exp x - 1 - taylor4 x ≤ x ^ 5 / 100 := by
+  have remainder_le : 2 * x ≤ 1 → 100 * (Real.exp x - 1 - taylor4 x) ≤ x ^ 5 := by
     intro hx2
     have h := Real.exp_bound' hx.le (by linarith : x ≤ 1) (n := 5) (by norm_num)
-    simp [Finset.sum_range_succ, Nat.factorial, taylor4] at h ⊢
+    simp [Finset.sum_range_succ, Nat.factorial, taylor4, Ring.inverse_eq_inv'] at h ⊢
     nlinarith [pow_nonneg hx.le 5]
-  have h := stokesJacobian_sub_hbar_bounds_alg (E := Real.exp x) hx remainder_nonneg remainder_le
-  rwa [← Real.exp_neg] at h
+  have hE1 : Real.exp x - 1 ≠ 0 := by linarith [Real.one_lt_exp_iff.mpr hx]
+  have h := stokesJacobian_sub_hbar_bounds_alg (E := Real.exp x) hx
+    (isUnit_iff_ne_zero.mpr (by norm_num))
+    (isUnit_iff_ne_zero.mpr (by norm_num))
+    (isUnit_iff_ne_zero.mpr (Real.exp_pos x).ne')
+    (isUnit_iff_ne_zero.mpr hE1)
+    (isUnit_iff_ne_zero.mpr hx.ne')
+    remainder_nonneg remainder_le
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv, one_div, ← Real.exp_neg] at h
+  exact ⟨by simpa [one_div] using h.1, fun hx2 => by simpa [one_div] using h.2 (by linarith)⟩
 
 end QOU.Observations.ConnectorStokesJacobian

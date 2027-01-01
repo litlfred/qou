@@ -125,7 +125,7 @@ def main() -> int:
     print(f"\n  7²_1 braid word (B_3): {braid}")
     print(f"  (length {len(braid)} crossings)")
     print(f"\n  q_0 (50 dps) = {q_str}")
-    print(f"  m_e = {float(M_E_MEV):.10f} MeV")
+    print(f"  m_e = {mp.nstr(mp.mpf(str(M_E_MEV)), 12)} MeV")
 
     # Markov trace under both conventions — mpf at 50 dps (L1 floor)
     print(f"\n[1/3] Markov trace under Wenzl Jones-Markov convention "

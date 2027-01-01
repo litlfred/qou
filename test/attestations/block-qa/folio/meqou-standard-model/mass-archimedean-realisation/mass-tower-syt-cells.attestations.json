@@ -669,6 +669,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: mass-tower-syt-cells.md:35,93,107,112 retains unbacked universal phrasing ('is accordingly cell-indexed', 'is justified universally') and telegraphic headings ('Descent structure visible.', 'Multi-level sum structural.')."
+      },
+      {
+        "field_hash": {
+          "md": "c2731bf3b5d7",
+          "ts": "e376dcc1ee35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced unbacked universal phrasing ('is accordingly cell-indexed', 'is justified universally', 'this is automatic'), telegraphic headings, and spaced em-dashes."
       }
     ],
     "trap-nonspeakable": [
@@ -703,6 +717,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: mass-tower-syt-cells.md:6,60 retains broken space-containing markdown link anchors ('(#sim:descent-rate-canonical evaluation)')."
+      },
+      {
+        "field_hash": {
+          "md": "c2731bf3b5d7",
+          "ts": "e376dcc1ee35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Fixed both broken space-containing sweep-damaged markdown anchors '(#sim:descent-rate-canonical evaluation)' -> '(#sim:descent-rate-probe)'."
       }
     ]
   }

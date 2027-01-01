@@ -4,58 +4,13 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
-# Chiral Matter Anomaly Exhaustion and Standard Model Uniqueness Bridge
+# Generic-`r_V` Chiral Anomaly Cancellation Branches, Sterile `ν^c` Neutrality, and `U(1)_{(B-L)_{r_V}}`
 
-First-principles Stage-`T2` (`[CommRing R]` and `[LinearOrder R] [IsStrictOrderedRing R]`)
-exhaustion of the chiral fermion hypercharge assignment, sterile right-handed neutrino
-neutrality, unique `U(1)_{B-L}` extension, 4D pure-hypercharge anomaly selection, and
-three-generation exclusion laws — proved FIRST for arbitrary QOU color rank `r_V`, and
-then specialized to the visible sector `r_V = 3` (alongside `r_V = 5` and the dark QOU
-sector `r_V = 7`).
-
-## Structure
-1. **§1 Generic-`r_V` 5-Field Chiral Anomaly Exhaustion:**
-   For `Q(r_V, 2, y_Q)`, `u^c(r_V-bar, 1, y_u)`, `d^c(r_V-bar, 1, y_d)`,
-   `L(1, 2, y_L)`, `e^c(1, 1, y_e)`, the linear anomaly constraints force
-   `y_d = -2 y_Q - y_u`, `y_L = -r_V y_Q`, and `y_e = 2 r_V y_Q`, and the cubic
-   `U(1)_Y^3` trace factors identically for every color rank `r_V` as:
-     `-6 * r_V * y_Q * (y_u + (r_V + 1) * y_Q) * (y_u - (r_V - 1) * y_Q) = 0`.
-   Over any ordered strict ring with `r_V > 0`, this exhausts all solutions into ONLY:
-   (a) the vector-like trivial-lepton branch `y_Q = 0`, or
-   (b) the UNIQUE QOU chiral hypercharge assignment `Q_u = (r_V + 1)/(2 r_V)`,
-       `Q_d = -(r_V - 1)/(2 r_V)` (up to `u^c ↔ d^c` relabeling).
-   Witten `SU(2)_L` global anomaly cancellation (`r_V + 1` even) and integer-charge
-   color-singlet baryons both independently lock `r_V` to be odd (`r_V = 3, 5, 7, ...`).
-2. **§2 Generic-`r_V` 6-Field Extension (`+ ν^c`) & `U(1)_{(B-L)_{r_V}}` Uniqueness:**
-   Adding a gauge singlet `ν^c(1, 1, y_ν)` yields the universal factorization
-     `-6 * r_V * y_Q * (y_u + (1 - r_V) * y_Q + y_ν) * (y_u + (1 + r_V) * y_Q - y_ν) = 0`.
-   Dirac Yukawa invariance (`y_L + y_H + y_ν = 0` with `y_H = r_V * y_Q`) uniquely locks
-   `y_ν = 0`. Any flavor-universal Higgs-neutral anomaly-free extra `U(1)_X` is uniquely
-   locked to `(1, -1, -1, -r_V, r_V, r_V) * x_Q` (exact `r_V * (B - L)_{r_V}`), cancels
-   all six pure and mixed (`Y^2 X`, `Y X^2`) anomalies identically for every `r_V`, and
-   strictly requires `ν^c` (`x_Q = 0` in the 5-field theory).
-3. **§3 4D Higher-Power Anomaly Selection & `N_g = 3` Exhaustion:**
-   The odd hypercharge power sum `C_r(r_V)` satisfies `C_1(r_V) = 0`, `C_3(r_V) = 0`,
-   and `C_5(r_V) = 20 * r_V^3 * (r_V - 1) * (r_V + 1) > 0` for all `r_V > 1`
-   (`C_5(3) = 4320`), selecting `D = 4`. Adding `k` sequential heavy-quark generations
-   multiplies the gluon-fusion amplitude coherently by `1 + 2 k`, giving exact cross-section
-   enhancement `(1 + 2 k)^2` (`9` for `k = 1`, `25` for `k = 2`), alongside the Bring
-   genus-4 Euler-characteristic budget `1 + 2 + 3 = 6 < 10 = 1 + 2 + 3 + 4`.
-4. **§4 Zero-Global-Typeclass Tier-2 Empirical Quarantine & Constructive Non-Vacuity:**
-   Quarantines LEP `Z`-width (`N_ν`) and LHC Higgs `ggF` (`μ_{ggF}`) measurements in a
-   plain record with zero global typeclasses and provides explicit `ℤ` witnesses.
-
-## Literature
-- C. Q. Geng and R. E. Marshak, *Uniqueness of quark and lepton representations in the
-  standard model from the anomalies viewpoint*, Phys. Rev. D **39**, 693 (1989).
-- J. A. Minahan, P. Ramond, and R. C. Warner, *Comment on anomaly cancellation in the
-  standard model*, Phys. Rev. D **41**, 715 (1990).
-- S. Weinberg, *The Quantum Theory of Fields, Vol. II* (Ch. 22), Cambridge Univ. Press (1996).
-- D. B. Costa, B. A. Dobrescu, and P. J. Fox, *General Solution to the U(1) Anomaly
-  Equations*, Phys. Rev. Lett. **123**, 151601 (2019), arXiv:1905.13729.
-- ALEPH, DELPHI, L3, OPAL, SLD, LEP EWWG, Phys. Rep. **427**, 257 (2006).
-- P. Janot and S. Jadach, Phys. Lett. B **803**, 135319 (2020), arXiv:1912.02067.
-- S. Navas et al. (Particle Data Group), Phys. Rev. D **110**, 030001 (2024).
+Pure algebraic (`[CommRing R]` and `[LinearOrder R] [IsStrictOrderedRing R]`) solutions of the
+five- and six-field chiral anomaly polynomial equations for arbitrary colour rank `r_V`,
+together with sterile right-handed neutrino neutrality under Dirac Yukawa invariance, the
+Higgs-neutral flavour-universal `U(1)_{(B-L)_{r_V}}` extension, the `C_1 = C_3 = 0, C_5 > 0`
+power-sum identities, and the coherent heavy-quark factor `(1 + 2k)^2`.
 -/
 
 namespace QOU.StandardModel.ChiralMatterAnomalyExhaustion
@@ -545,6 +500,103 @@ theorem chiral_matter_anomaly_exhaustion_capstone
     (four_d_hypercharge_power_sum_identities r_V).2.1,
     (four_d_hypercharge_power_sum_identities r_V).2.2,
     (ggH_enhancement_values (R := R)).2.1⟩
+
+/-- **Bundled Monograph Package (Generic-`r_V` Chiral Anomaly Cancellation & `U(1)_{(B-L)_{r_V}}`):**
+Packages the seven algebraic laws of `thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness`
+(omitting the `6 < 10` reading, which sits outside the theorem). -/
+theorem chiral_matter_anomaly_exhaustion_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (r_V y_Q y_u y_d y_L y_e y_ν k_gen : R)
+    (hr_gt1 : (1 : R) < r_V) (hk_ge1 : (1 : R) ≤ k_gen) (r_nat : ℕ) :
+    ((suRvCubicAnomaly : R) = 0
+      ∧ u1CubicAnomaly5 r_V y_Q y_u (-2 * y_Q - y_u) (-r_V * y_Q) (2 * r_V * y_Q)
+          = -(6 : R) * r_V * y_Q * (y_u + (r_V + 1) * y_Q) * (y_u - (r_V - 1) * y_Q)
+      ∧ ((suRvSqU1Anomaly y_Q y_u y_d = 0
+          ∧ su2SqU1Anomaly r_V y_Q y_L = 0
+          ∧ gravSqU1Anomaly5 r_V y_Q y_u y_d y_L y_e = 0
+          ∧ u1CubicAnomaly5 r_V y_Q y_u y_d y_L y_e = 0)
+        ↔ ((y_Q = 0 ∧ y_L = 0 ∧ y_e = 0 ∧ y_d = -y_u)
+          ∨ (y_u = -(r_V + 1) * y_Q ∧ y_d = (r_V - 1) * y_Q
+              ∧ y_L = -r_V * y_Q ∧ y_e = 2 * r_V * y_Q)
+          ∨ (y_u = (r_V - 1) * y_Q ∧ y_d = -(r_V + 1) * y_Q
+              ∧ y_L = -r_V * y_Q ∧ y_e = 2 * r_V * y_Q))))
+    ∧ ((2 * r_V * y_Q = 1 → y_u = -(r_V + 1) * y_Q → y_d = (r_V - 1) * y_Q
+          → y_L = -r_V * y_Q → y_e = 2 * r_V * y_Q →
+          2 * r_V * (-y_u) = r_V + 1 ∧ 2 * r_V * (-y_d) = -(r_V - 1)
+            ∧ 2 * r_V * ((-y_u) - (-y_d)) = 2 * r_V ∧ 2 * y_L = -1 ∧ y_e = 1)
+      ∧ (∀ k : R, 2 * (2 * k + 1) * y_Q = 1 → y_u = -((2 * k + 1) + 1) * y_Q
+          → y_d = ((2 * k + 1) - 1) * y_Q →
+          2 * (2 * k + 1) * ((k + 1) * (-y_u) + k * (-y_d)) = 2 * (2 * k + 1)
+            ∧ 2 * (2 * k + 1) * (k * (-y_u) + (k + 1) * (-y_d)) = 0)
+      ∧ (u1CubicAnomaly5 (3 : R) y_Q y_u (-2 * y_Q - y_u) (-3 * y_Q) (6 * y_Q)
+            = -(18 : R) * y_Q * (y_u + 4 * y_Q) * (y_u - 2 * y_Q)
+          ∧ u1CubicAnomaly5 (5 : R) y_Q y_u (-2 * y_Q - y_u) (-5 * y_Q) (10 * y_Q)
+            = -(30 : R) * y_Q * (y_u + 6 * y_Q) * (y_u - 4 * y_Q)
+          ∧ u1CubicAnomaly5 (7 : R) y_Q y_u (-2 * y_Q - y_u) (-7 * y_Q) (14 * y_Q)
+            = -(42 : R) * y_Q * (y_u + 8 * y_Q) * (y_u - 6 * y_Q))
+      ∧ (Even (r_nat + 1) ↔ Odd r_nat))
+    ∧ (u1CubicAnomaly6 r_V y_Q y_u (-2 * y_Q - y_u) (-r_V * y_Q) (2 * r_V * y_Q - y_ν) y_ν
+          = -(6 : R) * r_V * y_Q * (y_u + (1 - r_V) * y_Q + y_ν)
+              * (y_u + (1 + r_V) * y_Q - y_ν)
+      ∧ (∀ y_H : R, su2SqU1Anomaly r_V y_Q y_L = 0 → y_H = r_V * y_Q
+          → y_L + y_H + y_ν = 0 → y_ν = 0))
+    ∧ ((∀ x_Q x_u x_d x_L x_e x_ν : R,
+          x_u = -x_Q → x_d = -x_Q → x_e = -x_L → x_ν = -x_L
+          → su2SqU1Anomaly r_V x_Q x_L = 0 →
+          (x_L = -r_V * x_Q ∧ x_e = r_V * x_Q ∧ x_ν = r_V * x_Q)
+            ∧ suRvSqU1Anomaly x_Q x_u x_d = 0
+            ∧ gravSqU1Anomaly6 r_V x_Q x_u x_d x_L x_e x_ν = 0
+            ∧ u1CubicAnomaly6 r_V x_Q x_u x_d x_L x_e x_ν = 0
+            ∧ mixedY2XAnomaly6 r_V y_Q (-(r_V + 1) * y_Q) ((r_V - 1) * y_Q)
+                (-r_V * y_Q) (2 * r_V * y_Q) 0 x_Q x_u x_d x_L x_e x_ν = 0
+            ∧ mixedYX2Anomaly6 r_V y_Q (-(r_V + 1) * y_Q) ((r_V - 1) * y_Q)
+                (-r_V * y_Q) (2 * r_V * y_Q) 0 x_Q x_u x_d x_L x_e x_ν = 0)
+      ∧ (∀ x_Q x_u x_d x_L x_e : R,
+          x_u = -x_Q → x_d = -x_Q → x_e = -x_L
+          → su2SqU1Anomaly r_V x_Q x_L = 0
+          → gravSqU1Anomaly5 r_V x_Q x_u x_d x_L x_e = 0 → x_Q = 0))
+    ∧ (chiralHyperchargePowerSum r_V 1 = 0
+      ∧ chiralHyperchargePowerSum r_V 3 = 0
+      ∧ chiralHyperchargePowerSum r_V 5 = 20 * r_V ^ 3 * (r_V - 1) * (r_V + 1)
+      ∧ (0 : R) < chiralHyperchargePowerSum r_V 5)
+    ∧ (ggHHeavyQuarkEnhancement (0 : R) = 1
+      ∧ ggHHeavyQuarkEnhancement (1 : R) = 9
+      ∧ ggHHeavyQuarkEnhancement (2 : R) = 25
+      ∧ (9 : R) ≤ ggHHeavyQuarkEnhancement k_gen)
+    ∧ ((u1CubicAnomaly5 (3 : ℤ) 1 (-4) 2 (-3) 6 = 0
+        ∧ chiralHyperchargePowerSum (3 : ℤ) 5 = 4320)
+      ∧ (u1CubicAnomaly5 (5 : ℤ) 1 (-6) 4 (-5) 10 = 0
+        ∧ chiralHyperchargePowerSum (5 : ℤ) 5 = 60000)
+      ∧ (u1CubicAnomaly5 (7 : ℤ) 1 (-8) 6 (-7) 14 = 0
+        ∧ chiralHyperchargePowerSum (7 : ℤ) 5 = 329280)) := by
+  have hr_pos : (0 : R) < r_V := by linarith
+  refine ⟨⟨suRv_cubic_anomaly_vanishes,
+      u1_cubic_exact_factorization_generic_rV r_V y_Q y_u,
+      five_field_chiral_anomaly_exhaustion_generic_rV r_V y_Q y_u y_d y_L y_e hr_pos⟩,
+    ⟨fun h_norm h_u h_d h_L h_e =>
+        cleared_electric_charge_quantization_generic_rV r_V y_Q y_u y_d y_L y_e
+          h_norm h_u h_d h_L h_e,
+      fun k h_norm h_u h_d => color_singlet_baryon_charges_odd_rV k y_Q y_u y_d h_norm h_u h_d,
+      sm_rV3_and_bsm_rV5_rV7_specializations y_Q y_u,
+      witten_su2_doublet_parity_iff_odd_rV r_nat⟩,
+    ⟨six_field_u1_cubic_factorization_generic_rV r_V y_Q y_u y_ν,
+      fun y_H h_weak h_H h_yuk =>
+        six_field_sterile_neutrino_neutrality_generic_rV r_V y_Q y_L y_H y_ν h_weak h_H h_yuk⟩,
+    ⟨fun x_Q x_u x_d x_L x_e x_ν h_xu h_xd h_xe h_xν h_weakX =>
+        u1_b_minus_l_uniqueness_and_full_anomaly_cancellation_generic_rV
+          r_V y_Q x_Q x_u x_d x_L x_e x_ν h_xu h_xd h_xe h_xν h_weakX,
+      fun x_Q x_u x_d x_L x_e h_xu h_xd h_xe h_weakX h_gravX5 =>
+        u1_b_minus_l_requires_right_handed_neutrino_generic_rV
+          r_V x_Q x_u x_d x_L x_e hr_pos h_xu h_xd h_xe h_weakX h_gravX5⟩,
+    ⟨(four_d_hypercharge_power_sum_identities r_V).1,
+      (four_d_hypercharge_power_sum_identities r_V).2.1,
+      (four_d_hypercharge_power_sum_identities r_V).2.2,
+      six_d_hypercharge_anomaly_strictly_positive r_V hr_gt1⟩,
+    ⟨(ggH_enhancement_values (R := R)).1,
+      (ggH_enhancement_values (R := R)).2.1,
+      (ggH_enhancement_values (R := R)).2.2,
+      ggH_enhancement_at_least_nine k_gen hk_ge1⟩,
+    constructive_nonvacuity_rV3_rV5_rV7⟩
 
 end Tier2EmpiricalQuarantineAndNonVacuity
 

@@ -32,6 +32,9 @@ export default chapter({
         "double-slit-aharonov-bohm",
         "crystal-photon-collision-invariant",
         "crystal-photon-collision-invariant-proof",
+        "ghz-peres-mermin-and-su2-braid",
+        "ghz-peres-mermin-and-su2-braid-proof",
+        "ghz-peres-mermin-and-su2-braid-comparison",
       ],
     }),
     section({

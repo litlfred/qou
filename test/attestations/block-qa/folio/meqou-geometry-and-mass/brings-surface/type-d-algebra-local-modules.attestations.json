@@ -55,6 +55,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-6 at None (md b7577a71931f) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "a948d1f9c7f9",
+          "ts": "88c52d0a6d0a",
+          "lean": "da5e4d9496c6",
+          "lean_statement": "f0e2f98876d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/TLAlgebra/TLTypeDDuality.lean :: modules_D_dual over [CommRing K] for even m >= 2 (k = 2m, diagram D_{m+2}): separable commutative algebra A = V_0 + V_k, vertex modules M_c with scalar endomorphisms and orthogonality, local modules for even c < m together with M_m and M_{m+1} on V_m, and mod-4 self/mutual invariant-pairing duality.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

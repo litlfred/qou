@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-abel-catalan-ballot-period-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:abel-catalan-ballot-period-bridge",
+  "kind": "proof",
+  "title": "Proof of thm:abel-catalan-ballot-period-bridge",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-abel-catalan-ballot-period-bridge"
+  ],
+  "cites": [
+    "references/huygens1673",
+    "references/abel1823"
+  ],
+  "tags": [
+    "catalan-numbers",
+    "abel-integral",
+    "temperley-lieb",
+    "figure-eight-volume"
+  ],
+  "text": "abel-catalan-ballot-period-bridge-proof.md",
+  "provenance": "authored"
+}

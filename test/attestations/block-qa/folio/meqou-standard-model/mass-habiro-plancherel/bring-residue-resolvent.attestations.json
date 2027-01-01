@@ -311,6 +311,23 @@
         "reviewed_at": "2026-12-11T20:56:02.567Z",
         "reviewed_sha": "436d2a63da2063417444f79282b3c54203b6091b",
         "evidence": "Conjecture; only change is the wording fix 'simple pole of order n' -> 'pole of order n' in bring-residue-resolvent.md:2 and the two matching Lean docstrings (bring-residue-resolvent.lean:20,67); a simple pole has order 1, so the fix is correct and narrative/Lean docstrings now agree. Still a conjecture tracked by qou-e7uk (bean exists); the residue integral remains undefined, as the status note says."
+      },
+      {
+        "field_hash": {
+          "md": "2efb02f3dbb7",
+          "ts": "5c04e40b66aa",
+          "lean": "855254b4996c",
+          "lean_statement": "3bcee4c73682"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.BraidKnot.bring_residue_equation: Bring resolvent F_n(q) = (1 - h_q q^n)^{-1} over any commutative ring in which 1 - h_q q^n is a unit, bar-norm criterion 1 - (delta^2 - 4)(1 + u_n(delta)) in R^x, and explicit non-claim scope on Schwarz residues and braid dependence.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
       }
     ],
     "proof-rater-strategy-clarity": [

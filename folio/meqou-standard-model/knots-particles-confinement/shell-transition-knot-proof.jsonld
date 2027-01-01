@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-shell-transition-knot",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:shell-transition-knot",
+  "kind": "proof",
+  "title": "Proof that only the threshold three gives the seven closures",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-shell-transition-knot"
+  ],
+  "text": "shell-transition-knot-proof.md",
+  "provenance": "authored"
+}

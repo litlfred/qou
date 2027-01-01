@@ -228,6 +228,23 @@
         },
         "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
         "evidence": "Narrowed to the Dic3 image and the S3 colour sectors in S5; descartes_braid_dic3_statement states these; composed from existing theorems, not lean-direct checked (BurauB3Faithful imports MathlibContrib)."
+      },
+      {
+        "field_hash": {
+          "md": "24b8a1460fbd",
+          "ts": "be5e57139441",
+          "lean": "2201c10aa5b8",
+          "lean_statement": "40bf14cc41c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling descartes-braid-structure.lean :: QOU.Archimedean.descartes_braid_dic3_statement: |Dic_3| = 12, psi(sigma_1) = beta, psi(sigma_2) = alpha^2 beta satisfy braid relation and generate Dic_3, dic3ToS3 surjective onto S_3, and the three colour-sector embeddings S_3 -> S_5 are injective, conjugate in S_5, and pairwise distinct.",
+        "notes": "Replaced homogeneous coordinates phrasing with homogeneous generators of Sigma_4 (qou-x2v3 Wave 4, issue #22430)."
       }
     ],
     "proof-rater-strategy-clarity": [

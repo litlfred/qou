@@ -15,7 +15,7 @@
   "title": "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mtower-q-base",
-    "papers/meqou-standard-model/blocks/prop-mtower-product-form",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-dilogarithm-product-form",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
   "tags": [

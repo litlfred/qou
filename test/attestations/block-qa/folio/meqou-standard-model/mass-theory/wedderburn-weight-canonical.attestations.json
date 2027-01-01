@@ -108,6 +108,38 @@
         "reviewed_sha": "23af8071085576922f39f5b647d930b8aa1d44ff",
         "evidence": "Only a name changed: C = w h/2 is called the trace-scaled weight, not the LP shadow price, which it is not (prop:partition-shadow-prices). The relation beta h = -C, positivity, and y = 0 on shapes with a third row are the conjuncts of QOU.MassTheory.Backing.WedderburnWeightCanonical.wedderburn_weight_canonical, unchanged.",
         "notes": "Asked for by the independent reader of PR 17515."
+      },
+      {
+        "field_hash": {
+          "md": "7c600aafd18e",
+          "ts": "5e3b2bffafcd",
+          "lean": "c6d9d0338163",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after prose cleanup: definitional scalings beta_lambda = -1/2 tilde{w}_lambda, C_lambda = (h/2) tilde{w}_lambda and division-free cross-relation beta_lambda h = -C_lambda match WedderburnWeightCanonical.beta_mul_h_eq_neg_C 1-to-1."
+      },
+      {
+        "field_hash": {
+          "md": "7c600aafd18e",
+          "ts": "bf082266ae5a",
+          "lean": "c6d9d0338163",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -708,6 +740,22 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: wedderburn-weight-canonical.md:11 still opens with the contentless restatement 'This establishes the central canonicity of the weight tilde{w}_lambda(q).' two lines below the display defining tilde{w}_lambda(q)."
+      },
+      {
+        "field_hash": {
+          "md": "7c600aafd18e",
+          "ts": "5e3b2bffafcd",
+          "lean": "c6d9d0338163",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Rewrote line 1 ('beta_lambda = -1/2 tilde{w}_lambda(q) and C_lambda = (h/2) tilde{w}_lambda(q) are fixed scalar multiples...'), replaced contentless line-11 restatement with the division-free cross-relation beta_lambda h = -C_lambda, and cleaned U+2014 em-dashes."
       }
     ],
     "trap-performed-warmth": [
@@ -794,6 +842,22 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: wedderburn-weight-canonical.md:1 still retains 'The Bethe-Weizsäcker mass coefficient beta_lambda and the trace-scaled weight C_lambda scale the identical canonical q-deformed Wedderburn-block weight:', where 'scale' miscasts two scaled multiples of tilde{w}_lambda as acting on tilde{w}_lambda and stalls aloud."
+      },
+      {
+        "field_hash": {
+          "md": "7c600aafd18e",
+          "ts": "5e3b2bffafcd",
+          "lean": "c6d9d0338163",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Rewrote line 1 ('beta_lambda = -1/2 tilde{w}_lambda(q) and C_lambda = (h/2) tilde{w}_lambda(q) are fixed scalar multiples...'), replaced contentless line-11 restatement with the division-free cross-relation beta_lambda h = -C_lambda, and cleaned U+2014 em-dashes."
       }
     ]
   }

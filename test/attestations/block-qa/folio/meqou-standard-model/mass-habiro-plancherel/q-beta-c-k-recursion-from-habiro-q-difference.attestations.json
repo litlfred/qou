@@ -73,6 +73,38 @@
         "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:q-beta-c-k-recursion-from-habiro-q-difference); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "abf738b4734b",
+          "ts": "a7fe3758fe9e",
+          "lean": "1dbf49b9cddd",
+          "lean_statement": "83f3ca64cc32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "1c9c37a5e542",
+          "ts": "a7fe3758fe9e",
+          "lean": "1dbf49b9cddd",
+          "lean_statement": "83f3ca64cc32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -711,6 +743,21 @@
         "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
         "severity": "minor",
         "evidence": "Cold re-review: while 'proved seed' -> 'structural seed' and 'generates ... automatically' were repaired, q-beta-c-k-recursion-from-habiro-q-difference.md:25,33 still asserts undefined 'guarantees period-3 closure' alongside the redundant d in {2,3,6} list and unscoped 'Archimedean closure of c_3 ... is refuted.'"
+      },
+      {
+        "field_hash": {
+          "md": "f8df3ebdacb9",
+          "ts": "da1b8c1289df",
+          "lean": "1dbf49b9cddd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Consolidated redundant cyclotomic self-reciprocity sentence, dropped undefined 'guarantees period-3 closure', and tied the Hahn-Exton q-Bessel exclusion to (c_1, c_2) = (0, -1)."
       }
     ],
     "trap-nonspeakable": [
