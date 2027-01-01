@@ -40,11 +40,14 @@ zero empirical values, and zero `sorry` / custom axioms.
      `(A M Bᵀ) J = A (M J) sl2Inv(B)` (recovering `g · p = g p σ(g)⁻¹` for `2I`).
    - 1D specialization (`ι = Unit`): `arctan` circle vs. `arctanh` hyperbola on
      `ℙ¹_R \ {±1, ∞}`, norm multiplicativity of `⋆₋` and `⋆₊`, and cleared partial fractions.
-3. **Layer 3 — Bring's Surface Specialization (`g = 4`, `χ = -6`):**
-   - Cover A (`π₃`, `(2, 2)`-Segre): `e = 3 · (-1) = -3` (2:1 spin cover `K_B^{-1/2}`), unique
-     holomorphic jet splitting at `n = 2`.
-   - Cover B (`z_σ`, `(2, 3)`-split): `Nat.choose 5 2 = 10` splits, `e = 6 · (-1) = -6 = χ(Σ₄)`
-     (`UT(Σ₄)`), unique holomorphic jet splitting at `n = 3`.
+3. **Layer 3 — Integer-Arithmetic Degree and Jet-Class Identities at `g = 4` (`χ = -6`):**
+   - Pure `ℤ` / `ℕ` arithmetic accompanying the two covers on Bring's curve:
+     `3 * (-1) = -3`, `6 * (-1) = -6 = 2 * (-3) = 2 - 2 * 4`, `Nat.choose 5 2 = 10`, and the
+     unique positive integer roots `n = 2` (for `d = -3`) and `n = 3` (for `d = -6`) of
+     `n * (d + (n - 1) * (g - 1)) = 0` at `g = 4`.
+   - Note on geometry: Bring's curve has bidegree `(3, 3)` in `ℙ¹ × ℙ¹`, so its two Segre rulings
+     define two *distinct* `g¹₃` pencils satisfying `g¹₃ + (g¹₃)' = K_B` (not `2 g¹₃ = K_B`).
+     Accordingly `e = -3 = -deg(π₃)` is minus the degree of a `g¹₃` line bundle, not `K_B^{-1/2}`.
 -/
 
 set_option autoImplicit false
@@ -426,46 +429,48 @@ theorem arctanh_partial_fraction_cleared (z : R) :
 
 end Rank2QOUSpecialization
 
-/-! ## Layer 3: Bring's Surface Specialization (`g = 4`, `χ = -6`) -/
+/-! ## Layer 3: Integer-Arithmetic Degree and Jet-Class Identities at `g = 4` -/
 
-section BringsSurfaceSpecialization
+section Genus4IntegerArithmetic
 
-/-- Seifert Euler number of the Hopf `S¹`-bundle `S³ → ℙ¹`. -/
+/-- Base Euler number `-1` (arithmetic constant for the Hopf `S¹`-bundle `S³ → ℙ¹`). -/
 def eulerHopf : ℤ := -1
 
-/-- Pullback Euler number along a branched cover of degree `deg`. -/
+/-- Pullback Euler-number arithmetic formula `deg * eBase`. -/
 def eulerPullback (deg eBase : ℤ) : ℤ := deg * eBase
 
-/-- Topological Euler characteristic `2 - 2g` of a closed orientable surface of genus `g`. -/
+/-- Topological Euler characteristic formula `2 - 2g`. -/
 def surfaceEuler (g : ℤ) : ℤ := 2 - 2 * g
 
-/-- Normalized holomorphic jet-tower extension class `n (d + (n - 1)(g - 1))`
-for a line bundle of degree `d` on a curve of genus `g` (`jet-tower-splitting-bring.md`). -/
+/-- Normalized jet-tower extension-class polynomial `n (d + (n - 1)(g - 1))`
+for degree `d` and genus `g`. -/
 def jetExtClass (n d g : ℤ) : ℤ := n * (d + (n - 1) * (g - 1))
 
-/-- Cover A (`π₃`, degree 3): pullback of Hopf has Euler number `-3` (spin cover `K_B^{-1/2}`). -/
+/-- Degree-3 pullback arithmetic: `3 * (-1) = -3` (minus the degree of a `g¹₃` line bundle on
+Bring's curve; since Bring's curve has two distinct `g¹₃` pencils with `g¹₃ + (g¹₃)' = K_B`,
+`e = -3` is not `K_B^{-1/2}`). -/
 theorem euler_pi3_eq : eulerPullback 3 eulerHopf = -3 := rfl
 
-/-- Cover B (`z_σ`, degree 6): pullback of Hopf has Euler number `-6` (`UT(Σ₄)`). -/
+/-- Degree-6 pullback arithmetic: `6 * (-1) = -6`. -/
 theorem euler_z_eq : eulerPullback 6 eulerHopf = -6 := rfl
 
-/-- Cover B is the 2:1 quotient of the spin cover A (`2 * (-3) = -6`). -/
-theorem euler_spin_double_cover :
+/-- Sum of the two distinct `g¹₃` degree-3 pullback Euler numbers equals `-6` (`2 * (-3) = -6`). -/
+theorem euler_pi3_two_mul_eq_z :
     2 * eulerPullback 3 eulerHopf = eulerPullback 6 eulerHopf := rfl
 
-/-- Cover B's pullback Euler number equals `χ(Σ₄) = 2 - 2·4 = -6`. -/
+/-- Degree-6 pullback Euler number equals `2 - 2 * 4 = -6`. -/
 theorem euler_z_eq_bring_chi : eulerPullback 6 eulerHopf = surfaceEuler 4 := rfl
 
-/-- Number of unordered `(2, 3)` pair/colour splits `W₄ = V_pair ⊕ W_col` of the five coordinates. -/
+/-- Number of unordered `(2, 3)` splits of five coordinates: `Nat.choose 5 2 = 10`. -/
 theorem pair_split_count : Nat.choose 5 2 = 10 := by decide
 
-/-- On Bring's surface (`g = 4`), `T B` (`d = -6`) has jet extension class `3 n (n - 3)`. -/
+/-- At `g = 4` and `d = -6`, the polynomial `jetExtClass n (-6) 4` equals `3 n (n - 3)`. -/
 theorem jetExtClass_tangent_bring (n : ℤ) :
     jetExtClass n (surfaceEuler 4) 4 = 3 * n * (n - 3) := by
   unfold jetExtClass surfaceEuler
   ring
 
-/-- The holomorphic jet tower of `T B` splits uniquely among `n > 0` at `n = 3`. -/
+/-- Over `ℤ` with `n > 0`, `jetExtClass n (-6) 4 = 0 ↔ n = 3`. -/
 theorem jetExtClass_tangent_bring_zero_iff (n : ℤ) (hn : 0 < n) :
     jetExtClass n (surfaceEuler 4) 4 = 0 ↔ n = 3 := by
   rw [jetExtClass_tangent_bring]
@@ -477,17 +482,16 @@ theorem jetExtClass_tangent_bring_zero_iff (n : ℤ) (hn : 0 < n) :
   · rintro rfl
     norm_num
 
-/-- On Bring's surface (`g = 4`), the spin bundle `K_B^{-1/2}` (`d = -3`) has jet class
-`3 n (n - 2)`. -/
-theorem jetExtClass_spin_bring (n : ℤ) :
+/-- At `g = 4` and `d = -3`, the polynomial `jetExtClass n (-3) 4` equals `3 n (n - 2)`. -/
+theorem jetExtClass_deg_neg3_g4 (n : ℤ) :
     jetExtClass n (-3) 4 = 3 * n * (n - 2) := by
   unfold jetExtClass
   ring
 
-/-- The holomorphic jet tower of `K_B^{-1/2}` splits uniquely among `n > 0` at `n = 2`. -/
-theorem jetExtClass_spin_bring_zero_iff (n : ℤ) (hn : 0 < n) :
+/-- Over `ℤ` with `n > 0`, `jetExtClass n (-3) 4 = 0 ↔ n = 2`. -/
+theorem jetExtClass_deg_neg3_g4_zero_iff (n : ℤ) (hn : 0 < n) :
     jetExtClass n (-3) 4 = 0 ↔ n = 2 := by
-  rw [jetExtClass_spin_bring]
+  rw [jetExtClass_deg_neg3_g4]
   constructor
   · intro h
     rcases mul_eq_zero.mp h with h1 | h2
@@ -496,6 +500,83 @@ theorem jetExtClass_spin_bring_zero_iff (n : ℤ) (hn : 0 < n) :
   · rintro rfl
     norm_num
 
-end BringsSurfaceSpecialization
+end Genus4IntegerArithmetic
+
+/-- Combined packaging theorem referenced by `prop:generic-fundamental-strand-incidence-and-cayley`:
+bundles the `[CommRing R]` algebraic identities of Layers 1–2 (rank-1 trace/self-composition/minors,
+Segre minors & equivariance, additive split, generalized Cayley sphere/hyperboloid, rank-2
+symplectic collapse & Killing null conic, `lrAct` determinant & `sympJ` intertwining, 1D circle/
+hyperbola & composition norms) together with the Layer 3 `ℤ`/`ℕ` integer-arithmetic identities
+at `g = 4`. -/
+theorem generic_fundamental_strand_incidence_and_cayley_package
+    {R : Type*} [CommRing R]
+    {ι κ ι₁ ι₂ : Type*} [Fintype ι] [Fintype κ] [Fintype ι₁] [Fintype ι₂]
+    (v α w z : ι → R) (x : ι → R) (y : κ → R)
+    (f : ι → ι → R) (g : κ → κ → R)
+    (αs vs zs : ι₁ ⊕ ι₂ → R)
+    (u₁ v₁ : R) (A B M : End2 R) (z₁ a₁ b₁ a₂ b₂ : R) :
+    ((∑ i : ι, rankOneKernel v α i i) = dualPair α v ∧
+      rankOneOp v α (rankOneOp v α w) = (fun i => dualPair α v * rankOneOp v α w i) ∧
+      (∀ i₁ i₂ j₁ j₂ : ι,
+        rankOneKernel v α i₁ j₁ * rankOneKernel v α i₂ j₂ -
+          rankOneKernel v α i₁ j₂ * rankOneKernel v α i₂ j₁ = 0) ∧
+      (∀ i₁ i₂ : ι, ∀ j₁ j₂ : κ,
+        segreGen x y i₁ j₁ * segreGen x y i₂ j₂ -
+          segreGen x y i₁ j₂ * segreGen x y i₂ j₁ = 0) ∧
+      lrActGen f g (segreGen x y) = segreGen (applyKernel f x) (applyKernel g y) ∧
+      dualPair αs vs =
+        dualPair (αs ∘ Sum.inl) (vs ∘ Sum.inl) + dualPair (αs ∘ Sum.inr) (vs ∘ Sum.inr) ∧
+      quadNorm zs = quadNorm (zs ∘ Sum.inl) + quadNorm (zs ∘ Sum.inr) ∧
+      (1 - quadNorm z) ^ 2 + (∑ i : ι, (2 * z i) ^ 2) = (1 + quadNorm z) ^ 2 ∧
+      (1 + quadNorm z) ^ 2 - (∑ i : ι, (2 * z i) ^ 2) = (1 - quadNorm z) ^ 2) ∧
+    (sympForm (u₁, v₁) (u₁, v₁) = 0 ∧
+      End2.mul (End2.segre2 (u₁, v₁) (u₁, v₁)) End2.sympJ =
+        End2.adElem (-(u₁ * v₁)) (u₁ ^ 2) (-(v₁ ^ 2)) ∧
+      (End2.adElem (-(u₁ * v₁)) (u₁ ^ 2) (-(v₁ ^ 2))).det = 0 ∧
+      (End2.lrAct A B M).det = A.det * M.det * B.det ∧
+      End2.lrAct (End2.neg End2.one) (End2.neg End2.one) M = M ∧
+      End2.mul (End2.lrAct A B M) End2.sympJ =
+        End2.mul (End2.mul A (End2.mul M End2.sympJ)) (End2.sl2Inv B) ∧
+      (1 - z₁ ^ 2) ^ 2 + (2 * z₁) ^ 2 = (1 + z₁ ^ 2) ^ 2 ∧
+      (1 + z₁ ^ 2) ^ 2 - (2 * z₁) ^ 2 = (1 - z₁ ^ 2) ^ 2 ∧
+      (a₁ * b₂ + b₁ * a₂) ^ 2 + (b₁ * b₂ - a₁ * a₂) ^ 2 =
+        (a₁ ^ 2 + b₁ ^ 2) * (a₂ ^ 2 + b₂ ^ 2) ∧
+      (b₁ * b₂ + a₁ * a₂) ^ 2 - (a₁ * b₂ + b₁ * a₂) ^ 2 =
+        (b₁ ^ 2 - a₁ ^ 2) * (b₂ ^ 2 - a₂ ^ 2) ∧
+      ((1 + z₁) + (1 - z₁) = 2 ∧ (1 - z₁) * (1 + z₁) = 1 - z₁ ^ 2)) ∧
+    (eulerPullback 3 eulerHopf = -3 ∧
+      eulerPullback 6 eulerHopf = -6 ∧
+      2 * eulerPullback 3 eulerHopf = eulerPullback 6 eulerHopf ∧
+      eulerPullback 6 eulerHopf = surfaceEuler 4 ∧
+      Nat.choose 5 2 = 10 ∧
+      (∀ n : ℤ, 0 < n → (jetExtClass n (-3) 4 = 0 ↔ n = 2)) ∧
+      (∀ n : ℤ, 0 < n → (jetExtClass n (surfaceEuler 4) 4 = 0 ↔ n = 3))) :=
+  ⟨⟨rankOneKernel_trace v α,
+    rankOneOp_comp_self v α w,
+    rankOneKernel_minor_zero v α,
+    segreGen_minor_zero x y,
+    lrActGen_segreGen f g x y,
+    dualPair_sum αs vs,
+    quadNorm_sum zs,
+    cayley_sphere_gen_cleared z,
+    cayley_hyperboloid_gen_cleared z⟩,
+   ⟨symp_self_zero (u₁, v₁),
+    rankOne2_sympDual_eq_segre_mul_sympJ u₁ v₁,
+    veronese_on_killing_null_conic u₁ v₁,
+    det_lrAct A B M,
+    lrAct_neg_one M,
+    lrAct_mul_sympJ A B M,
+    cayley_circle_cleared z₁,
+    cayley_hyperbola_cleared z₁,
+    arctan_norm_mul a₁ b₁ a₂ b₂,
+    arctanh_norm_mul a₁ b₁ a₂ b₂,
+    arctanh_partial_fraction_cleared z₁⟩,
+   ⟨euler_pi3_eq,
+    euler_z_eq,
+    euler_pi3_two_mul_eq_z,
+    euler_z_eq_bring_chi,
+    pair_split_count,
+    jetExtClass_deg_neg3_g4_zero_iff,
+    jetExtClass_tangent_bring_zero_iff⟩⟩
 
 end QOU.Core.GenericQOUFundamentalStrandsAndCovers

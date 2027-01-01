@@ -6,7 +6,7 @@ export default proposition({
   uses: ["def:exceptional-divisor"],
   proofs: ["prf:generic-fundamental-strand-incidence-and-cayley"],
   lean: {
-    ref: "qou:QOU.Core.GenericQOUFundamentalStrandsAndCovers.lrAct_mul_sympJ",
+    ref: "qou:QOU.Core.GenericQOUFundamentalStrandsAndCovers.generic_fundamental_strand_incidence_and_cayley_package",
     validation: "leanok",
   },
   tags: [
@@ -21,7 +21,7 @@ export default proposition({
     {
       kind: "status",
       date: "2027-01-01",
-      body: "Formalised over arbitrary `[CommRing R]` (0 sorry, 0 custom axioms, 0 Matrix/Field) in `QOU/Core/GenericQOUFundamentalStrandsAndCovers.lean`; companion audit `docs/audits/2027-01-01-generic-qou-fundamental-strands-bring-covers.md`.",
+      body: "Lean ref `generic_fundamental_strand_incidence_and_cayley_package` covers all [CommRing R] identities of items 1-2 (trace, self-composition, 2x2 minors, Segre equivariance, additive split, cleared Cayley sphere/hyperboloid, rank-2 symplectic collapse, Killing null conic, lrAct det & sympJ intertwining, 1D circle/hyperbola & composition norms) plus the Z/N integer-arithmetic identities of item 3; localized unit-norm corollaries live in `cayley_*_unit` in the same file (`QOU/Core/GenericQOUFundamentalStrandsAndCovers.lean`). Companion audit `docs/audits/2027-01-01-generic-qou-fundamental-strands-bring-covers.md`.",
     },
   ],
 });

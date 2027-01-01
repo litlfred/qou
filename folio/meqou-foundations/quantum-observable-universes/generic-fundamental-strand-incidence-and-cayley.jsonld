@@ -27,7 +27,7 @@
     "killing-conic",
     "segre-embedding"
   ],
-  "leanRef": "qou:QOU.Core.GenericQOUFundamentalStrandsAndCovers.lrAct_mul_sympJ",
+  "leanRef": "qou:QOU.Core.GenericQOUFundamentalStrandsAndCovers.generic_fundamental_strand_incidence_and_cayley_package",
   "text": "generic-fundamental-strand-incidence-and-cayley.md",
   "provenance": "authored"
 }

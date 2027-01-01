@@ -72,11 +72,11 @@ Over $R$ with $30 = 2 \cdot 3 \cdot 5 \in R^\times$, Bring's curve $\mathcal{B}_
 - **Segre realization & $2I$ action (Lean `[CommRing R]` + Corpus):** Blowing up the vertex of the quadric cone $\{p_1 = p_2 = 0\}$ embeds $\mathcal{B}_R$ of bidegree $(3,3)$ in $\mathbb{P}(V) \times_R \mathbb{P}(V') \hookrightarrow \mathbb{P}(W_4)$ (`bring-and-exceptional-divisor.md`, `DegreeThreeFromQuadric.lean`). In `GenericQOUFundamentalStrandsAndCovers.lean` (`End2 R`, zero `Matrix`):
   - `segre2_det`: $\det(\mathrm{segre2}(x, y)) = 0$; `lrAct_segre2`, `lrAct_mul`, `det_lrAct_sl2`: $\mathrm{SL}_2(R) \times \mathrm{SL}_2(R)$ acts via $M \mapsto A M B^{\mathsf{T}}$ preserving $\det$; `lrAct_neg_one`: $(-I, -I)$ acts trivially.
   - `lrAct_mul_sympJ` & `mul_sl2Inv`: $(A M B^{\mathsf{T}}) J = A(M J)\,\mathrm{sl2Inv}(B)$. Over $R[\tfrac{1}{2}, \varphi]$ ($\varphi^2 = \varphi + 1$, $\sigma(\varphi) = 1 - \varphi$), setting $B = \sigma(A)$ for $A \in 2I \cong \mathrm{SL}_2(\mathbb{F}_5) \subset \mathbb{H}_R^\times$ recovers literally `BringConeTwoIAction.lean` / `bring-cone-2i-action.md` ($g \cdot p = g\,p\,\sigma(g)^{-1}$ on $W_4 \cong \mathrm{std} \otimes \mathrm{sgn}$): $2I$ acts on base $\mathbb{P}(V)$ via $V$ and on the 3-point fibre via $V' = \sigma(V)$.
-- **Hopf pullback & $n = 2$ jet splitting (Lean + Classical + Corpus):** Pulling back the Hopf $S^1$-bundle ($e_{\mathrm{Hopf}} = -1$) along degree-3 $\pi_3$ (branched over the 12 icosahedral vertices; 12 grey + 12 white pentagons) gives Euler number $e = 3(-1) = -3$ (`euler_pi3_eq`) — the **$2{:}1$ spin circle cover** $\widetilde{UT}(\Sigma_4)$ of $UT(\Sigma_4)$ carrying $K_{\mathcal{B}}^{-1/2}$, whose holomorphic jet tower (`jet-tower-splitting-bring.md`) splits uniquely for $n > 0$ at **$n = 2$** (`jetExtClass_spin_bring_zero_iff`).
+- **Hopf pullback & integer arithmetic at $d = -3$ (Lean `ℤ` arithmetic + Classical):** Pulling back the Hopf $S^1$-bundle ($e_{\mathrm{Hopf}} = -1$) along degree-3 $\pi_3$ (branched over the 12 icosahedral vertices; 12 grey + 12 white pentagons) gives the circle bundle $S(\pi_3^*\mathcal{O}(-1))$ of Euler number $e = 3(-1) = -3$ (`euler_pi3_eq`). Because Bring's curve has bidegree $(3,3)$ in $\mathbb{P}^1 \times \mathbb{P}^1$, its two Segre rulings define two *distinct* $g^1_3$ pencils $L, L'$ satisfying $L \otimes L' \cong K_{\mathcal{B}}$ ($g^1_3 + (g^1_3)' = K_{\mathcal{B}}$, not $2 g^1_3 = K_{\mathcal{B}}$); hence $e = -3 = -\deg(\pi_3)$ is minus the degree of a $g^1_3$ line bundle, **not** $K_{\mathcal{B}}^{-1/2}$, and $S(\pi_3^*\mathcal{O}(-1))$ is not a $2{:}1$ spin double cover of $UT(\Sigma_4)$. The integer-arithmetic identity `jetExtClass_deg_neg3_g4_zero_iff` shows that $n(d + (n-1)(g-1)) = 0$ at $g = 4, d = -3$ vanishes uniquely for $n > 0$ at $n = 2$ (which applies numerically to any degree-$(-3)$ bundle).
 
 ### Cover B: Degree-6 Pair Projection $z_\sigma \colon \mathcal{B}_R \to \mathbb{P}(R^2_\sigma)$ — the $(p, r) = (2, 3)$ Additive Split-Strand Specialization
 - **Additive split $W_4 = V_{\mathrm{pair}} \oplus W_{\mathrm{col}}$ & colour cubic (Lean `[CommRing R]` + Corpus):** Splitting the five homogeneous coordinates into two pair coordinates $(x_0, x_1)$ and three colour coordinates $(x_2, x_3, x_4)$ gives $\binom{5}{2} = 10$ splits (`pair_split_count`, one transitive $A_5$-orbit, stabiliser $S_3 \subset A_5$). By `ColourCubicPairCoordinates.lean` (over any `[CommRing R]`, 6 cleared), $6 \prod (X - x_j) = \mathrm{colourCubic}(x_0, x_1, X)$ and $(x_0, x_1) = (0, 0) \implies 6 x_j^3 = 0$, so $z_\sigma = x_0/x_1$ has no base points on $\mathcal{B}_R$ when $6$ is not a zero divisor in reduced $R$.
-- **Hopf pullback = $UT(\Sigma_4)$ & $n = 3$ jet splitting (Lean + Classical + Corpus):** $z_\sigma$ is a regular $S_3$-Galois cover of degree 6 (6 branch points, 18 ramification points, 6 blow-up spheres $\mathcal{S}_c$, pure braid monodromy $P_3 \subset B_3$ with Hopf fibre loops acting as central full twists $\Delta^{\pm 2}$; `2026-12-31-bring-pair-coordinate-colour-projection.md`). Pulling back the Hopf bundle gives Euler number $e = 6(-1) = -6 = 2(-3) = \chi(\Sigma_4)$ (`euler_z_eq`, `euler_spin_double_cover`, `euler_z_eq_bring_chi`), recovering $UT(\Sigma_4)$ itself ($T\mathcal{B} = K_{\mathcal{B}}^{-1}$), whose holomorphic jet tower splits uniquely for $n > 0$ at **$n = 3$** (`jetExtClass_tangent_bring_zero_iff`).
+- **Hopf pullback = $UT(\Sigma_4)$ & $n = 3$ jet splitting (Lean `ℤ` arithmetic + Classical + Corpus):** $z_\sigma$ is a regular $S_3$-Galois cover of degree 6 (6 branch points, 18 ramification points, 6 blow-up spheres $\mathcal{S}_c$, pure braid monodromy $P_3 \subset B_3$ with Hopf fibre loops acting as central full twists $\Delta^{\pm 2}$; `2026-12-31-bring-pair-coordinate-colour-projection.md`). Pulling back the Hopf bundle gives Euler number $e = 6(-1) = -6 = 2(-3) = \chi(\Sigma_4)$ (`euler_z_eq`, `euler_pi3_two_mul_eq_z`, `euler_z_eq_bring_chi`), recovering $UT(\Sigma_4)$ itself ($T\mathcal{B} = K_{\mathcal{B}}^{-1}$), whose holomorphic jet tower splits uniquely for $n > 0$ at **$n = 3$** (`jetExtClass_tangent_bring_zero_iff`).
 
 ---
 
@@ -90,7 +90,7 @@ Over $R$ with $30 = 2 \cdot 3 \cdot 5 \in R^\times$, Bring's curve $\mathcal{B}_
 | **Projective base** | $\mathbb{P}(Y) \cong \mathbb{P}^{k-1}_R$ | $\mathbb{P}(V) \cong \mathbb{P}^1_R$ | $\mathbb{P}(V) \cong \mathbb{P}^1_R$ (deg 3) | $\mathbb{P}(R^2_\sigma) \cong \mathbb{P}^1_R$ (deg 6) |
 | **Minimal-nilpotent / incidence locus in $\mathrm{Ad}$** | Flag $\mathbb{F}(1, k-1; Y)$ via $\langle\alpha, v\rangle = 0$ ($T^2 = 0$) | Collapses via $\omega(v,v)=0$ to Veronese null conic $\mathbb{P}^1_R \subset \mathbb{P}(\mathfrak{sl}_{2,R})$ | Quadric cone $\det = 0$ in $\mathbb{P}(M_2(R))$ | Colour cubic over $\mathbb{P}(R^2_\sigma)$ |
 | **Cayley chart ($[ \mathrm{CommRing}\, R]$)** | $S^{k-1}$ ($1+s \in R^\times$) vs $H^{k-1}$ ($1-s \in R^\times$) | Circle ($\arctan$, $\mathrm{SU}(2)$) vs hyperbola ($\operatorname{arctanh}$, $\mathbb{P}^1\setminus\{\pm 1,\infty\}$) | Pulls back to 12 icosahedral branch pts | Pulls back to 6 branch pts (6 spheres $\mathcal{S}_c$) |
-| **Symmetry / Hopf pullback** | $\mathrm{SL}_k(R)$ / $\mathcal{O}_q(\mathrm{SL}_{k,R})$ | $\mathrm{SL}_2(R)$ / $\mathcal{O}_q(\mathrm{SL}_{2,R})$; Hopf $e=-1$ | $2I \twoheadrightarrow A_5$; $\widetilde{UT}(\Sigma_4)$ ($e=-3$, $n=2$ jet split) | $S_3 \subset A_5$ ($10$ splits), $P_3/\Delta^{\pm 2}$; $UT(\Sigma_4)$ ($e=-6$, $n=3$ jet split) |
+| **Symmetry / Hopf pullback** | $\mathrm{SL}_k(R)$ / $\mathcal{O}_q(\mathrm{SL}_{k,R})$ | $\mathrm{SL}_2(R)$ / $\mathcal{O}_q(\mathrm{SL}_{2,R})$; Hopf $e=-1$ | $2I \twoheadrightarrow A_5$; $S(\pi_3^*\mathcal{O}(-1))$ ($e=-3$, $g^1_3$ bundle, not $K_{\mathcal{B}}^{-1/2}$) | $S_3 \subset A_5$ ($10$ splits), $P_3/\Delta^{\pm 2}$; $UT(\Sigma_4)$ ($e=-6$, $n=3$ jet split) |
 
 ---
 
@@ -101,8 +101,7 @@ Over $R$ with $30 = 2 \cdot 3 \cdot 5 \in R^\times$, Bring's curve $\mathcal{B}_
 **LaTeX (`tikzcd`, Vol 0/1 ready):**
 ```latex
 \begin{tikzcd}[column sep=3.4em, row sep=2.8em]
-  \widetilde{UT}(\Sigma_4)\; (e = -3,\; K_{\mathcal{B}}^{-1/2})
-    \arrow[rr, "\text{2:1 spin cover}"]
+  S(\pi_3^*\mathcal{O}(-1))\; (e = -3,\; g^1_3)
     \arrow[dd, "S^1"']
     \arrow[dr, "\text{deg } 3\; (2I)"']
   & & UT(\Sigma_4)\; (e = -6,\; K_{\mathcal{B}}^{-1})
@@ -123,17 +122,16 @@ Over $R$ with $30 = 2 \cdot 3 \cdot 5 \in R^\times$, Bring's curve $\mathcal{B}_
 **Mermaid (GitHub Markdown):**
 ```mermaid
 flowchart TD
-    UTSpin["UT_tilde(Sigma_4)<br/>e = -3, K^(-1/2), n=2 jet split"]
+    G13["S(pi_3^* O(-1))<br/>e = -3, g^1_3 bundle (not K^(-1/2))"]
     UT["UT(Sigma_4)<br/>e = -6, K^(-1), n=3 jet split"]
     Hopf["S^3 = SU(2)<br/>e = -1 (Hopf)"]
     B1["Bring's Curve B_R<br/>g = 4, chi = -6"]
     B2["Bring's Curve B_R<br/>g = 4, chi = -6"]
     P1["P^1_R = P(V)"]
 
-    UTSpin -->|"2:1 spin cover"| UT
-    UTSpin -->|"deg 3 (2I)"| Hopf
+    G13 -->|"deg 3 (2I)"| Hopf
     UT -->|"deg 6 (S_3 Galois, Delta^2 fibre)"| Hopf
-    UTSpin -->|"S^1"| B1
+    G13 -->|"S^1"| B1
     UT -->|"S^1"| B2
     Hopf -->|"Hopf S^1"| P1
     B1 -->|"pi_3 (deg 3, 12 icosahedral pts)"| P1
@@ -143,7 +141,7 @@ flowchart TD
 
 **Unicode-Box Diagram:**
 ```text
-   UT~(Σ₄) (e = -3, K^{-1/2}) ──── 2:1 spin cover ────▶ UT(Σ₄) (e = -6, K^{-1})
+   S(π₃*O(-1)) (e = -3, g¹₃)                          UT(Σ₄) (e = -6, K^{-1})
        │         ╲                                       ╱         │
        │ S¹       ╲ deg 3 (2I)         deg 6 (S₃, Δ±²) ╱           │ S¹
        │           ▼                                 ▼             │
@@ -200,7 +198,7 @@ flowchart TD
     end
 
     subgraph L3["Layer 3: Bring's Surface B_R (g = 4, 30 in R^x)"]
-        CovA["Cover A: pi_3 (deg 3, 2I)<br/>W_4 = V (x) V',  (A M B^T) J = A (M J) B^(-1)<br/>e = -3, K^(-1/2), n = 2 jet split"]
+        CovA["Cover A: pi_3 (deg 3, 2I)<br/>W_4 = V (x) V',  (A M B^T) J = A (M J) B^(-1)<br/>e = -3, g^1_3 bundle (g^1_3 + (g^1_3)' = K_B)"]
         CovB["Cover B: z_sigma (deg 6, 10 splits, S_3)<br/>W_4 = V_pair (+) W_col, ColourCubic<br/>e = -6, UT(Sigma_4), n = 3 jet split"]
         CovA <-->|"same W_4 = H^0(B, K)"| CovB
     end
@@ -225,7 +223,7 @@ flowchart TD
 ┌────────────────────────────────────────┐  ┌──────────────────────────────────┐
 │ LAYER 2: Rank-2 QOU (V = R²)           │  │ LAYER 3: Bring's Curve ℬ_R       │
 │  ℙ(V) = ℙ¹_R  ──(·J)──▶ Null conic     │◀─┤  Cover A (π₃, deg 3, 2I):        │
-│    ⊂ ℙ(Ad(V)) = ℙ(ξ ⊕ E₊ ⊕ E₋)         │  │    W₄ ≅ V⊗V', e=-3, n=2 split    │
+│    ⊂ ℙ(Ad(V)) = ℙ(ξ ⊕ E₊ ⊕ E₋)         │  │    W₄ ≅ V⊗V', e=-3 (g¹₃ bundle)  │
 │  O_q(ℙ¹_R) = O_q(SL₂,R)^{R×}           │◀─┤  Cover B (z_σ, deg 6, S₃, ×10):  │
 └────────────────────────────────────────┘  │    W₄ = V_pair⊕W_col, e=-6, n=3  │
                                             └──────────────────────────────────┘
