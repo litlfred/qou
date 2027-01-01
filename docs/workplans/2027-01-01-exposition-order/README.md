@@ -1,6 +1,6 @@
 # The order of the exposition: map, knots, plans
 
-Other pages: [the three plans and the reader paths](PLANS.md) · [contents under plan B](CONTENTS-B.md) · [contents under plan C](CONTENTS-C.md) · [a sample, before and after](SAMPLE.md)
+Other pages: [the three plans and the reader paths](PLANS.md) · [contents under plan B](CONTENTS-B.md) · [contents under plan C](CONTENTS-C.md) · [a sample, before and after](SAMPLE.md) · [Observation chapter: new opening texts](OBSERVATION.md) · [The old flavour sentence](FLAVOUR-SENTENCE.md)
 
 Owner, 2027-01-01, verbatim: *"also, can we reorgnaize the expostion chapters/sections and inter-Vol depenednecies so easier to follow?...."*
 
