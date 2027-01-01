@@ -607,7 +607,7 @@ end OrderedAtomicShiftAndThomasFermi
 
 section ConditionalBridgeAndRationalWitness
 
-/-- **Conditional Hypothesis Bundle (`0` global instances; `conj:inner-gamma-w-radiative-box-beta-shift`):**
+/-- **Conditional Hypothesis Bundle (`0` global instances; `rem:inner-gamma-w-radiative-box-beta-shift`):**
 Stage-`T2` pre-fibre cleared algebraic hypothesis bundle connecting QOU's Bring–Schwinger weak
 coupling `α_v`, proton and electron scales `(m_p, m_e)`, invertible `q`-parameter `(q, q⁻¹)`,
 outer Sirlin–Wilkinson correction `δ_out`, zero-fit Bring–Schwinger inner `γW` box `Δ_R^V`,

@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
  * Conditional hypothesis packaging the pre-fibre Bring-Schwinger inner gamma-W radiative box
@@ -6,10 +6,10 @@ import { conjecture } from "../../schema/builders";
  * opposite-sign atomic electron-binding endpoint shift Delta B_e(Z). Formalised as
  * `InnerGammaWRadiativeBoxAndAtomicShiftClass` with zero global instances.
  */
-export default conjecture({
-  label: "conj:inner-gamma-w-radiative-box-beta-shift",
-  title:
-    "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay",
+export default remark({
+  label: "rem:inner-gamma-w-radiative-box-beta-shift",
+  renamedFrom: ["conj:inner-gamma-w-radiative-box-beta-shift"],
+  title: "Reading: the inner $\\gamma W$ radiative box, the $\\mathrm{SU}(6)$ Born axial dressing and the neutral-atom binding shifts in beta decay",
   lean: {
     ref: "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
   },
@@ -45,6 +45,7 @@ export default conjecture({
     "atomic-binding",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 18:23:13Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3zGKXcaDhR2xb3mQuP3bnB), option \"Yes, the eight, one PR each\", applying the one-rule ruling of 2027-01-01. Was conj:inner-gamma-w-radiative-box-beta-shift. The bundle identifies the hadronic gamma-W structure function and chiral counterterms with model thresholds and Born terms, objects the model does not define on its own, so it is a reading (remark), not a conjecture. Its algebra is already the proposition prop:inner-gamma-w-radiative-box-beta-shift. The Lean class InnerGammaWRadiativeBoxAndAtomicShiftClass is kept as its formal shape, and the lifetime rows stay conditional on it. Old text in fsh-guts/retired-blocks/one-rule-2027-01-01-dtg4/ (31800fda80). Bean qou-nlwm. No number changes." },
     {
       kind: "status",
       date: "2026-12-08",

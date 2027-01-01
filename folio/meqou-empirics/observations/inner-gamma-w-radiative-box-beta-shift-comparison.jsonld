@@ -19,7 +19,7 @@
     "papers/meqou-empirics/blocks/rem-fcc-gamow-teller-halflife-benchmarks",
     "papers/meqou-standard-model/blocks/prop-borromean-diquark-quadrupole-split",
     "papers/meqou-empirics/blocks/rem-borromean-diquark-quadrupole-split-comparison",
-    "papers/meqou-empirics/blocks/conj-inner-gamma-w-radiative-box-beta-shift"
+    "papers/meqou-empirics/blocks/rem-inner-gamma-w-radiative-box-beta-shift"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-inner-gamma-w-radiative-box-beta-shift",
   "cites": [

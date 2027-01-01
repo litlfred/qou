@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T17:20:54.326477+00:00",
-  "commitSha": "a93616c0e905ca52ff643558b74e21352d6abe49",
+  "computedAt": "2027-01-01T18:33:01.475535+00:00",
+  "commitSha": "b8228be36d5247daabe122d1644b83f3008c4041",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "07e94fc6b7d0",
-  "scriptCommitSha": "20d542a159a3bc406c060f08f90287a9234c0c9e",
+  "scriptHash": "da07b9c1db56",
+  "scriptCommitSha": "1683476fb96408aeec434366a4b975abdba7e187",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -2527,10 +2527,10 @@
             "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           },
           {
-            "label": "conj:inner-gamma-w-radiative-box-beta-shift",
+            "label": "rem:inner-gamma-w-radiative-box-beta-shift",
             "md": "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
-            "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
+            "title": "Reading: the inner $\\gamma W$ radiative box, the $\\mathrm{SU}(6)$ Born axial dressing and the neutral-atom binding shifts in beta decay"
           }
         ],
         "depends_on": [
@@ -2575,10 +2575,10 @@
             "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           },
           {
-            "label": "conj:inner-gamma-w-radiative-box-beta-shift",
+            "label": "rem:inner-gamma-w-radiative-box-beta-shift",
             "md": "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
             "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
-            "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
+            "title": "Reading: the inner $\\gamma W$ radiative box, the $\\mathrm{SU}(6)$ Born axial dressing and the neutral-atom binding shifts in beta decay"
           }
         ],
         "depends_on": [
