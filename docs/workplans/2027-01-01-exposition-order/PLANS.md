@@ -77,6 +77,8 @@ Everything in A, and:
 | Put **Models** after *Braids and Knots* and *Networks* | It uses both |
 | New chapters in Volume 0: **One Strand of Degree k**, and **Several Strands and Lines** | The results now proved in Lean for every degree. They are filled by the open requests, not by this plan |
 
+**What the chapter *Several Strands and Lines* would hold.** The session that writes the Lean files proposes four results, for strands of any degrees: the universe built from a list of strands and lines; each strand keeps its degree in it; the exterior states of a sum of two strands; and when the odd part is the dual of the even part. By its own account they use only definitions of Volume 0, and no mass, length or geometry. So the chapter can stand in Volume 0, and the Standard Model axioms then cite it backward. They are Lean drafts today (#22551, #22564, #22565). No page exists, and each page needs the owner's card first. One clause of the Standard Model definition, that every object with a dual lies in the sector of the three strands, is not yet proved for the built universe.
+
 Volume 2 still opens with its definitions, as ruled. Full list: [contents under plan B](CONTENTS-B.md).
 
 Order of work after A: the merge of the Standard Model guides; the clean split of Quantum Observable Universes; the other two splits; the small merges; the strand chapters when their requests have landed.
