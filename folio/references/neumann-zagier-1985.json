@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neumann-zagier-1985",
+  "type": "article-journal",
+  "title": "Volumes of hyperbolic three-manifolds",
+  "author": [
+    {
+      "family": "Neumann",
+      "given": "Walter D."
+    },
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "container-title": "Topology",
+  "volume": "24",
+  "issue": "3",
+  "page": "307-332",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1016/0040-9383(85)90004-7",
+  "note": "Checked against Crossref (doi:10.1016/0040-9383(85)90004-7) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

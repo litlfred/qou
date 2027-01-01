@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "A closed edge carries the turnback",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-one-cell-edge-share-rule"
+    "papers/meqou-standard-model/blocks/def-one-cell-edge-share-rule"
   ],
   "tags": [
     "nuclear-binding",

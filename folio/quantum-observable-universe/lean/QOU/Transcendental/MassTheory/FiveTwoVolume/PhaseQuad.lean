@@ -26,7 +26,9 @@ theorem tendsto_phase_quad {τ : ℂ} (hτ : 0 < τ.im) (hX : (cexp (2 * Real.pi
   have d : HasDerivAt (fun τ => Real.pi * I * (1 - 2 * τ) + 3 * log (1 - cexp (2 * Real.pi * I * τ)))
       (Real.pi * I * -2 + 3 * (-(X * (2 * Real.pi * I)) / (1 - X))) τ := by
     have := ((((hasDerivAt_id τ).const_mul 2).const_sub 1).const_mul (Real.pi * I)).add (((dQ.const_sub 1).clog hsl).const_mul 3)
-    simpa using this
+    convert this using 1
+    · funext z; simp
+    · simp; ring
   have hev : ∀ᶠ z in 𝓝 τ, HasDerivAt phase (Real.pi * I * (1 - 2 * z) + 3 * log (1 - cexp (2 * Real.pi * I * z))) z := by
     filter_upwards [(isOpen_lt continuous_const continuous_im).mem_nhds hτ] with z hz using hasDerivAt_phase hz
   have h2 := MathlibExt.tendsto_second_order hev hs d

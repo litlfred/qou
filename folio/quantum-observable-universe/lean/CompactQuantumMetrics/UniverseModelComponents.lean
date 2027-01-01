@@ -74,8 +74,8 @@ theorem componentDescent_loop (f : 𝟙_ M.base.C ⟶ 𝟙_ M.base.C) (U : Lower
     (M.componentDescent P f).transcribe U (⟨fun _ => End.of f, fun _ _ _ => rfl⟩ : closedFamily M P U) =
       (M.componentDescent P f).vac.δ U := rfl
 
-/-- If every number is the value of a closed diagram, the vacuum rings are the image of the closed diagrams, as
-`def:quantum-universe-model` asks. -/
+/-- If every number is the value of a closed diagram, the vacuum rings are the image of the closed
+diagrams. -/
 theorem componentDescent_surjective (h : Function.Surjective M.closedValue) (f : 𝟙_ M.base.C ⟶ 𝟙_ M.base.C)
     (U : LowerSet P) : Function.Surjective ((M.componentDescent P f).transcribe U) := fun (g : compRing P R U) =>
   let c := Function.surjInv h

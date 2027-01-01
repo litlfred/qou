@@ -861,12 +861,12 @@
     },
     "prop:brane-boundary": {
       "derived": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ],
       "declared": [],
       "effective": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ]
     },
@@ -1351,14 +1351,14 @@
       "derived": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
         "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
-        "conj:neutron-outer-radiative-dressing",
+        "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
         "conj:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
@@ -1374,14 +1374,14 @@
       "effective": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
         "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
-        "conj:neutron-outer-radiative-dressing",
+        "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
         "conj:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
