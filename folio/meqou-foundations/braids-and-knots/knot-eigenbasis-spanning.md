@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$, let $V$ be the fundamental representation over a nonzero commutative ring $R$, free of rank $2$, and let $q \in R$ be a unit such that $q^{2k} - 1$ is a unit for every $k \geq 1$. Over a field this says that $q$ is nonzero and not a root of unity. Fix $v_0 \in V$ such that $r v_0 = 0$ only for $r = 0$ (over a field: $v_0 \neq 0$), and let the physical state space be the algebraic direct limit
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a nonzero commutative ring $R$, with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$, let $V$ be the fundamental representation over $R$, free of rank $2$, and let $q \in R$ be a unit such that $q^{2k} - 1$ is a unit for every $k \geq 1$. Over a field this says that $q$ is nonzero and not a root of unity. Fix $v_0 \in V$ such that $r v_0 = 0$ only for $r = 0$ (over a field: $v_0 \neq 0$), and let the physical state space be the algebraic direct limit
 
 $$
   V_{\mathrm{phys}} \;:=\; \varinjlim V^{\otimes n}, \qquad
