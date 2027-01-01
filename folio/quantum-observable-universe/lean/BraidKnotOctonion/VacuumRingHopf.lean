@@ -1,5 +1,6 @@
 import BraidKnotOctonion.VacuumRingArray
 import CompactQuantumMetrics.OqSLVacuumStrand
+import MathlibExt.BilinearFormScale
 import Mathlib.RingTheory.Flat.Basic
 
 -- Lean v4.35 port: unfold at default transparency, as `CompactQuantumMetrics.OqSL` does.
@@ -13,6 +14,8 @@ algebra over `K` that preserves the form of `V`. Here `δ + 2` and `δ² - 4` ar
 
 * `vacuumIso`: **this Hopf algebra is `VacuumSL`, the elements of `O_q(SL_2)` that the involution fixes.**
 * `vacuumHopf_baseChange`: **adding `q` to it gives `O_q(SL_2)`**, as bialgebras.
+* `vacuum_ring_quantum_sl_every_item`: the form of `O_q(SL_n)` over `K`, its strand, volume form and hook, and the case of `V`,
+  in one statement.
 -/
 
 set_option autoImplicit false
@@ -269,5 +272,60 @@ theorem vacuumHopf_baseChange :
       | add s t hs ht' => rw [map_add, map_add, hs, ht']
     rw [show ⇑g = _ from funext h2]; exact h
   exact ⟨(BialgEquiv.ofBijective g hg).trans (vacuumEquiv (aetherQuad δ t ht) 2)⟩
+
+open MathlibExt.RegularRank QOU.AlgebraicSubstrate MathlibExt.RegularRank in
+/-- **Every item of the proposition on the form of `O_q(SL_n)` over the vacuum ring.** `δ² - 4` is a unit, with inverse `t`. -/
+theorem vacuum_ring_quantum_sl_every_item :
+    -- 1. the involution
+    (∀ n : ℕ, (∀ i j, OqMat.flip (aetherQuad δ t ht) n (slx _ _ n i j) = slx _ _ n (Fin.rev i) (Fin.rev j)) ∧
+      (∀ a b, OqMat.flip (aetherQuad δ t ht) n (a • b) = deck K δ a • OqMat.flip (aetherQuad δ t ht) n b) ∧
+      (∀ b, OqMat.flip (aetherQuad δ t ht) n (OqMat.flip (aetherQuad δ t ht) n b) = b) ∧
+      (∀ b, tw (aetherQuad δ t ht) (OqMat.flip (aetherQuad δ t ht) n) (flip_smul _) (Coalgebra.comul (R := AetherExt K δ) b) =
+        Coalgebra.comul (R := AetherExt K δ) (OqMat.flip (aetherQuad δ t ht) n b)) ∧
+      (∀ b, deck K δ (Coalgebra.counit (R := AetherExt K δ) b) =
+        Coalgebra.counit (R := AetherExt K δ) (OqMat.flip (aetherQuad δ t ht) n b)) ∧
+      ∀ b, OqMat.flip (aetherQuad δ t ht) n (HopfAlgebra.antipode (AetherExt K δ) b) =
+        HopfAlgebra.antipode (AetherExt K δ) (OqMat.flip (aetherQuad δ t ht) n b)) ∧
+    -- 2. the fixed elements are a form over `K`
+    (∀ n : ℕ, (∀ b, b ∈ (vacuumDatum (aetherQuad δ t ht) n).form ↔ OqMat.flip (aetherQuad δ t ht) n b = b) ∧
+      ∃ e : AetherExt K δ ⊗[K] VacuumSL (aetherQuad δ t ht) n ≃ₐc[AetherExt K δ] OqSL (AetherExt K δ) (aetherQuad δ t ht).q n,
+        ∀ a (x : VacuumSL (aetherQuad δ t ht) n), e (a ⊗ₜ x) = a • (x : OqSL (AetherExt K δ) (aetherQuad δ t ht).q n)) ∧
+    -- 3. the strand
+    (∀ n : ℕ, (∀ v, v ∈ strandFix (aetherQuad δ t ht) n ↔ ∀ i, deck K δ (v (Fin.rev i)) = v i) ∧
+      IsBaseChange (AetherExt K δ) (strandFix (aetherQuad δ t ht) n).subtype ∧
+      ∃ ψ : strandFix (aetherQuad δ t ht) n →ₗ[K] strandFix (aetherQuad δ t ht) n ⊗[K] VacuumSL (aetherQuad δ t ht) n,
+        (∀ p, tens (A := AetherExt K δ) (strandFix (aetherQuad δ t ht) n).subtype (vacuumDatum (aetherQuad δ t ht) n).incl
+          (ψ p) = strandρ _ (aetherQuad δ t ht).q n p) ∧
+        (∀ p, TensorProduct.assoc K _ _ _ (ψ.rTensor _ (ψ p)) =
+          (Coalgebra.comul (R := K) (A := VacuumSL (aetherQuad δ t ht) n)).lTensor _ (ψ p)) ∧
+        ∀ p, TensorProduct.rid K _
+          ((Coalgebra.counit (R := K) (A := VacuumSL (aetherQuad δ t ht) n)).lTensor _ (ψ p)) = p) ∧
+    Nonempty (strandFix (aetherQuad δ t ht) 2 ≃ₗ[K] AetherExt K δ) ∧
+    Nonempty (strandFix (aetherQuad δ t ht) 3 ≃ₗ[K] AetherExt K δ × K) ∧
+    -- 4. the volume form
+    (IsUnit (1 - qiRoot δ) ∧ ∀ (n : ℕ) (v : Fin n → strandFix (aetherQuad δ t ht) n), ∃ k : K,
+      algebraMap K (AetherExt K δ) k = ∑ w : Fin n → Fin n, (1 - qiRoot δ) ^ inversions (Fin.rev : Fin n → Fin n) *
+        quantumForm (fun _ _ => (aetherQuad δ t ht).q) (List.ofFn w) * ∏ i, (v i).1 (w i)) ∧
+    -- 5. the crossing and the hook
+    (∀ (n : ℕ) (s : Fin n → Fin n → AetherExt K δ),
+      (∀ i k, barOp (aetherQuad δ t ht) (crossOp (aetherQuad δ t ht).q s) i k =
+        crossOp (aetherQuad δ t ht).q (barOp (aetherQuad δ t ht) s) i k +
+          (qRoot δ - qiRoot δ) * barOp (aetherQuad δ t ht) s i k) ∧
+      (∀ i k, crossOp (aetherQuad δ t ht).q (crossOp (aetherQuad δ t ht).q s) i k +
+        (qRoot δ - qiRoot δ) * crossOp (aetherQuad δ t ht).q s i k = s i k) ∧
+      (barOp (aetherQuad δ t ht) s = s →
+        barOp (aetherQuad δ t ht) (hookOp (aetherQuad δ t ht).q s) = hookOp (aetherQuad δ t ht).q s)) ∧
+    -- 6. the strand `V`
+    (∃ v : K, ∃ hv : (δ + 2) * v = 1, Nonempty ((dualForm v hv).Alg ≃ₐc[K] SLK ht) ∧
+      Nonempty (AetherExt K δ ⊗[K] (dualForm v hv).Alg ≃ₐc[AetherExt K δ] SLA ht) ∧
+      ∀ (c : K) (D : DualForm K (AetherExt K δ)), IsUnit c → D.E = c • (dualForm v hv).E →
+        Nonempty ((dualForm v hv).Alg ≃ₐc[K] D.Alg)) :=
+  ⟨fun n => ⟨flip_slx _, flip_smul _, flip_flip _, flip_comul _, flip_counit _, flip_antipode _⟩,
+    fun n => ⟨fun _ => Iff.rfl, vacuumEquiv _ n, fun a x => (vacuumDatum (aetherQuad δ t ht) n).baseChangeEquiv_tmul a x⟩,
+    fun n => ⟨fun _ => mem_strandFix _, strandFix_isBaseChange _ n, exists_strand_coaction _ n⟩,
+    ⟨strandTwo _⟩, ⟨(strandThree _).symm⟩, ⟨isUnit_one_sub (aetherQuad δ t ht), fun _ v => volume_mem _ v⟩,
+    fun _ s => ⟨crossOp_bar _ s, crossOp_inverse _ s, hookOp_mem _⟩,
+    ⟨(δ - 2) * t, by linear_combination ht, nonempty_vacuumIso ht _, vacuumHopf_baseChange ht _,
+      fun _ _ hc h => nonempty_scaleEquiv hc h⟩⟩
 
 end BraidKnotOctonion.VacuumRingStrand
