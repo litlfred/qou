@@ -1,4 +1,6 @@
-# Four texts for the owner: exact before and after (2027-01-01)
+# Texts for the owner: exact before and after (2027-01-01)
+
+Four texts that were waiting, and a fifth that the review of the narrowed Seifert theorem turned up.
 
 Nothing here is applied. No measured or computed number moves, except in text 1, where a wrong table is corrected. Background and evidence: [the audit note](2027-01-01-shells-normal-forms-braid-words-conjectures.md). PR #22465, bean qou-cj90. Any wording that is replaced goes to the Recycle Bin.
 
@@ -8,6 +10,7 @@ Nothing here is applied. No measured or computed number moves, except in text 1,
 | 2 | `conj:optimal-normal-form-valley-coefficients` | False as stated at one proton and two neutrons. Replace the statement? | Yes, it stays a conjecture |
 | 3 | `conj:nuclear-word-classification` | Not well posed: the nucleus word is not a braid, so it has no closure. Recycle Bin, or a remark? | Recycle Bin |
 | 4 | `conj:homological-shell-condensation` | Undefined selection rule. Keep it open (ruling of 2026-11-21), or a remark (rule of 2027-01-01)? | Remark |
+| 5 | `thm:two-component-seifert-orbital-and-spin-stats` | The title and opening paragraph still promise more than the narrowed theorem. Narrow them too? | Yes |
 
 ## 1. `conj:shell-closure-nf-term-count`
 
@@ -134,3 +137,19 @@ Page: `folio/meqou-standard-model/mass-archimedean-realisation/homological-shell
 > **Reading.** The saturated shells are read as the levels $n \in \{2, 8, 20, 28, 50, 82, 126\}$ at which the spectral sequence has no cohomology above its diagonal. No choice of algebra, filtration and coefficients is known that makes this true at these levels and false at the others. For the Hecke algebra $H_n(q)$ with $q$ generic the vanishing holds for every $n$ ([length-limit vanishing](#meqou-geometry-and-mass:cor:hecke-length-limit-page-vanishing)).
 
 **After, option B:** the page stays as it is, an open conjecture.
+
+## 5. `thm:two-component-seifert-orbital-and-spin-stats`: title and opening paragraph
+
+Page: `folio/meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.md`. Why: items 2 and 4 were narrowed under the owner's card of 2027-01-01. The independent review passes the new statement, and notes that the title and the opening paragraph were not part of that card and still claim more. The spin sign is not read off the braid word: the strand counts are the model's assignments.
+
+**Title, before:** "Direct braid-word Seifert genus and first-Betti orbital readout, exact Chebyshev shell eigenvalues, and Reshetikhin–Turaev $2\pi$-ribbon spin–statistics on the Hopf-electron family"
+
+**Title, after:** "Two-cycle permutation, Euler-relation arithmetic, Chebyshev shell eigenvalues and spin parity on the Hopf-electron family" (the proof block's title follows: "Proof of the two-cycle permutation, Euler-relation arithmetic, Chebyshev eigenvalues and spin parity")
+
+**Opening paragraph, last sentence, before:**
+
+> Both the $(2\ell + 1)$ subshell multiplicity with electric-dipole selection rules and the fermionic $2\pi$-rotation sign — which [the two-strand torus knot–link rule](#prop:fermion-boson-knot-link) left undecided outside $B_2$ — read directly off the algebraic braid word and its $U_q(\mathfrak{sl}_2)$ spinor representation without invoking single-component normal-bundle Fourier modes or square roots.
+
+**After:**
+
+> The theorem below gives the permutation of these words, the arithmetic behind the multiplicity $2\ell + 1$, the shell transfer matrix, and the parity rule for coupled spins. [The two-strand torus knot–link rule](#prop:fermion-boson-knot-link) leaves the sign of a particle undecided outside $B_2$; here it follows from the number of spin-$1/2$ strands, which the model assigns.
