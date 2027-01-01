@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prose-bring-levi-grading-witt-stokes-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:bring-levi-grading-witt-stokes-intro",
+  "kind": "prose",
+  "title": "Levi gradings, elliptic strand quotients, Witt glue, and flat Stokes pairings",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-reflection-parity",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus",
+    "papers/meqou-geometry-and-mass/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+  ],
+  "tags": [
+    "brings-surface",
+    "levi-grading",
+    "witt-group",
+    "non-abelian-stokes"
+  ],
+  "text": "bring-levi-grading-witt-stokes-intro.md",
+  "provenance": "authored"
+}
