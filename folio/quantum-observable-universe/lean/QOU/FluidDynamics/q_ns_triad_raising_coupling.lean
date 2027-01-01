@@ -86,11 +86,18 @@ theorem sub_top_mem {j : ℕ} (hc : IsUnit ((jacobiPoly q j).coeff j)) {P : K[X]
     subst this
     rw [coeff_sub, coeff_smul, smul_eq_mul, Ring.inverse_mul_cancel_right _ _ hc, sub_self]
 
-/-- Over a field, `q²` not a root of unity makes every `[n]_{q²}`, `n ≥ 1`, a unit. -/
-theorem jk_isUnit_of_not_root {F : Type*} [Field F] (q : Fˣ)
-    (hp : ∀ m : ℕ, ((q : F) * q) ^ (m + 1) ≠ 1) (n : ℕ) : IsUnit (jk ((q : F) * q) (n + 1)) := by
-  rw [← qSqNum_eq_jk]
-  exact (qSqNum_ne_zero_of_not_root q hp n).isUnit
+/-- Over any commutative ring, if `(q²)^{m+1} − 1` is a unit for every `m`, then every
+`[n+1]_{q²}` is a unit (via `(q² − 1) · [n+1]_{q²} = (q²)^{n+1} − 1`). -/
+theorem jk_isUnit_of_not_root {F : Type*} [CommRing F] (q : Fˣ)
+    (hp : ∀ m : ℕ, IsUnit (((q : F) * q) ^ (m + 1) - 1)) (n : ℕ) :
+    IsUnit (jk ((q : F) * q) (n + 1)) := by
+  have hmul : ((q : F) * q - 1) * jk ((q : F) * q) (n + 1) = ((q : F) * q) ^ (n + 1) - 1 := by
+    induction n with
+    | zero => simp [jk]
+    | succ k ih =>
+      rw [jk_succ', mul_add, mul_one, mul_left_comm, ih]
+      ring
+  exact isUnit_of_mul_isUnit_right (hmul.symm ▸ hp n)
 
 theorem lam_eq_cdiag (n : ℕ) : lam q n = ComponentLap.cdiag q 0 0 n := by
   simp [lam, ComponentLap.cdiag]

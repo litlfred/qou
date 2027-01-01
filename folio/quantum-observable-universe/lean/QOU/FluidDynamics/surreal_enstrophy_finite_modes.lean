@@ -69,7 +69,7 @@ set_option linter.unusedSectionVars false
 
 open Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ### S1 — infinitesimal calculus over a generic ordered field -/
 
@@ -99,15 +99,10 @@ theorem Infinitesimal.add {x y : K} (hx : Infinitesimal x) (hy : Infinitesimal y
   have hn : (0 : K) ≤ (n : K) := Nat.cast_nonneg n
   have h1 : (n : K) * |x + y| ≤ (n : K) * (|x| + |y|) :=
     mul_le_mul_of_nonneg_left habs hn
-  have h2 : (n : K) * (|x| + |y|) = (2 * (n : K) * |x| + 2 * (n : K) * |y|) / 2 := by
+  have h2 : 2 * ((n : K) * (|x| + |y|)) = 2 * (n : K) * |x| + 2 * (n : K) * |y| := by
     ring
-  have h3 : (2 * (n : K) * |x| + 2 * (n : K) * |y|) / 2 < (1 + 1) / 2 := by
-    apply div_lt_div_of_pos_right _ (by norm_num)
-    exact add_lt_add hx2 hy2
-  calc (n : K) * |x + y| ≤ (n : K) * (|x| + |y|) := h1
-    _ = (2 * (n : K) * |x| + 2 * (n : K) * |y|) / 2 := h2
-    _ < (1 + 1) / 2 := h3
-    _ = 1 := by norm_num
+  have h3 : 2 * (n : K) * |x| + 2 * (n : K) * |y| < 1 + 1 := add_lt_add hx2 hy2
+  linarith
 
 /-- An infinitesimal times a finite element is infinitesimal. -/
 theorem Infinitesimal.mul_finite {x y : K} (hx : Infinitesimal x)
@@ -367,11 +362,11 @@ substrate point `q = 1 − ε` of the surreal bridge lies in this band
 theorem golden_window_mem {ε s : K} (hε : Infinitesimal ε) (hε0 : 0 < ε)
     (hs0 : 0 < s) (hgold : s ^ 2 + s = 1) :
     s ^ 2 < 1 - ε ∧ 1 - ε < 1 := by
-  have hshalf : (1 : K) / 2 < s := by
+  have hshalf : (1 : K) < 2 * s := by
     by_contra hle
     push_neg at hle
     nlinarith
-  have hε2 : ε < 1 / 2 := by
+  have hε2 : 2 * ε < 1 := by
     have h2 := hε 2
     rw [abs_of_pos hε0] at h2
     have hcast : ((2 : ℕ) : K) = 2 := by norm_num
@@ -396,13 +391,13 @@ theorem eps_mul_qInt (ε : K) (k : ℕ) :
     retains one-sided UV control that the classical point `q = 1` has lost
     (`conj:regularity-breakdown` Obstruction 1). -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown (Obstruction 1)
-theorem qInt_le_inv {ε : K} (h0 : 0 < ε) (h1 : ε ≤ 1) (k : ℕ) :
-    qIntPoly (1 - ε) k ≤ ε⁻¹ := by
+theorem qInt_le_inv {ε : K} (h0 : 0 < ε) (h1 : ε ≤ 1) (hεu : IsUnit ε) (k : ℕ) :
+    qIntPoly (1 - ε) k ≤ Ring.inverse ε := by
   have hpow : (0 : K) ≤ (1 - ε) ^ k := pow_nonneg (by linarith) k
   have hle : ε * qIntPoly (1 - ε) k ≤ 1 := by
     rw [eps_mul_qInt]; linarith
-  have h2 : ε * qIntPoly (1 - ε) k ≤ ε * ε⁻¹ := by
-    rw [mul_inv_cancel₀ (ne_of_gt h0)]
+  have h2 : ε * qIntPoly (1 - ε) k ≤ ε * Ring.inverse ε := by
+    rw [Ring.mul_inverse_cancel _ hεu]
     exact hle
   exact le_of_mul_le_mul_left h2 h0
 
@@ -676,22 +671,30 @@ theorem qInt_le_mul_pow {q : K} (hq : 1 ≤ q) (k : ℕ) :
     _ = (k : K) * q ^ k := by simp [mul_comm]
 
 /-- **Closed form for the half-geometric quadratic sum:**
-    `Σ_{k<M} k²(1/2)^k = 6 − (2M² + 4M + 6)(1/2)^M`. -/
-theorem sum_sq_half_pow (M : ℕ) :
-    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (1 / 2) ^ k
-      = 6 - (2 * (M : K) ^ 2 + 4 * (M : K) + 6) * (1 / 2) ^ M := by
+    `Σ_{k<M} k²(1/2)^k = 6 − (2M² + 4M + 6)(1/2)^M`, over any ordered commutative
+    ring in which `2` is a unit. -/
+theorem sum_sq_half_pow (h2 : IsUnit (2 : K)) (M : ℕ) :
+    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k
+      = 6 - (2 * (M : K) ^ 2 + 4 * (M : K) + 6) * (Ring.inverse (2 : K)) ^ M := by
+  have hinv : (2 : K) * Ring.inverse (2 : K) = 1 := Ring.mul_inverse_cancel _ h2
   induction M with
   | zero => norm_num
   | succ M ih =>
       rw [Finset.sum_range_succ, ih, pow_succ]
       push_cast
-      ring
+      linear_combination ((M : K) ^ 2 + 4 * (M : K) + 6) * (Ring.inverse (2 : K)) ^ M * hinv
 
 /-- **The half-geometric quadratic sum is bounded by `6`.** -/
-theorem sum_sq_half_pow_le (M : ℕ) :
-    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (1 / 2) ^ k ≤ 6 := by
-  rw [sum_sq_half_pow]
-  have hpow : (0 : K) < (1 / 2 : K) ^ M := by positivity
+theorem sum_sq_half_pow_le (h2 : IsUnit (2 : K)) (M : ℕ) :
+    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k ≤ 6 := by
+  rw [sum_sq_half_pow h2]
+  have hinv_pos : (0 : K) < Ring.inverse (2 : K) := by
+    by_contra hle
+    push_neg at hle
+    have : (2 : K) * Ring.inverse (2 : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by norm_num) hle
+    rw [Ring.mul_inverse_cancel _ h2] at this
+    linarith
+  have hpow : (0 : K) < (Ring.inverse (2 : K)) ^ M := pow_pos hinv_pos M
   have hcoef : (0 : K) ≤ 2 * (M : K) ^ 2 + 4 * (M : K) + 6 := by positivity
   nlinarith
 
@@ -709,8 +712,8 @@ theorem sum_sq_half_pow_le (M : ℕ) :
     here. -/
 -- Ref: [leitner2026] fluid-dynamics/q-ns-wellposedness, p2-critical-exponent;
 -- Ref: [leitner2026] appendix-surreals/surreal-blowup-calculus
-theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
-    (hdamp : q ^ 2 * r ≤ 1 / 2)
+theorem gevrey_grade_zero (h2 : IsUnit (2 : K)) {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
+    (hdamp : q ^ 2 * r ≤ Ring.inverse (2 : K))
     (a : ℕ → K) (C : ℕ) (ha : ∀ k, 0 ≤ a k ∧ a k ≤ (C : K) * r ^ k)
     (Ω_tot : K) (hnn : 0 ≤ Ω_tot)
     (hlub : ∀ b : K, (∀ M, enstrophyN q a M ≤ b) → Ω_tot ≤ b) :
@@ -720,7 +723,7 @@ theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
   have hbound : ∀ M, enstrophyN q a M ≤ 6 * (C : K) := by
     intro M
     have hterm : ∀ k ∈ Finset.range M,
-        (qIntPoly q k) ^ 2 * a k ≤ (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) := by
+        (qIntPoly q k) ^ 2 * a k ≤ (C : K) * ((k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k) := by
       intro k _
       have hqk0 : (0 : K) ≤ qIntPoly q k :=
         Finset.sum_nonneg fun j _ => pow_nonneg hq0 j
@@ -733,7 +736,7 @@ theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
       have haC := (ha k).2
       -- (q²r)^k ≤ (1/2)^k
       have hq2r0 : (0 : K) ≤ q ^ 2 * r := mul_nonneg (by positivity) hr
-      have hgeo : (q ^ 2 * r) ^ k ≤ (1 / 2 : K) ^ k :=
+      have hgeo : (q ^ 2 * r) ^ k ≤ (Ring.inverse (2 : K)) ^ k :=
         pow_le_pow_left₀ hq2r0 hdamp k
       have hrk0 : (0 : K) ≤ r ^ k := pow_nonneg hr k
       calc (qIntPoly q k) ^ 2 * a k
@@ -745,16 +748,16 @@ theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
         _ = (C : K) * ((k : K) ^ 2 * ((q ^ 2 * r) ^ k)) := by
             rw [mul_pow, ← pow_right_comm q k 2]
             ring
-        _ ≤ (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) := by
+        _ ≤ (C : K) * ((k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k) := by
             apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg C)
             exact mul_le_mul_of_nonneg_left hgeo (by positivity)
     calc enstrophyN q a M
-        ≤ ∑ k ∈ Finset.range M, (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) :=
+        ≤ ∑ k ∈ Finset.range M, (C : K) * ((k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k) :=
           Finset.sum_le_sum hterm
-      _ = (C : K) * ∑ k ∈ Finset.range M, (k : K) ^ 2 * (1 / 2) ^ k := by
+      _ = (C : K) * ∑ k ∈ Finset.range M, (k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k := by
           rw [Finset.mul_sum]
       _ ≤ (C : K) * 6 :=
-          mul_le_mul_of_nonneg_left (sum_sq_half_pow_le M) (Nat.cast_nonneg C)
+          mul_le_mul_of_nonneg_left (sum_sq_half_pow_le h2 M) (Nat.cast_nonneg C)
       _ = 6 * (C : K) := by ring
   refine ⟨6 * C + 1, ?_⟩
   have hup : Ω_tot ≤ 6 * (C : K) := hlub _ hbound
@@ -942,7 +945,7 @@ must be; it is named and not asserted. -/
 theorem local_bootstrap {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω (n + 1) ≤ Ω n + δ * c * (Ω n) ^ 2)
-    (N : ℕ) (hhor : (N : K) * (δ * c * Ω 0) ≤ 1 / 4) :
+    (N : ℕ) (hhor : 4 * ((N : K) * (δ * c * Ω 0)) ≤ 1) :
     ∀ n ≤ N, Ω n ≤ 2 * Ω 0 :=
   ((LowModeBlock.enstrophy_step_bounds Ω hnn).2 δ c hδ hc).1 N hstep (by linarith)
 
@@ -955,7 +958,7 @@ theorem local_bootstrap {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
 theorem local_persistence {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω (n + 1) ≤ Ω n + δ * c * (Ω n) ^ 2)
-    (N : ℕ) (hhor : (N : K) * (δ * c * Ω 0) ≤ 1 / 4)
+    (N : ℕ) (hhor : 4 * ((N : K) * (δ * c * Ω 0)) ≤ 1)
     (h0 : IsFinite (Ω 0)) : ∀ n ≤ N, IsFinite (Ω n) := by
   intro n hn
   obtain ⟨m, hm⟩ := h0

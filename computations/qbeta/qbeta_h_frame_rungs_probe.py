@@ -135,13 +135,13 @@ def main() -> int:
                      "conversion_b_over_qp1_sq": conv,
                      "u_over_h_sq": s["u"] / s["h"] ** 2})
     lim = mp.sqrt(3) / 8
-    print(f"\n  conversion factor b/(q+1)², vs its q→1 limit √3/8 = {float(lim):.8f}")
+    print(f"\n  conversion factor b/(q+1)², vs its q→1 limit √3/8 = {mp.nstr(lim, 10)}")
     print(f"\n  {'anchor':>8} {'b/(q+1)²':>14} {'u/h²':>14} {'vs √3/8':>12}")
     print("  " + "-" * 52)
     for r in rows:
-        print(f"  {r['anchor']:>8} {float(r['conversion_b_over_qp1_sq']):>14.9f} "
-              f"{float(r['u_over_h_sq']):>14.9f} "
-              f"{float((r['conversion_b_over_qp1_sq'] - lim) / lim):>11.2%}")
+        print(f"  {r['anchor']:>8} {mp.nstr(r['conversion_b_over_qp1_sq'], 11):>14} "
+              f"{mp.nstr(r['u_over_h_sq'], 11):>14} "
+              f"{mp.nstr((r['conversion_b_over_qp1_sq'] - lim) / lim * 100, 5):>10}%")
 
     # ── 3. the exact h-frame rungs ───────────────────────────────────────
     coeffs = h_frame_series()
@@ -158,7 +158,7 @@ def main() -> int:
         # `N(c, 60)` keeps the value exact to well past the 50-dps serialization
         # width; `float(c)` survives only for the aligned console column.
         mval = mp.mpf(str(sp.N(c, 60)))
-        print(f"  {'h^' + str(k):>7} {str(c):>34} {float(c):>16.10f} {reach:>11}")
+        print(f"  {'h^' + str(k):>7} {str(c):>34} {mp.nstr(mval, 12):>16} {reach:>11}")
         rung_rows.append({"order": k, "exact": str(c), "numeric": fmt(mval),
                           "reachable_from_u_ladder": (k % 2 == 0)})
 
@@ -225,6 +225,8 @@ def main() -> int:
                "of them — this is the exact form of 'odd rungs are "
                "structurally unrepresentable in u'.",
     )
+    from decimal import Decimal
+    _conv_diff_pct = Decimal(mp.nstr((rows[0]["conversion_b_over_qp1_sq"] - lim) / lim, 30))
     wb.add_assertion(
         name="conversion_factor_is_not_its_q_to_1_limit",
         computed=str(int(
@@ -232,7 +234,7 @@ def main() -> int:
         expected="1", tolerance=0,
         source=f"b/(q+1)² = {mp.nstr(rows[0]['conversion_b_over_qp1_sq'], 10)} at the "
                f"proton anchor vs √3/8 = {mp.nstr(lim, 10)}, a "
-               f"{float((rows[0]['conversion_b_over_qp1_sq'] - lim) / lim):.1%} difference. "
+               f"{_conv_diff_pct:.1%} difference. "
                "Using the q→1 limit as the conversion is a ~10% error, which "
                "is why the exact identity matters rather than the asymptotic.",
     )

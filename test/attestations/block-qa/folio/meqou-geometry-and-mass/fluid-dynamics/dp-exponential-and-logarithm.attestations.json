@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-exponential-and-logarithm",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-exponential-and-logarithm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "84b0861a978f",
+          "ts": "96330c469f85"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:dp-exponential-and-logarithm against QOU.AppendixSurreals.DividedPowerExpLog.divided_power_exp_log: items 1-4 match all six conjuncts over [CommRing A] with DividedPowers I (exp*exp(-a)=1, coeff of 1-q^{-1}, q(1-q^{-1})=q-1, cleared square iff, d/dX q = aq, and (1-hX)d/dX L_gamma(h)=h)."
+      },
+      {
+        "field_hash": {
+          "md": "21c9d6165226",
+          "ts": "e9aad84fbeec",
+          "lean": "9b09151e1fd2",
+          "lean_statement": "6ff8c91c2866"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
+      }
+    ]
+  }
+}

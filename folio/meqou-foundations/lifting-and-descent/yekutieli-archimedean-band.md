@@ -1,4 +1,4 @@
-In the archimedean realisation ([$\mathbb{C}$-quantum observable universe](#ex:c-quantum-observable-universe)), the banding sheaf specializes to $\mathcal{B} = \mathcal{O}_M^{\times}$, the sheaf of invertible holomorphic functions on $M$.
+In the archimedean realisation ([archimedean quantum universe](#ex:c-quantum-universe)), the banding sheaf specializes to $\mathcal{B} = \mathcal{O}_M^{\times}$, the sheaf of invertible holomorphic functions on $M$.
 
 When $M$ is a closed surface (for example :refterm[Bring's surface]{#brings-surface}), this band carries no obstruction: every Čech $2$-cocycle $c_{ijk}$ of nowhere-zero holomorphic functions, on any open covering of $M$, becomes a coboundary on a finer covering. The proof uses two facts, one about the topology of a surface and one about its complex structure.
 

@@ -15,7 +15,7 @@
   "title": "Anyon ladder: generic $q$ ↔ root-of-unity ↔ $q \\to 1$",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-root-of-unity-mtc-truncation",
-    "papers/meqou-standard-model/blocks/prop-exchange-statistics-at-one"
+    "papers/meqou-foundations/blocks/prop-hecke-one-dimensional-exchange-channels"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-hecke-anyonic-aether",
   "tags": [

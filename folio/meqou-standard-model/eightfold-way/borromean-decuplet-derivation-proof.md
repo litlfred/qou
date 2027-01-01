@@ -11,7 +11,7 @@ the symmetric channel with the physical decuplet is a matching of dimensions
 and weights; the proof establishes those, and no more.
 
 *Dimension and weights.* The channel $\lambda = (3)$ of
-[the Schur--Weyl decomposition](#prop:schur-weyl-eightfold) is
+[the Schur--Weyl decomposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels) is
 $\mathrm{Sym}^3 V$. A basis is the set of monomials $u^a d^b s^c$ with
 $a + b + c = 3$, of which there are $\binom{3+2}{2} = 10$; on
 $\mathrm{Sym}^3$ of a two-dimensional space there are $\binom{4}{3} = 4$. The weight of

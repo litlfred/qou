@@ -124,6 +124,22 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT review PASS after prose cleanup: definitional scalings beta_lambda = -1/2 tilde{w}_lambda, C_lambda = (h/2) tilde{w}_lambda and division-free cross-relation beta_lambda h = -C_lambda match WedderburnWeightCanonical.beta_mul_h_eq_neg_C 1-to-1."
+      },
+      {
+        "field_hash": {
+          "md": "7c600aafd18e",
+          "ts": "bf082266ae5a",
+          "lean": "c6d9d0338163",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-channel-shares-classical-limit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:channel-shares-classical-limit",
+  "kind": "proposition",
+  "title": "Convergence of $S_3$ restriction shares to classical shares under squared $q$-dimension weights",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-standard-channel-share-upper-bound"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-channel-shares-classical-limit"
+  ],
+  "tags": [
+    "convergence",
+    "classical-limit",
+    "branching-rule",
+    "symmetric-group",
+    "hook-length"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ClassicalShare.shares_converge",
+  "text": "channel-shares-classical-limit.md",
+  "provenance": "authored"
+}

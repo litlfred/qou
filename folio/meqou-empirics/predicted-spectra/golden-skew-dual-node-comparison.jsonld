@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the golden dual nodes with the observed aether deformation parameter",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node"
+    "papers/meqou-foundations/blocks/prop-bar-dual-golden-node"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node",
+  "interprets": "papers/meqou-foundations/blocks/prop-bar-dual-golden-node",
   "text": "golden-skew-dual-node-comparison.md",
   "provenance": "authored"
 }
