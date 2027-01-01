@@ -18,12 +18,12 @@ Let `A = End(X^{⊗n})`, `τ` the quantum trace, `E(w)` the central element with
 
     x(w) = τ(E w)² / (τ(1) · τ((E w)²)).
 
-- **It is the earlier chart.** On blocks of dimension `D_μ` and multiplicity `d_μ` it is `(Σ D t)² / (τ(1) Σ D t²/d)`. *Lean:* `isCentreChart_iff_isChart`. It needs no shapes, so it covers `V`, `W`, `W ⊠ F`, `V ⊠ W` and lines.
+- **It is the earlier chart.** On blocks of dimension `D_μ` and multiplicity `d_μ` it is `(Σ D t)² / (τ(1) Σ D t²/d)`. *Lean:* `channel_isCentreAverage` (if the channel idempotents span the centre, the element built from them is the centre average, so it exists) and `isCentreChart_iff_isChart`. The definition needs no shapes, so it covers `V`, `W`, `W ⊠ F`, `V ⊠ W` and lines.
 - **When it exists.** `E` exists and is unique if `A` is semisimple with split blocks and every `D_μ` and `d_μ` is non-zero. Uniqueness needs only that the trace form is nondegenerate on the centre (*Lean*). The chart exists when `τ(1)` and `τ((E w)²)` are non-zero. Existence of `E` is not proved in the new files.
 - **When it is one.** `x = 1` exactly when `τ((τ(1) E w − τ(w))²) = 0` (*Lean*). This says that `E w` is a scalar if no non-zero central element has a square of trace zero. That holds for real `q > 0` with real mean eigenvalues and positive dimensions. **Over a general field it can fail**, so there `x = 1` is weaker than "scalar".
 - **Invariance** (*Lean*): scaling by a unit, conjugation, trace-preserving isomorphism, and transposition (the dual object).
 - **A line** (*Lean*): every endomorphism of `L^{⊗n}` is a scalar, so `x = 1` and the cost is zero.
-- **Products** (*Lean*, `isChart_mul`): for a word acting on `X ⊠ X'` through both factors, `x = x_X · x_{X'}`.
+- **Products** (*Lean*, `isChart_mul`): for a word acting on `X ⊠ X'` through both factors, `x = x_X · x_{X'}`. `product_channel_trace` gives the input: if the two endomorphism rings commute and the trace multiplies, so do the channel traces.
 - **Held strands** (*Lean*, `isChart_scalar_sector`): on a sector where one factor acts by a scalar, its chart drops out.
 
 **Consequence for a quark strand.** The chart of `W ⊠ F` on all of `(W ⊠ F)^{⊗3}` is `x_W · x_F`. On the colour singlet it is `x_F`, the present reading. So the chart is free of choice only once the sector is named. Holding colour in the singlet is part of the definition of a hadron, not a consequence of the chart.
@@ -32,9 +32,9 @@ The production chart uses `E(w)†E(w)`. It equals the square above when the mea
 
 ## 2. Which colours
 
-A colour rule gives each shape a multiplicity, the same rule for every degree. Ask for two things:
+A colour rule gives each shape a multiplicity, a natural number, the same rule for every degree. Ask for two things:
 
-- **(A) additivity inside one strand type:** `F(Y ⊕ L) = F(Y) · F(L)` when a line `L` is added to the strand;
+- **(A) additivity:** `F(Y ⊕ L) = F(Y) · F(L)` when a line `L` is added to the strand;
 - **(B) unit:** `Y` itself is counted once.
 
 **Theorem** (*Lean*, `colour_family_cases`). The rule is then the symmetric tower `S(Y)` or the exterior tower `Λ(Y)`. If the colour `(2)` is counted, as it is in the present formula at degree two, it is `S(Y)` (`colour_family_row`).
@@ -105,6 +105,7 @@ So it is the cost of two independent labels, minus what is counted twice. *Lean:
 ## 2b. Schur–Weyl as the source of the chart and the colours
 
 - **Chart.** In `Y^{⊗n}` the endomorphisms are the combinations of crossings, and `Y^{⊗n} = ⊕_μ V_μ ⊗ S_μ` over shapes with at most `k` rows. So the centre average is a combination of crossings, and `k` enters only through the dimensions `D_μ`. (On main: `prop:quantum-schur-weyl-duality`; inside a universe: draft 22509.)
+- **Splitting over a ring.** When the quantum integers that occur are units, the channel idempotents exist in the algebra of crossings over a commutative ring (Lean `exists_channels`, draft #22562, not merged).
 - **Over any commutative ring** with `q` a unit, the endomorphisms of `Y^{⊗n}` are exactly the combinations of crossings, with no quantum integer inverted (Lean `OqMat.isHom_iff_mem_crossings`, draft #22562, not merged). So the closed trace of a word needs no field. The splitting into channels still needs more.
 - **Colours.** `V_l` is the image of an idempotent `e_l` in `Y^{⊗|l|}`. A word coloured by `l` is the cabled word on `n|l|` copies of `Y`, cut by `e_l^{⊗n}`. No object outside the powers of `Y` is needed.
 - **Pullback.** The endomorphisms of `Y^{⊗n}` and their trace are the same in the universe of `Y` alone and in `U(D)`. The chart is unchanged by a trace-preserving isomorphism (*Lean*, `isCentreChart_map`). So the cost does not depend on the other strands or on the lines.
@@ -134,7 +135,7 @@ The two inputs are quoted, not proved here: quantum Howe duality (Zhang, *Howe d
       cost_cut = cost − Σ_j w_j ( f(x_j q^{−2k}) − f(q^{−2k}) ).
 
   The coefficient of `x` is `1` in `f` and `1 − q^{−2k}` in `f_k`. At degree two it becomes `1 − q⁻⁴`, so the present formula would change. The identity of K3 is real, but it gives no reason to prefer the cut slot. Nothing was changed.
-- **The full slot depends on the crossing only.** `E(x) = (1 + x p) E(x p²)` with `E(0) = 1` has one solution (*Lean*, `slot_unique`), and the degree does not appear. The cut slot obeys a shift equation in which the degree does appear (`slotCut_shift`).
+- **The full slot depends on the crossing only.** `E(x) = (1 + x p) E(x p²)` with `E(0) = 1` has at most one solution when every `1 − p^{2(n+1)}` is a unit, so away from roots of unity (*Lean*, `slot_unique`), and the degree does not appear. The cut slot obeys a shift equation in which the degree does appear (`slotCut_shift`).
 - **The Verma slot** agrees at degree two and changes with the degree. It rests on grading by `K_{2ρ}` (see section 3a).
 
 | requirement | full slot | cut slot | Verma slot |
@@ -142,7 +143,7 @@ The two inputs are quoted, not proved here: quantum Howe duality (Zhang, *Howe d
 | gives the present formula at degree two | yes | **no** | yes |
 | same function for every degree | yes | no | **no** |
 
-So the full slot is forced by these two requirements together. The second is a premise. No requirement was found that derives it from the universe.
+Of the three candidates, only the full slot meets both requirements. The second is a premise. No requirement was found that derives it from the universe.
 
 ## 3a. The Verma slot with all characters kept
 
@@ -169,6 +170,7 @@ with no division inside (*Lean*, `chart_cleared`; `m = 2` for three strands at c
 
 - The mirror word has chart `b(x)` (*Lean*, `chart_bar`).
 - If a word and its mirror have the same channel traces, `b(x) = x` (*Lean*, `chart_bar_fixed`), so `x` is a fraction over the vacuum ring. The word `G` is such a case. `E` is fixed at degree two and not at degree three (exact check at colour one).
+- The trace of a combination of *hooks*, a crossing plus `q⁻¹`, comes from the vacuum ring. A single crossing is such a combination only if `q` is itself in that ring (Lean `qtr_mem`, `g_mem_hookAlg_iff`, draft #22562, not merged).
 - The slot function is the series `f(x) = Σ_n (−1)^{n−1} x^n / (n [n])`. Its coefficients are fixed by `b` (*Lean*, `slot_coeff`, `bar_qIntSym`). So, term by term, the cost of a word equal to its mirror lies over the vacuum ring with `n` and `[n]` inverted, and the mirror of any other word has the cost with `q` and `q⁻¹` exchanged.
 
 **Where real numbers enter.** Only in the last step, at two places.
@@ -277,6 +279,6 @@ Searched today; only search summaries were read, so none is quoted as a proof.
 
 ## 9. Open
 
-- Existence of the centre average from the universe's own semisimplicity theorem (draft 22509), joined to `IsCentreAverage`.
+- Joining the splitting theorem of draft #22562 to `channel_isCentreAverage`, which then gives the centre average in every universe where the quantum integers that occur are units.
 - Column removal for general labels, and a Lean proof for one-row colours. The places in the quoted papers.
 - A requirement from the universe that decides between the two slot functions. The owner keeps this open.

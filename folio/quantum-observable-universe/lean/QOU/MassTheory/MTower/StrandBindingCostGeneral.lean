@@ -12,6 +12,8 @@ for a strand, for a product of strands, and for a line.
 
 * `IsCentreAverage.unique`: `e` is unique when the trace form is nondegenerate on the centre.
 * `isCentreChart_iff_isChart`: on a sum of blocks this is the chart `IsChart` of the channels.
+  `channel_isCentreAverage`: the element built from the channels is the centre average.
+  `product_channel_trace`: channel traces multiply for a product word.
 * `variance`, `chart_eq_one_iff_variance`: `x = 1` exactly when `τ ((τ 1 · e − τ e)²) = 0`.
   `chart_eq_one_iff_scalar`: if only `0` has zero square trace on the centre, this says that `e` is
   a scalar. Without that hypothesis only one direction holds.
@@ -99,6 +101,43 @@ theorem isCentreChart_iff_isChart {ι : Type*} [DecidableEq ι] (s : Finset ι) 
     rw [e1, hτ.smul, hp i hi]
     linear_combination (t i ^ 2 * dinv i * D i) * hd i hi
   rw [IsCentreChart, IsChart, h1, h2]
+
+/-- **The channels give the centre average.** The `p i` are orthogonal central idempotents that span
+the centre, and `τ (p i · w) = D i · t i`. Then `Σ (t i / d i) p i` is the centre average of `w`. In
+particular the centre average exists. -/
+theorem channel_isCentreAverage {ι : Type*} [DecidableEq ι] (s : Finset ι) (hτ : IsTrace τ)
+    (p : ι → A) (D d dinv t : ι → R) (hd : ∀ i ∈ s, d i * dinv i = 1)
+    (hc : ∀ i ∈ s, ∀ a : A, a * p i = p i * a)
+    (horth : ∀ i ∈ s, ∀ j ∈ s, p i * p j = if i = j then p i else 0)
+    (hspan : ∀ z : A, (∀ a, a * z = z * a) → ∃ c : ι → R, z = ∑ i ∈ s, c i • p i)
+    (hp : ∀ i ∈ s, τ (p i) = D i * d i) (hw : ∀ i ∈ s, τ (p i * w) = D i * t i) :
+    IsCentreAverage τ w (∑ i ∈ s, (t i * dinv i) • p i) := by
+  refine ⟨fun a => ?_, fun z hz => ?_⟩
+  · rw [mul_sum, sum_mul]
+    exact sum_congr rfl fun i hi => by rw [mul_smul_comm, smul_mul_assoc, hc i hi]
+  · obtain ⟨c, rfl⟩ := hspan z hz
+    rw [sum_mul, sum_mul, map_sum, map_sum]
+    refine sum_congr rfl fun i hi => ?_
+    have e1 : (c i • p i) * ∑ j ∈ s, (t j * dinv j) • p j = (c i * (t i * dinv i)) • p i := by
+      rw [mul_sum, sum_eq_single i]
+      · rw [smul_mul_smul_comm, horth i hi i hi, if_pos rfl]
+      · intro j hj hji
+        rw [smul_mul_smul_comm, horth i hi j hj, if_neg (Ne.symm hji), smul_zero]
+      · exact fun h => absurd hi h
+    rw [e1, smul_mul_assoc, hτ.smul, hτ.smul, hw i hi, hp i hi]
+    linear_combination (-(c i * D i * t i)) * hd i hi
+
+/-- **Channel traces on a product.** `φ` and `ψ` embed the endomorphisms of two independent strands
+in those of the product, with commuting images, and the trace multiplies. Then the trace of a product
+word on a pair of channels is the product of the two channel traces. This is the input
+`t i.1 * t' i.2` of `isChart_mul`. -/
+theorem product_channel_trace {B C : Type*} [Ring B] [Ring C] {τ' : B →+ R} {σ : C →+ R}
+    (φ : A →+* C) (ψ : B →+* C) (hcomm : ∀ a b, φ a * ψ b = ψ b * φ a)
+    (hσ : ∀ a b, σ (φ a * ψ b) = τ a * τ' b) (p w : A) (p' w' : B) :
+    σ (φ p * ψ p' * (φ w * ψ w')) = τ (p * w) * τ' (p' * w') := by
+  rw [← hσ, map_mul φ, map_mul ψ]
+  simp only [mul_assoc]
+  rw [← mul_assoc (ψ p'), ← hcomm, mul_assoc]
 
 /-! ### When the chart is one -/
 
@@ -304,7 +343,8 @@ theorem slotCut_shift (p y : R) (k : ℕ) :
   simp [slotCut]
 
 /-- **The full slot is fixed by the crossing alone.** The equation `E(y) = (1 + y p) E(y p²)` with
-`E(0) = 1`, written on coefficients, has one solution. The degree does not appear. -/
+`E(0) = 1`, written on coefficients, has at most one solution, if `1 − p^{2(n+1)}` is a unit for every `n`. This excludes roots of unity.
+The degree does not appear. -/
 theorem slot_unique {p : R} (hu : ∀ n : ℕ, IsUnit (1 - p ^ (2 * (n + 1)))) {a b : ℕ → R}
     (ha0 : a 0 = 1) (hb0 : b 0 = 1)
     (ha : ∀ n, a (n + 1) = p ^ (2 * (n + 1)) * a (n + 1) + p * (p ^ (2 * n) * a n))
