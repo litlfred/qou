@@ -3398,6 +3398,11 @@ import MathlibExt.KoszulPair.QuantumCrossing
 import MathlibExt.KoszulPair.StrandAntisymmetry
 import MathlibExt.KoszulPair.OneState
 import MathlibExt.KoszulPair.LoopValue
+import MathlibExt.KoszulPair.Row
+import MathlibExt.KoszulPair.ChargedWords
+import MathlibExt.TwistedTorsion.MappingTorus
+import MathlibExt.TwistedTorsion.BraidWithAxis
+import MathlibExt.CategoryTheory.LineCrossing
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
