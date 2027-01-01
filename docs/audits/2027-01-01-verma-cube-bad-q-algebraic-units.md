@@ -45,4 +45,12 @@ MathlibExt.UnitEnds.isUnit_det_of_antiTriangular (Step 3's determinant), both ov
 **Transfer to λ = −1.** The proof of prop:verma-cube-lambda-minus-one needs the λ = n block of full
 rank, and otherwise only that q is not a root of unity. An algebraic non-unit is not a root of unity.
 
-Not yet in Lean: Steps 1, 2 and 4 (valuations of the q-Racah entries).
+**Lean status.**
+- Steps 1 and 2 (lowest term of every entry): `MathlibExt.QRacahLeads.qRacah_entry_lead`, over any commutative
+  ring with inverses of the 1 − X^k; built on `MathlibExt.LowestTerm.entry_lead`. Standard axioms only.
+  That the normalised coefficients there equal C/A and (A + C + μ)/A is checked as an identity of rational
+  functions in independent symbols (`normalised_coeffs_check.py`).
+- Step 3's determinant: `MathlibExt.UnitEnds.isUnit_det_of_antiTriangular`; the reduction of the lowest term of
+  the determinant to it is not yet in Lean.
+- Step 4 (q → 1/q) is checked by computer algebra in independent symbols (`inv.py`), not in Lean.
+- Step 5: `MathlibExt.UnitEnds.isUnit_of_homogeneous_root`.
