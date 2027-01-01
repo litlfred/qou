@@ -231,6 +231,22 @@
         "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:categorical-reeb-unique, tracking ['qou-n2un']); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "2136bd1b169e",
+          "ts": "b6aec0eae5cf",
+          "lean": "cdfa07fd8c2e",
+          "lean_statement": "66ee91f82504"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "aaeb4b68753c2125d83576923dca3efd4d73e2f0",
+        "evidence": "normalised_unique_iff is the first paragraph; the SU(2) weight argument is explicit in the proof, not in Lean."
       }
     ],
     "proof-rater-strategy-clarity": [

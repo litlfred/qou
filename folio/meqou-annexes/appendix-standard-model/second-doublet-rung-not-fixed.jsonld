@@ -26,6 +26,7 @@
     "no-go",
     "named-choice"
   ],
+  "leanRef": "qou:QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence.kH_independent",
   "text": "second-doublet-rung-not-fixed.md",
   "provenance": "authored"
 }

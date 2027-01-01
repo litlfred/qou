@@ -6,7 +6,7 @@ $$
 $$
 and $\varepsilon = 1$ if $k$ is odd. To see this, put $\varepsilon = T_Y\,(r/q)^{k-1}$. Every crossing on $\Lambda^i Y$ is $-rq^{-1}$, so $\Lambda^i Y$ turns by $T_Y^i\,(r/q)^{i(i-1)}$, which is the formula. The turn of $\Lambda^k Y \cong \emptystrand$ gives $\varepsilon^k = 1$. The turn of $\Lambda^{k-1} Y \cong Y^*$ is that of $Y$, which gives $\varepsilon^{k-2} = 1$. Together these say $\varepsilon^2 = 1$, and $\varepsilon = 1$ if $k$ is odd. This uses only that the endomorphisms of $Y$ are scalars and that scalars act faithfully.
 
-For $W$ the turns are $1, a, a, 1$ with $a = (q_W/r_W)^2$. For $V$ they are $1, b, 1$ with $b = \pm\, q_V/r_V$. The case of $W$ is [the twist of the colour triple](#prop:uqsl3-colour-ribbon-twist). Let $\theta$ be the turn of the line. Since $L \otimes L^*$ is the vacuum, $\lambda = \theta^2$, and $n$ copies turn by $\theta^{n^2}$.
+For $W$ the turns are $1, a, a, 1$ with $a = (q/r_W)^2$. For $V$ they are $1, b, 1$ with $b = \pm\, q/r_V$. The case of $W$ is [the twist of the colour triple](#prop:uqsl3-colour-ribbon-twist). Let $\theta$ be the turn of the line. Since $L \otimes L^*$ is the vacuum, $\lambda = \theta^2$, and $n$ copies turn by $\theta^{n^2}$.
 
 So each matter state has a clock. Write the charge in the units of [the charges](#prop:sm-charge), $n = m\,(3j - 2i)$ at level $(i, j)$, where $m$ is the free unit. Up to a sign and a cube root of one, which come from passing $L$ around $V$ and $W$, the clocks are
 

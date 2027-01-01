@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/figure-eight-quadratic",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/figure-eight-quadratic"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a1e98f355793",
+          "ts": "c967236ba718",
+          "lean": "6caaefcd8eb3",
+          "lean_statement": "83d3e3f5d194"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-author-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "0b82d5e6074c8bd9212f8f8188e6de10af3dacf9",
+        "evidence": "Item by item against figure_eight_quadratic_every_item: item 1 is the trace identity and the ring map with its values on the root and on k; item 2 both factor identities; item 3 the two equivalences and the version with T; item 4 the ring isomorphism with AetherExt Z 1 and the unit criterion; item 5 the two term ratios and the unique root z with x z^3 = 1 and y z^2 = 1.",
+        "notes": "Reviewed by the author of the block, not by a second reader."
+      }
+    ]
+  }
+}
