@@ -45,14 +45,13 @@ theorem slide_right (a : X ⟶ P) (b : D ⟶ Q) (p : A ⟶ Y) (c : Q ⟶ E) :
 end Slide
 
 variable [Preadditive C] [MonoidalPreadditive C]
-variable {ι : Type} [Fintype ι] (X D : ι → C) [HasBiproduct X] [HasBiproduct D]
+variable {ι : Type} [Fintype ι] [DecidableEq ι] (X D : ι → C) [HasBiproduct X] [HasBiproduct D]
 
 /-- **The sum of the duals is a dual of the sum.** -/
 @[reducible] noncomputable def biproductExactPairing [∀ i, ExactPairing (X i) (D i)] : ExactPairing (⨁ X) (⨁ D) where
   coevaluation' := ∑ i, η_ (X i) (D i) ≫ (biproduct.ι X i ⊗ₘ biproduct.ι D i)
   evaluation' := ∑ i, (biproduct.π D i ⊗ₘ biproduct.π X i) ≫ ε_ (X i) (D i)
   coevaluation_evaluation' := by
-    classical
     rw [whiskerLeft_sum, sum_whiskerRight, Preadditive.sum_comp]
     simp only [Preadditive.comp_sum, slide_left]
     have h : ∀ i, ∑ j, (biproduct.π D j ▷ 𝟙_ C ≫ D j ◁ η_ (X i) (D i) ≫ (α_ (D j) (X i) (D i)).inv ≫
@@ -65,7 +64,6 @@ variable {ι : Type} [Fintype ι] (X D : ι → C) [HasBiproduct X] [HasBiproduc
     rw [Finset.sum_congr rfl fun i _ => h i, ← Preadditive.comp_sum, ← Preadditive.sum_comp, biproduct.total,
       Category.id_comp]
   evaluation_coevaluation' := by
-    classical
     rw [sum_whiskerRight, whiskerLeft_sum, Preadditive.sum_comp]
     simp only [Preadditive.comp_sum, slide_right]
     have h : ∀ i, ∑ j, (𝟙_ C ◁ biproduct.π X j ≫ η_ (X i) (D i) ▷ X j ≫ (α_ (X i) (D i) (X j)).hom ≫

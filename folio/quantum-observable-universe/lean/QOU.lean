@@ -3369,6 +3369,7 @@ import CompactQuantumMetrics.DatumUniverse
 import CompactQuantumMetrics.OqSLCosemisimple
 import CompactQuantumMetrics.DatumObservability
 import CompactQuantumMetrics.DatumStrand
+import CompactQuantumMetrics.DatumExteriorDuality
 import CompactQuantumMetrics.UniverseModelDescent
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
