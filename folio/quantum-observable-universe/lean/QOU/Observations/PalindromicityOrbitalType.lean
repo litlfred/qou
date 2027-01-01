@@ -4,8 +4,10 @@ import HeckeTemperleyLieb.GroundRing
 /-!
 # Palindromicity and Orbital Type
 
-The word-length histogram of the quotient atom NF is palindromic
-through the s sub-shells (Z ≤ 4) and breaks at the first p electron.
+**Superseded.** The conjecture of this file, that the word-length histogram
+of the quotient atom breaks its symmetry at the first p electron, is false:
+see `QOU.Observations.PalindromicHistogram`. The class below carries a free
+`histogram` field and says nothing about the quotient atom.
 
 This file defines the palindromicity predicate and proves it for
 the helium case (Z=2), which has histogram {1:1, 2:1} — trivially
@@ -64,7 +66,7 @@ theorem helium_histogram_palindromic :
 
 /-! ## §3  General palindromicity conjecture -/
 
-/-- **Conjecture.** For the quotient atom model in H_{Z+1}(q), the
+/-- **Withdrawn conjecture, false for the quotient atom at Z = 5 and 6.** For the quotient atom model in H_{Z+1}(q), the
     word-length histogram is palindromic for Z ≤ 4 (pure s-shells)
     and non-palindromic for Z ≥ 5 (p-shell occupied).
 

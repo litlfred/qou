@@ -141,17 +141,6 @@
         "def:positron-knot"
       ]
     },
-    "conj:palindromicity-orbital-type": {
-      "derived": [
-        "tbl:palindromicity-orbital-type-table1-data",
-        "tbl:palindromicity-orbital-type-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:palindromicity-orbital-type-table1-data",
-        "tbl:palindromicity-orbital-type-table2-data"
-      ]
-    },
     "conj:phi-q-aj-machinery-identification": {
       "derived": [
         "rem:phi-q-aj-machinery-identification-details"

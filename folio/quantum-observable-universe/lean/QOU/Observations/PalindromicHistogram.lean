@@ -15,6 +15,7 @@ The histogram of an element of the Hecke algebra counts the words of each length
   symmetric. So the symmetry does not break at the first `p`-electron.
 * `quotientAtom_histogram_five`, `quotientAtom_histogram_six`: they are `1, 3, 5, 6, 5, 3, 1`, from
   length `3` and from length `6` on.
+* `palindromicity_statement`: the proposition, all of the above in one statement.
 
 The reason: the atom is `E · x`, where `x` is one fixed word and `E` lies in the algebra on the first
 `⌈Z/2⌉ + 1` strands. Multiplying by `x` shifts every length by the same amount.
@@ -275,5 +276,23 @@ theorem quotientAtom_histogram_six (l : ℕ) :
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
     rw [Nat.add_sub_cancel_left, fullCount_three, Nat.add_comm]; rfl
   · interval_cases l <;> rfl
+
+/-- **Proposition `prop:palindromicity-orbital-type`.** Over every commutative ring and for every
+`Z ≥ 1`, if the quotient atom has `(⌈Z/2⌉ + 1)!` terms, its histogram is symmetric. Over
+`ℤ[q, q⁻¹]` it has that many terms for `Z = 5` and `Z = 6`, and the histograms are
+`1, 3, 5, 6, 5, 3, 1` from length `3` and from length `6` on. -/
+theorem palindromicity_statement :
+    (∀ (K : Type*) [CommRing K] (q qi : K) (Z : ℕ), 1 ≤ Z →
+      termCount q qi (quotientAtom q qi Z) = ((Z + 1) / 2 + 1).factorial →
+      Symmetric (histogram q qi (quotientAtom q qi Z))) ∧
+    (∀ Z : ℕ, Z = 5 ∨ Z = 6 →
+      termCount (T 1 : ℤ[T;T⁻¹]) (T (-1)) (quotientAtom (T 1) (T (-1)) Z)
+        = ((Z + 1) / 2 + 1).factorial) ∧
+    (∀ l, histogram (T 1 : ℤ[T;T⁻¹]) (T (-1)) (quotientAtom (T 1) (T (-1)) 5) l
+      = [0, 0, 0, 1, 3, 5, 6, 5, 3, 1].getD l 0) ∧
+    (∀ l, histogram (T 1 : ℤ[T;T⁻¹]) (T (-1)) (quotientAtom (T 1) (T (-1)) 6) l
+      = [0, 0, 0, 0, 0, 0, 1, 3, 5, 6, 5, 3, 1].getD l 0) :=
+  ⟨fun _ _ q qi _ hZ h => quotientAtom_symmetric q qi hZ h, quotientAtom_termCount_five_six,
+    quotientAtom_histogram_five, quotientAtom_histogram_six⟩
 
 end QOU.Molecular.PalindromicHistogram

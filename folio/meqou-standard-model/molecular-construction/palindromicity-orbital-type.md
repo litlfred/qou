@@ -1,23 +1,3 @@
-*The word-length histogram of the quotient atom NF is palindromic (Poincaré-dual) if and only if all occupied sub-shells have angular momentum $\ell = 0$ ($s$-type). Palindromicity breaks at the first :refterm[electron]{#electron-knot} with $\ell \geq 1$ ($p$-type or higher).*
+*Let $P_Z$ be the [quotient atom](#conj:shell-closure-nf-term-count) with $Z \ge 1$ electrons, over $\mathbb{Z}[q, q^{-1}]$, and let $n_\ell$ be the number of words of length $\ell$ in its Gröbner–Shirshov normal form. If the normal form has $(\lceil Z/2\rceil + 1)!$ terms, then the sequence $(n_\ell)$ is symmetric: there is an $s$ with $n_i = n_{s-i}$ for $0 \le i \le s$ and $n_i = 0$ for $i > s$. The hypothesis holds for $Z = 5$ and $Z = 6$, where the non-zero values are $1, 3, 5, 6, 5, 3, 1$, starting at length $3$ and at length $6$.*
 
-**Computational evidence**
-
-From the [quotient atom model](#conj:shell-closure-nf-term-count), the palindromicity status at each $Z$:
-
-See [Table 1](#tbl:palindromicity-orbital-type-table1-data).
-
-**Transition at $Z = 5$**: the first $p$-electron breaks palindromicity. Through $Z = 4$ (pure $s$-shells), the histogram is symmetric.
-
-**Physical interpretation**
-
-Palindromicity of the NF histogram is Poincaré duality in the Bruhat lattice of $S_{Z+1}$. The word-length distribution $\{n_0, n_1, \ldots, n_L\}$ satisfies $n_k = n_{L-k}$. This duality holds when the NF occupies a self-dual sub-lattice. This happens precisely when the electron chain has no angular momentum (pure $s$-orbitals).
-
-The $p$-electron introduces a chiral crossing that breaks the left-right symmetry of the braid word. In the Hecke algebra, this corresponds to a representation that is not self-dual under the longest-element involution $w \mapsto w_0 w$.
-
-**Conjectured grading**
-
-The degree of palindromic defect is the minimum number of histogram entries that must be removed to restore palindromicity. This should equal $2\ell$, where $\ell$ is the angular momentum quantum number of the outermost occupied sub-shell:
-
-See [Table 2](#tbl:palindromicity-orbital-type-table2-data).
-
-If the grading holds, it gives an algebraic definition of orbital angular momentum: $\ell$ is half the palindromic defect of the Hecke algebra NF histogram.
+So the symmetry does not break at the first $p$-electron. Where the term count is largest, the histogram cannot tell $s$ sub-shells from $p$ sub-shells.

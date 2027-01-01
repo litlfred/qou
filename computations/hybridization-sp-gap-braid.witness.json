@@ -1,8 +1,8 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:32:26.819154+00:00",
-  "commitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2027-01-01T16:14:40.749818+00:00",
+  "commitSha": "40681d5bd83febae3a75ab7ba77958e73dd6c4fe",
   "assertions": [
     {
       "name": "s-electron word is a palindrome (self-dual ⇒ ℓ=0, symmetric block)",
@@ -20,27 +20,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 472,
+  "durationMs": 1699,
   "computation": "hybridization-sp-gap-braid",
   "scriptFile": "hybridization_sp_gap_braid.py",
-  "scriptHash": "3cdeacf94ee7",
-  "scriptCommitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
+  "scriptHash": "01504722dfde",
+  "scriptCommitSha": "236d34244f9d872422fa427a186a1cb97b14bbc1",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "numpy": "2.6.0",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -51,12 +47,12 @@
   "description": "Shell-braid derivation of the sp³↔pure-p bond-angle base flip. (A) palindromicity-orbital-type: s (ℓ=0) is palindromic/self-dual ⇒ symmetric-block (trivial) character; the s electron word e⁻=σ₀σ₁σ₀ is a palindrome; p is chiral ⇒ standard block. s,p sit in different Wedderburn blocks; hybridisation mixes them at the s–p promotion gap. (B) electron-shell-braid-capacity: ns Hopf-links the (n−1) inner shells ⇒ Δ(n) ∝ (n−1) = central-atom size; integer ⇒ DISCRETE flip; window closes at n=2→3. (C) group-16 O 104.5°→S/Se/Te ~90° flat confirms. Derives the mechanism + direction + discreteness; the exact Δ-vs-bonding numbers (atomic Φ₁ penetration model) remain open.",
   "contentBlock": "prop:symmetric-block-domain-weight",
   "parameters": {
-    "q": 1.1099785827513808
+    "q": "1.10997858275138080759166909561076887987449912187357873607281"
   },
   "data": {
     "s_word_palindrome_self_dual": true,
     "p_word_palindrome": false,
-    "s_on_symmetric_block_q3": "1.3675518369513851879667240299093610007110975207728",
+    "s_on_symmetric_block_q3": "1.36755183695138518796672402990936100071109752077276787660591",
     "s_on_symmetric_block_exact": "q**3",
     "penetration_flip_by_shell": {
       "n2": {
@@ -85,10 +81,10 @@
       }
     },
     "group16_trend": {
-      "O(n2)": 104.5,
-      "S(n3)": 92.1,
-      "Se(n4)": 91.0,
-      "Te(n5)": 90.0
+      "O(n2)": "104.5",
+      "S(n3)": "92.1",
+      "Se(n4)": "91.0",
+      "Te(n5)": "90.0"
     },
     "finding": "The sp³↔pure-p base flip is DERIVED from the framework: (A) s-orbitals are self-dual (palindromic Hecke NF, the e⁻ word is a palindrome) ⇒ symmetric-block character = the q² block; p-orbitals are chiral ⇒ standard block; hybridisation mixes the blocks at the s–p promotion gap. (B) the ns penetrates the (n−1) inner shells (each a Hopf-linked electron word), so the gap Δ(n) ∝ (n−1) = the central-atom SIZE — the owner's size-amplification, now structural. Δ integer ⇒ DISCRETE flip; window closes at n=2→3 (O sp³ vs S pure-p), group-16 saturation confirms. Open: the exact Φ₁ penetration numbers pinning the threshold value."
   },

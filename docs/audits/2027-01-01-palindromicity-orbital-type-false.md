@@ -1,6 +1,6 @@
 # `conj:palindromicity-orbital-type` is false: restate or retire (2027-01-01)
 
-Nothing here is applied to a page. The owner decides. Bean qou-cj07.
+**Applied: option A** (owner, 2027-01-01: "A Restate, proved (Recommended)"). Bean qou-cj07.
 
 ## What is wrong
 
@@ -82,7 +82,7 @@ Option A is better because the corrected fact is proved, explains the computed l
 1. `quotient-atom-nf-palindromicity-intro`: its sentences on this conjecture. For option A: "[The symmetry result](#prop:palindromicity-orbital-type) shows that the word-length histogram of the normal form is symmetric whenever the term count is the largest possible, which holds at $Z = 5$ and $6$. So the first $p$-electron does not break the symmetry, and the normal form does not see orbital type."
 2. `domain-weight-vsepr-angles`: one sentence uses the false defect. Before: "With the $s$-channel inert, the two lone pairs are inequivalent: the self-dual $3s^2$ (the $e^-$ palindrome, defect $0$, $\ell{=}0$) and the chiral $3p_z$ (non-palindromic, defect $2\ell{=}2$)." After: "With the $s$-channel inert, the two lone pairs, $3s^2$ with $\ell = 0$ and $3p_z$ with $\ell = 1$, are taken to be inequivalent."
 3. The dependency entry of `q-integer-mass-formula`, and a note in `h2s-angle-s3-braid-holonomy`.
-4. Two computations quote the rule "$\ell$ is half the defect" as a source: `hybridization_sp_gap_braid.py` and `h2s_lone_pair_asymmetry.py`. That support is gone. Whether their numbers rest on it was not checked.
+4. Two computations quote the rule "$\ell$ is half the defect" as a source: `hybridization_sp_gap_braid.py` and `h2s_lone_pair_asymmetry.py`. That support is gone. Neither takes a number from it: both test whether short hand-picked words are palindromes, and neither computes the atom's histogram. Without the rule, calling those words $s$-type or $p$-type is a choice.
 
 ## The line on $\lvert c_Z\rvert$ in `shell-closure-nf-term-count`
 

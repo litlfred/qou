@@ -20,7 +20,7 @@ export default conjecture({
   uses: [
     "rem:wedderburn-functional-atomic-reading",
     "prop:operator-selection-lp",
-    "conj:palindromicity-orbital-type",
+    "prop:palindromicity-orbital-type",
   ],
   tags: [
     "mass-formula",

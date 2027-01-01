@@ -80,6 +80,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2027-01-01",
+      body: "The rule that $\\ell$ is half the palindromic defect of a normal form is withdrawn: the histogram stays symmetric at the first $p$-electron (`prop:palindromicity-orbital-type`). Where a note below calls an $s$ pair self-dual and a $p$ pair chiral on that ground, this is now a choice. No number changes. Bean qou-cj07.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-28",
       body: "Conjecture audit 2026-11-28 (chunk C): **EMPIRICAL-IN-STATEMENT; NOT-A-CONJECTURE (fit); VACUOUS-LEAN.** States an observed angle (+2.1°). The concrete law θ(n) = 90° + (1/√5)(arccos(−⅓) − 90°)/(n−1)² is a two-point fit (92.18°, 90.97°, 90.54°; the third misses). Lean equates two free reals. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",

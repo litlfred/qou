@@ -37,6 +37,10 @@ small inner-shell count). STILL OPEN: the exact Δ-vs-bonding numbers (the
 atomic Φ₁ penetration model) that pin the threshold to n=2→3 rather than the
 direction + discreteness, which are derived.
 
+Note (2027-01-01): the s-type and p-type labels of the words below are a choice.
+prop:palindromicity-orbital-type no longer supports them (the rule "l is half
+the palindromic defect" is withdrawn). No number changes.
+
 Refs: palindromicity-orbital-type; electron-shell-braid-capacity;
 prop:symmetric-block-domain-weight; molecular_angle_derive_related.py.
 """
