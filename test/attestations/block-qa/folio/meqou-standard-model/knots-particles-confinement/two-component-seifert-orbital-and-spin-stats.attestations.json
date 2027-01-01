@@ -130,6 +130,23 @@
         "reviewed_tree": "e695543a5d216bf0cff1a62e7993c995ddd0c718",
         "evidence": "Items 1 to 4, clause by clause, against two_component_seifert_orbital_and_spin_stats_complete. ITEM 1 (n >= 1): explicit value formula orbitalPermNat (0 to 2, k to k+1, n+1 to 0), which is the cycle (0,2,...,n+1); fixed iff 1; partition with cards 1 and n+1; sign (-1)^n; full twists map to 1 for every list; exponent sum n+2+2l of a positive word; pi(w) = pi(e_n). ITEM 2: for all naturals genus, firstBetti satisfying the two relations with s = n+2, c = n+2+2l, r = 2: g = l, b_1 = 2l+1. The Lean structure fields are exactly the two hypotheses now stated in the text, so nothing is assumed silently; the text form was derived from the cited theorem in Lean. Sum = n^2; the iff and the sign flip hold for arbitrary s and c, c' >= s with even differences. ITEM 3: det, trace, discriminant, factored annihilator, recurrence for all k and v_0 over any commutative ring. ITEM 4: IsAdmissibleClebschGordan is the stated predicate; the new conjunct covers every list with entries 1 or even, in any order, with m = count of ones. Lean couples from the last entry and the text fixes no end; coupling from the first entry was derived in Lean from the cited conjunct applied to the reversed list, so the order mismatch of the previous verdict is gone. 1 and 3 reached from (1,1,1) is a conjunct. The narrative proof names the mechanism and argues each clause correctly, crossing count included. Both Lean files recompiled from source: no error, no sorry, axioms propext, Classical.choice, Quot.sound. Non-vacuous: canonicalOrbitalSeifertComplex and three_spin_half_iterated_hook_and_quartet inhabit the hypotheses.",
         "notes": "Scope: items 1 to 4 only; the surface and the modules are cited input, not formalised. Item 3: that q and -q^{-1} are eigenvalues is read from trace, determinant and the factored annihilator; Lean has no eigenvector conjunct (the eigenvectors (q,1) and (1,-q) were checked separately). Outside the claim, to correct: (a) the opening paragraph says the 2pi sign reads directly off the braid word, while the last paragraph says the strand counts are the model's assignments; for e_n in B_{n+2} the count used is m = 3, not the n+2 strands of the word, so the opening sentence is not right as written; (b) the title and the Lean docstrings still advertise a Seifert genus readout and a spin-statistics result, more than is proved."
+      },
+      {
+        "field_hash": {
+          "md": "071a978739b2",
+          "ts": "542a648ff9ed",
+          "lean": "3acfcd73d64e",
+          "lean_statement": "4eef48e12c7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "869943b63c60d7da3ec1dfbe5b5cb7b5889889b0",
+        "evidence": "Present text read clause by clause against two_component_seifert_orbital_and_spin_stats_complete (recompiled: no sorry, axioms propext, Classical.choice, Quot.sound). ITEM 1, n >= 1: value formula orbitalPermNat (0 to 2, k to k+1, n+1 to 0) is the cycle (0,2,...,n+1); fixed iff strand 1; disjoint partition with cards 1 and n+1; sign (-1)^n; every list of full twists maps to 1; exponent sum n+2+2l; pi(w) = pi(e_n). ITEM 2: all naturals g, b_1 with s-c = 2-2g-r and 1-b_1 = s-c at s=n+2, c=n+2+2l, r=2 give g=l, b_1=2l+1; the text form was derived in Lean from the cited conjunct, so the two structure fields are exactly the stated hypotheses; sum = n^2; iff and sign flip for all c, c' >= s with even differences. ITEM 3: det, trace, discriminant, factored annihilator, recurrence for every k and v_0 over any commutative ring; the eigenvalues are the roots of X^2 - tr X + det. ITEM 4: admissibility predicate identical; any list of ones and even entries in any order, m = count of ones; 1 and 3 reached from (1,1,1). The proof argues each item correctly. Title and opening paragraph claim only the permutation, the Euler-relation arithmetic, the transfer matrix and the parity rule; surface, modules and species are marked as cited input or reading below the theorem. Non-vacuous: canonicalOrbitalSeifertComplex and the (1,1,1) couplings are witnesses.",
+        "notes": "Wording remarks, not disagreements: v_0 is used in item 3 without being introduced (Lean: arbitrary v_0 in R^2); the proof of item 3 does not write out the trace; the opening says the two-strand rule leaves the sign undecided outside B_2, but that proposition now states only the component count and decides no sign in B_2 either."
       }
     ],
     "proof-substantive": [

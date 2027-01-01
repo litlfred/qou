@@ -15,7 +15,7 @@
   "title": "Up quark: crossing orientation and isolation",
   "uses": [
     "papers/meqou-standard-model/blocks/def-nuclear-isospin",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+    "papers/meqou-foundations/blocks/def-writhe-character"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-up-quark",
   "tags": [

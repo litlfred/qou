@@ -21,9 +21,9 @@ export default remark({
   },
   uses: [
     "meqou-foundations:prop:a2-from-three-strands",
-    "def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
     "def:nuclear-isospin",
-    "meqou-annexes:conj:sm-hypercharge-invariant",
+    "meqou-foundations:conj:framed-braid-levi-grading-invariant",
     "ident:electroweak-higgs-torus-link-triplet",
   ],
   cites: [

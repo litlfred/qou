@@ -16,6 +16,14 @@ $$
 
 *where $P_k$ is the colour-$k$ Jones–Wenzl projector. On a composite link, whose canonical decomposition (split components, then prime pieces) has pieces given by braid words $W_1, \dots, W_p$, the binding cost is the sum over the pieces, $\mathcal M = \sum_{i=1}^{p} \mathcal M(W_i)$.*
 
+**This is the degree-two case of a formula for strands of any degree.** Let $Y$ be a [strand](#meqou-foundations:def:fundamental-object) of degree $r$, and let $q > 1$. The binding cost is
+
+$$
+  \mathcal M(W) = \sum_l w_l\,\bigl(f(x_l(W)) - f(1)\bigr),
+$$
+
+where $x_l$ is the same chart with $V_l$ in place of $V_k$. The formula rests on three choices. *First, a colour is an irreducible character of the strand*, that is, the trace of an irreducible comodule; this is not a character in the sense of an algebra map to the base ring. These characters are labelled by lists $l = (l_1, \dots, l_{r-1})$ of natural numbers, one for each bound state $\Lambda^i Y$ \cite{klimyk-schmudgen1997}. Each is counted once. Its weight is multiplicative in $l$ and equal to one on every bound state, so $w_l = \dim_q V_l / \prod_i (\dim_q \Lambda^i Y)^{l_i}$. These weights have a finite sum. The strand $V$ has degree two and one number, written $k$ above. *Second, a strand that the word does not use does not change the cost.* Such a strand is not summed over. On the colour singlet $\Lambda^3 W$ of three quarks a braid word acts on colour by a number only. This is read as not using it, so the cost is that of the flavour strand. *Third, for averaged letters the average is taken on flavour.* The slot function $f$ is fixed here for degree two only; from degree three on it is open.
+
 This form is provisionally adopted for production. It remains under research, and its four ingredients have different status.
 
 1. **The slot functional $f$ is derived.** It is the symmetric Jackson integral of $\ln(1+t)/t$ and the $K$-normalised trace-log on the Verma module $M(-\rho)$ ([radial trace-log](#prop:mtower-radial-trace-log)), given premise $P_f$, bar covariance of the slot functional. Premise $P_f$ follows from slot-level additivity, and the log-determinant form of the radial factor from that together with totality of the slot on the base ring, both adopted principles ([Verma origin](#prop:mtower-verma-origin)).
