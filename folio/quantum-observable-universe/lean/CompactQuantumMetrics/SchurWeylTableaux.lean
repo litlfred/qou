@@ -72,7 +72,7 @@ theorem exists_cell {μ : YoungDiagram} (hμ : μ.cells.card = M) {c : W n M} (h
 /-- The standard tableau of a lattice word. -/
 noncomputable def tab {μ : YoungDiagram} (hμ : μ.cells.card = M) (c : W n M) (hc : Lat c) (h : HasShape μ c) :
     QOU.BraidKnot.StandardYoungTableau μ where
-  entry i j := open Classical in if hij : (i, j) ∈ μ then (exists_cell hμ h hij).choose else 0
+  entry i j := if hij : (i, j) ∈ μ then (exists_cell hμ h hij).choose else 0
   lt_card i j hij := by
     rw [dite_eq_left hij]; exact (Fin.is_lt _).trans_eq hμ.symm
   zero_off i j hij := dite_eq_right hij
