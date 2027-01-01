@@ -19,7 +19,6 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
 import itertools
 import sys
 from pathlib import Path
@@ -155,14 +154,14 @@ print("C-H BOND: TWO-LEVEL LP DUAL")
 print("  Degree 0: minimize trace")
 print("  Degree 1: minimize writhe")
 print("=" * 70)
-print(f"q = {float(q0):.10f}, E_mol = {float(E_mol):.4f} eV")
+print(f"q = {mp.nstr(q0, 12)}, E_mol = {mp.nstr(E_mol, 6)} eV")
 print()
 
 nf_C = build_atom(6, 6)
 nf_ub = apply_atom(list(nf_C), 1, 0)
 tr_ub = tr(nf_ub)
 Phi_ub = mp.log(abs(tr_ub))
-print(f"Unbonded C×H: tr_M = {float(tr_ub):.6e}, Phi_1 = {float(Phi_ub):.6f}")
+print(f"Unbonded C×H: tr_M = {mp.nstr(tr_ub, 7)}, Phi_1 = {mp.nstr(Phi_ub, 8)}")
 print()
 
 # ══════════════════════════════════════════════════════════════
@@ -213,8 +212,8 @@ for n in range(1, 5):
         marker = ""
         if mp.mpf("3.5") < best['E'] < mp.mpf("5.5"):
             marker = " ←←←"
-        print(f"{n:>3} {w:>+4} {best['ops']:>28} {float(best['abs_tr']):>12.4e} "
-              f"{float(best['Phi']):>10.4f} {float(best['bind']):>10.6f} {float(best['E']):>10.4f}{marker}")
+        print(f"{n:>3} {w:>+4} {best['ops']:>28} {mp.nstr(best['abs_tr'], 5):>12} "
+              f"{mp.nstr(best['Phi'], 6):>10} {mp.nstr(best['bind'], 8):>10} {mp.nstr(best['E'], 6):>10}{marker}")
 
         all_data.append({
             'n': n, 'w': w, 'ops': best['ops'],
@@ -251,10 +250,10 @@ for n in range(1, 5):
 
     print(f"  n={n}:")
     print(f"    Min writhe with binding > 0: w={best_w['w']}, "
-          f"ops={best_w['ops']}, E={float(best_w['E']):.4f} eV")
-    print(f"    Closest to {float(obs_E)} eV:       w={closest['w']}, "
-          f"ops={closest['ops']}, E={float(closest['E']):.4f} eV "
-          f"(err: {float((closest['E']/obs_E - 1)*100):+.1f}%)")
+          f"ops={best_w['ops']}, E={mp.nstr(best_w['E'], 6)} eV")
+    print(f"    Closest to {mp.nstr(obs_E, 4)} eV:       w={closest['w']}, "
+          f"ops={closest['ops']}, E={mp.nstr(closest['E'], 6)} eV "
+          f"(err: {mp.nstr((closest['E'] / obs_E - 1) * 100, 4)}%)")
     print()
 
 # ══════════════════════════════════════════════════════════════
@@ -318,7 +317,7 @@ for bname, ZA, NA, ZB, NB, obs in bond_types:
         sel = best_at_n[first_n]
         bond_results[bname] = sel
         print(f"  LP selects: n={first_n}, w={sel['w']}, ops={sel['ops']}")
-        print(f"    E = {float(sel['E']):.4f} eV (obs: {obs:.2f}, err: {float((sel['E']/obs-1)*100):+.1f}%)")
+        print(f"    E = {mp.nstr(sel['E'], 6)} eV (obs: {obs:.2f}, err: {mp.nstr((sel['E'] / obs - 1) * 100, 4)}%)")
     else:
         print(f"  No positive binding found")
     print()
@@ -342,7 +341,7 @@ from experimental_constants import D0_CO2_DOUBLE_EV  # noqa: E402
 molecules = [
     ("H₂",   1 * hh,          _NI.D0_H2_EV),
     ("CO",   3 * co,          _NI.D0_CO_EV),
-    ("CO₂",  4 * co,          2 * float(D0_CO2_DOUBLE_EV)),
+    ("CO₂",  4 * co,          2 * float(D0_CO2_DOUBLE_EV)),  # float64-ok: frozen witness molecules[2].obs_eV float (zero-drift)
     ("CH₄",  4 * ch,          17.9),
     ("C₆H₆", 9 * cc + 6 * ch, 57.4),
 ]
@@ -350,8 +349,8 @@ molecules = [
 print(f"  {'Mol':>6} {'Predicted':>10} {'Observed':>10} {'Error':>8}")
 print("  " + "-" * 38)
 for name, pred, obs in molecules:
-    err = float((pred / obs - 1) * 100) if pred > 0 and obs > 0 else float('nan')
-    print(f"  {name:>6} {float(pred):>8.2f} eV {obs:>8.2f} eV {err:>+7.1f}%")
+    err = (pred / obs - 1) * 100 if pred > 0 and obs > 0 else mp.nan
+    print(f"  {name:>6} {mp.nstr(pred, 5):>8} eV {obs:>8.2f} eV {mp.nstr(err, 4):>7}%")
 
 print()
 
