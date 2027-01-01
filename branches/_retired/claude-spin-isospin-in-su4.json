@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-spin-isospin-in-su4",
+  "branch": "claude/spin-isospin-in-su4",
+  "pr": 21418,
+  "prClosedAt": "2027-01-01T21:32:23Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T22:27:12Z",
+    "commit": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}

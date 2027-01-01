@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T21:27:33Z",
+  "prov:generatedAtTime": "2027-01-01T21:33:38Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -171,23 +171,6 @@
       "newPages": 84,
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
-    },
-    {
-      "@id": "./claude-spin-isospin-in-su4/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-spin-isospin-in-su4/_build-record.json"
-      },
-      "slug": "claude-spin-isospin-in-su4",
-      "branch": "claude/spin-isospin-in-su4",
-      "commit": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
-      "builtAt": "2026-12-28T22:27:12Z",
-      "newPages": 83,
-      "pr": 21418,
-      "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)"
     },
     {
       "@id": "./claude-project-thread-5nyo59/",
