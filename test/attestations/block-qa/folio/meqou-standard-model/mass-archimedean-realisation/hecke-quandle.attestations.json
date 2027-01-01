@@ -907,6 +907,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-quandle.md:1,9 still asserts 'defines the natural Hecke quandle Q_H(q)' and 'The knot quandle is a complete invariant of oriented prime knots' without up-to-mirror-image qualification.",
         "notes": "Cold re-review (qou-vstf Batch 14): unqualified 'natural' and 'complete invariant' claims remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d946f1e516c9",
+          "ts": "c6d0dc4fa169"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated hecke-quandle.md:1,9: qualified Joyce-Matveev knot-quandle completeness up to mirror image (simultaneous orientation reversal, citing joyce1982, matveev1982) and removed the 'natural' superlative."
       }
     ],
     "trap-nonspeakable": [
@@ -942,6 +956,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/hecke-quandle.md:11 still closes 'The Markov trace operates as a quandle cocycle invariant, conferring a representation-theoretic interpretation upon the Gram matrix.'",
         "notes": "Cold re-review (qou-vstf Batch 14): Latinate 'operates as ... conferring ... upon' sentence remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d946f1e516c9",
+          "ts": "c6d0dc4fa169"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated hecke-quandle.md:11: replaced pompous participial closing ('operates as ..., conferring ... upon ...') with plain QOU-voice prose."
       }
     ]
   }
