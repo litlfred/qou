@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:partition-content-zero-stratified-split](#meqou-foundations:prop:partition-content-zero-stratified-split); here we record its Standard Model reading.
-
 For a partition $\lambda$ let $c_\lambda = \sum_{(i,j) \in \lambda} (j - i)$ be its content sum. Take the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula) with any depth function, weights $w_\lambda$ and coefficients $\alpha_k$, and let its *chirality part* be the sum over the partitions with $c_\lambda = 0$:
 
 $$

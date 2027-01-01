@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Hochschild cocenter factorisation of cyclic traces, conjugation quantifier blindness, and the outer-derivation decision criterion",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-hochschild-cocenter-cyclic-trace-factorisation",
     "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity",
     "papers/meqou-standard-model/blocks/prop-bounded-width-trace-cost"
   ],

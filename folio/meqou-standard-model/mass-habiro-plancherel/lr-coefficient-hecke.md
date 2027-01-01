@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hecke-littlewood-richardson-branching](#meqou-foundations:prop:hecke-littlewood-richardson-branching); here we record its Standard Model reading.
-
 *Let $q \in \mathbb{C}^\times$ be either $1$ or not a root of unity (for instance any real $q > 0$), so that the Iwahori-Hecke algebras involved are semisimple. Let $\mu \vdash n_1$, $\nu \vdash n_2$, and $\lambda \vdash n_1 + n_2$ be partitions. The **Littlewood-Richardson coefficient** $c^\lambda_{\mu\nu}$ is the multiplicity of the irreducible Iwahori-Hecke module $V_\lambda$ in the restriction:*
 
 $$

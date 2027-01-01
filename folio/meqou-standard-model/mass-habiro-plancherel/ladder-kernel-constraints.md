@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:formal-q-exponential-ladder-mode-obstructions](#meqou-foundations:prop:formal-q-exponential-ladder-mode-obstructions); here we record its Standard Model reading.
-
 Let $R \neq 0$ be a commutative ring, let $q \in R$ and $(1-q)(1-q^2)$ be units, and let $(c_k)_{k \ge 0}$ be a sequence in $R$ with
 $$
 c_0 = 1, \qquad c_1 = 0, \qquad c_2 = -1 .

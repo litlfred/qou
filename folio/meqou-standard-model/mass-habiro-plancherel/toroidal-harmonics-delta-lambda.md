@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:toroidal-legendre-markov-variable-change](#meqou-foundations:prop:toroidal-legendre-markov-variable-change); here we record its Standard Model reading.
-
 Over a field of characteristic zero, the toroidal Legendre equation of half-integer degree $n - \tfrac12$,
 
 $$

@@ -9,7 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-foundations:prop:shifted-ladder-leading-bias-cancellation", "prop:q-beta-c-2-eq-neg-one-structural"
+    "prop:q-beta-c-2-eq-neg-one-structural"
   ],
   cites: ["jones1987"],
   computation: {

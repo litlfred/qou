@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hecke-h3-cocenter-length-filtration](#meqou-foundations:prop:hecke-h3-cocenter-length-filtration); here we record its Standard Model reading.
-
 *Filter $H_3(R, q)$ by Coxeter length, $F_k = \mathrm{span}_R\{T_w : \ell(w) \le k\}$, and pass to the cocentre $\mathrm{HH}_0(H_3) = H_3/[H_3, H_3]$, through which every trace factors. Write the quadratic relation as $\sigma_i^2 = a\,\sigma_i + b$ (so $a = h = q - q^{-1}$, $b = 1$). The pages are explicit:*
 
 | length $k$ | $E_1$ basis | killed by $d$ | $E_\infty$ basis |

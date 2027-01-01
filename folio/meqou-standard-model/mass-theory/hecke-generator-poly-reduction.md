@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hecke-single-generator-polynomial-reduction](#meqou-foundations:prop:hecke-single-generator-polynomial-reduction); here we record its Standard Model reading.
-
 *Let $\sigma_i$ be a Hecke generator, satisfying the quadratic relation
 $\sigma_i^2 = (q - q^{-1})\,\sigma_i + 1$. For any finite list of scalars
 $d_1, \dots, d_r \in R$, the product of single-generator factors collapses

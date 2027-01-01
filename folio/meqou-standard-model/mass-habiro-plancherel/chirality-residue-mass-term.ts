@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.ContentSplit.content_split",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:partition-content-zero-stratified-split", "prop:unified-curvature-rank-mass-formula"],
+  uses: ["prop:unified-curvature-rank-mass-formula"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "Proved (bean qou-skf0). The split holds for the curvature-rank mass as defined, for any depth and coefficients, so it no longer rests on a conjecture. The text used to identify the partitions with content sum 0 with the self-conjugate ones; item 3 shows that this fails from n = 15 on." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:unified-curvature-rank-mass-formula`, which the first line of its argument invokes and which is now listed in uses (owner: propagation runs both ways; owner card 2026-12-01, \"fix remainign\"). Flip back when `conj:unified-curvature-rank-mass-formula` is proved." },

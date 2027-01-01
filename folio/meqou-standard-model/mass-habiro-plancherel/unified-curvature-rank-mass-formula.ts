@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.StratifiedMass.stratified_mass",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:orthogonal-idempotent-stratified-functional", "prop:molien-weight-probability"],
+  uses: ["prop:molien-weight-probability"],
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "Replaces the conjecture that the mass decomposes over curvature-rank strata with coefficients to be found (bean qou-skf0, qou-fq4l). The conjecture did not say which mass was meant. For the trace, or its logarithm, no depth and no coefficients exist (item 1). For the stratified sum itself the formula is the definition. So the two open ingredients of the conjecture are choices. No value computed from the formula changes." },
     { kind: "status", date: "2026-12-07", body: "Open conjecture, tracked by bean qou-fq4l (result-completeness case (b))." },

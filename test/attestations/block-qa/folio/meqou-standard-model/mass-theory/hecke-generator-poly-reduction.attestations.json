@@ -70,20 +70,6 @@
           "reviewed_at": "2026-12-07T23:38:48.955Z",
           "md": "26ec75aa2611"
         }
-      },
-      {
-        "field_hash": {
-          "md": "f45dfaa94c3f",
-          "ts": "94058c5d7bfa"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.Braiding.hecke_gen_poly_reduction. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "proof-statement-integrity": [

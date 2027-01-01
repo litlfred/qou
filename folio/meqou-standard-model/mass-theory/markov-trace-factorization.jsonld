@@ -14,7 +14,6 @@
   "kind": "theorem",
   "title": "Exact factorization of the nuclear Markov trace",
   "uses": [
-    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
     "papers/meqou-standard-model/blocks/prop-generator-volume-decomposition",
     "papers/meqou-geometry-and-mass/blocks/thm-markov-trace-product"
   ],

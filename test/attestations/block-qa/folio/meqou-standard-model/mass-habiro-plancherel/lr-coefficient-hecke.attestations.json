@@ -107,21 +107,6 @@
         },
         "reviewed_tree": "7682f67822987cbd0b9d6dcb98189220487cc47c",
         "evidence": "Cold subagent review (conversation c15aa8fd-860d-4878-a603-cc8ab8b74fd4): lr-coefficient-hecke.ts:18-21 points lean.ref (leanok) at QOU.SchurWeyl.HeckeLR.lr_coefficient_hecke (BraidKnotOctonion/HeckeLittlewoodRichardson.lean:1110-1163, sorry-free across its 382-module local/MathlibContrib import cone), which proves every clause of lr-coefficient-hecke.md:1-11 and lr-coefficient-hecke-proof.md:44 over any characteristic-zero field K for q != 0 with q = 1 \\/ NotRootOfUnity q and general n1, n2 : Nat (including 0): semisimplicity of H_{n1}(q), H_{n2}(q), and H_{n1+n2}(q), elementwise-commuting parabolic tensor inclusion (parabolicTensorInclN), Jucys-Murphy content-compatible Wedderburn splittings with explicit H_{n1}(q) (x)_K H_{n2}(q)-equivariant direct-sum module decomposition (branchedEquivN), character restriction (blockCharN_pair), and multiplicity equality Module.finrank K (multSpaceN ...) = lrCoeff (partitionShape mu) (partitionShape nu) (partitionShape lam) (finrank_multSpaceN_eq_lrCoeff). Combinatorially, lrCoeff mu nu lam : Nat (LittlewoodRichardson.lean:71-108) enumerates IsLRTableau mu nu lam of skew shape lam / mu and content nu with Yamanouchi reverse-reading word when mu <= lam, satisfies lrCoeff mu bot mu = 1, and vanishes when not (mu <= lam) \\/ (lam.card : Int) - (mu.card : Int) != (nu.card : Int) (using Int subtraction so Nat truncation cannot distort lam.card < mu.card). The Lean proof chain matches lr-coefficient-hecke-proof.md:1-44 Steps 1-5 and Vanishing with zero self-assumption via Frobenius character-table invertibility, Jacobi-Trudi/Cauchy/Stembridge Schur-product LR rule, and universal localized Laurent-ring specialization HeckeSplit.Univ M to q = 1 and non-roots of unity."
-      },
-      {
-        "field_hash": {
-          "md": "91354f73bc51",
-          "ts": "dbc517bfe0d6",
-          "lean": "cfa93375064b"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
-        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.HeckeLR.lr_coefficient_hecke. Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "voice-scholarly-default": [
