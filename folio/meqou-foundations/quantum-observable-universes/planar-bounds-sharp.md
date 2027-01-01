@@ -1,4 +1,4 @@
-Let $R \neq 0$ be a commutative ring, let $V$ be free of rank $2$ with generators $e_0, e_1$, and let $q \in R^\times$. On $V^{\otimes 0} = R$ put $K = 1$ and $\mathcal{E} = \mathcal{F} = 0$, and on $V^{\otimes (m+1)} = V^{\otimes m} \otimes V$ put
+Let $R \neq 0$ be a commutative ring, let $V$ be free with basis $e_0, e_1$, and let $q \in R^\times$. On $V^{\otimes 0} = R$ put $K = 1$ and $\mathcal{E} = \mathcal{F} = 0$, and on $V^{\otimes (m+1)} = V^{\otimes m} \otimes V$ put
 $$
 \begin{aligned}
   K(x \otimes e_0 + y \otimes e_1) &= q\,Kx \otimes e_0 + q^{-1} Ky \otimes e_1, \\
