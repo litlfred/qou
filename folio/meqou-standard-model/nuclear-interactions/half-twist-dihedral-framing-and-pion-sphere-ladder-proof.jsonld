@@ -15,7 +15,7 @@
   "title": "Half-twist ribbon exponent cancellation, five-class boundary telescoping, three-scale Fermi cube elimination, and Kramers parity polynomial expansion",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-half-twist-dihedral-framing-and-pion-sphere-ladder",
-    "papers/meqou-standard-model/blocks/conj-pauli-ladder-fermi-spacing"
+    "papers/meqou-standard-model/blocks/def-pauli-ladder-fermi-spacing"
   ],
   "leanRef": "qou:QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.halfTwist_dihedral_framing_and_pionSphere_ladder_package",
   "text": "half-twist-dihedral-framing-and-pion-sphere-ladder-proof.md",

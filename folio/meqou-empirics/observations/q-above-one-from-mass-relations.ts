@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.PreTranscription.T2QAboveOne.q_above_one" },
   uses: [
     "conj:muon-lepton-relation",
-    "meqou-standard-model:conj:proton-borromean-assembly",
+    "meqou-standard-model:def:proton-borromean-assembly",
     "meqou-foundations:def:f-bor-borromean-observable",
     "prop:sign-of-q-from-lepton-relation",
   ],

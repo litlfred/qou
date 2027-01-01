@@ -15,7 +15,7 @@
   "title": "The Fermi gas, the fold ladder and the Casimir together",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-fold-level-ladder-scaling",
-    "papers/meqou-standard-model/blocks/conj-pauli-ladder-fermi-spacing"
+    "papers/meqou-standard-model/blocks/def-pauli-ladder-fermi-spacing"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-fold-level-ladder-scaling",
   "tags": [

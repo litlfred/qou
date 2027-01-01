@@ -4,7 +4,7 @@ import QOU.Nuclear.PauliLadderSymmetry
 /-!
 # QOU.Nuclear.PauliLadderFermiSpacing — the conditional Pauli-ladder binding term
 
-Conjecture carrier for `conj:pauli-ladder-fermi-spacing` (owner, 2026-12-04: "wire up
+Carrier for the definition `def:pauli-ladder-fermi-spacing` (owner, 2026-12-04: "wire up
 CONDOITIONAL too if improves (or w/in same scale)"; "condtional needs conjecture in a paper and
 llinked in things like accuracy dashboard"). Beans `qou-o16c`, `qou-r6r0`.
 
@@ -77,7 +77,7 @@ theorem ladderShift_isobar_diff (d : R) (N Z : ℕ) :
 `A` has spacing `spacing A` with `3·A·d_A = 8·ε`, for one Fermi energy `epsF` common to all nuclei,
 and the binding `correction N Z` missing from the bond network is the two-species ladder energy
 `ladderShift d_A N Z`. The paper reads `ε` as the Fermi energy of a gas at the corpus radius-law
-density (`conj:pauli-ladder-fermi-spacing`); that density is a Reading. The spacing law itself is
+density (`def:pauli-ladder-fermi-spacing`); that density is a Reading. The spacing law itself is
 the three-dimensional Weyl count (`QOU.Nuclear.FermiSpacingFromWeylCount.spacing_of_weyl`).
 `epsF`, `spacing` and `correction` are parameters, so an instance is a claim about them, not a
 choice of them (2026-12-07, issue #12798). -/

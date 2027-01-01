@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-borromean-diquark-quadrupole-split",
     "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
   ],
   "cites": [
     "references/borsanyi-et-al-2015",

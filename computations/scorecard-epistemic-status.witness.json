@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T15:44:58.237269+00:00",
-  "commitSha": "1822a14a510cef53a23461019c41b941ab229708",
+  "computedAt": "2027-01-01T17:53:46.948460+00:00",
+  "commitSha": "06c6940a03ad32c61cccc53cc25b4943e9a423f0",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 144,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "baeb97c55593",
-  "scriptCommitSha": "2bddc8363488c85d7d7dca51f20d03a7f209a80a",
+  "scriptHash": "f10c72dbc0b0",
+  "scriptCommitSha": "20d542a159a3bc406c060f08f90287a9234c0c9e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -598,12 +598,6 @@
         "gloss": "production binding minus the two-species Pauli-ladder energy at spacing 8 eps_F/(3A); conditional on FermiSpacing (radius-law density and Fermi-gas level spacing, both Readings) and on the production binding's own port cap and spectral measure; no fitted parameter",
         "conjectures": [
           {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
-          },
-          {
             "label": "conj:three-strand-port-cap",
             "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
@@ -648,12 +642,6 @@
         "basis_excerpt": "class EdgeShareIsMarkovPowerOfCellsUncapped",
         "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV (PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
         "conjectures": [
-          {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
-          },
           {
             "label": "conj:edge-share-markov-power-uncapped",
             "md": "folio/meqou-empirics/observations/edge-share-markov-power-uncapped.md",
@@ -1252,12 +1240,6 @@
         "gloss": "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels (ladderShift_isobar_diff); conditional on FermiSpacing and the production binding",
         "conjectures": [
           {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
-          },
-          {
             "label": "conj:three-strand-port-cap",
             "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
@@ -1307,12 +1289,6 @@
             "md": "folio/meqou-standard-model/nuclear-interactions/t1-interface-pairing.md",
             "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
             "title": "Like-pair pairing from the isospin-triplet interface"
-          },
-          {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
@@ -1999,12 +1975,6 @@
             "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:bridge-a-factorizable-action",

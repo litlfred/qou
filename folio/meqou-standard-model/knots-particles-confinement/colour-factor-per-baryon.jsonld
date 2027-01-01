@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-three-scalings-of-the-singlet",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
     "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-colour-factor-per-baryon"

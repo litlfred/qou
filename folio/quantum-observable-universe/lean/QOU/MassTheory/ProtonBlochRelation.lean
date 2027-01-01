@@ -11,7 +11,7 @@ Owner, 2026-12-15 (thread "Plan the attack on the proton mass law"): "go" on the
 "Restate small, then attack", after asking whether to restate the proton law in terms of the cone
 sum and the Bloch class, as the muon premise was restated in `MuonBlochRelation`.
 
-The proton identity (`conj:proton-borromean-assembly`) reads
+The proton identity (`def:proton-borromean-assembly`) reads
 
   `m_p / m_e = 2 · Vol(4₁) / ħ_q² · F_Bor(q) − 12`,
 

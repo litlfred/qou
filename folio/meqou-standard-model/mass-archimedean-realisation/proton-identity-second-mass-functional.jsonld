@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The proton identity is not a binding cost",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
     "papers/meqou-standard-model/blocks/rem-calibration-inputs"
   ],

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Fold layers, the Pauli ladder spacing and the second difference",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-pauli-ladder-fermi-spacing"
+    "papers/meqou-standard-model/blocks/def-pauli-ladder-fermi-spacing"
   ],
   "tags": [
     "nuclear-binding",

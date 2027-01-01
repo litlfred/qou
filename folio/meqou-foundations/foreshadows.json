@@ -22,12 +22,12 @@
     "conj:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
         "conj:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:proton-borromean-assembly"
       ],
       "declared": [],
       "effective": [
         "conj:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:proton-borromean-assembly"
       ]
     },
     "conj:archimedean-functor-uniqueness": {
@@ -161,7 +161,7 @@
         "rem:phi-q-aj-machinery-identification-details"
       ]
     },
-    "conj:proton-borromean-assembly": {
+    "def:proton-borromean-assembly": {
       "derived": [
         "conj:muon-lepton-relation"
       ],
@@ -1384,7 +1384,7 @@
         "conj:nine-strand-electron-anchor",
         "conj:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
@@ -1407,7 +1407,7 @@
         "conj:nine-strand-electron-anchor",
         "conj:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
@@ -2822,12 +2822,12 @@
     },
     "sec:conditional-hypotheses-preamble": {
       "derived": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ],
       "declared": [],
       "effective": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ]
     },

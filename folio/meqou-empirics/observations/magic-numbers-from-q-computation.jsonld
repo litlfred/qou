@@ -13,7 +13,7 @@
   "label": "rem:magic-numbers-from-q-computation",
   "kind": "remark",
   "title": "Magic numbers from $q$: computation, $q$-dependence, and homological route",
-  "interprets": "papers/meqou-empirics/blocks/conj-magic-numbers-from-q",
+  "interprets": "papers/meqou-empirics/blocks/rem-magic-numbers-from-q",
   "tags": [
     "magic-numbers",
     "hoefsmit",

@@ -15,7 +15,7 @@ export default identification({
   uses: [
     "meqou-standard-model:prop:type-b-higgs-pole-split",
     "conj:muon-lepton-relation",
-    "meqou-standard-model:conj:proton-borromean-assembly",
+    "meqou-standard-model:def:proton-borromean-assembly",
   ],
   cites: ["borsanyi-et-al-2015", "codata2022"],
   computation: {

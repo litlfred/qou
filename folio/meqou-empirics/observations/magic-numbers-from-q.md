@@ -1,4 +1,4 @@
-*The Wedderburn-weighted nuclear character signal $\delta^2\Phi(Z)$, computed purely from the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0$ (per-partition Hoefsmit characters at Hecke levels $k = 3\ldots 10$, with no empirical input), is **conjectured** to carry nuclear shell structure.*
+*The Wedderburn-weighted nuclear character signal $\delta^2\Phi(Z)$, computed purely from the :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0$ (per-partition Hoefsmit characters at Hecke levels $k = 3\ldots 10$, with no empirical input), is **read** as a carrier of nuclear shell structure. This is a reading, not a claim: "some functional of the data" names no functional, and the one functional tabulated here does not single out the magic numbers (scope below).*
 
 *For each partition $\lambda \vdash k$ with Wedderburn weight $w_\lambda = \dim_q(\lambda)^2/[k]_q!$, the nuclear braid $\mathcal{N}(Z, Z)$ has character $\chi_\lambda(Z)$ evaluated in the Hoefsmit seminormal representations. The cumulative Wedderburn-weighted signal*
 
@@ -16,7 +16,7 @@ $$
 
 *These three values are reproducible from $q_0$ with no empirical input. What they do **not** establish is any relation between $\delta^2\Phi$ and the magic numbers; see the scope below.*
 
-**Scope (this is a conjecture, and the tabulated values above are not evidence for it).** *Three measured facts bound what the signal can support. Each was obtained by evaluating $\delta^2\Phi(Z)$ across the full range $Z \le 32$, not by inspecting the three magic $Z$ alone.*
+**Scope (this is a reading, and the tabulated values above are not evidence for it).** *Three measured facts bound what the signal can support. Each was obtained by evaluating $\delta^2\Phi(Z)$ across the full range $Z \le 32$, not by inspecting the three magic $Z$ alone.*
 
 *1. **The sign of $\delta^2\Phi$ is a parity test.** Over $Z = 3 \ldots 31$ at $K = 10$, $\delta^2\Phi(Z) > 0$ holds precisely when $Z$ is even, with no exceptions. Every magic number is even, so the positivity property is satisfied by every even $Z$ and distinguishes none of them.*
 

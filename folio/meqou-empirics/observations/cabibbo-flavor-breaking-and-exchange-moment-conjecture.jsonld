@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-cabibbo-flavor-breaking-and-exchange-moment",
     "papers/meqou-empirics/blocks/conj-weak-axial-cabibbo-cayley",
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
   ],
   "cites": [
     "references/ademollo-gatto1964",

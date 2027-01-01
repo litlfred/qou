@@ -8,7 +8,7 @@ export default proposition({
     "prop:three-scalings-of-the-singlet",
     "meqou-foundations:def:f-bor-borromean-observable",
     "def:labelled-mass-trace",
-    "conj:proton-borromean-assembly",
+    "def:proton-borromean-assembly",
   ],
   proofs: ["prf:colour-factor-per-baryon"],
   tags: ["proton-mass", "colour", "hecke", "provable"],

@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.PreTranscription.T2NormaliserPower.normaliser_power" },
   uses: [
     "conj:muon-lepton-relation",
-    "meqou-standard-model:conj:proton-borromean-assembly",
+    "meqou-standard-model:def:proton-borromean-assembly",
     "meqou-foundations:def:f-bor-borromean-observable",
     "meqou-standard-model:prop:three-scalings-of-the-singlet",
   ],

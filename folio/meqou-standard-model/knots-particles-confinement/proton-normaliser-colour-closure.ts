@@ -8,7 +8,7 @@ export default remark({
     "meqou-foundations:def:f-bor-borromean-observable",
     "def:labelled-mass-trace",
     "meqou-foundations:prop:sign-line-bar-normaliser",
-    "conj:proton-borromean-assembly",
+    "def:proton-borromean-assembly",
   ],
   cites: ["geckpfeiffer2000"],
   tags: ["proton-mass", "colour", "hecke", "named-reading"],

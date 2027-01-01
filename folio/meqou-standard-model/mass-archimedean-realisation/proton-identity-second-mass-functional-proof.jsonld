@@ -15,7 +15,7 @@
   "title": "Proof that the proton identity is not a binding cost",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-proton-identity-second-mass-functional",
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
   ],
   "leanRef": "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.identity_split",
   "text": "proton-identity-second-mass-functional-proof.md",

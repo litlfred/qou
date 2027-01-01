@@ -7,7 +7,7 @@ export default proof({
     "Half-twist ribbon exponent cancellation, five-class boundary telescoping, three-scale Fermi cube elimination, and Kramers parity polynomial expansion",
   uses: [
     "thm:half-twist-dihedral-framing-and-pion-sphere-ladder",
-    "conj:pauli-ladder-fermi-spacing",
+    "def:pauli-ladder-fermi-spacing",
   ],
   lean: {
     ref: "qou:QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.halfTwist_dihedral_framing_and_pionSphere_ladder_package",

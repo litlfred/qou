@@ -36,7 +36,7 @@ theorem composes them into the observed linear factor. Generic `[CommRing R]`
 namespace QOU.AppendixQValues
 
 /-- **Conjecture: the proton's Borromean mass assembly**
-(`conj:proton-borromean-assembly`).
+(`def:proton-borromean-assembly`).
 
 The fields are the conjectural categorical *hypotheses* (the two
 structural-integer identifications and the assembly law in factored form); the

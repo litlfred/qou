@@ -15,7 +15,7 @@
   "title": "Proof of the fold-level ladder scaling identities",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-fold-level-ladder-scaling",
-    "papers/meqou-standard-model/blocks/conj-pauli-ladder-fermi-spacing"
+    "papers/meqou-standard-model/blocks/def-pauli-ladder-fermi-spacing"
   ],
   "leanRef": "qou:QOU.Nuclear.FoldLevelLadder.fold_level_ladder_scaling",
   "text": "fold-level-ladder-scaling-proof.md",
