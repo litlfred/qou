@@ -19,3 +19,6 @@ Library modules in topic `QOU.MassTheory` with no block in the paper: 621 need a
 
 ## 2027-01-01T21:55Z — group 3
 - Branch claude/mass-kg-backfill-3-2027-01-01 on top of PR 22639: 4 results (family through Bring's curve, Bring's curve at each prime, cut through a cable, q-hook divisibility), 64 internal labels, checks pass. The PR waits for the owner card. About 360 modules are left.
+
+- 2027-01-01, group 3: PR 22650 merged.
+- 2027-01-01, group 4: branch claude/mass-kg-backfill-4-2027-01-01 (d588c78be8b), two results (prop:bloch-class-of-twist-knots, prop:content-sums-over-partitions), 68 files labelled internal, checks pass. The PR waits for the owner's tap.
