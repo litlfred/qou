@@ -6957,6 +6957,7 @@ import QOU.StandardModel.NeutralChargeExtension
 import QOU.StandardModel.LabelledStrandVolume
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
+import QOU.StandardModel.MatterWithoutRoots
 import QOU.StandardModel.MirrorInvariantNeutron
 import QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG
 import QOU.StandardModel.MolienWeylSeriesKaonChannelAndDim6QOrder
