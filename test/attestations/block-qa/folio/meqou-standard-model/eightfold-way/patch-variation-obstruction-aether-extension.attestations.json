@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
         "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 3 items of patch-variation-obstruction-aether-extension.md match QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.patch_variation_obstruction_and_aether_quadratic_extension (lines 357-441) over strict ordered CommRing R for 1 < q_1 < q_2 < q_3 with q_1, q_2 units and D_Σ > 0: 3-patch quadratic and 2-patch linear obstructions, roots q_1 and q_1^(-1) of X^2 - δ X + 1, and strict positivity and monotonicity of δ^2 - 4 = (q - q^(-1))^2 (0 sorry)."
+      },
+      {
+        "field_hash": {
+          "md": "4bfab7fd8956",
+          "ts": "d8e668663ca9",
+          "lean": "e21f3d023e89",
+          "lean_statement": "c2af9161d28f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

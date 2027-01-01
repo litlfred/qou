@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-oriented-closed-braid-winding-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oriented-closed-braid-winding-form",
+  "kind": "proposition",
+  "title": "Torus weight and non-vanishing of the oriented closed-braid winding form in $\\mathcal{O}_q(\\mathrm{SL}_2)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-reeb-time-loop",
+    "papers/meqou-foundations/blocks/def-reeb-thermal-circle"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-oriented-closed-braid-winding-form"
+  ],
+  "tags": [
+    "winding-form",
+    "quantum-group",
+    "oriented-braid"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.WindingForm.winding_form",
+  "text": "oriented-closed-braid-winding-form.md",
+  "provenance": "authored"
+}
