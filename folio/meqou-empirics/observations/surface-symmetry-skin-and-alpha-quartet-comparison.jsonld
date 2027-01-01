@@ -15,7 +15,8 @@
   "title": "Empirical comparison: seven-variant parameter-free ablation across $2{,}548$ bindings, $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and $37$ $T = 1/2$ mirror doublets",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
-    "papers/meqou-empirics/blocks/conj-surface-symmetry-skin-and-alpha-quartet-hypothesis",
+    "papers/meqou-empirics/blocks/def-surface-skin-exchange-quartet-terms",
+    "papers/meqou-empirics/blocks/prop-exchange-and-skin-lower-mirror-splitting",
     "papers/meqou-empirics/blocks/rem-alpha-decay-gamow-tunneling",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],

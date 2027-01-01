@@ -15,7 +15,9 @@
   "title": "Empirical comparison: Miyazawa isovector magnetic exchange on $\\mu_p/\\mu_n$, two-stage Sweedler $M_{H_2}$ running of $\\overline{m}_b(\\overline{m}_b)$, and pion-Compton hadronic observables",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-miyazawa-mec-twostage-mb-and-cat6-pion-scales",
-    "papers/meqou-empirics/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+    "papers/meqou-empirics/blocks/def-pion-exchange-magnetic-shift",
+    "papers/meqou-empirics/blocks/def-second-doublet-threshold",
+    "papers/meqou-empirics/blocks/def-pion-length-scale-maps",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-miyazawa-mec-twostage-mb-and-cat6-pion-scales",
