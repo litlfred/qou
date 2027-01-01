@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/conj-higgs-pair-scale",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:higgs-pair-scale",
+  "kind": "conjecture",
+  "title": "The left--right stage begins where the Higgs self-coupling vanishes",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-higgs-pair-on-strand-sets",
+    "papers/meqou-annexes/blocks/prop-swap-pair-flat-direction",
+    "papers/meqou-annexes/blocks/prop-colour-free-projector",
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+    "papers/meqou-annexes/blocks/conj-majorana-condensate-scale",
+    "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "cites": [
+    "references/hall-harigaya2018",
+    "references/hall-harigaya2019"
+  ],
+  "tags": [
+    "electroweak",
+    "left-right",
+    "higgs",
+    "weinberg-angle",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsPairOnStrandSets.HiggsPairScalePremise",
+  "text": "higgs-pair-scale.md",
+  "provenance": "authored"
+}

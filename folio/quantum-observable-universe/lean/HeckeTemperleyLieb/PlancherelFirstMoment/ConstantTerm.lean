@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.PlancherelFirstMoment.Correlation
 import HeckeTemperleyLieb.PlancherelFirstMoment.YoungBridge
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Choose.Central
@@ -99,6 +100,7 @@ theorem constTerm_sVar_pow (k : ℕ) : constTerm (sVar ^ k) = k.centralBinom := 
 /-! ## The hook sum -/
 
 /-- The content of a box. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cont (x : ℕ × ℕ) : ℤ := (x.2 : ℤ) - x.1
 
 /-- The content generating function of a diagram. -/

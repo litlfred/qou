@@ -25,6 +25,7 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 from codata_constants import M_K_PM_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
 
@@ -64,13 +65,13 @@ def main():
     print("  Framework α_em vs the meson 203 ppm EM residual")
     print("=" * 70)
     print()
-    print(f"  α_EM⁻¹ = q·[9]_q·[10]_q = {float(alpha_em_inv):.4f}")
-    print(f"  α_EM    = {float(alpha_em):.6e}")
+    print(f"  α_EM⁻¹ = q·[9]_q·[10]_q = {Decimal(mp.nstr(alpha_em_inv, 20)):.4f}")
+    print(f"  α_EM    = {Decimal(mp.nstr(alpha_em, 20)):.6e}")
     alpha_em_inv_codata_str = str(_NI.ALPHA_EM_INV_CODATA2022)
     alpha_em_inv_codata = mp.mpf(alpha_em_inv_codata_str)
     alpha_miss_pct = abs(alpha_em_inv - alpha_em_inv_codata) / alpha_em_inv_codata * 100
     print(f"  CODATA α_EM⁻¹ = {alpha_em_inv_codata_str}; framework miss = "
-          f"{float(alpha_miss_pct):.2f}%")
+          f"{Decimal(mp.nstr(alpha_miss_pct, 20)):.2f}%")
     print()
 
     # ---------------------------------------------------------------
@@ -88,8 +89,8 @@ def main():
     resid_ratio = ratio_sq / prod_34 - 1
     resid_MeV2 = resid_ratio * m_K_pm**2
 
-    print(f"  Measured residual: {float(resid_ratio)*1e6:.1f} ppm "
-          f"= {float(resid_MeV2):.1f} MeV² (on m_K²)")
+    print(f"  Measured residual: {Decimal(mp.nstr(resid_ratio * 1000000, 20)):.1f} ppm "
+          f"= {Decimal(mp.nstr(resid_MeV2, 20)):.1f} MeV² (on m_K²)")
     print()
 
     # ---------------------------------------------------------------
@@ -120,9 +121,9 @@ def main():
         ratio = val / resid_MeV2
         if best is None or abs(mp.log(abs(ratio))) < abs(mp.log(abs(best[1] / resid_MeV2))):
             best = (name, val)
-        print(f"  {name:<25s} {float(val):>14.2f} {float(ratio):>9.3f}×")
+        print(f"  {name:<25s} {Decimal(mp.nstr(val, 20)):>14.2f} {Decimal(mp.nstr(ratio, 20)):>9.3f}×")
     print()
-    print(f"  Closest to 49.5 MeV²: {best[0]} = {float(best[1]):.2f} MeV²")
+    print(f"  Closest to 49.5 MeV²: {best[0]} = {Decimal(mp.nstr(best[1], 20)):.2f} MeV²")
     print()
 
     # ---------------------------------------------------------------
@@ -136,8 +137,8 @@ def main():
     print()
     lo_apim = alpha_em/mp.pi * m_pi_pm**2
     needed = resid_MeV2 / lo_apim
-    print(f"  (α/π)·m_π² (CS-corrected α_em) = {float(lo_apim):.3f} MeV²")
-    print(f"  multiplier needed:               {float(needed):.5f}")
+    print(f"  (α/π)·m_π² (CS-corrected α_em) = {Decimal(mp.nstr(lo_apim, 20)):.3f} MeV²")
+    print(f"  multiplier needed:               {Decimal(mp.nstr(needed, 20)):.5f}")
     print()
     h = q - 1/q       # = 2 sinh(ln q)
     hbar_q = (q - 1)/q   # Planck quantum
@@ -161,11 +162,11 @@ def main():
         m = abs(pred / resid_MeV2 - 1) * 100
         if best_sinh is None or m < best_sinh[2]:
             best_sinh = (name, mult, m, pred)
-        print(f"  {name:<32s} {float(mult):>10.5f} {float(pred):>10.2f} ({float(m):.2f}%)")
+        print(f"  {name:<32s} {Decimal(mp.nstr(mult, 20)):>10.5f} {Decimal(mp.nstr(pred, 20)):>10.2f} ({Decimal(mp.nstr(m, 20)):.2f}%)")
     print()
     print(f"  Best sinh-channel candidate: {best_sinh[0]}")
-    print(f"  ⟹ (α/π)·m_π² · {best_sinh[0]} = {float(best_sinh[3]):.2f} MeV² "
-          f"vs 49.51 measured ({float(best_sinh[2]):.2f}% miss)")
+    print(f"  ⟹ (α/π)·m_π² · {best_sinh[0]} = {Decimal(mp.nstr(best_sinh[3], 20)):.2f} MeV² "
+          f"vs 49.51 measured ({Decimal(mp.nstr(best_sinh[2], 20)):.2f}% miss)")
     print()
 
     # ---------------------------------------------------------------
@@ -174,9 +175,9 @@ def main():
     m_pi_0 = mp.mpf(str(_NI.M_PI_0_MEV_VALIDATION))
     em_pi_meas = m_pi_pm**2 - m_pi_0**2
     resid_over_pi_em = resid_MeV2 / em_pi_meas
-    print(f"  Reference: (m_π±² − m_π⁰²)_meas = {float(em_pi_meas):.1f} MeV² (~pure EM)")
-    print(f"  Residual / em_pi_meas = {float(resid_over_pi_em):.3f}")
-    print(f"  ⟹ meson residual ≈ {float(resid_over_pi_em)*100:.0f}% of the π EM splitting")
+    print(f"  Reference: (m_π±² − m_π⁰²)_meas = {Decimal(mp.nstr(em_pi_meas, 20)):.1f} MeV² (~pure EM)")
+    print(f"  Residual / em_pi_meas = {Decimal(mp.nstr(resid_over_pi_em, 20)):.3f}")
+    print(f"  ⟹ meson residual ≈ {Decimal(mp.nstr(resid_over_pi_em * 100, 20)):.0f}% of the π EM splitting")
     print()
 
     # ---------------------------------------------------------------
@@ -203,14 +204,14 @@ def main():
     print(f"  • LO (α/π)·m_π² misses the 49.5 MeV² residual by 9%.")
     print(f"  • (α/π)·m_π²·(1+ℏ_q) [LO Planck truncation]: 0.46% miss.")
     print(f"  • (α/π)·m_π²·(1+ℏ_q − ℏ_q²/2) [next sinh-channel term, =")
-    print(f"    truncation of log(1+ℏ_q)]: {float(best_sinh[2]):.4f}% = "
-          f"{float(abs(best_sinh[2]))*1e4:.1f} ppm miss on the EM piece.")
+    print(f"    truncation of log(1+ℏ_q)]: {Decimal(mp.nstr(best_sinh[2], 20)):.4f}% = "
+          f"{Decimal(mp.nstr(abs(best_sinh[2]) * 10000, 20)):.1f} ppm miss on the EM piece.")
     print()
     print("  FULL CLOSURE FORM (both pieces derived):")
     print("    m_K²/m_π² = [3]_q·[4]_q + (α_em/π)·(1 + ℏ_q − ℏ_q²/2)")
-    print(f"  prediction  = {float(full_prediction):.6f}")
-    print(f"  measured    = {float(ratio_sq):.6f}")
-    print(f"  full miss   = {float(full_miss_ppm):+.3f} ppm on m_K²/m_π²")
+    print(f"  prediction  = {Decimal(mp.nstr(full_prediction, 20)):.6f}")
+    print(f"  measured    = {Decimal(mp.nstr(ratio_sq, 20)):.6f}")
+    print(f"  full miss   = {Decimal(mp.nstr(full_miss_ppm, 20)):+.3f} ppm on m_K²/m_π²")
     print()
     print("  Still open: rigorous derivation of (1+ℏ_q − ℏ_q²/2) as the")
     print("  exact sinh-channel categorical-action correction. The form")
@@ -223,7 +224,7 @@ def main():
     w = WitnessBuilder("meson-em-residual-alpha-em", engine="mpmath",
                        start_time=_t0)
     w.set_description(
-        f"Framework α_em⁻¹ = q·[9]_q·[10]_q = {float(alpha_em_inv):.3f} "
+        f"Framework α_em⁻¹ = q·[9]_q·[10]_q = {Decimal(mp.nstr(alpha_em_inv, 20)):.3f} "
         f"(0.16% off CODATA). The 203 ppm m_K²/m_π² residual (49.5 MeV²) "
         f"sits inside the χPT-EM window (LO α_em × {{f_π², ⟨q̄q⟩²}} spans "
         f"19–420 MeV²). α_em is the right SCALE; closure needs the NLO "
@@ -244,7 +245,7 @@ def main():
                     expected=1, tolerance=0,
                     source="residual within α_em × {f_π², ⟨q̄q⟩²} χPT window")
 
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'uses proton-anchored Q_MP from q_parameter for alpha_em and [3]_q[4]_q meson residual'})}")
 
 
 if __name__ == "__main__":

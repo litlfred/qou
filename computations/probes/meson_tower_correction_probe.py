@@ -27,9 +27,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
-from mpmath import mp, mpf, fabs, sqrt
+from mpmath import mp, mpf, fabs, sqrt, nint
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -69,9 +70,9 @@ def main():
 
     print("=" * 70)
     print("MESON TOWER CORRECTION PROBE")
-    print(f"Base: (q⁵−q⁻⁵)×(9/5)² = {float(base):.10f}")
-    print(f"Target: m_K/m_π = {float(target):.10f}")
-    print(f"Residual: {float(residual):.6e} ({float(residual*1e6):.1f} ppm)")
+    print(f"Base: (q⁵−q⁻⁵)×(9/5)² = {Decimal(mp.nstr(base, 20)):.10f}")
+    print(f"Target: m_K/m_π = {Decimal(mp.nstr(target, 20)):.10f}")
+    print(f"Residual: {Decimal(mp.nstr(residual, 20)):.6e} ({Decimal(mp.nstr(residual * 1000000, 20)):.1f} ppm)")
     print("=" * 70)
     print()
 
@@ -87,7 +88,7 @@ def main():
             if fabs(pk) < mpf("1e-20"):
                 continue
             c_exact = residual / pk
-            c_int = round(float(c_exact))
+            c_int = int(nint(c_exact))
             if c_int == 0:
                 continue
 
@@ -106,7 +107,7 @@ def main():
     for p1name, p1val in params.items():
         for k1 in range(1, 5):
             pk1 = p1val ** k1
-            c1 = round(float(residual / pk1))
+            c1 = int(nint(residual / pk1))
             if c1 == 0:
                 continue
             r1 = residual - c1 * pk1
@@ -115,7 +116,7 @@ def main():
                     pk2 = p2val ** k2
                     if fabs(pk2) < mpf("1e-20"):
                         continue
-                    c2 = round(float(r1 / pk2))
+                    c2 = int(nint(r1 / pk2))
                     if c2 == 0:
                         continue
                     R = 1 + c1 * pk1 + c2 * pk2
@@ -129,22 +130,25 @@ def main():
     results.sort(key=lambda x: x[3])
     print("Top single-term corrections (< 200 ppm):")
     for pname, k, c, err, pred in results[:10]:
-        print(f"  1 + {c:+d}·{pname}^{k}: pred={float(pred):.10f} err={float(err):.1f} ppm")
+        print(f"  1 + {c:+d}·{pname}^{k}: pred={Decimal(mp.nstr(pred, 20)):.10f} err={Decimal(mp.nstr(err, 20)):.1f} ppm")
 
     print(f"\n★ BEST: R = {best_formula}")
-    print(f"  pred = {float(best_pred):.10f}")
-    print(f"  err  = {float(best_err):.1f} ppm")
+    print(f"  pred = {Decimal(mp.nstr(best_pred, 20)):.10f}")
+    print(f"  err  = {Decimal(mp.nstr(best_err, 20)):.1f} ppm")
 
     wb.set_description(
-        f"Meson tower correction probe. Base (q⁵−q⁻⁵)×(9/5)² = {float(base):.6f} "
-        f"at 290 ppm. Best correction: R = {best_formula} at {float(best_err):.1f} ppm."
+        f"Meson tower correction probe. Base (q⁵−q⁻⁵)×(9/5)² = {Decimal(mp.nstr(base, 20)):.6f} "
+        f"at 290 ppm. Best correction: R = {best_formula} at {Decimal(mp.nstr(best_err, 20)):.1f} ppm."
     )
     wb.add_data("base", {"value": mp.nstr(base, 30), "err_ppm": mp.nstr(residual * mpf(10) ** 6, 30)})
     wb.add_data("best", {"formula": best_formula, "err_ppm": mp.nstr(best_err, 30)})
     wb.add_data("parameters", {k: mp.nstr(v, 30) for k, v in params.items()})
     wb.add_assertion("correction_improves", computed=mp.nstr(best_err, 30), expected="0", tolerance="290",
                      source="Tower correction beats base formula")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates meson tower correction parameters at proton-anchored Q_MP from q_parameter",
+    })
 
 
 if __name__ == "__main__":

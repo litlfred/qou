@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-q-pochhammer-todd-series",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-pochhammer-todd-series",
+  "kind": "proposition",
+  "title": "Formal Bernoulli--Todd expansion of the $q$-Pochhammer logarithm over a $\\mathbb{Q}$-algebra",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-pochhammer-todd-series"
+  ],
+  "cites": [
+    "references/zagier-dilogarithm"
+  ],
+  "tags": [
+    "dilogarithm",
+    "bernoulli-numbers",
+    "todd-series",
+    "formal-power-series"
+  ],
+  "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion",
+  "text": "q-pochhammer-todd-series.md",
+  "provenance": "authored"
+}

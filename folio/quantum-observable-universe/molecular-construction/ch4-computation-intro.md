@@ -1,5 +1,0 @@
-Carbon dioxide tests geometry with two bonds on a centre. Methane raises the coordination number to four, and the question becomes whether an order of the strands can carry the tetrahedral arrangement. It cannot, and this section proves why.
-
-[The definition](#def:ch4-molecular-braid) joins one carbon and four hydrogen braids by four single bonds, and [the staged construction](#rem:ch4-molecular-braid-remark) assembles them in $H_{26}(q)$, each bond contributing two attractive crossings. [The methane proposition](#prop:ch4-lp-dual-binding) shows that no ordering is symmetric in the four hydrogens and that none is the only minimum of a $\Phi_1$ that treats them alike. [The remark on the hydrogens](#rem:ch4-hydrogen-interactions) lists the crossings between two of them. The regular tetrahedron comes from the repulsion of the four bonds on a sphere, which the section on bond angles treats.
-
-Standard identifier (InChIKey): `VNWKTOKETHGBQD-UHFFFAOYSA-N`. See [the molecular identifier map](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.

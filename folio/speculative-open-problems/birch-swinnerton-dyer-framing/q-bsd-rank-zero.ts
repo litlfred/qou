@@ -6,8 +6,8 @@ export default remark({
   interprets: "conj:q-birch-swinnerton-dyer",
   uses: [
     "conj:q-birch-swinnerton-dyer",
-    "quantum-observable-universe:def:categorical-mordell-weil",
-    "quantum-observable-universe:prop:color-elliptic",
+    "meqou-foundations:def:categorical-invariant-hom-group",
+    "meqou-geometry-and-mass:prop:color-elliptic",
   ],
   tags: ["birch-swinnerton-dyer", "mordell-weil", "observability"],
 });

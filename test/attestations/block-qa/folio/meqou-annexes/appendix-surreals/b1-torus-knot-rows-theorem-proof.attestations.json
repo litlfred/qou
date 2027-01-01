@@ -1,0 +1,97 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/b1-torus-knot-rows-theorem-proof",
+    "path": "folio/meqou-annexes/appendix-surreals/b1-torus-knot-rows-theorem-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e0763eedaeab",
+          "ts": "5b5422a3209a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
+        "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "e0763eedaeab",
+          "ts": "5b5422a3209a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "bad75eaedbdff98fb73d2434918d379fd7288965",
+        "evidence": "Page, Lean ref and notes read again after main added the complex volume theorem to the same block"
+      },
+      {
+        "field_hash": {
+          "md": "e0763eedaeab",
+          "ts": "5b5422a3209a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "52bc60b0a1d1cd0692432f5a5eb70b5df735d3b9",
+        "evidence": "Page, Lean ref and notes read again after main added the complex volume theorem to the same block"
+      },
+      {
+        "field_hash": {
+          "md": "21655c2843cc",
+          "ts": "879de05aa9bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0cf0518d0f466db7f141d23185ee3c800fb30e65",
+        "evidence": "Read with b1_torus_knot_rows after the closing text took the figure-8 row out of the result. Lean covers torus knots only, so the text now claims no more rows than Lean: volume 0 in every step; each Chern-Simons representative a product of two weight-1 periods, non-zero at k = 1; Kashaev growth rate equal to the volume. The Chern-Simons value is cited in the text and a hypothesis in Lean. Not compiled in this review."
+      },
+      {
+        "field_hash": {
+          "md": "21655c2843cc",
+          "ts": "879de05aa9bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "81e32d0151bfc08d29ab2a777052f31bb66b58a4",
+        "evidence": "Read again after merging main, which only changed the sentence on hyperbolic knots to link thm:complex-volume-finite-volume. The torus-knot items, their proof and the Lean statement b1_torus_knot_rows are as reviewed before. Not compiled in this review."
+      },
+      {
+        "field_hash": {
+          "md": "7f970657eb61",
+          "ts": "dd920b78dd41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

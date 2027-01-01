@@ -134,7 +134,17 @@ del _sys, _Path, _bridge
 
 import json
 import sys
-from math import comb, factorial
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    return _factorial(n) // (_factorial(k) * _factorial(n - k))
 from pathlib import Path
 
 import sympy as sp
@@ -170,7 +180,7 @@ def normaliser_poly(n: int) -> sp.Expr:
         prod = 1
         for h in hooks:
             prod *= h
-        f_lambda = factorial(n) // prod
+        f_lambda = _factorial(n) // prod
         total += M.schur_principal_symbolic(list(shape)) * f_lambda
     return sp.expand(total)
 
@@ -198,7 +208,7 @@ def main() -> int:
         for n in range(2, 7):
             poly = sp.Poly(normaliser_poly(n), q_sym)
             got = [int(poly.coeff_monomial(q_sym ** (2 * k))) for k in range(n + 1)]
-            want = [comb(n, k) for k in range(n + 1)]
+            want = [_comb(n, k) for k in range(n + 1)]
             if got != want:
                 coeffs_match = False
             coeff_rows.append({"n": n, "Z_coeffs_in_q2k": got, "binomial_C_n_k": want,
@@ -234,8 +244,8 @@ def main() -> int:
         for name, (Z, N) in [("D", (1, 1)), ("4He", (2, 2)), ("12C", (6, 6))]:
             rec = BOA.spectral_b_over_a(Z, N, q=1.0)
             block_sums_at_one[name] = rec["B_over_A_spectral_only_MeV"]
-        worst_operator = max([float(delta_net_at_one)]
-                             + [abs(float(v)) for v in block_sums_at_one.values()])
+        worst_operator = max([delta_net_at_one]
+                             + [abs(mp.mpf(v)) for v in block_sums_at_one.values()])
         w.add_assertion(
             "every_registered_operator_class_vanishes_at_q_equals_one",
             computed=mp.nstr(mp.mpf(worst_operator), 12),

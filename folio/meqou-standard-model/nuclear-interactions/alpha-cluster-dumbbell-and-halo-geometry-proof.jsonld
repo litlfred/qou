@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-alpha-cluster-dumbbell-and-halo-geometry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:alpha-cluster-dumbbell-and-halo-geometry",
+  "kind": "proof",
+  "title": "Decidable $\\Lambda_{\\mathrm{FCC}}$ clique and octahedral void enumeration, cubic monotonicity enclosures, cleared Lane--Thomas threshold elimination, and Ikeda clique-hinge identities",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package",
+  "leanVerified": true,
+  "text": "alpha-cluster-dumbbell-and-halo-geometry-proof.md",
+  "provenance": "authored"
+}

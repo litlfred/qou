@@ -10,7 +10,7 @@
     "sections": 42,
     "arxiv": "1507.06276v2"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Universal K-matrix for quantum symmetric pairs",
   "author": [
     {
@@ -25,10 +25,14 @@
   "issued": {
     "date-parts": [
       [
-        2015
+        2019
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1507.06276",
-  "note": "arXiv:1507.06276v2 [math.QA], 29 Jan 2016 (v1 2015, per the identifier). No journal reference is printed on the arXiv copy, so none is added. Ingested 2026-11-22 as library/arxiv-1507.06276v2/ from an owner chat upload. Constructs a universal K-matrix for quantum symmetric pair coideal subalgebras B_{c,s} of U_q(g) for g of finite type: it commutes with B_{c,s} and solves the reflection equation in integrable category-O modules (braids in a cylinder, tom Dieck-Haring-Oldenburg). HUMAN-REVIEW: unreviewed."
+  "note": "J. Reine Angew. Math. 747 (2019), 299-353, DOI 10.1515/crelle-2016-0012 (verified 2026-12-30 via doi.org CSL-JSON); arXiv:1507.06276v2 [math.QA] (v1 2015, v2 29 Jan 2016) ingested 2026-11-22 at library/arxiv-1507.06276v2/. Constructs a universal K-matrix for quantum symmetric pair coideal subalgebras B_{c,s} of U_q(g) for g of finite type.",
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "747",
+  "page": "299-353",
+  "DOI": "10.1515/crelle-2016-0012"
 }

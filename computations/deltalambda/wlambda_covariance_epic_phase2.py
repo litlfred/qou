@@ -46,10 +46,16 @@ In-sandbox (integer + Fraction; no numpy). Records ruled-out routes so they are 
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -82,7 +88,7 @@ def hook_dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // d
+    return _fact(n) // d
 
 
 def C2(l):
@@ -123,7 +129,7 @@ def finding_a_r4_affine(kmax):
         for l in partitions_of(k):
             f = hook_dim(l)
             R4 = 3 * (C2(l) - Ck2) - k
-            acc += Fraction(f * f, math.factorial(k)) * R4
+            acc += Fraction(f * f, _fact(k)) * R4
         rows.append((k, acc))
         if acc != -k:
             ok = False
@@ -214,8 +220,8 @@ def main() -> int:
     print(f"\nGLOBAL-CANCELLATION structure (cov⁻ outweighs cov⁺):")
     s_rows = sign_structure(NMAX_FAM)
     for (k, cp, cm, tot) in s_rows[:5]:
-        ratio = abs(cm) / cp if cp else float('inf')
-        print(f"   k={k}: cov⁺={cp:>10d}  cov⁻={cm:>12d}  tot={tot:>12d}  |cov⁻|/cov⁺={ratio:.2f}")
+        ratio_s = f"{(abs(cm) * 100 // cp) // 100}.{(abs(cm) * 100 // cp) % 100:02d}" if cp else "inf"
+        print(f"   k={k}: cov⁺={cp:>10d}  cov⁻={cm:>12d}  tot={tot:>12d}  |cov⁻|/cov⁺={ratio_s}")
 
     route3_out = (two_flip is not None) and (hook_flip is not None)
     route4_out = (first_pos_k is not None) and peel_ok
@@ -263,7 +269,14 @@ def main() -> int:
                     "out (two-row/hook truncations flip positive); Route 4 (MN-peeling) ruled out "
                     "(B(ν)>0 first at self-conjugate staircase ν=(3,2,1), k=9). Focuses the epic on "
                     "Śniady genus expansion. No fit; no c_k."))
-        out = w.save()
+        out = w.save(
+            {
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "exact S_k Plancherel free-cumulant affine identity and Murnaghan-Nakayama peeling test; never reads q0"
+                ),
+            }
+        )
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

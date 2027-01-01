@@ -17,7 +17,7 @@ ring may have zero divisors or positive characteristic, and `s = 1` is allowed.
 
 The quantum integers are needed: they are the denominators of the row idempotents, so of the elements `h_n`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.4
 -/
 

@@ -13,7 +13,7 @@ set_option linter.unusedSectionVars false
 The change of rings respects the braiding of two strands of one direction (`bc_beta_E`, `bc_beta_F`), so it
 respects the closed row idempotents (`bcS_h`, `bcS_h'`) and the elements `Q_{λ,μ}` (`bcS_Q`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.OS

@@ -283,34 +283,5 @@ theorem trace_heckeIncl_mul_lastGen_of_isUnit {q : K} (qi : K) (hqi : q * qi = 1
   trace_mul_genMat q (by omega) (by omega) _
     (seminormalRepOf_heckeIncl_mem_blockSubalgebra qi hqi hq2 m hN y)
 
-
-
-/-! ### Over a field: the statements at `qi = q⁻¹` -/
-
-section Field
-
-variable {K : Type*} [Field K]
-
-/-- Field form of `seminormalRepOf_heckeIncl_mem_blockSubalgebra` (at `qi = q⁻¹`). -/
-theorem seminormalRep_heckeIncl_mem_blockSubalgebra {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (m : ℕ) (hN : μ.cells.card = m + 2) (y : Hecke K q q⁻¹ m) :
-    seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y)
-      ∈ blockSubalgebra (μ := μ) (m + 2) :=
-  seminormalRepOf_heckeIncl_mem_blockSubalgebra q⁻¹ (mul_inv_cancel₀ hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) m hN y
-
-/-- Field form of `trace_heckeIncl_mul_lastGen_of_isUnit` (at `qi = q⁻¹`). -/
-theorem trace_heckeIncl_mul_lastGen {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (m : ℕ) (hN : μ.cells.card = m + 2) (y : Hecke K q q⁻¹ m) :
-    ((seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y))
-        * genMat q (m + 1) (by omega) (by omega)).trace
-      = ∑ T : StandardYoungTableau μ,
-          (seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y)) T T
-            * seminormalParam q (axialDist T (m + 1)) :=
-  trace_heckeIncl_mul_lastGen_of_isUnit q⁻¹ (mul_inv_cancel₀ hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) m hN y
-
-end Field
-
 end SeminormalRep
 end QOU.SchurWeyl

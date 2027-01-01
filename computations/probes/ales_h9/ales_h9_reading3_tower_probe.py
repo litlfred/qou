@@ -36,8 +36,14 @@ import itertools
 import json
 import sys
 import time
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 _ROOT = Path(__file__).resolve().parents[3]
 for _p in ("computations", "computations/hecke", "computations/markov",

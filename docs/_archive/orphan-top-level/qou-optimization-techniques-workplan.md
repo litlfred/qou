@@ -29,7 +29,7 @@ GS-string reduction is reserved for normal-form *audits*, not the hot
 path.
 
 **Where it lives today:**
-- `folio/quantum-observable-universe/appendix-transfer-matrices/`
+- `folio/meqou-annexes/appendix-transfer-matrices/`
   (notation, knot-pairs, interactions, inductive construction,
   heavy-atom examples, worked examples, completeness)
 - `folio/quantum-observable-universe/lean/QOU/AtomicMass.lean`,
@@ -67,7 +67,7 @@ or the Skein relation, the pipeline routes through the diagrammatic
 evaluator instead of expanding the Hecke word.
 
 **Where it lives today:**
-- `folio/quantum-observable-universe/braids-and-knots/` (Hecke
+- `folio/meqou-foundations/braids-and-knots/` (Hecke
   presentation, Skein relation, Jones polynomial)
 - `folio/quantum-observable-universe/appendix-knot-operations/`
 - Lean: `QOU/BraidKnot/`, hooks into `QOU.AtomicMass`

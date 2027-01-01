@@ -48,7 +48,7 @@ actual confinement data (`n₀ = 3·A = 9`, `A = 3`):
   (the `³He` row: PSD-feasible, α⋆ = 0, recovered word `(σ₁σ₂⁻¹)³` in the `(2,1)`
   Wedderburn block).
 - **constraints `ι`** — encode the `Δ_max` Frobenius ball
-  ([`prop:delta-max-uniform-bound`](../../folio/quantum-observable-universe/mass-theory/)).
+  ([`prop:delta-max-uniform-bound`](../../folio/meqou-standard-model/mass-theory/)).
   `ι` is **no longer `Empty`** — this is the substantive difference from the shell.
 - **rhs** — the constraint bounds.
 

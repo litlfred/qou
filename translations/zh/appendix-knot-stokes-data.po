@@ -1,0 +1,29 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.210Z\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:14
+msgctxt "title"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr "精确 $5_2$ 迹域、鞍点求和规则与手征谱"
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:4
+msgctxt "title"
+msgid "The $q$-Series Stokes Data of $4_1$ and $5_2$"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:68
+msgctxt "title"
+msgid "The tetrahedron index and the Stokes constants of $4_1$ and $5_2$"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-stokes-data/appendix-knot-stokes-data.ts:35
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+msgstr "幺模 Stokes 矩阵、七阶输运与碰撞高度证书"

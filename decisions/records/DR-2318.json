@@ -47,11 +47,11 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/braids-and-knots/fundamental-knots-operator-basis.md"
+      "ref": "folio/meqou-foundations/braids-and-knots/fundamental-knots-operator-basis.md"
     },
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/particles-defined/particle-knot-catalogue.md"
+      "ref": "folio/meqou-standard-model/particles-defined/particle-knot-catalogue.md"
     }
   ],
   "decidedAt": "2026-12-23",

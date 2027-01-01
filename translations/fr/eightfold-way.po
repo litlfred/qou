@@ -1,50 +1,55 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.821Z\n"
 "Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "The Eightfold Way and Flavor Structure"
-msgstr "La voie octuple et la structure de saveur"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "The $A_2$ root system from three-strand braiding"
-msgstr "Le système de racines $A_2$ issu du tressage à trois brins"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:40
 msgctxt "title"
 msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
 msgstr "Réseau des poids $q$-déformé et attributions des charges de saveur"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "The meson octet via tensor decomposition"
-msgstr "L'octet des mésons par décomposition tensorielle"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:88
 msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr "Algèbre de couleur issue de la stabilisation octonionique"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
-msgstr "Dualité de Schur–Weyl quantique, décuplet borroméen et octet baryonique"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:180
 msgctxt "title"
 msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
 msgstr "Moments magnétiques constituants, couplage axial et mélange annulaire du nonet"
 
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:202
 msgctxt "title"
 msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
 msgstr "Dictionnaire saveur–interaction, clôture de polarisabilité et problèmes structurels ouverts"
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:30
+msgctxt "title"
+msgid "Flavour from braiding"
+msgstr ""
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:133
+msgctxt "title"
+msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
+msgstr "Dualité de Schur–Weyl quantique, décuplet borroméen et octet baryonique"
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:4
+msgctxt "title"
+msgid "The Eightfold Way and Flavor Structure"
+msgstr "La voie octuple et la structure de saveur"
+
+#: folio/meqou-standard-model/eightfold-way/eightfold-way.ts:54
+msgctxt "title"
+msgid "The meson octet via tensor decomposition"
+msgstr "L'octet des mésons par décomposition tensorielle"
+
+#~ msgctxt "title"
+#~ msgid "The $A_2$ root system from three-strand braiding"
+#~ msgstr "Le système de racines $A_2$ issu du tressage à trois brins"
 
 #~ msgctxt "title"
 #~ msgid "$q$-Deformation and the hyperbolic weight lattice"

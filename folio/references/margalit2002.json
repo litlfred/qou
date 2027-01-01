@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "margalit2002",
+  "type": "article-journal",
+  "title": "A lantern lemma",
+  "author": [
+    {
+      "family": "Margalit",
+      "given": "Dan"
+    }
+  ],
+  "container-title": "Algebraic & Geometric Topology",
+  "volume": "2",
+  "page": "1179-1195",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.2140/agt.2002.2.1179",
+  "URL": "https://arxiv.org/abs/math/0206120"
+}

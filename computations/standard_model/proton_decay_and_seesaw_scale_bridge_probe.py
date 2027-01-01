@@ -12,7 +12,7 @@ Wave-11 proton decay & seesaw/leptogenesis):
     compared against Super-Kamiokande 2020 (> 2.4e34 yr) & Hyper-Kamiokande (~1e35 yr),
   - Type-I seesaw m_nu = m_D^2 / M_R across Dirac Yukawa arms (m_c, m_tau, m_b, m_t) at
     #18950's custodial LR scale M_R(1110) = 4.629e10 GeV against atmospheric sqrt(Delta m_31^2),
-  - Davidson-Ibarra (2002) thermal leptogenesis floor M_DI ~ 1e9 GeV clearance (46.3x headroom).
+  - Davidson-Ibarra (2002) thermal leptogenesis floor M_DI ~ 1e9 GeV clearance (46.2x headroom at the superseded sin^2 theta_W = 0.23122; 44.9x at PDG 2024, below the 46x check, recorded as a scope-(a) negative).
 
 Strict anti-fit contract:
   - `fitted_parameters = 0`, `selected = "none"`
@@ -349,12 +349,26 @@ def main() -> None:
         tolerance="0",
         source="ProtonDecayAndSeesawScaleBridge.davidson_ibarra_floor_clearance",
     )
+    # Scope-(a) negative (owner ruling 2026-12-29, "Record them as negatives"):
+    # the 46x headroom held only at the superseded sin^2 theta_W = 0.23122.
+    # At PDG 2024 (0.23129, M_Z = 91.1880) the headroom is below 46. The
+    # threshold is NOT retuned; the check is kept and its failure recorded.
+    di_46x_holds = bool((arb(0) < eps_DI < eps_MR_1110) and (di_headroom_1110 > arb(46)))
     wb.add_assertion(
-        name="davidson_ibarra_cp_asymmetry_1110_exceeds_floor_46x",
-        computed=_flag((arb(0) < eps_DI < eps_MR_1110) and (di_headroom_1110 > arb(46))),
+        name="davidson_ibarra_floor_cleared_positive_cp_asymmetry_1110",
+        computed=_flag(arb(0) < eps_DI < eps_MR_1110),
         expected="1",
         tolerance="0",
         source="ProtonDecayAndSeesawScaleBridge.davidson_ibarra_floor_clearance",
+    )
+    wb.add_assertion(
+        name="davidson_ibarra_headroom_46x_fails_at_pdg2024_scope_a_negative",
+        computed=_flag(not di_46x_holds),
+        expected="1",
+        tolerance="0",
+        source=("Scope-(a) negative: M_R(1110)/M_DI > 46 held only at the superseded "
+                "sin^2 theta_W = 0.23122 (46.22x); at PDG 2024 it is "
+                f"{fmt_arb(di_headroom_1110, 6)}x < 46 (threshold not retuned)"),
     )
     wb.add_assertion(
         name="davidson_ibarra_cp_ratio_equals_MR_over_MDI_exact",
@@ -415,6 +429,17 @@ def main() -> None:
             "davidson_ibarra_eps_at_MR1110": fmt_arb(eps_MR_1110),
             "davidson_ibarra_headroom_ratio": fmt_arb(di_headroom_1110),
         },
+        "scope_a_negatives_pdg2024": [
+            {
+                "check": "davidson_ibarra_cp_asymmetry_1110_exceeds_floor_46x",
+                "measured": fmt_arb(di_headroom_1110, 12),
+                "threshold": "> 46",
+                "held_at_superseded_input": "sin2_theta_W = 0.23122: 46.22x",
+                "holds_at_pdg2024": di_46x_holds,
+                "verdict": "fails at PDG 2024 (held only at superseded 0.23122)",
+                "ruling": "owner 2026-12-29, keep PDG 2024 and record as scope-(a) negative; threshold not retuned",
+            },
+        ],
         "comparison_boundary_experimental": {
             "role": "experimental_comparison_target_only",
             "note": "Experimental bounds recorded for zero-fit comparison ONLY; never asserted.",
@@ -441,7 +466,7 @@ def main() -> None:
     for k, v in data.items():
         wb.add_data(k, v)
 
-    print("Wave-11 Zero-Fit Dimension-6 Proton Decay & Type-I Seesaw / Leptogenesis Bridge (20 assertions):")
+    print(f"Wave-11 Zero-Fit Dimension-6 Proton Decay & Type-I Seesaw / Leptogenesis Bridge ({len(wb.assertions)} assertions):")
     for cname in cell_names:
         r = cell_results[cname]
         print(f"  {cname:32s}: M_U={fmt_arb(r['MU'], 5):11s} GeV -> tau_SU5={fmt_arb(r['tau_SU5_yr'], 5):11s} yr, tau_SO10={fmt_arb(r['tau_SO10_yr'], 5):11s} yr")

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hashimoto-trace-walk-count",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hashimoto-trace-walk-count",
+  "kind": "proof",
+  "title": "Proof that traces of the Hashimoto operator count closed walks",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hashimoto-trace-walk-count"
+  ],
+  "text": "hashimoto-trace-walk-count-proof.md",
+  "provenance": "authored"
+}

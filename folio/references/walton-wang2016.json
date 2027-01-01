@@ -24,7 +24,7 @@
       ]
     ]
   },
-  "note": "The universal quantum groups coacting on the dimension-2 Artin–Schelter regular algebra in n generators (a quotient of the free algebra by one non-degenerate quadratic relation, the quantum symmetric algebra of a Bichon fibre) have finite Gelfand–Kirillov dimension if and only if n = 2 (abstract; Theorem 0.3). Cited for named choice N46 (conj:fibre-polynomial-growth). Added 2026-12-07. Verified 2026-12-07 against the Springer publisher record: Math. Z. 284(1) (2016), pp. 543-574, DOI 10.1007/s00209-016-1666-1; arXiv preprint 1503.09185.",
+  "note": "The universal quantum groups coacting on global-dimension-2 Gorenstein quadratic regular algebras in n generators (quotients of the free algebra by one non-degenerate quadratic relation, Artin–Schelter regular for n = 2 and Zhang's non-Noetherian regular algebras for n >= 3) have finite Gelfand–Kirillov dimension if and only if n = 2 (abstract; Theorem 0.3). Cited for named choice N46 (conj:fibre-polynomial-growth). Added 2026-12-07. Verified 2026-12-07 against the Springer publisher record: Math. Z. 284(1) (2016), pp. 543-574, DOI 10.1007/s00209-016-1666-1; arXiv preprint 1503.09185.",
   "DOI": "10.1007/s00209-016-1666-1",
   "URL": "https://arxiv.org/abs/1503.09185"
 }

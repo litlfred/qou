@@ -377,7 +377,7 @@ working?":
 | Which props have probes? | `grep '"contentBlock":' computations/*.witness.json` |
 | Which probes have production consumers? | `grep -l '<witness-name>' computations/derive_*.py paper_six_term_isotope_sweep.py atomic_mass_via_rho_k.py mass_table_ppb.py` |
 | What's the canonical mass formula? | `paper_six_term_isotope_sweep.py` (per its own docstring) |
-| What's the m_p production chain? | `derive_m_p_hecke_full_tower_50dps.py` → `build_proton_mass_50dps_chain.py` → `atomic-tr-m-mpfr-50dps.witness.json` |
+| What's the canonical nucleon mass? | `canonical_mass.py` (facade; at the proton pin m_p is a round trip, see its docstring). `derive_m_p_hecke_full_tower_50dps.py` evaluates `conj:knot-mass-formula-unified`, a conjecture that gives m_p/m_e ≈ 4.64 (9.01 with T5 and T6); it feeds no scorecard. |
 | What's the m_n production chain? | `derive_m_n_hecke_full_tower_50dps.py` → `build_neutron_mass_50dps_chain.py` |
 | Witness dependency drift | `python3 witness_dependency_drift.py` |
 | Compute-audit scan | `python3 compute_audit_scan.py` (I8/I9 cross-coverage) |

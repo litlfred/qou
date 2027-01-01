@@ -1,0 +1,69 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:28.906Z\n"
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:53
+msgctxt "title"
+msgid "Braid relations and the Hecke relation"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:152
+msgctxt "title"
+msgid "Calculus on the aether"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:125
+msgctxt "title"
+msgid "Covariance on the quantum plane"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:4
+msgctxt "title"
+msgid "Dynamics of the Vacuum"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:67
+msgctxt "title"
+msgid "Forces, sectors and exterior states"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:43
+msgctxt "title"
+msgid "Jet orders"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:173
+msgctxt "title"
+msgid "The $q$-exponential and the $q$-logarithm"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:234
+msgctxt "title"
+msgid "The action on the jet tower"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:22
+msgctxt "title"
+msgid "The aether ring and chirality"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:191
+msgctxt "title"
+msgid "The Dirac operator"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:222
+msgctxt "title"
+msgid "The Lagrangian"
+msgstr ""
+
+#: folio/meqou-foundations/dynamics-of-the-vacuum/dynamics-of-the-vacuum.ts:115
+msgctxt "title"
+msgid "Transfer elements"
+msgstr ""

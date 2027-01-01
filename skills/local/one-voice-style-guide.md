@@ -423,7 +423,7 @@ subtitle after `: `:
 | `Notes et remarques: Notes and Remarks` | `Notes et remarques: ملاحظات وتعليقات` | `Notes et remarques: Notas y observaciones` | `Notes et remarques: Notes et commentaires` | `Notes et remarques: Примечания и замечания` | `Notes et remarques: 注记与评注` |
 | `Compléments sur <sujet>: Complements on <Topic>` | `Compléments sur <sujet>: تكميلات حول <الموضوع>` | `Compléments sur <sujet>: Complementos sobre <tema>` | `Compléments sur <sujet>: Compléments et notes sur <sujet>` | `Compléments sur <sujet>: Дополнения: <тема>` | `Compléments sur <sujet>: 关于<主题>的补充与注记` |
 
-**LaTeX (`pdflatex`) & HTML support:** `folio/quantum-observable-universe/latex/layout.tex`
+**LaTeX (`pdflatex`) & HTML support:** `folio/meqou-foundations/latex/layout.tex`
 and `scripts/build-paper-pdf.sh` load `[T2A,T1]{fontenc}` (keeping `T1` as
 `\encodingdefault` while binding Cyrillic LICR commands via
 `\DeclareTextSymbolDefault{...}{T2A}` onto `cm-super` Type 1 vector fonts, with

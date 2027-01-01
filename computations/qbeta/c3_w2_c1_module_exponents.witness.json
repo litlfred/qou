@@ -2,12 +2,12 @@
   "schema": "witness/v1",
   "engine": "python+sympy",
   "scriptFile": "c3_w2_c1_module_exponents.py",
-  "commitSha": "3acd913c90bb3a87841ac5f771f3b15d48877f96",
+  "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
   "description": "W2: C1 q-difference module local exponents. At 0 (Fuchsian): roots of t^2+(q-1)t+(q-1), exp-disc (q-1)(q-5). At inf: nilpotent companion => irregular slope-1/2, needs Stokes. 0-side of the Birkhoff recipe. Symbolic.",
   "computation": {
     "script": "computations/qbeta/c3_w2_c1_module_exponents.py",
-    "scriptCommitSha": "3acd913c90bb3a87841ac5f771f3b15d48877f96",
-    "scriptHash": "e3fd17320047"
+    "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+    "scriptHash": "e87dbf7f1d1c"
   },
   "results": {
     "operator": "L1 = (q^2 x - 1) s^2 - (q-1) s - (q-1)   [C1, RSZ route-A]",
@@ -37,5 +37,11 @@
   },
   "cross_check_exponents_ok": true,
   "verdict": "CONFIRMED (0-side): C1 exponents at 0 = roots of t^2+(q-1)t+(q-1). Full Birkhoff matrix blocked at inf (irregular slope-1/2, needs Stokes).",
-  "scope": "0-side Fuchsian exponent data only; inf-side Stokes is the residual. No fit."
+  "scope": "0-side Fuchsian exponent data only; inf-side Stokes is the residual. No fit.",
+  "scriptHash": "e87dbf7f1d1c",
+  "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+  "computedAt": "2026-12-30T13:53:01.653273+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

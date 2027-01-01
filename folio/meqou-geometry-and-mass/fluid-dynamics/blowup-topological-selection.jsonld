@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-blowup-topological-selection",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:blowup-topological-selection",
+  "kind": "remark",
+  "title": "Topological selection rule on vortex-reconnection obstructions",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-blowup-yekutieli",
+    "papers/meqou-foundations/blocks/prop-descent-condition",
+    "papers/meqou-geometry-and-mass/blocks/rem-vortex-reconnection"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-blowup-yekutieli",
+  "tags": [
+    "blowup",
+    "topological-selection",
+    "vortex-reconnection",
+    "berry-phase"
+  ],
+  "text": "blowup-topological-selection.md",
+  "provenance": "authored"
+}

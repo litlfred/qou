@@ -14,22 +14,70 @@ from pathlib import Path
 from typing import Optional, Union
 # ── Git helpers ──────────────────────────────────────────────────
 
-def _repo_root() -> Path:
-    """Find the repository root (walk up from this file)."""
-    d = Path(__file__).resolve().parent
+def _walk_to_git_root(
+    start: Path, *, require_qou_layout: bool = False
+) -> Optional[Path]:
+    """Walk up from ``start`` to the nearest git root (dir or worktree ``.git`` file)."""
+    d = start if start.is_dir() else start.parent
     while d != d.parent:
         if (d / ".git").exists():
-            return d
+            if not require_qou_layout or (d / "tools" / "qou-substrate").exists():
+                return d
         d = d.parent
+    return None
+
+
+def _repo_root(for_path: Optional[Union[str, Path]] = None) -> Path:
+    """Find the active repository or git-worktree root.
+
+    When ``qou_substrate`` is imported via an editable ``.pth`` pointing at the
+    main repository checkout while a producer runs inside a linked ``git
+    worktree``, walking up solely from ``Path(__file__)`` resolves the *main*
+    checkout rather than the active worktree — causing ``_git_file_sha`` to
+    fail with exit 128 (``"scriptCommitSha": "unknown"``) on worktree paths and
+    ``_git_head_sha`` to record the main checkout's ``HEAD``.
+
+    Resolution order:
+      1. ``for_path`` (when provided, e.g. the producer script path).
+      2. ``sys.argv[0]`` (when inside a QOU checkout/worktree).
+      3. ``Path.cwd()`` (when inside a QOU checkout/worktree).
+      4. ``Path(__file__)`` (fallback to the checkout hosting ``qou_substrate``).
+    """
+    if for_path is not None:
+        try:
+            hit = _walk_to_git_root(Path(for_path).resolve())
+            if hit is not None:
+                return hit
+        except OSError:
+            pass
+    argv0 = sys.argv[0] if sys.argv else ""
+    if argv0 and not argv0.startswith("-"):
+        try:
+            p0 = Path(argv0)
+            if p0.exists():
+                hit = _walk_to_git_root(p0.resolve(), require_qou_layout=True)
+                if hit is not None:
+                    return hit
+        except OSError:
+            pass
+    try:
+        hit = _walk_to_git_root(Path.cwd().resolve(), require_qou_layout=True)
+        if hit is not None:
+            return hit
+    except OSError:
+        pass
+    hit = _walk_to_git_root(Path(__file__).resolve())
+    if hit is not None:
+        return hit
     return Path(__file__).resolve().parent.parent.parent
 
 
-def _git_head_sha() -> str:
+def _git_head_sha(for_path: Optional[Union[str, Path]] = None) -> str:
     """Return the current HEAD commit SHA."""
     try:
         return subprocess.check_output(
             ["git", "rev-parse", "HEAD"],
-            cwd=str(_repo_root()),
+            cwd=str(_repo_root(for_path)),
             stderr=subprocess.DEVNULL,
         ).decode().strip()
     except Exception as exc:  # noqa: BLE001
@@ -63,7 +111,7 @@ def _git_file_sha(path: str) -> str:
     try:
         sha = subprocess.check_output(
             ["git", "log", "-1", "--format=%H", "--", path],
-            cwd=str(_repo_root()),
+            cwd=str(_repo_root(path)),
             stderr=subprocess.DEVNULL,
         ).decode().strip()
         return sha if sha else "unknown"

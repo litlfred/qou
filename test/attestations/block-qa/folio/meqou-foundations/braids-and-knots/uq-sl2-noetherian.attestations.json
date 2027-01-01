@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/uq-sl2-noetherian",
+    "path": "folio/meqou-foundations/braids-and-knots/uq-sl2-noetherian"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8233a86efb0a",
+          "ts": "1c684ac353b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:20:54.627146Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "First review. lean/QOU/LiftingDescent/UqSl2Noetherian.lean: Uq q c = RingQuot of Rel (UqSl2Bialgebra.lean:57-65: KK⁻¹=K⁻¹K=1, KE=q²EK, KF=q⁻²FK, EF=FE+c(K-K⁻¹)), q : Rˣ, c arbitrary, R commutative Noetherian = the statement. isNoetherianRing :101 (left, Mathlib IsNoetherianRing = left ideals) via GAlgebra.isNoetherianRing (MathlibExt/GAlgebraNoetherian.lean, spanning form of filtered skew Hilbert basis, no PBW) with isGRel (order F,K,K⁻¹,E, degLex) and adjoin_gens; isNoetherianRing_op :141 (right) via anti-automorphism tau. Proof md follows the same route (G-algebra relations, leading terms, Dickson, Noetherian coefficient ideals; tau to the opposite). Compiled lean-direct with UqSl2Bialgebra and MathlibExt GAlgebra* rebuilt from current source in overlay; #print axioms of both: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "6948d0540ef0",
+          "ts": "1c684ac353b1",
+          "lean": "3b521694c895",
+          "lean_statement": "351c77b61923"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

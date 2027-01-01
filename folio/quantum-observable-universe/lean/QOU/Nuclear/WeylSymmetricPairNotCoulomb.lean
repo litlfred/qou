@@ -1,8 +1,7 @@
-import Mathlib.Algebra.Ring.Defs
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # A Weyl-symmetric pair coupling between two nucleon blocks is never Coulomb
@@ -27,8 +26,8 @@ The Coulomb coupling itself is `Q ⊗ Q` with strand charge `Q = T₃ + B/2`, `B
 (`coulombPair_pp_ne_nn`): it needs the mixing of `T₃` with baryon number, which no invariant
 form supplies.
 
-Everything is over a generic commutative ring except the Gell-Mann–Nishijima lemmas, which need
-`1/3` and are stated over a field.
+Everything is over a generic commutative ring, with explicit unit hypotheses `IsUnit 2`, `IsUnit 3`
+for the Gell-Mann–Nishijima rational strand charges.
 -/
 
 namespace QOU.QBeta.GaudinPair
@@ -66,26 +65,27 @@ end Generic
 
 section GellMannNishijima
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Strand charge `T₃ + B/2` with `B = 1/3`: `u ↦ 1/2 + 1/6`, `d ↦ −1/2 + 1/6`. -/
-def strandCharge (u : Bool) : K :=
-  if u then 1 / 2 + 1 / 6 else -1 / 2 + 1 / 6
+noncomputable def strandCharge (u : Bool) : K :=
+  if u then Ring.inverse 2 + Ring.inverse 6 else -Ring.inverse 2 + Ring.inverse 6
 
 /-- A three-strand block with `n` `u`-strands has charge `n − 1`. -/
-theorem blockCharge_eq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (n : K) :
+theorem blockCharge_eq (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) (n : K) :
     n * strandCharge true + (3 - n) * strandCharge false = n - 1 := by
-  have h6 : (6 : K) ≠ 0 := by
+  have h6 : IsUnit (6 : K) := by
     have : (6 : K) = 2 * 3 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h3
+    rw [this]; exact h2.mul h3
   unfold strandCharge; simp only [if_true, Bool.false_eq_true, if_false]
-  simp only [div_eq_mul_inv]
-  linear_combination (3*(6)⁻¹*(2*n - 3)) * mul_inv_cancel₀ h2 + (-2*(2)⁻¹*n + 3*(2)⁻¹ + n - 1) * mul_inv_cancel₀ h6
+  linear_combination (3 * Ring.inverse (6 : K) * (2 * n - 3)) * Ring.mul_inverse_cancel (2 : K) h2
+    + (-2 * Ring.inverse (2 : K) * n + 3 * Ring.inverse (2 : K) + n - 1) *
+        Ring.mul_inverse_cancel (6 : K) h6
 
 /-- The Coulomb pair coupling `Σ_{i∈A, j∈B} Q_i Q_j = Q_A·Q_B` on `u`-counts. -/
 def coulombPair (nA nB : ℕ) : K := ((nA : K) - 1) * ((nB : K) - 1)
 
-theorem coulombPair_pp_ne_nn : (coulombPair 2 2 : K) ≠ coulombPair 1 1 := by
+theorem coulombPair_pp_ne_nn [Nontrivial K] : (coulombPair 2 2 : K) ≠ coulombPair 1 1 := by
   unfold coulombPair; norm_num
 
 end GellMannNishijima

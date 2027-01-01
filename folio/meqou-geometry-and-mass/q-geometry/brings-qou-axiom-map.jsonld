@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-brings-qou-axiom-map",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:brings-qou-axiom-map",
+  "kind": "remark",
+  "title": "QOU axioms instantiated on Bring's surface",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-positive-definite-dagger",
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-qou-4tuple",
+    "papers/meqou-geometry-and-mass/blocks/rem-lagrange-resolvents",
+    "papers/meqou-foundations/blocks/rem-archimedean-realisations",
+    "papers/meqou-foundations/blocks/lem-volume-from-rigidity"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "cites": [
+    "references/dragomir-tomassini2006"
+  ],
+  "text": "brings-qou-axiom-map.md",
+  "provenance": "authored"
+}

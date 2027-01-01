@@ -52,7 +52,7 @@ theorem affine_seq_no_nonaffine_term {R : Type*} [CommRing R] [IsDomain R]
   rw [hb, zero_mul, sub_zero] at h0 h1
   linear_combination h0 - h1
 
-/-! ## 2. The `[Field K]` q-CLT cumulant affinity -/
+/-! ## 2. The `[CommRing K]` q-CLT cumulant affinity -/
 
 section QClt
 
@@ -60,7 +60,7 @@ open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.Observations.QCltMarkovCumulantsGeneral
 open QOU.Observations.QCltMarkovCumulantsAllOrders QOU.Observations.QCltMarkovCumulantSlopeSharp
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- **Every finite weighted cumulant sum is affine in `n`** for `n + 1 ≥ R/2`. -/
 theorem cumulantSum_affine (R : ℕ) (w : ℕ → K) :

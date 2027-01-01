@@ -77,9 +77,19 @@ for k, v in cands.items():
     pull = (v - c0) / sig
     rows[k] = {"c_at_q_mu": mp.nstr(v, 15), "pull_sigma": mp.nstr(pull, 6), "pass": bool(abs(pull) <= 3)}
     print(f"  {k:16s} c = {mp.nstr(v, 15):>20s}   pull = {mp.nstr(pull, 6):>12s} sigma   {'PASS' if abs(pull) <= 3 else 'fail'}")
-(HERE / "qanalog-of-twelve.witness.json").write_text(json.dumps({
+from qou_substrate.witness import WitnessBuilder  # noqa: E402
+
+payload = {
+    "scriptFile": "computations/proton_twelve/qanalog_of_twelve_probe.py",
     "prereg": "computations/proton_twelve/qanalog-of-twelve.prereg.md",
     "inputs": {"m_p_over_m_e": MASS_RATIO_P_E_STR, "m_mu_over_m_e": MASS_RATIO_MU_E_STR,
                "source": "CODATA 2022 via qou_substrate", "dps": mp.dps},
     "q_mu": mp.nstr(q, 30), "c_star": mp.nstr(c0, 20), "sigma_c_star": mp.nstr(sig, 6),
-    "candidates": rows}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    "candidates": rows,
+}
+WitnessBuilder.stamp_staleness_metadata(
+    payload, script_path=__file__, engine="mpmath", q0_anchor="muon"
+)
+(HERE / "qanalog-of-twelve.witness.json").write_text(
+    json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+)

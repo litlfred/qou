@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "young1932",
+  "type": "article-journal",
+  "title": "On Quantitative Substitutional Analysis (Sixth Paper)",
+  "author": [
+    {
+      "family": "Young",
+      "given": "Alfred"
+    }
+  ],
+  "container-title": "Proceedings of the London Mathematical Society",
+  "volume": "s2-34",
+  "issue": "1",
+  "page": "196-230",
+  "issued": {
+    "date-parts": [
+      [
+        1932
+      ]
+    ]
+  },
+  "DOI": "10.1112/plms/s2-34.1.196",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON); the series number VI from zbMATH Zbl 0005.09704 and JFM 58.1025.04."
+}
