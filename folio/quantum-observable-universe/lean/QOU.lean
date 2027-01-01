@@ -6329,6 +6329,8 @@ import QOU.Nuclear.LayerSpacingExactLadder
 import QOU.Nuclear.LayerSpacingShellQuantum
 import QOU.Nuclear.ClockRateReebStep
 import QOU.Nuclear.IsospinChannelGapRate
+import QOU.Nuclear.SmoothingIndependence
+import QOU.Nuclear.SmoothPartByLimits
 import QOU.Nuclear.SmoothingWidth
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
