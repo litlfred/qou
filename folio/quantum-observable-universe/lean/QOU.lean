@@ -8717,6 +8717,12 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBoundNonneg
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SquareIntegral
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.EnergyLe
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.Field
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.GlobalExistence
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.InnerFieldNonpos
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.Rotation
+import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.Unique
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.BkmCriterion
