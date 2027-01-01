@@ -45,7 +45,6 @@ from __future__ import annotations
 
 import json
 import sys
-from math import comb
 from pathlib import Path
 
 import mpmath as mp
@@ -118,7 +117,7 @@ def pair_factor(kind: str, pn: str) -> mp.mpf:
 
 def complete_pairs(Z: int, N: int) -> list:
     """Complete graph K_A: all C(A,2) pairs (genuine many-body tetrahedron)."""
-    return ["pp"] * comb(Z, 2) + ["nn"] * comb(N, 2) + ["pn"] * (Z * N)
+    return ["pp"] * (Z * (Z - 1) // 2) + ["nn"] * (N * (N - 1) // 2) + ["pn"] * (Z * N)
 
 
 def prod_f(pairs: list, pn: str) -> mp.mpf:
@@ -188,9 +187,11 @@ def main() -> int:
         print(f"      b₄ = {mp.nstr(b4,8)} MeV   =  {mp.nstr(frac,5)} % of target "
               f"({mp.nstr(b4_target,6)} MeV)")
 
+    from decimal import Decimal, ROUND_HALF_EVEN
+    _qdec = lambda s, q: Decimal(mp.nstr(mp.mpf(s), 30)).quantize(Decimal(q), rounding=ROUND_HALF_EVEN)
     headline = results["chi"]
-    frac_chi = float(headline["frac_pct"])
-    frac_avg = float(results["avg"]["frac_pct"])
+    frac_chi = _qdec(headline["frac_pct"], "0.01")
+    frac_avg = _qdec(results["avg"]["frac_pct"], "0.1")
     print("\n  [bar-parity / I-par refinement] pn factor z − h/2 is BAR-MIXED "
           "(z bar-even, h bar-odd);")
     print("    retained binding = bar-even projection z (production pn=z headline); "
@@ -198,8 +199,8 @@ def main() -> int:
 
     verdict = (
         f"MULTIPLICATIVE connected 4-body cumulant undershoots: production pn=z gives "
-        f"b₄={float(headline['b4']):.4f} MeV = {frac_chi:.2f}% of the ⁴He target "
-        f"({float(b4_target):.3f} MeV); bar-invariant pn=z−h/2 gives {frac_avg:.1f}%. "
+        f"b₄={_qdec(headline['b4'], '0.0001'):.4f} MeV = {frac_chi:.2f}% of the ⁴He target "
+        f"({_qdec(b4_target, '0.001'):.3f} MeV); bar-invariant pn=z−h/2 gives {frac_avg:.1f}%. "
         f"scope-(a): the multiplicative 4-body cumulant, ALONE, reaches only ~6% (production) "
         f"/ ~36% (bar-invariant) of the target. Cause: (1−∏f) saturates, so extra bonds barely "
         f"grow B; the residual A-growth is the weak τ_p^Z τ_n^N. NOT scope-(b) excluded — the "

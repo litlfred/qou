@@ -16,7 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",
     "papers/meqou-foundations/blocks/def-aether-parameter",
-    "papers/meqou-geometry-and-mass/blocks/prop-quantum-six-j-identities"
+    "papers/meqou-geometry-and-mass/blocks/prop-quantum-six-j-identities",
+    "papers/meqou-geometry-and-mass/blocks/rem-six-j-hyperbolic-asymptotics-real-q",
+    "papers/meqou-geometry-and-mass/blocks/rem-six-j-volume-root-of-unity"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",
   "cites": [

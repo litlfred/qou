@@ -481,6 +481,22 @@
         "reviewed_at": "2026-12-09T23:34:47.423Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "1-to-1 match verified: statement (terminal-resolution.md), narrative proof (mass-theory/terminal-resolution-proof.md), and terminal-resolution.lean (neutron_sub_proton, proton_linear, neutron_linear, det_eq, kappaD_ne_zero, up_eq, down_eq, injective, surjective, terminal_resolution) prove the exact same splitting and bijection over a generic field K of char != 3."
+      },
+      {
+        "field_hash": {
+          "md": "be568d1ec1d7",
+          "ts": "d223a81d5497",
+          "lean": "cb0fb2e0db5b",
+          "lean_statement": "f53ac9e85182"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [

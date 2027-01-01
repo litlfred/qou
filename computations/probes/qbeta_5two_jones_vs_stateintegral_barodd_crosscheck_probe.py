@@ -185,11 +185,17 @@ def main() -> int:
                      computed=1.0 if best_rel > mp.mpf("0.01") else 0.0,
                      expected=1.0, tolerance=0.5,
                      source=f"kill-criterion (b) PINNED as regression guard: best derived "
-                            f"normalization '{best_name}' rel={float(best_rel):.4g} exceeds the "
+                            f"normalization '{best_name}' rel={mp.nstr(best_rel, 4)} exceeds the "
                             f"1% floor — DISTINCT normalizations, bridge is the open §4e "
                             f"quantum-modularity. A rerun finding a sub-floor match flips this "
                             f"assertion so a human re-adjudicates the verdict.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "cross-checks 5_2 Jones vs state-integral bar-odd normalizations "
+            "at canonical proton pin q0 = q_at(45)"
+        ),
+    })
     print(f"\n  RESULT: 5₂ bar-odd faces cross-checked ⇒ kill-criterion "
           f"({'a' if matched else 'b'}); {'match' if matched else 'distinct normalizations'}.")
     return 0

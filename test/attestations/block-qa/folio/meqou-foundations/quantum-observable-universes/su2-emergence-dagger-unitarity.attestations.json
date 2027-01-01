@@ -236,6 +236,21 @@
         "reviewed_tree": "6999a33e53553fe7fa62522a5d36d0239c05703a",
         "evidence": "QOU.su2_emergence_dagger_unitarity, QOU.su2_emergence_gauge_group_unitary",
         "notes": "Statement and Lean agree over a commutative ring with involution in any finite size; same evaluation on basis vectors."
+      },
+      {
+        "field_hash": {
+          "md": "415b7132a175",
+          "ts": "88bf58f1f465",
+          "lean": "0c38f7558bbb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [

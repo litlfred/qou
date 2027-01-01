@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Owner card tap 2026-12-31, relayed by swarm manager #2, verbatim option \"A One term (Recommended)\" (\"The definition keeps only ν_q·Δv and drops the stress term. The three-dimensional version keeps only the stress form, which equals it at constant density. No later number changes.\"): the equation keeps the single viscous term ν_q Δ_q v; the stress σ_q (coefficient ħ_q ρ, declared in Ω²(A)) is dropped. With both terms the effective viscosity was 3ν_q for constant ρ and δ_q v = 0, and σ_q ∈ Ω²(A) was ill-typed (probe computations/probes/qns_viscous_terms, V1–V5). The pre-edit text is in fsh-guts retired-text/q-navier-stokes-viscous-terms-2026-12-31. No number changed (bean qou-ep3y item 2)." },
     {
       kind: "note",
       date: "2026-08-08",

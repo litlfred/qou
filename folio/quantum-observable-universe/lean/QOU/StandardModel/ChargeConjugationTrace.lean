@@ -110,11 +110,20 @@ theorem tau_iota_split (h2 : IsUnit (2 : K)) (q a c b : K) (w : List Letter) :
 
 /-- **Sign of the `ι`-odd part of the convention-D trace.** With
 `y₃ = (q⁴+1)/(q²+1)²` and `y₁₁₁ = 0`, the coefficient `(y₃ − y₁₁₁)/2` of `τ` is
-positive for every real `q` (indeed in any ordered field). -/
-theorem iotaOdd_coeff_pos {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
-    (q : L) : 0 < ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 - 0) / 2 := by
-  have : 0 < q ^ 4 + 1 := by positivity
-  have : 0 < (q ^ 2 + 1) ^ 2 := by positivity
-  rw [sub_zero]; positivity
+positive for every `q` in any linearly ordered commutative ring where `2` and `(q²+1)²` are units. -/
+theorem iotaOdd_coeff_pos {L : Type*} [CommRing L] [LinearOrder L] [IsStrictOrderedRing L]
+    (q : L) (h2 : IsUnit (2 : L)) (hd : IsUnit ((q ^ 2 + 1) ^ 2)) :
+    0 < ((q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2) - 0) * Ring.inverse 2 := by
+  have inv_pos : ∀ {a : L}, 0 < a → IsUnit a → 0 < Ring.inverse a := by
+    intro a ha hu
+    by_contra hle
+    have h1 : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le (not_lt.mp hle)
+    rw [Ring.mul_inverse_cancel a hu] at h1
+    exact not_lt.mpr h1 zero_lt_one
+  have hnum : (0 : L) < q ^ 4 + 1 := by positivity
+  have hden : (0 : L) < (q ^ 2 + 1) ^ 2 := by positivity
+  have h2pos : (0 : L) < 2 := zero_lt_two
+  rw [sub_zero]
+  exact mul_pos (mul_pos hnum (inv_pos hden hd)) (inv_pos h2pos h2)
 
 end QOU.AlphaEM.ChargeConj

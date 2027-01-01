@@ -523,6 +523,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-foundations/quantum-universes/rigid-monoidal-intro.md:1 still asserts 'Any compositional theory of physical systems settles into this framework' alongside two bare 'forces' claims, conflating plain monoidal composition with braiding and rigidity.",
         "notes": "Cold re-review (qou-vstf Batch 11): unqualified universal claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "4f5fe6ebb030",
+          "ts": "21e2745e0545"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Replaced unqualified universal force-claims ('forces a monoidal structure', 'forces the same', 'Any compositional theory... settles into') with scoped motivational phrasing."
       }
     ],
     "trap-nonspeakable": [

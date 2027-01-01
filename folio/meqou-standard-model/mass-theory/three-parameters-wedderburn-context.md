@@ -6,12 +6,12 @@
 | $\alpha_2$ | $(2,1)$ standard | $m_e$ | Mass scale (mixed eigenvalues) |
 | $\alpha_3$ | $(1{,}1{,}1)$ alternating | $\mathfrak{Q}_\beta(n)$ | Interaction scale (all crossings $-q^{-1}$) |
 
-The symmetric sector sees only $+q$ eigenvalues — it controls
+The symmetric sector sees only $+q$ eigenvalues and controls
 the **shape** of the universe (how far $q$ is from $1$).
-The alternating sector sees only $-q^{-1}$ eigenvalues — it
+The alternating sector sees only $-q^{-1}$ eigenvalues and
 controls the **interaction strength** (the antisymmetric
-channel that drives beta decay).  The standard sector mixes
-both eigenvalues — it controls the **mass scale** (the
+channel that drives beta decay). The standard sector mixes
+both eigenvalues and controls the **mass scale** (the
 conversion between Hecke algebra units and MeV).
 
 **Sufficiency of three parameters for all $A$**

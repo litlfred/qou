@@ -134,8 +134,8 @@ def main() -> int:
         })
         sign_str = "POS" if int(s_dual) > 0 else "NEG"
         match_str = "MISMATCH" if mismatch_dual else "match"
-        print(f"  {name:<8}{float(sum_std):>15.10f}{float(sum_dual):>18.10f}"
-              f"{float(qq_2):>14.6e}{float(u2_dual):>14.6e}"
+        print(f"  {name:<8}{mp.nstr(sum_std, 12):>15}{mp.nstr(sum_dual, 12):>18}"
+              f"{mp.nstr(qq_2, 7):>14}{mp.nstr(u2_dual, 7):>14}"
               f"{sign_str+' '+match_str:>14}")
 
     print()

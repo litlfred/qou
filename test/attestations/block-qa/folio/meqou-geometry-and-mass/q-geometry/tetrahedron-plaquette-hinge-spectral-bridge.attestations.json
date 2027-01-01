@@ -123,6 +123,22 @@
         },
         "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
         "evidence": "Link repointed to prop:qtetrahedron-hinge-fold-stokes only; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "ad0481f7c852",
+          "ts": "5be89d5dac5d",
+          "lean": "360e140035cc",
+          "lean_statement": "1fc6e7141481"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

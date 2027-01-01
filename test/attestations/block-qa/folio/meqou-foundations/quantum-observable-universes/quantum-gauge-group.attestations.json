@@ -631,6 +631,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "041b81709e3d",
+          "ts": "06915e2048a0",
+          "lean": "3ad5131a727c",
+          "lean_statement": "6bc176c7196b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-drain-w2",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free definition restatement per qou-x2v3 (chart-in-definition Wave 2); mathematical definition, equations, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free definition cleanup."
       }
     ],
     "proof-statement-integrity": [
