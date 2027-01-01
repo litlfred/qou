@@ -191,6 +191,7 @@ The CI [`lean_ci.yml`](../.github/workflows/lean_ci.yml) uses the [`lake-cache-r
 | [`blueprint.yml`](../.github/workflows/blueprint.yml) | push to main | LeanBlueprint dependency graph + axiom report | ~5-10 min |
 | [`paper-builder-image.yml`](../.github/workflows/paper-builder-image.yml) | Dockerfile change | Builds `ghcr.io/litlfred/qou-paper-builder` (TeX Live + bun + py-sci) | ~15-20 min |
 | [`lake-cache-refresh.yml`](../.github/workflows/lake-cache-refresh.yml) | lakefile / lean-toolchain change on main | Refreshes `lake-cache/*` orphan branches | ~5-15 min/pkg |
+| [`lean-docs-refresh.yml`](../.github/workflows/lean-docs-refresh.yml) | nightly, if Lean changed or modules are waiting | Compiles what fits, renders the compiled Lean pages into the store branch the site reads | up to ~5 h |
 | [`pyhecke-pypi-publish.yml`](../.github/workflows/pyhecke-pypi-publish.yml) | `workflow_dispatch` only | Publish `pyhecke` to PyPI (Trusted Publishers OIDC) | ~3 min |
 | [`pyhecke-native-wheels.yml`](../.github/workflows/pyhecke-native-wheels.yml) | push / `workflow_dispatch` | Build + publish `pyhecke-native` wheels (cibuildwheel on Linux + macOS-arm64) | ~15-20 min |
 | [`snappea_wasm.yml`](../.github/workflows/snappea_wasm.yml) | `workflow_dispatch` only | Build + publish `@snappea/kernel` WASM kernel to npm | ~20 min |
