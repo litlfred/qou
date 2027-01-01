@@ -2,7 +2,7 @@
 # qou-f8bc
 $schema: bean/1.0.0
 title: "The Bloch class of the figure-eight's geometric tetrahedra is 2[zeta], over any ring and for the complete structure"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -28,3 +28,5 @@ The universal gluing ring and the extended class: thread "Build Rogers dilogarit
 ## Pull request (2027-01-01)
 
 https://github.com/litlfred/qou/pull/22585, opened on Carl's tap. Ready for review, preflight green. It now also proves that every complete hyperbolic structure with this gluing has two regular tetrahedra (`regular_of_complete`). Close this bean when it merges.
+
+Merged 2027-01-01 20:11Z.
