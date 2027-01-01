@@ -7,54 +7,6 @@
     "path": "folio/meqou-standard-model/mass-archimedean-realisation/spectral-decomposition-qvalue"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
-        "reviewed_at": "2026-08-08T08:22:01Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
-    "voice-scholarly-default": [
-      {
-        "field_hash": {
-          "md": "e62805a1d0f1",
-          "ts": "598ac95966c3",
-          "lean": "6c261691ebcf"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "voice-ai-slop": [
-      {
-        "field_hash": {
-          "md": "e62805a1d0f1",
-          "ts": "598ac95966c3",
-          "lean": "6c261691ebcf"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -173,6 +125,70 @@
         "reviewed_at": "2026-12-22T18:03:18.357Z",
         "reviewed_sha": "1343235eb60ed9c732020a4a6cba2104af5f1cab",
         "notes": "Commentary term only: log_q is the base-q logarithm (RT-3 pass 22, owner card 2026-12-22). Formal statement and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "0cb74090778e",
+          "ts": "e1b36aa20116",
+          "lean": "5d7383f2a283",
+          "lean_statement": "f882d97318fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "e62805a1d0f1",
+          "ts": "598ac95966c3",
+          "lean": "6c261691ebcf"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "e62805a1d0f1",
+          "ts": "598ac95966c3",
+          "lean": "6c261691ebcf"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

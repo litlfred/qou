@@ -145,9 +145,7 @@ export default chapter({
       label: "sec:transfer-identities-ground-state-skein",
       blocks: [
         "transfer-identities-ground-state-skein-intro",
-        "transfer-matrix-identities",
         "transfer-matrix-identities-context",
-        "transfer-matrix-identities-proof",
         "ground-state-ordering",
         "ground-state-ordering-proof",
         "ground-state-ordering-table1-data",
@@ -189,8 +187,6 @@ export default chapter({
         "mass-algebraic-markov-gram-intro",
         "em-spectral-completeness",
         "em-spectral-completeness-proof",
-        "gauge-coupling-uniqueness",
-        "gauge-coupling-uniqueness-proof",
         "trace-flavour-no-go",
         "spectrahedral-phase-collapse",
         "spectrahedral-phase-collapse-proof",

@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.BraidsAndKnots.WindingForm.winding_particles",
     validation: "leanok",
   },
-  uses: ["prop:winding-form", "meqou-foundations:def:q-harmonic-form", "meqou-foundations:def:fermion-boson-decomposition"],
+  uses: ["meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form", "meqou-foundations:def:q-harmonic-form", "meqou-foundations:def:fermion-boson-decomposition"],
   proofs: ["prf:winding-eigenforms"],
   tags: ["fermion", "boson", "q-laplacian", "torus-knot"],
   authorNotes: [

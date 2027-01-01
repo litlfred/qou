@@ -1,5 +1,9 @@
 # Audit & Preregistration: Pure-Vector Pion Beta Decay (`PIBETA`), Solar `pp` Fusion $S_{11}(0)$, & `COHERENT` CEvNS Weak Scattering
 
+> **Status (2027-01-01):** the `#21750` CKM input used here is *selected*, not derived (owner card
+> 2027-01-01 16:34:16Z, "Label it as selected"; see the status block of
+> `2026-12-30-unimodular-cup-ckm-gmo-heavy-quark-bridge.md`). Results here that use it inherit that label.
+
 - **Date:** 2026-12-30
 - **Branch:** `antigravity/w4-m9-pibeta-solar-pp-cevns-2026-12-30`
 - **Mission:** Beta Decay Mission 9 (Pure-Vector `PIBETA`, Solar `pp` Fusion $S_{11}(0)$, & `COHERENT` CEvNS)

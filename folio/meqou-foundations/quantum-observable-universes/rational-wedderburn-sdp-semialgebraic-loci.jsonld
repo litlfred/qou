@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-rational-wedderburn-sdp-semialgebraic-loci",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:rational-wedderburn-sdp-semialgebraic-loci",
+  "kind": "proposition",
+  "title": "Semialgebraic feasible loci, finite boundary points, and real-analytic dual optima of rational-parameter Wedderburn SDPs",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-rational-wedderburn-sdp-semialgebraic-loci"
+  ],
+  "cites": [
+    "references/bochnak-coste-roy1998",
+    "references/alizadeh-haeberly-overton-1997"
+  ],
+  "tags": [
+    "semidefinite-programming",
+    "semialgebraic-geometry",
+    "tarski-seidenberg",
+    "strict-complementarity",
+    "real-analyticity"
+  ],
+  "leanRef": "qou:QOU.Confinement.confinement_phases",
+  "text": "rational-wedderburn-sdp-semialgebraic-loci.md",
+  "provenance": "authored"
+}
