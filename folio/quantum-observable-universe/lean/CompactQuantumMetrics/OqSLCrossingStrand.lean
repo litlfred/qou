@@ -2,6 +2,7 @@ import CompactQuantumMetrics.OqSLCrossingForm
 import MathlibExt.KoszulPair.LoopValue
 import MathlibExt.KoszulPair.StrandAntisymmetry
 import MathlibExt.DualQuasiBialgebra.DualComodule
+import MathlibExt.DualQuasiBialgebra.LinearTensor
 import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 import Mathlib.RingTheory.HopfAlgebra.Convolution
 
@@ -22,25 +23,6 @@ of `KoszulPair` (`strand_crossing`), so the theorems on that crossing hold for t
 set_option autoImplicit false
 
 open TensorProduct CategoryTheory MonoidalCategory DualQuasiBialgebra MathlibExt MathlibExt.CriticalPoint Module
-
-namespace DualQuasiBialgebra.Comod
-
-universe u w
-variable {R : Type u} {H : Type w} [CommRing R] [Ring H] [Bialgebra R H]
-
-/-- The tensor product of comodules is additive in the maps. -/
-instance : MonoidalPreadditive (Comod (ofBialgebra R H)) where
-  whiskerLeft_zero := Hom.ext (TensorProduct.ext' fun _ _ => TensorProduct.tmul_zero _ _)
-  zero_whiskerRight := Hom.ext (TensorProduct.ext' fun _ _ => TensorProduct.zero_tmul _ _)
-  whiskerLeft_add _ _ := Hom.ext (TensorProduct.ext' fun _ _ => TensorProduct.tmul_add _ _ _)
-  add_whiskerRight _ _ := Hom.ext (TensorProduct.ext' fun _ _ => TensorProduct.add_tmul _ _ _)
-
-/-- The tensor product of comodules is linear in the maps. -/
-instance : MonoidalLinear R (Comod (ofBialgebra R H)) where
-  whiskerLeft_smul _ _ _ _ _ := Hom.ext (TensorProduct.ext' fun _ _ => TensorProduct.tmul_smul _ _ _)
-  smul_whiskerRight _ _ _ _ _ := Hom.ext (TensorProduct.ext' fun _ _ => (TensorProduct.smul_tmul' _ _ _).symm)
-
-end DualQuasiBialgebra.Comod
 
 namespace QOU.AlgebraicSubstrate.OqMat
 
