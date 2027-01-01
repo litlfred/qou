@@ -6,7 +6,7 @@ Date 2027-01-01. Bean `qou-xg15`. Owner ruling 2026-12-31 ("B Show, and test q�
 computed or compared.
 
 Status of each part: the statement and the proof below are a paper proof. The abstract step is formalised in
-Lean (`QOU.StateSum.not_summable_of_diagonal_tendsto`). The exact identity (2), the limit (3) and the bound on
+Lean (`QOU.StateSum.not_summable_of_subseq_tendsto`). The exact identity (2), the limit (3) and the bound on
 `K(p₀)` are not formalised; (2) and (3) are checked by exact rational computation and the bound on `K(p₀)` is an
 exact rational enclosure, both in the probe.
 
@@ -74,7 +74,7 @@ convergence for series (Tannery's theorem), `S_m → K(p) / (p;p)_∞³`. The pr
 
 *Step 4: non-summability.* If `K(p) ≠ 0` then `L(q) > 0`. The map `m ↦ (2m, 2m)` is injective, and a summable
 real family tends to `0` along every injective sequence. So `T` is not summable
-(`QOU.StateSum.not_summable_of_diagonal_tendsto`). Since `T ≥ 0`, this is the same as: the partial sums over
+(`QOU.StateSum.not_summable_of_subseq_tendsto` with `g m = (2m, 2m)`). Since `T ≥ 0`, this is the same as: the partial sums over
 any exhaustion of the colourings are unbounded. ∎
 
 *The corollary.* `K` is an alternating series whose terms have ratio
