@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 0: Foundations}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
 \end{center}
 
 \vspace{0.8em}
@@ -884,7 +884,7 @@ Carbon dioxide bond angle $\theta(\mathrm{CO_2})$ ($D_{\infty h}$ vector sum, de
 \end{tabular}
 \end{adjustbox}
 
-\textbf{Part 2. Conditional on a named conjecture or identification} ($21$ rows)
+\textbf{Part 2. Conditional on a named conjecture or identification} ($20$ rows)
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}l}
@@ -908,7 +908,6 @@ Triton $\beta^-$ half-life, $D$-state \& $\Delta(1232)$ axial exchange ($10^8\;\
 Hydrogen sulfide angle $\theta(\mathrm{H_2S})$ (Row-3 Schur $\ell=1$ Koszul, deg) & $92.41$ & $92.11 \pm 0.05$ \cite{codata2022} & $+0.33\%$ ($+0.30^\circ$) & conditional on h2s-angle-s3-braid-holonomy & discrepant \\
 Water latent heat $L_{\mathrm{vap}}(\mathrm{H_2O})$ (pure-QOU zero-fit $E_{\mathrm{OH}}$, $\mathrm{kJ/mol}$) & $40.4791$ & $40.657 \pm 0.020$ \cite{codata2022} & $-0.44\%$ (zero empirical $E_{\mathrm{OH}}$) & conditional on triton-axial-mec-and-zerofit-h2o-lvap-hypothesis; depends on rows \refterm{row-m-e}{electron mass}, \refterm{row-alpha-form-c}{fine-structure constant, Form C} & discrepant \\
 Organic $\mathrm{C\text{-}C}/\mathrm{C{=}C}/\mathrm{C{\equiv}C}$ bond energies \& homologous $\mathrm{CH_2}$ increment ($\mathrm{kJ/mol}$) & $378.07 / 718.67 / 968.45$ ($\mathrm{CH_2}: -20.49$) & $377 / 728 / 965$ ($-20.6 \pm 0.3$) \cite{pauling1931} & $+0.28\% / -1.28\% / +0.36\%$ ($142.41$ benzene stabilization, $753.57$ $\mathrm{C{=}O}$) & conditional on organic-gb-confinement-toolbox-hypothesis & within 1σ \\
-Bottom-quark mass $\overline{m}_b(\overline{m}_b)$, two-stage Sweedler 4-loop QCD (GeV) & $4.1758$ & $4.183 \pm 0.007$ \cite{pdg2024} & $-0.17\%$ ($1.0\sigma$) & conditional (hypothesis not yet stated as a conjecture) & within 3σ \\
 Neutrino seesaw mass $m_3$ (Wave-5 $N_H=2$ 2-loop 3-threshold RG, meV) & $52.82$ ($\Sigma m_\nu = 61.87$) & $50.13$ (NuFIT 6.0) \cite{pdg2024} & $+5.36\%$ (clears DESI $<72$ meV) & conditional on bring-a4-seesaw-pmns-weinberg-lock and an unstated hypothesis & not compared \\
 Exhausted $\Lambda^{\mathrm{even}} K^5$ operator catalog vs $27$-term massive-$\nu$ Standard Model & $27$ flat $d\le 4$ ($35$ active) & $27$ ($16$ Weyl/gen, $\Gamma_p = 0$) \cite{pdg2024} & $0$ flat $d\le 4$ diff.; $+8$ UV/curved + open $\ker\rho_{G_{\mathrm{SM}}}$ & conditional on physics-sm-completeness-against-qou & not compared \\
 Deuteron binding, counit skein through $\sigma^3$ (MeV) & $2.22376$ & $2.22457$ \cite{ame2020} & $-0.036\%$ & conditional on deuteron-counit-skein-binding, bridge-a-factorizable-action & discrepant \\
@@ -998,18 +997,18 @@ Row & Key & Status & Depends on rows \\
 \defterm{row-coulomb-3h-3he-watson-fcc}{helium-3 to tritium Coulomb split} & \texttt{coulomb\_\allowbreak{}3h\_\allowbreak{}3he\_\allowbreak{}watson\_\allowbreak{}fcc} & Selected & no other row \\
 \defterm{row-v-weak}{electroweak scale} & \texttt{v\_\allowbreak{}weak} & Identification & \refterm{row-m-p}{proton-to-electron mass ratio} (the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it; presumed, not read off the basis) \\
 \defterm{row-mu-p-mu-n}{proton-to-neutron moment ratio} & \texttt{mu\_\allowbreak{}p\_\allowbreak{}mu\_\allowbreak{}n} & Conditional & \refterm{row-g-a-zero}{nucleon axial coupling} (shares the coupling G with the axial coupling) \\
-\defterm{row-g-a-zero}{nucleon axial coupling} & \texttt{g\_\allowbreak{}a\_\allowbreak{}zero} & Conditional & no other row \\
-\defterm{row-tau-n-bare}{neutron lifetime, bare phase space} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}bare} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
-\defterm{row-v-ud-cayley}{Cabibbo matrix element} & \texttt{v\_\allowbreak{}ud\_\allowbreak{}cayley} & Conditional & no other row \\
-\defterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}coulomb} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
-\defterm{row-tau-n-inner-sym3}{neutron lifetime with inner box, 5/3 arm} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}inner\_\allowbreak{}sym3} & Conditional & \refterm{row-tau-n-outer}{neutron lifetime with outer correction} (the outer-corrected lifetime divided by (1 + Delta\_R\textasciicircum{}V), with the photon factor on g\_A) \\
-\defterm{row-tau-n-outer}{neutron lifetime with outer correction} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}outer} & Conditional & \refterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} (the Coulomb-phase-space lifetime divided by the outer correction); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (outer correction uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
+\defterm{row-g-a-zero}{nucleon axial coupling} & \texttt{g\_\allowbreak{}a\_\allowbreak{}zero} & Selected & no other row \\
+\defterm{row-tau-n-bare}{neutron lifetime, bare phase space} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}bare} & Selected & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
+\defterm{row-v-ud-cayley}{Cabibbo matrix element} & \texttt{v\_\allowbreak{}ud\_\allowbreak{}cayley} & Selected & no other row \\
+\defterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}coulomb} & Selected & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
+\defterm{row-tau-n-inner-sym3}{neutron lifetime with inner box, 5/3 arm} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}inner\_\allowbreak{}sym3} & Selected & \refterm{row-tau-n-outer}{neutron lifetime with outer correction} (the outer-corrected lifetime divided by (1 + Delta\_R\textasciicircum{}V), with the photon factor on g\_A) \\
+\defterm{row-tau-n-outer}{neutron lifetime with outer correction} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}outer} & Selected & \refterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} (the Coulomb-phase-space lifetime divided by the outer correction); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (outer correction uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
 \defterm{row-tau-n-inner-sharedg}{neutron lifetime with inner box, shared-G arm} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}inner\_\allowbreak{}sharedg} & Selected & \refterm{row-tau-n-outer}{neutron lifetime with outer correction} (the outer-corrected lifetime divided by (1 + Delta\_R\textasciicircum{}V), with the photon factor on g\_A); \refterm{row-g-a-shared-g}{nucleon axial coupling, shared-G form} (the shared-G axial coupling) \\
 \defterm{row-g-a-shared-g}{nucleon axial coupling, shared-G form} & \texttt{g\_\allowbreak{}a\_\allowbreak{}shared\_\allowbreak{}g} & Selected & no other row \\
-\defterm{row-tau-n-outer}{neutron lifetime with outer correction} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}outer} & Conditional & \refterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} (the Coulomb-phase-space lifetime divided by the outer correction); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (outer correction uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
-\defterm{row-ft-00-superallowed}{ft\_00\_superallowed} & \texttt{ft\_\allowbreak{}00\_\allowbreak{}superallowed} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
-\defterm{row-t-half-3h-mirror}{t\_half\_3h\_mirror} & \texttt{t\_\allowbreak{}half\_\allowbreak{}3h\_\allowbreak{}mirror} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
-\defterm{row-t-half-137cs-1u}{t\_half\_137cs\_1u} & \texttt{t\_\allowbreak{}half\_\allowbreak{}137cs\_\allowbreak{}1u} & Conditional & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (Behrens-Buhring 1u Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
+\defterm{row-tau-n-outer}{neutron lifetime with outer correction} & \texttt{tau\_\allowbreak{}n\_\allowbreak{}outer} & Selected & \refterm{row-tau-n-coulomb}{neutron lifetime, Coulomb phase space} (the Coulomb-phase-space lifetime divided by the outer correction); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (outer correction uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
+\defterm{row-ft-00-superallowed}{ft\_00\_superallowed} & \texttt{ft\_\allowbreak{}00\_\allowbreak{}superallowed} & Selected & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point) \\
+\defterm{row-t-half-3h-mirror}{t\_half\_3h\_mirror} & \texttt{t\_\allowbreak{}half\_\allowbreak{}3h\_\allowbreak{}mirror} & Selected & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
+\defterm{row-t-half-137cs-1u}{t\_half\_137cs\_1u} & \texttt{t\_\allowbreak{}half\_\allowbreak{}137cs\_\allowbreak{}1u} & Selected & \refterm{row-v-weak}{electroweak scale} (Fermi constant from the Bring-Schwinger fixed point); \refterm{row-g-a-zero}{nucleon axial coupling} (axial coupling at the base point); \refterm{row-v-ud-cayley}{Cabibbo matrix element} (Cabibbo matrix element at the base point); \refterm{row-alpha-form-c}{fine-structure constant, Form C} (Behrens-Buhring 1u Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)) \\
 \defterm{row-be8-wkb-width}{beryllium-8 width} & \texttt{be8\_\allowbreak{}wkb\_\allowbreak{}width} & Selected & \refterm{row-alpha-form-c}{fine-structure constant, Form C} (uses the Form C fine-structure constant (moved from Form B, owner tap 2026-12-26)) \\
 \bottomrule
 \end{longtable}
@@ -1607,7 +1606,7 @@ Each named choice below is adopted rather than derived; its full statement appea
 \toprule
 Group & ID & Choice & Rests on \\
 \midrule
-Strands of the Standard Model & \defterm{named-choice-n71}{N71} & Nuclear isospin is carried on a dedicated rank-two label $F$ distinct from the weak doublet $V$, so each quark strand carries $W \boxtimes F$ with weight $f = Q - B/2 = \pm \tfrac12$ on up- and down-type quarks. While the existence of two quark states per doublet follows from axiom S1, taking $F$ to be a separate $U_q(\mathfrak{sl}_2)$ doublet at $q$ is assumed; its relative crossing orientation with $W$ remains open. & \refterm{named-choice-n26}{N26}, axiom S0 \\
+Strands of the Standard Model & \defterm{named-choice-n71}{N71} & Nuclear isospin is carried on a dedicated rank-two label $F$ distinct from the weak doublet $V$, so each quark strand carries $W \boxtimes F$ with weight $f = Q - B/2 = \pm \tfrac12$ on up- and down-type quarks. While the existence of two quark states per doublet follows from axiom S1, taking $F$ to be a separate $U_q(\mathfrak{sl}_2)$ doublet at $q$ is assumed, and so is that $F$ is \hyperref[def:coherent-strands]{coherent} with $W$: this gives $F$ the $q$ of axiom S0 and the crossing direction of $W$. & \refterm{named-choice-n26}{N26}, axiom S0 \\
 Words, vertices and pictures & \defterm{named-choice-n5}{N5} & Mass readout along the charged lepton braids: rung $2$ is fixed by the calibration $\mathrm{Cal}_q$ through the vacuum volume scale and is not derived from the braid trace, while the Koide trace on the rank-two fibre sets rung $3$ conditionally on the Koide fibre generation weight. Whether a single rule spans all three rungs, together with the orientation mapping the neutron--proton trace difference to the mass difference, remains open (details). & \refterm{named-choice-n26}{N26}, braided $H_n(q)$ action (\hyperref[def:quantum-observable-universe]{QOU}) \\
  & \defterm{named-choice-n69}{N69} & The charge part of an interaction vertex is given by its \hyperref[def:average-over-strands]{average over the strands} of the three-strand electron. Whenever $[2]_q[3]_q$ is a unit, this average matches the vertex trace on the $(3)$ and $(1,1,1)$ blocks of $H_3(q)$ uniquely modulo the $(1,1,1)$ sector, without deriving anomalous magnetic moments (details). & \refterm{named-choice-n26}{N26}, $H_3(q)$ centre projection \\
 Binding cost (assumed principles) & \defterm{named-choice-n18}{N18} & Extensivity of the logarithmic slot cost (trace-energy rule). Three properties are adopted: positivity of the scale $\lambda > 0$ so bound words lie below the vacuum; scalar-flip exchange between distinct slot levels (\emph{level premise}); and summation of the cost over the split and prime pieces of a link (details). & — \\
@@ -1636,7 +1635,7 @@ Identifications, not counted & \defterm{named-choice-n26}{N26} (identification) 
  & \defterm{named-choice-n74}{N74} (identification) & Inertial mass reading: identifies the inertial mass of a braid class with the value returned by the mass identity, without an independent boost action on braid classes. & inertial mass \\
  & \defterm{named-choice-n75}{N75} (identification) & Viscosity reading: identifies the kinematic viscosity of the $q$-Navier--Stokes equation with Nelson's diffusion constant $D = \hbar/(2m)$ of the \hyperref[rem:schrodinger-jet-coaction]{$q$-Schrödinger equation}, read in the \hyperref[ex:q-connection]{$q$-connection} chart (one Reeb step of weight $\hbar_q$, units with $c_q = 1$). With it the viscosity is $\nu_q = \hbar_q/2$: the factor $\tfrac12$ is $D\,m/\hbar$ and the factor $\hbar_q$ is the chart. No regularity condition tested forces the value. The identification is exact in the Euclidean sign and an identification in real time, where the Madelung fluid is dispersive and reading $D$ as a viscosity adds dissipation; results on the $q$-Navier--Stokes equation with $\nu_q > 0$ cite it as a hypothesis. & \hyperref[rem:schrodinger-jet-coaction]{$q$-Schrödinger equation}, \hyperref[ex:q-connection]{$q$-connection} \\
 Conventions, not counted & \defterm{named-choice-n32}{N32} (convention) & Root naming $q$ versus $q^{-1}$: selects which root of $x^2 - \delta x + 1 = 0$ ($\delta = q + q^{-1}$) is called $q$. Exchanging $q \leftrightarrow q^{-1}$ fixes the bar-even observable ring $\mathbb{Z}[\delta]$ and replaces every word by its mirror; antiparticles are the dual processes of axiom W0 and share their particle's mass at the same $q$, while their mirror picture is evaluated in $\mathrm{Vac}(V)^{\mathrm{op}}$ at $q^{-1}$ (antiparticle mass readout). & \refterm{named-choice-n26}{N26}, \refterm{named-choice-n37}{N37} \\
- & \defterm{named-choice-n37}{N37} (convention) & Matter helicity and electric-charge sign: names the even exterior sector $\Lambda^{\mathrm{even}}\mathbf{5}$ (even-strand generation) as matter and assigns charge $-1$ to the primal electron ($Y_{Q_L} = \tfrac16$ under $Q = T_3 + Y$). Flipping this sign exchanges particles and antiparticles identically. & \refterm{named-choice-n26}{N26}, axiom S0, \hyperref[prop:exclusion-channel-exterior-square]{Fermi pair wedge} \\
+ & \defterm{named-choice-n37}{N37} (convention) & Matter helicity and electric-charge sign: names the even exterior sector $\Lambda^{\mathrm{even}}\mathbf{5}$ (even-strand generation) as matter and assigns charge $-1$ to the primal electron; the joint volume form $\Lambda^5(V \oplus\allowbreak{} W^*) \cong\allowbreak{} \Lambda^2 V \otimes \Lambda^3 W^* \cong\allowbreak{} \emptystrand$, preserved by the abelian fibre derivation, together with one neutral lepton fixes $-6\bar Q\,Q_e = 1$ ($Y_{Q_L} = \tfrac16$ under $Q = T_3 + Y$). Flipping this sign exchanges particles and antiparticles identically. & \refterm{named-choice-n26}{N26}, axiom S0, \hyperref[prop:exclusion-channel-exterior-square]{Fermi pair wedge} \\
  & \defterm{named-choice-n45}{N45} (convention) & Ribbon and Markov sign conventions: fixes the character torsor $(-1)^{2\rho^\vee(\lambda)}$, the Hecke--Markov dictionary $t = -q^3$, $T = -q\,\sigma^{-1}$, $Q = q^2$ ($z = -1/(1+Q)$), and the sign of $\mathrm{Tr}(\sigma^{-1} a)$ without altering any predicted mass or $q_0$. & \refterm{named-choice-n37}{N37}, Ocneanu--Jones Markov trace \\
 \bottomrule
 \end{tabular}
@@ -3719,7 +3718,7 @@ Let $Y$ be an object of an $R$-linear monoidal category with unit $\emptystrand$
   \item a coform $\eta \colon \emptystrand \to\allowbreak{} Y^{\otimes k}$.
 \end{itemize}
 
-In degree two, $\eta$ and the composite $\epsilon \colon Y \otimes Y \twoheadrightarrow \Lambda^2 Y \cong\allowbreak{} \emptystrand$ are required to satisfy the two \hyperref[def:snake-identity]{snake identities}. For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed. An object carrying a volume form of degree two is called a \textbf{\defterm{fundamental-object}{fundamental object}}.
+In degree two, $\eta$ and the composite $\epsilon \colon Y \otimes Y \twoheadrightarrow \Lambda^2 Y \cong\allowbreak{} \emptystrand$ are required to satisfy the two \hyperref[def:snake-identity]{snake identities} (under any strong monoidal fibre functor $\tau$, every monoidal gauge automorphism preserves $\tau(\epsilon)$ automatically by naturality). For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed. An object carrying a volume form of degree two is called a \textbf{\defterm{fundamental-object}{fundamental object}}.
 
 \textbf{Vacuum rings.} Let $\tau$ be a strong monoidal functor to $R$-modules, and write $\mathsf{T}(Y)$ for the tensor algebra of $\tau(Y)$. The \textbf{\defterm{vacuum-ring-of-a-strand}{vacuum rings}} of $Y$ with its volume form are
 
@@ -6501,7 +6500,7 @@ Conversely, let $(r, q)$ and $(r', q')$ belong to the same crossing with the sam
 \textbf{Item 5.} Multiply $(*)$ by $\beta^{-2}$ and divide by $tc^2$. This gives $(*)$ for $\beta^{-1}$ with $c^{-1}$ and $t^{-1}$. And $t^{-1} = t$ says $t^2 = 1$.
 \end{proof}
 
-\begin{proposition}[{The antisymmetriser and the coform of a strand of degree k}]
+\phantomsection\label{rem:coherent-roots-and-turns}\begin{proposition}[{The antisymmetriser and the coform of a strand of degree k}]
   \label{prop:two-eigenvalue-strand}
   \blockannot[compiled]{prop:two-eigenvalue-strand}{MathlibExt.ForceOfAStrand.exists_unique_coform}{meqou-foundations/dynamics-of-the-vacuum/two-eigenvalue-strand.md}
   \uses{def:strand-degree, def:hecke-strand}
@@ -30480,11 +30479,11 @@ When the characters of the blocks without cup-caps factor through $\pi$, every c
 \label{sec:cocenter-markov-branching-and-ladder-algebra}
 \sectionannot{sec:cocenter-markov-branching-and-ladder-algebra}
 \phantomsection\label{cocenter-markov-branching-intro}
-This section collects twelve model-independent structural theorems on associative algebras, Iwahori--Hecke cocenters, branching multiplicities, Markov-trace factorisation and normalisation, stratified idempotent functionals, and formal $q$-exponential ladders. All twelve hold over arbitrary commutative rings or fields of characteristic zero, independent of any Standard Model realisation:
+This section collects fourteen model-independent structural theorems on associative algebras, Iwahori--Hecke cocenters, branching multiplicities, Markov-trace factorisation and normalisation, stratified idempotent functionals, and formal $q$-exponential ladders. Twelve of them hold over arbitrary commutative rings or fields of characteristic zero. The Wedderburn--Artin splitting is stated over an algebraically closed field, and the product of the two Markov loop values over an ordered field. All fourteen are independent of any Standard Model realisation:
 
 \begin{enumerate}
-  \item \textbf{Cocenter and branching structure.} Every cyclic linear functional on an associative $R$-algebra factors through the zeroth Hochschild homology $HH_0(A) = A/[A,A]$, is invariant under conjugation relabelling on matrix algebras, and annihilates inner derivations. For $H_3(R,q)$, the length filtration yields explicit commutator identities and a three-element cocenter basis; for general semisimple $H_{n_1+n_2}(q)$, restriction along $H_{n_1}(q) \otimes H_{n_2}(q)$ is governed by non-negative Littlewood--Richardson multiplicities $c^\lambda_{\mu\nu}$, while each partition $\lambda$ carries an unconditional graded Euler characteristic $\Delta_\lambda =\allowbreak{} (-1)^{n(\lambda)} \dim V_\lambda$ whose sign agrees with $(-1)^{\sum_i \binom{\lambda'_i}{2}}$.
-  \item \textbf{Formal ladders and toroidal change of variables.} Mode-number obstructions rule out single-mode or bar-odd two-mode $q$-exponential expansions and Hahn--Exton $q$-Bessel recursions for any formal ladder starting $(1, 0, -1)$; shifted-ladder sequences obey an exact quadratic cancellation under leading-bias subtraction; and the half-integer toroidal Legendre ODE transforms algebraically under $x = \tfrac{1}{2w}-1$ onto a Markov-parameter differential equation.
+  \item \textbf{Cocenter and branching structure.} Every cyclic linear functional on an associative $R$-algebra factors through the zeroth Hochschild homology $HH_0(A) = A/[A,A]$, is invariant under conjugation relabelling on matrix algebras, and annihilates inner derivations. At generic $q$ and over an algebraically closed field $k$, the algebra $H_3(q)$ splits as $M_1(k) \oplus M_2(k) \oplus M_1(k)$. For $H_3(R,q)$, the length filtration yields explicit commutator identities and a three-element cocenter basis; for general semisimple $H_{n_1+n_2}(q)$, restriction along $H_{n_1}(q) \otimes H_{n_2}(q)$ is governed by non-negative Littlewood--Richardson multiplicities $c^\lambda_{\mu\nu}$, while each partition $\lambda$ carries an unconditional graded Euler characteristic $\Delta_\lambda =\allowbreak{} (-1)^{n(\lambda)} \dim V_\lambda$ whose sign agrees with $(-1)^{\sum_i \binom{\lambda'_i}{2}}$.
+  \item \textbf{Formal ladders and toroidal change of variables.} Mode-number obstructions rule out single-mode or bar-odd two-mode $q$-exponential expansions and Hahn--Exton $q$-Bessel recursions for any formal ladder starting $(1, 0, -1)$; shifted-ladder sequences obey an exact quadratic cancellation under leading-bias subtraction; the product of the two Markov loop values is bar invariant and equal to $[2]_q^{-2}$; and the half-integer toroidal Legendre ODE transforms algebraically under $x = \tfrac{1}{2w}-1$ onto a Markov-parameter differential equation.
   \item \textbf{Stratified functionals and Markov-trace factorisation.} Over orthogonal idempotents, stratified log-block functionals are distinct from linear traces, uniquely determine their stratum coefficients, and split canonically into zero-content ($c_\lambda = 0$) and non-zero-content pieces. Finally, single-generator Hecke products reduce division-freely to $\alpha \sigma_i + \beta$, generator-ordered braid words factor their Markov trace exactly across generators, and every normalised cyclic trace on split $H_n(R,q)$ satisfies $\sum_\lambda d_\lambda y_\lambda =\allowbreak{} 1$.
 \end{enumerate}
 
@@ -30525,6 +30524,64 @@ establishing $M \circ Q_u = M$ and hence $\bigl(M \circ (Q_u -\allowbreak{} \mat
 \]
 
 Each image element $\mathrm{ad}_x(a) = xa - ax$ is a commutator generator in $[A, A]$, so Clause 1 yields $\tau(\mathrm{ad}_x(a)) = 0$ for every cyclic functional $\tau$. At generic real $q > 1$ the Iwahori--Hecke algebra $H_n(q)$ is a product of matrix algebras (\hyperref[prop:hoefsmit-seminormal-form]{seminormal form}), and then every derivation $D$ is inner, that is, $HH^1(H_n(q)) = 0$. Let $e^\lambda_{ij}$ be the matrix units of the blocks and put $x =\allowbreak{} \sum_{\lambda, k} D(e^\lambda_{k1})\, e^\lambda_{1k}$. For $a = e^\lambda_{ij}$, the Leibniz rule gives $a x =\allowbreak{} \sum_{\mu, k} \bigl(D(a\, e^\mu_{k1}) -\allowbreak{} D(a)\, e^\mu_{k1}\bigr) e^\mu_{1k} =\allowbreak{} D(e^\lambda_{i1})\, e^\lambda_{1j} -\allowbreak{} D(a)$, and $x a =\allowbreak{} D(e^\lambda_{i1})\, e^\lambda_{1j}$, so $\mathrm{ad}_x(a) = D(a)$. So $H_n(q)$ has no non-zero outer derivation class at real $q > 1$, and the same argument applies whenever $H_n(q)$ is a product of matrix algebras. A non-zero class in $HH^1$ therefore requires a specialization where this fails, such as a non-semisimple $H_n(\zeta_r)$. Automorphisms that permute the blocks are not derivations and give no class in $HH^1$.
+\end{proof}
+
+\begin{proposition}[{Ring-first Wedderburn--Artin decomposition of $H_3(q)$}]
+  \label{prop:hecke-three-strand-wedderburn}
+  \blockannot[compiled]{prop:hecke-three-strand-wedderburn}{QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring}{meqou-foundations/braids-and-knots/hecke-three-strand-wedderburn.md}
+\emph{Let $k$ be an algebraically closed field containing the fraction field of $R$, and let $q$ be generic, in the sense that $(q^2+1)(q^4+q^2+1)$ is invertible in $k$. Then the Iwahori--Hecke algebra $H_3(R, q) \otimes_R k$ is semisimple, its irreducible representations are labelled by the three partitions of $3$, and}
+\[
+  H_3(R, q) \otimes_R k
+  \;\cong\;
+  \underbrace{M_1(k)}_{\lambda = (3)}
+  \;\oplus\;
+  \underbrace{M_2(k)}_{\lambda = (2,1)}
+  \;\oplus\;
+  \underbrace{M_1(k)}_{\lambda = (1{,}1{,}1)}
+\]
+
+\emph{with dimensions $1^2 +\allowbreak{} 2^2 +\allowbreak{} 1^2 =\allowbreak{} 1 +\allowbreak{} 4 +\allowbreak{} 1 =\allowbreak{} 6 =\allowbreak{} \dim H_3(R, q)$. On the representations labelled $(3)$, $(2,1)$, $(1,1,1)$ each generator $\sigma_i$ acts with eigenvalue $q$, with the two eigenvalues $q$ and $-q^{-1}$, and with eigenvalue $-q^{-1}$, respectively.}
+
+Each simple component corresponds to an irreducible representation labelled by a partition $\lambda \vdash 3$:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{c c c c}
+\toprule
+Partition & Irrep & $\dim V_\lambda$ & Eigenvalue of $\sigma_i$ \\
+\midrule
+$(3)$ & Symmetric & $1$ & $+q$ \\
+$(2,1)$ & Mixed (standard) & $2$ & $+q$ and $-q^{-1}$ mixed \\
+$(1{,}1{,}1)$ & Exclusion (alternating) & $1$ & $-q^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+Any central decomposition of an endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ (\hyperref[def:categorical-action]{categorical action}) along the three central idempotents $e_{(3)}, e_{(2,1)}, e_{(1,1,1)}$ carries three independent scalar weights $\alpha_1, \alpha_2, \alpha_3$ on the three simple blocks. Any further identification of these three blocks with physical sectors or calibration inputs is a downstream model reading rather than a consequence of the algebra decomposition itself.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the Wedderburn decomposition of $H_3(q)$}]
+  \label{prf:hecke-three-strand-wedderburn}
+  \blockannot[drafted]{prf:hecke-three-strand-wedderburn}{}{meqou-foundations/braids-and-knots/hecke-three-strand-wedderburn-proof.md}
+  \uses{prop:hecke-three-strand-wedderburn}
+\textbf{Idea.} A six-dimensional algebra that has two non-isomorphic one-dimensional representations and one irreducible two-dimensional representation must be the product of the corresponding matrix algebras, because $1^2 + 2^2 + 1^2 = 6$ leaves no room for anything else. So it suffices to write down the three representations and check that they are irreducible and distinct at generic $q$.
+
+\textbf{Normalisation.} Write $Q = q^2$ and $T_i = q\,\sigma_i$. The Hecke relation $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$ becomes $(T_i - Q)(T_i + 1) = 0$, that is $T_i^2 = (Q-1)T_i + Q$, and the braid relation $T_1T_2T_1 = T_2T_1T_2$ is unchanged. An eigenvalue $q$ of $\sigma_i$ is an eigenvalue $Q$ of $T_i$, and $-q^{-1}$ corresponds to $-1$. The algebra $H_3(R, q)$ is free over $R$ on the six words $T_w$, $w \in S_3$, so it has rank $6$.
+
+\textbf{Step 1: the three representations.} The quadratic relation has the two roots $Q$ and $-1$, and the braid relation forces all $T_i$ to take the same value in a one-dimensional representation, because $T_1T_2T_1 = T_2T_1T_2$ reads $t_1^2t_2 = t_1t_2^2$. This gives exactly two characters: the trivial one, $T_i \mapsto Q$ (every $\sigma_i$ acts by $q$), and the sign one, $T_i \mapsto -1$ (every $\sigma_i$ acts by $-q^{-1}$). For the two-dimensional block take
+\[
+T_1 \mapsto \begin{pmatrix} Q & 1 \\ 0 & -1 \end{pmatrix},
+\qquad
+T_2 \mapsto \begin{pmatrix} -1 & 0 \\ Q & Q \end{pmatrix}.
+\]
+Multiplying out shows that both matrices satisfy $X^2 = (Q-1)X + Q$ and that $T_1T_2T_1 = T_2T_1T_2$. Each matrix has eigenvalues $Q$ and $-1$, so in this block each $\sigma_i$ has the mixed eigenvalues $q$ and $-q^{-1}$, as the table says.
+
+\textbf{Step 2: irreducibility and distinctness.} A two-dimensional representation is reducible only if $T_1$ and $T_2$ share an eigenvector. The eigenvectors of $T_1$ are $e_1$ (for $Q$) and $(1, -(Q+1))$ (for $-1$); those of $T_2$ are $e_2$ (for $Q$) and $(Q+1, -Q)$ (for $-1$). The only possible coincidence is between $(1, -(Q+1))$ and $(Q+1, -Q)$, which are proportional exactly when $Q = (Q+1)^2$, that is $Q^2 + Q + 1 = 0$. The two characters are distinct when $Q \neq -1$. So at generic $q$, where $(Q+1)(Q^2+Q+1)$ is invertible, the three representations are absolutely irreducible and pairwise non-isomorphic.
+
+\textbf{Step 3: assembly.} Put the three representations together into one algebra map
+\[
+\rho : H_3 \otimes k \longrightarrow M_1(k) \oplus M_2(k) \oplus M_1(k),
+\]
+where $k$ is an algebraically closed field containing the fraction field of $R$. Because the three summands are absolutely irreducible and pairwise non-isomorphic, the density theorem makes $\rho$ surjective. Both sides have dimension $6$, so $\rho$ is an isomorphism. This is the Wedderburn–Artin decomposition of the statement, and Step 1 gives the generator eigenvalues in each block. In particular $H_3$ is semisimple at generic $q$, and its three simple components carry the labels $(3)$, $(2,1)$, $(1,1,1)$ of the three partitions of $3$, in the order trivial, reflection, sign. The central idempotents $e_\lambda$ used in the on-shell projection are the units of the three summands, pulled back along $\rho$.
 \end{proof}
 
 \begin{proposition}[{Explicit length-filtration pages and cocenter basis of $H_3(R, q)$}]
@@ -30796,6 +30853,47 @@ the ladder terminates with $c_{k+2}^{\mathrm{alg}} = 0$). Only commutative-ring
 operations are used, so the identity holds for any sequence
 $c^{\mathrm{alg}} \colon \mathbb{N} \to\allowbreak{} R$ and any $u_0$ in any commutative ring
 $R$; no extracted number enters the argument.
+\end{proof}
+
+\begin{proposition}[{Bar-invariant product of the two Markov loop values equals $1/[2]_q^2$}]
+  \label{prop:markov-loop-bar-product}
+  \blockannot[compiled]{prop:markov-loop-bar-product}{QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square}{meqou-foundations/braids-and-knots/markov-loop-bar-product.md}
+  \uses{def:bar-involution}
+\emph{Let $q \neq 0$ in an ordered field, let $z = \frac{q^3}{q^2+1}$ be the Markov parameter, and let $z_- = z - (q - q^{-1})$ be the negative loop value. Then}
+\[
+z_- = \frac{1}{q(q^2+1)}, \qquad z\, z_- = \frac{1}{(q + q^{-1})^2} = \frac{1}{[2]_q^{\,2}} .
+\]
+
+\emph{The \hyperref[def:bar-involution]{bar involution} $q \mapsto q^{-1}$ exchanges $z$ and $z_-$, so the product $w = z\,z_-$ is bar invariant, and}
+\[
+\frac{1}{2w} - 1 = \frac{q^2 + q^{-2}}{2} .
+\]
+
+For $q = e^{\eta}$ this is $\cosh 2\eta$, which is the coordinate of the hyperbolic coordinate $x = \cosh 2\eta$ of the toroidal-harmonics change of variables.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) that the product of the two Markov loop values is $1/[2]_q^2$}]
+  \label{prf:markov-loop-bar-product}
+  \blockannot[drafted]{prf:markov-loop-bar-product}{QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square}{meqou-foundations/braids-and-knots/markov-loop-bar-product-proof.md}
+  \uses{prop:markov-loop-bar-product, def:bar-involution}
+The product is invariant under the bar involution because the involution swaps its two factors, and a function of $q$ with that symmetry is a function of $q^2 + q^{-2}$. Steps 1 and 2 compute the two factors and their product; Step 3 reads off the coordinate.
+
+\textbf{Step 1: the loop values.} Take $z = \frac{q^3}{q^2+1}$. Then
+\[
+z - (q - q^{-1}) = \frac{q^4 - (q^2 - 1)(q^2 + 1)}{q(q^2+1)} = \frac{1}{q(q^2+1)} = z_- ,
+\]
+and substituting $q^{-1}$ into $z$ gives $\frac{q^{-3}}{q^{-2} + 1} =\allowbreak{} \frac{1}{q(q^2 + 1)}$. So the \hyperref[def:bar-involution]{bar involution} $q \mapsto q^{-1}$ exchanges $z$ and $z_-$. The product of the two loop values is therefore bar-invariant.
+
+\textbf{Step 2: the product.} It simplifies to
+\[
+z\,z_- = \frac{q^2}{(q^2 + 1)^2} = \frac{1}{(q + q^{-1})^2} = \frac{1}{[2]_q^{\,2}} .
+\]
+
+\textbf{Step 3: the coordinate.} With $w = z\,z_-$,
+\[
+x = \frac{1}{2w} - 1 = \frac{q^2 + 2 + q^{-2}}{2} - 1 = \frac{q^2 + q^{-2}}{2},
+\]
+which is $\cosh 2\eta$ when $q = e^{\eta}$. Equivalently, $w =\allowbreak{} \frac{1}{q^2 + 2 + q^{-2}} =\allowbreak{} \frac{1}{2(\cosh 2\eta + 1)}$. For real $\eta$, $x \ge 1$, with equality only at $q = 1$, so $x$ is a genuine toroidal coordinate. Under the toroidal change of variables $x = \cosh 2\eta$, the half-integer toroidal harmonics correspond to $w = z\,z_-$.
 \end{proof}
 
 \begin{proposition}[{Algebraic change of variables carrying the half-integer toroidal Legendre equation to the Markov-parameter ODE}]
@@ -33300,68 +33398,10 @@ The projection of a one-generation chiral carrier onto its abelian charge line, 
 \phantomsection\label{prose:quantum-networks-complements-intro}
 These notes surround the chapter's network results in three groups. Two readings interpret the first section: recursive facet subdivision as sharing energy by area, and the ladders of the colour tower and Bring's graph as Kron reductions. Two remarks surround the Huygens section, giving the physical picture of $q$-geodesic caustics and belt folding and the Regge reading of the Pachner $2 \leftrightarrow 3$ remainder and the $\mathrm{AW}(3)$ closure. The remaining two remarks are comparisons with measurement, of tetrahedral Stokes binding and of light-nuclear loop routing; they apply the collision section's identities to data and belong with the empirical material of Volume III.
 
-\phantomsection\label{rem:electrical-network-bridge}\section{Hecke Wedderburn, Plancherel, Springer, and closed-braid Alexander foundations}
+\phantomsection\label{rem:electrical-network-bridge}\section{Hecke Plancherel, Springer, and closed-braid Alexander foundations}
 \label{sec:hecke-springer-alexander-foundations}
 \sectionannot{sec:hecke-springer-alexander-foundations}
-\phantomsection\label{rem:hecke-springer-alexander-foundations-intro}\begin{proposition}[{Ring-first Wedderburn--Artin decomposition of $H_3(q)$}]
-  \label{prop:hecke-three-strand-wedderburn}
-  \blockannot[compiled]{prop:hecke-three-strand-wedderburn}{QOU.SchurWeyl.HeckeWedderburn3Ring.three_parameters_wedderburn_ring}{meqou-foundations/quantum-networks-and-entanglement/hecke-three-strand-wedderburn.md}
-\emph{Let $k$ be an algebraically closed field containing the fraction field of $R$, and let $q$ be generic, in the sense that $(q^2+1)(q^4+q^2+1)$ is invertible in $k$. Then the Iwahori--Hecke algebra $H_3(R, q) \otimes_R k$ is semisimple, its irreducible representations are labelled by the three partitions of $3$, and}
-\[
-  H_3(R, q) \otimes_R k
-  \;\cong\;
-  \underbrace{M_1(k)}_{\lambda = (3)}
-  \;\oplus\;
-  \underbrace{M_2(k)}_{\lambda = (2,1)}
-  \;\oplus\;
-  \underbrace{M_1(k)}_{\lambda = (1{,}1{,}1)}
-\]
-
-\emph{with dimensions $1^2 +\allowbreak{} 2^2 +\allowbreak{} 1^2 =\allowbreak{} 1 +\allowbreak{} 4 +\allowbreak{} 1 =\allowbreak{} 6 =\allowbreak{} \dim H_3(R, q)$. On the representations labelled $(3)$, $(2,1)$, $(1,1,1)$ each generator $\sigma_i$ acts with eigenvalue $q$, with the two eigenvalues $q$ and $-q^{-1}$, and with eigenvalue $-q^{-1}$, respectively.}
-
-Each simple component corresponds to an irreducible representation labelled by a partition $\lambda \vdash 3$:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{c c c c}
-\toprule
-Partition & Irrep & $\dim V_\lambda$ & Eigenvalue of $\sigma_i$ \\
-\midrule
-$(3)$ & Symmetric & $1$ & $+q$ \\
-$(2,1)$ & Mixed (standard) & $2$ & $+q$ and $-q^{-1}$ mixed \\
-$(1{,}1{,}1)$ & Exclusion (alternating) & $1$ & $-q^{-1}$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-Any central decomposition of an endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ (\hyperref[def:categorical-action]{categorical action}) along the three central idempotents $e_{(3)}, e_{(2,1)}, e_{(1,1,1)}$ carries three independent scalar weights $\alpha_1, \alpha_2, \alpha_3$ on the three simple blocks. Any further identification of these three blocks with physical sectors or calibration inputs is a downstream model reading rather than a consequence of the algebra decomposition itself.
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified) of the Wedderburn decomposition of $H_3(q)$}]
-  \label{prf:hecke-three-strand-wedderburn}
-  \blockannot[drafted]{prf:hecke-three-strand-wedderburn}{}{meqou-foundations/quantum-networks-and-entanglement/hecke-three-strand-wedderburn-proof.md}
-  \uses{prop:hecke-three-strand-wedderburn}
-\textbf{Idea.} A six-dimensional algebra that has two non-isomorphic one-dimensional representations and one irreducible two-dimensional representation must be the product of the corresponding matrix algebras, because $1^2 + 2^2 + 1^2 = 6$ leaves no room for anything else. So it suffices to write down the three representations and check that they are irreducible and distinct at generic $q$.
-
-\textbf{Normalisation.} Write $Q = q^2$ and $T_i = q\,\sigma_i$. The Hecke relation $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$ becomes $(T_i - Q)(T_i + 1) = 0$, that is $T_i^2 = (Q-1)T_i + Q$, and the braid relation $T_1T_2T_1 = T_2T_1T_2$ is unchanged. An eigenvalue $q$ of $\sigma_i$ is an eigenvalue $Q$ of $T_i$, and $-q^{-1}$ corresponds to $-1$. The algebra $H_3(R, q)$ is free over $R$ on the six words $T_w$, $w \in S_3$, so it has rank $6$.
-
-\textbf{Step 1: the three representations.} The quadratic relation has the two roots $Q$ and $-1$, and the braid relation forces all $T_i$ to take the same value in a one-dimensional representation, because $T_1T_2T_1 = T_2T_1T_2$ reads $t_1^2t_2 = t_1t_2^2$. This gives exactly two characters: the trivial one, $T_i \mapsto Q$ (every $\sigma_i$ acts by $q$), and the sign one, $T_i \mapsto -1$ (every $\sigma_i$ acts by $-q^{-1}$). For the two-dimensional block take
-\[
-T_1 \mapsto \begin{pmatrix} Q & 1 \\ 0 & -1 \end{pmatrix},
-\qquad
-T_2 \mapsto \begin{pmatrix} -1 & 0 \\ Q & Q \end{pmatrix}.
-\]
-Multiplying out shows that both matrices satisfy $X^2 = (Q-1)X + Q$ and that $T_1T_2T_1 = T_2T_1T_2$. Each matrix has eigenvalues $Q$ and $-1$, so in this block each $\sigma_i$ has the mixed eigenvalues $q$ and $-q^{-1}$, as the table says.
-
-\textbf{Step 2: irreducibility and distinctness.} A two-dimensional representation is reducible only if $T_1$ and $T_2$ share an eigenvector. The eigenvectors of $T_1$ are $e_1$ (for $Q$) and $(1, -(Q+1))$ (for $-1$); those of $T_2$ are $e_2$ (for $Q$) and $(Q+1, -Q)$ (for $-1$). The only possible coincidence is between $(1, -(Q+1))$ and $(Q+1, -Q)$, which are proportional exactly when $Q = (Q+1)^2$, that is $Q^2 + Q + 1 = 0$. The two characters are distinct when $Q \neq -1$. So at generic $q$, where $(Q+1)(Q^2+Q+1)$ is invertible, the three representations are absolutely irreducible and pairwise non-isomorphic.
-
-\textbf{Step 3: assembly.} Put the three representations together into one algebra map
-\[
-\rho : H_3 \otimes k \longrightarrow M_1(k) \oplus M_2(k) \oplus M_1(k),
-\]
-where $k$ is an algebraically closed field containing the fraction field of $R$. Because the three summands are absolutely irreducible and pairwise non-isomorphic, the density theorem makes $\rho$ surjective. Both sides have dimension $6$, so $\rho$ is an isomorphism. This is the Wedderburn–Artin decomposition of the statement, and Step 1 gives the generator eigenvalues in each block. In particular $H_3$ is semisimple at generic $q$, and its three simple components carry the labels $(3)$, $(2,1)$, $(1,1,1)$ of the three partitions of $3$, in the order trivial, reflection, sign. The central idempotents $e_\lambda$ used in the on-shell projection are the units of the three summands, pulled back along $\rho$.
-\end{proof}
-
-\begin{proposition}[{On three strands the vertex-model sum, weighted character sum, and Markov trace coincide}]
+\phantomsection\label{rem:hecke-springer-alexander-foundations-intro}\begin{proposition}[{On three strands the vertex-model sum, weighted character sum, and Markov trace coincide}]
   \label{prop:three-strand-vertex-character-markov}
   \blockannot[compiled]{prop:three-strand-vertex-character-markov}{HeckeTemperleyLieb.ThreeStrandCharacters.vertex_sum_is_weighted_character_sum}{meqou-foundations/quantum-networks-and-entanglement/three-strand-vertex-character-markov.md}
   \uses{def:hecke-normal-form, prop:hecke-three-strand-wedderburn}
@@ -33468,47 +33508,6 @@ Each word now gives an identity between the coefficients of $S_0, \dots, S_3$, a
 These are equal since $qh = q^2 - 1$ and $h^2 = q^2 - 2 + q^{-2}$. The word $\sigma_1$ gives the same sums as $\sigma_0$, and $\sigma_1\sigma_0$ the same as $\sigma_0\sigma_1$.
 
 \emph{Item 3.} For $k = (q^{-1}, q)$ the three Schur polynomials are $q^3 +\allowbreak{} q +\allowbreak{} q^{-1} +\allowbreak{} q^{-3} =\allowbreak{} [2]_q([2]_q^2 -\allowbreak{} 2)$, $[2]_q$ and $0$, since there is no column of length three in two letters. For $k = (q^{-2}, 1, q^2)$ they are $(h^2 + 2)(h^4 + 5h^2 + 5)$, $[2]_q^2(h^2 + 2)$ and $1$. This proves the first equality in each line. For the second, compare the two sides on the six words by the table of characters. For $N = 2$ this is item 1 with $[2]_qz = q^2$, where the coefficient of $\chi^{(1,1,1)}$ vanishes.
-\end{proof}
-
-\begin{proposition}[{Bar-invariant product of the two Markov loop values equals $1/[2]_q^2$}]
-  \label{prop:markov-loop-bar-product}
-  \blockannot[compiled]{prop:markov-loop-bar-product}{QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square}{meqou-foundations/quantum-networks-and-entanglement/markov-loop-bar-product.md}
-  \uses{def:bar-involution}
-\emph{Let $q \neq 0$ in an ordered field, let $z = \frac{q^3}{q^2+1}$ be the Markov parameter, and let $z_- = z - (q - q^{-1})$ be the negative loop value. Then}
-\[
-z_- = \frac{1}{q(q^2+1)}, \qquad z\, z_- = \frac{1}{(q + q^{-1})^2} = \frac{1}{[2]_q^{\,2}} .
-\]
-
-\emph{The \hyperref[def:bar-involution]{bar involution} $q \mapsto q^{-1}$ exchanges $z$ and $z_-$, so the product $w = z\,z_-$ is bar invariant, and}
-\[
-\frac{1}{2w} - 1 = \frac{q^2 + q^{-2}}{2} .
-\]
-
-For $q = e^{\eta}$ this is $\cosh 2\eta$, which is the coordinate of the hyperbolic coordinate $x = \cosh 2\eta$ of the toroidal-harmonics change of variables.
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified) that the product of the two Markov loop values is $1/[2]_q^2$}]
-  \label{prf:markov-loop-bar-product}
-  \blockannot[drafted]{prf:markov-loop-bar-product}{QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square}{meqou-foundations/quantum-networks-and-entanglement/markov-loop-bar-product-proof.md}
-  \uses{prop:markov-loop-bar-product, def:bar-involution}
-The product is invariant under the bar involution because the involution swaps its two factors, and a function of $q$ with that symmetry is a function of $q^2 + q^{-2}$. Steps 1 and 2 compute the two factors and their product; Step 3 reads off the coordinate.
-
-\textbf{Step 1: the loop values.} Take $z = \frac{q^3}{q^2+1}$. Then
-\[
-z - (q - q^{-1}) = \frac{q^4 - (q^2 - 1)(q^2 + 1)}{q(q^2+1)} = \frac{1}{q(q^2+1)} = z_- ,
-\]
-and substituting $q^{-1}$ into $z$ gives $\frac{q^{-3}}{q^{-2} + 1} =\allowbreak{} \frac{1}{q(q^2 + 1)}$. So the \hyperref[def:bar-involution]{bar involution} $q \mapsto q^{-1}$ exchanges $z$ and $z_-$. The product of the two loop values is therefore bar-invariant.
-
-\textbf{Step 2: the product.} It simplifies to
-\[
-z\,z_- = \frac{q^2}{(q^2 + 1)^2} = \frac{1}{(q + q^{-1})^2} = \frac{1}{[2]_q^{\,2}} .
-\]
-
-\textbf{Step 3: the coordinate.} With $w = z\,z_-$,
-\[
-x = \frac{1}{2w} - 1 = \frac{q^2 + 2 + q^{-2}}{2} - 1 = \frac{q^2 + q^{-2}}{2},
-\]
-which is $\cosh 2\eta$ when $q = e^{\eta}$. Equivalently, $w =\allowbreak{} \frac{1}{q^2 + 2 + q^{-2}} =\allowbreak{} \frac{1}{2(\cosh 2\eta + 1)}$. For real $\eta$, $x \ge 1$, with equality only at $q = 1$, so $x$ is a genuine toroidal coordinate. Under the toroidal change of variables $x = \cosh 2\eta$, the half-integer toroidal harmonics correspond to $w = z\,z_-$.
 \end{proof}
 
 \begin{proposition}[{Plancherel rank sum and boundedness for a split Hecke algebra over a commutative ring}]

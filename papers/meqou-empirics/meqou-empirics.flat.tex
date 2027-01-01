@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
 \end{center}
 
 \vspace{0.8em}
@@ -3945,7 +3945,7 @@ In the production complex with $n_e$ edges and $n_t$ triangles, every bond carri
 $s \;=\allowbreak{}\; z^{\,n_t/n_e},\qquad z =\allowbreak{} \frac{q^3}{q^2+1},$
 of its pair weight: the Markov weight raised to the number of completed cells per edge, with no cap. The capped form $z^{\min(1,\,n_t/n_e)}$ is the sibling hypothesis; it equals this one whenever $n_t \le n_e$.
 
-The exponent is a count, not a derived value (the Markov step per cell reduces to a cell count but does not fix it), and the rule was motivated by a trend in the best uniform share seen before the rule was written. On the 2542-nuclide AME2020 \cite{ame2020} table with the ball Coulomb ($c = q_0^2$) the uncapped rule lowers the mean error of the binding on that Coulomb from $6.11\%$ to $3.92\%$; the capped rule raises it to $7.89\%$.
+The exponent is a count, not a derived value (the Markov step per cell reduces to a cell count but does not fix it), and the rule was motivated by a trend in the best uniform share seen before the rule was written. On the 2542-nuclide AME2020 \cite{ame2020} table with the ball Coulomb ($c = q_0^2$) the uncapped rule lowers the mean error of the binding on that Coulomb from $6.52\%$ to $4.00\%$; the capped rule raises it to $7.89\%$.
 \end{conjecture}
 
 \begin{conjecture}[{A closed edge carries the turnback}]
@@ -4228,11 +4228,11 @@ It is a different law from \hyperref[def:coulomb-radius-law-h]{law H}, where the
   \blockannot[drafted]{conj:folded-yukawa-shell-term}{QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm}{meqou-empirics/observations/folded-yukawa-shell-term.md}
 For $A \ge 16$ the binding missing from the radial FCC bond network (minus the corpus Coulomb energy) is the shell energy of one single-particle well shared by protons and neutrons,
 $\delta B(Z, N) =\allowbreak{} -\bigl[\delta E_V(Z) +\allowbreak{} \delta E_V(N)\bigr],\qquad \delta E_V(n) =\allowbreak{} \sum_{i \le n} e_i -\allowbreak{} \widetilde E_V(n),$
-where $e_i$ are the levels of the well and $\widetilde E_V$ is their Strutinsky average (width $1.2\,\hbar\omega$, $\hbar\omega =\allowbreak{} \tfrac54(\tfrac32)^{1/3}\hbar^2/(m\bar\lambda_\pi^2 A^{1/3})$, continuum removed by subtracting the free box). The well is the uniform ball of radius $\bar\lambda_\pi A^{1/3}$ folded with a Yukawa kernel of range $\bar\lambda_\pi/2$, of depth $\varepsilon_F +\allowbreak{} B_{\mathrm{place}}/A$ at the radius-law density, with spin–orbit term $C\,\hbar\omega\,\boldsymbol\ell\cdot\mathbf s$, $C = -(q_0 - 1)$.
+where $e_i$ are the levels of the well and $\widetilde E_V$ is their Strutinsky average (width $1.2\,\hbar\omega$, $\hbar\omega =\allowbreak{} \tfrac54(\tfrac32)^{1/3}\hbar^2/(m\bar\lambda_\pi^2 A^{1/3})$, continuum removed by subtracting the levels of the empty box with the same spin–orbit term). The well is the uniform ball of radius $\bar\lambda_\pi A^{1/3}$ folded with a Yukawa kernel of range $\bar\lambda_\pi/2$, of depth $\varepsilon_F +\allowbreak{} B_{\mathrm{place}}/A$ at the radius-law density, with spin–orbit term $C\,\hbar\omega\,\boldsymbol\ell\cdot\mathbf s$, $C = -(q_0 - 1)$.
 
-Two pieces enter as explicit model premises: the bond range $\bar\lambda_\pi/k$ for a bond of $k$ strands, with $k = 2$ for the production strand pair, and the spin–orbit coupling $C = -(q-1)$. What is assumed beyond them is the shape of the energy itself: a single shared mean-field well, the radius law, the Fermi-gas depth and the Strutinsky average. Why radial placement and not the tetrahedral layer fold: the layer fold already builds shell closures into the placement, so a shell energy on top of it counts the shell twice; radial placement has none of its own, so the shell enters once. With no fitted parameter the well gives shell minima at $28, 50, 82, 126$ at $A = 208$, not at $40$, and $\delta B({}^{208}\mathrm{Pb}) =\allowbreak{} 10.2$ MeV, inside the literature range of $10$ to $14$ MeV. The levels are computed in floating point on a $1/12$ fm grid, an error far below the model's own.
+Two pieces enter as explicit model premises: the bond range $\bar\lambda_\pi/k$ for a bond of $k$ strands, with $k = 2$ for the production strand pair, and the spin–orbit coupling $C = -(q-1)$. What is assumed beyond them is the shape of the energy itself: a single shared mean-field well, the radius law, the Fermi-gas depth and the Strutinsky average. Why radial placement and not the tetrahedral layer fold: the layer fold already builds shell closures into the placement, so a shell energy on top of it counts the shell twice; radial placement has none of its own, so the shell enters once. With no fitted parameter the well gives shell minima at $28, 50, 82, 126$ at $A = 208$, not at $40$, and $\delta B({}^{208}\mathrm{Pb}) = 9.4$ MeV, just below the literature range of $10$ to $14$ MeV. The levels are computed in floating point on a $1/12$ fm grid, an error far below the model's own.
 
-The Strutinsky average has two selected parameters, its order $4$ (the correction polynomial $\tfrac{15}{8} -\allowbreak{} \tfrac52 x^2 +\allowbreak{} \tfrac12 x^4$) and its width $6/5\,\hbar\omega$; neither is derived from QOU, so every row that rests on this conjecture stays Conditional and names them. The present values also depend on the size of the computation box, a known fault under repair (note \texttt{docs/\allowbreak{}audits/\allowbreak{}2027-\allowbreak{}01-\allowbreak{}01-\allowbreak{}shell-\allowbreak{}smoothing-\allowbreak{}not-\allowbreak{}derived.\allowbreak{}md}, branch \texttt{claude/\allowbreak{}shell-\allowbreak{}smoothing-\allowbreak{}not-\allowbreak{}derived-\allowbreak{}2027-\allowbreak{}01-\allowbreak{}01}). This conjecture is a model premise, not a statement about the algebra: the pion length, $\hbar^2/m$, the Fermi depth and the Strutinsky width enter as physical inputs, so it cannot be proved inside the corpus. The level degeneracies it uses are integer ranks, as occupation numbers must be.
+The Strutinsky average has two selected parameters, its order $4$ (the correction polynomial $\tfrac{15}{8} -\allowbreak{} \tfrac52 x^2 +\allowbreak{} \tfrac12 x^4$) and its width $6/5\,\hbar\omega$; neither is derived from QOU, so every row that rests on this conjecture stays Conditional and names them. The value does not depend on the size of the box when the well binds every nucleon. When the last proton or neutron is unbound in the well, the occupied levels are states of the box, and the value has no meaning. This conjecture is a model premise, not a statement about the algebra: the pion length, $\hbar^2/m$, the Fermi depth and the Strutinsky width enter as physical inputs, so it cannot be proved inside the corpus. The level degeneracies it uses are integer ranks, as occupation numbers must be.
 \end{conjecture}
 
 \begin{proposition}[{The folded Yukawa profile is continuously differentiable and keeps the volume of the ball}]
@@ -4451,7 +4451,7 @@ Item 3, with $\pi_0 = \pi$, compares charge shapes. For a unit charge of root-me
 \phantomsection\label{prose:conditional-hypotheses-ew-nine-strand-intro}
 The second group of conditional hypotheses moves from nuclear geometry to the electroweak couplings and to the energy released in neutron decay.
 
-Two fixed-point equations carry the couplings. \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[conj:weak-axial-cabibbo-cayley]{The axial Cabibbo conjecture} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[conj:neutron-lifetime-weak-bridge]{the neutron-lifetime bridge} gives the free-neutron rate. \hyperref[conj:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
+Two fixed-point equations carry the couplings. \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[def:weak-axial-cabibbo-cayley]{The axial Cabibbo definition} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[rem:neutron-lifetime-weak-bridge]{the neutron-lifetime reading} gives the free-neutron rate. \hyperref[conj:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
 
 The remaining statements concern the nine-strand core of neutron decay. \hyperref[conj:nine-strand-saddle-factorises]{Saddle factorisation} writes the release $\Delta F$ as a KMS free-energy drop. \hyperref[rem:nine-strand-hopf-quantum]{The Hopf quantum} reads that release as the $Q$-value. \hyperref[conj:weyl-balanced-finite-qdilog-scale]{The Weyl-balanced scale} fixes its temperature, and \hyperref[conj:nine-strand-electron-anchor]{the electron anchor} ties $m_e$ to that temperature. \hyperref[prop:tritium-mirror-coulomb-closure]{The tritium mirror closure} is proved: a strong bond that commutes with the lowering of both protons gives the tritium endpoint from the neutron release and the Coulomb energies. That the bond of the model does so is \hyperref[rem:tritium-charge-symmetry-reading]{a reading}. Every row that uses one of the conjectures is conditional on exactly that statement.
 
@@ -4494,16 +4494,44 @@ Under the pre-fibre commutative-ring identities of the $3 \times 3$ skew-Cayley 
 At $q_0 \approx 1.109978583$, clause 1 gives $\vert V_{ud}^\star(q_0)\vert  \approx\allowbreak{} 0.974365$ ($+0.0652\%$) and $\vert V_{us}^\star(q_0)\vert  \approx\allowbreak{} 0.224920$ ($+0.272\%$, $+0.72\sigma$), clause 2 gives $\mathcal{F}t^\star(q_0) \approx\allowbreak{} 3072.445\;\text{s}$ ($+0.00668\%$, $+0.11\sigma$) and $q$-Clebsch--Gordan $\tau_n^\star(q_0) \approx\allowbreak{} 882.649\;\text{s}$ ($+0.484\%$), and clause 3 gives on-shell $0.223474$ ($+0.119\%$) alongside $\overline{\mathrm{MS}}$ $0.232385$ (Route A, $k = 17$) and $[0.227097, 0.235314]$ (Route B, $k \in \{17, 18\}$) against PDG 2024 \cite{pdg2024}. Because CP-violating CKM phases and intermediate gauge thresholds resolving the minimal-SM desert $\alpha_s^{1\text{-loop}}(M_Z) \approx\allowbreak{} 0.07610$ undershoot remain open, these identifications are recorded as a zero-instance conditional hypothesis.
 \end{identification}
 
-\begin{conjecture}[{Reflection-depleted axial coupling and the Cayley Cabibbo weight}]
-  \label{conj:weak-axial-cabibbo-cayley}
-  \blockannot[drafted]{conj:weak-axial-cabibbo-cayley}{QOU.StandardModel.WeakAxialAndCabibboCayleyClass}{meqou-empirics/observations/weak-axial-cabibbo-cayley.md}
-The bare nucleon axial coupling is the $(2,1)$ reflection-block depletion $g_A^{(0)} = \tfrac53\,[3]_q/[2]_q^2$, and, at leading order, the $2\times 2$ Cabibbo block of the two lightest generations carries the Cayley collision-channel weights
+\begin{definition}[{Reflection-depleted axial coupling and the Cayley Cabibbo weight (a choice of the model)}]
+  \label{def:weak-axial-cabibbo-cayley}
+  \blockannot[drafted]{def:weak-axial-cabibbo-cayley}{QOU.StandardModel.WeakAxialAndCabibboCayleyClass}{meqou-empirics/observations/weak-axial-cabibbo-cayley.md}
+  \uses{prop:weak-axial-cabibbo-consequences}
+\emph{This definition records a choice of the model, not a derived statement.}
+
+\textbf{Definition.} The model's bare nucleon axial coupling is the $(2,1)$ reflection-block depletion $g_A^{(0)} = \tfrac53\,[3]_q/[2]_q^2$, and, at leading order, the $2\times 2$ Cabibbo block of the two lightest generations carries the Cayley collision-channel weights
 $\vert V_{ud}\vert ^2 =\allowbreak{} \frac{[2]_q^2}{[2]_q^2 + 4h^2},\qquad \vert V_{us}\vert ^2 =\allowbreak{} \frac{4h^2}{[2]_q^2 + 4h^2},\qquad h =\allowbreak{} q -\allowbreak{} q^{-1}.$
 
-Under the conjecture $3g_A$ numerator $= 5[3]_q$, the skein excess is $12\,g_A^{\mathrm{num}} -\allowbreak{} 15\,g_A^{\mathrm{den}} =\allowbreak{} 5h^2$, and the $2\times 2$ block is unitary at this order: $\vert V_{ud}\vert ^2 +\allowbreak{} \vert V_{us}\vert ^2 =\allowbreak{} 1$. The Cabibbo clause is a two-generation, leading-order statement. It makes no claim about $V_{ub}$, $V_{cb}$ or quark-sector CP violation; the three-generation mixing matrix belongs to the common-scale skew-Cayley CKM conjecture. Eliminating $q$ between the two clauses gives a consequence with no free parameter,
+\textbf{Consequences.} \hyperref[prop:weak-axial-cabibbo-consequences]{With these values} $3g_A$ numerator $= 5[3]_q$, the skein excess is $12\,g_A^{\mathrm{num}} -\allowbreak{} 15\,g_A^{\mathrm{den}} =\allowbreak{} 5h^2$, and the $2\times 2$ block is unitary at this order: $\vert V_{ud}\vert ^2 +\allowbreak{} \vert V_{us}\vert ^2 =\allowbreak{} 1$. The Cabibbo clause is a two-generation, leading-order statement. It makes no claim about $V_{ub}$, $V_{cb}$ or quark-sector CP violation; the three-generation mixing matrix belongs to the common-scale skew-Cayley CKM conjecture. Eliminating $q$ between the two clauses gives a consequence with no free parameter,
 $\frac{5}{\vert V_{ud}\vert ^2} =\allowbreak{} 48\,g_A^{(0)} -\allowbreak{} 55,$
-so $g_A^{(0)} \ge \tfrac54$ whenever $\vert V_{ud}\vert ^2 \le 1$. The depletion block and the channel assignment are the hypotheses.
-\end{conjecture}
+so $g_A^{(0)} \ge \tfrac54$ whenever $0 < \vert V_{ud}\vert ^2 \le 1$.
+
+\textbf{Why it is a choice.} The $(2,1)$ reflection-block depletion and the assignment of the Cayley collision channels to $V_{ud}$ and $V_{us}$ are choices of which model quantities are read as the axial coupling and the Cabibbo weights. Nothing in the axioms selects them. The accuracy rows that rest on this definition are Selected.
+\end{definition}
+
+\begin{proposition}[{The axial and Cabibbo values imply the skein excess, two-generation unitarity and a $q$-free sum rule}]
+  \label{prop:weak-axial-cabibbo-consequences}
+  \blockannot[drafted]{prop:weak-axial-cabibbo-consequences}{QOU.StandardModel.WeakAxialCabibboCayleyStructure.q_free_sum_rule}{meqou-empirics/observations/weak-axial-cabibbo-consequences.md}
+Let $R$ be a commutative ring and $q \in R^\times$, with $[2] = q + q^{-1}$, $[3] = q^2 + 1 + q^{-2}$, $h = q - q^{-1}$ and $D = [2]^2 + 4h^2$. Suppose $g_{\mathrm{num}}, g_{\mathrm{den}}, v_{ud}, v_{us} \in R$ satisfy
+$3g_{\mathrm{num}} =\allowbreak{} 5([2]^2 -\allowbreak{} 1),\qquad g_{\mathrm{den}} =\allowbreak{} [2]^2,\qquad D\,v_{ud} =\allowbreak{} [2]^2,\qquad D\,v_{us} =\allowbreak{} 4h^2.$
+
+\begin{enumerate}
+  \item $3g_{\mathrm{num}} = 5[3]$, $\;12g_{\mathrm{num}} -\allowbreak{} 15g_{\mathrm{den}} =\allowbreak{} 5h^2$, and $D\,(v_{ud} + v_{us} - 1) = 0$.
+  \item \emph{$q$-free sum rule.} $48g_{\mathrm{num}} -\allowbreak{} 55g_{\mathrm{den}} =\allowbreak{} 5D$, $\;v_{ud}\,(48g_{\mathrm{num}} -\allowbreak{} 55g_{\mathrm{den}}) =\allowbreak{} 5g_{\mathrm{den}}$, and $v_{us}\,(48g_{\mathrm{num}} -\allowbreak{} 55g_{\mathrm{den}}) =\allowbreak{} 20(g_{\mathrm{den}} -\allowbreak{} 4)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof of the axial and Cabibbo consequences}]
+  \label{prf:weak-axial-cabibbo-consequences}
+  \blockannot[drafted]{prf:weak-axial-cabibbo-consequences}{}{meqou-empirics/observations/weak-axial-cabibbo-consequences-proof.md}
+  \uses{prop:weak-axial-cabibbo-consequences}
+Everything follows from two identities between the quantum integers: $h^2 = [2]^2 - 4$, because $(q -\allowbreak{} q^{-1})^2 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 -\allowbreak{} 4qq^{-1}$, and hence $D = [2]^2 + 4h^2 = 5[2]^2 - 16$.
+
+\emph{Item 1.} The first equation holds because $[2]^2 -\allowbreak{} 1 =\allowbreak{} q^2 +\allowbreak{} 2 +\allowbreak{} q^{-2} -\allowbreak{} 1 =\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2} =\allowbreak{} [3]$, so $3g_{\mathrm{num}} =\allowbreak{} 5([2]^2 -\allowbreak{} 1) =\allowbreak{} 5[3]$. For the skein excess, $12g_{\mathrm{num}} = 20([2]^2 - 1)$ and $15g_{\mathrm{den}} = 15[2]^2$, so the difference is $5[2]^2 - 20 = 5([2]^2 - 4) = 5h^2$. For unitarity, add the last two equations: $D(v_{ud} +\allowbreak{} v_{us}) =\allowbreak{} [2]^2 +\allowbreak{} 4h^2 =\allowbreak{} D$. So $D(v_{ud} + v_{us} - 1) = 0$, and wherever $D$ is invertible the two weights add up to $1$.
+
+\emph{Item 2.} Eliminate $q$. From the axial equations, $48g_{\mathrm{num}} -\allowbreak{} 55g_{\mathrm{den}} =\allowbreak{} 80([2]^2 -\allowbreak{} 1) -\allowbreak{} 55[2]^2 =\allowbreak{} 25[2]^2 -\allowbreak{} 80 =\allowbreak{} 5(5[2]^2 -\allowbreak{} 16) =\allowbreak{} 5D$. Multiplying $D\,v_{ud} = [2]^2$ by $5$ gives $v_{ud} \cdot 5D =\allowbreak{} 5[2]^2 =\allowbreak{} 5g_{\mathrm{den}}$. Multiplying $D\,v_{us} = 4h^2$ by $5$ gives $v_{us} \cdot 5D =\allowbreak{} 20h^2 =\allowbreak{} 20([2]^2 -\allowbreak{} 4) =\allowbreak{} 20(g_{\mathrm{den}} -\allowbreak{} 4)$. The three relations no longer mention $q$: they tie the axial coupling directly to the Cabibbo weights. Where $v_{ud}$ and $g_{\mathrm{den}}$ are invertible, dividing the middle relation by $v_{ud}\,g_{\mathrm{den}}$ gives $5/v_{ud} = 48g_A - 55$ with $g_A =\allowbreak{} g_{\mathrm{num}}/g_{\mathrm{den}}$.
+\end{proof}
 
 \begin{conjecture}[{Heavy-quark Yukawa boundary locks at the chiral thresholds}]
   \label{conj:heavy-quark-yukawa-boundary-locks}
@@ -4583,17 +4611,7 @@ the core is a polynomial inequality for $t \ge 2$ (\texttt{core\_\allowbreak{}gt
 three shares.
 \end{proof}
 
-\begin{conjecture}[{Free-neutron lifetime from the Fermi golden rule on the model couplings}]
-  \label{conj:neutron-lifetime-weak-bridge}
-  \blockannot[drafted]{conj:neutron-lifetime-weak-bridge}{QOU.StandardModel.NeutronLifetimeWeakBridgeClass}{meqou-empirics/observations/neutron-lifetime-weak-bridge.md}
-Given the electroweak fixed point ($G_F = \alpha_v^2/(\sqrt2\,m_p^2)$, \hyperref[ident:electroweak-vev-fixed-point]{ident}), the free-neutron decay rate obeys the Fermi golden rule on the model couplings,
-$\Gamma_n \cdot 4p^3\hbar\,m_p^4 =\allowbreak{} \alpha_v^4\,m_e^5\,\vert V_{ud}(q)\vert ^2\bigl(1 +\allowbreak{} 3\,g_A^{(0)}(q)^2\bigr)\,f\,(1+\allowbreak{}\delta_R')(1+\allowbreak{}\Delta_R^V),$
-with phase-space factor $f$, radiative factor $(1+\delta_R')(1+\Delta_R^V)$, and $\tau_n\Gamma_n = 1$.
-
-Under the conjecture the width and lifetime are positive and the inverse-lifetime identity holds. The hypothesis is that the model couplings enter the standard rate law unchanged; the phase space $f$ (bare, or with the Behrens–Bühring Coulomb factor) and the radiative factor (outer $\delta_R'$ and inner $\Delta_R^V$, Czarnecki–Marciano–Sirlin 2018) are inputs of the rate law, not of the model. Without the radiative factor the law is the tree-level law, not the standard one.
-\end{conjecture}
-
-\begin{conjecture}[{C9-F: the nine-strand saddle factorises (weights pinned)}]
+\phantomsection\label{rem:neutron-lifetime-weak-bridge}\begin{conjecture}[{C9-F: the nine-strand saddle factorises (weights pinned)}]
   \label{conj:nine-strand-saddle-factorises}
   \blockannot[drafted]{conj:nine-strand-saddle-factorises}{QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises}{meqou-empirics/observations/nine-strand-saddle-factorises.md}
 The release $\Delta F$ of the neutron decay $n \to p\,e^-\bar\nu_e$ is the KMS free-energy drop of the nine-strand saddle with these weights: the quark weights are the fixed core sectors, $K$-weight $q^{2u}q^{-n}$ with $u = 1$ of $n = 3$ up strands before (neutron) and $u = 2$ of $3$ after (proton); the common core trace and coupling are normalised to $1$; and the lepton sector is graded by charge, so the neutral six-strand vacuum before and the neutral $e^-\bar\nu_e$ pair after both have weight $1$. Then $\Delta F = 2\Lambda\,L(q)$.
@@ -5258,7 +5276,7 @@ The last group of conditional hypotheses concerns small effects: the neutron–p
 
 Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[conj:cottingham-np-split]{The Cottingham split} is a conjecture on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Two rival statements give the deuteron binding: \hyperref[conj:ruled-trace-deuteron-bond]{the ruled-trace bond} and \hyperref[conj:deuteron-counit-skein-binding]{the counit skein}. They are not ranked by their residuals. \hyperref[conj:seifert-gram-jacobian]{The Seifert Gram Jacobian} and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
 
-The decay-rate assumptions close the group: \hyperref[def:alpha-preformation-unity]{unit α preformation} in ${}^8\mathrm{Be}$, \hyperref[rem:neutron-outer-radiative-dressing]{Sirlin's outer dressing} of the neutron-decay electron, \hyperref[conj:beta-transfer-matrix-per-quark-scale]{the transfer-matrix scale per crossing of the electron word}, \hyperref[conj:fcc-gamow-teller-halflife-selection]{Gamow–Teller selection}, and \hyperref[conj:inner-gamma-w-radiative-box-beta-shift]{the inner $\gamma W$ box}.
+The decay-rate assumptions close the group: \hyperref[def:alpha-preformation-unity]{unit α preformation} in ${}^8\mathrm{Be}$, \hyperref[rem:neutron-outer-radiative-dressing]{Sirlin's outer dressing} of the neutron-decay electron, \hyperref[conj:beta-transfer-matrix-per-quark-scale]{the transfer-matrix scale per crossing of the electron word}, \hyperref[rem:fcc-gamow-teller-halflife-selection]{Gamow–Teller selection}, and \hyperref[conj:inner-gamma-w-radiative-box-beta-shift]{the inner $\gamma W$ box}.
 
 In stellar hydrogen fusion, propagating the same zero-parameter deuteron binding and weak axial coupling into the solar $pp$--CNO luminosity sum rule locks the total active solar neutrino flux across the Sudbury Neutrino Observatory charged-current, elastic-scattering, and neutral-current triangle, matching the SNO neutral-current measurement at $+0.71\sigma$ while establishing a sharp Gamow-peak thermostat sensitivity to any shift in $q_0$.
 
@@ -5293,8 +5311,8 @@ At the proton Borromean modulus $q_0 \approx 1.1099786$, clause 1 gives $\Delta\
 \begin{identification}[{Decoupled $(2,1)$ axial depletion, $\mathrm{SU}(3)_F$ Ademollo--Gatto $q$-octet Cayley Cabibbo dressing, and two-body Siegert--Miyazawa exchange magnetic moment}]
   \label{ident:cabibbo-flavor-breaking-and-exchange-moment}
   \blockannot[drafted]{ident:cabibbo-flavor-breaking-and-exchange-moment}{QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment.CabibboFlavorBreakingAndExchangeMomentClass}{meqou-empirics/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.md}
-  \uses{meqou-standard-model:prop:cabibbo-flavor-breaking-and-exchange-moment, conj:weak-axial-cabibbo-cayley, meqou-standard-model:conj:proton-borromean-assembly}
-Under the pre-fibre algebraic framework of the $\mathrm{SU}(3)_F$ Cabibbo and two-body magnetic-exchange proposition ($h = q - q^{-1}$, $[2]_q = q + q^{-1}$, $[3]_q = q^2 + 1 + q^{-2}$, $[4]_q = (h^2 + 2)[2]_q$, $\dim_q(\mathbf{8}_q) = [2]_q[4]_q$, and $R_{K/\pi}(q) = [3]_q[4]_q$), decoupling the axial and Cabibbo clauses of \hyperref[conj:weak-axial-cabibbo-cayley]{the bare axial--Cabibbo Cayley conjecture}:
+  \uses{meqou-standard-model:prop:cabibbo-flavor-breaking-and-exchange-moment, def:weak-axial-cabibbo-cayley, meqou-standard-model:conj:proton-borromean-assembly}
+Under the pre-fibre algebraic framework of the $\mathrm{SU}(3)_F$ Cabibbo and two-body magnetic-exchange proposition ($h = q - q^{-1}$, $[2]_q = q + q^{-1}$, $[3]_q = q^2 + 1 + q^{-2}$, $[4]_q = (h^2 + 2)[2]_q$, $\dim_q(\mathbf{8}_q) = [2]_q[4]_q$, and $R_{K/\pi}(q) = [3]_q[4]_q$), decoupling the axial and Cabibbo clauses of \hyperref[def:weak-axial-cabibbo-cayley]{the bare axial--Cabibbo Cayley definition}:
 
 \begin{enumerate}
   \item \emph{Decoupled $(2,1)$ Gamow--Teller axial depletion:} At zero momentum transfer, the isovector axial coupling satisfies $3\,g_{A,\mathrm{num}} =\allowbreak{} 5([2]_q^2 -\allowbreak{} 1) =\allowbreak{} 5[3]_q$ over $g_{A,\mathrm{den}} = [2]_q^2$ independently of flavor mixing and two-body electromagnetic exchange currents (cf. Siegert's theorem for the charge density \cite{siegert1937}).
@@ -5427,23 +5445,11 @@ The factor $3$ counts the crossings of the electron word. The factor $\hbar_q$ i
 Under this conjecture and $q > 1$, $m_e > 0$, $\lvert\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})\rvert >\allowbreak{} 0$, both the step scale $c$ and the bare shift $Q_{\mathrm{bare}}$ are strictly positive. That the undetermined logarithmic scale constant equals $(1 - q^{-1})\,m_e / 3$ is the hypothesis behind the six bare transfer-matrix benchmark rows.
 \end{conjecture}
 
-\begin{conjecture}[{Behrens--Bühring composite nuclear beta half-life law on $\Lambda_{\mathrm{FCC}}$ sector matrix elements}]
-  \label{conj:fcc-gamow-teller-halflife-selection}
-  \blockannot[drafted]{conj:fcc-gamow-teller-halflife-selection}{QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass}{meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md}
-Given the Bring--Schwinger electroweak fixed-point coupling $\alpha_v > 0$ (\hyperref[ident:electroweak-vev-fixed-point]{electroweak fixed point}) and the unitary Cayley Cabibbo denominator $[2]_q^2 + 4 h_A^2$ with $h_A = q - q^{-1}$ (\hyperref[conj:weak-axial-cabibbo-cayley]{weak axial and Cabibbo Cayley couplings}), the partial width $\Gamma_\beta$ and half-life $t_{1/2}$ of a composite nuclear $\beta^-$ transition obey the cleared Behrens--Bühring rate law \cite{behrens-buhring1982,hardy-towner2020}
-\[
-t_{1/2}\,\bigl(\alpha_v^4\,m_e^5\,[2]_q^2\,B_{\mathrm{eff}}\,f_C\bigr) = 4 p^3\,\hbar\,\ln 2\,m_p^4\,\bigl([2]_q^2 + 4 h_A^2\bigr), \qquad \Gamma_\beta\,t_{1/2} = \ln 2,
-\]
-where $f_C > 0$ is the relativistic Dirac--Coulomb phase-space integral and $B_{\mathrm{eff}} > 0$ is the discrete $\Lambda_{\mathrm{FCC}}$ sector-resolved reduced transition strength ($B_{\mathrm{eff}} = 2$ on \texttt{superallowed00} and $B_{\mathrm{eff}} =\allowbreak{} 1 +\allowbreak{} 3 g_A^{(0)}(q)^2$ on the $K_3$ mirror doublet).
-
-Under this conjecture both $t_{1/2}$ and $\Gamma_\beta$ are strictly positive, and on superallowed $0^+ \to 0^+$ transitions ($B_{\mathrm{eff}} = 2$) the comparative half-life $\mathcal{F}t := t_{1/2} f_C$ satisfies $\mathcal{F}t\,\bigl(2\alpha_v^4 m_e^5 [2]_q^2\bigr) =\allowbreak{} 4 p^3 \hbar \ln 2\,m_p^4([2]_q^2 +\allowbreak{} 4 h_A^2)$.
-\end{conjecture}
-
-\begin{conjecture}[{Bring--Schwinger Plancherel inner $\gamma W$ radiative box, $\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay}]
+\phantomsection\label{rem:fcc-gamow-teller-halflife-selection}\begin{conjecture}[{Bring--Schwinger Plancherel inner $\gamma W$ radiative box, $\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay}]
   \label{conj:inner-gamma-w-radiative-box-beta-shift}
   \blockannot[drafted]{conj:inner-gamma-w-radiative-box-beta-shift}{QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass}{meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md}
-  \uses{meqou-standard-model:prop:inner-gamma-w-radiative-box-beta-shift, ident:electroweak-vev-fixed-point, conj:weak-axial-cabibbo-cayley, conj:neutron-lifetime-weak-bridge, rem:neutron-outer-radiative-dressing, conj:fcc-gamow-teller-halflife-selection}
-Under \hyperref[ident:electroweak-vev-fixed-point]{the electroweak fixed-point identification}, \hyperref[conj:weak-axial-cabibbo-cayley]{the axial and Cayley Cabibbo conjecture}, \hyperref[conj:neutron-lifetime-weak-bridge]{the neutron-lifetime weak bridge}, \hyperref[rem:neutron-outer-radiative-dressing]{the outer radiative-dressing reading}, and \hyperref[conj:fcc-gamow-teller-halflife-selection]{the $\Lambda_{\mathrm{FCC}}$ beta-selection conjecture}, the universal inner electroweak radiative factor $(1 + \Delta_R^V)$, the effective axial radiative ratio $\lambda =\allowbreak{} g_A(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)$, and the neutral-atom beta endpoint boundary shifts of the radiative-dressed beta-decay and atomic-shift proposition are governed at zero free parameters by:
+  \uses{meqou-standard-model:prop:inner-gamma-w-radiative-box-beta-shift, ident:electroweak-vev-fixed-point, def:weak-axial-cabibbo-cayley, rem:neutron-lifetime-weak-bridge, rem:neutron-outer-radiative-dressing, rem:fcc-gamow-teller-halflife-selection}
+Under \hyperref[ident:electroweak-vev-fixed-point]{the electroweak fixed-point identification}, \hyperref[def:weak-axial-cabibbo-cayley]{the axial and Cayley Cabibbo definition}, \hyperref[rem:neutron-lifetime-weak-bridge]{the neutron-lifetime weak bridge}, \hyperref[rem:neutron-outer-radiative-dressing]{the outer radiative-dressing reading}, and \hyperref[rem:fcc-gamow-teller-halflife-selection]{the $\Lambda_{\mathrm{FCC}}$ beta-selection reading}, the universal inner electroweak radiative factor $(1 + \Delta_R^V)$, the effective axial radiative ratio $\lambda =\allowbreak{} g_A(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)$, and the neutral-atom beta endpoint boundary shifts of the radiative-dressed beta-decay and atomic-shift proposition are governed at zero free parameters by:
 
 \begin{enumerate}
   \item \emph{Inner $\gamma W$ radiative box from derived Plancherel electroweak and two-pion thresholds:} $\Delta_R^V(q) =\allowbreak{} (\alpha(q)/(2\pi))\bigl[3\ln(M_Z(q)/m_p(q)) +\allowbreak{} \ln(M_Z(q)/m_A(q)) +\allowbreak{} 2C_{\mathrm{Born}}^V(q)\bigr]$ with $M_Z(q)/M_W(q) =\allowbreak{} \bigl(2P_3(h)[2]_q^2\bigr)/\bigl(4\cdot 2P_2(h)\bigr)$, $m_A(q) = m_p(q) + 2m_{\pi^\pm}$, and constituent $\mathrm{SU}(6)$ vector Born constant $C_{\mathrm{Born}}^V(q) =\allowbreak{} \tfrac{3}{4}g_A^{(0)}(q)$ \cite{sirlin1978,marciano-sirlin2006}.
@@ -5911,10 +5917,10 @@ Decay & $Q_{\mathrm{exp}}$ (MeV) & $Q$ from binding (MeV) & $\delta$ (\%) \\
 \midrule
 ${}^3\mathrm{H} \to {}^3\mathrm{He}$ & $0.01859202$ & $\approx 0.016818$ & $-9.54$ \\
 ${}^{14}\mathrm{C} \to\allowbreak{} {}^{14}\mathrm{N}$ & $0.1564765$ & $\approx 3.4814$ & $2120$ \\
-${}^{60}\mathrm{Co} \to\allowbreak{} {}^{60}\mathrm{Ni}$ & $2.8228058$ & $\approx 2.7666$ & $-1.99$ \\
-${}^{90}\mathrm{Sr} \to\allowbreak{} {}^{90}\mathrm{Y}$ & $0.5459674$ & $\approx 1.4449$ & $165$ \\
-${}^{137}\mathrm{Cs} \to\allowbreak{} {}^{137}\mathrm{Ba}$ & $1.1756285$ & $\approx 0.90726$ & $-22.8$ \\
-${}^{210}\mathrm{Bi} \to\allowbreak{} {}^{210}\mathrm{Po}$ & $1.1611549$ & $\approx 1.0582$ & $-8.87$ \\
+${}^{60}\mathrm{Co} \to\allowbreak{} {}^{60}\mathrm{Ni}$ & $2.8228058$ & $\approx 2.4781$ & $-12.2$ \\
+${}^{90}\mathrm{Sr} \to\allowbreak{} {}^{90}\mathrm{Y}$ & $0.5459674$ & $\approx 1.2149$ & $123$ \\
+${}^{137}\mathrm{Cs} \to\allowbreak{} {}^{137}\mathrm{Ba}$ & $1.1756285$ & $\approx 0.77026$ & $-34.5$ \\
+${}^{210}\mathrm{Bi} \to\allowbreak{} {}^{210}\mathrm{Po}$ & $1.1611549$ & $\approx 0.98727$ & $-15.0$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -8265,12 +8271,6 @@ Kjeld Beeks, Georgy~A. Kazakov, Fabian Schaden, Ira Morawetz, L.~Toscani
   transition}.
 \newblock {\em Nature Communications}, 16(1):9147, 2025.
 
-\bibitem{behrens-buhring1982}
-Heinrich Behrens and Wolfgang B{\"u}hring.
-\newblock {\em {Electron Radial Wave Functions and Nuclear Beta-decay}}.
-\newblock Number~67 in International Series of Monographs on Physics. Clarendon
-  Press, 1982.
-
 \bibitem{biane1998}
 Philippe Biane.
 \newblock {Representations of symmetric groups and free probability}.
@@ -8769,7 +8769,7 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (13 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (14 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries B}\par\nopagebreak
 \hangindent=1em\hyperref[def:n-v-tower-depth-ninety]{Brane-tower depth from $m_e$ to $v$: the selected value $90$}\dotfill\ref{def:n-v-tower-depth-ninety}, p.\,\pageref{def:n-v-tower-depth-ninety}\,\folioleanhref{QOU.Observations.tower_depth_m_e_to_v_is_ninety}{$\forall$}\par
@@ -8785,6 +8785,8 @@ Every definition in the text, alphabetically (13 entries). Each term links to it
 \hangindent=1em\hyperref[def:muon-lepton-relation]{Lepton relation for the muon mass}\dotfill\ref{def:muon-lepton-relation}, p.\,\pageref{def:muon-lepton-relation}\,\folioleanhref{QOU.MassTheory.MuonRelation.MuonLeptonRelation}{$\forall$}\par
 \par\medskip{\bfseries P}\par\nopagebreak
 \hangindent=1em\hyperref[def:pion-length-scale-maps]{Pion length maps for scattering, polarizabilities and deconfinement}\dotfill\ref{def:pion-length-scale-maps}, p.\,\pageref{def:pion-length-scale-maps}\par
+\par\medskip{\bfseries R}\par\nopagebreak
+\hangindent=1em\hyperref[def:weak-axial-cabibbo-cayley]{Reflection-depleted axial coupling and the Cayley Cabibbo weight (a choice of the model)}\dotfill\ref{def:weak-axial-cabibbo-cayley}, p.\,\pageref{def:weak-axial-cabibbo-cayley}\,\folioleanhref{QOU.StandardModel.WeakAxialAndCabibboCayleyClass}{$\forall$}\par
 \par\medskip{\bfseries S}\par\nopagebreak
 \hangindent=1em\hyperref[def:surface-skin-exchange-quartet-terms]{Symmetry-skin, exchange, damping and surface-quartet terms of the binding energy}\dotfill\ref{def:surface-skin-exchange-quartet-terms}, p.\,\pageref{def:surface-skin-exchange-quartet-terms}\,\folioleanhref{QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.SurfaceSymmetrySkinAndAlphaQuartetPremises}{$\forall$}\par
 \par\medskip{\bfseries T}\par\nopagebreak

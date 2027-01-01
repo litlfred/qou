@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/4efec95681d60f67df6a6a047b616cc089507119}{\texttt{4efec9568}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1687,7 +1687,7 @@ Let each strand of a braid word carry a label $X \boxtimes Y$ in the Deligne pro
 \[
   \mathfrak m_{\mathrm{lab}}(\beta) = F_{\mathrm{colour}}(\beta)\cdot \mathfrak m_{\mathrm{weak}}(\beta),
 \]
-where $\mathfrak m_{\mathrm{weak}}$ is the mass of the closure with its labels $V$ and $F$, both read with the crossing of $V$ (the direction of $F$ against colour is open in \hyperref[def:nuclear-isospin]{nuclear isospin}), a strand labelled $V \otimes V^*$ being read as its $2$-cable ($V^* \cong V$ for $\mathfrak{sl}_2$), and $F_{\mathrm{colour}}$ is the $\mathfrak{sl}_3$ invariant of the quark sub-braid. Given the degree-three volume form $\Lambda^3 W \cong \emptystrand$ of named choice N34 (named choices), $F_{\mathrm{colour}}$ on a hadron is forced onto the one-dimensional colour-singlet channel (retiring former named choice N30 into N34): on three-strand baryons the antisymmetric line is the unique multiplicative colour character, while ribbon balancing on $\Lambda^2 W \cong \overline W$ and $\emptystrand \subset W \otimes \overline W$ forces $\lambda^3 q^4 = -1$, $\theta_W = -q^4\lambda$, and the Hopf meson singlet factor $m = \lambda^4$ satisfying $m^3 q^{16} = 1$ ($m = q^{-16/3}$ for real $q > 0$), with unit crossing weight on every writhe-balanced baryon word.
+where $\mathfrak m_{\mathrm{weak}}$ is the mass of the closure with its labels $V$ and $F$, both read with the crossing of $V$ (the $q$ and the direction of $F$ are those of $V$ by \hyperref[def:nuclear-isospin]{nuclear isospin}), a strand labelled $V \otimes V^*$ being read as its $2$-cable ($V^* \cong V$ for $\mathfrak{sl}_2$), and $F_{\mathrm{colour}}$ is the $\mathfrak{sl}_3$ invariant of the quark sub-braid. Given the degree-three volume form $\Lambda^3 W \cong \emptystrand$ of named choice N34 (named choices), $F_{\mathrm{colour}}$ on a hadron is forced onto the one-dimensional colour-singlet channel (retiring former named choice N30 into N34): on three-strand baryons the antisymmetric line is the unique multiplicative colour character, while ribbon balancing on $\Lambda^2 W \cong \overline W$ and $\emptystrand \subset W \otimes \overline W$ forces $\lambda^3 q^4 = -1$, $\theta_W = -q^4\lambda$, and the Hopf meson singlet factor $m = \lambda^4$ satisfying $m^3 q^{16} = 1$ ($m = q^{-16/3}$ for real $q > 0$), with unit crossing weight on every writhe-balanced baryon word.
 
 This definition stands beside the mass, which is unchanged. Four consequences follow once N34 is granted. On colourless words $F_{\mathrm{colour}} = 1$, so with every second label $V$ the labelled mass equals the mass. The Borromean proton word $(\sigma_0\sigma_1^{-1})^3$ has equal numbers of positive and negative crossings and therefore $F_{\mathrm{colour}} = 1$, leaving $q_0$ unchanged. The Hopf meson has $F_{\mathrm{colour}} \ne 1$ for $q \ne 1$, separating it from the electron, whose closure is the same Hopf link. The $2$-cabled boson words are distinct from the lepton torus links, separating $W$ from the muon and $Z$ from the tau.
 \end{definition}
@@ -1978,7 +1978,7 @@ The heavier quarks are named by weight and generation, as the \hyperref[def:stra
 \begin{definition}[{Flavour weight and nuclear isospin}]
   \label{def:nuclear-isospin}
   \blockannot[drafted]{def:nuclear-isospin}{QOU.StandardModel.Particles.NuclearIsospin.LightQuark}{meqou-standard-model/particles-defined/nuclear-isospin.md}
-  \uses{meqou-foundations:prop:transcription-fibre-rank-two, meqou-foundations:sec:introduction-named-choices}
+  \uses{meqou-foundations:def:coherent-strands, meqou-foundations:prop:transcription-fibre-rank-two, meqou-foundations:sec:introduction-named-choices}
 Let $V$ be the weak doublet, the fundamental module of $U_q(\mathfrak{sl}_2)$ whose weight is the weak isospin $T_3$. Let $F$ be a second copy of the same module, kept distinct from $V$. Every quark strand carries its colour $W$ and $F$, for both handednesses. The \textbf{\defterm{flavour-weight}{flavour weight}} of a quark is its weight $f = \pm\tfrac12$ in $F$: it is $+\tfrac12$ for the up, charm and top quarks and $-\tfrac12$ for the down, strange and bottom quarks. The generation is a separate datum of the strand. With baryon number $B = \tfrac13$, the charge of a quark is
 \[
   Q = f + \frac{B}{2}.
@@ -1988,7 +1988,9 @@ Let $V$ be the weak doublet, the fundamental module of $U_q(\mathfrak{sl}_2)$ wh
 
 \textbf{How it meets weak isospin.} On a left-handed quark a linear isomorphism $\iota \colon V \to F$ keeps the weight, so $f = T_3$. A right-handed quark has $T_3 = 0$ and keeps its $f$. In both cases the charge above is $T_3 + Y$, with $Y$ the \hyperref[sec:sm-og-hypercharge]{weak hypercharge}. When a $W$ boson changes $T_3$ of a left-handed quark by one, $\iota$ changes $f$ by one, and a down-type quark becomes an up-type quark.
 
-\textbf{What is chosen.} That $F$ is a separate label and that its rank is two are the named choice N71 (named choices). The weight is not chosen: it is $f = Q - B/2$ with $Q = T_3 + Y$. A left-handed quark has $Y = B/2$, so there $f = T_3$ and $\iota$ keeps the weight. The map $\iota$ is not assumed to respect crossings, and the direction in which $F$ crosses relative to the colour $W$ is left open.
+\textbf{What is chosen.} That $F$ is a separate label and that its rank is two are the named choice N71 (named choices). The weight is not chosen: it is $f = Q - B/2$ with $Q = T_3 + Y$. A left-handed quark has $Y = B/2$, so there $f = T_3$ and $\iota$ keeps the weight. The map $\iota$ is not assumed to respect crossings.
+
+\textbf{How $F$ crosses.} N71 also says that $F$ is coherent with the colour $W$: both crossings have the same ratio $q^2$. By axiom \textbf{S0} of \hyperref[def:standard-model]{the Standard Model} this is also the ratio of $V$, so $F$ has no $q$ of its own. It settles the direction too. The mirror crossing has the ratio $q^{-2}$, which is different unless $q^4 = 1$. The reason for the choice is the one given for \hyperref[rem:sm-axioms-account]{one $q$ in S0}: a pair of quarks $W \otimes F$ that is antisymmetric as a whole picks up one factor in an exchange exactly when the two ratios agree.
 \end{definition}
 
 \begin{definition}[{Up quark}]
@@ -2192,7 +2194,7 @@ Non-splitness is the confinement condition: no constituent, and no group of cons
 \begin{definition}[{The braids of a charged meson and of a baryon}]
   \label{def:hadron-braids}
   \blockannot[drafted]{def:hadron-braids}{QOU.TransferMatrixLie.vertex_cube_eq_commutator}{meqou-standard-model/particles-defined/hadron-braids.md}
-  \uses{def:hadron, meqou-foundations:def:bodies-by-turns, meqou-foundations:def:held-by-a-force, def:categorical-proton, meqou-foundations:def:braid-depth, prop:photon-vertex-cube-commutator, def:standard-model, def:labelled-mass-trace}
+  \uses{def:hadron, meqou-foundations:def:coherent-strands, meqou-foundations:def:bodies-by-turns, meqou-foundations:def:held-by-a-force, def:categorical-proton, meqou-foundations:def:braid-depth, prop:photon-vertex-cube-commutator, def:standard-model, def:labelled-mass-trace}
 A \hyperref[def:hadron]{hadron} is made of quarks and antiquarks, with one strand for each. Its colour is $W$ for a quark and $W^*$ for an antiquark. The strands are joined by full turns $M$.
 
 \begin{itemize}
@@ -2207,7 +2209,7 @@ The commutator is the difference between making the two turns in one order and i
 
 \textbf{What the turns act on.} A quark strand is $W \boxtimes F$, colour and flavour, and the turns act on the whole of it, as in the \hyperref[def:labelled-mass-trace]{labelled mass}. On the colour singlet $\Lambda^3 W$ every crossing acts by one number, so there the baryon braid is the identity and no force holds the three strands. All that holds a baryon together therefore acts on $F$. The labelled mass reads the crossing of $F$ as that of $V$. On three copies of $F$ the commutator is then the identity on the shape $(3)$, and on the shape $(2,1)$ it has trace $2 - h^4[3]_q$ with $h = q - q^{-1}$. So it acts on a \hyperref[def:categorical-proton]{nucleon}, of shape $(2,1)$, and not on a $\Delta$, of shape $(3)$.
 
-\textbf{What this rests on.} That $F$ is a label of its own, with two states that form a doublet at $q$, is the assumption N71. The braid of the nucleon rests on it: without $F$ the commutator would do nothing in a colour singlet. That $F$ crosses as $V$ does is assumed as well.
+\textbf{What this rests on.} That $F$ is a label of its own, with two states that form a doublet at $q$, is the assumption N71. The braid of the nucleon rests on it: without $F$ the commutator would do nothing in a colour singlet. The same choice says that $F$ is coherent with $W$, and so with $V$: its crossing has the $q$ and the direction of that of $V$. The scale of the crossing plays no role here, since it drops out of a commutator.
 
 \textbf{What is still open.} Nothing here says what holds a $\Delta$ together. A neutral meson has no braid here: the neutral pion is its own antiparticle, and one full turn is not its own mirror.
 
@@ -3731,7 +3733,54 @@ The factor $a$ is there exactly when the state feels the strong force, and $b$ e
 \phantomsection\label{prose:pieces-volume-form}
 \textbf{In general.} $k$ strands close to the vacuum, and the laws are the derivatives of the volume form.
 
-\textbf{Here.} For $V$ the volume form is a pair, and the law is that one $q$-commutator vanishes. For $W$ it is a triple, and the laws are that three $q$-commutators vanish. This is why three quarks are neutral for colour and two quarks are not. A quark and an antiquark are neutral for a different reason, the cap of the antistrand. The volume form also ties the scale to $q$: $r_V^2\, q = 1$ and $r_W^3\, q = 1$ for the standard crossing. So $r_V^{-1}$ is a square root and $r_W^{-1}$ a cube root of the same $q$.
+\textbf{Here.} For $V$ the volume form is a pair, and the law is that one $q$-commutator vanishes. For $W$ it is a triple, and the laws are that three $q$-commutators vanish. This is why three quarks are neutral for colour and two quarks are not. A quark and an antiquark are neutral for a different reason, the cap of the antistrand. The volume form also ties the scale to $q$: $r_V^2\, q = 1$ and $r_W^3\, q = 1$ for the standard crossing. So $r_V^{-1}$ is a square root and $r_W^{-1}$ a cube root of the same $q$. On the charged strands of matter \hyperref[prop:matter-without-roots]{both roots cancel}.
+
+\begin{proposition}[{Matter crossings need no root of $q$}]
+  \label{prop:matter-without-roots}
+  \blockannot[compiled]{prop:matter-without-roots}{QOU.StandardModel.matter_without_roots}{meqou-standard-model/sm-pieces/matter-without-roots.md}
+  \uses{def:standard-model, meqou-foundations:thm:volume-form-root-of-q, meqou-foundations:prop:coherent-strands}
+\emph{Let $V$, $W$ and $L$ be the strands of \hyperref[def:standard-model]{the Standard Model} over a commutative ring, and let $v$ and $w$ be the scales with which $V$ and $W$ cross themselves. Suppose $v^2 q = 1$ and $w^3 q = 1$, as their volume forms give for the standard crossing. So $v^{-1}$ is a square root and $w^{-1}$ a cube root of $q$. Let $L$ cross itself by the unit $\mu$, and let $W_x = W \otimes L^{\otimes x}$ and $V_y = V \otimes L^{\otimes y}$ have the charges $x = -2m$ and $y = 3m$ of axiom S1, for a whole number $m$. Put}
+\[
+  \kappa = w\, v^{-1} \mu^{m^2} .
+\]
+
+\begin{enumerate}
+  \item \emph{The crossing of $W_x$ with itself has the two factors $\kappa^4$ and $-\kappa^4 q^{-2}$. So its scale is $w\,\mu^{x^2} = \kappa^4 q^{-1}$.}
+  \item \emph{The crossing of $V_y$ with itself has the two factors $\kappa^9 q^{-1}$ and $-\kappa^9 q^{-3}$. So its scale is $v\,\mu^{y^2} = \kappa^9 q^{-2}$.}
+  \item \emph{A full turn of $W_x$ around $V_y$ is the number $(q\,\kappa^{-6})^2$.}
+  \item \emph{Take other units $v', w', \mu', q'$ with $v'^2 q' = w'^3 q' = 1$. They give the same two scales exactly when $\kappa' = \kappa$ and $q' = q$.}
+  \item \emph{The two scales are equal exactly when $\kappa^5 = q$, and then both are $\kappa^{-1}$.}
+\end{enumerate}
+
+\textbf{What it says.} The bare strands $V$ and $W$ need a square root and a cube root of $q$. The charged strands do not. Every number in items 1 to 3 is a monomial in $q$ and $\kappa$. A \hyperref[prop:sm-constituents-complete]{generation} is made of exterior powers of $W_x$ and $V_y$, so for crossings of matter with matter it is enough that $q$ and $\kappa$ are units. By item 4 these two numbers are also all that the two scales know. Another choice of the roots can be undone by another choice of $\mu$, as long as $\kappa$ stays the same.
+
+\textbf{Where S0 and S1 enter.} One $q$ for $V$ and $W$ is the coherence in axiom \textbf{S0}. The charges $-2m$ and $3m$ are those of \textbf{S1}. The line can absorb a sixth root of unity because these charges are $\pm 2$ and $3$ modulo $6$ when $m$ is prime to $6$. That is a weaker condition than S1. For example $(x, y) = (2, 3)$ satisfies it, and $3x + 2y = 12$ is not zero.
+
+\textbf{One scale.} Item 5 is not a consequence of the axioms. It is the one-scale part of the one-channel premise for the weak mixing angle, written as one equation.
+\end{proposition}
+
+\begin{proof}[{Proof that matter crossings need no root of $q$}]
+  \label{prf:matter-without-roots}
+  \blockannot[drafted]{prf:matter-without-roots}{}{meqou-standard-model/sm-pieces/matter-without-roots-proof.md}
+  \uses{prop:matter-without-roots, meqou-foundations:prop:coherent-strands}
+The line does not see $V$ or $W$, so it only multiplies each crossing by a number. The two volume forms and the charges then make the roots of $q$ cancel.
+
+\textbf{The line multiplies.} $L^{\otimes x}$ crosses itself by $\mu^{x^2}$, because each of its $x$ strands crosses each of the other $x$ strands. For negative $x$ use the dual line. To cross two copies of $W_x$, first slide the two lines to one side. They pass through $W$ without effect, so what is left is the crossing of $W$ with itself next to the crossing of the two lines. This is $\mu^{x^2}$ times the crossing of $W$. The crossing of $W$ has the factors $w q$ and $-w q^{-1}$. So that of $W_x$ has the factors $w \mu^{x^2} q$ and $-w\mu^{x^2} q^{-1}$. In the same way that of $V_y$ has the factors $v \mu^{y^2} q$ and $-v\mu^{y^2} q^{-1}$.
+
+\textbf{The roots cancel.} From $v^2 q = 1 = w^3 q$ we get $w^3 = v^2 = q^{-1}$. Write $u = \mu^{m^2}$, so that $\mu^{x^2} = u^4$, $\mu^{y^2} = u^9$ and $\mu^{xy} = u^{-6}$. Then
+\[
+  \kappa^4 = w^4 v^{-4} u^4 = w\, q^{-1} q^{2}\, u^4 = q\, w u^4, \qquad
+  \kappa^9 = w^9 v^{-9} u^9 = q^{-3} q^{5}\, v\, u^9 = q^2\, v u^9, \qquad
+  \kappa^6 = w^6 v^{-6} u^6 = q^{-2} q^{3} u^6 = q\, u^6 .
+\]
+The first two equations give the scales in items 1 and 2. With the factors above they give the two items. The charges matter here. The exponent $4$ is $1$ modulo $3$ and even, so one $w$ is left over and no $v$. The exponent $9$ is odd and divisible by $3$, so one $v$ is left over and no $w$. This is what the two scales need. The exponent $6$ is divisible by both $2$ and $3$, so no root is left.
+
+\textbf{Item 3.} $V$ and $W$ do not see each other. Indeed two independent strands go around each other by a number $r$. Slide $V$ around the volume form of $W$, which ends on the unit object. This gives $r^3 = 1$. Slide $W$ around the volume form of $V$. This gives $r^2 = 1$, so $r = 1$. Hence in a full turn of $W_x$ around $V_y$ only the two lines count. They give $\mu^{2xy} =\allowbreak{} (u^{-6})^2 =\allowbreak{} (q\,\kappa^{-6})^2$.
+
+\textbf{Item 4.} Let $s_W = \kappa^4 q^{-1}$ and $s_V = \kappa^9 q^{-2}$ be the two scales. Then $s_V\, s_W^{-2} = \kappa$, and $\kappa^4 s_W^{-1} = q$. So the two scales give back $\kappa$ and $q$, and conversely they depend on nothing else.
+
+\textbf{Item 5.} $s_V\, s_W^{-1} = \kappa^5 q^{-1}$, which is $1$ exactly when $\kappa^5 = q$. In that case $s_W =\allowbreak{} \kappa^4 \kappa^{-5} =\allowbreak{} \kappa^{-1}$.
+\end{proof}
 
 \section{Phase and force}
 \label{sec:pieces-phase-force}
@@ -4791,7 +4840,7 @@ The hadron algebra treats one composite at a time. To speak of atoms and of a pa
 
 The \hyperref[def:atomic-braid]{atomic braid} $\mathcal{A}(Z, N) \in H_{A+Z}(q)$ assembles $Z$ protons, $N$ neutrons and $Z$ electrons on $A + Z$ strands, with one crossing generator for each pair of constituents. Its proton–neutron entry has no fixed sign, and \hyperref[lem:pn-crossing-trace-average]{the trace-average lemma} justifies the weight it receives: the mixed element $\tfrac{1}{2}(\sigma_k +\allowbreak{} \sigma_k^{-1})$ has, under every linear functional, the average of the values of the two signed crossings. The section then fixes the generators of the spectrum. \hyperref[def:knot-particle-generation]{Knot-particle generation} takes the coprime \refterm{torus-knot-generators}{torus knots} $T_{m,n}$ in a bounded range as generators, and the two \hyperref[def:linking-operations]{linking operations}, Hopf linking on the exceptional divisor and colour-tube threading, build composites from them. These are definitions; the section does not prove that the generators exhaust the composites. Under the Hecke skein relation $\sigma_i -\allowbreak{} \sigma_i^{-1} =\allowbreak{} (q -\allowbreak{} q^{-1})\mathbf{1}$ a composite word expands as a linear combination, so a particle word can have several torus-knot terms. The closing table lists the generators with their Seifert genera, crossing counts and generation labels.
 
-Two further blocks use the generators. \hyperref[rem:knot-operator-energy-consumers]{A remark} records how the nucleons select stabiliser channels by minimising the knot-operator energy of Volume I, and \hyperref[conj:orbital-fourier-decomposition]{the orbital Fourier conjecture} proposes that the quantum numbers $(n, \ell, m, s)$ come from Fourier modes of sections of the normal bundle of the trefoil in $\Sigma_4$.
+Two further blocks use the generators. \hyperref[rem:knot-operator-energy-consumers]{A remark} records how the nucleons select stabiliser channels by minimising the knot-operator energy of Volume I, and \hyperref[prop:circle-modes-miss-atomic-shells]{a mode count} proves that Fourier modes along a knot or a link do not give the $2n^2$ states of an atomic shell for $n \ge 2$.
 
 \begin{definition}[{Atomic braid $H_{A+Z}(q)$}]
   \label{def:atomic-braid}
@@ -4903,55 +4952,39 @@ $T_{3,5}$ & $10_{124}$ & $4$ & $10$ & Weak force ($\beta$-decay) \\
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:knot-operator-energy-consumers}\begin{conjecture}[{Quantum numbers from Fourier decomposition of normal-bundle sections}]
-  \label{conj:orbital-fourier-decomposition}
-  \blockannot[spec]{conj:orbital-fourier-decomposition}{QOU.Core.orbital_fourier_decomposition}{meqou-standard-model/knots-particles-confinement/orbital-fourier-decomposition.md}
-Let $M = T^1\Sigma_4$ be the unit tangent bundle of Bring's surface, an orientable closed 3-manifold that fibres over $\Sigma_4$ with circle fibres. Let $\varrho: S^1 \hookrightarrow M$ be a knot that lies in an embedded 3-ball $B \subset M$ and is the trefoil $T_{2,3}$ in $B \cong D^3$. Its normal bundle $N = N_{\varrho/M}$ has rank two, and it is trivial because $M$ is orientable; fix a framing, that is, a trivialisation by an orthonormal frame $\hat n_1, \hat n_2$. The four quantum numbers $(n, \ell, m, s)$ arise from the Fourier decomposition of sections $\sigma \in \Gamma(N)$.
+\phantomsection\label{rem:knot-operator-energy-consumers}\begin{proposition}[{Fourier modes along a knot do not count the shells of an atom}]
+  \label{prop:circle-modes-miss-atomic-shells}
+  \blockannot[compiled]{prop:circle-modes-miss-atomic-shells}{MathlibExt.CircleModeCount.circle_modes_miss_shells}{meqou-standard-model/knots-particles-confinement/circle-modes-miss-atomic-shells.md}
+  \uses{thm:two-component-seifert-orbital-and-spin-stats}
+Let $K$ be a knot or a link with $c$ components in an oriented $3$-manifold, and let $E$ be a real vector bundle of rank $r \ge 1$ over $K$ with a trivialisation. The normal bundle of $K$, with a framing, is the case $r = 2$. Parametrise each component by $\theta \in [0, 2\pi)$. In the trivialisation a section of $E$ consists of $cr$ real functions of $\theta$. We say that it has frequencies in a set $S$ of non-negative integers if these functions are combinations of $\cos \ell\theta$ and $\sin \ell\theta$ with $\ell \in S$.
 
-At each point of the trefoil, $N_p \cong \mathbb{R}^2$ through the frame. Let $\varTheta \in [0, 2\pi)$ parametrise the trefoil. A section decomposes into orthogonal modes:
+\emph{Let $n \ge 1$ and $\ell \ge 1$.}
+
+\begin{enumerate}
+  \item \emph{The sections with frequencies $0, 1, \dots, n-1$ form a space of dimension $cr\,(2n-1)$.}
+  \item \emph{For $n \ge 2$ this dimension is neither $n^2$ nor $2n^2$, for any $c$ and $r$.}
+  \item \emph{The sections of the single frequency $\ell$ form a space of dimension $2cr$. This number is even, so it is not $2\ell + 1$.}
+\end{enumerate}
+
+\textbf{What this says about orbitals.} The shell $n$ of a hydrogen atom has $n^2$ orbitals, or $2n^2$ states with spin, and its subshell $\ell$ has $2\ell+1$ orbitals. By the proposition, Fourier modes along a knot or a link do not produce these numbers, whichever knot, framing or number of components is chosen. The number of modes grows linearly in $n$, because the curve has dimension one, and the shells grow quadratically. For the normal bundle of a knot the first $n$ frequencies give $4n-2$ modes, which equals $2n^2$ only for $n = 1$.
+
+The numbers $2\ell+1$ and $n^2$ do occur in \hyperref[thm:two-component-seifert-orbital-and-spin-stats]{the orbital theorem for the electron braid}, as first Betti numbers of Seifert surfaces and their sum.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) that Fourier modes along a knot do not count the shells of an atom}]
+  \label{prf:circle-modes-miss-atomic-shells}
+  \blockannot[drafted]{prf:circle-modes-miss-atomic-shells}{MathlibExt.CircleModeCount.circle_modes_miss_shells}{meqou-standard-model/knots-particles-confinement/circle-modes-miss-atomic-shells-proof.md}
+  \uses{prop:circle-modes-miss-atomic-shells}
+The idea is to count exponentials instead of sines and cosines, and then to see that $2n-1$ has no common factor with $n$ or with $2$.
+
+\textbf{Items 1 and 3.} Dimensions do not change when we pass from real to complex coefficients. Over $\mathbb{C}$ the functions $\cos\ell\theta$ and $\sin\ell\theta$ with $\ell \ge 1$ span the same space as $z^{\ell}$ and $z^{-\ell}$, where $z = e^{i\theta}$, and $\ell = 0$ gives the constant $1$. So one function with frequencies below $n$ is a combination of the powers $z^k$ with $\vert k\vert  < n$. There are $2n-1$ of these powers and they are linearly independent. A section has $cr$ component functions, which can be chosen freely, so the dimension is $cr\,(2n-1)$. A single frequency $\ell \ge 1$ has the two powers $z^{\ell}$ and $z^{-\ell}$, which gives $2cr$.
+
+\textbf{Item 2.} Suppose that $cr\,(2n-1)$ equals $n^2$ or $2n^2$. Then $2n-1$ divides $2n^2$, and so it divides $4n^2$. But
 \[
-  \sigma(\varTheta)
-  = \sum_{\ell=0}^{\infty} \bigl(a_\ell \cos(\ell\varTheta) + b_\ell \sin(\ell\varTheta)\bigr) \hat{n}_1(\varTheta) +
-  \sum_{\ell=0}^{\infty} \bigl(c_\ell \cos(\ell\varTheta) + d_\ell \sin(\ell\varTheta)\bigr) \hat{n}_2(\varTheta)
+  4n^2 = (2n-1)(2n+1) + 1 ,
 \]
-where $\hat{n}_1, \hat{n}_2$ is the chosen frame of $N$.
-
-\textbf{(1) Principal quantum number $n$.}
-The total twist $k = 2(n-1)$ constrains the total energy $E_n = -E_{\mathrm{ion}}/n^2$. The twist equates to the $L^2$ norm-squared of $\sigma$. At fixed $k$, only finitely many Fourier modes can be nonzero.
-
-\textbf{(2) Angular momentum quantum number $\ell$.}
-The $\ell$-th Fourier mode acts as a resonance frequency of the trefoil's transverse vibration, carrying eigenvalue $\lambda_\ell =\allowbreak{} [\ell]_q [\ell +\allowbreak{} 1]_q$ under the $q$-Laplacian. The $q$-deformation shifts the eigenvalues by order $\alpha^2$, producing fine-structure splitting between sub-shells at the same $n$.
-
-\textbf{(3) Magnetic quantum number $m$.}
-The $\mathrm{SO}(3)$ rotation group acts on $\mathbb{R}^3$ and the normal-bundle sections. Mode-$\ell$ sections transform as the irreducible representation $V_\ell$ of $\mathrm{SO}(3)$. The magnetic quantum number $m = -\ell, \ldots, +\ell$ labels the weight spaces relative to the Reeb axis.
-
-\textbf{(4) Spin quantum number $s$.}
-The fiber adjoint involution acts on the normal bundle by exchanging the two orientations of the Hopf link between \refterm{electron-knot}{electron} and \refterm{categorical-proton}{proton}. This involution $\sigma \mapsto -\sigma$ splits each orbital $(n, \ell, m)$ into two eigenspaces ($s = \pm 1/2$), doubling the orbital count to $2n^2$ states per shell.
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{c>{\raggedright\arraybackslash}p{0.411\linewidth}>{\raggedright\arraybackslash}p{0.258\linewidth}}
-\toprule
-Quantum number & Fourier origin & Representation \\
-\midrule
-$n$ & Total framing twist $k = 2(n-1)$ & Energy shell \\
-$\ell$ & Fourier mode on $S^1$ & $\mathrm{SO}(3)$ irreducible $V_\ell$ \\
-$m$ & Weight in $V_\ell$ (Reeb projection) & Spherical harmonic $Y_\ell^m$ \\
-$s$ & Fiber adjoint involution eigenvalue & Spin $\pm 1/2$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\textbf{What holds in this setting.} The decomposition displayed above is well defined: the frame identifies $\Gamma(N)$ with pairs of functions on the circle, and $\{\cos \ell\varTheta, \sin \ell\varTheta\}$ is an orthogonal basis of each. Items (1)--(4) are claims about this decomposition, and as stated they do not follow from it.
-
-\begin{itemize}
-  \item \emph{(1)} The framing twist is an integer attached to the frame, while $\lVert \sigma \rVert_{L^2}^2$ is a non-negative real number attached to a section, so "the twist equals the $L^2$ norm squared" needs a map from sections to framings that is not given.
-  \item \emph{(2)} Mode $\ell \ge 1$ contributes four real dimensions, two per normal direction, and mode $\ell = 0$ contributes two. That is not the $2\ell + 1$ of the table.
-  \item \emph{(3)} The isometries of $M$ (with the Sasaki metric) that come from Bring's surface are the rotation of the fibre circles, an $\mathrm{SO}(2)$, and the lifts of the finite isometry group of $\Sigma_4$. As $M =\allowbreak{} \Gamma\backslash\mathrm{PSL}(2,\mathbb{R})$ it also carries the geodesic and horocycle flows, which are not isometries. None of these fixes $\varrho$, and none is an $\mathrm{SO}(3)$ action. An $\mathrm{SO}(3)$ action on $\Gamma(N)$ under which mode $\ell$ is the irreducible $V_\ell$ has to be defined separately.
-  \item \emph{(4)} The involution $\sigma \mapsto -\sigma$ is $-\mathrm{id}$ on $\Gamma(N)$, which has the single eigenvalue $-1$; it does not split an orbital into two eigenspaces.
-\end{itemize}
-
-\textbf{Scope relative to the two-component electron closure.} This Fourier parametrisation uses a single-circle embedding $\varrho \colon S^1 \hookrightarrow M$ corresponding to the alternative trefoil model $T_{2,3}$. For the primary three-strand electron braid $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the two-component positive Hopf link $T(2,2)$, a coupled two-component Fourier decomposition reproducing the $(n, \ell, m, s)$ shell multiplicities remains open.
-\end{conjecture}
+so $2n-1$ divides $1$. Hence $2n - 1 = 1$ and $n = 1$.
+\end{proof}
 
 \subsection{Prime-Knot Particle Dictionary and Schur–Weyl Correspondence}
 \label{sec:knot-particle-dictionary-correspondence}
@@ -38014,7 +38047,7 @@ With two-nucleon and few-body binding in place, this section moves to the whole 
 
 The global criterion comes first. The \hyperref[def:demand-profile]{demand profile} of a derived atom collects the negative coefficients of its normal form, and \hyperref[prop:demand-stability]{the demand-stability proposition} proves that a normal form is shell-closed exactly when its demand is empty, with $\beta$-stability and double magicity defined through demand and trace. Remarks read this for nucleon normal forms, describe \hyperref[rem:nuclear-operator-regimes]{three operator regimes} found in the linear-programming computations (shell filling, closure, open shell) with their physical reading and prior art, and pose, as \hyperref[rem:periodic-table-demand]{a conjecture}, that the valley of stability minimises demand.
 
-The remaining results supply shell structure and shape. \hyperref[prop:framing-spin-orbit-belt-scale]{The ribbon spin–orbit proposition} derives the $2\ell + 1$ spin–orbit ratio from Jones–Wenzl twists (the scalars by which a full twist acts on the symmetric strands), and \hyperref[prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb]{the magic-shell proposition} adds the closure potential, mirror placement and a single-Yukawa Coulomb term; the identification of their energy carriers is \hyperref[conj:framing-spin-orbit-and-yukawa-mirror-coulomb]{conjectural}. \hyperref[thm:yukawa-resolvent-formfactor-a3-coulomb-shape]{The Yukawa-resolvent theorem} gives the form-factor hierarchy behind the $A = 3$ Coulomb shape, and \hyperref[thm:nilsson-deformed-shell-and-oddodd-pairing]{the Nilsson theorem} the deformed-shell gain, odd–odd pairing and the trans-magic cliff. Two closing propositions compute quadrupole shape factors of a deformed drop and the stiffness of the face-centred cubic surface. Each theorem is paired with a comparison against tabulated nuclear data.
+The remaining results supply shell structure and shape. \hyperref[prop:framing-spin-orbit-belt-scale]{The ribbon spin–orbit proposition} derives the $2\ell + 1$ spin–orbit ratio from Jones–Wenzl twists (the scalars by which a full twist acts on the symmetric strands), and \hyperref[prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb]{the magic-shell proposition} adds the closure potential, mirror placement and a single-Yukawa Coulomb term; the identification of their energy carriers is \hyperref[def:framing-spin-orbit-and-yukawa-mirror-coulomb]{a choice of the model}. \hyperref[thm:yukawa-resolvent-formfactor-a3-coulomb-shape]{The Yukawa-resolvent theorem} gives the form-factor hierarchy behind the $A = 3$ Coulomb shape, and \hyperref[thm:nilsson-deformed-shell-and-oddodd-pairing]{the Nilsson theorem} the deformed-shell gain, odd–odd pairing and the trans-magic cliff. Two closing propositions compute quadrupole shape factors of a deformed drop and the stiffness of the face-centred cubic surface. Each theorem is paired with a comparison against tabulated nuclear data.
 
 \begin{definition}[{Demand profile of a derived atom}]
   \label{def:demand-profile}
@@ -38269,10 +38302,12 @@ $\operatorname{tr}(P_{-m} X) =\allowbreak{} \operatorname{tr}(Y P_m Y^{-1} X) =\
 No step divides by anything but $q$, and no step uses semisimplicity, so the identity holds for every unit $q$ of every commutative ring.
 \end{proof}
 
-\begin{conjecture}[{Conditional identification of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential}]
-  \label{conj:framing-spin-orbit-and-yukawa-mirror-coulomb}
-  \blockannot[drafted]{conj:framing-spin-orbit-and-yukawa-mirror-coulomb}{QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.FramingSpinOrbitAndYukawaMirrorCoulombClass}{meqou-standard-model/nuclear-interactions/framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture.md}
+\begin{definition}[{The model's choice of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential}]
+  \label{def:framing-spin-orbit-and-yukawa-mirror-coulomb}
+  \blockannot[drafted]{def:framing-spin-orbit-and-yukawa-mirror-coulomb}{QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.FramingSpinOrbitAndYukawaMirrorCoulombClass}{meqou-standard-model/nuclear-interactions/framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture.md}
   \uses{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb, conj:strong-charge-symmetric, def:site-packed-charge}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 In the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex at pion Compton range $\bar\lambda_\pi = \hbar c / m_\pi$ and nucleon rest-mass scale $m_N$:
 
 \begin{enumerate}
@@ -38280,8 +38315,8 @@ In the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex at pion Compto
   \item \emph{Charge-symmetric strong placement and single-Yukawa site Coulomb.} The strong binding functional obeys strong charge symmetry via $\min(Z, N_n)$ core placement, and the $T = \tfrac{1}{2}$ mirror-displacement Coulomb energy on packed $\Lambda_{\mathrm{FCC}}$ sites at spacing $d = \tfrac{3}{2}\bar\lambda_\pi$ reads the single-folded Yukawa potential $V_{\mathrm{Y1}}(r_{ij}) =\allowbreak{} \alpha_{\mathrm{EM}}\hbar c\,(1 -\allowbreak{} e^{-\mu r_{ij}}) / r_{ij}$ of range $a = \bar\lambda_\pi / 2$ ($\mu = 1 / a = 2 / \bar\lambda_\pi$) [@mayer1949; @haxel-jensen-suess1949; @nolen-schiffer1969].
 \end{enumerate}
 
-The Landé multiplet trace cancellation, universal closed-oscillator-shell zero drift, magic-closure values, mirror strong-part cancellation, screening identities $\mu\bar\lambda_\pi = 2$ and $\mu d = 3$, and single-versus-double Yukawa ordering are proved in \hyperref[prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb]{the pre-fibre framing spin--orbit and single-Yukawa mirror-Coulomb proposition}; the paired hypothesis remains conditional and unproved.
-\end{conjecture}
+The Landé multiplet trace cancellation, universal closed-oscillator-shell zero drift, magic-closure values, mirror strong-part cancellation, screening identities $\mu\bar\lambda_\pi = 2$ and $\mu d = 3$, and single-versus-double Yukawa ordering are proved in \hyperref[prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb]{the pre-fibre framing spin--orbit and single-Yukawa mirror-Coulomb proposition}; the pairing of these carriers with the physical scales is a choice of the model.
+\end{definition}
 
 \begin{theorem}[{Discrete graph-Laplacian $k$-pole Yukawa resolvent form-factor hierarchy, exact lattice second-moment invariance, minimal cusp-free $k = 3$ origin regularity, and rational-square Wallis Coulomb shape descent}]
   \label{thm:yukawa-resolvent-formfactor-a3-coulomb-shape}
@@ -39052,10 +39087,12 @@ Nor does the vacuum-ring trace supply the three pairs. A bond that joins a nucle
 Nor does the placement give a simplex weight. A bond is used when both of its ends hold a pair on it. Under any joint placement, that joint weight lies between $\max(0, c_u + c_v - 1)$ and $\min(c_u, c_v)$. These are the Fréchet–Hoeffding bounds. The geometric mean $\sqrt{c_u c_v}$ of two unequal shares lies strictly above $\min(c_u, c_v)$, so it is not the weight of any joint placement. Two rules do fit. The first is the largest value, $\min(c_u, c_v)$, and it is reached for every pair of end placements. To reach it, couple the two ends so that the end with the smaller share occupies the bond only when the other end does. Concretely, with $c_u \le c_v$, weight a pair of placements by the product of their weights times $1 - c_u$ when both ends occupy the bond, $0$ when only $u$ does, $c_v - c_u$ when only $v$ does, and $c_v$ when neither does. This joint weight has the two given placements as its marginals, up to the common factor $c_v(1 - c_u)$, and both ends occupy the bond with weight exactly $c_u$. The second rule is the product $c_u c_v$ of independent ends. Which joint placement the strand dynamics selects is open.
 \end{conjecture}
 
-\begin{conjecture}[{Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing}]
-  \label{conj:star-homogenized-one-cell-kinetic-binding}
-  \blockannot[drafted]{conj:star-homogenized-one-cell-kinetic-binding}{}{meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md}
+\begin{definition}[{Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing}]
+  \label{def:star-homogenized-one-cell-kinetic-binding}
+  \blockannot[compiled]{def:star-homogenized-one-cell-kinetic-binding}{QOU.StarHomogenizedOneCellKineticBinding}{meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md}
   \uses{thm:equatorial-polar-kinetic-and-simplicial-hodge, def:one-cell-edge-share-rule, conj:three-strand-port-cap, def:linear-spectral-measure}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial complex $K_{3\mathrm{D}}(A)$ of mass number $A = Z + N_n$ [@wigner1937], partition the proton-preferred and neutron-preferred parity sublattices into Euclidean radial stars $S_1, S_2, \dots, S_m$ ordered by squared distance $\|\mathbf{x} - \mathbf{c}\|^2$ about a cluster symmetry centre $\mathbf{c} \in \{(0, 0, 0),\,(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})\}$ (either the $O_h$-symmetric lattice-vertex origin $r^2 = x^2 + y^2 + z^2$ or the $T_d$-symmetric barycentre $4\|\mathbf{x} -\allowbreak{} \mathbf{c}\|^2 =\allowbreak{} (2x -\allowbreak{} 1)^2 +\allowbreak{} (2y -\allowbreak{} 1)^2 +\allowbreak{} (2z -\allowbreak{} 1)^2$ of the central $K_4$ cell), and assign to the minority species $z_{\mathrm{lab}} = \min(Z, N_n)$ unit occupancy on every filled inner star and uniform fractional occupancy $f_s =\allowbreak{} (z_{\mathrm{lab}} -\allowbreak{} Z_{\mathrm{core}}) / \lvert S_s \rvert \in [0, 1]$ across the single partially filled valence star $S_s$. Combining the resulting valence-homogenized \hyperref[def:one-cell-edge-share-rule]{one-cell edge share} strong energy $E_{\mathrm{strong}}^{\star}(Z, N_n)$ ($z_0 = q_0^3 / (q_0^2 + 1)$ on edges in at most one tetrahedron, $\tfrac{1}{2}$ on interior multi-cell edges, and \hyperref[conj:three-strand-port-cap]{three-strand port-capped} $2$-faces, $q$-tetrahedra, and $2$-vertex hinges under \hyperref[def:linear-spectral-measure]{the linear spectral measure}) with the bare pion-sphere Fermi kinetic symmetry energy $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)\,(N_n -\allowbreak{} Z)^2 / A$ of \hyperref[thm:equatorial-polar-kinetic-and-simplicial-hodge]{the equatorial polar kinetic and simplicial Hodge theorem} [@danielewicz-lee2009], the $2p + 2n$ tetrahedral Kramers singlet pairing step $(1 -\allowbreak{} u_{Z, N_n})\,\tfrac{3}{2} w_{\mathrm{tet}} / \sqrt{A}$ ($u_{Z, N_n} =\allowbreak{} (Z \bmod 2) +\allowbreak{} (N_n \bmod 2) \in \{0, 1, 2\}$), and the electrostatic Coulomb energy $E_C(Z, A)$ defines a single parameter-free total nuclear binding functional
 \[
   B^{\star}(Z, N_n)
@@ -39065,7 +39102,7 @@ On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial c
     - E_C(Z, A)
 \]
 whose self-consistent isobaric difference $Q_{\beta^-}(Z, N_n) =\allowbreak{} Q_{\beta^-}(n) +\allowbreak{} B^{\star}(Z +\allowbreak{} 1, N_n -\allowbreak{} 1) -\allowbreak{} B^{\star}(Z, N_n)$ governs composite $\beta^-$ decay without single-site placement step discontinuities or fitted parameters.
-\end{conjecture}
+\end{definition}
 
 \begin{definition}[{One-cell-edge share rule}]
   \label{def:one-cell-edge-share-rule}
@@ -39076,7 +39113,7 @@ Let an edge of the tetrahedral complex lie in $t_e$ completed tetrahedra, and le
 $s \;=\allowbreak{}\; \begin{cases} z, & t_e \le 1,\\[2pt] \tfrac12, & t_e \ge 2,\end{cases}$
 of its pair weight.
 
-The two values agree at $q = 1$, where $z = \tfrac12$, so the rule is constant in the classical limit and the jump $z -\allowbreak{} \tfrac12 =\allowbreak{} (q-\allowbreak{}1)(2q^2+\allowbreak{}q+\allowbreak{}1)/\bigl(2(q^2+\allowbreak{}1)\bigr)$ is a pure $q$-effect. The jump from the bulk value to $z$ at one cell is a count-based choice. On a single tetrahedron it is \hyperref[prop:edge-share-closed-tetrahedron]{not compatible with the trace of the closed quartet} unless $q = 1$. On the 2548 AME2020 \cite{ame2020} nuclei with positive binding it lowers the weighted binding error of the production complex from $4.56\%$ to $2.14\%$ (mean $6.11\%$ to $3.25\%$) and the ${}^4\mathrm{He}$ error from $-28.7\%$ to $-23.7\%$.
+The two values agree at $q = 1$, where $z = \tfrac12$, so the rule is constant in the classical limit and the jump $z -\allowbreak{} \tfrac12 =\allowbreak{} (q-\allowbreak{}1)(2q^2+\allowbreak{}q+\allowbreak{}1)/\bigl(2(q^2+\allowbreak{}1)\bigr)$ is a pure $q$-effect. The jump from the bulk value to $z$ at one cell is a count-based choice. On a single tetrahedron it is \hyperref[prop:edge-share-closed-tetrahedron]{not compatible with the trace of the closed quartet} unless $q = 1$. On 2542 AME2020 \cite{ame2020} nuclei it lowers the weighted binding error of the production complex from $4.75\%$ to $2.23\%$ (mean $6.52\%$ to $3.22\%$) and the ${}^4\mathrm{He}$ error from $-28.7\%$ to $-23.7\%$.
 \end{definition}
 
 \begin{proposition}[{The trace of the closed tetrahedron forces the edge share one half}]
@@ -39214,7 +39251,7 @@ The packing value $c_{\mathrm{fcc}}$ and the range $\bar\lambda_\pi/2$ are both 
 
 \textbf{Consequence.} With $Q_\beta = (m_n - m_p) - m_e$, the β-decay $Q$-value follows from the masses alone: $Q_\beta =\allowbreak{} \vert \varepsilon\vert \,\Lambda -\allowbreak{} m_e$. A weak-vertex amplitude does not enter $Q_\beta$; it governs the decay rate.
 
-\textbf{Why it is a choice.} The functional is a difference of masses, so reading it as $m_n - m_p$ (reading R2) is natural, but the scale is posited, not derived. It is not a free unit: once $\mathrm{Cal}_e$ is fixed no unit of scale is left (\hyperref[prop:no-free-scale]{no free scale}), so $\Lambda$ is $m_e c^2$ times a pure number depending on $q$. What is chosen is that number: the U-1 class unit with the tower factor. The accuracy rows that rest on this definition are Selected.
+\textbf{Why it is a choice.} The functional is a difference of masses, so reading it as $m_n - m_p$ (reading R2) is natural, but the scale is posited, not derived. It is not a free unit: once $\mathrm{Cal}_e$ is fixed no unit of scale is left (\hyperref[prop:no-free-scale]{no free scale}), so $\Lambda$ is $m_e c^2$ times a pure number depending on $q$. What is chosen is that number: the U-1 class unit with the tower factor. That number rests on one reading. Premise H, taken literally, compares the electron through its whole class mass $[4]/q^3$; with N it would fix the split itself, at a different value, and it \hyperref[prop:decay-scale-channel-wise]{contradicts this unit}. The unit compares the split, which is first order in $q - q^{-1}$, with the electron's first-order rewrite channel $m_{\mathrm{rw}}$ instead: H read channel-wise. That reading is the choice; given it, the count $[2]^2$ and the tower factor follow from rules already in the model. The accuracy rows that rest on this definition are Selected.
 
 \textbf{A factor the scale must carry.} Moving the pivot $K$ past the lowering operator gives $KFK^{-1} = q^{-2}F$, and the quantum trace of $K^{\otimes 3}$ on $V^{\otimes 3}$ is $[2]^3$, not $2^3$. A decay functional evaluated with the pivotal trace and normalised classically therefore carries the factor $q^{-2}([2]/2)^3$, so "scaled by $\Lambda$ and by no other factor" holds only once that factor is either inside the decay functional or named in the scale.
 
@@ -39237,25 +39274,75 @@ The two readings put the same quantity $\vert \varepsilon\vert \,\Lambda$ in two
 So one scale can carry at most one of the two readings, as long as the electron has mass. The definition takes R2; R1 is kept only as a labelled backup. Nothing about the value of $\Lambda$ or of $\varepsilon$ is used: the conflict is in the bookkeeping, not in the numbers.
 \end{proof}
 
-\begin{conjecture}[{Like-pair pairing from the isospin-triplet interface}]
-  \label{conj:t1-interface-pairing}
-  \blockannot[drafted]{conj:t1-interface-pairing}{QOU.Nuclear.T1InterfacePairing.PairBonus}{meqou-standard-model/nuclear-interactions/t1-interface-pairing.md}
-  \uses{prop:isospin-singlet-binds-more, def:decay-energy-scale, conj:pauli-ladder-fermi-spacing}
-Each completed like pair (two protons or two neutrons coupled to $J = 0$) forms one isospin-triplet two-nucleon interface and adds one pair bonus $P$, the same in every nucleus. The binding missing from the nuclear bond network then includes
+\begin{proposition}[{The decay scale compares the split with the electron's rewrite channel, not its whole mass}]
+  \label{prop:decay-scale-channel-wise}
+  \blockannot[drafted]{prop:decay-scale-channel-wise}{QOU.Nuclear.DecayScaleLiteralH.c3_contradicts_literal_H}{meqou-standard-model/nuclear-interactions/decay-scale-channel-wise.md}
+  \uses{def:decay-energy-scale, def:mass-identity}
+Let $q$ and $q^{-1}$ be elements of a commutative ring with a compatible linear order, with $q\,q^{-1} = 1$ and $q > 0$. Suppose:
+
+\begin{itemize}
+  \item (H, literal) a ratio of two physical masses is the ratio of their class masses, so that $(m_n -\allowbreak{} m_p)\,\mathfrak m_e =\allowbreak{} m_e\,(\mathfrak m_n -\allowbreak{} \mathfrak m_p)$;
+  \item (N) the nucleon class masses differ by the tower-dressed decay functional, $\mathfrak m_n -\allowbreak{} \mathfrak m_p =\allowbreak{} \kappa\,T\,\varepsilon$;
+  \item the electron enters with its whole class mass, $\mathfrak m_e = \kappa\,[4]\,q^{-3}$ (\hyperref[def:mass-identity]{mass identity});
+  \item the split is $m_n - m_p = \varepsilon\,\Lambda$ with the unit of the \hyperref[def:decay-energy-scale]{decay energy scale}, $\Lambda\,m_{\mathrm{rw}} =\allowbreak{} m_e\,[2]^2\,T$, where $m_{\mathrm{rw}} =\allowbreak{} [2](q -\allowbreak{} q^{-1})\,q^{-2}$ is the electron's rewrite channel.
+\end{itemize}
+
+If $m_e$, $T$, $\varepsilon$ and $\kappa$ are nonzero, these cannot all hold. So the decay scale uses premise H \emph{channel-wise}: a mass difference that is first order in $q - q^{-1}$ is compared with the electron's first-order channel $m_{\mathrm{rw}}$, not with its whole class mass.
+\end{proposition}
+
+\begin{proof}[{Proof that the decay scale and literal premise H disagree}]
+  \label{prf:decay-scale-channel-wise}
+  \blockannot[drafted]{prf:decay-scale-channel-wise}{}{meqou-standard-model/nuclear-interactions/decay-scale-channel-wise-proof.md}
+  \uses{prop:decay-scale-channel-wise}
+The idea is that H, N and the split together pin down what the electron must weigh, and the whole class mass $[4]/q^3$ is not that weight.
+
+Put the split $\varepsilon\Lambda$ into H and use N on the right: $\varepsilon\,\Lambda\,\mathfrak m_e =\allowbreak{} m_e\,\kappa\,T\,\varepsilon$. Cancelling $\varepsilon$ gives $\Lambda\,\mathfrak m_e =\allowbreak{} m_e\,\kappa\,T$. Multiply by $m_{\mathrm{rw}}$ and use the unit, $\Lambda\,m_{\mathrm{rw}} =\allowbreak{} m_e[2]^2T$: after cancelling $m_e T$ this says $\mathfrak m_e\,[2]^2 =\allowbreak{} \kappa\,m_{\mathrm{rw}}$. In words, the electron would have to weigh its rewrite channel divided by the count $[2]^2$.
+
+Now put in the whole class mass $\mathfrak m_e = \kappa[4]q^{-3}$ and cancel $\kappa$: $[4]\,q^{-3}[2]^2 =\allowbreak{} [2](q -\allowbreak{} q^{-1})\,q^{-2}$. Multiply by $q^3$, write $[4] = [2](q^2 + q^{-2})$, and cancel the positive factor $[2] = q + q^{-1}$. What is left is
+$(q +\allowbreak{} q^{-1})^2\,(q^2 +\allowbreak{} q^{-2}) =\allowbreak{} q^2 -\allowbreak{} 1 .$
+The left side minus the right side is $q^4 + q^2 + 3 + 2q^{-2} + q^{-4}$; every term is positive when $q > 0$. The equation has no solution, and the four assumptions cannot hold together.
+
+The way out is the reading the definition already uses. The split is first order in $q - q^{-1}$ (it vanishes at $q = 1$), and so is $m_{\mathrm{rw}}$, while $[4]/q^3$ does not vanish there. Comparing like with like, first-order channel with first-order channel, is premise H applied channel by channel.
+\end{proof}
+
+\begin{definition}[{Like-pair pairing term}]
+  \label{def:t1-interface-pairing}
+  \blockannot[drafted]{def:t1-interface-pairing}{QOU.Nuclear.T1InterfacePairing.PairBonus}{meqou-standard-model/nuclear-interactions/t1-interface-pairing.md}
+  \uses{conj:pauli-ladder-fermi-spacing}
+\emph{This definition records a choice of the model, not a derived statement.}
+
+The model's \textbf{like-pair pairing term}: each completed like pair (two protons or two neutrons coupled to $J = 0$) adds one pair bonus $P$, the same in every nucleus. So the binding missing from the nuclear bond network is taken to be
 $\Delta B(N, Z) =\allowbreak{} P\,\bigl(\lfloor N/2\rfloor +\allowbreak{} \lfloor Z/2\rfloor\bigr) +\allowbreak{} r(A),$
-where $r$ depends on the mass number $A$ alone. The bonus is read from the triplet interface scalar of \href{../nuclear-interactions/isospin-singlet-binds-more.md}{the isospin singlet binds more proposition}, $\mu_+ = (z + q^{-1})/(q + q^{-1})$ with $z = q^3/(q^2+1)$, through the energy unit U-1 $= m_e/f$, $f = q^2(q^2-1)/(q^4+1)$, of \href{decay-energy-scale.md}{the decay energy scale conjecture}:
-$P =\allowbreak{} -\,\mathrm{U}_1 \ln \mu_+\allowbreak{}(q_0) \approx\allowbreak{} 1.2785\ \mathrm{MeV}.$
+where $r$ depends on the mass number $A = N + Z$ alone. The bonus $P$ is a parameter of the term; the value the model gives it, and why, is \hyperref[rem:t1-interface-pairing-reading]{the reading of the pair bonus}. The term is used only on top of \hyperref[conj:pauli-ladder-fermi-spacing]{the Pauli-ladder spacing}, whose ladder gives no pairing gap at odd centres.
+\end{definition}
 
-In a $\beta^-$ step $(N, Z) \to (N-1, Z+1)$ the term $r(A)$ cancels. From an odd-odd parent one more pair is completed and $Q_\beta$ rises by $P$; from an even-even parent one pair is broken and $Q_\beta$ falls by $P$; from an odd-$A$ parent nothing changes. These three counts are exact. What is assumed is that the pair bonus is one fixed quantity, that it is the triplet interface rather than a bond weight, and that U-1 is its scale.
+\begin{proposition}[{Beta-minus shifts from the like-pair pairing term}]
+  \label{prop:t1-pairing-qbeta-shifts}
+  \blockannot[compiled]{prop:t1-pairing-qbeta-shifts}{QOU.Nuclear.T1InterfacePairing.qbeta_shift_package}{meqou-standard-model/nuclear-interactions/t1-pairing-qbeta-shifts.md}
+  \uses{def:t1-interface-pairing}
+Let $R$ be a commutative ring, $P \in R$, and let $\Delta B(N, Z)$ have the form of \hyperref[def:t1-interface-pairing]{the like-pair pairing term}, $\Delta B(N, Z) =\allowbreak{} P\,(\lfloor N/2\rfloor +\allowbreak{} \lfloor Z/2\rfloor) +\allowbreak{} r(N +\allowbreak{} Z)$. In a $\beta^-$ step $(N, Z) \to (N - 1, Z + 1)$ the change $\Delta B(N -\allowbreak{} 1, Z +\allowbreak{} 1) -\allowbreak{} \Delta B(N, Z)$ is
 
-The reading was tested against a target that was already known, so the test was not blind. Its pass window ($\pm 30\,\%$ of the pair bonus needed for $A > 56$, about $1.16$–$1.22$ MeV) and the scale were fixed before $P$ was evaluated. For $17 \le A \le 56$ the needed bonus is about $2.12$ MeV, so one interface per pair is about $40\,\%$ short there; the conjecture does not explain the larger odd-even step of light nuclei. It is used only on top of \href{pauli-ladder-fermi-spacing.md}{the pauli ladder fermi spacing conjecture}, whose ladder gives no pairing gap at odd centres.
-\end{conjecture}
+\begin{enumerate}
+  \item $+P$ from an odd-odd parent;
+  \item $-P$ from an even-even parent;
+  \item $0$ from an odd-$A$ parent, whether $N$ or $Z$ is odd.
+\end{enumerate}
+\end{proposition}
 
-\begin{conjecture}[{Closed-dihedral spin-$\tfrac{1}{2}$ half-twist edge-share framing and pion-Compton sphere Pauli-ladder Fermi unification on the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex}]
+\begin{proof}[{Proof (Lean verified) of the beta-minus shifts from the like-pair pairing term}]
+  \label{prf:t1-pairing-qbeta-shifts}
+  \blockannot[compiled]{prf:t1-pairing-qbeta-shifts}{QOU.Nuclear.T1InterfacePairing.qbeta_shift_package}{meqou-standard-model/nuclear-interactions/t1-pairing-qbeta-shifts-proof.md}
+  \uses{prop:t1-pairing-qbeta-shifts, def:t1-interface-pairing}
+A $\beta^-$ step keeps $A = N + Z$, so the part $r(A)$ is the same before and after and cancels in the difference. What is left is $P$ times the change in the number of completed like pairs, $\lfloor N/2\rfloor +\allowbreak{} \lfloor Z/2\rfloor$, when one neutron becomes a proton.
+
+That change depends only on the parities. From an odd-odd parent $(2a + 1, 2b + 1)$ the daughter is $(2a, 2b + 2)$: the odd neutron leaves without breaking a neutron pair, and the new proton completes a proton pair, so the count rises by one. From an even-even parent $(2a + 2, 2b)$ the daughter is $(2a + 1, 2b + 1)$: a neutron pair is broken and no proton pair is completed, so the count falls by one. From an odd-$N$, even-$Z$ parent $(2a + 1, 2b)$ the unpaired neutron becomes an unpaired proton and no pair changes. From an even-$N$, odd-$Z$ parent $(2a + 2, 2b + 1)$ a neutron pair is broken while the unpaired proton completes a proton pair. Either way the count is unchanged. Multiplying by $P$ gives $+P$, $-P$ and $0$.
+\end{proof}
+
+\phantomsection\label{rem:t1-interface-pairing-reading}\begin{conjecture}[{Closed-dihedral spin-$\tfrac{1}{2}$ half-twist edge-share framing and pion-Compton sphere Pauli-ladder Fermi unification on the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex}]
   \label{conj:tfcg-half-twist-k2-pion-sphere-unification}
   \blockannot[drafted]{conj:tfcg-half-twist-k2-pion-sphere-unification}{QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.HalfTwistDihedralPionSphereUnificationClass}{meqou-standard-model/nuclear-interactions/tfcg-half-twist-k2-pion-sphere-unification.md}
-  \uses{thm:half-twist-dihedral-framing-and-pion-sphere-ladder, conj:star-homogenized-one-cell-kinetic-binding, conj:pauli-ladder-fermi-spacing, def:one-nuclear-density, conj:t1-interface-pairing, conj:three-strand-port-cap, def:linear-spectral-measure}
-On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial complex $K_{3\mathrm{D}}(A)$ of mass number $A = Z + N_n$ [@wigner1937], every $1$-edge $e$ has an alternating four-cell dihedral link $\operatorname{Lk}(e)$ containing $t_e \in \{0, 1, 2\}$ completed regular tetrahedra and $o_e \in \{0, 1, 2\}$ completed regular octahedra ($k(e) =\allowbreak{} t_e +\allowbreak{} o_e \in \{0, 1, 2, 3, 4\}$). Assigning each completed $3$-cell in $\operatorname{Lk}(e)$ one spin-$\tfrac{1}{2}$ ribbon half-twist $q_0^{-1/2}$ [@jones1987; @turaev-viro1992] fixes the parameter-free edge share $s_{k(e)} =\allowbreak{} q_0^{2 - k(e)/2} / [2]_{q_0}$ of \hyperref[thm:half-twist-dihedral-framing-and-pion-sphere-ladder]{the closed-dihedral half-twist framing theorem}, interpolating in $\mathbb{Q}(q_0^{1/2})$ from the isolated-edge Markov weight $s_0 = q_0^3 / (q_0^2 + 1)$ to the closed four-cell honeycomb weight $s_4 = 1 / [2]_{q_0}$. Unifying \hyperref[conj:pauli-ladder-fermi-spacing]{the Pauli-ladder Fermi-spacing law} with \hyperref[def:one-nuclear-density]{one nuclear density} at the pion-Compton sphere radius $r_0 =\allowbreak{} \bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$ [@danielewicz-lee2009] sets the Fermi energy $\varepsilon_F^{\mathrm{K2}} =\allowbreak{} 3 a_{\mathrm{kin}}^{\mathrm{K2}}$ and spacing $d_A =\allowbreak{} 8 a_{\mathrm{kin}}^{\mathrm{K2}} / A$ with $a_{\mathrm{kin}}^{\mathrm{K2}} =\allowbreak{} \tfrac{1}{6}(9\pi/8)^{2/3} m_{\pi^\pm}^2 / m_N$, and combining \hyperref[conj:star-homogenized-one-cell-kinetic-binding]{radial-star valence homogenization} of the $s_{k(e)}$-weighted \hyperref[conj:three-strand-port-cap]{three-strand port-capped} complex under \hyperref[def:linear-spectral-measure]{the linear spectral measure} (with optional complete-octahedron cell weight $b_{\mathrm{pair}}\rho(q_0)^4$) with the two-species Pauli ladder, \hyperref[conj:t1-interface-pairing]{isospin-triplet interface pairing} (or tetrahedral Kramers pairing), and electrostatic Coulomb repulsion defines a single parameter-free nuclear binding and composite $\beta^-$ decay functional.
+  \uses{thm:half-twist-dihedral-framing-and-pion-sphere-ladder, def:star-homogenized-one-cell-kinetic-binding, conj:pauli-ladder-fermi-spacing, def:one-nuclear-density, def:t1-interface-pairing, conj:three-strand-port-cap, def:linear-spectral-measure}
+On the three-dimensional $\Lambda_{\mathrm{FCC}}$ nearest-neighbour simplicial complex $K_{3\mathrm{D}}(A)$ of mass number $A = Z + N_n$ [@wigner1937], every $1$-edge $e$ has an alternating four-cell dihedral link $\operatorname{Lk}(e)$ containing $t_e \in \{0, 1, 2\}$ completed regular tetrahedra and $o_e \in \{0, 1, 2\}$ completed regular octahedra ($k(e) =\allowbreak{} t_e +\allowbreak{} o_e \in \{0, 1, 2, 3, 4\}$). Assigning each completed $3$-cell in $\operatorname{Lk}(e)$ one spin-$\tfrac{1}{2}$ ribbon half-twist $q_0^{-1/2}$ [@jones1987; @turaev-viro1992] fixes the parameter-free edge share $s_{k(e)} =\allowbreak{} q_0^{2 - k(e)/2} / [2]_{q_0}$ of \hyperref[thm:half-twist-dihedral-framing-and-pion-sphere-ladder]{the closed-dihedral half-twist framing theorem}, interpolating in $\mathbb{Q}(q_0^{1/2})$ from the isolated-edge Markov weight $s_0 = q_0^3 / (q_0^2 + 1)$ to the closed four-cell honeycomb weight $s_4 = 1 / [2]_{q_0}$. Unifying \hyperref[conj:pauli-ladder-fermi-spacing]{the Pauli-ladder Fermi-spacing law} with \hyperref[def:one-nuclear-density]{one nuclear density} at the pion-Compton sphere radius $r_0 =\allowbreak{} \bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$ [@danielewicz-lee2009] sets the Fermi energy $\varepsilon_F^{\mathrm{K2}} =\allowbreak{} 3 a_{\mathrm{kin}}^{\mathrm{K2}}$ and spacing $d_A =\allowbreak{} 8 a_{\mathrm{kin}}^{\mathrm{K2}} / A$ with $a_{\mathrm{kin}}^{\mathrm{K2}} =\allowbreak{} \tfrac{1}{6}(9\pi/8)^{2/3} m_{\pi^\pm}^2 / m_N$, and combining \hyperref[def:star-homogenized-one-cell-kinetic-binding]{radial-star valence homogenization} of the $s_{k(e)}$-weighted \hyperref[conj:three-strand-port-cap]{three-strand port-capped} complex under \hyperref[def:linear-spectral-measure]{the linear spectral measure} (with optional complete-octahedron cell weight $b_{\mathrm{pair}}\rho(q_0)^4$) with the two-species Pauli ladder, \hyperref[def:t1-interface-pairing]{isospin-triplet interface pairing} (or tetrahedral Kramers pairing), and electrostatic Coulomb repulsion defines a single parameter-free nuclear binding and composite $\beta^-$ decay functional.
 \end{conjecture}
 
 \begin{proposition}[{Fold layers, the Pauli ladder spacing and the second difference}]
@@ -40386,9 +40473,9 @@ This section uses \emph{Braids and Knots}, \hyperref[chap:particles-defined]{\em
 
 The allowed approximation of \hyperref[sec:gamow-teller-typeb-radiative-splits]{the previous section} uses one-body, flavour-symmetric currents. This section adds the corrections that approximation omits: flavour breaking, the electron-energy shape factor, the electromagnetic self-energy and two-body axial currents.
 
-\hyperref[prop:cabibbo-flavor-breaking-and-exchange-moment]{The Cabibbo proposition} proves an $\mathrm{SU}(3)_F$ Ademollo–Gatto dressing and splits two-body exchange magnetic currents. \hyperref[thm:composite-beta-shape-and-benchmark-upgrade]{The shape-factor theorem} proves the Behrens–Bühring uniform-sphere enhancement, the Wigner linear-cusp excess and a telescoping of composite $Q_{\beta^-}$; how these enter finite-size dressing and three-dimensional benchmarks is \hyperref[conj:composite-beta-fns-and-3d-benchmark-qbeta]{conjectural}. \hyperref[prop:cottingham-np-split]{The Cottingham proposition} proves the quadrupole cancellation, spin–flavour contrast and Euclidean reduction behind the electromagnetic neutron–proton split.
+\hyperref[prop:cabibbo-flavor-breaking-and-exchange-moment]{The Cabibbo proposition} proves an $\mathrm{SU}(3)_F$ Ademollo–Gatto dressing and splits two-body exchange magnetic currents. \hyperref[thm:composite-beta-shape-and-benchmark-upgrade]{The shape-factor theorem} proves the Behrens–Bühring uniform-sphere enhancement, the Wigner linear-cusp excess and a telescoping of composite $Q_{\beta^-}$; how these enter finite-size dressing and three-dimensional benchmarks is \hyperref[def:composite-beta-fns-and-3d-benchmark-qbeta]{a choice of the model}. \hyperref[prop:cottingham-np-split]{The Cottingham proposition} proves the quadrupole cancellation, spin–flavour contrast and Euclidean reduction behind the electromagnetic neutron–proton split.
 
-\hyperref[thm:triton-axial-mec-and-zerofit-h2o-lvap]{The triton theorem} proves a $\Delta(1232)$ Pauli cancellation and Gamow–Teller quenching for the three-nucleon axial current, together with a Pauling hybrid ceiling and a Rydberg-scaled factorisation of the latent heat of water; the coupling scales are \hyperref[conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis]{a conjecture}. Every result has a comparison remark against half-lives, magnetic moments or molecular data. A \hyperref[sim:beta-decay-braid]{simulator} closes the section by showing $\beta$ decay as a $T_{3,5}$ braid insertion with its transfer matrices.
+\hyperref[thm:triton-axial-mec-and-zerofit-h2o-lvap]{The triton theorem} proves a $\Delta(1232)$ Pauli cancellation and Gamow–Teller quenching for the three-nucleon axial current, together with a Pauling hybrid ceiling and a Rydberg-scaled factorisation of the latent heat of water; the coupling scales are \hyperref[def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis]{a choice of the model}. Every result has a comparison remark against half-lives, magnetic moments or molecular data. A \hyperref[sim:beta-decay-braid]{simulator} closes the section by showing $\beta$ decay as a $T_{3,5}$ braid insertion with its transfer matrices.
 
 \textbf{Parameter-free skew-Cayley CKM pullback and FLAG lattice comparison.} Pulling back the three-generation Bring $(V \to W)$ chart transition onto the rational $3 \times 3$ skew-Cayley CKM matrix reduces all four continuous mixing parameters to zero continuous free parameters while proving strict unitarity, unitarity-triangle orthogonality, exact Jarlskog denominator cancellation, and the strict hierarchy $\vert V_{ub}\vert  <\allowbreak{} \vert V_{td}\vert $ algebraically; on the canonical chart branch, every CKM magnitude and phase lands within $\pm 0.60\sigma$ of global data ($\vert V_{us}\vert  = 0.22479$ at $+0.56\sigma$, $\vert V_{cb}\vert  = 0.04183$ at $+0.60\sigma$, $\vert V_{ub}\vert  = 0.003769$ at $-0.25\sigma$, $\vert V_{td}\vert  = 0.008561$ at $-0.10\sigma$, $J_{\mathrm{CP}} =\allowbreak{} 3.140 \times 10^{-5}$ at $+0.22\sigma$, and $\gamma = 65.502^\circ$ at $-0.036\sigma$), leaving only the discrete up-sector lift branch and Hodge-dual phase orientation open. Across $24$ non-perturbative FLAG and Ji hadron-structure benchmarks, $12$ quantities match natively within $1\sigma$ (including $f_B$, $\hat{B}_{B_d}$, $\hat{B}_{B_s}$, $\xi_B$, $\eta_B^{\mathrm{NLO}}$, $\rho_D^2$, the Ji quark-mass and trace-anomaly fractions $M_m/M_p$ and $M_a/M_p$, $\sigma_s$, and topological susceptibilities), $12$ show sub-leading $0.26\%\text{--}2.66\%$ remainders, and the exact Ji trace-anomaly invariance $(M_q + \delta, M_g - \delta)$ proves algebraically why the individual parton gluon momentum fraction $\langle x \rangle_g$ cannot be isolated from the trace anomaly alone.
 
@@ -40519,12 +40606,14 @@ For Item 2, adding and subtracting $Q_{\mathrm{TM}}$ inside $Q_{\beta^-}^{3\math
 For Item 3, expanding $(1 +\allowbreak{} g_{PP})(1 -\allowbreak{} g_{NN}) +\allowbreak{} g_{PN} g_{NP} =\allowbreak{} 1 +\allowbreak{} g_{PP} -\allowbreak{} g_{NN} -\allowbreak{} g_{PP} g_{NN} +\allowbreak{} g_{PN} g_{NP}$ and regrouping yields $1 +\allowbreak{} (g_{PP} -\allowbreak{} g_{NN}) -\allowbreak{} (g_{PP} g_{NN} -\allowbreak{} g_{PN} g_{NP})$. Expanding the binomial differences $(u_\star + 1) - u_\star = 1$, $(u_\star +\allowbreak{} 1)^2 -\allowbreak{} u_\star^2 =\allowbreak{} 2 u_\star +\allowbreak{} 1$, $(u_\star +\allowbreak{} 1)^3 -\allowbreak{} u_\star^3 =\allowbreak{} 3 u_\star^2 +\allowbreak{} 3 u_\star +\allowbreak{} 1$, and $(u_\star +\allowbreak{} 1)^4 -\allowbreak{} u_\star^4 =\allowbreak{} 4 u_\star^3 +\allowbreak{} 6 u_\star^2 +\allowbreak{} 4 u_\star +\allowbreak{} 1$ inside $P_{\mathrm{cl}}(g, c, u_\star +\allowbreak{} 1) -\allowbreak{} P_{\mathrm{cl}}(g, c, u_\star)$ cancels $g^4 c_0$ and yields the stated cubic polynomial in $u_\star$. Finally, subtracting $\Delta E_{\mathrm{Coul}}$ from both sides of $\Delta E_{\mathrm{Coul}} <\allowbreak{} Q_n +\allowbreak{} \Delta B_{\mathrm{star}} +\allowbreak{} \Delta E_{\mathrm{Wig,kin}} +\allowbreak{} \Delta B_{\mathrm{pair,sh}}$ gives $0 < Q_{\beta^-}^{3\mathrm{D}}$.
 \end{proof}
 
-\begin{conjecture}[{Uniform-sphere $\Lambda_{\mathrm{FCC}}$ finite-nuclear-size $1\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\beta^-}$ coupling}]
-  \label{conj:composite-beta-fns-and-3d-benchmark-qbeta}
-  \blockannot[drafted]{conj:composite-beta-fns-and-3d-benchmark-qbeta}{QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass}{meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md}
-  \uses{thm:composite-beta-shape-and-benchmark-upgrade, prop:fcc-gamow-teller-selection, prop:borromean-diquark-quadrupole-split, conj:star-homogenized-one-cell-kinetic-binding}
+\begin{definition}[{Uniform-sphere $\Lambda_{\mathrm{FCC}}$ finite-nuclear-size $1\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\beta^-}$ coupling}]
+  \label{def:composite-beta-fns-and-3d-benchmark-qbeta}
+  \blockannot[drafted]{def:composite-beta-fns-and-3d-benchmark-qbeta}{QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass}{meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md}
+  \uses{thm:composite-beta-shape-and-benchmark-upgrade, prop:fcc-gamow-teller-selection, prop:borromean-diquark-quadrupole-split, def:star-homogenized-one-cell-kinetic-binding}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 For a composite $\beta^-$ transition $(Z, N) \to (Z + 1, N - 1)$ evaluated at the proton-calibrated modulus $q_0$ with zero fitted nuclear radii or quenching factors, solving the radial Dirac equation inside a uniformly charged $\Lambda_{\\mathrm{FCC}}$ nuclear sphere of radius $R_{\\mathrm{FCC}}(A) =\allowbreak{} r_0^{\\mathrm{FCC}} A^{1/3}$ dresses the Behrens--B"uhring first-forbidden unique ($1\mathrm{u}$) centrifugal ratio by $\lambda_2^{\\mathrm{FNS}} / \lambda_2^{\\mathrm{pt}} =\allowbreak{} \bigl(1 -\allowbreak{} \tfrac{3}{280}(\alpha_{\\mathrm{EM}} Z')^2\bigr) / \bigl(1 -\allowbreak{} \tfrac{1}{10}(\alpha_{\\mathrm{EM}} Z')^2\bigr) =\allowbreak{} 1 +\allowbreak{} \tfrac{5}{56}(\alpha_{\\mathrm{EM}} Z')^2 +\allowbreak{} O\bigl((\alpha_{\\mathrm{EM}} Z')^4\bigr)$ (and volume-convolved radial overlaps $1 +\allowbreak{} \tfrac{61}{630}(\alpha_{\\mathrm{EM}} Z')^2$ at $k = 1$ and $1 +\allowbreak{} \tfrac{207}{3080}(\alpha_{\\mathrm{EM}} Z')^2$ at $k = 2$) [@behrens-buhring1971; @behrens-buhring1982] multiplicatively with Sirlin's universal outer QED function $g(W, W_0)$ [@sirlin1967] and the short-distance electroweak box $\Delta_{\\mathrm{in}}^{\\mathrm{EW}}(q_0) =\allowbreak{} \tfrac{\alpha_{\\mathrm{EM}}(q_0)}{2\pi}\cdot 4\ln\bigl(M_Z(q_0)/\mathfrak{m}_p\bigr)$, while the composite energy release $Q_{\beta^-}^{3\\mathrm{D}}(Z, N)$ combines the pre-fibre Borromean diquark--quadrupole free-neutron baseline $Q_{\beta^-}(n)$ of \hyperref[prop:borromean-diquark-quadrupole-split]{the Borromean diquark--quadrupole proposition} with three-dimensional $\Lambda_{\\mathrm{FCC}}$ radial-star / Sylvester rank-$2$ Fermi-hop strong--kinetic symmetry, Wigner $\mathrm{SU}(4)$ $6 = (1, 0, 0)$ deuteron-pair conservation [@wigner1937], and discrete-Poisson Wigner--Seitz Coulomb repulsion as structured by \hyperref[thm:composite-beta-shape-and-benchmark-upgrade]{the Behrens--B"uhring shape-factor and benchmark upgrade theorem}.
-\end{conjecture}
+\end{definition}
 
 \begin{proposition}[{Diquark squared-charge quadrupole $S_3$ cancellation, $\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting}]
   \label{prop:cottingham-np-split}
@@ -40677,17 +40766,19 @@ Since $(3 u_s - u_p)^2 \ge 0$ in $R$, it follows that $3(u_s + u_p)^2 \le 12$, w
 For Item 4, subtracting $q \cdot q_{\mathrm{inv}} = 1$ inside $(q -\allowbreak{} 1)(1 +\allowbreak{} q_{\mathrm{inv}}) =\allowbreak{} q +\allowbreak{} q \cdot q_{\mathrm{inv}} -\allowbreak{} 1 -\allowbreak{} q_{\mathrm{inv}}$ gives $h_A(q, q_{\mathrm{inv}}) =\allowbreak{} q -\allowbreak{} q_{\mathrm{inv}} =\allowbreak{} (q -\allowbreak{} 1)(1 +\allowbreak{} q_{\mathrm{inv}})$ and therefore $h_A(q, q_{\mathrm{inv}})^2 =\allowbreak{} (q -\allowbreak{} 1)^2(1 +\allowbreak{} q_{\mathrm{inv}})^2$. Multiplying $\mathcal{L}_{\mathrm{vap}}(q, q_{\mathrm{inv}}, E_{\mathrm{OH}}) =\allowbreak{} 2\,h_A(q, q_{\mathrm{inv}})^2 E_{\mathrm{OH}}$ by $d_{\mathrm{den}}$ and substituting $d_{\mathrm{den}}\,E_{\mathrm{OH}} =\allowbreak{} c_{\mathrm{num}}\,E_{\mathrm{Ry}}$ yields $2(q -\allowbreak{} 1)^2(1 +\allowbreak{} q_{\mathrm{inv}})^2 c_{\mathrm{num}}\,E_{\mathrm{Ry}}$. Finally, $q \neq q_{\mathrm{inv}}$ implies $h_A(q, q_{\mathrm{inv}}) \neq 0$ and hence $h_A(q, q_{\mathrm{inv}})^2 > 0$ in $R$; multiplying by $2 > 0$ and $E_{\mathrm{OH}} > 0$ proves $0 <\allowbreak{} \mathcal{L}_{\mathrm{vap}}(q, q_{\mathrm{inv}}, E_{\mathrm{OH}})$.
 \end{proof}
 
-\begin{conjecture}[{Equilateral $K_3$ $\Delta(1232)$ axial meson-exchange coupling for ${}^3\mathrm{H} \to {}^3\mathrm{He}$ beta decay and two-center Rydberg coupling for $\mathrm{O\text{--}H}$ bond dissociation and water latent heat}]
-  \label{conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}
-  \blockannot[drafted]{conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}{QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass}{meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md}
+\begin{definition}[{Equilateral $K_3$ $\Delta(1232)$ axial meson-exchange coupling for ${}^3\mathrm{H} \to {}^3\mathrm{He}$ beta decay and two-center Rydberg coupling for $\mathrm{O\text{--}H}$ bond dissociation and water latent heat}]
+  \label{def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}
+  \blockannot[drafted]{def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}{QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass}{meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md}
   \uses{thm:triton-axial-mec-and-zerofit-h2o-lvap}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 At the proton-calibrated parameter $q_0$ (\hyperref[thm:triton-axial-mec-and-zerofit-h2o-lvap]{the three-nucleon $K_3$ axial-current and Rydberg latent-heat theorem}):
 
 \begin{enumerate}
   \item \emph{Three-nucleon $K_3$ $S / S' / D$ and $\Delta(1232)$ axial meson-exchange coupling.} In the mirror Gamow--Teller decay ${}^3\mathrm{H} \to\allowbreak{} {}^3\mathrm{He} +\allowbreak{} e^-\allowbreak{} + \bar\nu_e$ at pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$ and $\Delta(1232)$ excitation gap $\Delta m_\Delta(q_0) =\allowbreak{} \bigl([5]_{q_0}/[2]_{q_0}^2 -\allowbreak{} 1\bigr)m_{\mathfrak{p}}$, the spatial three-body wave function populates triplet $D$-state probability $P_D({}^3\mathrm{H}) =\allowbreak{} \tfrac{3}{2} P_D({}^2\mathrm{H})$ and mixed-symmetry $S'$-state probability $P_{S'}$, dresses the impulse-approximation matrix element $3 - 4 P_{S'} - 2 P_D$ by the equilateral $\Lambda_{\mathrm{FCC}}$ $K_3$ one-pion-exchange $S \leftrightarrow D$ $\Delta(1232)$ axial exchange shift $\delta_{\mathrm{MEC}}(q_0)$ \cite{ericson-weise1988,schiavilla1998,baroni2016}, and multiplies the Dirac--Coulomb phase-space integral $f_0(Z = 2, W_0)$ by Sirlin's universal outer radiative factor $1 + \delta_R'(Z = 2, W_0)$ \cite{sirlin1967}.
   \item \emph{Empirical-literal-free Rydberg scaling of $\mathrm{O\text{--}H}$ bond dissociation and water enthalpy of vaporization.} For neutral oxygen ($Z = 8$, ${}^3P$) rehybridized under Coulson--Bent $C_{2v}$ $s$-character $s_{\mathrm{bond}}(q_0)$ \cite{bent1961} and coupled to hydrogen $1s$ at two-center prolate-spheroidal overlap $S_{\mathrm{OH}}$ under Slater or stationary single-zeta screening \cite{heitler-london1927,slater1930,clementi-raimondi1963,cusachs1965}, the $\mathrm{O\text{--}H}$ bond dissociation energy $E_{\mathrm{OH}}(q_0) =\allowbreak{} c_{\mathrm{OH}}(q_0)\,E_{\mathrm{Ry}}(m_e, q_0)$ is fixed as a parameter-free dimensionless multiple of $E_{\mathrm{Ry}}(m_e, q_0) =\allowbreak{} \tfrac{1}{2} m_e c^2 \alpha_{\mathrm{EM}}(q_0)^2$, determining the molar enthalpy of vaporization of liquid water through the two-hydrogen-bond skein coupling $L_{\mathrm{vap}}(\mathrm{H_2O}) =\allowbreak{} 2(q_0 -\allowbreak{} q_0^{-1})^2 E_{\mathrm{OH}}(q_0)$ with zero fitted or empirical bond parameters.
 \end{enumerate}
-\end{conjecture}
+\end{definition}
 
 \begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
   \label{sim:beta-decay-braid}
@@ -41397,7 +41488,7 @@ Total masses come from the atomic braid, but a decay endpoint concerns one activ
 
 The two definitions, the \refterm{per-nucleon-channel-decomposition}{per-nucleon channel decomposition} and the \refterm{spectator-normalization}{spectator normalisation}, each come with a worked example or remark on their origin and sign. The factorisation proposition proves that the branching $\mathcal{Q}_q$-value, a sum over $4^A$ channel configurations, factorises exactly. \hyperref[thm:parity-regime-selection]{The parity theorem} proves that the parity of $A$ fixes the sign of the spectator factor; a remark uses it to state three prescriptions for a $Q$-value, none of which is derived. The $Q$-value itself is defined by \hyperref[def:Q-value-transition]{the energy balance of the decay}, whatever the parity of $A$.
 
-Pairing sharpens the even–odd distinction. \hyperref[lem:quasi-spin-seniority-energy]{Racah's seniority lemma} derives the seniority energy from the quasi-spin relations, and \hyperref[prop:quasi-spin-pairing-gap]{the pairing-gap proposition} proves that the odd–even gap on one shell is $G\Omega/2$ at every filling. \hyperref[thm:lipkin-nogami-shared-core-qbeta-qalpha]{The Lipkin–Nogami theorem} extends this to number-projected pairing with a shared core for $Q_\beta$ and $Q_\alpha$; its scale realisation is \hyperref[conj:lipkin-nogami-shared-core-qbeta-qalpha]{a conjecture}, and a remark compares it with tabulated $Q$-values and half-lives.
+Pairing sharpens the even–odd distinction. \hyperref[lem:quasi-spin-seniority-energy]{Racah's seniority lemma} derives the seniority energy from the quasi-spin relations, and \hyperref[prop:quasi-spin-pairing-gap]{the pairing-gap proposition} proves that the odd–even gap on one shell is $G\Omega/2$ at every filling. \hyperref[thm:lipkin-nogami-shared-core-qbeta-qalpha]{The Lipkin–Nogami theorem} extends this to number-projected pairing with a shared core for $Q_\beta$ and $Q_\alpha$; its scale realisation is \hyperref[def:lipkin-nogami-shared-core-qbeta-qalpha]{a choice of the model}, and a remark compares it with tabulated $Q$-values and half-lives.
 
 \begin{definition}[{Per-nucleon channel decomposition via $S_3^A$ branching}]
   \label{def:per-nucleon-channel-decomposition}
@@ -41651,10 +41742,12 @@ and expanding the right-hand side of the variable-stiffness decomposition in $R$
 For Item 4, ring subtraction gives $\bigl(B_\alpha +\allowbreak{} B_{\mathrm{dau}} -\allowbreak{} (B_{\mathrm{par}} -\allowbreak{} \delta E_{\mathrm{block}})\bigr) -\allowbreak{} \bigl(B_\alpha +\allowbreak{} B_{\mathrm{dau}} -\allowbreak{} B_{\mathrm{par}}\bigr) =\allowbreak{} \delta E_{\mathrm{block}} >\allowbreak{} 0$, while $Q_{\mathrm{core}} < 0$ implies $Q_{\mathrm{core}} + 0 < 0$.
 \end{proof}
 
-\begin{conjecture}[{Conditional scale realization of Strutinsky-smoothed Lipkin--Nogami number projection on the $(1, C_K(q_0), \tfrac{11}{500})$ Mayer--Jensen spectrum, Hartree--TFSD atomic rearrangement, and Pauli particle-core plus particle-hole symmetric pair blocking}]
-  \label{conj:lipkin-nogami-shared-core-qbeta-qalpha}
-  \blockannot[drafted]{conj:lipkin-nogami-shared-core-qbeta-qalpha}{QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.LipkinNogamiIsobaricAndAlphaClass}{meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md}
+\begin{definition}[{The model's choice of Strutinsky-smoothed Lipkin--Nogami number projection on the $(1, C_K(q_0), \tfrac{11}{500})$ Mayer--Jensen spectrum, Hartree--TFSD atomic rearrangement, and Pauli particle-core plus particle-hole symmetric pair blocking}]
+  \label{def:lipkin-nogami-shared-core-qbeta-qalpha}
+  \blockannot[drafted]{def:lipkin-nogami-shared-core-qbeta-qalpha}{QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.LipkinNogamiIsobaricAndAlphaClass}{meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md}
   \uses{thm:lipkin-nogami-shared-core-qbeta-qalpha, prop:framing-spin-orbit-belt-scale, thm:nilsson-deformed-shell-and-oddodd-pairing, prop:cottingham-np-split}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 At the proton-anchored modulus $q_0 > 1$, electron rest-energy scale $m_e$, Form-B fine-structure root $\alpha_{\mathrm{EM}}(q_0)$, and charged-pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$ (\hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon spin--orbit and equatorial belt proposition}, \hyperref[thm:nilsson-deformed-shell-and-oddodd-pairing]{Nilsson deformed-shell and odd--odd pairing theorem}, \hyperref[prop:cottingham-np-split]{Euclidean Cottingham neutron--proton splitting proposition}):
 
 \begin{enumerate}
@@ -41662,13 +41755,13 @@ At the proton-anchored modulus $q_0 > 1$, electron rest-energy scale $m_e$, Form
   \item \emph{Zero-parameter Hartree--TFSD atomic electron rearrangement and Pauli four-nucleon blocking.} Combining the variational Thomas--Fermi--Dirac--Schwinger neutral-atom electron binding $B_e^{\mathrm{TFSD}}(Z) =\allowbreak{} m_e \alpha_{\mathrm{EM}}(q_0)^2\bigl(\tfrac{1225}{144(12\pi)^{2/3}} Z^{7/3} -\allowbreak{} \tfrac{1}{2} Z^2 +\allowbreak{} \tfrac{22}{9\pi^2}(4/3)^{1/3} Z^{5/3}\bigr)$ \cite{thomas1927-tf,roberts1968,scott1952,schwinger1981} on both $Q_{\beta^-}$ and $Q_\alpha$ with half-Fock exterior pair-core exchange blocking $\tfrac{1}{2} G_\tau \Omega_{F,\tau} e^{-\theta_2^2} / (1 +\allowbreak{} d_{\mathrm{magic}})$ at $m_\tau - M_{c,\tau} = 2$ ($M_{c,\tau} \in \{50, 82, 126\}$) and particle-hole symmetric multi-pair blocking $\tfrac{1}{2} G_\tau n_{\mathrm{eff}}(n_{\mathrm{eff}} -\allowbreak{} 1)(\Omega_{F,\tau} / \Omega_{\mathrm{sh}}) e^{-4\theta_2^2}$ ($n_{\mathrm{eff}} =\allowbreak{} \min(n_{\mathrm{val}}, \Omega_{\mathrm{sh}} -\allowbreak{} n_{\mathrm{val}})$) \cite{mayer1955,nilsson1955} satisfies $\delta E_{\mathrm{block}} > 0$ above closed shells while preserving $Q_\alpha({}^{208}\mathrm{Pb}) < 0$.
 \end{enumerate}
 
-The algebraic number-variance positivity, single-shell Racah recovery, sub-critical Lipkin--Nogami stabilization, species-resolved four-parity differences, shared-$A$-core quadratic shape-relaxation identities, and Pauli blocking sign laws are proved in \hyperref[thm:lipkin-nogami-shared-core-qbeta-qalpha]{the Lipkin--Nogami number-projection, shared-core shape-relaxation, and Pauli pair-core blocking theorem}; no unconditional identification of these physical scale parameters is assumed.
-\end{conjecture}
+The algebraic number-variance positivity, single-shell Racah recovery, sub-critical Lipkin--Nogami stabilization, species-resolved four-parity differences, shared-$A$-core quadratic shape-relaxation identities, and Pauli blocking sign laws are proved in \hyperref[thm:lipkin-nogami-shared-core-qbeta-qalpha]{the Lipkin--Nogami number-projection, shared-core shape-relaxation, and Pauli pair-core blocking theorem}; the identification of these physical scale parameters is a choice of the model.
+\end{definition}
 
 \begin{conjecture}[{Shell and pairing energy on the $\Delta N \le 2$ deformed oscillator levels}]
   \label{conj:deformed-level-pairing-shell}
   \blockannot[drafted]{conj:deformed-level-pairing-shell}{QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShellOnPremises}{meqou-standard-model/nuclear-interactions/deformed-level-pairing-shell-conjecture.md}
-  \uses{conj:lipkin-nogami-shared-core-qbeta-qalpha, meqou-geometry-and-mass:def:q-angular-momentum}
+  \uses{def:lipkin-nogami-shared-core-qbeta-qalpha, meqou-geometry-and-mass:def:q-angular-momentum}
 For $A \ge 100$ the shell and pairing part of the production binding is better described on the levels of a deformed oscillator than on spherical subshells. The levels diagonalise
 $H =\allowbreak{} s\,H_{\mathrm{osc}}(f) -\allowbreak{} 2C_K\,\boldsymbol\ell\cdot\mathbf s -\allowbreak{} D\bigl(\ell^2 -\allowbreak{} \tfrac12 N(N+\allowbreak{}3)\bigr),$
 with quadrupole and hexadecapole deformation, the hexadecapole operator $r^2 Y_{40}$ kept only between oscillator shells with $\vert \Delta N\vert  \le 2$, $C_K = \rho(q_0)\,(q_0-1)/2$ and $D =\allowbreak{} D_{\mathrm{Thomas}} =\allowbreak{} (q_0-\allowbreak{}1)/(4q_0^2)$, both those of production. On these levels the shell energy is Strutinsky's (order 6, width $1.2\,\hbar\omega$) and the pairing correction is Lipkin–Nogami's measured from a uniform ladder, $\delta P =\allowbreak{} -(E_{\mathrm{corr}} -\allowbreak{} E_{\mathrm{corr}}^{\mathrm{ladder}})$, with production's pairing gap $3w_{\mathrm{tet}}/\sqrt A$; an odd particle number takes the mean of its two even neighbours. The binding is the production core minus $\hbar\omega$ times this shell-plus-pairing at the deformation that minimises it together with the liquid-drop surface and Coulomb cost, over a finite grid that contains the sphere.
@@ -43118,7 +43211,7 @@ The branching formula of \hyperref[sec:branching-qvalue]{the previous section} i
 
 \hyperref[prop:frobenius-positivity-filter]{The Frobenius positivity filter} proves that a channel configuration is admissible exactly when parent and daughter both have non-negative Markov traces; a remark relates it to primal LP feasibility and works the ${}^6\mathrm{He}$ count. Two remarks follow: a map sending mass, $Q$-value, decay rate and density to four functionals, and the observation that the Borromean braid is feasible for the confinement program but not selected by it as a minimum.
 
-For $\alpha$ decay, \hyperref[prop:seniority-alpha-preformation-and-qalpha-split]{the preformation proposition} proves a self-consistent decomposition of the $Q_\alpha$ error and the Mayer–Jensen seniority-zero preformation algebra. \hyperref[thm:radial-star-self-consistent-qalpha-and-prolate-wkb]{The radial-star theorem} proves the self-consistent $Q_\alpha^\star$ step cancellation, Kramers pairing invariance, a lattice inertia quadrupole and prolate barrier thinning; that the valence cluster above the $(82, 126)$ core realises this quadrupole in WKB tunnelling is \hyperref[conj:prolate-fcc-quadrupole-wkb]{a conjecture}. \hyperref[prop:coherent-pair-overlap]{The pair overlap} derives the seniority weight used there from the states themselves, and \hyperref[prop:alpha-q-value-isospin-blind]{a binding law $c\,A + g(N - Z)$, linear in $A$ apart from a term in $N - Z$ alone,} is shown to give every nucleus the same $Q_\alpha$. The preformation proposition and the radial-star theorem carry comparisons with measured $Q_\alpha$ values and half-lives.
+For $\alpha$ decay, \hyperref[prop:seniority-alpha-preformation-and-qalpha-split]{the preformation proposition} proves a self-consistent decomposition of the $Q_\alpha$ error and the Mayer–Jensen seniority-zero preformation algebra. \hyperref[thm:radial-star-self-consistent-qalpha-and-prolate-wkb]{The radial-star theorem} proves the self-consistent $Q_\alpha^\star$ step cancellation, Kramers pairing invariance, a lattice inertia quadrupole and prolate barrier thinning; that the valence cluster above the $(82, 126)$ core realises this quadrupole in WKB tunnelling is \hyperref[def:prolate-fcc-quadrupole-wkb]{a choice of the model}. \hyperref[prop:coherent-pair-overlap]{The pair overlap} derives the seniority weight used there from the states themselves, and \hyperref[prop:alpha-q-value-isospin-blind]{a binding law $c\,A + g(N - Z)$, linear in $A$ apart from a term in $N - Z$ alone,} is shown to give every nucleus the same $Q_\alpha$. The preformation proposition and the radial-star theorem carry comparisons with measured $Q_\alpha$ values and half-lives.
 
 Combining spherical pair-condensation preformation $S_\alpha^{\mathrm{BCS}}$ with the Pauli-switch singlet-cup parity factor $P_{\mathrm{PS1}}(Z, N)$ (taking $1$ for even--even, $1/[2]_q^2$ for odd-$A$, and $2 w_{\mathrm{PS1}}/[2]_q^2$ for odd--odd emitters, corresponding to $-0.6068\;\mathrm{dex}$ and $-1.2136\;\mathrm{dex}$ pairing hindrance) retires the earlier phenomenological $1/20$ preformation factor from first principles without fitted parameters. Evaluated across the full cohort of $507$ ground-state $\alpha$-emitters in WKB tunnelling, this closure attains $0.4152\;\mathrm{dex}$ root-mean-square error ($0.4155\;\mathrm{dex}$ when replacing the relativistic mean-field spin--orbit constant with the native on-site exclusion spin--orbit coupling $C_{\mathrm{SO}}^{\mathrm{native}} =\allowbreak{} 0.071101$), sharpens to $0.2237\;\mathrm{dex}$ on the six prolate rotor benchmarks under Fröman quadrupole barrier thinning, reproduces the $N = 126$ shell-closure jump (${}^{212}\mathrm{Po}/{}^{210}\mathrm{Po} =\allowbreak{} 4.396$), and achieves $11.70\%$ bare $Q_\alpha$ accuracy across $1\,051$ exothermic $\alpha$-emitters (while leaving static pear-shaped $Y_{30}$ octupole deformation in the Ra--Rn island as an explicitly noted open refinement).
 
@@ -43269,7 +43362,7 @@ The point is that $(N - 2) - (Z - 2) = N - Z$.
 \begin{theorem}[{Self-consistent radial-star $Q_\alpha^\star$ step cancellation, Kramers pairing invariance, $\Lambda_{\mathrm{FCC}}$ inertia quadrupole, and Fr\textbackslash\{\}"oman--Jensen prolate barrier thinning}]
   \label{thm:radial-star-self-consistent-qalpha-and-prolate-wkb}
   \blockannot[compiled]{thm:radial-star-self-consistent-qalpha-and-prolate-wkb}{QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb.radial_star_qalpha_and_prolate_wkb_package}{meqou-standard-model/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb.md}
-  \uses{prop:seniority-alpha-preformation-and-qalpha-split, thm:equatorial-polar-kinetic-and-simplicial-hodge, conj:star-homogenized-one-cell-kinetic-binding}
+  \uses{prop:seniority-alpha-preformation-and-qalpha-split, thm:equatorial-polar-kinetic-and-simplicial-hodge, def:star-homogenized-one-cell-kinetic-binding}
 Let $R$ be a commutative ring. For natural proton and neutron counts $(Z, N) \in \mathbb{N}^2$, define the unpaired nucleon count $u(Z, N) =\allowbreak{} (Z \bmod 2) +\allowbreak{} (N \bmod 2) \in \{0, 1, 2\}$ and the Kramers pairing sign $\varepsilon_{\mathrm{pair}}(Z, N) \in R$ equal to $1$ when $u(Z, N) = 0$, $-1$ when $u(Z, N) = 2$, and $0$ otherwise. For any binding law $B : \mathbb{Z} \times \mathbb{Z} \to\allowbreak{} R$, write $Q_\alpha^{\mathrm{self}}(B; Z, N) =\allowbreak{} B(Z -\allowbreak{} 2, N -\allowbreak{} 2) +\allowbreak{} B(2, 2) -\allowbreak{} B(Z, N)$ for the self-consistent four-nucleon $\alpha$-decay energy release.
 
 \begin{enumerate}
@@ -43321,17 +43414,19 @@ For Item 3, expanding $(M_y +\allowbreak{} M_z) +\allowbreak{} (M_x +\allowbreak
 For Item 4, $(u_0 +\allowbreak{} 2 b_2) +\allowbreak{} 2(u_0 -\allowbreak{} b_2) =\allowbreak{} 3 u_0$ directly. Completing the squares gives $\mathcal{J}_2(u_0) =\allowbreak{} 1 +\allowbreak{} (1 +\allowbreak{} u_0)^2 >\allowbreak{} 0$ and $4\mathcal{J}_4(u_0) =\allowbreak{} (2 u_0^2 +\allowbreak{} 4 u_0 +\allowbreak{} 4)^2 +\allowbreak{} 16(u_0 +\allowbreak{} 2)^2 +\allowbreak{} 16 >\allowbreak{} 0$, so $\mathcal{J}_4(u_0) > 0$. Direct polynomial expansion gives $\mathcal{J}_2(u_0 +\allowbreak{} 2 b_2) +\allowbreak{} 2\mathcal{J}_2(u_0 -\allowbreak{} b_2) -\allowbreak{} 3\mathcal{J}_2(u_0) =\allowbreak{} (2 b_2)^2 +\allowbreak{} 2(-b_2)^2 =\allowbreak{} 6 b_2^2$ and $3\bigl(\mathcal{J}_4(u_0 +\allowbreak{} 2 b_2) +\allowbreak{} 2\mathcal{J}_4(u_0 -\allowbreak{} b_2) -\allowbreak{} 3\mathcal{J}_4(u_0)\bigr) =\allowbreak{} 216 b_2^2 +\allowbreak{} 216 u_0 b_2^2 +\allowbreak{} 108 u_0^2 b_2^2 +\allowbreak{} 72 b_2^3 +\allowbreak{} 72 u_0 b_2^3 +\allowbreak{} 54 b_2^4 =\allowbreak{} 6 b_2^2\bigl(2(3 u_0 +\allowbreak{} b_2 +\allowbreak{} 3)^2 +\allowbreak{} 7 b_2^2 +\allowbreak{} 18\bigr)$, both strictly positive whenever $b_2 \neq 0$ because $b_2^2 > 0$ and $(3 u_0 + b_2 + 3)^2 \ge 0$. Under $T_{1/2}^{\mathrm{sph}}\,\mathcal{T}_{\mathrm{sph}} =\allowbreak{} C_0$ and $T_{1/2}^{\mathrm{prol}}(\mathcal{T}_{\mathrm{pole}} +\allowbreak{} 2\mathcal{T}_{\mathrm{eq}}) =\allowbreak{} 3 C_0$, subtracting the second equation from $3$ times the first yields $(T_{1/2}^{\mathrm{sph}} -\allowbreak{} T_{1/2}^{\mathrm{prol}})(\mathcal{T}_{\mathrm{pole}} +\allowbreak{} 2\mathcal{T}_{\mathrm{eq}}) =\allowbreak{} T_{1/2}^{\mathrm{sph}}\bigl((\mathcal{T}_{\mathrm{pole}} +\allowbreak{} 2\mathcal{T}_{\mathrm{eq}}) -\allowbreak{} 3\mathcal{T}_{\mathrm{sph}}\bigr) >\allowbreak{} 0$; since $\mathcal{T}_{\mathrm{pole}} +\allowbreak{} 2\mathcal{T}_{\mathrm{eq}} >\allowbreak{} 3\mathcal{T}_{\mathrm{sph}} >\allowbreak{} 0$, cancelling its positive sign gives $T_{1/2}^{\mathrm{prol}} <\allowbreak{} T_{1/2}^{\mathrm{sph}}$. Finally, $0 < S_\alpha \le 1$ with $S_\alpha \in R^\times$ implies $1 - S_\alpha \ge 0$ and $T_{1/2}^{\mathrm{sph}} S_\alpha^{-1} -\allowbreak{} T_{1/2}^{\mathrm{sph}} =\allowbreak{} T_{1/2}^{\mathrm{sph}} S_\alpha^{-1}(1 -\allowbreak{} S_\alpha) \ge\allowbreak{} 0$, so $T_{\mathrm{ref}} <\allowbreak{} T_{1/2}^{\mathrm{sph}} \le\allowbreak{} T_{1/2}^{\mathrm{sph}} S_\alpha^{-1}$, whereas $0 <\allowbreak{} T_{1/2}^{\mathrm{prol}} \le\allowbreak{} T_{\mathrm{ref}}$ with $T_{1/2}^{\mathrm{prol}}, T_{\mathrm{ref}} \in R^\times$ makes $S_{\mathrm{req}} =\allowbreak{} T_{1/2}^{\mathrm{prol}} T_{\mathrm{ref}}^{-1} \in R^\times$ satisfy $0 < S_{\mathrm{req}}$, $1 -\allowbreak{} S_{\mathrm{req}} =\allowbreak{} T_{\mathrm{ref}}^{-1}(T_{\mathrm{ref}} -\allowbreak{} T_{1/2}^{\mathrm{prol}}) \ge\allowbreak{} 0$, and $T_{1/2}^{\mathrm{prol}} S_{\mathrm{req}}^{-1} =\allowbreak{} T_{\mathrm{ref}}$.
 \end{proof}
 
-\begin{conjecture}[{Polar-valence $\Lambda_{\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\textbackslash\{\}"oman prolate spheroidal WKB $\alpha$-tunneling}]
-  \label{conj:prolate-fcc-quadrupole-wkb}
-  \blockannot[drafted]{conj:prolate-fcc-quadrupole-wkb}{}{meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md}
+\begin{definition}[{Polar-valence $\Lambda_{\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\textbackslash\{\}"oman prolate spheroidal WKB $\alpha$-tunneling}]
+  \label{def:prolate-fcc-quadrupole-wkb}
+  \blockannot[compiled]{def:prolate-fcc-quadrupole-wkb}{QOU.ProlateFccQuadrupoleWkb}{meqou-standard-model/nuclear-interactions/prolate-fcc-quadrupole-wkb.md}
   \uses{thm:radial-star-self-consistent-qalpha-and-prolate-wkb, prop:seniority-alpha-preformation-and-qalpha-split}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 For an open-shell heavy nuclide of mass number $A > 208$ built by placing $A_{\mathrm{core}} = 208$ closed-core nucleons in spherical radial $\Lambda_{\mathrm{FCC}}$ shells around the central tetrahedral hole $(\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2})$ and placing the $A - 208$ adjacent valence nucleons sequentially into lowest-$\Omega$ prolate polar $\Lambda_{\mathrm{FCC}}$ sites minimizing $(2x -\allowbreak{} 1)^2 +\allowbreak{} (2y -\allowbreak{} 1)^2 -\allowbreak{} 2(2z -\allowbreak{} 1)^2$ [@nilsson1955], the residual daughter's intrinsic axial quadrupole deformation entering Fr"oman's three-dimensional spheroidal WKB $\alpha$-barrier transmission [@rasmussen-segall1956; @froman1957; @gamow1928] is determined with zero free parameters by its centred $\Lambda_{\mathrm{FCC}}$ cluster inertia tensor,
 \[
   \beta_2^{\mathrm{FCC}}(A_d)
   = 4\sqrt{\frac{\pi}{5}}\,\frac{I_\perp(A_d) - I_z(A_d)}{I_z(A_d) + 2 I_\perp(A_d)},
 \]
 thinning the polar barrier along the cluster tips and coupling multiplicatively to the Mayer--Jensen and discrete mid-shell Racah seniority-$0$ preformation factors of \hyperref[prop:seniority-alpha-preformation-and-qalpha-split]{the seniority preformation and $Q_\alpha$ decomposition proposition}.
-\end{conjecture}
+\end{definition}
 
 \section{Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes}
 \label{sec:alpha-halo-simplicial-droplet-slopes}
@@ -43345,7 +43440,7 @@ The $\alpha$-decay results of \hyperref[sec:frobenius-positivity-seniority-qalph
 
 Three short results on smooth nuclear models follow: \hyperref[prop:binding-per-nucleon-single-maximum]{the binding per nucleon has a single maximum}, \hyperref[prop:isobaric-line-with-wigner-term]{each isobar has a single $\beta^-$ threshold} when the strong energy carries the factor $4ZN/A^2$, and \hyperref[prop:polar-cap-hexadecapole-sign]{the hexadecapole moment of a double cap changes sign once}. On the lattice, with two of the four parity classes as proton sites, \hyperref[prop:fcc-tetrahedron-two-proton-sites]{every nearest-neighbour tetrahedron is a quartet} of two protons and two neutrons. The lattice itself is a choice: \hyperref[prop:borromean-point-reflection-fcc]{if the contacts of a nucleon are kept by the point reflection of its Borromean rings, the sites lie on it}.
 
-\hyperref[thm:unified-2548-nuclide-topological-atlas-weld]{The atlas theorem} then welds the regimes: it proves an exhaustive three-regime partition of interior cells, the unique $(0s)^4$ closure, cross-boundary $Q_\alpha$ dispatch, the resonance signs of ${}^8\mathrm{Be}$ and $A = 5$, and conservation of the regime along isobaric $\beta^-$ chains. Its realisation at $q_0$ is \hyperref[conj:unified-2548-nuclide-topological-atlas-weld]{a conjecture}. The cluster, regime-boundary, droplet and atlas results have comparison remarks against the binding and decay tables.
+\hyperref[thm:unified-2548-nuclide-topological-atlas-weld]{The atlas theorem} then welds the regimes: it proves an exhaustive three-regime partition of interior cells, the unique $(0s)^4$ closure, cross-boundary $Q_\alpha$ dispatch, the resonance signs of ${}^8\mathrm{Be}$ and $A = 5$, and conservation of the regime along isobaric $\beta^-$ chains. Its realisation at $q_0$ is \hyperref[def:unified-2548-nuclide-topological-atlas-weld]{a choice of the model}. The cluster, regime-boundary, droplet and atlas results have comparison remarks against the binding and decay tables.
 
 Extending the same simplicial edge--hinge gluing and correlated $K_4$ Pauli-crystal occupancy sum rule ($g_{\mathrm{same}} = 0$, $g_{\mathrm{same}} +\allowbreak{} 3 g_{\mathrm{opp}} =\allowbreak{} 1$) to large deformations and the upper nuclear chart closes fission barriers, spontaneous-fission half-lives, and superheavy shell stability without fitted parameters or external mean-field inputs. Edge--hinge gluing fixes the surface coefficient $a_{S0} = 17.6859\;\mathrm{MeV}$ and Bohr--Wheeler critical fissility $(Z^2/A)_{\mathrm{crit}} = 47.98$, which combined with the native on-site exclusion spin--orbit Strutinsky shell correction achieves a $0.810\;\mathrm{MeV}$ median fission-barrier error across the eight RIPL-3 benchmark actinides (${}^{232}\mathrm{Th}$ through ${}^{258}\mathrm{Fm}$, a threefold sharpening over earlier estimates) and tracks double-humped fission isomers and Hill--Wheeler spontaneous-fission half-lives spanning $32$ decades. On the same Walecka-free native spin--orbit foundation ($9.73\;\mathrm{ppm}$ global mass accuracy and $1.614\;\mathrm{MeV}$ root-mean-square error across $A \ge 50$), the Dirac--Woods--Saxon single-particle spectrum confirms the superheavy island of stability at ${}^{298}\mathrm{Fl}$ ($Z = 114, N = 184$) alongside $Z = 120$ and $Z = 126$ closures.
 
@@ -43702,7 +43797,7 @@ For Item 4, $\Phi(Z, N)$ depends on $(Z, N)$ exclusively through $A = Z + N$; be
 \begin{theorem}[{Four-nucleon Wigner--Casimir invariance, Myers--\textbackslash\{\}'Swi\textbackslash\{\}k\{a\}tecki--Danielewicz droplet stiffening, Davies--Nix Yukawa-folded Maxwell $1/r$ sum-of-squares softening, and the actinide deformation sign-trap law}]
   \label{thm:droplet-isobaric-and-davies-nix-slope-laws}
   \blockannot[compiled]{thm:droplet-isobaric-and-davies-nix-slope-laws}{QOU.Nuclear.DropletIsobaricAndSlopeLaws.droplet_isobaric_and_davies_nix_slope_stage_t2_bundle}{meqou-standard-model/nuclear-interactions/droplet-isobaric-and-davies-nix-slope-laws.md}
-  \uses{thm:radial-star-self-consistent-qalpha-and-prolate-wkb, conj:prolate-fcc-quadrupole-wkb}
+  \uses{thm:radial-star-self-consistent-qalpha-and-prolate-wkb, def:prolate-fcc-quadrupole-wkb}
 Let $R$ be a strict linearly ordered commutative ring.
 
 \begin{enumerate}
@@ -43760,7 +43855,7 @@ For Item 4, $1 < q$ implies $q > 0$; if $q_{\mathrm{inv}} \le 0$ held, then $q\,
 \begin{conjecture}[{Unscreened Davies--Nix Yukawa-folded Maxwell $1/r$ Coulomb, $(111)$ broken-bond $\Lambda_{\mathrm{FCC}}$ droplet neutron-skin stiffening, and Myers--\textbackslash\{\}'Swi\textbackslash\{\}k\{a\}tecki damped prolate heavy-$A$ binding slope}]
   \label{conj:droplet-isobaric-and-davies-nix-slope}
   \blockannot[drafted]{conj:droplet-isobaric-and-davies-nix-slope}{}{meqou-standard-model/nuclear-interactions/droplet-isobaric-and-davies-nix-slope.md}
-  \uses{thm:droplet-isobaric-and-davies-nix-slope-laws, thm:radial-star-self-consistent-qalpha-and-prolate-wkb, conj:prolate-fcc-quadrupole-wkb}
+  \uses{thm:droplet-isobaric-and-davies-nix-slope-laws, thm:radial-star-self-consistent-qalpha-and-prolate-wkb, def:prolate-fcc-quadrupole-wkb}
 Across bulk nuclear matter ($A \ge 17$) and self-consistent four-nucleon $\alpha$-decay differences $Q_\alpha^{\mathrm{der}}(Z, N) =\allowbreak{} B(Z -\allowbreak{} 2, N -\allowbreak{} 2) +\allowbreak{} B(2, 2) -\allowbreak{} B(Z, N)$ evaluated at the proton-calibrated aether deformation parameter $q_0$, the nuclear binding Hamiltonian combines the smooth $\Lambda_{\mathrm{FCC}}$ radial-star one-cell plus octahedral $w_{\mathrm{oct}} =\allowbreak{} b_{\mathrm{pair}}\rho_{q_1}^4$ strong core with: (i) the unscreened massless Maxwell $1/\vert r - r'\vert $ electrostatic self-energy of the Yukawa-convolved nuclear charge distribution ($a = \bar\lambda_\pi / 2$, $\xi = a / R_c$) \cite{davies-nix1976}; (ii) the Myers--Świątecki--Danielewicz droplet kinetic-isospin neutron-skin term $-\bigl[a_{\mathrm{kin}}^{\mathrm{FCC}}(q_0) / (1 +\allowbreak{} \kappa_{SS}(q_0) A^{-1/3})\bigr]\bigl((N -\allowbreak{} Z)^2 +\allowbreak{} 2\vert N -\allowbreak{} Z\vert \bigr)/A$ fixed by the $(111)$ broken-bond ratio $\kappa_{SS}(q_0) =\allowbreak{} \tfrac{9}{4} q_0^{-1}$ \cite{myers-swiatecki1969,danielewicz2003}; and (iii) Bohr--Wheeler prolate quadrupole relaxation $+\tfrac{1}{2} C_2(Z, A)\bigl[\beta_2^{\mathrm{FCC}}(Z, N)\bigr]^2$ paired with geometric deformation shell damping $\exp(-\theta^2)$ at $\theta =\allowbreak{} \beta_2^{\mathrm{FCC}}(Z, N) / \bigl(\sqrt{4\pi/5}\,A^{-1/3}\bigr)$ \cite{bohr-wheeler1939}.
 \end{conjecture}
 
@@ -43922,10 +44017,12 @@ For Item 4, because $1 \le N_b$ in $\mathbb{N}$, $(Z_b + 1) + (N_b - 1) = Z_b + 
 which is strictly positive by $\Delta E_C <\allowbreak{} Q_n +\allowbreak{} (B_e(2) -\allowbreak{} B_e(1))$.
 \end{proof}
 
-\begin{conjecture}[{Conditional scale realization of the unified $A = 2\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\mathrm{Be}$ touching-$2\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\Lambda_{\mathrm{FCC}}$ ${}^3\mathrm{He}$ splitting}]
-  \label{conj:unified-2548-nuclide-topological-atlas-weld}
-  \blockannot[drafted]{conj:unified-2548-nuclide-topological-atlas-weld}{QOU.Nuclear.UnifiedTopologicalAtlasWeld.UnifiedTopologicalAtlasWeldClass}{meqou-standard-model/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.md}
+\begin{definition}[{The model's choice of the unified $A = 2\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\mathrm{Be}$ touching-$2\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\Lambda_{\mathrm{FCC}}$ ${}^3\mathrm{He}$ splitting}]
+  \label{def:unified-2548-nuclide-topological-atlas-weld}
+  \blockannot[drafted]{def:unified-2548-nuclide-topological-atlas-weld}{QOU.Nuclear.UnifiedTopologicalAtlasWeld.UnifiedTopologicalAtlasWeldClass}{meqou-standard-model/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.md}
   \uses{thm:unified-2548-nuclide-topological-atlas-weld, prop:simplicial-jm4-topological-regime-boundary, prop:alpha-cluster-dumbbell-and-halo-geometry, prop:cottingham-np-split}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 At the proton-anchored aether modulus $q_0 > 1$, electron rest-energy scale $m_e$, Form-B fine-structure root $\alpha_{\mathrm{EM}}(q_0)$, and charged-pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$ (\hyperref[prop:simplicial-jm4-topological-regime-boundary]{simplicial $K_4$ cavity and four-row Jucys--Murphy regime-boundary proposition}, \hyperref[prop:alpha-cluster-dumbbell-and-halo-geometry]{few-body $\alpha$-cluster and halo geometry proposition}, \hyperref[prop:cottingham-np-split]{Euclidean Cottingham neutron--proton splitting proposition}):
 
 \begin{enumerate}
@@ -43933,8 +44030,8 @@ At the proton-anchored aether modulus $q_0 > 1$, electron rest-energy scale $m_e
   \item \emph{Open-$K_3$ Watson--$\Lambda_{\mathrm{FCC}}$ ${}^3\mathrm{He}$ Coulomb splitting and unified $A = 2\dots 270$ continuity.} Within $\mathsf{SubTet}$ ($A \in \{2, 3\}$), the rational $\mathsf{G} = \mathrm{diag}(8, 1)$ coupled ${}^3S_1\text{--}{}^3D_1$ Reeb one-pion-exchange operator at $A = 2$ and the open $2$-simplex $K_3 = \partial\Delta^2$ Markov bond functional at $A = 3$ determine $B_{\mathrm{sub}}(1, 1)$, $B_{\mathrm{sub}}(1, 2)$, and $B_{\mathrm{sub}}(2, 1) =\allowbreak{} B_{\mathrm{sub}}(1, 2) -\allowbreak{} \Delta E_C({}^3\mathrm{He})$ with Watson--$\Lambda_{\mathrm{FCC}}$ Coulomb shift $\Delta E_C({}^3\mathrm{He}) =\allowbreak{} \alpha_{\mathrm{EM}}(q_0) m_{\mathfrak{p}} / \bigl(8 G_q(q_0) q_0^2\bigr)$ satisfying $\Delta E_C({}^3\mathrm{He}) <\allowbreak{} Q_n(q_0) +\allowbreak{} \bigl(B_e^{\mathrm{TFS}}(2) -\allowbreak{} B_e^{\mathrm{TFS}}(1)\bigr)$ (cf. \cite{cottingham1963,walker-loud-carlson-miller2012} for the electromagnetic part of the neutron--proton mass difference), while $\mathsf{MultiSimplex}$ ($A \ge 5$) splits at the algebraic zero-crossing $C_4^{(2)}(16) = 0$ into the octahedral-void-free Ikeda polyhedral functional ($5 \le A \le 16$) and the macroscopic tetrahedral--octahedral $\Lambda_{\mathrm{FCC}}$ honeycomb functional ($A \ge 17$).
 \end{enumerate}
 
-The exhaustive three-regime simplicial partition, $(0s)^4$ Pauli uniqueness at $A = 4$, cross-boundary $Q_\alpha$ dispatch across $A \in \{6, 7, 8\} \to\allowbreak{} A -\allowbreak{} 4 \in \{2, 3, 4\}$ and $A \ge 9$, ${}^8\mathrm{Be}$ and $A = 5$ instability signs, and isobaric $Q_{\beta^-}$ regime conservation are proved in \hyperref[thm:unified-2548-nuclide-topological-atlas-weld]{the unified simplicial interior-cell partition and cross-boundary decay dispatch theorem}; no unconditional identification of these physical scale parameters is assumed.
-\end{conjecture}
+The exhaustive three-regime simplicial partition, $(0s)^4$ Pauli uniqueness at $A = 4$, cross-boundary $Q_\alpha$ dispatch across $A \in \{6, 7, 8\} \to\allowbreak{} A -\allowbreak{} 4 \in \{2, 3, 4\}$ and $A \ge 9$, ${}^8\mathrm{Be}$ and $A = 5$ instability signs, and isobaric $Q_{\beta^-}$ regime conservation are proved in \hyperref[thm:unified-2548-nuclide-topological-atlas-weld]{the unified simplicial interior-cell partition and cross-boundary decay dispatch theorem}; the identification of these physical scale parameters is a choice of the model.
+\end{definition}
 
 \section{Counting Cells and Shells of the FCC Lattice}
 \label{sec:fcc-cells-and-shells}
@@ -45006,10 +45103,12 @@ exhibits a non-negative term $(r_1^6 - r_0^6)(r_0 - 1) \ge 0$ plus a strictly po
 combines $(2 c_{\mathrm{num}} -\allowbreak{} c_{\mathrm{den}})(r_1^7 -\allowbreak{} r_0^7) \ge\allowbreak{} 0$ (from $c_{\mathrm{den}} \le\allowbreak{} 2 c_{\mathrm{num}}$) with $c_{\mathrm{den}}\bigl((r_1^7 -\allowbreak{} r_0^7) -\allowbreak{} (r_1^6 -\allowbreak{} r_0^6)\bigr) >\allowbreak{} 0$ (from $c_{\mathrm{den}} > 0$), and multiplying by $E_h > 0$ establishes $B_{e,2}^{\mathrm{TFS}}(E_h, c_{\mathrm{num}}, c_{\mathrm{den}}; r_1) -\allowbreak{} B_{e,2}^{\mathrm{TFS}}(E_h, c_{\mathrm{num}}, c_{\mathrm{den}}; r_0) >\allowbreak{} 0$.
 \end{proof}
 
-\begin{conjecture}[{Conditional identification of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator}]
-  \label{conj:isobaric-qbeta-wigner-tfs}
-  \blockannot[drafted]{conj:isobaric-qbeta-wigner-tfs}{QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.IsobaricQBetaWignerTFSClass}{meqou-standard-model/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md}
+\begin{definition}[{The model's choice of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator}]
+  \label{def:isobaric-qbeta-wigner-tfs}
+  \blockannot[drafted]{def:isobaric-qbeta-wigner-tfs}{QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.IsobaricQBetaWignerTFSClass}{meqou-standard-model/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md}
   \uses{thm:isobaric-perturbation-wigner-and-atomic-rearrangement, thm:nilsson-deformed-shell-and-oddodd-pairing, prop:cottingham-np-split, prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb, prop:simplicial-jm4-topological-regime-boundary, meqou-foundations:def:aether-parameter}
+\emph{This definition records a choice of the model, not a derived statement.}
+
 At the proton-anchored aether modulus $q_0 > 1$ (aether deformation parameter), electron rest-energy scale $m_e$, fine-structure root $\alpha_{\mathrm{EM}}(q_0)$, and pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$:
 
 \begin{enumerate}
@@ -45017,8 +45116,8 @@ At the proton-anchored aether modulus $q_0 > 1$ (aether deformation parameter), 
   \item \emph{Shared-$A$ Hellmann--Feynman Nilsson--Wigner--single-Yukawa isobaric fiber.} On the three-dimensional $\Lambda_{\mathrm{FCC}}$ bulk honeycomb phase (\hyperref[prop:simplicial-jm4-topological-regime-boundary]{simplicial four-row Jucys--Murphy topological regime boundary}), fixed-$A$ isobaric nuclear binding differences $\Delta_{\beta^-} B(Z, N)$ evaluate on the midpoint quadrupole deformation $\bar\beta_2 =\allowbreak{} \tfrac{1}{2}(\beta_2^{\mathrm{eff}}(Z, N) +\allowbreak{} \beta_2^{\mathrm{eff}}(Z +\allowbreak{} 1, N -\allowbreak{} 1))$ \cite{nilsson1955,bohr-wheeler1939} (\hyperref[thm:nilsson-deformed-shell-and-oddodd-pairing]{Nilsson quadrupole trace-zero law}) with virial Fermi-kinetic $I^2$ plus the linear-kink form $\vert I\vert (\vert I\vert  +\allowbreak{} 4) =\allowbreak{} 4T(T+\allowbreak{}2)$ (not the $\mathrm{SU}(4)$ Casimir $T(T+4)$), with symmetry sum $\vert I\vert (\vert I\vert  + 2)$ \cite{wigner1937}, deformed Lipkin--Nogami pairing gap $\Delta_{\mathrm{LN}}(A, \bar\theta_{\mathrm{eff}}) =\allowbreak{} \tfrac{1}{2}(7 -\allowbreak{} \bar\theta_{\mathrm{eff}}^2)\,w_{\mathrm{tet}}(q_0) / \sqrt{A}$, and single-folded Yukawa sphere electrostatic factor $F_{\mathrm{Y1}}(\xi) =\allowbreak{} 1 -\allowbreak{} \tfrac{5}{2}\xi^2 +\allowbreak{} \tfrac{15}{4}\xi^3 -\allowbreak{} \tfrac{15}{4}\xi^5 +\allowbreak{} \tfrac{15}{4}\xi^3(1 +\allowbreak{} \xi)^2 e^{-2/\xi}$ (\hyperref[prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb]{framing spin--orbit and single-Yukawa mirror-Coulomb proposition}).
 \end{enumerate}
 
-The shared-$A$ core cancellation, Wigner $\mathrm{SU}(4)$ $\alpha$-step invariance and $\beta^-$ linear kink, Racah--Lipkin--Nogami deformed gap bounds, and neutral-atom Thomas--Fermi--Scott positivity are proved in \hyperref[thm:isobaric-perturbation-wigner-and-atomic-rearrangement]{the pre-Archimedean shared-$A$ isobaric perturbation, Wigner supermultiplet, and atomic rearrangement theorem}; no unconditional identification of these physical scale parameters is assumed.
-\end{conjecture}
+The shared-$A$ core cancellation, Wigner $\mathrm{SU}(4)$ $\alpha$-step invariance and $\beta^-$ linear kink, Racah--Lipkin--Nogami deformed gap bounds, and neutral-atom Thomas--Fermi--Scott positivity are proved in \hyperref[thm:isobaric-perturbation-wigner-and-atomic-rearrangement]{the pre-Archimedean shared-$A$ isobaric perturbation, Wigner supermultiplet, and atomic rearrangement theorem}; the identification of these physical scale parameters is a choice of the model.
+\end{definition}
 
 \begin{theorem}[{Pre-Archimedean shared-$(A - 4)$ discrete $\alpha$-peel core cancellation, equilibrium virial deformation stabilization, lower-branch $2 \times 2$ parity-projected octupole fixed points, cleared $P_4$ hexadecapole identities, and Land\textbackslash\{\}'e--Nordheim spin-projected Gallagher--Moszkowski $Q_{\beta^-}$ narrowing}]
   \label{thm:shared-cluster-octupole-alpha-and-spin-projected-beta}
@@ -45091,19 +45190,21 @@ The four items follow in any strict linearly ordered commutative ring $R$ from n
 and because $n_\sigma < d_\sigma$ implies $0 < d_\sigma - n_\sigma$ (hence $0 < 2(d_\sigma - n_\sigma)$) while $0 < V_{\mathrm{GM}}$, ordered-ring multiplication yields $0 <\allowbreak{} 2(d_\sigma -\allowbreak{} n_\sigma) V_{\mathrm{GM}}$.
 \end{proof}
 
-\begin{conjecture}[{Conditional identification of the $2 \times 2$ parity-doublet $Y_{30}$ octupole coupling, polar-$\Lambda_{\mathrm{FCC}}$ $Y_{40}$ hexadecapole compliance stiffness, and signed Land\textbackslash\{\}'e--Nordheim Gallagher--Moszkowski spin-exchange scale}]
-  \label{conj:shared-cluster-octupole-alpha-and-gm-qbeta}
-  \blockannot[drafted]{conj:shared-cluster-octupole-alpha-and-gm-qbeta}{QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.SharedClusterOctupoleAlphaAndSpinProjectedBetaClass}{meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.md}
-  \uses{thm:shared-cluster-octupole-alpha-and-spin-projected-beta, conj:isobaric-qbeta-wigner-tfs, thm:composite-beta-shape-and-benchmark-upgrade}
-At the proton-anchored aether modulus $q_0 > 1$, electron rest-energy scale $m_e$, fine-structure root $\alpha_{\mathrm{EM}}(q_0)$, charged-pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$, tetrahedral quartet quantum $w_{\mathrm{tet}}(q_0)$, and spin--orbit energy scale $E_{\mathrm{TD}}(q_0) =\allowbreak{} \tfrac{1}{2}(q_0 -\allowbreak{} q_0^{-1})^2 m_{\pi^\pm}^2 / m_{\mathfrak{p}}$ (\hyperref[conj:isobaric-qbeta-wigner-tfs]{conditional shared-$A$ isobaric scale realization}):
+\begin{definition}[{The model's choice of the $2 \times 2$ parity-doublet $Y_{30}$ octupole coupling, polar-$\Lambda_{\mathrm{FCC}}$ $Y_{40}$ hexadecapole compliance stiffness, and signed Land\textbackslash\{\}'e--Nordheim Gallagher--Moszkowski spin-exchange scale}]
+  \label{def:shared-cluster-octupole-alpha-and-gm-qbeta}
+  \blockannot[drafted]{def:shared-cluster-octupole-alpha-and-gm-qbeta}{QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.SharedClusterOctupoleAlphaAndSpinProjectedBetaClass}{meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.md}
+  \uses{thm:shared-cluster-octupole-alpha-and-spin-projected-beta, def:isobaric-qbeta-wigner-tfs, thm:composite-beta-shape-and-benchmark-upgrade}
+\emph{This definition records a choice of the model, not a derived statement.}
+
+At the proton-anchored aether modulus $q_0 > 1$, electron rest-energy scale $m_e$, fine-structure root $\alpha_{\mathrm{EM}}(q_0)$, charged-pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$, tetrahedral quartet quantum $w_{\mathrm{tet}}(q_0)$, and spin--orbit energy scale $E_{\mathrm{TD}}(q_0) =\allowbreak{} \tfrac{1}{2}(q_0 -\allowbreak{} q_0^{-1})^2 m_{\pi^\pm}^2 / m_{\mathfrak{p}}$ (\hyperref[def:isobaric-qbeta-wigner-tfs]{the model's shared-$A$ isobaric scale choice}):
 
 \begin{enumerate}
   \item \emph{Parity-projected $\Delta l = \Delta j = 3$ octupole correlation and compliance-weighted polar-$\Lambda_{\mathrm{FCC}}$ hexadecapole surface stiffness.} Across Mayer--Jensen intruder bands $[M_k, M_{k+1}]$ ($M_k \in \{28, 50, 82, 126, 184\}$, oscillator index $N_{\mathrm{osc}} \in \{3, 4, 5, 6, 7\}$, normal-partner degeneracy $n_* = 2 N_{\mathrm{osc}} - 2$) \cite{mayer1949,moller1995}, the unperturbed parity-doublet gap $\Delta E_3 :=\allowbreak{} 3 E_{\mathrm{TD}}(q_0)$ and cooperative $Y_{30}(0)^2 = \tfrac{7}{4\pi}$ octupole coupling $V_{\mathrm{oct}}(Z, N) :=\allowbreak{} \tfrac{7}{4\pi}\,(3 w_{\mathrm{tet}}(q_0) / A^{1/3})\,g_{\mathrm{oct}}^{(p)}(Z)\,g_{\mathrm{oct}}^{(n)}(N)$ determine the smooth lower-branch octupole correlation binding $B_{\mathrm{oct}}(Z, N) =\allowbreak{} \tfrac{1}{2}\bigl(\sqrt{\Delta E_3^2 + 4 V_{\mathrm{oct}}(Z, N)^2} -\allowbreak{} \Delta E_3\bigr) \ge\allowbreak{} 0$, while centered polar-$\Lambda_{\mathrm{FCC}}$ degree-$4$ moments $\beta_4^{\mathrm{FCC}}(Z, N) =\allowbreak{} \tfrac{6\sqrt{\pi}}{7}\bigl(\bar p_4(A_{\mathrm{eff}}) -\allowbreak{} \bar p_4(A_{\mathrm{core}})\bigr)$ combine with $L = 4$ Bohr--Wheeler stiffness $C_4^{\mathrm{BW}}(Z, A) =\allowbreak{} \max\bigl(0,\, a_{\mathrm{surf}} A^{2/3} -\allowbreak{} \tfrac{5}{27} E_C(Z, A)\bigr)$ and spherical-harmonic virial equilibrium stabilization $+\tfrac{2L + 1}{8\pi} C_L^{\mathrm{BW}} (\beta_L^{\mathrm{eq}})^2$ ($L \in \{2, 4\}$) \cite{bohr-wheeler1939,nilsson1955}.
   \item \emph{Signed Land'e--Nordheim spin-exchange odd--odd pairing and three-dimensional Behrens--B"uhring benchmark half-lives.} For odd--odd nuclei with active valence subshells $(l_p, j_p = l_p \pm \tfrac{1}{2})$ and $(l_n, j_n = l_n \pm \tfrac{1}{2})$, the signed Clebsch--Gordan intrinsic spin projections $s_{jj}(l, l +\allowbreak{} \tfrac{1}{2}) =\allowbreak{} +\frac{l + 1}{2l + 1}$ and $s_{jj}(l, l -\allowbreak{} \tfrac{1}{2}) =\allowbreak{} -\frac{l}{2l + 1}$ interpolate with midpoint quadrupole deformation $\theta_{2,\mathrm{mid}}^2$ via $\Sigma_{pn}^{\mathrm{Nord}}(\theta_{2,\mathrm{mid}}^2) =\allowbreak{} \frac{s_{jj}(p)\,s_{jj}(n) + \theta_{2,\mathrm{mid}}^2}{1 + \theta_{2,\mathrm{mid}}^2} \in [-1, 1]$ to shift the odd--odd Gallagher--Moszkowski interaction above the spin-averaged centroid as $\delta_{np}^{\mathrm{GM}}(Z, N) =\allowbreak{} \frac{6 w_{\mathrm{tet}}(q_0)}{A}\bigl(1 +\allowbreak{} \tfrac{1}{3}\Sigma_{pn}^{\mathrm{Nord}}(\theta_{2,\mathrm{mid}}^2)\bigr)$ \cite{gallagher-moszkowski1958}, feeding the uniform-sphere Dirac--Coulomb and Behrens--B"uhring unique first-forbidden $C_{1\mathrm{u}}(W) \propto p_e^2 \lambda_2 +\allowbreak{} q_\nu^2$ phase-space integral (\hyperref[thm:composite-beta-shape-and-benchmark-upgrade]{Behrens--B"uhring uniform-sphere $1\mathrm{u}$ shape-factor theorem}) \cite{behrens-buhring1971}.
 \end{enumerate}
 
-The pre-Archimedean shared-$(A - 4)$ bulk core cancellation, equilibrium virial sign positivity, lower-branch $2 \times 2$ octupole fixed-point vanishing, cleared $P_4$ hexadecapole identities, and cleared Land'e--Nordheim spin-projection laws are proved in \hyperref[thm:shared-cluster-octupole-alpha-and-spin-projected-beta]{the pre-Archimedean shared-$(A - 4)$ octupole $\alpha$-peel and spin-projected $\beta^-$ theorem}; no unconditional identification of these physical scale parameters is assumed.
-\end{conjecture}
+The pre-Archimedean shared-$(A - 4)$ bulk core cancellation, equilibrium virial sign positivity, lower-branch $2 \times 2$ octupole fixed-point vanishing, cleared $P_4$ hexadecapole identities, and cleared Land'e--Nordheim spin-projection laws are proved in \hyperref[thm:shared-cluster-octupole-alpha-and-spin-projected-beta]{the pre-Archimedean shared-$(A - 4)$ octupole $\alpha$-peel and spin-projected $\beta^-$ theorem}; the identification of these physical scale parameters is a choice of the model.
+\end{definition}
 
 \begin{definition}[{The unit of nuclear length}]
   \label{def:nuclear-length-unit}
@@ -45160,7 +45261,7 @@ This section uses \emph{$q$-Geometry}, \emph{The Mass Endomorphism}, \emph{q-Hyp
 
 The physical universe is anchored on Bring's genus-$4$ surface with $\chi = -6$, but the reduction engine of this chapter uses only a base curve with a cyclic Galois projection and a circle bundle over the exceptional divisor. This closing section asks which invariants depend on genus $4$ and which descend to a smaller curve, comparing Bring's surface with the genus-$2$ hyperelliptic quintic $\mathcal{X}_5 \colon y^2 = x^5 - 1$.
 
-Most of the section is interpretive. Remarks read the $\mathbb{Z}_5$ classification of $\mathcal{X}_5$ (fixed-point symmetry, tight minimality, no inheritance from Bring), the descent of $\mathbb{Z}_5$ from a Sylow $5$-subgroup of $S_5$, the parallel Prym–Jacobian structure, the single $\mathrm{U}(1)$ phase tube, the consequences of the weight identification, and the skew-mirror bundle $\mathcal{S}_{-1}$. One conjecture is stated: \hyperref[conj:q-zero-stokes-region-identification]{the Stokes identification} of $q_0$.
+Most of the section is interpretive. Remarks read the $\mathbb{Z}_5$ classification of $\mathcal{X}_5$ (fixed-point symmetry, tight minimality, no inheritance from Bring), the descent of $\mathbb{Z}_5$ from a Sylow $5$-subgroup of $S_5$, the parallel Prym–Jacobian structure, the single $\mathrm{U}(1)$ phase tube, the consequences of the weight identification, and the skew-mirror bundle $\mathcal{S}_{-1}$. One route is sketched: \hyperref[rem:q-zero-stokes-region-identification]{the Stokes identification} of $q_0$.
 
 The proved result is \hyperref[prop:tetrahedron-edge-q-weyl-bridge]{the tetrahedral $q$-Weyl proposition}, which gives the edge algebra $\mathcal{W}_q(\Delta)$ of a tetrahedron its $\mathbb{Z}_3$ triality, tangent Heisenberg shadow, block annihilation and Neumann–Zagier symplectic gluing. A remark compares this lift with the compact quantum tetrahedron.
 
@@ -45182,21 +45283,7 @@ $\mathrm{T}$ = ${}^3\mathrm{He}_{\mathrm{Coulomb-corr}}$ & 3 & $\approx 3.477$ &
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:weight-identification-consequences}\phantomsection\label{rem:e-minus-one}\begin{conjecture}[{Aether $q_0$ identification via Stokes region of the generating function (over $\mathbb{Z}[q, q^{-1}]$)}]
-  \label{conj:q-zero-stokes-region-identification}
-  \blockannot[spec]{conj:q-zero-stokes-region-identification}{QOU.BraidKnot.QZeroStokesRegionIdentification.QZeroStokesIdentification}{meqou-standard-model/nuclear-interactions/q-zero-stokes-region-identification.md}
-  \uses{rem:phi-q-aj-machinery-identification, rem:dilog-saddle-regime}
-\emph{The aether deformation parameter $q_0$ admits a canonical identification with a specific point on the geometric component of the character variety $X(\mathcal{B}_3)$, realized via two dual perspectives that coincide by the AJ-conjecture machinery:}
-
-\emph{(a) \textbf{Analytic / Stokes side}: $q_0$ is the parameter value at which the Stokes region of the colored-Jones generating function $G_K(x; q) =\allowbreak{} \sum J_N(K; q) \cdot x^N$ transitions between dilog-asymptotic regimes.}
-\emph{(b) \textbf{Algebraic / Hom-functor side}: an internal-Hom evaluation $\underline{\mathrm{Hom}}_{\mathbf{C}}$ in the brane-tower category $\mathbf{C}$ over $\mathbb{Z}[q, q^{-1}]$ determines a distinguished parameter whose archimedean realisation equals $q_0$.}
-
-\emph{The two perspectives are related by QOU duality, which is exactly the AJ-conjecture machinery $\hat{A}_K \cdot J_N = 0$ in the q-Weyl algebra $\mathcal{A}_q$ over $\mathbb{Z}[q, q^{-1}]$.}
-
-Mostow-Prasad rigidity fixes the discrete faithful representation $[\rho_{\mathrm{DF}}]$ up to conjugacy, and Reid's trace field theorem places its traces in a number field, defining an algebraic point on the geometric component of the character variety. The specific algebraic identification of $q_0$ as a particular invariant of $[\rho_{\mathrm{DF}}]$ remains the conjectural gap. Stokes asymptotics are the proposed route to making this identification precise. The dilog-asymptotic regimes bounding the Stokes region are anchored by the $\theta = \pi/3$ saddle of $\mathrm{Im}\,\mathrm{Li}_2(e^{i\theta})$, computed once in \hyperref[rem:dilog-saddle-regime]{the dilog saddle regime}. The Iwahori-Hecke algebra $H_n(q)$ and structural identities hold over the universal base $\mathbb{Z}[q, q^{-1}]$. Physical observables are the images under the archimedean realisation $\iota_\infty: \mathbb{Z}[q, q^{-1}] \to\allowbreak{} \mathbb{R}$ at $q := q_0$.
-\end{conjecture}
-
-\begin{proposition}[{Tetrahedral edge $q$-Weyl algebra $\mathcal{W}_q(\Delta)$: $\mathbb{Z}_3$ triality, tangent Heisenberg shadow, block annihilation, and Neumann--Zagier symplectic gluing}]
+\phantomsection\label{rem:weight-identification-consequences}\phantomsection\label{rem:e-minus-one}\phantomsection\label{rem:q-zero-stokes-region-identification}\begin{proposition}[{Tetrahedral edge $q$-Weyl algebra $\mathcal{W}_q(\Delta)$: $\mathbb{Z}_3$ triality, tangent Heisenberg shadow, block annihilation, and Neumann--Zagier symplectic gluing}]
   \label{prop:tetrahedron-edge-q-weyl-bridge}
   \blockannot[compiled]{prop:tetrahedron-edge-q-weyl-bridge}{QOU.Nuclear.TetrahedronEdgeQWeylBridge.tetrahedron_edge_q_weyl_bridge_complete}{meqou-standard-model/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.md}
   \uses{meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:categorical-lagrangian, meqou-foundations:def:categorical-action, meqou-geometry-and-mass:def:quantum-bloch-group, prop:quantum-dilog-convergence}
@@ -53065,7 +53152,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (192 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (202 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:aeon]{Aeon}\dotfill\ref{def:aeon}, p.\,\pageref{def:aeon}\,\folioleanhref{QOU.AeonInheritance.Aeon}{$\forall$}\par
@@ -53124,6 +53211,7 @@ Every definition in the text, alphabetically (192 entries). Each term links to i
 \hangindent=1em\hyperref[def:hadron-q-self-correction]{Effective aether deformation parameter: hadron self-deformation of $q$}\dotfill\ref{def:hadron-q-self-correction}, p.\,\pageref{def:hadron-q-self-correction}\,\folioleanhref{QOU.Archimedean.hadron_q_self_correction}{$\forall$}\par
 \hangindent=1em\hyperref[def:electron-knot]{Electron}\dotfill\ref{def:electron-knot}, p.\,\pageref{def:electron-knot}\,\folioleanhref{QOU.StandardModel.Particles.electronWord}{$\forall$}\par
 \hangindent=1em\hyperref[def:electron-shell-braid-capacity]{Electron shell as braid bonding capacity}\dotfill\ref{def:electron-shell-braid-capacity}, p.\,\pageref{def:electron-shell-braid-capacity}\,\folioleanhref{QOU.Molecular.ElectronShell}{$\forall$}\par
+\hangindent=1em\hyperref[def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis]{Equilateral $K_3$ $\Delta(1232)$ axial meson-exchange coupling for ${}^3\mathrm{H} \to {}^3\mathrm{He}$ beta decay and two-center Rydberg coupling for $\mathrm{O\text{--}H}$ bond dissociation and water latent heat}\dotfill\ref{def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}, p.\,\pageref{def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis}\,\folioleanhref{QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:equivariant-polarised-hodge-datum]{Equivariant polarised weight-one Hodge datum on two copies of the standard representation}\dotfill\ref{def:equivariant-polarised-hodge-datum}, p.\,\pageref{def:equivariant-polarised-hodge-datum}\,\folioleanhref{HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum}{$\forall$}\par
 \par\medskip{\bfseries F}\par\nopagebreak
 \hangindent=1em\hyperref[def:hadron-fibre-embedding]{Fibre-compatible hadron embedding}\dotfill\ref{def:hadron-fibre-embedding}, p.\,\pageref{def:hadron-fibre-embedding}\,\folioleanhref{QOU.HadronFibreEmbedding}{$\forall$}\par
@@ -53164,6 +53252,7 @@ Every definition in the text, alphabetically (192 entries). Each term links to i
 \par\medskip{\bfseries L}\par\nopagebreak
 \hangindent=1em\hyperref[def:labelled-mass-trace]{Labelled mass (colour $\boxtimes$ weak trace)}\dotfill\ref{def:labelled-mass-trace}, p.\,\pageref{def:labelled-mass-trace}\,\folioleanhref{QOU.MassTheory.LabelledMassTrace.labelledMass}{$\forall$}\par
 \hangindent=1em\hyperref[def:lepton]{Lepton}\dotfill\ref{def:lepton}, p.\,\pageref{def:lepton}\,\folioleanhref{QOU.StandardModel.Particles.Lepton}{$\forall$}\par
+\hangindent=1em\hyperref[def:t1-interface-pairing]{Like-pair pairing term}\dotfill\ref{def:t1-interface-pairing}, p.\,\pageref{def:t1-interface-pairing}\,\folioleanhref{QOU.Nuclear.T1InterfacePairing.PairBonus}{$\forall$}\par
 \hangindent=1em\hyperref[def:localized-hadron]{Localized hadron}\dotfill\ref{def:localized-hadron}, p.\,\pageref{def:localized-hadron}\,\folioleanhref{QOU.LocalizedHadron}{$\forall$}\par
 \hangindent=1em\hyperref[def:lp-confined]{LP-confined element of $H_3(q)$}\dotfill\ref{def:lp-confined}, p.\,\pageref{def:lp-confined}\,\folioleanhref{QOU.ParticleInteractions.LPConfined}{$\forall$}\par
 \hangindent=1em\hyperref[def:lp-stable]{LP-stable element of $H_3(q)$}\dotfill\ref{def:lp-stable}, p.\,\pageref{def:lp-stable}\,\folioleanhref{QOU.ParticleInteractions.LPStable}{$\forall$}\par
@@ -53199,6 +53288,7 @@ Every definition in the text, alphabetically (192 entries). Each term links to i
 \hangindent=1em\hyperref[def:photon]{Photon (braid class of a four-term Hecke element with chiral vertex)}\dotfill\ref{def:photon}, p.\,\pageref{def:photon}\,\folioleanhref{QOU.StandardModel.PhotonClass.photonClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:photon-pair-transfer]{Photon-pair coefficient triple and transfer matrix}\dotfill\ref{def:photon-pair-transfer}, p.\,\pageref{def:photon-pair-transfer}\,\folioleanhref{QOU.Confinement.PhotonPairPolygon.photonTransfer}{$\forall$}\par
 \hangindent=1em\hyperref[def:pion]{Pion}\dotfill\ref{def:pion}, p.\,\pageref{def:pion}\,\folioleanhref{QOU.StandardModel.Particles.pionPlus}{$\forall$}\par
+\hangindent=1em\hyperref[def:prolate-fcc-quadrupole-wkb]{Polar-valence $\Lambda_{\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\textbackslash\{\}"oman prolate spheroidal WKB $\alpha$-tunneling}\dotfill\ref{def:prolate-fcc-quadrupole-wkb}, p.\,\pageref{def:prolate-fcc-quadrupole-wkb}\par
 \hangindent=1em\hyperref[def:polynomial-observable-subcategory]{Polynomial observable subcategory of a resolution tree}\dotfill\ref{def:polynomial-observable-subcategory}, p.\,\pageref{def:polynomial-observable-subcategory}\,\folioleanhref{QOU.PvsNPBoundary.polynomialObservableSubcategory}{$\forall$}\par
 \hangindent=1em\hyperref[def:positron-knot]{Positron}\dotfill\ref{def:positron-knot}, p.\,\pageref{def:positron-knot}\,\folioleanhref{QOU.StandardModel.Particles.positronWord}{$\forall$}\par
 \hangindent=1em\hyperref[def:categorical-proton]{Proton (categorical)}\dotfill\ref{def:categorical-proton}, p.\,\pageref{def:categorical-proton}\,\folioleanhref{QOU.StandardModel.Particles.protonContent}{$\forall$}\par
@@ -53215,6 +53305,8 @@ Every definition in the text, alphabetically (192 entries). Each term links to i
 \hangindent=1em\hyperref[def:quark-antiquark-production]{Quark--antiquark production from pair creation}\dotfill\ref{def:quark-antiquark-production}, p.\,\pageref{def:quark-antiquark-production}\,\folioleanhref{QOU.Archimedean.QuarkAntiquarkProduction}{$\forall$}\par
 \hangindent=1em\hyperref[def:borromean-quark]{Quarks as Borromean-linked unknots over the exceptional divisor}\dotfill\ref{def:borromean-quark}, p.\,\pageref{def:borromean-quark}\,\folioleanhref{QOU.Archimedean.BorromeanBaryon}{$\forall$}\par
 \hangindent=1em\hyperref[def:gs-quotient-ideals-I8-I9]{Quotient ideals $I_8$ (adjacency correlation) and $I_9$ (closed-shell chain collapse)}\dotfill\ref{def:gs-quotient-ideals-I8-I9}, p.\,\pageref{def:gs-quotient-ideals-I8-I9}\,\folioleanhref{QOU.OptimalNF.GSQuotientIdealsI8I9}{$\forall$}\par
+\par\medskip{\bfseries R}\par\nopagebreak
+\hangindent=1em\hyperref[def:star-homogenized-one-cell-kinetic-binding]{Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing}\dotfill\ref{def:star-homogenized-one-cell-kinetic-binding}, p.\,\pageref{def:star-homogenized-one-cell-kinetic-binding}\par
 \par\medskip{\bfseries S}\par\nopagebreak
 \hangindent=1em\hyperref[def:schwinger-measure-unit]{Schwinger proper-time measure and its unit $\varsigma$}\dotfill\ref{def:schwinger-measure-unit}, p.\,\pageref{def:schwinger-measure-unit}\,\folioleanhref{QOU.Archimedean.SchwingerMeasureUnit.density}{$\forall$}\par
 \hangindent=1em\hyperref[def:sector-labelled-mass]{Sector mass (u/d-refined labelled trace)}\dotfill\ref{def:sector-labelled-mass}, p.\,\pageref{def:sector-labelled-mass}\,\folioleanhref{QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass}{$\forall$}\par
@@ -53249,6 +53341,11 @@ Every definition in the text, alphabetically (192 entries). Each term links to i
 \hangindent=1em\hyperref[def:jackson-depth-filtration]{The Jackson-integral depth filtration of $q$-polylogarithms}\dotfill\ref{def:jackson-depth-filtration}, p.\,\pageref{def:jackson-depth-filtration}\par
 \hangindent=1em\hyperref[def:jet-degree-operator]{The jet-degree operator and the jet-grading lifts of the traced volumes}\dotfill\ref{def:jet-degree-operator}, p.\,\pageref{def:jet-degree-operator}\,\folioleanhref{MathlibExt.GradedQuantumTorus.qScale}{$\forall$}\par
 \hangindent=1em\hyperref[def:mtower-slot-ratio]{The Markov-tower slot ratios $R_k$ and the pairing fidelity $Z$}\dotfill\ref{def:mtower-slot-ratio}, p.\,\pageref{def:mtower-slot-ratio}\,\folioleanhref{QOU.MTowerF3e.MarkovTower.ratio}{$\forall$}\par
+\hangindent=1em\hyperref[def:lipkin-nogami-shared-core-qbeta-qalpha]{The model's choice of Strutinsky-smoothed Lipkin--Nogami number projection on the $(1, C_K(q_0), \tfrac{11}{500})$ Mayer--Jensen spectrum, Hartree--TFSD atomic rearrangement, and Pauli particle-core plus particle-hole symmetric pair blocking}\dotfill\ref{def:lipkin-nogami-shared-core-qbeta-qalpha}, p.\,\pageref{def:lipkin-nogami-shared-core-qbeta-qalpha}\,\folioleanhref{QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.LipkinNogamiIsobaricAndAlphaClass}{$\forall$}\par
+\hangindent=1em\hyperref[def:shared-cluster-octupole-alpha-and-gm-qbeta]{The model's choice of the $2 \times 2$ parity-doublet $Y_{30}$ octupole coupling, polar-$\Lambda_{\mathrm{FCC}}$ $Y_{40}$ hexadecapole compliance stiffness, and signed Land\textbackslash\{\}'e--Nordheim Gallagher--Moszkowski spin-exchange scale}\dotfill\ref{def:shared-cluster-octupole-alpha-and-gm-qbeta}, p.\,\pageref{def:shared-cluster-octupole-alpha-and-gm-qbeta}\,\folioleanhref{QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.SharedClusterOctupoleAlphaAndSpinProjectedBetaClass}{$\forall$}\par
+\hangindent=1em\hyperref[def:framing-spin-orbit-and-yukawa-mirror-coulomb]{The model's choice of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential}\dotfill\ref{def:framing-spin-orbit-and-yukawa-mirror-coulomb}, p.\,\pageref{def:framing-spin-orbit-and-yukawa-mirror-coulomb}\,\folioleanhref{QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.FramingSpinOrbitAndYukawaMirrorCoulombClass}{$\forall$}\par
+\hangindent=1em\hyperref[def:isobaric-qbeta-wigner-tfs]{The model's choice of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator}\dotfill\ref{def:isobaric-qbeta-wigner-tfs}, p.\,\pageref{def:isobaric-qbeta-wigner-tfs}\,\folioleanhref{QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.IsobaricQBetaWignerTFSClass}{$\forall$}\par
+\hangindent=1em\hyperref[def:unified-2548-nuclide-topological-atlas-weld]{The model's choice of the unified $A = 2\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\mathrm{Be}$ touching-$2\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\Lambda_{\mathrm{FCC}}$ ${}^3\mathrm{He}$ splitting}\dotfill\ref{def:unified-2548-nuclide-topological-atlas-weld}, p.\,\pageref{def:unified-2548-nuclide-topological-atlas-weld}\,\folioleanhref{QOU.Nuclear.UnifiedTopologicalAtlasWeld.UnifiedTopologicalAtlasWeldClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:cluster-n-body-term]{The $n$-body term of a nucleus, by cluster (Möbius) expansion}\dotfill\ref{def:cluster-n-body-term}, p.\,\pageref{def:cluster-n-body-term}\,\folioleanhref{QOU.Core.CellExpansion.cellTerm}{$\forall$}\par
 \hangindent=1em\hyperref[def:gmo-size-witten-veneziano-premise]{The nonet singlet amplitude, set by the pure-glue topological susceptibility}\dotfill\ref{def:gmo-size-witten-veneziano-premise}, p.\,\pageref{def:gmo-size-witten-veneziano-premise}\,\folioleanhref{QOU.StandardModel.GmoNonet.WittenVenezianoSingletPremise}{$\forall$}\par
 \hangindent=1em\hyperref[def:octonion-algebra]{The octonion algebra $\mathbb{O}$}\dotfill\ref{def:octonion-algebra}, p.\,\pageref{def:octonion-algebra}\,\folioleanhref{QOU.MathlibExt.OctonionDerivations.octMul}{$\forall$}\par
@@ -53270,6 +53367,7 @@ Every definition in the text, alphabetically (192 entries). Each term links to i
 \hangindent=1em\hyperref[def:typed-garside-element]{Typed Garside element of the nuclear braid}\dotfill\ref{def:typed-garside-element}, p.\,\pageref{def:typed-garside-element}\,\folioleanhref{QOU.Archimedean.TypedGarsideElement}{$\forall$}\par
 \par\medskip{\bfseries U}\par\nopagebreak
 \hangindent=1em\hyperref[def:uniform-sphere-fcc-charge]{Uniform-sphere charge on the FCC cell volume}\dotfill\ref{def:uniform-sphere-fcc-charge}, p.\,\pageref{def:uniform-sphere-fcc-charge}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge}{$\forall$}\par
+\hangindent=1em\hyperref[def:composite-beta-fns-and-3d-benchmark-qbeta]{Uniform-sphere $\Lambda_{\mathrm{FCC}}$ finite-nuclear-size $1\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\beta^-}$ coupling}\dotfill\ref{def:composite-beta-fns-and-3d-benchmark-qbeta}, p.\,\pageref{def:composite-beta-fns-and-3d-benchmark-qbeta}\,\folioleanhref{QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:unstable-atom]{Unstable atom (failure of normal-form positivity)}\dotfill\ref{def:unstable-atom}, p.\,\pageref{def:unstable-atom}\,\folioleanhref{QOU.BraidKnot.UnstableAtom}{$\forall$}\par
 \hangindent=1em\hyperref[def:up-quark]{Up quark}\dotfill\ref{def:up-quark}, p.\,\pageref{def:up-quark}\,\folioleanhref{QOU.StandardModel.Particles.upQuark}{$\forall$}\par
 \par\medskip{\bfseries V}\par\nopagebreak
