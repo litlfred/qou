@@ -163,11 +163,11 @@
     },
     "conj:proton-borromean-assembly": {
       "derived": [
-        "conj:muon-lepton-relation"
+        "def:muon-lepton-relation"
       ],
       "declared": [],
       "effective": [
-        "conj:muon-lepton-relation"
+        "def:muon-lepton-relation"
       ]
     },
     "conj:qou-infra-discharges-goncharov-zeta5": {
@@ -1378,7 +1378,7 @@
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "conj:linear-spectral-measure",
-        "conj:muon-lepton-relation",
+        "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
         "conj:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
@@ -1401,7 +1401,7 @@
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "conj:linear-spectral-measure",
-        "conj:muon-lepton-relation",
+        "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
         "conj:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",

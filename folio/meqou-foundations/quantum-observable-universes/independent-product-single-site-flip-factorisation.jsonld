@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:independent-product-single-site-flip-factorisation",
+  "kind": "proposition",
+  "title": "Distributive factorisation of a single-site factor flip across an independent finite channel product",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-independent-product-single-site-flip-factorisation"
+  ],
+  "tags": [
+    "distributivity",
+    "product-sum-factorisation",
+    "combinatorics",
+    "spectator-cancellation"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.branching_qvalue_factorization",
+  "text": "independent-product-single-site-flip-factorisation.md",
+  "provenance": "authored"
+}

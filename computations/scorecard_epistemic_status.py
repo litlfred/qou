@@ -105,6 +105,7 @@ TYPE_B_MUON_DISCHARGE_LEAN = "folio/quantum-observable-universe/lean/QOU/Standar
 BORROMEAN_QUAD_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean"
 VSEPR_CLOSURE_LEAN = "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean"
 PROTON12_MUON_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean"
+MUON_CHOICES_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MuonLawFromThreeChoices.lean"
 KOIDE_SEESAW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/KoideBalanceDischargeAndSeesawThresholdRGBridge.lean"
 FLAVOR_CLOSURE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/FlavorVubVusKaonPionAndTwoStageMbClosureBridge.lean"
 CLUSTER2BC_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/Cluster2BCQEDKashaevAndStructuralDischargeBridge.lean"
@@ -121,23 +122,29 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-12-31 (W5 #22171): ProtonKoszulAugmentationPremise discharged via Gauss-law colour-singlet
     # projection and MuonLeptonRelation discharged via 2-letter Koszul resolution; residual minimal leaf
     # MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise) stays honestly Conditional.
-    "m_mu": ("Conditional", PROTON12_MUON_LEAN, "theorem discharge_muonLeptonRelation_of_two_letter_koszul",
-             "bare unscreened lepton carrier m_mu/m_e = Vol(4_1)/hbar_q^2 evaluated at proton-pinned q0; "
-             "ProtonKoszulAugmentationPremise (Gauss-law colour-singlet projection) and MuonLeptonRelation "
-             "(2-letter Koszul resolution) are constructively discharged in ProtonTwelveAndMuonUnconditionalClosureBridge, "
-             "leaving minimal leaf MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise); "
-             "the +211.21 ppb (+9.70 sigma) bare residual is collapsed 511.5x by Route-III S-modular Dedekind-eta screening (m_mu_eta_screened)"),
+    # 2027-01-01 (owner card, "Split it, mark the row Selected"): the relation is a choice of the model,
+    # stated as def:muon-lepton-relation; what is proved is prop:muon-law-and-its-unit.
+    "m_mu": ("Selected", MUON_CHOICES_LEAN, "theorem relation_iff_unit",
+             "rests on a choice of the model, def:muon-lepton-relation: m_mu/m_e = Vol(4_1)/hbar_q^2 at the proton-pinned q0. "
+             "Given the two-letter dressing, the relation is equivalent to an undressed mass m_e Vol(4_1), which is not derived "
+             "(prop:muon-law-and-its-unit); the classical volume and the truncation at the leading term were kept by closeness to the "
+             "measured mass; the proton pin keeps ProtonKoszulAugmentationPremise (zero instances); "
+             "the +211.21 ppb (+9.70 sigma) residual is open; the eta-corrected variant (m_mu_eta_screened) is an unproved assumption"),
     # 2026-12-31 (W5 #22171): Route-II m_mu_type_b (Selected, 12 -> 12 - delta_k) is proved obstructed
     # by route_II_typeB_obstruction_vs_route_III_invariance (+79.47 ppb / +518.55 sigma destruction of Form-C 1/alpha)
-    # and superseded by zero-fit Route-III S-modular Dedekind-eta Koszul screening (selected = none).
-    "m_mu_eta_screened": ("Conditional", PROTON12_MUON_LEAN, "theorem screened_muonLeptonRelation_of_eta_dressing",
-                          "Route-III S-modular Dedekind-eta Koszul screening (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e "
-                          "with unit instanton coefficient S_inst = 1 (zero fitted parameters, selected = none): "
-                          "collapses m_mu/m_e 511.54x from +211.21 ppb to 206.768282785 (+0.413 ppb, +0.0186 sigma; "
-                          "m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022) while keeping proton integer c = 12 exact "
-                          "and preserving Form-C 1/alpha = 137.0359991737 (-0.024 ppb, -0.157 sigma); conditional on MinimalResidualSubstrateBridge"),
-    "m_tau_over_m_e": ("Conditional", KOIDE_SEESAW_LEAN, "theorem koideBalance_iff_amplitude_lock_on_doublet",
-                       "KoideBalance (conj:lepton-equipartition) is constructively discharged from the S_3 doublet amplitude lock "
+    # and kept out of the scorecard.
+    # 2027-01-01 (owner card): the eta-corrected muon mass is an unproved assumption, never a headline.
+    "m_mu_eta_screened": ("Selected", PROTON12_MUON_LEAN, "theorem screened_muonLeptonRelation_of_eta_dressing",
+                          "rests on the same choice as m_mu, def:muon-lepton-relation, and on an ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, "
+                          "and the proton law keeps the same factor uncorrected (docs/audits/2027-01-01-muon-eta-correction-is-assumed.md); "
+                          "it gives m_mu/m_e = 206.768282785 (+0.413 ppb, +0.0186 sigma; "
+                          "m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022); "
+                          "MuonKoszulEtaDressingPremise, which states it, has zero instances"),
+    # 2027-01-01 (owner card, "Yes, mark the tau Selected"): the row takes the model muon mass, which rests on
+    # the choice def:muon-lepton-relation (rule of 2026-12-10: one selected ingredient makes the estimate selected).
+    "m_tau_over_m_e": ("Selected", KOIDE_SEESAW_LEAN, "theorem koideBalance_iff_amplitude_lock_on_doublet",
+                       "takes the model muon mass as an input, which rests on a choice of the model, def:muon-lepton-relation; "
+                       "the Koide step is a second choice, def:lepton-equipartition (prop:equipartition-chooses-the-tau); KoideBalance is equivalent to the S_3 doublet amplitude lock "
                        "r^2 = 2 a_0^2 with exact SO(2) phase-rotation invariance (decoupled from the Klein j-invariant phase) and "
                        "LeptonTwoRuleReading constructed unconditionally in KoideBalanceDischargeAndSeesawThresholdRGBridge; "
                        "pivotal q > 1 weights d = [2]_{q_0} are strictly excluded at -1352.24 sigma, isolating the single minimal "
@@ -699,9 +706,9 @@ CONJECTURES: dict[str, list[str]] = {
     "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
-    "m_mu": ["conj:muon-lepton-relation"],
-    "m_mu_eta_screened": ["conj:muon-lepton-relation"],
-    "m_tau_over_m_e": ["conj:lepton-equipartition"],
+    # m_mu and m_mu_eta_screened left this map on 2027-01-01 (Selected); they named conj:muon-lepton-relation,
+    # now def:muon-lepton-relation.
+    # m_tau_over_m_e left this map on 2027-01-01 (Selected); it named conj:lepton-equipartition, now def:lepton-equipartition.
     "neutrino_seesaw_2loop_nh2": ["ident:bring-a4-seesaw-pmns-weinberg-lock"],
     "ckm_vub_vus_framed": ["conj:common-scale-skew-cayley-ckm-texture"],
     "theta_h2s": ["conj:h2s-angle-s3-braid-holonomy"],
@@ -915,11 +922,12 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
            "PR #10488 (merged): every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split "
            "is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."),
-    "D6": ("`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (discharged via 2-letter Koszul resolution)",
-           "`QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
-           "Algebraic carrier discharged (discharge_muonLeptonRelation_of_two_letter_koszul & screened_muonLeptonRelation_of_eta_dressing); "
-           "Route-III S-modular Dedekind-eta screening collapses m_μ/m_e 511.54x to +0.413 ppb (+0.0186σ) while preserving c = 12 and Form-C 1/α; "
-           "minimal leaf MuonKoszulEtaDressingPremise inside MinimalResidualSubstrateBridge remains open."),
+    "D6": ("`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (a choice of the model, `def:muon-lepton-relation`)",
+           "`QOU/MassTheory/MuonLawFromThreeChoices.lean`, `QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
+           "Equivalent, given the two-letter dressing, to an undressed mass m_e·Vol(4₁) (`relation_iff_unit`), which is not derived; "
+           "false for the ring masses of the two words (`not_muonLeptonRelation_ringMass`); "
+           "the +211.21 ppb residual is open; the eta correction (screened_muonLeptonRelation_of_eta_dressing) is taken as a hypothesis, not derived; "
+           "MuonKoszulEtaDressingPremise has no instance."),
     "D7": ("Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12 (Gauss-law colour-singlet discharge of ProtonKoszulAugmentationPremise)",
            "`QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`, `QOU/MassTheory/ProtonTwelveKoszulAugmentationBridge.lean`",
            "Subtractive -12, (1-p)^2 cancellation, q_0-independence, r_W in {0,3} uniqueness, and Gauss-law colour-singlet projection are proved; "
@@ -929,6 +937,56 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "O(delta^2) central-difference, raw-prefactor excess, and variable-mismatch algebra discharged; "
            "minimal identification leaf KashaevHbarVariableIdentificationLeaf remains open."),
 }
+# Owner cards 2027-01-01 (one rule; relabel blocks and rows together), Coulomb lattice blocks, epic
+# qou-dtg2. Two blocks are choices of the model (sites or sphere for the nuclear charge). Two more are
+# readings that fix a length of the lattice; a chosen length is a selected ingredient, so the rows that
+# rest on them are Selected too (rule of 2026-12-10). No number moved.
+# row id -> the block(s), formerly conjectures, that the row rests on.
+_COULOMB_LATTICE_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "dd_mirror_split_fcc": ["def:uniform-sphere-fcc-charge"],
+    "be8_wkb_width": ["def:uniform-sphere-fcc-charge"],
+    "mirror_coulomb": ["def:site-packed-charge"],
+    "mirror_coulomb_site_sum": ["def:site-packed-charge"],
+    "binding_one_density": ["def:site-packed-charge"],
+    "binding_one_density_octahedral": ["def:site-packed-charge"],
+    "binding_one_density_octahedral_tf": ["def:site-packed-charge"],
+    "binding_one_density_octahedral_tf_ladder": ["def:site-packed-charge"],
+    "coulomb_3h_3he_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "mirror_coulomb_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "dd_mirror_split_watson_fcc": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "sylvester_blob_qbeta_qalpha": ["rem:watson-fcc-thomson-blob-coulomb"],
+    "coulomb_3h_3he_fcc_poisson": ["rem:fcc-discrete-poisson-coulomb"],
+    "rank_two_fermi_hop_qbeta": ["rem:fcc-discrete-poisson-coulomb"],
+}
+# What each relabelled row was Conditional on before, kept for the record.
+COULOMB_LATTICE_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _COULOMB_LATTICE_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        COULOMB_LATTICE_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
+# Owner card 2027-01-01 (one rule): the single density, the two radius laws, the quartet cell and the
+# unit formation probability are choices of the model, now definitions. No number changes.
+_NUCLEAR_DENSITY_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "binding_quartet_cell_law_h": ["def:quartet-cell-term", "def:coulomb-radius-law-h"],
+    "binding_quartet_cell_law_l2": ["def:quartet-cell-term", "def:coulomb-radius-law-l2"],
+    "binding_quartet_loop_law_h": ["def:coulomb-radius-law-h"],
+    "binding_quartet_loop_law_l2": ["def:coulomb-radius-law-l2"],
+}
+NUCLEAR_DENSITY_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _NUCLEAR_DENSITY_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        NUCLEAR_DENSITY_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
 # placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717). A17 is the
 # production Coulomb (FCC site sum, owner card 2026-12-07, issue #12889).
@@ -1052,7 +1110,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
 # Plain names for the rows that appear in DEPENDS_ON (no math: they become glossary terms in the paper).
 NAMES: dict[str, str] = {
     "m_e": "electron mass", "m_p": "proton-to-electron mass ratio", "m_pi": "charged-pion mass",
-    "m_mu": "muon mass", "m_mu_eta_screened": "muon mass with Dedekind-eta Koszul screening", "m_tau_over_m_e": "tau-to-electron mass ratio",
+    "m_mu": "muon mass", "m_mu_eta_screened": "muon mass with an assumed eta correction (unproved)", "m_tau_over_m_e": "tau-to-electron mass ratio",
     "lvap_h2o_zerofit": "water enthalpy of vaporization, zero-fit Wedderburn and Koszul",
     "mk_over_mpi": "kaon-to-pion mass ratio", "m_k": "charged-kaon mass", "m_n": "neutron mass",
     "delta_m_np": "neutron-proton mass difference", "delta_m_np_strong_type_b": "strong neutron-proton mass split, Type-B boundary pole", "q_beta_free_neutron": "neutron beta-decay Q-value",

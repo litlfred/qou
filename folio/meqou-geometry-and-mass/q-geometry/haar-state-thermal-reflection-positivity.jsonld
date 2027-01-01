@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-haar-state-thermal-reflection-positivity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:haar-state-thermal-reflection-positivity",
+  "kind": "proposition",
+  "title": "Reflection positivity of the Haar state of $\\mathcal{O}_q(\\mathrm{SU}(2))$ on the thermal circle",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-reeb-reflection-positivity",
+    "papers/meqou-foundations/blocks/def-reeb-thermal-circle",
+    "papers/meqou-foundations/blocks/def-quantum-gauge-group"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-haar-state-thermal-reflection-positivity"
+  ],
+  "tags": [
+    "reflection-positivity",
+    "haar-state",
+    "thermal-circle",
+    "ordered-ring"
+  ],
+  "leanRef": "qou:QOU.Core.ThermalReflectionPositivity.reflection_positivity_haar",
+  "text": "haar-state-thermal-reflection-positivity.md",
+  "provenance": "authored"
+}
