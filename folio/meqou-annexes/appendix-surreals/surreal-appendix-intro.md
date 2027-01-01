@@ -31,7 +31,7 @@ Four distinct uses motivate the lift:
    The Hoefsmit seminormal form ([Hoefsmit seminormal
    form](#meqou-foundations:prop:hoefsmit-seminormal-form)) turns out to *be* the
    surreal $\{L \mid R\}$ construction in disguise
-   ([Hoefsmit is surreal construction](#prop:hoefsmit-is-surreal-construction)).
+   ([Hoefsmit is surreal construction](#meqou-geometry-and-mass:prop:hoefsmit-conway-sign-embedding)).
 
 3. **Named values for blow-ups and singularities.** The Möbius
    energy integral, renormalisation scales, and hyperbolic-volume

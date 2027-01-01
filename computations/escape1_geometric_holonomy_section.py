@@ -75,7 +75,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: 5-dim A5 irrep projector SVD integer rank & S3 homomorphism check
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder  # noqa: E402
@@ -303,7 +303,7 @@ def main():
 
     # --- TASK 1: realize H and pin dim V = 2 ---------------------------------
     P_H, Q = project_H()
-    rank_PH = int(np.linalg.matrix_rank(P_H, tol=1e-8))
+    rank_PH = int(np.linalg.matrix_rank(P_H, tol=1e-8))  # float64-ok: integer rank of 5-dim projector
     w.add_assertion("dim_H_irrep_ell2", rank_PH, 5)
 
     # restrict H to S3
@@ -312,7 +312,7 @@ def main():
     M_g3 = restrict_to_H(G3, Q)
     M_tau = restrict_to_H(TAU, Q)
     M_prod = restrict_to_H(comp(G3, TAU), Q)
-    hom_ok = np.allclose(M_g3 @ M_tau, M_prod, atol=1e-8)
+    hom_ok = np.allclose(M_g3 @ M_tau, M_prod, atol=1e-8)  # float64-ok: discrete S3 rep homomorphism check
     w.add_assertion("H_restriction_to_S3_is_homomorphism", int(hom_ok), 1)
 
     # character of Res_{S3} H per S3-class -> decomposition triv (+) 2.(2,1)
@@ -354,7 +354,7 @@ def main():
 
     # explicit (2,1)-isotypic projector and its rank (= 2 * dim(2,1) = 4)
     P21 = isotypic_projector_21(Hmats_S3)
-    rank_iso = int(np.linalg.matrix_rank(P21, tol=1e-8))
+    rank_iso = int(np.linalg.matrix_rank(P21, tol=1e-8))  # float64-ok: integer rank of isotypic projector
     w.add_assertion("rank_2_1_isotypic_component", rank_iso, 4)  # 2 copies x dim2
 
     # --- TASK 2: forced operators -- centralizer & normalizer ----------------

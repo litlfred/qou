@@ -37,7 +37,7 @@ exactly (i) that convention, (ii) the deformation choice (D1), and
 import json
 import os
 
-import numpy as np
+import numpy as np  # float64-ok: 600x600 periodic Riemann Gauss linking quadrature cross-check (exact proof in sympy)
 import sympy as sp
 
 # ------------------------------------------------------- (1) symbolic

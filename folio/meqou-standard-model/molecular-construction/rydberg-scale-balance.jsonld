@@ -21,7 +21,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
     "papers/meqou-geometry-and-mass/blocks/rem-discrete-quantum-pressure-madelung-factor",
     "papers/meqou-standard-model/blocks/prop-lattice-green-function-decay",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+    "papers/meqou-foundations/blocks/def-writhe-character"
   ],
   "tags": [
     "hydrogen",

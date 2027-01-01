@@ -1,17 +1,18 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
- * The gaps of the Bohr model in QOU, stated formally. Owner 2026-12-15: "derive what we
+ * The gaps of the Bohr model in QOU: a programme and reading (remark since 2027-01-01, owner's one
+ * rule; the former item (4) is in the Recycle Bin). Owner 2026-12-15: "derive what we
  * can.. formal state gaps." Epic qou-ktne.
  */
-export default conjecture({
-  label: "conj:bohr-model-closure",
-  title: "Closure of the Bohr model",
+export default remark({
+  label: "rem:bohr-model-closure",
+  renamedFrom: ["conj:bohr-model-closure"],
+  title: "Closure of the Bohr model: the open premises",
   tracking: ["qou-ezhl", "qou-5cni", "qou-okca", "qou-gle4", "qou-ktne"],
   uses: [
     "prop:bohr-model-from-scale-balance",
     "meqou-standard-model:prop:rydberg-scale-balance",
-    "conj:e-hartree-categorical-derivation",
     "meqou-standard-model:prop:rydberg-content-ladder",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-standard-model:prop:em-coupling-projection",
@@ -19,10 +20,10 @@ export default conjecture({
     "meqou-standard-model:def:three-calibration-discipline",
     "meqou-foundations:cor:vacuum-ring",
     "meqou-foundations:def:aether-parameter",
-    "meqou-foundations:def:q-step",
   ],
-  tags: ["hydrogen", "bohr-model", "gap", "named-hypothesis", "open"],
+  tags: ["hydrogen", "bohr-model", "gap", "named-hypothesis", "open", "reading", "programme"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 18:37Z, verbatim option \"Apply all, one PR per group\" on \"Apply the verdicts for the Habiro-Plancherel, surreal and predicted-spectra conjectures?\" (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMTYxy6EDPi1j9JpaMqRgHPy), under the one rule of 2027-01-01 (ruling PR #22398): a programme or reading becomes a remark. Was conj:bohr-model-closure. Item (4) (the Coulomb scale kappa = e^2 = alpha_0 hbar_q c_q hbar c) and the paragraph showing it cannot hold as an identity of the vacuum ring went to the Recycle Bin; one sentence keeps the reason. Items (1)-(3) keep their links to the proved propositions and the named pressure-Green hypothesis. The Lean for the former item (4) (AetherQuadraticExtension.CoulombScaleGap, coulomb_vacuum_forces, CoulombReebReturn) is unchanged. Pre-edit text in fsh-guts retired-text/predicted-spectra-relabels-2027-01-01." },
     { kind: "status", date: "2026-12-22", body: "Item (4) restated as the charge premise (owner card 2026-12-22, \"Restate as charge premise\"): `CoulombReebReturn.coulombScaleGap_iff_chargeNormalisation` proves that, given kappa = e^2, `CoulombScaleGap` is equivalent to `ChargeNormalisation` (e^2 = alpha_0 hbar_q c_q hbar c). The size of e^2 is open, shared with item 3 of conj:e-hartree-categorical-derivation." },
     { kind: "status", date: "2026-12-15", body: "Items (3) and (4) are the fields `kinetic` and `coulomb` of `QOU.Observations.BohrModel.BohrScaleHypotheses`; items (1) and (2) are the open part of bean qou-ezhl (Lean so far: `RydbergScaleDegrees.reciprocal_forces_doubled_degree`, `RydbergPressureGreen.doubled_degree_iff_dim_three` under the named hypothesis `PressureGreenCoulomb`). Owner 2026-12-15: \"formal state gaps\"." },
     { kind: "status", date: "2026-12-15", body: "Restated after independent review: the old item (1) is split into the form of the balance (1) and its kinetic coefficient (2); positivity of tau and kappa is stated; the frequency rule is moved out of the conjecture into the closing remark, since the levels need only (1)-(4). Bean qou-gle4 still tracks it." },

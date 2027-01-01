@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The linking number does not fix the charge sign",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-chirality-sign-is-hypercharge-sign"
+    "papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution"
   ],
   "tags": [
     "appendix",

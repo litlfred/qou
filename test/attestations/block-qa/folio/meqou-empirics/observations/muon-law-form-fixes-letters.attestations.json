@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/muon-law-form-fixes-letters",
+    "path": "folio/meqou-empirics/observations/muon-law-form-fixes-letters"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8e0192687c29",
+          "ts": "987677fd2143",
+          "lean": "2c7edb96fa4a",
+          "lean_statement": "5d4d6d6f5653"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-assumptions-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "15b1407f43b8cdfa1258e697df7536ab6b8724fe",
+        "evidence": "Items 1-5 of the .md match the five conjuncts of law_form_fixes_letters: factor is the product of 1 - p^a, undress divides letters out in order, and item 5 with Lean index n is the .md with n+1. The prf text uses the same degree count and the same evaluations at -1 and 1. Compiled on Lean 4.35, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Reviewed by the authoring agent, not by a cold reader."
+      }
+    ]
+  }
+}

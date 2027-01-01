@@ -15,7 +15,7 @@
   "title": "Mirror-isobar mass split lives outside the spin-/sign-invariant sector",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-crystal-isospin-degeneracy",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+    "papers/meqou-foundations/blocks/def-writhe-character"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-crystal-isospin-degeneracy",
   "tags": [

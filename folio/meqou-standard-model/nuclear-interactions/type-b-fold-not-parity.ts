@@ -8,7 +8,7 @@ export default proposition({
     "meqou-foundations:prop:coxeter-diagram-involution-fixed-subgroup",
     "meqou-foundations:prop:hecke-diagram-fold-half-twist",
     "meqou-foundations:prop:hecke-braid-inversion-markov-trace-law",
-    "prop:p-from-braid-mirror",
+    "meqou-foundations:prop:braid-crossing-mirror-markov-shift",
     "meqou-geometry-and-mass:prop:t-from-trace-cyclicity",
     "rem:breit-wheeler-vertex",
   ],
