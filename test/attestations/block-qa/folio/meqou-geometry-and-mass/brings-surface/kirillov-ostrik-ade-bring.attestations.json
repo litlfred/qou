@@ -134,6 +134,21 @@
         },
         "reviewed_tree": "5877bb20bb25b94775ab6f68a0e9b899a4b81b57",
         "evidence": "only a sentence with links to the two proved lists of modules was added; statements 1-4 and the Lean theorem are unchanged and agree"
+      },
+      {
+        "field_hash": {
+          "md": "ec6282334436",
+          "ts": "3bfb6bfe7517"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-worker-conjecture-lot",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T13:20:52.000Z",
+        "reviewed_sha": "c960c6e59f747f7909a4f4adfab736a1fe15e29f",
+        "notes": "Only one link target changed, conj:klein-bring-icosahedral-bridge -> prop:klein-bring-icosahedral-bridge (relabel, owner card 2027-01-01); the statement, its items and the Lean are unchanged, so narrative and Lean still agree."
       }
     ]
   }

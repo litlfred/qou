@@ -32,6 +32,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3bc936a0de10",
+          "ts": "da7d8874dbf3",
+          "lean": "c904767a4f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-worker-conjecture-lot",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T13:20:52.000Z",
+        "reviewed_sha": "c960c6e59f747f7909a4f4adfab736a1fe15e29f",
+        "notes": "Scoped pass for the new proposition (was conj:, owner card 2027-01-01 'A Yes, one rule (Recommended)'). The parity claims (pentad and trefoil even, pair-coordinate exchange odd) are exactly Lean klein_bring_S5_parity_and_A5_closure, the lean.ref. The action, quotient S^2(2,3,5) and stabilisers 5, 3, 2 are thm:klein-icosahedral-quotient, proved in Lean (KleinIcosahedral.klein_icosahedral) and cited. Not in Lean, and cited in the proof instead: that S5 has no faithful Moebius action (finite subgroups of PGL2(C), Klein) and the Seifert base of S^3/2I. That the pentad and trefoil generate A5 is a computation and was moved to the reading remark."
       }
     ],
     "milnor-amalgamated-flow": [
