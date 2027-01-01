@@ -15,6 +15,7 @@
   "title": "The tetrahedra of the figure-eight complement have the Bloch class $2[\\zeta]$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-criterion",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"
   ],

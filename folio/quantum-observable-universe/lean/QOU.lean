@@ -3559,6 +3559,7 @@ import QOU.Core.AlternatingSeriesStep
 import QOU.Core.AmplitudeVariance
 import QOU.Core.AngledGluing
 import QOU.Core.AngledGluingCorner
+import QOU.Core.AngledGluingAround
 import QOU.Core.AngledGluingDependent
 import QOU.Core.AngledGluingPenner
 import QOU.Core.AngledGluingPotential
@@ -8754,6 +8755,7 @@ import QOU.Transcendental.FccMadelung.SurfaceFarField
 import QOU.Transcendental.FccMadelung.SurfaceNearField
 import QOU.Transcendental.FieldWithOneElement.ProjectiveLineZeta
 import QOU.Transcendental.FigureEightComplement.HyperbolicStructure
+import QOU.Transcendental.FigureEightComplement.RegularRoot
 import QOU.Transcendental.FigureEightComplement.BlochClass
 import QOU.Transcendental.FigureEightComplement.CompleteShapes
 import QOU.Transcendental.FigureEightComplement.TilingClass
@@ -9006,6 +9008,8 @@ import QOU.Transcendental.HyperbolicVolume.Angled.CuspWeightsSolve
 import QOU.Transcendental.HyperbolicVolume.Angled.Direction
 import QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas
 import QOU.Transcendental.HyperbolicVolume.Angled.EdgeOfComplete
+import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRelation
+import QOU.Transcendental.HyperbolicVolume.Angled.EdgeProdOfComplete
 import QOU.Transcendental.HyperbolicVolume.Angled.ExistsParallel
 import QOU.Transcendental.HyperbolicVolume.Angled.ExpHolonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.FacePairing

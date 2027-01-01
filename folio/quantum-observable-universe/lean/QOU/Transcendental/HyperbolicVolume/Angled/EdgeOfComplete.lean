@@ -1,4 +1,4 @@
-import QOU.Core.AngledGluingCorner
+import QOU.Core.AngledGluingAround
 import QOU.Transcendental.HyperbolicVolume.Angled.LogShape
 
 /-!
@@ -28,31 +28,11 @@ theorem edgeEquations_of_completenessEquations {n : ℕ} {G : Gluing n} (h : G.W
     obtain ⟨i, k, l⟩ := φ
     obtain ⟨v, m, hv, rfl, rfl⟩ := this k l hφ
     exact ⟨⟨(i, v, m), hv⟩, rfl⟩
+  obtain ⟨s, N', hs, hx⟩ := exists_curve_around h hφ
+  have h1 := hH s N' hs
+  rw [hx, Complex.exp_neg, inv_eq_one] at h1
+  rw [edgeSum_cornerFlag h] at h1 ⊢
   set N := Function.minimalPeriod (aroundSide h) e with hN
-  have hN0 : 0 < N := by
-    rw [hN, minimalPeriod_aroundSide]
-    exact Function.minimalPeriod_pos_of_mem_periodicPts ((G.next_injective h).mem_periodicPts _)
-  -- the curve around the vertex
-  have hw : ∀ j, walk (step G) (rot (rot e.1)) (fun _ => false) j =
-      rot (rot ((aroundSide h)^[j] e).1) := fun j => by
-    induction j with
-    | zero => rfl
-    | succ j ih =>
-      rw [walk, ih, Function.iterate_succ_apply']
-      simp only [step, exitSide, aroundSide, Bool.false_eq_true, if_false, rot_rot_rot]
-  have hd := rot_ne (rot_ne e.2)
-  obtain ⟨s, hs, hj⟩ := exists_curve h hd (b := fun _ => false) hN0 (by
-    rw [hw, hN, Function.iterate_minimalPeriod])
-  have h1 := hH s N hs
-  rw [edgeSum_cornerFlag h, ← hN]
-  have h2 : holonomy (fun x => Complex.log (shape p x)) s N =
-      -∑ j ∈ Finset.range N, Complex.log (shape p (sideKey ((aroundSide h)^[j] e).1)) := by
-    rw [holonomy, ← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun j hj' => ?_
-    rw [hj j (Finset.mem_range.1 hj'), segOf_turn, segOf_corner, hw]
-    simp only [sgn, exitSide, Bool.not_false, if_true, Bool.false_eq_true, if_false, rot_rot_rot,
-      neg_smul, one_smul]
-  rw [h2, Complex.exp_neg, inv_eq_one] at h1
   have h3 := hp.sum_around h e
   rw [← hN] at h3
   have h4 : ∑ j ∈ Finset.range N, Complex.log (shape p (sideKey ((aroundSide h)^[j] e).1)) =

@@ -1,18 +1,22 @@
 import QOU.Core.FigureEightShapes
-import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.ExistsSurgery
-import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross.ExpLogParam
-import QOU.Transcendental.MassTheory.NahmRegulator.Zeta6Phi6
+import QOU.Transcendental.FigureEightComplement.RegularRoot
+import QOU.Transcendental.FigureEightComplement.Tetrahedra
+import QOU.Transcendental.HyperbolicVolume.Angled.EdgeProdOfComplete
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlasSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRelation
 
 /-!
-# The complete structure of the figure-eight knot complement has two regular tetrahedra
+# In every complete structure the two tetrahedra of the figure-eight complement are regular
 
-Glue two ideal tetrahedra of `ℍ³` with the face pairings of the figure-eight knot complement. If the result is a complete hyperbolic manifold, then both
-tetrahedra are regular: their shape is `e^{iπ/3}` (`shape_of_complete`).
+Let the space glued from the two tetrahedra of `figGluing` have a complete hyperbolic structure, and let both tetrahedra be ideal tetrahedra in its charts.
+Then all their dihedral angles are `π/3`, and their shape is `e^{iπ/3}` (`regular_of_complete`). Complete means that the space is a quotient of `ℍ³` by
+isometries. Nothing is assumed about the angles around the edges.
 
-**Why.** Take the exponentials of the logarithmic gluing equations. They are the equations of `complete_iff`, so the two shapes are one root of
-`z ^ 2 - z + 1`. A tetrahedron in `ℍ³` has a shape with positive imaginary part, and `e^{iπ/3}` is the only such root.
+**Why.** In a complete structure the isometry along a closed curve around the cusp is a translation, so the product of the parameters along the curve is `1`
+(`completenessEquations_of_completeAtlas`). A small curve around an edge is such a curve, so the product around the edge is `1` too. These are the equations of
+`complete_iff`: both shapes are one root of `z ^ 2 - z + 1`. Its imaginary part is positive, so it is `e^{iπ/3}`.
 
-Archimedean step: T3 shape_of_complete
+Archimedean step: T3 regular_of_complete
 
 -- Ref: [thurston1978] W. P. Thurston, The geometry and topology of three-manifolds, Chapter 4.
 -/
@@ -21,58 +25,72 @@ set_option autoImplicit false
 
 namespace QOU.Core.FigureEightComplement
 
-open Complex QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Core.RileyIdealTriangulations
-open QOU.HyperbolicVolume.Neumann QOU.Archimedean.ThurstonVolumeAdditivity
+open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Core.SimplexGluing QOU.Core.RileyIdealTriangulations
+open QOU.HyperbolicVolume.Angled QOU.HyperbolicVolume.Neumann QOU.Archimedean.IdealPoincareGlobalStep QOU.FluidDynamics Topology
+open QOU.Archimedean.ThurstonVolumeAdditivity
 
-/-- **The complete structure is unique**: two ideal tetrahedra with the gluing of the figure-eight knot complement form a complete hyperbolic manifold only
-if both have the shape `e^{iπ/3}`. -/
-theorem shape_of_complete (M : Surgery figCusps) (h : ∀ j, M.lam j = 0) : M.tiling.shape = fun _ => regularShape := by
-  obtain ⟨him, hE⟩ := M.mem
-  set z := M.tiling.shape with hz
-  have n0 : ∀ i, z i ≠ 0 := fun i e => by have := him i; rw [e] at this; simp at this
-  have n1 : ∀ i, 1 - z i ≠ 0 := fun i e => by have := him i; rw [← sub_eq_zero.1 e] at this; simp at this
-  let x : Fin 2 × Fin 3 → ℂˣ := fun p => Units.mk0 (exp (logParam z p)) (exp_ne_zero _)
-  have hx : ∀ i c, (x (i, c) : ℂ) = ![z i, 1 / (1 - z i), (z i - 1) / z i] c := fun i c => exp_logParam him (i, c)
-  have hxs : ∀ i c, (1 - (x (i, c) : ℂ)) * x (i, c + 1) = 1 := fun i c => by
-    have a := n0 i
-    have b := n1 i
-    have b' : z i - 1 ≠ 0 := fun e => b (by linear_combination -e)
-    rw [hx, hx]
+/-- **In every complete hyperbolic structure both tetrahedra are regular**: the angles are `π/3` and the shapes are `e^{iπ/3}`. -/
+theorem regular_of_complete {A : Set (OpenPartialHomeomorph Tetrahedra H3)} (hA : IsHyperbolicAtlas A) (hc : IsCompleteAtlas A)
+    {p : Fin 2 × Fin 3 → ℝ} (hp : ∀ i c, 0 < p (i, c)) (ht : ∀ i, ∑ c, p (i, c) = Real.pi)
+    {φ : Fin 2 → Point (Fin 4) ℝ 2 → H3} (hφ : ∀ t, IsIdealTet (fun c => p (t, c)) (φ t))
+    (hφA : ∀ e ∈ A, ∀ t x, Glue.pt _ t x ∈ e.source → ∃ g : H3 → H3, Isometry g ∧ ∀ᶠ y in 𝓝 x, e (Glue.pt _ t y) = g (φ t y)) :
+    (∀ x, p x = Real.pi / 3) ∧ ∀ x, shape p x = regularShape := by
+  have hH := completenessEquations_of_completeAtlas figGluing_wellFormed hp ht hA.cover hφ hφA hc
+  have hlt : ∀ i c, p (i, c) < Real.pi := fun i c => by
+    have h := ht i
+    rw [Fin.sum_univ_three] at h
+    have h0 := hp i 0
+    have h1 := hp i 1
+    have h2 := hp i 2
     fin_cases c
-    · show (1 - z i) * (1 / (1 - z i)) = 1
-      field_simp
-    · show (1 - 1 / (1 - z i)) * ((z i - 1) / z i) = 1
-      field_simp; ring
-    · show (1 - (z i - 1) / z i) * z i = 1
-      field_simp; ring
+    · show p (i, 0) < _; linarith
+    · show p (i, 1) < _; linarith
+    · show p (i, 2) < _; linarith
+  have hr : ∀ i c, 0 < Real.sin (p (i, c + 1)) / Real.sin (p (i, c + 2)) := fun i c =>
+    div_pos (Real.sin_pos_of_pos_of_lt_pi (hp _ _) (hlt _ _)) (Real.sin_pos_of_pos_of_lt_pi (hp _ _) (hlt _ _))
+  have hne : ∀ x, shape p x ≠ 0 := fun x => mul_ne_zero (Complex.ofReal_ne_zero.2 (hr x.1 x.2).ne') (Complex.exp_ne_zero _)
+  have him : ∀ i c, 0 < (shape p (i, c)).im := fun i c => by
+    rw [shape, Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+    exact mul_pos (hr i c) (Real.sin_pos_of_pos_of_lt_pi (hp _ _) (hlt _ _))
+  have harg : ∀ i c, Complex.arg (shape p (i, c)) = p (i, c) := fun i c => by
+    rw [shape, Complex.arg_real_mul _ (hr i c), Complex.arg_exp_mul_I, toIocMod_eq_self]
+    have h0 := hp i c
+    have h1 := hlt i c
+    constructor <;> linarith
+  let x : Fin 2 × Fin 3 → ℂˣ := fun e => Units.mk0 (shape p e) (hne e)
+  have hx : ∀ i c, (1 - (x (i, c) : ℂ)) * x (i, c + 1) = 1 := one_sub_shape_mul hp ht
   have he : edgeProd figGluing x (0, 0, 1) = 1 := Units.ext <| by
-    have := congrArg exp (hE (0, 0, 1) (by decide))
-    rw [show (2 : ℂ) * (Real.pi * I) = 2 * Real.pi * I by ring, exp_two_pi_mul_I, edgeSum, cycleSum_eq_sum_range, exp_sum] at this
     rw [edgeProd, Units.coe_prod]
-    exact this
-  have hc : cuspL.eval (linkCochain fun e => Additive.ofMul (x e)) = 0 := by
-    have h1 : cuspL.eval (linkCochain (logParam z)) = 0 := by
-      obtain ⟨-, ⟨-, h1, -⟩ | h1⟩ := M.filling ()
-      · exact h1
-      · rw [h ()] at h1; simp at h1
-    rw [eval_cuspL, sub_eq_zero] at h1 ⊢
-    exact congrArg Additive.ofMul (Units.ext (congrArg exp h1))
-  obtain ⟨h1, h2⟩ := (complete_iff hxs).1 ⟨he, hc⟩
-  have e0 : (x (0, 0) : ℂ) = z 0 := hx 0 0
-  have e1 : z 1 = z 0 := (hx 1 0).symm.trans ((congrArg Units.val h1).trans e0)
-  rw [e0] at h2
-  have hr : z 0 = regularShape := by
-    have hr2 : regularShape ^ 2 - regularShape + 1 = 0 := QOU.Archimedean.NahmRegulator.zeta6_phi6
-    have : (z 0 - regularShape) * (z 0 - (1 - regularShape)) = 0 := by linear_combination h2 - hr2
-    refine sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right fun e => ?_)
-    have h3 := him 0
-    have h4 := regularShape_im_pos
-    rw [sub_eq_zero.1 e] at h3
-    simp only [sub_im, one_im] at h3
-    linarith
-  funext i
-  fin_cases i
-  · exact hr
-  · exact e1.trans hr
+    exact edgeProd_of_completenessEquations figGluing_wellFormed hne hH (φ := (0, 0, 1)) (by decide)
+  obtain ⟨s, hs, hsx⟩ := exists_curveL
+  have hl : cuspL.eval (linkCochain fun e => Additive.ofMul (x e)) = 0 := by
+    have h1 := hH s 2 hs
+    rw [hsx, Complex.exp_sub, Complex.exp_log (hne _), Complex.exp_log (hne _), div_eq_one_iff_eq (hne _)] at h1
+    rw [eval_cuspL, sub_eq_zero]
+    exact congrArg Additive.ofMul (Units.ext h1)
+  obtain ⟨h1, h2⟩ := (complete_iff hx).1 ⟨he, hl⟩
+  have root : ∀ i c, shape p (i, c) = regularShape := by
+    have r0 : ∀ i, shape p (i, 0) = regularShape := fun i => by
+      have e0 : shape p (0, 0) = regularShape := eq_regularShape (him 0 0) h2
+      fin_cases i
+      · exact e0
+      · exact (congrArg Units.val h1).trans e0
+    have hq : regularShape ^ 2 - regularShape + 1 = 0 := QOU.Archimedean.NahmRegulator.zeta6_phi6
+    have next : ∀ i c, shape p (i, c) = regularShape → shape p (i, c + 1) = regularShape := fun i c h => by
+      have := hx i c
+      change (1 - shape p (i, c)) * shape p (i, c + 1) = 1 at this
+      rw [h] at this
+      linear_combination regularShape * this + shape p (i, c + 1) * hq
+    intro i c
+    fin_cases c
+    · exact r0 i
+    · exact next i 0 (r0 i)
+    · exact next i 1 (next i 0 (r0 i))
+  refine ⟨fun e => ?_, fun e => root e.1 e.2⟩
+  have e3 : ∀ c, p (e.1, c) = Complex.arg regularShape := fun c => by rw [← harg, root]
+  have h := ht e.1
+  rw [Fin.sum_univ_three, e3, e3, e3] at h
+  rw [show p e = p (e.1, e.2) from rfl, e3]
+  linarith
 
 end QOU.Core.FigureEightComplement

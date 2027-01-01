@@ -35,6 +35,16 @@ theorem eval_cuspL {M : Type*} [AddCommGroup M] (x : Fin 2 × Fin 3 → M) : cus
   simp only [Sides.arc, linkCochain, h0, h1]
   rw [show sgn (cuspL.turns 0) = 1 from rfl, show sgn (cuspL.turns 1) = -1 from rfl, one_smul, neg_smul, one_smul, sub_eq_add_neg]
 
+/-- The curve `cuspL` as a closed normal curve with two segments. -/
+theorem exists_curveL : ∃ s : ℕ → Seg 2, IsClosedCurve figGluing s 2 ∧
+    ∀ {M : Type*} [AddCommGroup M] (x : Fin 2 × Fin 3 → M), holonomy x s 2 = x (0, 2) - x (1, 2) := by
+  obtain ⟨s, hs, hj⟩ := exists_curve figGluing_wellFormed (d := (0, 0, 2)) (by decide) (b := fun j => decide (j = 0)) (N := 2) (by decide) (by decide)
+  refine ⟨s, hs, fun x => ?_⟩
+  rw [holonomy, Finset.sum_range_succ, Finset.sum_range_one, hj 0 (by decide), hj 1 (by decide), segOf_turn, segOf_turn, segOf_corner, segOf_corner,
+    show sideKey (exitSide (!decide (0 = 0)) (walk (step figGluing) (0, 0, 2) (fun j => decide (j = 0)) 0)) = (0, 2) by decide,
+    show sideKey (exitSide (!decide (1 = 0)) (walk (step figGluing) (0, 0, 2) (fun j => decide (j = 0)) 1)) = (1, 2) by decide,
+    show sgn (decide (0 = 0)) = 1 from rfl, show sgn (decide (1 = 0)) = -1 from rfl, one_smul, neg_smul, one_smul, sub_eq_add_neg]
+
 /-- The product around the edge of the flag `(0, 0, 1)`. -/
 theorem edgeProd_first {M : Type*} [CommMonoid M] (x : Fin 2 × Fin 3 → M) :
     edgeProd figGluing x (0, 0, 1) = x (0, 0) * x (0, 2) ^ 2 * (x (1, 1) * x (1, 0) ^ 2) := by

@@ -22,15 +22,15 @@ open QOU.Core.QuaternionPoincare QOU.Core.MobiusDivisionRing
 
 /-- **Face pairings that match the ideal vertices.** -/
 theorem exists_facePairing {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin n × Fin 3 → ℝ}
-    (hp : IsAngled G Real.pi p) : ∃ M : Fin n → Fin 4 → SL2C,
+    (hp : ∀ i c, 0 < p (i, c)) (ht : ∀ i, ∑ c, p (i, c) = Real.pi) : ∃ M : Fin n → Fin 4 → SL2C,
       (∀ i k, M (G.partner i k).1 (G.partner i k).2 = (M i k)⁻¹) ∧
       ∀ i k m, m ≠ k → ∃ c : ℂ, c ≠ 0 ∧ (M i k).1.mulVec (stdVertexOf 1 0 (p (i, 0)) (p (i, 2)) m) =
         c • stdVertexOf 1 0 (p ((G.partner i k).1, 0)) (p ((G.partner i k).1, 2))
           (G.perm i k m) := by
   let V : Fin n → Fin 4 → Fin 2 → ℂ := fun i m => stdVertexOf 1 0 (p (i, 0)) (p (i, 2)) m
   have W : ∀ i m m', m ≠ m' → bracket (V i m) (V i m') ≠ 0 := fun i =>
-    (shape_bracket (p := p) (i := i) (hp.pos i)
-      (by rw [← hp.tet i, Fin.sum_univ_three]) 1 0).1
+    (shape_bracket (p := p) (i := i) (hp i)
+      (by rw [← ht i, Fin.sum_univ_three]) 1 0).1
   have triple : ∀ {a b c a' b' c' : Fin 2 → ℂ}, bracket a b ≠ 0 → bracket b c ≠ 0 →
       bracket a c ≠ 0 → bracket a' b' ≠ 0 → bracket b' c' ≠ 0 → bracket a' c' ≠ 0 →
       ∃ (g : SL2C) (α β γ : ℂ), α ≠ 0 ∧ β ≠ 0 ∧ γ ≠ 0 ∧ g.1.mulVec a = α • a' ∧
