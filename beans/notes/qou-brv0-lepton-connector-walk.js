@@ -1,5 +1,6 @@
+// run from the qou root on main, or set BRING_SIM to simulators/bring_braids_3d
 // connector x e^-1, e = s0 s1 s0: conjugate to s0^(n-3) s1^-1 (paper, lepton-connector-monodromy item 1)
-const fs=require('fs');let h=fs.readFileSync('qou-brv0-bring-strip-homology.js','utf8');h=h.slice(0,h.indexOf('for(const[n,w]of Object.entries'));h=h.replace("console.log('darts'","0&&console.log('darts'");eval(h.replace(/const /g,'var ').replace('let E=0','var E=0'));
+const fs=require('fs');let h=fs.readFileSync(__dirname+'/qou-brv0-bring-strip-homology.js','utf8');h=h.slice(0,h.indexOf('for(const[n,w]of Object.entries'));h=h.replace("console.log('darts'","0&&console.log('darts'");eval(h.replace(/const /g,'var ').replace('let E=0','var E=0'));
 const W=require('./qou-brv0-bring-strip-walk.js'),S3=(d,l)=>W.step(d,l);
 const sinv=d=>{/* s0^-1 = left^-1 */const x=e(d);return fi(x)};
 const gen=(d,l)=>l===-1?sinv(d):step(d,l);for(const d of D)if(k(gen(step(d,1),-1))!==k(d)||k(gen(step(d,-2),2))!==k(d))throw 'inverse';

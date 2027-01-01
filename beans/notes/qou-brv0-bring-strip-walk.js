@@ -1,6 +1,7 @@
+// run from the qou root on main, or set BRING_SIM to simulators/bring_braids_3d
 // strip rule of BraidWalkOnTriangulation.lean on the {5,4} map of Bring's surface, each pentagon coned.
 // A dart is (M, g, i): isometry of the plane, its permutation in S5, edge type (0 side, 1 corner->centre, 2 centre->corner).
-require('vm').runInThisContext(require('fs').readFileSync('../bb3/geometry.js','utf8'));const B=globalThis.Bring;
+require('vm').runInThisContext(require('fs').readFileSync((process.env.BRING_SIM||'simulators/bring_braids_3d')+'/geometry.js','utf8'));const B=globalThis.Bring;
 const ri=B.inv(B.r),Ri=B.pinv(B.R),ph=d=>[B.fix(B.mul(d[0],B.r)),B.pm(d[1],B.R)],pi=d=>[B.fix(B.mul(d[0],ri)),B.pm(d[1],Ri)],al=d=>[B.fix(B.mul(d[0],B.e)),B.pm(d[1],B.A)];
 const left=d=>d[2]===0?[...ph(d),2]:d[2]===1?[...pi(d),1]:[...al(d),0],right=d=>d[2]===0?[...pi(d),1]:d[2]===1?[...al(d),0]:[...ph(d),2];
 const rinv=d=>d[2]===1?[...ph(d),0]:d[2]===0?[...al(d),1]:[...pi(d),2];

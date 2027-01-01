@@ -1,3 +1,4 @@
+// run from the qou root on main, or set BRING_SIM to simulators/bring_braids_3d
 const {B}=require('./qou-brv0-bring-strip-walk.js'),pm=B.pm,Ri=B.pinv(B.R);const k=d=>d[0].join('')+d[1],e=([g,i])=>i===0?[pm(g,B.A),0]:i===1?[pm(g,B.R),2]:[pm(g,Ri),1],f=([g,i])=>[g,(i+1)%3],fi=([g,i])=>[g,(i+2)%3];
 const D=[],seen=new Set(),q=[[B.id5,0]];while(q.length){const d=q.pop();if(seen.has(k(d)))continue;seen.add(k(d));D.push(d);q.push(e(d),f(d))}
 const id={};let E=0;for(const d of D)if(id[k(d)]===undefined){id[k(d)]=[E,1];id[k(e(d))]=[E,-1];E++}
