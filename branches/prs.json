@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:14:19Z",
- "generatedBy": "preview-index.yml run 53207250006",
+ "generatedAt": "2027-01-01T22:17:40Z",
+ "generatedBy": "preview-index.yml run 53207883437",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,78 @@
  },
  "prs": [
   {
+   "number": 22540,
+   "title": "One-rule: nine-strand Hopf quantum becomes a reading (qou-84z7)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3df92da177a92221cd4aea84ee7bebefed75951a",
+   "branch": "claude/dtg4-nine-strand-hopf-reading-2027-01-01",
+   "updatedAt": "2027-01-01T22:16:59Z",
+   "createdAt": "2027-01-01T18:28:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22656,
+   "title": "Decay energy scale: name channel-wise premise H (no number moves)",
+   "stage": "ready",
+   "labels": [],
+   "head": "08f55c67e7723fa16ce715c7178ce0d0b89d44be",
+   "branch": "claude/decay-scale-channel-wise-h-2027-01-01",
+   "updatedAt": "2027-01-01T22:16:24Z",
+   "createdAt": "2027-01-01T22:11:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22659,
+   "title": "KG backfill: Bloch classes of twist knots, content sums over partitions (MassTheory group 4)",
+   "stage": "ready",
+   "labels": [],
+   "head": "d588c78be8be9b4befc37d34aacd8891c8315e5e",
+   "branch": "claude/mass-kg-backfill-4-2027-01-01",
+   "updatedAt": "2027-01-01T22:15:48Z",
+   "createdAt": "2027-01-01T22:15:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22640,
+   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f496072aa589047d8bfb981fab417ac6ea03ee85",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T22:15:31Z",
+   "createdAt": "2027-01-01T21:44:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
+  {
+   "number": 22610,
+   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
+   "stage": "draft",
+   "labels": [],
+   "head": "3a47ae7f2e55904f44c6b4e48458181dae3d2cf3",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T22:14:31Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
    "number": 22655,
    "title": "Matter crossings without roots of q; N71: F is coherent with W",
    "stage": "ready",
@@ -152,21 +224,6 @@
    }
   },
   {
-   "number": 22567,
-   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5a96f820fe709aff37d445197ee351ed59682473",
-   "branch": "claude/surreals-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T22:12:52Z",
-   "createdAt": "2027-01-01T19:12:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
    "number": 22508,
    "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
    "stage": "ready",
@@ -208,36 +265,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22656,
-   "title": "Decay energy scale: name channel-wise premise H (no number moves)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4ab32a47266120636f2c53075e098d6d5a742a9c",
-   "branch": "claude/decay-scale-channel-wise-h-2027-01-01",
-   "updatedAt": "2027-01-01T22:11:26Z",
-   "createdAt": "2027-01-01T22:11:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 22640,
-   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f496072aa589047d8bfb981fab417ac6ea03ee85",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T22:09:32Z",
-   "createdAt": "2027-01-01T21:44:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
    }
   },
   {
@@ -289,21 +316,6 @@
    "createdAt": "2027-01-01T21:58:24Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22610,
-   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
-   "stage": "draft",
-   "labels": [],
-   "head": "dca72b83d1055dda3f5d1d6dc34501754492d180",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T21:54:49Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
   },
   {
    "number": 22623,
@@ -389,21 +401,6 @@
    "branch": "claude/dtg4-gamow-teller-reading-2027-01-01",
    "updatedAt": "2027-01-01T21:32:47Z",
    "createdAt": "2027-01-01T18:31:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22540,
-   "title": "One-rule: nine-strand Hopf quantum becomes a reading (qou-84z7)",
-   "stage": "ready",
-   "labels": [],
-   "head": "106ec0a028b0edb65e23ac29083ec55577c7aead",
-   "branch": "claude/dtg4-nine-strand-hopf-reading-2027-01-01",
-   "updatedAt": "2027-01-01T21:32:35Z",
-   "createdAt": "2027-01-01T18:28:45Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
