@@ -120,46 +120,46 @@ def main():
     print("=" * 72)
     print(" α_EM⁻¹ categorical re-identification (paper-side proposition)")
     print("=" * 72)
-    print(f"  q₀ = {float(q):.14f}   (m_p anchor)")
-    print(f"  CODATA α⁻¹ = {float(CODATA_alpha_inv):.9f}    "
+    print(f"  q₀ = {mp.nstr(q, 16)}   (m_p anchor)")
+    print(f"  CODATA α⁻¹ = {mp.nstr(CODATA_alpha_inv, 12)}    "
           f"σ ≈ {CODATA_sigma_ppb} ppb")
     print()
     print(f"[A]  Bare tree:  q·[9]_q·[10]_q")
-    print(f"     = q·{float(bra9):.6f}·{float(bra10):.6f}")
-    print(f"     = {float(A_tree):.10f}")
-    print(f"     residual = {float(err_A) * 1e6:+9.2f} ppm")
+    print(f"     = q·{mp.nstr(bra9, 8)}·{mp.nstr(bra10, 8)}")
+    print(f"     = {mp.nstr(A_tree, 13)}")
+    print(f"     residual = {mp.nstr(err_A * mp.mpf('1e6'), 6)} ppm")
     print()
     print(f"[B]  +Bring zero-mode shift  2g/(4π(g−1))  at g=4 = 2/(3π)")
-    print(f"     shift = {float(bring_shift):.10f}")
-    print(f"     (sanity: Hodge/GB = {float(bring_shift_check):.10f}  "
-          f"sphere-vol = {float(bring_shift_sphere):.10f})")
-    print(f"     A + shift = {float(B_tree_plus_bring):.10f}")
-    print(f"     residual = {float(err_B) * 1e6:+9.4f} ppm  "
-          f"({float(err_B) * 1e9:+.2f} ppb)")
+    print(f"     shift = {mp.nstr(bring_shift, 11)}")
+    print(f"     (sanity: Hodge/GB = {mp.nstr(bring_shift_check, 11)}  "
+          f"sphere-vol = {mp.nstr(bring_shift_sphere, 11)})")
+    print(f"     A + shift = {mp.nstr(B_tree_plus_bring, 13)}")
+    print(f"     residual = {mp.nstr(err_B * mp.mpf('1e6'), 6)} ppm  "
+          f"({mp.nstr(err_B * mp.mpf('1e9'), 6)} ppb)")
     print()
     print(f"[C]  +tentative α/(4π) next-order term")
-    print(f"     α/(4π) = {float(next_term_alpha_over_4pi):.10f}")
+    print(f"     α/(4π) = {mp.nstr(next_term_alpha_over_4pi, 11)}")
     print(f"     candidate derived form  1/(2π·[2]_q) = "
-          f"{float(cand_inv_2pi_bra2):.10f}")
+          f"{mp.nstr(cand_inv_2pi_bra2, 11)}")
     print(f"     ratio α/(4π) ÷ 1/(2π[2]_q) = "
-          f"{float(cand_alpha_over_4pi_ratio):.6f}  "
+          f"{mp.nstr(cand_alpha_over_4pi_ratio, 8)}  "
           f"(unity ⇒ the candidate matches)")
-    print(f"     B + α/(4π) = {float(C_full):.10f}")
-    print(f"     residual = {float(err_C) * 1e9:+8.3f} ppb")
+    print(f"     B + α/(4π) = {mp.nstr(C_full, 13)}")
+    print(f"     residual = {mp.nstr(err_C * mp.mpf('1e9'), 6)} ppb")
     print()
     print(f"CODATA experimental σ = {CODATA_sigma_ppb} ppb  "
           f"⟹  100× target = {CODATA_sigma_ppb / 100:.4f} ppb")
     print()
     print("Honest read:")
     print(f"  • [A] alone (the Yekutieli probe's 'bare ansatz') is "
-          f"{abs(float(err_A)*1e6):.0f} ppm off — that probe correctly")
+          f"{mp.nstr(abs(err_A * mp.mpf('1e6')), 5)} ppm off — that probe correctly")
     print("    REFUTED the h² Markov-trace route, but the framework already")
     print("    has the STRUCTURAL re-identification: it's not h² it's missing,")
     print("    it's the BRING ZERO-MODE SHIFT (topological / Hodge term).")
     print(f"  • [B] (tree + Bring shift) closes to "
-          f"{abs(float(err_B)*1e6):.2f} ppm — 4 orders better than [A].")
-    print(f"  • [C] (with α/(4π)) reaches {abs(float(err_C)*1e9):.1f} ppb,")
-    print(f"    {abs(float(err_C)*1e9) / CODATA_sigma_ppb:.0f}× the experimental σ.")
+          f"{mp.nstr(abs(err_B * mp.mpf('1e6')), 4)} ppm — 4 orders better than [A].")
+    print(f"  • [C] (with α/(4π)) reaches {mp.nstr(abs(err_C * mp.mpf('1e9')), 4)} ppb,")
+    print(f"    {mp.nstr(abs(err_C * mp.mpf('1e9')) / mp.mpf(str(CODATA_sigma_ppb)), 4)}× the experimental σ.")
     print("    To reach the 100× target (0.0015 ppb), need to PIN α/(4π) to")
     print("    its derived form (currently a numerical near-match; the candidate")
     print("    1/(2π·[2]_q) is off by ~1.4% — not it).")
@@ -177,20 +177,20 @@ def main():
     wb.add_data("inputs", {
         "q0": mp.nstr(q, 30),
         "CODATA_alpha_inv": mp.nstr(CODATA_alpha_inv, 12),
-        "CODATA_sigma_ppb": 0.15,
+        "CODATA_sigma_ppb": 0.15,  # float64-ok: frozen witness JSON float field (zero-drift)
         "g_Bring": 4,
     })
     wb.add_data("A_bare_tree", {
         "formula": "q · [9]_q · [10]_q",
         "value": mp.nstr(A_tree, 14),
-        "residual_ppm": float(err_A * 1e6),
+        "residual_ppm": float(err_A * 1e6),  # float64-ok: frozen witness JSON float field (zero-drift)
     })
     wb.add_data("B_tree_plus_bring", {
         "formula": "A + 2g/(4π(g−1))  at g=4 = 2/(3π)",
         "bring_shift": mp.nstr(bring_shift, 14),
         "value": mp.nstr(B_tree_plus_bring, 14),
-        "residual_ppm": float(err_B * 1e6),
-        "residual_ppb": float(err_B * 1e9),
+        "residual_ppm": float(err_B * 1e6),  # float64-ok: frozen witness JSON float field (zero-drift)
+        "residual_ppb": float(err_B * 1e9),  # float64-ok: frozen witness JSON float field (zero-drift)
         "hodge_gb_check": mp.nstr(bring_shift_check, 14),
         "sphere_vol_check": mp.nstr(bring_shift_sphere, 14),
     })
@@ -200,8 +200,8 @@ def main():
         "candidate_inv_2pi_bra2": mp.nstr(cand_inv_2pi_bra2, 14),
         "ratio_check": mp.nstr(cand_alpha_over_4pi_ratio, 8),
         "value": mp.nstr(C_full, 14),
-        "residual_ppb": float(err_C * 1e9),
-        "experimental_sigma_ppb": 0.15,
+        "residual_ppb": float(err_C * 1e9),  # float64-ok: frozen witness JSON float field (zero-drift)
+        "experimental_sigma_ppb": 0.15,  # float64-ok: frozen witness JSON float field (zero-drift)
     })
     wb.add_data("conclusion", {
         "yekutieli_h2_status": "REFUTED for α_EM (see "
@@ -220,9 +220,9 @@ def main():
     })
     wb.add_assertion(
         "bring_shift_closes_bare_to_4ppm",
-        computed=round(abs(float(err_B * 1e6)), 2),
-        expected=4.18,
-        tolerance=0.2,
+        computed=round(abs(float(err_B * 1e6)), 2),  # float64-ok: frozen witness assertion float (zero-drift)
+        expected=4.18,  # float64-ok: frozen witness assertion expected float (zero-drift)
+        tolerance=0.2,  # float64-ok: frozen witness assertion tolerance float (zero-drift)
         source="Tree q·[9]_q·[10]_q + Bring zero-mode shift 2/(3π) at g=4 "
                "leaves residual ~4.2 ppm vs CODATA 137.035999084 — "
                "matches em-coupling-bring-zero-mode.md numerical table.",
