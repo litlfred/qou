@@ -5,7 +5,7 @@ A *point* of $\omega$ in an $R$-algebra $B$ is a linear map $x \colon M \to B$. 
 1. ***(One stage.)*** For $m < k$, all elements of $P_m$ have the value $0$ at $x$ if and only if all elements of $P_{m+1}$ are stationary at $x$.
 2. ***(Stationary points.)*** A point $x$ passes stage $k - 2$ if and only if every law has the value $0$ at $x$. This holds if and only if $x$ extends to an algebra map $\mathsf{T}(M)/(P_2) \to B$, and the extension is unique.
 3. ***(No scale, no chart.)*** Multiplying $\omega$ by a unit of $R$ changes no $P_m$. An isomorphism $g \colon M \to M'$ carries each $P_m$ of $\omega$ to that of $g^{\otimes k}(\omega)$.
-4. ***(Noether identities.)*** Let $(e_a)$ be a free generating family of $M$. For every $t \in M^{\otimes (m+1)}$, with partials $\partial_a t$ in the first factor and $t \partial_a$ in the last,
+4. ***(Noether identities.)*** Let $(e_a)$ be a basis of $M$. For every $t \in M^{\otimes (m+1)}$, with partials $\partial_a t$ in the first factor and $t \partial_a$ in the last,
 $$
   \sum_a x(e_a)\, (\partial_a t)(x) = \sum_a (t \partial_a)(x)\, x(e_a) .
 $$
