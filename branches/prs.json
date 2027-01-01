@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T04:08:38Z",
- "generatedBy": "preview-index.yml run 53086011293",
+ "generatedAt": "2027-01-01T04:59:34Z",
+ "generatedBy": "preview-index.yml run 53091463075",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-xg15-sixj-volume-block": {
+   "commit": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
+   "builtAt": "2027-01-01T04:39:07Z",
+   "newPages": 15
+  },
   "claude-project-thread-4gtp9r": {
    "commit": "e2441b845437c5390907ba267d62237b7bab3aac",
    "builtAt": "2026-12-29T02:12:58Z",
@@ -110,6 +115,157 @@
  },
  "prs": [
   {
+   "number": 22416,
+   "title": "Drain live non-da-* block-QA fail backlog (Wave 1, A->M): 18 blocks, 23 fails -> 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ae58ca54b1b593c45437011650547f16f03890c6",
+   "branch": "claude/drain-block-qa-trap-fails-w1-2027-01-01",
+   "updatedAt": "2027-01-01T04:47:17Z",
+   "createdAt": "2027-01-01T04:46:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22415,
+   "title": "qa(ratchets): empty proved-result-axiom-baseline.json (2 -> 0) and cold-attest 3 disjoint result-completeness blocks",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9d8f542df438159d1f66807bf1a7a777f74ac4eb",
+   "branch": "claude/drain-proved-result-axiom-and-completeness-2027-01-01",
+   "updatedAt": "2027-01-01T04:45:58Z",
+   "createdAt": "2027-01-01T04:45:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22414,
+   "title": "chore(computations): Wave 45 \u2014 drain 45 float64 hits across 20 zero-drift witnesses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8dff9d6383dd4ff33bf8672984e7723d6289a33d",
+   "branch": "claude/stabilize-witness-q0-wave45-2027-01-01",
+   "updatedAt": "2027-01-01T04:43:50Z",
+   "createdAt": "2027-01-01T04:43:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22413,
+   "title": "refactor(lean): base-ring strangle Wave 6 \u2014 generalize 16 core modules to [CommRing]",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "06beacb1aeb6b78cecf935742d96aaa15f1c89f9",
+   "branch": "claude/strangle-base-ring-exceptions-w6-2027-01-01",
+   "updatedAt": "2027-01-01T04:37:47Z",
+   "createdAt": "2027-01-01T04:37:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22411,
+   "title": "qou-x78p Wave 1: repair 121 broken relative links, cross-paper refs, and unqualified/dangling :refterm anchors",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3c4a0bc29e240f61488d493a36244139383c71b3",
+   "branch": "claude/x78p-dangling-refs-cleanup-w1-2027-01-01",
+   "updatedAt": "2027-01-01T04:26:22Z",
+   "createdAt": "2027-01-01T04:26:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22410,
+   "title": "chore(computations): Wave 44 \u2014 drain 55 float64 hits + 1 q0Anchor stamp across 20 zero-drift witnesses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e758f254b65870112a30eb71c1f8bc8aecc36910",
+   "branch": "claude/stabilize-witness-q0-wave44-2027-01-01",
+   "updatedAt": "2027-01-01T04:20:54Z",
+   "createdAt": "2027-01-01T04:20:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22406,
+   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-8): Braid mirrors, Bratteli branching, sl_3 webs, Wedderburn SDPs, and zonotope stiffness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d7db95143161f1054360f6509e26738eab666009",
+   "branch": "claude/vol2-pullup-general-math-tranche8-2027-01-01",
+   "updatedAt": "2027-01-01T04:16:43Z",
+   "createdAt": "2027-01-01T04:02:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22409,
+   "title": "Vol 3 -> Vol 1 pull-up (Tranche V3-1): q-Plancherel concentration, Bring lattices, and Habiro quotient obstructions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "31e4b23ff9fd34fefc7315bc9dd264d4dc61dab7",
+   "branch": "claude/vol3-pullup-general-math-tranche1-2027-01-01",
+   "updatedAt": "2027-01-01T04:12:18Z",
+   "createdAt": "2027-01-01T04:12:16Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22403,
+   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8308a640ee3a42422e2e0125f4c1fcaca9276fcb",
+   "branch": "claude/backlog-r-card-restatements-2027-01-01",
+   "updatedAt": "2027-01-01T04:08:21Z",
+   "createdAt": "2027-01-01T03:59:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22380,
+   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "2b0ba694272464063fd9503f0536e3bd8595f27d",
+   "branch": "claude/nu-q-curvature-term-2027-01-01",
+   "updatedAt": "2027-01-01T04:08:21Z",
+   "createdAt": "2027-01-01T03:10:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22408,
    "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
    "stage": "merge",
@@ -190,23 +346,6 @@
    "thread": {}
   },
   {
-   "number": 22406,
-   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-8): Hecke folding, Bratteli branching, sl_3 webs, Wedderburn SDPs, and zonotope stiffness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "584d758270f1b73464b0cf005cbec4c1772e5b21",
-   "branch": "claude/vol2-pullup-general-math-tranche8-2027-01-01",
-   "updatedAt": "2027-01-01T04:02:41Z",
-   "createdAt": "2027-01-01T04:02:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
    "number": 22405,
    "title": "Base-Ring Strangle Wave 5: Refactor 19 core Lean modules to CommRing (-23 markers)",
    "stage": "merge",
@@ -239,18 +378,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22403,
-   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "00ec261aa793f7a0ff63002637e169d20f40f3a7",
-   "branch": "claude/backlog-r-card-restatements-2027-01-01",
-   "updatedAt": "2027-01-01T03:59:35Z",
-   "createdAt": "2027-01-01T03:59:35Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22402,
@@ -335,7 +462,8 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
+   },
+   "preview": "claude-xg15-sixj-volume-block"
   },
   {
    "number": 22374,
@@ -753,18 +881,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
-  },
-  {
-   "number": 22380,
-   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b8b0f5714bec01e4eb8ae73d44bfa15f09686c29",
-   "branch": "claude/nu-q-curvature-term-2027-01-01",
-   "updatedAt": "2027-01-01T03:45:51Z",
-   "createdAt": "2027-01-01T03:10:17Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22397,

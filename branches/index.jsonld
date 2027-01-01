@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T04:08:38Z",
+  "prov:generatedAtTime": "2027-01-01T04:59:34Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-xg15-sixj-volume-block/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-xg15-sixj-volume-block/_build-record.json"
+      },
+      "slug": "claude-xg15-sixj-volume-block",
+      "branch": "claude/xg15-sixj-volume-block",
+      "commit": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
+      "builtAt": "2027-01-01T04:39:07Z",
+      "newPages": 15,
+      "pr": 22317,
+      "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)"
+    },
     {
       "@id": "./claude-project-thread-4gtp9r/",
       "@type": [
