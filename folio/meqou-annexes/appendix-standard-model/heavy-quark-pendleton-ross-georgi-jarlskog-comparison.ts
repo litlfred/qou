@@ -63,7 +63,7 @@ export default remark({
     {
       kind: "status",
       date: "2027-01-01",
-      body: "Owner card tap 2027-01-01 20:16:02Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMASqvFzCLsm4ku2cwZSozNV), verbatim "Note only, keep it Selected": item 2 now says why the quark-lepton window (F19) is a fit: its lower end is the measured SM crossing y_b = y_tau (hall-manzari-murgui2026), no premise selects k, P2 puts the boundary at M_U, and a gauge SU(4)_C stage in the window contradicts the Left-Right running. No number changed.",
+      body: "Owner card tap 2027-01-01 20:16:02Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMASqvFzCLsm4ku2cwZSozNV), verbatim \"Note only, keep it Selected\": item 2 now says why the quark-lepton window (F19) is a fit: its lower end is the measured SM crossing y_b = y_tau (hall-manzari-murgui2026), no premise selects k, P2 puts the boundary at M_U, and a gauge SU(4)_C stage in the window contradicts the Left-Right running. No number changed.",
     },
     {
       kind: "status",
