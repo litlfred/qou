@@ -1,6 +1,7 @@
 import BraidKnotOctonion.OpenBraidTrace.TraceClass
 import BraidKnotOctonion.OpenBraidTrace.Gluing
 import BraidKnotOctonion.OpenBraidTrace.BlochInstance
+import BraidKnotOctonion.OpenBraidTrace.SaddleFromSum
 
 /-!
 # The open trace of `σ₀ⁿ σ₁⁻¹` has the class of `RⁿL`
@@ -9,7 +10,8 @@ import BraidKnotOctonion.OpenBraidTrace.BlochInstance
 the gluing and cusp equations of `RⁿL` is six times twice the four-term class at the saddle of the open trace of
 `σ₀ⁿ σ₁⁻¹`. The factor six removes the torsion of the inversion and reflection relations.
 
-The saddle equations are hypotheses. That they come from the sum of `q`-factorials is not proved in this file.
+`open_trace_class_of_steps` starts from the sum itself: the three step ratios of `SaddleFromSum` are `1`. That the trace is
+that sum of `q`-factorials is cited there.
 -/
 
 set_option autoImplicit false
@@ -90,6 +92,27 @@ theorem open_trace_class {n : ℕ} (hn : 3 ≤ n) {E A Z : F} (hE : E ≠ 0) (hA
   simp only [q4]
   rw [Nat.add_sub_cancel, ← Finset.smul_sum] at key
   linear_combination (norm := module) key
+
+/-- **The same, from the steps of the sum.** At a point where raising `z`, `e` or `f` multiplies the summand of the open
+trace of `σ₀ⁿ σ₁⁻¹` by `1` (at `v = 1`, `v^k = -1`), the trace has the class of `RⁿL`. The other hypotheses exclude
+degenerate shapes and the second branch of the curve. -/
+theorem open_trace_class_of_steps {n : ℕ} (hn : 3 ≤ n) {x y z : Fˣ} (hx : (x : F) ^ 2 ≠ 1) (hx' : (x : F) ^ 2 ≠ -1)
+    (hy : (y : F) ^ 2 ≠ 1) (hy' : (y : F) ^ 2 ≠ -1)
+    (e1 : upZ 1 (-1) x y z = downZ 1 x y z) (e2 : upE n 1 x z z = downE 1 (-1) x y z z)
+    (e3 : upE 0 1 y z z = (-((1 * y) ^ 2 : Fˣ) : F) ^ 1 * downE 1 (-1) y x z z)
+    (hz0 : 1 - (z : F) ^ 2 ≠ 0) (hz1 : 1 - (z : F) ^ 2 / (x : F) ^ 2 ≠ 0) (hz2 : 1 - (z : F) ^ 2 / (y : F) ^ 2 ≠ 0)
+    (hz3 : 1 - (z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2) ≠ 0)
+    (hS : (1 - (z : F) ^ 2 / (y : F) ^ 2) ^ 2 ≠ (x : F) ^ 2 * (1 - (z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2)) ^ 2) {g : F}
+    (hg : g * ((x : F) ^ 2 * (1 - (z : F) ^ 2 / (x : F) ^ 2) * (1 - (z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2))) =
+      (1 - (z : F) ^ 2 / (y : F) ^ 2) ^ 2)
+    (hg1 : g ^ 2 ≠ 1) (hfan : ∀ i ≤ n, (-(x : F) ^ 2) ^ i ≠ -g ^ 2) :
+    ∃ s : NZSolution F (Fin (n + 1)) (raA n) (raB n),
+      (6 : ℕ) • nzClass s = (12 : ℕ) • (cls ((z : F) ^ 2) - cls ((z : F) ^ 2 / (x : F) ^ 2) -
+        cls ((z : F) ^ 2 / (y : F) ^ 2) + cls ((z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2))) := by
+  obtain ⟨ez, ee, ea⟩ := saddle_of_steps hx hx' hy hy' e1 e2 e3
+  rw [pow_one] at ea
+  exact open_trace_class hn (pow_ne_zero 2 x.ne_zero) (pow_ne_zero 2 y.ne_zero) (pow_ne_zero 2 z.ne_zero) hz0 hz1 hz2 hz3
+    hx ez ee ea hS hg (fun h => hx' (by linear_combination -h)) hg1 hfan
 
 end Main
 
