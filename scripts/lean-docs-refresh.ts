@@ -19,8 +19,9 @@
  *           renders the planned modules that are current into <out>/site/lean
  *
  *   push    --out <dir> [--dry-run]
- *           replaces the mounted store with <out>/site/lean, pushes it, and
- *           records the source commit and the counts in the branch's manifest
+ *           commits <out>/site/lean on the store branch's tip, with the source
+ *           commit and the counts in its manifest, and pushes it. --dry-run
+ *           makes the commit and does not push it
  *
  * `--workspace` is the directory `lake` runs in; its packages must be under
  * `.lake/packages`. The root workspace knows every paper's library.
@@ -255,6 +256,9 @@ async function plan(workspace: string, out: string): Promise<void> {
   console.log(`lean-docs-refresh: ${paper.size} module(s) hold a declaration the paper names, ${shown.length} more are in the store; ${missing.length} name(s) not found in the source${missing.length ? `: ${missing.slice(0, 20).join(", ")}` : ""}`);
 }
 
+/** Stands for every rendered module in doc-gen4's database; no such Lean module exists. */
+const ALL_RENDERED = "LeanDocsRefreshRendered";
+
 async function render(workspace: string, out: string, docGen4: string, ref: string, jobs: number, lakeLogs: string[]): Promise<void> {
   const w = world(workspace, ref);
   const planned = readFileSync(join(out, "build.txt"), "utf8").split("\n").filter(Boolean);
@@ -300,10 +304,15 @@ async function render(workspace: string, out: string, docGen4: string, ref: stri
       addName.run(n, m);
     }
   })();
+  // doc-gen4 puts every module it is given into one compound SELECT, which SQLite caps at 500 terms:
+  // give it one module that imports them all. Its own page is dropped below with the unrendered ones.
+  addModule.run(ALL_RENDERED);
+  const addImport = db.query("insert or ignore into module_imports(importer, imported) values (?, ?)");
+  db.transaction(() => { for (const m of rendered) addImport.run(ALL_RENDERED, m); })();
   db.close();
 
   must([docGen4, "bibPrepass", "-b", build, "-n"], { cwd: workspace, env });
-  must([docGen4, "fromDb", "-b", build, dbFile, ...rendered], { cwd: workspace, env });
+  must([docGen4, "fromDb", "-b", build, dbFile, ALL_RENDERED], { cwd: workspace, env });
   // fromDb also writes an empty page for each imported module that was not rendered.
   const data = join(build, "doc-data"), keep = new Set(rendered);
   for (const f of readdirSync(data)) {
@@ -350,32 +359,45 @@ interface Report {
 }
 
 async function push(out: string, dryRun: boolean): Promise<number> {
-  const site = join(out, "site/lean"), store = join(ROOT, "lean");
+  const site = join(out, "site/lean");
   const report = JSON.parse(readFileSync(join(out, "report.json"), "utf8")) as Report;
   const before = storeIndex().length;
   console.log(`lean-docs-refresh: the store goes from ${before} to ${report.modules} module(s)`);
   // A render that lost most of the store is a fault here, not a result.
   if (report.modules < before * 0.8) { console.error("refusing to push: more than a fifth of the modules would go"); return 1; }
-  if (dryRun) return 0;
-  const script = join(layer("cat-harness-tools"), "scripts/branch-store.ts");
-  rmSync(store, { recursive: true, force: true });
-  cpSync(site, store, { recursive: true });
   const message = `lean-docs: ${report.rendered} module(s) rendered from ${report.source.qouSha!.slice(0, 12)}, ${report.modules} in all`;
-  const r = Bun.spawnSync(["bun", script, "push", "--id", "lean-docs", "--message", message], { cwd: ROOT, stdout: "inherit", stderr: "inherit" });
-  if (r.exitCode !== 0) return r.exitCode ?? 1;
-
-  const { BranchStore } = (await import(script)) as { BranchStore: { open(b: string): { readFile(p: string): { state: string; text: string; blob: string; reason?: string }; write(c: unknown[], m: string): { state: string; reason: string } } } };
   const branch = (JSON.parse(readFileSync(join(ROOT, "qou.json"), "utf8")) as { directories: { id: string; source?: { branch: string } }[] }).directories.find((d) => d.id === "lean-docs")!.source!.branch;
-  const tip = BranchStore.open(branch);
-  const old = tip.readFile("manifest.json");
-  if (old.state !== "hit") { console.error(`the store was pushed, but its manifest could not be read: ${old.reason}`); return 1; }
-  const m = JSON.parse(old.text) as Record<string, unknown>;
+
+  // One commit on the branch's tip, made with an index of its own. The platform's branch-store
+  // splices file by file, and this store has about ten thousand files in one directory:
+  // measured 2027-01-01, it had pushed nothing after nine minutes.
+  const stage = join(out, "stage");
+  rmSync(stage, { recursive: true, force: true });
+  mkdirSync(stage, { recursive: true });
+  // The store keeps the data and the viewer; the site step writes the per-module (m/), per-declaration
+  // (d/) and UML pages again from them, for each package.
+  const pages = new Set(["m", "d", "uml"].map((p) => join(site, p)));
+  cpSync(site, join(stage, "lean"), { recursive: true, filter: (p) => !pages.has(p) });
+  const who = { NAME: "lean-docs-refresh", EMAIL: "noreply@github.com" };
+  const env = { GIT_INDEX_FILE: join(out, "store.index"), GIT_AUTHOR_NAME: who.NAME, GIT_AUTHOR_EMAIL: who.EMAIL, GIT_COMMITTER_NAME: who.NAME, GIT_COMMITTER_EMAIL: who.EMAIL };
+  const git = (...args: string[]) => must(["git", ...args], { env }).trim();
+  git("fetch", "-q", "--no-tags", "--depth=1", "origin", `refs/heads/${branch}`);
+  const tip = git("rev-parse", "FETCH_HEAD");
+  const m = JSON.parse(git("show", `${tip}:manifest.json`)) as Record<string, unknown>;
+  if (m.$schema !== "state-manifest/v1" || m.keyedBy !== "tip") { console.error(`refusing to push: ${branch} is not a tip-keyed state branch`); return 1; }
   m.source = report.source;
   m.graphs = [{ path: "lean", kind: "folio-lean-kg/v1", publisher: "scripts/lean-docs-refresh.ts", modules: report.modules, declarations: report.declarations, formalizing: report.formalizing }];
-  m.coverage = { planned: report.planned, rendered: report.rendered, notCompiled: report.notCompiled, docGenFailed: report.docGenFailed, declarationUrl: "lean/m/<stem>/#<declName>" };
-  const w = tip.write([{ path: "manifest.json", content: JSON.stringify(m, null, 1) + "\n", expect: old.blob }], `lean-docs: manifest for ${report.source.qouSha!.slice(0, 12)}`);
-  console.log(`lean-docs-refresh: manifest ${w.state}: ${w.reason}`);
-  return w.state === "pushed" || w.state === "unchanged" ? 0 : 1;
+  m.coverage = { planned: report.planned, rendered: report.rendered, notCompiled: report.notCompiled, docGenFailed: report.docGenFailed, declarationUrl: "lean/#/m/<Module>/<declName>" };
+  writeFileSync(join(stage, "manifest.json"), JSON.stringify(m, null, 1) + "\n");
+  git("read-tree", tip);
+  git("rm", "-r", "-q", "-f", "--cached", "lean");
+  git(`--git-dir=${git("rev-parse", "--absolute-git-dir")}`, `--work-tree=${stage}`, "-C", stage, "add", "-f", "lean", "manifest.json");
+  const commit = git("commit-tree", git("write-tree", "--missing-ok"), "-p", tip, "-m", message);
+  if (dryRun) { console.log(`lean-docs-refresh: would push ${commit}`); return 0; }
+  // No force: a writer that got there first makes this fail, and the next run starts from its tip.
+  git("-c", "pack.useSparse=false", "push", "-q", "origin", `${commit}:refs/heads/${branch}`);
+  console.log(`lean-docs-refresh: ${branch} is at ${commit.slice(0, 12)}: ${message}`);
+  return 0;
 }
 
 if (import.meta.main) {
