@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/fcc-charge-pair-energy",
+    "path": "folio/meqou-empirics/observations/fcc-charge-pair-energy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "510b5e0dc367",
+          "ts": "96f3d7d84455",
+          "lean": "3dd3a34a333a",
+          "lean_statement": "71b2d6ff7854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "71912f609c5dd08c4653ea9865a38d51f040e0e4",
+        "evidence": "Independent agent review 2027-01-01, two passes, text against the Lean statements. First pass: no wrong theorem or constant; wording findings fixed. Second pass on the final text: PASS."
+      },
+      {
+        "field_hash": {
+          "md": "510b5e0dc367",
+          "ts": "e5b7e9c49859",
+          "lean": "d303096a432c",
+          "lean_statement": "fa71a0e3c595"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5f1a68a9ddfda473b450ac098cdb01962db672e",
+        "evidence": "Independent agent review 2027-01-01, three passes, text against the Lean statements. First pass: no wrong theorem or constant; wording findings fixed. Third pass, after the Lean was restated to pass the strangler checks, on the final text: PASS."
+      }
+    ]
+  }
+}

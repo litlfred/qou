@@ -38,6 +38,21 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Conditional banner on conj:pauli-ladder-fermi-spacing; Lean item 4 takes the FermiSpacing instance."
+      },
+      {
+        "field_hash": {
+          "md": "61e6b7a295d6",
+          "ts": "939d3a8ad7d0",
+          "lean": "b15598d16c96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d097535c1ac76440d043cb2dad95e38155083b33",
+        "evidence": "Carried forward 2027-01-01 from the review of 2026-12-29: the only change since is the label in one link and one uses entry, conj:one-nuclear-density to def:one-nuclear-density. Statement, proof and Lean are unchanged; not re-reviewed."
       }
     ]
   }

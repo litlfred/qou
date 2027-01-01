@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:generator-volume-decomposition",
+  interprets: "meqou-foundations:prop:ordered-hecke-word-transfer-factorisation",
   label: "rem:generator-volume-decomposition-jet-reading",
   title: "Jet reading of the generator volumes: beta decay, jet bundle, Reeb flow",
   tags: [
@@ -12,5 +12,5 @@ export default remark({
     "reeb-flow",
     "generator-volume",
   ],
-  uses: ["prop:generator-volume-decomposition"],
+  uses: ["meqou-foundations:prop:ordered-hecke-word-transfer-factorisation"],
 });

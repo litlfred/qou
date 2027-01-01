@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-equipartition-chooses-the-tau",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:equipartition-chooses-the-tau",
+  "kind": "proposition",
+  "title": "Equipartition chooses the tau",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-equipartition-chooses-the-tau"
+  ],
+  "tags": [
+    "koide",
+    "tau-lepton",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.LeptonReading.equipartition_is_a_choice",
+  "text": "equipartition-chooses-the-tau.md",
+  "provenance": "authored"
+}

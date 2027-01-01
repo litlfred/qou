@@ -102,7 +102,8 @@ def main() -> int:
                          "scalar_dtr_M": mp.nstr(dtr, 8)}
 
     # (a) derived μ₀ scale, 0 fit
-    print(f"μ₀ (derived) = {float(mu0):.5f} MeV,  q₀ = {float(q0):.6f}\n")
+    from decimal import Decimal
+    print(f"μ₀ (derived) = {mp.nstr(mu0, 8)} MeV,  q₀ = {mp.nstr(q0, 8)}\n")
     print(f"{'iso':<5}{'Σy|Δθ|':<14}{'B=μ₀·Σ':<12}{'AME':<10}{'err%(μ₀)':<12}{'scalar Δtr':<12}")
     worst_mu = mpf(0)
     for name in CHI:
@@ -111,8 +112,8 @@ def main() -> int:
         worst_mu = max(worst_mu, fabs(err))
         results[name]["B_mu0_MeV"] = _fmt(Bmu)
         results[name]["err_mu0"] = _fmt(err)
-        print(f"{name:<5}{float(S_phase[name]):<14.6f}{float(Bmu):<12.4f}"
-              f"{float(AME_B[name]):<10.4f}{float(err)*100:<+12.2f}{float(scalar_dtr[name]):<12.6f}")
+        print(f"{name:<5}{mp.nstr(S_phase[name], 8):<14}{mp.nstr(Bmu, 8):<12}"
+              f"{mp.nstr(AME_B[name], 8):<10}{mp.nstr(err * 100, 6):<12}{mp.nstr(scalar_dtr[name], 8):<12}")
 
     # (b) one global scale across all four
     num = sum(S_phase[k] * AME_B[k] for k in CHI)
@@ -123,11 +124,11 @@ def main() -> int:
         Bg = scale * S_phase[name]
         err = (Bg - AME_B[name]) / AME_B[name]
         worst_g = max(worst_g, fabs(err))
-        per_g[name] = float(err)
-    print(f"\n(b) one global scale = {float(scale):.4f} MeV/rad → "
-          f"worst |err| = {float(worst_g)*100:.2f}%")
+        per_g[name] = err
+    print(f"\n(b) one global scale = {mp.nstr(scale, 8)} MeV/rad → "
+          f"worst |err| = {mp.nstr(worst_g * 100, 6)}%")
     for name in CHI:
-        print(f"    {name:<5} err = {per_g[name]*100:+.2f}%")
+        print(f"    {name:<5} err = {mp.nstr(per_g[name] * 100, 6)}%")
 
     # T/³He DIFFERENCE diagnostic — the signed structure's sharpest test.
     # No isotope-specific fit: the SAME global scale applied to the phase
@@ -137,8 +138,8 @@ def main() -> int:
     diff_ame = AME_B["T"] - AME_B["3He"]
     diff_err = (diff_pred - diff_ame) / diff_ame
     print(f"\nT/³He difference (same n=9, no isotope-fit): "
-          f"pred={float(diff_pred):.4f}  AME={float(diff_ame):.4f}  "
-          f"err={float(diff_err)*100:+.2f}%")
+          f"pred={mp.nstr(diff_pred, 8)}  AME={mp.nstr(diff_ame, 8)}  "
+          f"err={mp.nstr(diff_err * 100, 6)}%")
 
     closes = worst_g <= mpf("0.05")
     wb = WitnessBuilder("probe-theta-carry-binding", engine="mpmath")
@@ -165,12 +166,18 @@ def main() -> int:
         computed=str(int(not closes)),
         expected="1",
         tolerance=0,
-        source=(f"worst |err| (1 global scale) = {float(worst_g)*100:.1f}%; "
-                f"μ₀ (0 fit) worst = {float(worst_mu)*100:.1f}%. The per-block "
+        source=(f"worst |err| (1 global scale) = {Decimal(mp.nstr(worst_g * 100, 30)):.1f}%; "
+                f"μ₀ (0 fit) worst = {Decimal(mp.nstr(worst_mu * 100, 30)):.1f}%. The per-block "
                 "phase carry improves on the scalar collapse but does not "
                 "close all four with ≤1 parameter — full-order θ_λ still open."),
     )
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates per-block q-Reeb phase carry binding probe at "
+            "proton-pinned substrate q0 = Q_MP"
+        ),
+    })
     print(f"\nWitness: {out}")
     print(f"closes all 4 within 5% (1 global scale): {bool(closes)}")
     return 0

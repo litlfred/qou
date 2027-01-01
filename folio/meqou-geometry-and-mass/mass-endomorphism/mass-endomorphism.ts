@@ -315,6 +315,7 @@ export default chapter({
         "t-from-trace-cyclicity",
         "t-from-trace-cyclicity-proof",
         "frobenius-self-pairing-chirality",
+        "antipode-self-pairing-is-one",
         "chirality-self-pairing-values",
         "chirality-self-pairing-values-proof",
         "mirror-self-pairing",

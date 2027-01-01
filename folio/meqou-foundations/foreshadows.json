@@ -68,17 +68,6 @@
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
       ]
     },
-    "conj:double-magic-delta-i-bound": {
-      "derived": [
-        "tbl:double-magic-delta-i-bound-table1-data",
-        "tbl:double-magic-delta-i-bound-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:double-magic-delta-i-bound-table1-data",
-        "tbl:double-magic-delta-i-bound-table2-data"
-      ]
-    },
     "conj:e-hartree-categorical-derivation": {
       "derived": [
         "tbl:e-hartree-categorical-derivation-table10-data",
@@ -141,7 +130,7 @@
         "def:positron-knot"
       ]
     },
-    "conj:phi-q-aj-machinery-identification": {
+    "rem:phi-q-aj-machinery-identification": {
       "derived": [
         "rem:phi-q-aj-machinery-identification-details"
       ],
@@ -152,11 +141,11 @@
     },
     "conj:proton-borromean-assembly": {
       "derived": [
-        "conj:muon-lepton-relation"
+        "def:muon-lepton-relation"
       ],
       "declared": [],
       "effective": [
-        "conj:muon-lepton-relation"
+        "def:muon-lepton-relation"
       ]
     },
     "conj:qou-infra-discharges-goncharov-zeta5": {
@@ -1366,8 +1355,8 @@
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
-        "conj:linear-spectral-measure",
-        "conj:muon-lepton-relation",
+        "def:linear-spectral-measure",
+        "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
         "conj:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
@@ -1389,8 +1378,8 @@
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
-        "conj:linear-spectral-measure",
-        "conj:muon-lepton-relation",
+        "def:linear-spectral-measure",
+        "def:muon-lepton-relation",
         "conj:neutron-lifetime-weak-bridge",
         "conj:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",

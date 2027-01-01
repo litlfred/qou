@@ -15,7 +15,7 @@
   "title": "Chirality reversal requires infinite energy in the observable sector",
   "uses": [
     "papers/meqou-empirics/blocks/rem-pair-creation-energy",
-    "papers/meqou-standard-model/blocks/prop-p-from-braid-mirror",
+    "papers/meqou-foundations/blocks/prop-braid-crossing-mirror-markov-shift",
     "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
     "papers/meqou-standard-model/blocks/def-antineutrino-knot",
     "papers/meqou-standard-model/blocks/def-categorical-proton",
