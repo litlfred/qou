@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2027-01-01T19:57:00Z
+updated_at: 2027-01-01T20:28:00Z
 parent: qou-qm2d
 targets:
     - 'prop:colour-factor-nucleon-blind'
@@ -109,3 +109,7 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 
 ## 2027-01-01T19:58Z — the 249 remaining modules are taken
 - Owner's tap 19:58:39Z "Continue here": the project thread "Write paper blocks for the physics clusters" does the remaining 249 QOU.Nuclear modules, branch claude/nuclear-kg-backfill-2027-01-01. Other agents: please do not start a second backfill of this topic.
+
+## 2027-01-01T20:28Z — both remaining groups done
+- PR 22597 merged 20:27Z: 4 results, 107 modules labelled internal.
+- Branch claude/nuclear-kg-backfill-2-2027-01-01 (4b41447e3b6): 3 results (added-strand-keeps-the-sector-ratio, isospin-loop-on-the-nucleon-sectors, twelve-quarks-fill-the-lowest-level), 134 modules labelled internal. Checks pass. A PR waits for the owner card. After it merges no QOU.Nuclear module with content is uncovered, and this bean can close.
