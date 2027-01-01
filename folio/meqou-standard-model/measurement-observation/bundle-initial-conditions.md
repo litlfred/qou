@@ -1,4 +1,4 @@
-Let $\mathbb{P}(V)$ be the projective line, equipped with a distinguished reference point. A **:defterm[bundle initial condition]{#bundle-initial-conditions}** is a formal sum of localized knots at base points,
+Let $\mathbb{P}(V)$ be the projective line, with a reference point in an affine chart. A **:defterm[bundle initial condition]{#bundle-initial-conditions}** is a formal sum of localized knots at base points,
 
 $$
   \mathcal{S}_0 = \sum_{i \in I} (p_i, K_i),
