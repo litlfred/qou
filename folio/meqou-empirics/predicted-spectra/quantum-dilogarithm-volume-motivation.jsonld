@@ -15,7 +15,7 @@
   "title": "Three volumes of a knot: hyperbolic, Hecke weight, and dilogarithm",
   "uses": [
     "papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume",
   "text": "quantum-dilogarithm-volume-motivation.md",

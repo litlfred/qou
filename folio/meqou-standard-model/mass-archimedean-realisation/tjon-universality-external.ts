@@ -4,7 +4,7 @@ export default remark({
   label: "rem:tjon-universality-external",
   title:
     "The external three-body/four-body correlation, and why it does not license the simplex baseline",
-  interprets: "prop:delta-lambda-dt-index-unification",
+  interprets: "meqou-foundations:prop:partition-a-function-euler-characteristic",
   lean: {
     ref: "qou:QOU.MassTheory.TjonSimplexForm.universal_ratio_forces_mu4",
     validation: "leanok",
@@ -16,7 +16,7 @@ export default remark({
     "epistemic-status",
   ],
   uses: [
-    "prop:delta-lambda-dt-index-unification",
+    "meqou-foundations:prop:partition-a-function-euler-characteristic",
     "rem:delta-lambda-value-vs-magnitude",
   ],
   cites: [
