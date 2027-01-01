@@ -598,6 +598,7 @@ export default chapter({
       blocks: [
         "comparisons-brings-surface-intro",
         "bring-s5-isotropy-and-lattice-greens-pole-comparison",
+        "generalized-bring-tower-and-n5-uniqueness-comparison",
       ],
     }),
 

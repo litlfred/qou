@@ -1,8 +1,8 @@
 {
   "engine": "python-fractions",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T10:14:46.944942+00:00",
-  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:40:49.762316+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "bar_odd_table_matches_preregistration",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 30,
   "computation": "qbeta-21-current-word-retest",
   "scriptFile": "qbeta_21_current_word_retest_probe.py",
-  "scriptHash": "aeaf5939dd03",
-  "scriptCommitSha": "52316ff12e6f9deb1e7521b98d1bc0f53396e9b3",
+  "scriptHash": "df03fd4a0116",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

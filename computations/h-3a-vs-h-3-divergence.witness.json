@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T07:04:42.878465+00:00",
-  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "computedAt": "2027-01-01T12:32:06.871177+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "h_n_3_partition_count_eq_p_of_n",
@@ -60,11 +60,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 459,
+  "durationMs": 113,
   "computation": "h-3a-vs-h-3-divergence",
   "scriptFile": "h_3a_vs_h_3_divergence.py",
-  "scriptHash": "4552f3f5b15d",
-  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "scriptHash": "f2f7cab07a29",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -72,12 +72,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -648,5 +651,7 @@
       },
       "downstream_action": "#564 mass-table integration should consume y_λ from this witness's h_*_jones_markov_table_at_q0 sections or call markov_weights_symbolic.solve_y_lambda(3A) directly (overnight runs for A ≥ 4)."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

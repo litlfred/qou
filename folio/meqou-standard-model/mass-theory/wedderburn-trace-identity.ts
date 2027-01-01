@@ -20,7 +20,7 @@ export default proposition({
     ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity_ring",
     validation: "leanok",
   },
-  uses: ["prop:three-parameters-wedderburn", "meqou-foundations:prop:hecke-semisimple-criterion"],
+  uses: ["meqou-foundations:prop:hecke-three-strand-wedderburn", "meqou-foundations:prop:hecke-semisimple-criterion"],
   proofs: ["prf:wedderburn-trace-identity"],
   cites: ["wenzl1988", "jones1987"],
   authorNotes: [

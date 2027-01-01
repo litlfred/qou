@@ -51,6 +51,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -58,6 +59,10 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 
 from mpmath import mp, mpf  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mpf(x), 25))
 
 from experimental_constants import (  # noqa: E402
     VOL_BORROMEAN_50DPS_STR,
@@ -154,7 +159,7 @@ def _check_geom_epsilon_n_unknots(q: "mpf", epsilon_sym: str) -> list[dict]:
             "Geom_epsilon_N_unknots": (
                 f"{N} · {epsilon_sym} / ℏ_q² "
                 # display only — 4 decimal places of a human-readable string
-                f"≈ {float(N * coefficient):.4f} · {epsilon_sym}"
+                f"≈ {_d(N * coefficient):.4f} · {epsilon_sym}"
             ),
             "real_part_coefficient": fmt(coefficient * N),
         })
@@ -357,16 +362,16 @@ def main() -> int:
     out = builder.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Substrate q = {float(q):.10f}")
-    print(f"ℏ_q² = {float(_hbar_q(q) ** 2):.10f}")
+    print(f"Substrate q = {_d(q):.10f}")
+    print(f"ℏ_q² = {_d(_hbar_q(q) ** 2):.10f}")
     print()
     print("─── Step 1: hyperbolic-volume additivity on disjoint pairs ───")
     print(f"  {'L₁':<8} {'L₂':<8} {'Vol(L₁)':<10} {'Vol(L₂)':<10} {'Vol(L₁ ⊔ L₂)':<12}")
     for r in vol_additivity:
         print(
             f"  {r['L1']:<8} {r['L2']:<8} "
-            f"{float(r['Vol_L1']):<10.4f} {float(r['Vol_L2']):<10.4f} "
-            f"{float(r['Vol_L1_plus_L2_expected']):<12.4f}"
+            f"{_d(r['Vol_L1']):<10.4f} {_d(r['Vol_L2']):<10.4f} "
+            f"{_d(r['Vol_L1_plus_L2_expected']):<12.4f}"
         )
     print()
     print("─── Step 2: Geom_ε(N · ⊙) under ε-relaxation ───")
@@ -377,7 +382,7 @@ def main() -> int:
     print("─── Step 3: dimensional consistency / refinement ───")
     print(f"  naive birthday of N⊙ in ε:       {dim_check['naive_N_birthday_in_eps']}")
     print(f"  refined birthday after Geom norm: {dim_check['after_Geom_normalisation_N_birthday']}")
-    print(f"  ℏ_q² (real-part scale):           {float(dim_check['ℏ_q²_at_substrate']):.6f}")
+    print(f"  ℏ_q² (real-part scale):           {_d(dim_check['ℏ_q²_at_substrate']):.6f}")
     print(f"  → IMPLICATION (refinement for the conjecture .md):")
     print(f"    {dim_check['implication']}")
     print()

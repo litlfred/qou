@@ -1,4 +1,4 @@
-The :refterm[categorical transport equation]{#meqou-annexes:categorical-transport} $\mathcal{D}_\nabla\psi = 0$ governs the spatial propagation of a state $\psi \colon \emptystrand \to A$ through the :refterm[quantum observable universe]{#quantum-observable-universe}. It is the categorical analog of classical wavefront envelope propagation \cite{huygens1690}, pairing geodesic isochrony along evolute trajectories \cite{huygens1673,abel1823} with contact-direction transverse spreading.
+The :refterm[categorical transport equation]{#meqou-annexes:categorical-transport} $\mathcal{D}_\nabla\psi = 0$ governs the spatial propagation of a state $\psi \colon \emptystrand \to A$ in a [quantum universe](#def:quantum-universe). It is the categorical analog of classical wavefront envelope propagation \cite{huygens1690}, pairing geodesic isochrony along evolute trajectories \cite{huygens1673,abel1823} with contact-direction transverse spreading.
 
 The two terms of the :refterm[categorical Dirac operator]{#categorical-dirac-operator} $\mathcal{D}_\nabla = q^{-1}\nabla + (1-q^{-1})\iota_\xi\nabla$ contribute distinct physical effects:
 

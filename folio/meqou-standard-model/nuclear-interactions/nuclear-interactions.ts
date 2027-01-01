@@ -577,6 +577,9 @@ export default chapter({
         "most-frequent-isospin-proof",
         "log-count-of-isospin-states",
         "log-count-of-isospin-states-proof",
+        "nuclear-pairing-odd-even-staggering-and-bcs-gap",
+        "nuclear-pairing-odd-even-staggering-and-bcs-gap-proof",
+        "nuclear-pairing-odd-even-staggering-and-bcs-gap-comparison",
       ],
     }),
 

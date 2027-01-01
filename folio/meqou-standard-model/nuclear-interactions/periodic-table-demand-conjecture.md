@@ -1,5 +1,5 @@
 **Conjecture.**
-*For each mass number $A = Z + N$, the experimentally observed stable isotope $(Z_*, N_*)$ is the unique minimizer of the demand magnitude:*
+*For each mass number $A = Z + N$, the experimentally observed stable isotope $(Z_*, N_*)$ minimizes the demand magnitude (up to stable isobaric pairs or triples where multiple nuclides share minimal demand):*
 
 $$
   (Z_*, N_*)
@@ -27,7 +27,7 @@ $$
   \right\}.
 $$
 
-**Conjecture.** *$\mathcal{V}$ coincides with the experimentally observed valley of stability for all $A \leq 238$.*
+**Conjecture.** *For every mass number $A \leq 209$ admitting at least one stable nuclide (excluding unstable $A = 5, 8$ and actinide $A > 209$ where only long-lived primordial nuclides exist), $\mathcal{V}$ coincides with the experimentally observed valley of stability.*
 
 **Subsidiary conjectures**
 
@@ -48,7 +48,7 @@ This conjecture is verified computationally by inductive Gröbner--Shirshov redu
 2. Evaluate $|\mathrm{dem}|$ for each.
 3. Check that the minimizer matches the known stable isotope(s).
 
-The inductive reduction ensures polynomial scaling. Each new nucleon multiplies a bounded-size normal form element by a typed crossing and reduces. For $A \leq 12$, this is computationally tractable. For $A > 12$, the transfer matrix identities $C_{pp}^2 = h_{\mathrm{A}} C_{pp} + \mathbf{1}$ and $C_{nn}^2 = h_{\mathrm{A}} C_{nn} + \mathbf{1}$ compress the calculation.
+The inductive reduction ensures polynomial scaling. Each new nucleon multiplies a bounded-size normal form element by a typed crossing and reduces. For $A \leq 12$, this is computationally tractable. For $A > 12$, the transfer matrix identities $C_{pp}^2 = h_{\mathrm{A}} C_{pp} + \mathbf{1}$ and $C_{nn}^2 = -h_{\mathrm{A}} C_{nn} + \mathbf{1}$ compress the calculation.
 
 **Predicted vs observed for $A \leq 4$**
 

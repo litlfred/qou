@@ -55,6 +55,23 @@
         },
         "result": "pass",
         "evidence": "Renewal of the pass verdict rees-rigid-dual-verdict-2026-12-23-fourth.json. The only change in the .md is the last sentence of the last paragraph, which now says that the passage from the Rees algebra to A holds under the hypotheses of thm:rees-dualizing-complex; that is correct. The .ts, the proof and the .lean are unchanged, and the Lean file imports only MathlibExt.RigidDual, which this branch did not change since the last reading; it was not compiled again for this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "27f0c315d1f5",
+          "ts": "be653c3a77a5",
+          "lean": "60a86f95f784",
+          "lean_statement": "618938feb429"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/DGBimodule/ReesRigidDual.lean :: rees_rigid_dual over [CommRing R]: f.g. projectivity of A, gr A, and Rees algebra tilde A when graded quotients F_n/F_{n-1} are R-projective, specialization isomorphisms at t - u and t carrying rho_0, Ext^1_{tilde A^e} concentration, and finite R-injective-dimension criterion.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }

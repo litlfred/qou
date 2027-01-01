@@ -4,7 +4,7 @@ export default proof({
   label: "prf:self-dual-higgs-real-volume",
   title: "Proof that the Higgs mass mechanism ($4_1$) has a real complex volume",
   of: "prop:self-dual-higgs-real-volume",
-  uses: ["prop:self-dual-higgs-real-volume", "meqou-geometry-and-mass:thm:figure-eight-complement", "meqou-geometry-and-mass:prop:shape-field-is-invariant-trace-field", "meqou-annexes:prop:figure-eight-chern-simons-zero", "meqou-annexes:prop:chern-simons-orientation"],
+  uses: ["prop:self-dual-higgs-real-volume", "meqou-geometry-and-mass:thm:figure-eight-complement", "meqou-geometry-and-mass:prop:shape-field-is-invariant-trace-field", "meqou-geometry-and-mass:prop:figure-eight-cs-vanishing", "meqou-geometry-and-mass:prop:hyperbolic-cs-orientation-sign"],
   cites: [
     "masbaum2003",
     "neumann-reid",
