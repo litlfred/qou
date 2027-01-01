@@ -4,9 +4,9 @@ $$
   \mathrm{tr}_{M, \ell}(x) \;:=\; \sum_{\mathrm{lev}(\lambda) = \ell} y_\lambda\, \chi^\lambda(x), \qquad x \in H_n(R, q).
 $$
 
-*Then for every closed braid $K$ with normal form $T_w$ and :refterm[confinement level]{#confinement-level} $\ell(K, q)$:*
+*Then for every closed braid $K$ with normal form $x_K$ and :refterm[confinement level]{#confinement-level} $\ell(K, q)$:*
 
-1. *$\mathrm{tr}_{M, \ell}(T_w) = 0$ for every $\ell > \ell(K, q)$;*
-2. *$\mathrm{tr}_M(T_w) = \sum_{\ell = 0}^{N} \mathrm{tr}_{M, \ell}(T_w)$ for every $N \ge \ell(K, q)$.*
+1. *$\mathrm{tr}_{M, \ell}(x_K) = 0$ for every $\ell > \ell(K, q)$;*
+2. *$\mathrm{tr}_M(x_K) = \sum_{\ell = 0}^{N} \mathrm{tr}_{M, \ell}(x_K)$ for every $N \ge \ell(K, q)$.*
 
 The graded trace is the trace of the component of $x$ in the blocks of index $\ell$: when the central idempotents $e_\lambda$ exist, $\mathrm{tr}_{M, \ell}(x) = \mathrm{tr}_M(e_{(\ell)}\, x)$ with $e_{(\ell)} = \sum_{\mathrm{lev}(\lambda) = \ell} e_\lambda$. It is defined at every index, so no condition on the trace form is needed. The [descent of the trace along a descending filtration](#prop:graded-markov-trace-from-gs-filtration) is a different construction, which exists only at the levels where the trace vanishes on the next level.

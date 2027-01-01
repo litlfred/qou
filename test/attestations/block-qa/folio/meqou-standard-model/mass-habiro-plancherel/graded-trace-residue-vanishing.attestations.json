@@ -40,6 +40,20 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Stated for any additive map res, as map_gradedTrace_eq_zero; residue reading follows as conditional application."
+      },
+      {
+        "field_hash": {
+          "md": "e0459555cea7",
+          "ts": "d062aee55e3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "63cbe879e82b7b9cc04d13b9ef7642de07d79824",
+        "notes": "Only the symbol for the image of the braid K changes, T_w to x_K, in the statement and its proof page. Read against QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero, stated for an arbitrary element x and any additive map res: the image of the graded trace is zero above the level. Matches."
       }
     ]
   }
