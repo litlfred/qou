@@ -11,7 +11,7 @@ export default remark({
     {
       kind: "status",
       date: "2026-12-16",
-      body: "Cross-links the main monograph's fluid-dynamics chapter (def:qns-unit-layers, thm:q-ns-wellposedness, conj:regularity-breakdown, conj:qou-obstruction-reduction; beans qou-innq, qou-zsi2), QOU.Transcendental.FluidDynamics.DSSObstructions (L1-L5 Leray exclusions leaving |V| ~ |y|^{-1} not in L^3), and MathlibExt.TowerMittagLeffler (audit 2026-12-04-navier-stokes-methods-tower.md).",
+      body: "Cross-links the main monograph's fluid-dynamics chapter (def:qns-unit-layers, thm:q-ns-wellposedness, conj:regularity-breakdown, prop:qou-obstruction-reduction; beans qou-innq, qou-zsi2), QOU.Transcendental.FluidDynamics.DSSObstructions (L1-L5 Leray exclusions leaving |V| ~ |y|^{-1} not in L^3), and MathlibExt.TowerMittagLeffler (audit 2026-12-04-navier-stokes-methods-tower.md).",
     },
   ],
   uses: [
@@ -21,7 +21,7 @@ export default remark({
     "meqou-geometry-and-mass:def:qns-unit-layers",
     "meqou-geometry-and-mass:conj:q-ns-wellposedness",
     "meqou-geometry-and-mass:conj:regularity-breakdown",
-    "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
+    "meqou-geometry-and-mass:prop:qou-obstruction-reduction",
   ],
   cites: ["leitner2026"],
   tags: ["navier-stokes", "unit-layers", "mittagleffler", "galerkin", "rung-3b"],

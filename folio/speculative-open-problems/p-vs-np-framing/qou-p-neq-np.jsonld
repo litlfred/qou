@@ -20,7 +20,7 @@
     "papers/speculative-open-problems/blocks/ident-pnp-cost-model-identification",
     "papers/meqou-geometry-and-mass/blocks/conj-wigner-axiom",
     "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders",
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction"
   ],
   "cites": [
     "references/jaeger1990",

@@ -20,7 +20,7 @@ export default conjecture({
     "ident:pnp-cost-model-identification",
     "meqou-geometry-and-mass:conj:wigner-axiom",
     "meqou-geometry-and-mass:prop:jvw-tractable-orders",
-    "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
+    "meqou-geometry-and-mass:prop:qou-obstruction-reduction",
   ],
   cites: ["jaeger1990", "vertigan2005", "aharonov2009", "freedman2003", "cook1971"],
 });

@@ -9,7 +9,7 @@ export default remark({
     "rem:q-bsd-rank-zero",
     "meqou-annexes:def:categorical-mordell-weil",
     "meqou-geometry-and-mass:rem:aether-gm-torsion",
-    "meqou-geometry-and-mass:conj:ns-kummer-specialisation",
+    "meqou-geometry-and-mass:prop:ns-kummer-specialisation",
     "meqou-foundations:thm:qu-to-qou",
   ],
   cites: ["tate1974"],

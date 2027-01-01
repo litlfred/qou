@@ -1,18 +1,15 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:ns-kummer-specialisation",
-  renamedFrom: ["prop:ns-kummer-specialisation"],
+export default proposition({
+  label: "prop:ns-kummer-specialisation",
+  proofs: ["prf:ns-kummer-specialisation"],
+  renamedFrom: ["conj:ns-kummer-specialisation"],
+  cites: ["milnor-stasheff1974"],
   lean: { ref: "qou:QOU.FluidDynamics.ns_kummer_specialisation", validation: "not_checked" },
   title:
-    "Kummer specialisation: the NS obstruction survives $q = 1$ for $\\gcd(\\chi(A), n) \\neq n$",
+    "Kummer class of the unit tangent bundle of a closed surface: $\\partial_n[\\xi] = \\chi_{\\mathrm{eu}}(\\mathcal{S}) \\bmod n$",
   uses: [
-    "meqou-foundations:thm:qu-to-qou",
     "lem:bring-cone-reeb-quaternionic-twist",
-    "meqou-foundations:def:reeb-bundle",
-    "rem:aether-gm-torsion",
-    "conj:ns-obstruction-computation",
-    "thm:ns-singularity-descartes",
   ],
   tags: [
     "kummer",
@@ -23,6 +20,7 @@ export default conjecture({
     "euler-characteristic",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated as a proposition (owner card 2027-01-01, option \"Kummer (Recommended)\": \"Becomes the cited textbook statement. The two unproved readings move to a remark.\"). The statement is now about the unit tangent bundle of a connected closed oriented surface only, with line bundles in the smooth sense; the QOU readings are in `rem:ns-kummer-specialisation-reading`. Closes the prove-or-refute question of bean qou-zsi2 for the cohomological statement; the readings stay open." },
     { kind: "note", date: "2026-12-08", body: "Open; tracked by bean qou-zsi2 (prove or refute)." },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:three-euler-characteristics` from uses: the remark is cited to contrast the topological Euler characteristic with the categorical trace; it is not an input to the Kummer-tower argument, and it carries `conj:wigner-axiom` into the cone (owner: propagation runs both ways)." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration ns_kummer_specialisation takes the criterion that $\\kappa_0 \\bmod n$ vanishes iff $n \\mid \\chi$ as a field of its context and derives that non-divisors give a non-vanishing class and that infinitely many such levels exist; the Kummer sequence, the identification of $\\chi$ with $\\chi_{\\mathrm{eu}}(\\mathcal{S})$ and the criterion itself are not formalised." },

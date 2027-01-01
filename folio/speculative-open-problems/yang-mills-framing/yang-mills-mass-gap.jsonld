@@ -20,7 +20,7 @@
     "papers/meqou-foundations/blocks/prop-crossing-energy-gap",
     "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
     "papers/meqou-foundations/blocks/rem-kummer-filtration-obstruction",
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction"
   ],
   "cites": [
     "references/jaffe2006",

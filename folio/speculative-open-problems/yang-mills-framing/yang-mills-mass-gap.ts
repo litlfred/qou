@@ -33,6 +33,6 @@ export default conjecture({
     "meqou-foundations:prop:crossing-energy-gap",
     "meqou-geometry-and-mass:rem:aether-gm-torsion",
     "meqou-foundations:rem:kummer-filtration-obstruction",
-    "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
+    "meqou-geometry-and-mass:prop:qou-obstruction-reduction",
   ],
 });

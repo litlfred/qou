@@ -16,7 +16,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/sec-collatz-intro",
     "papers/meqou-annexes/blocks/prop-q-syracuse-lift",
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction"
   ],
   "tags": [
     "collatz",

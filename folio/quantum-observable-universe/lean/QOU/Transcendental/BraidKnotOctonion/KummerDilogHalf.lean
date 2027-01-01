@@ -64,7 +64,7 @@
   2. **The Kummer sequence / filtration / tower** — `1 → μₙ → 𝔾ₘ → 𝔾ₘ → 1` and
      the obstruction classes `κₙ ∈ H²(𝒮, ℬ)` of the Yekutieli lifting tower
      (`lifting-and-descent/`, `stochastic-mechanics/`, `prop:q-gl-kummer-filtration`,
-     `conj:ns-kummer-specialisation`, `rem:hochschild-kummer-connection`). The
+     `prop:ns-kummer-specialisation`, `rem:hochschild-kummer-connection`). The
      "**central element**" language belongs to *that* story — the crossed-module
      boundary `∂ : 𝒪_M^× → SU_{qₙ}(2)` sending a unit to the central element
      `a·𝟙` — and has nothing to do with dilogarithms.

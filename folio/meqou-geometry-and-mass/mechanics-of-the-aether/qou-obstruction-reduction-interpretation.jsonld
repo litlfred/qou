@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The obstruction as a function on $\\mathbb{P}^1$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction",
+    "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction",
     "papers/meqou-geometry-and-mass/blocks/tbl-qou-obstruction-reduction-table3-data"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-qou-obstruction-reduction",
   "text": "qou-obstruction-reduction-interpretation.md",
   "provenance": "authored"
 }

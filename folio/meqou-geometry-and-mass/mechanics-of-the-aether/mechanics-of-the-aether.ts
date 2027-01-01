@@ -137,6 +137,8 @@ export default chapter({
         "ns-singularity-descartes-proof",
         "ns-singularity-descartes",
         "ns-kummer-specialisation",
+        "ns-kummer-specialisation-proof",
+        "ns-kummer-specialisation-reading",
         "ns-kummer-specialisation-consequence",
         "torus-ns-regular",
         "torus-ns-regular-table-data",
