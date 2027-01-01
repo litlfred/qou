@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:06:54Z",
- "generatedBy": "preview-index.yml run 53213437287",
+ "generatedAt": "2027-01-01T23:10:19Z",
+ "generatedBy": "preview-index.yml run 53214006688",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,13 +75,64 @@
  },
  "prs": [
   {
+   "number": 22688,
+   "title": "feat(lean): Stale Lean Cleanup Train 5 (salvages #21516, #20392)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "19190ccf38324c74bfba1205947aa9e5cd609571",
+   "branch": "claude/stale-lean-rescue-train-5-2027-01-01",
+   "updatedAt": "2027-01-01T23:09:42Z",
+   "createdAt": "2027-01-01T23:07:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22689,
+   "title": "chore(witnesses): Wave 67 \u2014 drain 41 float64 hits + stamp 1 q0Anchor (20/20 bit-exact)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4306f009d3440a77109c2f4697deb101c8b7c4ec",
+   "branch": "claude/stabilize-witness-q0-wave67-2027-01-01",
+   "updatedAt": "2027-01-01T23:09:33Z",
+   "createdAt": "2027-01-01T23:09:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22552,
+   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "63012d4bee06251f8a34cf37124bee24237bdabe",
+   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
+   "updatedAt": "2027-01-01T23:09:30Z",
+   "createdAt": "2027-01-01T18:43:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
    "number": 22665,
    "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
    "stage": "ready",
    "labels": [],
-   "head": "d55b285a694b89b5f314dbfed66b9bc01ab64ac9",
+   "head": "dec541898c5790e0ff9d2652c3421696e6e34c6e",
    "branch": "claude/mass-table-better-side-2027-01-01",
-   "updatedAt": "2027-01-01T23:06:27Z",
+   "updatedAt": "2027-01-01T23:08:41Z",
    "createdAt": "2027-01-01T22:24:36Z",
    "author": "litlfred",
    "thread": {
@@ -90,31 +141,34 @@
    }
   },
   {
-   "number": 22619,
-   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
+   "number": 22685,
+   "title": "Scorecard: relabel the 24 nuclear rows Selected (owner card 2027-01-01)",
    "stage": "ready",
    "labels": [],
-   "head": "760760b1048c51395a933edec10c9c8c11263a8f",
-   "branch": "claude/selected-choices-lean-2027-01-01",
-   "updatedAt": "2027-01-01T23:05:41Z",
-   "createdAt": "2027-01-01T20:47:28Z",
+   "head": "090eb05ff2e83f55940ee91ca8793de529f696c8",
+   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
+   "updatedAt": "2027-01-01T23:08:37Z",
+   "createdAt": "2027-01-01T22:58:20Z",
    "author": "litlfred",
    "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
-   "number": 22604,
-   "title": "Relabel 4 leftover b9cj conjectures as remarks (readings and negative results)",
+   "number": 22671,
+   "title": "The Bloch class 3[y] of the 5\u2082 complement: forced shapes of its three tetrahedra",
    "stage": "ready",
    "labels": [],
-   "head": "17cfade54fc3c7192f5b4f7bf6048320f405ba53",
-   "branch": "claude/b9cj-cj04-cj06-remarks-2027-01-01",
-   "updatedAt": "2027-01-01T23:05:14Z",
-   "createdAt": "2027-01-01T20:26:27Z",
+   "head": "a8a78e211bddbba2044298edf1f47e6bea61b2d0",
+   "branch": "claude/five-two-forced-shapes-2027-01-01",
+   "updatedAt": "2027-01-01T23:07:44Z",
+   "createdAt": "2027-01-01T22:37:06Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
+   }
   },
   {
    "number": 22654,
@@ -146,36 +200,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22552,
-   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
-   "stage": "ready",
-   "labels": [],
-   "head": "64197c0615c02d4041d84a735f5b3f1e1601ac58",
-   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
-   "updatedAt": "2027-01-01T23:00:43Z",
-   "createdAt": "2027-01-01T18:43:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22685,
-   "title": "Scorecard: repair rows left on renamed nuclear conjectures (main red after #22538)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a1e7abcf5f509bd295fd454ea2ca8c4fe09fdf97",
-   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
-   "updatedAt": "2027-01-01T23:00:39Z",
-   "createdAt": "2027-01-01T22:58:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
@@ -410,21 +434,6 @@
    "thread": {}
   },
   {
-   "number": 22671,
-   "title": "The Bloch class 3[y] of the 5\u2082 complement: forced shapes of its three tetrahedra",
-   "stage": "ready",
-   "labels": [],
-   "head": "6dfdc71131d736f565b5efe32c13f3efc2f4da41",
-   "branch": "claude/five-two-forced-shapes-2027-01-01",
-   "updatedAt": "2027-01-01T22:37:08Z",
-   "createdAt": "2027-01-01T22:37:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
-  },
-  {
    "number": 22664,
    "title": "One wording for four points the paper told two ways (text for the owner)",
    "stage": "draft",
@@ -453,18 +462,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
-  },
-  {
-   "number": 22626,
-   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
-   "stage": "ready",
-   "labels": [],
-   "head": "c0ee767430028a1a316542e82f1f1e6a9e39438a",
-   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
-   "updatedAt": "2027-01-01T22:33:24Z",
-   "createdAt": "2027-01-01T20:57:15Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22610,
@@ -1454,27 +1451,6 @@
    }
   },
   {
-   "number": 21529,
-   "title": "Point readers to the Electrical Networks volume where the paper uses its Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "456c71071d7b825cba94e423351a30945b55114a",
-   "branch": "claude/electrical-volume-pointers-2026-12-29",
-   "updatedAt": "2026-12-29T10:23:14Z",
-   "createdAt": "2026-12-29T10:23:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20368,
    "title": "pre-transcription baseline: record the 15 card-admitted modules, shrink 25 drained rows",
    "stage": "ready",
@@ -1712,6 +1688,18 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
    }
+  },
+  {
+   "number": 21507,
+   "title": "Conductor seven survey: no built braided object carries the forced spectrum",
+   "stage": "ready",
+   "labels": [],
+   "head": "3408baedfde4677b756763e2a8baf56c06321cd6",
+   "branch": "claude/conductor-seven-survey-2026-12-29",
+   "updatedAt": "2026-12-29T08:57:25Z",
+   "createdAt": "2026-12-29T08:57:25Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 21506,
@@ -2311,27 +2299,6 @@
    }
   },
   {
-   "number": 20374,
-   "title": "N34 states the charged-strand clause behind the Majorana premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "f0b392d13f8034aae4ac7deb844cb0b62b7dcfde",
-   "branch": "claude/n34-charged-strand-clause-2026-12-27",
-   "updatedAt": "2026-12-27T02:49:22Z",
-   "createdAt": "2026-12-27T02:49:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20351,
    "title": "Nucleon colour tower: colour-k Jones in Lean, degree laws for k = 1, 2",
    "stage": "ready",
@@ -2344,27 +2311,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2DhK3JvrJkFw3bxDzK13qh"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20204,
-   "title": "Beta decay remark: compare words only, and state the chosen electron coupling",
-   "stage": "ready",
-   "labels": [],
-   "head": "3b6019a1a23d4ca07d2e671112a204cf0474198e",
-   "branch": "claude/beta-gg-coupling-text-1798322",
-   "updatedAt": "2026-12-26T23:27:30Z",
-   "createdAt": "2026-12-26T22:17:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5cbRZbBbJihsyVhs1jLdSL"
    },
    "checks": {
     "preflight": "ok",
@@ -2402,27 +2348,6 @@
    "createdAt": "2026-12-26T14:36:53Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19842,
-   "title": "g_A: restate the axial clause around the normalised closure trace",
-   "stage": "ready",
-   "labels": [],
-   "head": "ac7b9f98872568ca5b3b04971b6da4f4a1e84802",
-   "branch": "claude/ga-closure-trace-restatement-2026-12-26",
-   "updatedAt": "2026-12-26T12:36:13Z",
-   "createdAt": "2026-12-26T12:21:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
