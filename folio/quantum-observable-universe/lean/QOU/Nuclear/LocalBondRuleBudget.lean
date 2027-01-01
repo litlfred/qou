@@ -118,4 +118,18 @@ theorem le_minRule {c : ℕ → K} {β : K} (hβ : 0 ≤ β) (hc : ∀ d : ℕ, 
     exact le_of_mul_le_mul_left ((hw e e' he he').trans_eq (hc e he).symm) hpos
   exact le_min (h1 d d') (le_min (key d d' hd hd') (hsymm d d' ▸ key d' d hd' hd))
 
+/-- **The min rule is the greatest element** of the symmetric local rules with weights at most `1` that
+keep the budget, compared at all degrees `≥ 1`; and keeping the budget is the condition `d·w d d' ≤ β`. -/
+theorem minRule_isGreatest {c : ℕ → K} {β : K} (hβ : 0 ≤ β)
+    (hc : ∀ d : ℕ, 1 ≤ d → (d : K) * c d = β) :
+    (∀ w : ℕ → ℕ → K,
+      KeepsBudget w β ↔ ∀ d d' : ℕ, 1 ≤ d → 1 ≤ d' → (d : K) * w d d' ≤ β) ∧
+    ((∀ d d', minRule c d d' = minRule c d' d) ∧ (∀ d d', minRule c d d' ≤ 1) ∧
+      KeepsBudget (minRule c) β) ∧
+    ∀ w : ℕ → ℕ → K, (∀ d d', w d d' = w d' d) → (∀ d d', w d d' ≤ 1) → KeepsBudget w β →
+      ∀ d d' : ℕ, 1 ≤ d → 1 ≤ d' → w d d' ≤ minRule c d d' :=
+  ⟨fun _ => keepsBudget_iff hβ,
+    ⟨minRule_symm c, minRule_le_one c, minRule_keepsBudget hβ hc⟩,
+    fun _ hs h1 hw _ _ hd hd' => le_minRule hβ hc hs h1 hw hd hd'⟩
+
 end QOU.Nuclear.LocalBondRuleBudget

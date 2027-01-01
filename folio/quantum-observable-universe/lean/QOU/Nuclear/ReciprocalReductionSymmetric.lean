@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Eliminating interior nodes from a symmetric form leaves no gyrator term
 
-Work item `qou-bpn1`. Mathematics behind `conj:kirchhoff-tellegen-port-reduction-hypothesis`.
+Work item `qou-bpn1`. Mathematics behind the port-reduction block of the light nuclei.
 
 Ports `P` and interior nodes `I` are finite index sets. An operator is given by its entries
 `App, Api, Aip, Aii`. A solution `h` of the interior equations `Aip + Aii·h = 0` eliminates the
