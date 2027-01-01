@@ -8,7 +8,7 @@ The graded expansion replaces the empirical leading-order ansatz of [atomic mass
 - The single-generator piece is a binding correction whose form is chosen to match the data (${{ qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2 }}\%$ mean error); it is not derived.
 - The pair-generator and higher pieces remain open work. Finding the precise Wedderburn-coupling structure closes the Kashaev limit of the conjectured unified mass formula at sub-percent accuracy.
 
-Combined with the Hecke branching trace decomposition (refined Sub-lemma 2.1, operator-valued $A^\lambda_{\mu, \nu}(I)$ interface), the bound atomic case receives full coverage. The leading-order and single-generator pieces give $\rho_K$ to ${{ qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2 }}\%$ mean error; the higher pieces and the interface contribution close the residual.
+Combined with the Hecke branching trace decomposition (refined Sub-lemma 2.1, operator-valued $A^\lambda_{\mu, \nu}(I)$ interface), the bound atomic case receives full coverage. The leading-order and single-generator pieces give $\rho_K$ to ${{ qou.computations.rho-k-graded-atomic-mass.data.mean_abs_err_pct | precision: 2 }}\%$ mean error; the higher pieces and the interface contribution are not added, and the residual is open.
 
 **Production wiring**
 
