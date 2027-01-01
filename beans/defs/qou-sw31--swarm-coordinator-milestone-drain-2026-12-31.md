@@ -214,3 +214,7 @@ On main today: #22551, #22554, #22562. Listed: #22490. First step of the referen
 - Cards answered before: observation chapter "A Approve all", two lemmas "A Yes", "A All 25" moves, Hecke section "A Yes, own section". Moves of plan A and the 25 are on hold until the list exists; built requests go on.
 - Not answered, superseded by the direction: #22610 (torus knots), #22623 (Schur-Weyl page), which universe is the Standard Model, where "Hecke and elementary" stands.
 - Listed: #22467, #22617, #22621, #22565, #22605, #22615, #22626, #22546.
+
+**2027-01-01, 22:10Z. Cards:** strand axioms "A Yes, correct them (Recommended)" (#22618; definition stays broad); fine-structure constant "A Name the assumption (Recommended)" (the two torus knots of genus 4 set the coupling: assumption, selected; numbers stay; #22610 reduced to the embedding theorem); growth conjectures "A Yes (Recommended)"; vertex "A Yes, split it (Recommended)", open parts stay open conjectures in the speculations paper; solitons "A Yes (Recommended)".
+**Corrected:** the zeros in the 21:20Z entry hold only without the mean for proton-neutron pairs. That mean stands (2026-12-07, 2026-12-15, and #22557 today); then the six beta baselines are 0.017 to 0.737 MeV. About 127 pages whose content is the old p/n difference go through the streamlining test, not through rewriting.
+On main: #22467, #22565, #22605, #22615, #22617, #22621. Listed: #22626. Waiting for a new head: #22546.
