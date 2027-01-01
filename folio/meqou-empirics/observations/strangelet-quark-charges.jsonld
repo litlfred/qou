@@ -15,7 +15,7 @@
   "title": "Quark charges and binding in the strangelet: a model reading",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-strangelet-crossing-energy",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/prop-torus-hopf-stability"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-strangelet-crossing-energy",
