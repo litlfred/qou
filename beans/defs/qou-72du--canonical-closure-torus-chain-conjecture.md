@@ -54,3 +54,6 @@ The owner approved it; it is litlfred/qou#20561 (nucleon chain), with the merge 
 
 ## 2026-12-27 16:02Z: litlfred/qou#20561 merged (40e9b7ecc2)
 Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.
+
+## 2027-01-01 ~04:45Z (mass-tower worker)
+All four nucleon-block closures have bridge number 3. L9n10 and L11n202 are non-alternating, so not 2-bridge. L9a21 and L11a252 are not 2-bridge by exact bracket and Goeritz-form comparison with every S(p,q), p = 50 and p = 124. Audit: docs/audits/2027-01-01-nucleon-links-bridge-number.md (PR #22390). Promotion of the conjecture awaits an owner card, so this bean stays open.
