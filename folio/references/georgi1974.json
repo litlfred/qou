@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "georgi1974",
+  "type": "article-journal",
+  "title": "Unity of All Elementary-Particle Forces",
+  "author": [
+    {
+      "family": "Georgi",
+      "given": "Howard"
+    },
+    {
+      "family": "Glashow",
+      "given": "S. L."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "32",
+  "issue": "8",
+  "page": "438-441",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.32.438",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.32.438) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

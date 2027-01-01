@@ -21,7 +21,7 @@ The proof has three steps:
 
 Composing the two steps gives $\tanh(\ln q) = (q^2-1)/(q^2+1)$ for $q > 0$.
 
-3. **Positive braid closures**: by [the Coulomb charge](#def:coulomb-charge),
+3. **Positive braid closures**: by [the Coulomb charge](#meqou-foundations:def:writhe-character),
    the crossing energy splits into the symmetric term
    $\tfrac12(n_+ - n_-)(q + q^{-1})$ and the antisymmetric term
    $\tfrac12(n_+ + n_-)(q - q^{-1})$. On a positive braid closure

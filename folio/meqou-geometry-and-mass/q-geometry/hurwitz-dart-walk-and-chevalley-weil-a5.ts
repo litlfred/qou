@@ -8,7 +8,7 @@ export default theorem({
     ref: "qou:QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5.hurwitz_dart_walk_and_chevalley_weil_a5_master",
   },
   proofs: ["prf:hurwitz-dart-walk-and-chevalley-weil-a5"],
-  uses: ["lem:bring-map-euler-characteristic", "rem:fivefold-symmetry"],
+  uses: ["lem:bring-map-euler-characteristic"],
   cites: [
     "hurwitz1891",
     "gross-tucker1987",

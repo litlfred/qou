@@ -189,7 +189,7 @@
       },
       {
         "field_hash": {
-          "md": "fdf4a318da6a",
+          "md": "1d0910b11ca9",
           "ts": "256bcbdb7306",
           "lean": "a08387a9eddd",
           "lean_statement": "170deda5c010"
@@ -197,11 +197,11 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:session",
+          "id": "agent:cold-reviewer-ab9ea18b",
           "version": "v1"
         },
-        "reviewed_tree": "009c1dc3ce081bd86f6bda82792e6ba4ad1561a8",
-        "evidence": "Re-compared after merging main into PR 21415 (the earlier verdict's hashes predate the merge). Statement items 1-4 match QOU.Knot.FiveTwoVolume.five_two_volume_constant clause by clause: cubic root with positive imaginary part; V = 3(sum of Lobachevsky angles) and the Im Li2 + log|y| arg(1-y) form; angle sum pi and law of sines; triangulation shapes y, 1/(1-y), y with volume V; the three edge equations. The proof narrative names the same steps as the proof term (fiveTwoShape_cubic/im_pos, VOL_5_2_two_forms, angles_sum/law_of_sines, middle_shape/volume, edge_zero/one/two). The only text change in this PR is the closing pointer to thm:volume-conjecture-five-two."
+        "reviewed_tree": "0423d23daeb6aa1b7cadca7448f31fd500646a5d",
+        "evidence": "five_two_volume_constant: items 1-4 are VOL_5_2_two_forms, fiveTwoShape_angles_sum and law_of_sines, fiveTwoTriangulation_volume (volume_rotate), edge_zero/edge_one/edge_two; tetAngle matches the narrative's angles."
       }
     ]
   }

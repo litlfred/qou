@@ -9,7 +9,6 @@ export default proof({
     "prop:huygens-q-geodesic-caustic-and-belt-folding",
     "meqou-foundations:def:categorical-reeb",
     "meqou-foundations:prop:jet-prolongation",
-    "prop:electrical-network-constructive-strata",
   ],
   lean: {
     ref: "qou:QOU.Core.HuygensQGeodesicAndTetrahedralReggeBridge.bring_shell_binding_and_tet_belt_magic_bridge",

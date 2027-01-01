@@ -4,6 +4,6 @@ Two Dirac operators meet in one interaction. The [braiding Dirac operator](#prop
 
 2. *The price of a crossing.* [Least action gives the order](#prop:priced-least-action) "crossings first, action second" of the [q-ILP](#def:fixed-strand-q-ilp) once each crossing has a price. The price $t = q$ is the least one at which a further meeting never lowers the action, but it is not derived from the Lagrangian. The number of active pairs, which the q-ILP compares between the two, is not covered.
 
-3. *More strands.* The [count of crossings](#prop:alternating-word-degree) for words with inverse letters is proved on three strands, for the letters $\sigma_0$ and $\sigma_1^{-1}$. On more strands no such count is known here, and [the least-action conjecture](#conj:least-action-principle) is stated only for words whose states satisfy Frobenius positivity.
+3. *More strands.* The [count of crossings](#prop:alternating-word-degree) for words with inverse letters is proved on three strands, for the letters $\sigma_0$ and $\sigma_1^{-1}$. On more strands no such count is known here, and [the least-action principle](#prop:least-action-principle) is proved only for positive words.
 
 4. *Higher rank.* The formula for the square is known in every rank \cite{kostant1999}, with the constant $1$ replaced by the length of the Weyl vector. That one symbol is the coupling to one spin strand is special to rank one.

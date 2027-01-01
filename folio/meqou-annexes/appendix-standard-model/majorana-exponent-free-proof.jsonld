@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-majorana-exponent-free",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:majorana-exponent-free",
+  "kind": "proof",
+  "title": "Proof that the exponent is free",
+  "uses": [
+    "papers/meqou-annexes/blocks/def-majorana-condensate-scale"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MajoranaExponentOrder.majorana_exponent_free",
+  "leanVerified": true,
+  "text": "majorana-exponent-free-proof.md",
+  "provenance": "authored"
+}
