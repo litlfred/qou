@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-nearest-neighbor-skew-cayley-su3"
+  ],
   "tags": [
     "algebra",
     "skew-cayley",
@@ -25,5 +28,6 @@
   ],
   "leanRef": "qou:QOU.StandardModel.StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_package",
   "text": "nearest-neighbor-skew-cayley-su3.md",
+  "leanSource": "nearest-neighbor-skew-cayley-su3.lean",
   "provenance": "authored"
 }

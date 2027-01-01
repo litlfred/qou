@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and let $S_5$ act on the charge vectors $y \in R^5$ with $\sum_i y_i = 0$ by $g \cdot y = \operatorname{sgn}(g)\,(y \circ g^{-1})$, as in [the strand charges](#prop:strand-charges-are-holomorphic-differentials). Coordinates $0, 1, 2$ are the colour strands and $3, 4$ the isospin strands. Put
+Let $R$ be a commutative ring and let $S_5$ act on the charge vectors $y \in R^5$ with $\sum_i y_i = 0$ by $g \cdot y = \operatorname{sgn}(g)\,(y \circ g^{-1})$, as in [the strand charges](#meqou-geometry-and-mass:prop:bring-hodge-splitting-s5). Coordinates $0, 1, 2$ are the colour strands and $3, 4$ the isospin strands. Put
 $$
   T = 6\,T_3 = (0, 0, 0, 3, -3), \qquad Y = (-2, -2, -2, 3, 3),
 $$

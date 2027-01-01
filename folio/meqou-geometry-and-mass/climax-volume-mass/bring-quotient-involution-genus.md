@@ -4,3 +4,5 @@
 2. *If $k$ is either the transposition distribution or the double-transposition distribution and $\mathrm{fixedSum}(k) = 2g$, then $N(g) = 3$ if and only if $k$ is the transposition distribution.*
 3. *Let $R$ be a commutative ring, $q \in R^\times$ a unit, and $p \in R$. Put $[2]_q = q + q^{-1}$ and define the genus-$g$ Habiro norm as $[2]_q \cdot (p\,b_1)^{-1}$ with $b_1 = 2g$ (using `Ring.inverse`). At $g = 4$ this equals $[2]_q\,(8p)^{-1}$, and at $g = 1$ it equals $[2]_q\,(2p)^{-1}$.*
 4. *If $p$ and $2$ are units in $R$, then the genus-$1$ norm factors as $([2]_q \cdot 2^{-1})\,p^{-1}$, evaluates to $p^{-1}$ at $q = 1$, and satisfies $p^{-1} = 2\,(p \cdot b_1(T^2))^{-1}$.*
+
+> **Scope.** This is a reading, not a derivation. Both associated hypothesis classes are named premise classes with no instance. That $\mathrm{fixedSum}$ equals $|H| \cdot g(\text{Bring}/H)$ is proved for the Riemann surface of Bring's curve and every subgroup $H \le S_5$ ([the genus of the quotients](#prop:bring-quotient-genus)).

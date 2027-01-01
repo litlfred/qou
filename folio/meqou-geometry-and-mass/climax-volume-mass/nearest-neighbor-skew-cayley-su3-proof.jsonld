@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3"
   ],
+  "leanRef": "qou:QOU.StandardModel.StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_package",
   "text": "nearest-neighbor-skew-cayley-su3-proof.md",
   "provenance": "authored"
 }

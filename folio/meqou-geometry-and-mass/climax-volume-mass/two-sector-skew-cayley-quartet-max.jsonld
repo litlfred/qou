@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-two-sector-skew-cayley-quartet-max"
+  ],
   "tags": [
     "algebra",
     "skew-cayley",
@@ -25,5 +28,6 @@
   ],
   "leanRef": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package",
   "text": "two-sector-skew-cayley-quartet-max.md",
+  "leanSource": "two-sector-skew-cayley-quartet-max.lean",
   "provenance": "authored"
 }

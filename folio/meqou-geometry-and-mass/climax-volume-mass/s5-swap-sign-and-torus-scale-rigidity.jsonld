@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-involution-genus"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-s5-swap-sign-and-torus-scale-rigidity"
+  ],
   "tags": [
     "brings-surface",
     "symmetric-group",

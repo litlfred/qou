@@ -21,3 +21,5 @@ $$
      \qquad S_0 = 6(1 + t_2^2)^2.
    $$
 5. *If $R$ is strictly linearly ordered and $h \in R$ satisfies $0 < h^2$ and $3h^2 < 2$, then with cleared denominator $\Delta = 3(2 - h^2) > 0$, the $\mathrm{TM}_1$ numerator $\nu_1 = 2 - 3h^2$ and the $\mathrm{TM}_2$ numerator $\nu_2 = 2$ satisfy $\nu_2 - \nu_1 = 3h^2$, $0 < \nu_1$, $3\nu_1 < \Delta$ (below $\tfrac13$), and $\Delta < 3\nu_2$ (above $\tfrac13$).*
+
+> **Scope.** $z$ is a free parameter, so nothing here predicts an angle. Any relation fixing $2 s_{13}^2 = h^2$ (with $h = q - q^{-1}$ as the intended reading) is assumed and not derived.

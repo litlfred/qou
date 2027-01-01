@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:bring-h1-multiplicity-plane",
+  renamedFrom: ["prop:ckm-fibre-is-h1-multiplicity-plane"],
   title: "The rank-two multiplicity plane of Bring's first cohomology",
   uses: [
     "lem:bring-map-euler-characteristic",

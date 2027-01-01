@@ -13,6 +13,9 @@
   "label": "prop:parameter-blind-linear-slope-no-go",
   "kind": "proposition",
   "title": "Parameter-blind functions cannot match $11N - 2n$, and discrete Hecke step identities",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-parameter-blind-linear-slope-no-go"
+  ],
   "tags": [
     "algebra",
     "hecke-algebra",

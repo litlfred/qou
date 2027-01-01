@@ -15,7 +15,7 @@
   "title": "Proof of the lengths of weak isospin and hypercharge",
   "uses": [
     "papers/meqou-annexes/blocks/prop-weak-charge-lengths",
-    "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials"
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5"
   ],
   "text": "weak-charge-lengths-proof.md",
   "provenance": "authored"

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The lengths of weak isospin and hypercharge on the five strands",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials"
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5"
   ],
   "tags": [
     "electroweak",

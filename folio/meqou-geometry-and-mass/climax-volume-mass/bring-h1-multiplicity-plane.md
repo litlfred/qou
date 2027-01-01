@@ -17,3 +17,5 @@
 **Item 3.** Mapping the given basis of $P$ to the normal-form basis of $M$ intertwines $J_P$ with $J$, and any two such isomorphisms differ by an invertible element of the centraliser $\{p + rJ\}$.
 
 **Item 4.** From $\sigma J = -J\sigma$ and $\sigma^2 = 1$ follows $\sigma(p + rJ)\sigma = p - rJ = (p + rJ)^{\mathsf T}$. With $\sigma = \operatorname{diag}(1, -1)$ in the basis of $E_s$, $P_s = \operatorname{diag}(2s, 2)$ satisfies $E_1 P_s = 2E_s$. $\square$
+
+> **Scope.** This identifies the two-dimensional fibre, rotation, and mirror concretely as the multiplicity plane $M$, the Hodge star $J$, and the reflection $c^*$; it does not determine which endomorphism of the fibre acts as the sector swap.

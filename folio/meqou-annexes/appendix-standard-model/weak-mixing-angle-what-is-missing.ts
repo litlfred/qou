@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "prop:weak-mixing-bidoublet",
     "prop:joint-volume-form-charges",
-    "prop:strand-charges-are-holomorphic-differentials",
+    "meqou-geometry-and-mass:prop:bring-hodge-splitting-s5",
     "prop:strand-order-coupling-ratio",
     "meqou-foundations:prop:split-bundle-label-trading-one-factor",
     "meqou-foundations:prop:weighted-trace-action-exchange",

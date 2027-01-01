@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-two-sector-skew-cayley-quartet-max"
   ],
+  "leanRef": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package",
   "text": "two-sector-skew-cayley-quartet-max-proof.md",
   "provenance": "authored"
 }

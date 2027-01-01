@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-genus"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-quotient-involution-genus"
+  ],
   "cites": [
     "references/braden-disney-hogg-2022"
   ],

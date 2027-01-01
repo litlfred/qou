@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-bring-quotient-involution-genus"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonQuotientGenusReading.quotientHabiroNorm_one_factor",
   "text": "bring-quotient-involution-genus-proof.md",
   "provenance": "authored"
 }

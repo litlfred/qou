@@ -13,6 +13,9 @@
   "label": "prop:tm1-cleared-rank-one-projectors",
   "kind": "proposition",
   "title": "Cleared rank-one projectors fixing the first tribimaximal column over $R[\\sigma, i]$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-tm1-cleared-rank-one-projectors"
+  ],
   "tags": [
     "algebra",
     "unitary-matrix",

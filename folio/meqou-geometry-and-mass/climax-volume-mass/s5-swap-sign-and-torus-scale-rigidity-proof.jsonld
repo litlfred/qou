@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-s5-swap-sign-and-torus-scale-rigidity"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.MesonSwapAndScaleUniformity.twoQ_eq_two_iff",
   "text": "s5-swap-sign-and-torus-scale-rigidity-proof.md",
   "provenance": "authored"
 }

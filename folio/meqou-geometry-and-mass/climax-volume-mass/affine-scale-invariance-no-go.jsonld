@@ -13,6 +13,9 @@
   "label": "prop:affine-scale-invariance-no-go",
   "kind": "proposition",
   "title": "Strict monotonicity and scale-invariant intercept of affine laws over ordered rings",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-affine-scale-invariance-no-go"
+  ],
   "tags": [
     "algebra",
     "ordered-ring",

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-tm1-cleared-rank-one-projectors"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.tm1_projectors_complete_hermitian_idempotent_orthogonal",
   "text": "tm1-cleared-rank-one-projectors-proof.md",
   "provenance": "authored"
 }

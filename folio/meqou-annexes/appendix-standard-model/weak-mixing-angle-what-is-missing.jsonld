@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-weak-mixing-bidoublet",
     "papers/meqou-annexes/blocks/prop-joint-volume-form-charges",
-    "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-hodge-splitting-s5",
     "papers/meqou-annexes/blocks/prop-strand-order-coupling-ratio",
     "papers/meqou-foundations/blocks/prop-split-bundle-label-trading-one-factor",
     "papers/meqou-foundations/blocks/prop-weighted-trace-action-exchange",

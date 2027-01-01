@@ -12,3 +12,5 @@
 **Item 3.** The Hodge star on harmonic $1$-forms of a compact Riemann surface satisfies $J^2 = -1$, commutes with holomorphic automorphisms, anticommutes with antiholomorphic ones, and has $\pm i$-eigenspaces $H^0(B, K)$ and $\overline{H^0(B, K)}$ \cite{farkas-kra1992}. Independently, [the holomorphic differentials of Bring's surface](#prop:bring-holomorphic-differentials) and [the large actions in genus four](#prop:genus-four-large-actions) identify $H^0(B, K)$ directly with $[4, 1] \otimes \operatorname{sgn}$.
 
 **Item 4.** The irreducible dimensions of $S_5$ over $\mathbb{C}$ are $1, 1, 4, 4, 5, 5, 6$, and $\dim [2, 1, 1, 1] = 4$ gives $n - 1 = 4$, i.e. $n = 5$. $\square$
+
+> **Scope.** This shows that the two $S_5$-modules agree up to the sign character; it does not show that relabelling strands is an automorphism of Bring's surface, nor does it identify the permutation sign twist with the open sign of [the split-bundle Levi sign involution](#meqou-foundations:prop:split-bundle-levi-sign-involution).

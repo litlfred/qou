@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-parameter-blind-linear-slope-no-go"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents.jmSu3_discrete_step_factorised",
   "text": "parameter-blind-linear-slope-no-go-proof.md",
   "provenance": "authored"
 }

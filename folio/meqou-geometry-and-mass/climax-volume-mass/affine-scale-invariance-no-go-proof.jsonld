@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-affine-scale-invariance-no-go"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing.static_trace_ratio_cannot_equal_running_alpha_s",
   "text": "affine-scale-invariance-no-go-proof.md",
   "provenance": "authored"
 }
