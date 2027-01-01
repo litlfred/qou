@@ -29,7 +29,7 @@ root of unity, the decomposition and the two commutants only. After:
 
 > *Let $R$ be a commutative ring, $q \in R$ a unit, $k \geq 1$, and let $Y = R^k$ be the fundamental strand of degree $k$. The Hecke algebra $H_n(R, q)$ acts on $Y^{\otimes n}$, $\sigma_i$ acting by Jimbo's $\check R$ on the strands $i$ and $i+1$. For a partition $\mu \vdash n$ let $S_\mu$ be the free $R$-module on the standard tableaux of shape $\mu$, and $\chi_\mu$ its character. Write $s_j = 1 + q^2 + \cdots + q^{2(j-1)}$.*
 >
-> 1. ***Every ring.*** *For $k = 2$ every map $Y^{\otimes n} \to Y^{\otimes n}$ that commutes with the coaction of $\mathcal{O}_q(\mathrm{SL}_k)$ is a linear combination of products of crossings.*
+> 1. ***Every ring.*** *Every map $Y^{\otimes n} \to Y^{\otimes n}$ that commutes with the coaction of $\mathcal{O}_q(\mathrm{SL}_k)$ is a linear combination of products of crossings, and every such combination commutes with it. No $q$-integer has to be invertible.*
 > 2. ***Channels.*** *Let $s_2, \dots, s_n$ be units. Then*
 > $$
 >   Y^{\otimes n} \cong \bigoplus_{\mu \vdash n,\ \ell(\mu) \leq k} M_\mu \otimes S_\mu ,
@@ -56,7 +56,7 @@ universe over $R$ whose crossing satisfies that relation, as soon as idempotents
 
 | Layer | Hypothesis | Statement | Status |
 |---|---|---|---|
-| 1 | every commutative ring, $q$ a unit | maps of $Y^{\otimes n}$ = combinations of crossings | **Lean for $k = 2$, every $n$:** `prop:temperley-lieb-comodule-maps`. For $k = n = 3$: `sm-colour-schur-weyl-commutant`, if $q-1$, $q^2-1$, $q^3-1$ are not zero divisors. **Not proved here for $k \geq 3$ in general**, $n > k$ included; the integral session is working on it. |
+| 1 | every commutative ring, $q$ a unit | maps of $Y^{\otimes n}$ = combinations of crossings (item 1) | **Lean for every $k$ and $n$, in draft pull request #22562, not merged:** `OqMat.isHom_iff_mem_crossings`. On main: $k = 2$ and every $n$, `prop:temperley-lieb-comodule-maps`. **Not proved:** that the combinations of crossings form a free module compatible with a change of ring, and that the kernel of the Hecke algebra is the ideal of the antisymmetriser on $k+1$ strands. |
 | 2 | $s_2, \dots, s_n$ units | channels, at most $k$ rows, free of known rank (item 2) | **Lean:** `SchurWeylSeparatedRing` (`block_eq_range`, `block_eq_bot`), `WeylModuleSeparatedRing.weyl_module_free`, `finrank_weyl_module` |
 | 2 | the same | trace formula for every diagonal operator (item 3) | **Lean for $k = 2$ and $K$, if $[2]_q$ is a unit too:** `MarkovBlockWeights.markov_trace_blocks`. Over a field with $q$ not a root of unity, for $K$: in `quantum_schur_weyl_duality`. **General case: follows easily** (section 1.3), not in Lean. |
 | 2 | every $1 - q^m$ a unit | the two images are each other's commutants (item 4) | **Lean:** `DualityRing.uImage_eq_centralizer`, `range_eq_centralizer` |
@@ -64,7 +64,8 @@ universe over $R$ whose crossing satisfies that relation, as soon as idempotents
 | 2 | the same | removing full columns (item 5) | **Follows easily** (section 1.4); I found no Lean for it. |
 | 3 | the loop value $\delta$ only, no $q$ | degree two: maps are planar diagrams; the crossing follows from $\delta$ | **Lean:** `thm:maps-between-strands-basis`, `thm:crossing-from-loop-value`, with their conditions on $\delta$. **Not proved for degree 3 and up.** |
 
-For $k \geq 3$, layer 1 is in the literature (section 5). That is a citation, not a proof on these pages.
+Item 1 can go on the page for $k \geq 3$ only after #22562 is merged. I read its Lean statement at `ee5cbf9283` but did
+not compile it. Without invertible $q$-integers nothing is claimed about a direct sum over channels.
 
 ### 1.3 The trace clause, as text for `prop:weyl-module-dimension`
 
@@ -121,9 +122,10 @@ Strengthening the two source pages adds about 420 words.
 
 - `three-strand-vertex-character-markov` item 2 has no condition on $q$, so the general clause would lose
   generality.
-- `sm-colour-schur-weyl-commutant` holds over rings where $q$-integers are not units (layer 1). It can
-  become a corollary only after layer 1 is proved for $k = 3$. Open pull request #22323 edits it and
-  `sm-colour-homfly-level-three`.
+- `sm-colour-schur-weyl-commutant` holds over rings where $q$-integers are not units (layer 1). Its
+  operators commute with the action of $\mathcal{U}_q(\mathfrak{sl}_3)$, while item 1 is about the coaction
+  of $\mathcal{O}_q(\mathrm{SL}_3)$. It becomes a corollary only after #22562 is merged and the two conditions are
+  compared over a ring, which is not done. Open pull request #22323 edits it and `sm-colour-homfly-level-three`.
 - `temperley-lieb-comodule-maps` and `strand-pair-submodules` need weaker hypotheses than the channels.
 - `meson-octet-decomposition` treats $V \otimes V^*$, where the two strands are not equal.
 - `hecke-radical-is-tl-kernel`, `convention-d-kills-antisymmetriser`, `wenzl-bridge-jimbo-model`,
@@ -141,7 +143,7 @@ Strengthening the two source pages adds about 420 words.
    `descartes-knot-eigenbasis`. About 2,000 words.
 4. **Degree two and three strands**: `knot-eigenbasis-complete`, `knot-eigenbasis-spanning`,
    `feynman-eigenbasis-decomposition`, `three-fold…`. About 1,000 words. Needs no change to a source page.
-5. **Layer 1 for $k \geq 3$**: only when the integral session has proved it.
+5. **Layer 1 for $k \geq 3$**: item 1 of the duality page, after #22562 is merged.
 
 **No circle.** Duality → dimension formula → Jones–Markov → the rest. Neither source page cites the
 Jones–Markov theorem. Every new link points to an earlier volume or the same one. That is why the
