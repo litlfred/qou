@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:ckm-fibre-is-h1-multiplicity-plane",
   title: "The rank-two fibre is the multiplicity plane of Bring's first cohomology",
-  uses: ["meqou-geometry-and-mass:prop:bring-h1-multiplicity-plane", 
+  uses: [
     "meqou-geometry-and-mass:lem:bring-map-euler-characteristic",
     "meqou-foundations:prop:transcription-fibre-rank-two",
     "meqou-geometry-and-mass:prop:levi-grading-sign-is-bring-orientation",
