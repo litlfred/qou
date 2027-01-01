@@ -238,6 +238,8 @@ export default chapter({
         "alpha-preformation-unity",
         "neutron-outer-radiative-dressing",
         "beta-transfer-matrix-per-quark-scale",
+        "beta-step-scale-additivity",
+        "beta-step-scale-additivity-proof",
         "fcc-gamow-teller-halflife-selection",
         "inner-gamma-w-radiative-box-beta-shift-conjecture",
         "lamb-literature-cut-moment",

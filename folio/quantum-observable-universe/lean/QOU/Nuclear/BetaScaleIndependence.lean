@@ -13,7 +13,7 @@ import Mathlib.Tactic.Abel
 /-!
 # The factor `ħ_q` in `3c = ħ_q m_e` is a choice
 
-Bean qou-78fk, `conj:beta-transfer-matrix-per-quark-scale`. No measured value appears here.
+Bean qou-78fk, `def:beta-transfer-matrix-per-quark-scale`. No measured value appears here.
 
 **Additive energies on braids.** An energy that adds along composition is a hom
 `E : B_{n+1} → A` to an additive group. For `n ≥ 1` such homs are exactly `c · e(β)`, with
