@@ -18572,3 +18572,8 @@ import QOU.PreTranscription.T0PivotalTwist
 import QOU.PreTranscription.T0CharacterTwist
 import QOU.BraidsAndKnots.BorromeanCoreLeastAction
 import HeckeTemperleyLieb.CupCapClosure
+import QOU.BraidsAndKnots.MuPProtonWordShift
+import QOU.StandardModel.KappaResidualC5Cusps
+import QOU.EightfoldWay.SpinMultiplicityThreeBraidNoGo
+import QOU.BringsSurface.ColourWeightToH1NoGo
+import QOU.StandardModel.GaStruckStrandClosure
