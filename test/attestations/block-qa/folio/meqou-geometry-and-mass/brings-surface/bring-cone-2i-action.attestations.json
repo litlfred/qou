@@ -89,6 +89,22 @@
         },
         "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
         "notes": "Text and Lean state the same facts; proof steps match"
+      },
+      {
+        "field_hash": {
+          "md": "f3c179399b86",
+          "ts": "a2aaf14a80dd",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Verified proof-narrative-lean-equiv after Annex C move-not-copy link/scope update."
       }
     ]
   }

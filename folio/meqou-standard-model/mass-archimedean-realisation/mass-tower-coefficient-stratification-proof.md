@@ -1,5 +1,0 @@
-A block value $1$ makes a block invisible, because $L(1) = 0$. So an element whose block values are $1$ outside one stratum shows the coefficient of that stratum and nothing else.
-
-**Item 1.** Every family of block values occurs, as is shown in the proof for the [curvature-rank mass](#meqou-foundations:prop:orthogonal-idempotent-stratified-functional): with $u_\lambda = \tau(e_\lambda)^{-1}$, the element $\rho(\beta_\mathcal{K})^{-1} \sum_\mu P_\mu u_\mu e_\mu$ has the block values $P_\lambda$. Take $P_\lambda = c$ for $\lambda \in \Lambda_k$ and $P_\lambda = 1$ otherwise, and call the element $\mathcal{T}_{k,c}$. It depends on neither the weights nor the coefficients. In the stratum $\Lambda_j$ with $j \neq k$ every summand is $w_\lambda L(1) = 0$. In $\Lambda_k$ the summands are $w_\lambda L(c)$, with sum $L(c) W_k$. Multiplying by $\alpha_k$ gives the formula.
-
-**Item 2.** By item 1 the $n$ conditions are $\alpha_k L(c_k) W_k = m_k$, one for each unknown. Since $L(c_k) W_k$ is a unit, each has exactly one solution, $\alpha_k = m_k (L(c_k) W_k)^{-1}$. $\square$

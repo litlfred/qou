@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 105-dps FLINT + 95-dps mpmath (85-dps output) + exact SymPy zero-fit nuclear binding, Wigner SU(4) cusp, A=5/8Be unbinding, Casten P mid-shell deformation, and Q_beta/Q_alpha probe certifying QOU.Nuclear.N43N47WignerCuspDeformationAndUnbindingBridge across all 2,548 AME2020 nuclides, 1,009 Q_beta^- transitions, 1,051 Q_alpha emitters, and 37 T=1/2 mirror doublets; evaluates q-dilogarithm Li_2(-x; q), Walecka QHD-I relativistic saturation, and Hermite-Strutinsky/Nilsson shell spectra, not polynomial-in-q algebra.
-"""Certified 105/95/85-dps Dual FLINT+mpmath + Exact SymPy Probe: N43 + N47 Zero-Fit
+"""
+STATUS (owner card 2027-01-01 16:29:01Z, "Do both"; follows the card of 15:48:48Z,
+"Keep, label as not derived"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither. Under the owner ruling of
+  2026-12-15 ("No standard fix (a Strutinsky order or plateau width, a textbook pairing
+  G) enters a derivation unless QOU itself drives it") no derivation may cite this
+  probe, its witness, its audit page or its Lean bridge, and any "zero fit" wording
+  below does not hold for numbers that pass through that table.
+
+Certified 105/95/85-dps Dual FLINT+mpmath + Exact SymPy Probe: N43 + N47 Zero-Fit
 Mid-Shell Deformation, Wigner |N-Z| Cusp, A = 5 / 8Be Unbinding & Q_beta / Q_alpha Bridge.
 
 Companion Stage-T2 Lean 4 module (pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry,
@@ -385,6 +396,7 @@ def run_probe() -> dict[str, Any]:
         b_he4_mp = four * b_pn + two * b_like + four * w_face + w_tet - coul_unit
         b_be8_cluster_mp = two * b_he4_mp - v_c_aa_mp
 
+        # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
         db_sph, _ = base_rmf._build_hermite4_strutinsky_95dps(c_so_rmf, d_thomas, six / five)
         tabs_rmf, e0_rmf, _ = base_rmf._build_pn3_deformed_tables_flint(c_so_rmf, d_thomas)
 

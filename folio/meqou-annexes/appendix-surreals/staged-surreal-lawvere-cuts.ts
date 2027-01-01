@@ -27,7 +27,7 @@ export default theorem({
   },
   uses: [
     "meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer",
-    "meqou-standard-model:thm:huygens-abel-catalan-period-bridge",
+    "meqou-geometry-and-mass:thm:abel-catalan-ballot-period-bridge",
   ],
   cites: [
     "lawvere1973",
