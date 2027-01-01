@@ -1,0 +1,14 @@
+three=open('package/build/three.min.js').read();app=open('app.js').read()
+card=lambda t,s,b,c='':f'<section class="{c}"><h2>{t}</h2><p>{s}</p>{b}</section>'
+cv=lambda i,w,h:f'<canvas id="{i}" style="aspect-ratio:{w}/{h}"></canvas>'
+b=(card('Crossing','Two ribbons on one tetrahedron. Each folds over its own edge.',cv('p1',1,1))+card('Its inverse','The mirror tetrahedron.',cv('p2',1,1))
++card('σ₀σ₁⁻¹, the vertex in the photon','A crossing and an inverse crossing share an edge.',cv('p5',1,1))
++card('Braid relation: σ₀σ₁σ₀ = σ₁σ₀σ₁','Crossings of the same sign do not share an edge, so the ribbon turns between them.','<div class="eq">'+cv('p3',1,1.05)+'<b>=</b>'+cv('p4',1,1.05)+'</div>','two')
++card('Full twist, (σ₀σ₁)³','Three strands turn once together: six crossings, six tetrahedra.',cv('f1',1,1.35))
++card('Hexagon','Crossing a pair at once is the same as crossing one, then the other. The pair shares one ribbon.','<div class="eq">'+cv('h1',1,1.05)+'<b>=</b>'+cv('h2',1,1.05)+'</div>','two')+card('Going all the way round','Two crossings of the same sign.',cv('m1',1,1.1))
++card('Undoing a crossing','A crossing, then its inverse, gives straight ribbons.','<div class="eq">'+cv('u1',1,1.15)+'<b>=</b>'+cv('u2',1,1.15)+'</div>','two')+card('Proton, (σ₀σ₁⁻¹)³, as a braid','Six tetrahedra. Signs alternate, so neighbours share edges.',cv('p6',1,1.35))
++card('The same word as a folding','Six tetrahedra glued face to face, as in the book’s fold rule. The strip crosses the middle third of each hinge.',cv('p7',3,1),'all'))
+open('braid-tetrahedra-3d-mockup.html','w').write('''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Braids on tetrahedra</title><style>
+body{margin:0;padding:24px;background:#f8fafc;color:#0f172a;font:16px/1.45 system-ui,Helvetica,Arial,sans-serif}main{max-width:1120px;margin:auto}h1{margin:0 0 4px;font-size:26px}header p{margin:0 0 18px;color:#475569}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}section{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:16px}h2{margin:0;font-size:18px}section p{margin:4px 0 8px;color:#475569;font-size:14px}.two{grid-column:span 2}.all{grid-column:1/-1}canvas{width:100%;display:block;cursor:grab;touch-action:none}.eq{display:flex;align-items:center}.eq canvas{flex:1;min-width:0;width:40%}.eq b{font-size:30px;font-weight:400}
+@media(max-width:760px){.g{grid-template-columns:1fr}.two{grid-column:auto}}</style><main><header><h1>Mockup: braids on tetrahedra in 3D</h1><p>Drag any picture to turn all of them. Each ribbon covers the middle third. Which crossing is positive is still to be checked against the book.</p></header><div class="g">'''+b+'</div></main><script>'+three+'</script><script>'+app+'</script></html>')
