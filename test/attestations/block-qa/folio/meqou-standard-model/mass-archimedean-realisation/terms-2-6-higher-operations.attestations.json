@@ -1038,6 +1038,20 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: terms-2-6-higher-operations.md:1,3,4 in this conjecture block still asserts 'enforces the following readings', uncited 'It is exactly the cyclotomic basis of Habiro\\'s unified quantum invariant', and 'the pure cyclotomic residue contribution'."
+      },
+      {
+        "field_hash": {
+          "md": "5a20fb7be714",
+          "ts": "927edf2aadba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated terms-2-6-higher-operations.md:1,3,4: replaced 'enforces the following readings', uncited 'exactly the cyclotomic basis', and 'pure cyclotomic residue contribution' with appropriately scoped conjecture language."
       }
     ],
     "trap-nonspeakable": [

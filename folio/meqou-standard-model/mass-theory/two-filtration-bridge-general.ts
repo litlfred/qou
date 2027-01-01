@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general",
     validation: "leanok",
   },
-  uses: ["prop:cellular-depth-filtration", "meqou-annexes:prop:chern-simons-orientation", "meqou-annexes:thm:complex-volume-finite-volume"],
+  uses: ["prop:cellular-depth-filtration", "meqou-geometry-and-mass:prop:hyperbolic-cs-orientation-sign", "meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume"],
   cites: ["bloch2000"],
   tags: [
     "two-filtration-bridge",

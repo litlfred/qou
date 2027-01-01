@@ -4,29 +4,16 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
-# Nuclear Wave-19: Nuclear BCS Pairing Gap, 3-Point & 4-Point Odd–Even Mass Staggering,
-# QOU Kramers `A^{-1/2}` Pairing Law, Magic-Shell Collapse & Even–Even `0⁺` Ground-State Bridge
+# Algebraic Identities for Odd–Even Mass-Staggering Filters, BCS Quasiparticle Bounds, and Conditional `A^{-1/2}` Pairing Scaling
 
-Pure Stage-T2 (`[CommRing R]` / `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`,
-division-free, constructive ordered-ring) algebraic formalization of:
-
-1. **Exact 3-Point & 4-Point Odd–Even Mass-Staggering Identities (`Δ^(3)`, `Δ^(4)`):**
-   Proves exact annihilation of constant and linear binding terms in `Δ^(3)`, exact
-   extraction of alternating pairing `Δ` for both even and odd nucleon numbers, exact
-   isolation of the `-2 c₂` quadratic symmetry-curvature bias in `Δ^(3)`, and exact
-   cancellation of quadratic curvature `c₂ N²` in the 4-point average `Δ^(4)`.
-2. **BCS Quasiparticle Energy, Pair-Amplitude Ceiling & Even–Even `0⁺` Gap Theorem:**
-   From `E_k² = (ε_k - λ)² + Δ²`, proves `Δ ≤ E_k` (strictly `Δ < E_k` off the Fermi
-   level), the universal `2 Δ` two-quasiparticle excitation floor above every even–even
-   `0⁺` ground state, the BCS occupation ceiling `4 u_k² v_k² ≤ 1`, and the magic-shell
-   single-particle gap floor `4 E_k² ≥ δ_gap²`.
-3. **QOU Kramers `A^{-1/2}` Pairing Law (`4 A Δ_Kram² = 9 w_tet²`):**
-   Proves strict mass antitonicity (`A₁ < A₂ → Δ₂ < Δ₁`, ordering `⁴⁰Ca > ¹²⁰Sn > ²⁰⁸Pb`),
-   strict tetrahedral-weight monotonicity, and mass-independent proportionality against
-   the empirical Bohr–Mottelson `12 / √A` law (`64 Δ_Kram² = w_tet² Δ_BM²`).
-4. **Even–Even / Odd-`A` / Odd–Odd Binding Hierarchy & Odd-Even `S_n` Staggering:**
-   Proves `B_oo < B_eo < B_ee` with exact `2 Δ` isobaric-parabola separation and exact
-   `S_n(even) - S_n(odd) = 2 Δ` neutron-separation staggering.
+Pure algebraic (`[CommRing R]` / `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`)
+formalization of:
+1. 3-point & 4-point odd–even mass-staggering filter identities (`Δ^(3)`, `Δ^(4)`).
+2. BCS quasiparticle dispersion bounds (`E_k² = (ε_k - λ)² + Δ²` as hypothesis), pair-amplitude
+   ceiling (`4 u² v² ≤ 1`), and magic-shell gap floor.
+3. Conditional consequences of the **assumed** Kramers scaling hypothesis `4 A Δ² = 9 w_tet²`
+   (with selected prefactor `3/2`, not derived here) and Bohr–Mottelson `A Δ_BM² = 144`.
+4. Elementary parity-shift definitions (`B_0 ± Δ`, `M_sm ± Δ`) and `S_n` difference staggering.
 -/
 
 namespace QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge
@@ -289,6 +276,100 @@ theorem neutron_separation_odd_even_staggering (c0 c1 n delta : R) (hdel : 0 < d
     snOdd < snEven ∧ snEven - snOdd = 2 * delta := by
   dsimp only
   constructor <;> linarith
+
+/-- **Bundled Monograph Package (Odd–Even Staggering, BCS Bounds, & Conditional Scaling):**
+Packages the four families of `thm:nuclear-pairing-odd-even-staggering-and-bcs-gap`:
+1. 3-point & 4-point difference-filter identities;
+2. BCS quasiparticle bounds under the assumed dispersion `E_k² = (ε_k - λ)² + Δ²`;
+3. Conditional monotonicity & Bohr–Mottelson elimination under the **assumed hypothesis**
+   `4 A Δ² = 9 w_tet²` (selected factor `3/2`);
+4. Parity-shift definition restatements (`B_0 ± Δ`, `M_sm ± Δ`) and `S_n` separation staggering. -/
+theorem nuclear_pairing_odd_even_staggering_and_bcs_gap_package :
+    ((∀ c0 c1 n delta : R,
+        2 * (c0 + c1 * n) - (c0 + c1 * (n - 1)) - (c0 + c1 * (n + 1)) = 0 ∧
+        2 * (c0 + c1 * n + delta) - (c0 + c1 * (n - 1)) - (c0 + c1 * (n + 1)) = 2 * delta ∧
+        -(2 * (c0 + c1 * n) - (c0 + c1 * (n - 1) + delta) - (c0 + c1 * (n + 1) + delta)) = 2 * delta)
+      ∧ (∀ c0 c1 c2 n pm p0 pp : R,
+        2 * (c0 + c1 * n + c2 * n ^ 2 + p0)
+          - (c0 + c1 * (n - 1) + c2 * (n - 1) ^ 2 + pm)
+          - (c0 + c1 * (n + 1) + c2 * (n + 1) ^ 2 + pp) =
+          -2 * c2 + (2 * p0 - pm - pp))
+      ∧ (∀ c0 c1 c2 n delta : R,
+        ((2 * (c0 + c1 * n + c2 * n ^ 2)
+            - (c0 + c1 * (n - 1) + c2 * (n - 1) ^ 2)
+            - (c0 + c1 * (n + 1) + c2 * (n + 1) ^ 2))
+          - (2 * (c0 + c1 * (n + 1) + c2 * (n + 1) ^ 2)
+            - (c0 + c1 * n + c2 * n ^ 2)
+            - (c0 + c1 * (n + 2) + c2 * (n + 2) ^ 2)) = 0) ∧
+        ((2 * (c0 + c1 * n + c2 * n ^ 2 + delta)
+            - (c0 + c1 * (n - 1) + c2 * (n - 1) ^ 2)
+            - (c0 + c1 * (n + 1) + c2 * (n + 1) ^ 2))
+          - (2 * (c0 + c1 * (n + 1) + c2 * (n + 1) ^ 2)
+            - (c0 + c1 * n + c2 * n ^ 2 + delta)
+            - (c0 + c1 * (n + 2) + c2 * (n + 2) ^ 2 + delta)) = 4 * delta)))
+    ∧ ((∀ ek eps lam delta : R, ek ^ 2 = (eps - lam) ^ 2 + delta ^ 2 →
+          delta ^ 2 ≤ ek ^ 2 ∧
+          (0 < ek → 0 ≤ delta → delta ≤ ek) ∧
+          (0 < ek → 0 ≤ delta → eps ≠ lam → delta < ek))
+      ∧ (∀ e1 e2 eps1 eps2 lam delta : R,
+          0 < e1 → 0 < e2 → 0 ≤ delta →
+          e1 ^ 2 = (eps1 - lam) ^ 2 + delta ^ 2 →
+          e2 ^ 2 = (eps2 - lam) ^ 2 + delta ^ 2 →
+          2 * delta ≤ e1 + e2)
+      ∧ (∀ u2 v2 : R, u2 + v2 = 1 → 4 * u2 * v2 ≤ 1)
+      ∧ (∀ ek eps lam delta dGap : R,
+          dGap ^ 2 ≤ 4 * (eps - lam) ^ 2 →
+          ek ^ 2 = (eps - lam) ^ 2 + delta ^ 2 →
+          dGap ^ 2 ≤ 4 * ek ^ 2))
+    ∧ ((∀ a1 a2 d1 d2 wTet : R,
+          0 < a1 → a1 < a2 → 0 < d1 → 0 < d2 →
+          4 * a1 * d1 ^ 2 = 9 * wTet ^ 2 →
+          4 * a2 * d2 ^ 2 = 9 * wTet ^ 2 →
+          d2 < d1)
+      ∧ (∀ a d1 d2 w1 w2 : R,
+          0 < a → 0 < d1 → 0 < d2 → 0 < w1 → w1 < w2 →
+          4 * a * d1 ^ 2 = 9 * w1 ^ 2 →
+          4 * a * d2 ^ 2 = 9 * w2 ^ 2 →
+          d1 < d2)
+      ∧ (∀ a dKram dBM wTet : R,
+          0 < a →
+          4 * a * dKram ^ 2 = 9 * wTet ^ 2 →
+          a * dBM ^ 2 = 144 →
+          64 * dKram ^ 2 = wTet ^ 2 * dBM ^ 2))
+    ∧ ((∀ b0 delta : R, 0 < delta →
+          (b0 - delta < b0) ∧ (b0 < b0 + delta) ∧ ((b0 + delta) - (b0 - delta) = 2 * delta))
+      ∧ (∀ mSmooth delta : R, 0 < delta →
+          mSmooth - delta < mSmooth + delta ∧ (mSmooth + delta) - (mSmooth - delta) = 2 * delta)
+      ∧ (∀ c0 c1 n delta : R, 0 < delta →
+          let snEven := (c0 + c1 * n + delta) - (c0 + c1 * (n - 1))
+          let snOdd := (c0 + c1 * (n + 1)) - (c0 + c1 * n + delta)
+          snOdd < snEven ∧ snEven - snOdd = 2 * delta)) := by
+  refine ⟨⟨fun c0 c1 n delta =>
+      ⟨delta3_annihilates_linear_binding c0 c1 n,
+       delta3_extracts_even_pairing c0 c1 n delta,
+       delta3_extracts_odd_pairing c0 c1 n delta⟩,
+     fun c0 c1 c2 n pm p0 pp => delta3_quadratic_curvature_bias c0 c1 c2 n pm p0 pp,
+     fun c0 c1 c2 n delta =>
+      ⟨delta4_annihilates_quadratic_binding c0 c1 c2 n,
+       delta4_extracts_pure_pairing_with_quadratic_background c0 c1 c2 n delta⟩⟩,
+    ⟨fun ek eps lam delta hBCS =>
+      ⟨bcs_quasiparticle_sq_ge_gap_sq ek eps lam delta hBCS,
+       fun hek hdel => bcs_quasiparticle_ge_gap ek eps lam delta hek hdel hBCS,
+       fun hek hdel hne => bcs_quasiparticle_strict_gt_gap_off_fermi ek eps lam delta hek hdel hne hBCS⟩,
+     fun e1 e2 eps1 eps2 lam delta he1 he2 hdel h1 h2 =>
+       bcs_two_quasiparticle_even_even_gap e1 e2 eps1 eps2 lam delta he1 he2 hdel h1 h2,
+     fun u2 v2 hNorm => bcs_uv_pair_amplitude_ceiling u2 v2 hNorm,
+     fun ek eps lam delta dGap hShell hBCS =>
+       bcs_magic_shell_gap_floor ek eps lam delta dGap hShell hBCS⟩,
+    ⟨fun a1 a2 d1 d2 wTet ha1 hLt hd1 hd2 h1 h2 =>
+       kramers_gap_strict_antitone_in_mass a1 a2 d1 d2 wTet ha1 hLt hd1 hd2 h1 h2,
+     fun a d1 d2 w1 w2 ha hd1 hd2 hw1 hLt h1 h2 =>
+       kramers_gap_strict_mono_in_wtet a d1 d2 w1 w2 ha hd1 hd2 hw1 hLt h1 h2,
+     fun a dKram dBM wTet ha hK hBM =>
+       kramers_vs_bohr_mottelson_law a dKram dBM wTet ha hK hBM⟩,
+    ⟨fun b0 delta hdel => binding_hierarchy_ee_gt_eo_gt_oo b0 delta hdel,
+     fun mSmooth delta hdel => isobaric_parabola_splitting mSmooth delta hdel,
+     fun c0 c1 n delta hdel => neutron_separation_odd_even_staggering c0 c1 n delta hdel⟩⟩
 
 end ParityHierarchyOrder
 

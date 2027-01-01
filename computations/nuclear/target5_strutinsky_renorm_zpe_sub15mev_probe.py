@@ -1,14 +1,25 @@
 #!/usr/bin/env python3
 """
+STATUS (owner card 2027-01-01 15:48:48Z, "Keep, label as not derived"):
+  Not derived from QOU. Comparison only. The shell table uses a Strutinsky
+  smoothing of order 4 (Hermite-Gaussian) and width gamma = 6/5 hbar*omega_0.
+  Neither is derived from QOU, so under the owner ruling of 2026-12-15 ("No
+  standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+  derivation unless QOU itself drives it") this probe, its witness, its audit page
+  and its Lean bridge are barred from use in any derivation. The earlier "zero fit"
+  claim is withdrawn: besides the chosen smoothing order and width, the zero-point
+  baseline is a mean over nuclei with A from 50 to 270, which overlaps the A >= 50
+  nuclei the RMS is scored on.
+
 target5_strutinsky_renorm_zpe_sub15mev_probe.py — Nuclear Binding Mission 5:
 Mean-Zero Strutinsky-Renormalized Collective ZPE (delta_E_ZPE = E_ZPE - <E_ZPE>_LDM)
-Shattering the Zero-Fit Global RMS (A >= 50) < 1.500 MeV Barrier across 2,542 Nuclides.
+Comparison of the global RMS (A >= 50) against 1.500 MeV across 2,542 nuclides (not zero fit; see STATUS).
 
-ZERO-FREE-PARAMETER CALIBRATION PROTOCOL ((Cal_e, Cal_q, Cal_pi), selected = "none")
+CALIBRATION PROTOCOL (not zero fit; see STATUS) ((Cal_e, Cal_q, Cal_pi), selected = "none")
   - Pure 95-dps mpmath (via `with mp.workdps(95):`) + 105-dps python-flint Arb ball
     arithmetic, serialized at OUT_DPS = 85 (`flint.arb.str(OUT_DPS, radius=False)` /
-    `mp.nstr`), zero float64 paths, zero raw JSON floats, zero fitted parameters
-    (`fitted_parameters = 0`), `selected = "none"`, `fake_retirements = 0`,
+    `mp.nstr`), zero float64 paths, zero raw JSON floats, no parameter tuned to the
+    table (`fitted_parameters = 0`; this is not "zero fit", see STATUS), `selected = "none"`, `fake_retirements = 0`,
     `q0Anchor = "proton"`, `cm = 0`, zero Walecka RMF Lagrangian.
 
 EXPLICIT TIER-1 vs TIER-2 PROVENANCE:
@@ -855,6 +866,8 @@ def _run_main(t0_ns: int) -> int:
     w_so_hvh = u_bar_onsite - (m_star_hvh - m_N_avg)
     c_so_hvh = (one / twenty) * mp.cbrt(two / three) * (w_so_hvh / m_star_hvh)
     d_thomas = (q0 - one) / (four * (q0 ** 2))
+    # Strutinsky width 6/5 hbar*omega_0 and order 4: standard choices, not derived from QOU
+    # (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     gamma_str = six / five
 
     c1_pauli = (q0 ** 2 + q0 ** (-2)) / n2 - one
