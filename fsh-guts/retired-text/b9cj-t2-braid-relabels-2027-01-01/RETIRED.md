@@ -1,0 +1,13 @@
+# Retired to the Recycle Bin: retired-text/b9cj-t2-braid-relabels-2027-01-01
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/dilog-pentagon-is-associator.md` | 9928f4614cf | Pre-edit copy: conj:root-of-unity-mtc-truncation -> prop (reading split to a remark) and conj:dilog-pentagon-is-associator -> rem, under the owner's Jan 1 one rule (PR #22398) | Open all of them | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/dilog-pentagon-is-associator.ts` | 9928f4614cf | Pre-edit copy: conj:root-of-unity-mtc-truncation -> prop (reading split to a remark) and conj:dilog-pentagon-is-associator -> rem, under the owner's Jan 1 one rule (PR #22398) | Open all of them | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/q-special-functions-dilog-intro.md` | 9928f4614cf | Pre-edit copy: conj:root-of-unity-mtc-truncation -> prop (reading split to a remark) and conj:dilog-pentagon-is-associator -> rem, under the owner's Jan 1 one rule (PR #22398) | Open all of them | kept |
+| 2027-01-01 | `folio/meqou-standard-model/nuclear-interactions/anyon-observation-collapse.md` | 9928f4614cf | Pre-edit copy: conj:root-of-unity-mtc-truncation -> prop (reading split to a remark) and conj:dilog-pentagon-is-associator -> rem, under the owner's Jan 1 one rule (PR #22398) | Open all of them | kept |
+| 2027-01-01 | `folio/meqou-standard-model/nuclear-interactions/intro-pair-production-anyon.md` | 9928f4614cf | Pre-edit copy: conj:root-of-unity-mtc-truncation -> prop (reading split to a remark) and conj:dilog-pentagon-is-associator -> rem, under the owner's Jan 1 one rule (PR #22398) | Open all of them | kept |
+| 2027-01-01 | `folio/meqou-standard-model/nuclear-interactions/root-of-unity-mtc-truncation.md` | 9928f4614cf | Pre-edit copy: conj:root-of-unity-mtc-truncation -> prop (reading split to a remark) and conj:dilog-pentagon-is-associator -> rem, under the owner's Jan 1 one rule (PR #22398) | Open all of them | kept |
+| 2027-01-01 | `folio/meqou-standard-model/nuclear-interactions/root-of-unity-mtc-truncation.ts` | 9928f4614cf | Pre-edit copy: conj:root-of-unity-mtc-truncation -> prop (reading split to a remark) and conj:dilog-pentagon-is-associator -> rem, under the owner's Jan 1 one rule (PR #22398) | Open all of them | kept |
