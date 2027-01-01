@@ -10,6 +10,6 @@ export default proposition({
   cites: ["klimyk-schmudgen1997"],
   authorNotes: [
     { kind: "status", date: "2027-01-01", body: "Approved by the owner on a card in the swarm manager's session, 2027-01-01 (relayed), verbatim option \"A Approve all (Recommended)\". Bean qou-flv1." },
-    { kind: "caveat", date: "2027-01-01", body: "Items 3 and 4 assume the basis by subsets. For one strand of O_q(SL_k) it is the Lean theorem strandExterior_basis of PR 22506; cite it here once that has landed." },
+    { kind: "caveat", date: "2027-01-01", body: "Items 3 and 4 assume the basis by subsets and its weights. For one strand of O_q(SL_k) the basis is the Lean theorem QOU.AlgebraicSubstrate.OqMat.strandExterior_basis (CompactQuantumMetrics/OqSLExterior.lean), for r^k q = 1 and 1 + q^2 a unit. It does not state the weights." },
   ],
 });

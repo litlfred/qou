@@ -5,4 +5,4 @@ $$
   Y + T_3 = f + \tfrac12 \Big(1 - \tfrac{2i}{3}\Big).
 $$
 
-The first statement is the [duality of weights](#meqou-foundations:prop:characters-and-weights) for these degrees, and uses that $3 + 2$ is odd. In the second, the last part depends on $i$ only. For left-handed fields it is identified with $(B - L)/2$ of the Standard Model: $B - L$ is $1, \tfrac13, -\tfrac13, -1$ for $i = 0, 1, 2, 3$. For the quark states $f$ is the weight of [what the three strands give of nuclear isospin](#meqou-annexes:prop:sm-isospin-from-strands).
+The first statement is the [duality of weights](#meqou-foundations:prop:characters-and-weights) for these degrees, under the assumption of that proposition, and uses that $3 + 2$ is odd. In the second, the last part depends on $i$ only. For left-handed fields it is identified with $(B - L)/2$ of the Standard Model: $B - L$ is $1, \tfrac13, -\tfrac13, -1$ for $i = 0, 1, 2, 3$. For the quark states $f$ is the weight of [what the three strands give of nuclear isospin](#meqou-annexes:prop:sm-isospin-from-strands).
