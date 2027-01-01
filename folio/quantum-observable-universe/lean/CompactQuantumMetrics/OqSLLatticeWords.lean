@@ -4,12 +4,13 @@ import CompactQuantumMetrics.OqSLDividedPowers
 # Pairs of lattice words as leading terms
 
 * `Dom c c'`: in every beginning, `c'` has at most as many low letters as `c`.
-* `Lead q c d`: some combination of crossings has a unit as entry at `(c, d)`, and its other entries are at pairs dominated by
-  `(c, d)`.
-* `Lead.exch`: a crossing takes the leading pair `(c, d)` to the one in which two neighbouring letters of `c` in falling order are
-  exchanged.
+* `LeadAt X c d`: the operator `X` has a unit as entry at `(c, d)`, and its other entries are at pairs dominated by `(c, d)`.
+* `hook q M p`: a crossing plus `q⁻¹`. Up to the factor `q + q⁻¹` it is a projection.
+* `LeadAt.hook_mul`: multiplication by a hook takes the leading pair `(c, d)` to the one in which two neighbouring letters of `c`
+  in falling order are exchanged.
 * `Tight.eq`: a lattice word in which no such exchange can be undone within the lattice words is determined by its content.
-* `lead_of_tight`: if `(c, c)` leads for these words, every pair of lattice words of the same content leads.
+* `lead_of_tight`: let `P` be a property of operators that is kept by multiplication by hooks and by transposition. If `(c, c)`
+  leads in an operator with the property `P` for these words `c`, then so does every pair of lattice words of the same content.
 -/
 
 set_option autoImplicit false
@@ -149,19 +150,23 @@ theorem Dom.exch {p : Fin M} {c c' : W n (M + 1)} (h : c p.succ < c p.castSucc) 
 
 /-! ### Leading pairs -/
 
+/-- The pair `(c, d)` leads in `X`: the entry at `(c, d)` is a unit, and the others are at pairs dominated by `(c, d)`. -/
+def LeadAt (X : Op R n M) (c d : W n M) : Prop := IsUnit (ker X c d) ∧ ∀ c' d', ker X c' d' ≠ 0 → Dom c c' ∧ Dom d d'
+
 variable (q : Rˣ)
 
-/-- `(c, d)` is the leading pair of a combination of crossings. -/
-def Lead (c d : W n M) : Prop := ∃ h ∈ BB n q M, IsUnit (ker h c d) ∧ ∀ c' d', ker h c' d' ≠ 0 → Dom c c' ∧ Dom d d'
+/-- The sum of a crossing and the unit `q⁻¹`, a projection up to the factor `q + q⁻¹`. -/
+def hook (M p : ℕ) : Op R n (M + 1) := g q M p + ((q⁻¹ : Rˣ) : R) • 1
 
-variable {q}
+/-- Rings of operators on words, one for each length, that contain the hooks and are closed under transposition. -/
+structure HookRings (S : ∀ M, Subring (Op R n M)) : Prop where
+  hook_mem : ∀ {M p : ℕ}, p < M → hook q M p ∈ S (M + 1)
+  tr_mem : ∀ {M : ℕ} {X : Op R n M}, X ∈ S M → tr X ∈ S M
 
-theorem Lead.symm {c d : W n M} (h : Lead q c d) : Lead q d c := by
-  obtain ⟨h, hh, h1, h2⟩ := h
-  refine ⟨tr h, ?_, by rwa [ker_tr], fun c' d' h3 => (h2 d' c' (by rwa [ker_tr] at h3)).symm⟩
-  cases M with
-  | zero => trivial
-  | succ M => exact transpose_mem_B q hh
+variable {q} {S : ∀ M, Subring (Op R n M)}
+
+theorem LeadAt.tr {X : Op R n M} {c d : W n M} (h : LeadAt X c d) : LeadAt (tr X) d c :=
+  ⟨by rw [ker_tr]; exact h.1, fun c' d' h3 => (h.2 d' c' (by rwa [ker_tr] at h3)).symm⟩
 
 theorem ker_g_exch (q : Rˣ) (p : Fin M) (d : W n (M + 1)) (hd : d p.castSucc ≠ d p.succ) :
     ∃ r : R, ∀ c, ker (g q M p) c d = r * (if c = d then 1 else 0) - if c = exch p d then 1 else 0 := ker_g q p.2 d hd
@@ -197,28 +202,41 @@ theorem ker_g_support (q : Rˣ) (p : Fin M) (c d : W n (M + 1)) (h : ker (g q M 
     push Not at hc
     exact h (by rw [ite_eq_right hc.1, mul_zero, zero_sub, ite_eq_right hc.2, neg_zero])
 
-theorem Lead.exch {p : Fin M} {c d : W n (M + 1)} (h : c p.succ < c p.castSucc) (hl : Lead q c d) : Lead q (exch p c) d := by
-  obtain ⟨X, hX, h1, h2⟩ := hl
-  refine ⟨g q M p * X, mul_mem (g_mem q p.2) hX, ?_, fun c' d' h3 => ?_⟩
-  · have h4 : ∀ e, e ≠ c → ker (g q M p) (WordTower.exch p c) e * ker X e d = 0 := fun e he => by
+theorem ker_hook (p : Fin M) (c d : W n (M + 1)) :
+    ker (hook q M p) c d = ker (g q M p) c d + ((q⁻¹ : Rˣ) : R) * if c = d then 1 else 0 := by
+  rw [hook, ker_add, ker_smul, ker_one]
+
+theorem ker_hook_support (p : Fin M) (c d : W n (M + 1)) (h : ker (hook q M p) c d ≠ 0) : c = d ∨ c = exch p d := by
+  by_contra hc
+  refine h ?_
+  rw [ker_hook, ite_eq_right fun e => hc (Or.inl e), mul_zero, add_zero]
+  by_contra h1
+  exact hc (ker_g_support q p c d h1)
+
+theorem LeadAt.hook_mul {p : Fin M} {c d : W n (M + 1)} {X : Op R n (M + 1)} (h : c p.succ < c p.castSucc) (hl : LeadAt X c d) :
+    LeadAt (hook q M p * X) (exch p c) d := by
+  obtain ⟨h1, h2⟩ := hl
+  have hne : exch p c ≠ c := fun e => by
+    have := congrFun e p.castSucc
+    rw [exch_left] at this
+    exact h.ne this
+  refine ⟨?_, fun c' d' h3 => ?_⟩
+  · have h4 : ∀ e, e ≠ c → ker (hook q M p) (exch p c) e * ker X e d = 0 := fun e he => by
       by_contra h5
-      rcases ker_g_support q p _ _ (left_ne_zero_of_mul h5) with h6 | h6
+      rcases ker_hook_support p _ _ (left_ne_zero_of_mul h5) with h6 | h6
       · have h7 := (h2 _ _ (right_ne_zero_of_mul h5)).1
         rw [← h6] at h7
         exact absurd h7.height_le (not_le_of_gt (height_lt_exch h))
       · exact he (by rw [← exch_exch p e, ← h6, exch_exch])
     rw [ker_mul, sum_eq_single c (fun e _ he => h4 e he) fun h => absurd (mem_univ _) h]
     obtain ⟨r, hr⟩ := ker_g_exch q p c h.ne'
-    rw [hr, ite_eq_left (rfl : WordTower.exch p c = WordTower.exch p c), ite_eq_right fun e => ?_, mul_zero, zero_sub]
-    · exact isUnit_one.neg.mul h1
-    · have := congrFun e p.castSucc
-      rw [exch_left] at this
-      exact h.ne this
+    rw [ker_hook, hr, ite_eq_left (rfl : exch p c = exch p c), ite_eq_right hne, mul_zero, mul_zero, zero_sub, add_zero]
+    exact isUnit_one.neg.mul h1
   · rw [ker_mul] at h3
     obtain ⟨e, -, he⟩ := exists_ne_zero_of_sum_ne_zero h3
     have h5 := h2 _ _ (right_ne_zero_of_mul he)
     refine ⟨?_, h5.2⟩
-    rcases ker_g_support q p _ _ (left_ne_zero_of_mul he) with h6 | h6
+    rcases ker_hook_support p _ _ (left_ne_zero_of_mul he) with h6 | h6
     · rw [h6]; exact (dom_exch h).trans h5.1
     · rw [h6]; exact h5.1.exch h
 
@@ -381,29 +399,32 @@ theorem Tight.eq {c d : W n (M + 1)} (hc : Lat c) (hc' : Tight c) (hd : Lat d) (
         · exact Fin.ext (by omega)
   exact funext fun s => key _ s le_rfl
 
-/-- If the words made of runs lead, every pair of lattice words of the same content leads. -/
-theorem lead_of_tight (h0 : ∀ c : W n (M + 1), Lat c → Tight c → Lead q c c) : ∀ (m : ℕ) (c d : W n (M + 1)),
-    height c + height d ≤ m → Lat c → Lat d → (∀ x, cnt c (M + 1) x = cnt d (M + 1) x) → Lead q c d := by
+/-- Let `P` be a property of operators that is kept by multiplication by hooks and by transposition. If the tight lattice words of
+content `κ` lead in operators with the property `P`, then so does every pair of lattice words of content `κ`. -/
+theorem lead_of_tight {P : Op R n (M + 1) → Prop} (hP : ∀ p < M, ∀ X, P X → P (hook q M p * X)) (hP' : ∀ X, P X → P (tr X)) {κ : Fin n → ℕ}
+    (h0 : ∀ c : W n (M + 1), Lat c → Tight c → (∀ x, cnt c (M + 1) x = κ x) → ∃ X, P X ∧ LeadAt X c c) : ∀ (m : ℕ) (c d : W n (M + 1)),
+    height c + height d ≤ m → Lat c → Lat d → (∀ x, cnt c (M + 1) x = κ x) → (∀ x, cnt d (M + 1) x = κ x) → ∃ X, P X ∧ LeadAt X c d := by
   have step : ∀ (m : ℕ), (∀ c d : W n (M + 1), height c + height d ≤ m → Lat c → Lat d →
-      (∀ x, cnt c (M + 1) x = cnt d (M + 1) x) → Lead q c d) → ∀ c d : W n (M + 1), height c + height d ≤ m + 1 → Lat d →
-      (∀ x, cnt c (M + 1) x = cnt d (M + 1) x) → ¬Tight c → Lead q c d := by
-    intro m ih c d hm hd h ht
+      (∀ x, cnt c (M + 1) x = κ x) → (∀ x, cnt d (M + 1) x = κ x) → ∃ X, P X ∧ LeadAt X c d) → ∀ c d : W n (M + 1), height c + height d ≤ m + 1 → Lat d →
+      (∀ x, cnt c (M + 1) x = κ x) → (∀ x, cnt d (M + 1) x = κ x) → ¬Tight c → ∃ X, P X ∧ LeadAt X c d := by
+    intro m ih c d hm hd h h' ht
     rw [Tight] at ht
     push Not at ht
     obtain ⟨p, h1, h2⟩ := ht
     have h3 : exch p c p.succ < exch p c p.castSucc := by rwa [exch_left, exch_right]
     have h4 := height_lt_exch h3
     rw [exch_exch] at h4
-    have h5 := ih (exch p c) d (by omega) h2 hd fun x => by rw [cnt_exch_of_ge p c (by omega), h]
-    have h6 := h5.exch h3
-    rwa [exch_exch] at h6
+    obtain ⟨X, hX, h5⟩ := ih (exch p c) d (by omega) h2 hd (fun x => by rw [cnt_exch_of_ge p c (by omega), h]) h'
+    have h6 := h5.hook_mul (q := q) h3
+    rw [exch_exch] at h6
+    exact ⟨_, hP p p.2 _ hX, h6⟩
   intro m
   induction m with
   | zero =>
-    intro c d hm hc hd h
+    intro c d hm hc hd h h'
     by_cases h1 : Tight c
     · by_cases h2 : Tight d
-      · rw [← Tight.eq hc h1 hd h2 h]; exact h0 c hc h1
+      · rw [← Tight.eq hc h1 hd h2 fun x => (h x).trans (h' x).symm]; exact h0 c hc h1 h
       · rw [Tight] at h2; push Not at h2; obtain ⟨p, h3, -⟩ := h2
         have := height_lt_exch (p := p) (c := exch p d) (by rwa [exch_left, exch_right])
         rw [exch_exch] at this; omega
@@ -411,11 +432,12 @@ theorem lead_of_tight (h0 : ∀ c : W n (M + 1), Lat c → Tight c → Lead q c 
       have := height_lt_exch (p := p) (c := exch p c) (by rwa [exch_left, exch_right])
       rw [exch_exch] at this; omega
   | succ m ih =>
-    intro c d hm hc hd h
+    intro c d hm hc hd h h'
     by_cases h1 : Tight c
     · by_cases h2 : Tight d
-      · rw [← Tight.eq hc h1 hd h2 h]; exact h0 c hc h1
-      · exact (step m ih d c (by omega) hc (fun x => (h x).symm) h2).symm
-    · exact step m ih c d hm hd h h1
+      · rw [← Tight.eq hc h1 hd h2 fun x => (h x).trans (h' x).symm]; exact h0 c hc h1 h
+      · obtain ⟨X, hX, h3⟩ := step m ih d c (by omega) hc h' h h2
+        exact ⟨tr X, hP' _ hX, h3.tr⟩
+    · exact step m ih c d hm hd h h' h1
 
 end QOU.AlgebraicSubstrate.OqMat.WordTower

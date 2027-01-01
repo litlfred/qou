@@ -8,7 +8,10 @@ a root of unity, and `R` may have any characteristic.
 
 * `Comm.eq_zero`: an operator that commutes with the coaction and vanishes at all pairs of lattice words is zero.
 * `comm_asym`: the antisymmetriser commutes with the coaction; for at most `n` strands it is therefore a combination of crossings.
-* `lead_of_lat`: every pair of lattice words of the same content is the leading pair of a combination of crossings.
+* `lead_of_lat`: every pair of lattice words of the same content leads in some combination of crossings. This is proved for every
+  family of rings with the properties `StrandRings`.
+* `Leading.linearIndependent`, `Leading.mem_span`: a family of combinations of crossings in which every pair of lattice words of
+  the same content leads once is linearly independent and spans the endomorphisms.
 * `isHom_iff_mem_crossings`: **for every `M`, the endomorphisms of `V^{⊗M}` are exactly the combinations of crossings.**
 
 The last statement follows from the others by elimination: subtracting combinations of crossings removes the entries of an
@@ -291,135 +294,226 @@ theorem tl_apply {m : ℕ} : ∀ (k : ℕ) (c : W n (m + k)) (s : Fin m), tl k c
 /-- A word made of runs `0, 1, 2, …`. -/
 def IsRuns (c : W n M) : Prop := ∀ (m : ℕ) (h : m < M), (c ⟨m, h⟩ : ℕ) = 0 ∨ ∃ (m' : ℕ) (h' : m = m' + 1), (c ⟨m', by omega⟩ : ℕ) + 1 = c ⟨m, h⟩
 
-theorem lead_self : ∀ (N : ℕ) {M : ℕ} (c : W n M), M ≤ N → IsRuns c → Lead q c c := by
+/-- Rings of operators that contain, besides the hooks, the antisymmetrisers on at most `n` strands up to a unit, and are closed
+under the addition of strands on either side. -/
+structure StrandRings (q : Rˣ) (S : ∀ M, Subring (Op R n M)) : Prop extends HookRings q S where
+  asym_mem : ∀ {l : ℕ}, l ≤ n → ∃ u : Rˣ, (u : R) • asym q n l ∈ S l
+  emb_mem : ∀ (m : ℕ) {k : ℕ} {X : Op R n k}, X ∈ S k → emb m k X ∈ S (m + k)
+  upk_mem : ∀ (k : ℕ) {m : ℕ} {X : Op R n m}, X ∈ S m → upk k X ∈ S (m + k)
+
+/-- The combinations of crossings are such rings. -/
+theorem strandRings_BB : StrandRings q fun M => (BB n q M).toSubring where
+  hook_mem h := add_mem (g_mem q h) (Subalgebra.smul_mem _ (one_mem _) _)
+  tr_mem {M X} h := by
+    cases M with
+    | zero => trivial
+    | succ M => exact transpose_mem_B q h
+  asym_mem h := ⟨1, Subalgebra.smul_mem _ ((comm_asym _).mem_BB h) _⟩
+  emb_mem m {k X} h := WordTower.emb_mem m h
+  upk_mem k {m X} h := WordTower.upk_mem q h k
+
+variable {S : ∀ M, Subring (Op R n M)}
+
+/-- The first run of a word made of runs. -/
+theorem IsRuns.exists_head {c : W n M} (hc : IsRuns c) (h0 : 0 < M) :
+    ∃ l, 0 < l ∧ l ≤ M ∧ (∀ (s : ℕ) (_ : s < l) (h' : s < M), (c ⟨s, h'⟩ : ℕ) = s) ∧ (l = M ∨ ∃ h : l < M, (c ⟨l, h⟩ : ℕ) = 0) := by
+  have hex : ∃ l, 0 < l ∧ (l = M ∨ ∃ h : l < M, (c ⟨l, h⟩ : ℕ) = 0) := ⟨M, h0, Or.inl rfl⟩
+  let l := Nat.find hex
+  obtain ⟨hl, hl'⟩ : 0 < l ∧ (l = M ∨ ∃ h : l < M, (c ⟨l, h⟩ : ℕ) = 0) := Nat.find_spec hex
+  have hmin : ∀ m, m < l → ¬(0 < m ∧ (m = M ∨ ∃ h : m < M, (c ⟨m, h⟩ : ℕ) = 0)) := fun m hm => Nat.find_min hex hm
+  clear_value l
+  refine ⟨l, hl, by rcases hl' with h | ⟨h, -⟩ <;> omega, fun s => ?_, hl'⟩
+  induction s with
+  | zero =>
+    intro h _
+    rcases hc 0 (by omega) with h1 | ⟨m', h1, -⟩
+    · exact h1
+    · omega
+  | succ s ihs =>
+    intro h _
+    rcases hc (s + 1) (by omega) with h1 | ⟨m', h1, h2⟩
+    · exact absurd ⟨by omega, Or.inr ⟨by omega, h1⟩⟩ (hmin (s + 1) h)
+    · obtain rfl : m' = s := by omega
+      rw [← h2, ihs (by omega)]
+
+theorem IsRuns.tl {m l : ℕ} {c : W n (m + l)} (hc : IsRuns c) (hl' : l = m + l ∨ ∃ h : l < m + l, (c ⟨l, h⟩ : ℕ) = 0) :
+    IsRuns (tl l c) := by
+  intro s hs
+  rw [tl_apply]
+  cases s with
+  | zero =>
+    left
+    rcases hl' with h | ⟨h, h3⟩
+    · omega
+    · simpa using h3
+  | succ s =>
+    rcases hc (s + 1 + l) (by omega) with h3 | ⟨m', h3, h4⟩
+    · exact Or.inl h3
+    · refine Or.inr ⟨s, rfl, ?_⟩
+      rw [tl_apply]
+      obtain rfl : m' = s + l := by omega
+      exact h4
+
+/-- If the last letters lead, and the first ones are a run, the whole word leads. -/
+theorem lead_head {m l : ℕ} {c : W n (m + l)} (h1 : ∀ s, (hd l c s : ℕ) = s) (u : Rˣ) {X : Op R n m} (h3 : LeadAt X (tl l c) (tl l c)) :
+    LeadAt (emb m l ((u : R) • asym q n l) * upk l X) c c := by
+  obtain ⟨h3, h4⟩ := h3
+  have hinj : Injective (hd l c) := fun s s' h => Fin.ext (by rw [← h1 s, h, h1])
+  rw [← app_hd_tl l c]
+  have hker : ∀ (σ τ : W n l) (J K : W n m), ker (emb m l ((u : R) • asym q n l) * upk l X) (app l σ J) (app l τ K) =
+      u * ker (asym q n l) σ τ * ker X J K := fun σ τ J K => by
+    rw [ker_mul, sum_app]
+    simp only [emb_app, upk_app, ite_mul, zero_mul, mul_ite, mul_zero, ker_smul]
+    simp
+  refine ⟨?_, ?_⟩
+  · rw [hker]; exact (u.isUnit.mul (isUnit_asym hinj)).mul h3
+  · refine forall_app.2 fun σ J => forall_app.2 fun τ K => fun h5 => ?_
+    rw [hker] at h5
+    have h6 := asym_ne_zero (right_ne_zero_of_mul (left_ne_zero_of_mul h5))
+    have h7 := h4 _ _ (right_ne_zero_of_mul h5)
+    constructor
+    · intro t j; rw [low_app, low_app]; exact add_le_add (dom_run h1 h6.1 t j) (h7.1 _ j)
+    · intro t j; rw [low_app, low_app]; exact add_le_add (dom_run h1 h6.2 t j) (h7.2 _ j)
+
+theorem lead_self (hS : StrandRings q S) : ∀ (N : ℕ) {M : ℕ} (c : W n M), M ≤ N → IsRuns c → ∃ X ∈ S M, LeadAt X c c := by
   intro N
   induction N with
   | zero =>
     intro M c hM hc
     obtain rfl : M = 0 := by omega
-    exact ⟨1, trivial, by rw [ker_one, ite_eq_left rfl]; exact isUnit_one, fun c' d' _ => by
+    exact ⟨1, one_mem _, by rw [ker_one, ite_eq_left rfl]; exact isUnit_one, fun c' d' _ => by
       rw [Subsingleton.elim c' c, Subsingleton.elim d' c]; exact ⟨.refl _, .refl _⟩⟩
   | succ N ih =>
     intro M c hM hc
     by_cases h0 : M = 0
     · exact ih c (by omega) hc
-    have hex : ∃ l, 0 < l ∧ (l = M ∨ ∃ h : l < M, (c ⟨l, h⟩ : ℕ) = 0) := ⟨M, by omega, Or.inl rfl⟩
-    let l := Nat.find hex
-    obtain ⟨hl, hl'⟩ : 0 < l ∧ (l = M ∨ ∃ h : l < M, (c ⟨l, h⟩ : ℕ) = 0) := Nat.find_spec hex
-    have hmin : ∀ m, m < l → ¬(0 < m ∧ (m = M ∨ ∃ h : m < M, (c ⟨m, h⟩ : ℕ) = 0)) := fun m hm => Nat.find_min hex hm
-    clear_value l
-    have hlM : l ≤ M := by rcases hl' with h | ⟨h, -⟩ <;> omega
+    obtain ⟨l, hl, hlM, hrun, hl'⟩ := hc.exists_head (by omega)
     obtain ⟨m, rfl⟩ : ∃ m, M = m + l := ⟨M - l, by omega⟩
-    have hrun : ∀ (s : ℕ) (h : s < l), (c ⟨s, by omega⟩ : ℕ) = s := by
-      intro s
-      induction s with
-      | zero =>
-        intro h
-        rcases hc 0 (by omega) with h1 | ⟨m', h1, -⟩
-        · exact h1
-        · omega
-      | succ s ihs =>
-        intro h
-        rcases hc (s + 1) (by omega) with h1 | ⟨m', h1, h2⟩
-        · exact absurd ⟨by omega, Or.inr ⟨by omega, h1⟩⟩ (hmin (s + 1) h)
-        · obtain rfl : m' = s := by omega
-          rw [← h2, ihs (by omega)]
-    have h1 : ∀ s, (hd l c s : ℕ) = s := fun s => by rw [hd_apply]; exact hrun s s.2
+    have h1 : ∀ s, (hd l c s : ℕ) = s := fun s => by rw [hd_apply]; exact hrun s s.2 _
     have hinj : Injective (hd l c) := fun s s' h => Fin.ext (by rw [← h1 s, h, h1])
-    have hln : l ≤ n := by simpa using Fintype.card_le_of_injective _ hinj
-    have h2 : IsRuns (tl l c) := by
-      intro s hs
-      rw [tl_apply]
-      cases s with
-      | zero =>
-        left
-        rcases hl' with h | ⟨h, h3⟩
-        · omega
-        · simpa using h3
-      | succ s =>
-        rcases hc (s + 1 + l) (by omega) with h3 | ⟨m', h3, h4⟩
-        · exact Or.inl h3
-        · refine Or.inr ⟨s, rfl, ?_⟩
-          rw [tl_apply]
-          obtain rfl : m' = s + l := by omega
-          exact h4
-    obtain ⟨X, hX, h3, h4⟩ := ih (tl l c) (by omega) h2
-    rw [← app_hd_tl l c]
-    have hker : ∀ (σ τ : W n l) (J K : W n m), ker (emb m l (asym q n l) * upk l X) (app l σ J) (app l τ K) =
-        ker (asym q n l) σ τ * ker X J K := fun σ τ J K => by
-      rw [ker_mul, sum_app]
-      simp only [emb_app, upk_app, ite_mul, zero_mul, mul_ite, mul_zero]
-      simp
-    refine ⟨emb m l (asym q n l) * upk l X, mul_mem (emb_mem m ((comm_asym l).mem_BB hln)) (upk_mem q hX l), ?_, ?_⟩
-    · rw [hker]; exact (isUnit_asym hinj).mul h3
-    · refine forall_app.2 fun σ J => forall_app.2 fun τ K => fun h5 => ?_
-      rw [hker] at h5
-      have h6 := asym_ne_zero (left_ne_zero_of_mul h5)
-      have h7 := h4 _ _ (right_ne_zero_of_mul h5)
-      constructor
-      · intro t j; rw [low_app, low_app]; exact add_le_add (dom_run h1 h6.1 t j) (h7.1 _ j)
-      · intro t j; rw [low_app, low_app]; exact add_le_add (dom_run h1 h6.2 t j) (h7.2 _ j)
+    obtain ⟨X, hX, h3⟩ := ih (tl l c) (by omega) (hc.tl hl')
+    obtain ⟨u, hu⟩ := hS.asym_mem (show l ≤ n by simpa using Fintype.card_le_of_injective _ hinj)
+    exact ⟨_, mul_mem (hS.emb_mem m hu) (hS.upk_mem l hX), lead_head h1 u h3⟩
 
-/-- **Every pair of lattice words of the same content is the leading pair of a combination of crossings.** -/
-theorem lead_of_lat {c d : W n (M + 1)} (hc : Lat c) (hd : Lat d) (h : ∀ x, cnt c (M + 1) x = cnt d (M + 1) x) : Lead q c d :=
-  lead_of_tight (fun c hc ht => lead_self _ c le_rfl fun m hm => by
-    cases m with
-    | zero => exact Or.inl hc.first
-    | succ m => exact (Tight.next hc ht ⟨m, by omega⟩).imp id fun h => ⟨m, rfl, h⟩) _ c d le_rfl hc hd h
+/-- Tight lattice words are made of runs. -/
+theorem Tight.isRuns {c : W n (M + 1)} (hc : Lat c) (ht : Tight c) : IsRuns c := fun m hm => by
+  cases m with
+  | zero => exact Or.inl hc.first
+  | succ m => exact (Tight.next hc ht ⟨m, by omega⟩).imp id fun h => ⟨m, rfl, h⟩
 
-/-! ### The theorem -/
+/-- **Every pair of lattice words of the same content leads in some element of the rings**, for example in a combination of
+crossings. -/
+theorem lead_of_lat (hS : StrandRings q S) {c d : W n (M + 1)} (hc : Lat c) (hd : Lat d) (h : ∀ x, cnt c (M + 1) x = cnt d (M + 1) x) : ∃ X ∈ S (M + 1), LeadAt X c d :=
+  lead_of_tight (P := (· ∈ S (M + 1))) (fun _ hp _ hX => mul_mem (hS.hook_mem hp) hX) (fun _ hX => hS.tr_mem hX)
+    (fun c hc ht _ => lead_self hS _ c le_rfl (ht.isRuns hc)) _ c d le_rfl hc hd h fun _ => rfl
+
+/-! ### Bases made of leading pairs -/
 
 theorem cnt_self (c : W n M) (x : Fin n) : cnt c M x = #{k | c k = x} := by
   rw [cnt]; congr 1; ext s; simp
 
+variable (n M) in
+/-- The pairs of lattice words of the same content, of length `M` in `n` letters. -/
+def LatPair : Type := {p : W n M × W n M // Lat p.1 ∧ Lat p.2 ∧ ∀ x, cnt p.1 M x = cnt p.2 M x}
+
+noncomputable instance : Fintype (LatPair n M) :=
+  haveI : Finite (LatPair n M) := Subtype.finite
+  Fintype.ofFinite _
+
+/-- The sum of the heights of the two words. -/
+def LatPair.size (p : LatPair n M) : ℕ := height p.1.1 + height p.1.2
+
+/-- The entry of an operator at a pair of lattice words. -/
+def entry (X : Op R n M) (p : LatPair n M) : R := ker X p.1.1 p.1.2
+
+/-- A family of operators in which every pair of lattice words of the same content leads once. -/
+def Leading (b : LatPair n M → Op R n M) : Prop := ∀ p, LeadAt (b p) p.1.1 p.1.2
+
+theorem Leading.eq_of_entry {b : LatPair n M → Op R n M} (hb : Leading b) {p r : LatPair n M} (h : entry (b p) r ≠ 0)
+    (hs : p.size ≤ r.size) : r = p := by
+  have h1 := (hb p).2 _ _ h
+  have h2 := h1.1.height_le
+  have h3 := h1.2.height_le
+  simp only [LatPair.size] at hs
+  exact Subtype.ext (Prod.ext (h1.1.eq_of_height (by omega)) (h1.2.eq_of_height (by omega)))
+
+theorem entry_sum {ι : Type*} (s : Finset ι) (a : ι → R) (b : ι → Op R n M) (r : LatPair n M) :
+    entry (∑ p ∈ s, a p • b p) r = ∑ p ∈ s, a p * entry (b p) r := by
+  simp only [entry, ker, LinearMap.sum_apply, Finset.sum_apply]; rfl
+
+theorem exists_leading {S : ∀ M, Subring (Op R n M)} (hS : StrandRings q S) :
+    ∃ b : LatPair n M → Op R n M, (∀ p, b p ∈ S M) ∧ Leading b := by
+  have h : ∀ p : LatPair n M, ∃ X ∈ S M, LeadAt X p.1.1 p.1.2 := by
+    rintro ⟨⟨c, d⟩, hc, hd, h⟩
+    cases M with
+    | zero =>
+      refine ⟨1, one_mem _, ?_, fun c' d' _ => ?_⟩
+      · rw [Subsingleton.elim c d, ker_one, ite_eq_left rfl]; exact isUnit_one
+      · rw [Subsingleton.elim c' c, Subsingleton.elim d' d]; exact ⟨.refl _, .refl _⟩
+    | succ M => exact lead_of_lat hS hc hd h
+  choose b h1 h2 using h
+  exact ⟨b, h1, h2⟩
+
+/-- **Operators with different leading pairs are linearly independent**, over every commutative ring. -/
+theorem Leading.linearIndependent {b : LatPair n M → Op R n M} (hb : Leading b) : LinearIndependent R b := by
+  refine Fintype.linearIndependent_iff.2 fun a ha => ?_
+  by_contra hc
+  push Not at hc
+  obtain ⟨p₀, hp₀⟩ := hc
+  obtain ⟨r, hr', hmax⟩ := Set.exists_max_image {p : LatPair n M | a p ≠ 0} LatPair.size (Set.toFinite _) ⟨p₀, hp₀⟩
+  have h1 : entry (∑ p, a p • b p) r = 0 := by rw [ha]; rfl
+  rw [entry_sum, sum_eq_single r] at h1
+  · exact hr' ((hb r).1.mul_left_eq_zero.1 h1)
+  · intro p _ hp
+    by_contra h2
+    exact hp (hb.eq_of_entry (right_ne_zero_of_mul h2) (hmax p (left_ne_zero_of_mul h2))).symm
+  · exact fun h => absurd (mem_univ _) h
+
+/-- **Elimination.** An operator that commutes with the coaction is a combination of any family of combinations of crossings in
+which every pair of lattice words leads. -/
+theorem Leading.mem_span {b : LatPair n M → Op R n M} (hb : Leading b) (hB : ∀ p, b p ∈ BB n q M) {X : Op R n M} (hX : Comm q X) :
+    X ∈ Submodule.span R (Set.range b) := by
+  have key : ∀ (D : ℕ) (X : Op R n M), Comm q X → (∀ p : LatPair n M, D ≤ p.size → entry X p = 0) →
+      X ∈ Submodule.span R (Set.range b) := by
+    intro D
+    induction D with
+    | zero =>
+      intro X hX h
+      rw [hX.eq_zero fun c d hc hd => ?_]
+      · exact zero_mem _
+      · by_contra h1
+        exact h1 (h ⟨(c, d), hc, hd, fun x => by rw [cnt_self, cnt_self, hX.card_eq h1]⟩ (Nat.zero_le _))
+    | succ D ih =>
+      intro X hX h
+      choose u hu using fun p => (hb p).1
+      let T : Finset (LatPair n M) := {p | p.size = D}
+      let Y : Op R n M := ∑ p ∈ T, (entry X p * (((u p)⁻¹ : Rˣ) : R)) • b p
+      have hY : Y ∈ Submodule.span R (Set.range b) := sum_mem fun p _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨p, rfl⟩)
+      have hY' : Y ∈ BB n q M := sum_mem fun p _ => Subalgebra.smul_mem _ (hB p) _
+      have h1 := ih (X - Y) (hX.sub (comm_of_mem_BB hY')) fun r hr => by
+        change entry X r - entry Y r = 0
+        have h2 : ∀ p ∈ T, p ≠ r → entry X p * (((u p)⁻¹ : Rˣ) : R) * entry (b p) r = 0 := fun p hp hne => by
+          by_contra h3
+          have h4 : p.size = D := (mem_filter.1 hp).2
+          exact hne (hb.eq_of_entry (right_ne_zero_of_mul h3) (by omega)).symm
+        rw [entry_sum]
+        by_cases h3 : r.size = D
+        · rw [sum_eq_single r h2 fun h => absurd (show r ∈ T from mem_filter.2 ⟨mem_univ _, h3⟩) h]
+          rw [show entry (b r) r = u r from (hu r).symm, mul_assoc, (u r).inv_mul, mul_one, sub_self]
+        · rw [sum_eq_zero fun p hp => h2 p hp fun e => h3 (e ▸ (mem_filter.1 hp).2), h r (by omega), sub_zero]
+      have h2 := add_mem h1 hY
+      rwa [sub_add_cancel] at h2
+  refine key (univ.sup (fun p : LatPair n M => p.size) + 1) X hX fun p h => ?_
+  have h1 := le_sup (f := fun p : LatPair n M => p.size) (mem_univ p)
+  omega
+
+/-! ### The theorem -/
+
 /-- **Over every commutative ring and for every unit `q`, the endomorphisms of `V^{⊗M}` are the combinations of crossings**, for
 any number `M` of strands. -/
 theorem Comm.mem {X : Op R n M} (hX : Comm q X) : X ∈ BB n q M := by
-  cases M with
-  | zero => trivial
-  | succ M =>
-    have key : ∀ (D : ℕ) (X : Op R n (M + 1)), Comm q X →
-        (∀ c d, Lat c → Lat d → D ≤ height c + height d → ker X c d = 0) → X ∈ BB n q (M + 1) := by
-      intro D
-      induction D with
-      | zero => intro X hX h; rw [hX.eq_zero fun c d hc hd => h c d hc hd (Nat.zero_le _)]; exact zero_mem _
-      | succ D ih =>
-        intro X hX h
-        have h1 : ∀ p : W n (M + 1) × W n (M + 1), ∃ Y ∈ BB n q (M + 1), (Lat p.1 → Lat p.2 → ker Y p.1 p.2 = ker X p.1 p.2) ∧
-            ∀ c' d', ker Y c' d' ≠ 0 → Dom p.1 c' ∧ Dom p.2 d' := by
-          rintro ⟨c, d⟩
-          by_cases h2 : ker X c d = 0
-          · exact ⟨0, zero_mem _, fun _ _ => by rw [h2, ker_zero], fun c' d' h => absurd (ker_zero c' d') h⟩
-          · by_cases h3 : Lat c ∧ Lat d
-            · obtain ⟨Y, hY, ⟨u, hu⟩, h4⟩ := lead_of_lat (q := q) h3.1 h3.2 fun x => by rw [cnt_self, cnt_self, hX.card_eq h2]
-              refine ⟨(ker X c d * ((u⁻¹ : Rˣ) : R)) • Y, Subalgebra.smul_mem _ hY _, fun _ _ => ?_, fun c' d' h => h4 c' d' ?_⟩
-              · rw [ker_smul, ← hu, mul_assoc, u.inv_mul, mul_one]
-              · rw [ker_smul] at h; exact right_ne_zero_of_mul h
-            · exact ⟨0, zero_mem _, fun h5 h6 => absurd ⟨h5, h6⟩ h3, fun c' d' h => absurd (ker_zero c' d') h⟩
-        choose Y hY h2 h3 using h1
-        let T : Finset (W n (M + 1) × W n (M + 1)) := {p | height p.1 + height p.2 = D}
-        have h4 : ∑ p ∈ T, Y p ∈ BB n q (M + 1) := sum_mem fun p _ => hY p
-        have h5 : ∀ c d, ker (∑ p ∈ T, Y p) c d = ∑ p ∈ T, ker (Y p) c d := fun c d => by
-          simp only [ker, LinearMap.sum_apply, Finset.sum_apply]
-        have h6 := ih (X - ∑ p ∈ T, Y p) (hX.sub (comm_of_mem_BB h4)) fun c d hc hd hD => by
-          change ker X c d - ker (∑ p ∈ T, Y p) c d = 0
-          rw [h5]
-          have h7 : ∀ p ∈ T, p ≠ (c, d) → ker (Y p) c d = 0 := fun p hp hne => by
-            by_contra h8
-            have h9 := h3 p c d h8
-            have h10 := h9.1.height_le
-            have h11 := h9.2.height_le
-            have h12 : height p.1 + height p.2 = D := (mem_filter.1 hp).2
-            exact hne (Prod.ext (h9.1.eq_of_height (by omega)).symm (h9.2.eq_of_height (by omega)).symm)
-          by_cases h8 : height c + height d = D
-          · rw [sum_eq_single (c, d) h7 fun h => absurd (show (c, d) ∈ T from mem_filter.2 ⟨mem_univ _, h8⟩) h, h2 _ hc hd, sub_self]
-          · rw [sum_eq_zero fun p hp => h7 p hp fun e => h8 (by have := (mem_filter.1 hp).2; rwa [e] at this), h c d hc hd (by omega), sub_zero]
-        have h7 := add_mem h6 h4
-        rwa [sub_add_cancel] at h7
-    refine key (univ.sup (fun c : W n (M + 1) => height c) + univ.sup (fun c : W n (M + 1) => height c) + 1) X hX fun c d _ _ h => ?_
-    have h1 := le_sup (f := fun c : W n (M + 1) => height c) (mem_univ c)
-    have h2 := le_sup (f := fun c : W n (M + 1) => height c) (mem_univ d)
-    omega
+  obtain ⟨b, hB, hb⟩ := exists_leading (M := M) (strandRings_BB (n := n) (q := q))
+  exact Submodule.span_le.2 (by rintro _ ⟨p, rfl⟩; exact hB p : Set.range b ⊆ (BB n q M).toSubmodule) (hb.mem_span hB hX)
 
 end WordTower
 

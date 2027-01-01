@@ -3335,6 +3335,11 @@ import CompactQuantumMetrics.OqSLEndomorphisms
 import CompactQuantumMetrics.OqSLDividedPowers
 import CompactQuantumMetrics.OqSLLatticeWords
 import CompactQuantumMetrics.OqSLStrandEndomorphisms
+import CompactQuantumMetrics.OqSLChannels
+import CompactQuantumMetrics.OqSLCrossingBasis
+import CompactQuantumMetrics.OqSLCrossingKernel
+import CompactQuantumMetrics.OqSLVacuumForm
+import CompactQuantumMetrics.OqSLVacuumRing
 import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
 import MathlibExt.FundamentalComoduleMaps
