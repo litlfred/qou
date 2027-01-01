@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/12e700358ac919b82e2253fe97ed5ea2b1e26e0a}{\texttt{12e700358}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/12e700358ac919b82e2253fe97ed5ea2b1e26e0a}{\texttt{12e700358}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
 \end{center}
 
 \vspace{0.8em}
@@ -660,7 +660,7 @@ Mapping internal QOU braid evaluation onto a classical or quantum complexity cla
 \begin{conjecture}[{Speculative Reeb--surreal non-compressibility formulation of $\mathbf{P} \neq \mathbf{NP}$}]
   \label{conj:p-vs-np-qou}
   \blockannot[drafted]{conj:p-vs-np-qou}{}{speculative-open-problems/p-vs-np-framing/p-vs-np-conjecture.md}
-  \uses{conj:qou-p-neq-np, meqou-foundations:def:reeb-epsilon, meqou-foundations:def:q-from-epsilon, meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus, meqou-annexes:lem:surreal-squeeze, meqou-annexes:rem:conway-normal-form, meqou-annexes:rem:calculus-up-to-epsilon}
+  \uses{conj:qou-p-neq-np, meqou-foundations:def:reeb-epsilon, meqou-foundations:def:q-from-epsilon, meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus, meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze, meqou-annexes:rem:conway-normal-form, meqou-annexes:rem:calculus-up-to-epsilon}
 \emph{Let $\varepsilon > 0$ be the positive infinitesimal in $\mathbb{R}(\varepsilon) \subset \mathbf{No}$ \cite{conway1976} with $q = 1 + \varepsilon$, and let $\mathrm{BQP}_q$ denote a posited class of decision problems solvable using polynomial skein resources over a Reeb period $\Omega_q \asymp \varepsilon^{-1}$ \cite{freedman2003}. This speculative formulation posits $\mathbf{P} \neq \mathbf{NP}$ as the failure of $\mathrm{BQP}_q$ computations to compress under the standard-part map $\mathrm{st}_{\varepsilon \to 0}$ into $\mathbf{P}$ (\hyperref[conj:qou-p-neq-np]{obstruction-residue counterpart}).}
 
 \textbf{Heuristic motivation and why it is not a proof.} Positing a simulation cost $2^n \delta_n^2 \Omega_q \asymp 2^n \delta_n^2 \varepsilon^{-1}$ against a dissipation budget $2^n \Delta_q \asymp 2^n \varepsilon^3$ invokes $\delta_n^2 \varepsilon^{-1} >\allowbreak{} \varepsilon^3$ in $\mathbb{R}(\varepsilon)$. Neither the inclusion $\mathbf{NP} \subseteq \mathrm{BQP}_q$ nor the lower bound $2^n \delta_n^2 \Omega_q$ on classical deterministic simulation is derived from Turing-machine semantics, and multiplying both sides of $\delta_n^2 \varepsilon^{-1} >\allowbreak{} \varepsilon^3$ by $2^n$ cancels $2^n$ immediately, leaving a purely algebraic inequality in $\varepsilon$ with no dependence on input size $n$ or circuit depth.

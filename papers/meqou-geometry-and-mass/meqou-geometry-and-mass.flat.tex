@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/12e700358ac919b82e2253fe97ed5ea2b1e26e0a}{\texttt{12e700358}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/12e700358ac919b82e2253fe97ed5ea2b1e26e0a}{\texttt{12e700358}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/a3c9532dec2476fde5dbf10464d3cb1badce1731}{\texttt{a3c9532de}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4480,6 +4480,275 @@ The family comes from a cyclic relation and a Newton slope. Take $v \ne 0$ in $M
 with $\kappa_j = p_n^{\,-t j(j+1)/2}$, and $\rho \in K^{\times}$ still to be chosen. Because $t/n$ is the smallest slope, every $B_j$ is a power series in $w$. Its leading polynomial $\mathcal{N}(X) =\allowbreak{} \sum_j B_j(0) X^{j}$ has $\mathcal{N}(0) = 1$, since $\ell_r = 1$, and a nonzero coefficient at an index where the slope is attained. So $\mathcal{N}$ is not constant, and since $K$ is algebraically closed it has roots, all nonzero. The hypothesis of part 2, applied to the set of roots, gives a root $\rho$ such that no $\rho\, p_n^{\,m}$, $m \ge 1$, is a root. With this $\rho$ the scalar equation has a power series solution $y$ with $y(0) = 1$. In the coefficient of $w^m$ the unknown $y_m$ appears with the factor $\sum_j B_j(0)\rho^j p_n^{\,jm} =\allowbreak{} \mathcal{N}(\rho\, p_n^{\,m})$, which is nonzero for $m \ge 1$. The lower coefficients are already known, so $y_m$ is determined; for $m = 0$ the equation is $\mathcal{N}(\rho) = 0$. The resulting $x$ is nonzero. The last step of the recursion reads $X_{r-1}(p_n w) = s_r - \ell_r\, y$, where $s_r$ is the left side of the scalar equation, which is $0$. With $\ell_r = 1$, $X_{r-1} = 0$ would force $y = 0$, against $y(0) = 1$. Finally, $M$ itself contains no $w$. Splitting each $X_i$ according to the residue mod $n$ of its exponents of $w$ produces vectors $V_N =\allowbreak{} \sum_{i<r} (\text{slice of } X_i)\,\Phi^{i} v \in M$. They satisfy the two displayed laws, with $c$ determined by $\rho$, and they are not all zero: $X_{r-1} \ne 0$, so some slice of $X_{r-1}$ is nonzero, and since $v, \Phi v, \ldots, \Phi^{r-1} v$ are independent over $K(\!(z)\!)$, the corresponding $V_N$ is nonzero.
 \end{proof}
 
+\section{Reflection positivity, Bloch groups, polylogarithms, and Hecke normal forms}
+\label{sec:q-geometry-positivity-bloch-and-hecke-nf}
+\sectionannot{sec:q-geometry-positivity-bloch-and-hecke-nf}
+\phantomsection\label{rem:positivity-bloch-hecke-nf-intro}\begin{definition}[{Reflection positivity for an algebra with an ordered-ring flow}]
+  \label{def:reeb-reflection-positivity}
+  \blockannot[drafted]{def:reeb-reflection-positivity}{QOU.Core.ThermalReflectionPositivity.ReflectedFlow.ReflectionPositive}{meqou-geometry-and-mass/q-geometry/reeb-reflection-positivity.md}
+  \uses{meqou-foundations:def:reeb-thermal-circle, meqou-foundations:def:quantum-gauge-group}
+Let $A$ be an algebra equipped with a flow $\varphi_u$ indexed by units $u$ of a linearly ordered commutative ring, an additive functional $h$, and a product-reversing reflection $a \mapsto a^*$ that inverts the flow: $(\varphi_u a)^* =\allowbreak{} \varphi_{u^{-1}}(a^*)$. An \emph{insertion} $(u, a)$ evaluates the observable $a$ at the parameter $u$; a word of insertions $(u_1, a_1)\cdots(u_k, a_k)$ has value $\varphi_{u_1}(a_1)\cdots\varphi_{u_k}(a_k)$, with correlation value given by $h$. Define the word reflection
+\[
+  \Theta\bigl((u_1, a_1)\cdots(u_k, a_k)\bigr) \;=\; (u_k^{-1}, a_k^*)\cdots(u_1^{-1}, a_1^*).
+\]
+
+For a fixed collection of admissible words (the \emph{half circle}), the functional $h$ satisfies \textbf{\defterm{reeb-reflection-positivity}{Reeb reflection positivity}} on that half circle \cite{osterwalder1973,osterwalder1975} if
+\[
+  \sum_{l,\, l' \in F} h\bigl(\Theta(l)\, l'\bigr) \;\ge\; 0
+\]
+for every finite list $F$ of admissible words. Whenever the half circle contains at least one point $u$ admitting every insertion $(u, a)$, reflection positivity is equivalent to $h(x^* x) \ge 0$ for every $x \in A$.
+
+For $A = \mathcal{O}_q(\mathrm{SU}(2))$ ($q > 1$) with its star involution and Haar state $h$, $\varphi_u$ is the Reeb flow of the two-sided grading on the thermal circle $q^{-2} \le u \le 1$, and the half circle consists of words with $q^{-1} \le\allowbreak{} u_k \le\allowbreak{} \dots \le\allowbreak{} u_1 \le\allowbreak{} 1$.
+\end{definition}
+
+\begin{proposition}[{Reflection positivity of the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ on the thermal circle}]
+  \label{prop:haar-state-thermal-reflection-positivity}
+  \blockannot[drafted]{prop:haar-state-thermal-reflection-positivity}{QOU.Core.ThermalReflectionPositivity.reflection_positivity_haar}{meqou-geometry-and-mass/q-geometry/haar-state-thermal-reflection-positivity.md}
+  \uses{def:reeb-reflection-positivity, meqou-foundations:def:reeb-thermal-circle, meqou-foundations:def:quantum-gauge-group}
+\emph{Let $K$ be a linearly ordered commutative ring and let $q \in K^\times$ satisfy $q > 1$ with $q^n - 1$ a unit for every $n \ge 1$. Let $h$ be the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ over $K$, equipped with the Reeb flow $\varphi_u$ of the thermal circle. Then:}
+
+\begin{enumerate}
+  \item \emph{$h$ satisfies \refterm{reeb-reflection-positivity}{Reeb reflection positivity} on the half circle $q^{-1} \le\allowbreak{} u_k \le\allowbreak{} \dots \le\allowbreak{} u_1 \le\allowbreak{} 1$ (which contains all single-insertion words at $u = 1$).}
+  \item \emph{For any finite list $F$ of words, $\sum_{l, l' \in F} h\bigl(\Theta(l)\,l'\bigr) =\allowbreak{} 0$ if and only if the values of the words in $F$ sum to $0$.}
+  \item \emph{No rotation of the circle replaces the reflection: the generator $\alpha \in \mathcal{O}_q(\mathrm{SU}(2))$ is nonzero, yet $h\bigl(\varphi_v(\alpha)\,\alpha\bigr) =\allowbreak{} 0$ for every unit $v \in K^\times$.}
+\end{enumerate}
+
+The same conclusion transfers to the invariant functional of any $\mathcal{O}_q(\mathrm{SU}(2))$-comodule algebra whose coinvariants are the scalars: normalised to $1$ on the unit, that functional is the Haar average of the coaction and is reflection positive whenever the algebra carries a state.
+\end{proposition}
+
+\begin{proof}[{Proof of reflection positivity for the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$}]
+  \label{prf:haar-state-thermal-reflection-positivity}
+  \blockannot[drafted]{prf:haar-state-thermal-reflection-positivity}{}{meqou-geometry-and-mass/q-geometry/haar-state-thermal-reflection-positivity-proof.md}
+  \uses{prop:haar-state-thermal-reflection-positivity}
+Because $(\varphi_u a)^* =\allowbreak{} \varphi_{u^{-1}}(a^*)$ and the star reverses products, the value of $\Theta(l)$ is the star of the value of $l$. Letting $x$ denote the sum of the values of all words in $F$, we obtain
+\[
+  \sum_{l,\, l' \in F} h\bigl(\Theta(l)\,l'\bigr) \;=\; h(x^* x).
+\]
+
+\emph{Items 1 and 2.} The matrix coefficients of the irreducible corepresentations form a basis of $\mathcal{O}_q(\mathrm{SU}(2))$ that is orthogonal for $(x, y) \mapsto h(x^* y)$ with strictly positive diagonal weights by the Peter--Weyl orthogonality relations over $K$. Thus $h(x^* x)$ is a strictly positive linear combination of squares of the basis coordinates of $x$; it is therefore non-negative and vanishes if and only if $x = 0$. Since $q > 1$ implies $q^{-1} \le 1$, every single insertion $(1, a)$ lies in the half circle.
+
+\emph{Item 3.} The Haar state is flow-invariant and therefore vanishes on every homogeneous element of nonzero weight. Since $\alpha$ has nonzero weight and $\varphi_v$ preserves weight, $\varphi_v(\alpha)\,\alpha$ has nonzero weight for every unit $v$, giving $h(\varphi_v(\alpha)\,\alpha) = 0$ even though $\alpha \ne 0$.
+\end{proof}
+
+\begin{proposition}[{Equivalence of haploid Frobenius--Hopf aethers in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ with standard Q-systems}]
+  \label{prop:haploid-aether-q-system-uqrep}
+  \blockannot[compiled]{prop:haploid-aether-q-system-uqrep}{QOU.OperatorAlgebra.haploid_exists_isStandardQSystem_uqRep}{meqou-geometry-and-mass/q-geometry/haploid-aether-q-system-uqrep.md}
+  \uses{meqou-foundations:def:frobenius-hopf-aether, prop:haar-state-thermal-reflection-positivity}
+Fix $q \in \mathbb{R}_{>0}$ and let $\mathbf{C}_q =\allowbreak{} \mathrm{Rep}\,\mathrm{SU}_q(2)$ denote the rigid $C^*$-tensor category with simple tensor unit of finite-dimensional unitary representations of Woronowicz's compact quantum group \cite{woronowicz1988} (for $0 < q \le 1$, and of $\mathrm{SU}_{q^{-1}}(2)$ for $q > 1$), on which Wenzl's criterion provides faithful $C^*$-representations of $H_n(q)$ across the full real positive half-line \cite[Prop.~2.10]{wenzl1988}. An algebra $(X, m, \iota)$ in $\mathbf{C}_q$ is \emph{haploid} if $\mathrm{Hom}(\emptystrand, X) =\allowbreak{} \mathbb{C}\,\iota$, and a \emph{Q-system} if $m\,m^* = \gamma\,\mathrm{id}_X$ for some scalar $\gamma > 0$ (making it a $C^*$-Frobenius algebra with comultiplication $m^*$ and counit $\iota^*$).
+
+\emph{Let $(A, \mu, \eta, \Delta, \varepsilon, S)$ be a Frobenius--Hopf aether in $\mathbf{C}_q$ ($q \in \mathbb{R}_{>0}$) whose underlying algebra $(A, \mu, \eta)$ is haploid. Then there exists a strictly positive automorphism $T \in \mathrm{End}(A)$ such that}
+\[
+  A_T \;=\; \bigl(A,\; T^{-1}\mu\,(T \otimes T),\; T^{-1}\eta\bigr)
+\]
+\emph{is a normalised, standard Q-system isomorphic via $T^{-1}$ to $(A, \mu, \eta)$. In particular, $A_T$ is a $C^*$-Frobenius algebra whose pairing $e = \eta_T^*\,\mu_T$ and coevaluation $e^* = \mu_T^*\,\eta_T$ form a standard solution of the conjugate equations.}
+
+\emph{Proof.} Haploidy gives $\mathrm{Hom}(\emptystrand, A) =\allowbreak{} \mathbb{C}\,\eta$, and the antilinear adjoint bijection makes $\mathrm{Hom}(A, \emptystrand) =\allowbreak{} \mathbb{C}\,\epsilon_A$ with $\epsilon_A\,\eta =\allowbreak{} \mathrm{id}_{\emptystrand}$. Non-degeneracy of the Frobenius pairing forces $\lambda = c\,\epsilon_A$ with $c \neq 0$, so rescaling the coevaluation by $c$ exhibits $(A, \mu, \eta)$ as a rigid haploid algebra \cite[Def.~2.14]{carpi-gaudio-giorgetti-hillier2023}. On the finite-dimensional $C^*$-algebra $\mathrm{End}(A)$, the convolution $P \star Q = \mu(P \otimes Q)\mu^*$ defines a strictly positive linear map $P \mapsto (P \star 1) \star 1$, which by Perron--Frobenius possesses a unique (up to positive scalar) strictly positive invertible eigenvector $P$. Associativity of $\mu$ forces $P \star P = g P$ with $g > 0$ (if $g = 0$ then $\mu = 0$ via $T = P^{1/2}$, contradicting the unit law). Setting $T = P^{1/2}$ and rescaling so $\eta_T$ is an isometry yields $\mu_T \mu_T^* = g\,\mathrm{id}_A$, a normalised Q-system \cite[Thm.~3.2]{carpi-gaudio-giorgetti-hillier2023}. Because left and right traces agree in a haploid Q-system, the conjugate solution $(i, i)$ with $i = \mu_T^*\eta_T$ attains the minimal intrinsic dimension $\lVert i \rVert^2 =\allowbreak{} g \le\allowbreak{} \lVert r \rVert \lVert \bar r \rVert$, proving standardness \cite[Rem.~2.18]{carpi-gaudio-giorgetti-hillier2023}. $\square$
+
+\textbf{What this does not give.} The proposition changes the algebra by $T$; it does not say that the aether's own comultiplication $\Delta$, counit $\varepsilon$, or antipode $S$ are the Q-system ones. The Frobenius form itself does not change much: on a haploid algebra an invariant form is fixed by its value on the unit, so $\lambda$ is $\lambda(1)$ times \hyperref[prop:haar-state-thermal-reflection-positivity]{the average over the Haar state}, and with $\lambda(1) > 0$ it is the reflection-positive form of that proposition when the algebra has a star respected by the coaction and a state. What stays open is haploidy of the aether at $q_0$, which is a hypothesis here. Without haploidy the conclusion can fail: \cite[Example 3.11]{carpi-gaudio-giorgetti-hillier2023} gives a non-haploid Frobenius algebra equivalent to no Q-system, and \cite[Example 3.12]{carpi-gaudio-giorgetti-hillier2023} shows that haploidy alone does not give rigidity. Giorgetti--Yuan--Zhao prove that separable algebras in multitensor $C^*$-categories are unitarizable \cite{giorgetti-yuan-zhao2024}; whether their hypotheses cover $\mathbf{C}_q$, which would replace haploidy by separability, is not settled here.
+
+Unitarity does not single out a value of $q$: every $q \in \mathbb{R}_{>0}$ satisfies Wenzl's criterion equally, and $q_0$ is fixed elsewhere by the aether calibration.
+\end{proposition}
+
+\begin{proposition}[{Categorical unitarity does not fix the sign or definiteness of a Frobenius pairing}]
+  \label{prop:unitarity-leaves-frobenius-sign-open}
+  \blockannot[compiled]{prop:unitarity-leaves-frobenius-sign-open}{QOU.IndefinitePairing.unitarity_does_not_fix_positivity_every_item}{meqou-geometry-and-mass/q-geometry/unitarity-leaves-frobenius-sign-open.md}
+  \uses{meqou-foundations:def:frobenius-hopf-aether, prop:haar-state-thermal-reflection-positivity, prop:haploid-aether-q-system-uqrep}
+\emph{Let $\mathbf{C}$ be a preadditive braided monoidal category admitting the biproduct $B =\allowbreak{} \emptystrand \oplus\allowbreak{} \emptystrand$.}
+
+\begin{enumerate}
+  \item \emph{If $\lambda$ is the Frobenius form of a Frobenius--Hopf aether in $\mathbf{C}$, then $-\lambda$ is also a valid Frobenius form on the same object with the same multiplication, unit, comultiplication, counit, and antipode.}
+  \item \emph{Let $a_0, a_1 \colon \emptystrand \to B$ be the biproduct inclusions and $p_0, p_1 \colon B \to \emptystrand$ the projections. Equipped with orthogonal-idempotent multiplication ($a_i \cdot a_j = \delta_{ij}\,a_i$), identity antipode, and Frobenius form $\lambda = p_0 - p_1$, the object $B$ is a Frobenius--Hopf aether whose pairing satisfies}
+\[
+  \langle a_0, a_0 \rangle_F = 1, \qquad \langle a_1, a_1 \rangle_F = -1.
+\]
+\emph{Consequently, for any positivity predicate on $\mathrm{End}(\emptystrand)$ excluding $-1$, neither $\lambda$ nor $-\lambda$ yields a positive pairing on $B$.}
+\end{enumerate}
+
+In particular, the unitary tensor category $\mathbf{C} =\allowbreak{} \mathrm{Rep}(U_q(\mathfrak{sl}_2))$ ($q > 0$) \cite{woronowicz1988,neshveyev-tuset2014-cqg,wenzl1988} contains $B =\allowbreak{} \emptystrand \oplus\allowbreak{} \emptystrand$, so unitarity of the ambient category does not force positivity of the Frobenius pairing without a structural hypothesis such as haploidy (\hyperref[prop:haploid-aether-q-system-uqrep]{haploid Q-systems}).
+
+\textbf{Scope.} Positivity of the pairing, which \hyperref[prop:haar-state-thermal-reflection-positivity]{reflection positivity} requires, is a condition on the chosen form $\lambda$ (it holds, for example, when the coproduct is the adjoint of the product). This does not conflict with the statement that \hyperref[prop:haploid-aether-q-system-uqrep]{a haploid aether is equivalent to a Q-system}: for a haploid aether the form $\lambda$ is unique up to a scalar, whereas here $\mathrm{Hom}(\emptystrand, B)$ is not generated by the unit, so $B$ is not haploid and its two points can carry weights of opposite sign.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) that categorical unitarity leaves the Frobenius pairing sign unconstrained}]
+  \label{prf:unitarity-leaves-frobenius-sign-open}
+  \blockannot[drafted]{prf:unitarity-leaves-frobenius-sign-open}{}{meqou-geometry-and-mass/q-geometry/unitarity-leaves-frobenius-sign-open-proof.md}
+  \uses{prop:unitarity-leaves-frobenius-sign-open}
+\emph{Item 1.} The Frobenius--Hopf axioms involve $\lambda$ only through the non-degenerate pairing $\mathrm{ev} = \lambda \circ \mu$ (paired with a coevaluation $\mathrm{coev}$ in the bilinear snake identities) and the linear invariance $\lambda \circ S = \lambda$. Negating both $\mathrm{ev}$ and $\mathrm{coev}$ preserves both snake identities and $\lambda \circ S = \lambda$, leaving all remaining structure maps unchanged.
+
+\emph{Item 2.} On $B =\allowbreak{} \emptystrand \oplus\allowbreak{} \emptystrand$ with pointwise idempotent multiplication $\mu(a_i \otimes a_j) =\allowbreak{} \delta_{ij} a_i$, unit $a_0 + a_1$, antipode $\mathrm{id}_B$, and $\lambda = p_0 - p_1$, the pairing is diagonal with invertible weights $w_0 = 1$ and $w_1 = -1$. Hence the copairing $\sum_i w_i\,a_i \otimes a_i$ satisfies the snake identities, $\langle a_0, a_0 \rangle_F = 1$ and $\langle a_1, a_1 \rangle_F = -1$, and negating $\lambda$ swaps these two values; therefore neither $\lambda$ nor $-\lambda$ is positive on both $a_0$ and $a_1$.
+\end{proof}
+
+\begin{proposition}[{Injective Gonshor--Conway sign-sequence embedding of two-row Hoefsmit tableaux into $\mathbb{Q}$}]
+  \label{prop:hoefsmit-conway-sign-embedding}
+  \blockannot[compiled]{prop:hoefsmit-conway-sign-embedding}{QOU.AppendixSurreals.hoefsmit_is_surreal_construction_full}{meqou-geometry-and-mass/q-geometry/hoefsmit-conway-sign-embedding.md}
+  \uses{meqou-foundations:prop:hoefsmit-seminormal-form}
+\emph{The Hoefsmit seminormal form \cite{hoefsmit1974} diagonalises the Young--Jucys--Murphy elements of $H_n(q)$ along the branching forest of standard tableaux with at most two rows. Writing $\mathrm{Tab}(\lambda)$ for the standard tableaux of shape $\lambda \vdash n$ and $g \colon \{+, -\}^* \to \mathbb{Q}$ for Gonshor's dyadic evaluation of finite sign words (Conway's $\{L \mid R\}$ construction from $0$ \cite{conway1976,gonshor1986}), there is a canonical injective map}
+\[
+  \Phi \;=\; g \circ s \;:\; \bigsqcup_{\lambda \vdash n,\, \ell(\lambda) \le 2} \mathrm{Tab}(\lambda) \;\hookrightarrow\; \mathbb{Q},
+\]
+\emph{where $s(t) \in \{+, -\}^{n-1}$ is the row-addition sign sequence of $t$, such that:}
+
+\begin{enumerate}
+  \item \emph{The empty tableau ($n = 0$) and singleton tableau ($n = 1$) both map to $0$; for every $n \ge 2$, the one-row tableau $(n)$ maps to $n - 1 > 0$.}
+  \item \emph{Every Young--Jucys--Murphy branching edge $t \to t'$ corresponds uniquely to appending $+$ (new box in row $1$) or $-$ (new box in row $2$) to $s(t)$; every size-$n$ tableau ($n \ge 1$) has $\vert s(t)\vert  = n - 1$, and $t \mapsto s(t)$ is injective.}
+  \item \emph{For every $n \ge 3$, there exists a sign word of length $n - 1$ that is not the sign sequence of any standard two-row tableau.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the injective Hoefsmit--Conway sign-sequence embedding}]
+  \label{prf:hoefsmit-conway-sign-embedding}
+  \blockannot[drafted]{prf:hoefsmit-conway-sign-embedding}{}{meqou-geometry-and-mass/q-geometry/hoefsmit-conway-sign-embedding-proof.md}
+  \uses{prop:hoefsmit-conway-sign-embedding, meqou-foundations:prop:hoefsmit-seminormal-form}
+A standard two-row tableau $t$ of size $n \ge 1$ is uniquely determined by recording, for each box $k = 2, \dots, n$, whether box $k$ enters row $1$ ($+$) or row $2$ ($-$), producing a word $s(t) \in \{+, -\}^{n-1}$ whose every prefix satisfies the ballot condition $\#\{-\} \le \#\{+\} + 1$. Thus $t \mapsto s(t)$ is injective, every branching step appends $+$ or $-$, and $\vert s(t)\vert  = n - 1$.
+
+Gonshor's dyadic fold $g \colon \{+, -\}^* \to \mathbb{Q}$ starts at $0$, increments by $\pm 1$ while all signs agree, and thereafter halves the step size at every sign change \cite{gonshor1986,conway1976}. By induction on word length, $g$ is strictly order-preserving for the lexicographic order on sign words and hence injective, so $\Phi = g \circ s$ is injective. The empty word (at $n = 0, 1$) evaluates to $0$; the all-$+$ word of length $n - 1$ evaluates to $n - 1 > 0$ for $n \ge 2$. For $n \ge 3$, the word beginning with two $-$ symbols violates the ballot condition ($\#\{-\} = 2 > \#\{+\} + 1 = 1$), so it arises from no standard tableau.
+\end{proof}
+
+\begin{theorem}[{Suslin's theorem relating rational $K_3(R)$ modulo symbols to the Bloch group $B(R) \otimes \mathbb{Q}$}]
+  \label{thm:suslin-k3-bloch-group}
+  \blockannot[compiled]{thm:suslin-k3-bloch-group}{MilnorSymbol.exists_suslinEquiv}{meqou-geometry-and-mass/q-geometry/suslin-k3-bloch-group.md}
+\emph{A commutative ring $R$ has \emph{many units} if for every finite family of linear forms on $R^N$, each taking the value $1$ somewhere, there exists a vector on which all of them take unit values. Let $R$ be a commutative ring with many units:}
+
+\begin{itemize}
+  \item \emph{Let $\mathcal{P}(R)$ be the abelian group generated by symbols $[u]$ ($u, 1 - u \in R^\times$) subject to the five-term relations}
+\[
+  [x] - [y] + \left[\tfrac{y}{x}\right] - \left[\tfrac{1 - x^{-1}}{1 - y^{-1}}\right] + \left[\tfrac{1 - x}{1 - y}\right] \;=\; 0
+\]
+\emph{whenever $x, y, 1 -\allowbreak{} x, 1 -\allowbreak{} y, x -\allowbreak{} y \in R^\times$, and let the Bloch group $B(R)$ be the kernel of $\mathcal{P}(R) \to\allowbreak{} \Lambda^2_{\mathbb{Z}} R^\times$, $[u] \mapsto u \wedge (1 - u)$.}
+  \item \emph{Identify $K_3(R) \otimes \mathbb{Q}$ with the primitive part of $H_3(\mathrm{GL}(R); \mathbb{Q})$, with the symbol $\{a, b, c\}$ of three units given by the tensor-product product of their classes in $K_1(R)$.}
+\end{itemize}
+
+\emph{Then the quotient of $K_3(R) \otimes \mathbb{Q}$ by the span of the symbols $\{a, b, c\}$ is isomorphic to the rational Bloch group \cite{suslin1991}:}
+\[
+  \bigl(K_3(R) \otimes \mathbb{Q}\bigr) \big/ \bigl\langle \{a, b, c\} : a, b, c \in R^\times \bigr\rangle_{\mathbb{Q}} \;\cong\; B(R) \otimes \mathbb{Q}.
+\]
+
+\emph{Equivalently, this quotient equals $H_3(\mathrm{GL}(R); \mathbb{Q})$ modulo decomposables and the image of $H_3(R^\times; \mathbb{Q})$, and on the image of $H_3(\mathrm{GL}_2(R); \mathbb{Z})$ the isomorphism agrees with the cross-ratio Bloch map.}
+
+\textbf{Scope.} The product used here agrees with Loday's product on $K_*(R) \otimes \mathbb{Q}$ \cite{loday1976}. This comparison is not formalised, and the proof below does not need it. With it, the left side is the group usually written $K_3^{\mathrm{ind}}(R) \otimes \mathbb{Q}$, and for an infinite field the theorem is Suslin's \cite{suslin1991}, with rational coefficients.
+\end{theorem}
+
+\begin{proof}[{Proof (Lean verified) of Suslin's $K_3$--Bloch group isomorphism for rings with many units}]
+  \label{prf:suslin-k3-bloch-group}
+  \blockannot[drafted]{prf:suslin-k3-bloch-group}{}{meqou-geometry-and-mass/q-geometry/suslin-k3-bloch-group-proof.md}
+  \uses{thm:suslin-k3-bloch-group}
+All homology below is taken with $\mathbb{Q}$-coefficients. Under block direct sum, $H_*(\mathrm{GL}(R))$ is a graded connected commutative Hopf algebra; by Milnor--Moore, its primitive part $K_3(R) \otimes \mathbb{Q}$ agrees with the indecomposables of $H_3(\mathrm{GL}(R))$. Modulo decomposables, the tensor product of three units $a, b, c \in R^\times$ is the image of $a \wedge b \wedge c \in \Lambda^3(R^\times \otimes \mathbb{Q}) =\allowbreak{} H_3(R^\times)$ under $\mathrm{GL}_1(R) \to \mathrm{GL}(R)$, identifying the symbol quotient with $H_3(\mathrm{GL}(R)) / (\text{decomposables} +\allowbreak{} \operatorname{im} H_3(R^\times))$ \cite{loday1976}.
+
+Because $R$ has many units, the general-position complex $C_*(R^n)$ of unimodular configurations of vectors in $R^n$ is acyclic in degrees needed for Suslin's spectral sequence \cite{suslin1991}. Homological stability collapses $H_3(\mathrm{GL}_n(R))$ for $n \ge 3$ to $H_3(\mathrm{GL}_2(R))$ modulo decomposables and $H_3(R^\times)$. On $R^2$, the orbits of $\mathrm{GL}_2(R)$ on general-position $4$-tuples of lines are classified by their cross-ratio $[u] \in \mathcal{P}(R)$, and $5$-tuples impose precisely the five-term relation. The resulting spectral sequence identifies the kernel of the differential $d_2 \colon \mathcal{P}(R) \otimes \mathbb{Q} \to\allowbreak{} \Lambda^2_{\mathbb{Z}}(R^\times) \otimes \mathbb{Q}$, $[u] \mapsto u \wedge (1 - u)$, with the symbol quotient of $K_3(R) \otimes \mathbb{Q}$, and traces every class from $H_3(\mathrm{GL}_2(R); \mathbb{Z})$ to its cross-ratio class in $B(R) \otimes \mathbb{Q}$.
+\end{proof}
+
+\begin{proposition}[{Sign law and zero locus of Zagier's single-valued polylogarithm $D_m$}]
+  \label{prop:single-valued-polylog-zeros}
+  \blockannot[compiled]{prop:single-valued-polylog-zeros}{Polylog.polylog_sign}{meqou-geometry-and-mass/q-geometry/single-valued-polylog-zeros.md}
+\emph{For $m \ge 2$ and $0 < \vert z\vert  \le 1$, set}
+\[
+  L_m(z) \;=\; \sum_{r=0}^{m-1} \frac{(-\log|z|)^r}{r!}\,\mathrm{Li}_{m-r}(z), \qquad
+  \mathrm{Li}_s(z) \;=\; \sum_{n \ge 1} \frac{z^n}{n^s}.
+\]
+\emph{For even $m$, Zagier's single-valued polylogarithm $D_m$ \cite[§1]{zagier1990} equals $\operatorname{Im} L_m$ on the unit disc, continued to $\mathbb{C}$ by $D_m(1/z) = -D_m(z)$ with $D_m(0) = 0$ (reducing to the Bloch--Wigner dilogarithm at $m = 2$). For odd $m$, $D_m$ restricts on the unit circle to $\operatorname{Re}\mathrm{Li}_m$. Then:}
+
+\begin{enumerate}
+  \item \textbf{Even weight.} \emph{For every even $m \ge 2$, $D_m(z) > 0$ whenever $\operatorname{Im} z > 0$ and $D_m(z) < 0$ whenever $\operatorname{Im} z < 0$; hence $D_m(z) \ne 0$ if and only if $z \notin \mathbb{R}$.}
+  \item \textbf{Odd weight on the unit circle.} \emph{For every odd $m \ge 3$, there exists a unique angle $\theta_m \in [\arccos\tfrac14, \tfrac{\pi}{2})$ such that, for $0 \le \theta \le \pi$, $D_m(e^{i\theta}) > 0$ for $\theta < \theta_m$, $D_m(e^{i\theta}) = 0$ for $\theta = \theta_m$, and $D_m(e^{i\theta}) < 0$ for $\theta > \theta_m$.}
+\end{enumerate}
+
+\emph{In particular, $D_m$ is nonzero at $\zeta_6$, $i$, and every primitive fifth root of unity for all $m \ge 2$: in odd weight $D_m$ is positive at $\zeta_6$ and $\zeta_5$, and negative at $i$ and $\zeta_5^2$.}
+
+In odd weight a non-real number can be a zero of $D_m$: $e^{i\theta_m}$ is one.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the sign law and zero locus for single-valued polylogarithms}]
+  \label{prf:single-valued-polylog-zeros}
+  \blockannot[drafted]{prf:single-valued-polylog-zeros}{}{meqou-geometry-and-mass/q-geometry/single-valued-polylog-zeros-proof.md}
+  \uses{prop:single-valued-polylog-zeros}
+\emph{Positive imaginary part.} Suppose $\operatorname{Im} z > 0$. At weight $0$, $\operatorname{Im}\mathrm{Li}_0(z) =\allowbreak{} \operatorname{Im}\bigl(z/(1 -\allowbreak{} z)\bigr) =\allowbreak{} \operatorname{Im} z / \vert 1 -\allowbreak{} z\vert ^2 >\allowbreak{} 0$. Inductively, integrating $w\,\mathrm{Li}_{s+1}'(w) =\allowbreak{} \mathrm{Li}_s(w)$ along the ray $u \mapsto u z$ ($0 < u < 1$) gives $\frac{d}{du}\operatorname{Im}\mathrm{Li}_{s+1}(uz) =\allowbreak{} u^{-1}\operatorname{Im}\mathrm{Li}_s(uz) >\allowbreak{} 0$, so $\operatorname{Im}\mathrm{Li}_s(z) >\allowbreak{} 0$ for all $s \ge 0$ when $\vert z\vert  < 1$ and (by uniform convergence) for all $s \ge 2$ when $\vert z\vert  = 1$.
+
+\emph{Item 1.} For even $m \ge 2$, $0 < \vert z\vert  \le 1$, and $\operatorname{Im} z > 0$, every weight $(-\log\vert z\vert )^r / r!$ is non-negative and the $r = 0$ term is strictly positive, so $D_m(z) =\allowbreak{} \operatorname{Im} L_m(z) >\allowbreak{} 0$. Inversion $D_m(1/z) = -D_m(z)$ and conjugation $D_m(\bar z) = -D_m(z)$ extend the strict sign to all of $\mathbb{C} \setminus \mathbb{R}$, while $D_m(z) = 0$ on $\mathbb{R}$.
+
+\emph{Item 2.} For odd $m \ge 3$ and $0 < \theta < \pi$, $\frac{d}{d\theta}\operatorname{Re}\mathrm{Li}_m(e^{i\theta}) =\allowbreak{} -\operatorname{Im}\mathrm{Li}_{m-1}(e^{i\theta}) <\allowbreak{} 0$, so $\theta \mapsto\allowbreak{} \operatorname{Re}\mathrm{Li}_m(e^{i\theta})$ is strictly decreasing on $[0, \pi]$. Evaluating at $\theta = \arccos(1/4)$ gives a positive value (since the leading term $\cos\theta = 1/4$ dominates the tail $\sum_{n \ge 2} n^{-3}$), while at $\theta = \pi/2$ the value is $\operatorname{Re}\mathrm{Li}_m(i) =\allowbreak{} -2^{-m}(1 -\allowbreak{} 2^{1-m})\zeta(m) <\allowbreak{} 0$. By the intermediate value theorem there is a unique zero $\theta_m \in [\arccos\tfrac14, \tfrac{\pi}{2})$. Since $\tfrac{\pi}{3}, \tfrac{2\pi}{5} <\allowbreak{} \arccos\tfrac14$ and $\tfrac{\pi}{2}, \tfrac{4\pi}{5} >\allowbreak{} \theta_m$, the signs at $\zeta_6, \zeta_5, i, \zeta_5^2$ follow immediately.
+\end{proof}
+
+\begin{proposition}[{Hecke-only Gröbner--Shirshov reduction of block-ordered linear products in $H_A(q)$}]
+  \label{prop:hecke-chain-gs-normal-form}
+  \blockannot[drafted]{prop:hecke-chain-gs-normal-form}{QOU.GrobnerShirshov.Diamond.tm_gs_normal_form_full}{meqou-geometry-and-mass/q-geometry/hecke-chain-gs-normal-form.md}
+  \uses{meqou-foundations:def:hecke-normal-form}
+\emph{Let $q \in \mathbb{R}$ satisfy $q > 0$ and $q \neq 1$, and let $A \ge 2$ be an integer. For each $0 \le i \le A - 2$ and each $i + 1 \le j \le A - 1$, let $c_{ji}\,\sigma_i +\allowbreak{} d_{ji} \in H_A(q)$ be a linear element in the $i$-th Hecke generator with real coefficients $c_{ji}, d_{ji}$, and form the block-ordered product}
+\[
+  \Xi_A \;=\; \prod_{i=0}^{A-2} \;\prod_{j=A-1}^{i+1} \bigl(c_{ji}\,\sigma_i + d_{ji}\bigr) \;\in\; H_A(q)
+\]
+\emph{(blocks ordered by increasing generator index $i$, inner factors ordered by decreasing $j$). Then in the completed confluent Gröbner--Shirshov rewriting system for $H_A(q)$ (Hecke normal form; \cite{jones1987,bergman1978}):}
+
+\begin{enumerate}
+  \item \emph{Every reduction sequence from $\Xi_A$ uses only the quadratic Hecke rule $\sigma_i^2 \to\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ -- zero Yang--Baxter, Bokut--Shiao, or far-commutativity steps along any reduction path -- and multiplying out the $A - 1 - i$ linear factors in each block $i$ requires exactly $\binom{A-1}{2}$ block multiplications.}
+  \item \emph{The reduction terminates in the chain form}
+\[
+  \bar\Xi_A \;=\; \prod_{i=0}^{A-2} \bigl(a_i\,\sigma_i + b_i\bigr),
+\]
+\emph{whose coefficients $(a_i, b_i)$ are obtained inside each block by iterating the $2 \times 2$ linear recurrence $\bigl(\begin{smallmatrix} a_i' \\ b_i' \end{smallmatrix}\bigr) =\allowbreak{} T(c, d)\bigl(\begin{smallmatrix} a_i \\ b_i \end{smallmatrix}\bigr)$.}
+  \item \emph{The expanded sum $\sum_{S \subseteq \{0, \dots, A-2\}} \bigl(\prod_{i \in S} a_i\bigr)\bigl(\prod_{i \notin S} b_i\bigr)\,\sigma_S$, where $\sigma_S$ is the strictly increasing product of $\sigma_i$ ($i \in S$), is the unique Gröbner--Shirshov normal form of $\Xi_A$.}
+\end{enumerate}
+
+\textbf{Scope.} With Yang--Baxter in place of the whole Bokut--Shiao family the rewriting system is not confluent once $A \ge 4$. The completed system is a Gröbner--Shirshov basis and is confluent by the Diamond Lemma \cite{bergman1978}, so the normal form is unique and independent of the reduction order (Hecke normal form).
+\end{proposition}
+
+\begin{proof}[{Proof of the Hecke-only Gröbner--Shirshov chain normal form}]
+  \label{prf:hecke-chain-gs-normal-form}
+  \blockannot[drafted]{prf:hecke-chain-gs-normal-form}{}{meqou-geometry-and-mass/q-geometry/hecke-chain-gs-normal-form-proof.md}
+  \uses{prop:hecke-chain-gs-normal-form, meqou-foundations:def:hecke-normal-form}
+\emph{Block reduction and step count.} Within block $i$, every factor involves only the single generator $\sigma_i$. Multiplying two linear elements gives $(c\sigma_i +\allowbreak{} d)(a\sigma_i +\allowbreak{} b) =\allowbreak{} ca\,\sigma_i^2 +\allowbreak{} (cb +\allowbreak{} da)\sigma_i +\allowbreak{} db$, which reduces by a single application of the Hecke rule $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ to $\bigl((c(q -\allowbreak{} q^{-1}) +\allowbreak{} d)a +\allowbreak{} cb\bigr)\sigma_i +\allowbreak{} (ca +\allowbreak{} db)$, precisely the $2 \times 2$ matrix action $T(c, d)\binom{a}{b}$. Repeating across the $A - 1 - i$ factors of block $i$ takes $A - 2 - i$ block multiplications, so summing over $0 \le i \le A - 2$ yields $\sum_{i=0}^{A-2}(A -\allowbreak{} 2 -\allowbreak{} i) =\allowbreak{} \binom{A-1}{2}$ block multiplications and shows $\Xi_A - \bar\Xi_A$ lies in the two-sided ideal generated by the Hecke relations alone.
+
+\emph{Every path is Hecke-only.} Every word appearing in the expansion of $\Xi_A$ is non-decreasing in generator index. Applying the quadratic Hecke rule $\sigma_i^2 \to\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$ preserves the non-decreasing-index property, so no word along any reduction path ever contains an inversion $\sigma_j \sigma_i$ ($j > i$), and therefore neither far-commutativity nor any Bokut--Shiao / Yang--Baxter rule can ever match.
+
+\emph{Normality and uniqueness.} In the expanded chain form $\sum_S (\prod_{i \in S} a_i)(\prod_{i \notin S} b_i)\,\sigma_S$, every monomial $\sigma_S$ has strictly increasing generator indices, hence contains no repeated letter $\sigma_i^2$ and no inversion. Thus every $\sigma_S$ is irreducible under the completed Gröbner--Shirshov system, and confluence via Bergman's Diamond Lemma \cite{bergman1978} forces the expansion to be the unique normal form of $\Xi_A$.
+\end{proof}
+
+\begin{lemma}[{Non-archimedean squeeze inequality for a positive infinitesimal}]
+  \label{lem:nonarchimedean-reeb-squeeze}
+  \blockannot[compiled]{lem:nonarchimedean-reeb-squeeze}{QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean}{meqou-geometry-and-mass/q-geometry/nonarchimedean-reeb-squeeze.md}
+  \uses{meqou-foundations:def:reeb-epsilon}
+\emph{Let $F$ be a strictly linearly ordered commutative ring equipped with a strictly increasing ring homomorphism $\iota \colon \mathbb{R} \to F$, and let $\varepsilon \in F^\times$ be a positive infinitesimal unit (i.e. $0 < \varepsilon < \iota(r)$ for every real $r > 0$, such as the Reeb infinitesimal $1/\omega$ in $\mathbb{R}(\varepsilon) \subset \mathbf{No}$). Then for every real $\delta > 0$,}
+\[
+  \iota(\delta)^2 \cdot \varepsilon^{-1} \;>\; \varepsilon^3.
+\]
+\end{lemma}
+
+\begin{proof}[{Proof (Lean verified) of the non-archimedean infinitesimal squeeze inequality}]
+  \label{prf:nonarchimedean-reeb-squeeze}
+  \blockannot[drafted]{prf:nonarchimedean-reeb-squeeze}{}{meqou-geometry-and-mass/q-geometry/nonarchimedean-reeb-squeeze-proof.md}
+  \uses{lem:nonarchimedean-reeb-squeeze}
+Because $\varepsilon > 0$ is a unit in the strictly ordered ring $F$, multiplying both sides by $\varepsilon$ shows that $\varepsilon^3 <\allowbreak{} \iota(\delta)^2 \varepsilon^{-1}$ is equivalent to $\varepsilon^4 < \iota(\delta)^2$. Since $\varepsilon$ is positive and infinitesimal, $0 < \varepsilon < 1$ implies $\varepsilon^4 \le \varepsilon$, and $\delta^2 > 0$ in $\mathbb{R}$ implies $\varepsilon <\allowbreak{} \iota(\delta^2) =\allowbreak{} \iota(\delta)^2$. Combining the two inequalities yields $\varepsilon^4 < \iota(\delta)^2$.
+\end{proof}
+
+\begin{proposition}[{Formal Bernoulli--Todd expansion of the $q$-Pochhammer logarithm over a $\mathbb{Q}$-algebra}]
+  \label{prop:q-pochhammer-todd-series}
+  \blockannot[drafted]{prop:q-pochhammer-todd-series}{QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion}{meqou-geometry-and-mass/q-geometry/q-pochhammer-todd-series.md}
+\emph{Let $A$ be a commutative $\mathbb{Q}$-algebra, and let $B'_n = (-1)^n B_n$ denote the Bernoulli numbers with $B'_1 = \tfrac12$. For every integer $m \ge 1$, there exists a unique formal power series $F_m \in A[[\hbar]]$ satisfying}
+\[
+  F_m \cdot \bigl(1 - e^{-m\hbar}\bigr) \;=\; \frac{\hbar}{m}.
+\]
+\emph{Its $\hbar^n$-coefficient equals $\frac{B'_n}{n!}\,m^{n-2}$. Consequently, with the formal polylogarithm $\mathrm{Li}_s(x) =\allowbreak{} \sum_{m \ge 1} m^{-s} x^m$, one has the double-series identity in $A[[\hbar]][[x]]$ \cite[Ch.~II, §1.D]{zagier-dilogarithm}:}
+\[
+  \sum_{m \ge 1} F_m\,x^m \;=\; \sum_{n \ge 0} \frac{B'_n}{n!}\,\hbar^n\,\mathrm{Li}_{2-n}(x).
+\]
+
+Coefficient by coefficient in $x$, the left-hand side is the formal $\hbar \to 0$ expansion of $-\hbar \log (x; e^{-\hbar})_\infty =\allowbreak{} \mathrm{Li}_2(x) -\allowbreak{} \tfrac{\hbar}{2}\log(1 -\allowbreak{} x) +\allowbreak{} \tfrac{\hbar^2}{12}\frac{x}{1-x} +\allowbreak{} \cdots$, exhibiting the dilogarithm as the leading term and the Todd series coefficients $B'_n / n!$ at every higher order.
+
+\textbf{Scope.} For fixed $x$ this is the classical asymptotic expansion as $\hbar \to 0^+$ (Chapter II, §1.D of \cite{zagier-dilogarithm}). The proposition itself is only the formal identity.
+\end{proposition}
+
+\begin{proof}[{Proof of the formal Bernoulli--Todd expansion for the $q$-Pochhammer logarithm}]
+  \label{prf:q-pochhammer-todd-series}
+  \blockannot[drafted]{prf:q-pochhammer-todd-series}{}{meqou-geometry-and-mass/q-geometry/q-pochhammer-todd-series-proof.md}
+  \uses{prop:q-pochhammer-todd-series}
+Factor $1 - e^{-m\hbar} = m\hbar\,u$, where $u =\allowbreak{} \sum_{k \ge 0} \frac{(-m\hbar)^k}{(k + 1)!} \in A[[\hbar]]$ has constant term $1$ and is therefore a unit. Because $m$ is a unit in the $\mathbb{Q}$-algebra $A$ and multiplication by $\hbar$ is injective on $A[[\hbar]]$, the defining equation $F_m (1 - e^{-m\hbar}) = \hbar / m$ has the unique solution $F_m = m^{-2} u^{-1}$.
+
+Using the generating identity $\bigl(\sum_{n \ge 0} \frac{B'_n}{n!} t^n\bigr)(1 -\allowbreak{} e^{-t}) =\allowbreak{} t$, substituting $t = m\hbar$, and multiplying by $m^{-2}$ gives
+\[
+  \Bigl(\sum_{n \ge 0} \frac{B'_n}{n!}\,m^{n-2}\hbar^n\Bigr)\bigl(1 - e^{-m\hbar}\bigr) \;=\; \frac{\hbar}{m}.
+\]
+By uniqueness, the $\hbar^n$-coefficient of $F_m$ equals $\frac{B'_n}{n!}\,m^{n-2}$, which matches the coefficient of $x^m \hbar^n$ in $\sum_{n \ge 0} \frac{B'_n}{n!}\,\hbar^n\,\mathrm{Li}_{2-n}(x)$.
+\end{proof}
+
 \phantomsection\label{sec:q-geometry-notes}\phantomsection\label{rem:facet-stellar-area-split-reading}\phantomsection\label{rem:huygens-q-geodesic-caustic-and-belt-folding}\phantomsection\label{rem:pachner-2-3-regge-cocycle-and-aw3-remark}\phantomsection\label{rem:shaped-tetrahedra-qsc-and-nonabelian-stokes-complements}\phantomsection\label{rem:lichnerowicz-q-correction}\phantomsection\label{rem:lichnerowicz-wkb-corollary}\phantomsection\label{rem:x5-z5-automorphism-interpretation}\phantomsection\label{rem:x5-bring-weight-geometric-content}\phantomsection\label{rem:brings-surface-def-remark}\phantomsection\label{rem:brings-realisations}\phantomsection\label{rem:brings-is-qou-verification}\phantomsection\label{rem:brings-qou-4tuple}\phantomsection\label{rem:brings-qou-axiom-map}\phantomsection\label{rem:four-colourability}\phantomsection\label{rem:four-colour-theorem}\phantomsection\label{rem:hurwitz-dart-walk-and-chevalley-weil-a5-prior-art}\section{Habiro cyclotomic expansions, spectral collapse, Brunnian links, and skein transseries barriers}
 \label{sec:habiro-braid-spectral-foundations}
 \sectionannot{sec:habiro-braid-spectral-foundations}
@@ -7609,7 +7878,7 @@ This first section isolates the cyclic $\mathbb{Z}_5$ symmetry that $\Sigma_4$ s
 \phantomsection\label{prose:brings-surface-chapter-thread}
 The chapter fixes the surface on which transcription lands and asks two questions of it: what structure Bring's surface carries, and whether it is forced.
 
-The first sections build the surface and its colour geometry. A genus-two model isolates the $\mathbb{Z}_5$ symmetry, and Bring's surface is then shown to supply the data of a quantum observable universe, with $\chi = -6$ computed three ways. That Euler characteristic and the $S_5$ action yield the colour cubic, whose projection has six branch points; smoothness shows these are artefacts of the projection, and resolving them produces the exceptional divisors on which the gauge-theoretic sections work. The quaternionic and tetraplectic structures set up a conjectural abelianisation, which reduces gauge holonomy on a divisor to Seiberg–Witten periods; those periods are computed as residue sums and read on the Descartes elliptic curve.
+The first sections build the surface and its colour geometry. A genus-two model isolates the $\mathbb{Z}_5$ symmetry, and Bring's surface is then shown to supply the data of a quantum observable universe, with $\chi = -6$ computed three ways. That Euler characteristic and the $S_5$ action yield the colour cubic, whose projection has six branch points; smoothness shows these are artefacts of the projection, and blowing up the plane of the colour cubic at each of them gives the exceptional divisors on which the gauge-theoretic sections work. The quaternionic and tetraplectic structures set up a conjectural abelianisation, which reduces gauge holonomy around a circle on the $z$-line to Seiberg–Witten periods; those periods are computed as residue sums and read on the Descartes elliptic curve.
 
 Abstracting the number $-6$ gives the Descartes condition, so that later results can assume it without naming the curve. Its braid structure separates a faithful braid action from the finite one that produces the colour copies of $S_3$. The genus bound limits the torus-knot generators to a finite list; the harmonic analysis reads the spectrum through $S_5$ types. The genus cutoff is then mirrored in the Hecke algebra by Chebyshev degree and the genus-filtration ideal, which leads to the orientation-annulus index on three-braid closures. The cohomological defect proposes where a localised particle sits.
 
@@ -7628,9 +7897,9 @@ The unit-circle bundle $S^1 \hookrightarrow M \to \Sigma_4$ over Bring's surface
 \phantomsection\label{sec:color-tube-coords-intro}
 This section uses \emph{Braids and Knots} and \hyperref[chap:q-geometry]{\emph{$q$-Geometry}}.
 
-The $S_5$ action of the previous section singles out the cyclic subgroup $C_5$, whose discrete Fourier transform turns the coordinates $x_j$ into Lagrange resolvents $w_k$. This section uses those resolvents to split Bring's surface into a weak base and a colour fibre, and its goal is \hyperref[prop:color-elliptic]{the colour cubic and its elliptic curves}.
+The $S_5$ action of the previous section singles out the cyclic subgroup $C_5$, whose discrete Fourier transform turns the coordinates $x_j$ into Lagrange resolvents $w_k$. This section uses those resolvents to split Bring's surface into a base with coordinate the pair ratio and a colour fibre, and its goal is \hyperref[prop:color-elliptic]{the colour cubic and its elliptic curves}.
 
-Fixing the weak ratio $z = x_0/x_1$, \hyperref[def:color-tube-coordinates]{the colour tube coordinates} shift three resolvents by $z$ to give a colour vector $(c_r, c_g, c_b)$. Eliminating among the power-sum equations shows that each remaining coordinate $x_2, x_3, x_4$ satisfies one cubic in $X = x_i/x_1$ over $z$, so the colour fibre over a generic point is three points. Read as a plane curve in $(X, z)$ the cubic is a smooth genus-one curve; read fibrewise it gives a family of elliptic curves $\mathcal{E}_z$ that degenerates over the six zeros of a binary sextic, the branch locus of the colour projection. Both readings are proved. The cubic is symmetric under \hyperref[prop:colour-cubic-inversion-symmetry]{inversion of $z$}, which pairs the six zeros. Whether the monodromy of $\mathcal{E}_z$ around those six fibres recovers the trefoil holonomy generators is stated as a \hyperref[conj:color-elliptic-monodromy]{conjecture}.
+Fixing the pair ratio $z = x_0/x_1$, \hyperref[def:color-tube-coordinates]{the colour tube coordinates} shift three resolvents by $z$ to give a colour vector $(c_r, c_g, c_b)$. Eliminating among the power-sum equations shows that each remaining coordinate $x_2, x_3, x_4$ satisfies one cubic in $X = x_i/x_1$ over $z$, so the colour fibre over a generic point is three points. Read as a plane curve in $(X, z)$ the cubic is a smooth genus-one curve; read fibrewise it gives a family of elliptic curves $\mathcal{E}_z$ that degenerates over the six zeros of a binary sextic, the branch locus of the colour projection. Both readings are proved. The cubic is symmetric under \hyperref[prop:colour-cubic-inversion-symmetry]{inversion of $z$}, which pairs the six zeros. Whether the monodromy of $\mathcal{E}_z$ around those six fibres recovers the trefoil holonomy generators is stated as a \hyperref[conj:color-elliptic-monodromy]{conjecture}.
 
 The remaining blocks extract structure from the same cubic: its symmetry under $X \leftrightarrow z$ is \hyperref[rem:t-duality-elliptic]{a T-duality} exchanging fibre and base, and substituting $X = \mathbf{c} + z$ gives the \hyperref[rem:color-tube-cubic]{colour tube cubic} whose solution sets are \hyperref[def:color-tube-fibers]{the colour tubes} $R_z$, $G_z$, $B_z$. The branch locus found here is where the next section's smoothness analysis begins.
 
@@ -7638,12 +7907,12 @@ The remaining blocks extract structure from the same cubic: its symmetry under $
   \label{def:color-tube-coordinates}
   \blockannot[compiled]{def:color-tube-coordinates}{QOU.BringsSurface.ColorTubeCoordinates}{meqou-geometry-and-mass/brings-surface/color-tube-coordinates.md}
   \uses{rem:braid-group-action}
-Let $z =\allowbreak{} x_0/x_1 \in \mathbb{P}^1(\mathbb{C})$ be the weak ratio (\hyperref[rem:braid-group-action]{braid group action}(i)) and let $w_k$, $k \in \{0,\dots,4\}$, be the Lagrange resolvents of Bring's surface (Lagrange resolvent transform). The \textbf{\defterm{color-tube-coordinates}{color tube coordinates}} are the shifted spectral coordinates
+Let $z =\allowbreak{} x_0/x_1 \in \mathbb{P}^1(\mathbb{C})$ be the pair ratio (\hyperref[rem:braid-group-action]{braid group action}(i)) and let $w_k$, $k \in \{0,\dots,4\}$, be the Lagrange resolvents of Bring's surface (Lagrange resolvent transform). The \textbf{\defterm{color-tube-coordinates}{color tube coordinates}} are the shifted spectral coordinates
 
 \begin{equation}\label{eq:color-tube-coords}
   c_r = w_2 - z, \quad c_g = w_3 - z, \quad c_b = w_4 - z,
 \end{equation}
-together with the longitudinal shift $\sigma = w_1 - z$. The \emph{color vector} is $c = (c_r, c_g, c_b)$.
+together with the longitudinal shift $\sigma = w_1 - z$. The \emph{color vector} is $c = (c_r, c_g, c_b)$. These coordinates are not the roots of the color tube cubic, which are $x_j/x_1 - z$ for $j = 2, 3, 4$.
 \end{definition}
 
 \phantomsection\label{sec:color-fibration-elliptic-intro}
@@ -7653,7 +7922,7 @@ Projecting Bring's surface along the intrinsic colour cubic exhibits the generic
   \label{prop:color-elliptic}
   \blockannot[compiled]{prop:color-elliptic}{QOU.Brings.ColorEllipticStatement.color_elliptic_statement}{meqou-geometry-and-mass/brings-surface/color-elliptic.md}
   \uses{rem:braid-group-action, meqou-foundations:rem:holonomy-trefoil}
-Let $z=\allowbreak{}x_0/x_1\in\mathbb{P}^1(\mathbb{C})$ be the projective weak ratio, the ratio of the two weak coordinates (\hyperref[rem:braid-group-action]{braid group action}(i)). Let $h_3$ be the complete homogeneous symmetric cubic in three variables. On Bring's surface each color coordinate $x_i$, $i\in\{2,3,4\}$, satisfies $h_3(x_i,x_0,x_1)=0$. In the chart $x_1\neq0$, with color variable $X=x_i/x_1$, this is the cubic
+Let $z=\allowbreak{}x_0/x_1\in\mathbb{P}^1(\mathbb{C})$ be the pair ratio, the ratio of the two pair coordinates (\hyperref[rem:braid-group-action]{braid group action}(i)). Let $h_3$ be the complete homogeneous symmetric cubic in three variables. On Bring's surface each color coordinate $x_i$, $i\in\{2,3,4\}$, satisfies $h_3(x_i,x_0,x_1)=0$. In the chart $x_1\neq0$, with color variable $X=x_i/x_1$, this is the cubic
 
 \begin{equation}\label{eq:color-elliptic}
   X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1)=0.
@@ -7740,10 +8009,10 @@ Let $z \in \mathbb{P}^1(\mathbb{C})$. The \textbf{\defterm{color-tube-fibers}{co
     + (4z^3+3z^2+2z+1) = 0\bigr\}.
 \end{equation}
 
-The curves $G_z$ and $B_z$ are defined by the same equation with coordinates $\mathbf{g}_z$ and $\mathbf{b}_z$, respectively. The coordinates relate to the Lagrange resolvents by
+The curves $G_z$ and $B_z$ are defined by the same equation with coordinates $\mathbf{g}_z$ and $\mathbf{b}_z$, respectively. At a point of Bring's surface over $z$, the three roots are the shifted color coordinates
 \[
-  \mathbf{r}_z = w_2 - z, \qquad \mathbf{g}_z = w_3 - z, \qquad
-  \mathbf{b}_z = w_4 - z.
+  \mathbf{r}_z = \frac{x_2}{x_1} - z, \qquad \mathbf{g}_z = \frac{x_3}{x_1} - z, \qquad
+  \mathbf{b}_z = \frac{x_4}{x_1} - z.
 \]
 \end{definition}
 
@@ -7928,17 +8197,17 @@ The matrix identity holds over any field, with characteristic $\neq 2$ required 
 \phantomsection\label{sec:approach-to-exceptional-divisor}
 \textbf{Approach: from base $M$ to fibre $\mathcal{S}_p$}
 
-In the archimedean quantum universe, the base manifold $M$ carries the smooth metric in which two free vortices propagate. As the vortex cores approach a brane point $p \in M$, the smooth metric becomes degenerate. With $u > 0$ satisfying $u^2 = q$, the base coordinate ratio $z = u - u^{-1}$ drives the exceptional divisor $\mathcal{S}_p$ (state bundle fibre) into the foreground. "Below Planck scale" in QOU is a \textbf{categorical} statement, not a metric one. The relevant geometry switches from the base $M$ to the fibre $\mathcal{S}_p$, where the morphisms are knot operators.
+In the archimedean quantum universe, the base manifold $M$ carries the smooth metric in which two free vortices propagate. As the vortex cores approach a brane point $p \in M$, the smooth metric becomes degenerate. The exceptional divisor $\mathcal{S}_p$ (state bundle fibre) then comes into the foreground. "Below Planck scale" in QOU is a \textbf{categorical} statement, not a metric one. The relevant geometry switches from the base $M$ to the fibre $\mathcal{S}_p$, where the morphisms are knot operators.
 
 The encounter unfolds in three moments:
 
 \begin{enumerate}
   \item \textbf{Approach.} Two vortex tubes propagate on $M$ and approach a common brane point $p$. The Reeb flow on $M$ tracks the motion.
-  \item \textbf{Crossing onto the fibre.} At the threshold $\partial F / \partial \mathbf{c} =\allowbreak{} 0$ on the colour-tube cubic, the base coordinate $z$ hits a discriminant zero. The smooth base structure pinches. The operative morphisms transition to those of $\mathcal{S}_p$, the $\Phi_q$-piece $K_S$.
+  \item \textbf{Crossing onto the fibre.} At the threshold $\partial F / \partial \mathbf{c} =\allowbreak{} 0$ on the colour-tube cubic, the pair ratio $z$ is a zero of the discriminant, and two sheets of the cubic meet. The discriminant has no real zero, so the real value $z = u - u^{-1}$ with $u > 0$ and $u^2 = q$ never reaches the threshold; it is crossed only at complex $z$. The operative morphisms transition to those of $\mathcal{S}_p$, the $\Phi_q$-piece $K_S$.
   \item \textbf{Merging of fundamental groups.} The two vortex cores become parallel strands in a single braid. Their independent fundamental groups $\pi_1(\nu_1)$ and $\pi_1(\nu_2)$ amalgamate into the fundamental group $\pi_1(U \setminus K)$ of the merged knot complement. Here $U$ is a tubular neighbourhood of $p$, and $K$ is the link formed by the two strands inside it.
 \end{enumerate}
 
-After moment (3), the encounter constitutes a knot-theoretic problem. The merged complement admits a hyperbolic structure. The SDP/LP machinery of Nuclear Interactions and Binding selects the lowest-energy link representative (SDP as thimble flow). Mostow–Prasad rigidity \cite{mostow1968,prasad1973} (geometric confinement) makes the resulting topology, and hence the mass, discrete.
+After moment (3), the encounter constitutes a knot-theoretic problem. The link formed by two parallel strands is a torus link $T(2,n)$, in the simplest case the Hopf link, and its complement is not hyperbolic. The SDP/LP machinery of Nuclear Interactions and Binding selects the lowest-energy link representative (SDP as thimble flow). Mostow–Prasad rigidity \cite{mostow1968,prasad1973} (geometric confinement) applies only when the selected link has a hyperbolic complement; there the hyperbolic metric, and so the volume, is fixed by the topology.
 
 \begin{figure}[htbp]
   \centering
@@ -7951,7 +8220,7 @@ After moment (3), the encounter constitutes a knot-theoretic problem. The merged
   \label{sim:knot-exceptional-divisor}
   \blockannot{sim:knot-exceptional-divisor}{}{meqou-geometry-and-mass/brings-surface/knot-exceptional-divisor-sim.md}
   \uses{sec:approach-to-exceptional-divisor, meqou-foundations:def:exceptional-divisor}
-The three moments of \hyperref[sec:approach-to-exceptional-divisor]{the approach to the exceptional divisor}, side by side. First, two vortex cores, one colour each, approach a brane point $p$ on the base $M$. Second, the base pinches where $z$ reaches a zero of the discriminant, and the cores twist into the braid $\sigma_0^n \in B_2$. Third, blowing up replaces $p$ by the exceptional divisor $\mathcal{S}_p \cong\allowbreak{} \mathbb{P}^1(\mathbb{C})$, and the closed braid is drawn on a torus round it. For the Hopf word $n = 2$ the closure has two components with linking number $1$: the Hopf link, with Kauffman bracket $-A^4 - A^{-4}$ and Jones polynomial $-t^{1/2} - t^{5/2}$. Odd $n$ gives the torus knot $T(2,n)$. The base is schematic, because the paper defines no metric on it. The invariants are exact, and a sympy mirror computes them independently by a state sum.
+The three moments of \hyperref[sec:approach-to-exceptional-divisor]{the approach to the exceptional divisor}, side by side. First, two vortex cores, one colour each, approach a brane point $p$ on the base $M$. Second, $z$ reaches a zero of the discriminant, where two sheets of the color cubic meet, and the cores twist into the braid $\sigma_0^n \in B_2$. Third, blowing up replaces $p$ by the exceptional divisor $\mathcal{S}_p \cong\allowbreak{} \mathbb{P}^1(\mathbb{C})$, and the closed braid is drawn on a torus round it. For the Hopf word $n = 2$ the closure has two components with linking number $1$: the Hopf link, with Kauffman bracket $-A^4 - A^{-4}$ and Jones polynomial $-t^{1/2} - t^{5/2}$. Odd $n$ gives the torus knot $T(2,n)$. The base is schematic, because the paper defines no metric on it. The invariants are exact, and a sympy mirror computes them independently by a state sum.
 \end{remark}
 
 \phantomsection\label{sec:thurston-relaxation}
@@ -7977,7 +8246,7 @@ The next remark details why this functions as the "hyperbolic relaxation" pictur
 \phantomsection\label{sec:spectral-gauge-intro}
 This section uses \emph{Lifting and Descent} and \hyperref[chap:q-geometry]{\emph{$q$-Geometry}}.
 
-With Bring's surface known to be smooth and its branch points resolved by exceptional divisors, this section introduces the analytic and gauge-theoretic structures that the period computations of the next section need. Its target is the reduction of a multiplicative integral to a period. \hyperref[lem:mi-sw-abelianisation-cartan]{The Cartan reduction} splits a connection on an exceptional divisor into its components, and \hyperref[prop:mi-sw-abelianisation]{for a Cartan-valued connection the multiplicative integral around a cycle is the exponential of the period}.
+With Bring's surface known to be smooth and an exceptional divisor attached to each branch point of its colour cubic, this section introduces the analytic and gauge-theoretic structures that the period computations of the next section need. Its target is the reduction of a multiplicative integral to a period. \hyperref[lem:mi-sw-abelianisation-cartan]{The Cartan reduction} splits a connection on an exceptional divisor into its components, and \hyperref[prop:mi-sw-abelianisation]{for a Cartan-valued connection the multiplicative integral around a cycle is the exponential of the period}.
 
 The section first builds the spaces on which such integrals live. \hyperref[def:quaternionic-spectral-resolvents]{The quaternionic spectral resolvents} dress the Lagrange resolvents with $q$-exponentials and $q$-logarithms, and \hyperref[def:bring-cone-tetraplectic-structure]{the tetraplectic structure} puts an $S_5$-averaged four-form and a state space $L^2$ on the affine cone over $\Sigma_4$. On the local quaternionic model of that cone, right multiplication by $\mathbf{i}, \mathbf{j}, \mathbf{k}$ gives \hyperref[lem:bring-cone-reeb-quaternionic-twist]{the Reeb quaternionic twist} $[M_i, M_j] = 2M_k$; \hyperref[rem:bring-cone-link-unit-tangent-bundle]{the link remark} identifies the link of the cone vertex as the unit tangent bundle of $\Sigma_4$, not a 3-Sasakian space form. Pictures of the surface as a cover of the sphere follow, and \hyperref[fig:bring-closed-surface-braid]{one of it as a closed surface in space} with a braid drawn on a pentagon. Two conjectures then propose that $S_5$-isotypic states localise to \hyperref[conj:tetraplectic-askey-localisation]{Askey-scheme families} and that tetraplectic matrix elements \hyperref[conj:tetraplectic-sw-localisation-bridge]{evaluate combinatorially}; neither is proved.
 
@@ -8309,13 +8578,13 @@ Let $H$ be an element of a complex Banach algebra with unit; the case in view is
   \item \emph{(Dependence on the circle.)} Let $H = \mathrm{diag}(1,-1)$. If one group element is the multiplicative integral around each circle of a family, then the residue sums enclosed by any two of these circles differ by an integer.
 \end{enumerate}
 
-\textbf{Application.} Let $\mathcal{S}_c \cong\allowbreak{} \mathbb{P}^1(\mathbb{C})$ be the exceptional divisor at a branch point $z_c$ (\hyperref[rem:brings-smoothness]{Bring's surface smoothness}), and let $\lambda_{\mathrm{SW}}^{(n)}$ be the $n$-th prolonged Seiberg--Witten differential. For the Cartan-valued connection $\lambda_{\mathrm{SW}}^{(n)} \otimes H$ the multiplicative integral around $\gamma$ is $\exp\bigl(a_D^{(n)} H\bigr)$ with the period $a_D^{(n)} =\allowbreak{} \oint_\gamma \lambda_{\mathrm{SW}}^{(n)}$. Since $\exp(2\pi i H) = 1$, it determines $a_D^{(n)}$ only modulo $2\pi i$.
+\textbf{Application.} Let $\lambda_{\mathrm{SW}}^{(n)}$ be the $n$-th prolonged Seiberg--Witten differential, a meromorphic $1$-form on the $z$-line $\mathbb{P}^1(\mathbb{C})$ with poles at the branch points of the colour cubic (\hyperref[rem:brings-smoothness]{Bring's surface smoothness}), and let $\gamma$ be a circle on the $z$-line that passes through no pole of $\lambda_{\mathrm{SW}}^{(n)}$. For the Cartan-valued connection $\lambda_{\mathrm{SW}}^{(n)} \otimes H$ the multiplicative integral around $\gamma$ is $\exp\bigl(a_D^{(n)} H\bigr)$ with the period $a_D^{(n)} =\allowbreak{} \oint_\gamma \lambda_{\mathrm{SW}}^{(n)}$. Since $\exp(2\pi i H) = 1$, it determines $a_D^{(n)}$ only modulo $2\pi i$.
 
-An integral over the whole surface $\mathcal{S}_c$ cannot play the role of the integral around $\gamma$. It does not depend on $\gamma$, while the period does. By item 3, applied to a small circle around one pole and to a circle around no pole, such an integral could agree with $\exp(a_D^{(n)}H)$ for every $\gamma$ only if every residue of $\lambda_{\mathrm{SW}}^{(n)}$ is an integer.
+An integral over the whole sphere $\mathbb{P}^1(\mathbb{C})$ cannot play the role of the integral around $\gamma$. It does not depend on $\gamma$, while the period does. By item 3, applied to a small circle around one pole and to a circle around no pole, such an integral could agree with $\exp(a_D^{(n)}H)$ for every $\gamma$ only if every residue of $\lambda_{\mathrm{SW}}^{(n)}$ is an integer.
 
 The Seiberg--Witten differential itself comes from $\mathcal{N}=2$ $SU(2)$ gauge theory with matter hypermultiplets, where the periods $(a, a_D)$ of a meromorphic differential on a family of elliptic curves determine the exact low-energy metric and the masses of the stable BPS states \cite{seiberg-witten1994b}. Mathematically, it is a meromorphic $1$-form $\lambda$ on the total space of an algebraically integrable system with $d\lambda = \sigma$, the symplectic form, so that its periods are special coordinates on the base \cite[§2]{donagi1997}.
 
-\textbf{Classical abelianisation, in related settings.} In the Seiberg--Witten setting the abelianisation is a statement about spectral curves. For a curve $E$, an effective divisor $D$ and $n\geq 2$, the total space is the moduli of pairs $(V,\varphi)$ with $V$ a rank-$n$ bundle of trivial determinant and $\varphi\colon V\to\allowbreak{} V\otimes\omega_E(D)$ traceless; the map to the base sends $(V,\varphi)$ to the coefficients of $\det(t\cdot I-\varphi)$, whose zero set is a spectral curve $C_b$ in the total space $S$ of $\omega_E(D)$. For generic $(V,\varphi)$ the sheaf $\mathrm{coker}(\varphi-\allowbreak{}\lambda\cdot\mathrm{Id})$, with $\lambda$ the tautological $1$-form on $S$, is a line bundle on $C_b$, so the fibre maps to $\mathrm{Pic}(C_b)$ (to a translate of $\mathrm{Prym}(C_b/E)$ for $SL(n)$), and the Seiberg--Witten differential is induced from $\lambda$ \cite[§3]{donagi1997}. A related abelianisation, on the side of flat connections, is the nonabelianisation map of spectral networks: for a nondegenerate spectral network subordinate to a branched cover $\Sigma\to C$, a twisted flat rank-$1$ connection on $\Sigma$ is carried to a twisted flat rank-$K$ connection on $C$ with flag data \cite[§10.1, §10.3]{arxiv-1204.4824v2}. For a single path, the transport of $Y'=A(t)Y$ with $Y(0)=I$ has a Magnus exponent $Y=\exp\Omega(t)$, and the Magnus series for $\Omega$ converges absolutely while $\int_0^t\lVert A(s)\rVert\,ds<\pi$ \cite[§2.7]{blanes-casas-oteo-ros2009}. None of these three settings is the one of the proposition, which starts from a connection that is already Cartan-valued. To apply either of the first two to the connection on $\mathcal{S}_c$ one would need a spectral cover: a curve, a meromorphic Higgs field on it, and the cover $C_b$. This paper does not construct one.
+\textbf{Classical abelianisation, in related settings.} In the Seiberg--Witten setting the abelianisation is a statement about spectral curves. For a curve $E$, an effective divisor $D$ and $n\geq 2$, the total space is the moduli of pairs $(V,\varphi)$ with $V$ a rank-$n$ bundle of trivial determinant and $\varphi\colon V\to\allowbreak{} V\otimes\omega_E(D)$ traceless; the map to the base sends $(V,\varphi)$ to the coefficients of $\det(t\cdot I-\varphi)$, whose zero set is a spectral curve $C_b$ in the total space $S$ of $\omega_E(D)$. For generic $(V,\varphi)$ the sheaf $\mathrm{coker}(\varphi-\allowbreak{}\lambda\cdot\mathrm{Id})$, with $\lambda$ the tautological $1$-form on $S$, is a line bundle on $C_b$, so the fibre maps to $\mathrm{Pic}(C_b)$ (to a translate of $\mathrm{Prym}(C_b/E)$ for $SL(n)$), and the Seiberg--Witten differential is induced from $\lambda$ \cite[§3]{donagi1997}. A related abelianisation, on the side of flat connections, is the nonabelianisation map of spectral networks: for a nondegenerate spectral network subordinate to a branched cover $\Sigma\to C$, a twisted flat rank-$1$ connection on $\Sigma$ is carried to a twisted flat rank-$K$ connection on $C$ with flag data \cite[§10.1, §10.3]{arxiv-1204.4824v2}. For a single path, the transport of $Y'=A(t)Y$ with $Y(0)=I$ has a Magnus exponent $Y=\exp\Omega(t)$, and the Magnus series for $\Omega$ converges absolutely while $\int_0^t\lVert A(s)\rVert\,ds<\pi$ \cite[§2.7]{blanes-casas-oteo-ros2009}. None of these three settings is the one of the proposition, which starts from a connection that is already Cartan-valued. To apply either of the first two to the connection on the $z$-line one would need a spectral cover: a curve, a meromorphic Higgs field on it, and the cover $C_b$. This paper does not construct one.
 \end{proposition}
 
 \begin{proposition}[{A topologically trivial smooth principal bundle is smoothly trivial}]
@@ -8376,7 +8645,7 @@ is a homeomorphism over $\mathbb{P}^1(\mathbb{C})$.
 
 Suppose in addition that $G$ is a Lie group, $M$ is a smooth manifold homeomorphic to $\mathbb{P}^1(\mathbb{C})$, and $\pi : P \to M$ is a principal $G$-bundle of class $C^n$, $0 \le n \le \infty$, in the sense of \hyperref[prop:principal-bundle-smooth-section]{the smoothing proposition}. Then $\pi$ has a $C^n$ global section $s$, and $(x, g) \mapsto g \cdot s(x)$ is a $C^n$ diffeomorphism $M \times G \to P$ over $M$.
 
-Both statements apply to $G = \mathrm{SU}(2)$, which is a Lie group homeomorphic to the unit sphere of $\mathbb{C}^2$, a space of real dimension $4$. Hence every principal $\mathrm{SU}(2)$-bundle over the exceptional divisor $\mathcal{S}_c$ at a branch point of \hyperref[rem:brings-smoothness]{Bring's surface} is trivial, and every smooth one is smoothly trivial.
+Both statements apply to $G = \mathrm{SU}(2)$, which is a Lie group homeomorphic to the unit sphere of $\mathbb{C}^2$, a space of real dimension $4$. Hence every principal $\mathrm{SU}(2)$-bundle over the exceptional divisor $\mathcal{S}_c$ attached to \hyperref[rem:brings-smoothness]{a branch point of the colour cubic} is trivial, and every smooth one is smoothly trivial.
 \end{proposition}
 
 \begin{proof}[{Proof that every principal SU(2)-bundle over the sphere is trivial}]
@@ -8473,7 +8742,7 @@ Everything commutes along one line $\mathbb{C}H$, so a product of exponentials i
 \phantomsection\label{prose:sw-periods-descartes-elliptic-intro}
 This section uses \emph{Braids and Knots} and \hyperref[chap:q-geometry]{\emph{$q$-Geometry}}.
 
-For a Cartan-valued connection, \hyperref[prop:mi-sw-abelianisation]{the multiplicative integral around a cycle is the exponential of its period}. So the holonomy on an exceptional divisor is measured by periods of the Seiberg–Witten differential $\lambda_{\mathrm{SW}}$. This section computes those periods, which is a question of residue calculus on the $z$-line, and then fixes the elliptic curve and colour coordinates on which they are read. Its central results are \hyperref[prop:sw-period-residue-sum]{the residue-sum formula} and \hyperref[prop:descartes-elliptic-curve]{the Descartes elliptic curve} $\mathcal{E}_q$.
+For a Cartan-valued connection, \hyperref[prop:mi-sw-abelianisation]{the multiplicative integral around a cycle is the exponential of its period}. So the holonomy around a circle on the $z$-line is measured by periods of the Seiberg–Witten differential $\lambda_{\mathrm{SW}}$. This section computes those periods, which is a question of residue calculus on the $z$-line, and then fixes the elliptic curve and colour coordinates on which they are read. Its central results are \hyperref[prop:sw-period-residue-sum]{the residue-sum formula} and \hyperref[prop:descartes-elliptic-curve]{the Descartes elliptic curve} $\mathcal{E}_q$.
 
 The residue theorem gives the period of each prolonged differential as a finite sum of residues at the six branch points, and \hyperref[prop:sw-period-residue-sum-circle]{its circle form} makes this explicit for partial fractions; a \hyperref[rem:sw-period-residue-sum-body-order]{body-order reading} is suggested but not proved. For the classical-jet prolongation the higher terms carry nothing: \hyperref[prop:sw-classical-jet-exactness]{every jet of order $n \ge 1$ is exact}, hence period-free; a \hyperref[rem:q-difference-prolongation-scope]{remark} says what a $q$-difference replacement would have to supply. \hyperref[prop:jet-sw-tau-decomposition]{The jet decomposition} assembles the realised multiplicative integral as a sum of these periods, under two stated hypotheses (jet splitting and a per-piece identification of the periods themselves).
 
@@ -8655,7 +8924,7 @@ The summand $q\phi$ is the \textbf{color twist}.
   \label{prop:descartes-elliptic-curve}
   \blockannot[compiled]{prop:descartes-elliptic-curve}{QOU.Archimedean.descartes_elliptic_curve_statement}{meqou-geometry-and-mass/brings-surface/descartes-elliptic-curve.md}
   \uses{rem:color-tube-cubic}
-Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with $\chi_{\mathrm{eu}}(M_0) = -6$ and aether deformation parameter $q > 0$. Set $s = \sqrt{q}$. The shift $X = x - (z+1)/3$ carries the fibrewise color curve $\mathcal{E}_z\colon y^2=F(X,z)$ (\hyperref[prop:color-elliptic]{color elliptic}) of Bring's surface at weak ratio $z = s - s^{-1}$ to the Weierstrass cubic
+Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with $\chi_{\mathrm{eu}}(M_0) = -6$ and aether deformation parameter $q > 0$. Set $s = \sqrt{q}$. The shift $X = x - (z+1)/3$ carries the fibrewise color curve $\mathcal{E}_z\colon y^2=F(X,z)$ (\hyperref[prop:color-elliptic]{color elliptic}) of Bring's surface at pair ratio $z = s - s^{-1}$ to the Weierstrass cubic
 \[
   \mathcal{E}_q  : 
   y^2 =  x^3
@@ -8681,7 +8950,7 @@ which is an elliptic curve exactly when its discriminant $-16(4p^3+27r^2)$ is no
   \label{prf:descartes-elliptic-curve}
   \blockannot[drafted]{prf:descartes-elliptic-curve}{}{meqou-geometry-and-mass/brings-surface/descartes-elliptic-curve-proof.md}
   \uses{prop:descartes-elliptic-curve}
-The colour cubic of \hyperref[prop:color-elliptic]{color elliptic} at weak ratio $z$ is $F(X,z)=\allowbreak{}X^3 +\allowbreak{} (z +\allowbreak{} 1)X^2 +\allowbreak{} (z^2 +\allowbreak{} z +\allowbreak{} 1)X +\allowbreak{} (z^3 +\allowbreak{} z^2 +\allowbreak{} z +\allowbreak{} 1)$. Any monic cubic $X^3+aX^2+bX+c$ loses its quadratic term under $X = x - a/3$ and becomes $x^3+(b-a^2/3)x+(c-ab/3+2a^3/27)$. Here $a=z+1$, $b=z^2+z+1$, $c=z^3+z^2+z+1$, which gives
+The colour cubic of \hyperref[prop:color-elliptic]{color elliptic} at pair ratio $z$ is $F(X,z)=\allowbreak{}X^3 +\allowbreak{} (z +\allowbreak{} 1)X^2 +\allowbreak{} (z^2 +\allowbreak{} z +\allowbreak{} 1)X +\allowbreak{} (z^3 +\allowbreak{} z^2 +\allowbreak{} z +\allowbreak{} 1)$. Any monic cubic $X^3+aX^2+bX+c$ loses its quadratic term under $X = x - a/3$ and becomes $x^3+(b-a^2/3)x+(c-ab/3+2a^3/27)$. Here $a=z+1$, $b=z^2+z+1$, $c=z^3+z^2+z+1$, which gives
 \[
   p(z) = \tfrac{2}{3}z^2 + \tfrac{1}{3}z + \tfrac{2}{3},\qquad
   r(z) = \tfrac{20}{27}z^3 + \tfrac{5}{9}z^2 + \tfrac{5}{9}z + \tfrac{20}{27}.
@@ -8901,7 +9170,7 @@ This section uses \emph{Braids and Knots}.
 
 Once the \hyperref[def:archimedean-condition]{Descartes condition} fixes the base genus at four, the next question is how braids act in a Descartes universe, since chirality and the three colour sectors are read from braid actions. This section answers it in two corollaries and frames them with two remarks.
 
-\hyperref[rem:chirality-trefoil]{The chirality remark} gives the picture: the construction wants a genus-four surface whose automorphism group contains three copies of $S_3$, each a quotient of the trefoil group, one per colour, permuted by conjugation. \hyperref[cor:descartes-braid-structure]{The braid-structure corollary} makes this precise and separates two actions of $B_3$ that must not be confused. The braiding of $\mathrm{Rep}(\mathrm{SU}_q(2))$ on $V^{\otimes 3}$ is faithful for transcendental $q$; the homomorphism to $\mathrm{SU}(2)$ through the generators $\alpha, \beta$ has finite image, the binary dihedral group of order $12$, and it is this second map, pushed to $S_3$ and then into $S_5$, that produces the conjugate copies of $S_3$. The assignment of three copies to three colours is a choice, made in the remark.
+\hyperref[rem:chirality-trefoil]{The chirality remark} gives the picture: the construction wants a genus-four surface whose automorphism group contains $S_3$, a quotient of the trefoil group, and the copy that permutes $x_2, x_3, x_4$ is read as the permutations of the three colours. \hyperref[cor:descartes-braid-structure]{The braid-structure corollary} makes this precise and separates two actions of $B_3$ that must not be confused. The braiding of $\mathrm{Rep}(\mathrm{SU}_q(2))$ on $V^{\otimes 3}$ is faithful for transcendental $q$; the homomorphism to $\mathrm{SU}(2)$ through the generators $\alpha, \beta$ has finite image, the binary dihedral group of order $12$, and it is this second map, pushed to $S_3$ and then into $S_5$, that produces the conjugate copies of $S_3$. The assignment of three copies to three colours is a choice, made in the remark.
 
 \hyperref[cor:descartes-knot-eigenbasis]{The knot-eigenbasis corollary} treats the infinite-image side: for $q$ not a root of unity, $q$-Schur–Weyl duality makes $H_n(q)$ act semisimply on $V^{\otimes n}$, every summand is detected by the Markov trace of a braid closure, and the summands, labelled by two-row partitions rather than by knot types, span the direct limit. \hyperref[rem:brings-curve]{The closing remark} recalls that Bring's curve realises the three-$S_3$ structure inside $S_5$.
 
@@ -8909,7 +9178,7 @@ Once the \hyperref[def:archimedean-condition]{Descartes condition} fixes the bas
   \label{rem:chirality-trefoil}
   \blockannot[drafted]{rem:chirality-trefoil}{}{meqou-geometry-and-mass/brings-surface/chirality-trefoil.md}
   \uses{prop:genus-maximal-descent}
-The chirality of the observable universe, manifest in the three colour charges of quantum chromodynamics, is encoded in the symmetry group of the descended surface $M_0$. \hyperref[prop:genus-maximal-descent]{genus-maximal descent} identifies $M_0$ as a genus-$4$ Riemann surface. The construction requires a genus-$4$ surface whose automorphism group contains three subgroups isomorphic to $S_3$. These are quotients of the trefoil knot group $\pi_1(S^3 \setminus K) \cong\allowbreak{} \langle x, y \mid x^2 =\allowbreak{} y^3 \rangle$, and they correspond to the three colour charges (red, green, blue). These $S_3$ subgroups generate a subgroup of the monodromy group. The remaining generators of the full automorphism group act by conjugation, permuting the three $S_3$ subgroups among themselves.
+The chirality of the observable universe, manifest in the three colour charges of quantum chromodynamics, is encoded in the symmetry group of the descended surface $M_0$. \hyperref[prop:genus-maximal-descent]{genus-maximal descent} identifies $M_0$ as a genus-$4$ Riemann surface. The construction requires a genus-$4$ surface whose automorphism group contains a subgroup isomorphic to $S_3$, which is a quotient of the trefoil knot group $\pi_1(S^3 \setminus K) \cong\allowbreak{} \langle x, y \mid x^2 =\allowbreak{} y^3 \rangle$. The group $S_5$ contains twenty such subgroups, and ten of them permute three of the five coordinates and fix the other two. \textbf{Reading.} The one that permutes $x_2, x_3, x_4$ is read as the permutations of the three colour charges (red, green, blue). One may also attach three of these ten subgroups, which are conjugate to one another, to the three charges; that is a choice, not forced by the surface.
 \end{remark}
 
 \begin{proposition}[{Faithfulness of the braiding representation $\rho_3$ of $B_3$ on $V^{\otimes 3}$}]
@@ -9251,7 +9520,7 @@ Item 1: the seven characters satisfy both the row and the column orthogonality r
 \begin{proposition}[{Quaternion conjugation, orientation and the cone chirality}]
   \label{prop:quaternion-conjugation-orientation}
   \blockannot[drafted]{prop:quaternion-conjugation-orientation}{QOU.Tetraplectic.quaternion_conjugation_orientation_statement}{meqou-geometry-and-mass/brings-surface/quaternion-conjugation-orientation.md}
-  \uses{meqou-annexes:prop:hypercharge-sign-is-bring-orientation, meqou-annexes:prop:complex-volume-sign-placement}
+  \uses{prop:levi-grading-sign-is-bring-orientation, prop:complex-volume-levi-sign-placement}
 \emph{On the quaternion algebra $\mathbb{H}_R$ over any commutative ring $R$, let $\Gamma_i(p) = i\,p\,i$ be the chirality grading.}
 
 \begin{enumerate}
@@ -9263,19 +9532,19 @@ Item 1: the seven characters satisfy both the row and the column orthogonality r
 
 \emph{Proof.} (1) and (3) are $\overline{ab} = \bar b \bar a$ with $\bar i = -i$; applied twice, $\overline{a p \bar b} =\allowbreak{} \bar{\bar b}\,\bar p\,\bar a =\allowbreak{} b \bar p \bar a$, so the pair $(a, b)$ acting before conjugation acts as $(b, a)$ after it. (2) is a determinant expansion. (4) uses $i\bar w = -\bar w i$, which follows from $wi = -iw$ and $w\bar w = \bar w w = 1$. $\square$
 
-\textbf{Geometric interpretation.} By \href{../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md}{the hypercharge sign as the orientation of Bring's surface}, the hypercharge sign coincides with the orientation bit of Bring's surface. On $\mathbb{H}_R$, conjugation reverses orientation while preserving $\Gamma_i$, whereas left multiplication by an anticommuting unit $w$ (for example in the binary icosahedral group $2I$) flips $\Gamma_i$ while preserving orientation; only the composite $L_w \circ \bar{\ }$ reverses both. Consequently, quaternion chirality equals the hypercharge sign if and only if Bring's reflection acts on $\mathbb{H}_R$ via $L_w \circ \bar{\ }$ rather than conjugation alone. Building that $S_5 \times C_2$ action through $2I$ shows the reflection acts as $-1$, which is neither (see \href{bring-cone-2i-action.md}{the action of Bring's symmetries on the quaternion cone}); as in \href{../../meqou-annexes/appendix-standard-model/complex-volume-sign-placement.md}{where the complex volume can carry the hypercharge sign}, the quaternion algebra locates the orientation bit without fixing its sign.
+\textbf{Geometric interpretation.} By \href{levi-grading-sign-is-bring-orientation.md}{the Levi grading sign as the orientation of Bring's surface}, the hypercharge sign coincides with the orientation bit of Bring's surface. On $\mathbb{H}_R$, conjugation reverses orientation while preserving $\Gamma_i$, whereas left multiplication by an anticommuting unit $w$ (for example in the binary icosahedral group $2I$) flips $\Gamma_i$ while preserving orientation; only the composite $L_w \circ \bar{\ }$ reverses both. Consequently, quaternion chirality equals the hypercharge sign if and only if Bring's reflection acts on $\mathbb{H}_R$ via $L_w \circ \bar{\ }$ rather than conjugation alone. Building that $S_5 \times C_2$ action through $2I$ shows the reflection acts as $-1$, which is neither (see \href{bring-cone-2i-action.md}{the action of Bring's symmetries on the quaternion cone}); as in \href{complex-volume-levi-sign-placement.md}{where the complex volume can carry the Levi grading sign}, the quaternion algebra locates the orientation bit without fixing its sign.
 \end{proposition}
 
 \begin{proposition}[{The action of Bring's symmetries on the quaternion cone through 2I}]
   \label{prop:bring-cone-2i-action}
   \blockannot[drafted]{prop:bring-cone-2i-action}{QOU.Tetraplectic.bring_cone_twoI_action}{meqou-geometry-and-mass/brings-surface/bring-cone-2i-action.md}
-  \uses{prop:quaternion-conjugation-orientation, meqou-annexes:prop:hypercharge-sign-is-bring-orientation, prop:bring-reflection-parity, meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign}
+  \uses{prop:quaternion-conjugation-orientation, prop:levi-grading-sign-is-bring-orientation, prop:bring-reflection-parity, meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign}
 \emph{Let $R \neq 0$ be a commutative ring that contains $\tfrac12$ and an element $\varphi$ with $\varphi^2 = \varphi + 1$, and let $\sigma$ be an endomorphism of $R$ with $\sigma(\varphi) = 1 - \varphi$. The main case is $R = \mathbb{Q}(\sqrt5)$ with $\sigma : \sqrt5 \mapsto -\sqrt5$. Let $\mathbb{H}$ be the quaternion algebra over $R$, and let $2I \subset \mathbb{H}^\times$ be the binary icosahedral group, generated by}
 $s =\allowbreak{} \tfrac12(1 +\allowbreak{} i +\allowbreak{} j +\allowbreak{} k), \qquad t =\allowbreak{} \tfrac12\bigl(\varphi +\allowbreak{} (\varphi -\allowbreak{} 1)\,i +\allowbreak{} j\bigr).$
 
 \begin{enumerate}
   \item \emph{$2I$ has $120$ elements. Sending $s$ to a 3-cycle and $t$ to a 5-cycle extends to a homomorphism $\pi$ from $2I$ onto $A_5$ with kernel $\{1, -1\}$. As an abstract group $2I$ does not depend on $R$, and it is isomorphic to $\mathrm{SL}(2, \mathbb{F}_5)$. The real part of $g$ is $\pm1$, $0$, $\pm\tfrac12$ when $\pi(g)$ has order $1$, $2$, $3$, and it is $\pm\tfrac{\varphi}{2}$ or $\pm\tfrac{1 - \varphi}{2}$ when the order is $5$. The trace of $p \mapsto a\,p\,b$ on $\mathbb{H}$ is $4\,\mathrm{Re}\,a\,\mathrm{Re}\,b$. Hence $g \cdot p = g\,p\,\sigma(g)^{-1}$ is an action of $A_5$ with character $4, 0, 1, -1, -1$ on the classes of order $1, 2, 3, 5, 5$. This is the character of the standard representation, the restriction of $\mathrm{std}\otimes\mathrm{sgn} =\allowbreak{} H^0(B, K)$.}
-  \item \emph{On $\mathrm{std}$, in the basis $e_j - e_4$, every $g \in S_5$ has determinant $\mathrm{sgn}(g)$; on $\mathrm{std}\otimes\mathrm{sgn}$ the determinant is again $\mathrm{sgn}(g)$. So the odd permutations reverse the orientation of the cone.}
+  \item \emph{On $\mathrm{std}$, in the basis $e_j - e_4$, every $g \in S_5$ has determinant $\mathrm{sgn}(g)$; on $\mathrm{std}\otimes\mathrm{sgn}$ the determinant is again $\mathrm{sgn}(g)$. So the odd permutations reverse the orientation of the real $4$-dimensional space $\mathrm{std}$.}
   \item \emph{In the reflection-odd copy, where the hypercharge sign lives, the reflection $c$ acts as the scalar $-1$. It has determinant $+1$, whereas conjugation $p \mapsto \bar p$ and $L_w \circ \bar{\ }$ for a unit $w$ have determinant $-1$. So $c$ is neither of them, and $-1$ commutes with every chirality grading $\Gamma_u$.}
 \end{enumerate}
 
@@ -9287,7 +9556,7 @@ The list is the same over every $R$. If $R'$ is a second such ring, the group ov
 
 The trace of $p \mapsto a\,p\,b$ is a coordinate computation with the matrices of left and right multiplication. The map $g \cdot p = g\,p\,\sigma(g)^{-1}$ is an action of $2I$ because $\sigma$ is multiplicative, and $-1$ acts trivially, so $A_5$ acts. An element of norm $1$ and its inverse have the same real part, so the character at $g$ is $4\,\mathrm{Re}\,g\;\sigma(\mathrm{Re}\,g)$. By order this is $4\cdot1\cdot1 = 4$, $0$, $4\cdot\tfrac12\cdot\tfrac12 = 1$ and $4\cdot\tfrac{\varphi}{2}\cdot\tfrac{1-\varphi}{2} =\allowbreak{} \varphi -\allowbreak{} \varphi^2 =\allowbreak{} -1$. In each case it is the number of fixed points of $\pi(g)$ minus one, which is the character of $\mathrm{std}$. This description of $2I$ is classical; see Conway and Smith, \emph{On Quaternions and Octonions}, chapter 3. (2) is checked on all $120$ permutations, then $\det(\mathrm{sgn}(g)\,M) =\allowbreak{} \mathrm{sgn}(g)^4 \det M$. (3) compares determinants, using $\det\bar{\ } = -1$ and $\det L_w = (\mathrm{N}w)^2$ from \href{quaternion-conjugation-orientation.md}{quaternion conjugation and the cone chirality}, and needs $1 \neq -1$, which holds because $2$ is a unit in $R \neq 0$. $\square$
 
-\textbf{Geometric interpretation.} \href{quaternion-conjugation-orientation.md}{Quaternion conjugation and the cone chirality} showed that the cone chirality $\Gamma_i$ would equal the \href{../../meqou-annexes/appendix-standard-model/hypercharge-sign-is-bring-orientation.md}{hypercharge sign} if Bring's reflection acted on the cone as $L_w \circ \bar{\ }$. Building the action through $2I$ answers this negatively. The reflection is central in $S_5 \times C_2$ and acts as $-1$, which preserves orientation and commutes with every $\Gamma_u$. On the cone it is the odd permutations of $S_5$ that reverse orientation. So the quaternion chirality grading cannot see the reflection, just as the braid chirality on the unit tangent bundle cannot. The result concerns the cone carrying $H^0(B, K)$; a cone on which the reflection acts non-centrally is not excluded.
+\textbf{Geometric interpretation.} \href{quaternion-conjugation-orientation.md}{Quaternion conjugation and the cone chirality} showed that the cone chirality $\Gamma_i$ would equal the \href{levi-grading-sign-is-bring-orientation.md}{Levi grading sign} if Bring's reflection acted on the cone as $L_w \circ \bar{\ }$. Building the action through $2I$ answers this negatively. The reflection is central in $S_5 \times C_2$ and acts as $-1$, which preserves orientation and commutes with every $\Gamma_u$. On the real $4$-dimensional space $\mathrm{std}$ it is the odd permutations of $S_5$ that reverse orientation. The complex cone over Bring's surface is a different space: $S_5$ acts on it holomorphically, and so preserves its orientation. So the quaternion chirality grading cannot see the reflection, just as the braid chirality on the unit tangent bundle cannot. The result concerns the cone carrying $H^0(B, K)$; a cone on which the reflection acts non-centrally is not excluded.
 \end{proposition}
 
 \begin{proposition}[{Reflection parity of the harmonics of Bring's surface}]
@@ -11480,11 +11749,11 @@ The \hyperref[prop:separable-algebras-level-k]{list of separable algebras at lev
 \begin{remark}[{Five-fold symmetry of $\Sigma_4$: the deepest structural feature}]
   \label{rem:fivefold-symmetry}
   \blockannot[drafted]{rem:fivefold-symmetry}{}{meqou-geometry-and-mass/brings-surface/fivefold-symmetry.md}
-Bring's surface $\Sigma_4$ possesses an $S_5$ automorphism group. This $5$-fold symmetry drives the crystallographic obstruction, defines the five sheets of $\Sigma_4$ (and the associated golden ratio phase transition), and determines the five-fold symmetry of the affine charts governing the generation partition.
+Bring's surface $\Sigma_4$ possesses an $S_5$ automorphism group. This $5$-fold symmetry drives the crystallographic obstruction, permutes the five coordinates of $\Sigma_4$ (with the associated golden ratio phase transition), and is read as a five-fold symmetry of the affine charts governing the generation partition.
 
 See \hyperref[tbl:fivefold-symmetry-table2-data]{Table 2}.
 
-The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperiodic, weak, parity-violating) serve as the two irreducible components of Bring's surface. Mediated by $T_{3,5}$, the strong force binds periodically, the weak force transforms aperiodically, and the electromagnetic force measures the interface.
+\textbf{Reading.} The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperiodic, weak, parity-violating) are the symmetries of odd prime order of Bring's surface, which is itself irreducible. Mediated by $T_{3,5}$, the strong force binds periodically, the weak force transforms aperiodically, and the electromagnetic force measures the interface.
 \end{remark}
 
 \begin{table}[htbp]
@@ -11496,7 +11765,7 @@ The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperio
 \toprule
 Scale & $5$-fold manifestation & Mathematical home \\
 \midrule
-Aether & $5$ sheets of $\Sigma_4$ & Bring curve $S_5$ \\
+Aether & $5$ coordinates of $\Sigma_4$ & Bring curve $S_5$ \\
 Knot generators & $6$ embeddable torus knots & Genus $4$ embedding \\
 Orbital channels & $5$ channels ($\ell = 0$–$4$) & Standard rep of $H_3(q)$, phase $153.6°$ \\
 Shell dynamics & $[A\!-\!1]_q! > [2]_q^{A-1}$ at $A = 5$ & $q$-factorial inequality \\
@@ -11983,7 +12252,7 @@ Two figures show the three-sheeted colour fibre in two regimes: near a branch po
   \centering
   \includegraphics[width=\textwidth]{figures/bring-fibre-q0.pdf}
   \label{fig:bring-fibre-q0}
-  \caption{Two panels. Left: the $\mathbb{CP}^1$ base (one-point compactification rendered as a unit circle, with each $z$ mapped to $z/(1+|z|)$ for display) showing the 6 branch points of the chiral cubic $X^3 + (z+1)X^2 + (z^2+z+1)X + (z^3+z^2+z+1) = 0$ as filled black dots, plus a dashed neighbourhood circle of radius $0.15$ around the chosen branch point. Right: the three sheets $X_1, X_2, X_3$ as $z$ traverses the dashed circle, parametrised by angle $\theta \in [0, 2\pi]$. Two sheets (solid + dashed) come close — the $B_3$-monodromy signature of sheet merging near the branch point — while the third (dotted) remains well-separated.}
+  \caption{Two panels. Left: the $\mathbb{CP}^1$ base (one-point compactification rendered as a unit circle, with each $z$ mapped to $z/(1+|z|)$ for display) showing the 6 branch points of the chiral cubic $X^3 + (z+1)X^2 + (z^2+z+1)X + (z^3+z^2+z+1) = 0$ as filled black dots, plus a dashed circle of radius $0.1$ around the chosen branch point, which encloses no other branch point (inset: the same circle in the $z$-plane, with the nearest other branch point outside it). Right: the three sheets $X_1, X_2, X_3$ as $z$ traverses the dashed circle, parametrised by angle $\theta \in [0, 2\pi]$. Two sheets (solid + dashed) are exchanged after one turn, the $B_3$-monodromy signature of a branch point, while the third (dotted) returns to itself.}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -12050,9 +12319,9 @@ These exercises make the chapter's main objects concrete and give hand checks of
   \label{ex:archimedean-yekutieli}
   \blockannot[drafted]{ex:archimedean-yekutieli}{}{meqou-geometry-and-mass/brings-surface/archimedean-yekutieli.md}
   \uses{rem:mass-geometric-drag, rem:chirality-trefoil, meqou-foundations:rem:kummer-tower, conj:ns-kummer-specialisation}
-Bring's surface has $\chi_{\mathrm{eu}}(M_0) = -6$, the topological Euler characteristic of the base curve. The obstruction classes $\kappa_n$, which by item 3 of the structural properties vanish exactly for $n \mid 6$ and persist for $n \nmid 6$, obstruct smooth lifting at the levels $n \nmid 6$, creating twisted sectors that control inertial mass and the three generations. These correspond to the three pairs of branch points under $S_3 \subset S_5$.
+Bring's surface has $\chi_{\mathrm{eu}}(M_0) = -6$, the topological Euler characteristic of the base curve. The obstruction classes $\kappa_n$, which by item 3 of the structural properties vanish exactly for $n \mid 6$ and persist for $n \nmid 6$, obstruct smooth lifting at the levels $n \nmid 6$. \textbf{Reading.} The twisted sectors at these levels are pictured as controlling inertial mass and the three generations. The generations are pictured as the three pairs $\{z, 1/z\}$ of branch points, each exchanged by $x_0 \leftrightarrow x_1$. This is open.
 
-In the realization tower of the motivic base ring, the non-vanishing $\kappa_n \neq 0$ for $n \nmid 6$ implies that the Frobenius character of Bring's surface is non-trivial at every finite place $p \nmid 6$. The three generations then correspond to the orbits of the cyclotomic Galois group on the six branch points. The fact that there are exactly three generations is a Galois-theoretic statement, not an analytic count.
+In the realization tower of the motivic base ring, the non-vanishing $\kappa_n \neq 0$ for $n \nmid 6$ is conjectured to make the Frobenius character of Bring's surface non-trivial at every finite place $p \nmid 6$. Whether the three generations have a Galois-theoretic origin in the six branch points is open.
 \end{example}
 
 \phantomsection\label{ex:electron-crystal-pressure}\phantomsection\label{ex:electron-photon-crystal-pressure}\phantomsection\label{ex:two-photon-crystal-pressure}\phantomsection\label{ex:electron-pair-pressure}\section{Compléments sur la surface de Bring: Complements on Bring's Surface}
@@ -12308,6 +12577,323 @@ All five parts read off coefficients of powers of $\varepsilon$, so no size of $
 \emph{Part 4.} The product $\varepsilon^{4-D}\,\varepsilon^{D-4}$ is $1$, whose coefficient at $\varepsilon^0$ is non-zero in a non-zero ring. So the term is not of order one, whatever $D$ is. Part 2 therefore fails as soon as a coupling may grow with the wavelength in this way.
 
 \emph{Part 5.} If $f$ has order at least $m$ and $g$ has order at least $n$, a coefficient of $fg$ below $\varepsilon^{m+n}$ is a sum of products in which one factor lies below its own order, so it vanishes. Orders therefore add at least, and induction on the number of factors gives $0 + 2s$.
+\end{proof}
+
+\section{Levi gradings, elliptic strand quotients, Witt glue, and flat Stokes pairings}
+\label{sec:bring-levi-grading-witt-stokes}
+\sectionannot{sec:bring-levi-grading-witt-stokes}
+\phantomsection\label{prose:bring-levi-grading-witt-stokes-intro}
+The regular map $\{5, 4\}$ on Bring's surface carries a natural $S_5 \times C_2$ symmetry (\hyperref[prop:bring-reflection-parity]{reflection parity}), five elliptic curve quotients $\mathcal{B}/A_4$ (\hyperref[prop:bring-quotient-genus]{quotient genera}), and a $24$-pentagon cellular decomposition supporting non-abelian unipotent holonomy (\hyperref[thm:shaped-tetrahedra-qsc-and-nonabelian-stokes]{shaped tetrahedra and non-abelian Stokes}). Before any model assigns physical species to braid words, these structures govern any five-strand bundle partitioned into a split strand bundle $(3, 2)$ and equipped with an additive \textbf{writhe character} and the balanced $(3, 2)$ \textbf{Levi grading} $Y = (-2, -2, -2, 3, 3) \in R^5$.
+
+The propositions in this section collect eleven domain-agnostic results over commutative rings, finite metric groups, and chiral $3$-manifolds: how $S_5$ symmetry and $\chi = -6$ force five strands; how the \textbf{Bring orientation twist} flips $Y$ while unit-valued characters of $S_5$ collapse to the sign character; how pairing odd permutations with the central orientation reversal $c$ identifies the sign of the Levi grading with the orientation of Bring's surface; how the five strands match the five elliptic quotients $\mathcal{B}/A_4$ uniquely via the index-five subgroup theorem for $S_5$; how complex conjugation acts on $\mathbb{G}_m(\mathbb{C})$ and places the free orientation bit on chiral knot complements rather than $UT(\Sigma_4)$; how the pointed $\mathbb{Z}/6$ \textbf{Witt glue} aligns factor orientations while remaining blind to the overall Levi grading sign; and how \textbf{flat} unipotent Stokes holonomy over the $24$ pentagons recovers Riemann's symplectic period pairing across the four handles.
+
+\begin{proposition}[{Five strands from Bring's S₅ symmetry (conditional)}]
+  \label{prop:bring-five-strand-count}
+  \blockannot[drafted]{prop:bring-five-strand-count}{QOU.StandardModel.StrandCount.strandCount_eq_five}{meqou-geometry-and-mass/brings-surface/bring-five-strand-count.md}
+  \uses{meqou-foundations:prop:odd-rank-exterior-chirality, def:color-tube-coordinates, lem:bring-map-euler-characteristic}
+\emph{If the permutation group $S_n$ of an $n$-strand bundle is in bijection with the orientation-preserving automorphism group $S_5$ of \hyperref[lem:bring-map-euler-characteristic]{the Bring map}, then $n = 5$.}
+
+Once $n = 5$, the strand count is odd as the odd-rank exterior chirality proposition requires, and any split strand bundle $(p, r)$ with $p + r = 5$ and three strands in the first block (\hyperref[def:color-tube-coordinates]{the tube coordinates}, $p = 3$) forces $r = 2$ in the second block.
+
+Bring's surface is cut out by $p_1 = p_2 = p_3 = 0$ in the five homogeneous coordinates of $\mathbb{P}^4$, permuted by $S_5$, where the zero-sum condition $\sum_{i=1}^5 y_i = 0$ on strand writhe characters is the hyperplane $p_1 = 0$. A second route gives the same count: if the $n - 1$ zero-sum writhe-character directions match the $g$ holomorphic differential directions of Bring's surface ($n = g + 1$), then Euler's relation $2 - 2g = \chi = -6$ on \hyperref[lem:bring-map-euler-characteristic]{the Bring map} gives $g = 4$ and again $n = 5$. The two hypotheses are compatible because the holomorphic differentials carry the four-dimensional zero-sum part of the permutation representation of $S_5$, twisted by the sign character.
+
+\begin{quote}
+\textbf{Scope.} Why strand relabellings are Bring's $S_5$ symmetries (or the zero-sum writhe characters its holomorphic differentials), and why three strands form the first block $p = 3$ of the $(3, 2)$ split, are not derived here; both enter conditionally as hypotheses.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Five strands from Bring's S₅ symmetry}]
+  \label{prf:bring-five-strand-count}
+  \blockannot[drafted]{prf:bring-five-strand-count}{QOU.StandardModel.StrandCount.strandCount_eq_five}{meqou-geometry-and-mass/brings-surface/bring-five-strand-count-proof.md}
+  \uses{prop:bring-five-strand-count}
+A bijection between $S_n$ and $S_5$ equates their cardinalities, giving $n! = 5! = 120$. For $n \le 1$ one has $n! = 1 \neq 120$, while on $n \ge 2$ the factorial function $n \mapsto n!$ is strictly increasing and hence injective, forcing $n = 5$ (an odd integer, $5 = 2 \cdot 2 + 1$). With $p = 3$ in the first block, the complementary block has size $r = 5 - 3 = 2$; for the genus route, $2 - 2g = -6$ gives $g = 4$ and $n = g + 1 = 5$.
+\end{proof}
+
+\begin{proposition}[{Bring's orientation twist flips the (3, 2) Levi grading}]
+  \label{prop:bring-orientation-twist-flips-levi-grading}
+  \blockannot[drafted]{prop:bring-orientation-twist-flips-levi-grading}{QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge}{meqou-geometry-and-mass/brings-surface/bring-orientation-twist-flips-levi-grading.md}
+  \uses{prop:bring-five-strand-count, prop:bring-holomorphic-differentials}
+\emph{Let $R$ be a commutative ring, let $S_5$ act on five-strand weight vectors $y \in R^5$ by the \textbf{Bring orientation twist} $g \cdot y =\allowbreak{} \operatorname{sgn}(g)\,(y \circ g^{-1})$ (\hyperref[prop:bring-holomorphic-differentials]{holomorphic differentials on Bring's surface}), and let $Y = (-2, -2, -2, 3, 3) \in R^5$ be the trace-zero $(3, 2)$ \textbf{Levi grading}. Then:}
+
+\begin{enumerate}
+  \item \emph{Symmetric relabelling $y \mapsto y \circ g^{-1}$ by the first-block swap $(0\,1)$ or the second-block swap $(3\,4)$ fixes $Y$.}
+  \item \emph{Under the Bring orientation twist, $(0\,1) \cdot Y = -Y$ and $(3\,4) \cdot Y = -Y$, whereas the even double swap $(0\,1)(3\,4)$ fixes $Y$: each of these three Klein-four elements acts on $Y$ by its permutation sign.}
+  \item \emph{If $2$ is not a zero divisor in $R$ ($2r = 0 \implies r = 0$), every vector $y \in R^5$ fixed by the twisted action of both $(0\,1)$ and $(1\,2)$ is zero.}
+\end{enumerate}
+
+Extending item 2 from the Klein-four swaps $\{(0\,1), (3\,4), (0\,1)(3\,4)\}$ to all twelve elements of the $(3, 2)$ block subgroup $S_3 \times S_2 \subset S_5$ is carried out element by element in \hyperref[prop:levi-grading-sign-is-bring-orientation]{the Levi-grading orientation proposition}; the proposition above checks the two block swaps and their product.
+
+\begin{quote}
+\textbf{Scope.} If five-strand weights carry $H^0(K)$ of Bring's surface rather than the untwisted permutation module, the odd swaps of $S_3 \times S_2$ exchange $Y$ and $-Y$. The sign of $Y$ is then not invariant data of the sign-twisted $S_3 \times S_2$-module, and choosing a sign breaks that symmetry to its even subgroup. Thus the sign-twisted $S_3 \times S_2$ action alone cannot fix the sign of the Levi grading; other upstream sources are not excluded, and the sign of $Y$ stays open.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Bring's orientation twist flips the (3, 2) Levi grading}]
+  \label{prf:bring-orientation-twist-flips-levi-grading}
+  \blockannot[drafted]{prf:bring-orientation-twist-flips-levi-grading}{QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge}{meqou-geometry-and-mass/brings-surface/bring-orientation-twist-flips-levi-grading-proof.md}
+  \uses{prop:bring-orientation-twist-flips-levi-grading}
+Items 1 and 2 follow by evaluating each coordinate $i \in \{0, 1, 2, 3, 4\}$: the swaps $(0\,1)$ and $(3\,4)$ permute equal entries of $Y = (-2, -2, -2, 3, 3)$ and have sign $-1$, whereas $(0\,1)(3\,4)$ also permutes equal entries and has sign $(-1)(-1) = +1$.
+
+For item 3, suppose $(0\,1) \cdot y = y$ and $(1\,2) \cdot y = y$. Because $\operatorname{sgn}((0\,1)) = -1$, evaluating $(0\,1) \cdot y = y$ at indices $0, 2, 3, 4$ yields $-y_1 = y_0$ and $-y_k = y_k$ for $k \in \{2, 3, 4\}$; evaluating $(1\,2) \cdot y = y$ at index $0$ yields $-y_0 = y_0$. In $R$, $-r = r$ implies $2r = 0$ and hence $r = 0$ by the non-zero-divisor hypothesis, giving $y_0 = y_2 = y_3 = y_4 = 0$ and $y_1 = -y_0 = 0$.
+\end{proof}
+
+\begin{proposition}[{Unit-valued characters of S₅ see only the sign}]
+  \label{prop:s5-unit-characters-factor-through-sign}
+  \blockannot[drafted]{prop:s5-unit-characters-factor-through-sign}{QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_even_odd_dichotomy}{meqou-geometry-and-mass/brings-surface/s5-unit-characters-factor-through-sign.md}
+  \uses{prop:bring-orientation-twist-flips-levi-grading}
+\emph{Let $R$ be a commutative ring and let $f \colon S_5 \to R^\times$ be a group homomorphism into the group of units of $R$. Set $\varepsilon = f((0\,1))$. Then $\varepsilon^2 = 1$, $f((x\,y)) = \varepsilon$ for every transposition $(x\,y)$ with $x \neq y$, and for every word $g = \tau_1 \cdots \tau_m$ of $m$ transpositions $\tau_k = (x_k\,y_k)$ ($x_k \neq y_k$),}
+\[
+  f(g) \;=\; \begin{cases} 1, & m \equiv 0 \pmod{2}, \\ \varepsilon, & m \equiv 1 \pmod{2}. \end{cases}
+\]
+
+Consequently every unit-valued character of the automorphism group $S_5$ of Bring's surface depends only on the permutation sign and is trivial on the alternating subgroup $A_5$: no scalar attached multiplicatively to elements of $S_5$ can detect the rotations in $A_5$. Any chirality sign read from the surface through such a scalar reduces to the sign twist of \hyperref[prop:bring-orientation-twist-flips-levi-grading]{the Bring orientation-twist proposition}; a finer chirality requires a representation of rank greater than one, or orientation data outside $S_5$.
+
+\begin{quote}
+\textbf{Scope.} The restriction is to values in a commutative group of units. A related counting fact holds for directions in space: if $\Gamma(-u) = -\Gamma(u)$, then $\Gamma$ sums to zero over every finite set of nonzero vectors closed under $u \mapsto -u$, such as the vertices, face centres and edge midpoints of an icosahedron. The Lean class \texttt{Non\allowbreak{}Abelian\allowbreak{}Icosahedral\allowbreak{}Chirality\allowbreak{}Premise} asks for an odd $\Gamma$ that is nonzero at one chosen vector. It does not mention $A_5$ or say how the vector is chosen, and no instance is given.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Unit-valued characters of S₅ see only the sign}]
+  \label{prf:s5-unit-characters-factor-through-sign}
+  \blockannot[drafted]{prf:s5-unit-characters-factor-through-sign}{QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_swap_eq_swap01}{meqou-geometry-and-mass/brings-surface/s5-unit-characters-factor-through-sign-proof.md}
+  \uses{prop:s5-unit-characters-factor-through-sign}
+For any distinct $a, b, c \in \{0, \dots, 4\}$ and the remaining two indices $d, e$, the $3$-cycle $(a\,b)(b\,c)$ is the commutator $g h g^{-1} h^{-1}$ of the even permutations $g = (a\,c)(d\,e)$ and $h = (c\,b)(d\,e)$. Because $R^\times$ is commutative, $f$ sends every commutator to $1$, so $f((a\,b)(b\,c)) = 1$. Since $(b\,c)^2 = 1$ gives $f((b\,c))^2 = 1$, multiplying $f((a\,b))\,f((b\,c)) = 1$ on the right by $f((b\,c))$ yields $f((a\,b)) = f((b\,c))$ whenever $a, b, c$ are pairwise distinct. Comparing any transposition $(x\,y)$ ($x \neq y$) with $(0\,1)$ either directly (if $\{x, y\} \cap \{0, 1\} \neq\allowbreak{} \emptyset$) or through $0$ gives $f((x\,y)) = f((0\,1)) = \varepsilon$, with $\varepsilon^2 = f((0\,1)^2) = 1$. Induction on the length $m$ of the transposition word $g = \tau_1 \cdots \tau_m$ then gives $f(g) = \varepsilon^m$, which equals $1$ when $m$ is even and $\varepsilon$ when $m$ is odd.
+\end{proof}
+
+\begin{proposition}[{The Levi grading sign is the orientation of Bring's surface}]
+  \label{prop:levi-grading-sign-is-bring-orientation}
+  \blockannot[drafted]{prop:levi-grading-sign-is-bring-orientation}{QOU.StandardModel.BringOrientation.hypercharge_sign_is_bring_orientation_every_item}{meqou-geometry-and-mass/brings-surface/levi-grading-sign-is-bring-orientation.md}
+  \uses{prop:bring-orientation-twist-flips-levi-grading, prop:bring-reflection-parity}
+\emph{Let $c$ be the central orientation-reversing automorphism of \hyperref[prop:bring-reflection-parity]{the Bring map}, so that the full automorphism group is $S_5 \times C_2$ and $H^1$ decomposes as $[2, 1^3]^+ \oplus [2, 1^3]^-$. Over a commutative ring $R$, let $(g, c^k)$ ($k \in \{0, 1\}$) act on $R^5$ in the parity copy $\varepsilon \in \{+1, -1\}$ by $(g, c^k) \cdot_\varepsilon y =\allowbreak{} \varepsilon^k \operatorname{sgn}(g)\,(y \circ g^{-1})$, let $Y = (-2, -2, -2, 3, 3) \in R^5$ be the $(3, 2)$ \textbf{Levi grading}, and let $G_{3,2} \subset S_5$ be the subgroup of permutations preserving $\{0, 1, 2\}$ (and hence $\{3, 4\}$). Then:}
+
+\begin{enumerate}
+  \item \emph{In the reflection-even copy ($\varepsilon = +1$), the swaps $(0\,1)$ and $(3\,4)$ send $Y$ to $-Y$ both with and without $c$.}
+  \item \emph{In the reflection-odd copy ($\varepsilon = -1$), the orientation-reversing pairs $((0\,1), c)$ and $((3\,4), c)$ and the even pair $((0\,1)(3\,4), 1)$ all fix $Y$.}
+  \item \emph{In the reflection-odd copy ($\varepsilon = -1$), pure orientation reversal $(1, c)$ sends $Y$ to $-Y$.}
+  \item \emph{The subgroup $G_{3,2} \cong S_3 \times S_2$ has cardinality $12$, and over $\mathbb{Z}$ it is the exact plain-relabelling stabiliser $\{g \in S_5 : Y \circ g^{-1} = Y\}$ among all $120$ permutations. For every $g \in G_{3,2}$, pairing odd $g$ with $c$ fixes $Y$ in the reflection-odd copy ($(g, c^{(1-\operatorname{sgn} g)/2}) \cdot_{(-1)} Y =\allowbreak{} Y$), whereas every odd $g \in G_{3,2}$ sends $Y$ to $-Y$ in the reflection-even copy with or without $c$.}
+\end{enumerate}
+
+Requiring the $(3, 2)$ split symmetry $G_{3,2}$ to preserve $Y$ (with each odd permutation paired with $c$) selects the reflection-odd copy $[2, 1^3]^-$, in which reversing the orientation of Bring's surface reverses the sign of the Levi grading $Y$.
+
+\begin{quote}
+\textbf{Scope.} This identifies the open sign of the $(3, 2)$ Levi grading $Y$ with the orientation of Bring's surface, that is, the choice of complex structure $H^0(K)$ against its conjugate. It does not fix the value of the sign, because $c$ is an orientation-reversing isometry and the two orientations are isometric.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: The Levi grading sign is the orientation of Bring's surface}]
+  \label{prf:levi-grading-sign-is-bring-orientation}
+  \blockannot[drafted]{prf:levi-grading-sign-is-bring-orientation}{QOU.StandardModel.BringOrientation.hypercharge_sign_is_bring_orientation_every_item}{meqou-geometry-and-mass/brings-surface/levi-grading-sign-is-bring-orientation-proof.md}
+  \uses{prop:levi-grading-sign-is-bring-orientation}
+Over $\mathbb{Z}$, exhaustive check over the $120$ elements of $S_5$ shows that $Y_{\mathbb{Z}} \circ g^{-1} =\allowbreak{} Y_{\mathbb{Z}}$ for $Y_{\mathbb{Z}} =\allowbreak{} (-2, -2, -2, 3, 3) \in \mathbb{Z}^5$ holds if and only if $g \in G_{3,2}$, and $\vert G_{3,2}\vert  =\allowbreak{} 3! \cdot 2! =\allowbreak{} 12$. Because every $g \in G_{3,2}$ satisfies $Y_{\mathbb{Z}} \circ g^{-1} =\allowbreak{} Y_{\mathbb{Z}}$, pushing forward along the canonical ring homomorphism $\mathbb{Z} \to R$ gives $g \cdot Y =\allowbreak{} \operatorname{sgn}(g)\,Y$ in $R^5$ for every $g \in G_{3,2}$.
+
+Multiplying by $\varepsilon^k$ gives $(g, c^k) \cdot_\varepsilon Y =\allowbreak{} \varepsilon^k \operatorname{sgn}(g)\,Y$ for all $g \in G_{3,2}$. When $\varepsilon = +1$, any odd $g \in G_{3,2}$ (in particular $(0\,1)$ and $(3\,4)$) gives $(+1)^k(-1)\,Y = -Y$ for both $k = 0$ and $k = 1$, proving item 1 and the reflection-even half of item 4. When $\varepsilon = -1$, pairing each $g \in G_{3,2}$ with $k = 1$ if $\operatorname{sgn}(g) = -1$ and $k = 0$ if $\operatorname{sgn}(g) = +1$ gives $(-1)^k \operatorname{sgn}(g) = +1$, fixing $Y$ across all $12$ elements (including $((0\,1), c)$, $((3\,4), c)$, and $((0\,1)(3\,4), 1)$ of item 2), while $(1, c)$ has $\operatorname{sgn}(1) = +1$ and $k = 1$, giving $(-1)^1(+1)\,Y = -Y$ (item 3).
+\end{proof}
+
+\begin{proposition}[{The five strands as elliptic quotients of Bring's surface}]
+  \label{prop:strands-as-bring-elliptic-quotients}
+  \blockannot[drafted]{prop:strands-as-bring-elliptic-quotients}{QOU.StandardModel.StrandQuotients.strands_are_elliptic_quotients}{meqou-geometry-and-mass/brings-surface/strands-as-bring-elliptic-quotients.md}
+  \uses{prop:bring-holomorphic-differentials, prop:bring-quotient-genus, prop:bring-orientation-twist-flips-levi-grading}
+\emph{Let $R$ be a commutative ring. For each strand index $i \in \{0, 1, 2, 3, 4\}$, let $\mathrm{Stab}(i) =\allowbreak{} \{g \in S_5 : g(i) =\allowbreak{} i\} \cong\allowbreak{} S_4$ be its point stabiliser in $\mathrm{Aut}^+(\mathcal{B}) = S_5$, let $\mathrm{Alt}(i) =\allowbreak{} \mathrm{Stab}(i) \cap A_5 \cong\allowbreak{} A_4$ be its even subgroup, and define the zero-sum strand vector $u_i =\allowbreak{} 5 e_i -\allowbreak{} (1, 1, 1, 1, 1) \in R^5$ (with entry $4$ at $i$ and $-1$ elsewhere). Under the \textbf{Bring orientation twist} $g \cdot y =\allowbreak{} \operatorname{sgn}(g)\,(y \circ g^{-1})$:}
+
+\begin{enumerate}
+  \item \emph{For all $g, h \in S_5$ and $i \in \{0, \dots, 4\}$, one has $h \in \mathrm{Stab}(i) \iff g h g^{-1} \in \mathrm{Stab}(g(i))$ and $h \in \mathrm{Alt}(i) \iff g h g^{-1} \in \mathrm{Alt}(g(i))$.}
+  \item \emph{For every $i \in \{0, \dots, 4\}$, $u_i$ is fixed by every $g \in \mathrm{Alt}(i)$ ($g \cdot u_i = u_i$) and negated by every odd $g \in \mathrm{Stab}(i)$ ($g \cdot u_i = -u_i$).}
+  \item \emph{Every zero-sum vector $y \in R^5$ ($\sum_{j=0}^4 y_j = 0$) fixed by every $g \in \mathrm{Alt}(0)$ satisfies $y = c\,u_0$ for some $c \in R$ (specifically $c = -y_1$, with no division required).}
+\end{enumerate}
+
+The $H$-invariant holomorphic differentials of $\mathcal{B}$ are the differentials of $\mathcal{B}/H$, so $\dim H^0(K)^H$ equals the genus of $\mathcal{B}/H$: $\mathcal{B}/\mathrm{Alt}(i)$ is an elliptic curve of genus $1$ and $\mathcal{B}/\mathrm{Stab}(i)$ a sphere of genus $0$ (\hyperref[prop:bring-quotient-genus]{quotient genera on Bring's surface}). In \hyperref[prop:bring-holomorphic-differentials]{the holomorphic differentials of Bring's surface}, $u_i$ spans the $\mathrm{Alt}(i)$-invariant line pulled back from $\mathcal{B} \to\allowbreak{} \mathcal{B}/\mathrm{Alt}(i)$ and vanishes at the points of the curve with $x_i = 0$, while $S_5$ permutes the five elliptic quotients equivariantly with the five strands.
+
+\begin{quote}
+\textbf{Scope.} Identifying the five strands of a bundle with these five elliptic quotients of Bring's surface is a modelling identification. Once a transitive five-point $S_5$-action is assumed, the subgroup family is unique up to $S_5$-equivariant isomorphism because every index-five subgroup of $S_5$ is a point stabiliser $\mathrm{Stab}(i)$ (proved in the index-five subgroup proposition below).
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: The five strands as elliptic quotients of Bring's surface}]
+  \label{prf:strands-as-bring-elliptic-quotients}
+  \blockannot[drafted]{prf:strands-as-bring-elliptic-quotients}{QOU.StandardModel.StrandQuotients.strands_are_elliptic_quotients}{meqou-geometry-and-mass/brings-surface/strands-as-bring-elliptic-quotients-proof.md}
+  \uses{prop:strands-as-bring-elliptic-quotients}
+For item 1, $(g h g^{-1})(g(i)) = g(h(i))$, which equals $g(i)$ if and only if $h(i) = i$ by injectivity of $g$; since $\operatorname{sgn}(g h g^{-1}) =\allowbreak{} \operatorname{sgn}(h)$, the same equivalence restricts to $\mathrm{Alt}(i)$.
+
+For item 2, every $g \in \mathrm{Stab}(i)$ fixes $i$ and permutes $\{0, \dots, 4\} \setminus \{i\}$, so symmetric relabelling $u_i \circ g^{-1}$ leaves the integer vector $u_i = 5 e_i - (1, 1, 1, 1, 1)$ invariant; multiplying by $\operatorname{sgn}(g)$ gives $+u_i$ on $\mathrm{Alt}(i)$ and $-u_i$ on odd elements of $\mathrm{Stab}(i)$, first over $\mathbb{Z}$ and hence over $R$.
+
+For item 3, let $y \in R^5$ satisfy $\sum_{j=0}^4 y_j = 0$ and $g \cdot y = y$ for all $g \in \mathrm{Alt}(0)$. Applying invariance to the two even $3$-cycles $g_1 =\allowbreak{} (1\,2)(2\,3) =\allowbreak{} (1\,2\,3) \in \mathrm{Alt}(0)$ and $g_2 =\allowbreak{} (2\,3)(3\,4) =\allowbreak{} (2\,3\,4) \in \mathrm{Alt}(0)$ (whose inverses satisfy $g_1^{-1}(1) = 3$, $g_1^{-1}(2) = 1$, $g_2^{-1}(2) = 4$) gives $y_3 = y_1$, $y_1 = y_2$, and $y_4 = y_2$, so $y_1 = y_2 = y_3 = y_4$. Substituting into $y_0 + y_1 + y_2 + y_3 + y_4 = 0$ yields $y_0 = -4 y_1$, so $y =\allowbreak{} (-y_1)\,(4, -1, -1, -1, -1) =\allowbreak{} (-y_1)\,u_0$.
+\end{proof}
+
+\begin{proposition}[{Index-five subgroups of S₅ are point stabilisers}]
+  \label{prop:s5-index-five-subgroups-are-point-stabilisers}
+  \blockannot[drafted]{prop:s5-index-five-subgroups-are-point-stabilisers}{QOU.StandardModel.IndexFive.eq_stab_of_index_five}{meqou-geometry-and-mass/brings-surface/s5-index-five-subgroups-are-point-stabilisers.md}
+  \uses{prop:strands-as-bring-elliptic-quotients}
+\emph{Let $H \le S_5$ be a subgroup of index $5$ (equivalently, of order $24$). Then $H = \mathrm{Stab}(i)$ for some $i \in \{0, 1, 2, 3, 4\}$.}
+
+Consequently, the point stabilisers of any transitive five-element $S_5$-set have index five and are therefore the five standard point stabilisers $\mathrm{Stab}(i)$: every transitive five-point $S_5$-set is $S_5$-equivariantly isomorphic to $\{0, 1, 2, 3, 4\}$.
+
+\begin{quote}
+\textbf{Scope.} This closes the group-theoretic uniqueness step cited in \hyperref[prop:strands-as-bring-elliptic-quotients]{the elliptic-quotient proposition}: any identification of five strands with a transitive five-point $S_5$-set coming from Bring's surface, such as the five elliptic quotients $\mathcal{B}/\mathrm{Alt}(i)$, uses the same five stabiliser subgroups.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Index-five subgroups of S₅ are point stabilisers}]
+  \label{prf:s5-index-five-subgroups-are-point-stabilisers}
+  \blockannot[drafted]{prf:s5-index-five-subgroups-are-point-stabilisers}{QOU.StandardModel.IndexFive.eq_stab_of_index_five}{meqou-geometry-and-mass/brings-surface/s5-index-five-subgroups-are-point-stabilisers-proof.md}
+  \uses{prop:s5-index-five-subgroups-are-point-stabilisers}
+Because $\vert S_5\vert  = 5! = 120$, a subgroup $H \le S_5$ of index $5$ satisfies $\vert H\vert  = 120 / 5 = 24$. Let $O =\allowbreak{} H \cdot 0 \subseteq \{0, 1, 2, 3, 4\}$ be the $H$-orbit of $0$. By the orbit–stabiliser identity, $\vert O\vert $ divides $\vert H\vert  = 24$, so $1 \le \vert O\vert  \le 4$ (as $5 \nmid 24$). Since $H$ preserves $O$, every $g \in H$ lies in the set stabiliser $\mathrm{SetStab}(O) =\allowbreak{} \{g \in S_5 : g(O) =\allowbreak{} O\}$.
+
+If $\vert O\vert  \in \{2, 3\}$, then $\vert \mathrm{SetStab}(O)\vert  =\allowbreak{} \vert O\vert !\,(5 -\allowbreak{} \vert O\vert )! =\allowbreak{} 2! \cdot 3! =\allowbreak{} 12 <\allowbreak{} 24$, contradicting $H \subseteq \mathrm{SetStab}(O)$ and $\vert H\vert  = 24$. Hence $\vert O\vert  \in \{1, 4\}$, so either $O$ (when $\vert O\vert  = 1$) or its complement $\{0, \dots, 4\} \setminus O$ (when $\vert O\vert  = 4$) is a singleton $\{i\}$ fixed pointwise by every element of $\mathrm{SetStab}(O)$ and therefore by $H$. Thus $H \subseteq \mathrm{Stab}(i)$, and since $\vert H\vert  =\allowbreak{} 24 =\allowbreak{} \vert \mathrm{Stab}(i)\vert $, equality $H = \mathrm{Stab}(i)$ holds.
+\end{proof}
+
+\begin{proposition}[{Complex conjugation on the multiplicative group: unit circle versus real axis}]
+  \label{prop:bring-conjugation-on-multiplicative-group}
+  \blockannot[drafted]{prop:bring-conjugation-on-multiplicative-group}{QOU.StandardModel.BringConjGm.bring_conjugation_on_gm}{meqou-geometry-and-mass/brings-surface/bring-conjugation-on-multiplicative-group.md}
+  \uses{prop:levi-grading-sign-is-bring-orientation, meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign}
+\emph{Let $c(q) = \bar q$ denote complex conjugation on $\mathbb{G}_m(\mathbb{C}) =\allowbreak{} \mathbb{C}^\times$, corresponding to the anticonformal orientation reversal of Bring's surface. Then:}
+
+\begin{enumerate}
+  \item \emph{On the unit circle $\vert q\vert ^2 = 1$, one has $c(q) = q^{-1}$.}
+  \item \emph{On the real ray $q \in \mathbb{R}$ with $q > 1$, one has $c(q) = q$ and $q \neq q^{-1}$.}
+\end{enumerate}
+
+On the unit circle $\vert q\vert  = 1$ (including the roots of unity $\mu_n$), complex conjugation coincides with multiplicative inversion $q \mapsto q^{-1}$, the unique non-trivial Hopf-algebra automorphism among $q \mapsto q^{\pm 1}$ on $\mathbb{G}_m$. On $\vert q\vert  = 1$, the orientation of Bring's surface and the orientation of $\mathbb{G}_m$ are therefore the same binary choice, which by \hyperref[prop:levi-grading-sign-is-bring-orientation]{the Levi-grading orientation proposition} is the sign of the $(3, 2)$ Levi grading. At a real deformation parameter $q_0 > 1$, conjugation fixes $q_0$ and cannot choose between $q_0$ and $q_0^{-1}$, matching unit-tangent-lift blindness to the Levi grading sign.
+
+\begin{quote}
+\textbf{Scope.} Which locus of $\mathbb{G}_m$ the chirality is read on (the unit circle, including roots of unity, or a real anchor $q_0 > 1$) is a modelling question and is not settled here.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Complex conjugation on the multiplicative group}]
+  \label{prf:bring-conjugation-on-multiplicative-group}
+  \blockannot[drafted]{prf:bring-conjugation-on-multiplicative-group}{QOU.StandardModel.BringConjGm.bring_conjugation_on_gm}{meqou-geometry-and-mass/brings-surface/bring-conjugation-on-multiplicative-group-proof.md}
+  \uses{prop:bring-conjugation-on-multiplicative-group}
+For any $q \in \mathbb{C}^\times$, $q^{-1} = \bar q / \vert q\vert ^2$, so $\vert q\vert ^2 = 1$ immediately yields $\bar q = q^{-1}$ (item 1). For $q \in \mathbb{R}$ with $q > 1$, $\bar q = q$; if $q = q^{-1}$ held, multiplying by $q \neq 0$ would give $q^2 = 1$, contradicting $q > 1$ since $(q - 1)(q + 1) = q^2 - 1 > 0$ (item 2).
+\end{proof}
+
+\begin{proposition}[{Chiral knot complements versus the unit tangent bundle for the Levi grading sign}]
+  \label{prop:complex-volume-levi-sign-placement}
+  \blockannot[drafted]{prop:complex-volume-levi-sign-placement}{QOU.StandardModel.ComplexVolumeSign.complex_volume_sign_placement}{meqou-geometry-and-mass/brings-surface/complex-volume-levi-sign-placement.md}
+  \uses{prop:levi-grading-sign-is-bring-orientation, meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign}
+\emph{Let $Y =\allowbreak{} (-2, -2, -2, 3, 3) \in \mathbb{Q}^5$ be the $(3, 2)$ \textbf{Levi grading}, let $c_{\mathrm{odd}}(y) = -y$ denote the action $(1, c) \cdot_{(-1)} y$ of pure orientation reversal in the reflection-odd copy of \hyperref[prop:levi-grading-sign-is-bring-orientation]{the Levi-grading orientation proposition}, and let $A$ be a linearly ordered abelian group.}
+
+\begin{enumerate}
+  \item \emph{\textbf{Unit tangent bundle blindness.}} \emph{For any surface isometry of Bring's surface of base orientation sign $\varepsilon \in \{\pm 1\}$, the induced lift to the unit tangent bundle $UT(\Sigma_4)$ scales the fibre circle by the same factor $\varepsilon$ and therefore carries total $3$-manifold orientation sign $\mathrm{liftSign}(\varepsilon) =\allowbreak{} \varepsilon \cdot \varepsilon =\allowbreak{} +1$ (unit-tangent-lift blindness to the Levi grading sign). Take as input that an invariant $\mathrm{cs} \colon \{\pm 1\} \to B$ on $UT(\Sigma_4)$ depends only on the lifted orientation. Then $\mathrm{cs}(\mathrm{liftSign}(-1)) =\allowbreak{} \mathrm{cs}(\mathrm{liftSign}(+1))$, and no readout $\mathrm{read} \colon B \to\allowbreak{} \mathbb{Q}^5$ can satisfy both $\mathrm{read}(\mathrm{cs}(\mathrm{liftSign}(+1))) =\allowbreak{} Y$ and $\mathrm{read}(\mathrm{cs}(\mathrm{liftSign}(-1))) =\allowbreak{} c_{\mathrm{odd}}(Y)$.}
+  \item \emph{\textbf{Chiral knot-complement readout.}} \emph{Let $\mathrm{cs} \colon \{\mathrm{false}, \mathrm{true}\} \to\allowbreak{} A$ be a mirror-odd invariant ($\mathrm{cs}(\mathrm{true}) =\allowbreak{} -\mathrm{cs}(\mathrm{false})$, modelling an orientation-odd Chern--Simons lift on a knot complement $K$ and its mirror $\overline{K}$), and define $Y_K(m) =\allowbreak{} \operatorname{sgn}(\mathrm{cs}(m))\,Y \in \mathbb{Q}^5$ with $\operatorname{sgn}(a) \in \{-\allowbreak{}1, 0, +1\}$. Then mirroring negates the readout, $Y_K(\mathrm{true}) =\allowbreak{} -Y_K(\mathrm{false}) =\allowbreak{} c_{\mathrm{odd}}(Y_K(\mathrm{false}))$, and whenever $\mathrm{cs}(\mathrm{false}) \neq 0$ one has $Y_K(\mathrm{false}) \in \{Y, -Y\}$.}
+  \item \emph{\textbf{Amphichiral vanishing.}} \emph{If the knot is amphichiral ($\mathrm{cs}(\mathrm{true}) =\allowbreak{} \mathrm{cs}(\mathrm{false})$), then $\mathrm{cs}(\mathrm{false}) = 0$ and $Y_K(\mathrm{false}) = 0$.}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} The complex volume does not fix the sign of the Levi grading $Y$: it moves the one free bit from the orientation of Bring's surface to the chirality (mirror choice $K$ versus $\overline{K}$) of a chiral knot complement with $\mathrm{cs} \neq 0$ (such as $5_2$), whereas an amphichiral knot (such as $4_1$) cannot carry it. On $UT(\Sigma_4)$, item 1 takes as input that $\mathrm{CS}$ depends only on the lifted orientation. Moreover, the analytic Chern--Simons invariant lies in $\mathbb{R}/\pi^2\mathbb{Z}$, so reading its sign requires choosing a real representative; that choice belongs to the transcendental layer and is not made here.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Chiral knot complements versus the unit tangent bundle for the Levi grading sign}]
+  \label{prf:complex-volume-levi-sign-placement}
+  \blockannot[drafted]{prf:complex-volume-levi-sign-placement}{QOU.StandardModel.ComplexVolumeSign.complex_volume_sign_placement}{meqou-geometry-and-mass/brings-surface/complex-volume-levi-sign-placement-proof.md}
+  \uses{prop:complex-volume-levi-sign-placement}
+\emph{Item 1.} If a linear tangent isometry $L$ with right inverse $L'$ scales the quarter-turn area operator $J$ by $\varepsilon \in \{\pm 1\}$ ($L' J L = \varepsilon J$), multiplying on the left by $L$ gives $J L = \varepsilon L J$ and hence $L J =\allowbreak{} \varepsilon^2 J L \cdot \varepsilon^{-1} =\allowbreak{} \varepsilon J L$, so the fibre circle acquires the same factor $\varepsilon$ and the total $3$-manifold orientation sign is $\mathrm{liftSign}(\varepsilon) =\allowbreak{} \varepsilon \cdot \varepsilon =\allowbreak{} +1$ for both $\varepsilon = \pm 1$. Thus $\mathrm{cs}(\mathrm{liftSign}(-1)) =\allowbreak{} \mathrm{cs}(+1) =\allowbreak{} \mathrm{cs}(\mathrm{liftSign}(+1))$. Since $Y \neq -Y = c_{\mathrm{odd}}(Y)$ in $\mathbb{Q}^5$ ($3 \neq -3$), no map $\mathrm{read}$ can take one common input $\mathrm{cs}(+1)$ to both $Y$ and $-Y$.
+
+\emph{Item 2.} In any linearly ordered abelian group $A$, trichotomy gives $\operatorname{sgn}(-a) =\allowbreak{} -\operatorname{sgn}(a)$. Using $\mathrm{cs}(\mathrm{true}) =\allowbreak{} -\mathrm{cs}(\mathrm{false})$ yields $Y_K(\mathrm{true}) =\allowbreak{} \operatorname{sgn}(-\mathrm{cs}(\mathrm{false}))\,Y =\allowbreak{} -\operatorname{sgn}(\mathrm{cs}(\mathrm{false}))\,Y =\allowbreak{} -Y_K(\mathrm{false}) =\allowbreak{} c_{\mathrm{odd}}(Y_K(\mathrm{false}))$. When $\mathrm{cs}(\mathrm{false}) \neq 0$, trichotomy forces either $\mathrm{cs}(\mathrm{false}) > 0$ ($\operatorname{sgn} = +1$, $Y_K(\mathrm{false}) = Y$) or $\mathrm{cs}(\mathrm{false}) < 0$ ($\operatorname{sgn} = -1$, $Y_K(\mathrm{false}) = -Y$).
+
+\emph{Item 3.} Combining $\mathrm{cs}(\mathrm{true}) =\allowbreak{} -\mathrm{cs}(\mathrm{false})$ with $\mathrm{cs}(\mathrm{true}) =\allowbreak{} \mathrm{cs}(\mathrm{false})$ gives $\mathrm{cs}(\mathrm{false}) +\allowbreak{} \mathrm{cs}(\mathrm{false}) =\allowbreak{} 0$. In a linearly ordered abelian group, $a > 0 \implies a + a > 0$ and $a < 0 \implies a + a < 0$, so $\mathrm{cs}(\mathrm{false}) = 0$ and hence $Y_K(\mathrm{false}) = 0 \cdot Y = 0$.
+\end{proof}
+
+\begin{proposition}[{Witt glue of (ℤ/3) × (ℤ/2) × (ℤ/30) has order two and is sign-blind}]
+  \label{prop:pointed-witt-glue-sign-blindness}
+  \blockannot[drafted]{prop:pointed-witt-glue-sign-blindness}{QOU.StandardModel.HyperchargeWitt.hypercharge_glue_witt_class}{meqou-geometry-and-mass/brings-surface/pointed-witt-glue-sign-blindness.md}
+  \uses{prop:levi-grading-sign-is-bring-orientation, meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign}
+\emph{On the finite abelian group $G =\allowbreak{} (\mathbb{Z}/3) \times (\mathbb{Z}/2) \times (\mathbb{Z}/30)$, define for each parameter $\ell \in \mathbb{Z}/60$ the quadratic form $q_\ell(a, b, n) =\allowbreak{} 20 a^2 +\allowbreak{} 15 b^2 +\allowbreak{} \ell n^2 \in \mathbb{Z}/60$ (representing $(a^2/3) +\allowbreak{} (b^2/4) +\allowbreak{} (\ell n^2/60) \in \mathbb{Q}/\mathbb{Z}$, \cite{dgno2010, etingof-gelaki-nikshych-ostrik2015-tensor-categories}) with associated bilinear form $b_{q_\ell}(x, y) =\allowbreak{} q_\ell(x +\allowbreak{} y) -\allowbreak{} q_\ell(x) -\allowbreak{} q_\ell(y)$, and for each $n \in \mathbb{Z}/30$ let $H_n =\allowbreak{} \{j \cdot (1, 1, n) : j \in \mathrm{Fin}\,6\} \subset G$ be the diagonal cyclic \textbf{Witt glue} subgroup. Then:}
+
+\begin{enumerate}
+  \item \emph{For every $n \in \mathbb{Z}/30$, the map $j \mapsto j \cdot (1, 1, n)$ on $\mathrm{Fin}\,6$ is injective ($\vert H_n\vert  = 6$). For any unit $\ell \in (\mathbb{Z}/60)^\times$, $H_n$ is $q_\ell$-isotropic ($q_\ell\vert _{H_n} = 0$) for some $n \in \mathbb{Z}/30$ if and only if $\ell \equiv 1 \pmod{12}$, and whenever $\ell \equiv 1 \pmod{12}$, $H_n$ is $q_\ell$-isotropic if and only if $n = \pm 5$ in $\mathbb{Z}/30$.}
+  \item \emph{At $\ell = 1$ and $n = 5$, the $b_{q_1}$-orthogonal complement $H_5^\perp \subset G$ has cardinality $30$ and consists of the elements $k \cdot (0, 0, 12) +\allowbreak{} j \cdot (1, 1, 5)$ ($k \in \mathrm{Fin}\,5$, $j \in \mathrm{Fin}\,6$), on which $q_1$ evaluates independently of $j$ to $12\,q_{(5)}(k) \in \mathbb{Z}/60$ where $q_{(5)}(k) = 2 k^2 \in \mathbb{Z}/5$. The condensed five-element metric group $(\mathbb{Z}/5, q_{(5)})$ is non-degenerate ($b_{q_{(5)}}(k, \cdot) =\allowbreak{} 0 \implies k =\allowbreak{} 0$) and anisotropic ($q_{(5)}(k) = 0 \implies k = 0$), whereas its orthogonal double $(\mathbb{Z}/5 \times \mathbb{Z}/5, q_{(5)} \oplus\allowbreak{} q_{(5)})$ admits the injective order-$5$ isotropic Lagrangian $k \mapsto k \cdot (1, 2)$, so $[(\mathbb{Z}/5, q_{(5)})]$ has order exactly two in the pointed Witt group.}
+  \item \emph{The third-factor sign flip $\nu(a, b, n) = (a, b, -n)$ is an additive involution on $G$ that preserves $q_\ell$ and $b_{q_\ell}$ for every $\ell \in \mathbb{Z}/60$. Both $\nu$ and braiding reversal $q_\ell \mapsto -q_\ell$ preserve isotropy of every family in $G$, and in particular $H_{-n}$ is $q_\ell$-isotropic if and only if $H_n$ is.}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} The $\mathbb{Z}/6$ Witt glue fixes the abelian level $\ell \equiv 1 \pmod{12}$ and fixes $n = \pm 5$ in $\mathbb{Z}/30$: under the normalisation $n = 30\,y_1$ for a rational $(3, 2)$ bundle charge $y_1$, this determines $y_1 \equiv \pm 1/6 \pmod{1}$ only modulo $1$ (so $\pm 5/6$ also passes). A pointed Witt class can distinguish the two braiding orientations only if its order exceeds two, whereas the condensed class $(\mathbb{Z}/5, 2k^2/5)$ has order two ($-[\mathcal{C}] = [\mathcal{C}]$) and $\nu \colon n \mapsto -n$ is an isometry of $q_\ell$. Thus no pointed metric-group condition (isotropy, Lagrangians, condensed quotient $H^\perp / H$, or Witt class) fixes the global sign of \hyperref[prop:levi-grading-sign-is-bring-orientation]{the Levi-grading orientation proposition}, joining unit-tangent-lift blindness among the structural exclusions. Level one on the $\mathbb{Z}/3$ and $\mathbb{Z}/2$ factors and the normalisation $n = 30\,y_1$ are named choices; polynomial cubic balance identities are distinct from pointed Witt classes and are not replaced here.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Witt glue of (ℤ/3) × (ℤ/2) × (ℤ/30) has order two and is sign-blind}]
+  \label{prf:pointed-witt-glue-sign-blindness}
+  \blockannot[drafted]{prf:pointed-witt-glue-sign-blindness}{QOU.StandardModel.HyperchargeWitt.hypercharge_glue_witt_class}{meqou-geometry-and-mass/brings-surface/pointed-witt-glue-sign-blindness-proof.md}
+  \uses{prop:pointed-witt-glue-sign-blindness}
+\emph{Item 1.} Projecting $j \cdot (1, 1, n)$ to $(\mathbb{Z}/3) \times (\mathbb{Z}/2) \cong\allowbreak{} \mathbb{Z}/6$ already has order $6$, so $j \mapsto j \cdot (1, 1, n)$ is injective on $\mathrm{Fin}\,6$. On the generator $(1, 1, n)$, $q_\ell(1, 1, n) =\allowbreak{} 20 +\allowbreak{} 15 +\allowbreak{} \ell n^2 =\allowbreak{} 35 +\allowbreak{} \ell n^2 \in \mathbb{Z}/60$, so $q_\ell(j \cdot (1, 1, n)) =\allowbreak{} j^2 (35 +\allowbreak{} \ell n^2) \equiv\allowbreak{} 0 \pmod{60}$ for all $j$ holds if and only if $\ell n^2 \equiv 25 \pmod{60}$. Among units $\ell \in (\mathbb{Z}/60)^\times =\allowbreak{} \{1, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 49, 53, 59\}$, $\ell n^2 \equiv 25 \pmod{60}$ forces $5 \mid n$, so $n \in \{0, \pm 5, \pm 10, 15\}$ in $\mathbb{Z}/30$; among these only $n = \pm 5$ ($n^2 = 25$) satisfies $\gcd(n^2, 12) = 1$, and $25 \ell \equiv 25 \pmod{60}$ holds if and only if $\ell \equiv 1 \pmod{12}$, i.e., $\ell \in \{1, 13, 37, 49\}$.
+
+\emph{Item 2.} At $\ell = 1$ and $n = 5$, enumerating the $180$ elements of $G$ confirms $\vert H_5^\perp\vert  = 30$ and $H_5^\perp =\allowbreak{} \{k \cdot (0, 0, 12) +\allowbreak{} j \cdot (1, 1, 5) : 0 \le\allowbreak{} k <\allowbreak{} 5,\; 0 \le\allowbreak{} j <\allowbreak{} 6\}$. Because $H_5$ is isotropic and orthogonal to $H_5^\perp$, $q_1(k \cdot (0, 0, 12) +\allowbreak{} j \cdot (1, 1, 5)) =\allowbreak{} q_1(k \cdot (0, 0, 12)) =\allowbreak{} 144 k^2 \equiv\allowbreak{} 24 k^2 =\allowbreak{} 12\,(2 k^2 \bmod 5) \pmod{60}$. On $\mathbb{Z}/5$, $q_{(5)}(k) = 2k^2$ has bilinear form $b_{q_{(5)}}(k, l) = 4kl$, which is non-degenerate since $4 \in (\mathbb{Z}/5)^\times$, and $2k^2 \equiv\allowbreak{} 0 \pmod 5 \implies k =\allowbreak{} 0$. On $(\mathbb{Z}/5)^2$, $q_{(5)}(k) +\allowbreak{} q_{(5)}(2k) =\allowbreak{} 2k^2 +\allowbreak{} 8k^2 =\allowbreak{} 10k^2 \equiv\allowbreak{} 0 \pmod 5$, and $k \mapsto k \cdot (1, 2)$ is injective of order $5 = \sqrt{25}$, forming a Lagrangian.
+
+\emph{Item 3.} Additivity and $\nu(\nu(x)) = x$ are immediate from $-(x + y) = -x - y$ and $-(-n) = n$. Since $(-n)^2 \equiv n^2 \pmod{60}$ for every $n \in \mathbb{Z}/30$, $q_\ell(\nu(x)) = q_\ell(x)$ and $b_{q_\ell}(\nu(x), \nu(y)) =\allowbreak{} b_{q_\ell}(x, y)$. Therefore $q_\ell(\nu(h_i)) =\allowbreak{} 0 \iff q_\ell(h_i) =\allowbreak{} 0$ and $-q_\ell(h_i) =\allowbreak{} 0 \iff q_\ell(h_i) =\allowbreak{} 0$; since $\nu(j \cdot (1, 1, n)) =\allowbreak{} j \cdot (1, 1, -n)$, $H_{-n}$ is $q_\ell$-isotropic if and only if $H_n$ is.
+\end{proof}
+
+\begin{proposition}[{Witt glue aligns the orientations of its three factors}]
+  \label{prop:pointed-witt-glue-aligns-orientations}
+  \blockannot[drafted]{prop:pointed-witt-glue-aligns-orientations}{QOU.StandardModel.HyperchargeWitt.glue_orientations_iff}{meqou-geometry-and-mass/brings-surface/pointed-witt-glue-aligns-orientations.md}
+  \uses{prop:pointed-witt-glue-sign-blindness, prop:levi-grading-sign-is-bring-orientation}
+\emph{In the pointed metric-group setting of \hyperref[prop:pointed-witt-glue-sign-blindness]{the Witt-glue sign-blindness proposition} on $G =\allowbreak{} (\mathbb{Z}/3) \times (\mathbb{Z}/2) \times (\mathbb{Z}/30)$, assign independent orientation signs $\varepsilon_3, \varepsilon_2, \varepsilon_1 \in \{+\allowbreak{}1, -1\}$ to the three factors via}
+\[
+  q_{\varepsilon_3, \varepsilon_2, \varepsilon_1}(a, b, n)
+  \;=\;
+  20\,\varepsilon_3 a^2 + 15\,\varepsilon_2 b^2 + \varepsilon_1 n^2 \;\in\; \mathbb{Z}/60.
+\]
+
+\emph{Then the diagonal cyclic subgroup $H_n =\allowbreak{} \{j \cdot (1, 1, n) : j \in \mathrm{Fin}\,6\}$ is isotropic for $q_{\varepsilon_3, \varepsilon_2, \varepsilon_1}$ if and only if}
+\[
+  \varepsilon_3 = \varepsilon_2 = \varepsilon_1
+  \qquad\text{and}\qquad
+  n = \pm 5 \;\text{in}\; \mathbb{Z}/30.
+\]
+
+\begin{quote}
+\textbf{Scope.} In contrast to the order-two condensed quotient $(\mathbb{Z}/5, 2k^2/5)$, the first two factors $(\mathbb{Z}/3, 20a^2/60)$ and $(\mathbb{Z}/2, 15b^2/60)$ have Witt classes of order greater than two (their orthogonal doubles $20(a^2 + b^2) \equiv 0 \pmod{60}$ on $(\mathbb{Z}/3)^2$ and $15(a^2 + b^2) \equiv 0 \pmod{60}$ on $(\mathbb{Z}/2)^2$ admit no nonzero isotropic element and hence no Lagrangian). The $\mathbb{Z}/6$ Witt glue uses those higher-order classes to fix the two relative orientation bits ($\varepsilon_3 =\allowbreak{} \varepsilon_2 =\allowbreak{} \varepsilon_1$), while reversing all three orientations simultaneously (matching global orientation reversal $c$ on Bring's surface in \hyperref[prop:levi-grading-sign-is-bring-orientation]{the Levi-grading orientation proposition}, which sends the order-two condensed class to its negative, equal to itself) and flipping the third-factor sign $n \mapsto -n$ both preserve the glue. Thus one global orientation bit and the sign of the Levi grading stay open.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Witt glue aligns the orientations of its three factors}]
+  \label{prf:pointed-witt-glue-aligns-orientations}
+  \blockannot[drafted]{prf:pointed-witt-glue-aligns-orientations}{QOU.StandardModel.HyperchargeWitt.glue_orientations_iff}{meqou-geometry-and-mass/brings-surface/pointed-witt-glue-aligns-orientations-proof.md}
+  \uses{prop:pointed-witt-glue-aligns-orientations}
+Isotropy of $H_n$ requires $q_{\varepsilon_3, \varepsilon_2, \varepsilon_1}(1, 1, n) =\allowbreak{} 20\,\varepsilon_3 +\allowbreak{} 15\,\varepsilon_2 +\allowbreak{} \varepsilon_1 n^2 \equiv\allowbreak{} 0 \pmod{60}$. Modulo $5$ this forces $\varepsilon_1 n^2 \equiv 0 \pmod 5$, so $5 \mid n$ and $n^2 \pmod{60} \in \{0, 25, 40\}$. Modulo $4$ one has $20\,\varepsilon_3 \equiv 0$ and $15\,\varepsilon_2 \equiv\allowbreak{} -\varepsilon_2 \pmod 4$, so $-\varepsilon_2 +\allowbreak{} \varepsilon_1 n^2 \equiv\allowbreak{} 0 \pmod 4$, which excludes $n^2 \equiv 0, 40 \pmod{60}$ (both $0 \bmod 4$, whereas $\varepsilon_2 =\allowbreak{} \pm 1 \not\equiv\allowbreak{} 0 \bmod 4$) and forces $n^2 \equiv 25 \pmod{60}$ ($n = \pm 5$ in $\mathbb{Z}/30$) together with $\varepsilon_1 \equiv\allowbreak{} \varepsilon_2 \pmod 4$, hence $\varepsilon_1 = \varepsilon_2$. Modulo $3$ one has $15\,\varepsilon_2 \equiv 0$, $20\,\varepsilon_3 \equiv\allowbreak{} -\varepsilon_3$, and $25\,\varepsilon_1 \equiv\allowbreak{} \varepsilon_1 \pmod 3$, giving $-\varepsilon_3 +\allowbreak{} \varepsilon_1 \equiv\allowbreak{} 0 \pmod 3$ and hence $\varepsilon_3 = \varepsilon_1$. Conversely, when $\varepsilon_3 =\allowbreak{} \varepsilon_2 =\allowbreak{} \varepsilon_1 =\allowbreak{} \varepsilon$ and $n = \pm 5$, every element $j \cdot (1, 1, \pm 5) \in H_{\pm 5}$ satisfies $q_{\varepsilon, \varepsilon, \varepsilon}(j \cdot (1, 1, \pm 5)) =\allowbreak{} \varepsilon j^2 (20 +\allowbreak{} 15 +\allowbreak{} 25) =\allowbreak{} 60\,\varepsilon j^2 \equiv\allowbreak{} 0 \pmod{60}$.
+\end{proof}
+
+\begin{proposition}[{Flat non-abelian Stokes holonomy on Bring's surface gives the period pairing}]
+  \label{prop:flat-nonabelian-stokes-on-bring}
+  \blockannot[drafted]{prop:flat-nonabelian-stokes-on-bring}{QOU.StandardModel.BringStokesArea.stokes_area_on_bring}{meqou-geometry-and-mass/brings-surface/flat-nonabelian-stokes-on-bring.md}
+  \uses{thm:shaped-tetrahedra-qsc-and-nonabelian-stokes}
+\emph{Let $R$ be a commutative ring and let $U_3(R)$ be the unipotent group of \hyperref[thm:shaped-tetrahedra-qsc-and-nonabelian-stokes]{the shaped-tetrahedra and non-abelian Stokes theorem}, with product $(x, y, w)(x', y', w') =\allowbreak{} (x +\allowbreak{} x',\, y +\allowbreak{} y',\, w +\allowbreak{} w' +\allowbreak{} x y')$ and central subgroup $E_{13}(w) = (0, 0, w)$. Orient each edge (from smaller to larger vertex on a simplex, and with the canonical edge orientation on the $\{5, 4\}$ Bring map). For edge $1$-cochains $a, b$ valued in $R$, assign $e(a, b) = (a, b, 0) \in U_3(R)$ along an edge's orientation and $e(a, b)^{-1} = (-a, -b, a b)$ against it. Call an edge $1$-cochain \textbf{flat} (closed) if its signed sum around every face vanishes. Then:}
+
+\begin{enumerate}
+  \item \emph{\textbf{One triangle.}} \emph{For any $a_{01}, a_{12}, b_{01}, b_{12} \in R$ (so a flat triangle $012$ has $a_{02} = a_{01} + a_{12}$ and $b_{02} = b_{01} + b_{12}$), the triangular boundary holonomy is central and equals the cup product:}
+\[
+  e(a_{01}, b_{01})\,e(a_{12}, b_{12})\,e(a_{01} + a_{12}, b_{01} + b_{12})^{-1} \;=\; E_{13}(a_{01} b_{12}).
+\]
+  \item \emph{\textbf{One tetrahedron.}} \emph{For any $a_{01}, a_{12}, b_{12}, b_{23} \in R$, the four-face tetrahedral boundary identity $f_{012}\,f_{023} =\allowbreak{} f_{123}^{(0)}\,f_{013}$ reduces for flat cochains ($a_{02} = a_{01} + a_{12}$, $b_{13} = b_{12} + b_{23}$) to the cup-product $2$-cocycle law:}
+\[
+  E_{13}(a_{01} b_{12})\,E_{13}\bigl((a_{01} + a_{12}) b_{23}\bigr)
+  \;=\;
+  E_{13}(a_{12} b_{23})\,E_{13}\bigl(a_{01}(b_{12} + b_{23})\bigr).
+\]
+  \item \emph{\textbf{Bring's surface.}} \emph{Let $a, b \colon \mathrm{Fin}\,60 \to R$ be flat across all $24$ pentagonal faces of the regular map $\{5, 4\}$ on Bring's surface. Then the holonomy $F_f$ around each pentagon $f \in \mathrm{Fin}\,24$ lies in the centre, $F_f = E_{13}(w_f)$, and their central weights sum to the symplectic period pairing across the four handle loop pairs $(A_j, B_j)$ ($j \in \mathrm{Fin}\,4$) \cite{yekutieli2015}:}
+\[
+  \sum_{f=1}^{24} w_f
+  \;=\;
+  \sum_{j=1}^{4} \Bigl( \oint_{A_j} a \oint_{B_j} b - \oint_{B_j} a \oint_{A_j} b \Bigr),
+\]
+\emph{where $\oint_\gamma$ denotes the signed sum of an edge $1$-cochain along the oriented edge loop $\gamma$.}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} When $R = \mathbb{R}$ and $b$ comes from the Hodge dual of the complex conjugate of a closed differential $a$, the symplectic period pairing equals the Dirichlet area signed by the orientation of Bring's surface. This proposition locates that pairing in the central entry of the flat $U_3(R)$ cellular holonomy; whether any model coupling is read from it is a separate hypothesis not assumed here, and no empirical value enters.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof: Flat non-abelian Stokes holonomy on Bring's surface gives the period pairing}]
+  \label{prf:flat-nonabelian-stokes-on-bring}
+  \blockannot[drafted]{prf:flat-nonabelian-stokes-on-bring}{}{meqou-geometry-and-mass/brings-surface/flat-nonabelian-stokes-on-bring-proof.md}
+  \uses{prop:flat-nonabelian-stokes-on-bring, thm:shaped-tetrahedra-qsc-and-nonabelian-stokes}
+\emph{Item 1.} Multiplying the first two edges gives $e(a_{01}, b_{01})\,e(a_{12}, b_{12}) =\allowbreak{} (a_{01} +\allowbreak{} a_{12},\, b_{01} +\allowbreak{} b_{12},\, a_{01} b_{12})$. Multiplying on the right by $e(a_{01} +\allowbreak{} a_{12}, b_{01} +\allowbreak{} b_{12})^{-1} =\allowbreak{} (-(a_{01} +\allowbreak{} a_{12}),\, -\allowbreak{}(b_{01} +\allowbreak{} b_{12}),\, (a_{01} +\allowbreak{} a_{12})(b_{01} +\allowbreak{} b_{12}))$ cancels the first two coordinates and leaves $(a_{01} b_{12}) +\allowbreak{} (a_{01} +\allowbreak{} a_{12})(b_{01} +\allowbreak{} b_{12}) -\allowbreak{} (a_{01} +\allowbreak{} a_{12})(b_{01} +\allowbreak{} b_{12}) =\allowbreak{} a_{01} b_{12}$ in the central entry.
+
+\emph{Item 2.} Elements of the centre $E_{13}(R)$ commute with all of $U_3(R)$ and satisfy $E_{13}(u)\,E_{13}(v) =\allowbreak{} E_{13}(u +\allowbreak{} v)$, so base-point transport changes nothing and both sides expand in $R$ to $E_{13}(a_{01} b_{12} +\allowbreak{} a_{01} b_{23} +\allowbreak{} a_{12} b_{23})$.
+
+\emph{Item 3.} Under multiplication in $U_3(R)$, the first two coordinates $(x, y)$ are additive, so along any oriented edge word $\gamma$ the holonomy has $(x, y) =\allowbreak{} (\oint_\gamma a, \oint_\gamma b)$. Because $a$ and $b$ are flat on every pentagon $f$, $(\oint_{\partial f} a, \oint_{\partial f} b) =\allowbreak{} (0, 0)$, so $F_f = E_{13}(w_f)$ is central.
+
+By the cellular non-abelian Stokes identity on the $\{5, 4\}$ Bring map (\texttt{bring\_\allowbreak{}yekutieli\_\allowbreak{}nonabelian\_\allowbreak{}stokes}, \cite{yekutieli2015}), the ordered product of the $24$ whiskered kite-face loops from the base point equals the product $\prod_{j=1}^4 [H(A_j), H(B_j)]$ of the holonomy commutators along the four handle pairs $(A_j, B_j)$. Conjugating a central element $E_{13}(w_f)$ by its whisker leaves $E_{13}(w_f)$ unchanged, and the $24$ kites biject onto the $24$ pentagonal faces (\texttt{kite\allowbreak{}Face\_\allowbreak{}bijective}), so the central entry of the face product is $\sum_{f=1}^{24} w_f$. On the handle side, the commutator of $u = (x, y, w)$ and $v = (x', y', w')$ in $U_3(R)$ is central and equals $[u, v] = E_{13}(x y' - x' y)$; substituting $(x, y) =\allowbreak{} (\oint_{A_j} a, \oint_{A_j} b)$ and $(x', y') =\allowbreak{} (\oint_{B_j} a, \oint_{B_j} b)$ and summing over $j = 1, \dots, 4$ yields the period pairing.
 \end{proof}
  \clearpage
 \chapter{The Mass Endomorphism}
@@ -26106,13 +26692,13 @@ all other $k \in \{3,4,6,7,8,9,10\}$ & clean & clean \\
   \caption{Geometric action of the bar involution across structural layers}
   \label{tbl:bar-involution-table7-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.399\linewidth}>{\raggedright\arraybackslash}p{0.545\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.472\linewidth}>{\raggedright\arraybackslash}p{0.472\linewidth}}
 \toprule
 Level & Bar action \\
 \midrule
 \textbf{Knot diagram} & Mirror reflection (over- $\leftrightarrow$ under-crossing swap) \\
 \textbf{\refterm{color-tube-fibers}{Color tube}} & Orientation reversal of winding around the chromaticity axis \\
-\textbf{Exceptional divisor (Bring blowup)} & Orientation reversal of ED components \\
+\textbf{Exceptional divisor (blow-up of the colour cubic's plane)} & Orientation reversal of ED components \\
 \textbf{Contact 3-manifold} & $\alpha \to -\alpha$, $R \to -R$ (Reeb flow reversal) \\
 \textbf{Wilson loop} & $W(\gamma) \to W(\bar\gamma)$ (path reversal) \\
 \bottomrule
@@ -29496,6 +30082,11 @@ Robert Cardona, Eva Miranda, Daniel Peralta-Salas, and Francisco Presas.
 \newblock {\em Proceedings of the National Academy of Sciences},
   118(19):e2026818118, 2021.
 
+\bibitem{carpi-gaudio-giorgetti-hillier2023}
+Sebastiano Carpi, Tiziano Gaudio, Luca Giorgetti, and Robin Hillier.
+\newblock {Haploid algebras in C*-tensor categories and the Schellekens list}.
+\newblock {\em Communications in Mathematical Physics}, 402(1):169--212, 2023.
+
 \bibitem{cartan1956}
 Henri Cartan and Samuel Eilenberg.
 \newblock {\em {Homological Algebra}}.
@@ -29656,6 +30247,11 @@ V.~G. Drinfeld.
 \newblock {Quasi-Hopf algebras}.
 \newblock {\em Leningrad Mathematical Journal}, 1(6):1419--1457, 1990.
 
+\bibitem{dgno2010}
+Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych, and Victor Ostrik.
+\newblock {On braided fusion categories I}.
+\newblock {\em Selecta Mathematica (New Series)}, 16(1):1--119, 2010.
+
 \bibitem{dubois-kashaev2007}
 J{\'{e}}r{\^{o}}me Dubois and Rinat Kashaev.
 \newblock {On the asymptotic expansion of the colored Jones polynomial for
@@ -29701,6 +30297,12 @@ Philip Ehrlich.
 \newblock {The absolute arithmetic continuum and the unification of all numbers
   great and small}.
 \newblock {\em Bulletin of Symbolic Logic}, 18(1):1--45, 2012.
+
+\bibitem{etingof-gelaki-nikshych-ostrik2015-tensor-categories}
+Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, and Victor Ostrik.
+\newblock {\em {Tensor categories}}.
+\newblock Number 205 in Mathematical Surveys and Monographs. American
+  Mathematical Society, 2015.
 
 \bibitem{faddeev1995}
 L.~D. Faddeev.
@@ -29937,6 +30539,11 @@ Murray Gerstenhaber.
 Joel Giedt.
 \newblock {Power-counting theorem for staggered fermions}.
 \newblock {\em Nuclear Physics B}, 782(1-2):134--158, 2007.
+
+\bibitem{giorgetti-yuan-zhao2024}
+Luca Giorgetti, Wei Yuan, and XuRui Zhao.
+\newblock {Separable algebras in multitensor C*-categories are unitarizable}.
+\newblock {\em AIMS Mathematics}, 2024.
 
 \bibitem{glimm1981}
 James Glimm and Arthur Jaffe.
@@ -30383,6 +30990,13 @@ Stephen Lichtenbaum and Michael Schlessinger.
 \newblock {\em Transactions of the American Mathematical Society},
   128(1):41--70, 1967.
 
+\bibitem{loday1976}
+Jean-Louis Loday.
+\newblock {$K$-th{\'{e}}orie alg{\'{e}}brique et repr{\'{e}}sentations de
+  groupes}.
+\newblock {\em Annales scientifiques de l'{\'{E}}cole Normale Sup{\'{e}}rieure
+  (4)}, 9(3):309--377, 1976.
+
 \bibitem{loday-1998}
 Jean-Louis Loday.
 \newblock {\em {Cyclic Homology}}, volume 301 of {\em Grundlehren der
@@ -30577,6 +31191,12 @@ Sergey Neshveyev and Lars Tuset.
 \newblock {\em International Mathematics Research Notices},
   2012(15):3498--3508, 2012.
 
+\bibitem{neshveyev-tuset2014-cqg}
+Sergey Neshveyev and Lars Tuset.
+\newblock {\em {Compact quantum groups and their representation categories}},
+  volume~20 of {\em Cours Sp{\'{e}}cialis{\'{e}}s}.
+\newblock Soci{\'{e}}t{\'{e}} Math{\'{e}}matique de France, 2013.
+
 \bibitem{nesterenko1996}
 Yuri~V. Nesterenko.
 \newblock {Modular functions and transcendence questions}.
@@ -30641,6 +31261,16 @@ Rosa~C. Orellana.
 \newblock {Weights of Markov traces on Hecke algebras}.
 \newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
   508:157--178, 1999.
+
+\bibitem{osterwalder1973}
+Konrad Osterwalder and Robert Schrader.
+\newblock {Axioms for Euclidean Green's functions}.
+\newblock {\em Communications in Mathematical Physics}, 31(2):83--112, 1973.
+
+\bibitem{osterwalder1975}
+Konrad Osterwalder and Robert Schrader.
+\newblock {Axioms for Euclidean Green's functions. II}.
+\newblock {\em Communications in Mathematical Physics}, 42(3):281--305, 1975.
 
 \bibitem{paris-rolfsen2000}
 Luis Paris and Dale Rolfsen.
@@ -31023,6 +31653,12 @@ Stanis{\l}aw~Lech Woronowicz.
 \newblock {\em Publications of the Research Institute for Mathematical
   Sciences}, 23(1):117--181, 1987.
 
+\bibitem{woronowicz1988}
+Stanis{\l}aw~Lech Woronowicz.
+\newblock {Tannaka-Kre{\u{\i}}n duality for compact matrix pseudogroups.
+  Twisted SU(N) groups}.
+\newblock {\em Inventiones Mathematicae}, 93(1):35--76, 1988.
+
 \bibitem{woronowicz1989}
 Stanis{\l}aw~Lech Woronowicz.
 \newblock {Differential calculus on compact matrix pseudogroups (quantum
@@ -31068,7 +31704,7 @@ Alexei~S. Zhedanov.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (54 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (55 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:algebraic-quantum-volume]{Algebraic quantum volume $\mathrm{Vol}_q(K)$}\dotfill\ref{def:algebraic-quantum-volume}, p.\,\pageref{def:algebraic-quantum-volume}\,\folioleanhref{AlgebraicQuantumVolume}{$\forall$}\par
@@ -31130,6 +31766,7 @@ Every definition in the text, alphabetically (54 entries). Each term links to it
 \hangindent=1em\hyperref[def:quaternionic-spectral-resolvents]{Quaternionic spectral resolvents}\dotfill\ref{def:quaternionic-spectral-resolvents}, p.\,\pageref{def:quaternionic-spectral-resolvents}\,\folioleanhref{QOU.QuaternionicSpectralResolvents}{$\forall$}\par
 \par\medskip{\bfseries R}\par\nopagebreak
 \hangindent=1em\hyperref[def:reeb-residue]{Reeb step on forms, the Reeb residue and observer traces}\dotfill\ref{def:reeb-residue}, p.\,\pageref{def:reeb-residue}\,\folioleanhref{MathlibExt.ReebResidue.res}{$\forall$}\par
+\hangindent=1em\hyperref[def:reeb-reflection-positivity]{Reflection positivity for an algebra with an ordered-ring flow}\dotfill\ref{def:reeb-reflection-positivity}, p.\,\pageref{def:reeb-reflection-positivity}\,\folioleanhref{QOU.Core.ThermalReflectionPositivity.ReflectedFlow.ReflectionPositive}{$\forall$}\par
 \par\medskip{\bfseries S}\par\nopagebreak
 \hangindent=1em\hyperref[def:skein-resolution-obstruction]{Skein resolution obstruction $\kappa_c^{\mathrm{comp}}(L, q)$}\dotfill\ref{def:skein-resolution-obstruction}, p.\,\pageref{def:skein-resolution-obstruction}\,\folioleanhref{QOU.SkeinResolutionObstruction}{$\forall$}\par
 \hangindent=1em\hyperref[def:information-theoretic-time]{Step Count (Information-Theoretic Time)}\dotfill\ref{def:information-theoretic-time}, p.\,\pageref{def:information-theoretic-time}\,\folioleanhref{QOU.informationTheoreticTime}{$\forall$}\par
