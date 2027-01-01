@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T18:46:50.365445+00:00",
-  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:02:44.127058+00:00",
+  "commitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "assertions": [
     {
       "name": "cs_core_plus_coulomb_beats_production_on_every_mirror_pair",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 12,
   "computation": "coulomb-mirror-killswitch-probe",
   "scriptFile": "coulomb_mirror_killswitch_probe.py",
-  "scriptHash": "abdeb35a6f2b",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "a18b907a1a15",
+  "scriptCommitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
