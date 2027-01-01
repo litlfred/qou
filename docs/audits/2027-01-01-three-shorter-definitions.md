@@ -2,7 +2,7 @@
 
 1 January 2027. Approved by the owner by card on the same day, together with the five deletions at the end of this page. The definitions of the photon, the Standard Model and the fundamental strand each keep their term, setting, conditions and notation. Consequences and explanations move to a remark right after it, word for word except for short linking words. The mathematics does not change, and every label and defined term stays where it was. Links are shown as plain text here.
 
-**Added after the approval.** Main gained one clause in the fundamental strand definition on the same day ("under any strong monoidal fibre functor $\tau$, every monoidal gauge automorphism preserves $\tau(\epsilon)$ automatically by naturality"). It is a consequence, so it is in the remark, word for word; the "before" text below does not show it.
+**Added after the approval.** Main gained one clause in the fundamental strand definition on the same day ("under any strong monoidal fibre functor $\tau$, every monoidal gauge automorphism preserves $\tau(\epsilon)$ automatically by naturality"). It is a consequence, so it is in the remark, word for word; the "before" text below does not show it. An independent reader found that two clauses moved to the remark are part of the conditions: how N1 is read when the kernel does not exist as an object, and that the vacuum algebra needs its cokernels to exist. Both are back in the definition.
 
 **Left out, not moved.** One sentence of the fundamental strand page: "adjoining a fundamental strand of degree $k \ge 2$ to a bare quantum observable universe (axioms W0 and W1 in the next chapter) is the exact threshold at which Tannaka--Krein reconstruction becomes non-trivial". No theorem states it; it is the claim the owner had deleted from `prop:tannaka-krein-reconstruction`.
 
@@ -130,7 +130,7 @@
 
 ## Fundamental strand
 
-### After: the definition (591 words, formulas counted)
+### After: the definition (641 words, formulas counted)
 
 > Let $Y$ be an object of an $R$-linear monoidal category with unit $\varnothing$. A **volume form of degree $k$** on $Y$, for $k \ge 2$, consists of
 > - an epimorphism $\pi \colon Y^{\otimes k} \twoheadrightarrow \Lambda^k Y$ onto the $k$-th exterior power together with an isomorphism $\Lambda^k Y \cong \varnothing$;
@@ -151,7 +151,7 @@
 > **Fundamental strands.** Let $(\mathbf{C}, A, \tau)$ be a model of a quantum universe over $R$, with $\tau_{\mathcal D} \colon \mathbf{C} \to \mathcal{D}_R$. An object $Y_{\mathrm f}$ of $\mathbf{C}$ with image $Y = \tau_{\mathcal D}(Y_{\mathrm f})$ is a **fundamental strand** of degree $k \ge 2$ if $Y$ carries a volume form of degree $k$ satisfying the following five axioms.
 >
 > - **N0** *(Continuum)* The vacuum states of $n$ copies of $Y$ grow polynomially in $n$: over every residue field of $R$, the dimension of the degree-$n$ component of each vacuum ring of $Y$ is bounded by a polynomial in $n$.
-> - **N1** *(No hidden symmetry)* The symmetry seen by $Y$ has no hidden charge: $Y$ has a dual $Y^*$, and $\mathrm{Ad}(Y) = \ker(\mathrm{ev}_Y \colon Y \otimes Y^* \to \varnothing)$ satisfies $\mathrm{Ad}(Y) \neq 0$ and $\mathrm{Hom}(\varnothing, \mathrm{Ad}(Y)) = 0$.
+> - **N1** *(No hidden symmetry)* The symmetry seen by $Y$ has no hidden charge: $Y$ has a dual $Y^*$, and $\mathrm{Ad}(Y) = \ker(\mathrm{ev}_Y \colon Y \otimes Y^* \to \varnothing)$ satisfies $\mathrm{Ad}(Y) \neq 0$ and $\mathrm{Hom}(\varnothing, \mathrm{Ad}(Y)) = 0$. Both clauses of N1 depend only on the morphism $\mathrm{ev}_Y$, so the kernel need not exist as an object: $\mathrm{ev}_Y$ is not a monomorphism, and any morphism $x \colon \varnothing \to Y \otimes Y^*$ with $\mathrm{ev}_Y \circ x = 0$ vanishes.
 > - **N2** *(One volume)* Every relation of $Y$, and every syzygy among its relations, is a partial derivative of the volume form: over every residue field of $R$, the chain of the volume form is exact.
 > - **W2** *(Antisymmetry)* One turn of $Y$ in time is a unit, $T_Y = s \cdot \mathrm{id}_Y$ with $s \in R^{\times}$, and every crossing of two neighbouring strands of $Y^{\otimes k}$ acts on $\pi$ by one scalar $c \in R$ with $(-c)^{k-1} s = 1$. For $k \ge 3$, $1 - c$ is also not a zero divisor.
 > - **W3** *(Chirality)* Carrying one strand once around another is not the identity: $\tau(\beta_{Y_{\mathrm f},Y_{\mathrm f}})^2 \neq \mathrm{id}$.
@@ -160,7 +160,7 @@
 > $$
 >   \mathrm{Vac}_k(V) = \operatorname{coker}\Big(\bigoplus_{i=0}^{k-2} V^{\otimes i} \otimes \eta \otimes V^{\otimes (k-2-i)} \colon \bigoplus_{i=0}^{k-2} V^{\otimes (k-2)} \longrightarrow V^{\otimes k}\Big)
 > $$
-> and multiplication induced by $V^{\otimes j} \otimes V^{\otimes k} = V^{\otimes (j+k)}$.
+> and multiplication induced by $V^{\otimes j} \otimes V^{\otimes k} = V^{\otimes (j+k)}$, in any additive completion in which these cokernels exist.
 
 ### After: the new remark
 
@@ -174,11 +174,11 @@
 >
 > **What W2 says.** In degree two, W2 reads $\pi \circ \beta_{Y,Y} = -s^{-1}\,\pi$. The volume form is counted together with W2, which prescribes how crossings act on it. Every degree $k \ge 2$ is permitted.
 >
-> **What N1 requires.** Both clauses of N1 depend only on the morphism $\mathrm{ev}_Y$, so the kernel need not exist as an object: $\mathrm{ev}_Y$ is not a monomorphism, and any morphism $x \colon \varnothing \to Y \otimes Y^*$ with $\mathrm{ev}_Y \circ x = 0$ vanishes. By duality, such a morphism $x$ corresponds to an endomorphism of $Y$ whose closed loop vanishes. Thus N1 states that an endomorphism of $Y$ with zero loop value is zero; it holds automatically whenever $Y$ has only scalar endomorphisms, its loop value is not a zero divisor, and $\mathrm{ev}_Y$ is not a monomorphism.
+> **What N1 requires.** By duality, a morphism $x \colon \varnothing \to Y \otimes Y^*$ with $\mathrm{ev}_Y \circ x = 0$ corresponds to an endomorphism of $Y$ whose closed loop vanishes. Thus N1 states that an endomorphism of $Y$ with zero loop value is zero; it holds automatically whenever $Y$ has only scalar endomorphisms, its loop value is not a zero divisor, and $\mathrm{ev}_Y$ is not a monomorphism.
 >
 > **What N0 and N2 require.** Many copies of a strand behave like functions on a space of finite dimension (N0), and the volume form accounts for the vacuum relations completely in finitely many syzygy steps (N2). On each residue fibre of $R$, a connected graded algebra with these properties is *Artin--Schelter regular*. Because the top term of the chain is the line of the volume form, the regular algebra and the volume form determine one another: a quadratic Koszul Gorenstein algebra of global dimension $k$ is precisely the algebra cut out by the length-two mixed partials of a multilinear form of degree $k$ (dubois-violette2007-multilinear).
 >
-> **The vacuum algebra.** The coform of a fundamental object $V$ also defines an algebra prior to transcription. So $\mathrm{Vac}(V)$ is the tensor algebra of $V$ modulo $\eta$ in any additive completion in which these cokernels exist. Its degree-zero component is the monoidal unit $\varnothing$, whose endomorphisms form the vacuum ring $\mathrm{End}(\varnothing)$. Any strong monoidal functor preserving these cokernels carries $\mathrm{Vac}(V)$ to $R\langle \tau(V)\rangle/(\tau(\eta))$, the first of the vacuum rings above.
+> **The vacuum algebra.** The coform of a fundamental object $V$ also defines an algebra prior to transcription. So $\mathrm{Vac}(V)$ is the tensor algebra of $V$ modulo $\eta$. Its degree-zero component is the monoidal unit $\varnothing$, whose endomorphisms form the vacuum ring $\mathrm{End}(\varnothing)$. Any strong monoidal functor preserving these cokernels carries $\mathrm{Vac}(V)$ to $R\langle \tau(V)\rangle/(\tau(\eta))$, the first of the vacuum rings above.
 
 ### Before (977 words)
 
@@ -244,15 +244,9 @@ After:
 
 > once a fundamental strand of degree $k \ge 2$ is adjoined, positive-definite unitarity emerges as a theorem rather than an axiom.
 
-### Emergence of SU(2) (`su2-emergence`)
+### Emergence of SU(2) (`su2-emergence`): not changed yet
 
-Before:
-
-> adjoining a fundamental strand of degree $k \ge 2$ (**N0--N2**, **W2--W3**) is the exact Tannakian non-triviality threshold: the full gauge symmetry is reconstructed
-
-After:
-
-> with a fundamental strand of degree $k \ge 2$ (**N0--N2**, **W2--W3**) the full gauge symmetry is reconstructed
+The independent reader found that this page and its Lean do not agree, for a reason older than this change: the page assumes that vacuum states grow polynomially (N0) over any commutative ring, and the Lean assumes a Noetherian vacuum algebra, hence a Noetherian ring. The sentence with the claim also says something about every degree $k$ that no theorem covers. So the deletion waits for a repair of the whole page.
 
 ### Notes on the axioms (`qou-axioms-notes`)
 
