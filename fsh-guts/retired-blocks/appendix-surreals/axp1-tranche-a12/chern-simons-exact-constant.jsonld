@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-chern-simons-exact-constant",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chern-simons-exact-constant",
+  "kind": "proposition",
+  "title": "The constant in Neumann's formula for a triangulation with ordered vertices",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-neumann-exact-constant",
+    "papers/meqou-annexes/blocks/thm-complex-volume-rogers"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-chern-simons-exact-constant"
+  ],
+  "cites": [
+    "references/neumann2004"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "ideal-tetrahedron",
+    "chern-simons",
+    "bloch-group"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact",
+  "text": "chern-simons-exact-constant.md",
+  "provenance": "authored"
+}

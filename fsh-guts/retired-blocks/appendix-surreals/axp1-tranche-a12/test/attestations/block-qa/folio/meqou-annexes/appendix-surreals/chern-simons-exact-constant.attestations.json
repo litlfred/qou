@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/chern-simons-exact-constant",
+    "path": "folio/meqou-annexes/appendix-surreals/chern-simons-exact-constant"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7b6cdc2ffb82",
+          "ts": "889dde859f51"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "b071751867cc1f6bd80a1d2e877a0a79f14c864c",
+        "evidence": "Statement compared with QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact: ordered vertices (VertexOrder), sign systems (Signs), parity of the integral solution and the constant c/3+e/2 agree with the hypotheses and conclusion."
+      },
+      {
+        "field_hash": {
+          "md": "a073f2a6296e",
+          "ts": "310bc0b715fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact and promoted Vol 1 prop:neumann-exact-constant."
+      }
+    ]
+  }
+}
