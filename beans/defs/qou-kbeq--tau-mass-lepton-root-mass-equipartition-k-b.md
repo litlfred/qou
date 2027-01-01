@@ -63,3 +63,7 @@ docs/audits/2026-12-26-operators-that-see-the-lepton-generation.md, Lean `QOU/Ma
 ### 2026-12-26: the volume rule route
 
 The muon's volume rule does not follow from the lepton classes (N5). Two words of the electron already have the muon's connector V, and a connector rule on classes sees only the exponent sum. The rule needs an extra choice of words. With the paper's words the same steps give m_tau/m_mu = 1.473, so this route does not give K-b. Branch `claude/project-thread-oa7gqf` at e20bfca847: `QOU/MassTheory/LeptonRuleOnClasses.lean`, `docs/audits/2026-12-26-muon-volume-rule-on-classes.md`. "K-b is derived or refuted" stays open.
+
+## 2027-01-01: claimed (thread "Explain the muon–proton 211 ppb gap")
+
+Claimed at the coordinator's request; the earlier thread is no longer active and no open PR names this bean. Result: not an open question inside the model. Given the electron and the muon, exactly one tau above the muon satisfies K-b and every other premise holds for all of them (already on main). New: K-b makes the largest root more than three times the sum of the other two, so the ring masses of the lepton words are not in equipartition for q > 1, q^2 <= 8. Lean `LeptonEquipartitionIsAChoice.lean` (local branch `claude/settle-lepton-equipartition`). Proposal: a proposition plus a definition. Page changes and the PR wait for the owner's card.
