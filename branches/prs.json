@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:03:25Z",
- "generatedBy": "preview-index.yml run 53079493379",
+ "generatedAt": "2027-01-01T03:06:44Z",
+ "generatedBy": "preview-index.yml run 53079576025",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,35 @@
   }
  },
  "prs": [
+  {
+   "number": 22377,
+   "title": "chore(witness): Wave 40 \u2014 drain 287 float64 hits & stamp 3 q0Anchors across 20 producers (20/20 bit-exact)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9873997f18559a0494861852b7c3216084366494",
+   "branch": "claude/stabilize-witness-q0-wave40-2027-01-01",
+   "updatedAt": "2027-01-01T03:05:56Z",
+   "createdAt": "2027-01-01T03:05:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22326,
+   "title": "positive-word pole order: lattice bound in Lean + proposed proposition (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e2ee779727706923ca191a37650603bb3b800b8c",
+   "branch": "claude/positive-word-pole-order-lattice-2026-12-31",
+   "updatedAt": "2027-01-01T03:03:25Z",
+   "createdAt": "2026-12-31T23:46:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22376,
    "title": "Audit: hypothesis classes cited on the accuracy page (survey, no changes)",
@@ -1083,18 +1112,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22326,
-   "title": "positive-word pole order: lattice bound in Lean + proposed proposition (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e2ee779727706923ca191a37650603bb3b800b8c",
-   "branch": "claude/positive-word-pole-order-lattice-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:49Z",
-   "createdAt": "2026-12-31T23:46:49Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22317,
