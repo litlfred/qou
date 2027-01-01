@@ -29,6 +29,9 @@
     "gonshor",
     "functor"
   ],
+  "defines": [
+    "sign-sequence-of-braid"
+  ],
   "leanRef": "qou:QOU.AppendixSurreals.signSequenceOfBraid",
   "text": "braid-hecke-sign-sequence.md",
   "provenance": "authored"

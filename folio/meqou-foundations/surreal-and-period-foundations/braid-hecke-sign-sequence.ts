@@ -2,6 +2,8 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:braid-hecke-sign-sequence",
+  renamedFrom: ["def:sign-sequence-of-braid"],
+  defines: ["sign-sequence-of-braid"],
   title: "Sign-sequence map $B_n \\to \\mathbf{No}$ via Hecke seminormal eigenspaces",
   lean: {
     ref: "qou:QOU.AppendixSurreals.signSequenceOfBraid",

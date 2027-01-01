@@ -17,6 +17,9 @@
     "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
     "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence"
   ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ordered-field-tarski-sign-depth"
+  ],
   "cites": [
     "references/conway1976",
     "references/gonshor1986",

@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence"
   ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-two-row-tableau-birthday-grading"
+  ],
   "tags": [
     "surreals",
     "birthday",

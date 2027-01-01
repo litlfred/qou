@@ -13,6 +13,9 @@
   "label": "prop:laurent-period-weight-grading",
   "kind": "proposition",
   "title": "Formal period-weight grading on $R[T, T^{-1}]$ and unit realisations $T \\mapsto \\pi$",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-laurent-period-weight-grading"
+  ],
   "cites": [
     "references/kontsevich-zagier2001"
   ],

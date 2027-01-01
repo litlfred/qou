@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-skein-two-q-adic-valuation"
   ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-q-affine-balanced-holonomy"
+  ],
   "tags": [
     "laurent-polynomial",
     "periodic-cycle",

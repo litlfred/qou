@@ -17,6 +17,9 @@
     "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy",
     "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift"
   ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-q-affine-bounded-window"
+  ],
   "tags": [
     "laurent-polynomial",
     "pigeonhole",

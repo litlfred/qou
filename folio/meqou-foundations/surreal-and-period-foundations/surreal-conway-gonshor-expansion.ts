@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:surreal-conway-gonshor-expansion",
+  renamedFrom: ["thm:conway-gonshor-sign-expansion"],
   title: "Conway--Gonshor sign expansions of the surreal numbers, birthdays, and dyadic rationals",
   lean: {
     ref: "qou:QOU.AppendixSurreals.conway_gonshor_sign_expansion",

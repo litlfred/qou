@@ -27,6 +27,9 @@
     "infinite-surreal",
     "regularisation"
   ],
+  "defines": [
+    "surreal-blowup-calculus"
+  ],
   "leanRef": "qou:QOU.AppendixSurreals.BlowupCalculus",
   "text": "surreal-named-blowup-calculus.md",
   "provenance": "authored"

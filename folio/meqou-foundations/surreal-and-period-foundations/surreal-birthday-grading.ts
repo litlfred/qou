@@ -2,6 +2,8 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:surreal-birthday-grading",
+  renamedFrom: ["def:birthday-grading"],
+  defines: ["birthday-grading"],
   title: "Birthday grading on a category linear over a birthday field",
   lean: {
     ref: "qou:QOU.AppendixSurreals.BirthdayGrading",

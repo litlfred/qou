@@ -1,4 +1,4 @@
-Equivalently, the [birthday](#def:birthday-grading) $b(x)$ is the length of the sign-sequence representation for $x$:
+Equivalently, the [birthday](#meqou-foundations:def:surreal-birthday-grading) $b(x)$ is the length of the sign-sequence representation for $x$:
 
 $$
   b(0) = 0, \qquad b(n) = n \text{ for } n \in \mathbb{N}, \qquad b(\omega) = \omega, \qquad b(1/2) = 2, \qquad b(\pi) = \omega, \qquad b(\varepsilon) = \omega.

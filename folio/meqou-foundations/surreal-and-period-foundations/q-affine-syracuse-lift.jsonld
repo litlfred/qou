@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy"
   ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-q-affine-syracuse-lift"
+  ],
   "cites": [
     "references/lagarias2010"
   ],

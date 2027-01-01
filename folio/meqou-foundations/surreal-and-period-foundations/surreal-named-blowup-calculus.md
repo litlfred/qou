@@ -1,4 +1,4 @@
-In a surreal blow-up field $K$ equipped with a named infinite cutoff $\Lambda = \omega \in K$, infinitesimal unit $\varepsilon = \omega^{-1} \in K$, and standard-part map $\mathrm{st} \colon K \to \mathbb{R}$ \cite{conway1976,ehrlich2012}, the **renormalised value** of a divergent expression $X \in K$ with respect to a counter-term $C \in K$ is defined by
+In a surreal blow-up field $K$ equipped with a named infinite cutoff $\Lambda = \omega \in K$, infinitesimal unit $\varepsilon = \omega^{-1} \in K$, and standard-part map $\mathrm{st} \colon K \to \mathbb{R}$ \cite{conway1976,ehrlich2012}, the **:defterm[surreal blow-up]{#surreal-blowup-calculus}** (renormalised value) of a divergent expression $X \in K$ with respect to a counter-term $C \in K$ is defined by
 
 $$
   \mathrm{renormalise}(X, C) := \mathrm{st}(X - C) \in \mathbb{R}.

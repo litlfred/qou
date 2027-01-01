@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.AppendixSurreals.conway_gonshor_sign_expansion: matches bijection signExpansionEquiv with birthday=length, finite-word dyadic walk g(w), R cut embedding with birthday omega for non-dyadics, finite-birthday iff dyadic, natural-sum bounds, and birthday(omega/2)=omega*2."
+      },
+      {
+        "field_hash": {
+          "md": "439eb32812c4",
+          "ts": "8b75a4f598d9",
+          "lean": "ead97107fd06",
+          "lean_statement": "ea21e8812677"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "d43afef50b5315ecdb0f3783a38b10446c643bea",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 0 (surreal-and-period-foundations) with renamedFrom, all defines/:defterm anchors and full scope/hedge paragraphs preserved (including Grothendieck period conjecture antecedent on rational-volume-transcendence-transfer), exact source kind and lean.validation preserved (not_checked on laurent-period-weight-grading), 4 sibling .lean files moved via git mv, and 80 superseded Annex D files retired to cat/cat-harness/fsh-guts (0816f4506e6)."
       }
     ]
   }

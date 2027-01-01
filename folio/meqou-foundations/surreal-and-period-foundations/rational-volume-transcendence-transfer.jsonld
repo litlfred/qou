@@ -13,6 +13,9 @@
   "label": "thm:rational-volume-transcendence-transfer",
   "kind": "theorem",
   "title": "Unconditional transcendence transfer through a rational volume relation and conditional Kummer--Bloch period independence",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-rational-volume-transcendence-transfer"
+  ],
   "cites": [
     "references/zagier1986",
     "references/bloch2000",
@@ -29,5 +32,6 @@
   ],
   "leanRef": "qou:QOU.AppendixSurreals.grothendieck_period_proton_pin_bridge",
   "text": "rational-volume-transcendence-transfer.md",
+  "leanSource": "rational-volume-transcendence-transfer.lean",
   "provenance": "authored"
 }

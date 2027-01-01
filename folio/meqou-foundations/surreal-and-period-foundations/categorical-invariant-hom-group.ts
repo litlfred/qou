@@ -2,6 +2,8 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-invariant-hom-group",
+  renamedFrom: ["def:categorical-mordell-weil"],
+  defines: ["categorical-mordell-weil"],
   title: "Categorical invariant Hom-group in a quantum observable universe",
   lean: {
     ref: "qou:QOU.CategoricalMordellWeil",

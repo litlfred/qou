@@ -27,7 +27,11 @@
     "functor",
     "archimedean-limit"
   ],
+  "defines": [
+    "standard-part-functor"
+  ],
   "leanRef": "qou:QOU.AppendixSurreals.standardPart",
   "text": "surreal-standard-part-functor.md",
+  "leanSource": "surreal-standard-part-functor.lean",
   "provenance": "authored"
 }

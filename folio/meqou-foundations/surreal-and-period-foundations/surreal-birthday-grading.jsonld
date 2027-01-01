@@ -27,6 +27,9 @@
     "grading",
     "filtration"
   ],
+  "defines": [
+    "birthday-grading"
+  ],
   "leanRef": "qou:QOU.AppendixSurreals.BirthdayGrading",
   "text": "surreal-birthday-grading.md",
   "provenance": "authored"

@@ -28,7 +28,11 @@
     "categorical",
     "fibre-functor"
   ],
+  "defines": [
+    "categorical-mordell-weil"
+  ],
   "leanRef": "qou:QOU.CategoricalMordellWeil",
   "text": "categorical-invariant-hom-group.md",
+  "leanSource": "categorical-invariant-hom-group.lean",
   "provenance": "authored"
 }
