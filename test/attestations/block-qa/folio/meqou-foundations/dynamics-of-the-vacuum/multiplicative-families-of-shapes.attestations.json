@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/multiplicative-families-of-shapes",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/multiplicative-families-of-shapes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "01cff24da4d1",
+          "ts": "bf421ea98827",
+          "lean": "aaa290ab69ab",
+          "lean_statement": "514a10ab8a71"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e98718bb39ec063248d99cb5a3aa1fb682e164ce",
+        "evidence": "An independent review agent compared the statement with colour_family_cases, isColourFamily_row and IsColourFamily.transpose and found them equal, and checked the proof by hand and the families by a script on all shapes with up to 8 boxes. It found one false sentence (the empty shape can be enlarged in one way only), a title that claimed too much without the count of the strand, a commentary hypothesis that was too weak for the argument (naturality in Y is needed), and a link that was described too broadly. All were corrected, and an example with the strand counted twice was added; these changes were not reviewed again. The Lean was not rebuilt."
+      }
+    ]
+  }
+}
