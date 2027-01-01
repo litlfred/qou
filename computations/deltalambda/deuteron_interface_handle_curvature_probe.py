@@ -111,7 +111,11 @@ def wedderburn_weight(shape, q):
     `computations/audits/y_lambda_conflation_audit.py`, which exists because
     the name was the only thing telling the two families apart.
     """
-    from math import prod
+    def prod(it, *, start=1):
+        r = start
+        for v in it:
+            r *= v
+        return r
     n = sum(shape)
     # hook lengths
     rows = list(shape)
