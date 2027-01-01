@@ -74,3 +74,6 @@ Found in review, older than this work, not fixed: in the Lean structure of def:c
 - prop:brane-boundary is now proved in `MathlibExt/TangentAlgebraBoundary.lean`. Waiting for the checker's agreement verdict on that page; it is the only ratchet crossing left.
 - Still waiting for the owner: relabelling fibre-polynomial-growth and fibre-preserves-fpdim, splitting vertex-is-exceptional-divisor, and the soliton texts (sections 7 and 11).
 - 21:36Z: #22467 merged into main (678d7957e6) after the independent verifier passed prop:brane-boundary. Only the items waiting for the owner, listed above, remain.
+
+## 2027-01-01 — Streamlining drafts
+Owner cards 21:43Z: growth proposition, vertex split, soliton corrections. Drafts #22652 (growth, vertex) and #22658 (solitons), both waiting for the owner to see the final texts. After approval: Recycle Bin copies, rulings rows, independent check.

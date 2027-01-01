@@ -2,14 +2,14 @@
 # qou-qb7u
 $schema: bean/1.0.0
 title: 'Open conjecture conj:vertex-is-exceptional-divisor: settle or keep tracked'
-status: completed
+status: todo
 type: task
 priority: normal
 tags:
     - conjecture
     - result-completeness
 created_at: 2026-12-07T23:37:51Z
-updated_at: 2026-12-16T22:45:49Z
+updated_at: 2027-01-01T22:45:00Z
 parent: qou-8lxd
 ---
 
@@ -17,3 +17,6 @@ Tracking bean for the open conjecture conj:vertex-is-exceptional-divisor (folio/
 
 ## 2026-12-16 — Closed in PR #15290 (main @ 3d60f559bc8e)
 Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15290` under owner Option-1 approval.
+
+## 2027-01-01 — Reopened
+This item was marked completed while localisation and confinement (items 1 and 2) are still open, and the owner's card of 2027-01-01 says the work item stays open. Draft #22652 moves both to `folio/speculative-open-problems`. Done when "supported on S_p" has a definition and both items are proved or refuted. Also open: Lean for `prop:module-maps-are-tangles` when m and n differ (bending strands).
