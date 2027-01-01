@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deligne-milne1982",
+  "type": "chapter",
+  "title": "Tannakian Categories",
+  "author": [
+    {
+      "family": "Deligne",
+      "given": "P."
+    },
+    {
+      "family": "Milne",
+      "given": "J. S."
+    }
+  ],
+  "container-title": "Lecture Notes in Mathematics",
+  "publisher": "Springer Berlin Heidelberg",
+  "page": "101-228",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-540-38955-2_4",
+  "note": "Checked against Crossref (doi:10.1007/978-3-540-38955-2_4) on 2026-12-27: title, authors, venue, pages and year. Not ingested into library/."
+}

@@ -935,6 +935,174 @@
         },
         "reviewed_tree": "c138de1f0b2b5d4b71dea49ce49489adc0da8046",
         "evidence": "Re-attested definition-index.md after clean merge of origin/main (#22385)."
+      },
+      {
+        "field_hash": {
+          "md": "b0d6af9cba9e",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "13b5ecb8293f09245d989ad49ee99a22ddeaac7c",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location after syncing origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "57406e7bb4a6",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f3362f6f8f7ea6554de83440435b038ff5862ad",
+        "evidence": "Refreshed QA hashes after clean merge of origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "d76e6a7e3920",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-remerge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "040f9d9ccda94a3ccb8edf6b1e73cbf5f188740e",
+        "evidence": "Re-attested definition-index.md after clean merge of latest origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "710995d8ab35",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b16ec9c78b3b69c8971adca6f14afd5a12147d5",
+        "evidence": "Refreshed definition-index.md after merging origin/main (PR #22406)."
+      },
+      {
+        "field_hash": {
+          "md": "a2437516df2d",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "a396712537f559cd0c6555824e4ab0d4b476d1d0",
+        "evidence": "Refreshed definition-index.md after merging origin/main (PR #22402)."
+      },
+      {
+        "field_hash": {
+          "md": "dfe1a178572f",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "b0f67788cfb87cc6c325f2a87fc175dd053ff72a",
+        "evidence": "Refreshed definition-index.md after merging origin/main (PR #22409)."
+      },
+      {
+        "field_hash": {
+          "md": "a8e5d5cdd44b",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "83e0f6b39a411867aa6d6d781dacd084f40db250",
+        "evidence": "Refreshed definition-index.md after merging latest origin/main (PR #22409)."
+      },
+      {
+        "field_hash": {
+          "md": "4c11993a9b1e",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "59d0c248f35f",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "e919f44f9460514e71a1f230e1e12b4aeb33a37d",
+        "evidence": "Refreshed definition-index.md and volume indices after merging origin/main (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "7391d88f9d60",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5314a5b57e15728fa7cfdafe872e2d7b73ba69f",
+        "evidence": "Refreshed merged files after syncing latest origin/main (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "89b376a20193",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a7-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "4114ad0e184630492e1fee6f9760ec44b187f24a",
+        "evidence": "Refreshed merged files after syncing latest origin/main (PR #22338)."
+      },
+      {
+        "field_hash": {
+          "md": "cb7d9b0429e0",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-agent:claude-opus-4-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f4e8d4bb0b5b7087140007b8ad99a1c5c9d7506a",
+        "evidence": "PR #22342 merge with origin/main: re-verified repointed cross-volume references to Vol 1 climax-volume-mass moved blocks."
       }
     ]
   }

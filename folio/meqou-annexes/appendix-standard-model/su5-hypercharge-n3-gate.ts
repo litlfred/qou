@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:su5-hypercharge-n3-gate",
   title: "$\\mathrm{SU}(5)$ is rung five of the level tower the fibre stands on",
-  interprets: "conj:sm-gauge-truncation",
-  uses: ["conj:sm-gauge-truncation", "conj:sm-hypercharge-invariant"],
+  interprets: "rem:sm-gauge-truncation",
+  uses: ["rem:sm-gauge-truncation", "meqou-foundations:conj:framed-braid-levi-grading-invariant"],
   cites: ["baez-huerta2010"],
   tags: [
     "appendix",

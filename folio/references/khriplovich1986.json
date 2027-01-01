@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "khriplovich1986",
+  "type": "article-journal",
+  "title": "The quark electric dipole moment and the induced θ-term in the Kobayashi-Maskawa model",
+  "author": [
+    {
+      "family": "Khriplovich",
+      "given": "I.B."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "173",
+  "issue": "2",
+  "page": "193-196",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(86)90245-5",
+  "note": "Checked against Crossref (doi:10.1016/0370-2693(86)90245-5) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Spectral integral expressions and verification status of stratified mass-tower coefficients",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-mass-tower-coefficient-stratification"
+    "papers/meqou-geometry-and-mass/blocks/prop-stratified-functional-stratum-probe-isolation"
   ],
   "tags": [
     "extracted-table"

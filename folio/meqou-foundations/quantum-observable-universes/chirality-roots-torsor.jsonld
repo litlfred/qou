@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-chirality-roots-torsor",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chirality-roots-torsor",
+  "kind": "proposition",
+  "title": "Chirality roots as a torsor",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-causal-chirality-sheaf"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-chirality-roots-torsor"
+  ],
+  "tags": [
+    "chirality",
+    "causal-filtration",
+    "sheaf",
+    "torsor",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.roots_torsor",
+  "text": "chirality-roots-torsor.md",
+  "provenance": "authored"
+}

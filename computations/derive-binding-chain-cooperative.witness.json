@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:58:51.130540+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2027-01-01T20:10:55.808775+00:00",
+  "commitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "assertions": [
     {
       "name": "he4_binding_is_majority_many_body",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 24,
   "computation": "derive-binding-chain-cooperative",
   "scriptFile": "derive_binding_chain_cooperative.py",
-  "scriptHash": "9854fded205c",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "189e7e044c89",
+  "scriptCommitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -99,5 +99,8 @@
       }
     },
     "he4_pairwise_fraction": 0.0643638364290247
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates chain-cooperative pairwise nuclear binding at proton-pinned substrate q0 = Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -15,7 +15,7 @@
   "title": "Proof of the $W$ and $Z$ masses on the Higgs bidoublet",
   "uses": [
     "papers/meqou-annexes/blocks/prop-weak-mixing-bidoublet",
-    "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex"
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex"
   ],
   "text": "weak-mixing-bidoublet-proof.md",
   "provenance": "authored"

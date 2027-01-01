@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
     "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
-    "papers/meqou-standard-model/blocks/conj-prolate-fcc-quadrupole-wkb"
+    "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb"
   ],
   "cites": [
     "references/davies-nix1976",

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Self-consistent $Q_\\alpha$ error decomposition and Mayer--Jensen seniority-$0$ $\\alpha$-preformation algebra",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization"
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-seniority-alpha-preformation-and-qalpha-split"

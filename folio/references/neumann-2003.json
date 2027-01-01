@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "neumann-2003",
+  "type": "article",
+  "title": "Extended Bloch group and the Cheeger-Chern-Simons class",
+  "author": [
+    {
+      "family": "Neumann",
+      "given": "Walter D."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "number": "arXiv:math/0307092",
+  "URL": "https://arxiv.org/abs/math/0307092",
+  "note": "Checked against the arXiv API (arXiv:math/0307092) on 2026-12-27: title, authors and year. Journal version: Geom. Topol. 8 (2004) 413-474, doi:10.2140/gt.2004.8.413. Not ingested into library/."
+}

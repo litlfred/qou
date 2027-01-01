@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f71e2208e458",
+          "ts": "74a4b54a009d",
+          "lean": "1324886c4b40",
+          "lean_statement": "6bc7dc780efc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d6f81a003ecdc93c494051860fb653fafde6c5e2",
+        "evidence": "Independent review agent on 2027-01-01 read statement, proof and the Lean source (Lean not rebuilt) and recomputed the formulas. Parts a, b, c match raClass_mem_blochGroup_all with abs_det_raB, ra_nahm_integral_iff and ra_angleStructure; the written proof is a shorter one and was found correct, with a check for a = 3 to 11. Afterwards the commentary was changed to say that the table was compared with the triangulation only for a up to 12. These text changes were not reviewed again."
+      },
+      {
+        "field_hash": {
+          "md": "970ee19a57bd",
+          "ts": "74a4b54a009d",
+          "lean": "1324886c4b40",
+          "lean_statement": "6bc7dc780efc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d40227d933ad498896a3b84737d07c74fd2900e3",
+        "evidence": "Statement and proof unchanged since the verdict of group 1 (2027-01-01). One commentary sentence now says that the limit a = 4 is for the cusp curve in row 0; the reviewer of 2027-01-01 checked that the matrix for a = 6 satisfies the edge rows and not row 0."
+      }
+    ]
+  }
+}

@@ -22,13 +22,12 @@ export default chapter({
             "transcendental-accounting",
             "transcendental-accounting-table-data",
             "k-theory-period-rosetta",
-            "suslin-bloch-group-theorem",
-            "suslin-bloch-group-theorem-proof",
             "special-singular-frame-field",
             "borel-partial-resolution-table2-data",
             "borel-partial-resolution-table1-data",
             "borel-partial-resolution-depth-rows",
             "weight-two-dilogarithm-model",
+            "beilinson-cyclotomic-zeta5-span",
             "qou-infra-discharges-goncharov-zeta5",
             "qou-infra-discharges-goncharov-zeta5-table2-data",
             "qou-infra-discharges-goncharov-zeta5-table1-data",
@@ -39,8 +38,6 @@ export default chapter({
           label: "sec:surreal-b1-theorem-rows",
           blocks: [
             "intro-surreal-b1-theorem-rows",
-            "single-valued-polylog-sign",
-            "single-valued-polylog-sign-proof",
             "b1-figure-8-row-depth-reading",
             "b1-torus-knot-rows-theorem",
             "b1-torus-knot-rows-theorem-proof",
@@ -69,9 +66,7 @@ export default chapter({
       label: "sec:surreal-construction-grading",
       blocks: [
         "surreal-construction-grading-intro",
-        "hoefsmit-is-surreal-construction",
         "hoefsmit-is-surreal-construction-context",
-        "hoefsmit-is-surreal-construction-proof",
       ],
     }),
     section({
@@ -92,8 +87,6 @@ export default chapter({
         "intro-divided-power-saddle-and-borel-cuts",
         "denominator-free-commring-formulations",
         "denominator-free-commring-formulations-proof",
-        "q-pochhammer-todd-expansion",
-        "q-pochhammer-todd-expansion-proof",
       ],
     }),
     section({
@@ -115,6 +108,7 @@ export default chapter({
       renamedFrom: ["sec:named-surreals-singular"],
       blocks: [
         "intro-relaxing-strict-equalities",
+        "surreal-endpoint-evaluations",
         "bigbang-heatdeath",
         "vacuum-epsilon",
         "casimir-epsilon-vacuum",
@@ -135,8 +129,6 @@ export default chapter({
       label: "sec:surreal-rate-calculus",
       blocks: [
         "intro-surreal-rate-calculus",
-        "surreal-squeeze",
-        "surreal-squeeze-proof",
       ],
     }),
     section({
@@ -182,13 +174,7 @@ export default chapter({
       label: "sec:surreals-archimedean-positivity",
       blocks: [
         "intro-surreals-archimedean-positivity",
-        "thermal-reflection-positivity",
-        "thermal-reflection-positivity-haar",
-        "thermal-reflection-positivity-haar-proof",
         "os-reflection-positivity-from-reeb",
-        "wenzl-positivity-implies-substrate-positivity",
-        "unitarity-does-not-fix-frobenius-positivity",
-        "unitarity-does-not-fix-frobenius-positivity-proof",
         "surreal-appendix-conclusion",
       ],
     }),

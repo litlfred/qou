@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Coulomb/strong ratio $\\tanh(\\ln q)$ is the q-rational $(q^2-1)/(q^2+1)$",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+    "papers/meqou-foundations/blocks/def-writhe-character"
   ],
   "tags": [
     "coulomb",

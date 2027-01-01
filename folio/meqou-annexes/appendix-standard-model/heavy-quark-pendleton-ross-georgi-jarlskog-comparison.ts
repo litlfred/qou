@@ -11,7 +11,7 @@ export default remark({
     "prop:quark-word-mass-determinant",
     "prop:quark-top-row-from-weight-symmetry",
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
-    "conj:bar-even-vertex-conjugate-mass",
+    "def:bar-even-vertex-conjugate-mass",
     "prop:charm-lock-coefficient-from-bar-even-mass",
     "prop:strange-ratio-from-kaon-pion-core",
   ],
@@ -60,6 +60,11 @@ export default remark({
     "comparison-boundary",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Owner card tap 2027-01-01 20:16:02Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMASqvFzCLsm4ku2cwZSozNV), verbatim \"Note only, keep it Selected\": item 2 now says why the quark-lepton window (F19) is a fit: its lower end is the measured SM crossing y_b = y_tau (hall-manzari-murgui2026), no premise selects k, P2 puts the boundary at M_U, and a gauge SU(4)_C stage in the window contradicts the Left-Right running. No number changed.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

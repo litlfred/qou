@@ -18,7 +18,7 @@ export default theorem({
     ],
   },
   uses: [
-    "prop:markov-trace-ratio-exact",
+    "meqou-geometry-and-mass:prop:braid-jones-ratio-writhe-and-gram-invariance",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

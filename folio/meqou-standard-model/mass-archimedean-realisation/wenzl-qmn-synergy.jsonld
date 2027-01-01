@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Wenzl-bridge + q-Murnaghan-Nakayama synergy: the character expansion of $\\mathrm{tr}_M$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-y-lambda-recipe-from-partition"
+    "papers/meqou-geometry-and-mass/blocks/prop-wenzl-level-two-markov-weight-formula"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-wenzl-qmn-synergy"

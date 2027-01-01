@@ -5,7 +5,7 @@ export default definition({
   defines: ["trace-dominant-block", "psd-dominant-block"],
   title: "Trace-dominant and PSD-dominant blocks, and the nuclear braid",
   lean: { ref: "qou:QOU.BraidKnot.BlockLowerBound.IsPSDDominant", validation: "leanok" },
-  uses: ["meqou-foundations:prop:murphy-basis", "prop:schur-weyl-mass-decomposition", "def:atom-word"],
+  uses: ["meqou-foundations:prop:murphy-basis", "meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition", "def:atom-word"],
   cites: ["mathas1999"],
   tags: ["hecke-algebra", "wedderburn-decomposition", "markov-trace", "psd-cone", "atom-braid"],
   authorNotes: [

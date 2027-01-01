@@ -18,8 +18,7 @@
     "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
     "papers/meqou-foundations/blocks/def-categorical-q-reeb-flow",
     "papers/meqou-foundations/blocks/prop-jet-prolongation",
-    "papers/meqou-foundations/blocks/prop-electrical-collision-rewrite-bridge",
-    "papers/meqou-geometry-and-mass/blocks/prop-electrical-network-constructive-strata"
+    "papers/meqou-foundations/blocks/prop-electrical-collision-rewrite-bridge"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-huygens-q-geodesic-caustic-and-belt-folding"

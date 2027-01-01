@@ -209,7 +209,7 @@ def _run_main() -> int:
     w.add_data("best_m_p_MeV", best["m_p_MeV"])
     w.add_data("best_rel_m_p_ppm", best["rel_m_p_ppm"])
 
-    rel_p_ppm = abs(float(mp.mpf(best["rel_m_p_ppm"])))
+    rel_p_ppm = abs(float(mp.mpf(best["rel_m_p_ppm"])))  # float64-ok: frozen witness assertion float computed=107.7049035 (zero-drift)
     w.add_assertion(
         "bring_plus_phi_q_h4_m_p_within_500ppm",
         computed=rel_p_ppm,

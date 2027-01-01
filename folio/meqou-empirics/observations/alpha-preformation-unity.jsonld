@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-alpha-preformation-unity",
+  "@id": "papers/meqou-empirics/blocks/def-alpha-preformation-unity",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:alpha-preformation-unity",
-  "kind": "conjecture",
-  "title": "The α-cluster formation probability is one",
+  "label": "def:alpha-preformation-unity",
+  "kind": "definition",
+  "title": "Formation probability of an α cluster, taken to be one",
   "tags": [
     "alpha-decay",
     "preformation",

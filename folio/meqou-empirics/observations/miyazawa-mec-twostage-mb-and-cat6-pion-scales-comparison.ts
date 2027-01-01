@@ -7,7 +7,9 @@ export default remark({
   interprets: "meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales",
   uses: [
     "meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales",
-    "conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+    "def:pion-exchange-magnetic-shift",
+    "def:second-doublet-threshold",
+    "def:pion-length-scale-maps",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

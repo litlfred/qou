@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "9a94a482da7d3e32fe75eeda2cf771909896281e",
         "evidence": "Independent review agent, 2026-12-26: statement and written proof correct and matching the Lean theorem (no Lean build run in the review). Numerical bounds rechecked. Wording of the commentary was then tightened by the author (A an integer, points that are sites); not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "c56b3d42b59a",
+          "ts": "914f7d3b3d50",
+          "lean": "600caf2fd228",
+          "lean_statement": "1927258df122"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "71912f609c5dd08c4653ea9865a38d51f040e0e4",
+        "evidence": "Independent agent review 2027-01-01 of the diff: only links, labels and matching nouns changed after the blocks it cites were relabelled; statement and proof unchanged and still in agreement with Lean. PASS."
       }
     ]
   }
