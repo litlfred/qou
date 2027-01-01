@@ -15,8 +15,8 @@
   "title": "Open problems in the $q$-deformed Navier--Stokes programme",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-qns-unit-layers",
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-tower",
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-computation",
+    "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-tower",
+    "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-computation",
     "papers/meqou-geometry-and-mass/blocks/conj-q-bkm",
     "papers/meqou-geometry-and-mass/blocks/rem-berry-vortex-moduli",
     "papers/meqou-geometry-and-mass/blocks/rem-vortex-reconnection",

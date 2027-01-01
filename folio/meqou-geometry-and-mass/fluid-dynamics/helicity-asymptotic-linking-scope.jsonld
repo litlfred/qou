@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/thm-helicity-asymptotic-linking",
     "papers/meqou-geometry-and-mass/blocks/thm-gauss-linking-integral",
     "papers/meqou-geometry-and-mass/blocks/thm-arnold-sphere-asymptotic-linking",
-    "papers/meqou-geometry-and-mass/blocks/conj-helicity-conservation"
+    "papers/meqou-geometry-and-mass/blocks/prop-helicity-conservation"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/thm-helicity-asymptotic-linking",
   "cites": [

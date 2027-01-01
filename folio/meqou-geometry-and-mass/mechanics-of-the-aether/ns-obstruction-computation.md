@@ -1,11 +1,6 @@
-Let $(\mathbf{C}, A, \tau)$ be the Descartes universe over :refterm[Bring's surface]{#meqou-foundations:brings-surface} $\Sigma_4$ of genus $4$ with $\chi_{\mathrm{eu}}(M_0) = -6$, and consider an anti-parallel vortex pair of linking number $\mathrm{lk}$ meeting along a one-dimensional locus $\Sigma \subset \Sigma_4$ at a point $p \in \Sigma$. Under the four directional hypotheses linking a local Euler-index datum $e(\xi)|_p$ to a zero of the Reeb section at $p$ and linking a per-jet datum $\delta_n|_\Sigma$ ($n \geq 1$) to divergence of the $n$-th velocity jet on $\Sigma$, one has the formal equivalences:
+Let $(\mathbf{C}, A, \tau)$ be the Descartes universe over :refterm[Bring's surface]{#meqou-foundations:brings-surface} $\Sigma_4$ of genus $4$ with $\chi_{\mathrm{eu}}(M_0) = -6$, and consider an anti-parallel vortex pair of linking number $\mathrm{lk}$ meeting along a one-dimensional locus $\Sigma \subset \Sigma_4$ at a point $p \in \Sigma$. One might try to link a local Euler-index datum $e(\xi)|_p$ to a zero of the Reeb section at $p$, and a per-jet datum $\delta_n|_\Sigma$ ($n \geq 1$) to divergence of the $n$-th velocity jet on $\Sigma$. On Bring's surface $\Sigma_4$ these local data do not assemble into a non-zero sheaf-cohomological restriction $\kappa_n|_\Sigma \in H^2(\Sigma, \mathcal{B}|_\Sigma)$: every restriction to the one-dimensional locus $\Sigma$ vanishes identically because $H^2(\Sigma, \cdot) = 0$ \cite{hartshorne-1977}, while the global Reeb Euler class is $e(\xi) = -6 \in H^2(\Sigma_4, \mathbb{Z})$ ([NS-regular QOU](#def:ns-regular-qou)).
 
-1. $\mathrm{lk} \cdot e(\xi)|_p \neq 0$ if and only if the chosen Reeb section vanishes at $p$;
-2. for every $n \geq 1$, $\delta_n|_\Sigma \neq 0$ if and only if the $n$-th velocity jet diverges on $\Sigma$.
-
-On Bring's surface $\Sigma_4$ itself, however, these local data do not assemble into a non-zero sheaf-cohomological restriction $\kappa_n|_\Sigma \in H^2(\Sigma, \mathcal{B}|_\Sigma)$: every restriction to the one-dimensional locus $\Sigma$ vanishes identically because $H^2(\Sigma, \cdot) = 0$, while the global Reeb Euler class is $e(\xi) = -6 \in H^2(\Sigma_4, \mathbb{Z})$ ([NS-regular QOU](#def:ns-regular-qou)).
-
-**Proof and geometric scope.**
+**Geometric scope.**
 
 **(a) Global Euler class vs.\ point excision.**
 
@@ -37,4 +32,4 @@ This scaling describes a pointwise analytic norm conditional on $d \to 0$, where
 
 **(c) Consequence.**
 
-The formal conjunction of (1) and (2) follows immediately from the paired directional hypotheses, while in sheaf cohomology on $\Sigma_4$ the global invariant is $\mathrm{NS}(A) = e(\xi) = -6 \in H^2(\Sigma_4, \mathbb{Z})$ and the curve restriction $\kappa_n|_\Sigma \in H^2(\Sigma, \cdot) = 0$ vanishes for every $n$. $\square$
+In sheaf cohomology on $\Sigma_4$ the global invariant is $\mathrm{NS}(A) = e(\xi) = -6 \in H^2(\Sigma_4, \mathbb{Z})$ and the curve restriction $\kappa_n|_\Sigma \in H^2(\Sigma, \cdot) = 0$ vanishes for every $n$.

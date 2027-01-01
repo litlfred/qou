@@ -15,7 +15,7 @@ where $\mathrm{lk}(\varrho_i, \varrho_j) \in \mathbb{Z}$ is the Gauss linking nu
 
 Then:
 
-1. **Conservation.** The [quantum Euler equation](#rem:madelung-fluid) strictly conserves $\mathcal{H}_q$: $d\mathcal{H}_q/dt = 0$.
+1. **Conservation.** As long as the filaments evolve by framed isotopy (no reconnection), the [quantum Euler equation](#rem:madelung-fluid) conserves $\mathcal{H}_q$: $d\mathcal{H}_q/dt = 0$ \cite{moreau1961,moffatt1969}.
 2. **Decomposition.** The categorical helicity resolves into three distinct topological invariants:
 
    $$
@@ -32,7 +32,7 @@ Then:
        \Gamma_i^{(q)}\Gamma_j^{(q)}}_{\text{linking}},
    $$
 
-   where $\mathrm{Wr}(\varrho_i)$ and $\mathrm{Tw}(\varrho_i)$ are the classical writhe and twist of the framed filament, obeying the Călugăreanu--White--Fuller relation $\mathrm{Wr} + \mathrm{Tw} = \mathrm{Lk}$, with $\mathrm{Lk}$ the integer self-linking of the framing. The parameter $q$ enters only through the circulations $\Gamma_i^{(q)}$.
+   where $\mathrm{Wr}(\varrho_i)$ and $\mathrm{Tw}(\varrho_i)$ are the classical writhe and twist of the framed filament, obeying the Călugăreanu--White--Fuller relation $\mathrm{Wr} + \mathrm{Tw} = \mathrm{Lk}$ \cite{calugareanu1961,white1969}, with $\mathrm{Lk}$ the integer self-linking of the framing. The parameter $q$ enters only through the circulations $\Gamma_i^{(q)}$. Reading the circulation of a filament at intensity level $j_i$ as $\Gamma_i^{(q)} = [j_i]_q[j_i + 1]_q$ is an identification, not a consequence of the fluid equations.
 
 3. **Jones polynomial refinement.** Classical helicity does not separate knot types. For a single thin tube of flux $\Gamma$ it equals $\Gamma^2(\mathrm{Wr} + \mathrm{Tw}) = \Gamma^2\,\mathrm{Lk}$, the flux squared times the framing number \cite{moffatt-ricca-helicity}. The value therefore depends on the framing of the tube, not on its knot type: it vanishes exactly for a zero-framed tube, and the unknot and the trefoil both admit zero-framed and non-zero-framed tubes. The Jones polynomial $J_L(q) = \mathrm{tr}_M(\rho(\beta_L))$, computed via the [Markov trace](#meqou-foundations:thm:jones-markov-trace) on the Iwahori--Hecke algebra, acts as an **invariant of knot type**: it separates knot types that $\mathcal{H}_q$ does not, for instance the unknot and the trefoil.
 

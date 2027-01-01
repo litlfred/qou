@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Vortex reconnection as divisor surgery",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-helicity-conservation",
+    "papers/meqou-geometry-and-mass/blocks/prop-helicity-conservation",
     "papers/meqou-geometry-and-mass/blocks/rem-trefoil-vortex-chirality-flip"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/rem-madelung-fluid",

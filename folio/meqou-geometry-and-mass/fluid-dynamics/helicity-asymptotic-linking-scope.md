@@ -4,4 +4,4 @@ Khesin closes the orbits by the shortest geodesics of a Riemannian metric, and s
 
 The linking number is defined by Gauss's integral. For disjoint loops [this integral is an integer](#thm:gauss-linking-integral), does not change when the loops move without meeting, and counts the crossings of a projection with signs.
 
-The theorem is about classical fields of class $C^1$. It does not prove the [conservation of categorical helicity](#conj:helicity-conservation).
+The theorem is about classical fields of class $C^1$. It does not prove the [conservation of categorical helicity](#prop:helicity-conservation).

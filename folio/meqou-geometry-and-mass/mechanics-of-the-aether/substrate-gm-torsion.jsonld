@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The aether deformation parameter as a $\\mathbb{G}_m$-section: torsion, specialisation, and the $q = 1$ boundary",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-tower"
+    "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-tower"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-aether-parameter",
   "tags": [

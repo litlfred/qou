@@ -1,9 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:helicity-conservation",
-  renamedFrom: ["prop:helicity-conservation"],
-  lean: { ref: "qou:QOU.FluidDynamics.helicity_conservation", validation: "not_checked" },
+export default proposition({
+  label: "prop:helicity-conservation",
+  renamedFrom: ["conj:helicity-conservation"],
+  lean: { ref: "qou:QOU.FluidDynamics.HelicityFramedIsotopy.helicity_conserved", validation: "not_checked" },
   title: "Categorical helicity conservation",
   uses: [
     "rem:braid-fluid",
@@ -12,8 +12,9 @@ export default conjecture({
     "meqou-foundations:prop:markov-theorem",
     "prop:vortex-lines-move-with-the-fluid",
   ],
-  cites: ["moffatt-ricca-helicity", "komendarczyk2008", "alexander1923", "markov1936", "birman1974"],
+  cites: ["moffatt-ricca-helicity", "komendarczyk2008", "alexander1923", "markov1936", "birman1974", "moreau1961", "moffatt1969", "calugareanu1961", "white1969"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 (relayed by swarm manager #2), verbatim option \"A Yes, one rule (Recommended)\" (\"The workers apply it. I check each text and land it on a green check, then show you a list of what changed.\"), approving milestone b9cj option 1 for this block: conjecture to cited proposition. Item 1 is stated under framed isotopy (no reconnection) and cites moreau1961, moffatt1969; item 2 cites calugareanu1961, white1969; the circulation Gamma^(q) = [j][j+1] is named as an identification. Lean: QOU.FluidDynamics.HelicityFramedIsotopy.helicity_conserved (helicity is constant when framing numbers, levels and mutual term are; any commutative ring, any circulation function). The former ref QOU.FluidDynamics.helicity_conservation did not exist. Pre-edit text in fsh-guts retired-text/b9cj-obstruction-remarks-helicity-2027-01-01." },
     {
       kind: "status",
       date: "2026-12-31",
