@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-split-bundle-block-neutral-projector",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:split-bundle-block-neutral-projector",
+  "kind": "proof",
+  "title": "Proof of the block-neutral projector and stabilizer identities",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector"
+  ],
+  "text": "split-bundle-block-neutral-projector-proof.md",
+  "provenance": "authored"
+}

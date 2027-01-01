@@ -18,7 +18,7 @@ export default conjecture({
     "ident:electroweak-vev-fixed-point",
     "conj:weak-axial-cabibbo-cayley",
     "conj:neutron-lifetime-weak-bridge",
-    "conj:neutron-outer-radiative-dressing",
+    "rem:neutron-outer-radiative-dressing",
     "conj:fcc-gamow-teller-halflife-selection",
   ],
   cites: [

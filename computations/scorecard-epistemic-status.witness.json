@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T20:28:07.670989+00:00",
-  "commitSha": "8d10f085d3a2b5580144e96002511ea9acc20149",
+  "computedAt": "2027-01-01T21:25:25.615050+00:00",
+  "commitSha": "b9d42065c6e00788d0d6719959d23f357b71bffb",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "fe67218a82b5",
-  "scriptCommitSha": "8d10f085d3a2b5580144e96002511ea9acc20149",
+  "scriptHash": "ab6c9625ec65",
+  "scriptCommitSha": "b9d42065c6e00788d0d6719959d23f357b71bffb",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1747,10 +1747,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "conj:neutron-outer-radiative-dressing",
+            "label": "rem:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Outer radiative dressing of the neutron-decay electron"
+            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
@@ -1795,10 +1795,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "conj:neutron-outer-radiative-dressing",
+            "label": "rem:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Outer radiative dressing of the neutron-decay electron"
+            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
@@ -1848,10 +1848,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "conj:neutron-outer-radiative-dressing",
+            "label": "rem:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Outer radiative dressing of the neutron-decay electron"
+            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
           }
         ],
         "depends_on": [

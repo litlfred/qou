@@ -1,4 +1,4 @@
-The [neutron definition](#def:categorical-neutron) establishes the $\mathcal{B}_3(\mathfrak{u},\mathfrak{d},\mathfrak{d})$ baryon, determining its normal form, mass, $\beta$-decay transition, and :refterm[Coulomb charge]{#coulomb-charge}.
+The [neutron definition](#def:categorical-neutron) establishes the $\mathcal{B}_3(\mathfrak{u},\mathfrak{d},\mathfrak{d})$ baryon, determining its normal form, mass, $\beta$-decay transition, and :refterm[Coulomb charge]{#meqou-foundations:writhe-character}.
 
 **Step 1: Borromean braid NF.**
 The Borromean element $\mathcal{B}_3$ is the same as in the [proton](#def:categorical-proton) construction, with the same class invariants: $\chi_{(3)} = \chi_{(1,1,1)} = 1$ and $\chi_{(2,1)} \approx 1.994$ at $q_0$.

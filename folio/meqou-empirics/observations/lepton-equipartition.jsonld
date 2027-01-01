@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
     "papers/meqou-empirics/blocks/def-muon-lepton-relation",
-    "papers/meqou-empirics/blocks/prop-equipartition-chooses-the-tau"
+    "papers/meqou-empirics/blocks/prop-equipartition-chooses-the-tau",
+    "papers/meqou-empirics/blocks/prop-equipartition-not-from-symmetry"
   ],
   "cites": [
     "references/koide1983prd"
