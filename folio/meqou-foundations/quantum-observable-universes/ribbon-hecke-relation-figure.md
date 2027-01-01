@@ -1,0 +1,1 @@
+**Figure (the Hecke relation).** The Hecke relation as a picture. The crossing minus its inverse is $q - q^{-1}$ times two strands that do not cross. This is $(T - q)(T + q^{-1}) = 0$ multiplied by $T^{-1}$. Only the two crossings have a tetrahedron. The drawing belongs to [this block](#prop:braiding-hecke-relation) and can be turned in the [interactive page](#sim:tetra-ribbons).

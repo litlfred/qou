@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/fig-ribbon-discrete-stokes",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-discrete-stokes",
+  "kind": "diagram",
+  "title": "Stokes: the difference crosses the pairing as its transpose",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-energy-circulation"
+  ],
+  "tags": [
+    "stokes",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-discrete-stokes-figure.md",
+  "meta": {
+    "file": "figures/ribbon-discrete-stokes.pdf",
+    "altFile": "figures/ribbon-discrete-stokes.svg",
+    "generator": "simulators/tetra_ribbons.html",
+    "provenance": "figures/ribbon-discrete-stokes.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

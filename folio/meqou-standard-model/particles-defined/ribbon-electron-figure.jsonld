@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-electron",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-electron",
+  "kind": "diagram",
+  "title": "The electron",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-electron-knot"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-electron-figure.md",
+  "meta": {
+    "file": "figures/ribbon-electron.pdf",
+    "altFile": "figures/ribbon-electron.svg",
+    "generator": "simulators/tetra_ribbons.html",
+    "provenance": "figures/ribbon-electron.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

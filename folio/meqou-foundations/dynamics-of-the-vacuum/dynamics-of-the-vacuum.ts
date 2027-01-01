@@ -60,6 +60,7 @@ export default chapter({
         "braiding-eigenvalue-extraction",
         "braiding-eigenvalue-extraction-proof",
         "tl-relations-from-self-dual-strand",
+        "ribbon-cap-and-cup-figure",
       ],
     }),
 
@@ -210,7 +211,9 @@ export default chapter({
         "dirac-propagator-proof",
         "braiding-dirac-twist-defect",
         "braiding-dirac-twist-defect-proof",
+        "ribbon-dirac-braiding-figure",
         "categorical-dirac-operator",
+        "ribbon-dirac-connection-figure",
         "categorical-dirac-operator-exists",
         "categorical-dirac-operator-exists-proof",
         "dirac-square-varying-parameter",

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-z-boson",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-z-boson",
+  "kind": "diagram",
+  "title": "The word of the Z boson",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-z-boson"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-z-boson-figure.md",
+  "meta": {
+    "file": "figures/ribbon-z-boson.pdf",
+    "altFile": "figures/ribbon-z-boson.svg",
+    "generator": "simulators/tetra_ribbons.html",
+    "provenance": "figures/ribbon-z-boson.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

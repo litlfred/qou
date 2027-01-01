@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-w-boson",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-w-boson",
+  "kind": "diagram",
+  "title": "The mass word of the W boson",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-w-boson"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-w-boson-figure.md",
+  "meta": {
+    "file": "figures/ribbon-w-boson.pdf",
+    "altFile": "figures/ribbon-w-boson.svg",
+    "generator": "simulators/tetra_ribbons.html",
+    "provenance": "figures/ribbon-w-boson.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

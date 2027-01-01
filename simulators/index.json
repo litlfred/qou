@@ -10,8 +10,8 @@
       "page": "simulators/affine_causal_cone.html",
       "block": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/affine-causal-cone-sim.ts",
       "uses": [
-        "def:information-speed-of-light",
-        "ex:q-connection"
+        "meqou-foundations:def:information-speed-of-light",
+        "meqou-foundations:ex:q-connection"
       ],
       "views": [
         {
@@ -72,8 +72,8 @@
       "page": "simulators/beta_decay_halflife.html",
       "block": "folio/meqou-empirics/observations/beta-decay-simulator.ts",
       "uses": [
-        "cor:spectral-decomposition-qvalue",
-        "def:transfer-matrix-operator"
+        "meqou-standard-model:cor:spectral-decomposition-qvalue",
+        "meqou-standard-model:def:transfer-matrix-operator"
       ],
       "views": [
         {
@@ -150,8 +150,8 @@
       "page": "simulators/bring_braids_3d.html",
       "block": "folio/meqou-geometry-and-mass/brings-surface/bring-braids-3d-sim.ts",
       "uses": [
-        "def:brings-surface",
-        "def:braid-closure"
+        "meqou-foundations:def:brings-surface",
+        "meqou-foundations:def:braid-closure"
       ],
       "views": [
         {
@@ -215,7 +215,7 @@
       "block": "folio/meqou-geometry-and-mass/brings-surface/bring-branch-point-sim.ts",
       "uses": [
         "rem:brings-smoothness",
-        "def:brings-surface"
+        "meqou-foundations:def:brings-surface"
       ],
       "views": [
         {
@@ -243,7 +243,7 @@
       "page": "simulators/brings_surface.html",
       "block": "folio/meqou-empirics/observations/brings-surface-simulator.ts",
       "uses": [
-        "def:quaternionic-spectral-resolvents"
+        "meqou-geometry-and-mass:def:quaternionic-spectral-resolvents"
       ],
       "views": [
         {
@@ -328,9 +328,9 @@
       "page": "simulators/double_slit_simulator.html",
       "block": "folio/meqou-empirics/observations/double-slit-analytical.ts",
       "uses": [
-        "prop:local-aether-q",
-        "def:categorical-dirac-operator",
-        "prop:variational-equations"
+        "meqou-standard-model:prop:local-aether-q",
+        "meqou-foundations:def:categorical-dirac-operator",
+        "meqou-foundations:prop:variational-equations"
       ],
       "views": [
         {
@@ -447,7 +447,7 @@
       "block": "folio/meqou-annexes/notation/gs-graph-moves-sim.ts",
       "uses": [
         "rem:glossary-groebner-shirshov-basis",
-        "def:hecke-normal-form"
+        "meqou-foundations:def:hecke-normal-form"
       ],
       "views": [
         {
@@ -475,7 +475,7 @@
       "page": "simulators/jet_tower.html",
       "block": "folio/meqou-standard-model/information-theory/jet-tower-sim.ts",
       "uses": [
-        "prop:q-exponential-taylor",
+        "meqou-geometry-and-mass:prop:q-exponential-taylor",
         "thm:graded-observational-completeness-and-inner-outer-ca"
       ],
       "views": [
@@ -533,7 +533,7 @@
       "block": "folio/meqou-geometry-and-mass/brings-surface/knot-exceptional-divisor-sim.ts",
       "uses": [
         "sec:approach-to-exceptional-divisor",
-        "def:exceptional-divisor"
+        "meqou-foundations:def:exceptional-divisor"
       ],
       "views": [
         {
@@ -561,10 +561,10 @@
       "page": "simulators/knot_periodic_table.html",
       "block": "folio/meqou-annexes/appendix-knot-periodic-table/knot-periodic-table-sim.ts",
       "uses": [
-        "prop:shell-structure-eigenvalues",
-        "prop:knot-particle-correspondence",
-        "prop:fermion-boson-knot-link",
-        "rem:fermion-boson-weight"
+        "meqou-empirics:prop:shell-structure-eigenvalues",
+        "meqou-standard-model:prop:knot-particle-correspondence",
+        "meqou-standard-model:prop:fermion-boson-knot-link",
+        "meqou-standard-model:rem:fermion-boson-weight"
       ],
       "views": [
         {
@@ -647,7 +647,7 @@
       "block": "folio/meqou-empirics/predicted-spectra/lrd-throat-sim.ts",
       "uses": [
         "conj:three-phase-balmer-cutoff",
-        "thm:gabriels-horn-differential-redshift"
+        "meqou-standard-model:thm:gabriels-horn-differential-redshift"
       ],
       "views": [
         {
@@ -698,9 +698,9 @@
       "page": "simulators/q_double_slit.html",
       "block": "folio/meqou-empirics/observations/q-double-slit.ts",
       "uses": [
-        "prop:local-aether-q",
-        "def:categorical-dirac-operator",
-        "def:localized-knot"
+        "meqou-standard-model:prop:local-aether-q",
+        "meqou-foundations:def:categorical-dirac-operator",
+        "meqou-foundations:def:localized-knot"
       ],
       "views": [
         {
@@ -856,9 +856,9 @@
       "page": "simulators/quantum_brings_surface.html",
       "block": "folio/meqou-empirics/observations/quantum-brings-surface.ts",
       "uses": [
-        "def:quaternionic-spectral-resolvents",
-        "prop:color-elliptic",
-        "def:color-tube-coordinates"
+        "meqou-geometry-and-mass:def:quaternionic-spectral-resolvents",
+        "meqou-geometry-and-mass:prop:color-elliptic",
+        "meqou-geometry-and-mass:def:color-tube-coordinates"
       ],
       "views": [
         {
@@ -927,7 +927,7 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/ring-mesh-stepper-sim.ts",
       "uses": [
-        "quantum-observable-universe:prop:kron-reduction"
+        "meqou-foundations:prop:kron-reduction"
       ],
       "views": [
         {
@@ -973,6 +973,223 @@
       "mirrors": [
         "crates/qou-mesh",
         "crates/qou-mesh-wasm"
+      ]
+    },
+    {
+      "ref": "sim:tetra-ribbons",
+      "title": "Braids as ribbons on tetrahedra",
+      "page": "simulators/tetra_ribbons.html",
+      "block": "folio/meqou-foundations/quantum-observable-universes/tetra-ribbons-sim.ts",
+      "uses": [
+        "def:braid-group"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "A crossing and its inverse",
+          "params": {
+            "card": "crossing"
+          }
+        },
+        {
+          "name": "crossing",
+          "title": "A crossing and its inverse",
+          "params": {
+            "card": "crossing"
+          }
+        },
+        {
+          "name": "braid-relation",
+          "title": "The braid relation",
+          "params": {
+            "card": "braid-relation"
+          }
+        },
+        {
+          "name": "hecke-relation",
+          "title": "The Hecke relation",
+          "params": {
+            "card": "hecke-relation"
+          }
+        },
+        {
+          "name": "time-of-a-pair",
+          "title": "The turn of a pair",
+          "params": {
+            "card": "time-of-a-pair"
+          }
+        },
+        {
+          "name": "snake",
+          "title": "The snake identities",
+          "params": {
+            "card": "snake"
+          }
+        },
+        {
+          "name": "cap-and-cup",
+          "title": "Cap and cup between strands",
+          "params": {
+            "card": "cap-and-cup"
+          }
+        },
+        {
+          "name": "pairing",
+          "title": "The Frobenius pairing is a cap",
+          "params": {
+            "card": "pairing"
+          }
+        },
+        {
+          "name": "time-by-parts",
+          "title": "Stokes for the time difference",
+          "params": {
+            "card": "time-by-parts"
+          }
+        },
+        {
+          "name": "discrete-stokes",
+          "title": "Stokes: the difference crosses the pairing as its transpose",
+          "params": {
+            "card": "discrete-stokes"
+          }
+        },
+        {
+          "name": "stokes-crossings",
+          "title": "Once round two lines is round each in turn",
+          "params": {
+            "card": "stokes-crossings"
+          }
+        },
+        {
+          "name": "dirac-braiding",
+          "title": "The Dirac operator of a crossing, and its square",
+          "params": {
+            "card": "dirac-braiding"
+          }
+        },
+        {
+          "name": "dirac-connection",
+          "title": "The Dirac operator of a connection",
+          "params": {
+            "card": "dirac-connection"
+          }
+        },
+        {
+          "name": "dirac-twisted",
+          "title": "The twist of a connection by a one-form",
+          "params": {
+            "card": "dirac-twisted"
+          }
+        },
+        {
+          "name": "strands",
+          "title": "The strands V, W and L",
+          "params": {
+            "card": "strands"
+          }
+        },
+        {
+          "name": "photon",
+          "title": "The photon",
+          "params": {
+            "card": "photon"
+          }
+        },
+        {
+          "name": "electron",
+          "title": "The electron",
+          "params": {
+            "card": "electron"
+          }
+        },
+        {
+          "name": "positron",
+          "title": "The positron, mirror picture",
+          "params": {
+            "card": "positron"
+          }
+        },
+        {
+          "name": "muon",
+          "title": "The muon",
+          "params": {
+            "card": "muon"
+          }
+        },
+        {
+          "name": "tau",
+          "title": "The tau lepton",
+          "params": {
+            "card": "tau"
+          }
+        },
+        {
+          "name": "neutrino",
+          "title": "The neutrino",
+          "params": {
+            "card": "neutrino"
+          }
+        },
+        {
+          "name": "pion",
+          "title": "The pion π⁺",
+          "params": {
+            "card": "pion"
+          }
+        },
+        {
+          "name": "proton",
+          "title": "The proton",
+          "params": {
+            "card": "proton"
+          }
+        },
+        {
+          "name": "neutron",
+          "title": "The neutron",
+          "params": {
+            "card": "neutron"
+          }
+        },
+        {
+          "name": "beta-vertex",
+          "title": "The word of beta decay",
+          "params": {
+            "card": "beta-vertex"
+          }
+        },
+        {
+          "name": "w-boson",
+          "title": "The mass word of the W boson",
+          "params": {
+            "card": "w-boson"
+          }
+        },
+        {
+          "name": "z-boson",
+          "title": "The word of the Z boson",
+          "params": {
+            "card": "z-boson"
+          }
+        },
+        {
+          "name": "higgs",
+          "title": "The mass word of the Higgs boson",
+          "params": {
+            "card": "higgs"
+          }
+        }
+      ],
+      "url": "simulators/tetra_ribbons.html?card=crossing",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/tetra_ribbons/check.mjs"
       ]
     },
     {
@@ -1037,7 +1254,7 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/viz-double-slit-sim.ts",
       "uses": [
-        "quantum-observable-universe:prop:discrete-quantum-pressure"
+        "meqou-geometry-and-mass:prop:discrete-quantum-pressure"
       ],
       "views": [
         {
@@ -1086,8 +1303,8 @@
       "page": "simulators/qou_ring_mesh.html",
       "block": "folio/visualizer/overview/viz-particle-network-sim.ts",
       "uses": [
-        "quantum-observable-universe:def:electrical-network",
-        "quantum-observable-universe:prop:discrete-quantum-pressure"
+        "meqou-foundations:def:electrical-network",
+        "meqou-geometry-and-mass:prop:discrete-quantum-pressure"
       ],
       "views": [
         {

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-beta-vertex",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-beta-vertex",
+  "kind": "diagram",
+  "title": "The word of beta decay",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-beta-decay-skein"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-beta-vertex-figure.md",
+  "meta": {
+    "file": "figures/ribbon-beta-vertex.pdf",
+    "altFile": "figures/ribbon-beta-vertex.svg",
+    "generator": "simulators/tetra_ribbons.html",
+    "provenance": "figures/ribbon-beta-vertex.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

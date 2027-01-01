@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/sim-tetra-ribbons",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:tetra-ribbons",
+  "kind": "simulator",
+  "title": "Braids as ribbons on tetrahedra",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-group"
+  ],
+  "tags": [
+    "braid-group",
+    "ribbon",
+    "tetrahedron",
+    "simulation"
+  ],
+  "text": "tetra-ribbons-sim.md",
+  "provenance": "authored"
+}
