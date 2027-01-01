@@ -12,10 +12,10 @@ $$
 
 *so $K$ annihilates every section flat in both directions.*
 
-*(b) Germ commutator. At a point $p$, let two independent [observations](#def:observation) have probe increments $\delta q_1, \delta q_2 \in S$ fixed by both coefficient shifts, and take the germ connection $A_i = 1 + \delta q_i$. Then its curvature is the commutator of the observations, which is also the transport defect around the parallelogram they span:*
+*(b) Germ commutator. At a point $p$, let two independent [observations](#def:observation) have probe directions $w_1, w_2 \in S$ fixed by both coefficient shifts, and take the germ connection $A_i = 1 + w_i$. Then its curvature is the commutator of the observations, which is also the transport defect around the parallelogram they span:*
 
 $$
-  K \;=\; [\delta q_1,\, \delta q_2] \;=\; F_q, \qquad F_q = (1 + \delta q_1)(1 + \delta q_2) - (1 + \delta q_2)(1 + \delta q_1).
+  K \;=\; [w_1,\, w_2] \;=\; F_q, \qquad F_q = (1 + w_1)(1 + w_2) - (1 + w_2)(1 + w_1).
 $$
 
 This is the formal core of the two-observer parallelogram
@@ -25,7 +25,7 @@ $q$-flat connection on the infinitesimal loop they trace. Two structural
 consequences follow.
 
 1. **Agreement $\iff$ flatness.** The observers agree
-   ($[\delta q_1, \delta q_2] = 0$) iff the curvature vanishes,
+   ($[w_1, w_2] = 0$) iff the curvature vanishes,
    $K = F_q = 0$, the boson / $q$-flat case.
 2. **Antisymmetry.** Swapping the two observers negates the curvature,
    $F_q \mapsto -F_q$: the curvature is a genuine $2$-form on the loop.
