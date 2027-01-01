@@ -20,6 +20,7 @@
     "papers/meqou-foundations/blocks/prf-hecke-braid-inversion-markov-trace-law"
   ],
   "cites": [
+    "references/wigner1937",
     "references/jones1987",
     "references/kassel1995"
   ],
@@ -31,5 +32,6 @@
   ],
   "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law",
   "text": "hecke-braid-inversion-markov-trace-law.md",
+  "leanSource": "hecke-braid-inversion-markov-trace-law.lean",
   "provenance": "authored"
 }

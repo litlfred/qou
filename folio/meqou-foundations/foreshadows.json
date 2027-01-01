@@ -640,7 +640,7 @@
         "tbl:borel-partial-resolution-table1-data"
       ]
     },
-    "prf:box-braid-irreducibility": {
+    "prf:positive-full-twist-braid-minimality": {
       "derived": [
         "rem:box-braid-irreducibility-interpretation"
       ],
@@ -872,7 +872,7 @@
         "rem:borromean-h4-categorical-derivation-context"
       ]
     },
-    "prop:box-braid-irreducibility": {
+    "prop:positive-full-twist-braid-minimality": {
       "derived": [
         "rem:box-braid-irreducibility-interpretation"
       ],

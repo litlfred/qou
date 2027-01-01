@@ -13,6 +13,13 @@
   "label": "prf:demazure-fiber-principal-specialisation",
   "kind": "proof",
   "title": "Proof of prop:demazure-fiber-principal-specialisation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation",
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope"
+  ],
+  "cites": [
+    "references/macdonald1995"
+  ],
   "tags": [
     "demazure",
     "markov-trace",

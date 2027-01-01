@@ -10,6 +10,41 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "31506aa76fef",
+          "ts": "56d7d58924ac",
+          "lean": "c7bb92793639",
+          "lean_statement": "5f426f789179"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "6df151e2017c57183d9dbd7abf60a3cff35f9e04",
+        "evidence": "Generic.fixed_subgroup_of_diagram_involution (items 1-3); axioms propext, Classical.choice, Quot.sound",
+        "notes": "Items 1 and 2 are the first conjunct, item 3 the second; the narrative proof follows CoxeterCriterion, DiagramFixedSubgroup and TypeBFixedSubgroup step by step."
+      },
+      {
+        "field_hash": {
+          "md": "3b192e52c364",
+          "ts": "56d7d58924ac",
+          "lean": "c7bb92793639",
+          "lean_statement": "5f426f789179"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_tree": "451f10c8992c2dfae9ee4251702aca21d6aaa6fe",
+        "reviewed_at": "2026-12-29T08:26:19Z",
+        "evidence": "Generic.fixed_subgroup_of_diagram_involution (items 1-3); axioms propext, Classical.choice, Quot.sound",
+        "notes": "Re-attested after a link-only edit: the pointer to the retired conj:type-b-folding-cpt was replaced by a pointer to prop:type-b-fold-not-parity. Statement, proof and Lean unchanged. Previous verdict: Items 1 and 2 are the first conjunct, item 3 the second; the narrative proof follows CoxeterCriterion, DiagramFixedSubgroup and TypeBFixedSubgroup step by step."
+      },
+      {
+        "field_hash": {
           "md": "81f387a55041",
           "ts": "c83cd6790137"
         },
@@ -21,6 +56,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution (TypeBFixedSubgroup.lean:458). Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "81f387a55041",
+          "ts": "0a736fad2642",
+          "lean": "8c28cdb7f10b",
+          "lean_statement": "7c4bf7236756"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22382): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
       }
     ]
   }

@@ -13,6 +13,13 @@
   "label": "prf:jucys-murphy-c2-specht-regular-trace",
   "kind": "proof",
   "title": "Proof of lem:jucys-murphy-c2-specht-regular-trace",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-jucys-murphy-c2-specht-regular-trace"
+  ],
+  "cites": [
+    "references/serre1977",
+    "references/sagan2001"
+  ],
   "tags": [
     "jucys-murphy",
     "central-element",

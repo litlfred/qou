@@ -13,12 +13,20 @@
   "label": "prf:hecke-braid-inversion-markov-trace-law",
   "kind": "proof",
   "title": "Proof of prop:hecke-braid-inversion-markov-trace-law",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel1995"
+  ],
   "tags": [
     "discrete-symmetry",
     "markov-trace",
     "braid-inversion",
     "hecke-algebra"
   ],
+  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law",
   "text": "hecke-braid-inversion-markov-trace-law-proof.md",
   "provenance": "authored"
 }

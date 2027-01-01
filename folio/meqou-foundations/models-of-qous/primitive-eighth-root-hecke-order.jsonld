@@ -29,5 +29,6 @@
   ],
   "leanRef": "qou:QOU.BraidKnot.Zeta8Witness.zeta8_witness",
   "text": "primitive-eighth-root-hecke-order.md",
+  "leanSource": "primitive-eighth-root-hecke-order.lean",
   "provenance": "authored"
 }

@@ -13,6 +13,9 @@
   "label": "prf:standard-channel-share-upper-bound",
   "kind": "proof",
   "title": "Proof of prop:standard-channel-share-upper-bound",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-standard-channel-share-upper-bound"
+  ],
   "tags": [
     "convergence",
     "classical-limit",

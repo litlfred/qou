@@ -13,6 +13,9 @@
   "label": "prf:coxeter-diagram-involution-fixed-subgroup",
   "kind": "proof",
   "title": "Proof of prop:coxeter-diagram-involution-fixed-subgroup",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-coxeter-diagram-involution-fixed-subgroup"
+  ],
   "tags": [
     "type-b-folding",
     "coxeter-group",

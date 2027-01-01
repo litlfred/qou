@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/nuclear-interactions/box-braid-irreducibility-proof",
-    "path": "folio/meqou-standard-model/nuclear-interactions/box-braid-irreducibility-proof"
+    "id": "folio/meqou-foundations/models-of-qous/positive-full-twist-braid-minimality-proof",
+    "path": "folio/meqou-foundations/models-of-qous/positive-full-twist-braid-minimality-proof"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -573,6 +573,20 @@
         "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:box-braid-irreducibility, companion proof block for prop:box-braid-irreducibility); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "907d957d4cf8",
+          "ts": "af17a87bf94a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22382): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
       }
     ]
   }

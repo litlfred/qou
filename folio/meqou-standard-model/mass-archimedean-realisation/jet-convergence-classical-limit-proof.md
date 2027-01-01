@@ -1,5 +1,0 @@
-It is enough to prove the bound for one diagram $\lambda$, because the inequality $(n-4)\,m_{(2,1)} \le (n-1)(m_{(3)} + m_{(1^3)})$ can then be summed with the weights. Let $d$ be the dimension of $S^\lambda$ and $\theta$ the trace of a 3-cycle on it. The three representations of $S_3$ have dimensions $1, 2, 1$, and a 3-cycle has trace $1, -1, 1$ on them, so
-$$d = m_{(3)} + 2 m_{(2,1)} + m_{(1^3)}, \qquad \theta = m_{(3)} - m_{(2,1)} + m_{(1^3)}.$$
-Many copies of the standard representation would make $\theta$ very negative. That is impossible. Let $J = \sum_{j<n} (j\,n)$ be the last Jucys–Murphy element. Its square has $n - 1$ terms equal to the identity, and the other $(n-1)(n-2)$ terms are 3-cycles, so its trace is $(n-1)\,d + (n-1)(n-2)\,\theta$. The eigenvalues of $J$ on $S^\lambda$ are contents of cells, which are integers, so this trace is not negative. Hence $(n - 2)\,\theta \ge -d$, which is the inequality for one diagram.
-
-For $L = [2]_q/(2 + [2]_q) > \tfrac12$ and large $n$ the bound $(n-1)/(2n-5)$ is smaller than $L$ by a fixed amount, so the share does not tend to $L$.

@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:jucys-murphy-c2-specht-regular-trace",
+  renamedFrom: ["lem:piece-a-specht-character-trace"],
   title: "Trace of the quadratic Jucys--Murphy central element $C_2 = \\sum_i L_i^2$ on Specht modules and the regular representation",
   lean: {
     ref: "qou:QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular",

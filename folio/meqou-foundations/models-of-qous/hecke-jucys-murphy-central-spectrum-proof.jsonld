@@ -13,6 +13,10 @@
   "label": "prf:hecke-jucys-murphy-central-spectrum",
   "kind": "proof",
   "title": "Proof of prop:hecke-jucys-murphy-central-spectrum",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-jucys-murphy-central-spectrum",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
+  ],
   "tags": [
     "jucys-murphy",
     "central-element",

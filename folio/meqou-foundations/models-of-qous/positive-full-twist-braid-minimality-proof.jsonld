@@ -13,6 +13,17 @@
   "label": "prf:positive-full-twist-braid-minimality",
   "kind": "proof",
   "title": "Proof of prop:positive-full-twist-braid-minimality",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-positive-full-twist-braid-minimality",
+    "papers/meqou-foundations/blocks/def-polygonal-link-type",
+    "papers/meqou-foundations/blocks/prop-markov-theorem"
+  ],
+  "cites": [
+    "references/franks1987",
+    "references/morton1986",
+    "references/freyd-etal1985",
+    "references/przytycki-traczyk1987"
+  ],
   "tags": [
     "braid-index",
     "crossing-number",

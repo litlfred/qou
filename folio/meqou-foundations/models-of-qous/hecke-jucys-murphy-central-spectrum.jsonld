@@ -35,5 +35,6 @@
   ],
   "leanRef": "qou:QOU.SchurWeyl.JucysMurphySpectrum.jm_commute_central_spectrum",
   "text": "hecke-jucys-murphy-central-spectrum.md",
+  "leanSource": "hecke-jucys-murphy-central-spectrum.lean",
   "provenance": "authored"
 }

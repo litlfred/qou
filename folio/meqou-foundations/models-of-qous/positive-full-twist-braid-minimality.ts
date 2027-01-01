@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:positive-full-twist-braid-minimality",
+  renamedFrom: ["prop:box-braid-irreducibility"],
   title: "Positive closed braids containing a full twist realise minimal braid index and crossing number",
   lean: {
     ref: "qou:QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal",

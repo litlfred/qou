@@ -13,6 +13,9 @@
   "label": "prop:demazure-fiber-principal-specialisation",
   "kind": "proposition",
   "title": "Demazure-fiber functional under principal specialisation and saturation at the longest word",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope"
+  ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-demazure-fiber-principal-specialisation"
   ],
@@ -28,5 +31,6 @@
   ],
   "leanRef": "qou:Demazure.fiber_trace",
   "text": "demazure-fiber-principal-specialisation.md",
+  "leanSource": "demazure-fiber-principal-specialisation.lean",
   "provenance": "authored"
 }

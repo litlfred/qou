@@ -13,6 +13,12 @@
   "label": "prf:hecke-diagram-fold-half-twist",
   "kind": "proof",
   "title": "Proof of prop:hecke-diagram-fold-half-twist",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist"
+  ],
+  "cites": [
+    "references/garside1969"
+  ],
   "tags": [
     "type-b-folding",
     "half-twist",

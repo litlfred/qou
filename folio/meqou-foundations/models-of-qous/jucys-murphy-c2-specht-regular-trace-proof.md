@@ -3,7 +3,7 @@ the irreducible
 $S^\mu$ by a scalar. That scalar is the common eigenvalue of $\sum_i L_i^2$ on
 the Gelfand–Tsetlin basis of $S^\mu$: each $L_i$ acts on a basis vector indexed
 by a standard tableau $T$ by the content of the cell holding $i$, so
-$\sum_i L_i^2$ acts by $\sum_{\square \in \mu} c(\square)^2$ — the same value
+$\sum_i L_i^2$ acts by $\sum_{\square \in \mu} c(\square)^2$, the same value
 for every $T$, as centrality requires. The restricted operator is therefore
 $\bigl(\sum_{\square \in \mu} c(\square)^2\bigr) \cdot \mathrm{id}_{S^\mu}$,
 and the trace of a scalar multiple of the identity is that scalar times the
@@ -14,12 +14,12 @@ $$
   = \Bigl(\sum_{\square \in \mu} c(\square)^2\Bigr)\dim\bigl(S^\mu\bigr).
 $$
 
-For the regular representation, decompose $\mathbb{C}[S_n]$ by
+For the regular representation, decompose $k[S_n]$ by
 Artin–Wedderburn \cite{sagan2001}: each $S^\mu$ occurs with multiplicity
 $\dim(S^\mu)$, so
 
 $$
-  \mathbb{C}[S_n] \;\cong\; \bigoplus_{\mu \vdash n}
+  k[S_n] \;\cong\; \bigoplus_{\mu \vdash n}
     \bigl(S^\mu\bigr)^{\oplus \dim(S^\mu)} .
 $$
 

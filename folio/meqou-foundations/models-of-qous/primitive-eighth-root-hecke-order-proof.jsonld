@@ -13,6 +13,9 @@
   "label": "prf:primitive-eighth-root-hecke-order",
   "kind": "proof",
   "title": "Proof of prop:primitive-eighth-root-hecke-order",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-primitive-eighth-root-hecke-order"
+  ],
   "tags": [
     "habiro-ring",
     "hecke-algebra",
