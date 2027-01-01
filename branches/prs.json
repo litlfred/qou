@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:02:51Z",
- "generatedBy": "preview-index.yml run 53162430894",
+ "generatedAt": "2027-01-01T16:11:41Z",
+ "generatedBy": "preview-index.yml run 53163812675",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,6 +115,151 @@
  },
  "prs": [
   {
+   "number": 22483,
+   "title": "Restore standard mathematical words after the qou-x2v3 waves",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ccd67bd48d35cda679aa6250125ffafee8c9688a",
+   "branch": "claude/restore-standard-words-2027-01-01",
+   "updatedAt": "2027-01-01T16:10:36Z",
+   "createdAt": "2027-01-01T14:50:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   }
+  },
+  {
+   "number": 22461,
+   "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
+   "stage": "draft",
+   "labels": [],
+   "head": "8a7c6895762c83532b71a4994c6fe2bba1bf9479",
+   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
+   "updatedAt": "2027-01-01T16:09:52Z",
+   "createdAt": "2027-01-01T13:39:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
+   }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "draft",
+   "labels": [],
+   "head": "a1ff81de45d91d195d6e8d25d2bc7d1613bdc114",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T16:08:25Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 20390,
+   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
+   "stage": "ready",
+   "labels": [],
+   "head": "ea3ca590c22d710aeea744bf39a0ee1a542edb2e",
+   "branch": "claude/linking-charge-braid-character-2026-12-27",
+   "updatedAt": "2027-01-01T16:06:25Z",
+   "createdAt": "2026-12-27T03:14:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 21487,
+   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "fd2490b3c422d9c48bd36460c98f9bdcca423aa3",
+   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
+   "updatedAt": "2027-01-01T16:06:16Z",
+   "createdAt": "2026-12-29T08:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 19765,
+   "title": "audit: proton 12, the unit question (docs)",
+   "stage": "ready",
+   "labels": [],
+   "head": "6f017fd2e18ae1b1380606c468772b31ffb1aa07",
+   "branch": "claude/proton-twelve-unit-question-20261226",
+   "updatedAt": "2027-01-01T16:05:44Z",
+   "createdAt": "2026-12-26T11:11:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "46f5fae6cb2d339cec43fbc659b03f8ee46e6645",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T16:04:53Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7f8d0984938c8e4f3665c95cce21d51a9789c9c5",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2027-01-01T16:04:46Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 19865,
+   "title": "Name the n\u2013p mixed cell as a choice (audit + definition wording)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1cafe94ffb1f226d356fb9ea74235ec51408bb25",
+   "branch": "claude/np-density-divisor-20261226",
+   "updatedAt": "2027-01-01T16:03:56Z",
+   "createdAt": "2026-12-26T12:36:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22475,
+   "title": "b9cj: finite-mode global existence of the truncated q-NS system (Lean, no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6e8577ac285989f2a6102a85292f3a8affe05b67",
+   "branch": "claude/b9cj-finite-mode-qns-existence-2027-01-01",
+   "updatedAt": "2027-01-01T16:03:12Z",
+   "createdAt": "2027-01-01T14:01:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+   }
+  },
+  {
    "number": 22463,
    "title": "Lean: simplex iterated integral equals the series \u2211(\u22121)\u207fz\u207f\u207a\u00b9/(n+1)\u00b2 (read as \u2212Li\u2082(\u2212z); qou-8p6w)",
    "stage": "ready",
@@ -158,30 +303,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
    }
-  },
-  {
-   "number": 19765,
-   "title": "audit: proton 12, the unit question (docs)",
-   "stage": "ready",
-   "labels": [],
-   "head": "6d9c918878e867606a6124fa6cf32bb58d9c38da",
-   "branch": "claude/proton-twelve-unit-question-20261226",
-   "updatedAt": "2027-01-01T15:59:52Z",
-   "createdAt": "2026-12-26T11:11:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9f0919a21dd979d73751fc71c81b45df7b95c264",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2027-01-01T15:59:35Z",
-   "createdAt": "2026-12-27T02:47:18Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 19745,
@@ -259,21 +380,6 @@
    "thread": {}
   },
   {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "draft",
-   "labels": [],
-   "head": "6dd12b08d5d1d78d3946d63ff83b003a3aecb114",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T15:55:14Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22481,
    "title": "The strand of degree k from O_q(SL_k): N0 and N2 for every k and every unit q (Lean)",
    "stage": "ready",
@@ -311,20 +417,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "46f5fae6cb2d339cec43fbc659b03f8ee46e6645",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T15:49:12Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22492,
@@ -449,23 +541,6 @@
    }
   },
   {
-   "number": 22483,
-   "title": "Restore standard mathematical words after the qou-x2v3 waves",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "9528610b54060ad8f1baa3ddbce52e8fa5530b78",
-   "branch": "claude/restore-standard-words-2027-01-01",
-   "updatedAt": "2027-01-01T15:30:25Z",
-   "createdAt": "2027-01-01T14:50:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   }
-  },
-  {
    "number": 22484,
    "title": "The crossing form of O_q(SL_k) for every k, and N1, W3 and the volume-form crossing of the strand",
    "stage": "draft",
@@ -545,33 +620,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
-  },
-  {
-   "number": 22461,
-   "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
-   "stage": "draft",
-   "labels": [],
-   "head": "9d9176d2467963261808f7461d41d3ac8bc98c1e",
-   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
-   "updatedAt": "2027-01-01T14:03:27Z",
-   "createdAt": "2027-01-01T13:39:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
-   "number": 22475,
-   "title": "b9cj: finite-mode global existence of the truncated q-NS system (Lean, no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6e8577ac285989f2a6102a85292f3a8affe05b67",
-   "branch": "claude/b9cj-finite-mode-qns-existence-2027-01-01",
-   "updatedAt": "2027-01-01T14:01:40Z",
-   "createdAt": "2027-01-01T14:01:40Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22472,
@@ -2409,21 +2457,6 @@
    "thread": {}
   },
   {
-   "number": 21487,
-   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "6cec46cee557cddc1cea8ba9218d5640a2e2dd62",
-   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
-   "updatedAt": "2026-12-29T08:52:44Z",
-   "createdAt": "2026-12-29T08:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 21405,
    "title": "Core/HorizonCorpusArea: ordered section over a comm ring with unit hypotheses (clears new T4 crossing)",
    "stage": "ready",
@@ -2454,21 +2487,6 @@
    }
   },
   {
-   "number": 20390,
-   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "12b5275303e243a5a803284d7366224dafffc7ad",
-   "branch": "claude/linking-charge-braid-character-2026-12-27",
-   "updatedAt": "2026-12-29T08:44:50Z",
-   "createdAt": "2026-12-27T03:14:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 21479,
    "title": "StandardModel KG backfill, cluster C: 24 results, 35 modules internal",
    "stage": "ready",
@@ -2489,18 +2507,6 @@
    "branch": "claude/conductor-seven-spectrum-2026-12-29",
    "updatedAt": "2026-12-29T08:38:42Z",
    "createdAt": "2026-12-29T08:24:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20371,
-   "title": "Lean: six bonds on four strands sum to 3d at q = 1 (the quartet's half-bond share)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2993cf1c4cf3266a0c739dd1962bb0b3523842dd",
-   "branch": "claude/h1e0-quartet-vs-isospin-only",
-   "updatedAt": "2026-12-29T08:38:36Z",
-   "createdAt": "2026-12-27T02:47:20Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -3596,24 +3602,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 19865,
-   "title": "Name the n\u2013p mixed cell as a choice (audit + definition wording)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4b31ba19e0d880eef681a34a1829b4c9ec364177",
-   "branch": "claude/np-density-divisor-20261226",
-   "updatedAt": "2026-12-27T04:17:15Z",
-   "createdAt": "2026-12-26T12:36:09Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "fail",
-    "qa": "",
-    "build": "",
-    "anyFail": true
    }
   },
   {
