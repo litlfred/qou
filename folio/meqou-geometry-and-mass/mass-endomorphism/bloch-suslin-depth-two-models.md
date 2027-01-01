@@ -8,3 +8,5 @@
    $$
      \lim_{q \to 1}\Bigl(\operatorname{Im}\mathrm{Li}_2^q(\sigma(z)) + \log|\sigma(z)|\,\arg(1 - \sigma(z))\Bigr) \;=\; D(\sigma(z)).
    $$
+
+> **Scope.** The theorems of Bloch and Suslin \cite{bloch2000, suslin1991} describe the depth-two quotient through combinations $\sum_i n_i [z_i]$ in the Bloch group, not the full infinite-dimensional span of all $\mathrm{Li}_2(z)$ modulo products.

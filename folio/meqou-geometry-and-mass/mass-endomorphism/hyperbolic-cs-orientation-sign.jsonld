@@ -17,6 +17,9 @@
     "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-complex-volume-rogers",
     "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-chern-simons-exists"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-cs-orientation-sign"
+  ],
   "cites": [
     "references/mostow1968",
     "references/prasad1973"

@@ -19,6 +19,9 @@
     "papers/meqou-geometry-and-mass/blocks/prop-neumann-exact-constant",
     "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-figure-eight-cs-vanishing"
+  ],
   "tags": [
     "figure-eight",
     "chern-simons",

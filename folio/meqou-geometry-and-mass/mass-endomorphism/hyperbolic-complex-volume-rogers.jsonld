@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-chern-simons-exists"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-complex-volume-rogers"
+  ],
   "cites": [
     "references/neumann2004",
     "references/neumann-cspaper"

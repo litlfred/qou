@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against KTheory.borel_rank_theorem: matches exact rational K-group ranks K_{2m}(F) tensor Q = 0 and dim_Q(K_{2n-1}(F) tensor Q) = r_2 (even n) or r_1 + r_2 (odd n)."
+      },
+      {
+        "field_hash": {
+          "md": "238751e3dd7e",
+          "ts": "c6304f2f361d",
+          "lean": "a3336d6f97e6",
+          "lean_statement": "1b8089ccf59a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cb69ed8068e1b46ae923a1c61aa28bd4f0e9d99",
+        "evidence": "Moved verbatim from Annex D (appendix-surreals) to Vol 1 (mass-endomorphism) with renamedFrom, full scope sentences preserved, original kind and lean.validation preserved, and Annex D originals retired to cat/cat-harness/fsh-guts (b7a7ecac8df)."
       }
     ]
   }

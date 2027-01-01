@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against IsNumberOrder.borel_regulator_eq_blochWigner: matches identification of Borel regulator on K_3^{ind}(F) with Bloch-Wigner dilogarithm on Bloch group up to fixed rational scaling."
+      },
+      {
+        "field_hash": {
+          "md": "8d17984c08e2",
+          "ts": "31648cd737e6",
+          "lean": "0f1de51c61f0",
+          "lean_statement": "d6691d2e8fcd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cb69ed8068e1b46ae923a1c61aa28bd4f0e9d99",
+        "evidence": "Moved verbatim from Annex D (appendix-surreals) to Vol 1 (mass-endomorphism) with renamedFrom, full scope sentences preserved, original kind and lean.validation preserved, and Annex D originals retired to cat/cat-harness/fsh-guts (b7a7ecac8df)."
       }
     ]
   }

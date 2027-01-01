@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign"
   ],
+  "leanVerified": true,
   "text": "hyperbolic-cs-orientation-sign-proof.md",
   "provenance": "authored"
 }

@@ -13,6 +13,9 @@
   "label": "thm:number-order-borel-rank",
   "kind": "theorem",
   "title": "Borel's rational $K$-theory rank theorem for orders in number fields and their fraction fields",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-number-order-borel-rank"
+  ],
   "cites": [
     "references/borel1974"
   ],

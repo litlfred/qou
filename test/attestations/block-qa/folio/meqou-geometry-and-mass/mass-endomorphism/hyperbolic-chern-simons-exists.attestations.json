@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.HyperbolicVolume.Neumann.exists_isChernSimons: matches exact existence of a Chern-Simons invariant for any closed oriented hyperbolic 3-manifold."
+      },
+      {
+        "field_hash": {
+          "md": "c9c5802ce4c8",
+          "ts": "08a96a73b1b5",
+          "lean": "9239c682e448",
+          "lean_statement": "5fe116d4990a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4cb69ed8068e1b46ae923a1c61aa28bd4f0e9d99",
+        "evidence": "Moved verbatim from Annex D (appendix-surreals) to Vol 1 (mass-endomorphism) with renamedFrom, full scope sentences preserved, original kind and lean.validation preserved, and Annex D originals retired to cat/cat-harness/fsh-guts (b7a7ecac8df)."
       }
     ]
   }

@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-number-order-borel-rank"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-natural-field-k-ranks"
+  ],
   "tags": [
     "borel-theorem",
     "k-theory",

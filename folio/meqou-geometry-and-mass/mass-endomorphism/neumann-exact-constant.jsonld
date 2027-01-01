@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-complex-volume-rogers"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-neumann-exact-constant"
+  ],
   "cites": [
     "references/neumann2004"
   ],

@@ -13,6 +13,9 @@
   "label": "thm:hyperbolic-chern-simons-exists",
   "kind": "theorem",
   "title": "Existence and uniqueness modulo $\\pi^2$ of the Chern--Simons invariant for finite-volume hyperbolic 3-manifolds",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-chern-simons-exists"
+  ],
   "cites": [
     "references/culler1986"
   ],

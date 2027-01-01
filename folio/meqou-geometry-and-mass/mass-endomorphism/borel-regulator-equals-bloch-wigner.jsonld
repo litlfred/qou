@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-number-order-borel-rank"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-borel-regulator-equals-bloch-wigner"
+  ],
   "cites": [
     "references/bloch2000",
     "references/suslin1991"
