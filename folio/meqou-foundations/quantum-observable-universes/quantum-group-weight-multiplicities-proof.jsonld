@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quantum-group-weight-multiplicities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-group-weight-multiplicities",
+  "kind": "proof",
+  "title": "Proof that highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have classical weight multiplicities",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities"
+  ],
+  "cites": [
+    "references/rosso1988",
+    "references/chari1994guide",
+    "references/lusztig1993"
+  ],
+  "leanRef": "qou:QuantumWeight.quantum_weight_multiplicities",
+  "leanVerified": true,
+  "text": "quantum-group-weight-multiplicities-proof.md",
+  "provenance": "authored"
+}

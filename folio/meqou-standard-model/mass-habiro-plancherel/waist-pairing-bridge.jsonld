@@ -15,7 +15,7 @@
   "title": "Pairing across the waist and the block-wise positivity cone",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-operator-selection-lp",
-    "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity"
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation"
   ],
   "tags": [
     "ilp",

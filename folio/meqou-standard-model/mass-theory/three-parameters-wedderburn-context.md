@@ -1,3 +1,5 @@
+The three-strand Wedderburn decomposition ([three-strand Hecke Wedderburn decomposition](#meqou-foundations:prop:hecke-three-strand-wedderburn)) and the companion weighted character sum and Markov-trace identity ([three-strand weighted character sum and Markov trace](#meqou-foundations:prop:three-strand-vertex-character-markov)) are established in Volume 0; their physical identification in this volume is recorded below.
+
 **Physical identification**
 
 | Parameter | Irrep | Observable | What it fixes |

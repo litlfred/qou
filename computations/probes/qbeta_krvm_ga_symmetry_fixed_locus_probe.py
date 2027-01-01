@@ -207,7 +207,13 @@ def main() -> int:
                      expected="1", tolerance="0.5",
                      source="fixed locus is the single regular ideal octahedron "
                             "point (1/4, 1/4, 1/2 per tetrahedron)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact rational sympy symmetry-group and fixed-locus computation "
+            "on SnapPy triangulations of m004 and L6a4; no substrate q0 read"
+        ),
+    })
     print("  witness -> computations/probes/"
           "qbeta-krvm-ga-symmetry-fixed-locus.witness.json")
     return 0

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical",
     "papers/meqou-standard-model/blocks/prop-wedderburn-as-noncomm-fourier",
-    "papers/meqou-standard-model/blocks/prop-plancherel-weight-boundedness",
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights",
     "papers/meqou-geometry-and-mass/blocks/rem-markov-z-reconciliation"
   ],
   "cites": [

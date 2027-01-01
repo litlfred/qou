@@ -40,6 +40,40 @@
         },
         "reviewed_tree": "1ebdfd3bceb0debcd0acbca149413e1779e8a720",
         "evidence": "Read the statement and proof against the Lean theorem named in lean.ref: every item of the page is a conjunct of that theorem, compiled with no sorry and standard axioms only (2026-12-27, bean qou-evtw)."
+      },
+      {
+        "field_hash": {
+          "md": "6c6aca11764a",
+          "ts": "b0c222a11b94",
+          "lean": "0616d9363674",
+          "lean_statement": "c16d18efb31a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "3-RT cold check against QOU.DiracPowerExpansion.dirac_power_expansion (QOU/Core/DiracPowerExpansion.lean) over [CommRing R] and noncommutative R-algebra End_C(A): D^2, traced square t(D^2), traced fourth power t(D^4), rank-one state-coupling trace f(s v), and q^{-1} + hbar_q = 1 in a quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to QuantumUniverse / archimedean quantum universe generality (qou-qdwi Wave 4, issue #22383)."
+      },
+      {
+        "field_hash": {
+          "md": "fbd8ab11edc9",
+          "ts": "b0c222a11b94",
+          "lean": "0616d9363674",
+          "lean_statement": "c16d18efb31a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w4-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "7810c26a0f63b7d72f6b2fea470d77fb5903822e",
+        "evidence": "Cold 3-RT remediation check on dirac-power-expansion.md: aligned triple (C, A, tau) to [model of a quantum universe] with explicit Frobenius-Hopf invariant integral / dualisability hypotheses where used. (3-RT cold check against QOU.DiracPowerExpansion.dirac_power_expansion (QOU/Core/DiracPowerExpansion.lean) over [CommRing R] and noncommutative R-algebra End_C(A): D^2, traced squar)",
+        "notes": "Merge-lane review remediation on #22386: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ]
   }

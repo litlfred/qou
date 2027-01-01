@@ -84,6 +84,8 @@ export default chapter({
         "trivial-knot-photon-interpretation-table3-data",
         "trivial-knot-photon-interpretation-table2-data",
         "trivial-knot-photon-interpretation-table1-data",
+        "euler-heisenberg-vacuum-birefringence-and-schwinger",
+        "euler-heisenberg-vacuum-birefringence-and-schwinger-proof",
       ],
     }),
     section({

@@ -56,6 +56,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Backing theorem: for every cyclic linear functional, tau(s1-s2)=0 and tau(s1s2s1)=h tau(s1s2)+tau(s1) (from Hecke+braid relations); for a Markov trace alpha_0..3 = 1,0,z^2,hz^2+z; with z(q+q^-1)=q^2, alpha_3 (q^2+1)^2 = q^3(q^4+1). Old ref lacked the every-trace claims and the closed form."
+      },
+      {
+        "field_hash": {
+          "md": "9a2feb16bbd8",
+          "ts": "3be33aafab1b",
+          "lean": "aef246a95f9b",
+          "lean_statement": "10504527798a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [
