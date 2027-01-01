@@ -6377,6 +6377,7 @@ import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
 import QOU.Observations.NucleusGeneratorSupport
+import QOU.Observations.NormalFormConjectures
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange

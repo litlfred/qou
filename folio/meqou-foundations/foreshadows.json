@@ -2306,15 +2306,6 @@
         "tbl:non-commutative-probability-dictionary-table-data"
       ]
     },
-    "rem:nuclear-word-classification-argument": {
-      "derived": [
-        "rem:epistemic-status-of-calibrations"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:epistemic-status-of-calibrations"
-      ]
-    },
     "rem:observability-independent-motivation": {
       "derived": [
         "tbl:observability-independent-motivation-table-data"
