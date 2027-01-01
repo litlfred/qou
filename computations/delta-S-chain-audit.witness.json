@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:32.512895+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-01T22:46:53.006675+00:00",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "durationMs": 0,
   "computation": "delta-S-chain-audit",
   "scriptFile": "audit_delta_S_chain.py",
-  "scriptHash": "3cf7195c21d2",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "e5074033b9c7",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -62,7 +62,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: SDP interface takes numpy arrays; duals also carry full-precision provenance (zero-drift)
 import sympy as sp
 
 HERE = Path(__file__).parent
@@ -361,7 +361,7 @@ def sdp_select_knot_operator(
         }
     # CVXPY exposes the equality dual via constraints[0] in the wrapper;
     # the wrapper returns dual_obj = n_target · y0_star, so y0_star = dual_obj / n_target.
-    y0_star = res.dual_obj / n_target if n_target != 0 else float("nan")
+    y0_star = res.dual_obj / n_target if n_target != 0 else mp.nan
     # Per the SDP wrapper's Z_star layout (lp_dual_solver.py line 391):
     #   Z_star = [y_eq, *y_ineq]
     # so Z_star[0] == y0_star and Z_star[1:] == the per-channel inequality
@@ -369,7 +369,7 @@ def sdp_select_knot_operator(
     # The active set is the support of y_star above the tol (Copilot review
     # PR #792 — earlier revision used Gx, the PRIMAL slack, which has the
     # wrong semantic).
-    y_star = [float(v) for v in res.Z_star[1:]]
+    y_star = [float(v) for v in res.Z_star[1:]]  # float64-ok: frozen witness SDP JSON float list; full-precision strings in provenance (zero-drift)
     tol = 1e-6
     # Per the operator-selection LP dual contract: active_set = {i : y_star[i] > 0}.
     # The canonical LP path in lp_dual_solver.py uses `y > dual_tol` (positive only,
@@ -380,13 +380,13 @@ def sdp_select_knot_operator(
         "site": site_label,
         "feasible": True,
         "x_star": list(map(float, res.X_star)),
-        "y0_star": float(y0_star),
+        "y0_star": float(y0_star),  # float64-ok: frozen witness SDP JSON float (zero-drift)
         "y_star": y_star,
         "active_set": active_set,
-        "primal_obj": float(res.primal_obj),
-        "dual_obj": float(res.dual_obj),
-        "duality_gap": float(res.duality_gap),
-        "eigenvalues": [float(e) for e in res.eigenvalues],
+        "primal_obj": float(res.primal_obj),  # float64-ok: frozen witness SDP JSON float (zero-drift)
+        "dual_obj": float(res.dual_obj),  # float64-ok: frozen witness SDP JSON float (zero-drift)
+        "duality_gap": float(res.duality_gap),  # float64-ok: frozen witness SDP JSON float (zero-drift)
+        "eigenvalues": [float(e) for e in res.eigenvalues],  # float64-ok: frozen witness SDP JSON float list (zero-drift)
         "strong_duality_holds": bool(res.duality_gap < 1e-6),
         # Solver, precision, and the full-precision decimals behind every
         # `float(...)` cast above — those casts are what dropped them.
@@ -586,7 +586,7 @@ def main() -> int:
         G_gram  = np.eye(d)
         result = sdp_select_knot_operator(
             site_label=f"{label}-aggregate-{n_gg}-γγ",
-            t_costs=t_costs, G_gram=G_gram, n_target=float(n_gg),
+            t_costs=t_costs, G_gram=G_gram, n_target=float(n_gg),  # float64-ok: SDP interface n_target float (zero-drift)
         )
         sdp_results.append(result)
         if result["feasible"]:
@@ -755,7 +755,7 @@ def main() -> int:
         "tr_M_proton_at_q0_matches_content_block",
         computed=fmt(abs(val_p - _cb_quote)),
         expected=0.0,
-        tolerance=1e-3,
+        tolerance="0.001",
     )
     w.add_data("lean_uniqueness_ref", lean_uniqueness_ref("proton"))
 

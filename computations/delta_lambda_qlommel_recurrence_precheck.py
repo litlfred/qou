@@ -37,7 +37,7 @@ else:
         f"keys = {list(payload.keys())} (legacy/incompatible schema)"
     )
 try:
-    tower = {r["atom"]: float(r["Delta_lambda"]) for r in rows}
+    tower = {r["atom"]: float(r["Delta_lambda"]) for r in rows}  # float64-ok: frozen witness precheck float64 table (zero-drift)
     Aof = {r["atom"]: r["A"] for r in rows}
 except (KeyError, TypeError, ValueError) as e:
     raise SystemExit(f"{SRC.name}: row missing atom/A/Delta_lambda ({e})")

@@ -44,6 +44,12 @@ Per `local/production-vs-exploratory-discipline`: this is EXPLORATORY.
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -194,7 +200,7 @@ def weighting_scheme(scheme: str) -> dict:
 
 def main():
     print("T2b: multi-pair Pentagon-sum for Borromean braid h⁴ = -3/4")
-    print(f"50-dps mpmath; target h⁴ coefficient = -3/4 = {float(H4_TARGET):.6f}")
+    print(f"50-dps mpmath; target h⁴ coefficient = -3/4 = {_df(H4_TARGET):.6f}")
     print(f"3 strand pairs of B_3: {STRAND_PAIRS}")
     print("=" * 70)
 
@@ -231,11 +237,11 @@ def main():
             r = {
                 "lift": lift,
                 "scheme": scheme,
-                "weights": {str(p): float(w) for p, w in weights.items()},
-                "c_4": float(c_4),
-                "target": float(H4_TARGET),
-                "abs_diff": float(diff),
-                "relative_diff_pct": float(rel_diff),
+                "weights": {str(p): float(w) for p, w in weights.items()},  # float64-ok: frozen witness JSON float field
+                "c_4": float(c_4),  # float64-ok: frozen witness JSON float field
+                "target": float(H4_TARGET),  # float64-ok: frozen witness JSON float field
+                "abs_diff": float(diff),  # float64-ok: frozen witness JSON float field
+                "relative_diff_pct": float(rel_diff),  # float64-ok: frozen witness JSON float field
                 "matches_within_5pct": bool(rel_diff < 5),
                 "matches_within_20pct": bool(rel_diff < 20),
             }
@@ -248,8 +254,8 @@ def main():
                 indicator = "  ✓ MATCH 5%"
             elif r["matches_within_20pct"]:
                 indicator = "  ~ close 20%"
-            print(f"lift={lift:<18} scheme={scheme:<35} c_4 = {float(c_4):+.4f}  "
-                  f"({float(rel_diff):+.2f}%){indicator}")
+            print(f"lift={lift:<18} scheme={scheme:<35} c_4 = {_df(c_4):+.4f}  "
+                  f"({_df(rel_diff):+.2f}%){indicator}")
 
     print("\n" + "=" * 70)
     print(f"SUMMARY: {len(results)} multi-pair configurations tested")

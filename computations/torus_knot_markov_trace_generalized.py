@@ -48,6 +48,12 @@ H_4+ examples: T(4, 5), T(5, 6) — higher torus knots.
   tr_M values + h-expansion coefficients.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -167,7 +173,7 @@ def h_expansion_via_fit(N: int, k: int, max_order: int = 6) -> list[mp.mpf]:
 def main() -> int:
     print("=" * 100)
     print("Generalized torus-knot Markov trace via q-Schur closed form")
-    print(f"  q_0 = {float(Q_0):.10f}    h_0 = {float(Q_0 - 1/Q_0):.10f}")
+    print(f"  q_0 = {_df(Q_0):.10f}    h_0 = {_df(Q_0 - 1/Q_0):.10f}")
     print("=" * 100)
     print()
 
@@ -192,8 +198,8 @@ def main() -> int:
         print(f"━━ T({N}, {k}) — {label} ━━")
         tr = trM_torus_knot(N, k, Q_0)
         h_coefs = h_expansion_via_fit(N, k, max_order=6)
-        print(f"  tr_M(T({N},{k})) at q_0 = {float(tr):.10f}")
-        print(f"  h-expansion: {' + '.join(f'{float(c):+.4f}·h^{j}' for j, c in enumerate(h_coefs) if abs(c) > mp.mpf('1e-4'))}")
+        print(f"  tr_M(T({N},{k})) at q_0 = {_df(tr):.10f}")
+        print(f"  h-expansion: {' + '.join(f'{_df(c):+.4f}·h^{j}' for j, c in enumerate(h_coefs) if abs(c) > mp.mpf('1e-4'))}")
         results.append({
             "N": N, "k": k, "label": label,
             "tr_M_at_q0": fmt(tr),
@@ -212,7 +218,7 @@ def main() -> int:
         tr_hardcode = y_2 * Q_0 ** k + y_11 * sign * qi ** k
         tr_generic = trM_torus_knot(2, k, Q_0)
         diff = abs(tr_hardcode - tr_generic)
-        print(f"  T(2,{k}): hardcode={float(tr_hardcode):.10f}, generic={float(tr_generic):.10f}, |diff|={mp.nstr(diff, 3)}")
+        print(f"  T(2,{k}): hardcode={_df(tr_hardcode):.10f}, generic={_df(tr_generic):.10f}, |diff|={mp.nstr(diff, 3)}")
 
     # Witness
     w = WitnessBuilder("torus-knot-markov-trace-generalized", engine="python+pyhecke-native")

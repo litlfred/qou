@@ -25,6 +25,12 @@ Output:
   option-e-q-reeb-phase-probe-v4.witness.json
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import json
 import sys
 from datetime import datetime, timezone
@@ -184,8 +190,8 @@ def main() -> int:
     for variant_key in ["variant_A_with_chi", "variant_B_phase_only"]:
         for atom in ["deuteron", "tritium", "helium-3"]:
             r = results[variant_key][atom]
-            err_pos = float(r["rel_err_positive_match_pct"])
-            err_neg = float(r["rel_err_negative_match_pct"])
+            err_pos = float(r["rel_err_positive_match_pct"])  # float64-ok: frozen witness summary rel_err_pct string
+            err_neg = float(r["rel_err_negative_match_pct"])  # float64-ok: frozen witness summary rel_err_pct string
             best_err = min(err_pos, err_neg)
             sign = "+" if err_pos < err_neg else "-"
             summary.append((variant_key, atom, sign, best_err))
@@ -222,10 +228,10 @@ def main() -> int:
         print(f"--- {variant_key} ---")
         for atom in ["deuteron", "tritium", "helium-3"]:
             r = results[variant_key][atom]
-            print(f"  {atom:10s}  B_pred={float(r['B_pred_MeV']):+9.5f} MeV  "
-                  f"target={float(r['B_target_MeV']):+9.5f}  "
-                  f"err+={float(r['rel_err_positive_match_pct']):6.2f}%  "
-                  f"err-={float(r['rel_err_negative_match_pct']):6.2f}%")
+            print(f"  {atom:10s}  B_pred={_df(r['B_pred_MeV']):+9.5f} MeV  "
+                  f"target={_df(r['B_target_MeV']):+9.5f}  "
+                  f"err+={_df(r['rel_err_positive_match_pct']):6.2f}%  "
+                  f"err-={_df(r['rel_err_negative_match_pct']):6.2f}%")
         print()
 
     print("=== Summary (best sign per atom × variant) ===")

@@ -41,6 +41,12 @@ changed. Emits `gap-a4-L1-light-series-probe.witness.json`.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -216,9 +222,9 @@ def main() -> int:
     print("GAP-A-4 L1 probe — substrate-derived λ(K) for the light series")
     print("=" * 78)
     print(f"  q₀                                = {Q_0_50DPS}")
-    print(f"  m_e (MeV)                         = {float(M_E_MEV):.9f}")
-    print(f"  ℏ_q²                              = {float(hbar_q_sq(q_0)):.10f}")
-    print(f"  Vol(𝓑₃) = 8·G                     = {float(VOL_BORROMEAN_8G):.10f}")
+    print(f"  m_e (MeV)                         = {_df(M_E_MEV):.9f}")
+    print(f"  ℏ_q²                              = {_df(hbar_q_sq(q_0)):.10f}")
+    print(f"  Vol(𝓑₃) = 8·G                     = {_df(VOL_BORROMEAN_8G):.10f}")
     print("-" * 78)
     print(f"  {'atom':<4} {'Z':>2} {'N':>2} {'Vol(K)':>10} "
           f"{'λ_emp':>10} "
@@ -249,11 +255,11 @@ def main() -> int:
         ver_a = _verdict(rel_a)
         ver_b = _verdict(rel_b)
         ver_c = _verdict(rel_c)
-        print(f"  {label:<4} {Z:>2} {N:>2} {float(vol_K):>10.4f} "
-              f"{float(lam_emp):>10.4f} "
-              f"{float(L1a_pred):>10.4f} ({float(rel_a):>+7.2%}) "
-              f"{float(L1b_pred):>10.4f} ({float(rel_b):>+7.2%}) "
-              f"{float(L1c_pred):>10.4f} ({float(rel_c):>+7.2%})")
+        print(f"  {label:<4} {Z:>2} {N:>2} {_df(vol_K):>10.4f} "
+              f"{_df(lam_emp):>10.4f} "
+              f"{_df(L1a_pred):>10.4f} ({_df(rel_a):>+7.2%}) "
+              f"{_df(L1b_pred):>10.4f} ({_df(rel_b):>+7.2%}) "
+              f"{_df(L1c_pred):>10.4f} ({_df(rel_c):>+7.2%})")
         rows.append({
             "label": label, "Z": Z, "N": N,
             "vol_K": str(vol_K),
@@ -295,9 +301,9 @@ def main() -> int:
     L1b_worst = worst_rel("L1b_phase4_reexpression")
     L1c_worst = worst_rel("L1c_phase4_carriers")
     print("-" * 78)
-    print(f"  worst-rel L1a (tr_M):       {float(L1a_worst[1]):+.2%}  at {L1a_worst[0]}")
-    print(f"  worst-rel L1b (Phase-4 re-expr):  {float(L1b_worst[1]):+.2%}  at {L1b_worst[0]}")
-    print(f"  worst-rel L1c (Phase-4 carriers): {float(L1c_worst[1]):+.2%}  at {L1c_worst[0]}")
+    print(f"  worst-rel L1a (tr_M):       {_df(L1a_worst[1]):+.2%}  at {L1a_worst[0]}")
+    print(f"  worst-rel L1b (Phase-4 re-expr):  {_df(L1b_worst[1]):+.2%}  at {L1b_worst[0]}")
+    print(f"  worst-rel L1c (Phase-4 carriers): {_df(L1c_worst[1]):+.2%}  at {L1c_worst[0]}")
 
     w.add_data("worst_relative_error_L1a", {"atom": L1a_worst[0], "rel_err": str(L1a_worst[1])})
     w.add_data("worst_relative_error_L1b", {"atom": L1b_worst[0], "rel_err": str(L1b_worst[1])})
@@ -342,7 +348,7 @@ def main() -> int:
         )
     w.add_data("synthesis_verdict", synthesis)
     print("-" * 78)
-    print(f"  SYNTHESIS: best={best} with worst-atom rel_err={float(worst):.2%}")
+    print(f"  SYNTHESIS: best={best} with worst-atom rel_err={_df(worst):.2%}")
     for chunk in synthesis.split(". "):
         print(f"    {chunk.strip()}")
 

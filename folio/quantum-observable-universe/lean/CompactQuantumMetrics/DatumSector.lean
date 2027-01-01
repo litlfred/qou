@@ -1,3 +1,4 @@
+import CompactQuantumMetrics.DatumCharges
 import CompactQuantumMetrics.DatumUniverse
 import CompactQuantumMetrics.OqSLTower
 
@@ -9,6 +10,7 @@ import CompactQuantumMetrics.OqSLTower
 * `spanned_total`: `Spanned` passes to the product of a finite family.
 * `UniverseDatum.generated`, `UniverseDatum.generated_of_dual`: every object with finite-dimensional module, so every
   object with a dual, is built from the strands `D.Y j` and the lines `D.line g` by tensor products, finite sums and summands.
+* `UniverseDatum.generated_of_dual_line`: if every charge is a power of one charge, one line and its dual are enough.
 * `UniverseDatum.exists_eq_smul_id`: every endomorphism of a simple object is a scalar.
 * `StrandDatum.Generic.qIntNeZero`: over a field, `Generic` implies the condition on the `q`-integers.
 -/
@@ -98,6 +100,26 @@ theorem generated_of_dual (hR : IsField R) (h : ∀ j, QIntNeZero (D.strand j).q
     Generated D.IsStrandOrLine X := by
   have : Module.Finite R X.carrier := MathlibExt.DualizableFibre.finite_of_exactPairing (Comod.forget _) X Y
   exact D.generated hR h X
+
+/-- **One line.** If every charge is a power of `c`, the strands with the line of `c` and its dual generate every object with a
+dual. -/
+theorem generated_of_dual_line (hR : IsField R) (h : ∀ j, QIntNeZero (D.strand j).q) {c : D.G} (hc : ∀ g, ∃ m : ℤ, c ^ m = g)
+    (X Y : D.Cat) [ExactPairing X Y] :
+    Generated (fun A => (∃ j, A = D.Y j) ∨ A = D.line c ∨ A = D.line c⁻¹) X := by
+  have pow : ∀ g, (D.line g = D.line c ∨ D.line g = D.line c⁻¹) → ∀ n : ℕ,
+      Generated (fun A => (∃ j, A = D.Y j) ∨ A = D.line c ∨ A = D.line c⁻¹) (D.line (g ^ n)) := fun g hg n => by
+    induction n with
+    | zero => exact generated_of_iso .vacuum (eqToIso (congrArg D.line (pow_zero g)) ≪≫ D.lineOne)
+    | succ n ih =>
+      exact generated_of_iso (.tensor ih (.gen (.inr hg))) (eqToIso (congrArg D.line (pow_succ g n)) ≪≫ (D.lineProd _ _).symm)
+  refine generated_trans (fun A hA => ?_) (D.generated_of_dual hR h X Y)
+  cases hA with
+  | strand j => exact .gen (.inl ⟨j, rfl⟩)
+  | line g =>
+    obtain ⟨m, rfl⟩ := hc g
+    obtain ⟨n, rfl | rfl⟩ := m.eq_nat_or_neg
+    · rw [zpow_natCast]; exact pow c (.inl rfl) n
+    · rw [zpow_neg, zpow_natCast, ← inv_pow]; exact pow c⁻¹ (.inr rfl) n
 
 /-- **Every endomorphism of a simple object is a scalar.** -/
 theorem exists_eq_smul_id (hR : IsField R) (h : ∀ j, QIntNeZero (D.strand j).q) {X : D.Cat} (hX : Simple X) (f : X ⟶ X) :
