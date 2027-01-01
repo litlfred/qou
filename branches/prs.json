@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:42:38Z",
- "generatedBy": "preview-index.yml run 53189421486",
+ "generatedAt": "2027-01-01T19:56:02Z",
+ "generatedBy": "preview-index.yml run 53191080687",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,13 +95,188 @@
  },
  "prs": [
   {
+   "number": 22582,
+   "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "33a2410e817bcb12ae1528f65cb975d41cb75588",
+   "branch": "claude/charge-line-stokes-figure-2027-01-01",
+   "updatedAt": "2027-01-01T19:55:32Z",
+   "createdAt": "2027-01-01T19:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22575,
+   "title": "Extended Bloch group over any commutative ring; Rogers relations on rational cuts",
+   "stage": "draft",
+   "labels": [],
+   "head": "1344e666ce91816b413abbc3e29c139bb0b56ce6",
+   "branch": "claude/extended-bloch-any-ring-2027-01-01",
+   "updatedAt": "2027-01-01T19:55:24Z",
+   "createdAt": "2027-01-01T19:29:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
+   }
+  },
+  {
+   "number": 22586,
+   "title": "Koszul pair of a strand, and a map of where each piece comes from",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "0e684f2a1d43919da247d299b94ae47da6e060ad",
+   "branch": "claude/where-each-piece-comes-from-2027-01-01",
+   "updatedAt": "2027-01-01T19:55:03Z",
+   "createdAt": "2027-01-01T19:55:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22554,
+   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
+   "stage": "draft",
+   "labels": [],
+   "head": "09ddb46f028b209ded24dc6b1aa43b577843bcc2",
+   "branch": "claude/port-cap-at-most-2027-01-01",
+   "updatedAt": "2027-01-01T19:54:14Z",
+   "createdAt": "2027-01-01T18:47:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22585,
+   "title": "The Bloch class of the figure-eight's geometric tetrahedra is 2[\u03b6]",
+   "stage": "ready",
+   "labels": [],
+   "head": "43f5f8fd7587cb71398ceaebea68419b3f1ea30e",
+   "branch": "claude/fig8-bloch-class-2027-01-01",
+   "updatedAt": "2027-01-01T19:53:48Z",
+   "createdAt": "2027-01-01T19:53:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
+   }
+  },
+  {
+   "number": 22584,
+   "title": "Fix three cross-volume links on the link-complement homology pages",
+   "stage": "ready",
+   "labels": [],
+   "head": "6eec2705cd41bf2b05a293eadb8b61c03d4264ff",
+   "branch": "claude/link-complement-refs-2027-01-01",
+   "updatedAt": "2027-01-01T19:53:38Z",
+   "createdAt": "2027-01-01T19:53:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22580,
+   "title": "The mass is the coloured Jones polynomial at two colours",
+   "stage": "ready",
+   "labels": [],
+   "head": "e53f8ebe979b47479bde02007d52d3658f3cbc3b",
+   "branch": "claude/coloured-trace-ring-mass",
+   "updatedAt": "2027-01-01T19:53:36Z",
+   "createdAt": "2027-01-01T19:39:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "e42d55c3fcdd1a1e94336de7f7c8d8799465dd68",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T19:51:45Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "51623d1d10fde66a70bb1cbbd64f6452ab721655",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T19:50:40Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22583,
+   "title": "The electron unit of the generator mode is a definition; rows resting on it are Selected",
+   "stage": "ready",
+   "labels": [],
+   "head": "3a43431afd95df127e969635f600bf633ab7b3d7",
+   "branch": "claude/electron-unit-definition-2027-01-01",
+   "updatedAt": "2027-01-01T19:50:09Z",
+   "createdAt": "2027-01-01T19:50:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 20537,
+   "title": "Nuclear: mean crossings, mirror traces and colour (3 blocks); the Coulomb exclusion needs all sixteen sectors",
+   "stage": "ready",
+   "labels": [],
+   "head": "b36a24278ab5c27ef97f80fb2bb2ad2aee4d2613",
+   "branch": "claude/nuclear-kg-backfill-counting-2026-12-27",
+   "updatedAt": "2027-01-01T19:47:49Z",
+   "createdAt": "2026-12-27T10:49:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
+   }
+  },
+  {
+   "number": 22579,
+   "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
+   "stage": "ready",
+   "labels": [],
+   "head": "d387f3af357492a2449096c6c160e81e385fb978",
+   "branch": "claude/open-trace-bundle-class-2027-01-01",
+   "updatedAt": "2027-01-01T19:47:24Z",
+   "createdAt": "2027-01-01T19:38:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
    "number": 22581,
    "title": "One rule on seven conjectures: two definitions, one reading, one cited proposition (Carl's tap)",
    "stage": "ready",
    "labels": [],
-   "head": "532bd15a61d4b897811c63faea91163c79eaa898",
+   "head": "21f2ca9da699d5af3776487c221edfd48cfbdc1f",
    "branch": "claude/mass-loose-one-rule-2027-01-01",
-   "updatedAt": "2027-01-01T19:42:11Z",
+   "updatedAt": "2027-01-01T19:47:05Z",
    "createdAt": "2027-01-01T19:42:07Z",
    "author": "litlfred",
    "thread": {
@@ -110,13 +285,73 @@
    }
   },
   {
+   "number": 22561,
+   "title": "Habiro-Plancherel relabels: colour superconductivity, magic-A binding and the c_k recursion become readings (Jan 1 rule)",
+   "stage": "ready",
+   "labels": [],
+   "head": "99e187909c607afad7e6fc4f5c6042d78d43937f",
+   "branch": "claude/habiro-plancherel-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:45:54Z",
+   "createdAt": "2027-01-01T19:01:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "draft",
+   "labels": [],
+   "head": "3a73851416f412098669b1e5d79fda07c67cb96c",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T19:45:37Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22535,
+   "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
+   "stage": "ready",
+   "labels": [],
+   "head": "cf2bc3ce2a35477908282867b9ba3918dcb67e2a",
+   "branch": "claude/b9cj-t2-braid-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:45:10Z",
+   "createdAt": "2027-01-01T18:15:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 22536,
+   "title": "b9cj knot relabels: toroidal harmonics and Pachner pentagon to cited propositions, brane-tower n\u22c6 to a reading",
+   "stage": "ready",
+   "labels": [],
+   "head": "b1aa04a2709af99b1c3e0994910f18a9fce68521",
+   "branch": "claude/b9cj-knot-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:44:46Z",
+   "createdAt": "2027-01-01T18:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
    "number": 22567,
    "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
    "stage": "ready",
    "labels": [],
-   "head": "9f960576f09f80bd5e4edebbb6fd8fe2afab5b62",
+   "head": "cfad8a9cc87e2671a61fa8774800ae93bae71fd7",
    "branch": "claude/surreals-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T19:41:57Z",
+   "updatedAt": "2027-01-01T19:44:31Z",
    "createdAt": "2027-01-01T19:12:12Z",
    "author": "litlfred",
    "thread": {
@@ -152,66 +387,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "3a73851416f412098669b1e5d79fda07c67cb96c",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T19:40:09Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22580,
-   "title": "The mass is the coloured Jones polynomial at two colours",
-   "stage": "ready",
-   "labels": [],
-   "head": "f6423561fd877c23951aefb18bc1ea446d5d5fe1",
-   "branch": "claude/coloured-trace-ring-mass",
-   "updatedAt": "2027-01-01T19:39:54Z",
-   "createdAt": "2027-01-01T19:39:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [],
-   "head": "1dbc276942a87dbf296ff6e32fb037aabd53c2f8",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T19:39:25Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
-   "number": 22579,
-   "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
-   "stage": "ready",
-   "labels": [],
-   "head": "f1c998f38df2fa9f347c95d9ce3df59500bb8922",
-   "branch": "claude/open-trace-bundle-class-2027-01-01",
-   "updatedAt": "2027-01-01T19:38:53Z",
-   "createdAt": "2027-01-01T19:38:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
    }
   },
   {
@@ -317,21 +492,6 @@
    }
   },
   {
-   "number": 22575,
-   "title": "Extended Bloch group over any commutative ring; Rogers relations on rational cuts",
-   "stage": "ready",
-   "labels": [],
-   "head": "94d18f52e1ee400b73b6763cefdcc9ca84e49d28",
-   "branch": "claude/extended-bloch-any-ring-2027-01-01",
-   "updatedAt": "2027-01-01T19:29:21Z",
-   "createdAt": "2027-01-01T19:29:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
-   }
-  },
-  {
    "number": 22574,
    "title": "Regenerate the notation indices on main, not in each PR",
    "stage": "draft",
@@ -356,21 +516,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
-   }
-  },
-  {
-   "number": 22561,
-   "title": "Habiro-Plancherel relabels: colour superconductivity, magic-A binding and the c_k recursion become readings (Jan 1 rule)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2bc6c0d2713da36250d4d09b6bc3cc3bcf27e6c2",
-   "branch": "claude/habiro-plancherel-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T19:28:16Z",
-   "createdAt": "2027-01-01T19:01:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    }
   },
   {
@@ -527,27 +672,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22520,
-   "title": "Record the ruling on the \"Proof (in Lean, no sorry)\" heading",
-   "stage": "ready",
-   "labels": [],
-   "head": "e2b0e155f83c7461ab717a20bd0be57e588b9b7a",
-   "branch": "claude/ruling-proof-heading-2027-01-01",
-   "updatedAt": "2027-01-01T19:15:40Z",
-   "createdAt": "2027-01-01T17:29:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -1050,60 +1174,6 @@
    }
   },
   {
-   "number": 22554,
-   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
-   "stage": "draft",
-   "labels": [],
-   "head": "923ba2f67716a3382420d09816319ce6ae8b074a",
-   "branch": "claude/port-cap-at-most-2027-01-01",
-   "updatedAt": "2027-01-01T18:47:33Z",
-   "createdAt": "2027-01-01T18:47:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22536,
-   "title": "b9cj knot relabels: toroidal harmonics and Pachner pentagon to cited propositions, brane-tower n\u22c6 to a reading",
-   "stage": "ready",
-   "labels": [],
-   "head": "328bab7d5822d2e6ce8c4e0de5c365cc5b4ec688",
-   "branch": "claude/b9cj-knot-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T18:46:46Z",
-   "createdAt": "2027-01-01T18:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22535,
-   "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
-   "stage": "ready",
-   "labels": [],
-   "head": "21465ba53dc4dc75f5f29d251bac365b298b6223",
-   "branch": "claude/b9cj-t2-braid-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T18:46:19Z",
-   "createdAt": "2027-01-01T18:15:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22528,
    "title": "Lean: W0 and W1 for the quantum universe of a datum over a field, together with the Standard Model axioms",
    "stage": "draft",
@@ -1212,27 +1282,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "b0f760fbc7d02270571f5e25572dc0a043323859",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T18:04:15Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
