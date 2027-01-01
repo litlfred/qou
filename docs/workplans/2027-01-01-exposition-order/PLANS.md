@@ -14,8 +14,8 @@ Order: the opening texts, then #21687, then the moves of plan A that touch the s
 ## What changed in plan A when the work began
 
 1. **The 17 references to the glossary stay** and are no longer counted. The owner ruled on 2026-12-03 that a glossary term linked to an outside knowledge graph gives no "used before defined" warning.
-2. **Six references that I had called "only a pointer" or "not used" are real,** found by reading each one: `prop:colour-ladder-massive-kenyon-chain` (on `prop:kron-reduction` and `def:electrical-network`), `prop:reeb-derivation-weights`, `prop:formal-group-law-comultiplication`, `def:covariant-q-laplacian` and `thm:lattice-weight-cut`. They stay, and each needs a small move.
-3. **In Volume 2 some pointers carry a condition.** Example: the words for the W and Z bosons are "conditional on" an identification. Removing such a reference would hide the condition, so it stays. This list is still being read.
+2. **Six references that I had called "only a pointer" or "not used" are real,** found by reading each one: `prop:colour-ladder-massive-kenyon-chain` (on `prop:kron-reduction` and `def:electrical-network`), `prop:reeb-derivation-weights`, `prop:formal-group-law-comultiplication`, `def:covariant-q-laplacian` and `thm:lattice-weight-cut`. They stay, and each needs a small move: [the list](MORE-MOVES.md).
+3. **In Volume 2 some pointers carry a condition.** Example: the words for the W and Z bosons are "conditional on" an identification. Removing such a reference would hide the condition, so it stays. 17 references in Volume 2 can go; the others are in [the list of moves](MORE-MOVES.md).
 4. **Main gained five new forward references** on the day of the count. They are added to the list: two from `prf:rosso-jones-hecke-canonical-bilinear-form`, and one each from `prop:braid-jones-ratio-writhe-and-gram-invariance`, `prop:charged-shells-shape-factor` and `prop:pachner-pentagon-borromean`.
 5. First requests: #22602 (two results on Hecke algebras to *Braids and Knots*) and #22615 (26 citations, 141 → 118 forward references between chapters).
 6. [The two lemmas are written out](LEMMAS.md).
