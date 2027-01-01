@@ -23,6 +23,20 @@
         "reviewed_at": "2026-12-27T18:06:03Z",
         "reviewed_tree": "a0b0c219be8defba3891d30d02017fa2b9f086f3",
         "evidence": "Items 1-4 are the conjuncts of baryon_factor, in the order 1, 2, 3, 4. A word is a list of letters, x(beta) is the product of the scalars, the empty word acts by 1. kappa is u * t S, and non-zero-divisor is IsLeftRegular over a commutative ring. Linearity is an additive map with t(r a) = r t(a). The proof uses the same induction and the same empty words. The paragraph on the two scalings in the paper stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      },
+      {
+        "field_hash": {
+          "md": "6db55a67da5b",
+          "ts": "95d188e24c9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
+        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
       }
     ]
   }

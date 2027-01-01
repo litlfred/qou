@@ -1103,6 +1103,20 @@
         },
         "reviewed_tree": "f4e8d4bb0b5b7087140007b8ad99a1c5c9d7506a",
         "evidence": "PR #22342 merge with origin/main: re-verified repointed cross-volume references to Vol 1 climax-volume-mass moved blocks."
+      },
+      {
+        "field_hash": {
+          "md": "7aced3e0bb83",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "762108925110ca8c3ef8e5fbd3180b1827b11fd0",
+        "evidence": "PR #22527 merge with origin/main: re-verified relabelled references to def:proton-borromean-assembly, def:pauli-ladder-fermi-spacing, rem:magic-numbers-from-q."
       }
     ]
   }

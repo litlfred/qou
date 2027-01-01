@@ -27,8 +27,18 @@ Output:
   option-e-canonical-reeb-v5.witness.json
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -79,7 +89,7 @@ def dim_sn(lam):
     """Dimension of Specht module S^λ via hook-length formula."""
     lam = list(lam)
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -214,9 +224,9 @@ def main() -> int:
 
     atom_n = {"D": 6, "T": 9, "3He": 9}
 
-    print(f"μ₀ = {float(MU_0):.4f} MeV (cheat-sheet derived from m_e, q_0)")
-    print(f"ℏ_q = {float(H_Q):.4f}")
-    print(f"q_0 = {float(Q_0):.4f}\n")
+    print(f"μ₀ = {_df(MU_0):.4f} MeV (cheat-sheet derived from m_e, q_0)")
+    print(f"ℏ_q = {_df(H_Q):.4f}")
+    print(f"q_0 = {_df(Q_0):.4f}\n")
 
     results = {}
     for atom_label in ["D", "T", "3He"]:
@@ -242,15 +252,15 @@ def main() -> int:
 
     # Print summary
     print("=== q-Reeb phase difference Δθ_λ = arccos(χ_atom/d) - arccos(χ_free/d) ===")
-    print(f"Scale: μ₀ = {float(MU_0):.4f} MeV\n")
+    print(f"Scale: μ₀ = {_df(MU_0):.4f} MeV\n")
     for atom_label in ["D", "T", "3He"]:
         r = results[atom_label]
         print(f"--- {atom_label} ({r['rot_count']} rotation, {r['growth_count']} growth) ---")
-        print(f"  B_target = {float(mpf(r['B_target_MeV'])):.5f} MeV")
+        print(f"  B_target = {_df(mpf(r['B_target_MeV'])):.5f} MeV")
         for name, c in r["candidates"].items():
-            err = float(mpf(c["rel_err_pct"]))
+            err = _df(mpf(c["rel_err_pct"]))
             marker = "  ✓✓" if c["closes_2pct"] else "  ✓" if c["closes_10pct"] else "   "
-            print(f"{marker} {name:48s} B_pred={float(mpf(c['B_pred_MeV'])):+8.4f}  err={err:6.2f}%")
+            print(f"{marker} {name:48s} B_pred={_df(mpf(c['B_pred_MeV'])):+8.4f}  err={err:6.2f}%")
         print()
 
     # Find best formula across all atoms
@@ -265,7 +275,7 @@ def main() -> int:
 
     best_formula = min(formula_max_errs, key=formula_max_errs.get)
     print(f"\nBest formula (smallest max err across D/T/³He): {best_formula}")
-    print(f"  Max rel err: {float(formula_max_errs[best_formula]):.2f}%")
+    print(f"  Max rel err: {_df(formula_max_errs[best_formula]):.2f}%")
 
     witness["best_formula"] = {
         "name": best_formula,
