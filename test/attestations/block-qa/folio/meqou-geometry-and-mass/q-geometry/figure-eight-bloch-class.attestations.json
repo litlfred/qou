@@ -25,6 +25,24 @@
         "severity": "major",
         "evidence": "Compared item by item with QOU.Core.FigureEightComplement.figureEight_blochClass (lake build exit 0, axioms propext, Classical.choice, Quot.sound). Item 1: first conjunct (any nontrivial commutative ring). Item 2: conjuncts 2 to 6, a complete structure being a Surgery figCusps with every lam = 0. Item 3: last two conjuncts.",
         "notes": "The reviewer is the author of the block; no second reader yet."
+      },
+      {
+        "field_hash": {
+          "md": "1d327e4c3fad",
+          "ts": "9567eaa4a4d2",
+          "lean": "5b09f5d83c37",
+          "lean_statement": "347a7687f79e"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-nuclear-spacing-thread-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "4b71f977096c02081bf3a05933ff3a0be16b266c",
+        "severity": "major",
+        "evidence": "md proof, item 2: \"In a hyperbolic manifold the product of the parameters around each edge is 1. If the manifold is complete, a closed curve around the cusp acts as a translation, so the product along the curve is 1 too.\" No Lean declaration proves this step. Surgery (QOU/Transcendental/HyperbolicVolume/Neumann/Statement.lean) has the edge equations as its field `mem`, and \"complete\" is `lam j = 0`, which by IsFilling says that the logarithmic holonomies of cuspL and cuspM are 0. shape_of_complete starts from these equations.",
+        "notes": "Independent reading of the .md against figureEight_blochClass and the declarations under it. The reviewer did not write the block; Lean was read, not recompiled.\nAGREE: the face pairings (figGluing = the table of thm:figure-eight-complement, all four rows); z, z', z'' (hx forces x1 = 1/(1-z), x2 = 1-1/z); item 1, statement and proof, both directions, and R nontrivial; in item 2 the values (both shapes zeta, class 2[zeta] in B(C)) and existence (the complement is H^3 modulo Riley's group, and a complete Surgery has that group); item 3. HalfTwists is inhabited (exists_half_twists), so the hypothesis is not vacuous.\n1 (major, item 2): the page says more than the Lean. \"Form a complete hyperbolic manifold\" is, in Lean, a definition that contains the edge and cusp equations. The step from metric completeness to the equations is classical (Thurston, ch. 4) but is neither proved nor marked as cited. Fix: say that \"complete\" means that the edge products and the holonomy along the cusp curves are 1, and cite \\cite{thurston1978} for the equivalence; or prove the step.\n2 (minor, remark): that the five shapes of a 2-3 move are the five terms of the relation is cited in the Lean file (Neumann-Zagier section 2; Dupont-Sah), but the page states it with no citation. Only the algebra is proved (shapeClass_pachner23). Fix: cite it, and mark the remark as not part of the proved statement.\n3 (minor, item 2): Surgery requires Im z > 0 for the given numbering of the vertices, so the tetrahedra are positively oriented. The page says that every shape has a positive imaginary part. Fix: add \"positively oriented\".\n4 (minor, setting): the page does not say which pair of opposite edges has z, which z' and which z'', so a reader cannot check the edge equation from the face pairings.\n5 (nit, setting): over a ring the five-term relation needs x - y to be a unit too (Admissible)."
       }
     ]
   }
