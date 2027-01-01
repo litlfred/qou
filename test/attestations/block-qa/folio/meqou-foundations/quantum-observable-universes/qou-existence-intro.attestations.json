@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/qou-existence-intro",
+    "path": "folio/meqou-foundations/quantum-observable-universes/qou-existence-intro"
+  },
+  "criteria": {
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "0564a38f3729",
+          "ts": "d051eb246800"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of section introduction against lem:qou-exists-axiom-1..4, prop:weight-model, thm:comodule-universe, and thm:aether-filtration over Noetherian commutative rings.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ]
+  }
+}

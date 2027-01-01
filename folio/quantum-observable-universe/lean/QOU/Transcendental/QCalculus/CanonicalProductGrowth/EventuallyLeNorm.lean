@@ -30,7 +30,7 @@ theorem eventually_le_norm {a : ℕ → ℂ} {σ : ℝ} (ha : ∀ n, a n ≠ 0) 
   have : M' ≤ ‖a n‖ := by
     by_contra h
     push_neg at h
-    have := Real.rpow_lt_rpow_of_exponent_neg hpos h (by linarith : -σ < 0)
+    have := Real.rpow_lt_rpow_of_neg hpos h (by linarith : -σ < 0)
     linarith
   exact le_trans (le_max_left _ _) this
 

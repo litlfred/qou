@@ -98,7 +98,7 @@ theorem components_add_le {n : ℕ} (w : BraidWord n) :
           | pred k ih =>
             intro x
             rw [← ih x, ← hw]
-            rw [sub_eq_neg_add, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply, Equiv.Perm.apply_inv_self]
+            rw [sub_eq_neg_add, zpow_add, zpow_neg_one, Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
         have := key k (loIdx c.gen)
         rw [hk] at this
         simp only [loIdx, hiIdx] at this; omega
@@ -203,6 +203,35 @@ theorem seifertGenus_two_strand_odd (k : ℕ) :
   have h3 : Nat.gcd 2 (2 * k + 1) = 1 := by simp
   rw [h3] at h1 h2
   exact ⟨h1, by omega⟩
+
+/-- **Complete `prop:torus-link-t2n-genus` bundle:** packages items 1–3 for every `n ≥ 1`
+(`two_strand_torus`), the Conway skein recursion `∇₀ = 0`, `∇₁ = 1`, `∇_{m+2} = z ∇_{m+1} + ∇_m`,
+the explicit degree-`7` polynomial `∇₈(z) = z⁷ + 6z⁵ + 10z³ + 4z` (`conway_eight`), the even/odd
+genus specializations (`seifertGenus_two_strand_even`, `seifertGenus_two_strand_odd`), and the
+closing `T(2, 8)` statement (`2` components, genus `3`, closed-braid surface `χ = 2 - 8 = -6`). -/
+theorem two_strand_torus_complete :
+    (∀ {n : ℕ}, 0 < n →
+      (closureLink (toBraidWord (pos (torusWord 1 n)))).k = Nat.gcd 2 n ∧
+      (∀ P, HasConway.{0} ⟦closureLink (toBraidWord (pos (torusWord 1 n)))⟧ P ↔ P = conway n) ∧
+      (conway n).Monic ∧ (conway n).natDegree = n - 1 ∧
+      2 * seifertGenus (closureLink (toBraidWord (pos (torusWord 1 n)))) + Nat.gcd 2 n = n ∧
+      (braidSurface (toBraidWord (pos (torusWord 1 n)))).Connected ∧
+      (braidSurface (toBraidWord (pos (torusWord 1 n)))).euler = 2 - n ∧
+      (2 : ℤ) - n = 2 - 2 * seifertGenus (closureLink (toBraidWord (pos (torusWord 1 n)))) - Nat.gcd 2 n) ∧
+    (conway 0 = 0 ∧ conway 1 = 1 ∧ ∀ m, conway (m + 2) = Polynomial.X * conway (m + 1) + conway m) ∧
+    conway 8 = Polynomial.X ^ 7 + 6 * Polynomial.X ^ 5 + 10 * Polynomial.X ^ 3 + 4 * Polynomial.X ∧
+    (∀ k : ℕ, (closureLink (toBraidWord (pos (torusWord 1 (2 * k + 2))))).k = 2 ∧
+      seifertGenus (closureLink (toBraidWord (pos (torusWord 1 (2 * k + 2))))) = k) ∧
+    (∀ k : ℕ, (closureLink (toBraidWord (pos (torusWord 1 (2 * k + 1))))).k = 1 ∧
+      seifertGenus (closureLink (toBraidWord (pos (torusWord 1 (2 * k + 1))))) = k) ∧
+    ((closureLink (toBraidWord (pos (torusWord 1 8)))).k = 2 ∧
+      seifertGenus (closureLink (toBraidWord (pos (torusWord 1 8)))) = 3 ∧
+      (braidSurface (toBraidWord (pos (torusWord 1 8)))).euler = -6) := by
+  refine ⟨fun hn => two_strand_torus hn, ⟨rfl, rfl, conway_succ_succ⟩, conway_eight,
+    seifertGenus_two_strand_even, seifertGenus_two_strand_odd, ?_⟩
+  obtain ⟨hk, hg⟩ := seifertGenus_two_strand_even 3
+  obtain ⟨-, -, -, -, -, -, he, -⟩ := two_strand_torus (n := 8) (by omega)
+  exact ⟨hk, hg, by omega⟩
 
 /-- **The genus of closed positive braids and of torus links.**
 1. If a link with at least one component bounds a connected Seifert surface `S`, it has a unique Conway polynomial `P` over `ℤ`, and the

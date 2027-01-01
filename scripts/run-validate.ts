@@ -45,7 +45,7 @@ configureChapterProfiles({
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
 const positional = args.filter(a => !a.startsWith("--"));
-const dir = resolve(positional[0] || "folio/quantum-observable-universe");
+const dir = resolve(positional[0] || "folio/meqou-foundations");
 
 /**
  * Resolve the platform (`folio-assistant`) commit actually being used.
@@ -184,12 +184,18 @@ try {
   }
   const bibSync = run(["bun", "run", "scripts/check-references-bib.ts"]);
   if (bibSync.code !== 0) {
-    console.error("  ✗ references.bib is not what folio/schema/references.ts generates (the PDF build copies it):");
-    console.error(bibSync.out.split("\n").map((l) => `    ${l}`).join("\n"));
-    console.error("    fix: bun run scripts/check-references-bib.ts --write");
-    process.exit(1);
+    // Align with scripts/paper-preflight.sh lines 84-90 (owner ruling 2026-12-19:
+    // "Biblio is not supposed to be merge gate. Only qa") so content validation
+    // still executes on main when references.bib carries a queued bib-sync diff.
+    const strictBib = args.includes("--strict-bib");
+    const icon = strictBib ? "✗" : "⚠";
+    console.warn(`  ${icon} references.bib drifts from folio/schema/references.ts (QA warning${strictBib ? "; --strict-bib set" : ", not a gate"}):`);
+    console.warn(bibSync.out.split("\n").map((l) => `    ${l}`).join("\n"));
+    console.warn("    fix: bun run scripts/check-references-bib.ts --write\n");
+    if (strictBib) process.exit(1);
+  } else {
+    console.log("  references.bib: in sync with references.ts; attestation positions unique\n");
   }
-  console.log("  references.bib: in sync with references.ts; attestation positions unique\n");
 }
 
 const result = await validateObjects(dir, { strict });
@@ -210,7 +216,7 @@ const result = await validateObjects(dir, { strict });
  * the paper introduces (aether, brane, ...) still warn, as before.
  */
 {
-  const links = await Bun.file(resolve(import.meta.dir, "../folio/quantum-observable-universe/glossary-lean-links.json")).json();
+  const links = await Bun.file(resolve(import.meta.dir, "../folio/meqou-foundations/glossary-lean-links.json")).json();
   const exempt = new Set<string>((links.terms ?? []).map((t: { slug: string }) => `glossary-${t.slug}`));
   // Owner, 2026-12-03: "the qou knowledge graph depends on the little Fred
   // fork mathlib4 knowledge graph. Then that general rule applies for

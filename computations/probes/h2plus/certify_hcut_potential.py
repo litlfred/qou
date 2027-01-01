@@ -95,7 +95,8 @@ if __name__ == "__main__":
     R_first, R_last, off, small, tiny, tail = margins()
     gap = gap_check()
     proved = min(off, small, tiny, tail) > d and gap > 0
-    f = lambda x: f"{float(x):.6g}"  # noqa: E731  (display only; every comparison above is exact)
+    from decimal import Decimal
+    f = lambda x: str(Decimal(f"{Decimal(x.numerator) / Decimal(x.denominator):.6g}").normalize())  # noqa: E731  (display only; every comparison above is exact)
     out = {"computation": "h2plus-hcut-potential", "issue": 16411, "arithmetic": "exact rationals",
            "bounds": {"T_max": str(T), "V2_max": str(v2), "EminusV2_max": str(ev2),
                       "delta_Eh": f(d), "delta_exact": "114 alpha^2"},

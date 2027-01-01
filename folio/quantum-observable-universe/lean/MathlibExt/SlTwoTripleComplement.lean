@@ -137,7 +137,7 @@ theorem finrank_tripleCompl_add [Module.Finite ℂ L] :
   have k : LinearMap.ker π = tripleCompl h e f := by
     ext x
     rw [mem_tripleCompl, LinearMap.mem_ker]
-    simp only [π, LinearMap.prod_apply, Pi.prod, Prod.mk_eq_zero]
+    simp only [π, LinearMap.prod_apply, Pi.prod, Function.prod, Prod.mk_eq_zero]
   obtain ⟨a1, a2, a3, a4, a5⟩ := triple_forms t
   have a3' : 𝐁 e h = 0 := by rw [traceForm_comm, a3]
   have a4' : 𝐁 f h = 0 := by rw [traceForm_comm, a4]

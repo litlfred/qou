@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:20:23.730413+00:00",
-  "commitSha": "24b8426ba1740346597af70dba4977df3bb70534",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T22:38:47.370587+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "three_term_sector_certified",
@@ -32,11 +32,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 34,
+  "durationMs": 5,
   "computation": "qbeta-g3-5two-sector-prony",
   "scriptFile": "qbeta_g3_5two_sector_prony.py",
-  "scriptHash": "aa39c648f22f",
-  "scriptCommitSha": "24b8426ba1740346597af70dba4977df3bb70534",
+  "scriptHash": "fddccd84897c",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,13 +44,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -100,5 +102,8 @@
     ],
     "verdict": "Sector content extracted representative-free: Prony on the exact Theorem-22 Z_52 along the S2-failure direction is held-out-certified: rank-3 holdout 0.00486 vs rank-2 0.185 (True) — the sector contains THREE exponential terms (all saddles populated; this is what broke the #3987 single-saddle strip), exponents (-3.0508417 + 3.8800717j), (-2.738533 + 6.4091101j), (-2.7935284 + 5.305307j). Lattice identification vs the saddle actions (2 pi^2 k + 2 pi i m v + (2 pi i)^2 n moves): OPEN - exponents sit outside the scanned small-integer lattice moves; branch-sheet bookkeeping needs the full M-dictionary (best residuals 4.85, 4.49, 4.88). This resolves WHY the single-saddle strip failed off-ray (three comparable terms) and hands the M-dictionary step concrete exact exponent targets. phi_odd (#3987) unaffected: the substrate ray's conjugate-pair assumption is the on-ray case. No fit; no c_k wired; scope-(a).",
     "prony_characteristic_residual": "2.6494115e-71"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 5_2 sector Prony decomposition Z52_avg(2 * log(q_at(50)), tau) at canonical proton pin q_at(50)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

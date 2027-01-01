@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-instanton-on-shell",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:instanton-on-shell",
+  "kind": "remark",
+  "title": "On-shell simplification: instanton backgrounds",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-lagrangian",
+    "papers/meqou-foundations/blocks/prop-categorical-self-duality"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-instanton",
+  "tags": [
+    "instanton",
+    "on-shell",
+    "topological",
+    "bogomolny"
+  ],
+  "text": "instanton-on-shell.md",
+  "provenance": "authored"
+}

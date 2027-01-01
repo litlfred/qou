@@ -36,7 +36,7 @@ open Finset Complex
 namespace QOU.BraidsAndKnots.CasimirFlatness
 
 /-- The linear form `z_i - z_j`, and its differential. -/
-def diffForm {n : ℕ} (i j : Fin n) : (Fin n → ℂ) →L[ℂ] ℂ :=
+noncomputable def diffForm {n : ℕ} (i j : Fin n) : (Fin n → ℂ) →L[ℂ] ℂ :=
   ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin n => ℂ) i -
     ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin n => ℂ) j
 
@@ -78,7 +78,9 @@ theorem isHorizontal_kz_iff_casimir {k n : ℕ} (h : ℂ) (lam : Fin k → ℕ) 
     have h0 : z p.1 - z p.2 ≠ 0 := hℓ _ _ hp z hz ▸ exp_ne_zero _
     have h1 : HasFDerivAt (fun y : Fin n → ℂ => (y p.1 - y p.2) / (z p.1 - z p.2))
         ((z p.1 - z p.2)⁻¹ • e p) z := by
-      simpa only [div_eq_inv_mul] using (e p).hasFDerivAt.const_mul (z p.1 - z p.2)⁻¹
+      have h := ((e p).hasFDerivAt (x := z)).const_mul (z p.1 - z p.2)⁻¹
+      simp only [e, diffForm, ContinuousLinearMap.sub_apply, ContinuousLinearMap.proj_apply] at h
+      simp only [div_eq_inv_mul]; exact h
     have h2 := h1.clog (by rw [div_self h0]; exact one_mem_slitPlane)
     rw [div_self h0, inv_one, one_smul] at h2
     refine (h2.const_add (ℓ p.1 p.2 z)).congr_of_eventuallyEq ?_

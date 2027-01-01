@@ -28,18 +28,20 @@
  * the leak (restate the sentence; move Lean names to the block's .ts
  * `lean` / `authorNotes`), or ask the owner.
  *
- *   bun run folio/pipeline/voice-leak-ratchet.ts [--shrink|--init] [--json]
+ *   bun run folio/pipeline/voice-leak-ratchet.ts [--shrink|--init] [--json] [--dirs d1,d2]
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { audit, type LeakClass } from "./voice-leak-audit";
+import { audit, discoverPaperDirs, type LeakClass } from "./voice-leak-audit";
 
 export const BASELINE = "folio/pipeline/voice-leak-baseline.json";
-const PAPER = "folio/quantum-observable-universe";
 
 export type Counts = Record<string, Record<string, number>>; // file -> "L2:block-id" -> n
 
-export async function liveCounts(paperDir = PAPER): Promise<Counts> {
-  const { reports } = await audit(paperDir, new Set<LeakClass>(["L1", "L2", "L3", "L4", "L5"]));
+export async function liveCounts(
+  paperDir: string | readonly string[] = discoverPaperDirs(),
+  onlyFiles?: ReadonlySet<string>,
+): Promise<Counts> {
+  const { reports } = await audit(paperDir, new Set<LeakClass>(["L1", "L2", "L3", "L4", "L5"]), onlyFiles);
   const out: Counts = {};
   for (const r of reports)
     for (const h of r.hits) {
@@ -81,6 +83,25 @@ export function shrink(base: Counts, live: Counts): Counts {
   return out;
 }
 
+/** Filter a Counts map to files residing under one of `dirs`. */
+export function filterCountsByDirs(counts: Counts, dirs: readonly string[]): Counts {
+  const prefixes = dirs.map((d) => (d.endsWith("/") ? d : `${d}/`));
+  const out: Counts = {};
+  for (const [f, ks] of Object.entries(counts)) {
+    if (prefixes.some((p) => f.startsWith(p))) out[f] = ks;
+  }
+  return out;
+}
+
+/** Filter a Counts map to an explicit set of files. */
+export function filterCountsByFiles(counts: Counts, files: ReadonlySet<string>): Counts {
+  const out: Counts = {};
+  for (const [f, ks] of Object.entries(counts)) {
+    if (files.has(f)) out[f] = ks;
+  }
+  return out;
+}
+
 function sorted(c: Counts): Counts {
   const out: Counts = {};
   for (const f of Object.keys(c).sort()) {
@@ -96,18 +117,27 @@ function write(c: Counts) {
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const live = await liveCounts();
+  const di = args.indexOf("--dirs");
+  const fi = args.indexOf("--files");
+  const scopedDirs = di >= 0 && args[di + 1] ? args[di + 1]!.split(",").filter(Boolean) : undefined;
+  const scopedFiles = fi >= 0 && args[fi + 1] ? new Set(args[fi + 1]!.split(",").filter(Boolean)) : undefined;
+  const targetDirs = scopedDirs ?? discoverPaperDirs();
+  const live = await liveCounts(targetDirs, scopedFiles);
   if (args.includes("--init")) {
+    if (scopedDirs || scopedFiles) { console.error("voice-leak-ratchet: --init cannot be combined with --dirs/--files"); process.exit(2); }
     if (existsSync(BASELINE)) { console.error(`voice-leak-ratchet: ${BASELINE} exists; use --shrink`); process.exit(2); }
     write(live);
     console.log(`voice-leak-ratchet: baseline written`);
     process.exit(0);
   }
   if (!existsSync(BASELINE)) { console.error(`voice-leak-ratchet: no baseline at ${BASELINE}`); process.exit(2); }
-  const base: Counts = JSON.parse(readFileSync(BASELINE, "utf8")).counts;
+  const fullBase: Counts = JSON.parse(readFileSync(BASELINE, "utf8")).counts;
+  let base = scopedDirs ? filterCountsByDirs(fullBase, scopedDirs) : fullBase;
+  if (scopedFiles) base = filterCountsByFiles(base, scopedFiles);
   const v = compare(base, live);
   if (args.includes("--shrink")) {
-    write(shrink(base, live));
+    if (scopedDirs || scopedFiles) { console.error("voice-leak-ratchet: --shrink cannot be combined with --dirs/--files"); process.exit(2); }
+    write(shrink(fullBase, live));
     console.log(`voice-leak-ratchet: baseline shrunk by ${v.drained.length} entr${v.drained.length === 1 ? "y" : "ies"}`);
   }
   if (args.includes("--json")) console.log(JSON.stringify(v, null, 2));

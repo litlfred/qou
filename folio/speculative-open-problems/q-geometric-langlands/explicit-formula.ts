@@ -23,5 +23,5 @@ export default conjecture({
   ],
   // rosen2002/weil1948 are cited for the CLASSICAL explicit formula over a
   // finite field, which is theirs; the q-deformation stated here is not.
-  cites: ["rosen2002", "weil1948", "reshetikhin1991"],
+  cites: ["rosen2002", "weil1948", "weil1952"],
 });

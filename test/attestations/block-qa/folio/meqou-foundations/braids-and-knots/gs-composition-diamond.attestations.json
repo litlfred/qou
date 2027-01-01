@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/gs-composition-diamond",
+    "path": "folio/meqou-foundations/braids-and-knots/gs-composition-diamond"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d0aea56247ee",
+          "ts": "c6e074772f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18672",
+          "version": "v1"
+        },
+        "reviewed_tree": "21cf219de58dda5acd68014253cf20a25757cf7d",
+        "evidence": "UGB.GrobnerShirshov.NFBasis.compositionDiamond_tfae; isGrobnerShirshovBasis_of_model",
+        "notes": "Five clauses match the five entries of the TFAE; the algebra criterion is the model theorem."
+      },
+      {
+        "field_hash": {
+          "md": "88121fb240ea",
+          "ts": "29d8fc434f76"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:author-review-18672, md=d0aea56247ee), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "305c8c94ec50",
+          "ts": "29d8fc434f76",
+          "lean": "114aa5cf5324",
+          "lean_statement": "e7ad7e9cbfe1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against UGB/GrobnerShirshov/NFBasis.lean :: compositionDiamond_tfae over [CommRing k] with IsUnit (r.lc ord): five-way equivalence between Grobner-Shirshov basis, leading-subword divisibility in I, zero NF-combination intersection, linear independence, and k-basis property, plus algebra representation criterion.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
+      }
+    ]
+  }
+}

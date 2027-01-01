@@ -15,9 +15,9 @@
   "title": "Constructive Tannaka--Krein reconstruction for $\\mathrm{SU}_q(2)$",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-tannaka-krein-isomorphism",
-    "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2",
-    "papers/quantum-observable-universe/blocks/ex-aether-parameter-brings",
-    "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings"
+    "papers/meqou-foundations/blocks/ex-aether-parameter-su2",
+    "papers/meqou-foundations/blocks/ex-aether-parameter-brings",
+    "papers/meqou-foundations/blocks/ex-categorical-reeb-brings"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-tannaka-krein-isomorphism",
   "tags": [

@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/strand-degree-properties",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/strand-degree-properties"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "151f809c7883",
+          "ts": "c0d9fd0546f5",
+          "lean": "28710779a74c",
+          "lean_statement": "a0c17af64dda"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "09a6f6bc76e35fd4a3428fadf0fa959772c083df",
+        "evidence": "Independent read-only reviewer (separate subagent, 2026-12-29) compared statement, narrative proof and MathlibExt.ForceOfAStrand.degree_and_determinant: items 1-5 match the five conjuncts; proofs follow the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "dbc12605643a",
+          "ts": "c0d9fd0546f5",
+          "lean": "28710779a74c",
+          "lean_statement": "a0c17af64dda"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
+        "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 151f809c7883) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "141752314021",
+          "ts": "c0d9fd0546f5",
+          "lean": "28710779a74c",
+          "lean_statement": "a0c17af64dda"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

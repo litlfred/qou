@@ -108,12 +108,12 @@ instance : Congruence (gaugeRel (𝓑 := 𝓑) (F := F)) where
       rintro f f' f'' ⟨h, P, hP⟩ ⟨h', Q, hQ⟩
       refine ⟨h.trans h', P.prod Q, ?_⟩
       rw [hQ, hP, AlgHom.comp_assoc, Point.conj_prod] }
-  compLeft := by
+  comp_left := by
     rintro X Y Z f g g' ⟨h, P, hP⟩
     refine ⟨congrArg (Pair.Hom.onBase f ≫ ·) h, P, ?_⟩
     change (Pair.Hom.onAlg f).comp (Pair.Hom.onAlg g') = _
     rw [hP]; rfl
-  compRight := by
+  comp_right := by
     rintro X Y Z f f' g ⟨h, P, hP⟩
     obtain ⟨e, -, he⟩ := Pair.Hom.isMap g
     refine ⟨congrArg (· ≫ Pair.Hom.onBase g) h, P.comap he, ?_⟩

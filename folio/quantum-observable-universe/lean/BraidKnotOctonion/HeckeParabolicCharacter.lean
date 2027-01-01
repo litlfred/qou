@@ -2,6 +2,8 @@ import BraidKnotOctonion.HeckeWedderburnAnyChar
 import BraidKnotOctonion.QuantumGLHighestWeight
 import MathlibExt.SplitRestriction
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The character of a product of braids side by side
 

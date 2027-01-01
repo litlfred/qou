@@ -42,9 +42,12 @@ export PATH="$HOME/.elan/bin:$PATH"
 LP="$OUT"
 # Dependency packages live under the root Lake workspace in some containers and
 # under the paper's own Lake workspace ($LEANDIR/.lake/packages) in others, where
-# the root one does not exist (bean qou-ldcp). Take both, each directory once.
+# the root one does not exist (bean qou-ldcp). Also include subDir packages such
+# as mathlibContrib/MathlibContrib. Take all, each directory once.
 for p in "$ROOT"/.lake/packages/*/.lake/build/lib/lean \
-         "$LEANDIR"/.lake/packages/*/.lake/build/lib/lean; do
+         "$ROOT"/.lake/packages/*/*/.lake/build/lib/lean \
+         "$LEANDIR"/.lake/packages/*/.lake/build/lib/lean \
+         "$LEANDIR"/.lake/packages/*/*/.lake/build/lib/lean; do
   [ -d "$p" ] || continue
   case ":$LP:" in *":$p:"*) ;; *) LP="$LP:$p" ;; esac
 done

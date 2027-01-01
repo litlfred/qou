@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-descartes-hopf-algebras",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:descartes-hopf-algebras",
+  "kind": "theorem",
+  "title": "The Descartes theorem over any Hopf algebra",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-descartes",
+    "papers/meqou-foundations/blocks/prop-quantum-gauge-group-maximal-torus"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-descartes-hopf-algebras"
+  ],
+  "cites": [
+    "references/bichon2003"
+  ],
+  "tags": [
+    "terminal-object",
+    "brings-surface",
+    "hopf-algebra",
+    "gauge-equivalence"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.UniversesOverHopfAlgebras.universes_over_hopf_algebras",
+  "text": "descartes-hopf-algebras.md",
+  "provenance": "authored"
+}

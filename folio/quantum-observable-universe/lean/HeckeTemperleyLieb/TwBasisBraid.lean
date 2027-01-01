@@ -154,7 +154,7 @@ theorem Rs_braid_single (i j : Fin n) (hji : (j : ℕ) = (i : ℕ) + 1)
   have hb : j.castSucc = i.succ := by
     apply Fin.ext
     simp only [Fin.coe_castSucc, Fin.val_succ, hji]
-  have hab : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+  have hab : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
   have hac : i.castSucc ≠ j.succ := by
     intro h
     have h1 : (i.castSucc : ℕ) = (j.succ : ℕ) := congrArg Fin.val h

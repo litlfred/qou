@@ -125,7 +125,9 @@ theorem labels_tileCycle (R : Type) [CommRing R] {Γ S : Type} [Group Γ] [MulAc
       exact Submodule.smul_mem _ _ (key i v (hr₀ r hr v hv))
     simp only [tileCycle, Z, map_sum, sS_pow_single]
     rw [← Finset.sum_sub_distrib]
-    exact Submodule.sum_mem _ fun i _ => e1 i
+    refine Submodule.sum_mem _ fun i _ => ?_
+    rw [sS_pow_single, sS_pow_single]
+    exact e1 i
   rw [← h3, ← sub_add_sub_cancel _ (vtx 3 ((sS 3 ^ r) Z))]
   exact Submodule.add_mem _ (rel_le_bd _ h1) (vtx_sS_pow_sub_mem hz r)
 

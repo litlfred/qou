@@ -95,6 +95,6 @@ theorem existsUnique_rowStandard (c : Composition (n + 1)) (w : Perm (Fin (n + 1
 in cell `a`. -/
 theorem isRowStandard_one (c : Composition n) : IsRowStandard c (1 : Perm (Fin n)) := by
   intro x y _ hxy
-  simpa [entryAt] using hxy
+  simpa [entryAt, ← Equiv.Perm.inv_def] using hxy
 
 end QOU.BraidKnot.CompositionTableau

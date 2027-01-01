@@ -88,7 +88,7 @@ theorem edge_comp_subset (r : Fin n) (i : Fin ((B.comp B.perm r).n + 1)) :
 lemma pow_mod_period (σ : Equiv.Perm (Fin n)) (r : Fin n) (a : ℕ) :
     (σ ^ (a % period σ r)) r = (σ ^ a) r := by
   have := Function.iterate_mod_minimalPeriod_eq (f := σ) (x := r) (n := a)
-  simpa only [Equiv.Perm.iterate_eq_pow] using this
+  simpa only [Equiv.Perm.iterate_eq_pow, period] using this
 
 lemma period_pow_apply (σ : Equiv.Perm (Fin n)) (r : Fin n) (s : ℕ) :
     period σ ((σ ^ s) r) = period σ r := by

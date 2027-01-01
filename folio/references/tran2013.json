@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tran2013",
+  "type": "article-journal",
+  "title": "Proof of a stronger version of the AJ conjecture for torus knots",
+  "author": [
+    {
+      "family": "Tran",
+      "given": "Anh T."
+    }
+  ],
+  "container-title": "Algebraic & Geometric Topology",
+  "volume": "13",
+  "issue": "1",
+  "page": "609-624",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.2140/agt.2013.13.609",
+  "URL": "https://arxiv.org/abs/1111.5065",
+  "note": "arXiv:1111.5065. Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex)."
+}

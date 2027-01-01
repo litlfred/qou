@@ -1,19 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import MathlibContrib.LowDimTopology.BraidKnotOctonion.KohnoBCDVectorParameterZero
 
 /-!
-# The parameter of the `R`-matrix as a function of the KZ parameter
+# `QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorParameterZero` (import shim)
 
-`s = e^{πiκ/2}`, so `q = s² = e^{πiκ}`, and `s = 1` at `κ = 0`.
-
-Archimedean step: T1 `sPar_zero`
+This module moved to `MathlibContrib.LowDimTopology.BraidKnotOctonion.KohnoBCDVectorParameterZero` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.BraidKnotOctonion.KohnoBCDVectorParameterZero` lines keep working.
 -/
-
-namespace QOU.KohnoBCD.BMWTensor
-
-/-- `s = e^{πiκ/2}`. -/
-noncomputable def sPar (κ : ℂ) : ℂˣ :=
-  Units.mk0 (Complex.exp (κ * (Real.pi * Complex.I / 2))) (Complex.exp_ne_zero _)
-
-@[simp] lemma sPar_zero : sPar 0 = 1 := Units.ext (by simp [sPar])
-
-end QOU.KohnoBCD.BMWTensor

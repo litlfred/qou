@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/forward-chain-cut-flux",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/forward-chain-cut-flux"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a421e796997",
+          "ts": "ce78bc3e4989",
+          "lean": "383f60cb9302",
+          "lean_statement": "0a8f68aaddd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. A model of pairwise forward transfers, not a term of def:q-navier-stokes. Lean, sorry-free: `q_ns_chain_cut_flux` (`cut_balance`, `transfer_conserves`, `deep_balance`, `cutFlux_nonneg`, `flux_ge_of_shallow_loss`, `flux_not_infinitesimal`, `flux_not_infinitesimal_window`)."
+      },
+      {
+        "field_hash": {
+          "md": "6a421e796997",
+          "ts": "ffdfe2e8a434",
+          "lean": "5867a36d98c4",
+          "lean_statement": "469c7e197dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f0ea52165ed206a9b5d554eb1f52ff63f8fb52c",
+        "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "6a421e796997",
+          "ts": "ffdfe2e8a434",
+          "lean": "364ab15ed3c4",
+          "lean_statement": "36b4d5485220"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2c45d4ff4d535ffb19fc695255fba831698f54b0",
+        "evidence": "Compared item by item: the theorem states parts (a) to (c), and the proof follows the page's proof."
+      }
+    ]
+  }
+}

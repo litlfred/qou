@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/ex-universal-temperley-lieb-vacuum-ring",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:universal-temperley-lieb-vacuum-ring",
+  "kind": "example",
+  "title": "The universal Temperley–Lieb model: vacuum ring ℤ[d] and the four-strand Gram matrix",
+  "uses": [
+    "papers/meqou-foundations/blocks/cor-vacuum-ring",
+    "papers/meqou-foundations/blocks/def-categorical-trace",
+    "papers/meqou-foundations/blocks/def-snake-identity"
+  ],
+  "cites": [
+    "references/kauffman-lins1994",
+    "references/turaev1994",
+    "references/difrancesco-golinelli-guitter1997"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "vacuum-ring",
+    "example",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2TemperleyLiebGram.four_strand_gram",
+  "text": "universal-temperley-lieb-vacuum-ring.md",
+  "provenance": "authored"
+}

@@ -561,7 +561,7 @@ theorem sphere_zero [NoZeroSMulDivisors ℤ M] (S : Set M) :
     have h1 := (sum_eq_zero_iff_of_nonneg fun v hv => (hs v hv).2).1
       (le_antisymm h0 (sum_nonneg fun v hv => (hs v hv).2))
     rw [sum_eq_zero fun v hv => by rw [h1 v hv, zero_smul]] at hu
-    exact (smul_eq_zero.1 hu).resolve_left hN.ne'
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero hu).resolve_left hN.ne'
   · rintro rfl
     refine ⟨⟨∅, 0, 1, one_pos, by simp, by simp, by simp⟩, ?_⟩
     rintro ⟨s, c, N, hN, hs, -, h0⟩
@@ -698,6 +698,9 @@ theorem contactPolytope_reciprocity [Module.Free ℤ M] [Module.Finite ℤ M] {d
   rw [hfin.coe_toFinset] at h
   obtain ⟨g, σ, hg, hσ, h⟩ := h
   refine ⟨g, σ, hg, hσ, ?_, h⟩
+  haveI : NoZeroSMulDivisors ℤ M := ⟨fun {c x} hc => by
+    have h1 : c • e x = 0 := by rw [← map_zsmul, hc, map_zero]
+    exact (smul_eq_zero.1 h1).imp_right fun h2 => e.injective (h2.trans e.map_zero.symm)⟩
   simp only [height_zero_iff, Set.setOf_eq_eq_singleton, Set.ncard_singleton]
 
 /-- **Coordination numbers in low dimension** ([conway-sloane1997], after Theorem 2.6): for a
@@ -795,7 +798,7 @@ theorem coordination_numbers [Module.Free ℤ M] [Module.Finite ℤ M] {d : ℕ}
       ¬ InBall {v | IsMinimal B v} (r - 1) u}.ncard : ℚ) = σ.eval (r : ℚ) := fun r hr => by
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hr
     have h2 := (h (k + 1) hr).2.2
-    simpa only [hopen] using h2
+    simpa only [hopen, Nat.add_sub_cancel] using h2
   have hfin : ∀ r : ℕ, 1 ≤ r → {u | InBall {v | IsMinimal B v} r u}.Finite := fun r _ => by
     let e : M ≃+ (Fin (d + 1) → ℤ) := (Module.finBasisOfFinrankEq ℤ M hd).equivFun.toAddEquiv
     have h0 := finite_isMinimal e hB hpos

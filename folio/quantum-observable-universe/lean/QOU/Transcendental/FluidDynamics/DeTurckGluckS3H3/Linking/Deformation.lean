@@ -12,5 +12,5 @@ of its angular form over `(ρ, s, t)`. If `α = 0` for `ρ = 0`, `β = 0` for `�
 `α, β, δ` are deformed (`coneInt_deform`). The proof is Stokes' theorem: the derivative in the parameter `σ` of the deformation is, by
 `dang_closed`, a sum of derivatives in `ρ`, `s` and `t`, whose integrals vanish.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
 -/

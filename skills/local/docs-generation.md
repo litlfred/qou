@@ -67,7 +67,7 @@ generate-index.py                   → per-paper index.html (viewer)
 ```bash
 # Build chapters + generate main.tex from manifest
 cd content && bun run pipeline/build.ts \
-  quantum-observable-universe/quantum-observable-universe.ts \
+  meqou-foundations/meqou-foundations.ts \
   --out-dir ../chapters/ \
   --generate-main \
   --main-out ../main.tex \

@@ -18,7 +18,7 @@ noncomputable section
 
 namespace MathlibExt.StraightDegree.Euclidean
 
-open Set Filter Topology MeasureTheory Module MathlibExt.OrderedConeCocycle
+open Set Filter Topology Module MathlibExt.OrderedConeCocycle
 
 variable {d : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (hr : finrank ℝ E = d) (ω : (ℝ × E) [⋀^Fin (d + 1)]→ₗ[ℝ] ℝ) (hω : ω ≠ 0)

@@ -1,0 +1,109 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/su2-level-four-conformal-embedding",
+    "path": "folio/meqou-standard-model/eightfold-way/su2-level-four-conformal-embedding"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a17744c40f31",
+          "ts": "92d9994b56f1",
+          "lean": "e90553b60173",
+          "lean_statement": "cce637de414d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches conformal_iff_level_one; narrative proof is a list of Lean names (missing the 3(l+3)=2(4l+2) argument).",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      },
+      {
+        "field_hash": {
+          "md": "a17744c40f31",
+          "ts": "948ce7139694"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:10:01.507010Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Read .md, -proof.md and lean/QOU/EightfoldWay/FlavourLevelFourConformal.lean:97 (su2_level_four_conformal_embedding = dynkin_three_dim, conformal_iff_level_one, index_one_never_conformal, no_real_D4_condensation; twist_sq_gt_one for all j>=1 in the same module). Statement items (indices 4/1/0, conformal iff l=1 with c=2, index one never conformal, real q>1 twist^2>1 and q^4[5]_q>5q^4) match; restriction rule and etale criterion are cited, as the Scope line says. The earlier fail (proof a list of Lean names) is resolved: the proof now carries the argument (12l(l+3)=8l(4l+2) -> 3(l+3)=2(4l+2) -> l=1; 5l=-7 for index one; sum-of-squares (q^4-1)^2+q^2(q^2-1)^2, rechecked by hand). lean-direct exit 0; #print axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "07192655d91b",
+          "ts": "06eabb630a18",
+          "lean": "8fdb68e15211",
+          "lean_statement": "f005e73bd921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a97f74e1a6d648b9f84047151f034c902ec5e3e3",
+        "evidence": "Indices 4, 1, 0 = dynkin_three_dim; level one = conformal_iff_level_one, central_charge_two; index one = index_one_never_conformal; twist square and q^4 [5] > 5 q^4 = no_real_D4_condensation. The sentence on algebras at real q is now the linked proposition, isIso_one_generic with isUnit_pow_sub_one_of_one_lt over a field that contains the ordered ring and a square root of q. The restriction rule and the central charges are named as cited."
+      },
+      {
+        "field_hash": {
+          "md": "2d2e7d27cb06",
+          "ts": "06eabb630a18",
+          "lean": "8fdb68e15211",
+          "lean_statement": "f005e73bd921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02c0f3099df4eb79d0adf06da401c8e9598b15e7",
+        "evidence": "Read again after the corrections of the second reading: K != 0 added to the last sentence of item 2 (as Nontrivial K in isIso_one_of_isSumOf), 'over the complex numbers' for the hypothesis at real q, 'up to sign' for the twist square. All else as compared before: items 1 to 3 = isIso_one_generic, isIso_one_of_isSumOf, TwistedCommAlgebra.isIso_one; level-four arithmetic = su2_level_four_conformal_embedding."
+      },
+      {
+        "field_hash": {
+          "md": "728bb872ad72",
+          "ts": "06eabb630a18",
+          "lean": "8fdb68e15211",
+          "lean_statement": "f005e73bd921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ef7354c17dedb7512111d747a22a623989bc9258",
+        "evidence": "Read again: the field now contains A with q = A^2 and iota with iota^2 = -1, the data of prop:commutative-algebras-away-from-roots; A is not a root of unity because q > 1 is not; the rest is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "584071a35de8",
+          "ts": "13b0592e2346",
+          "lean": "8fdb68e15211",
+          "lean_statement": "f005e73bd921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank3-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
+        "evidence": "Trivial mark; scope now says only the index/central-charge arithmetic and two inequalities are proved, real-q claim cited."
+      }
+    ]
+  }
+}

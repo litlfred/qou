@@ -30,7 +30,7 @@ lemma chart_null (hν : IsVolumeMeasure μ ν) (x₀ : M) {C : Set E3} (hC : vol
   have h1 : (ν.restrict (extChartAt I x₀).source).map (extChartAt I x₀) C = 0 := by
     rw [hν x₀]
     refine ((withDensity_absolutelyContinuous _ _).trans Measure.absolutelyContinuous_restrict) hC
-  have h2 := le_antisymm ((Measure.le_map_apply hm C).trans h1.le) (zero_le _)
+  have h2 := le_antisymm ((Measure.le_map_apply hm C).trans h1.le) zero_le
   rwa [Measure.restrict_apply' ho.measurableSet, inter_comm] at h2
 
 end

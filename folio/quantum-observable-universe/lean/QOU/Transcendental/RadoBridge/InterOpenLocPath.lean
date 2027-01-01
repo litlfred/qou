@@ -21,7 +21,7 @@ namespace MathlibExt.Rado
 theorem locPathConnectedSpace_convex_inter_isOpen {E : Type*} [AddCommGroup E]
     [TopologicalSpace E] [IsTopologicalAddGroup E] [Module ℝ E] [ContinuousSMul ℝ E]
     [LocallyConvexSpace ℝ E] {S U : Set E} (hS : Convex ℝ S) (hU : IsOpen U) :
-    LocPathConnectedSpace ↥(S ∩ U) := by
+    LocallyPathConnectedSpace ↥(S ∩ U) := by
   refine ⟨fun x ↦ ⟨fun s ↦ ⟨fun hs ↦ ?_, fun ⟨t, ht⟩ ↦ Filter.mem_of_superset ht.1.1 ht.2⟩⟩⟩
   let ⟨t, ht⟩ := (mem_nhds_subtype (S ∩ U) x s).mp hs
   have htU : t ∩ U ∈ nhds x.1 := Filter.inter_mem ht.1 (hU.mem_nhds x.2.2)

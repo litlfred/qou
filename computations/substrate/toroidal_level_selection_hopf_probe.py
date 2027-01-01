@@ -161,7 +161,7 @@ witness = {
         "torus_link_family": "(2, 2k): k=1 Hopf (meson/2H anchor), k>=2 higher windings",
         "related": [
             "prop:hoefsmit-toroidal-ladder-locus (forced mu = 1/2, degree - 1/2)",
-            "folio/quantum-observable-universe/braids-and-knots/trm-hopf-sigma1-sq-closed-form.md (k=1 closed form)",
+            "folio/meqou-foundations/braids-and-knots/trm-hopf-sigma1-sq-closed-form.md (k=1 closed form)",
         ],
     },
     "assertions": assertions,
@@ -171,7 +171,11 @@ witness = {
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy+mpmath")
+WitnessBuilder.stamp_staleness_metadata(
+    witness, script_path=__file__, engine="sympy+mpmath",
+    q0_anchor="independent",
+    q0_anchor_reason="Symbolic toroidal Legendre identity tested at generic q = 1.11 (explicitly not the substrate q0 pin).",
+)
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "toroidal-level-selection-hopf-probe.witness.json")
 atomic_write_json(out, witness, indent=2, ensure_ascii=False)

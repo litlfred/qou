@@ -7,5 +7,5 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Group.Structure2
 The upper half-space is the group of the maps `w ↦ z + t w`. The volume is invariant under left translations. The flows are left
 translations by `exp(s eₐ)`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
 -/

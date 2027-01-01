@@ -15,7 +15,7 @@
   "title": "The $q$-Langlands dual of $\\mathrm{SU}_q(2)$ and the inversion $q \\mapsto q^{-1}$",
   "uses": [
     "papers/speculative-open-problems/blocks/def-q-langlands-dual",
-    "papers/quantum-observable-universe/blocks/def-quantum-su2"
+    "papers/meqou-foundations/blocks/def-quantum-su2"
   ],
   "interprets": "papers/speculative-open-problems/blocks/def-q-langlands-dual",
   "text": "q-langlands-dual-remark.md",

@@ -137,7 +137,11 @@ import json
 import pathlib as _pl
 import sys as _sys
 import time as _time
-from math import gcd
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 _HERE = _pl.Path(__file__).resolve()
 _COMP = _HERE.parent.parent

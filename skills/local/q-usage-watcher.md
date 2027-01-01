@@ -38,7 +38,7 @@ does run without it.
 |---|---|
 | the parent | [`integration-watcher`](integration-watcher.md) |
 | the base-ring rule | [`qou-lean-rules`](qou-lean-rules.md) §7c |
-| the folio's `notation-collisions.md` | [`notation-collisions.md`](../../folio/quantum-observable-universe/notation/notation-collisions.md) |
+| the folio's `notation-collisions.md` | [`notation-collisions.md`](../../folio/meqou-annexes/notation/notation-collisions.md) |
 | the chapter profile | `CHAPTER_EXPECTED_REGIMES` in [`folio/values/chapter-profiles.ts`](../../folio/values/chapter-profiles.ts); edit it there |
 | sibling watchers | [`canonical-watcher`](canonical-watcher.md), [`one-voice-integration-watcher`](one-voice-integration-watcher.md) |
 | related rule | [`production-vs-exploratory-discipline`](production-vs-exploratory-discipline.md) |

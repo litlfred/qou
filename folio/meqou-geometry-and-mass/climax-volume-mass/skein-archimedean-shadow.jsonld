@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-skein-archimedean-shadow",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:skein-archimedean-shadow",
+  "kind": "remark",
+  "title": "Skein relations as an archimedean shadow",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-r-matrix-braiding",
+    "papers/meqou-foundations/blocks/prop-braid-action-tensor"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/rem-r-matrix-braiding",
+  "tags": [
+    "skein-relations",
+    "jones-polynomial",
+    "r-matrix"
+  ],
+  "text": "skein-archimedean-shadow.md",
+  "provenance": "authored"
+}

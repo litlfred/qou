@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMajorantRate.WhiteheadRhoLe
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `WhiteheadMajorantRate`, step 7 of 14: `whiteheadPsi1D_le`
 
@@ -29,11 +32,12 @@ theorem whiteheadPsi1D_le {u : ℝ} (h0 : 0 ≤ u) (h2 : u ≤ π) :
     intro t ht
     have hd1 := hasDerivAt_clausen (θ := t) ht.1 (by linarith [ht.2])
     have hlin : HasDerivAt (fun s : ℝ => π - s / 2) (-(1 / 2)) t := by
-      simpa using (hasDerivAt_const t π).sub ((hasDerivAt_id t).div_const 2)
+      simpa [Pi.sub_def] using (hasDerivAt_const t π).sub ((hasDerivAt_id t).div_const 2)
     have hd2 := (hasDerivAt_clausen (θ := π - t / 2)
       (by linarith [ht.2]) (by linarith [ht.1])).comp t hlin
     have hcomb := hd1.add (hd2.const_mul (4:ℝ))
     convert hcomb using 1
+    all_goals try (rw [hψdef]; funext xx; simp only [Pi.add_apply, Function.comp_apply]; done)
     rw [show (π - t / 2) / 2 = π / 2 - t / 4 by ring]
     ring
   have hmono : MonotoneOn ψ (Set.Icc 0 π) := by

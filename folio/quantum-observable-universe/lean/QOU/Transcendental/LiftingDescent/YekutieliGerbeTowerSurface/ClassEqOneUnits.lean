@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.LiftingDescent.CechH2ContinuousBand
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface.ContinuousExpUnits
+import Mathlib.Topology.Algebra.Group.Units
 
 /-!
 # Čech `H²` with band `C(-, ℂˣ)` vanishes on a cover of dimension two

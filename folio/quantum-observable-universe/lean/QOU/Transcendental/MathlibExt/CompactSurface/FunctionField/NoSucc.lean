@@ -19,6 +19,8 @@ namespace CompactSurface
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [ConnectedSpace X]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- Of `d + 1` functions, some combination with coefficients in `ℂ[f]` vanishes, when `f` has only
 one pole, of order at most `d`. -/
 theorem no_succ {P : X} {d : ℕ} (hd : 1 ≤ d) {f : Mero X} (hf : f ∈ poleSpace P d)
@@ -32,7 +34,6 @@ theorem no_succ {P : X} {d : ℕ} (hd : 1 ≤ d) {f : Mero X} (hf : f ∈ poleSp
     refine ⟨∑ l, (-ord P (aeval f (q l) * w l)).toNat, fun l => ⟨hq l, .inr ?_⟩⟩
     have := Finset.single_le_sum (f := fun l => (-ord P (aeval f (q l) * w l)).toNat)
       (fun _ _ => Nat.zero_le _) (Finset.mem_univ l)
-    simp only at this
     omega
   let v : Fin (m + 1) × Fin (d + 1) → Mero X :=
     fun il => f ^ (il.1 : ℕ) * (aeval f (q il.2) * w il.2)
@@ -42,7 +43,7 @@ theorem no_succ {P : X} {d : ℕ} (hd : 1 ≤ d) {f : Mero X} (hf : f ∈ poleSp
     have : (il.1 : ℕ) * d ≤ m * d := Nat.mul_le_mul_right d (Nat.lt_succ_iff.1 il.1.2)
     omega
   have hvind : LinearIndependent ℂ v := by
-    rw [Fintype.linearIndependent_iff]
+    refine Fintype.linearIndependent_iff.2 ?_
     intro g hg il
     let p : Fin (d + 1) → ℂ[X] := fun l => ∑ i : Fin (m + 1), monomial (i : ℕ) (g (i, l))
     have hp : ∑ l, aeval f (p l * q l) * w l = 0 := by

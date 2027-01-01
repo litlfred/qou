@@ -78,7 +78,7 @@ theorem mem_cells {l : Partition} {c : ℕ × ℕ} :
 
 /-- The row-blocks of the cell set are pairwise disjoint (they differ in the row coordinate). -/
 theorem cells_rows_disjoint (l : Partition) :
-    (Finset.range l.length : Finset ℕ).toSet.PairwiseDisjoint
+    (↑(Finset.range l.length) : Set ℕ).PairwiseDisjoint
       fun i => (Finset.range (l.getD i 0)).image fun j => ((i, j) : ℕ × ℕ) := by
   intro a _ b _ hab
   simp only [Function.onFun, Finset.disjoint_left, Finset.mem_image, Finset.mem_range]

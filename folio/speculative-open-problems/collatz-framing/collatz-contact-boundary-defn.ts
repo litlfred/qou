@@ -9,7 +9,7 @@ export default definition({
   },
   uses: [
     "conj:q-collatz",
-    "quantum-observable-universe:def:two-q-adic-valuation",
+    "meqou-annexes:def:two-q-adic-valuation",
   ],
   tags: ["collatz", "contact-boundary", "valuation", "orbit-average"],
 });

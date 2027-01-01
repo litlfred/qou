@@ -289,14 +289,13 @@ theorem exists_lift_of {E A Q : Type u} [AddCommGroup E] [Module k E] [AddCommGr
       ((TensorProduct.mk ℤ k (PreBlochGroup₂ R) 1).toAddMonoidHom.comp (QuotientAddGroup.mk' _))
     change a ∈ A
     induction a using FreeAbelianGroup.induction_on with
-    | C0 => exact A.zero_mem
-    | C1 v =>
+    | zero => exact A.zero_mem
+    | of v =>
       obtain ⟨e, h₁, h₂⟩ := h v
       exact ⟨e, Prod.ext h₁ h₂⟩
-    | Cn v hv => exact A.neg_mem hv
-    | Cp x y hx hy => exact A.add_mem hx hy
+    | neg v hv => exact A.neg_mem hv
+    | add x y hx hy => exact A.add_mem hx hy
   induction b with
-  | zero => exact W.zero_mem
   | add x y hx hy => exact W.add_mem hx hy
   | tmul c p =>
     have e : c ⊗ₜ[ℤ] p = c • ((1 : k) ⊗ₜ[ℤ] p) := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]

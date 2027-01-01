@@ -133,7 +133,7 @@ $\psi_{n_1} \otimes \cdots \otimes \psi_{n_k}$ for any non-trivial
 decomposition.
 
 This iterative-minimisation reading aligns with
-[`conj:magic-from-iterative-brane-tower`](../../folio/quantum-observable-universe/lifting-and-descent/magic-from-iterative-brane-tower.md):
+[`conj:magic-from-iterative-brane-tower`](../../folio/meqou-foundations/lifting-and-descent/magic-from-iterative-brane-tower.md):
 each magic $n$ is a **threshold-crossing** event in the
 energy-reduction iteration, where the ILP fails to factor the
 ground state into smaller magic atoms.
@@ -359,7 +359,7 @@ on the basis-selection step.
 
 ### 2. $\Delta i \leq 1$ rule for double-magic LR-fusion
 
-[`conj:double-magic-delta-i-bound`](../../folio/quantum-observable-universe/observations/double-magic-delta-i-bound.md)
+[`conj:double-magic-delta-i-bound`](../../folio/meqou-empirics/observations/double-magic-delta-i-bound.md)
 proves (on empirical data, conjectures generally) that doubly-magic
 isotopes satisfy $|i_N - i_Z| \leq 1$ across Bring shell indices.
 
@@ -372,7 +372,7 @@ work.
 
 For $n \geq 50$, restrict the SDP basis to self-conjugate
 partitions $\lambda = \lambda'$ — required by
-[`conj:categorical-neutrality-saturated-shells`](../../folio/quantum-observable-universe/braids-and-knots/categorical-neutrality-saturated-shells.md).
+[`conj:categorical-neutrality-saturated-shells`](../../folio/meqou-foundations/braids-and-knots/categorical-neutrality-saturated-shells.md).
 Counts: $q(82) = 881$ vs $p(82) = 1.2 \times 10^7$ — a $\sim 10^4 \times$
 reduction.
 

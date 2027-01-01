@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-high-energy-impact-folding-rebound-dynamic-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:high-energy-impact-folding-rebound-dynamic-reading",
+  "kind": "remark",
+  "title": "Dynamic reading of the fold and rebound",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound",
+    "papers/meqou-geometry-and-mass/blocks/prop-bipyramid-pachner-stiffening",
+    "papers/meqou-foundations/blocks/prop-electrical-collision-rewrite-bridge"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound",
+  "tags": [
+    "rebound-force",
+    "restitution-staircase",
+    "collision"
+  ],
+  "text": "high-energy-impact-folding-rebound-dynamic-reading.md",
+  "provenance": "authored"
+}

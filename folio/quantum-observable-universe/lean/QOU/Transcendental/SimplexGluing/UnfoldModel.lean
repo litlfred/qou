@@ -314,28 +314,28 @@ theorem exists_unfold_of_eq {Z J : Type*} [TopologicalSpace Z] [TopologicalSpace
       intro d s hs0 hs1
       have p0 : 0 < c (κ 0 d) := cκ _ ⟨by norm_num, by norm_num⟩ d
       obtain ⟨v0, v1⟩ := dv1 p0 hs0 hs1
-      dsimp only
+      try dsimp only
       rw [mul_zero, mul_zero]
       exact endA 0 _ d le_rfl zero_le_one v0 v1 (.inl rfl))
     (by
       intro t d h1 h2
-      dsimp only
+      try dsimp only
       rw [zero_div, zero_div]
       exact endA t 0 d h1 h2 le_rfl zero_le_one (.inr rfl))
     (by
       intro z _ z' _ e
       rw [hq _ ⟨le_rfl, h0 _⟩, hq _ ⟨le_rfl, h0 _⟩]
       exact Quot.sound (.inl ⟨e, rfl, rfl⟩))
-    (fun z hz => by dsimp only; rw [hhC z hz])
+    (fun z hz => by (try dsimp only); rw [hhC z hz])
     (by
       intro ε he t d h1 h2
       obtain ⟨p0, p1⟩ := hκX d he h1 h2
       change q (κ (ε * (F (l d, t, _ / _)).1) d, (F (l d, t, _ / _)).2 * c (κ (ε * (F (l d, t, _ / _)).1) d)) = _
-      dsimp only
+      try dsimp only
       rw [div_self p0.ne', Ft d t h1 h2, p1])
     (by
       intro z z' e
-      dsimp only
+      try dsimp only
       rw [hq _ ⟨h0 _, le_rfl⟩, hq _ ⟨h0 _, le_rfl⟩]
       exact Quot.sound (.inr ⟨e, rfl, rfl⟩))
   -- The second map.
@@ -389,30 +389,30 @@ theorem exists_unfold_of_eq {Z J : Type*} [TopologicalSpace Z] [TopologicalSpace
       intro d s hs0 hs1
       have p0 : 0 < c (κ 0 d) := cκ _ ⟨by norm_num, by norm_num⟩ d
       obtain ⟨v0, v1⟩ := dv p0 hs0 (by rw [hhκ 0 ⟨by norm_num, by norm_num⟩, abs_zero] at hs1; exact hs1)
-      dsimp only
+      try dsimp only
       rw [mul_zero, mul_zero]
       exact endB 0 _ d le_rfl zero_le_one v0 v1 (.inl rfl))
     (by
       intro t d h1 h2
-      dsimp only
+      try dsimp only
       rw [zero_div, zero_div]
       exact endB t 0 d h1 h2 le_rfl (add_nonneg (hl d).1 (mul_nonneg (sub_nonneg.2 (hl d).2) h1)) (.inr rfl))
     (by
       intro z _ z' _ e
       rw [hp _ ⟨le_rfl, c0 _⟩, hp _ ⟨le_rfl, c0 _⟩]
       exact Quot.sound (.inl ⟨e, rfl, rfl⟩))
-    (fun z hz => by dsimp only; rw [hhC z hz])
+    (fun z hz => by (try dsimp only); rw [hhC z hz])
     (by
       intro ε he t d h1 h2
       obtain ⟨p0, p1⟩ := hκX d he h1 h2
       have e := (hF d t 1 h1 h2 zero_le_one le_rfl).2.2.1
       rw [Ft d t h1 h2] at e
       change p (κ (ε * (G (l d, t, _ / _)).1) d, (G (l d, t, _ / _)).2 * c (κ (ε * (G (l d, t, _ / _)).1) d)) = _
-      dsimp only
+      try dsimp only
       rw [p1, mul_div_cancel_right₀ _ p0.ne', e, one_mul])
     (by
       intro z z' e
-      dsimp only
+      try dsimp only
       rw [hp _ ⟨c0 _, le_rfl⟩, hp _ ⟨c0 _, le_rfl⟩]
       exact Quot.sound (.inr ⟨e, rfl, rfl⟩))
   have sgn : ∀ {t : ℝ}, t ∈ Icc (-1 : ℝ) 1 → ∃ ε u : ℝ, (ε = 1 ∨ ε = -1) ∧ 0 ≤ u ∧ u ≤ 1 ∧ ε * u = t := by

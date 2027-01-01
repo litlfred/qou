@@ -23,7 +23,7 @@ namespace QOU.PreTranscription.TraceMonoid
 
 universe u v w'
 
-variable {E : Type u} {I : E → E → Prop} [DecidableEq E] [IsSymm E I] [IsIrrefl E I]
+variable {E : Type u} {I : E → E → Prop} [DecidableEq E] [Std.Symm I] [Std.Irrefl I]
 
 instance : LocallyDistributive (Trace I) := ⟨Trace.exists_isLUB, Trace.isLUB_inf⟩
 
@@ -31,7 +31,7 @@ theorem len_lt {u w : Trace I} (h : u < w) : Trace.len u < Trace.len w :=
   lt_of_le_of_ne (Trace.len_le h.le) fun e => h.ne (Trace.eq_of_le_of_len h.le e.ge)
 
 instance : WellFoundedLT (Trace I) :=
-  ⟨Subrelation.wf (fun h => len_lt h) (InvImage.wf Trace.len Nat.lt_wfRel.wf)⟩
+  Subrelation.wf (fun h => len_lt h) (InvImage.wf Trace.len Nat.lt_wfRel.wf)
 
 /-- **The points of the topos of histories.** Sheaves on traces are the same as presheaves on the
 prime traces. By `irreducible_iff` a trace is prime exactly when it has a greatest occurrence. -/

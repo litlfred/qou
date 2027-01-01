@@ -61,7 +61,7 @@ theorem jonesMarkovCoeff_rowLens_eq_wenzlWeight (r : ℕ) (Q : ℝ) (hQ0 : Q ≠
     jonesMarkovCoeff Q (Q ^ r) ν.rowLens = QOU.SchurWeyl.wenzlWeight r Q ν := by
   unfold jonesMarkovCoeff QOU.SchurWeyl.wenzlWeight
   rw [QOU.MathlibExt.WenzlSchurElementBridge.schurElement_eq_schurPrincipal r Q hQ0
-        ν.rowLens ν.rowLens_sorted ν.pos_of_mem_rowLens,
+        ν.rowLens ν.rowLens_sorted.pairwise ν.pos_of_mem_rowLens,
       YoungDiagram.ofRowLens_to_rowLens_eq_self]
   congr 1
   rw [wenzlNormalisation, ← levelBracket_eq r Q hQ1]

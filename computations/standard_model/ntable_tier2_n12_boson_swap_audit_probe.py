@@ -48,6 +48,9 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.codata import value_str  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 def _two_p_mp(n: int, h_val: Any) -> Any:
@@ -336,7 +339,7 @@ def _audit_all_six_boson_permutations(q0: Any) -> dict[str, Any]:
 
     # PDG 2024 pole masses (exact rational strings, zero float64)
     m_w_pdg = mp.mpf("80.3692")
-    m_z_pdg = mp.mpf("91.1876")
+    m_z_pdg = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
     m_h_pdg = mp.mpf("125.20")
     r_zw_pdg = m_z_pdg / m_w_pdg
 
@@ -700,8 +703,8 @@ def main() -> int:
                         "role": "experimental_comparison_target_only",
                     },
                     "m_Z_gev": {
-                        "value": "91.1876",
-                        "uncertainty": "0.0021",
+                        "value": _NI.str("M_Z_GEV_PDG2024"),
+                        "uncertainty": _NI.uncertainty("M_Z_GEV_PDG2024"),
                         "units": "GeV",
                         "dataset": "PDG 2024",
                         "citation": _pdg24_cit,

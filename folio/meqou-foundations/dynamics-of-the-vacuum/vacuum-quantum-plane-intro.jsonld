@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/sec-vacuum-quantum-plane-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:vacuum-quantum-plane-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-plane-covariant-action",
+    "papers/meqou-foundations/blocks/prop-quantum-plane-module-algebra",
+    "papers/meqou-foundations/blocks/def-covariant-q-laplacian",
+    "papers/meqou-foundations/blocks/prop-covariant-q-laplacian-central",
+    "papers/meqou-foundations/blocks/prop-q-laplacian-diagonal-by-degree",
+    "papers/meqou-foundations/blocks/prop-transfer-commutes-q-laplacian"
+  ],
+  "text": "vacuum-quantum-plane-intro.md",
+  "provenance": "authored"
+}

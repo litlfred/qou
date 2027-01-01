@@ -51,7 +51,7 @@ theorem IsBoundedExt.differentiableAt (h0 : τ₀.im = 0) (hd : 0 < d) {X : ℂ 
       ((continuous_circleMap _ _).sub continuous_const).inv₀ fun θ => (inv_sub_le (hsp θ) hη h3.le).1
     have c3 : Continuous fun θ => deriv (circleMap τ₀ d) θ := by
       simp only [deriv_circleMap]; exact (continuous_circleMap _ _).mul continuous_const
-    refine (c3.mul (c2.mul c1)).aestronglyMeasurable.congr ((ae_restrict_of_ae (ae_im_ne_zero h0 hd)).mono fun θ hθ => ?_)
+    refine (c3.fun_mul (c2.fun_mul c1)).aestronglyMeasurable.congr ((ae_restrict_of_ae (ae_im_ne_zero h0 hd)).mono fun θ hθ => ?_)
     simp only [if_neg hθ, h1.2.2 _ (hsc θ) hθ]
   · obtain ⟨h4, h1, h5, h3⟩ := hU s hs
     refine DifferentiableAt.differentiableWithinAt ((differentiableAt_const _).mul (DifferentiableAt.mul ?_ ?_))

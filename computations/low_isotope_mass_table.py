@@ -115,7 +115,7 @@ _UPSTREAM_RECORDS: list = []
 
 # Paper-canonical "low-isotope" set per content block
 #   `rem:recomputed-low-isotope-mass-table`
-#   (folio/quantum-observable-universe/braids-and-knots/
+#   (folio/meqou-foundations/braids-and-knots/
 #    recomputed-low-isotope-mass-table.md):
 # the 5 atoms across which the three independent production paths
 # for tr_M(B_K) at q = q_0 agree to machine epsilon. A ≤ 3 cleanly

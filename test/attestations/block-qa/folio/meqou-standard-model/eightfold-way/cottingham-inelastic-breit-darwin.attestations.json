@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/cottingham-inelastic-breit-darwin",
+    "path": "folio/meqou-standard-model/eightfold-way/cottingham-inelastic-breit-darwin"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fa9a133a4b53",
+          "ts": "205802c0de00",
+          "lean": "f26858904be6",
+          "lean_statement": "d46690f4c406"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T07:31:07.087Z",
+        "reviewed_sha": "5e04a8b474df1354a6cb6b1f1e87310f6ca996ee",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:cottingham-inelastic-breit-darwin (and prf:cottingham-inelastic-breit-darwin) and the four conjuncts of QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin.cottingham_inelastic_and_breit_darwin_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "85c699efad62",
+          "ts": "79f4aea21500",
+          "lean": "f26858904be6",
+          "lean_statement": "d46690f4c406"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin.cottingham_inelastic_and_breit_darwin_package over strictly ordered commutative ring R: natural-unit dipole-4/dipole-3 polarizability subtraction, GLR spin-2 Wilson cancellation 2T_1 + T_2, SU(6) Breit-Darwin hyperfine/recoil identities, and rational SplitClass consistency.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@ export default remark({
   uses: [
     "conj:q-collatz",
     "def:collatz-contact-boundary",
-    "quantum-observable-universe:def:two-q-adic-valuation",
+    "meqou-annexes:def:two-q-adic-valuation",
   ],
   tags: ["collatz", "valuation-descent", "obstruction", "rung-1a"],
 });

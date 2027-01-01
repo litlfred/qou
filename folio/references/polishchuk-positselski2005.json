@@ -26,5 +26,7 @@
   },
   "number-of-pages": "159",
   "URL": "https://bookstore.ams.org/ULECT/37",
-  "note": "verified 2026-12-27 on the AMS bookstore page ULECT/37 (title, authors, University Lecture Series 37, 2005, 159 pp.). No DOI or print ISBN was checked."
+  "note": "University Lecture Series 37, American Mathematical Society, Providence, RI, 2005, 159 pp., ISBN 978-0-8218-3834-1, DOI 10.1090/ulect/037 (verified 2026-12-30 via doi.org CSL-JSON).",
+  "DOI": "10.1090/ulect/037",
+  "ISBN": "978-0-8218-3834-1"
 }

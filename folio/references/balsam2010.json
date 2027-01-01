@@ -11,17 +11,26 @@
     "arxiv": "1004.1533v3"
   },
   "type": "article",
-  "title": "TURAEV-VIRO INVARIANTS AS AN EXTENDED TQFT",
+  "title": "Turaev-Viro invariants as an extended TQFT",
   "author": [
     {
-      "family": "BALSAM",
-      "given": "BENJAMIN"
+      "family": "Balsam",
+      "given": "Benjamin"
     },
     {
-      "family": "KIRILLOV",
-      "given": "ALEXANDER"
+      "family": "Kirillov",
+      "given": "Alexander",
+      "suffix": "Jr."
     }
   ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:1004.1533",
   "URL": "https://arxiv.org/abs/1004.1533",
-  "note": "PDF library/arxiv-1004.1533v3/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-1004.1533v3/ — arXiv:1004.1533 [math.GT] (Apr 2010 preprint). Extends Turaev-Viro invariants for a spherical fusion category C to 3-manifolds with corners as an extended TQFT."
 }

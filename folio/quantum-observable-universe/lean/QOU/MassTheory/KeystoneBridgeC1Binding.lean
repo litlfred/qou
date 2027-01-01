@@ -211,7 +211,7 @@ the `me`-scaled divided-power series of `involutionNumber` solves `F' = (a + a²
 `[CommRing A]` via `DividedPowers.involution_ode`. -/
 theorem keystone_bridge_involution_ode {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {a : A} (ha : a ∈ I) (me : A) :
-    PowerSeries.derivative A
+    PowerSeries.derivative (R := A)
         (PowerSeries.C me * DividedPowers.dpSeries hI (fun m => (involutionNumber m : A)) a) =
       (PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X) *
         (PowerSeries.C me * DividedPowers.dpSeries hI (fun m => (involutionNumber m : A)) a) := by
@@ -220,8 +220,8 @@ theorem keystone_bridge_involution_ode {A : Type*} [CommRing A] {I : Ideal A}
     rw [involution_eq_involutionNumber]
   rw [hseq]
   set F := DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a
-  have hcmul : PowerSeries.derivative A (PowerSeries.C me * F) =
-      PowerSeries.C me * PowerSeries.derivative A F := by
+  have hcmul : PowerSeries.derivative (PowerSeries.C me * F) =
+      PowerSeries.C me * PowerSeries.derivative F := by
     ext k
     simp [PowerSeries.coeff_derivative, PowerSeries.coeff_C_mul]
   rw [hcmul, DividedPowers.involution_ode hI ha]

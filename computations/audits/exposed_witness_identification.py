@@ -44,7 +44,7 @@ def ls(pat):
 
 # SCOPE, stated because it is checkable: root `computations/` plus the two
 # packages the fixes live in. There is a SECOND computations tree at
-# `folio/quantum-observable-universe/computations/`, measured 2026-11-20 at
+# `folio/meqou-foundations/computations/`, measured 2026-11-20 at
 # 2 .py files and 2 witnesses -- a known, bounded gap, not a tree.
 allfiles = ls("computations/") + ls("tools/qou-substrate/") + ls("tools/pyhecke/")
 SELF = "computations/audits/exposed_witness_identification.py"

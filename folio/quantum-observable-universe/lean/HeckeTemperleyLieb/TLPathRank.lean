@@ -382,7 +382,7 @@ theorem rk_cutE_capEmb {ε : K} (hε : δ * ε = 1) {x : TLFin K δ n} (hx : x *
   rw [e]
   refine rk_conj _ _ _ hi fun v => ?_
   rw [LinearMap.smul_apply, capE_cupE hA hδ, smul_smul,
-    Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one δ ε hε), one_smul]
+    Ring.inverse_mul_cancel _ (IsUnit.of_mul_eq_one (a := δ) ε hε), one_smul]
   exact LinearMap.congr_fun hi v
 
 /-! ### The first two steps -/
@@ -496,7 +496,7 @@ theorem rk_cutE_e_zero {ε : K} (hε : δ * ε = 1) :
         · exact absurd ⟨rfl, rfl⟩ h2
         · ring
       rw [sum_congr rfl fun x _ => this x, ← sum_mul, ← sum_filter, hδ, ← mul_assoc,
-        Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one δ ε hε), one_mul]
+        Ring.inverse_mul_cancel _ (IsUnit.of_mul_eq_one (a := δ) ε hε), one_mul]
   · have : cutE hA s c hw hδ 1 (Ring.inverse δ • e K δ adjFin 0) = 0 := by
       apply LinearMap.ext; intro u; funext p
       rw [hv]

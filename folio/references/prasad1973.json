@@ -17,5 +17,11 @@
       ]
     ]
   },
-  "note": "Cited from nuclear-interactions/q-zero-stokes-region-identification.ts immediately after [mostow1968]; that block's .md line 9 reads `Mostow-Prasad rigidity and Reid's trace field theorem guarantee a unique algebraic distinguished point`, which names the pair explicitly and is the identification evidence. Prasad's paper is the finite-volume (non-cocompact) half of Mostow-Prasad. Year 1973 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5."
+  "note": "Cited from nuclear-interactions/q-zero-stokes-region-identification.ts immediately after [mostow1968]; that block's .md line 9 reads `Mostow-Prasad rigidity and Reid's trace field theorem guarantee a unique algebraic distinguished point`, which names the pair explicitly and is the identification evidence. Prasad's paper is the finite-volume (non-cocompact) half of Mostow-Prasad. Year 1973 from the key. Bibliographic fields verified 2026-12-29 against Crossref/OpenAlex (DOI 10.1007/BF01418789) and zbMATH Zbl 0264.22009: Invent. Math. 21(4) 255-286 (1973).",
+  "volume": "21",
+  "issue": "4",
+  "page": "255-286",
+  "DOI": "10.1007/BF01418789",
+  "publisher": "Springer",
+  "URL": "https://doi.org/10.1007/BF01418789"
 }

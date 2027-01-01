@@ -32,7 +32,7 @@ theorem one_sub_Phi_le {c : ℝ} (hc : 0 < c) : 1 - Phi c ≤ 1 / c ^ 2 := by
     simp only [mem_setOf_eq, sub_zero]; rw [abs_of_nonneg (by linarith)]; linarith
   have ht := (measureReal_mono hsub).trans (gaussianReal_tail 0 1 hc)
   have hc' := measureReal_compl (μ := gaussianReal 0 1) (measurableSet_Iic (a := c))
-  rw [compl_Iic, measureReal_univ_eq_one] at hc'
+  rw [compl_Iic, probReal_univ] at hc'
   rw [Phi]; simp only [NNReal.coe_one] at ht; linarith
 
 end Atomic
