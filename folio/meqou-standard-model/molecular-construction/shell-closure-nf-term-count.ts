@@ -1,10 +1,21 @@
 import { conjecture } from "../../schema/builders";
 
 /**
- * Shell closure is detectable from NF term count in the quotient atom model.
+ * The number of normal-form terms of the quotient atom.
  */
 export default conjecture({
+  tracking: ["qou-cj07"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Growth of $|c_Z|$ corrected on the owner's card of 2027-01-01: it increases within each parity, not from each $Z$ to the next ($c_1 = 1$ and $|c_2| = q - q^{-1}$, which is below 1 for $q$ near 1).",
+    },
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Statement replaced on the owner's card of 2027-01-01: the three ranges of the growth ratio were false (the table had 30 terms at Z = 6; the count is 24, `QOU.Molecular.QuotientAtom.termCount_five_six_laurent`). The Lean carrier is now the new statement as an open proposition; the upper bound is `quotientAtom_termCount_le`. The older notes describe the former statement. Open conjecture, tracked by bean qou-cj07.",
+    },
     {
       kind: "deprecated",
       date: "2026-11-28",
@@ -14,8 +25,8 @@ export default conjecture({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "conj:shell-closure-nf-term-count",
-  title: "Shell closure from NF term count",
-  lean: { ref: "qou:QOU.Molecular.ShellClosureNFTermCount",
+  title: "Term count of the quotient atom",
+  lean: { ref: "qou:QOU.Molecular.NormalFormConjectures.QuotientAtomTermCount",
     validation: "not_checked",
   },
   uses: ["def:electron-shell-braid-capacity"],

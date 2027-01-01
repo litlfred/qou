@@ -12,10 +12,10 @@ export default remark({
     "brane-tower",
     "homological-condensation",
   ],
-  foreshadows: ["meqou-geometry-and-mass:conj:categorical-neutrality-saturated-shells"],
+  foreshadows: ["meqou-geometry-and-mass:rem:categorical-neutrality-saturated-shells"],
   uses: [
     "conj:homological-shell-condensation",
-    "meqou-geometry-and-mass:conj:categorical-neutrality-saturated-shells",
+    "meqou-geometry-and-mass:rem:categorical-neutrality-saturated-shells",
     "prop:graded-trace-residue-split",
     "meqou-geometry-and-mass:cor:hecke-length-limit-page-vanishing",
   ],
