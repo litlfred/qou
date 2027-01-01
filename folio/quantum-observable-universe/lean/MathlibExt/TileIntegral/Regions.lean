@@ -19,6 +19,9 @@ with `x = w l w r - w t w b`, and the inverses for the other sign.
   crossing and not on the direction of time.
 -/
 
+-- Ref: [cho2013] Cho, Optimistic limits of colored Jones polynomials and complex volumes of hyperbolic links, arXiv:1303.3701, Proposition 1.1.
+-- Ref: [yoon2018] Yoon, On the potential functions for a link diagram, arXiv:1810.09080, Section 2.1: over the complex numbers the factors at a region are the cross-ratios around its edge.
+
 set_option autoImplicit false
 
 open Finset

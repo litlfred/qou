@@ -67,20 +67,20 @@ def fiveTwo : Fin 6 → Crossing (Fin 8) :=
     ⟨6, 7, 5, 1, 1⟩]
 
 /-- The values of the regions. -/
-def fiveTwoPoint (ε : R) : Fin 8 → R := ![ε^2 + ε - 3, -2*ε^2 - ε + 1, ε^2 + 3*ε - 1, -ε^2 - 1, ε^2, ε + 1, 1, 2*ε + 1]
+def fiveTwoPoint (ε : R) : Fin 8 → R := ![ε^2 - ε - 1, -ε^2 - ε + 2, -1, 2*ε^2 + ε, -ε^2, ε + 1, 1, ε^2 + ε + 1]
 
 theorem fiveTwo_regions {ε : R} (h : ε ^ 3 + ε ^ 2 - 1 = 0) (r : Fin 8) :
     ∏ x, (fiveTwo x).regNum (fiveTwoPoint ε) r = ∏ x, (fiveTwo x).regDen (fiveTwoPoint ε) r := by
   simp only [Fin.prod_univ_succ, Fin.prod_univ_zero]
   fin_cases r <;> simp [fiveTwo, fiveTwoPoint, Crossing.regNum, Crossing.regDen, Crossing.upper, Crossing.lower, Crossing.xx]
-  · linear_combination (6*ε^12 + 34*ε^11 - 96*ε^10 - 280*ε^9 + 278*ε^8 - 20*ε^7 - 252*ε^6 + 1892*ε^5 - 380*ε^4 - 2450*ε^3 + 748*ε^2 + 840*ε - 288) * h
-  · linear_combination (-48*ε^9 - 224*ε^8 - 244*ε^7 + 160*ε^6 + 316*ε^5 + 8*ε^4 - 80*ε^3) * h
-  · linear_combination (2*ε^5 + 14*ε^4 + 20*ε^3 - 22*ε^2 - 22*ε + 8) * h
-  · linear_combination (-3*ε^5 - 4*ε^4 - 8*ε^3 - 5*ε + 4) * h
-  · linear_combination (ε^8 - 13*ε^6 + 2*ε^5 + 34*ε^4 - 7*ε^3 - 15*ε^2) * h
-  · linear_combination (-12*ε^15 - 72*ε^14 - 136*ε^13 - 44*ε^12 + 260*ε^11 + 580*ε^10 + 604*ε^9 + 296*ε^8 - 264*ε^7 - 628*ε^6 - 276*ε^5 + 124*ε^4 + 80*ε^3) * h
-  · linear_combination (-16*ε^6 - 24*ε^5 + 20*ε^3 + 12*ε^2) * h
-  · linear_combination (8*ε^3 + 4*ε^2) * h
+  · linear_combination (4*ε^13 + 6*ε^12 - 20*ε^11 - 21*ε^10 + 15*ε^9 + 53*ε^7 + 65*ε^6 - 92*ε^5 - 77*ε^4 + 41*ε^3 + 32*ε^2 - 3*ε - 3) * h
+  · linear_combination (-2*ε^9 - 10*ε^8 - ε^7 + 47*ε^6 + 16*ε^5 - 86*ε^4 - 3*ε^3 + 57*ε^2 - 18*ε) * h
+  · linear_combination (-ε^2 - 2*ε + 1) * h
+  · linear_combination (-4*ε^5 - 10*ε^4 - 4*ε^3 + 2*ε^2 + ε) * h
+  · linear_combination (-6*ε^9 - 5*ε^8 - 5*ε^7 - 2*ε^6 + 2*ε^5 + 5*ε^4 + 8*ε^3 + 3*ε^2) * h
+  · linear_combination (-6*ε^15 - 44*ε^14 - 126*ε^13 - 192*ε^12 - 198*ε^11 - 164*ε^10 - 85*ε^9 + 34*ε^8 + 140*ε^7 + 147*ε^6 + 51*ε^5 - 30*ε^4 - 44*ε^3 - 19*ε^2 + 4*ε + 4) * h
+  · linear_combination (3*ε^7 + 5*ε^6 + 3*ε^4 - ε^3 - ε^2 - 2*ε - 1) * h
+  · linear_combination (-ε^4 - ε^3 - 2*ε^2 - ε - 1) * h
 
 @[simp] theorem fiveTwo_0 : (fiveTwo 0) = ⟨1, 5, 2, 0, 1⟩ := rfl
 @[simp] theorem fiveTwo_1 : (fiveTwo 1) = ⟨2, 5, 3, 0, 1⟩ := rfl
@@ -88,14 +88,14 @@ theorem fiveTwo_regions {ε : R} (h : ε ^ 3 + ε ^ 2 - 1 = 0) (r : Fin 8) :
 @[simp] theorem fiveTwo_3 : (fiveTwo 3) = ⟨5, 7, 6, 4, 1⟩ := rfl
 @[simp] theorem fiveTwo_4 : (fiveTwo 4) = ⟨4, 6, 1, 0, -1⟩ := rfl
 @[simp] theorem fiveTwo_5 : (fiveTwo 5) = ⟨6, 7, 5, 1, 1⟩ := rfl
-@[simp] theorem fiveTwoPoint_0 (ε : R) : fiveTwoPoint ε 0 = ε^2 + ε - 3 := rfl
-@[simp] theorem fiveTwoPoint_1 (ε : R) : fiveTwoPoint ε 1 = -2*ε^2 - ε + 1 := rfl
-@[simp] theorem fiveTwoPoint_2 (ε : R) : fiveTwoPoint ε 2 = ε^2 + 3*ε - 1 := rfl
-@[simp] theorem fiveTwoPoint_3 (ε : R) : fiveTwoPoint ε 3 = -ε^2 - 1 := rfl
-@[simp] theorem fiveTwoPoint_4 (ε : R) : fiveTwoPoint ε 4 = ε^2 := rfl
+@[simp] theorem fiveTwoPoint_0 (ε : R) : fiveTwoPoint ε 0 = ε^2 - ε - 1 := rfl
+@[simp] theorem fiveTwoPoint_1 (ε : R) : fiveTwoPoint ε 1 = -ε^2 - ε + 2 := rfl
+@[simp] theorem fiveTwoPoint_2 (ε : R) : fiveTwoPoint ε 2 = -1 := rfl
+@[simp] theorem fiveTwoPoint_3 (ε : R) : fiveTwoPoint ε 3 = 2*ε^2 + ε := rfl
+@[simp] theorem fiveTwoPoint_4 (ε : R) : fiveTwoPoint ε 4 = -ε^2 := rfl
 @[simp] theorem fiveTwoPoint_5 (ε : R) : fiveTwoPoint ε 5 = ε + 1 := rfl
 @[simp] theorem fiveTwoPoint_6 (ε : R) : fiveTwoPoint ε 6 = 1 := rfl
-@[simp] theorem fiveTwoPoint_7 (ε : R) : fiveTwoPoint ε 7 = 2*ε + 1 := rfl
+@[simp] theorem fiveTwoPoint_7 (ε : R) : fiveTwoPoint ε 7 = ε^2 + ε + 1 := rfl
 
 /-- The closure of the braid `σ₁ σ₂⁻¹ σ₁ σ₂⁻²`: the Whitehead link. -/
 def whitehead : Fin 5 → Crossing (Fin 7) :=
@@ -106,31 +106,31 @@ def whitehead : Fin 5 → Crossing (Fin 7) :=
     ⟨5, 6, 3, 1, -1⟩]
 
 /-- The values of the regions. -/
-def whiteheadPoint (i : R) : Fin 7 → R := ![1, i, i, 2*i + 1, i - 2, 2*i - 3, -3]
+def whiteheadPoint (i : R) : Fin 7 → R := ![-4, 1, -i - 3, -1, 2*i + 1, 2, 2*i]
 
 theorem whitehead_regions {i : R} (h : i ^ 2 + 1 = 0) (r : Fin 7) :
     ∏ x, (whitehead x).regNum (whiteheadPoint i) r = ∏ x, (whitehead x).regDen (whiteheadPoint i) r := by
   simp only [Fin.prod_univ_succ, Fin.prod_univ_zero]
   fin_cases r <;> simp [whitehead, whiteheadPoint, Crossing.regNum, Crossing.regDen, Crossing.upper, Crossing.lower, Crossing.xx]
-  · linear_combination (3 - i) * h
-  · linear_combination (8*i^6 - 42*i^5 + 88*i^4 - 72*i^3 - 48*i^2 + 66*i) * h
-  · linear_combination (-2*i^4 + 6*i^3 + 2*i^2 - 6*i) * h
-  · linear_combination (4*i^4 - 50*i^3 - 126*i^2 - 94*i - 22) * h
-  · linear_combination (4*i^4 - 12*i^3 + 20*i^2 - 4*i - 40) * h
-  · linear_combination (-4*i^2 - 6*i + 18) * h
-  · linear_combination (132*i^3 + 180*i^2 + 12*i - 36) * h
+  · linear_combination (32) * h
+  · linear_combination (28*i^2 + 256*i + 28) * h
+  · linear_combination (9*i^4 + 42*i^3 + 42*i^2 + 10*i + 57) * h
+  · linear_combination (-12*i^2 - 40*i - 30) * h
+  · linear_combination (-8*i^2 - 8*i - 2) * h
+  · linear_combination (8) * h
+  · linear_combination (24*i^2 + 16*i) * h
 
 @[simp] theorem whitehead_0 : (whitehead 0) = ⟨1, 3, 2, 0, 1⟩ := rfl
 @[simp] theorem whitehead_1 : (whitehead 1) = ⟨3, 6, 4, 2, -1⟩ := rfl
 @[simp] theorem whitehead_2 : (whitehead 2) = ⟨2, 4, 1, 0, 1⟩ := rfl
 @[simp] theorem whitehead_3 : (whitehead 3) = ⟨4, 6, 5, 1, -1⟩ := rfl
 @[simp] theorem whitehead_4 : (whitehead 4) = ⟨5, 6, 3, 1, -1⟩ := rfl
-@[simp] theorem whiteheadPoint_0 (i : R) : whiteheadPoint i 0 = 1 := rfl
-@[simp] theorem whiteheadPoint_1 (i : R) : whiteheadPoint i 1 = i := rfl
-@[simp] theorem whiteheadPoint_2 (i : R) : whiteheadPoint i 2 = i := rfl
-@[simp] theorem whiteheadPoint_3 (i : R) : whiteheadPoint i 3 = 2*i + 1 := rfl
-@[simp] theorem whiteheadPoint_4 (i : R) : whiteheadPoint i 4 = i - 2 := rfl
-@[simp] theorem whiteheadPoint_5 (i : R) : whiteheadPoint i 5 = 2*i - 3 := rfl
-@[simp] theorem whiteheadPoint_6 (i : R) : whiteheadPoint i 6 = -3 := rfl
+@[simp] theorem whiteheadPoint_0 (i : R) : whiteheadPoint i 0 = -4 := rfl
+@[simp] theorem whiteheadPoint_1 (i : R) : whiteheadPoint i 1 = 1 := rfl
+@[simp] theorem whiteheadPoint_2 (i : R) : whiteheadPoint i 2 = -i - 3 := rfl
+@[simp] theorem whiteheadPoint_3 (i : R) : whiteheadPoint i 3 = -1 := rfl
+@[simp] theorem whiteheadPoint_4 (i : R) : whiteheadPoint i 4 = 2*i + 1 := rfl
+@[simp] theorem whiteheadPoint_5 (i : R) : whiteheadPoint i 5 = 2 := rfl
+@[simp] theorem whiteheadPoint_6 (i : R) : whiteheadPoint i 6 = 2*i := rfl
 
 end MathlibExt.TileIntegral

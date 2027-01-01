@@ -88,6 +88,18 @@ theorem refl_two {ω x y z t : F} (h : ω ^ 2 - ω + 1 = 0) (h2 : IsUnit (2 : F)
   rw [← h1] at this
   rw [← e]; exact this
 
+/-- `[x] + [1 - x]` does not depend on `x`. -/
+theorem refl_eq {x y x' y' : F} (hx : IsUnit x) (hx1 : IsUnit (1 - x)) (hy : IsUnit y) (hy1 : IsUnit (1 - y))
+    (hd : IsUnit (x - y)) (ex : 1 - x = x') (ey : 1 - y = y') : cls x + cls x' = cls y + cls y' := by
+  rw [← ex, ← ey]; exact reflSum_eq ⟨hx, hx1, hy, hy1, hd⟩
+
+/-- `6 ([x] + [1 - x]) = 0`. -/
+theorem refl_six {x x' y : F} (hx : x * x' = 1) (h2 : IsUnit (1 - x * x)) (h3 : IsUnit (1 - (1 - x) * (1 - x)))
+    (h4 : IsUnit (1 - (1 - x') * (1 - x'))) (ey : 1 - x = y) : (6 : ℕ) • (cls x + cls y) = 0 := by
+  rw [← ey]
+  exact six_smul_reflSum (unit_of hx) (by rwa [pow_two]) (by rwa [pow_two])
+    (by rwa [inverse_eq_of_mul_eq_one hx, pow_two])
+
 /-- `2 ([b] + [1/b]) = 0`. -/
 theorem inv_two {a b b' : F} (ha : IsUnit a) (ha1 : IsUnit (1 - a)) (hb : b * b' = 1) (hb1 : IsUnit (1 - b))
     (hab : IsUnit (1 - a * b)) : (2 : ℕ) • (cls b + cls b') = 0 := by

@@ -25,6 +25,8 @@ Everything is over a commutative ring `R`, and every tile has its own parameter 
 -- Ref: [nahm2007] Nahm, Conformal field theory and torsion elements of the Bloch group (2007) 67-132.
 -/
 
+-- Ref: [cgz2017] Calegari, Garoufalidis, Zagier, Bloch groups, algebraic K-theory, units, and Nahm's conjecture, arXiv:1712.04887, Section 1.3: Nahm's equation.
+
 set_option autoImplicit false
 
 open Finset
