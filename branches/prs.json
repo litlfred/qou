@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T18:49:42Z",
- "generatedBy": "preview-index.yml run 53183097313",
+ "generatedAt": "2027-01-01T18:53:27Z",
+ "generatedBy": "preview-index.yml run 53183233766",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -120,6 +120,158 @@
  },
  "prs": [
   {
+   "number": 22304,
+   "title": "vol1(brings-surface): pull up 11 Annex C Bring, S\u2085, Witt-glue & Stokes theorems (qou-axp1 A3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0fc47e6eb87834a0870f19a7bab88ae067409428",
+   "branch": "claude/axp1-tranche-a3-bring-s5-vol1-2026-12-31",
+   "updatedAt": "2027-01-01T18:52:56Z",
+   "createdAt": "2026-12-31T23:16:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22556,
+   "title": "Lean: coloured traces with the axis coloured, and the symmetric-colour saddle",
+   "stage": "ready",
+   "labels": [],
+   "head": "40650ddfe039af9870d43a93e26f6ab708d463c6",
+   "branch": "claude/koszul-coloured-trace-2027-01-01",
+   "updatedAt": "2027-01-01T18:52:23Z",
+   "createdAt": "2027-01-01T18:52:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
+   "number": 22553,
+   "title": "One-rule: axial and Cabibbo values become a definition plus a proved consequences proposition (qou-wk5c)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a74feddc9a4dfb5ab14b4a4a025dcdaf0b57d7e5",
+   "branch": "claude/dtg4-axial-cabibbo-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:52:21Z",
+   "createdAt": "2027-01-01T18:46:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22552,
+   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
+   "stage": "ready",
+   "labels": [],
+   "head": "335f9f3a5c5f82603e0cf9bacc0248bbc58280b1",
+   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:51:43Z",
+   "createdAt": "2027-01-01T18:43:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22549,
+   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
+   "stage": "ready",
+   "labels": [],
+   "head": "3e002deb7ab08dd3d4a25785322c1ed7cfb59226",
+   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:51:08Z",
+   "createdAt": "2027-01-01T18:40:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22521,
+   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ce950b6fbe95008cdde0af728f3958ee492929b6",
+   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
+   "updatedAt": "2027-01-01T18:51:05Z",
+   "createdAt": "2027-01-01T17:32:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22547,
+   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
+   "stage": "ready",
+   "labels": [],
+   "head": "53f4fcf17422c4f72eb92536e430213cffb2bbf5",
+   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:50:35Z",
+   "createdAt": "2027-01-01T18:37:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22518,
+   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
+   "stage": "ready",
+   "labels": [],
+   "head": "15a837f6b44e6053a37cb9d61a94552f24f6bba4",
+   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
+   "updatedAt": "2027-01-01T18:50:24Z",
+   "createdAt": "2027-01-01T17:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "4d53b3e813f308f3aa274aba40a9fe3727cbc320",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T18:50:20Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22555,
+   "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
+   "stage": "ready",
+   "labels": [],
+   "head": "1142d41442e00aa86210dd4b130a7e2539ed6d1d",
+   "branch": "claude/dtg4-cottingham-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:49:44Z",
+   "createdAt": "2027-01-01T18:49:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
    "number": 22467,
    "title": "Proposed page text: five conjectures restated as propositions, four corrected",
    "stage": "draft",
@@ -224,21 +376,6 @@
    }
   },
   {
-   "number": 22553,
-   "title": "One-rule: axial and Cabibbo values become a definition plus a proved consequences proposition (qou-wk5c)",
-   "stage": "ready",
-   "labels": [],
-   "head": "27e8a200e3e72dc3c0323be7ed290472d233a8c3",
-   "branch": "claude/dtg4-axial-cabibbo-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:46:27Z",
-   "createdAt": "2027-01-01T18:46:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22465,
    "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
    "stage": "ready",
@@ -251,23 +388,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22304,
-   "title": "vol1(brings-surface): pull up 11 Annex C Bring, S\u2085, Witt-glue & Stokes theorems (qou-axp1 A3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "728172edf659e5678d7df4574fdff39ff2569727",
-   "branch": "claude/axp1-tranche-a3-bring-s5-vol1-2026-12-31",
-   "updatedAt": "2027-01-01T18:46:20Z",
-   "createdAt": "2026-12-31T23:16:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -391,21 +511,6 @@
    "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
-   "number": 22552,
-   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b6a29effb5857750c56d376d3e4041d9f5cbf935",
-   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:43:01Z",
-   "createdAt": "2027-01-01T18:43:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22551,
    "title": "Lean: the Standard Model in a quantum observable universe, assembled from strands",
    "stage": "draft",
@@ -493,21 +598,6 @@
    }
   },
   {
-   "number": 22549,
-   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
-   "stage": "ready",
-   "labels": [],
-   "head": "eb954c45fb92dd87dc71b6b668dc1167001218fb",
-   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:40:08Z",
-   "createdAt": "2027-01-01T18:40:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 21442,
    "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
    "stage": "merge",
@@ -550,36 +640,6 @@
    "createdAt": "2027-01-01T18:37:48Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "9ae93382ba0a28542a628cd0d21eac1b1612498e",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T18:37:31Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22547,
-   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b78dba72fbcc3bda396f6444a8c9d04b4fe91caa",
-   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:37:19Z",
-   "createdAt": "2027-01-01T18:37:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 22461,
@@ -819,21 +879,6 @@
    "thread": {}
   },
   {
-   "number": 22518,
-   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
-   "stage": "ready",
-   "labels": [],
-   "head": "4e57c6788770ad5d1670b12de2058107ad5e9ddc",
-   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
-   "updatedAt": "2027-01-01T18:12:21Z",
-   "createdAt": "2027-01-01T17:27:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22532,
    "title": "Lepton equipartition: a proved proposition and a definition that chooses the tau mass",
    "stage": "ready",
@@ -903,21 +948,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22521,
-   "title": "One-rule: the decay energy scale becomes a definition plus a proved proposition (qou-tcnr)",
-   "stage": "ready",
-   "labels": [],
-   "head": "96e792c871679d6ced3b1937c700ad77ee85a37c",
-   "branch": "claude/dtg4-decay-energy-scale-2027-01-01",
-   "updatedAt": "2027-01-01T17:49:45Z",
-   "createdAt": "2027-01-01T17:32:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
