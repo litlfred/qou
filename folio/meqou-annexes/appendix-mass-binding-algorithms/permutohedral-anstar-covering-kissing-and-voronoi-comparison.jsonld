@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-permutohedral-anstar-covering-kissing-and-voronoi-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison",
+  "kind": "remark",
+  "title": "90-dps lattice-geometry audit and $n = 1 \\dots 8$ covering-versus-packing comparison for permutohedral $A_n^*$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi",
+    "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi",
+  "cites": [
+    "references/conway-sloane1991",
+    "references/conway-sloane1997",
+    "references/conway-torquato2006-tetrahedra"
+  ],
+  "tags": [
+    "permutohedron",
+    "voronoi",
+    "sphere-covering",
+    "witness",
+    "comparison",
+    "appendix"
+  ],
+  "text": "permutohedral-anstar-covering-kissing-and-voronoi-comparison.md",
+  "provenance": "authored"
+}

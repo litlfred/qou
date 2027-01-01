@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "constantin1993",
+  "type": "article-journal",
+  "title": "Direction of vorticity and the problem of global regularity for the Navier-Stokes equations",
+  "author": [
+    {
+      "family": "Constantin",
+      "given": "Peter"
+    },
+    {
+      "family": "Fefferman",
+      "given": "Charles"
+    }
+  ],
+  "container-title": "Indiana University Mathematics Journal",
+  "volume": "42",
+  "issue": "3",
+  "page": "775-789",
+  "publisher": "Indiana University Mathematics Journal",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1512/iumj.1993.42.42034",
+  "URL": "https://doi.org/10.1512/iumj.1993.42.42034"
+}

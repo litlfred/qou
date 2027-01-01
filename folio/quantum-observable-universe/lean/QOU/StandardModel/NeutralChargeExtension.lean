@@ -3,6 +3,9 @@ import QOU.Core.FlavouredObservableUniverseWitness
 import Mathlib.CategoryTheory.Monoidal.Transport
 import Mathlib.CategoryTheory.Monoidal.Preadditive
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -173,6 +176,18 @@ instance : MonoidalCategoryStruct (Graded C M) where
 def forgetData : Monoidal.InducingFunctorData (forget C M) where
   μIso _ _ := Iso.refl _
   εIso := Iso.refl _
+  whiskerLeft_eq X _ _ f := show X.obj ◁ f.1 = 𝟙 _ ≫ X.obj ◁ f.1 ≫ 𝟙 _ by simp
+  whiskerRight_eq f Y := show f.1 ▷ Y.obj = 𝟙 _ ≫ f.1 ▷ Y.obj ≫ 𝟙 _ by simp
+  tensorHom_eq f g := show f.1 ⊗ₘ g.1 = 𝟙 _ ≫ (f.1 ⊗ₘ g.1) ≫ 𝟙 _ by simp
+  associator_eq X Y Z := show (α_ X.obj Y.obj Z.obj).hom =
+    (((Iso.refl ((X.obj ⊗ Y.obj) ⊗ Z.obj)).symm ≪≫
+      ((Iso.refl (X.obj ⊗ Y.obj)).symm ⊗ᵢ Iso.refl Z.obj)) ≪≫ α_ X.obj Y.obj Z.obj ≪≫
+        (Iso.refl X.obj ⊗ᵢ Iso.refl (Y.obj ⊗ Z.obj)) ≪≫
+          Iso.refl (X.obj ⊗ (Y.obj ⊗ Z.obj))).hom by simp
+  leftUnitor_eq X := show (λ_ X.obj).hom = (((Iso.refl (𝟙_ C ⊗ X.obj)).symm ≪≫
+    ((Iso.refl (𝟙_ C)).symm ⊗ᵢ Iso.refl X.obj)) ≪≫ λ_ X.obj).hom by simp
+  rightUnitor_eq X := show (ρ_ X.obj).hom = (((Iso.refl (X.obj ⊗ 𝟙_ C)).symm ≪≫
+    (Iso.refl X.obj ⊗ᵢ (Iso.refl (𝟙_ C)).symm)) ≪≫ ρ_ X.obj).hom by simp
 
 instance : MonoidalCategory (Graded C M) := Monoidal.induced (forget C M) forgetData
 instance : (forget C M).Monoidal := Monoidal.fromInducedMonoidal (forget C M) forgetData
@@ -189,7 +204,7 @@ variable [BraidedCategory C]
 instance : BraidedCategory (Graded C M) :=
   BraidedCategory.ofFaithful (forget C M)
     (fun X Y => liftIso (β_ X.obj Y.obj) (add_comm _ _))
-    (fun X Y => by simp)
+    (fun X Y => (Category.id_comp (β_ X.obj Y.obj).hom).trans (Category.comp_id _).symm)
 
 @[simp] lemma braid_hom_val (X Y : Graded C M) : (β_ X Y).hom.1 = (β_ X.obj Y.obj).hom := rfl
 
@@ -276,11 +291,11 @@ noncomputable def forkLiftIsLimit [Zero M] {X Y : Graded C M} (f : X ⟶ Y) (hX 
 
 lemma epi_lift {X Y : Graded C M} (f : X.obj ⟶ Y.obj) (h : X.deg = Y.deg) [Epi f] :
     Epi (lift f h) :=
-  (forget C M).epi_of_epi_map (by simpa using ‹Epi f›)
+  (forget C M).epi_of_epi_map ‹Epi f›
 
 lemma mono_lift {X Y : Graded C M} (f : X.obj ⟶ Y.obj) (h : X.deg = Y.deg) [Mono f] :
     Mono (lift f h) :=
-  (forget C M).mono_of_mono_map (by simpa using ‹Mono f›)
+  (forget C M).mono_of_mono_map ‹Mono f›
 
 attribute [local instance] QuantumUniverse.catInst QuantumUniverse.monInst
   QuantumUniverse.preInst QuantumUniverse.linInst QuantumUniverse.braidedInst
@@ -302,8 +317,8 @@ noncomputable def extendU (U : QuantumUniverse.{u, v, w} R) : QuantumUniverse.{u
   fibreFunctor := forget U.C M ⋙ U.fibreFunctor
   frobenius_symmetric f := hom_ext' (U.frobenius_symmetric f.1)
   unitEndEquiv := U.unitEndEquiv.trans
-    { toFun := fun f => lift f rfl
-      invFun := fun f => f.1
+    { toFun := fun f => End.of (lift f.asHom rfl)
+      invFun := fun f => End.of f.asHom.1
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
@@ -347,7 +362,10 @@ noncomputable def extendQ (U : QuantumObservableUniverse.{u, v, w} R) :
             (Y := (⟨U.fundamentalObj, 0⟩ : Graded U.C M) ⊗ ⟨U.fundamentalObj, 0⟩) U.coform
             (add_zero _).symm)
           = MathlibExt.VacuumAlgebra.transcribedCoform U.fibreFunctor U.coform := by
-        simp [MathlibExt.VacuumAlgebra.transcribedCoform]
+        simp only [MathlibExt.VacuumAlgebra.transcribedCoform]
+        simp
+        erw [U.fibreFunctor.map_id]
+        rfl
       have := U.vacuumNoetherian
       rw [← h] at this
       exact this }
@@ -542,7 +560,7 @@ theorem exists_universe_with_neutral_charge :
     (fun k hk => (one_lt_pow₀ (by norm_num) (by omega)).ne')
   have h1 : 𝟙 (𝟙_ F.C) ≠ 0 := fun h => by
     have : F.unitEndEquiv 1 = F.unitEndEquiv 0 := by
-      rw [map_one, map_zero]; exact h
+      rw [map_one, map_zero]; exact End.ext h
     exact one_ne_zero (F.unitEndEquiv.injective this)
   obtain ⟨F', Q, N, _, hV, hW, _, hN, _, _, _, _, h⟩ := majorana_not_forced F h1
   exact ⟨F', Q, N, hV, hW, hN, h⟩

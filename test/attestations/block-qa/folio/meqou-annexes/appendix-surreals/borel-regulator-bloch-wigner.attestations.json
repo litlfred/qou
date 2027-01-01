@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/borel-regulator-bloch-wigner",
+    "path": "folio/meqou-annexes/appendix-surreals/borel-regulator-bloch-wigner"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "403181eea41d",
+          "ts": "d9bd7f6626b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e4e926c39c80fb467a42402d1825795f2aadbfb",
+        "evidence": "Read statement and proof against IsNumberOrder.borel_regulator_eq_blochWigner (axioms propext, Classical.choice, Quot.sound). One constant c, nonzero; item 1 is the clause on levelStraight phi N 3 (imAt w) = c * dilogRat at the Bloch class for every commutative ring with ManyUnits and every N; item 2 is the clause on borelRegulator R K 1 for IsNumberOrder R with fraction field K; the two isomorphisms are bijectivity of blochWignerRegulator and of dilogRat on inclBloch after base change to R. The narrative proof follows the Lean steps: straight simplices, volume form, ideal limit, rigidity of D, GL_2, stability, comparison with group cohomology, Borel independence."
+      }
+    ]
+  }
+}

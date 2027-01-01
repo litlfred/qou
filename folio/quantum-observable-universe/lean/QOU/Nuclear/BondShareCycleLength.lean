@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import HeckeTemperleyLieb.HeckeSandwichReduces
+import MathlibExt.ConsecutiveWord
 import Mathlib.Tactic
 
 /-!
@@ -30,143 +31,69 @@ division.
 namespace QOU.Nuclear.BondShareCycleLength
 
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces
+open ConsecutiveWord (asc desc)
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable (T : MarkovTrace R A)
-
-/-- `asc a k = g a · g (a+1) ⋯ g (a+k−1)`. -/
-def asc (a : ℕ) : ℕ → A
-  | 0 => 1
-  | k + 1 => asc a k * T.g (a + k)
-
-/-- `desc a k = g (a+k−1) ⋯ g a`. -/
-def desc (a : ℕ) : ℕ → A
-  | 0 => 1
-  | k + 1 => T.g (a + k) * desc a k
-
-/-- `iasc a k = ginv a ⋯ ginv (a+k−1)`, the inverse of `desc a k`. -/
-def iasc (a : ℕ) : ℕ → A
-  | 0 => 1
-  | k + 1 => iasc a k * T.ginv (a + k)
-
-theorem iasc_mul_desc (a : ℕ) : ∀ k, iasc T a k * desc T a k = 1
-  | 0 => by simp [iasc, desc]
-  | k + 1 => by
-      simp only [iasc, desc]
-      rw [show iasc T a k * T.ginv (a + k) * (T.g (a + k) * desc T a k)
-          = iasc T a k * (T.ginv (a + k) * T.g (a + k)) * desc T a k by noncomm_ring,
-        T.ginv_mul, mul_one, iasc_mul_desc a k]
 
 theorem gen_mem_of_le {i n : ℕ} (h : i + 1 ≤ n) : T.g i ∈ T.H n := T.H_mono h (T.g_mem i)
 
 theorem ginv_mem_of_le {i n : ℕ} (h : i + 1 ≤ n) : T.ginv i ∈ T.H n :=
   T.H_mono h (T.ginv_mem i)
 
-theorem asc_mem (a : ℕ) : ∀ k, asc T a k ∈ T.H (a + k)
-  | 0 => by simp [asc]
-  | k + 1 => mul_mem (T.H_mono (by omega) (asc_mem a k)) (gen_mem_of_le T (by omega))
+theorem asc_mem {s : ℕ → A} (hs : ∀ i, s i ∈ T.H (i + 1)) (a k : ℕ) : asc s a k ∈ T.H (a + k) :=
+  ConsecutiveWord.asc_mem fun i _ hi => T.H_mono hi (hs i)
 
-theorem desc_mem (a : ℕ) : ∀ k, desc T a k ∈ T.H (a + k)
-  | 0 => by simp [desc]
-  | k + 1 => mul_mem (gen_mem_of_le T (by omega)) (T.H_mono (by omega) (desc_mem a k))
-
-theorem iasc_mem (a : ℕ) : ∀ k, iasc T a k ∈ T.H (a + k)
-  | 0 => by simp [iasc]
-  | k + 1 => mul_mem (T.H_mono (by omega) (iasc_mem a k)) (ginv_mem_of_le T (by omega))
-
-theorem asc_add (a k : ℕ) : ∀ l, asc T a (k + l) = asc T a k * asc T (a + k) l
-  | 0 => by simp [asc]
-  | l + 1 => by
-      rw [show k + (l + 1) = (k + l) + 1 by omega]
-      simp only [asc]
-      rw [asc_add a k l, mul_assoc, show a + (k + l) = a + k + l by omega]
+theorem desc_mem {s : ℕ → A} (hs : ∀ i, s i ∈ T.H (i + 1)) (a k : ℕ) : desc s a k ∈ T.H (a + k) :=
+  ConsecutiveWord.desc_mem fun i _ hi => T.H_mono hi (hs i)
 
 /-- The Markov rule along an ascending word: `tr (asc 0 n) = z ^ n`. -/
-theorem tr_asc : ∀ n, T.tr (asc T 0 n) = T.z ^ n
+theorem tr_asc : ∀ n, T.tr (asc T.g 0 n) = T.z ^ n
   | 0 => by simp [asc, T.tr_one]
   | n + 1 => by
       simp only [asc, zero_add]
-      rw [T.markov n _ (by simpa using asc_mem T 0 n), tr_asc n, pow_succ, mul_comm]
+      rw [T.markov n _ (by simpa using asc_mem T T.g_mem 0 n), tr_asc n, pow_succ, mul_comm]
 
 section Braided
 
 variable [hbt : BraidedTower T]
 
-/-- A generator far above an ascending word commutes with it. -/
-theorem gen_comm_asc_above (a m : ℕ) : ∀ k, a + k < m → T.g m * asc T a k = asc T a k * T.g m
-  | 0, _ => by simp [asc]
-  | k + 1, h => by
-      simp only [asc]
-      rw [← mul_assoc, gen_comm_asc_above a m k (by omega), mul_assoc,
-        hbt.far m (a + k) (by omega), mul_assoc]
-
-/-- A generator far below an ascending word commutes with it. -/
-theorem gen_comm_asc_below (a m : ℕ) : ∀ k, m + 1 < a → T.g m * asc T a k = asc T a k * T.g m
-  | 0, _ => by simp [asc]
-  | k + 1, h => by
-      simp only [asc]
-      rw [← mul_assoc, gen_comm_asc_below a m k h, mul_assoc,
-        ← hbt.far (a + k) m (by omega), mul_assoc]
-
 /-- **The shift.** The ascending word moves each generator below its top up by one:
 `asc 0 n · g j = g (j+1) · asc 0 n` for `j + 1 < n`. -/
 theorem asc_mul_gen (n j : ℕ) (hj : j + 1 < n) :
-    asc T 0 n * T.g j = T.g (j + 1) * asc T 0 n := by
-  obtain ⟨r, rfl⟩ : ∃ r, n = j + 2 + r := ⟨n - (j + 2), by omega⟩
-  rw [asc_add T 0 (j + 2) r, zero_add]
-  have hlow : asc T 0 (j + 2) = asc T 0 j * T.g j * T.g (j + 1) := by
-    simp only [asc, zero_add]
-  have hc : T.g j * asc T (j + 2) r = asc T (j + 2) r * T.g j :=
-    gen_comm_asc_below T (j + 2) j r (by omega)
-  have hc2 : T.g (j + 1) * asc T 0 j = asc T 0 j * T.g (j + 1) :=
-    gen_comm_asc_above T 0 (j + 1) j (by omega)
-  rw [hlow, mul_assoc (asc T 0 j * T.g j * T.g (j + 1)), ← hc]
-  calc asc T 0 j * T.g j * T.g (j + 1) * (T.g j * asc T (j + 2) r)
-      = asc T 0 j * (T.g j * T.g (j + 1) * T.g j) * asc T (j + 2) r := by noncomm_ring
-    _ = asc T 0 j * (T.g (j + 1) * T.g j * T.g (j + 1)) * asc T (j + 2) r := by
-        rw [hbt.braid j]
-    _ = (T.g (j + 1) * asc T 0 j) * T.g j * T.g (j + 1) * asc T (j + 2) r := by
-        rw [hc2]; noncomm_ring
-    _ = T.g (j + 1) * (asc T 0 j * T.g j * T.g (j + 1) * asc T (j + 2) r) := by noncomm_ring
+    asc T.g 0 n * T.g j = T.g (j + 1) * asc T.g 0 n :=
+  (ConsecutiveWord.gen_mul_asc (Nat.zero_le j) (by omega) (hbt.braid j).symm
+    (fun i _ hi => hbt.far (j + 1) i (by omega))
+    fun i hi _ => (hbt.far i j (by omega)).symm).symm
 
 theorem asc_mul_ginv (n j : ℕ) (hj : j + 1 < n) :
-    asc T 0 n * T.ginv j = T.ginv (j + 1) * asc T 0 n := by
-  have h := asc_mul_gen T n j hj
-  calc asc T 0 n * T.ginv j
-      = T.ginv (j + 1) * (T.g (j + 1) * asc T 0 n) * T.ginv j := by
-        rw [← mul_assoc, T.ginv_mul, one_mul]
-    _ = T.ginv (j + 1) * (asc T 0 n * T.g j) * T.ginv j := by rw [h]
-    _ = T.ginv (j + 1) * asc T 0 n * (T.g j * T.ginv j) := by noncomm_ring
-    _ = T.ginv (j + 1) * asc T 0 n := by rw [T.mul_ginv, mul_one]
+    asc T.g 0 n * T.ginv j = T.ginv (j + 1) * asc T.g 0 n :=
+  SemiconjBy.units_inv_right (x := ⟨T.g j, T.ginv j, T.mul_ginv j, T.ginv_mul j⟩)
+    (y := ⟨T.g (j + 1), T.ginv (j + 1), T.mul_ginv (j + 1), T.ginv_mul (j + 1)⟩)
+    (asc_mul_gen T n j hj)
 
-theorem asc_mul_iasc (n a : ℕ) : ∀ k, a + k < n →
-    asc T 0 n * iasc T a k = iasc T (a + 1) k * asc T 0 n
-  | 0, _ => by simp [iasc]
-  | k + 1, h => by
-      simp only [iasc]
-      rw [← mul_assoc, asc_mul_iasc n a k (by omega), mul_assoc,
-        asc_mul_ginv T n (a + k) (by omega), ← mul_assoc,
-        show a + 1 + k = a + k + 1 by omega]
+theorem asc_mul_iasc (n a k : ℕ) (h : a + k < n) :
+    asc T.g 0 n * asc T.ginv a k = asc T.ginv (a + 1) k * asc T.g 0 n := by
+  simp_rw [add_comm a 1, ← ConsecutiveWord.asc_shift]
+  exact ConsecutiveWord.mul_asc_of_semiconj fun i _ hi => by
+    rw [add_comm 1 i]; exact asc_mul_ginv T n i (by omega)
 
-theorem asc_mul_desc (n a : ℕ) : ∀ k, a + k < n →
-    asc T 0 n * desc T a k = desc T (a + 1) k * asc T 0 n
-  | 0, _ => by simp [desc]
-  | k + 1, h => by
-      simp only [desc]
-      rw [← mul_assoc, asc_mul_gen T n (a + k) (by omega), mul_assoc,
-        asc_mul_desc n a k (by omega), ← mul_assoc,
-        show a + 1 + k = a + k + 1 by omega]
+theorem asc_mul_desc (n a k : ℕ) (h : a + k < n) :
+    asc T.g 0 n * desc T.g a k = desc T.g (a + 1) k * asc T.g 0 n := by
+  simp_rw [add_comm a 1, ← ConsecutiveWord.desc_shift]
+  exact ConsecutiveWord.mul_desc_of_semiconj fun i _ hi => by
+    rw [add_comm 1 i]; exact asc_mul_gen T n i (by omega)
 
 /-- The rotated cycle word `X t = tr (asc 0 t · g t · g t · desc 0 t · iasc 1 t)`. -/
-def X (t : ℕ) : R := T.tr (asc T 0 t * T.g t * T.g t * desc T 0 t * iasc T 1 t)
+def X (t : ℕ) : R := T.tr (asc T.g 0 t * T.g t * T.g t * desc T.g 0 t * asc T.ginv 1 t)
 
 /-- **The closing bond's trace is the rotated word.** -/
 theorem tr_path_close (t : ℕ) :
-    T.tr (asc T 0 (t + 1) * (iasc T 0 t * T.g t * desc T 0 t)) = X T t := by
-  have hsh : asc T 0 (t + 1) * iasc T 0 t = iasc T 1 t * asc T 0 (t + 1) := by
+    T.tr (asc T.g 0 (t + 1) * (asc T.ginv 0 t * T.g t * desc T.g 0 t)) = X T t := by
+  have hsh : asc T.g 0 (t + 1) * asc T.ginv 0 t = asc T.ginv 1 t * asc T.g 0 (t + 1) := by
     simpa using asc_mul_iasc T (t + 1) 0 t (by omega)
-  rw [show asc T 0 (t + 1) * (iasc T 0 t * T.g t * desc T 0 t)
-      = (asc T 0 (t + 1) * iasc T 0 t) * (T.g t * desc T 0 t) by noncomm_ring, hsh,
+  rw [show asc T.g 0 (t + 1) * (asc T.ginv 0 t * T.g t * desc T.g 0 t)
+      = (asc T.g 0 (t + 1) * asc T.ginv 0 t) * (T.g t * desc T.g 0 t) by noncomm_ring, hsh,
     mul_assoc, T.tr_mul_comm]
   unfold X
   congr 1
@@ -179,34 +106,34 @@ include hq
 /-- One more edge: `X (t+1) = h z^(t+2) + zinv · X t`. -/
 theorem X_succ (t : ℕ) : X T (t + 1) = h * T.z ^ (t + 2) + T.zinv * X T t := by
   unfold X
-  have hgg : asc T 0 (t + 1) * T.g (t + 1) * T.g (t + 1)
-      = h • (asc T 0 (t + 1) * T.g (t + 1)) + asc T 0 (t + 1) := by
+  have hgg : asc T.g 0 (t + 1) * T.g (t + 1) * T.g (t + 1)
+      = h • (asc T.g 0 (t + 1) * T.g (t + 1)) + asc T.g 0 (t + 1) := by
     rw [mul_assoc, hq, mul_add, mul_smul_comm, mul_one]
   rw [hgg, add_mul, add_mul, map_add, smul_mul_assoc, smul_mul_assoc, map_smul, smul_eq_mul]
   congr 1
   · -- the term with one more generator collapses to the ascending word
-    have hA : asc T 0 (t + 1) * T.g (t + 1) = asc T 0 (t + 2) := by simp [asc]
-    have hd : asc T 0 (t + 2) * desc T 0 (t + 1) = desc T 1 (t + 1) * asc T 0 (t + 2) := by
+    have hA : asc T.g 0 (t + 1) * T.g (t + 1) = asc T.g 0 (t + 2) := by simp [asc]
+    have hd : asc T.g 0 (t + 2) * desc T.g 0 (t + 1) = desc T.g 1 (t + 1) * asc T.g 0 (t + 2) := by
       simpa using asc_mul_desc T (t + 2) 0 (t + 1) (by omega)
-    rw [hA, hd, mul_assoc, T.tr_mul_comm, mul_assoc, iasc_mul_desc, mul_one, tr_asc]
+    rw [hA, hd, mul_assoc, T.tr_mul_comm, mul_assoc, ConsecutiveWord.asc_mul_desc (fun i _ _ => T.ginv_mul i), mul_one, tr_asc]
   · -- the other term: the top letter is `ginv (t+1)`, so Markov applies
-    have hsplit : asc T 0 (t + 1) * desc T 0 (t + 1) * iasc T 1 (t + 1)
-        = (asc T 0 t * T.g t * T.g t * desc T 0 t * iasc T 1 t) * T.ginv (t + 1) := by
-      simp only [asc, desc, iasc, zero_add, show 1 + t = t + 1 by omega]
+    have hsplit : asc T.g 0 (t + 1) * desc T.g 0 (t + 1) * asc T.ginv 1 (t + 1)
+        = (asc T.g 0 t * T.g t * T.g t * desc T.g 0 t * asc T.ginv 1 t) * T.ginv (t + 1) := by
+      simp only [asc, desc, zero_add, show 1 + t = t + 1 by omega]
       noncomm_ring
-    have hmem : asc T 0 t * T.g t * T.g t * desc T 0 t * iasc T 1 t ∈ T.H (t + 1) := by
+    have hmem : asc T.g 0 t * T.g t * T.g t * desc T.g 0 t * asc T.ginv 1 t ∈ T.H (t + 1) := by
       refine mul_mem (mul_mem (mul_mem (mul_mem ?_ ?_) ?_) ?_) ?_
-      · have hm := asc_mem T 0 t; rw [zero_add] at hm; exact T.H_mono (by omega : t ≤ t + 1) hm
+      · have hm := asc_mem T T.g_mem 0 t; rw [zero_add] at hm; exact T.H_mono (by omega : t ≤ t + 1) hm
       · exact gen_mem_of_le T le_rfl
       · exact gen_mem_of_le T le_rfl
-      · have hm := desc_mem T 0 t; rw [zero_add] at hm; exact T.H_mono (by omega : t ≤ t + 1) hm
-      · simpa [add_comm] using iasc_mem T 1 t
+      · have hm := desc_mem T T.g_mem 0 t; rw [zero_add] at hm; exact T.H_mono (by omega : t ≤ t + 1) hm
+      · simpa [add_comm] using asc_mem T T.ginv_mem 1 t
     rw [hsplit, T.markov_inv (t + 1) _ hmem]
 
 omit hbt in
 theorem X_zero : X T 0 = h * T.z + 1 := by
   unfold X
-  simp only [asc, desc, iasc, one_mul, mul_one]
+  simp only [asc, desc, one_mul, mul_one]
   rw [hq, map_add, map_smul, T.tr_gen, T.tr_one, smul_eq_mul]
 
 /-- **Closed form of the cycle defect.** `X t − z^(t+2) = zinv^t (1 + h z − z²)`. -/
@@ -223,14 +150,14 @@ theorem X_sub_pow (t : ℕ) : X T t - T.z ^ (t + 2) = T.zinv ^ t * (1 + h * T.z 
 `C = v⁻¹ g t v` (`v = desc 0 t`, first strand to last) has
 `tr (P C) − z tr P = zinv^t (1 + h z − z²)`. -/
 theorem tr_close_cycle_length (t : ℕ) :
-    T.tr (asc T 0 (t + 1) * (iasc T 0 t * T.g t * desc T 0 t))
-      - T.z * T.tr (asc T 0 (t + 1)) = T.zinv ^ t * (1 + h * T.z - T.z ^ 2) := by
+    T.tr (asc T.g 0 (t + 1) * (asc T.ginv 0 t * T.g t * desc T.g 0 t))
+      - T.z * T.tr (asc T.g 0 (t + 1)) = T.zinv ^ t * (1 + h * T.z - T.z ^ 2) := by
   rw [tr_path_close, tr_asc, ← pow_succ', show t + 1 + 1 = t + 2 by omega, X_sub_pow T hq]
 
 /-- The same with `h = q − qi`, `q qi = 1`: the defect is `−zinv^t (z − q)(z + qi)`. -/
 theorem tr_close_cycle_length_q {q qi : R} (hqqi : q * qi = 1) (hh : h = q - qi) (t : ℕ) :
-    T.tr (asc T 0 (t + 1) * (iasc T 0 t * T.g t * desc T 0 t))
-      - T.z * T.tr (asc T 0 (t + 1)) = -(T.zinv ^ t * ((T.z - q) * (T.z + qi))) := by
+    T.tr (asc T.g 0 (t + 1) * (asc T.ginv 0 t * T.g t * desc T.g 0 t))
+      - T.z * T.tr (asc T.g 0 (t + 1)) = -(T.zinv ^ t * ((T.z - q) * (T.z + qi))) := by
   rw [tr_close_cycle_length T hq, hh]
   linear_combination (-(T.zinv ^ t)) * hqqi
 

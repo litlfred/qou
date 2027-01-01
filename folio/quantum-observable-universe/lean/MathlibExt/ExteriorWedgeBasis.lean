@@ -4,6 +4,9 @@ import Mathlib.Data.Sum.Order
 import Mathlib.LinearAlgebra.Basis.Prod
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The basis of the exterior algebra of a free module
 
@@ -79,8 +82,8 @@ theorem wedgeBasis_apply [Fintype ι] (b : Module.Basis ι R M) (S : Finset ι) 
 theorem mon_map {A : Type*} [Ring A] (e : ι ↪o κ) (y : κ → A) (S : Finset ι) :
     mon y (S.map e.toEmbedding) = mon (y ∘ e) S := by
   induction S using Finset.induction_on_min with
-  | h0 => simp
-  | step m S hm ih =>
+  | empty => simp
+  | insert m S hm ih =>
     rw [mon_insert _ hm, Finset.map_insert, mon_insert, ih]; · rfl
     intro s hs
     obtain ⟨t, ht, rfl⟩ := Finset.mem_map.1 hs
@@ -107,7 +110,7 @@ theorem wedgeBasisProd_apply [Fintype ι] [Fintype κ] (b : Module.Basis ι R M)
     congr 1
     ext x
     simp only [Finset.sumEquiv, l, r]
-    rcases x with x | x <;> simp [Finset.mem_disjSum] <;> rfl
+    rcases x with x | x <;> simp [Finset.mem_disjSum, Equiv.finsetCongr_symm, Equiv.finsetCongr_apply, Finset.mem_map_equiv] <;> rfl
   have h2 : ∀ s ∈ S.map l.toEmbedding, ∀ t ∈ T.map r.toEmbedding, s < t := by
     intro s hs t ht
     obtain ⟨a, _, rfl⟩ := Finset.mem_map.1 hs

@@ -9,6 +9,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Basic
 
 set_option autoImplicit false
 
@@ -77,7 +78,7 @@ hypotheses, `0` `Classical` openings, `0` `noncomputable`, `0` empirical decimal
 Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` enters only in the
 companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 
--- Ref: [dvrsz2003] L. Di Vizio, J.-P. Ramis, J. Sauloy & C. Zhang, Astérisque 296 (2004), 115–190
+-- Ref: [divizio-ramis-sauloy-zhang] L. Di Vizio, J.-P. Ramis, J. Sauloy & C. Zhang, Gaz. Math. 96 (2003), 20–49
 -- Ref: [rsz2013] J.-P. Ramis, J. Sauloy & C. Zhang, Astérisque 355 (2013) (Local q-difference modules)
 -- Ref: [furey2016] C. Furey, Standard Model Physics from an Algebra, PhD Thesis (2016), arXiv:1611.09182 §6.6–6.8
 -- Ref: [baez2002] J. C. Baez, The Octonions, Bull. Amer. Math. Soc. 39 (2002), 145–205

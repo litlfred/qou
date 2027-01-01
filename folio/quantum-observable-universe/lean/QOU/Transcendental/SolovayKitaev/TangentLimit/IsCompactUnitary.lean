@@ -24,7 +24,7 @@ theorem isCompact_unitary [FiniteDimensional ℝ 𝓡] :
   have : ProperSpace 𝓡 := FiniteDimensional.proper ℝ 𝓡
   refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
   · have : ((unitary 𝓡 : Submonoid 𝓡) : Set 𝓡) =
-        {y | star y * y = 1} ∩ {y | y * star y = 1} := by ext y; exact unitary.mem_iff
+        {y | star y * y = 1} ∩ {y | y * star y = 1} := by ext y; exact Unitary.mem_iff
     rw [this]
     exact (isClosed_eq (by fun_prop) continuous_const).inter
       (isClosed_eq (by fun_prop) continuous_const)

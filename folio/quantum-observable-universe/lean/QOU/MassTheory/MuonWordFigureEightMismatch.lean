@@ -17,7 +17,7 @@ here.) No measured value enters this file; the statement is about words, not abo
 
 -- Ref: [kassel2008] Kassel & Turaev, Braid Groups, GTM 247, §2.2 (closure components are the
 --      cycles of the braid permutation).
--- Ref: [knotinfo] KnotInfo, 4_1: braid notation {1,-2,1,-2}, i.e. (σ₁σ₂⁻¹)².
+-- Ref: [livingston-moore-knotinfo] KnotInfo, 4_1: braid notation {1,-2,1,-2}, i.e. (σ₁σ₂⁻¹)².
 -/
 
 namespace QOU.MassTheory.MuonWordFigureEightMismatch

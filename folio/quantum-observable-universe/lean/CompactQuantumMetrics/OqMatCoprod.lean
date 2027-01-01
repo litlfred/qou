@@ -5,6 +5,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # `O_q(M_n)`: coproduct matrix `Δ(x_ij) = Σ_k x_ik ⊗ x_kj` (bean `qou-7l5v`)
@@ -51,8 +52,13 @@ macro "cop_tac" : tactic => `(tactic| (
   simp only [← TensorProduct.smul_tmul', TensorProduct.tmul_smul, TensorProduct.tmul_sub,
     TensorProduct.sub_tmul, smul_sub, smul_smul, smul_add]
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
-  match_scalars <;> first | ring1 | linear_combination (-1 : R) * hq |
-    linear_combination ((q : R) - ((q⁻¹ : Rˣ) : R)) * hq | grind))
+  -- Lean v4.35 port: `match_scalars` no longer lifts ℕ to ℤ on this tensor product, so push
+  -- negations into the `R`-scalars first.
+  try simp only [sub_eq_add_neg, ← neg_smul]
+  first
+    | (match_scalars <;> first | ring1 | linear_combination (-1 : R) * hq |
+        linear_combination ((q : R) - ((q⁻¹ : Rˣ) : R)) * hq | grind)
+    | abel))
 
 set_option maxHeartbeats 0
 

@@ -62,6 +62,13 @@ INTERPRETATION is tested here.
 Audit: docs/audits/2026-07-14-deuteron-ladder-falsification.md
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
@@ -73,6 +80,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent          # computations/deltalambda/
@@ -138,14 +146,14 @@ def main() -> int:
     notes = {1: "CLOSED (committed 6Li, ~0)", 2: "10B FRESH  <- resonance predicts PEAK",
              3: "14N committed (R8 miss 5.818)", 4: "18F FRESH"}
     for k, (nm, Z, A) in DEUTERON.items():
-        print(f"    {k:>2} {nm:5s} {float(d_miss[k]):9.4f}  {notes[k]}")
+        print(f"    {k:>2} {nm:5s} {Decimal(mp.nstr(d_miss[k], 20)):9.4f}  {notes[k]}")
 
     # cross-check 14N against committed R8 value and 6Li ~ 0
     n14_ref = mp.mpf(str(ROWS_G["14N"]["deficit_MeV"])) - mp.mpf(str(ROWS_G["14N"]["pred_deficit_MeV"]))
     dev_14N = abs(d_miss[3] - n14_ref)
     li6_small = abs(d_miss[1]) < mp.mpf("0.15")
-    print(f"    (14N reproduces the committed R8 miss to {float(dev_14N):.2e} MeV; "
-          f"6Li |miss|={float(abs(d_miss[1])):.3f} ~ 0 = Model-G closed)")
+    print(f"    (14N reproduces the committed R8 miss to {Decimal(mp.nstr(dev_14N, 20)):.2e} MeV; "
+          f"6Li |miss|={Decimal(mp.nstr(abs(d_miss[1]), 20)):.3f} ~ 0 = Model-G closed)")
 
     # ── [1] LOCATE THE PEAK — the decisive result ────────────────────────────
     d_peak_k = max((1, 2, 3, 4), key=lambda k: d_miss[k])
@@ -154,8 +162,8 @@ def main() -> int:
     peak_at_2 = (d_peak_k == 2)   # resonance prediction
     peak_at_3 = (d_peak_k == 3)   # fixed-3alpha-onset (falsifier)
     print("\n[1] PEAK LOCATION (deuteron ladder, A_light=2):")
-    print(f"    miss(k) = [{float(d_miss[1]):.3f}, {float(d_miss[2]):.3f}, "
-          f"{float(d_miss[3]):.3f}, {float(d_miss[4]):.3f}] at k=[1,2,3,4]")
+    print(f"    miss(k) = [{Decimal(mp.nstr(d_miss[1], 20)):.3f}, {Decimal(mp.nstr(d_miss[2], 20)):.3f}, "
+          f"{Decimal(mp.nstr(d_miss[3], 20)):.3f}, {Decimal(mp.nstr(d_miss[4], 20)):.3f}] at k=[1,2,3,4]")
     print(f"    strict interior maximum at k = {d_peak_k}")
     if peak_at_3:
         print("    -> PEAK AT k=3 (14N), NOT k=2.  The resonance prediction (peak at")
@@ -180,8 +188,8 @@ def main() -> int:
         tnm = TRITON[k][0]
         dm = "*" if k == d_peak_k else " "
         tm = "*" if k == t_peak_k else " "
-        print(f"    {k:>2} | {dnm:6s}{float(d_miss[k]):12.4f}  {dm} | "
-              f"{tnm:6s}{float(t_miss[k]):12.4f}  {tm}")
+        print(f"    {k:>2} | {dnm:6s}{Decimal(mp.nstr(d_miss[k], 20)):12.4f}  {dm} | "
+              f"{tnm:6s}{Decimal(mp.nstr(t_miss[k], 20)):12.4f}  {tm}")
     print(f"    peak: d-ladder k={d_peak_k} (A_light=2);  t-ladder k={t_peak_k} "
           f"(A_light=3)")
     tracks_Alight = (d_peak_k == 2 and t_peak_k == 3)
@@ -199,7 +207,7 @@ def main() -> int:
           " start k=2):")
     print(f"    {'k':>2} {'iso':5s} {'miss_MeV':>9s}")
     for k in sorted(NEUTRON):
-        print(f"    {k:>2} {NEUTRON[k][0]:5s} {float(nn_miss[k]):9.4f}"
+        print(f"    {k:>2} {NEUTRON[k][0]:5s} {Decimal(mp.nstr(nn_miss[k], 20)):9.4f}"
               f"{'  <- peak' if k == nn_peak_k else ''}")
     print(f"    peak at k={nn_peak_k}.  For A_light=1 the resonance shape "
           f"(k-1)(2*A_light-1-k) = -(k-1)^2 is degenerate (<=0, NO positive peak),")
@@ -208,8 +216,8 @@ def main() -> int:
     # peak height vs A_light (peak location fixed at k=3; magnitude scales?)
     peak_heights = {1: nn_miss[3], 2: d_miss[3], 3: t_miss[3]}
     print(f"\n    peak HEIGHT (all at k=3) vs A_light: "
-          f"A_light=1 -> {float(peak_heights[1]):.3f}, =2 -> {float(peak_heights[2]):.3f}, "
-          f"=3 -> {float(peak_heights[3]):.3f} MeV")
+          f"A_light=1 -> {Decimal(mp.nstr(peak_heights[1], 20)):.3f}, =2 -> {Decimal(mp.nstr(peak_heights[2], 20)):.3f}, "
+          f"=3 -> {Decimal(mp.nstr(peak_heights[3], 20)):.3f} MeV")
     print(f"    (location FIXED at k=3; magnitude grows ~ with A_light — A_light")
     print(f"     modulates the AMPLITUDE, k=3 sets the LOCATION.)")
 
@@ -220,8 +228,8 @@ def main() -> int:
         verdict = (
             "FALSIFIED (scope-(a) correction of R9's interpretation). The "
             "deuteron ladder (fixed light cluster = deuteron, A_light=2) has "
-            f"Model-G miss [{float(d_miss[1]):.3f}, {float(d_miss[2]):.3f}, "
-            f"{float(d_miss[3]):.3f}, {float(d_miss[4]):.3f}] at k=[1,2,3,4], a "
+            f"Model-G miss [{Decimal(mp.nstr(d_miss[1], 20)):.3f}, {Decimal(mp.nstr(d_miss[2], 20)):.3f}, "
+            f"{Decimal(mp.nstr(d_miss[3], 20)):.3f}, {Decimal(mp.nstr(d_miss[4], 20)):.3f}] at k=[1,2,3,4], a "
             "strict interior maximum at k=3 (14N) — NOT at k=2 (10B) as the "
             "resonance-at-k=A_light reading predicted. The peak sits at the SAME "
             "k=3 as the triton ladder (A_light=3), and the neutron ladder "

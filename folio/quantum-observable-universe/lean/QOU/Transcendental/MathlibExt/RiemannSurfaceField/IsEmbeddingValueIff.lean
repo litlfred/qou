@@ -29,7 +29,9 @@ theorem value_iff {p : X} {j : ι} (hj : F p p j ≠ 0) (i : ι) (c : ℂ) :
   have hnb := punctured_neBot p
   have key : (h.quot i j - algebraMap ℂ (MeroFun X) c = 0 ∨ 1 ≤ MeroFun.ordAt p (h.quot i j - algebraMap ℂ (MeroFun X) c)) ↔
       Tendsto (ratio F i j - fun _ => c) (𝓝[≠] p) (𝓝 0) := by
-    rw [quot, MeroFun.algebraMap_eq, MeroFun.ofMap_sub]
+    rw [quot, MeroFun.algebraMap_eq,
+      show MeroFun.ofMap (ratio F i j) (h.mero_ratio i j) - MeroFun.ofMap (fun _ => c) (mero_const c) = _ from
+        MeroFun.ofMap_sub]
     constructor
     · rintro (h0 | h1)
       · exact tendsto_const_nhds.congr' ((MeroFun.ofMap_eq_zero.1 h0 p).mono fun x hx => hx.symm)

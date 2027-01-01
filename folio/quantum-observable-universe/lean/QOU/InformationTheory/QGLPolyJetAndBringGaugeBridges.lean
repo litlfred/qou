@@ -13,8 +13,8 @@ import Mathlib.LinearAlgebra.Span.Basic
 /-!
 # Categorical Poly-Jet & Bring `{5,4}` Gauge Bridges for $q$-Geometric Langlands (`qou-m9o4`)
 
-Upgrades and bridges the four conjecture carriers under epic `qou-m9o4` (`conj:q-gl-kummer-filtration`
-`cj05`, `conj:q-gl-classical-limit` `cj1f2`, `conj:q-gl-fiber-functor` `cj463`, `conj:q-oper-hecke`
+Upgrades and bridges the four conjecture carriers under epic `qou-m9o4` (`prop:q-gl-kummer-filtration`
+`cj05`, `conj:q-gl-classical-limit` `cj1f2`, `prop:q-gl-fiber-functor` `cj463`, `conj:q-oper-hecke`
 `cj7c`) strictly under Rule 13a / §3b-tax (`0 sorry`, `0` custom axioms, `0` fabricated global
 instances on open §3b classes, `0` `[Field]` binders, `0` `Real.*` imports):
 
@@ -33,8 +33,8 @@ instances on open §3b classes, `0` `[Field]` binders, `0` `Real.*` imports):
      descending along `(ℕ₊, ∣)`).
    - Connects `BringFourValentUqLatticeGauge` (`V = 30, E = 60, F = 24`, `χ = -6`, four-valent
      intertwiner multiplicity `2j + 1 > 1`, and genus-4 AGS/Buffenoir–Roche super-exponential
-     dominance `q^{12m} ≤ (qIntClear (m + 1) q)^6`) directly to `[q_gl_kummer_filtration]`, deriving
-     the exact lifting set `{1, 2, 3, 6}` from the cellular counts `(V, E, F)` without hard-coding `-6`.
+     dominance `q^{12m} ≤ (qIntClear (m + 1) q)^6`) directly to the divisors of `V - E + F`, deriving
+     the exact set `{1, 2, 3, 6}` from the cellular counts `(V, E, F)` without hard-coding `-6`.
 
 3. **§3 — Concrete Non-Vacuous `QOperEigensheafEigenvalueCorrespondence` on `PolyJetCat ℚ` (`cj7c`):**
    - Realizes `QOU.QGeometricLanglands.QOperEigensheafEigenvalueCorrespondence` constructively on
@@ -120,21 +120,18 @@ theorem kummerDecimateR_factors_of_dvd {R : Type*} [CommRing R] {m n : ℕ} (hmn
 /-- **Bring `{5,4}` cellular Euler characteristic & Kummer brane-tower bridge (`cj05`).**
 Combining `BringFourValentUqLatticeGauge.bring54_euler_and_fourValent_multiplicity`
 (`bringVertices - bringEdges + bringFaces = -6`, `fourValentHomogInvDim 1 = 2 > 1`) with
-`[c : q_gl_kummer_filtration]`: whenever `c.chiA` is the `{5,4}` cellular Euler characteristic
-`bringVertices - bringEdges + bringFaces`, the brane-tower lifting levels `n ≥ 1` are `{1, 2, 3, 6}`,
+`bring_kummer_levels_iff`: the divisors `n ≥ 1` of the `{5,4}` cellular Euler characteristic
+`bringVertices - bringEdges + bringFaces` are `{1, 2, 3, 6}`,
 while the holomorphic jet-extension scalar `bringJetExtensionScalar n` vanishes uniquely at `n = 3`
 and the genus-4 AGS/Buffenoir–Roche partition terms obey `q^{12m} ≤ (qIntClear (m + 1) q)^6`. -/
-theorem bring54_cellulation_kummer_and_ags_bridge
-    [c : q_gl_kummer_filtration]
-    (hchi : c.chiA = bringVertices - bringEdges + bringFaces) :
-    (∀ {n : ℕ}, 1 ≤ n → (c.liftsThroughTower n ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 6)) ∧
+theorem bring54_cellulation_kummer_and_ags_bridge :
+    (∀ {n : ℕ}, 1 ≤ n → ((n : ℤ) ∣ bringVertices - bringEdges + bringFaces ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 6)) ∧
       (∀ {n : ℕ}, 1 ≤ n → (bringJetExtensionScalar n = 0 ↔ n = 3)) ∧
       fourValentHomogInvDim 1 = 2 ∧
       (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
         (q : R), 1 ≤ q → ∀ m : ℕ, q ^ (12 * m) ≤ (qIntClear (m + 1) q) ^ 6) := by
-  have hchi6 : c.chiA = -6 :=
-    hchi.trans bring54_euler_and_fourValent_multiplicity.2.2.2.1
-  refine ⟨fun hn => q_gl_kummer_filtration.bring_liftsThroughTower_iff (c := c) hchi6 hn,
+  refine ⟨fun hn => by
+      rw [bring54_euler_and_fourValent_multiplicity.2.2.2.1]; exact bring_kummer_levels_iff hn,
     fun hn => bringJetExtensionScalar_eq_zero_iff hn,
     bring54_euler_and_fourValent_multiplicity.2.2.2.2.2.2.1,
     fun q hq m => (bring_genus4_partition_term_geometric_dominance q hq m).2⟩

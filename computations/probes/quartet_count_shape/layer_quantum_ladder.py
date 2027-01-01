@@ -2,6 +2,7 @@
 import json, os, sys
 from statistics import median
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 def main():
     with mp.workdps(30):
         H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
@@ -64,7 +65,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "layer-quantum-ladder.witness.json"), "w"), indent=0)
+        json.dump(_str_f64(out), open(os.path.join(H, "layer-quantum-ladder.witness.json"), "w"), indent=0, default=_mpf_strict_json_default)
         print("hw16", out["hw16_MeV"], "hw208", out["hw208_MeV"], "Lambda", out["Lambda_MeV"], out["levels_per_label_first6"])
         for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in p[g].items()})
         print({k: out[k] for k in ("pred1", "pred2", "pred3")})

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-forces-intro",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/vacuum-forces-intro"
+  },
+  "criteria": {
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "b3fc720afeec",
+          "ts": "b9b818fb27f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of section preamble against def:strand-force, prop:elementary-strand-force, prop:strands-split, prop:strand-pair-endomorphisms (quantum-integer unit conditions), and H_3(R, q) Casimir-average classification over [CommRing R].",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ]
+  }
+}

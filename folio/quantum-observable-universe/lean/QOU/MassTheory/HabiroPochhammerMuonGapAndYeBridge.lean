@@ -52,9 +52,9 @@ the Garoufalidis–Kashaev ideal-tetrahedron 3D-index `I_Δ(0, 0; x)`, and the m
    - `HabiroPochhammerMuonAndYeOpenPremises` isolates the remaining open microscopic derivations
      without any fake retirement.
 
--- Ref: [habiro2000] K. Habiro, Geom. Topol. Monogr. 4 (2002) 55–68
--- Ref: [garoufalidis2015] S. Garoufalidis, R. Kashaev, Res. Math. Sci. 2 (2015) 11
--- Ref: [dimofte2011] T. Dimofte, D. Gaiotto, S. Gukov, Adv. Theor. Math. Phys. 17 (2013) 975–1076
+-- Ref: [habiro2002-sl2] K. Habiro, Geom. Topol. Monogr. 4 (2002) 55–68
+-- Ref: [garoufalidis-kashaev2017] S. Garoufalidis, R. Kashaev, Math. Res. Lett. 24 (2017) 781–801 (arXiv:1304.2705)
+-- Ref: [dimofte-gaiotto-gukov2013] T. Dimofte, D. Gaiotto, S. Gukov, Adv. Theor. Math. Phys. 17 (2013) 975–1076
 -/
 
 set_option autoImplicit false

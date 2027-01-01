@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huybrechts2006-fourier-mukai",
+  "type": "book",
+  "title": "Fourier-Mukai Transforms in Algebraic Geometry",
+  "author": [
+    {
+      "family": "Huybrechts",
+      "given": "D."
+    }
+  ],
+  "publisher": "Oxford University Press",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "ISBN": "0199296863",
+  "DOI": "10.1093/acprof:oso/9780199296866.001.0001",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON).",
+  "publisher-place": "Oxford"
+}

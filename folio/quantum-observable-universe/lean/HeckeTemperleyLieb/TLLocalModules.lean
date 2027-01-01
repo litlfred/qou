@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.TLPathModules
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The modules over the algebra of a graph, and which of them are local
 
@@ -80,7 +83,7 @@ theorem isUnit_sub {ι : K} (hι : ι ^ 2 = -1) {i j m : ℕ} (hij : i % 2 = j %
     (hm : i * (i + 2) = j * (j + 2) + 4 * m) (hm1 : 1 ≤ m) (hmk : m ≤ k + 1) :
     IsUnit (θval ι q i - θval ι q j) := by
   have h4 : ι ^ 4 = 1 := by linear_combination (ι ^ 2 - 1) * hι
-  have hιu : IsUnit ι := isUnit_of_mul_eq_one ι (-ι) (by linear_combination -hι)
+  have hιu : IsUnit ι := IsUnit.of_mul_eq_one (a := ι) (-ι) (by linear_combination -hι)
   have hsq : ∀ n, ι ^ (n * n) = ι ^ (n % 2) := fun n => by
     obtain ⟨a, ha⟩ : ∃ a, n = 2 * a + n % 2 := ⟨n / 2, by omega⟩
     have : n * n = 4 * (a * a + a * (n % 2)) + (n % 2) * (n % 2) := by
@@ -197,7 +200,7 @@ include hU hq hδ hι h0 hz hℓ in
 theorem modules
     (hsep : letI := (repCat H hε hμ hs hs1 R).monObj; Separable B) :
     letI := (repCat H hε hμ hs hs1 R).monObj
-    ∀ N : Mod_ (TLMonObj T hε) B, ∃ (J : Type) (_ : Fintype J) (c : J → V)
+    ∀ N : Mod (TLMonObj T hε) B, ∃ (J : Type) (_ : Fintype J) (c : J → V)
       (f : ∀ j, N ⟶ modOf (repCat H hε hμ hs hs1 R) (S (c j)))
       (g : ∀ j, modOf (repCat H hε hμ hs hs1 R) (S (c j)) ⟶ N), ∑ j, f j ≫ g j = 𝟙 N := by
   letI := braidedCategory (T := T) (hε := hε) hq hδ hι
@@ -275,15 +278,15 @@ theorem isModuleList
     fun c hcL x y hxy => by
       obtain ⟨i, j, hi, hj, ei, ej, hu⟩ := hN c hcL
       exact eq_zero_of_twist H hε hμ hs hs1 hU hq hδ hι (S c) hi hj ei ej hu hxy
-  refine ⟨fun c d hcd f => Mod_.hom_ext _ _ (hom_eq_zero (repCat H hε hμ hs hs1 R)
+  refine ⟨fun c d hcd f => Mod.hom_ext _ _ (hom_eq_zero (repCat H hε hμ hs hs1 R)
       (conn H hε hμ hs hs1 hc c) (fun t => hom_unit_eq_zero H hε hμ hs hs1 hcd t) (S c) (S d) f),
     fun c => ⟨fun x y hxy => ?_, fun f => ?_⟩, modules H hε hμ hs hs1 hU hq hδ hι h0 hz hℓ R S hsep,
     fun c hcL => isLocal_of_twist (K := K) hB _
       (exists_smul_twist H hε hμ hs hs1 hU hq hδ hι h0 hz hℓ (S c) (hL c hcL)), ?_, ?_⟩
-  · exact smul_id_injective H hε hμ hs hs1 hc (S c) (congrArg Mod_.Hom.hom hxy)
+  · exact smul_id_injective H hε hμ hs hs1 hc (S c) (congrArg Mod.Hom.hom hxy)
   · obtain ⟨x, hx⟩ := exists_smul_id (repCat H hε hμ hs hs1 R)
       (conn H hε hμ hs hs1 hc c) (exists_smul_one_pathCat H hε hμ hs hs1 c) (S c) f
-    exact ⟨x, Mod_.hom_ext _ _ hx.symm⟩
+    exact ⟨x, Mod.hom_ext _ _ hx.symm⟩
   · intro hK c hcl
     by_contra hcL
     obtain ⟨y, hy⟩ := exists_smul_id (repCat H hε hμ hs hs1 R)
@@ -304,7 +307,7 @@ in `L` these numbers are at most `1`, a direct sum with these multiplicities exi
 summands have the same twist; and that for `c` outside `L` there are two members `V_i` and `V_j`
 that occur once and whose twists differ by a unit. Then `B` has one module for every vertex, and
 the module of `c` is local exactly when `c` is in `L`. -/
-theorem exists_isModuleList
+theorem exists_isModuleList_of_isUnit
     (hsep : letI := (repCat H hε hμ hs hs1 R).monObj; Separable B)
     (t : V → ℕ → ℕ) (ht0 : ∀ c, t c 0 = if v = c then 1 else 0)
     (hr : ∀ c, ∀ n < k, rk (cutE H.symm (· = v) c H.inv H.sum n (jw δ n)) = fun _ => t c (n + 1))
@@ -315,10 +318,10 @@ theorem exists_isModuleList
       fun l => t c l)
     (hL : ∀ c, L c → ∀ i ≤ k, t c i ≠ 0 → θval ι q i = z c)
     (hN : ∀ c, ¬ L c → ∃ m ≤ k, (∀ i ≤ m, t c i ≤ 1) ∧ ∃ i ≤ m, ∃ j ≤ m, t c i = 1 ∧ t c j = 1 ∧
-      i % 2 = j % 2 ∧ ∃ d, i * (i + 2) = j * (j + 2) + 4 * d ∧ 1 ≤ d ∧ d ≤ k + 1) :
+      IsUnit (θval ι q i - θval ι q j)) :
     letI := braidedCategory (T := T) (hε := hε) hq hδ hι
     letI := (repCat H hε hμ hs hs1 R).monObj
-    ∃ M : V → Mod_ (TLMonObj T hε) B, Nonempty (M v ≅ Mod_.regular B) ∧
+    ∃ M : V → Mod (TLMonObj T hε) B, Nonempty (M v ≅ Mod.regular B) ∧
       (∀ c, L c → IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) (M c).X
         fun l => t c l) ∧ IsModuleList K M L := by
   letI := braidedCategory (T := T) (hε := hε) hq hδ hι
@@ -329,7 +332,7 @@ theorem exists_isModuleList
       (fun n hn => hr c n (by omega)) i hi
   have key : ∀ c, ∃ (M : TLMonObj T hε) (S : (pathCat H hε hμ hs hs1).Rep v c M),
       (L c → IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) M fun l => t c l) ∧
-      (c = v → Nonempty (modOf (repCat H hε hμ hs hs1 R) S ≅ Mod_.regular B)) := fun c => by
+      (c = v → Nonempty (modOf (repCat H hε hμ hs hs1 R) S ≅ Mod.regular B)) := fun c => by
     by_cases h : c = v
     · subst h
       exact ⟨B, Rep.ofAlg (repCat H hε hμ hs hs1 R), fun _ => hB, fun _ => ⟨Iso.refl _⟩⟩
@@ -351,13 +354,37 @@ theorem exists_isModuleList
       rw [h] at e
       exact e.injective (Subsingleton.elim _ _)
     · exact Or.inr (hL c hcL i hi h)
-  · obtain ⟨m, hm, h1, i, hi, j, hj, hti, htj, hij, d, hd, hd1, hdk⟩ := hN c hcL
+  · obtain ⟨m, hm, h1, i, hi, j, hj, hti, htj, hu⟩ := hN c hcL
     obtain ⟨ei⟩ := hfree c m hm h1 i hi (by omega)
     obtain ⟨ej⟩ := hfree c m hm h1 j hj (by omega)
     rw [hti] at ei
     rw [htj] at ej
-    exact ⟨i, j, by omega, by omega, ⟨ei⟩, ⟨ej⟩,
-      isUnit_sub hq hδ hU h0 hℓ hι hij hd hd1 hdk⟩
+    exact ⟨i, j, by omega, by omega, ⟨ei⟩, ⟨ej⟩, hu⟩
+
+include hU hq hδ hι h0 hz hℓ hc in
+/-- **The modules over the algebra of a graph, from the table of multiplicities**, with the difference of the two
+twists read from their labels. -/
+theorem exists_isModuleList
+    (hsep : letI := (repCat H hε hμ hs hs1 R).monObj; Separable B)
+    (t : V → ℕ → ℕ) (ht0 : ∀ c, t c 0 = if v = c then 1 else 0)
+    (hr : ∀ c, ∀ n < k, rk (cutE H.symm (· = v) c H.inv H.sum n (jw δ n)) = fun _ => t c (n + 1))
+    (L : V → Prop) [DecidablePred L] (z : V → K) (hv : L v) (hzv : z v = 1)
+    (hB : IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) B fun l => t v l)
+    (ht1 : ∀ c, L c → ∀ i ≤ k, t c i ≤ 1)
+    (hX : ∀ c, L c → ∃ X, IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) X
+      fun l => t c l)
+    (hL : ∀ c, L c → ∀ i ≤ k, t c i ≠ 0 → θval ι q i = z c)
+    (hN : ∀ c, ¬ L c → ∃ m ≤ k, (∀ i ≤ m, t c i ≤ 1) ∧ ∃ i ≤ m, ∃ j ≤ m, t c i = 1 ∧ t c j = 1 ∧
+      i % 2 = j % 2 ∧ ∃ d, i * (i + 2) = j * (j + 2) + 4 * d ∧ 1 ≤ d ∧ d ≤ k + 1) :
+    letI := braidedCategory (T := T) (hε := hε) hq hδ hι
+    letI := (repCat H hε hμ hs hs1 R).monObj
+    ∃ M : V → Mod (TLMonObj T hε) B, Nonempty (M v ≅ Mod.regular B) ∧
+      (∀ c, L c → IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) (M c).X
+        fun l => t c l) ∧ IsModuleList K M L :=
+  exists_isModuleList_of_isUnit H hε hμ hs hs1 hU hq hδ hι h0 hz hℓ R hc hsep t ht0 hr L z hv hzv hB ht1 hX hL
+    fun c hcL => by
+      obtain ⟨m, hm, h1, i, hi, j, hj, hti, htj, hij, d, hd, hd1, hdk⟩ := hN c hcL
+      exact ⟨m, hm, h1, i, hi, j, hj, hti, htj, isUnit_sub hq hδ hU h0 hℓ hι hij hd hd1 hdk⟩
 
 end Modules
 

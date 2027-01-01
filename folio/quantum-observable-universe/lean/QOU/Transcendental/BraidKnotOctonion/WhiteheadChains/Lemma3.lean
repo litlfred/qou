@@ -18,7 +18,9 @@ open Real Filter Topology QOU.Knot.FigureEightVolume QOU.Knot.WhiteheadInner
 
 /-- **van der Veen, Lemma 3, with its constant.** The central term
 `S̃_N = S_{⌊N/2⌋,⌊N/4⌋}` satisfies `log S̃_N = (4N/π) Λ(π/4) − ½ log(2N) + o(1)`; here
-`4 Λ(π/4) = 2 Cl₂(π/2)`. -/
+`4 Λ(π/4) = 2 Cl₂(π/2)`.
+
+Cited result: arxiv-math-0611181v2#lemma:3 -/
 theorem lemma_3 :
     Tendsto (fun N : ℕ => Real.log (whiteheadTerm N (N / 2) (N / 4))
       - ((N : ℝ) / π * (4 * Lob (π / 4)) - Real.log (2 * N) / 2)) atTop (𝓝 0) := by

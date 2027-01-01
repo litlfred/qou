@@ -5,7 +5,7 @@ export default remark({
   title: "The finite-place factors of the functional equation are finite Fourier identities",
   interprets: "conj:classical-riemann-hypothesis",
   lean: {
-    ref: "qou:MathlibExt.TateLocalFiniteFourier.local_functional_equation_sum",
+    ref: "qou:TateLocal.local_functional_equation_sum",
     validation: "leanok",
   },
   authorNotes: [
@@ -17,7 +17,7 @@ export default remark({
   ],
   uses: [
     "conj:classical-riemann-hypothesis",
-    "quantum-observable-universe:def:classical-riemann-zeta",
+    "meqou-geometry-and-mass:def:classical-riemann-zeta",
   ],
   cites: ["tate1967"],
   tags: ["riemann-hypothesis", "functional-equation", "tate-thesis", "algebraic"],

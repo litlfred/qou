@@ -3,6 +3,7 @@ import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.TendstoInChart
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.TurnsEq
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.ConnFormSymb
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.TransitionSymb
+import Mathlib.Geometry.Manifold.HasGroupoid
 
 /-!
 # `LiWangRegulatorPeriods`, step 46 of 51: `flatOff_of_section`

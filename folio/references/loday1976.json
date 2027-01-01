@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "loday1976",
+  "type": "article-journal",
+  "title": "$K$-théorie algébrique et représentations de groupes",
+  "author": [
+    {
+      "family": "Loday",
+      "given": "Jean-Louis"
+    }
+  ],
+  "container-title": "Annales scientifiques de l'École Normale Supérieure (4)",
+  "volume": "9",
+  "issue": "3",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "page": "309-377",
+  "DOI": "10.24033/asens.1312",
+  "note": "Defines the product on the higher algebraic $K$-groups of a ring by the tensor product of matrices."
+}

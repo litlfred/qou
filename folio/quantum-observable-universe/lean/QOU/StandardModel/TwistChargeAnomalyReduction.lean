@@ -25,9 +25,9 @@ numbers `(Q_u, Q_ν)`, and the hypercharges are `Y = Q − T₃`.
   pair is anomaly free, `(T_u, T_ν) = (2, 0)`, which is the corpus survivor table
   (`u = {0,1,1}`, `ν = {0,0,0}`).
 * `checkA_of_neutrino_and_hydrogen`: the two fields of Check A (`anomalyFree`, `neutral`) follow
-  from **two named premises**: the neutrino carries no charge twist, `Tw = 0`
-  (`def:neutrino-knot`; its braid word `σ₁` has writhe `+1` and framing `+1` but twist `0`,
-  Călugăreanu–White–Fuller, owner ruling 2026-12-07), and hydrogen is neutral. No instance of the class is written (Rule 13a).
+  from **two named premises**: the neutrino carries no charge twist, `T_ν = 0`
+  (a weight, not the geometric twist of the strand: `def:neutrino-knot` is one strand with one full twist
+  and framing `+1`, also drawn as the closure of `σ₁` with writhe `+1` and twist `0`), and hydrogen is neutral. No instance of the class is written (Rule 13a).
 
 So Check A reduces from "four anomaly conditions plus a neutral lepton" to "an untwisted neutrino
 plus a neutral nucleon–electron pair", given the twist reading. Neither premise is derived here.
@@ -39,6 +39,8 @@ Everything is over `ℚ`; no measured value enters.
 --   A 5 (1990) 2721.
 -- Ref: [bilson-thompson2005] S. O. Bilson-Thompson, arXiv:hep-ph/0503213.
 -/
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Tactic.Linarith
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 
 namespace QOU.StandardModel.TwistChargeAnomalyReduction

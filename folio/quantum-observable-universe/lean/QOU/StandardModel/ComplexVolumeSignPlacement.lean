@@ -102,4 +102,22 @@ theorem amphichiral_readout_zero (cs : Bool → A) (h : MirrorOdd cs)
     (ham : cs true = cs false) : readout cs false = 0 := by
   funext i; simp [readout, sgn, amphichiral_cs_zero cs h ham]
 
+/-- **Where the complex volume can carry the hypercharge sign**, every item of `prop:complex-volume-sign-placement`.
+(1) On the unit tangent bundle both isometry signs lift to `+1`, so an invariant of the lift cannot tell the reflection from
+the identity and no hypercharge read off it flips. (2) On a knot complement the mirror negates the readout, which is `±Y`
+when `CS ≠ 0`. (3) An amphichiral knot has `CS = 0` and readout `0`. -/
+theorem complex_volume_sign_placement :
+    ((∀ ε : ℤˣ, liftSign ε = 1) ∧
+      ∀ {B : Type*} (cs : ℤˣ → B), cs (liftSign (-1)) = cs (liftSign 1) ∧
+        ∀ read : B → (Fin 5 → ℚ), ¬ (read (cs (liftSign 1)) = Y ∧ read (cs (liftSign (-1))) = act (-1) 1 true Y)) ∧
+    ∀ cs : Bool → A, MirrorOdd cs →
+      (readout cs true = -readout cs false ∧ readout cs true = act (-1) 1 true (readout cs false) ∧
+        (cs false ≠ 0 → readout cs false = Y ∨ readout cs false = -Y)) ∧
+      (cs true = cs false → cs false = 0 ∧ readout cs false = 0) := by
+  refine ⟨⟨lift_orientation_sign, fun cs => ⟨ut_cs_blind cs, no_hypercharge_from_ut_cs cs⟩⟩, fun cs h =>
+    ⟨⟨?_, mirror_flips_readout cs h, readout_ne_zero cs⟩,
+      fun ham => ⟨amphichiral_cs_zero cs h ham, amphichiral_readout_zero cs h ham⟩⟩⟩
+  funext i
+  simp [readout, h.odd, sgn_neg]
+
 end QOU.StandardModel.ComplexVolumeSign

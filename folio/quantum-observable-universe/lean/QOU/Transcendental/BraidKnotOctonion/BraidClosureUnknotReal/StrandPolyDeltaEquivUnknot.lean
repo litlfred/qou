@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `BraidClosureUnknotReal`, step 2 of 4: `strandPoly_deltaEquiv_unknot`
 

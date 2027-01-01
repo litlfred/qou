@@ -174,7 +174,7 @@ def main() -> int:
     alpha_val = mpf("1") / _ALPHA_EM_INV
     predicted_val = (alpha_val * bra2_val / (8 * pi)) * (1 - h_val**2 * alpha_val)
 
-    print(f"  NUMERICAL VERIFICATION at q_0 = {float(q_val):.14f}:")
+    print(f"  NUMERICAL VERIFICATION at q_0 = {mp.nstr(q_val, 15)}:")
     print(f"    Π_1-loop(q_0, α_CODATA) = {mp.nstr(predicted_val, 16)}")
     print(f"    × 8π / α                = {mp.nstr(predicted_val * 8 * pi / alpha_val, 16)}")
     print(f"    [2]_q · (1 - h²·α)      = {mp.nstr(bra2_val * (1 - h_val**2 * alpha_val), 16)}")

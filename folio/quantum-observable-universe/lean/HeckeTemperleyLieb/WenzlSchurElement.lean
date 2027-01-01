@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.QPartitionCombinatorics
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 
 /-!
 # QOU.MathlibExt.WenzlSchurElement
@@ -37,6 +38,7 @@ open QOU.MathlibExt.QPartitionCombinatorics
 /-! ## Content of a partition cell -/
 
 /-- Per-cell content `c(i, j) = j − i` for cell `(i, j)`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- The **content sum** `n(λ) = Σ_x c(x)` for partition `λ`.
@@ -152,14 +154,16 @@ theorem wenzlNormalisation_ne_zero {n : ℕ} {Q X : ℝ}
 /-! ## Schur-element non-vanishing at the substrate regime
      (Wenzl-bridge stage 2, bean `qou-vndn`)
 
-Semisimplicity of $H_n(q)$ with Markov parameter $X$ is governed by the
-Schur elements of the symmetrizing trace: the algebra is semisimple iff
-every $s_{\lambda}$ is nonzero (Geck--Pfeiffer [geckpfeiffer2000] Thm 7.2.6).
-Here we prove — **sorry-free, on the concrete `schurElement` above** —
-that in the substrate regime $Q > 1$, $X \leq 0$ every Schur element is
-nonzero, carry the Geck--Pfeiffer criterion as a cited hypothesis class
-(`SchurElementCriterion`, no instance — the symmetrizing-trace theory
-is not in Mathlib), and compose: semisimplicity at every rank.
+Here we prove, on the concrete `schurElement` above, that in the substrate
+regime $Q > 1$, $X \leq 0$ every $s_{\lambda, X}(Q)$ is nonzero.
+
+Semisimplicity of $H_n(Q)$ is a statement about the Schur elements
+$c_\lambda$ of the symmetrizing trace $\tau(T_w) = \delta_{w,1}$, which do not
+involve $X$. The Geck--Pfeiffer criterion [geckpfeiffer2000] Thm 7.2.6 for
+them is proved over a commutative ring in
+`BraidKnotOctonion.SchurElementSemisimple`
+(`isSemisimpleRing_hecke_iff_schur`), and at $Q > 1$ the algebra is
+semisimple at every rank (`QOU.SchurWeyl.isSemisimpleRing_iwahoriHecke`).
 
 **Scope note (honest regime bound).**  Physical Markov specialisations
 use $X > 0$ (e.g. $X = Q^{-N}$), where the numerator factors
@@ -241,34 +245,6 @@ theorem schurElement_ne_zero {Q X : ℝ} (hQ : 1 < Q) (hX : X ≤ 0)
   · intro j hj
     exact one_sub_pow_ne_zero_of_one_lt hQ
       (hookLength_pos (List.mem_range.mp hj)).ne'
-
-/-- **Cited Geck--Pfeiffer criterion** (hypothesis class, not a theorem
-    of this development): if every Schur element at rank $n$ is
-    nonzero, the algebra is semisimple at rank $n$.  `semisimple n` is
-    an opaque per-rank `Prop`; **no instance is declared** — the
-    symmetrizing-trace theory is not in Mathlib, and a fabricated
-    instance would launder [geckpfeiffer2000] into a Lean proof.
-
-    Ref: [geckpfeiffer2000] Geck--Pfeiffer, Thm 7.2.6. -/
-class SchurElementCriterion (Q X : ℝ) (semisimple : ℕ → Prop) : Prop where
-  /-- Schur-element non-vanishing implies semisimplicity, carried as a
-      hypothesis. -/
-  semisimple_of_schur_ne_zero :
-    ∀ n : ℕ,
-      (∀ lam : Partition, lam.size = n → schurElement Q X lam ≠ 0) →
-      semisimple n
-
-/-- **Semisimplicity at every rank in the substrate regime (sorry-free
-    modulo the cited criterion).**  For $Q > 1$, $X \leq 0$: every rank
-    is semisimple, with the Schur-element leg *computed*, not assumed.
-    This is the Schur-theoretic discharge of the `WenzlCriterion`
-    hypothesis of `QOU.Information.PNeqNpEquivalence` — the two cited
-    classes state the same literature theorem from two equivalent
-    angles (parameter genericity vs. Schur-element non-vanishing). -/
-theorem semisimple_of_substrate {Q X : ℝ} {ss : ℕ → Prop}
-    [C : SchurElementCriterion Q X ss] (hQ : 1 < Q) (hX : X ≤ 0)
-    (n : ℕ) : ss n :=
-  C.semisimple_of_schur_ne_zero n fun lam _ => schurElement_ne_zero hQ hX lam
 
 /-! ## The Temperley–Lieb stratification at the physical parameter
      $X = Q^{-N}$ (companion to the $X \leq 0$ regime bound)
@@ -401,9 +377,8 @@ theorem schurElement_tl_ne_zero {Q : ℝ} (hQ : 1 < Q) {N : ℤ}
 /-- **The Temperley--Lieb stratification (sorry-free iff).**  At the
     physical Markov parameter $X = Q^{-N}$, $Q > 1$, the Schur element
     of $\lambda$ vanishes **iff** $\lambda$ contains a cell of content
-    $N$.  Combined with the cited `SchurElementCriterion`, this locates
-    the semisimplicity boundary exactly: the level-rank / TL quotient
-    is cut out by the content-$N$ hyperplane of the cell lattice. -/
+    $N$.  So the partitions that survive at $X = Q^{-N}$ are those that miss
+    the content-$N$ diagonal of the cell lattice. -/
 theorem schurElement_tl_eq_zero_iff {Q : ℝ} (hQ : 1 < Q) (N : ℤ)
     (lam : Partition) :
     schurElement Q (Q ^ (-N)) lam = 0 ↔ HasContentCell lam N := by

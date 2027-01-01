@@ -1,0 +1,11 @@
+{
+ "T_tetra_candidate": "(q**3 + q)/(q**4 + 1)",
+ "O_octa_candidate": "(q**4 + 1)/(q**4 + q**2)",
+ "bar_T_minus_T": "0",
+ "bar_O_minus_O": "(q**6 - q**4 + q**2 - 1)/(q**4 + q**2)",
+ "bar_O_over_O": "q**2",
+ "T_bar_invariant": true,
+ "O_bar_invariant": false,
+ "sixj_nonzero_checked": 181,
+ "sixj_matches": []
+}

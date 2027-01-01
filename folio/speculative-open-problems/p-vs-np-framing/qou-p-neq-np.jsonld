@@ -18,12 +18,13 @@
     "papers/speculative-open-problems/blocks/rem-pnp-hochschild-two-axis-split",
     "papers/speculative-open-problems/blocks/rem-pnp-toda-valiant-counting-barriers",
     "papers/speculative-open-problems/blocks/ident-pnp-cost-model-identification",
-    "papers/quantum-observable-universe/blocks/conj-wigner-axiom",
-    "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
-    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
+    "papers/meqou-geometry-and-mass/blocks/conj-wigner-axiom",
+    "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders",
+    "papers/meqou-geometry-and-mass/blocks/conj-qou-obstruction-reduction"
   ],
   "cites": [
     "references/jaeger1990",
+    "references/vertigan2005",
     "references/aharonov2009",
     "references/freedman2003",
     "references/cook1971"

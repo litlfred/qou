@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T14:42:14.586496+00:00",
-  "commitSha": "4485994fd3ec2f6b7fbc4bd8063d31fa51881860",
+  "computedAt": "2026-12-29T18:49:14.309531+00:00",
+  "commitSha": "2b6ad6a63b25a7e7c6c60471e6e96eaf07a1da44",
   "assertions": [
     {
       "name": "all_15_upstream_falsification_witnesses_verified",
@@ -38,7 +38,7 @@
     },
     {
       "name": "max_algebraic_residual_below_1e_18",
-      "computed": "4.8302033e-20",
+      "computed": "1.2934725e-21",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-18",
@@ -46,7 +46,7 @@
     },
     {
       "name": "max_flint_arb_ball_radius_below_1e_80",
-      "computed": "3.1700041e-101",
+      "computed": "4.0629630e-101",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 10,
   "computation": "qou-parameter-economy-and-falsification-ledger",
   "scriptFile": "qou_parameter_economy_and_falsification_probe.py",
   "scriptHash": "9c1f59828086",
-  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -100,14 +100,14 @@
     "output_dps": 85,
     "upstream_witnesses_verified": 15,
     "upstream_witnesses_total": 15,
-    "upstream_certified_assertions_total": 164,
-    "accuracy_headlines_count": 360,
+    "upstream_certified_assertions_total": 165,
+    "accuracy_headlines_count": 359,
     "upstream_witness_audit": [
       {
         "test": "01_hyperk_proton_decay",
         "witness_file": "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
         "allPassed": true,
-        "assertions_count": 20,
+        "assertions_count": 21,
         "script_hash_matches_and_hex40": true,
         "engine": "python-flint",
         "audit_ok": true
@@ -249,17 +249,17 @@
       "f11_golden_c5_sine_sq_bound": true
     },
     "top_12_falsification_margins": {
-      "01_proton_decay_1110_over_1101_ratio": "839.76219720358795212",
+      "01_proton_decay_1110_over_1101_ratio": "856.64234532317763621",
       "02_neutrino_sum_NO_meV": "47.634957122364667502",
       "03_starobinsky_r_N55": "0.0039669421487603305785",
       "03_chaotic_over_starobinsky_ratio_N55": "36.666666666666666667",
-      "04_moller_amplification_Q0": "20.949799056299182913",
+      "04_moller_amplification_Q0": "20.949866001053800221",
       "05_superheavy_z120_margin_hw": "0.12371130179761878755",
       "05_superheavy_gap126_over_gap114": "4.0606855945116965638",
-      "06_w_br_had_nc3": "0.67520940999438575160",
-      "06_w_br_had_nc1": "0.40932172249309347962",
-      "07_higgs_diphoton_yt_flip_boost": "2.4495092554513261252",
-      "08_zpole_Al_pred": "0.14690153249106039591",
+      "06_w_br_had_nc3": "0.67520940999414976145",
+      "06_w_br_had_nc1": "0.40932172249283330331",
+      "07_higgs_diphoton_yt_flip_boost": "2.4478633213543960981",
+      "08_zpole_Al_pred": "0.14688139648799252546",
       "09_n28_div2_ratio": "20.670039728169981415",
       "09_n28_dR_from_GR_BM_over_HS": "6.9081356903692161396",
       "09_n28_ricci_BM_over_HS": "4.0000000000000000000",
@@ -289,8 +289,8 @@
       ],
       "all_12_ok": false
     },
-    "max_algebraic_residual": "4.8302033e-20",
-    "max_flint_arb_radius": "3.1700041e-101",
+    "max_algebraic_residual": "1.2934725e-21",
+    "max_flint_arb_radius": "4.0629630e-101",
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
       "role": "experimental_comparison_target_only",

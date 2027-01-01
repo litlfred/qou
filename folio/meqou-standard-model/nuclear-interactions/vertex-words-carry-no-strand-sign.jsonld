@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-vertex-words-carry-no-strand-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vertex-words-carry-no-strand-sign",
+  "kind": "proposition",
+  "title": "Products of photon vertices have writhe zero, and no strand of the nucleon word is singled out by its signed crossing number",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-photon-vertex-class",
+    "papers/meqou-standard-model/blocks/def-borromean-baryon"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-vertex-words-carry-no-strand-sign"
+  ],
+  "tags": [
+    "photon",
+    "braid-word",
+    "writhe",
+    "linking-number",
+    "nucleon"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NucleonDownQuarkStrand.wordChar_gammaGamma",
+  "text": "vertex-words-carry-no-strand-sign.md",
+  "provenance": "authored"
+}

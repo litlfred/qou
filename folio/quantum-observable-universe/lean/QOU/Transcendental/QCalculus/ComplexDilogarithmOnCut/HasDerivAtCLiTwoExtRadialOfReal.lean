@@ -34,7 +34,7 @@ theorem hasDerivAt_cLiTwoExt_radial_ofReal {x : ℝ} (hx : 0 < x) {t : ℝ}
   have hint : IntervalIntegrable (liTwoKernel ((x : ℝ) : ℂ)) MeasureTheory.volume 0 t := by
     have h1 : IntervalIntegrable (liTwoKernel ((x : ℝ) : ℂ)) MeasureTheory.volume 0 1 := by
       have := intervalIntegrable_clog_one_sub_div_ofReal hx
-      simpa [liTwoKernel] using this
+      exact this
     exact h1.mono_set (by
       rw [Set.uIcc_of_le ht0.le, Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)]
       exact Set.Icc_subset_Icc le_rfl ht1)

@@ -1,4 +1,5 @@
 {
+  "scriptFile": "parity_neg_pullback_of_d_trace_probe.py",
   "description": "qou-hlxp: what the letter maps do to the convention-D Markov trace.",
   "results": {
     "2": {

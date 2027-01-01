@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/discrete-energy-circulation",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/discrete-energy-circulation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a9ffac5e880",
+          "ts": "cb46311c280b",
+          "lean": "428cd6a15c13",
+          "lean_statement": "3a77ec67a19c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:11:29.077Z",
+        "reviewed_sha": "d7ffc998db9ae81804b57264d5e79e16ba6c2061",
+        "evidence": "Second independent reader compared all four parts, hypotheses and signs with Complex2.discrete_energy_circulation, and the ordered sentence with energy_nonincreasing; match, proof correct and explanatory. First round failed on an energy-monotonicity sentence, since narrowed to <v, vdot> <= 0."
+      },
+      {
+        "field_hash": {
+          "md": "2a9ffac5e880",
+          "ts": "17a67c3be23e",
+          "lean": "68b831d33f79",
+          "lean_statement": "26e96ce7ab45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-equiv-reviewer-d1778431",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
+        "evidence": "For any finite cochain 2-complex C : Complex2 R V E F (d1 * d0 = 0) over [CommRing R] satisfying vdot = -B - C.d0 *ᵥ p - ν • (C.lap1 *ᵥ v), QOU.FluidDynamics.DEC.Complex2.discrete_energy_circulation_complete proves all four items of discrete-energy-circulation.md sorry-free: (1) Hodge orthogonality and vanishing pressure work under C.divg v = 0; (2) exact energy equality v ⬝ᵥ vdot = -ν * (C.vort v ⬝ᵥ C.vort v) plus v ⬝ᵥ vdot ≤ 0 over [LinearOrder R] [IsStrictOrderedRing R] for 0 ≤ ν; (3) harmonic circulation h ⬝ᵥ vdot = -(h ⬝ᵥ B); and (4) vanishing total circulation ∑ f, C.vort v f = 0 when C.d1ᵀ *ᵥ 1 = 0.",
+        "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
+      }
+    ]
+  }
+}

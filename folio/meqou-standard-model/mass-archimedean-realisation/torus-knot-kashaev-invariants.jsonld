@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-invariants",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:torus-knot-kashaev-invariants",
+  "kind": "theorem",
+  "title": "The Kashaev invariants of a torus knot and the volume conjecture for torus knots",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-torus-knot-coloured-jones",
+    "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-link-simplicial-volume-zero"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-torus-knot-kashaev-invariants"
+  ],
+  "cites": [
+    "references/kashaev-tirkkonen2014",
+    "references/dubois-kashaev2007"
+  ],
+  "tags": [
+    "volume-conjecture",
+    "kashaev",
+    "torus-knot",
+    "partial-theta",
+    "asymptotics",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.torus_knot_kashaev",
+  "text": "torus-knot-kashaev-invariants.md",
+  "provenance": "authored"
+}

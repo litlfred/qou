@@ -59,7 +59,7 @@ theorem genEnd_one_pow_apply (hkn : 1 + 1 ≤ μ.cells.card) (k : ℕ)
 theorem seminormalParam_axialDist_one (qi : K) (hqi : q * qi = 1)
     (hq2 : GenericParameter.GenericUnits q) (hn : 2 ≤ μ.cells.card) (T : StandardYoungTableau μ) :
     seminormalParam q (axialDist T 1) = eig q qi T := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := by
     rw [← mul_one (Ring.inverse q), ← hqi, ← mul_assoc, Ring.inverse_mul_cancel q hq, one_mul]
   have h4 : IsUnit (1 - q ^ 4) := by

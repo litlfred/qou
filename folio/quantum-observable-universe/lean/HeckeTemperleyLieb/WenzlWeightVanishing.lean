@@ -56,6 +56,7 @@ root of unity, which is exactly the genericity under which the Hecke algebra
 is semisimple and the weights are defined.
 -/
 import Mathlib.Combinatorics.Young.YoungDiagram
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -80,6 +81,7 @@ open Finset
 0-indexed, matching `YoungDiagram`). Contents in the first column are
 `0, −1, −2, …`, so a cell of content `−r` exists exactly when the diagram has
 more than `r` rows — the fact the whole file turns on. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def content (x : ℕ × ℕ) : ℤ := (x.2 : ℤ) - (x.1 : ℤ)
 
 /-- The **hook length** `h(i, j) = arm + leg + 1` of a cell of `μ`. Matches
@@ -298,7 +300,7 @@ theorem inv_two_bracket_not_wenzl_level_two {Q z : R}
   rcases mul_eq_zero.mp hfac with h12 | h3
   · rcases mul_eq_zero.mp h12 with h1 | h2
     · exact hQ0 h1
-    · exact hQ1 (sub_eq_zero.mp (pow_eq_zero h2))
+    · exact hQ1 (sub_eq_zero.mp (eq_zero_of_pow_eq_zero h2))
   · exact hQm1 h3
 
 end DomainForm

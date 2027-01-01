@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gonzalez-alonso-martin-camalich2014",
+  "type": "article-journal",
+  "title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+  "author": [
+    {
+      "family": "González-Alonso",
+      "given": "Martín"
+    },
+    {
+      "family": "Martin Camalich",
+      "given": "Jorge"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "112",
+  "page": "042501",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "number": "arXiv:1309.4434",
+  "URL": "https://arxiv.org/abs/1309.4434",
+  "DOI": "10.1103/PhysRevLett.112.042501",
+  "note": "ACCESS: ingested into library/arxiv-1309.4434v1/ on 2026-12-27 (arXiv non-exclusive licence). Cited for the CVC Ward identity g_S = (M_n − M_p)^QCD / (m_d − m_u).",
+  "issue": "4"
+}

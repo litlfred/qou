@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kashiwara-miwa-stern1995",
+  "type": "article-journal",
+  "title": "Decomposition of q-deformed Fock spaces",
+  "author": [
+    {
+      "family": "Kashiwara",
+      "given": "M."
+    },
+    {
+      "family": "Miwa",
+      "given": "T."
+    },
+    {
+      "family": "Stern",
+      "given": "E."
+    }
+  ],
+  "container-title": "Selecta Mathematica (New Series)",
+  "issued": {
+    "date-parts": [
+      [
+        1995,
+        12,
+        1
+      ]
+    ]
+  },
+  "volume": "1",
+  "page": "787",
+  "DOI": "10.1007/BF01587910",
+  "URL": "https://doi.org/10.1007/BF01587910",
+  "note": "verified 2026-12-27 on the Springer article page (title, authors, journal, volume, article 787, 1 Dec 1995, DOI) and arXiv q-alg/9508006."
+}

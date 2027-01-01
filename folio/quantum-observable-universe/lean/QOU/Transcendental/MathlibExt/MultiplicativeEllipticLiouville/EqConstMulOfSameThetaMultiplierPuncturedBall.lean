@@ -187,7 +187,7 @@ theorem eq_const_mul_of_same_theta_multiplier_puncturedBall
       apply continuousOn_const.mul
       apply ContinuousOn.inv₀ (continuousOn_id.sub continuousOn_const)
       intro z hz hsub
-      dsimp only [id] at hsub
+      (try simp only [Pi.sub_apply, id_eq] at hsub); (try dsimp only [id] at hsub)
       rw [sub_eq_zero.mp hsub, mem_sphere, dist_zero_right] at hz
       exact hρw hz.symm
     have hint_H : ∀ ρ : ℝ, 0 ≤ ρ → (ρ = r ∨ ρ = ‖p‖ * r) → CircleIntegrable H 0 ρ := by

@@ -268,7 +268,10 @@ def main() -> int:
             "rows (both trefoil chiralities); the refutation covers all of "
             "them.")
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic q=1+h cubic Taylor coefficients of classical knot Jones polynomials; never reads q0",
+    })
     print(f"  Witness: qbeta-rung2-hyp-c-kauffman-probe.witness.json")
     return 0
 

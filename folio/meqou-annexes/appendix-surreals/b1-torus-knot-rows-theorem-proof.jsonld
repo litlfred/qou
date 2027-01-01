@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-b1-torus-knot-rows-theorem",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:b1-torus-knot-rows-theorem",
+  "kind": "proof",
+  "title": "Proof of the period depths at the torus-knot rows",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-b1-torus-knot-rows-theorem",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-links-not-hyperbolic",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-link-simplicial-volume-zero",
+    "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-invariants"
+  ],
+  "cites": [
+    "references/dubois-kashaev2007"
+  ],
+  "leanVerified": true,
+  "text": "b1-torus-knot-rows-theorem-proof.md",
+  "provenance": "authored"
+}

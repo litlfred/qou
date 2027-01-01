@@ -1,0 +1,12 @@
+{
+ "N_A": "262.418168858606189555498881934",
+ "N_B": "262.418168858597733210736515506",
+ "cut_widths_sum": "1.8367E-40",
+ "relative_difference": "3.222469236E-14",
+ "first_dropped_term_abs": "8.457743358E-12",
+ "c_over_N": "0.0001665517625",
+ "window_1sigma_rel": "2.67e-7",
+ "P1_one_root_each_in_262_263": true,
+ "P2_rel_lt_1e-12": true,
+ "P3_at_least_4_orders_below_window": true
+}

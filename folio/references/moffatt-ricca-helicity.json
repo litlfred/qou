@@ -9,8 +9,8 @@
     "pages": 19,
     "sections": 19
   },
-  "type": "article",
-  "title": "Helicity and the Calugareanu invariant",
+  "type": "article-journal",
+  "title": "Helicity and the Călugăreanu invariant",
   "author": [
     {
       "family": "Moffatt",
@@ -21,5 +21,17 @@
       "given": "Renzo L."
     }
   ],
-  "note": "PDF library/procrsoclondona92/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/procrsoclondona92/ — registered from library intake; Bibliographic fields verified 2026-12-29 against the DOI record.",
+  "container-title": "Proceedings of the Royal Society of London. Series A: Mathematical and Physical Sciences",
+  "volume": "439",
+  "issue": "1906",
+  "page": "411-429",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.1992.0159"
 }

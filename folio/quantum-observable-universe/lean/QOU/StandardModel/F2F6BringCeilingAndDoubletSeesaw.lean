@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Algebraic Selection Analysis of Open Free Factors `F2` (`k_R = 14, k_{4C} = 7`) & `F6` (`(1,1,1,0)` vs `(1,1,0,1)`)
@@ -148,18 +149,6 @@ private lemma pow_le_pow_of_nonneg (a b : R) (ha : 0 ≤ a) (hab : a ≤ b) :
       _ ≤ b ^ n * b := mul_le_mul_of_nonneg_right ih hb
       _ = b ^ (n + 1) := by ring
 
-private lemma q_sub_qi_pos (q qi : R) (hq : q * qi = 1) (hq1 : 1 < q) : 0 < q - qi := by
-  have hqpos : 0 < q := by linarith
-  have hmul : q * (q - qi) = q ^ 2 - 1 := by
-    calc
-      q * (q - qi) = q ^ 2 - q * qi := by ring
-      _ = q ^ 2 - 1 := by rw [hq]
-  have hq2 : 0 < q ^ 2 - 1 := by nlinarith
-  by_contra hle
-  have hle' : q - qi ≤ 0 := not_lt.mp hle
-  have hmp : q * (q - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle'
-  linarith
-
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 private lemma bringDenom_succ_eq (q qi : R) (hq : q * qi = 1) (m : ℕ) :
     bringDenom q qi (m + 1) = 1 - (q ^ (m + 2) - q ^ m) := by
@@ -175,7 +164,7 @@ private lemma bringDenom_succ_eq (q qi : R) (hq : q * qi = 1) (m : ℕ) :
 private lemma bringDenom_strict_antitone (q qi : R) (hq : q * qi = 1) (hq1 : 1 < q) (n : ℕ) :
     bringDenom q qi (n + 1) < bringDenom q qi n := by
   have hqpos : 0 < q := by linarith
-  have hhpos : 0 < q - qi := q_sub_qi_pos q qi hq hq1
+  have hhpos : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hq hq1
   have hqn : 0 < q ^ n := pow_pos_of_pos q hqpos n
   unfold bringDenom
   have hdiff :

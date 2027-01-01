@@ -1,6 +1,6 @@
 {
   "schema": "https://litlfred.github.io/qou/schemas/witness/v1",
-  "computedAt": "2026-10-10T18:15:06.003547+00:00",
+  "computedAt": "2026-12-27T19:54:17.101995+00:00",
   "computation": {
     "script": "computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py"
   },
@@ -36,51 +36,51 @@
       ],
       "pe": 3
     },
-    "B_relax_bottom": "3.08251683268933314115295424591",
-    "B_certified_per_program": "3.08251683269811053498506892148",
+    "B_relax_bottom": "3.08251683268933314115295476289",
+    "B_certified_per_program": "3.08251683269811053498507626271",
     "B_certified_at": {
       "pe": 4,
       "T": 12
     },
-    "B_certified_all_T": "3.37712160481715115067162838122",
-    "B_certified_all_T_integer_box": "3.37604722643986568255885118223",
+    "B_certified_all_T": "3.37712160481715115067164456294",
+    "B_certified_all_T_integer_box": "3.37604722643986568255886684697",
     "B_certified_all_T_integer_box_at_pe": 8,
     "cut_G1_free_real_box": 48,
     "checkpoint": [
       {
         "stage": "R1",
         "restored": true,
-        "key": "035515cefb314b5aeddb3116e8fd26ed6903f3714bb3c00ad22756d338a63735",
-        "computed_at": "2026-10-10T14:55:37+00:00"
+        "key": "6b820d745a4cc49e3015534ce6229c06bea45bf50138684b139ab5c43ddbdffc",
+        "computed_at": "2026-12-27T17:10:43+00:00"
       },
       {
         "stage": "R2",
         "restored": true,
-        "key": "f16def29c4a3bbf263a8c82ffbacc9f4628113adceb08140c9384271d291d7c5",
-        "computed_at": "2026-10-10T14:55:55+00:00"
+        "key": "82085c48a39df4b54ea51f5d0801c308c1fe4f85b90a2d537c6b4590cf96bfbf",
+        "computed_at": "2026-12-27T17:10:52+00:00"
       },
       {
         "stage": "R3",
         "restored": true,
-        "key": "27e38b95e9377dd2056458ec473bc047c474a8a49d409f7765f35d59402abf53",
-        "computed_at": "2026-10-10T14:55:56+00:00"
+        "key": "8336b6ee80ea4a128421af9c52dd26a373d982cc9c931a3cacb2938d96057c39",
+        "computed_at": "2026-12-27T17:10:52+00:00"
       },
       {
         "stage": "R4",
         "restored": true,
-        "key": "ccbcc33390adc64404b2b05d7abca89317f55e1913a9dd0e949e26989e2a6c5d",
-        "computed_at": "2026-10-10T15:58:34+00:00"
+        "key": "f048157ea1f3a5bb21899d7cdb951789d3c03f0a16b7eaba099c55648d29edaa",
+        "computed_at": "2026-12-27T18:20:02+00:00"
       },
       {
         "stage": "R5",
         "restored": false,
-        "key": "d040b16ef4b0971487146fe7944ce8f683306d5c919d1d60c1d977a7773cabce",
-        "seconds": 1258,
+        "key": "9d28c541371a7d75dc7bb5ebc8dc225cbf6eb6e6c3dbb003dced2486c6545d2a",
+        "seconds": 1035,
         "not_checkpointed": []
       }
     ],
-    "B_bot": "3.37604722643986568255885118223",
-    "B_tangent_bottom_T_free": "14.1872617951729972293518310906",
+    "B_bot": "3.37604722643986568255886684697",
+    "B_tangent_bottom_T_free": "14.1872617951729972293518337789",
     "B_tangent_by_pe": {
       "0": "11.537178778853194795",
       "1": "13.705883573670009714",
@@ -92,8 +92,8 @@
       "7": "14.187261795172997229",
       "8": "14.187261795172997229"
     },
-    "lam_star": "0.0104340720319519512315906291515",
-    "lam_max_concavity_limit": "0.0521703601597597561579531457573",
+    "lam_star": "0.0104340720319519512315906279398",
+    "lam_max_concavity_limit": "0.0521703601597597561579531401028",
     "tangent_sum_by_lam": {
       "0.0": "14.187261795172997229",
       "0.010434072": "17.279662405261873701",
@@ -141,13 +141,13 @@
       "7": "0.179845111452",
       "8": "0.278763631582"
     },
-    "certificate_slack": "8.7773938321146869686e-12",
+    "certificate_slack": "8.7773938321215094934e-12",
     "worst_kkt_residual": "9.82555051347e-14",
     "monotonicity_violations_in_T": [],
     "_ascent_note": "the certificate is valid at ANY w, so a badly converged ascent point gives a SOUND but useless bound and nothing else reports it.  Two guards: the KKT residual above, and the invariant that sup is non-decreasing in T (padding the length-(T-1) optimum with a zero is feasible at length T and has the same value, since Gamma is T-free).  The second caught a cold-start ascent returning 1.8466 at T = 6 against 2.0310 at T = 5 at pe = 2.",
     "ratio_to_enumerated": "1.5631278415886739457",
     "ratio_tangent_to_enumerated": "6.5687777511714354353",
-    "B_top_certified_7349": "2.25373556700090488296611002132",
+    "B_top_certified_7349": "2.25373556700090488296611245116",
     "gamma_max": "1.4189571916251339953",
     "pe0_rigorous": 66,
     "_note": "B_certified / B_bot are the RIGOROUS numbers; B_relax is the coordinate-ascent value, a LOWER bound on the sup rather than an upper one.  B_tangent is the T-free per-row cap sum -- valid, and the loose bound the certificate exists to replace."
@@ -155,18 +155,18 @@
   "certificate_R4": {
     "form": "G concave => G(u) <= G(w) + grad G(w).(u - w); the per-row tangent confines each u_j to [lo_j, U_j] for any u reaching the incumbent, and the linear term is maximised over that box",
     "gradient": "analytic (gx, Rg, Wg in closed form), NOT a finite difference",
-    "incumbent": "3.08251683268933314115295424591",
+    "incumbent": "3.08251683268933314115295476289",
     "incumbent_provenance": "the coordinate-ascent value, which is ACHIEVED at a feasible point and so is a valid lower bound on the sup; a larger incumbent narrows the box and tightens the bound, a smaller one only loosens it -- neither can invalidate it",
-    "slack": "8.7773938321146869686e-12",
-    "slack_if_boundary_rows_mischarged": "9.43994902761e-12",
+    "slack": "8.7773938321215094934e-12",
+    "slack_if_boundary_rows_mischarged": "9.43994902762e-12",
     "rows": [
       {
         "row": 0,
-        "grad": "7.09566662846e-14",
+        "grad": "7.09566662847e-14",
         "lo": "0.0",
         "U": "13.3293914741",
         "w": "0.378698721904",
-        "term": "9.18937983775e-13"
+        "term": "9.18937983776e-13"
       },
       {
         "row": 1,
@@ -194,7 +194,7 @@
       },
       {
         "row": 4,
-        "grad": "6.37945784893e-14",
+        "grad": "6.37945784894e-14",
         "lo": "0.0",
         "U": "28.1870583498",
         "w": "2.25660752819",
@@ -210,15 +210,15 @@
       },
       {
         "row": 6,
-        "grad": "4.19014469259e-14",
+        "grad": "4.1901446926e-14",
         "lo": "0.0",
         "U": "17.2699899172",
         "w": "1.53754760368",
-        "term": "6.59212096615e-13"
+        "term": "6.59212096616e-13"
       },
       {
         "row": 7,
-        "grad": "3.96791986893e-14",
+        "grad": "3.96791986894e-14",
         "lo": "0.0",
         "U": "16.1823673286",
         "w": "1.2448287956",
@@ -234,7 +234,7 @@
       },
       {
         "row": 9,
-        "grad": "1.38745862873e-14",
+        "grad": "1.38745862874e-14",
         "lo": "0.0",
         "U": "15.2170782708",
         "w": "0.758804576955",
@@ -242,19 +242,19 @@
       },
       {
         "row": 10,
-        "grad": "5.36326158177e-15",
+        "grad": "5.3632615818e-15",
         "lo": "0.0",
         "U": "14.9930980085",
         "w": "0.547320815509",
-        "term": "7.74764818379e-14"
+        "term": "7.74764818383e-14"
       },
       {
         "row": 11,
-        "grad": "1.60974643862e-16",
+        "grad": "1.60974643845e-16",
         "lo": "0.0",
         "U": "14.8509748465",
         "w": "0.333320904632",
-        "term": "2.336974173e-15"
+        "term": "2.33697417276e-15"
       }
     ],
     "_trap": "at the optimum the constrained rows sit ON the lower boundary with strictly negative gradients (correct KKT).  Charging them |g_j|(U_j - lo_j) instead of g_j(lo_j - w_j) destroys the result; the figure is recomputed every run."
@@ -262,7 +262,7 @@
   "all_T_certificate_R5": {
     "pe_of_best": 8,
     "rows_carried": 32,
-    "bound": "3.37712160481715115067162838122",
+    "bound": "3.37712160481715115067164456294",
     "padded_rows_total_charge": "0.100062827467815",
     "tail_beyond_carried_rows": "0.0",
     "tail_mode": "exactly zero (g <= 0, lo = w = 0, Gamma monotone)",
@@ -408,7 +408,7 @@
         "0.8696292315"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "-3.80160853675e-15",
+      "slack": "-3.80160853678e-15",
       "excluded_by_row_box": false
     },
     {
@@ -435,7 +435,7 @@
         "0.6230561153"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "7.59480013943e-13",
+      "slack": "7.59480013946e-13",
       "excluded_by_row_box": false
     },
     {
@@ -466,7 +466,7 @@
         "0.4352186062"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "2.34535048226e-12",
+      "slack": "2.34535048227e-12",
       "excluded_by_row_box": false
     },
     {
@@ -501,7 +501,7 @@
         "0.2978182146"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "5.50491021925e-12",
+      "slack": "5.50491021926e-12",
       "excluded_by_row_box": false
     },
     {
@@ -540,7 +540,7 @@
         "0.2007541626"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "5.65095046307e-12",
+      "slack": "5.65095046308e-12",
       "excluded_by_row_box": false
     },
     {
@@ -631,7 +631,7 @@
         "1.012237117"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "1.45657588687e-13",
+      "slack": "1.45657588691e-13",
       "excluded_by_row_box": false
     },
     {
@@ -711,7 +711,7 @@
         "0.4139169366"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "5.23241645571e-12",
+      "slack": "5.23241645572e-12",
       "excluded_by_row_box": false
     },
     {
@@ -771,7 +771,7 @@
         "0.2312816669"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.38079969204e-12",
+      "slack": "8.38079969205e-12",
       "excluded_by_row_box": false
     },
     {
@@ -870,7 +870,7 @@
         "0.9109582621"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "1.46716467008e-12",
+      "slack": "1.46716467009e-12",
       "excluded_by_row_box": false
     },
     {
@@ -886,7 +886,7 @@
         "0.7691066419"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "2.192102874e-12",
+      "slack": "2.19210287401e-12",
       "excluded_by_row_box": false
     },
     {
@@ -903,7 +903,7 @@
         "0.6462909257"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "3.79533470724e-12",
+      "slack": "3.79533470725e-12",
       "excluded_by_row_box": false
     },
     {
@@ -921,7 +921,7 @@
         "0.5403104345"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.2800394581e-12",
+      "slack": "4.28003945811e-12",
       "excluded_by_row_box": false
     },
     {
@@ -960,7 +960,7 @@
         "0.3722506746"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.40575021695e-12",
+      "slack": "6.40575021696e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1026,7 +1026,7 @@
         "0.2068785194"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.10995244275e-12",
+      "slack": "8.10995244276e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1080,7 +1080,7 @@
         "1.107024555"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "1.26040678399e-12",
+      "slack": "1.260406784e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1191,7 +1191,7 @@
         "0.3917549088"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.22946687383e-12",
+      "slack": "8.22946687384e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1213,7 +1213,7 @@
         "0.3235863369"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "9.27832918436e-12",
+      "slack": "9.27832918437e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1236,13 +1236,13 @@
         "0.2662895738"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.71052136807e-12",
+      "slack": "8.71052136808e-12",
       "excluded_by_row_box": false
     },
     {
       "pe": 4,
       "T": 1,
-      "sup": "-1.392234003071224935881e-23",
+      "sup": "-1.381894245414312089945e-23",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22"
@@ -1254,7 +1254,7 @@
     {
       "pe": 4,
       "T": 2,
-      "sup": "0.0006081488081735872630484",
+      "sup": "0.0006081488081735872630477",
       "kkt_residual": "2.7184707e-15",
       "argmax": [
         "1.0e-22",
@@ -1267,7 +1267,7 @@
     {
       "pe": 4,
       "T": 3,
-      "sup": "0.02053031834279984193613",
+      "sup": "0.02053031834279984193612",
       "kkt_residual": "1.4899757e-14",
       "argmax": [
         "1.0e-22",
@@ -1323,7 +1323,7 @@
         "0.9608903229"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "2.7799087733e-12",
+      "slack": "2.77990877331e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1341,7 +1341,7 @@
         "0.8184521526"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "3.74747585023e-12",
+      "slack": "3.74747585024e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1380,7 +1380,7 @@
         "0.5813454729"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.2939801744e-12",
+      "slack": "8.29398017441e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1423,7 +1423,7 @@
         "0.4031548969"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.9267494518e-12",
+      "slack": "8.92674945181e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1446,13 +1446,13 @@
         "0.3333209046"
       ],
       "certified_bound": "3.082516832698110534985",
-      "slack": "8.77739383211e-12",
+      "slack": "8.77739383212e-12",
       "excluded_by_row_box": false
     },
     {
       "pe": 5,
       "T": 1,
-      "sup": "-3.076706180995016507066e-23",
+      "sup": "-3.087045938651929353001e-23",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22"
@@ -1464,7 +1464,7 @@
     {
       "pe": 5,
       "T": 2,
-      "sup": "-4.437920911095502905139e-23",
+      "sup": "-4.448260668752415751075e-23",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -1477,7 +1477,7 @@
     {
       "pe": 5,
       "T": 3,
-      "sup": "0.0006081488081735872630177",
+      "sup": "0.0006081488081735872630172",
       "kkt_residual": "2.7184707e-15",
       "argmax": [
         "1.0e-22",
@@ -1551,7 +1551,7 @@
         "0.9656724516"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.43047365357e-12",
+      "slack": "4.43047365358e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1570,7 +1570,7 @@
         "0.8247113268"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.88676313014e-12",
+      "slack": "4.88676313015e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1590,7 +1590,7 @@
         "0.6987032647"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.46581615211e-12",
+      "slack": "6.46581615212e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1611,7 +1611,7 @@
         "0.5876998687"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.68936724892e-12",
+      "slack": "6.68936724893e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1633,7 +1633,7 @@
         "0.491201468"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.30922986213e-12",
+      "slack": "8.30922986214e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1656,7 +1656,7 @@
         "0.4082857533"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "8.57733910218e-12",
+      "slack": "8.57733910219e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1674,7 +1674,7 @@
     {
       "pe": 6,
       "T": 2,
-      "sup": "-7.672448417403219050341e-23",
+      "sup": "-7.703467690373957588149e-23",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -1687,7 +1687,7 @@
     {
       "pe": 6,
       "T": 3,
-      "sup": "-9.056927602231759351771e-23",
+      "sup": "-9.051757723403302928803e-23",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -1701,7 +1701,7 @@
     {
       "pe": 6,
       "T": 4,
-      "sup": "0.0006081488081735872629721",
+      "sup": "0.0006081488081735872629717",
       "kkt_residual": "2.7184708e-15",
       "argmax": [
         "1.0e-22",
@@ -1780,7 +1780,7 @@
         "0.9656724516"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.43047365508e-12",
+      "slack": "4.43047365509e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1821,7 +1821,7 @@
         "0.6987032647"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.46581615348e-12",
+      "slack": "6.46581615349e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1843,7 +1843,7 @@
         "0.5876998687"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.68936725025e-12",
+      "slack": "6.68936725026e-12",
       "excluded_by_row_box": false
     },
     {
@@ -1866,13 +1866,13 @@
         "0.4913095703"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "7.90852512827e-12",
+      "slack": "7.90852512828e-12",
       "excluded_by_row_box": false
     },
     {
       "pe": 7,
       "T": 1,
-      "sup": "-5.990701199938434428255e-23",
+      "sup": "-5.980361442281521582319e-23",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22"
@@ -1884,7 +1884,7 @@
     {
       "pe": 7,
       "T": 2,
-      "sup": "-1.053991452689052916482e-22",
+      "sup": "-1.055025428454744201076e-22",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -1897,7 +1897,7 @@
     {
       "pe": 7,
       "T": 3,
-      "sup": "-1.370192370855507665086e-22",
+      "sup": "-1.372260322386890234273e-22",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -1911,7 +1911,7 @@
     {
       "pe": 7,
       "T": 4,
-      "sup": "-1.506572337806979126041e-22",
+      "sup": "-1.505538362041287841448e-22",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -1926,7 +1926,7 @@
     {
       "pe": 7,
       "T": 5,
-      "sup": "0.0006081488081735872629121",
+      "sup": "0.0006081488081735872629116",
       "kkt_residual": "2.7184708e-15",
       "argmax": [
         "1.0e-22",
@@ -1990,7 +1990,7 @@
         "1.120971487"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "2.11483317165e-12",
+      "slack": "2.11483317166e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2010,7 +2010,7 @@
         "0.9656724516"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.43047365567e-12",
+      "slack": "4.43047365568e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2031,7 +2031,7 @@
         "0.8247113268"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.88676313213e-12",
+      "slack": "4.88676313214e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2053,7 +2053,7 @@
         "0.6987032647"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.46581615405e-12",
+      "slack": "6.46581615406e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2076,7 +2076,7 @@
         "0.5876998687"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.68936725081e-12",
+      "slack": "6.68936725082e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2094,7 +2094,7 @@
     {
       "pe": 8,
       "T": 2,
-      "sup": "-1.326262402918105943619e-22",
+      "sup": "-1.328330354449488512807e-22",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -2107,7 +2107,7 @@
     {
       "pe": 8,
       "T": 3,
-      "sup": "-1.789197047797422872876e-22",
+      "sup": "-1.788680059914577230579e-22",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -2121,7 +2121,7 @@
     {
       "pe": 8,
       "T": 4,
-      "sup": "-2.102296038666803767699e-22",
+      "sup": "-2.102813026549649409996e-22",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -2136,7 +2136,7 @@
     {
       "pe": 8,
       "T": 5,
-      "sup": "-2.238417511676852407506e-22",
+      "sup": "-2.236091066204047017171e-22",
       "kkt_residual": "0.0",
       "argmax": [
         "1.0e-22",
@@ -2152,7 +2152,7 @@
     {
       "pe": 8,
       "T": 6,
-      "sup": "0.000608148808173587262839",
+      "sup": "0.0006081488081735872628387",
       "kkt_residual": "2.7184708e-15",
       "argmax": [
         "1.0e-22",
@@ -2220,7 +2220,7 @@
         "1.120971487"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "2.11483317199e-12",
+      "slack": "2.114833172e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2241,7 +2241,7 @@
         "0.9656724516"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.43047365604e-12",
+      "slack": "4.43047365605e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2263,7 +2263,7 @@
         "0.8247113268"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "4.88676313249e-12",
+      "slack": "4.8867631325e-12",
       "excluded_by_row_box": false
     },
     {
@@ -2286,7 +2286,7 @@
         "0.6987032647"
       ],
       "certified_bound": "3.082516832689333141153",
-      "slack": "6.46581615441e-12",
+      "slack": "6.46581615442e-12",
       "excluded_by_row_box": false
     }
   ],
@@ -2298,7 +2298,7 @@
       ],
       "integer": "0.5819531864438767969772",
       "real": "0.5819531864438767969772",
-      "diff": "4.3944e-25"
+      "diff": "1.68021e-25"
     },
     {
       "pe": 0,
@@ -2308,7 +2308,7 @@
       ],
       "integer": "0.8537519976966274094505",
       "real": "0.8537519976966274094505",
-      "diff": "4.52364e-25"
+      "diff": "3.10193e-25"
     },
     {
       "pe": 0,
@@ -2318,7 +2318,7 @@
       ],
       "integer": "0.5441104394286188219352",
       "real": "0.5441104394286188219352",
-      "diff": "1.42172e-25"
+      "diff": "6.46235e-26"
     },
     {
       "pe": 0,
@@ -2329,7 +2329,7 @@
       ],
       "integer": "0.9906553487543495459703",
       "real": "0.9906553487543495459703",
-      "diff": "4.78214e-25"
+      "diff": "2.71419e-25"
     },
     {
       "pe": 0,
@@ -2340,7 +2340,7 @@
       ],
       "integer": "0.7952390530914939492695",
       "real": "0.7952390530914939492695",
-      "diff": "3.87741e-26"
+      "diff": "1.29247e-25"
     },
     {
       "pe": 0,
@@ -2351,7 +2351,7 @@
       ],
       "integer": "0.4850846779003677647657",
       "real": "0.4850846779003677647657",
-      "diff": "8.65955e-25"
+      "diff": "4.3944e-25"
     },
     {
       "pe": 0,
@@ -2362,7 +2362,7 @@
       ],
       "integer": "0.5737541116210403472835",
       "real": "0.5737541116210403472835",
-      "diff": "3.36042e-25"
+      "diff": "2.58494e-26"
     },
     {
       "pe": 0,
@@ -2373,7 +2373,7 @@
       ],
       "integer": "-0.2675229975310286131012",
       "real": "-0.2675229975310286131012",
-      "diff": "3.61892e-25"
+      "diff": "1.80946e-25"
     },
     {
       "pe": 0,
@@ -2385,7 +2385,7 @@
       ],
       "integer": "1.054857027020087153461",
       "real": "1.054857027020087153461",
-      "diff": "5.94536e-25"
+      "diff": "3.10193e-25"
     },
     {
       "pe": 0,
@@ -2397,7 +2397,7 @@
       ],
       "integer": "0.8968240599918763629896",
       "real": "0.8968240599918763629896",
-      "diff": "2.58494e-26"
+      "diff": "7.75482e-26"
     },
     {
       "pe": 0,
@@ -2409,7 +2409,7 @@
       ],
       "integer": "0.6635116187712583630707",
       "real": "0.6635116187712583630707",
-      "diff": "8.65955e-25"
+      "diff": "4.00666e-25"
     },
     {
       "pe": 0,
@@ -2421,7 +2421,7 @@
       ],
       "integer": "0.7895643811265757518182",
       "real": "0.7895643811265757518182",
-      "diff": "2.84343e-25"
+      "diff": "2.58494e-26"
     },
     {
       "pe": 1,
@@ -2431,7 +2431,7 @@
       ],
       "integer": "0.8665517327505225731843",
       "real": "0.8665517327505225731843",
-      "diff": "1.29247e-26"
+      "diff": "1.68021e-25"
     },
     {
       "pe": 1,
@@ -2442,7 +2442,7 @@
       ],
       "integer": "1.252575806608426176472",
       "real": "1.252575806608426176472",
-      "diff": "0.0"
+      "diff": "1.55096e-25"
     },
     {
       "pe": 1,
@@ -2453,7 +2453,7 @@
       ],
       "integer": "1.227019977723945768175",
       "real": "1.227019977723945768175",
-      "diff": "2.84343e-25"
+      "diff": "1.29247e-25"
     },
     {
       "pe": 1,
@@ -2464,7 +2464,7 @@
       ],
       "integer": "0.6958972437630029922945",
       "real": "0.6958972437630029922945",
-      "diff": "2.1972e-25"
+      "diff": "3.23117e-25"
     },
     {
       "pe": 1,
@@ -2476,7 +2476,7 @@
       ],
       "integer": "1.426862486300793119222",
       "real": "1.426862486300793119222",
-      "diff": "1.29247e-25"
+      "diff": "1.80946e-25"
     },
     {
       "pe": 1,
@@ -2488,7 +2488,7 @@
       ],
       "integer": "1.515531920021465701739",
       "real": "1.515531920021465701739",
-      "diff": "1.03398e-25"
+      "diff": "2.58494e-26"
     },
     {
       "pe": 1,
@@ -2500,7 +2500,7 @@
       ],
       "integer": "1.045442838451467643594",
       "real": "1.045442838451467643594",
-      "diff": "4.1359e-25"
+      "diff": "4.3944e-25"
     },
     {
       "pe": 1,
@@ -2512,7 +2512,7 @@
       ],
       "integer": "0.9823254678377560557526",
       "real": "0.9823254678377560557526",
-      "diff": "1.29247e-26"
+      "diff": "1.16322e-25"
     },
     {
       "pe": 1,
@@ -2524,7 +2524,7 @@
       ],
       "integer": "1.355080630941956817489",
       "real": "1.355080630941956817489",
-      "diff": "2.58494e-25"
+      "diff": "0.0"
     },
     {
       "pe": 1,
@@ -2536,7 +2536,7 @@
       ],
       "integer": "0.9992168119771117501584",
       "real": "0.9992168119771117501584",
-      "diff": "2.58494e-25"
+      "diff": "3.87741e-25"
     },
     {
       "pe": 1,
@@ -2548,7 +2548,7 @@
       ],
       "integer": "0.6280287843950408479189",
       "real": "0.6280287843950408479189",
-      "diff": "4.78214e-25"
+      "diff": "9.04729e-26"
     },
     {
       "pe": 1,
@@ -2560,7 +2560,7 @@
       ],
       "integer": "0.5562506948137239598069",
       "real": "0.5562506948137239598069",
-      "diff": "1.16322e-25"
+      "diff": "3.23117e-25"
     },
     {
       "pe": 2,
@@ -2583,7 +2583,7 @@
       ],
       "integer": "1.376726829613082482049",
       "real": "1.376726829613082482049",
-      "diff": "5.16988e-26"
+      "diff": "1.29247e-25"
     },
     {
       "pe": 2,
@@ -2595,7 +2595,7 @@
       ],
       "integer": "1.465396263333755064567",
       "real": "1.465396263333755064567",
-      "diff": "3.10193e-25"
+      "diff": "2.58494e-26"
     },
     {
       "pe": 2,
@@ -2607,7 +2607,7 @@
       ],
       "integer": "1.218359258756340467905",
       "real": "1.218359258756340467905",
-      "diff": "4.1359e-25"
+      "diff": "1.29247e-25"
     },
     {
       "pe": 2,
@@ -2619,7 +2619,7 @@
       ],
       "integer": "0.5041071472633196620685",
       "real": "0.5041071472633196620685",
-      "diff": "1.16322e-25"
+      "diff": "1.9387e-25"
     },
     {
       "pe": 2,
@@ -2632,7 +2632,7 @@
       ],
       "integer": "1.575823968073848565493",
       "real": "1.575823968073848565493",
-      "diff": "5.16988e-26"
+      "diff": "1.03398e-25"
     },
     {
       "pe": 2,
@@ -2645,7 +2645,7 @@
       ],
       "integer": "1.778718664399674138826",
       "real": "1.778718664399674138826",
-      "diff": "2.58494e-25"
+      "diff": "7.75482e-26"
     },
     {
       "pe": 2,
@@ -2658,7 +2658,7 @@
       ],
       "integer": "1.592715312213204259899",
       "real": "1.592715312213204259899",
-      "diff": "4.65289e-25"
+      "diff": "2.06795e-25"
     },
     {
       "pe": 2,
@@ -2671,7 +2671,7 @@
       ],
       "integer": "0.9158465293548282602925",
       "real": "0.9158465293548282602925",
-      "diff": "2.06795e-25"
+      "diff": "3.10193e-25"
     },
     {
       "pe": 2,
@@ -2684,7 +2684,7 @@
       ],
       "integer": "1.168670278245456308254",
       "real": "1.168670278245456308254",
-      "diff": "2.58494e-25"
+      "diff": "7.75482e-26"
     },
     {
       "pe": 2,
@@ -2697,7 +2697,7 @@
       ],
       "integer": "1.655650703954810060805",
       "real": "1.655650703954810060805",
-      "diff": "5.16988e-25"
+      "diff": "1.03398e-25"
     },
     {
       "pe": 2,
@@ -2710,7 +2710,7 @@
       ],
       "integer": "1.583872614373493172693",
       "real": "1.583872614373493172693",
-      "diff": "6.72084e-25"
+      "diff": "2.06795e-25"
     },
     {
       "pe": 3,
@@ -2722,7 +2722,7 @@
       ],
       "integer": "0.8096570964458677189119",
       "real": "0.8096570964458677189119",
-      "diff": "3.61892e-25"
+      "diff": "1.16322e-25"
     },
     {
       "pe": 3,
@@ -2735,7 +2735,7 @@
       ],
       "integer": "1.294098151329360846165",
       "real": "1.294098151329360846165",
-      "diff": "1.55096e-25"
+      "diff": "5.16988e-26"
     },
     {
       "pe": 3,
@@ -2748,7 +2748,7 @@
       ],
       "integer": "1.443801237440978146419",
       "real": "1.443801237440978146419",
-      "diff": "2.58494e-25"
+      "diff": "5.16988e-26"
     },
     {
       "pe": 3,
@@ -2761,7 +2761,7 @@
       ],
       "integer": "1.310989495468716540571",
       "real": "1.310989495468716540571",
-      "diff": "4.3944e-25"
+      "diff": "1.29247e-25"
     },
     {
       "pe": 3,
@@ -2774,7 +2774,7 @@
       ],
       "integer": "0.880823113359223913953",
       "real": "0.880823113359223913953",
-      "diff": "6.97934e-25"
+      "diff": "3.10193e-25"
     },
     {
       "pe": 3,
@@ -2786,8 +2786,8 @@
         2
       ],
       "integer": "0.006123478564213637486713",
-      "real": "0.006123478564213637486712",
-      "diff": "6.23011e-26"
+      "real": "0.006123478564213637486713",
+      "diff": "9.27953e-26"
     },
     {
       "pe": 4,
@@ -2800,7 +2800,7 @@
       ],
       "integer": "0.529197566225511806168",
       "real": "0.529197566225511806168",
-      "diff": "3.74816e-25"
+      "diff": "3.87741e-26"
     }
   ],
   "open_gaps": {
@@ -2812,7 +2812,7 @@
     {
       "name": "R1 the extended objective restricts to the integer one",
       "ok": true,
-      "detail": "over 43 (pe, block) pairs the real-u objective agrees with the committed `delta_excess` to 8.66e-25 \u2014 scale-1e-40 integers against mp.dps = 25 reals.  This is the check that makes the relaxation a relaxation of the RIGHT problem: the one-body term `fi(beta) - fi(b0)` is a partial sum with no canonical real extension, and the obvious integral extension is concave but NOT exact at integers.  `R(b0) - R(b0+u)` with `R(x) = sum_{j>=1} eps(x+j)` is both, because the constant `sum_m eps(m)` cancels"
+      "detail": "over 43 (pe, block) pairs the real-u objective agrees with the committed `delta_excess` to 4.394e-25 \u2014 scale-1e-40 integers against mp.dps = 25 reals.  This is the check that makes the relaxation a relaxation of the RIGHT problem: the one-body term `fi(beta) - fi(b0)` is a partial sum with no canonical real extension, and the obvious integral extension is concave but NOT exact at integers.  `R(b0) - R(b0+u)` with `R(x) = sum_{j>=1} eps(x+j)` is both, because the constant `sum_m eps(m)` cancels"
     },
     {
       "name": "R2 the bottom-edge value is concave in u \u2014 measured, not assumed",
@@ -2822,7 +2822,7 @@
     {
       "name": "R3 the closed-form tails, the analytic gradient and the T-independence of Gamma hold",
       "ok": true,
-      "detail": "the resummed `R` and `W` agree with direct sums to 6.204e-25 and their derivative forms to 5.17e-25; the analytic gradient agrees with a central difference to 4.2e-16.  The direction of that last test matters: the CERTIFICATE uses the analytic form, because the supergradient inequality is about the true gradient and a difference quotient would make it a statement about the step size \u2014 the finite difference is here only to catch an algebra slip.  And `Gamma_j` agrees to 1.677e-23 across block lengths 3, 7 and 11, which is the fact the all-T certificate rests on: the block rows above `j` and the undisplaced tail above the block are one sum split at an arbitrary place"
+      "detail": "the resummed `R` and `W` agree with direct sums to 7.238e-25 and their derivative forms to 5.17e-25; the analytic gradient agrees with a central difference to 4.588e-16.  The direction of that last test matters: the CERTIFICATE uses the analytic form, because the supergradient inequality is about the true gradient and a difference quotient would make it a statement about the step size \u2014 the finite difference is here only to catch an algebra slip.  And `Gamma_j` agrees to 1.671e-23 across block lengths 3, 7 and 11, which is the fact the all-T certificate rests on: the block rows above `j` and the undisplaced tail above the block are one sum split at an arbitrary place"
     },
     {
       "name": "R4 the plain u >= 0 relaxation is valid and CONVERGED \u2014 and measurably not tight",
@@ -2845,5 +2845,8 @@
       "detail": "the G1-free cut is 48, too wide to enumerate.  B_bot = 3.37604722644 is not tight enough to replace G1 yet"
     }
   ],
-  "verdict": "Carries #7349's concave-relaxation + supergradient-certificate route across to the bottom edge, over a frame that is two glued environments with an extra linear cost and a second unbounded dimension.  The payoff is not a proof of G1 but its elimination: with both edges certified separately the join's finite window follows without the Xbot <= Xblock assumption at all."
+  "verdict": "Carries #7349's concave-relaxation + supergradient-certificate route across to the bottom edge, over a frame that is two glued environments with an extra linear cost and a second unbounded dimension.  The payoff is not a proof of G1 but its elimination: with both edges certified separately the join's finite window follows without the Xbot <= Xblock assumption at all.",
+  "engine": "python",
+  "scriptHash": "580d43cf440f",
+  "commitSha": "84633e8085aa10ae6f7d4cf7d268b8d69ba7e203"
 }

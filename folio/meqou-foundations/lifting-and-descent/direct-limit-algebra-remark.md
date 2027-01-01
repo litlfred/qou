@@ -1,0 +1,1 @@
+In the archimedean realisation ([archimedean quantum universe](#ex:c-quantum-universe)), applying the fibre functor $\tau$ to the [direct limit algebra](#def:direct-limit-algebra) yields $\mathcal{A}_\infty \cong \varinjlim\Gamma(J^1 \mathcal{S}_n, \mathrm{SU}_{q_n}(2))$.

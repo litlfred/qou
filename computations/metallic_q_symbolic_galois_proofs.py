@@ -92,11 +92,13 @@ def hook_lengths(lam: tuple[int, ...]) -> list[int]:
 def dim_specht(lam: tuple[int, ...]) -> int:
     """f^λ = n! / Π hook lengths (hook-length formula)."""
     n = sum(lam)
-    from math import factorial
+    fact = 1
+    for k in range(2, n + 1):
+        fact *= k
     prod = 1
     for h in hook_lengths(lam):
         prod *= h
-    return factorial(n) // prod
+    return fact // prod
 
 
 # ── Hoefsmit-Wenzl character on σ_i ────────────────────────────────────
@@ -429,10 +431,15 @@ def main() -> None:
     ]
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
+    from _precision import set_compute_dps  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
+    set_compute_dps(70)
     out = WitnessBuilder.wrap_legacy(
         "metallic-q-symbolic-galois-proofs", witness, script_path=__file__, engine="sympy",
-    ).save()
+    ).save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure symbolic Galois/Pisot proofs for metallic integers; independent of substrate q_0.",
+    })
     print(f"\nWitness: {out}", file=sys.stderr)
 
     # Print summary

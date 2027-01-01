@@ -103,11 +103,16 @@ if __name__ == "__main__":
         script_hash = hashlib.sha256(f.read()).hexdigest()[:12]
 
     witness_data = {
+        "scriptFile": "qou-mass/src/qou_mass/wenzl_qpoch.py",
         "script_hash": script_hash,
         "q0": mp.nstr(q0, 50),
         "results": results,
         "conclusion": "NEGATIVE, exact: c_2 > 0 for every real q > 0, q != 1, so it is never -1 (N = 2..5)",
     }
+    from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
+    WitnessBuilder.stamp_staleness_metadata(
+        witness_data, script_path=__file__, engine="python+mpmath", q0_anchor=None
+    )
 
     with open(witness_path, "w") as f:
         json.dump(witness_data, f, indent=2)

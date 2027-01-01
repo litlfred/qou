@@ -23,7 +23,7 @@ diagrams up to Reidemeister moves. Its endomorphisms of `n` upward strands are M
   soon as every `1 + s^{-2} + ⋯ + s^{-2n}` is a unit.
 * `hypotheses_satisfiable`: the hypotheses hold with `s ≠ s⁻¹` in a skein category that is not zero.
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators, Theorem 3.9
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators, Theorem 3.9
 -/
 
 namespace QOU.OrientedSkein.OS
@@ -53,7 +53,9 @@ theorem twist_E (hg : Good q qi t ti δ) :
   Letters.th_single hg true
 
 /-- **Morton 2001, Theorem 3.9, in the Homfly skein**:
-`ψ_n(P_m) - ψ_0(P_m) = (s^m - s^{-m}) v^{-m} ∑_j T(j)^m`, with `q = s` and `t = v⁻¹`. -/
+`ψ_n(P_m) - ψ_0(P_m) = (s^m - s^{-m}) v^{-m} ∑_j T(j)^m`, with `q = s` and `t = v⁻¹`.
+
+Cited result: arxiv-math-0102098v1#theorem:3.9 -/
 theorem morton_powerSum_skein (hg : Good q qi t ti δ) {H : ∀ n, Hecke R q qi n}
     (hH : RowIdempotents R q qi hg.hq H) (n m : ℕ) :
     letI := Letters.braided hg; letI := Letters.rigid hg; letI := Letters.ribbon hg

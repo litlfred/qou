@@ -17,7 +17,7 @@ regular differentials (`cotraceDiv`).
   2
   at each of these 8 points, so it is twice their sum (`quartic_divisor`).
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2.
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2.
 -/
 
 set_option autoImplicit false
@@ -79,15 +79,16 @@ theorem card_dvd_of_fixed (H : Subgroup (E ≃ₐ[k] E)) [Finite H] {f : E}
   haveI : FiniteDimensional F' E' := inferInstanceAs (Module.Finite F E)
   haveI : IsGalois F' E' := inferInstanceAs (IsGalois F E)
   obtain ⟨P, hP⟩ := (toPoint_bijective (k := k) (E := E')).2 ν
-  have h1 := card_stabilizer (k := k) (F := F') (E := E') (H := H) hH P
-  rw [hP] at h1
+  have hcard := fun (H' : Subgroup (Rebase k E (x : E) ≃ₐ[k] Rebase k E (x : E))) h =>
+    card_stabilizer (k := k) (F := Rebase k F x) (H := H') h
+  have h1 : Nat.card (stabilizer H ν) = placeIdx k F' E' (under k F' P) := hP ▸ hcard H hH P
   let f' : F' := (⟨f, fun σ => hf σ.1 σ.2⟩ : F)
   have hf' : f' ≠ 0 := fun h => h0 (congrArg (algebraMap F E) h)
   have h2 := pord_algebraMap (k := k) (F := F') (E := E') P hf'
   have h3 : ν.1 f = pord P (algebraMap F' E' f') := by rw [← hP]; rfl
   rw [h3, h2]
   change (Nat.card (stabilizer H ν) : ℤ) ∣ _
-  exact Dvd.intro _ (by rw [← h1]; rfl)
+  exact Dvd.intro _ (by rw [← h1])
 
 end divisibility
 

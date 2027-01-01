@@ -59,10 +59,14 @@ from __future__ import annotations
 
 import os
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
@@ -333,7 +337,11 @@ def main() -> int:
                                        and mirror_rel_err > mp.mpf("0.5"))),
                      expected="True",
                      source="1/√(10−2√5) reproduces ⁴He/D (<2%) but fails the ³H/³He mirror (>50%)")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "q0-independent: tests Sigma(2,3,5) S-matrix vacuum-row scales in Q(sqrt(5)) against AME2020 binding ratios; reads no q0",
+    })
 
     # ---- report ----
     print("=== Vector 2 — √5 bridge: is m a Σ(2,3,5) S-matrix vacuum-row entry? ===")
@@ -347,8 +355,8 @@ def main() -> int:
         if tag == "forward-tested":
             rr = e["rel_err_vs_AME"]
             print(f"  {cname[:44]:44} = {e['value'][:9]}  BELOW  "
-                  f"ρ4err={float(rr['rho_4']):.3f} ρ3Herr={float(rr['rho_3He']):.3f} "
-                  f"ρ3Herr={float(rr['rho_3H']):.3f} mirr_err={float(rr['mirror_3H_over_3He']):.3f}  "
+                  f"ρ4err={_d(rr['rho_4']):.3f} ρ3Herr={_d(rr['rho_3He']):.3f} "
+                  f"ρ3Herr={_d(rr['rho_3H']):.3f} mirr_err={_d(rr['mirror_3H_over_3He']):.3f}  "
                   f"coherent={e['coherent_all4_within_5pct']}")
         else:
             print(f"  {cname[:44]:44} = {e['value'][:9]}  {tag}")

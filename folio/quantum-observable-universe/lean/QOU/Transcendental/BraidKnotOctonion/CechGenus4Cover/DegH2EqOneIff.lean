@@ -2,7 +2,6 @@ import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegSRel
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegSOne
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegH2Surjective
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Space
-import QOU.Core.Cech.Genus4DegreeLinear
 
 /-!
 # `CechGenus4Cover`, step 9 of 9: `degH2_eq_one_iff`

@@ -18,6 +18,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 open scoped BigOperators
@@ -1225,7 +1228,7 @@ private lemma mahonianCosetStep_palindrome (k : ℕ) (h : List ℕ) (_hlen : 1 �
       · dsimp only; omega
     · intro j hj
       simp only [Finset.mem_range] at hj
-      dsimp only
+      try dsimp only
       by_cases hcond : j ≤ L + k - 1 - i ∧ L + k - 1 - i < j + L
       · have hcond' : k - j ≤ i ∧ i < (k - j) + L := by omega
         rw [dif_pos hcond, dif_pos hcond']

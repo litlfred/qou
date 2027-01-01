@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/sim-jet-tower",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:jet-tower",
+  "kind": "simulator",
+  "title": "Jet tower of the $q$-exponential",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-exponential-taylor",
+    "papers/meqou-standard-model/blocks/thm-graded-observational-completeness-and-inner-outer-ca"
+  ],
+  "tags": [
+    "jet-tower",
+    "truncation",
+    "q-exponential",
+    "illustrative-q",
+    "simulation"
+  ],
+  "text": "jet-tower-sim.md",
+  "provenance": "authored"
+}

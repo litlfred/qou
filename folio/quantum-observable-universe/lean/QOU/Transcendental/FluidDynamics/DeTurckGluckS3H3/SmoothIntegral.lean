@@ -1,10 +1,9 @@
-import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SmoothIntegral.ContDiffOnIntegral
+import MathlibContrib.Analysis.DeTurckGluckS3H3.SmoothIntegral
 
 /-!
-# Integrals that depend smoothly on a parameter
+# `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SmoothIntegral` (import shim)
 
-`p ↦ ∫ k(z) (Φ p (φ z)) dμ(z)` is of class `Cⁿ` when `Φ` is, for an integrable operator-valued `k` and `Φ` with compact support in the
-second variable.
-
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §§5–7 (used there without proof).
+This module moved to `MathlibContrib.Analysis.DeTurckGluckS3H3.SmoothIntegral` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SmoothIntegral` lines keep working.
 -/

@@ -2,7 +2,7 @@
 """85-dps Zero-Fit Molecular Latent-Heat, Row-3 Kutzelnigg Hybridization Switch, & Weight-3 Bloch-B_3 Jet Probe (`qou-ac4d`).
 
 Companion computational probe for `QOU/PreTranscription/MolecularHybridizationAndBlochB3Jet.lean`
-and `folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.{ts,md}`.
+and `folio/meqou-standard-model/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.{ts,md}`.
 
 STRICT ANTI-FIT & PRECISION DISCIPLINE (`NO FITTING, EXCEPT CAL-1/2/3`):
 - Runs at 85 decimal digits (`set_compute_dps(85)`) with zero `float64`, zero `findroot`,

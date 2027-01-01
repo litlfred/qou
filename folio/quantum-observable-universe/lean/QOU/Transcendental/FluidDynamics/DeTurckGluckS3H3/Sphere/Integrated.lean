@@ -17,5 +17,5 @@ For `V` of class `C¹`: the convolution with the kernel has no divergence (`sum_
 `V` minus a gradient (`sum_maxwell`, `conv_pot`); it is the integral with left translation (`sum_leftBS`). Each identity is the
 divergence theorem for a field with a singularity at the identity.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
 -/

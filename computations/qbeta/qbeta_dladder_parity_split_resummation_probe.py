@@ -40,8 +40,17 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fractions import Fraction  # noqa: E402
-from math import comb  # noqa: E402
 import mpmath as mp  # noqa: E402
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 import sympy as sp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 

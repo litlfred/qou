@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.AdjoinRoot
+import MathlibExt.QStepBasic
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.BigOperators.Intervals
@@ -146,9 +147,9 @@ theorem sbar_root : aeval (sbar δ) (aetherPoly δ) = 0 := by
   linear_combination s_sq δ
 
 /-- The bar involution `s ↦ s̄`, a `k`-algebra map. -/
-noncomputable def bar : Ks δ →ₐ[k] Ks δ := AdjoinRoot.liftHom (aetherPoly δ) (sbar δ) (sbar_root δ)
+noncomputable def bar : Ks δ →ₐ[k] Ks δ := AdjoinRoot.liftAlgHom (aetherPoly δ) (Algebra.ofId k (Ks δ)) (sbar δ) (sbar_root δ)
 
-@[simp] theorem bar_root : bar δ (s δ) = sbar δ := AdjoinRoot.liftHom_root _ _
+@[simp] theorem bar_root : bar δ (s δ) = sbar δ := AdjoinRoot.liftAlgHom_root _ _ _ _
 
 @[simp] theorem bar_vacuum (a : k) : bar δ (ι δ a) = ι δ a := (bar δ).commutes a
 
@@ -182,22 +183,16 @@ noncomputable abbrev qinv : Ks δ := sbar δ ^ 2
 theorem q_mul_qinv : q δ * qinv δ = 1 := by
   rw [q, qinv, ← mul_pow, s_mul_sbar, one_pow]
 
-/-- The `q`-integer `[n]_q = Σ_{j<n} q^{n-1-j} q^{-j}`. -/
-noncomputable def qint (n : ℕ) : Ks δ := ∑ j ∈ Finset.range n, q δ ^ (n - 1 - j) * qinv δ ^ j
-
 /-- `[n]_q` is bar-invariant. -/
-theorem qint_bar (n : ℕ) : bar δ (qint δ n) = qint δ n := by
-  have hq : bar δ (q δ) = qinv δ := by simp [q, qinv]
-  have hqi : bar δ (qinv δ) = q δ := by simp [q, qinv]
-  simp only [qint, map_sum, map_mul, map_pow, hq, hqi]
-  rw [← Finset.sum_range_reflect]
-  refine Finset.sum_congr rfl fun j hj => ?_
-  have hj' : j < n := Finset.mem_range.mp hj
-  rw [show n - 1 - (n - 1 - j) = j by omega, mul_comm]
+theorem qint_bar (n : ℕ) : bar δ (QStep.qIntSym (q δ) (qinv δ) n) = QStep.qIntSym (q δ) (qinv δ) n := by
+  have h := QStep.map_qIntSym (bar δ : Ks δ →+* Ks δ) (q δ) (qinv δ) n
+  simp only [RingHom.coe_coe] at h
+  rw [h, ← QStep.qIntSym_swap]
+  simp [q, qinv]
 
 /-- `[n]_q` lies in the vacuum ring. -/
 theorem qint_vacuum [Nontrivial k] (hreg : ∀ b : k, b * δ = 0 → b = 0) (n : ℕ) :
-    ∃ c : k, qint δ n = ι δ c :=
+    ∃ c : k, QStep.qIntSym (q δ) (qinv δ) n = ι δ c :=
   (bar_fixed_iff δ hreg _).mp (qint_bar δ n)
 
 /-- `α_EM` is not a scalar of the vacuum ring: in any ring `L` into which `k_s` embeds, an `α`
@@ -205,7 +200,7 @@ with `[9]_q [10]_q α = q⁻¹` is not the image of an element of `k`. -/
 theorem alpha_not_vacuum [Nontrivial k] (hδ : δ ≠ 0) (hreg : ∀ b : k, b * δ = 0 → b = 0)
     {L : Type*} [CommRing L] [Algebra (Ks δ) L]
     (hinj : Function.Injective (algebraMap (Ks δ) L)) (α : L)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα : algebraMap (Ks δ) L (QStep.qIntSym (q δ) (qinv δ) 9 * QStep.qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
     (a : k) : α ≠ algebraMap (Ks δ) L (ι δ a) := by
   intro h
   obtain ⟨b9, hb9⟩ := qint_vacuum δ hreg 9
@@ -219,7 +214,7 @@ cannot lie in the vacuum ring. -/
 theorem coulomb_vacuum_forces [Nontrivial k] (hreg : ∀ b : k, b * δ = 0 → b = 0)
     {L : Type*} [CommRing L] [Algebra (Ks δ) L]
     (hinj : Function.Injective (algebraMap (Ks δ) L)) (α : L)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα : algebraMap (Ks δ) L (QStep.qIntSym (q δ) (qinv δ) 9 * QStep.qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
     (h κ : k) (hκ : α * algebraMap (Ks δ) L (ι δ h) = algebraMap (Ks δ) L (ι δ κ)) :
     h * δ = 0 := by
   obtain ⟨b9, hb9⟩ := qint_vacuum δ hreg 9
@@ -289,7 +284,7 @@ def CoulombScaleGap {L : Type*} [CommRing L] [Algebra (Ks δ) L] (D : CoulombDat
 theorem coulombScaleGap_not_vacuum [Nontrivial k] (hreg : ∀ b : k, b * δ = 0 → b = 0)
     {L : Type*} [CommRing L] [Algebra (Ks δ) L]
     (hinj : Function.Injective (algebraMap (Ks δ) L)) (α : L)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα : algebraMap (Ks δ) L (QStep.qIntSym (q δ) (qinv δ) 9 * QStep.qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
     (D : CoulombData δ) (hD : CoulombScaleGap δ D α) (hne : D.hbarc * δ ≠ 0) (c : k) :
     D.κ ≠ ι δ c := by
   intro hc
@@ -299,11 +294,11 @@ theorem coulombScaleGap_not_vacuum [Nontrivial k] (hreg : ∀ b : k, b * δ = 0 
 `[9][10] ᾱ = q`, `α² = q⁻² · α ᾱ` (after clearing `([9][10])²`).  So the bar round trip
 `κ κ̄ = α ᾱ (ħ c)²` differs from `α² (ħ c)²` by exactly `q²`. -/
 theorem alpha_sq_eq_qinv_sq_mul_norm {L : Type*} [CommRing L] [Algebra (Ks δ) L] (α αbar : L)
-    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
-    (hαbar : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * αbar = algebraMap (Ks δ) L (q δ)) :
-    algebraMap (Ks δ) L (qint δ 9 * qint δ 10) ^ 2 *
+    (hα : algebraMap (Ks δ) L (QStep.qIntSym (q δ) (qinv δ) 9 * QStep.qIntSym (q δ) (qinv δ) 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hαbar : algebraMap (Ks δ) L (QStep.qIntSym (q δ) (qinv δ) 9 * QStep.qIntSym (q δ) (qinv δ) 10) * αbar = algebraMap (Ks δ) L (q δ)) :
+    algebraMap (Ks δ) L (QStep.qIntSym (q δ) (qinv δ) 9 * QStep.qIntSym (q δ) (qinv δ) 10) ^ 2 *
       (α ^ 2 - algebraMap (Ks δ) L (qinv δ) ^ 2 * (α * αbar)) = 0 := by
-  set d := algebraMap (Ks δ) L (qint δ 9 * qint δ 10)
+  set d := algebraMap (Ks δ) L (QStep.qIntSym (q δ) (qinv δ) 9 * QStep.qIntSym (q δ) (qinv δ) 10)
   set a := algebraMap (Ks δ) L (qinv δ)
   set b := algebraMap (Ks δ) L (q δ)
   have hab : a * b = 1 := by

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-kesten-amenability",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kesten-amenability",
+  "kind": "proof",
+  "title": "Proof that amenability is equality of the norm and the dimension",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-kesten-amenability",
+    "papers/meqou-geometry-and-mass/blocks/prop-quantum-peter-weyl"
+  ],
+  "cites": [
+    "references/kesten1959",
+    "references/banica1998-quantum-subfactors"
+  ],
+  "text": "kesten-amenability-proof.md",
+  "provenance": "authored"
+}

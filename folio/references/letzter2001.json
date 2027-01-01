@@ -10,7 +10,7 @@
     "sections": 8,
     "arxiv": "math/0103228v2"
   },
-  "type": "article",
+  "type": "chapter",
   "title": "Coideal subalgebras and quantum symmetric pairs",
   "author": [
     {
@@ -21,10 +21,15 @@
   "issued": {
     "date-parts": [
       [
-        2001
+        2002
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/math/0103228",
-  "note": "arXiv:math/0103228v2 [math.QA], 9 Apr 2002 (v1 2001, per the identifier). No journal reference is printed on the arXiv copy, so none is added. Ingested 2026-11-22 as library/arxiv-math-0103228v2/ from an owner chat upload. Survey of coideal subalgebras of U_q(g): generators, Harish-Chandra modules, the locally finite part, and the coideals that give quantum analogues U_q(g^theta) of symmetric pairs. HUMAN-REVIEW: unreviewed."
+  "note": "Published in New Directions in Hopf Algebras, eds. S. Montgomery and H.-J. Schneider, MSRI Publications 43 (Cambridge University Press, 2002), pp. 117-165; arXiv:math/0103228v2 [math.QA] (v1 2001, v2 9 Apr 2002) ingested 2026-11-22 at library/arxiv-math-0103228v2/. Survey of coideal subalgebras of U_q(g): generators, Harish-Chandra modules, the locally finite part, and quantum symmetric pairs U_q(g^theta).",
+  "container-title": "New Directions in Hopf Algebras",
+  "collection-title": "Mathematical Sciences Research Institute Publications",
+  "volume": "43",
+  "page": "117-165",
+  "publisher": "Cambridge University Press"
 }

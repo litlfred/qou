@@ -14,9 +14,9 @@
   "kind": "corollary",
   "title": "All fundamental Reeb modes lie on the critical line",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation",
-    "papers/quantum-observable-universe/blocks/def-local-q-zeta-function"
+    "papers/meqou-foundations/blocks/thm-hasse-weil-bound",
+    "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
+    "papers/meqou-foundations/blocks/def-local-q-zeta-function"
   ],
   "tags": [
     "critical-line",

@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T11:51:15.324017+00:00",
-  "commitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T03:42:26.497714+00:00",
+  "commitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "assertions": [
     {
       "name": "eps_expansion_covers_six_orders_by_three_ansaetze",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 8,
   "computation": "qbeta-multi-block-eigenphase-full-eps-probe",
   "scriptFile": "qbeta_multi_block_eigenphase_full_eps_probe.py",
-  "scriptHash": "545928ac7e50",
-  "scriptCommitSha": "06b573faac9b7fa454b15090a0f31824db69fdfb",
+  "scriptHash": "bda911e6f879",
+  "scriptCommitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,12 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

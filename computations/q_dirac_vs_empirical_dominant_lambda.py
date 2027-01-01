@@ -107,7 +107,11 @@ def classical_dim(p):
     rows = len(p)
     cols = p[0] if rows else 0
     col_h = [sum(1 for r in p if r > j) for j in range(cols)]
-    from math import factorial
+    def factorial(n: int) -> int:
+        out = 1
+        for k in range(2, n + 1):
+            out *= k
+        return out
     pr = 1
     for i, rl in enumerate(p):
         for j in range(rl):

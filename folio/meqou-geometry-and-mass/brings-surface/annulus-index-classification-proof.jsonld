@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-annulus-index-classification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:annulus-index-classification",
+  "kind": "proof",
+  "title": "Proof of the classification by the orientation-annulus index",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-annulus-index-classification",
+    "papers/meqou-geometry-and-mass/blocks/def-orientation-annulus-index",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "text": "annulus-index-classification-proof.md",
+  "provenance": "authored"
+}

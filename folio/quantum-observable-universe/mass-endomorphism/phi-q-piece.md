@@ -1,1 +1,0 @@
-Let $\beta \in B_n$ be a braid. For each subset $S \subseteq \{0, \dots, n-2\}$, the **:defterm[$\Phi_q$-piece $K_S \subseteq S^3$]{#phi-q-piece}** is the link obtained from $\widehat{\beta}$ by $L_0$-smoothing every crossing not in $S$ while leaving crossings in $S$ intact.

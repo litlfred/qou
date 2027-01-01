@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-unipotent-stokes-commutant-dichotomy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:unipotent-stokes-commutant-dichotomy",
+  "kind": "proof",
+  "title": "Proof of unimodularity of the Borromean-step and figure-eight companions and the unipotent Stokes commutant dichotomy",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-unipotent-stokes-commutant-dichotomy"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy",
+  "text": "unipotent-stokes-commutant-dichotomy-proof.md",
+  "provenance": "authored"
+}
