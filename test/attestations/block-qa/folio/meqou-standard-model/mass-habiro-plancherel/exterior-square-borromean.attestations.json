@@ -128,6 +128,57 @@
         "reviewed_sha": "8f52faea2e8650a1197d1ee9483e2136a185ff02",
         "evidence": "ExteriorSquarePermIrreducible.lean:608 exterior_square_nat_decomposition_S10: Hodge decomposition exists+unique (grad V_std + InLam2Std), grad equivariant, both pieces stable, irreducibility as every nonzero IsSubrep inside equals the space (lam2Std_irreducible:255, std_irreducible:340), Lambda^2 = IsSkew shown spanned by wedges (span_e), InLam2Std = span of wedges of std vectors (wedge_mem, lam2Std_wedge_expansion), coordinate bijections to Pairs 10 (45), Fin 9, Pairs 9 (36); compiled, standard axioms; partition labels cited via provedIn (Fulton-Harris Ex. 4.6) with tracking qou-oarv and marked as cited in statement and proof Step 5",
         "notes": "Pass as case (c)/(a) hybrid honestly marked: everything but Specht labels proved; dimensions via explicit linear bijections rather than finrank."
+      },
+      {
+        "field_hash": {
+          "md": "7cd6c901f33d",
+          "ts": "d56e0509476a",
+          "lean": "6592efc8a5f8",
+          "lean_statement": "31be83cf666c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt85ToaaBtxQ34JPSN2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:46:34.459Z",
+        "reviewed_sha": "152b5d8d8b7c2f8d85bac99e43c8db5aa927e8cd",
+        "notes": "Read statement, narrative proof Steps 1-5 and the Lean (ExteriorSquarePermIrreducible + HeckeTemperleyLieb.ExteriorSquareSpechtHooks). Step 5 narrative = hook1_specht_equiv / hook2_specht_equiv: tabloid maps, polytabloid images, transposition cancellation (sum_sign_eq_zero), rigidity (colStab_rigid), Specht simplicity for injectivity. lean.ref exterior_square_borromean_S10 states decomposition + both Specht identifications over C."
+      },
+      {
+        "field_hash": {
+          "md": "7cd6c901f33d",
+          "ts": "9d03ddd66e91",
+          "lean": "6592efc8a5f8",
+          "lean_statement": "31be83cf666c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt85ToaaBtxQ34JPSN2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:53:39.762Z",
+        "reviewed_sha": "26055128f4d0f9432a828057173211f101ea15d6",
+        "notes": "Re-review after ring-first restatement: statement and Step 5 narrative match hook1/hook2_specht_equiv; exterior_square_borromean_S10 discharges the unit and Specht-simplicity hypotheses over C."
+      },
+      {
+        "field_hash": {
+          "md": "d84c9d94877d",
+          "ts": "854c62ee2386",
+          "lean": "6592efc8a5f8",
+          "lean_statement": "31be83cf666c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.MassTheory.ExteriorSquareSpecht.exterior_square_borromean_S10: under the S_10 factor-permutation action on V_nat = C^{10}, Lambda^2 V_nat of dimension 45 splits into two S_10-irreducible subspaces of dimensions 9 and 36.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -746,6 +797,22 @@
         "severity": "minor",
         "evidence": "Two decorative intensifiers in a three-sentence block, neither adding content: 'it decomposes precisely as' (a decomposition stated with an isomorphism sign is already exact) and 'neatly exhaust the 45-dimensional space' ('exhaust' already asserts that the summands are everything; 'neatly' is pure decoration).",
         "notes": "FIXED INLINE (2 sentences, pure prose, no math or meaning change): 'it decomposes precisely as:' -> 'it decomposes as:'; 'neatly exhaust the 45-dimensional space' -> 'exhaust the 45-dimensional space'. Delimiter balance re-verified after edit. RIGOR: the decomposition itself is verified correct (9 + 36 = 45 = C(10,2), V_{(8,1,1)} = Lambda^2 of the standard rep)."
+      },
+      {
+        "field_hash": {
+          "md": "7cd6c901f33d",
+          "ts": "854c62ee2386",
+          "lean": "6592efc8a5f8",
+          "lean_statement": "31be83cf666c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: restated cleanly; decorative intensifiers 'precisely' and 'neatly' removed."
       }
     ],
     "trap-nonspeakable": [

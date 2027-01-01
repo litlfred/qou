@@ -1,6 +1,6 @@
 **Canonical $(q^2 - 1)$ factor of the Markov trace difference**
 
-Assume given canonical Wenzl–Markov weights $y_{(3)}(q)$, $y_{(2,1)}(q)$, and $y_{(1,1,1)}(q)$ satisfying the dimension normalisation $y_{(3)}(q) + 2 \, y_{(2,1)}(q) + y_{(1,1,1)}(q) = 1$ for $q > 0$. Write $\chi_\lambda(q)$ for the three rational functions given in [Per-block character closed forms](#conj:qbeta-per-block-chi-closed-forms); that they are the characters of $\Delta_{T_\beta}$ is conjectural, and the result below speaks about $\Delta_{T_\beta}$ only under that conjecture.
+Assume given canonical Wenzl–Markov weights $y_{(3)}(q)$, $y_{(2,1)}(q)$, and $y_{(1,1,1)}(q)$ satisfying the dimension normalisation $y_{(3)}(q) + 2 \, y_{(2,1)}(q) + y_{(1,1,1)}(q) = 1$ for $q > 0$. Write $\chi_\lambda(q)$ for the three per-block characters of $\Delta_{T_\beta}$ established in [Per-block character closed forms](#prop:qbeta-per-block-chi-closed-forms).
 
 Define the canonical trace difference $\Delta\mathrm{tr}_M^{\text{can}}(q)$ as the weighted sum:
 

@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:triton-axial-mec-and-zerofit-h2o-lvap-comparison",
   title:
-    "Empirical comparison of ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ $D$-state and $\\Delta(1232)$ axial meson-exchange half-life arms and zero-fit Slater--Clementi--Coulson $\\mathrm{O\\text{--}H}$ bond energy and water $L_{\\mathrm{vap}}$ arms",
+    "Empirical comparison of ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ $D$-state and $\\Delta(1232)$ axial meson-exchange half-life variants and zero-fit Slater--Clementi--Coulson $\\mathrm{O\\text{--}H}$ bond energy and water $L_{\\mathrm{vap}}$ evaluations",
   interprets: "meqou-standard-model:thm:triton-axial-mec-and-zerofit-h2o-lvap",
   uses: [
     "meqou-standard-model:thm:triton-axial-mec-and-zerofit-h2o-lvap",

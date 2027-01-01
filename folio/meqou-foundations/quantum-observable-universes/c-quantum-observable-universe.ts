@@ -8,5 +8,5 @@ export default example({
   lean: { ref: "qou:QOU.CQuantumObservableUniverse",
     validation: "leanok",
   },
-  uses: ["ex:c-quantum-universe"],
+  uses: ["ex:c-quantum-universe", "def:quantum-observable-universe", "def:frobenius-pairing", "def:fundamental-object"],
 });

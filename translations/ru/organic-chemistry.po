@@ -1,35 +1,36 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.863Z\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
-msgctxt "title"
-msgid "Organic Chemistry from Hopf Chains"
-msgstr "Органическая химия из цепочек Хопфа"
-
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:17
 msgctxt "title"
 msgid "Covalent bonding as shared sub-Hopf links"
 msgstr "Ковалентная связь как общие подзацепления Хопфа"
 
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
-msgctxt "title"
-msgid "Molecular Hopf chains and rings"
-msgstr "Молекулярные цепочки и кольца Хопфа"
-
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:53
 msgctxt "title"
 msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
 msgstr "Линейный $\\mathrm{C}_6$, бензол и барьер циклизации"
 
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:31
+msgctxt "title"
+msgid "Molecular Hopf chains and rings"
+msgstr "Молекулярные цепочки и кольца Хопфа"
+
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:68
 msgctxt "title"
 msgid "Organic chain taxonomy and the four-strand confinement toolbox"
 msgstr "Таксономия органических цепей и четырёхнитевой инструментарий конфайнмента"
+
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:4
+msgctxt "title"
+msgid "Organic Chemistry from Hopf Chains"
+msgstr "Органическая химия из цепочек Хопфа"
 
 #~ msgctxt "title"
 #~ msgid "Carbon chains, benzene, and organic chain taxonomy"

@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/prop-muon-cone-bloch-mass",
     "papers/meqou-standard-model/blocks/prop-muon-lepton-relation-pre-archimedean"
   ],
-  "leanRef": "qou:QOU.MassTheory.MuonRelation.one_sub_X_sq_mul_coneSeries",
+  "leanRef": "qou:QOU.MassTheory.MuonRelation.muon_cone_bloch_mass",
   "text": "muon-cone-bloch-mass-proof.md",
   "provenance": "authored"
 }

@@ -62,7 +62,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FOLIO = ROOT / "folio"
 OUT = ROOT / "test" / "results" / "glossary-coverage"
-DEFAULT_LINKS = FOLIO / "quantum-observable-universe" / "glossary-lean-links.json"
+DEFAULT_LINKS = (
+    FOLIO / "meqou-foundations" / "glossary-lean-links.json"
+    if (FOLIO / "meqou-foundations" / "glossary-lean-links.json").exists()
+    else FOLIO / "quantum-observable-universe" / "glossary-lean-links.json"
+)
 CRITERION = "glossary-term-coverage"
 
 DIRECTIVE = re.compile(r":(?:ref|def)term\[([^\]]*)\](?:\{#([^}]+)\})?")

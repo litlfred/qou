@@ -7,18 +7,6 @@
     "path": "folio/meqou-standard-model/information-theory/incompleteness-implies-horizon"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
-        "reviewed_at": "2026-08-08T08:22:01Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -65,6 +53,51 @@
         "reviewed_at": "2026-12-09T23:26:54.431Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.IncompletenessHorizon.exists_noncomputable and computable_fragment_proper (incompleteness-implies-horizon.lean:95,125, sorry-free): diagonal function d(n) = eval(e(n))(n) + 1 constructs f outside im(eval) for any surjectively enumerated TuringCompleteSystem."
+      },
+      {
+        "field_hash": {
+          "md": "d51820669f4f",
+          "ts": "10fb1fe01d4f",
+          "lean": "f60e7fc4d94f",
+          "lean_statement": "9d60b47ca6fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:19:58.220Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "d51820669f4f",
+          "ts": "10fb1fe01d4f",
+          "lean": "f60e7fc4d94f",
+          "lean_statement": "9d60b47ca6fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:incompleteness-implies-horizon (.md, -proof.md, and co-located .lean): QOU.IncompletenessHorizon.exists_noncomputable proves that for every TuringCompleteSystem S (with Program, eval, and surjective enumerate : Nat -> Program) there exists f : Nat -> Nat such that forall p : S.Program, S.eval p != f via Cantor diagonalization d(n) = eval(enumerate(n))(n) + 1."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
       }
     ],
     "proof-statement-integrity": [

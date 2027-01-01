@@ -81,9 +81,9 @@ export default paper({
     "cancellation, and $27$ interaction terms matching the Standard Model with massive " +
     "neutrinos; the inputs these steps rest on are named in the text.  The numbers use three " +
     "measured calibrations and one fitted whole number, the $12$ in the proton identity that " +
-    "fixes $q$ at $q_0 \\approx 1.10998$.  No value on the accuracy scorecard is yet derived " +
+    "fixes $q$ at $q_0 \\approx 1.10998$.  No value in the accuracy summary is yet derived " +
     "from these alone: each comparison with experiment rests on a named conjecture, an " +
-    "identification or a choice, and the scorecard is set out in those parts.  Conditionally " +
+    "identification or a choice, and the comparison table is set out in those parts.  Conditionally " +
     "on named conjectures, the tau-to-electron mass ratio falls within its experimental error " +
     "bar, and the fine-structure constant, the electroweak scale, the electron's magnetic " +
     "anomaly $\\alpha/2\\pi$ and nuclear binding energies across the chart of nuclides " +

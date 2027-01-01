@@ -1,7 +1,7 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
-  lean: { ref: "qou:MathlibExt.StrandsJoined.joined_crossing", validation: "leanok" },
+  lean: { ref: "qou:MathlibExt.StrandsJoined.strands_joined_complete", validation: "leanok" },
   proofs: ["prf:strands-joined"],
   uses: ["meqou-foundations:def:independent-strands"],
   label: "prop:strands-joined",

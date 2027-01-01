@@ -558,6 +558,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: photon_neutrino_requires_T35 records crossing number 10 and braid index 3 as data of a TorusKnot structure; neither Murasugi's crossing-number theorem nor MFW is formalised (no knot theory in Mathlib), so a real proof is large.",
         "notes": "Gap: photon_neutrino_requires_T35 records crossing number 10 and braid index 3 as data of a TorusKnot structure; neither Murasugi's crossing-number theorem nor MFW is formalised (no knot theory in Mathlib), so a real proof is large."
+      },
+      {
+        "field_hash": {
+          "md": "6a366878fb2b",
+          "ts": "176de61d397a"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:box-braid-irreducibility, companion proof block for prop:box-braid-irreducibility); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

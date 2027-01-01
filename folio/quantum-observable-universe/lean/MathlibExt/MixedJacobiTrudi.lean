@@ -15,7 +15,7 @@ sequences `y`, `ys` in a second algebra, and the entries are eigenvectors of `cl
 eigenvector of `cl ∘ r` (`mixed_eigen`). This is Theorem 3.1 of Hadji–Morton with any set of starred
 rows; the scalar is `value`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace MathlibExt.MeridianDeterminant

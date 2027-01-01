@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:full-twist-block-support",
   title: "Elements fixed by the full twist live on the blocks of content sum zero",
   proofs: ["prf:full-twist-block-support"],
-  lean: { ref: "qou:QOU.BraidKnot.FullTwistBlockSupport.fullTwist_fixed_iff" },
+  lean: { ref: "qou:QOU.BraidKnot.FullTwistBlockSupport.fullTwist_block_support_complete" },
   uses: ["conj:categorical-neutrality-saturated-shells"],
   cites: ["mathas1999", "murphy1992"],
   tags: ["full-twist", "seminormal", "content", "block-support", "magic-numbers"],

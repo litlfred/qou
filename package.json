@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "cat": "bun .github/cat.ts",
+    "hooks:install": "git config core.hooksPath .githooks",
     "site:document": "bash scripts/site-step.sh document",
     "site:export": "bash scripts/site-step.sh export",
     "site:accuracy": "bash scripts/site-step.sh accuracy",

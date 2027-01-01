@@ -507,6 +507,36 @@
         "severity": "minor",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/rigid-monoidal-intro.md (7 lines, kind=prose, title=\"Rigid monoidal section intro\"). 'Any compositional theory of physical systems settles into this framework' - an unqualified universal that is false as stated: composability gives a monoidal structure, but neither a braiding nor rigidity, and the block itself distinguishes the two levels two sentences later. Compounded by two bare 'forces' claims in the same paragraph.",
         "notes": "PROPOSED (not applied - a scope correction rather than a register fix): 'Any compositional theory of physical systems settles into this framework' -> 'A theory of composable processes has at least this much structure'."
+      },
+      {
+        "field_hash": {
+          "md": "f9cad6391ed1",
+          "ts": "21e2745e0545"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-universes/rigid-monoidal-intro.md:1 still asserts 'Any compositional theory of physical systems settles into this framework' alongside two bare 'forces' claims, conflating plain monoidal composition with braiding and rigidity.",
+        "notes": "Cold re-review (qou-vstf Batch 11): unqualified universal claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "4f5fe6ebb030",
+          "ts": "21e2745e0545"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Replaced unqualified universal force-claims ('forces a monoidal structure', 'forces the same', 'Any compositional theory... settles into') with scoped motivational phrasing."
       }
     ],
     "trap-nonspeakable": [

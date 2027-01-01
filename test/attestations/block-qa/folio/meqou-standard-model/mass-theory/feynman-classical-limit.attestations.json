@@ -75,6 +75,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: label citation replaced by title. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: lean.ref is the structure ClassicalLimitDegeneration; none of items 1-5 is a theorem. The block is conditional on conj:classical-limit-stpart but carries no class hypothesis (sec 3b-cond). I checked item 2 by hand: at z=1/2 the normalised permutation character 2^{c(w)-n} satisfies the Markov property."
+      },
+      {
+        "field_hash": {
+          "md": "eec5a02fc5a6",
+          "ts": "ad9f1a815865",
+          "lean": "66982c84ddb3",
+          "lean_statement": "f69fba4eedbc"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:feynman-classical-limit, renamed from prop:feynman-classical-limit); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -659,6 +676,37 @@
         "severity": "major",
         "evidence": "The italic line closing the five-item list - 'The finite categorical trace degenerates to the standard discrete trace over the finite-dimensional angular momentum eigenbasis of the symmetric group.' - adds nothing to the items it follows: item 2 already gives tr_M -> epsilon and item 4 already gives 'the standard angular momentum eigenbasis'. It is a summary closer of exactly the 'This establishes ...' shape.",
         "notes": "STRUCTURAL - not fixed inline (it is italic statement text of a proposition, so deleting it changes what the proposition asserts). Proposed: delete the line, or move it to a follow-on remark block per the statement-purity convention (a theorem/proposition carries only its claim)."
+      },
+      {
+        "field_hash": {
+          "md": "eec5a02fc5a6",
+          "ts": "ad9f1a815865",
+          "lean": "66982c84ddb3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: feynman-classical-limit.md:24 still ends on the redundant italicized restatement '*The finite categorical trace degenerates to the standard discrete trace over the finite-dimensional angular momentum eigenbasis of the symmetric group.*'"
+      },
+      {
+        "field_hash": {
+          "md": "03730244fd1c",
+          "ts": "ad9f1a815865",
+          "lean": "66982c84ddb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Removed the redundant italicized closing restatement sentence after items 1-5."
       }
     ],
     "trap-performed-warmth": [
@@ -695,6 +743,21 @@
         "severity": "minor",
         "evidence": "Item 5 closes 'The non-trivial knot structure collapses, reducing ALL braid closures to the unknot.' The maximal quantifier makes a false statement: at q = 1 the INVARIANT stops distinguishing links, but the closures themselves are unchanged - and a braid whose permutation has k cycles closes to a k-component link, which cannot be the unknot at all. Same defect class as 'All knots become topologically trivial' in rem:feynman-classical-limit-interpretation.",
         "notes": "STRUCTURAL (meaning change). Proposed: 'the invariant ceases to distinguish braid closures', dropping 'reducing all braid closures to the unknot'."
+      },
+      {
+        "field_hash": {
+          "md": "eec5a02fc5a6",
+          "ts": "ad9f1a815865",
+          "lean": "66982c84ddb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: Item 5 (.md:22) replaced the false 'reducing ALL braid closures to the unknot' with the exact component-count trace formula (1 for knots, 2^{c-1} for c-component links)."
       }
     ],
     "trap-nonspeakable": [

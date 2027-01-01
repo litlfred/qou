@@ -238,28 +238,28 @@ theorem alphaCoefficient_zero_at_zero_diff (R : Type v) [CommRing R] (q : R) :
   unfold alphaCoefficient
   simp
 
-section FieldForms
+section RingForms
 
-variable {R : Type v} [Field R]
+variable {R : Type v} [CommRing R]
 
-/-- Over a field, under the guard, `qBracket` is the displayed quotient. -/
+/-- Under the guard `q ≠ ±1`, `qBracket` equals the canonical ring bracket `qIntBalZ`. -/
 theorem qBracket_eq_formula (q : R) (k : ℤ) (h1 : q ≠ 1) (hm : q ≠ -1) :
-    qBracket R q k = (q ^ k - q ^ (-k)) / (q - q⁻¹) := by
-  rw [qBracket_eq_canonical q k h1 hm, QOU.QInteger.qIntBalZ_def]
+    qBracket R q k = QOU.QInteger.qIntBalZ q k :=
+  qBracket_eq_canonical q k h1 hm
 
-/-- Over a field, at `q = 1` or `q = −1`, `qBracket` is the classical value `k`. -/
+/-- At `q = 1` or `q = −1`, `qBracket` is the classical value `k`. -/
 theorem qBracket_eq_of_not (q : R) (k : ℤ) (h : ¬ (q ≠ 1 ∧ q ≠ -1)) :
     qBracket R q k = (k : R) := by
   unfold qBracket
   rw [if_neg h]
 
-/-- Over a field, the α coefficient is the quotient of q-brackets. -/
+/-- Over a commutative ring, the α coefficient is `qBracket R q c * Ring.inverse (qBracket R q 2)`
+for nonzero `c`. -/
 theorem alphaCoefficient_eq_div (q : R) (c : ℤ) :
-    alphaCoefficient R q c = if c = 0 then 0 else qBracket R q c / qBracket R q 2 := by
-  unfold alphaCoefficient
-  rw [Ring.inverse_eq_inv', div_eq_mul_inv]
+    alphaCoefficient R q c =
+      if c = 0 then 0 else qBracket R q c * Ring.inverse (qBracket R q 2) := rfl
 
-end FieldForms
+end RingForms
 
 /-! ### Ring form of the cell-content coefficient
 

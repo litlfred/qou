@@ -2,8 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:proton-identity-second-mass-functional",
-  title: "The proton identity is a second mass functional",
-  lean: { ref: "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.identity_split" },
+  title: "The proton identity is not a binding cost",
+  lean: { ref: "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.proton_identity_second_mass_functional" },
   uses: [
     "conj:proton-borromean-assembly",
     "meqou-foundations:def:f-bor-borromean-observable",

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import MathlibExt.QStep
@@ -257,6 +258,7 @@ section RowCap
 
 /-- The content of the cell in row `i`, column `j` of a Young diagram
 (1-indexed), as an integer: `j − i`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def content (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- The balanced quantum integer `[m]_q = (q^m − q^{−m})/(q − q⁻¹)`, at integer

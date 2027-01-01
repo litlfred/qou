@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-gs-confinement-character-and-koszul-determinant-unification",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:gs-confinement-character-and-koszul-determinant-unification",
+  "kind": "theorem",
+  "title": "Koszul--Skein shift identities, Borromean $(2, 1)$ character factorization, ordered-ring determinant bound equivalence, and multi-threshold regime separation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-markov-trace-closed-form",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-gs-confinement-character-and-koszul-determinant-unification"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/hoefsmit1974",
+    "references/murasugi1996",
+    "references/polishchuk-positselski2005"
+  ],
+  "tags": [
+    "koszul-duality",
+    "grobner-shirshov",
+    "borromean-character",
+    "wedderburn-block",
+    "ordered-ring",
+    "quantum-integers"
+  ],
+  "leanRef": "qou:QOU.GrobnerShirshov.GSConfinementKoszulUnification.gs_confinement_character_and_koszul_determinant_package",
+  "text": "gs-confinement-character-and-koszul-determinant-unification.md",
+  "leanSource": "gs-confinement-character-and-koszul-determinant-unification.lean",
+  "provenance": "authored"
+}

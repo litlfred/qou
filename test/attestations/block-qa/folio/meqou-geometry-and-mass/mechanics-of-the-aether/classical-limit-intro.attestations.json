@@ -459,6 +459,21 @@
         "severity": "minor",
         "evidence": "'The Riemann hypothesis is exactly the statement that the macroscopic continuum inherits the stability of the q-scale.'",
         "notes": "STRUCTURAL, do not fix inline. 'is exactly' asserts an equivalence the corpus does not hold: RH is a statement about the zeros of zeta, and its identification with the q-scale persistence statement is the framework's conjecture. The block's own downstream sibling conj:classical-riemann-hypothesis hedges it correctly - 'The Riemann hypothesis ASSERTS that this alignment survives the adelic assembly' - so the two blocks disagree in strength. Proposed: 'On this reading the Riemann hypothesis becomes the statement that ...'. Related, milder: 'the algebraic substrate is unconditionally stable at the q-scale' and 'the OPTIMAL square-root error term' are both unqualified; the Hasse-Weil half of that is a genuine theorem and checks out (|alpha| = q^{1/2} puts the local zeros on Re(s) = 1/2)."
+      },
+      {
+        "field_hash": {
+          "md": "6c8bb48244d3",
+          "ts": "5726a5eaed18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of classical-limit-intro.md: rewritten to remove 'The Riemann hypothesis is exactly the statement...', 'unconditionally stable', and 'optimal square-root error term', scoping the surreal-squeeze open-problem dictionary to a companion paper.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

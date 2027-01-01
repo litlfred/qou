@@ -139,6 +139,21 @@
         },
         "severity": "major",
         "evidence": "The page says that intent raises q, while q is a fixed parameter elsewhere; whether this physical reading stays is the author's choice."
+      },
+      {
+        "field_hash": {
+          "md": "b666ec5c9a6d",
+          "ts": "c951b63d033d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/measurement-observation/observation-intent-energy.md:3 still states 'An observation is done with intent. Physically, intent increases the quantum energy of the system. The aether perturbation delta q > 0 shifts q upward'; preserving [qsb4 triage] author-choice hold at current file hashes."
       }
     ],
     "da-vacuous": [
@@ -439,6 +454,21 @@
         },
         "severity": "major",
         "evidence": "The page says that intent raises q, while q is a fixed parameter elsewhere; whether this physical reading stays is the author's choice."
+      },
+      {
+        "field_hash": {
+          "md": "b666ec5c9a6d",
+          "ts": "c951b63d033d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-standard-model/measurement-observation/observation-intent-energy.md:3 still states that intent shifts q upward; preserving [qsb4 triage] author-choice hold at current file hashes."
       }
     ],
     "da-reproducibility": [

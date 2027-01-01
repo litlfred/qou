@@ -102,6 +102,23 @@
         "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
         "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pre-existing, identical to main's finding: the Lean sibling checks a hard-coded table and does not derive the rule. The block is withdrawn in place and says so; the '(owner ruling 2026-11-21)' tag is gone from the prose.",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "47be2da30358",
+          "ts": "14e887c282cd",
+          "lean": "71106a6d4386",
+          "lean_statement": "5955f858dd2d"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind remark (rem:torus-knot-shell-binding); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

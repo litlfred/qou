@@ -38,6 +38,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "per-braid-mass-tower.lean:52-80 class field `mass_factorisation : mass W = |trM W| + (level 1 …).sum + mark_z ^ 2 * (level 2 …).sum`, projected by `perBraidMassTower`; md:8 'Σ_{n=0}^{N}' over all jet levels not encoded; field doc 'Markov weight z = 1/(q^{1/2} + q^{-1/2})' (convention C)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "758a903b0443",
+          "ts": "c4cac6ea03f3",
+          "lean": "eb825a7dbaa3",
+          "lean_statement": "04543840c733"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:per-braid-mass-tower); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [

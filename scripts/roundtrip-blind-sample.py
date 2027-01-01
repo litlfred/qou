@@ -31,6 +31,9 @@ import hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+from paper_roots import paper_roots  # noqa: E402
+
 PAPER = ROOT / "folio/quantum-observable-universe"
 ARGS = [a for a in sys.argv[1:]]
 REF_AUDIT = "--ref-audit" in ARGS
@@ -91,10 +94,11 @@ def _lean_files():
     global _LEAN_FILES
     if _LEAN_FILES is None:
         _LEAN_FILES = []
-        for f in sorted(PAPER.rglob("*.lean")):
-            if ".lake" in f.parts: continue
-            try: _LEAN_FILES.append((f, f.read_text()))
-            except Exception: continue
+        for base in paper_roots(ROOT):
+            for f in sorted(base.rglob("*.lean")):
+                if ".lake" in f.parts: continue
+                try: _LEAN_FILES.append((f, f.read_text()))
+                except Exception: continue
     return _LEAN_FILES
 
 DECL_KINDS = r'(theorem|lemma|def|abbrev|structure|class|instance|inductive|opaque|axiom)'
@@ -160,11 +164,13 @@ def classify_ref(ref: str):
 
 def main():
     blocks = {}
-    for ts in PAPER.glob("*/*.ts"):
-        t = ts.read_text()
-        km = KIND_RE.search(t); lm = LABEL_RE.search(t)
-        if not km or not lm: continue
-        blocks[lm.group(1)] = (km.group(1), ts, t)
+    for base in paper_roots(ROOT):
+        for ts in sorted(base.glob("*/*.ts")):
+            if ts.parent.name == "lean": continue
+            t = ts.read_text()
+            km = KIND_RE.search(t); lm = LABEL_RE.search(t)
+            if not km or not lm: continue
+            blocks[lm.group(1)] = (km.group(1), ts, t)
     proofs = {}
     for lab, (k, ts, t) in blocks.items():
         if k != "proof": continue

@@ -42,7 +42,7 @@ transcendence degree 2 rather than 1.
 
 Nothing here proves Vol(4₁) transcendental or irrational.
 
--- Ref: [brown2012] F. Brown, Mixed Tate motives over ℤ, Ann. of Math. 175 (2012).
+-- Ref: [brown2012-mtm-over-z] F. Brown, Mixed Tate motives over ℤ, Ann. of Math. 175 (2012).
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group.
 
 The earlier steps of this file are a chain of modules under `Fig8WeightTwoPrimitive/`, one

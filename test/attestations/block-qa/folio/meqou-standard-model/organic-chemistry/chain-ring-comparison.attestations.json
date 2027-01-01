@@ -105,6 +105,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Lean ref `benzene_weights` is `(6-1=5) ∧ (6/2=3) ∧ (5-3=2) := by omega` in ℕ; the statement is an energy estimate \"ΔE ∝ …\" with an eV scale \"∼1–2 eV\" that is chosen, not derived. The Lean module docstring says the 193–386 kJ/mol range \"match[es] the experimental range of 200–400 kJ/mol\" (`chain-ring-comparison.lean:9-10`). The whole block is a model-vs-data comparison typed as a proposition. Arithmetic checks: 2 eV = 193 kJ/mol, 4 eV = 386 kJ/mol"
+      },
+      {
+        "field_hash": {
+          "md": "0a0b897993e3",
+          "ts": "ecfd423792a3",
+          "lean": "bab7b5d7fd2a",
+          "lean_statement": "b454b15ed70b"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:chain-ring-comparison, tracking ['qou-lg07']); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

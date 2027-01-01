@@ -100,6 +100,39 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. The md was rewritten (md:1-37): banner now 'conditional on the open recursion kernel'; the evenness in hbar_q is stated as a property of the ansatz with the correct remark that q->1/q sends hbar_q to -q hbar_q (the earlier false parity step is gone); the status table now marks c_2 = -1 as 'structural ... the factor itself is not derived', c_3 open. These fix the md-side defects in the earlier verdict. The Lean is unchanged: tau_M_asymptotic_rep_theory (tau-M-asymptotic-rep-theory.lean:105-118) returns the three class fields KashiwaraCrystal.c_0_zero, c_1_eq_b and JucysMurphySpectrum.p_1_vanish (self-assuming projection). It pins c_1 = b, a rung the md's product (k >= 2) does not contain; the boxed factorisation, the q=1 and 1-d-irrep rows (F = 1), the N=1 cosine envelope and c_2 = -1 are not stated anywhere in the Lean; the docstring still calls c_2 = -1 'the proved bar-even seed' and 'the production neutron's N=2 wire', which contradicts the md's 'not derived'. The Lean does not encode the claim. No photon/electron/quark ruling conflict."
+      },
+      {
+        "field_hash": {
+          "md": "b06d08d28e71",
+          "ts": "11b5baed28b4",
+          "lean": "ff7c7fae3f8c",
+          "lean_statement": "1b13faa43aad"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:tau-M-asymptotic-rep-theory); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "e0eca00b2f6c",
+          "ts": "11b5baed28b4",
+          "lean": "ff7c7fae3f8c",
+          "lean_statement": "1b13faa43aad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-statement-integrity": [

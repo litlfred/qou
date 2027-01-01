@@ -1,3 +1,4 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import MathlibExt.Electrical.MarkovKron
 
 /-!
@@ -35,6 +36,7 @@ an identity, stated without division.
 Over a commutative ring `k`, with `q q⁻¹ = 1` the only inverse besides those assumed.
 -/
 
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 namespace MathlibExt.Electrical
@@ -83,7 +85,7 @@ variable {A B : Type*} [Ring A] [Ring B] [Algebra k A] [Algebra k B]
 `newStrand_pivot_mul_inv`) couples to the unit `c` below it by the scalars `x`, `y`; `c` has
 pivot `a' + b' t` on the strand below. Eliminating `u` and taking `E` gives the pivot
 `(a' − r x y) + b' t`, `r = Δ⁻¹ (a + b h − b z)`. -/
-theorem ladder_step (ι : B →ₐ[k] A) (E : A →ₗ[k] B) (hret : ∀ x, E (ι x) = x)
+theorem ladder_step (ι : B →ₐ[k] A) (E : A →+ B) (hret : ∀ x, E (ι x) = x)
     (hbim : ∀ (x y : B) (a : A), E (ι x * a * ι y) = x * E a * y) (s : A) (h z : k)
     (hs : s * s = h • s + 1) (hEs : E s = z • 1) (L : V → V → A) (u c : V) (a b Δi : k)
     (t : B) (a' b' x y : k) (hcc : L c c = ι (a' • (1 : B) + b' • t))

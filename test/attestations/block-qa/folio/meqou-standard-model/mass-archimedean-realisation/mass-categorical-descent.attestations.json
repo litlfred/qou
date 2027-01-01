@@ -1001,6 +1001,22 @@
         "severity": "major",
         "evidence": "The block ends on a scope-broadening one-liner that generalises beyond anything the block derived: 'The descent decomposition [universally] structures both the mass endomorphism and the electromagnetic coupling.' Nothing above concerns the electromagnetic coupling, so the closer imports a second domain purely for the sake of a wide final line.",
         "notes": "Superlative half fixed inline (see trap-superlative). The remaining structural issue is the electromagnetic-coupling claim itself: proposed either to drop the clause, or to keep it and add a uses[] edge / cross-reference to the block where the EM-coupling descent is actually established."
+      },
+      {
+        "field_hash": {
+          "md": "ff3062b32b2e",
+          "ts": "ea61872e9731",
+          "lean": "cffc3756f253",
+          "lean_statement": "dca7f34688b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: restated as prop:mass-categorical-descent with explicit scope; closing aphorism ('structures both the mass endomorphism and the electromagnetic coupling') removed."
       }
     ],
     "trap-meta-commentary": [

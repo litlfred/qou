@@ -1,4 +1,4 @@
-*Let $Y$ be a strand whose crossing with itself has two eigenvalues, $\beta^2 = (a - b)\,\beta + ab$ with $a, b \in R$. For a crossing that is $r$ times a Hecke crossing with eigenvalues $q$ and $-q^{-1}$, this is $a = rq$ and $b = rq^{-1}$. Take exterior powers with the scalar $c = -b$. Put $\langle j \rangle = a^{j-1} + a^{j-2} b + \dots + b^{j-1}$, which is $r^{j-1}[j]$ in the Hecke case, and let $\langle 1 \rangle, \dots, \langle k \rangle$ be units. Then:*
+*Let $Y$ be a strand whose crossing with itself has two eigenvalues, $\beta^2 = (a - b)\,\beta + ab$ with $a, b \in R$. For a [Hecke strand](#def:hecke-strand) with parameters $r$ and $q$ (so $\beta = r\,g$ with eigenvalues $rq$ and $-rq^{-1}$), this is $a = rq$ and $b = rq^{-1}$. Take [exterior powers](#def:strand-degree) with the scalar $c = -b$. Put $\langle j \rangle = a^{j-1} + a^{j-2} b + \dots + b^{j-1}$, which is $r^{j-1}[j]_q$ for a Hecke strand, and let $\langle 1 \rangle, \dots, \langle k \rangle$ be units. Then:*
 
 1. *There are morphisms $p_j \colon Y^{\otimes j} \to Y^{\otimes j}$ for $j \le k$, with $p_1 = \mathrm{id}$ and*
 $$

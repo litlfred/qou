@@ -33,6 +33,5 @@
   ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy_statement",
   "text": "groebner-shirshov-energy.md",
-  "leanSource": "groebner-shirshov-energy.lean",
   "provenance": "authored"
 }

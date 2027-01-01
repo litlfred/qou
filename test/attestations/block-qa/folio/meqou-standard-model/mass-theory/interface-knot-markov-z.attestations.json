@@ -90,6 +90,23 @@
           "id": "agent:independent-review-ade06825",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f65eec6e4fd7",
+          "ts": "a49b422d7361",
+          "lean": "dcce72704b93",
+          "lean_statement": "a7a3b277ea31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -728,6 +745,39 @@
         "severity": "minor",
         "evidence": "\"The empirical single-block extraction correction operates independently at a different structural level.\" A five-word noun pile-up as subject, an agentless verb, and a predicate that names no level. Nothing in the block says what the correction is, what it corrects, or which level.",
         "notes": "NOT fixed (the sentence names an object defined nowhere in the block, so rewriting it would require the author). Proposed fix: name the correction and its target, or delete the sentence. Separate (non-trap) findings: (1) CONVENTION C, LOAD-BEARING. The final display of the sibling proof gives z explicitly as 1/(q^{1/2} + q^{-1/2}), which AGENTS.md names verbatim as an EXCISED convention-C spelling; canonical convention D is z = q^3/(q^2+1). At the proton pin these are 0.4993203342 and 0.6126880371. The proof block verifies the boxed identity numerically against z_C for four atoms, so the whole verification collapses under D (see the findings on prf:interface-knot-markov-z). (2) uses[] carries the comment \"broken-ref removed (Phase 7): def:ew-interface-knot\", so the interface knot bowtie_K -- the block subject -- has no definition reference at all. (3) The declared computation witness computations/delta-lambda-fr-identity-phase5c.witness.json is about a DIFFERENT quantity: its parameters are q0, h, 3_q_squared, cosh_h and alpha_predicted, with no z, no interface census and no trace ratio. It does not verify this proposition."
+      },
+      {
+        "field_hash": {
+          "md": "31936c1530c3",
+          "ts": "a49b422d7361",
+          "lean": "dcce72704b93"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: interface-knot-markov-z.md:14-16 still asserts 'completely determines' and ends on the opaque six-modifier sentence 'The empirical single-block extraction correction operates independently at a different structural level.'"
+      },
+      {
+        "field_hash": {
+          "md": "f65eec6e4fd7",
+          "ts": "a49b422d7361",
+          "lean": "dcce72704b93",
+          "lean_statement": "a7a3b277ea31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced 'completely determines' and the stacked-modifier closer ('The empirical single-block extraction correction operates independently at a different structural level.') with two plain, speakable sentences.",
+        "notes": "Wave 1 block-QA drain: rewrote stacked-modifier closing sentences."
       }
     ],
     "proof-substantive": [

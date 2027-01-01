@@ -317,6 +317,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (18eb1a0446a0) is unchanged since prior pass (agent:cited-results-in-lean, md=b98c3341da95), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "453349e17e7d",
+          "ts": "dc62ab8e9033",
+          "lean": "b41666e46ad7",
+          "lean_statement": "18eb1a0446a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after remark cyclotomic-field fix: monomial eigenfunction equation, root-of-unity vanishing [r]_q = 0, non-zero-divisor property for 1 <= k < r, and truncated nonzero set {[1]_q^2, ..., [r-1]_q^2} match QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower_statement 1-to-1."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1072,6 +1088,40 @@
         "severity": "minor",
         "evidence": "'The surviving quantum dimensions are exact algebraic numbers in the cyclotomic field $\\mathbb{Q}(\\zeta_r)$.' The maximum-strength 'exact ... in $\\mathbb{Q}(\\zeta_r)$' attaches to a claim that is false: at r=4, q = e^{i pi/4} = zeta_8 and [2]_q = sqrt(2) (sympy: minimal polynomial x^2 - 2), while Q(zeta_4) = Q(i) meets the reals only in Q, so sqrt(2) is not in Q(zeta_r). The correct field is Q(zeta_{2r}), or its maximal real subfield Q(zeta_{2r} + zeta_{2r}^{-1}). The cited witness (status 'verified') contains two assertions - [kappa]_q = 0 at q = e^{i pi/kappa} for kappa in 2..8, and [3]_q = phi at kappa=5 - and neither tests field membership, so the 'verified' status does not cover this sentence.",
         "notes": "NOT FIXED (math). PROPOSED: '... are exact algebraic numbers in the real cyclotomic field $\\mathbb{Q}(\\zeta_{2r} + \\zeta_{2r}^{-1})$', and add a field-membership assertion to computations/q_spectral_truncation_tower.py so the 'verified' status covers it. The vanishing claim itself is correct and reproduces: [r]_q numerator q^r - q^{-r} = (-1) - (-1) = 0 at q = e^{i pi/r}."
+      },
+      {
+        "field_hash": {
+          "md": "1c5091b91692",
+          "ts": "dc62ab8e9033",
+          "lean": "b41666e46ad7",
+          "lean_statement": "18eb1a0446a0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-observable-universes/q-laplacian-spectral-tower.md:15 still asserts 'The surviving quantum dimensions are exact algebraic numbers in the cyclotomic field Q(zeta_r)' (false at r=4 where q=e^{i pi/4}=zeta_8 gives [2]_q=sqrt(2) not in Q(i)=Q(zeta_4)).",
+        "notes": "Cold re-review (qou-vstf Batch 10): cyclotomic-field overclaim (Q(zeta_r) vs Q(zeta_{2r}) / Q(cos(pi/r))) remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "453349e17e7d",
+          "ts": "dc62ab8e9033",
+          "lean": "b41666e46ad7",
+          "lean_statement": "18eb1a0446a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Corrected cyclotomic field specification on line 15: at q = e^{i pi/r}, surviving quantum dimensions [k]_q = sin(k pi/r)/sin(pi/r) lie in Q(cos(pi/r)) subset Q(e^{i pi/r}), the 2r-th cyclotomic field."
       }
     ],
     "trap-nonspeakable": [

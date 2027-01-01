@@ -461,6 +461,40 @@
         "severity": "minor",
         "evidence": "Pervasive dramatic verb/adjective inflation beyond the three instances fixed: 'physical death' (header), 'The bifurcation is severe', 'commands the shell structure', 'proves incompatible', 'attains a representation-theoretic footing', 'multiplicative ghost', 'ghost of the fourth generation'; suspected verb-swap sweep artifacts ('asserts degree 5>4', 'stands at 6', 'validates every structural relation').",
         "notes": "fixes applied: 'obliterate it' -> 'annihilate it'; 'utterly flat' -> 'flat'; 'entirely bereft of shell action and compatible symmetry' -> 'with no shell action and no compatible symmetry'. proposed (structural, one-voice pass): normalise inflated verbs to plain copulas ('has degree 5>4', 'is 6', 'satisfies every structural relation', 'is incompatible'), retitle section 1 to an academic noun phrase."
+      },
+      {
+        "field_hash": {
+          "md": "6bb8fd2507dd",
+          "ts": "3128af094860",
+          "lean": "c51102986c4a",
+          "lean_statement": "b5cdd1f24ad8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "severity": "minor",
+        "evidence": "folio/meqou-geometry-and-mass/climax-volume-mass/t211-ideal-annihilation.md still retains '1. Algebraic survival, physical death' (:7), 'strictly preserve' (:33), 'entirely descended' (:41), and 'rendering it a multiplicative ghost' (:65).",
+        "notes": "Cold re-review (qou-vstf Batch 11): dramatic header/metaphor inflation ('physical death', 'multiplicative ghost') remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "e4b68b332bcd",
+          "ts": "3128af094860",
+          "lean": "c51102986c4a",
+          "lean_statement": "b5cdd1f24ad8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced 'Algebraic survival, physical death', 'strictly preserve', 'entirely descended', and 'multiplicative ghost' with precise algebraic phrasing and cleaned all U+2014 em-dashes."
       }
     ],
     "trap-nonspeakable": [

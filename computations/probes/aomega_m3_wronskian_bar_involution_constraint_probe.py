@@ -53,6 +53,9 @@ while ROOT != os.path.dirname(ROOT):
     if os.path.exists(os.path.join(ROOT, "AGENTS.md")):
         break
     ROOT = os.path.dirname(ROOT)
+_SUBSTRATE_PY = os.path.join(ROOT, "tools", "qou-substrate", "python")
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 
 xs, qs, qm, m = sp.symbols("x q qm m")
@@ -135,13 +138,24 @@ def main():
     constraint = "det W_0(x;q) * det W_0(x;q^-1) = c_pretzel   (with det W_m = q^{4m} det W_0)"
     print(f"\n  pretzel: {constraint}")
     print("  c_pretzel is UNKNOWN: no rank-6 orthogonality relation is printed in any held source.")
-    check("T1-c_pretzel is known, i.e. some held source prints a rank-6 orthogonality relation "
-          "from which it can be read off", False,
-          constraint=constraint,
-          searched="GGM arxiv-2012.00062v3 secs 011/015 (the only printed pairings: (137) rank 2, "
-                   "(92)/(93) rank 3); no rank-6 analogue",
-          consequence="the gap is ONE function det W_0 and ONE constant c, tied by a bar-involution "
-                      "equation — not 'the GL(r) normalisation' in the abstract")
+    expected_negative_outcomes = {
+        "T1_c_pretzel_printed_in_held_source": {
+            "held": False,
+            "summary": (
+                "T1-c_pretzel is known, i.e. some held source prints a rank-6 orthogonality "
+                "relation from which it can be read off"
+            ),
+            "constraint": constraint,
+            "searched": (
+                "GGM arxiv-2012.00062v3 secs 011/015 (the only printed pairings: (137) rank 2, "
+                "(92)/(93) rank 3); no rank-6 analogue"
+            ),
+            "consequence": (
+                "the gap is ONE function det W_0 and ONE constant c, tied by a bar-involution "
+                "equation — not 'the GL(r) normalisation' in the abstract"
+            ),
+        }
+    }
 
     verdict = (
         "DERIVED: the orthogonality relations constrain det W_0 by a BAR-INVOLUTION functional "
@@ -163,7 +177,8 @@ def main():
         "because no held source prints a rank-6 orthogonality relation (T1, a recorded negative).")
     print(f"\n verdict: {verdict}")
 
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+    nfail = sum(1 for a in assertions if not a["passed"])
     w = {"name": "aomega-m3-wronskian-bar-involution-constraint",
          "description": "The bar-involution constraint det W(q) det W(q^-1) = c that GGM's orthogonality "
                         "relations impose on the Wronskian determinant, its constants for 4_1 and 5_2, and "
@@ -171,18 +186,19 @@ def main():
          "computation": "aomega-m3-wronskian-bar-involution-constraint", "engine": "python+sympy",
          "scriptFile": os.path.basename(__file__), "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
          "durationMs": int((time.time() - t0) * 1000), "auditOnly": True,
+         "q0Anchor": "independent",
+         "q0AnchorReason": "exact symbolic SymPy algebra; never evaluates at q0",
+         "allPassed": (nfail == 0),
          "parameters": {"rule": "det W_m(q) det W_l(q^-1) = det(RHS) / (pref^r det J)"},
          "data": {"c_4_1": str(c41), "c_5_2": str(c52), "c_pretzel": None,
                   "det_W_4_1_at_m_minus_1": str(at_m1),
                   "ratio_254": str(ratio254), "ratio_276": str(ratio276),
-                  "pretzel_constraint": constraint},
+                  "pretzel_constraint": constraint,
+                  "expected_negative_outcomes": expected_negative_outcomes},
          "verdict": verdict, "assertions": assertions}
     _WB.stamp_staleness_metadata(w, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-wronskian-bar-involution-constraint.witness.json")
-    with open(out, "w") as fh:
-        json.dump(w, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
-    nfail = sum(1 for a in assertions if not a["passed"])
+    atomic_write_json(out, w, indent=2, ensure_ascii=False)
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed  [{time.time()-t0:.0f}s]")
     return 1 if nfail else 0
 

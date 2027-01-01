@@ -347,6 +347,35 @@
         "severity": "major",
         "evidence": "Full-context read of rem:confinement-sdp-spectral-gap (feasibility display + deconfinement para). Verified the mathematics: the Hecke generator's eigenvalues q and -q^-1 coincide exactly when q^2 = -1, i.e. q = +/- i, and q + q^-1 = 0 at exactly the same points - so Delta_sigma(q) = |q + q^-1| is the correct non-degeneracy gap and the 'q -> +/- i' deconfinement claim is right. The eigenvalue assignment to S^2 V and Lambda^2 V is standard. Note that Delta_sigma is |[2]_q|, which the block does not say.",
         "notes": "Closing setup-then-reframe: 'The SDP retains its role as a numerical certificate at a given q. However, its existence is guaranteed by the categorical volume constraint and follows from the eigenvalue structure alone.' The first sentence concedes a lesser role so the second can carry everything. It also breaks twice: 'its' has no clear referent (the certificate? the feasible cone?), and 'guaranteed by the categorical volume constraint AND follows from the eigenvalue structure alone' offers two justifications while asserting one suffices alone. NOT applied - fixing it requires the author to name the referent and choose the justification. Proposed: state directly which object exists and by which of the two arguments."
+      },
+      {
+        "field_hash": {
+          "md": "7fde522450b9",
+          "ts": "13f330684da5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: confinement-sdp-spectral-gap.md:9 still closes on the concede-then-reframe pivot 'The SDP retains its role as a numerical certificate at a given q. However, its existence is guaranteed by the categorical volume constraint and follows from the eigenvalue structure alone.' (with ambiguous 'its' and competing 'guaranteed by ... and follows from ... alone' claims)."
+      },
+      {
+        "field_hash": {
+          "md": "73906a2d8c4a",
+          "ts": "13f330684da5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated confinement-sdp-spectral-gap.md:9: replaced concede-then-reframe pivot and ambiguous 'its' with a direct statement linking non-degenerate eigenvalue splitting to SDP feasibility."
       }
     ],
     "trap-em-dash": [

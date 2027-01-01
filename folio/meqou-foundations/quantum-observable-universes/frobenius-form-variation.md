@@ -1,4 +1,4 @@
-Let $A$ be free of finite rank over a commutative ring $R$, with a product, a unit $1_A$ and a linear form $\int_A$ with $\int_A 1_A = 1$. Suppose that some $z \in A$ with $\int_A z = 0$ has a coordinate form $r$ with $r(z) = 1$, which is the case when $A$ has rank at least two and $R$ is a field. Let
+Let $A$ be free of finite rank over a commutative ring $R$, with a product, a unit $1_A$ and a linear form $\int_A$ with $\int_A 1_A = 1$. Suppose that some $z \in A$ with $\int_A z = 0$ admits an $R$-linear functional $r$ with $r(z) = 1$, which is the case when $A$ has rank at least two and $R$ is a field. Let
 $$
   R_{\int} = \kappa\,(\mathrm{id}_A - P), \qquad P(a) = \Bigl(\int_A a\Bigr) 1_A, \qquad \kappa \in R .
 $$

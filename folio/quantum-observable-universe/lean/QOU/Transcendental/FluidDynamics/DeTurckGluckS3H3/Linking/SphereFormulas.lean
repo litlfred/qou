@@ -9,5 +9,5 @@ of the two curves, where the integrands have arbitrary values, do not matter: fo
 curve is `0` (`ae_vel_zero`). The two integrands differ by a mixed second derivative, whose integral over two closed curves vanishes
 (`integral_mixed`).
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 1.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 1.
 -/

@@ -10,7 +10,7 @@ import { chapter, section } from "../../schema/builders";
  */
 export default chapter({
   tabLabel: "C",
-  title: "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+  title: "Standard Model Interface, Gauge Anomalies, and 26-Parameter Register",
   label: "app:standard-model",
   sections: [
     section({
@@ -20,6 +20,8 @@ export default chapter({
         "sm-intro",
         "appendix-standard-model-chapter-thread",
         "sm-lagrangian-selection-rules",
+        "photon-twisted-koszul-and-generic-bsm-pullback",
+        "photon-twisted-koszul-and-generic-bsm-pullback-proof",
       ],
     }),
     section({

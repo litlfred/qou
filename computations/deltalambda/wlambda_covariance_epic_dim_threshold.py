@@ -38,9 +38,15 @@ Discipline: scope-(a) route-synthesis; no fit; nothing wired; no `c_k`; L2 uncha
 """
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -73,7 +79,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def C2(l):

@@ -639,6 +639,39 @@
         "severity": "minor",
         "evidence": "'The factor $(2m-1, m, 2m)$ exhibits strict symmetry in $h = q - q^{-1}$' -- no symmetry is stated or checkable, and the two sentences that follow describe a parity split, not a symmetry.",
         "notes": "proposed: state the actual parity claim ('the odd index $2m-1$ contributes a bar-odd bracket and the even index $2m$ a bar-even one') and drop 'strict'."
+      },
+      {
+        "field_hash": {
+          "md": "a1dac67c2f2b",
+          "ts": "d8fcd6264e00",
+          "lean": "fdd41bef23cc",
+          "lean_statement": "d6bb6cd6f66d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-lepton-tower-h-n-plus-1-branching.md:7 still asserts 'The factor (2m-1, m, 2m) exhibits strict symmetry in h = q - q^{-1}.'",
+        "notes": "Cold re-review (qou-vstf Batch 13): unsubstantiated 'strict symmetry' claim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "a48ddafe95ba",
+          "ts": "d8fcd6264e00",
+          "lean": "fdd41bef23cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated conj-lepton-tower-h-n-plus-1-branching.md:7: stated bar-involution invariance of xi_m cleanly without 'strict symmetry' intensifier."
       }
     ],
     "trap-nonspeakable": [
@@ -658,6 +691,39 @@
         "severity": "minor",
         "evidence": "'This precise amphichiral reflection reflects the knot-operator equivalence structural directive.' -- 'reflection reflects', and 'the knot-operator equivalence structural directive' is a four-noun chain naming nothing in the corpus. The sentence has no recoverable claim.",
         "notes": "proposed: delete. Not applied because the intended content cannot be reconstructed, so removal is a meaning change rather than a construction fix."
+      },
+      {
+        "field_hash": {
+          "md": "a1dac67c2f2b",
+          "ts": "d8fcd6264e00",
+          "lean": "fdd41bef23cc",
+          "lean_statement": "d6bb6cd6f66d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-lepton-tower-h-n-plus-1-branching.md:7 still closes paragraph 2 with 'This precise amphichiral reflection expresses knot-operator equivalence.', which has no defined referent in the block.",
+        "notes": "Cold re-review (qou-vstf Batch 13): opaque 'amphichiral reflection expresses knot-operator equivalence' sentence remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "a48ddafe95ba",
+          "ts": "d8fcd6264e00",
+          "lean": "fdd41bef23cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated conj-lepton-tower-h-n-plus-1-branching.md:7: removed referentless closing sentence 'This precise amphichiral reflection expresses knot-operator equivalence.'"
       }
     ]
   }

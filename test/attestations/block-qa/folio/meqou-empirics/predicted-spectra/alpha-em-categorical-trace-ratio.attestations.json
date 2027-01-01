@@ -351,6 +351,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "750eea08099e",
+          "ts": "f671a490d8c6",
+          "lean": "9fa3ef90b6ff",
+          "lean_statement": "0a71ed6458a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1168,6 +1185,40 @@
         "severity": "minor",
         "evidence": "Surviving final sentence 'Expressing the relationship as a trace ratio on the q-dimension layer reformulates existing projection identities.' restates the boxed identity in words, and sits under the '### Numerical verification' heading while saying nothing about verification.",
         "notes": "proposed: delete the sentence (the .ts docstring already carries the significance note), or move it under a '### Significance' heading; not fixed inline because it is the section's only remaining prose and removal changes the section structure."
+      },
+      {
+        "field_hash": {
+          "md": "baa73e6ba7d6",
+          "ts": "f671a490d8c6",
+          "lean": "9fa3ef90b6ff",
+          "lean_statement": "0a71ed6458a9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio.md:37 still ends with 'Expressing the relationship as a trace ratio on the q-dimension layer reformulates existing projection identities.' under Numerical verification."
+      },
+      {
+        "field_hash": {
+          "md": "750eea08099e",
+          "ts": "f671a490d8c6",
+          "lean": "9fa3ef90b6ff",
+          "lean_statement": "0a71ed6458a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced the redundant closing thesis restatement under Numerical verification with a concrete parameter-scope sentence ('No additional parameter enters beyond the deformation anchor q_0.').",
+        "notes": "Wave 1 block-QA drain: removed thesis restatement."
       }
     ],
     "trap-performed-warmth": [

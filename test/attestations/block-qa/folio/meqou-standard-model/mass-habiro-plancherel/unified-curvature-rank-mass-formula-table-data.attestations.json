@@ -172,6 +172,35 @@
         "severity": "minor",
         "evidence": "The table is presented as a stratum-to-legacy-term identification, but its strata are not disjoint, so it cannot be the decomposition the parent block claims: Term 4 is \"all k\", Term 5 is \"k >= 2\", Term 6 is \"k = 3\" and Term 7 is \"k >= 4\", so Term 5 overlaps Terms 6 and 7 entirely and Term 4 overlaps everything. The proof block's own reading - \"Term 6 = m^(3) and Term 7 = m^{>=4} are two adjacent strata of the same tower\" - holds only for those two rows.",
         "notes": "Reported, not edited. Route: mark which rows are strata and which are partial sums or projections (Term 4 and Term 5 read as the latter), so the table stops reading as a partition of k. VERIFIED CORRECT: the Term 4 entry \"sum_lambda w_lambda(1) = 1 (classical Plancherel)\" is right - the Plancherel weights (f^lambda)^2/n! sum to 1 exactly, which I confirmed while recomputing the tower weights for conj:tower-geometric-lower-bound."
+      },
+      {
+        "field_hash": {
+          "md": "db325ab9c6ac",
+          "ts": "9dd1ae4afa69"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: unified-curvature-rank-mass-formula-table-data.md:1-9 still presents seven overlapping index sets under the single column header 'Stratum' (k = 0, k = 1, k = 2, all k, k >= 2, k = 3, k >= 4), so Term 4 ('all k') overlaps every row and Term 5 ('k >= 2') overlaps Terms 3, 6, and 7 without distinguishing individual strata from partial sums or projections."
+      },
+      {
+        "field_hash": {
+          "md": "fe7c696cc6ad",
+          "ts": "9dd1ae4afa69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Distinguished individual curvature-rank strata from global sum (all k), anti-invariant projection (k>=2), and tail sum (k>=4) in header and rows."
       }
     ],
     "trap-nonspeakable": [

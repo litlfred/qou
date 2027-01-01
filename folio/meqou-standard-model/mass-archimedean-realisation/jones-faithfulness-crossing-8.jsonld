@@ -12,7 +12,7 @@
   ],
   "label": "rem:jones-faithfulness-crossing-8",
   "kind": "remark",
-  "title": "Bring-embeddable Jones-faithfulness: theorem at crossing $\\leq 10$, falsified for Conway-KT at crossing 11",
+  "title": "Jones-faithfulness and the Conway--KT mutant pair at 11 crossings",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-conway-kt-vol-injectivity-test"
   ],

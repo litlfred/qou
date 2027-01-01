@@ -12,7 +12,7 @@
   ],
   "label": "prose:sm-operator-ledger-tables",
   "kind": "prose",
-  "title": "Operator ledger: multi-indices, the three structural laws, and the named terms of Rows 28--36",
+  "title": "Operator catalogue: multi-indices, the three structural laws, and the named terms of Rows 28--36",
   "uses": [
     "papers/meqou-foundations/blocks/tbl-intro-sm-26-parameters",
     "papers/meqou-annexes/blocks/prop-qou-flat-d4-operator-exhaustion",
