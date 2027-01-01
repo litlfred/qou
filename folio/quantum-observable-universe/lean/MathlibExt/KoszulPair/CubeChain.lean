@@ -57,29 +57,28 @@ theorem letters_move {m : Fin k →₀ ℕ} {I : Finset (Fin k)} {i : Fin k} (hi
   · subst h; simp [letters, hi]
   · simp [letters, h]
 
-open Classical in
-/-- The contraction puts one letter back, always the same for the same letters. -/
+/-- The least letter of a nonempty set. -/
+def pick (S : Finset (Fin k)) (h : S.Nonempty) : Fin k := S.min' h
+
+theorem pick_mem (S : Finset (Fin k)) (h : S.Nonempty) : pick S h ∈ S := S.min'_mem h
+
+/-- The contraction puts the least letter back. -/
 noncomputable def cubeH : Cube K k →ₗ[K] Cube K k :=
   Finsupp.linearCombination K fun p =>
     if h : (letters p).Nonempty then
-      if h.choose ∈ p.2 then 0
-      else single (p.1 - single h.choose 1, insert h.choose p.2)
-        ((c (p.1 - single h.choose 1) (insert h.choose p.2) h.choose)⁻¹ : Kˣ).val
+      if pick _ h ∈ p.2 then 0
+      else single (p.1 - single (pick _ h) 1, insert (pick _ h) p.2)
+        ((c (p.1 - single (pick _ h) 1) (insert (pick _ h) p.2) (pick _ h))⁻¹ : Kˣ).val
     else 0
-
-/-- One letter for each nonempty set. -/
-noncomputable def pick (S : Finset (Fin k)) (h : S.Nonempty) : Fin k := h.choose
 
 theorem cubeH_mem {m : Fin k →₀ ℕ} {I : Finset (Fin k)} (h : (letters (m, I)).Nonempty)
     (hi : pick _ h ∈ I) : cubeH c (single (m, I) 1) = 0 := by
-  have hi' : h.choose ∈ I := hi
-  simp [cubeH, h, hi']
+  simp [cubeH, h, hi]
 
 theorem cubeH_notMem {m : Fin k →₀ ℕ} {I : Finset (Fin k)} (h : (letters (m, I)).Nonempty)
     (hi : pick _ h ∉ I) : cubeH c (single (m, I) 1) = single (m - single (pick _ h) 1, insert (pick _ h) I)
       ((c (m - single (pick _ h) 1) (insert (pick _ h) I) (pick _ h))⁻¹ : Kˣ).val := by
-  have hi' : h.choose ∉ I := hi
-  simp [cubeH, h, hi', pick]
+  simp [cubeH, h, hi]
 
 /-- The value of the contraction, when its letter is known. -/
 theorem cubeH_add {m : Fin k →₀ ℕ} {I : Finset (Fin k)} {l : Fin k} (h : (letters (m + single l 1, I)).Nonempty)
@@ -123,7 +122,7 @@ theorem cubeD_cubeD (hc : Cancels c) (z : Cube K k) : cubeD c (cubeD c z) = 0 :=
 /-- **The contraction**: `d h + h d = 1` wherever a letter occurs. -/
 theorem cube_homotopy (hc : Cancels c) {m : Fin k →₀ ℕ} {I : Finset (Fin k)} (h : (letters (m, I)).Nonempty) :
     cubeD c (cubeH c (single (m, I) 1)) + cubeH c (cubeD c (single (m, I) 1)) = single (m, I) 1 := by
-  have hp : pick _ h ∈ letters (m, I) := h.choose_spec
+  have hp : pick _ h ∈ letters (m, I) := pick_mem _ h
   have same : ∀ {n : Fin k →₀ ℕ} {J : Finset (Fin k)} (e : letters (n, J) = letters (m, I)),
       pick _ (e ▸ h : (letters (n, J)).Nonempty) = pick _ h := fun e => by congr 1
   generalize hl : pick _ h = l at hp same
@@ -163,7 +162,7 @@ theorem cube_homotopy (hc : Cancels c) {m : Fin k →₀ ℕ} {I : Finset (Fin k
 theorem cubeH_zero (I : Finset (Fin k)) : cubeH c (single (0, I) 1) = 0 := by
   by_cases h : (letters (0, I)).Nonempty
   · refine cubeH_mem c h ?_
-    have : pick _ h ∈ letters (0, I) := h.choose_spec
+    have : pick _ h ∈ letters (0, I) := pick_mem _ h
     simpa [letters] using this
   · simp [cubeH, h]
 
@@ -216,7 +215,7 @@ theorem cubeH_mem_range {t j : ℕ} (z : X.B (t + 1) ⊗[K] X.P j) :
   · rw [cubeH_mem c hne hl]; exact Submodule.zero_mem _
   · rw [cubeH_notMem c hne hl, smul_eq_single_one]
     refine Submodule.smul_mem _ _ ?_
-    have hs : pick _ hne ∈ letters (m, I) := hne.choose_spec
+    have hs : pick _ hne ∈ letters (m, I) := pick_mem _ hne
     have hle : single (pick _ hne) 1 ≤ m := by
       rw [Finsupp.single_le_iff]
       exact Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 ((mem_union.1 hs).resolve_right hl))
