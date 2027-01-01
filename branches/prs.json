@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T04:59:34Z",
- "generatedBy": "preview-index.yml run 53091463075",
+ "generatedAt": "2027-01-01T06:27:40Z",
+ "generatedBy": "preview-index.yml run 53100443897",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,260 @@
   }
  },
  "prs": [
+  {
+   "number": 22436,
+   "title": "Strangle base-ring exceptions Wave 9 (A->M): 15 core modules to [CommRing] (19 -> 0 markers)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "befac28eef9070e3a33f475f87cc35ebb04575ea",
+   "branch": "claude/strangle-base-ring-exceptions-w9-2027-01-01",
+   "updatedAt": "2027-01-01T06:10:29Z",
+   "createdAt": "2027-01-01T06:10:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22435,
+   "title": "computations: Wave 49 zero-drift float64 + q0Anchor drain (20 witnesses, -28 -> 0 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "53f612dbc6174bb4366595a8e2ef3c8305c764e8",
+   "branch": "claude/stabilize-witness-q0-wave49-2027-01-01",
+   "updatedAt": "2027-01-01T06:10:18Z",
+   "createdAt": "2027-01-01T06:10:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22433,
+   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 5, Z->N Batch 2): 24 statements restated coordinate-freely (26 -> 0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e2cc1159ba25c287ee38e81998eed23089729ad7",
+   "branch": "claude/x2v3-chart-in-definition-statements-w5-2027-01-01",
+   "updatedAt": "2027-01-01T06:04:52Z",
+   "createdAt": "2027-01-01T06:04:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22432,
+   "title": "qou-x2v3 Wave 4: restate 25 disjoint A..M definition and statement blocks in coordinate-free form",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "59af7f70095cf12777f1f12c72dee470bb14d960",
+   "branch": "claude/x2v3-chart-in-definition-drain-w4-2027-01-01",
+   "updatedAt": "2027-01-01T06:03:46Z",
+   "createdAt": "2027-01-01T06:03:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22431,
+   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 3, Z->N): 22 statements -> 0 hits (720p/2182h -> 698p/2156h)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2f7a557137efd0fa9793547173f5ec96aa0e7bef",
+   "branch": "claude/x2v3-chart-in-definition-statements-w3-2027-01-01",
+   "updatedAt": "2027-01-01T05:48:46Z",
+   "createdAt": "2027-01-01T05:48:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22429,
+   "title": "qou-x2v3 Wave 1: restate 24 disjoint chart-in-definition blocks in coordinate-free form",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e33023c91161f52ec0b143a4e37afb5984b66975",
+   "branch": "claude/x2v3-chart-in-definition-drain-w1-2027-01-01",
+   "updatedAt": "2027-01-01T05:44:22Z",
+   "createdAt": "2027-01-01T05:44:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22427,
+   "title": "Drain chart-in-definition definitions (qou-x2v3 Wave 2, Z->N): 19 definitions -> 0 hits (104p/259h -> 85p/220h)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5ab10c2169bbfeabb2cda9f969e1848ff6f40407",
+   "branch": "claude/x2v3-chart-in-definition-drain-w2-2027-01-01",
+   "updatedAt": "2027-01-01T05:38:36Z",
+   "createdAt": "2027-01-01T05:38:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22428,
+   "title": "chore(computations): Wave 48 \u2014 drain 14 float64 hits + 6 q0Anchor stamps across 20 zero-drift witnesses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2f2d3971171445a4d1b13874f2fe2da3af92bad5",
+   "branch": "claude/stabilize-witness-q0-wave48-2027-01-01",
+   "updatedAt": "2027-01-01T05:38:27Z",
+   "createdAt": "2027-01-01T05:38:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22426,
+   "title": "Strangle base-ring exceptions Wave 4: 15 core modules to [CommRing] (47 -> 0 markers)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "86c6d449396d38cf3f8b153967743af9bf20383d",
+   "branch": "claude/strangle-base-ring-exceptions-w4-2027-01-01",
+   "updatedAt": "2027-01-01T05:35:12Z",
+   "createdAt": "2027-01-01T05:35:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22425,
+   "title": "refactor(lean): strangle base-ring exceptions wave 7 (18 core modules -> 0 markers)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "de8471bcd0b526a1c5e483786f66e7dafddb391f",
+   "branch": "claude/strangle-base-ring-exceptions-w7-2027-01-01",
+   "updatedAt": "2027-01-01T05:34:55Z",
+   "createdAt": "2027-01-01T05:34:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22424,
+   "title": "Drain half-power strangler ratchet (qou-stm0 / qou-ewqp Wave 3): final 14 class (a) + 1 class (b) + 8 class (?) .md files, 49 -> 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "54fe0830062c5d387884bd3d959b88476b8b7436",
+   "branch": "claude/stm0-half-power-ring-drain-w3-2027-01-01",
+   "updatedAt": "2027-01-01T05:29:44Z",
+   "createdAt": "2027-01-01T05:29:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22422,
+   "title": "chore(computations): Wave 47 \u2014 drain 18 float64 hits + 2 q0Anchor stamps across 20 zero-drift witnesses",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f83c1f082505620d3103249792a37aae272946cb",
+   "branch": "claude/stabilize-witness-q0-wave47-2027-01-01",
+   "updatedAt": "2027-01-01T05:24:02Z",
+   "createdAt": "2027-01-01T05:23:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22421,
+   "title": "Drain live non-da-* block-QA fail backlog (Wave 2, Z->N): 22 blocks, 29 fails -> 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "42a15206234b9a84a82cdd0eb5f1538db2a10a88",
+   "branch": "claude/drain-block-qa-trap-fails-w2-2027-01-01",
+   "updatedAt": "2027-01-01T05:21:46Z",
+   "createdAt": "2027-01-01T05:21:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22420,
+   "title": "Drain half-power strangler ratchet (qou-stm0 / qou-ewqp Wave 2): 23 class (a) .md files, 41 -> 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a92f22909422a5eaf6af97ec99b19bedcfa3bdab",
+   "branch": "claude/stm0-half-power-ring-drain-w2-2027-01-01",
+   "updatedAt": "2027-01-01T05:20:42Z",
+   "createdAt": "2027-01-01T05:20:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22419,
+   "title": "chore(computations): Wave 46 \u2014 stamp 20 q0Anchor-missing witnesses (701 cumulative zero-drift)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2bbaeb6af57ccc2f352c0020a5b634ace5f45155",
+   "branch": "claude/stabilize-witness-q0-wave46-2027-01-01",
+   "updatedAt": "2027-01-01T05:02:18Z",
+   "createdAt": "2027-01-01T05:02:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22418,
+   "title": "Drain half-power strangler ratchet (qou-stm0 / qou-ewqp Wave 1): 18 class (a) .md files, 28 -> 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0bc600a02f9fe6b1060c0fe0c7cf51713696b6b3",
+   "branch": "claude/stm0-half-power-ring-drain-w1-2027-01-01",
+   "updatedAt": "2027-01-01T05:00:27Z",
+   "createdAt": "2027-01-01T05:00:14Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22416,
    "title": "Drain live non-da-* block-QA fail backlog (Wave 1, A->M): 18 blocks, 23 fails -> 0",
