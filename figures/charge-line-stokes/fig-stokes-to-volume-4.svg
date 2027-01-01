@@ -532,8 +532,8 @@ L 319.086383 232.66489
     </g>
    </g>
    <g id="text_5">
-    <!-- from above: fold of the cup dashed, fold of the roof red -->
-    <g style="fill: #222222" transform="translate(39.530117 312.785853) scale(0.125 -0.125)">
+    <!-- from above: fold of the cup dashed, fold of the cap red -->
+    <g style="fill: #222222" transform="translate(41.12875 312.785853) scale(0.125 -0.125)">
      <defs>
       <path id="DejaVuSerif-49" d="M 2753 4078 
 L 2450 4078 
@@ -1052,14 +1052,13 @@ z
      <use xlink:href="#DejaVuSerif-4b" transform="translate(2222.703125 0)"/>
      <use xlink:href="#DejaVuSerif-48" transform="translate(2287.109375 0)"/>
      <use xlink:href="#DejaVuSerif-3" transform="translate(2346.296875 0)"/>
-     <use xlink:href="#DejaVuSerif-55" transform="translate(2378.078125 0)"/>
-     <use xlink:href="#DejaVuSerif-52" transform="translate(2425.875 0)"/>
-     <use xlink:href="#DejaVuSerif-52" transform="translate(2486.078125 0)"/>
-     <use xlink:href="#DejaVuSerif-49" transform="translate(2546.28125 0)"/>
-     <use xlink:href="#DejaVuSerif-3" transform="translate(2583.296875 0)"/>
-     <use xlink:href="#DejaVuSerif-55" transform="translate(2615.078125 0)"/>
-     <use xlink:href="#DejaVuSerif-48" transform="translate(2662.875 0)"/>
-     <use xlink:href="#DejaVuSerif-47" transform="translate(2722.0625 0)"/>
+     <use xlink:href="#DejaVuSerif-46" transform="translate(2378.078125 0)"/>
+     <use xlink:href="#DejaVuSerif-44" transform="translate(2434.078125 0)"/>
+     <use xlink:href="#DejaVuSerif-53" transform="translate(2493.703125 0)"/>
+     <use xlink:href="#DejaVuSerif-3" transform="translate(2557.71875 0)"/>
+     <use xlink:href="#DejaVuSerif-55" transform="translate(2589.5 0)"/>
+     <use xlink:href="#DejaVuSerif-48" transform="translate(2637.296875 0)"/>
+     <use xlink:href="#DejaVuSerif-47" transform="translate(2696.484375 0)"/>
     </g>
    </g>
    <g id="text_6">
