@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-08T21:38:03.530199+00:00",
-  "commitSha": "9a9aa65a8a76487042a0814c85e2c0dc1f0d8d23",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T00:13:20.809974+00:00",
+  "commitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "assertions": [
     {
       "name": "checks_failed",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5842,
+  "durationMs": 3188,
   "computation": "hecke-conjugation-duality-sign",
   "scriptFile": "hecke_conjugation_duality_sign_probe.py",
-  "scriptHash": "e2d4e5e929a0",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "51f896dc648a",
+  "scriptCommitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,9 +32,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/hecke_conjugation_duality_sign_probe.py"
+    ],
+    "reproduce": "python3 -u computations/hecke_conjugation_duality_sign_probe.py"
   },
   "description": "The V_lambda <-> V_{lambda'} intertwiner is the sign-twisted map sigma -> -sigma^{-1}, not the bar involution. The character identity of eigenbasis-structural-lemmas item 2 holds, but its sign is (-1)^L in the word length, not a per-channel eps_lambda.",
   "contentBlock": "prop:eigenbasis-structural-lemmas",
@@ -202,5 +214,7 @@
   "caveats": [
     "Verified on H_2 and H_3 over braid words of length <= 6 (length <= 4 for the unsigned form). Not a proof for general n; the Hoefsmit 2-dimensional (2,1) rep is the only multi-dimensional channel exercised.",
     "Positive braid words only (no sigma_i^{-1} letters). The parity bookkeeping (-1)^L is stated for L = word length in that setting; for words with negative letters L should be read as the exponent sum, which is not tested here."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Hecke algebra conjugation-duality sign verification over Z[q, q^-1]; never evaluates numerical q0"
 }
