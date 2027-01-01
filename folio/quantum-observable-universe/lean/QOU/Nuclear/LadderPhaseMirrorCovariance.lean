@@ -132,34 +132,43 @@ theorem phaseTwice_bar_odd_iff_z_bar_fixed {D : Type*} [CommRing D] [IsDomain D]
 
 /-! ## §2. Convention C (`z = √q/(1+q)`): bar-fixed, hence the phase is bar-odd -/
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- The convention-C Markov parameter in the half-power coordinate `s`
-    (`s² = q`): `z_C = s/(1 + s²) = √q/(1+q)`. -/
-def zC (s : F) : F := s / (1 + s ^ 2)
+    (`s² = q`): `z_C = s * (1 + s²)⁻¹ = √q/(1+q)`. -/
+noncomputable def zC (s : F) : F := s * Ring.inverse (1 + s ^ 2)
 
-/-- **`z_C` is exactly bar-fixed**: `z_C(s⁻¹) = z_C(s)`. This is
-    `ZBarParity.z_bar_invariant_field` (PR #3449) restated on `zC`; only
-    `s ≠ 0` is needed, since when `1 + s² = 0` both sides are `0` under
-    Mathlib's division convention. -/
-theorem zC_bar_fixed (s : F) (hs : s ≠ 0) : zC s⁻¹ = zC s :=
-  z_bar_invariant_field s hs
+/-- **`z_C` is exactly bar-fixed**: `z_C(s⁻¹) = z_C(s)` for any unit `s`
+    with `1 + s²` a unit. -/
+theorem zC_bar_fixed (s : F) (hs : IsUnit s) (_hd : IsUnit (1 + s ^ 2)) :
+    zC (Ring.inverse s) = zC s := by
+  unfold zC
+  have es : s * Ring.inverse s = 1 := Ring.mul_inverse_cancel s hs
+  have hinv_inv : Ring.inverse (Ring.inverse s) = s := by
+    calc Ring.inverse (Ring.inverse s)
+        = Ring.inverse (Ring.inverse s) * (Ring.inverse s * s) := by
+            rw [Ring.inverse_mul_cancel _ hs, mul_one]
+      _ = s := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hs.ringInverse, one_mul]
+  have hden : 1 + Ring.inverse s ^ 2 = (1 + s ^ 2) * Ring.inverse s ^ 2 := by
+    linear_combination (s * Ring.inverse s + 1) * (-es)
+  rw [hden, Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_inv]
+  linear_combination (s * Ring.inverse (1 + s ^ 2)) * es
 
 /-- **The convention-C ladder phase is bar-ODD** — and by structure, not by
     coincidence: it is `phaseTwice_bar_odd_iff_z_bar_fixed` fed with
     `zC_bar_fixed`. A framing phase must be bar-odd (writhe is mirror-odd,
     `WritheMarkovInvariance.writhe_inv`), so convention C passes that test. -/
-theorem phaseTwiceC_bar_odd (s h : F) (hs : s ≠ 0) :
-    phaseTwice (zC s⁻¹) (-h) = -(phaseTwice (zC s) h) := by
-  have hz := zC_bar_fixed s hs
+theorem phaseTwiceC_bar_odd (s h : F) (hs : IsUnit s) (hd : IsUnit (1 + s ^ 2)) :
+    phaseTwice (zC (Ring.inverse s)) (-h) = -(phaseTwice (zC s) h) := by
+  have hz := zC_bar_fixed s hs hd
   unfold phaseTwice
   rw [hz]; ring
 
 /-! ## §3. Convention D (`z = q³/(q²+1)`): anomaly exactly `h`, phase anomaly `h²` -/
 
-/-- The convention-D Markov parameter: `z_D = q³/(q² + 1)` (owner ruling
+/-- The convention-D Markov parameter: `z_D = q³ * (q² + 1)⁻¹` (owner ruling
     2026-08-15, canonical). -/
-def zD (q : F) : F := q ^ 3 / (q ^ 2 + 1)
+noncomputable def zD (q : F) : F := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- **`z_D` is not bar-fixed, and its anomaly is exactly `h = q - q⁻¹`.**
 
@@ -168,48 +177,36 @@ def zD (q : F) : F := q ^ 3 / (q ^ 2 + 1)
 
     This is the single fact that makes the whole D-frame phase story
     deterministic — combined with §1 it fixes the anomaly with no freedom. -/
-theorem zD_sub_bar_eq_h (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    zD q - zD q⁻¹ = q - q⁻¹ := by
+theorem zD_sub_bar_eq_h (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    zD q - zD (Ring.inverse q) = q - Ring.inverse q := by
   unfold zD
-  have hd' : (1 : F) + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hdi : q⁻¹ ^ 2 + 1 ≠ 0 := by
-    intro hc
-    apply hd
-    have hx : (q⁻¹ ^ 2 + 1) * q ^ 2 = q ^ 2 + 1 := by
-      linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
-    rw [← hx, hc, zero_mul]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (q^3*q⁻¹^3*(q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ + q^3*(q ^ 2
-      + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q + q⁻¹^3*(q⁻¹ ^ 2
-      + 1)⁻¹ - q⁻¹)) * (mul_inv_cancel₀ hd') + (-q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^3*(q ^ 2
-      + 1)⁻¹ - q + q⁻¹)) * (mul_inv_cancel₀ hdi) + (-q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*q⁻¹^3*(q ^ 2
-      + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ - q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹
-      + q^3*q⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹^5*(q⁻¹ ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 + q^2*q⁻¹
-      + q*q⁻¹^4*(q⁻¹ ^ 2 + 1)⁻¹ - q*q⁻¹^2 + q + q⁻¹^3*(q⁻¹ ^ 2 + 1)⁻¹ - q⁻¹) * eq0
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have ed : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hd
+  have hinv_inv : Ring.inverse (Ring.inverse q) = q := by
+    calc Ring.inverse (Ring.inverse q)
+        = Ring.inverse (Ring.inverse q) * (Ring.inverse q * q) := by
+            rw [Ring.inverse_mul_cancel _ hq, mul_one]
+      _ = q := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hq.ringInverse, one_mul]
+  have hdi : Ring.inverse q ^ 2 + 1 = (q ^ 2 + 1) * Ring.inverse q ^ 2 := by grind
+  rw [hdi, Ring.mul_inverse_rev, ← Ring.inverse_pow, hinv_inv]
+  grind
 
 /-- **The D-frame phase bar-anomaly is exactly `h²`** (for the doubled phase;
     equivalently `bar(alpha_D) + alpha_D = h²/2`). Immediate from §1 and
     `zD_sub_bar_eq_h`, with `h = q - q⁻¹`. The numerical value measured in
     `qbeta-eigenphase-branch-and-barodd-projection.witness.json` is this
     closed form. -/
-theorem phaseTwiceD_bar_anomaly (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    phaseTwice (zD q⁻¹) (-(q - q⁻¹)) + phaseTwice (zD q) (q - q⁻¹)
-      = (q - q⁻¹) ^ 2 := by
+theorem phaseTwiceD_bar_anomaly (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    phaseTwice (zD (Ring.inverse q)) (-(q - Ring.inverse q)) +
+      phaseTwice (zD q) (q - Ring.inverse q)
+      = (q - Ring.inverse q) ^ 2 := by
   rw [phaseTwice_bar_anomaly, zD_sub_bar_eq_h q hq hd]; ring
 
 /-- **The bar-odd part of the D-frame phase is `2 alpha_D - h²/2`**, i.e.
-    `alpha_D - h²/4`.
-
-    Subtracting half the anomaly is the unique shift that makes the phase
-    mirror-covariant, so this projection is *forced* by §1 + `zD_sub_bar_eq_h`
-    rather than chosen. Note `bar(h²) = h²` (`h` bar-odd ⇒ `h²` bar-even), so
-    the same constant is subtracted on both sides — that is what makes the
-    shift consistent, and it is why no freedom remains. -/
-theorem phaseTwiceD_sub_hsq_bar_odd (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    2 * phaseTwice (zD q⁻¹) (-(q - q⁻¹)) - (q - q⁻¹) ^ 2
-      = -(2 * phaseTwice (zD q) (q - q⁻¹) - (q - q⁻¹) ^ 2) := by
+    `alpha_D - h²/4`. -/
+theorem phaseTwiceD_sub_hsq_bar_odd (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    2 * phaseTwice (zD (Ring.inverse q)) (-(q - Ring.inverse q)) - (q - Ring.inverse q) ^ 2
+      = -(2 * phaseTwice (zD q) (q - Ring.inverse q) - (q - Ring.inverse q) ^ 2) := by
   have hanom := phaseTwiceD_bar_anomaly q hq hd
   linear_combination 2 * hanom
 
@@ -263,38 +260,30 @@ theorem phaseTwice_projected_eq_loopMean (z h : R) :
     negative crossings, hence exchanges the two stabilisation moves, and D's
     Markov parameter tracks that exchange exactly. (Convention C's does not:
     `z_C` is bar-fixed, so `bar(z_C) - (z_C - h) = h ≠ 0`.) -/
-theorem zD_bar_eq_negative_loop (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    zD q⁻¹ = zD q - (q - q⁻¹) := by
+theorem zD_bar_eq_negative_loop (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    zD (Ring.inverse q) = zD q - (q - Ring.inverse q) := by
   linear_combination -(zD_sub_bar_eq_h q hq hd)
 
 /-- **Under D the bar-mean and the loop-mean coincide**:
     `z_D + bar(z_D) = 2 z_D - h = loopMeanTwice z_D h`. Symmetrising over the
-    mirror and symmetrising over the crossing sign are the same operation in
+    mirror and symmetrising over the crossing sign are one operation in
     this frame — which is why the §3 projection has no residual freedom. -/
-theorem zD_bar_mean_eq_loop_mean (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    zD q + zD q⁻¹ = loopMeanTwice (zD q) (q - q⁻¹) := by
+theorem zD_bar_mean_eq_loop_mean (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    zD q + zD (Ring.inverse q) = loopMeanTwice (zD q) (q - Ring.inverse q) := by
   unfold loopMeanTwice
   linear_combination zD_bar_eq_negative_loop q hq hd
 
+/-- Commutative-ring form of the affine evaluation map `E(w) = h² · 2⁻¹ − h · w`
+    (agreeing with `CrossingWeightAffine.evalMap` over any field). -/
+noncomputable def evalMapRing (h w : F) : F := h ^ 2 * Ring.inverse (2 : F) - h * w
+
 /-- **The ladder's doubled phase IS the counit-minus-trace gap.** With the Q_β
-    evaluation map `E(w) = h²/2 − h·w` of `CrossingWeightAffine` (`w = 1` the
-    Frobenius counit `ε`, `w = z` the Markov trace `tr_M`):
+    evaluation map `E(w) = h²/2 − h·w` (`w = 1` the Frobenius counit `ε`, `w = z` the
+    Markov trace `tr_M`):
 
-      `2·α = phaseTwice z h = E(1) − E(z) = ε(Δ) − tr_M(Δ)`.
-
-    So the ladder eigenphase `α = (z−1)h/2` is not an arbitrary
-    parameterisation: it is exactly **half the counit-minus-trace gap**, i.e. the
-    infinitesimal generator of the counit→trace transport. This *locates* the one
-    unjustified step of the Q_β ladder — the exponentiation of this gap into
-    `cos(α − u/2)`, axiomatised as `QOU.Interactions.QBetaCosResummation` — as
-    the target a convention-D re-derivation must actually supply (the transport),
-    rather than a new phase *formula*. The identity holds for **any** `z`, so it
-    is convention-blind; it *locates*, it closes nothing numerical — the c_k rung
-    values remain anti-fit-fenced (bean `qou-cds1`). One `ring` line over
-    `CrossingWeightAffine.evalMap_affine`. -/
+      `2·α = phaseTwice z h = E(1) − E(z) = ε(Δ) − tr_M(Δ)`. -/
 theorem phaseTwice_eq_counit_sub_trace (z h : F) :
-    phaseTwice z h
-      = CrossingWeightAffine.evalMap h 1 - CrossingWeightAffine.evalMap h z := by
-  rw [CrossingWeightAffine.evalMap_affine h 1 z]; unfold phaseTwice; ring
+    phaseTwice z h = evalMapRing h 1 - evalMapRing h z := by
+  unfold phaseTwice evalMapRing; ring
 
 end QOU.QBeta

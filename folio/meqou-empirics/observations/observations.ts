@@ -69,8 +69,6 @@ export default chapter({
         // The μ–p residual: the two readings of the two-pin discrepancy,
         // the proved constraints on any correction, and what decides.
         "mu-p-residual-two-readings",
-        "no-skein-mass-relation",
-        "skein-mass-relation-proof",
         "skein-mass-relation",
         "knot-volumes-verification",
         "knot-volumes-verification-table2-data",
@@ -142,10 +140,6 @@ export default chapter({
         "invariant-cell-empty-or-full",
         "invariant-cell-empty-or-full-proof",
         "closes-only-on-zero-weight",
-        "quartet-singlet-closure",
-        "quartet-singlet-closure-proof",
-        "pauli-ladder-vacuum-scalar",
-        "pauli-ladder-vacuum-scalar-proof",
         "modular-level-weight",
         "modular-level-weight-proof",
         "folded-density-radius-law",
@@ -215,7 +209,12 @@ export default chapter({
         "form-b-two-loop-exclusive",
         "form-b-two-loop-exclusive-proof",
         "muon-lepton-relation",
+        "muon-lepton-relation-comparison",
+        "muon-law-and-its-unit",
+        "muon-law-and-its-unit-proof",
         "lepton-equipartition",
+        "equipartition-chooses-the-tau",
+        "equipartition-chooses-the-tau-proof",
         "sign-of-q-from-lepton-relation",
         "sign-of-q-from-lepton-relation-proof",
         "q-above-one-from-mass-relations",
@@ -289,7 +288,9 @@ export default chapter({
         "dressed-quark-numerology-at-q0",
         // Phase 7 orphan reconnection (2026-05-25):
         "m-tau-knot-prediction",
-        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+        "pion-exchange-magnetic-shift",
+        "second-doublet-threshold",
+        "pion-length-scale-maps",
         "miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison",
         "coupled-qou-beyond-sm-predictive-system-comparison",
         "nonabelian-koszul-and-generic-strand-pullback-comparison",
@@ -310,7 +311,7 @@ export default chapter({
     // sec:beta-decay-observations was split into the categorical
     // β-decay mechanism (Q-value + half-life + tritium worked
     // example) and the magic-shell consequences (trace ratio,
-    // double-magic LR-fusion, magic-numbers-from-q, Strutinsky).
+    // magic-numbers-from-q, Strutinsky).
     section({
       title:
         "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium",
@@ -356,7 +357,6 @@ export default chapter({
         // trace-ratio table extracted from
         // trace-ratio-interpretation.md.
         "trace-ratio-interpretation-table-data",
-        "double-magic-delta-i-bound",
       ],
     }),
     section({
@@ -364,13 +364,10 @@ export default chapter({
       label: "sec:beta-decay-magic-shells-k12-barrier-bypass",
       blocks: [
         "beta-decay-magic-shells-k12-barrier-bypass-intro",
-        "double-magic-delta-i-bound-table1-data",
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
         "spin-orbit-ladder-ribbon-exclusion",
         "spin-orbit-ladder-ribbon-exclusion-proof",
-        "bring-lattice-ranks",
-        "bring-lattice-ranks-proof",
         "k12-barrier-bypass",
         "q-deformed-nuclear-models-comparison",
         "shell-threading-conjecture",
@@ -417,7 +414,9 @@ export default chapter({
         "sdp-regime-switch-interpretation",
         "alpha-decay-gamow-tunneling",
         "row2-coulson-bent-and-bcs-alpha-preformation-comparison",
-        "surface-symmetry-skin-and-alpha-quartet-hypothesis",
+        "surface-skin-exchange-quartet-terms",
+        "exchange-and-skin-lower-mirror-splitting",
+        "exchange-and-skin-lower-mirror-splitting-proof",
         "surface-symmetry-skin-and-alpha-quartet-comparison",
       ],
     }),
@@ -528,8 +527,6 @@ export default chapter({
       blocks: [
         "complexity-interpretation-intro",
         "fermion-boson-chart-localization",
-        "complex-chirality-rotation",
-        "mirror-conjugation-unit-circle-proof",
         "crossing-energy-interpretation",
         "einstein-nonsymmetric-metric-comparison",
         "time-reversal-energy-barrier",
@@ -551,10 +548,6 @@ export default chapter({
         "algebraic-gns-completion",
         "algebraic-gns-embedding-interpretation",
         "non-commutative-probability-dictionary-table-data",
-        "q-plancherel-identities",
-        "q-plancherel-identities-proof",
-        "q-plancherel-row-law",
-        "q-plancherel-row-law-proof",
         "q-plancherel-asymptotic-skeleton",
         "centered-hecke-variance-positive-interpretation",
         "centered-hecke-variance-positive-table-data",

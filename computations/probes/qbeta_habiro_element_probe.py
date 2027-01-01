@@ -143,17 +143,19 @@ def subtask_A_verify_habiro_path(builder, q0, u0, hab):
         tr_M_habiro = habiro_sum_mp(atom, u0)
         tr_M_witness = mp.mpf(str(atom["tr_M_at_q0"]))
         diff = abs(tr_M_habiro - tr_M_witness)
-        rel_ppm = float(diff / abs(tr_M_witness) * mp.mpf(10) ** 6)
-        print(f"  [{label}]  Habiro: {float(tr_M_habiro):+.16f}")
-        print(f"       witness: {float(tr_M_witness):+.16f}")
-        print(f"       Δ      : {float(diff):.4e}    rel: {rel_ppm:.4f} ppm")
+        from decimal import Decimal
+        rel_ppm_mp = diff / abs(tr_M_witness) * mp.mpf(10) ** 6
+        rel_ppm_d = Decimal(mp.nstr(rel_ppm_mp, 30))
+        print(f"  [{label}]  Habiro: {mp.nstr(tr_M_habiro, 18)}")
+        print(f"       witness: {mp.nstr(tr_M_witness, 18)}")
+        print(f"       Δ      : {mp.nstr(diff, 6)}    rel: {rel_ppm_d:.4f} ppm")
         print()
         findings[label] = {
             "tr_M_habiro": fmt(tr_M_habiro, 30),
             "tr_M_witness": fmt(tr_M_witness, 30),
             "abs_diff": fmt(diff, 8),
-            "rel_ppm": f"{rel_ppm:.6f}",
-            "passes_10ppm": rel_ppm < 10.0,
+            "rel_ppm": f"{rel_ppm_d:.6f}",
+            "passes_10ppm": bool(rel_ppm_mp < 10),
         }
 
     builder.add_data("subtask_A_habiro_reproduction", findings)
@@ -178,13 +180,13 @@ def subtask_B_candidate_elements(builder, q0):
         _pb.witness_path("mn-delta-pn-qbeta-habiro-cascade-probe.witness.json", HERE).read_text()
     )
     EMPIRICAL = {
-        2: -1.0,
-        3: float(_c3_wit["data"]["c3_habiro_3rung"]),   # canonical q₀ (proton-pin)
-        4:  4.0,      # sign uncertain; rough magnitude from CAL anchor
+        2: mp.mpf("-1.0"),
+        3: mp.mpf(str(_c3_wit["data"]["c3_habiro_3rung"])),   # canonical q₀ (proton-pin)
+        4: mp.mpf("4.0"),      # sign uncertain; rough magnitude from CAL anchor
     }
-    print(f"  EMPIRICAL TARGETS at canonical q₀ = {float(q0):.6f}:")
+    print(f"  EMPIRICAL TARGETS at canonical q₀ = {mp.nstr(q0, 8)}:")
     for k, v in EMPIRICAL.items():
-        print(f"     c_{k} = {v:+.4f}")
+        print(f"     c_{k} = {mp.nstr(v, 6)}")
     print()
 
     # Symbols: expand each candidate in h = q - q⁻¹ (the canonical
@@ -290,7 +292,7 @@ def subtask_B_candidate_elements(builder, q0):
                         # Re-evaluate h^4 with c fitted
                         h4_at_c = sp.simplify(coeffs[4].subs(c_sym, c_fit))
                         print(f"     h⁴ at fitted c:  {h4_at_c}  "
-                              f"(numerical: {float(h4_at_c):.4f})")
+                              f"(numerical: {mp.nstr(mp.mpf(str(sp.N(h4_at_c, 20))), 6)})")
                         results[name]["c_fit"] = str(c_fit)
                         results[name]["h4_at_c_fit"] = str(h4_at_c)
                 except Exception as e:
@@ -486,7 +488,7 @@ def main() -> int:
     print("=" * 78)
     print(" Q_β HABIRO ELEMENT PROBE")
     print("=" * 78)
-    print(f"  q_0 = {float(q0):.16f}    u_0 = sqrt(q_0) = {float(u0):.16f}")
+    print(f"  q_0 = {mp.nstr(q0, 18)}    u_0 = sqrt(q_0) = {mp.nstr(u0, 18)}")
     print()
 
     # Load Habiro witness
