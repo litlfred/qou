@@ -54,6 +54,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate._witness_provenance import load_and_hash_upstream  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -336,9 +337,10 @@ def _qou_derived_scales_at_q(qv: mp.mpf, m_e_mev: mp.mpf) -> dict[str, mp.mpf]:
     # Closed-form Cardano + 1-step Sirlin M_Z(q)
     h_hab = q2 / (eight * pi)
     t_em = qv * _qbal(9, qv) * _qbal(10, qv) + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-C alpha cubic (owner tap "Move them all to Form C", 2026-12-27): the Form-B coefficient
+    # h^2 H minus c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi), q^-2 = (1 - hbar_q)^2.
     alpha_em = _solve_real_cubic_closed_form(
-        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab - h_hab * (mp.zeta(3) - mp.polylog(3, (1 - hb) ** 2)) / (8 * mp.pi), -h_hab, -t_em, one, two / t_em
     )
     t_ew = qv * (q2 / two) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / pi
     # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
@@ -549,6 +551,33 @@ def _evaluate_upward_flow_arms(
     }
 
 
+# Owner, 2026-12-29 ("go" on the alpha_s card, option 1 "Corpus thresholds, 4 loops"): the published
+# alpha_s(M_Z) is the 4-loop run from the dressed Lambda_MSbar^(3)(q_0) anchor with the charm and bottom
+# thresholds set to the corpus's own MS-bar masses m_c(m_c), m_b(m_b), read from the witnesses that
+# carry the value points of those two scorecard rows (both Selected). Paths below are those rows' sources.
+CORPUS_MC_WITNESS = "computations/standard_model/heavy-quark-unification-rg.witness.json"
+CORPUS_MC_PATH = (
+    "bottom_charm_georgi_jarlskog_arms", "type_b_alpha_s_mid__type_b_leptons__NH2", "thresholds",
+    "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR", "charm_arms", "c10_eq_qDim3_sq", "mc_msbar_mc_gev",
+)
+CORPUS_MB_WITNESS = "computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json"
+CORPUS_MB_PATH = (
+    "target_d1_twostage_heavy_doublet_mb_typeb", "unification_thresholds",
+    "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR", "rungs", "kH_2_Sweedler", "mb_msbar_mb_gev",
+)
+UPSTREAM_RECORDS: list[dict[str, Any]] = []
+
+
+def _corpus_quark_threshold_mev(witness_rel: str, path: tuple[str, ...]) -> mp.mpf:
+    body, rec = load_and_hash_upstream(_ROOT / witness_rel)
+    if rec not in UPSTREAM_RECORDS:
+        UPSTREAM_RECORDS.append(rec)
+    node: Any = body["data"]
+    for k in path:
+        node = node[k]
+    return mp.mpf(str(node)) * mp.mpf(1000)
+
+
 def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     set_compute_dps(WORK_DPS)
     sym_check = _verify_symbolic_stage_t2()
@@ -591,6 +620,17 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         sc_p["m_tau_mev"],
         pure_q0_mu_34,
         pure_q0_mu_45,
+        sc_p["M_Z_mev"],
+    )
+
+    # Published arm (owner 2026-12-29): dressed anchor, corpus m_c(m_c) and m_b(m_b) thresholds, 4 loops
+    corpus_mc = _corpus_quark_threshold_mev(CORPUS_MC_WITNESS, CORPUS_MC_PATH)
+    corpus_mb = _corpus_quark_threshold_mev(CORPUS_MB_WITNESS, CORPUS_MB_PATH)
+    dressed_corpus_thresholds = _evaluate_upward_flow_arms(
+        sc_p["lambda3_type_b_dressed_mev"],
+        sc_p["m_tau_mev"],
+        corpus_mc,
+        corpus_mb,
         sc_p["M_Z_mev"],
     )
 
@@ -772,21 +812,47 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         },
         "comparison_with_pdg_reported_not_asserted": pdg_comparison,
-        # Owner card 2026-12-25 17:27Z ("One structural arm each"): the published alpha_s(M_Z) and
-        # alpha_s(m_tau) come from ONE arm, fixed on structural grounds and not by its miss: the
-        # Type-B dressed anchor (the scale this module identifies as Lambda_MSbar^(3)(q_0), the
-        # boundary datum of the MS-bar flow) with the pure-q_0 flavour thresholds m_tau(q_0) and
-        # [3]_{q_0} m_tau(q_0), so no measured quark mass enters. The measured-threshold arms above
-        # stay as labelled comparison arms (other probes still read them).
+        # Owner card 2026-12-25 17:27Z ("One structural arm each") fixed one published arm on structural
+        # grounds. Owner, 2026-12-29 ("go" on the card "Which alpha_s(M_Z) arm should the scorecard
+        # publish?", option 1 "Corpus thresholds, 4 loops"): the published arm keeps the dressed anchor and
+        # moves the charm and bottom thresholds from m_tau(q_0), [3]_{q_0} m_tau(q_0) to the corpus's own
+        # m_c(m_c), m_b(m_b), and the published value is the 4-loop run (CKS 3-loop decoupling), not a
+        # 2L/4L bracket. Reason (literature, computations/probes/alpha_s/PREREGISTRATION.md): the CKS
+        # decoupling constants used here are the coefficients at mu_th = m_Q(m_Q), so a threshold placed
+        # elsewhere with no logarithm asserts a quark mass; and running codes evaluate at the highest
+        # order available. The pure-q_0 arm stays below as a labelled comparison arm.
         "published_arm": {
-            "arm_id": "dressed_pure_q0_thresholds",
+            "arm_id": "dressed_corpus_quark_thresholds",
+            "owner_ruling": "2026-12-29, option 1 'Corpus thresholds, 4 loops' (bean qou-as5z)",
             "ir_anchor": "arm_type_b_gluon_reflection_dressed (Lambda_MSbar^(3)(q_0))",
-            "thresholds": "pure q_0: N_f 3->4 at m_tau(q_0), 4->5 at [3]_{q_0} m_tau(q_0)",
+            "thresholds": "corpus MS-bar masses: N_f 3->4 at m_c(m_c), 4->5 at m_b(m_b)",
+            "threshold_sources": {
+                "m_c_msbar_mc_mev": fmt(corpus_mc, 30),
+                "m_c_source": CORPUS_MC_WITNESS + " data/" + "/".join(CORPUS_MC_PATH),
+                "m_b_msbar_mb_mev": fmt(corpus_mb, 30),
+                "m_b_source": CORPUS_MB_WITNESS + " data/" + "/".join(CORPUS_MB_PATH),
+                "status": "both are Selected scorecard rows, so this arm is Selected, not Derived",
+            },
             "measured_inputs": "none (no PDG m_c, m_b)",
-            "structural_reason": (
-                "the only arm with no measured input; its anchor is the scale the module identifies "
-                "as Lambda_MSbar^(3)(q_0), the boundary datum of the MS-bar flow"
+            "published_order": "4-loop RunDec running, CKS 3-loop decoupling",
+            "published_alpha_s_MZ": dressed_corpus_thresholds["closed_form_4loop_cks_rundec_msbar"][
+                "cks_3loop_matching_at_MZ"
+            ],
+            "published_alpha_s_mtau": dressed_corpus_thresholds["closed_form_4loop_cks_rundec_msbar"][
+                "nf4_cks_at_mtau"
+            ],
+            "coupled_system_note": (
+                "m_b(m_b) is itself run with an alpha_s value, so quark masses and alpha_s form a coupled "
+                "system; this arm does one pass with the committed masses and does not iterate. The "
+                "heavy-quark witness solves the per-arm fixed point (alpha_s_threshold_fixed_point) with "
+                "its 2L/4L midpoint convention."
             ),
+            "flow": dressed_corpus_thresholds,
+        },
+        "comparison_arm_pure_q0_thresholds": {
+            "arm_id": "dressed_pure_q0_thresholds",
+            "status": "published arm until 2026-12-29; kept as a labelled comparison arm",
+            "thresholds": "pure q_0: N_f 3->4 at m_tau(q_0), 4->5 at [3]_{q_0} m_tau(q_0)",
             "flow": dressed_pure_q0_thresholds,
         },
         "comparison_boundary": COMPARISON_BOUNDARY,
@@ -885,6 +951,7 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_upstream_records(UPSTREAM_RECORDS)
         _pdg24_cit = (
             "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
             "Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), "

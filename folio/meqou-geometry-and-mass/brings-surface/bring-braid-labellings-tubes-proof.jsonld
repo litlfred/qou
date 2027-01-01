@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-braid-labellings-tubes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-braid-labellings-tubes",
+  "kind": "proof",
+  "title": "Proof that Bring's surface has symmetric braid labellings",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-braid-labellings-tubes",
+    "papers/meqou-foundations/blocks/prop-artin-faithful-action"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringBraidLabellings.bring_braid_labellings_tubes_every_item",
+  "text": "bring-braid-labellings-tubes-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,15 @@
+The whole proposition rests on one observation: each classical jet is the derivative of the previous one, so the prolonged differential is exact, and exact differentials have no residues and no periods.
+
+*Exactness.* Let $B$ be the ring of functions on $\Sigma$ away from the branch points: the polynomials in $z$ and $X$ modulo $F$, with $\partial F/\partial X$ inverted. Differentiating $F(X,z)=0$ gives $\partial_X F\,dX = -\partial_z F\,dz$, and $\partial_X F$ is invertible, so $dz$ generates the differentials of $B$. For the same reason a derivation of $B$ is determined by its value on $z$, and the one with value $1$ exists: its value on $X$ is $-\partial_z F/\partial_X F$. This is $d/dz$. Write $df = c\,dz$. Applying the derivation to both sides gives $c = df/dz$, so $df = \frac{df}{dz}\,dz$ for every $f$ in $B$. With $f = X^{(n-1)}$,
+
+$$
+\lambda_{\mathrm{SW}}^{(n)} \;=\; X^{(n)}\,dz \;=\; \frac{d}{dz}\bigl(X^{(n-1)}\bigr)\,dz \;=\; d\bigl(X^{(n-1)}\bigr).
+$$
+
+Every $X^{(n)}$ lies in $B$, so its poles are at branch points or over $z=\infty$. At a branch point with local coordinate $t$, where $z = z_c + t^2$, the first jet $X^{(1)} = \frac{dX/dt}{dz/dt}$ acquires a pole, and higher jets acquire poles of higher order.
+
+*Residues.* Expand the functions of $B$ in a local coordinate $t$ at a point $p$ of $\Sigma$, which may be a branch point or lie over $z = \infty$. The expansion of $f$ is a Laurent series with finite principal part, and the residue of $f\,dg$ is the coefficient of $t^{-1}$ in $f\,\frac{dg}{dt}$. This is well defined on differentials because $d/dt$ satisfies the product rule. For an exact differential, write $X^{(n-1)} = \sum_k c_k t^k$. Then $d(X^{(n-1)}) = \sum_k k\,c_k\,t^{k-1}\,dt$ contains no $t^{-1}\,dt$ term: the $k = 0$ term differentiates to zero, and every other term lands away from $t^{-1}$. So $\mathrm{Res}_p\,\lambda_{\mathrm{SW}}^{(n)} = 0$.
+
+*Periods.* Along a continuously differentiable path $\gamma$ in $\Sigma$ away from the branch points and from $z=\infty$, every function $f$ of $B$ is differentiable, with $\frac{d}{ds} f(\gamma(s)) = \frac{df}{dz}(\gamma(s))\,\frac{d}{ds}z(\gamma(s))$ by the identity $df = \frac{df}{dz}\,dz$. With $f = X^{(n-1)}$ the right side is the integrand of $\int_\gamma \lambda_{\mathrm{SW}}^{(n)}$, so by the fundamental theorem of calculus this integral is $X^{(n-1)}$ at the end of $\gamma$ minus its value at the start. In a cycle each point occurs equally often as an end and as a start, and the sum over the paths of the cycle is zero.
+
+*The binding periods.* The residue-sum period of [The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum) is $2\pi i$ times a sum of these vanishing residues, hence zero at every vertical degree $n \ge 1$. The final claim is a claim at $q = 1$ only, and it follows because the binding period is nonzero there: $a_D^{(m)} = \mathrm{lw}(m-1) = I(m)/m > 0$ with $I(m)$ the (positive) involution numbers, and a vanishing period cannot equal a nonzero number. $\qquad\blacksquare$

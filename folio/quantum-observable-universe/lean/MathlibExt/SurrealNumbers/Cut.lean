@@ -1,11 +1,14 @@
-import Mathlib.SetTheory.Surreal.Multiplication
-import Mathlib.SetTheory.Game.Birthday
+import CombinatorialGames.Surreal.Multiplication
+import CombinatorialGames.Surreal.Ordinal
+import CombinatorialGames.Surreal.Birthday.Basic
+import MathlibExt.OrdinalNaturalOps
 
 /-!
 # Surreal numbers as cuts, and Conway's simplicity theorem
 
-Mathlib builds Conway's surreal numbers as classes of numeric games. This file gives the
-interface in which the rest of the folder works, where games no longer appear:
+The package `CombinatorialGames` builds Conway's surreal numbers as classes of numeric games
+(Mathlib dropped its own construction; owner ruling 2026-12-26). This file gives the interface in
+which the rest of the folder works, where games no longer appear:
 
 * `IsCut x L R`: the number `x` is `{L | R}` for two families `L`, `R` of numbers;
 * `exists_isCut`: every pair of families with `L i < R j` has a number `{L | R}`;
@@ -22,33 +25,74 @@ interface in which the rest of the folder works, where games no longer appear:
 
 set_option autoImplicit false
 
-open SetTheory SetTheory.PGame Ordinal
+open IGame Ordinal Set
 
 universe u
 
 namespace MathlibExt.SurrealNumbers
 
+open NaturalOps in
+/-- The natural sum `Ordinal.nadd` is the addition of `NatOrdinal` (`CombinatorialGames`). -/
+theorem nadd_eq_val_add (a b : Ordinal.{u}) :
+    a ♯ b = NatOrdinal.val (NatOrdinal.of a + NatOrdinal.of b) := by
+  induction a using WellFoundedLT.induction generalizing b with
+  | ind a iha =>
+  induction b using WellFoundedLT.induction with
+  | ind b ihb =>
+  apply le_antisymm
+  · rw [Ordinal.nadd_le_iff]
+    refine ⟨fun a' ha' => ?_, fun b' hb' => ?_⟩
+    · rw [iha a' ha' b]
+      exact add_lt_add_left (show NatOrdinal.of a' < NatOrdinal.of a from ha') _
+    · rw [ihb b' hb']
+      exact add_lt_add_right (show NatOrdinal.of b' < NatOrdinal.of b from hb') _
+  · change NatOrdinal.of a + NatOrdinal.of b ≤ NatOrdinal.of (a ♯ b)
+    rw [NatOrdinal.add_le_iff]
+    refine ⟨fun a' ha' => ?_, fun b' hb' => ?_⟩
+    · have h := iha (NatOrdinal.val a') ha' b
+      change NatOrdinal.of (NatOrdinal.val a') + NatOrdinal.of b < NatOrdinal.of (a ♯ b)
+      have h' := Ordinal.nadd_lt_nadd_right (show NatOrdinal.val a' < a from ha') b
+      rw [h] at h'
+      exact h'
+    · have h := ihb (NatOrdinal.val b') hb'
+      change NatOrdinal.of a + NatOrdinal.of (NatOrdinal.val b') < NatOrdinal.of (a ♯ b)
+      have h' := Ordinal.nadd_lt_nadd_left (show NatOrdinal.val b' < b from hb') a
+      rw [h] at h'
+      exact h'
+
 variable {ι κ ι' κ' : Type u}
+
+/-- The game `{l | r}` built from two families of games. -/
+noncomputable abbrev cutGame (l : ι → IGame.{u}) (r : κ → IGame.{u}) : IGame.{u} :=
+  !{range l | range r}
 
 /-- `x = {L | R}`, for families `L` and `R` of surreal numbers. -/
 def IsCut (x : Surreal.{u}) (L : ι → Surreal.{u}) (R : κ → Surreal.{u}) : Prop :=
-  ∃ (l : ι → PGame.{u}) (r : κ → PGame.{u}) (h : (PGame.mk ι κ l r).Numeric),
-    Surreal.mk _ h = x ∧ (∀ i, Surreal.mk (l i) (h.moveLeft i) = L i) ∧
-      ∀ j, Surreal.mk (r j) (h.moveRight j) = R j
+  ∃ (l : ι → IGame.{u}) (r : κ → IGame.{u}) (hl : ∀ i, Numeric (l i)) (hr : ∀ j, Numeric (r j))
+    (h : Numeric (cutGame l r)),
+    Surreal.mk _ (h := h) = x ∧ (∀ i, Surreal.mk (l i) (h := hl i) = L i) ∧
+      ∀ j, Surreal.mk (r j) (h := hr j) = R j
 
-theorem exists_game (x : Surreal.{u}) : ∃ (g : PGame.{u}) (h : g.Numeric), Surreal.mk g h = x := by
-  obtain ⟨⟨g, h⟩⟩ := x
-  exact ⟨g, h, rfl⟩
+theorem exists_game (x : Surreal.{u}) : ∃ (g : IGame.{u}) (h : Numeric g), Surreal.mk g = x :=
+  ⟨x.out, inferInstance, x.out_eq⟩
+
+theorem numeric_cutGame {l : ι → IGame.{u}} {r : κ → IGame.{u}} (hl : ∀ i, Numeric (l i))
+    (hr : ∀ j, Numeric (r j)) (h : ∀ i j, l i < r j) : Numeric (cutGame l r) := by
+  refine Numeric.mk ?_ ?_
+  · simp only [cutGame, leftMoves_ofSets, rightMoves_ofSets]
+    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+    exact h i j
+  · rintro (_ | _) y hy <;>
+      simp only [cutGame, moves_ofSets, Player.cases] at hy <;> obtain ⟨_, rfl⟩ := hy
+    · exact hl _
+    · exact hr _
 
 theorem exists_isCut (L : ι → Surreal.{u}) (R : κ → Surreal.{u}) (h : ∀ i j, L i < R j) :
     ∃ x, IsCut x L R := by
-  choose l hl hl' using fun i => exists_game (L i)
-  choose r hr hr' using fun j => exists_game (R j)
-  have hn : (PGame.mk ι κ l r).Numeric := Numeric.mk (fun i j => by
-    have := h i j
-    rw [← hl', ← hr'] at this
-    exact this) hl hr
-  exact ⟨_, l, r, hn, rfl, hl', hr'⟩
+  have hn := numeric_cutGame (l := fun i => (L i).out) (r := fun j => (R j).out)
+    (fun _ => inferInstance) (fun _ => inferInstance) fun i j => by
+      rw [← Surreal.mk_lt_mk, Surreal.out_eq, Surreal.out_eq]; exact h i j
+  exact ⟨_, _, _, _, _, hn, rfl, fun i => (L i).out_eq, fun j => (R j).out_eq⟩
 
 namespace IsCut
 
@@ -56,22 +100,23 @@ variable {x y : Surreal.{u}} {L : ι → Surreal.{u}} {R : κ → Surreal.{u}}
   {L' : ι' → Surreal.{u}} {R' : κ' → Surreal.{u}}
 
 theorem left_lt (h : IsCut x L R) (i : ι) : L i < x := by
-  obtain ⟨l, r, hn, rfl, hl, hr⟩ := h
-  rw [← hl]
-  exact Surreal.mk_moveLeft_lt_mk hn i
+  obtain ⟨l, r, hl, hr, hn, rfl, hL, hR⟩ := h
+  rw [← hL]
+  exact Numeric.left_lt (by simp [cutGame])
 
 theorem lt_right (h : IsCut x L R) (j : κ) : x < R j := by
-  obtain ⟨l, r, hn, rfl, hl, hr⟩ := h
-  rw [← hr]
-  exact Surreal.mk_lt_mk_moveRight hn j
+  obtain ⟨l, r, hl, hr, hn, rfl, hL, hR⟩ := h
+  rw [← hR]
+  exact Numeric.lt_right (by simp [cutGame])
 
 /-- Conway's definition of the order. -/
 theorem le_iff (h : IsCut x L R) (h' : IsCut y L' R') :
     x ≤ y ↔ (∀ i, L i < y) ∧ ∀ j, x < R' j := by
-  obtain ⟨l, r, hn, rfl, hl, hr⟩ := h
-  obtain ⟨l', r', hn', rfl, hl', hr'⟩ := h'
-  simp only [← hl, ← hr']
-  exact PGame.le_iff_forall_lt hn hn'
+  obtain ⟨l, r, hl, hr, hn, rfl, hL, hR⟩ := h
+  obtain ⟨l', r', hl', hr', hn', rfl, hL', hR'⟩ := h'
+  simp only [← hL, ← hR', Surreal.mk_le_mk, Surreal.mk_lt_mk]
+  rw [Numeric.le_iff_forall_lt]
+  simp [cutGame]
 
 theorem le_of (h : IsCut x L R) (h' : IsCut y L' R') (h₁ : ∀ i, L i < y) (h₂ : ∀ j, x < R' j) :
     x ≤ y :=
@@ -86,15 +131,19 @@ theorem eq_of (h : IsCut x L R) (h' : IsCut y L' R') (h₁ : ∀ i, L i < y) (h�
 theorem add (h : IsCut x L R) (h' : IsCut y L' R') :
     IsCut (x + y) (Sum.elim (fun i => L i + y) fun i => x + L' i)
       (Sum.elim (fun j => R j + y) fun j => x + R' j) := by
-  obtain ⟨l, r, hn, rfl, hl, hr⟩ := h
-  obtain ⟨l', r', hn', rfl, hl', hr'⟩ := h'
-  refine ⟨_, _, hn.add hn', rfl, ?_, ?_⟩
-  · rintro (i | i)
-    · simp only [Sum.elim_inl, ← hl]; rfl
-    · simp only [Sum.elim_inr, ← hl']; rfl
-  · rintro (i | i)
-    · simp only [Sum.elim_inl, ← hr]; rfl
-    · simp only [Sum.elim_inr, ← hr']; rfl
+  obtain ⟨l, r, hl, hr, hn, rfl, hL, hR⟩ := h
+  obtain ⟨l', r', hl', hr', hn', rfl, hL', hR'⟩ := h'
+  have e : cutGame l r + cutGame l' r' =
+      cutGame (Sum.elim (fun i => l i + cutGame l' r') fun i => cutGame l r + l' i)
+        (Sum.elim (fun j => r j + cutGame l' r') fun j => cutGame l r + r' j) := by
+    refine IGame.ext fun p => ?_
+    cases p <;> simp [cutGame, Set.Sum.elim_range, ← Set.range_comp, Function.comp_def]
+  refine ⟨_, _, fun i => ?_, fun j => ?_, (by rw [← e]; infer_instance), ?_, fun i => ?_, fun j => ?_⟩
+  · rcases i with i | i <;> simp only [Sum.elim_inl, Sum.elim_inr] <;> infer_instance
+  · rcases j with j | j <;> simp only [Sum.elim_inl, Sum.elim_inr] <;> infer_instance
+  · simp only [← e]; rfl
+  · rcases i with i | i <;> simp [← hL, ← hL']
+  · rcases j with j | j <;> simp [← hR, ← hR']
 
 /-- Conway's definition of the product. -/
 theorem mul (h : IsCut x L R) (h' : IsCut y L' R') :
@@ -103,21 +152,41 @@ theorem mul (h : IsCut x L R) (h' : IsCut y L' R') :
         fun p : κ × κ' => R p.1 * y + x * R' p.2 - R p.1 * R' p.2)
       (Sum.elim (fun p : ι × κ' => L p.1 * y + x * R' p.2 - L p.1 * R' p.2)
         fun p : κ × ι' => R p.1 * y + x * L' p.2 - R p.1 * L' p.2) := by
-  obtain ⟨l, r, hn, rfl, hl, hr⟩ := h
-  obtain ⟨l', r', hn', rfl, hl', hr'⟩ := h'
-  refine ⟨_, _, hn.mul hn', rfl, ?_, ?_⟩
-  · rintro (⟨i, j⟩ | ⟨i, j⟩)
-    · simp only [Sum.elim_inl, ← hl, ← hl']; rfl
-    · simp only [Sum.elim_inr, ← hr, ← hr']; rfl
-  · rintro (⟨i, j⟩ | ⟨i, j⟩)
-    · simp only [Sum.elim_inl, ← hl, ← hr']; rfl
-    · simp only [Sum.elim_inr, ← hr, ← hl']; rfl
+  obtain ⟨l, r, hl, hr, hn, rfl, hL, hR⟩ := h
+  obtain ⟨l', r', hl', hr', hn', rfl, hL', hR'⟩ := h'
+  set g := cutGame l r
+  set g' := cutGame l' r'
+  have e : g * g' =
+      cutGame (Sum.elim (fun p : ι × ι' => mulOption g g' (l p.1) (l' p.2))
+          fun p : κ × κ' => mulOption g g' (r p.1) (r' p.2))
+        (Sum.elim (fun p : ι × κ' => mulOption g g' (l p.1) (r' p.2))
+          fun p : κ × ι' => mulOption g g' (r p.1) (l' p.2)) := by
+    refine IGame.ext fun p => ?_
+    cases p <;>
+    · simp only [moves_mul, cutGame, moves_ofSets, Player.cases, Player.neg_left,
+        Player.neg_right, Set.Sum.elim_range, Set.image_union]
+      congr 1 <;> ext z <;> simp [g, g', cutGame]
+  refine ⟨_, _, fun i => ?_, fun j => ?_, (by rw [← e]; infer_instance), ?_, fun i => ?_, fun j => ?_⟩
+  · rcases i with i | i <;> simp only [Sum.elim_inl, Sum.elim_inr] <;> infer_instance
+  · rcases j with j | j <;> simp only [Sum.elim_inl, Sum.elim_inr] <;> infer_instance
+  · simp only [← e]; rfl
+  · rcases i with i | i <;>
+      simp [← hL, ← hL', ← hR, ← hR', mulOption, ← Surreal.mk_mul, g, g']
+  · rcases j with j | j <;>
+      simp [← hL, ← hL', ← hR, ← hR', mulOption, ← Surreal.mk_mul, g, g']
 
 theorem neg (h : IsCut x L R) : IsCut (-x) (fun j => -R j) (fun i => -L i) := by
-  obtain ⟨l, r, hn, rfl, hl, hr⟩ := h
-  refine ⟨_, _, hn.neg, rfl, fun j => ?_, fun i => ?_⟩
-  · simp only [← hr]; rfl
-  · simp only [← hl]; rfl
+  obtain ⟨l, r, hl, hr, hn, rfl, hL, hR⟩ := h
+  have e : -cutGame l r = cutGame (fun j => -r j) (fun i => -l i) := by
+    refine IGame.ext fun p => ?_
+    cases p <;> simp only [moves_neg, cutGame, moves_ofSets, Player.cases, Player.neg_left,
+      Player.neg_right] <;> ext z <;> simp only [Set.mem_neg, Set.mem_range] <;>
+      exact ⟨fun ⟨j, hj⟩ => ⟨j, by rw [hj, neg_neg]⟩, fun ⟨j, hj⟩ => ⟨j, by rw [← hj, neg_neg]⟩⟩
+  refine ⟨_, _, fun j => inferInstance, fun i => inferInstance, (by rw [← e]; infer_instance), ?_,
+    fun j => ?_, fun i => ?_⟩
+  · simp only [← e]; rfl
+  · simp [← hR]
+  · simp [← hL]
 
 /-- One may replace the options by a family which lies closer to the number. -/
 theorem of_cofinal (h : IsCut x L R) (h₁ : ∀ i, L' i < x) (h₂ : ∀ j, x < R' j)
@@ -130,33 +199,66 @@ theorem of_cofinal (h : IsCut x L R) (h₁ : ∀ i, L' i < x) (h₂ : ∀ j, x <
 end IsCut
 
 theorem isCut_zero : IsCut (0 : Surreal.{u}) (PEmpty.elim : PEmpty.{u + 1} → _)
-    (PEmpty.elim : PEmpty.{u + 1} → _) :=
-  ⟨_, _, numeric_zero, rfl, fun i => i.elim, fun i => i.elim⟩
+    (PEmpty.elim : PEmpty.{u + 1} → _) := by
+  have e : cutGame (PEmpty.elim : PEmpty.{u + 1} → IGame.{u}) PEmpty.elim = 0 := by
+    refine IGame.ext fun p => ?_
+    cases p <;> simp [cutGame] <;> infer_instance
+  have hn : Numeric (cutGame (PEmpty.elim : PEmpty.{u + 1} → IGame.{u}) PEmpty.elim) := by
+    rw [e]; infer_instance
+  refine ⟨PEmpty.elim, PEmpty.elim, fun i => i.elim, fun i => i.elim, hn, ?_,
+    fun i => i.elim, fun i => i.elim⟩
+  change _ = Surreal.mk 0
+  exact Surreal.mk_eq_mk'.2 (by rw [e])
 
 /-! ## Birthdays -/
 
 /-- The birthday of a surreal number: the least birthday of a numeric game which represents it. -/
 noncomputable def birthday (x : Surreal.{u}) : Ordinal.{u} :=
-  sInf {o | ∃ (g : PGame.{u}) (h : g.Numeric), Surreal.mk g h = x ∧ g.birthday = o}
+  NatOrdinal.val (Surreal.birthday x)
 
 theorem exists_game_birthday (x : Surreal.{u}) :
-    ∃ (g : PGame.{u}) (h : g.Numeric), Surreal.mk g h = x ∧ g.birthday = birthday x :=
-  csInf_mem (s := {o | ∃ (g : PGame.{u}) (h : g.Numeric), Surreal.mk g h = x ∧ g.birthday = o})
-    (let ⟨g, h, e⟩ := exists_game x; ⟨_, g, h, e, rfl⟩)
+    ∃ (g : IGame.{u}) (h : Numeric g), Surreal.mk g = x ∧
+      NatOrdinal.val g.birthday = birthday x := by
+  obtain ⟨g, h, e, hb⟩ := Surreal.birthday_eq_iGameBirthday x
+  exact ⟨g, h, e, congrArg NatOrdinal.val hb⟩
 
-theorem birthday_mk_le (g : PGame.{u}) (h : g.Numeric) :
-    birthday (Surreal.mk g h) ≤ g.birthday :=
-  csInf_le' ⟨g, h, rfl, rfl⟩
+theorem birthday_mk_le (g : IGame.{u}) [Numeric g] :
+    birthday (Surreal.mk g) ≤ NatOrdinal.val g.birthday :=
+  Surreal.birthday_mk_le g
+
+/-- The family of the options of one side of a game, indexed by a type of the right universe. -/
+noncomputable def optFam (s : Set IGame.{u}) [Small.{u} s] (i : Shrink.{u} s) : IGame.{u} :=
+  ((equivShrink s).symm i).1
+
+theorem range_optFam (s : Set IGame.{u}) [Small.{u} s] : range (optFam s) = s := by
+  ext z
+  constructor
+  · rintro ⟨i, rfl⟩
+    exact ((equivShrink s).symm i).2
+  · intro hz
+    exact ⟨equivShrink s ⟨z, hz⟩, by simp [optFam]⟩
+
+theorem optFam_mem (s : Set IGame.{u}) [Small.{u} s] (i : Shrink.{u} s) : optFam s i ∈ s :=
+  ((equivShrink s).symm i).2
+
+theorem cutGame_optFam (g : IGame.{u}) : cutGame (optFam gᴸ) (optFam gᴿ) = g := by
+  refine IGame.ext fun p => ?_
+  cases p <;> simp [cutGame, range_optFam]
 
 /-- Every number is a cut of numbers born before it. -/
 theorem exists_isCut_older (x : Surreal.{u}) :
     ∃ (ι κ : Type u) (L : ι → Surreal.{u}) (R : κ → Surreal.{u}), IsCut x L R ∧
       (∀ i, birthday (L i) < birthday x) ∧ ∀ j, birthday (R j) < birthday x := by
-  obtain ⟨⟨ι, κ, l, r⟩, h, rfl, hb⟩ := exists_game_birthday x
-  refine ⟨ι, κ, _, _, ⟨l, r, h, rfl, fun _ => rfl, fun _ => rfl⟩, fun i => ?_, fun j => ?_⟩ <;>
-    rw [← hb]
-  · exact (birthday_mk_le _ _).trans_lt (birthday_moveLeft_lt (x := .mk ι κ l r) i)
-  · exact (birthday_mk_le _ _).trans_lt (birthday_moveRight_lt (x := .mk ι κ l r) j)
+  obtain ⟨g, h, rfl, hb⟩ := exists_game_birthday x
+  have hl : ∀ i, Numeric (optFam gᴸ i) := fun i => Numeric.of_mem_moves (optFam_mem _ i)
+  have hr : ∀ j, Numeric (optFam gᴿ j) := fun j => Numeric.of_mem_moves (optFam_mem _ j)
+  have hn : Numeric (cutGame (optFam gᴸ) (optFam gᴿ)) := by rw [cutGame_optFam]; exact h
+  refine ⟨_, _, fun i => Surreal.mk (optFam gᴸ i) (h := hl i),
+    fun j => Surreal.mk (optFam gᴿ j) (h := hr j),
+    ⟨_, _, hl, hr, hn, by simp only [cutGame_optFam], fun _ => rfl, fun _ => rfl⟩,
+    fun i => ?_, fun j => ?_⟩ <;> rw [← hb]
+  · exact (birthday_mk_le _).trans_lt (birthday_lt_of_mem_moves (optFam_mem _ i))
+  · exact (birthday_mk_le _).trans_lt (birthday_lt_of_mem_moves (optFam_mem _ j))
 
 namespace IsCut
 
@@ -167,16 +269,21 @@ theorem birthday_le_of_lt (h : IsCut x L R) {o : Ordinal.{u}} (h₁ : ∀ i, bir
     (h₂ : ∀ j, birthday (R j) < o) : birthday x ≤ o := by
   choose l hl hl' hl'' using fun i => exists_game_birthday (L i)
   choose r hr hr' hr'' using fun j => exists_game_birthday (R j)
-  have hn : (PGame.mk ι κ l r).Numeric := Numeric.mk (fun i j => by
+  have hn : Numeric (cutGame l r) := numeric_cutGame hl hr fun i j => by
     have := (h.left_lt i).trans (h.lt_right j)
     rw [← hl', ← hr'] at this
-    exact this) hl hr
-  have hc : IsCut (Surreal.mk _ hn) L R := ⟨l, r, hn, rfl, hl', hr'⟩
+    exact this
+  have hc : IsCut (Surreal.mk (cutGame l r)) L R := ⟨l, r, hl, hr, hn, rfl, hl', hr'⟩
   rw [h.eq_of hc hc.left_lt hc.lt_right h.left_lt h.lt_right]
-  refine (birthday_mk_le _ _).trans (not_lt.1 fun ho => ?_)
-  rcases PGame.lt_birthday_iff.1 ho with ⟨i, hi⟩ | ⟨j, hj⟩
-  · exact absurd (h₁ i) (not_lt.2 (hi.trans (hl'' i).le))
-  · exact absurd (h₂ j) (not_lt.2 (hj.trans (hr'' j).le))
+  refine (birthday_mk_le _).trans ?_
+  change (cutGame l r).birthday ≤ NatOrdinal.of o
+  rw [IGame.birthday_le_iff]
+  rintro (_ | _) y hy <;> simp only [cutGame, moves_ofSets, Player.cases] at hy <;>
+    obtain ⟨k, rfl⟩ := hy
+  · change NatOrdinal.val (l k).birthday < o
+    rw [hl'']; exact h₁ k
+  · change NatOrdinal.val (r k).birthday < o
+    rw [hr'']; exact h₂ k
 
 /-- A number of the gap none of whose older numbers is in the gap is the cut itself. -/
 theorem eq_of_older (h : IsCut x L R) (h₁ : ∀ i, L i < z) (h₂ : ∀ j, z < R j)
@@ -231,48 +338,36 @@ theorem birthday_induction {P : Surreal.{u} → Prop}
 /-! ## The birthday and the operations -/
 
 @[simp] theorem birthday_zero : birthday (0 : Surreal.{u}) = 0 := by
-  have := birthday_mk_le 0 numeric_zero
-  rw [PGame.birthday_zero] at this
-  exact le_antisymm this (zero_le _)
+  simp [birthday]
 
-theorem birthday_neg_le (x : Surreal.{u}) : birthday (-x) ≤ birthday x := by
-  obtain ⟨g, h, rfl, hb⟩ := exists_game_birthday x
-  rw [← hb, ← PGame.birthday_neg]
-  exact birthday_mk_le _ h.neg
+@[simp] theorem birthday_neg (x : Surreal.{u}) : birthday (-x) = birthday x := by
+  simp [birthday]
 
-@[simp] theorem birthday_neg (x : Surreal.{u}) : birthday (-x) = birthday x :=
-  (birthday_neg_le x).antisymm (by simpa using birthday_neg_le (-x))
+theorem birthday_neg_le (x : Surreal.{u}) : birthday (-x) ≤ birthday x :=
+  (birthday_neg x).le
 
 theorem birthday_add_le (x y : Surreal.{u}) :
     birthday (x + y) ≤ Ordinal.nadd (birthday x) (birthday y) := by
-  obtain ⟨g, h, rfl, hb⟩ := exists_game_birthday x
-  obtain ⟨g', h', rfl, hb'⟩ := exists_game_birthday y
-  have := birthday_mk_le _ (h.add h')
-  rw [PGame.birthday_add, hb, hb'] at this
-  exact this
+  rw [nadd_eq_val_add]
+  exact Surreal.birthday_add_le x y
+
+/-- The ordinals inside the surreal numbers. -/
+noncomputable def toSurreal : Ordinal.{u} ↪o Surreal.{u} :=
+  NatOrdinal.of.toOrderEmbedding.trans NatOrdinal.toSurreal
 
 @[simp] theorem birthday_toSurreal (o : Ordinal.{u}) : birthday (toSurreal o) = o := by
-  refine le_antisymm ((birthday_mk_le _ (numeric_toPGame o)).trans
-    (birthday_ordinalToPGame o).le) ?_
-  obtain ⟨g, h, he, hb⟩ := exists_game_birthday (toSurreal o)
-  rw [← hb]
-  have h₁ : o.toPGame ≤ g := (Surreal.mk_eq_mk (hx := h) (hy := numeric_toPGame o)).1 he |>.2
-  exact toPGame_le_iff.1 (h₁.trans (le_birthday g))
+  change NatOrdinal.val (Surreal.birthday (NatOrdinal.toSurreal (NatOrdinal.of o))) = o
+  rw [Surreal.birthday_toSurreal]; rfl
 
 /-- A number is at most its birthday. -/
-theorem le_toSurreal_birthday (x : Surreal.{u}) : x ≤ toSurreal (birthday x) := by
-  obtain ⟨g, h, rfl, hb⟩ := exists_game_birthday x
-  rw [← hb]
-  exact le_birthday g
+theorem le_toSurreal_birthday (x : Surreal.{u}) : x ≤ toSurreal (birthday x) :=
+  Surreal.le_toSurreal_birthday x
 
-theorem natCast_eq_mk (n : ℕ) : (n : Surreal.{u}) = Surreal.mk n (numeric_nat n) := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [Nat.cast_succ, ih]; rfl
+theorem natCast_eq_mk (n : ℕ) : (n : Surreal.{u}) = Surreal.mk (n : IGame.{u}) := rfl
 
 @[simp] theorem toSurreal_natCast (n : ℕ) : toSurreal (n : Ordinal.{u}) = n := by
-  rw [natCast_eq_mk]
-  exact Surreal.mk_eq_mk.2 (toPGame_natCast n)
+  change NatOrdinal.toSurreal (NatOrdinal.of (n : Ordinal.{u})) = n
+  rw [NatOrdinal.of_natCast, NatOrdinal.toSurreal_natCast]
 
 @[simp] theorem birthday_natCast (n : ℕ) : birthday (n : Surreal.{u}) = n := by
   rw [← toSurreal_natCast, birthday_toSurreal]

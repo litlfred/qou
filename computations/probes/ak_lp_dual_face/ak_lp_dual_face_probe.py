@@ -326,9 +326,16 @@ def main() -> int:
             ident = (hi is not None and lo == hi)
             nu = newpub[i][1] if newpub else None
             ou = oldpub[i][1] if oldpub else None
-            in_face_new = (nu is not None and Fraction(nu) >= 0 and
-                           (hi is None or abs(Fraction(nu) - Fraction(str(hi))) <=
-                            Fraction(1, 10**15)))
+            # Since the producer acted on this probe's finding it WITHHOLDS
+            # u_lambda* (writes null) on rows where the LP does not identify
+            # it. A withheld value is not a published value, so P6 holds
+            # vacuously there -- but only on unidentified (c = 0) rows; a null
+            # on an identified row is still a failure (bean qou-ad4t).
+            withheld_new = (nu is None and newpub is not None and a["c"][i] == 0)
+            in_face_new = withheld_new or (
+                nu is not None and Fraction(nu) >= 0 and
+                (hi is None or abs(Fraction(nu) - Fraction(str(hi))) <=
+                 Fraction(1, 10**15)))
             in_face_old = (ou is None or (Fraction(ou) >= 0 and
                            (hi is None or abs(Fraction(ou) - Fraction(str(hi))) <=
                             Fraction(1, 10**15))))
@@ -343,6 +350,7 @@ def main() -> int:
                 x_identified=(xhi is not None and xlo == xhi),
                 published_u_new=nu, published_u_old=ou,
                 published_is_active_new=(newpub[i][2] if newpub else None),
+                published_new_withheld=withheld_new,
                 published_new_in_face=in_face_new,
                 published_old_in_face=in_face_old,
             ))

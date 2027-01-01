@@ -224,7 +224,13 @@ def _main() -> int:
     wb.add_data("verdict", verdict)
     wb.add_data("scope", "(a) — truncation order ORD, net route; no wiring")
     wb.add_assertion("bar_involution_sanity", bool(u_even_ok and h_odd_ok), True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates even-channel bar-split net sign at canonical proton "
+            "pin q_parameter.Q_MP"
+        ),
+    })
     print(f"  Witness: {out}")
     return 0
 

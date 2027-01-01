@@ -41,8 +41,13 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 from datetime import datetime, timezone
+from decimal import Decimal
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 # ---------------------------------------------------------------------------
 # Substrate constants (canonical defs — qbeta_sa_qa_chain_gamma.py lines 63-67)
@@ -271,7 +276,7 @@ def main():
     for name, v in ohts.items():
         e2 = abs(v - C2_TARGET) / abs(C2_TARGET)
         e3 = abs(v - C3_TARGET) / abs(C3_TARGET)
-        print(f"     {name} = {mp.nstr(v, 12):>18}   |err vs c_2|={float(e2):.3f}  |err vs c_3|={float(e3):.3f}")
+        print(f"     {name} = {mp.nstr(v, 12):>18}   |err vs c_2|={_d(e2):.3f}  |err vs c_3|={_d(e3):.3f}")
     candidates["fig8_ohtsuki"] = {k: mp.nstr(v, 20) for k, v in ohts.items()}
 
     # 4₁ Habiro element evaluated at the substrate q₀ (real) and at the
@@ -291,7 +296,7 @@ def main():
     jh_q0 = jones_hopf_negative(Q0)
     jhopf_q0 = J_hopf(Q0)
     e3_hint = abs(jh_1 - C3_TARGET) / abs(C3_TARGET)
-    print(f"     V_Hopf(t=1)   = {mp.nstr(jh_1, 12)}   |err vs c_3| = {float(e3_hint):.4%}")
+    print(f"     V_Hopf(t=1)   = {mp.nstr(jh_1, 12)}   |err vs c_3| = {_d(e3_hint):.4%}")
     print(f"     V_Hopf(t=q0)  = {mp.nstr(jh_q0, 12)}")
     print(f"     RT Hopf(2,2;q0) = {mp.nstr(jhopf_q0, 12)}")
     candidates["hopf_V_t1"] = mp.nstr(jh_1, 20)
@@ -339,7 +344,7 @@ def main():
         verdict["summary"] = (
             "No FORCED candidate reproduces c_2 AND c_3 parameter-free. "
             "The ONLY near-c_3 value is V_Hopf(q=1) = −2, which (i) misses c_3 "
-            f"by {float(e3_hint)*100:.2f}% and (ii) is the q→1 CLASSICAL limit "
+            f"by {_d(e3_hint)*100:.2f}% and (ii) is the q→1 CLASSICAL limit "
             "(a value, not a root-of-unity / Habiro structure: at q=1 the "
             "quantum deformation is trivial, so there is no Ohtsuki series). "
             "The 4₁ Ohtsuki loop coefficients (11/12, 697/288, …) are knot-"

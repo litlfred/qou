@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-q-ilp-crystal-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-ilp-crystal-limit",
+  "kind": "proof",
+  "title": "Proof of the crystal limit of the q-ILP partition function",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-ilp-crystal-limit"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state",
+  "leanVerified": true,
+  "text": "q-ilp-crystal-limit-proof.md",
+  "provenance": "authored"
+}

@@ -4,11 +4,14 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Derivative.GammaNormSqEqMulIm
 import QOU.Core.BlochRigidityAlgebra
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
 import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # `Abstract`, step 13 of 23: `omegaS_one_sub`
@@ -43,7 +46,7 @@ theorem omegaS_one_sub (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => (
     rw [hone w h0 h1]; ring
   have ha : AnalyticAt ℂ (fun w : ℂ => 1 - w) z := by fun_prop
   have hd : HasDerivAt (fun w : ℂ => 1 - w) (-1) z := by
-    simpa using (hasDerivAt_const z (1 : ℂ)).sub (hasDerivAt_id z)
+    simpa [Pi.sub_def] using (hasDerivAt_const z (1 : ℂ)).sub (hasDerivAt_id z)
   have := omegaS_comp_of_eventuallyEq (g := fun w => 1 - w) ha (hΦ _ h0 h1) (hΦ _ hz0 hz1) hev
   rw [hd.deriv] at this
   push_cast at this

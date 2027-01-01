@@ -17,9 +17,9 @@ export default remark({
   ],
   uses: [
     "rem:pnp-hochschild-two-axis-split",
-    "quantum-observable-universe:prop:jvw-tractable-orders",
-    "quantum-observable-universe:prop:skein-transseries-grade-and-counting-decision-barrier",
+    "meqou-geometry-and-mass:prop:jvw-tractable-orders",
+    "meqou-geometry-and-mass:prop:skein-transseries-counting-barrier",
   ],
-  cites: ["jaeger1990", "grochow2017"],
+  cites: ["jaeger1990", "burgisser2019"],
   tags: ["P-vs-NP", "counting-barrier", "permanent", "geometric-complexity-theory", "temperley-lieb", "rung-1b"],
 });

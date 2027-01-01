@@ -260,7 +260,7 @@ theorem no_scaling_survives_of_one_lt (t a₂ a₁ a₀ : K) (ht : 1 < t)
     (h : ∀ X : K, (t * X) ^ 3 + a₂ * (t * X) ^ 2 + a₁ * (t * X) + a₀
           = t ^ 3 * (X ^ 3 + a₂ * X ^ 2 + a₁ * X + a₀)) :
     a₂ = 0 ∧ a₁ = 0 ∧ a₀ = 0 := by
-  have reg (a : K) (ha : a ≠ 0) : IsLeftRegular a := (isRegular_of_ne_zero ha).left
+  have reg (a : K) (ha : a ≠ 0) : IsLeftRegular a := (IsRegular.of_ne_zero ha).left
   have hp (k : ℕ) (hk : k ≠ 0) : 1 - t ^ k ≠ 0 := (sub_neg.2 (one_lt_pow₀ ht hk)).ne
   exact coeffs_vanish_of_scaling (reg 2 two_ne_zero) t a₂ a₁ a₀
     (reg t (zero_lt_one.trans ht).ne') (reg _ (sub_neg.2 ht).ne) (reg _ (hp 2 two_ne_zero))

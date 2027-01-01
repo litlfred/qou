@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-nucleon-ordering-factorization-channels",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:nucleon-ordering-factorization-channels",
+  "kind": "remark",
+  "title": "Channel weights, crossing matrices and the search cost",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nucleon-ordering-factorization",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-nucleon-ordering-factorization",
+  "tags": [
+    "wedderburn-artin",
+    "transfer-matrix",
+    "ordering"
+  ],
+  "text": "nucleon-ordering-factorization-channels.md",
+  "provenance": "authored"
+}

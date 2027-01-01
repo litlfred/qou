@@ -2,7 +2,7 @@
 """qbeta_radius_of_convergence_gate_probe.py — verify the §4(a) radius-of-
 convergence formalize-first gate for the Q_β c_k precision ladder.
 
-Sibling probe to `conj:q-beta-radius-of-convergence-gate`. Codifies the
+Sibling probe to `q-beta-radius-of-convergence-gate` (retired; record docs/audits/2026-10-11-retired-label-records.md §E). Codifies the
 §4(a) formalize-first invariant from
 `docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md` +
 `docs/audits/2026-06-05-qbeta-formalize-first-gates-consolidation.md`:
@@ -51,6 +51,7 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -95,7 +96,7 @@ def find_nearest_pole_rational(Q_coeffs_ascending, around=None):
     def _root_to_mpc(r):
         # Complex-safe conversion: handle both real and complex sympy
         # roots without `mp.mpf(str(r))` failing on `a + b*I`.
-        return mp.mpc(float(sp.re(r)), float(sp.im(r)))
+        return mp.mpc(str(sp.re(r)), str(sp.im(r)))
 
     if around is not None:
         around_mp = mp.mpf(mp.nstr(around, dps)) if isinstance(around, mp.mpf) \
@@ -145,7 +146,7 @@ def main() -> int:
     print(f"    u_substrate(q_proton) = {mp.nstr(u_p, 20)}")
     print(f"    u_substrate(q_muon)   = {mp.nstr(u_m, 20)}")
     print(f"    relative shift        = {mp.nstr(rel_shift, 6)} "
-          f"({float(rel_shift) * 1e9:.1f} ppb)")
+          f"({mp.nstr(rel_shift * mp.mpf('1e9'), 4)} ppb)")
     print(f"    fibre-level threshold = {mp.nstr(GATE_TOLERANCE, 6)} (1 ppm)")
     anchor_stable = rel_shift < GATE_TOLERANCE
     if anchor_stable:
@@ -220,8 +221,8 @@ def main() -> int:
     }
     print(f"    PR #1727 ANCHOR (original SDP c_k, pre-bias-correction):")
     print(f"      tail mean c_k·u^k (k=8,9,10)  = {mp.nstr(PR1727_TAIL['tail_mean'], 8)}")
-    print(f"      spread                         = {float(PR1727_TAIL['tail_spread_pct'])} %")
-    print(f"      branch-fit β (β=1 ⇒ simple)    = {float(PR1727_TAIL['branch_fit_beta'])}")
+    print(f"      spread                         = {mp.nstr(PR1727_TAIL['tail_spread_pct'], 6)} %")
+    print(f"      branch-fit β (β=1 ⇒ simple)    = {mp.nstr(PR1727_TAIL['branch_fit_beta'], 6)}")
     print(f"      ✓ PR #1727 established simple-pole signature on SDP c_k.")
     print()
 
@@ -239,7 +240,7 @@ def main() -> int:
     tail_mean_local = sum(tail) / len(tail)
     tail_spread_local = (max(mp.fabs(v - tail_mean_local) for v in tail)
                          / mp.fabs(tail_mean_local))
-    print(f"      → local spread {float(tail_spread_local)*100:.0f}% "
+    print(f"      → local spread {mp.nstr(tail_spread_local * 100, 6)}% "
           f"(expected, NOT a gate failure)")
 
     # The simple-pole signature is the PR #1727 RESULT we anchor on,
@@ -312,11 +313,11 @@ def main() -> int:
         print(f"  ✓ §4(a) radius-of-convergence gate VERIFIED.")
         print()
         print(f"    1. PR #1727 anchor reproduced — u_substrate stable")
-        print(f"       across q_proton vs q_muon ({float(rel_shift)*1e9:.1f} ppb)")
+        print(f"       across q_proton vs q_muon ({mp.nstr(rel_shift * mp.mpf('1e9'), 4)} ppb)")
         print(f"    2. PR #1727 simple-pole signature anchored: tail mean")
         print(f"       c_k·u^k = {mp.nstr(PR1727_TAIL['tail_mean'],6)}, spread "
-              f"{float(PR1727_TAIL['tail_spread_pct'])}%, branch β="
-              f"{float(PR1727_TAIL['branch_fit_beta'])}")
+              f"{mp.nstr(PR1727_TAIL['tail_spread_pct'], 6)}%, branch β="
+              f"{mp.nstr(PR1727_TAIL['branch_fit_beta'], 6)}")
         print(f"    3. Gate ACCEPTS the synthetic-passing candidate")
         print(f"       (rational simple pole at u_substrate exactly)")
         print(f"    4. Gate REJECTS the synthetic-failing candidate")
@@ -387,7 +388,18 @@ def main() -> int:
                 "Step 4 of the 7-step Δ_λ pre-flight checklist."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "proton": mp.nstr(q_at(65), 55),
+            "muon": mp.nstr(q_muon_at(65), 55),
+        },
+        "q0AnchorReason": (
+            "compares u_substrate across proton and muon pins and checks "
+            "simple-pole signature against muon-anchored "
+            "qbeta-decay-sdp-extended-ck.witness.json"
+        ),
+    })
     print(f"  Witness: qbeta-radius-of-convergence-gate-probe.witness.json")
     return 0 if all_pass else 1
 

@@ -1,7 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover.DegSRel
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Space
-import QOU.Core.Cech.Genus4DegreeLinear
 
 /-!
 # `CechGenus4Cover`, step 4 of 9: `vals_cocycle`

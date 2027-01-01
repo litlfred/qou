@@ -1,0 +1,1220 @@
+{
+  "$schema": "folio-vector-labels/v1",
+  "doc_id": "arxiv-nucl-th-0105043v1",
+  "pages": [
+    {
+      "page": 4,
+      "rotation": 0,
+      "drawings": 75,
+      "rasterImagesOnPage": 0,
+      "captionCandidates": [
+        "Fig. 1: One-loop diagrams for δgV . Dashed lines represent pions, kaons or etas. The wiggly line denotes the external charged vector ﬁeld, i.e. the W +-boson."
+      ],
+      "labels": [
+        {
+          "text": "\u00132",
+          "bbox": [
+            381.24,
+            71.18,
+            392.79,
+            97.9
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            9.96
+          ]
+        },
+        {
+          "text": "\u0012mK0 −mK+",
+          "bbox": [
+            309.84,
+            71.67,
+            379.03,
+            97.9
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10",
+            "CMMI12",
+            "CMMI8",
+            "CMR6",
+            "CMSY10"
+          ],
+          "sizes": [
+            5.98,
+            7.97,
+            9.96,
+            11.96
+          ]
+        },
+        {
+          "text": "−1",
+          "bbox": [
+            174.12,
+            71.91,
+            190.41,
+            100.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12",
+            "CMSY10"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "6(6DF −D2 + 3F 2 + 1)",
+          "bbox": [
+            184.56,
+            75.03,
+            309.82,
+            100.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "= −0.7 · 10−5 .",
+          "bbox": [
+            396.6,
+            75.03,
+            470.16,
+            100.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "≃",
+          "bbox": [
+            154.92,
+            79.95,
+            164.21,
+            100.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMSY10"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(9)",
+          "bbox": [
+            524.76,
+            79.95,
+            539.74,
+            91.92
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "4πfπ",
+          "bbox": [
+            336.96,
+            88.11,
+            360.54,
+            100.72
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "Here, D ≃0.8 and F ≃0.5 denote the SU(3) axial vector coupling constants with gA = D + F.",
+          "bbox": [
+            57.84,
+            109.71,
+            539.76,
+            130.16
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "As expected the kaon cloud eﬀect is considerably smaller than the pion cloud eﬀect. Further",
+          "bbox": [
+            57.84,
+            124.11,
+            539.74,
+            136.08
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "pion-loop diagrams (a), (b) and (e) with intermediate spin-isospin-3/2 ∆(1232)-excitation give",
+          "bbox": [
+            57.84,
+            138.51,
+            539.68,
+            150.48
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "rise to a (relatively small) contribution of the form",
+          "bbox": [
+            57.84,
+            153.03,
+            318.14,
+            165.0
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "g2",
+          "bbox": [
+            156.84,
+            174.26,
+            167.19,
+            187.55
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "\u00132",
+          "bbox": [
+            410.04,
+            174.98,
+            421.59,
+            201.7
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            9.96
+          ]
+        },
+        {
+          "text": "\u0015\u0012mπ+ −mπ0",
+          "bbox": [
+            338.4,
+            175.35,
+            407.81,
+            201.7
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10",
+            "CMMI12",
+            "CMMI8",
+            "CMR6",
+            "CMSY10"
+          ],
+          "sizes": [
+            5.98,
+            7.97,
+            9.96,
+            11.96
+          ]
+        },
+        {
+          "text": "ζ",
+          "bbox": [
+            203.88,
+            175.59,
+            208.98,
+            187.55
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "\u0014",
+          "bbox": [
+            179.88,
+            177.8,
+            185.13,
+            201.7
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10"
+          ],
+          "sizes": [
+            9.96
+          ]
+        },
+        {
+          "text": "= +0.4 · 10−5 ,",
+          "bbox": [
+            425.4,
+            178.83,
+            498.84,
+            204.2
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "q",
+          "bbox": [
+            270.84,
+            179.6,
+            280.8,
+            203.5
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10"
+          ],
+          "sizes": [
+            9.96
+          ]
+        },
+        {
+          "text": "ζ2 −1",
+          "bbox": [
+            280.8,
+            180.27,
+            311.97,
+            204.2
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "δg(π∆−loop)",
+          "bbox": [
+            77.88,
+            180.37,
+            130.13,
+            195.71
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR8",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "\u0010",
+          "bbox": [
+            244.44,
+            180.8,
+            250.39,
+            204.7
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10"
+          ],
+          "sizes": [
+            9.96
+          ]
+        },
+        {
+          "text": "\u0011",
+          "bbox": [
+            312.0,
+            180.8,
+            317.95,
+            204.7
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10"
+          ],
+          "sizes": [
+            9.96
+          ]
+        },
+        {
+          "text": "A",
+          "bbox": [
+            162.48,
+            181.43,
+            168.82,
+            189.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI8"
+          ],
+          "sizes": [
+            7.97
+          ]
+        },
+        {
+          "text": "√",
+          "bbox": [
+            186.36,
+            183.15,
+            196.32,
+            203.6
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMSY10"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "=",
+          "bbox": [
+            133.92,
+            183.75,
+            143.02,
+            195.72
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "ζ2 −1 ln",
+          "bbox": [
+            196.32,
+            183.75,
+            242.41,
+            212.72
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "ζ +",
+          "bbox": [
+            250.44,
+            183.75,
+            268.18,
+            195.72
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "−1",
+          "bbox": [
+            320.64,
+            183.75,
+            338.37,
+            204.2
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12",
+            "CMSY10"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(10)",
+          "bbox": [
+            518.88,
+            183.75,
+            539.74,
+            195.72
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "ζ2 −1",
+          "bbox": [
+            147.48,
+            188.43,
+            178.65,
+            212.36
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "V",
+          "bbox": [
+            89.16,
+            189.47,
+            94.09,
+            197.44
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI8"
+          ],
+          "sizes": [
+            7.97
+          ]
+        },
+        {
+          "text": "4πfπ",
+          "bbox": [
+            368.4,
+            191.91,
+            391.98,
+            204.52
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "where ζ = ∆/mπ0 = 2.17. Here, ∆= 293 MeV denotes the delta-nucleon mass-splitting and",
+          "bbox": [
+            57.84,
+            213.51,
+            539.65,
+            226.6
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMR6"
+          ],
+          "sizes": [
+            5.98,
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "√",
+          "bbox": [
+            493.68,
+            218.31,
+            503.64,
+            238.76
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMSY10"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "we have used the empirically well-satisﬁed coupling constant relation gπN∆= 3gπN/",
+          "bbox": [
+            57.84,
+            228.15,
+            493.65,
+            240.91
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "2. The",
+          "bbox": [
+            503.64,
+            228.15,
+            539.68,
+            240.12
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "fact that δg(π,K,π∆−loop)",
+          "bbox": [
+            57.84,
+            240.85,
+            177.41,
+            256.2
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMR8",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "scale with the square of the meson-mass splittings is consistent with",
+          "bbox": [
+            182.28,
+            244.23,
+            539.65,
+            256.2
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "V",
+          "bbox": [
+            119.16,
+            249.95,
+            124.09,
+            257.92
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI8"
+          ],
+          "sizes": [
+            7.97
+          ]
+        },
+        {
+          "text": "the theorem of Behrends and Sirlin [9]. Their estimate δgV ≃10−6 appears however too small",
+          "bbox": [
+            57.84,
+            254.31,
+            539.64,
+            281.0
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMR8",
+            "CMSY10",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "in comparison to the result of our explicit calculation.",
+          "bbox": [
+            57.84,
+            273.15,
+            334.2,
+            285.12
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(a)",
+          "bbox": [
+            158.76,
+            307.71,
+            173.74,
+            319.68
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(a)",
+          "bbox": [
+            291.0,
+            307.71,
+            305.98,
+            319.68
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(b)",
+          "bbox": [
+            423.24,
+            307.71,
+            438.82,
+            319.68
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(c)",
+          "bbox": [
+            159.36,
+            485.43,
+            173.62,
+            497.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(d)",
+          "bbox": [
+            291.0,
+            485.43,
+            306.58,
+            497.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "(e)",
+          "bbox": [
+            423.84,
+            485.43,
+            438.1,
+            497.4
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "Fig. 1: One-loop diagrams for δgV . Dashed lines represent pions, kaons or etas. The wiggly",
+          "bbox": [
+            57.84,
+            629.19,
+            539.8,
+            642.96
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMTI12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "line denotes the external charged vector ﬁeld, i.e. the W +-boson.",
+          "bbox": [
+            57.84,
+            642.26,
+            388.67,
+            655.56
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR8",
+            "CMTI12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "In summary, we ﬁnd a negligibly small isospin-breaking eﬀect of δgV ≃−4·10−5 which does",
+          "bbox": [
+            75.36,
+            664.11,
+            539.7,
+            690.68
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMR8",
+            "CMSY10",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "not help to resolve the presently existing discrepancy between various determinations of |Vud|.",
+          "bbox": [
+            57.84,
+            682.83,
+            539.76,
+            703.28
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "Stated diﬀerently, we can conclude that the CVC relation g2",
+          "bbox": [
+            57.84,
+            696.02,
+            374.19,
+            709.32
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "V = 1 holds with an accuracy of",
+          "bbox": [
+            369.48,
+            697.35,
+            539.74,
+            712.2
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "10−4 or better. The crucial quantity in the analysis of neutron beta-decay precision experiments",
+          "bbox": [
+            57.84,
+            707.43,
+            539.46,
+            723.72
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12",
+            "CMR8",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "is therefore the radiative correction term ∆R calculated by Sirlin [3, 10],",
+          "bbox": [
+            57.84,
+            726.15,
+            428.04,
+            739.92
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "∆R = α",
+          "bbox": [
+            125.52,
+            747.51,
+            169.2,
+            769.44
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "3 ln MZ",
+          "bbox": [
+            180.6,
+            747.51,
+            218.37,
+            767.64
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "+ ln MZ",
+          "bbox": [
+            223.32,
+            747.51,
+            265.05,
+            767.64
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "\u0012",
+          "bbox": [
+            173.16,
+            749.72,
+            180.49,
+            773.62
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10"
+          ],
+          "sizes": [
+            9.96
+          ]
+        },
+        {
+          "text": "\u0013",
+          "bbox": [
+            346.8,
+            749.72,
+            354.13,
+            773.62
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMEX10"
+          ],
+          "sizes": [
+            9.96
+          ]
+        },
+        {
+          "text": "= (2.46 ± 0.09) · 10−2 .",
+          "bbox": [
+            357.36,
+            750.75,
+            472.08,
+            776.12
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10",
+            "CMSY8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "+ 2CBorn + . . .",
+          "bbox": [
+            270.0,
+            755.67,
+            344.76,
+            769.44
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "(11)",
+          "bbox": [
+            518.88,
+            755.67,
+            539.74,
+            767.64
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "2π",
+          "bbox": [
+            159.12,
+            763.83,
+            171.64,
+            775.8
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "Mp",
+          "bbox": [
+            202.32,
+            763.83,
+            217.86,
+            776.44
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "MA",
+          "bbox": [
+            248.04,
+            763.83,
+            265.66,
+            776.44
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        }
+      ]
+    }
+  ]
+}

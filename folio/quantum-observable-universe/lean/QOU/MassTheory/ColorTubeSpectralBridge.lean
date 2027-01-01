@@ -273,7 +273,7 @@ theorem shifted_cubic_eq_H3 (z w₁ w₂ w₃ w₄ : R) :
       = H3 w₁ w₂ w₃ w₄ := by
   unfold h3c p1c h2c H3; ring
 
-/-- **Spacetime recovery is `S − zD`, exactly.** Using the block's identities
+/-- **Pair-ratio recovery is `S − zD`, exactly.** Using the block's identities
 `χ_ζ(c) = D + z` and `p₁(c) = S − 4z`, the equation
 `z² − (χ_ζ(c) − 4)z + p₁(c)` reduces to `S − z·D` — i.e. the constraint is
 precisely `z = S/D`, the block's own `eq:z-from-SD`. Stated on the spectral

@@ -4,8 +4,10 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import QOU.MassTheory.BlochRigidity.Algebra
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import QOU.Core.RegularityAlgebra
 
 /-!

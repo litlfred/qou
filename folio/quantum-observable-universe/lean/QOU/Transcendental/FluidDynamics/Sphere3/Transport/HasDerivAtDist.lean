@@ -36,6 +36,7 @@ theorem hasDerivAt_dist {γ : ℝ → S3} {u : T3} {s : ℝ} (h : FrameVel γ u 
     rw [h] at hsq; nlinarith [pow_pos hs 2]
   rw [e]
   convert (hasDerivAt_arccos n1 n2).comp s h1 using 1
+  · rfl
   rw [hsq, sqrt_sq hs.le, gradDist, if_neg n1, real_inner_smul_left, inner_comp, inner_neg_left,
     one_div]
   ring

@@ -1,19 +1,22 @@
 import QOU.StandardModel.Particles.Words
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
 # `QOU.StandardModel.Particles.Composites` — quarks, mesons and the light nuclei
 
 Quarks are not braid words. A quark is a strand of the Borromean braid `ℬ₃ = (σ₀σ₁⁻¹)³` carrying
-two markers (owner ruling 2026-12-03): the strand weight `2T₃ = ±1` (flavour within a generation)
+two markers (owner ruling 2026-12-03): the strand weight `±1` (flavour within a generation)
 and the crossing orientation (matter or antimatter). The generation index of a quark is the
 generation of the lepton it descends from in dictionary Table 4. No braid datum in the corpus
 carries it: the strange and down quarks have the same weight and differ only in that index
 (`strange_down_differ_only_in_generation`).
 
-A meson is the Hopf word `σ₀^{±2}` (`def:categorical-meson`) with a quark and an antiquark on its two
-strands; the word carries no flavour, so the pion and the kaon are the same word with different
+A meson is a quark strand and an antiquark strand in the colour singlet (`def:categorical-meson`; the
+state is `MesonPairState.state`), with the Hopf word `σ₀^{±2}` as its mass word; the word carries no flavour, so the pion and the kaon are the same word with different
 strand data. A nucleus of `Z` protons and `N` neutrons is `Z + N` Borromean blocks on `3(Z + N)`
 strands. The bond letters between blocks are not part of this construction: the γγ-selected bond
 word per nucleus is open (owner card 2026-11-25, "decide after table"), so the word here is the
@@ -28,10 +31,11 @@ open QOU.BraidKnot QOU.Knot.BraidClosure
 
 /-! ## Quarks -/
 
-/-- **Quark.** A strand of the Borromean braid `ℬ₃` with strand weight `2T₃ = ±1`, a generation
+/-- **Quark.** A strand of the Borromean braid `ℬ₃` with strand weight `±1`, a generation
 index, and a matter marker (`true`: positive crossings, quark; `false`: antiquark). -/
 structure Quark where
-  /-- Twice the weight `T₃` of the strand in the fibre `V = ℂ²`. -/
+  /-- Twice the flavour weight of the strand in the module `F` (`def:nuclear-isospin`), the same
+  for both handednesses. -/
   weight : ℤ
   weight_unit : weight = 1 ∨ weight = -1
   /-- Generation `0, 1, 2`, from the lepton descent of dictionary Table 4. -/
@@ -55,7 +59,8 @@ ruled"). The `T_{3,4}` row of dictionary Table 4 stays a force carrier; this dec
 the quark's strand weight and generation only. -/
 def topQuark : Quark := ⟨1, Or.inl rfl, 2, true⟩
 
-/-- The antiquark: same strand weight and generation, reversed crossings. -/
+/-- The antiquark: reversed crossings, same generation. The field `weight` keeps the weight of
+the quark; the weight of the antiquark itself is its negative (`MesonPairState.chargeWeight`). -/
 def Quark.anti (x : Quark) : Quark := { x with matter := !x.matter }
 
 theorem Quark.anti_anti (x : Quark) : x.anti.anti = x := by
@@ -76,7 +81,7 @@ def protonContent : Baryon := ![upQuark, upQuark, downQuark]
 /-- The neutron `ℬ₃(u, d, d)`. -/
 def neutronContent : Baryon := ![upQuark, downQuark, downQuark]
 
-/-- The total strand weight `2T₃` of a baryon. -/
+/-- The total strand weight `2I₃` of a baryon. -/
 def Baryon.weight (b : Baryon) : ℤ := (b 0).weight + (b 1).weight + (b 2).weight
 
 theorem protonContent_weight : protonContent.weight = 1 := by decide
@@ -112,7 +117,7 @@ def kaonMinus : Meson := ⟨false, strangeQuark, upQuark.anti, rfl, rfl⟩
 
 theorem pionPlus_word : pionPlus.word = pionPlusWord := rfl
 /-- The `π⁻` word is the mirror of the `π⁺` word. The antiparticle is the CP image, the mirror
-word with dual strand weights (owner ruling 2026-12-07), and `Quark.anti` carries the weights. -/
+word with dual strand weights (owner ruling 2026-12-07); `Quark.anti` marks the dual weight. -/
 theorem pionMinus_word : pionMinus.word = crossingReversal pionPlus.word := rfl
 
 /-- The kaon and the pion have the same word; they differ in the antiquark's generation. -/
@@ -150,7 +155,7 @@ def Nucleus.freeWord (X : Nucleus) : BraidWord (3 * X.A) :=
 /-- The total strand weight of a nucleus. -/
 def Nucleus.weight (X : Nucleus) : ℤ := (X.baryons.map Baryon.weight).sum
 
-/-- The total strand weight is `Z − N`, so `T₃ = (Z − N)/2`. -/
+/-- The total strand weight is `Z − N`, so `I₃ = (Z − N)/2`. -/
 theorem Nucleus.weight_eq (X : Nucleus) : X.weight = (X.Z : ℤ) - X.N := by
   simp [Nucleus.weight, Nucleus.baryons, protonContent_weight, neutronContent_weight]
   ring
@@ -190,6 +195,7 @@ def helion : Nucleus := ⟨2, 1⟩
 /-- **Alpha particle**: two protons, two neutrons. -/
 def alphaParticle : Nucleus := ⟨2, 2⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The free deuteron word is two Borromean blocks: twelve crossings, writhe 0, six components. -/
 theorem deuteron_freeWord :
     deuteron.freeWord.length = 12 ∧ BraidWord.writhe deuteron.freeWord = 0 ∧
@@ -198,7 +204,7 @@ theorem deuteron_freeWord :
   refine ⟨by decide, by decide, ?_⟩
   unfold components
   rw [h]
-  simp [deuteron, Nucleus.A]
+  simp [deuteron, Nucleus.A, Equiv.Perm.cycleType_one, Equiv.Perm.support_one]
 
 /-- The triton and the helion have the same free word and opposite weights. -/
 theorem triton_helion_mirror :

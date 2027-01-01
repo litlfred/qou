@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-vertex-operator-modes",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vertex-operator-modes",
+  "kind": "remark",
+  "title": "Modes of the vertex operator: module structure, recursion and trace",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-vertex-operator",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-vertex-operator",
+  "text": "vertex-operator-modes.md",
+  "provenance": "authored"
+}

@@ -1,24 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
+import MathlibContrib.Analysis.FiniteRankFlow.ContDiffQNS
 
 /-!
-# The incompressible `q`-Navier–Stokes field at finite rank, and its smoothness
+# `QOU.Transcendental.FluidDynamics.FiniteRankFlow.ContDiffQNS` (import shim)
+
+This module moved to `MathlibContrib.Analysis.FiniteRankFlow.ContDiffQNS` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.FluidDynamics.FiniteRankFlow.ContDiffQNS` lines keep working.
 -/
-
-open Set
-open scoped ContDiff
-
-namespace QOU.FluidDynamics.FiniteRankFlow
-
-variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [NormedAddCommGroup E'] [NormedSpace ℝ E']
-
-/-- The right side `β(D v, v) - ν L v` of the incompressible equation. -/
-def qNS (β : E' →L[ℝ] E →L[ℝ] E) (D : E →L[ℝ] E') (L : E →L[ℝ] E) (ν : ℝ) (v : E) : E :=
-  β (D v) v - ν • L v
-
-variable (β : E' →L[ℝ] E →L[ℝ] E) (D : E →L[ℝ] E') (L : E →L[ℝ] E) {ν : ℝ}
-
-lemma contDiff_qNS : ContDiff ℝ ∞ (qNS β D L ν) :=
-  ((β.contDiff.comp D.contDiff).clm_apply contDiff_id).sub (contDiff_const.smul L.contDiff)
-
-end QOU.FluidDynamics.FiniteRankFlow

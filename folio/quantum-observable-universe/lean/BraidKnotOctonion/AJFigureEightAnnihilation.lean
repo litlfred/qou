@@ -58,25 +58,26 @@ namespace QOU.BraidKnot.AJFigureEight
 open Finset
 open QOU.BraidKnot.HabiroNewtonLadder
 
-variable {K : Type*} [Field K]
+/-- Generic fraction field `Frac(ℤ[T; T⁻¹])` used for the pole-cleared certificate telescope. -/
+private abbrev FEFrac := FractionRing (LaurentPolynomial ℤ)
 
 /-! ## The clearing product -/
 
 /-- `clearD q x k = ∏_{j<k} x·q^{j+1}` — the per-factor denominators of the
     Newton ladder at `x + x⁻¹`, as one product (nonzero for `q, x ≠ 0`). -/
-def clearD (q x : K) (k : ℕ) : K :=
+noncomputable def clearD (q x : FEFrac) (k : ℕ) : FEFrac :=
   ∏ j ∈ Finset.range k, (x * q ^ (j + 1))
 
-theorem clearD_succ (q x : K) (k : ℕ) :
+theorem clearD_succ (q x : FEFrac) (k : ℕ) :
     clearD q x (k + 1) = clearD q x k * (x * q ^ (k + 1)) := by
   unfold clearD; rw [Finset.prod_range_succ]
 
-theorem clearD_ne_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (k : ℕ) :
+theorem clearD_ne_zero {q x : FEFrac} (hq : q ≠ 0) (hx : x ≠ 0) (k : ℕ) :
     clearD q x k ≠ 0 :=
   Finset.prod_ne_zero_iff.mpr fun _ _ => mul_ne_zero hx (pow_ne_zero _ hq)
 
 /-- Color shift of the clearing product: `clearD_{qx}(k) = q^k · clearD_x(k)`. -/
-theorem clearD_shift (q x : K) (k : ℕ) :
+theorem clearD_shift (q x : FEFrac) (k : ℕ) :
     clearD q (q * x) k = q ^ k * clearD q x k := by
   unfold clearD
   have h : ∀ j ∈ Finset.range k,
@@ -96,7 +97,7 @@ theorem clearD_shift (q x : K) (k : ℕ) :
     * `k ≥ 2`: `−C·(1−x)(1−qx)·q^k·A(k−2)·B(k) / (q²x⁷·clearD(k))` with
       `C = (qx+1)(qx²−1)(q³x²−1)` — divisions only by powers and `clearD`,
       all nonzero for `q, x ≠ 0`. -/
-noncomputable def certW (q x : K) : ℕ → K
+noncomputable def certW (q x : FEFrac) : ℕ → FEFrac
   | 0 => -feRhs q x
   | 1 => -((q * x - 1) ^ 2 * (q * x + 1) * (q * x ^ 2 - 1)
       * (q ^ 3 * x ^ 2 - 1)) / (q ^ 2 * x ^ 8)
@@ -110,7 +111,7 @@ noncomputable def certW (q x : K) : ℕ → K
     sequence vanishes at `k = N + 2` — the `j = N − 1` factor of
     `risingA q (q^N) N` is `q^N − q^N = 0`.  Division-free, so no
     genericity hypothesis is needed. -/
-theorem certW_top_eq_zero (q : K) {N : ℕ} (hN : 1 ≤ N) :
+theorem certW_top_eq_zero (q : FEFrac) {N : ℕ} (hN : 1 ≤ N) :
     certW q (q ^ N) (N + 2) = 0 := by
   have hA : risingA q (q ^ N) N = 0 := by
     refine Finset.prod_eq_zero (i := N - 1)
@@ -133,7 +134,7 @@ set_option maxRecDepth 16384
 /-- Local step at `k = 0` (all three ladder values are `1`):
     `a₂ + a₁ + a₀ = certW(1) − certW(0)` — the boundary identity
     `W(0) = −rhs` in step form ([W0] in the pre-verification). -/
-theorem certW_local_step_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) :
+theorem certW_local_step_zero {q x : FEFrac} (hq : q ≠ 0) (hx : x ≠ 0) :
     feCoeff 2 q x + feCoeff 1 q x + feCoeff 0 q x
       = certW q x 1 - certW q x 0 := by
   show feCoeff 2 q x + feCoeff 1 q x + feCoeff 0 q x
@@ -153,14 +154,14 @@ theorem certW_local_step_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) :
 
 /-- Local step at `k = 1`: the three ladder factors are the explicit
     `Λ_M − λ₁`, and `certW 2` is the explicit cleared form. -/
-theorem certW_local_step_one {q : K} (hq : q ≠ 0) (N : ℕ) :
+theorem certW_local_step_one {q : FEFrac} (hq : q ≠ 0) (N : ℕ) :
     feCoeff 2 q (q ^ N) * (lam q (N + 2) - lam q 1)
         + feCoeff 1 q (q ^ N) * (lam q (N + 1) - lam q 1)
         + feCoeff 0 q (q ^ N) * (lam q N - lam q 1)
       = certW q (q ^ N) 2 - certW q (q ^ N) 1 := by
-  have hx : (q : K) ^ N ≠ 0 := pow_ne_zero _ hq
-  have hxq1 : (q : K) ^ (N + 1) = q * q ^ N := by rw [pow_succ]; ring
-  have hxq2 : (q : K) ^ (N + 2) = q * (q * q ^ N) := by
+  have hx : (q : FEFrac) ^ N ≠ 0 := pow_ne_zero _ hq
+  have hxq1 : (q : FEFrac) ^ (N + 1) = q * q ^ N := by rw [pow_succ]; ring
+  have hxq2 : (q : FEFrac) ^ (N + 2) = q * (q * q ^ N) := by
     rw [pow_succ, pow_succ]; ring
   have hl0 : lam q N - lam q 1
       = (q ^ N - q) * (q ^ N * q - 1) / (q ^ N * q) := by
@@ -226,16 +227,16 @@ theorem certW_local_step_one {q : K} (hq : q ≠ 0) (N : ℕ) :
     denominators `(xq−1)`, `(xq²−1)` are consumed exactly by the factors
     the operator supplies, so the identity holds for every `q ≠ 0` —
     roots of unity included ([K3] + [SIM] in the pre-verification). -/
-theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
+theorem certW_local_step {q : FEFrac} (hq : q ≠ 0) (N m : ℕ) :
     feCoeff 2 q (q ^ N) * newtonLadder (lam q) (lam q (N + 2)) (m + 2)
         + feCoeff 1 q (q ^ N) * newtonLadder (lam q) (lam q (N + 1)) (m + 2)
         + feCoeff 0 q (q ^ N) * newtonLadder (lam q) (lam q N) (m + 2)
       = certW q (q ^ N) (m + 3) - certW q (q ^ N) (m + 2) := by
-  have hx : (q : K) ^ N ≠ 0 := pow_ne_zero _ hq
+  have hx : (q : FEFrac) ^ N ≠ 0 := pow_ne_zero _ hq
   have hD : clearD q (q ^ N) (m + 2) ≠ 0 := clearD_ne_zero hq hx _
-  have hqp : ∀ a : ℕ, (q : K) ^ a ≠ 0 := fun a => pow_ne_zero _ hq
-  have hxq1 : (q : K) ^ (N + 1) = q * q ^ N := by rw [pow_succ]; ring
-  have hxq2 : (q : K) ^ (N + 2) = q * (q * q ^ N) := by
+  have hqp : ∀ a : ℕ, (q : FEFrac) ^ a ≠ 0 := fun a => pow_ne_zero _ hq
+  have hxq1 : (q : FEFrac) ^ (N + 1) = q * q ^ N := by rw [pow_succ]; ring
+  have hxq2 : (q : FEFrac) ^ (N + 2) = q * (q * q ^ N) := by
     rw [pow_succ, pow_succ]; ring
   -- B-side constraints (division-free)
   have hc1 : (q ^ N * q - 1) * risingB q (q * q ^ N) (m + 2)
@@ -391,8 +392,8 @@ theorem certW_local_step {q : K} (hq : q ≠ 0) (N m : ℕ) :
     ring
   rw [ha2, ha1]
   simp only [feCoeff, Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  have e1 : (q : K) ^ (m + 2) = q ^ (m + 1) * q := by ring
-  have e2 : (q : K) ^ (m + 3) = q ^ (m + 1) * q ^ 2 := by ring
+  have e1 : (q : FEFrac) ^ (m + 2) = q ^ (m + 1) * q := by ring
+  have e2 : (q : FEFrac) ^ (m + 3) = q ^ (m + 1) * q ^ 2 := by ring
   rw [e1, e2]
   have f1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
   have f2 : q ^ N * q⁻¹ ^ N = 1 := by rw [← mul_pow, f1, one_pow]
@@ -421,8 +422,8 @@ set_option maxHeartbeats 800000
     included): the explicit operator annihilates the colored Jones tower
     of the figure-eight.  `N = 0` is a direct computation; `N ≥ 1` is the
     division-free certificate telescope. -/
-theorem figureEightOperator_annihilates_field {q : K} (hq : q ≠ 0) :
-    Annihilates (figureEightOperator (K := K)) q (coloredJones41 q) := by
+theorem figureEightOperator_annihilates_field {q : FEFrac} (hq : q ≠ 0) :
+    Annihilates (figureEightOperator (K := FEFrac)) q (coloredJones41 q) := by
   intro N
   show ∑ j ∈ Finset.range (2 + 1),
       feCoeff j q (q ^ N) * coloredJones41 q (N + j) = feRhs q (q ^ N)
@@ -448,7 +449,7 @@ theorem figureEightOperator_annihilates_field {q : K} (hq : q ≠ 0) :
           + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) h3))
   | (M + 1) =>
       have hN : 1 ≤ M + 1 := by omega
-      have hx : (q : K) ^ (M + 1) ≠ 0 := pow_ne_zero _ hq
+      have hx : (q : FEFrac) ^ (M + 1) ≠ 0 := pow_ne_zero _ hq
       have hJ0 : coloredJones41 q (M + 1)
           = ∑ k ∈ Finset.range (M + 1 + 2),
               newtonLadder (lam q) (lam q (M + 1)) k :=
@@ -520,17 +521,17 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 theorem map_feCoeff (f : A →+* B) {q m : A} (hq : IsUnit q) (hm : IsUnit m) (j : ℕ) :
     f (feCoeff j q m) = feCoeff j (f q) (f m) := by
   match j with
-  | 0 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse f (hm.pow 6)]
+  | 0 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse_of_isUnit f (hm.pow 6)]
   | 1 =>
       simp only [feCoeff, map_mul, map_neg, map_sub, map_add, map_pow, map_one,
-        map_ringInverse f ((hm.pow 8).mul (hq.pow 2))]
-  | 2 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse f (hm.pow 6)]
+        map_ringInverse_of_isUnit f ((hm.pow 8).mul (hq.pow 2))]
+  | 2 => simp only [feCoeff, map_mul, map_sub, map_pow, map_one, map_ringInverse_of_isUnit f (hm.pow 6)]
   | _ + 3 => simp only [feCoeff, map_zero]
 
 theorem map_feRhs (f : A →+* B) {q m : A} (hq : IsUnit q) (hm : IsUnit m) :
     f (feRhs q m) = feRhs (f q) (f m) := by
   simp only [feRhs, map_mul, map_sub, map_add, map_pow, map_one,
-    map_ringInverse f ((hm.pow 7).mul hq)]
+    map_ringInverse_of_isUnit f ((hm.pow 7).mul hq)]
 
 theorem map_figureEight_sum (f : A →+* B) {q : A} (hq : IsUnit q) (N : ℕ) :
     f (∑ j ∈ range (2 + 1), feCoeff j q (q ^ N) * coloredJones41 q (N + j))

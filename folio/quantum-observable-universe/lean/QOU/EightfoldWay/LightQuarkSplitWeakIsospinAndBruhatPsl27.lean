@@ -3,6 +3,9 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -491,6 +494,35 @@ theorem genericQToPrimePowerKleinBridgePremise_consistent_int :
   { prime_power_two := rfl
     complete_flag_count := by unfold bruhatPoincareS3 coxeterLenS3; norm_num
     klein_hurwitz_order := by unfold gl3OrderPoly; norm_num }
+
+/-- The number of inversions of a permutation of three letters: the pairs `i < j` with `w j < w i`. -/
+def inversions (w : Equiv.Perm (Fin 3)) : ℕ := (Finset.univ.filter fun p : Fin 3 × Fin 3 => p.1 < p.2 ∧ w p.2 < w p.1).card
+
+/-- **Every item of `prop:hecke-algebra-at-two-counts-flags`**, over a commutative ring. (1) The sum of `t` to the number of
+inversions over `S₃` is `1 + 2 t + 2 t² + t³ = (1 + t) (1 + t + t²)`, and its product with `t³ (t - 1)³` is
+`(t³ - 1) (t³ - t) (t³ - t²)`. (2) The two arrays satisfy `(Tᵢ - t) (Tᵢ + 1) = 0` and the braid relation. (3) The values at `t = 2`. -/
+theorem hecke_algebra_at_two_every_item {R : Type*} [CommRing R] :
+    (∀ t : R, ∑ w : Equiv.Perm (Fin 3), t ^ inversions w = 1 + 2 * t + 2 * t ^ 2 + t ^ 3 ∧
+      1 + 2 * t + 2 * t ^ 2 + t ^ 3 = (1 + t) * (1 + t + t ^ 2) ∧
+      t ^ 3 * (t - 1) ^ 3 * ∑ w : Equiv.Perm (Fin 3), t ^ inversions w = (t ^ 3 - 1) * (t ^ 3 - t) * (t ^ 3 - t ^ 2)) ∧
+    (∀ t : R, let T1 : End2R R := ⟨t, 0, t, -1⟩
+      let T2 : End2R R := ⟨-1, 1, 0, t⟩
+      end2Mul (end2Sub T1 (end2Scale t end2Id)) (end2Add T1 end2Id) = end2Zero ∧
+      end2Mul (end2Sub T2 (end2Scale t end2Id)) (end2Add T2 end2Id) = end2Zero ∧
+      end2Mul (end2Mul T1 T2) T1 = end2Mul (end2Mul T2 T1) T2) ∧
+    (1 + 2 + 2 ^ 2 = (7 : R) ∧ ∑ w : Equiv.Perm (Fin 3), (2 : R) ^ inversions w = 21 ∧ 2 ^ 3 * (2 - 1) ^ 3 = (8 : R) ∧
+      (2 ^ 3 - 1) * (2 ^ 3 - 2) * (2 ^ 3 - 2 ^ 2) = (168 : R)) := by
+  have h : ∀ t : R, ∑ w : Equiv.Perm (Fin 3), t ^ inversions w = 1 + 2 * t + 2 * t ^ 2 + t ^ 3 := fun t => by
+    have e : (Finset.univ : Finset (Equiv.Perm (Fin 3))).val.map inversions = {0, 1, 1, 2, 2, 3} := by decide
+    have := congrArg (fun s : Multiset ℕ => (s.map fun n => t ^ n).sum) e
+    simp only [Multiset.map_map, Function.comp_def] at this
+    refine Eq.trans this ?_
+    simp
+    ring
+  refine ⟨fun t => ⟨h t, by ring, by rw [h]; ring⟩, fun t => ⟨?_, ?_, ?_⟩, by norm_num, by rw [h]; norm_num, by norm_num, by norm_num⟩
+  · ext <;> (dsimp [end2Mul, end2Sub, end2Add, end2Scale, end2Id, end2Zero]; ring)
+  · ext <;> (dsimp [end2Mul, end2Sub, end2Add, end2Scale, end2Id, end2Zero]; ring)
+  · ext <;> (dsimp [end2Mul]; ring)
 
 end BruhatPsl27
 

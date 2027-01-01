@@ -18,7 +18,7 @@ theorem tendsto_log_mul_inv_atTop :
     tendsto_atTop_add_const_right _ 1 (tendsto_id.const_mul_atTop (by norm_num : (0:ℝ) < 2))
   have h1 : Tendsto (fun x : ℝ => log (2 * x + 1) / (2 * x + 1)) atTop (𝓝 0) := by
     have := (Real.tendsto_pow_log_div_mul_add_atTop 1 0 1 one_ne_zero).comp hlin
-    simpa using this
+    simpa [Function.comp_def] using this
   have h2 : Tendsto (fun x : ℝ => 2 + x⁻¹) atTop (𝓝 (2 + 0)) :=
     tendsto_const_nhds.add tendsto_inv_atTop_zero
   have := h1.mul h2

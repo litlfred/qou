@@ -5,6 +5,13 @@ Preregistered in PREREGISTRATION.md (same directory) before the first run. Explo
 The tower is the production pair term V0 of `pair_term_connected_probe.towers`, on the word [p..p n..n].
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from itertools import combinations
@@ -73,9 +80,9 @@ def main() -> int:
         worst = max(worst, resid)
         res[sname] = {k: {"tower_MeV": fmt(v), "data_MeV": fmt(DATA_CELLS[k])} for k, v in cells.items()}
         res[sname]["B_4He_MeV"] = fmt(B(2, 2))
-        print(f"\n== {sname}   B(4He) tower = {float(B(2, 2)):.3f} MeV")
+        print(f"\n== {sname}   B(4He) tower = {mp.nstr(B(2, 2), 6)} MeV")
         for k, v in cells.items():
-            print(f"  {k:<5} tower {float(v):>10.4f}   data {float(DATA_CELLS[k]):>8.4f}")
+            print(f"  {k:<5} tower {mp.nstr(v, 7):>10}   data {mp.nstr(DATA_CELLS[k], 6):>8}")
         res[sname]["exactness_residual"] = fmt(resid)
     wb.add_data("cells", res)
     wb.add_assertion("P1: Moebius expansion exact (residual < 1e-40)", computed=int(worst < mp.mpf("1e-40")),

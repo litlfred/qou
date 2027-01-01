@@ -44,7 +44,7 @@
   "magic number"
  ],
  "waivers": {
-  "folio/quantum-observable-universe/introduction/intro-key-results.md": [
+  "folio/meqou-foundations/introduction/intro-key-results.md": [
    {
     "term": "spectral measure",
     "reason": "Named as one of the two modelling inputs the binding result is conditional on; the name is the caveat, and the block it belongs to explains it."

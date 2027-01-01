@@ -30,6 +30,13 @@ it is already known to be degenerate for the excess convention (see
 Ref: conj:magic-shell-coupling-kappa
 Bean: qou-o16k
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import sys
@@ -63,11 +70,15 @@ def _ser(o):
     return o
 
 
+from decimal import Decimal
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
 from codata_constants import M_E_MEV
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 # Experimental (proton) pin -- the standing default for new compute.
 Q0 = q_at(85)
@@ -128,7 +139,7 @@ def main() -> None:
                 "status": status,
                 "by_rule": per_rule,
                 "kappa_spread_MeV": spread,
-                "rules_agree": spread < 1e-12,
+                "rules_agree": spread < mp.mpf("1e-12"),
             }
         )
 
@@ -145,14 +156,14 @@ def main() -> None:
         "kappa cannot distinguish the index rule -- the same degeneracy the "
         "excess conventions have there",
     )
-    _kappa_pub = float(
+    _kappa_pub = mp.mpf(str(
         json.loads(
             (Path(__file__).resolve().parent / "kappa-shell8-excess-convention.witness.json").read_text(encoding="utf-8")
         )["data"]["kappa_closed_MeV"]
-    )
+    ))
     check(
         "A3_value_reproduces_the_published_closed_form",
-        abs(a3["by_rule"]["R2"]["kappa_MeV"] - _kappa_pub) < 1e-6,
+        abs(a3["by_rule"]["R2"]["kappa_MeV"] - _kappa_pub) < mp.mpf("1e-6"),
         "the shared A=3 value is the published kappa_closed, so this probe is "
         "reading the same object the conjecture states",
     )
@@ -169,18 +180,18 @@ def main() -> None:
         "numbers would be a new fit, which is what the demotion was about",
     )
 
-    print(f"E_0*log(1/h) = {float(quantum):.7f} MeV   [q0 pin: {Q0_PIN}]")
-    print(f"kappa_empirical = {float(KAPPA_EMPIRICAL):.7f} MeV/excess\n")
+    print(f"E_0*log(1/h) = {_d(quantum):.7f} MeV   [q0 pin: {Q0_PIN}]")
+    print(f"kappa_empirical = {_d(KAPPA_EMPIRICAL):.7f} MeV/excess\n")
     for r in results:
         print(f"{r['anchor']}   (A_magic={r['A_magic']}, A={r['A']})   -- {r['status']}")
         for rid, desc, _ in RULES:
             v = r["by_rule"][rid]
             i, j = v["indices"]
             print(
-                f"   {rid}  [{i}]_q*[{j}]_q = {float(v['normaliser']):10.5f}"
-                f"   -> kappa = {float(v['kappa_MeV']):10.5f} MeV     {desc}"
+                f"   {rid}  [{i}]_q*[{j}]_q = {_d(v['normaliser']):10.5f}"
+                f"   -> kappa = {_d(v['kappa_MeV']):10.5f} MeV     {desc}"
             )
-        verdict = "ALL RULES AGREE" if r["rules_agree"] else f"spread {float(r['kappa_spread_MeV']):.5f} MeV"
+        verdict = "ALL RULES AGREE" if r["rules_agree"] else f"spread {_d(r['kappa_spread_MeV']):.5f} MeV"
         print(f"   => {verdict}\n")
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}")

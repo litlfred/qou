@@ -410,7 +410,10 @@ def main() -> int:
                 "Closing this gap is owner-gated multi-session research."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 4x3 mass-theory linking-weight formalize-first invariants at canonical proton pin Q_PROTON",
+    })
     print(f"  Witness: mass-theory-formalize-first-invariants-probe.witness.json")
     return 0
 

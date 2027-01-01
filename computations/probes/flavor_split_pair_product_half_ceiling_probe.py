@@ -20,6 +20,13 @@ scope-(b) exclusion (proved invariant); no fit; nothing wired; L2 unchanged (2/7
 # Ref: [manuscript] docs/audits/2026-07-26-flavor-split-pair-product-half-ceiling.md
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from fractions import Fraction as Fr
@@ -85,17 +92,17 @@ def main() -> int:
 
     a_p, lead_p = alpha_target(q_proton, codata)
     a_m, _ = alpha_target(q_muon, codata)
-    print(f"leading(q0_proton)        = {float(lead_p):.10e}")
-    print(f"alpha_target (proton q0)  = {float(a_p):.10f}")
-    print(f"alpha_target (muon   q0)  = {float(a_m):.10f}")
-    print(f"anchor drift              = {abs(float(a_p - a_m)):.2e}")
+    print(f"leading(q0_proton)        = {mp.nstr(lead_p, 11)}")
+    print(f"alpha_target (proton q0)  = {mp.nstr(a_p, 11)}")
+    print(f"alpha_target (muon   q0)  = {mp.nstr(a_m, 11)}")
+    print(f"anchor drift              = {mp.nstr(abs(a_p - a_m), 3)}")
     alpha_gt_half = a_p > Fr(1, 2)
-    print(f"alpha > 1/2 ?             = {alpha_gt_half}   (gap = {float(a_p - Fr(1,2)):.6f})\n")
+    print(f"alpha > 1/2 ?             = {alpha_gt_half}   (gap = {mp.nstr(a_p - Fr(1,2), 7)})\n")
 
     print("=== pair-product coefficient ratio: equal-split MAX (m-1)/(2m) < 1/2 ===")
     for m in [2, 3, 4, 6, 10, 100, 1000]:
         r = max_pair_ratio(m)
-        print(f"  m={m:5d}: (m-1)/(2m) = {float(r):.8f}")
+        print(f"  m={m:5d}: (m-1)/(2m) = {mp.nstr(mp.mpf(r.numerator) / r.denominator, 9)}")
     print("  sup over m -> 1/2 (never reached)\n")
 
     print("=== unequal weighting LOWERS the ratio (dominance moves away from alpha) ===")
@@ -105,13 +112,15 @@ def main() -> int:
         ("very dom 4",   [Fr(100), Fr(1), Fr(1), Fr(1)]),
     ]
     for name, w in demos:
-        print(f"  {name:12s}: ratio = {float(unequal_pair_ratio(w)):.8f}  (≤ equal-split {float(max_pair_ratio(4)):.6f})")
+        ur = unequal_pair_ratio(w)
+        mr = max_pair_ratio(4)
+        print(f"  {name:12s}: ratio = {mp.nstr(mp.mpf(ur.numerator) / ur.denominator, 9)}  (≤ equal-split {mp.nstr(mp.mpf(mr.numerator) / mr.denominator, 7)})")
     print()
 
     # exclusion verdict
     excluded = alpha_gt_half and all(max_pair_ratio(m) < Fr(1, 2) for m in range(2, 2000))
     print(f"RESULT: positive-weight pair product EXCLUDED as source of alpha "
-          f"(alpha≈{float(a_p):.6f} > 1/2 = sup pair ratio): {excluded}")
+          f"(alpha≈{mp.nstr(a_p, 7)} > 1/2 = sup pair ratio): {excluded}")
     print("  ⇒ alpha-derivation must live on the self-energy/geometric side (alpha=1), not pair-count.")
 
     try:

@@ -1,0 +1,6 @@
+control, delta = 3: recursion with the Racah column on 2891 label tuples (entries 0..4), 0 failures
+control, delta = 5: recursion with the Racah column on 2891 label tuples (entries 0..4), 0 failures
+delta = 3: 1156 label tuples (entries 0..6), 1245 skipped (< 2 admissible j), 10311 pairs tested, 10311 failures; smallest failing (j2,j3,j5,j6,j,j') = (1, 1, 1, 1, 1, 2)
+delta = 5: 1156 label tuples (entries 0..6), 1245 skipped (< 2 admissible j), 10311 pairs tested, 10311 failures; smallest failing (j2,j3,j5,j6,j,j') = (1, 1, 1, 1, 1, 2)
+delta = 7: 1156 label tuples (entries 0..6), 1245 skipped (< 2 admissible j), 10311 pairs tested, 10311 failures; smallest failing (j2,j3,j5,j6,j,j') = (1, 1, 1, 1, 1, 2)
+H FAILS

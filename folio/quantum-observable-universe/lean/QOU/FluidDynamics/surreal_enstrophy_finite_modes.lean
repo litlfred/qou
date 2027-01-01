@@ -1,3 +1,5 @@
+import QOU.FluidDynamics.low_mode_block_global
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -6,7 +8,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
-import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
 # QOU.FluidDynamics.surreal_enstrophy_finite_modes — the surreal enstrophy at
@@ -62,11 +63,13 @@ archimedean construct is used. `ℝ` remains an instance (degenerate case).
 
 namespace QOU.FluidDynamics
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_at_one qIntPoly_le le_qIntPoly one_sub_mul_qIntPoly)
+
 set_option linter.unusedSectionVars false
 
 open Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ### S1 — infinitesimal calculus over a generic ordered field -/
 
@@ -96,15 +99,10 @@ theorem Infinitesimal.add {x y : K} (hx : Infinitesimal x) (hy : Infinitesimal y
   have hn : (0 : K) ≤ (n : K) := Nat.cast_nonneg n
   have h1 : (n : K) * |x + y| ≤ (n : K) * (|x| + |y|) :=
     mul_le_mul_of_nonneg_left habs hn
-  have h2 : (n : K) * (|x| + |y|) = (2 * (n : K) * |x| + 2 * (n : K) * |y|) / 2 := by
+  have h2 : 2 * ((n : K) * (|x| + |y|)) = 2 * (n : K) * |x| + 2 * (n : K) * |y| := by
     ring
-  have h3 : (2 * (n : K) * |x| + 2 * (n : K) * |y|) / 2 < (1 + 1) / 2 := by
-    apply div_lt_div_of_pos_right _ (by norm_num)
-    exact add_lt_add hx2 hy2
-  calc (n : K) * |x + y| ≤ (n : K) * (|x| + |y|) := h1
-    _ = (2 * (n : K) * |x| + 2 * (n : K) * |y|) / 2 := h2
-    _ < (1 + 1) / 2 := h3
-    _ = 1 := by norm_num
+  have h3 : 2 * (n : K) * |x| + 2 * (n : K) * |y| < 1 + 1 := add_lt_add hx2 hy2
+  linarith
 
 /-- An infinitesimal times a finite element is infinitesimal. -/
 theorem Infinitesimal.mul_finite {x y : K} (hx : Infinitesimal x)
@@ -186,23 +184,6 @@ theorem infinitesimal_sum {ι : Type*} (s : Finset ι) (f : ι → K)
 
 /-! ### S2 — q-integer perturbation at `q = 1 − ε` -/
 
-/-- The **q-integer** `[k]_q = Σ_{j<k} q^j` (so `[k]_1 = k`): the spectral
-    eigenvalue datum of the q-NS tower whose `q → 1` degeneration to `k` is
-    Obstruction 1 of `conj:regularity-breakdown`. -/
-def qIntGeo (q : K) (k : ℕ) : K := ∑ j ∈ range k, q ^ j
-
-/-- **Bridge to the canonical geometric q-integer.**  This site is the
-geometric form `∑_{j<k} q^j`, not the balanced one — so it ties to `qIntGeo`,
-and tying it to `qIntBal` would be exactly the mis-consolidation
-`QIntegerCanonical` warns about.  Unconditional: `qIntGeo` asks only for a
-`CommRing`, which `K` has as a `Field`, and neither side divides. -/
-theorem qInt_eq_canonical_geo (q : K) (k : ℕ) :
-    qIntGeo q k = QOU.QInteger.qIntGeo q k := rfl
-
-/-- `[k]_1 = k`. -/
-theorem qInt_one (k : ℕ) : qIntGeo (1 : K) k = (k : K) := by
-  simp [qIntGeo]
-
 /-- Powers of `1 − ε` deviate from `1` by an infinitesimal (fixed exponent):
     `(1−ε)^j − 1` is infinitesimal. Induction via
     `a^(j+1) − 1 = (a^j − 1)·a − ε` with `a = 1 − ε`. -/
@@ -225,9 +206,9 @@ theorem pow_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (j : ℕ) :
     infinitesimally close to their classical values. -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown (Obstruction 1)
 theorem qInt_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (k : ℕ) :
-    Infinitesimal (qIntGeo (1 - ε) k - (k : K)) := by
-  have key : qIntGeo (1 - ε) k - (k : K) = ∑ j ∈ range k, ((1 - ε) ^ j - 1) := by
-    rw [qIntGeo, Finset.sum_sub_distrib]
+    Infinitesimal (qIntPoly (1 - ε) k - (k : K)) := by
+  have key : qIntPoly (1 - ε) k - (k : K) = ∑ j ∈ range k, ((1 - ε) ^ j - 1) := by
+    rw [qIntPoly, Finset.sum_sub_distrib]
     simp [Finset.card_range]
   rw [key]
   exact infinitesimal_sum _ _ fun j _ => pow_one_sub_infinitesimal hε j
@@ -239,7 +220,7 @@ theorem qInt_one_sub_infinitesimal {ε : K} (hε : Infinitesimal ε) (k : ℕ) :
     parameter of `conj:regularity-breakdown` / `p2-critical-exponent`,
     truncated at `N` modes). -/
 def enstrophyN (q : K) (a : ℕ → K) (N : ℕ) : K :=
-  ∑ k ∈ range N, (qIntGeo q k) ^ 2 * a k
+  ∑ k ∈ range N, (qIntPoly q k) ^ 2 * a k
 
 /-- **S3 (capstone).** At every finite truncation `N`, the surreal enstrophy at
     `q = 1 − ε` deviates from the classical enstrophy `Ω_N(1) = Σ k² a_k` by an
@@ -260,22 +241,22 @@ theorem enstrophy_perturbation_infinitesimal {ε : K} (hε : Infinitesimal ε)
     Infinitesimal (enstrophyN (1 - ε) a N - enstrophyN 1 a N) := by
   have key : enstrophyN (1 - ε) a N - enstrophyN 1 a N
       = ∑ k ∈ range N,
-          ((qIntGeo (1 - ε) k - qIntGeo 1 k) * (qIntGeo (1 - ε) k + qIntGeo 1 k)) * a k := by
+          ((qIntPoly (1 - ε) k - qIntPoly 1 k) * (qIntPoly (1 - ε) k + qIntPoly 1 k)) * a k := by
     rw [enstrophyN, enstrophyN, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun k _ => by ring
   rw [key]
   refine infinitesimal_sum _ _ fun k _ => ?_
   -- per-mode: (infinitesimal · finite) · finite
-  have hdiff : Infinitesimal (qIntGeo (1 - ε) k - qIntGeo 1 k) := by
-    rw [qInt_one]
+  have hdiff : Infinitesimal (qIntPoly (1 - ε) k - qIntPoly 1 k) := by
+    rw [qIntPoly_at_one]
     exact qInt_one_sub_infinitesimal hε k
-  have hsum_fin : IsFinite (qIntGeo (1 - ε) k + qIntGeo 1 k) := by
-    have h1 : IsFinite (qIntGeo (1 - ε) k) := by
-      have : qIntGeo (1 - ε) k = (qIntGeo (1 - ε) k - (k : K)) + (k : K) := by ring
+  have hsum_fin : IsFinite (qIntPoly (1 - ε) k + qIntPoly 1 k) := by
+    have h1 : IsFinite (qIntPoly (1 - ε) k) := by
+      have : qIntPoly (1 - ε) k = (qIntPoly (1 - ε) k - (k : K)) + (k : K) := by ring
       rw [this]
       exact (qInt_one_sub_infinitesimal hε k).isFinite.add (isFinite_natCast k)
-    have h2 : IsFinite (qIntGeo (1 : K) k) := by
-      rw [qInt_one]; exact isFinite_natCast k
+    have h2 : IsFinite (qIntPoly (1 : K) k) := by
+      rw [qIntPoly_at_one]; exact isFinite_natCast k
     exact h1.add h2
   exact (hdiff.mul_finite hsum_fin).mul_finite (ha k)
 
@@ -381,11 +362,11 @@ substrate point `q = 1 − ε` of the surreal bridge lies in this band
 theorem golden_window_mem {ε s : K} (hε : Infinitesimal ε) (hε0 : 0 < ε)
     (hs0 : 0 < s) (hgold : s ^ 2 + s = 1) :
     s ^ 2 < 1 - ε ∧ 1 - ε < 1 := by
-  have hshalf : (1 : K) / 2 < s := by
+  have hshalf : (1 : K) < 2 * s := by
     by_contra hle
     push_neg at hle
     nlinarith
-  have hε2 : ε < 1 / 2 := by
+  have hε2 : 2 * ε < 1 := by
     have h2 := hε 2
     rw [abs_of_pos hε0] at h2
     have hcast : ((2 : ℕ) : K) = 2 := by norm_num
@@ -399,15 +380,8 @@ theorem golden_window_mem {ε s : K} (hε : Infinitesimal ε) (hε0 : 0 < ε)
 
 /-- **Exact geometric identity:** `ε · [k]_{1−ε} = 1 − (1−ε)^k`. -/
 theorem eps_mul_qInt (ε : K) (k : ℕ) :
-    ε * qIntGeo (1 - ε) k = 1 - (1 - ε) ^ k := by
-  induction k with
-  | zero => simp [qIntGeo]
-  | succ k ih =>
-      have hstep : qIntGeo (1 - ε) (k + 1) = qIntGeo (1 - ε) k + (1 - ε) ^ k := by
-        rw [qIntGeo, qIntGeo, Finset.sum_range_succ]
-      have hpow : (1 - ε) ^ (k + 1) = (1 - ε) ^ k * (1 - ε) := pow_succ _ _
-      rw [hstep, mul_add, ih, hpow]
-      ring
+    ε * qIntPoly (1 - ε) k = 1 - (1 - ε) ^ k := by
+  simpa using one_sub_mul_qIntPoly (1 - ε) k
 
 /-- **Uniform UV damping.** On the `q = 1 − ε < 1` side the q-integers are
     bounded *uniformly in the mode index*: `[k]_{1−ε} ≤ ε⁻¹` for every `k`
@@ -417,13 +391,13 @@ theorem eps_mul_qInt (ε : K) (k : ℕ) :
     retains one-sided UV control that the classical point `q = 1` has lost
     (`conj:regularity-breakdown` Obstruction 1). -/
 -- Ref: [leitner2026] fluid-dynamics/regularity-breakdown (Obstruction 1)
-theorem qInt_le_inv {ε : K} (h0 : 0 < ε) (h1 : ε ≤ 1) (k : ℕ) :
-    qIntGeo (1 - ε) k ≤ ε⁻¹ := by
+theorem qInt_le_inv {ε : K} (h0 : 0 < ε) (h1 : ε ≤ 1) (hεu : IsUnit ε) (k : ℕ) :
+    qIntPoly (1 - ε) k ≤ Ring.inverse ε := by
   have hpow : (0 : K) ≤ (1 - ε) ^ k := pow_nonneg (by linarith) k
-  have hle : ε * qIntGeo (1 - ε) k ≤ 1 := by
+  have hle : ε * qIntPoly (1 - ε) k ≤ 1 := by
     rw [eps_mul_qInt]; linarith
-  have h2 : ε * qIntGeo (1 - ε) k ≤ ε * ε⁻¹ := by
-    rw [mul_inv_cancel₀ (ne_of_gt h0)]
+  have h2 : ε * qIntPoly (1 - ε) k ≤ ε * Ring.inverse ε := by
+    rw [Ring.mul_inverse_cancel _ hεu]
     exact hle
   exact le_of_mul_le_mul_left h2 h0
 
@@ -503,12 +477,8 @@ remains open. -/
     sub-classical q-integer is at most its classical value (every power
     `(1−ε)^j ≤ 1`). The exact opposite of the super-classical side. -/
 theorem qInt_le_self {ε : K} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (k : ℕ) :
-    qIntGeo (1 - ε) k ≤ (k : K) := by
-  have hb : ∀ j ∈ Finset.range k, (1 - ε) ^ j ≤ 1 :=
-    fun j _ => pow_le_one₀ (by linarith) (by linarith)
-  calc qIntGeo (1 - ε) k ≤ ∑ _j ∈ Finset.range k, (1 : K) :=
-        Finset.sum_le_sum hb
-    _ = (k : K) := by simp
+    qIntPoly (1 - ε) k ≤ (k : K) :=
+  qIntPoly_le (by linarith) (by linarith) k
 
 /-- **Enstrophy domination:** with non-negative amplitudes, the sub-classical
     enstrophy is dominated by the classical enstrophy at every truncation. -/
@@ -516,11 +486,11 @@ theorem enstrophyN_le_classical {ε : K} (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
     (a : ℕ → K) (ha0 : ∀ k, 0 ≤ a k) (M : ℕ) :
     enstrophyN (1 - ε) a M ≤ enstrophyN 1 a M := by
   refine Finset.sum_le_sum fun k _ => ?_
-  have hq0 : (0 : K) ≤ qIntGeo (1 - ε) k :=
+  have hq0 : (0 : K) ≤ qIntPoly (1 - ε) k :=
     Finset.sum_nonneg fun j _ => pow_nonneg (by linarith) j
-  have hle : qIntGeo (1 - ε) k ≤ qIntGeo 1 k := by
-    rw [qInt_one]; exact qInt_le_self h0 h1 k
-  have hsq : qIntGeo (1 - ε) k ^ 2 ≤ qIntGeo 1 k ^ 2 := by nlinarith
+  have hle : qIntPoly (1 - ε) k ≤ qIntPoly 1 k := by
+    rw [qIntPoly_at_one]; exact qInt_le_self h0 h1 k
+  have hsq : qIntPoly (1 - ε) k ^ 2 ≤ qIntPoly 1 k ^ 2 := by nlinarith
   exact mul_le_mul_of_nonneg_right hsq (ha0 k)
 
 /-- **Sub-classical closure of the converse — NO spectral hypothesis.** On the
@@ -572,11 +542,8 @@ grade 0" — exactly the `α` question of `p2-critical-exponent`. -/
     `k ≤ [k]_{1+ε}` — each super-classical q-integer is at least its classical
     value (every power `(1+ε)^j ≥ 1`). -/
 theorem qInt_ge_self {ε : K} (h0 : 0 ≤ ε) (k : ℕ) :
-    (k : K) ≤ qIntGeo (1 + ε) k := by
-  have hb : ∀ j ∈ Finset.range k, (1 : K) ≤ (1 + ε) ^ j :=
-    fun j _ => one_le_pow₀ (by linarith)
-  calc (k : K) = ∑ _j ∈ Finset.range k, (1 : K) := by simp
-    _ ≤ qIntGeo (1 + ε) k := Finset.sum_le_sum hb
+    (k : K) ≤ qIntPoly (1 + ε) k :=
+  le_qIntPoly (by linarith) k
 
 /-- **Enstrophy domination, reversed:** with non-negative amplitudes the
     super-classical enstrophy dominates the classical one at every truncation. -/
@@ -585,9 +552,9 @@ theorem enstrophyN_ge_classical {ε : K} (h0 : 0 ≤ ε)
     enstrophyN 1 a M ≤ enstrophyN (1 + ε) a M := by
   refine Finset.sum_le_sum fun k _ => ?_
   have hk0 : (0 : K) ≤ (k : K) := Nat.cast_nonneg k
-  have hge : (k : K) ≤ qIntGeo (1 + ε) k := qInt_ge_self h0 k
-  have hsq : qIntGeo 1 k ^ 2 ≤ qIntGeo (1 + ε) k ^ 2 := by
-    rw [qInt_one]; nlinarith
+  have hge : (k : K) ≤ qIntPoly (1 + ε) k := qInt_ge_self h0 k
+  have hsq : qIntPoly 1 k ^ 2 ≤ qIntPoly (1 + ε) k ^ 2 := by
+    rw [qIntPoly_at_one]; nlinarith
   exact mul_le_mul_of_nonneg_right hsq (ha0 k)
 
 /-- **Forward direction on the super-classical side.** If the total surreal
@@ -697,29 +664,37 @@ content shrinks to non-Gevrey (sustained/forced) spectra, plus Gevrey
 
 /-- `[k]_q ≤ k·q^k` for `1 ≤ q` (each of the `k` powers is at most `q^k`). -/
 theorem qInt_le_mul_pow {q : K} (hq : 1 ≤ q) (k : ℕ) :
-    qIntGeo q k ≤ (k : K) * q ^ k := by
+    qIntPoly q k ≤ (k : K) * q ^ k := by
   have hb : ∀ j ∈ Finset.range k, q ^ j ≤ q ^ k := fun j hj =>
     pow_le_pow_right₀ hq (le_of_lt (Finset.mem_range.mp hj))
-  calc qIntGeo q k ≤ ∑ _j ∈ Finset.range k, q ^ k := Finset.sum_le_sum hb
+  calc qIntPoly q k ≤ ∑ _j ∈ Finset.range k, q ^ k := Finset.sum_le_sum hb
     _ = (k : K) * q ^ k := by simp [mul_comm]
 
 /-- **Closed form for the half-geometric quadratic sum:**
-    `Σ_{k<M} k²(1/2)^k = 6 − (2M² + 4M + 6)(1/2)^M`. -/
-theorem sum_sq_half_pow (M : ℕ) :
-    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (1 / 2) ^ k
-      = 6 - (2 * (M : K) ^ 2 + 4 * (M : K) + 6) * (1 / 2) ^ M := by
+    `Σ_{k<M} k²(1/2)^k = 6 − (2M² + 4M + 6)(1/2)^M`, over any ordered commutative
+    ring in which `2` is a unit. -/
+theorem sum_sq_half_pow (h2 : IsUnit (2 : K)) (M : ℕ) :
+    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k
+      = 6 - (2 * (M : K) ^ 2 + 4 * (M : K) + 6) * (Ring.inverse (2 : K)) ^ M := by
+  have hinv : (2 : K) * Ring.inverse (2 : K) = 1 := Ring.mul_inverse_cancel _ h2
   induction M with
   | zero => norm_num
   | succ M ih =>
       rw [Finset.sum_range_succ, ih, pow_succ]
       push_cast
-      ring
+      linear_combination ((M : K) ^ 2 + 4 * (M : K) + 6) * (Ring.inverse (2 : K)) ^ M * hinv
 
 /-- **The half-geometric quadratic sum is bounded by `6`.** -/
-theorem sum_sq_half_pow_le (M : ℕ) :
-    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (1 / 2) ^ k ≤ 6 := by
-  rw [sum_sq_half_pow]
-  have hpow : (0 : K) < (1 / 2 : K) ^ M := by positivity
+theorem sum_sq_half_pow_le (h2 : IsUnit (2 : K)) (M : ℕ) :
+    ∑ k ∈ Finset.range M, (k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k ≤ 6 := by
+  rw [sum_sq_half_pow h2]
+  have hinv_pos : (0 : K) < Ring.inverse (2 : K) := by
+    by_contra hle
+    push_neg at hle
+    have : (2 : K) * Ring.inverse (2 : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by norm_num) hle
+    rw [Ring.mul_inverse_cancel _ h2] at this
+    linarith
+  have hpow : (0 : K) < (Ring.inverse (2 : K)) ^ M := pow_pos hinv_pos M
   have hcoef : (0 : K) ≤ 2 * (M : K) ^ 2 + 4 * (M : K) + 6 := by positivity
   nlinarith
 
@@ -737,8 +712,8 @@ theorem sum_sq_half_pow_le (M : ℕ) :
     here. -/
 -- Ref: [leitner2026] fluid-dynamics/q-ns-wellposedness, p2-critical-exponent;
 -- Ref: [leitner2026] appendix-surreals/surreal-blowup-calculus
-theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
-    (hdamp : q ^ 2 * r ≤ 1 / 2)
+theorem gevrey_grade_zero (h2 : IsUnit (2 : K)) {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
+    (hdamp : q ^ 2 * r ≤ Ring.inverse (2 : K))
     (a : ℕ → K) (C : ℕ) (ha : ∀ k, 0 ≤ a k ∧ a k ≤ (C : K) * r ^ k)
     (Ω_tot : K) (hnn : 0 ≤ Ω_tot)
     (hlub : ∀ b : K, (∀ M, enstrophyN q a M ≤ b) → Ω_tot ≤ b) :
@@ -748,23 +723,23 @@ theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
   have hbound : ∀ M, enstrophyN q a M ≤ 6 * (C : K) := by
     intro M
     have hterm : ∀ k ∈ Finset.range M,
-        (qIntGeo q k) ^ 2 * a k ≤ (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) := by
+        (qIntPoly q k) ^ 2 * a k ≤ (C : K) * ((k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k) := by
       intro k _
-      have hqk0 : (0 : K) ≤ qIntGeo q k :=
+      have hqk0 : (0 : K) ≤ qIntPoly q k :=
         Finset.sum_nonneg fun j _ => pow_nonneg hq0 j
-      have hqk : qIntGeo q k ≤ (k : K) * q ^ k := qInt_le_mul_pow hq k
+      have hqk : qIntPoly q k ≤ (k : K) * q ^ k := qInt_le_mul_pow hq k
       have hk0 : (0 : K) ≤ (k : K) := Nat.cast_nonneg k
       have hqpow0 : (0 : K) ≤ q ^ k := pow_nonneg hq0 k
       -- (qInt)² ≤ k² q^{2k}
-      have hsq : (qIntGeo q k) ^ 2 ≤ (k : K) ^ 2 * (q ^ k) ^ 2 := by nlinarith
+      have hsq : (qIntPoly q k) ^ 2 ≤ (k : K) ^ 2 * (q ^ k) ^ 2 := by nlinarith
       have ha0 := (ha k).1
       have haC := (ha k).2
       -- (q²r)^k ≤ (1/2)^k
       have hq2r0 : (0 : K) ≤ q ^ 2 * r := mul_nonneg (by positivity) hr
-      have hgeo : (q ^ 2 * r) ^ k ≤ (1 / 2 : K) ^ k :=
+      have hgeo : (q ^ 2 * r) ^ k ≤ (Ring.inverse (2 : K)) ^ k :=
         pow_le_pow_left₀ hq2r0 hdamp k
       have hrk0 : (0 : K) ≤ r ^ k := pow_nonneg hr k
-      calc (qIntGeo q k) ^ 2 * a k
+      calc (qIntPoly q k) ^ 2 * a k
           ≤ ((k : K) ^ 2 * (q ^ k) ^ 2) * a k := by
             exact mul_le_mul_of_nonneg_right hsq ha0
         _ ≤ ((k : K) ^ 2 * (q ^ k) ^ 2) * ((C : K) * r ^ k) := by
@@ -773,16 +748,16 @@ theorem gevrey_grade_zero {q r : K} (hq : 1 ≤ q) (hr : 0 ≤ r)
         _ = (C : K) * ((k : K) ^ 2 * ((q ^ 2 * r) ^ k)) := by
             rw [mul_pow, ← pow_right_comm q k 2]
             ring
-        _ ≤ (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) := by
+        _ ≤ (C : K) * ((k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k) := by
             apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg C)
             exact mul_le_mul_of_nonneg_left hgeo (by positivity)
     calc enstrophyN q a M
-        ≤ ∑ k ∈ Finset.range M, (C : K) * ((k : K) ^ 2 * (1 / 2) ^ k) :=
+        ≤ ∑ k ∈ Finset.range M, (C : K) * ((k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k) :=
           Finset.sum_le_sum hterm
-      _ = (C : K) * ∑ k ∈ Finset.range M, (k : K) ^ 2 * (1 / 2) ^ k := by
+      _ = (C : K) * ∑ k ∈ Finset.range M, (k : K) ^ 2 * (Ring.inverse (2 : K)) ^ k := by
           rw [Finset.mul_sum]
       _ ≤ (C : K) * 6 :=
-          mul_le_mul_of_nonneg_left (sum_sq_half_pow_le M) (Nat.cast_nonneg C)
+          mul_le_mul_of_nonneg_left (sum_sq_half_pow_le h2 M) (Nat.cast_nonneg C)
       _ = 6 * (C : K) := by ring
   refine ⟨6 * C + 1, ?_⟩
   have hup : Ω_tot ≤ 6 * (C : K) := hlub _ hbound
@@ -857,14 +832,8 @@ analytic content; not proved here. -/
 /-- **Discrete Gronwall.** `Ω_{n+1} ≤ G·Ω_n` with `G ≥ 0`, non-negative
     states ⇒ `Ω_n ≤ G^n·Ω_0`. -/
 theorem discrete_gronwall {G : K} (Ω : ℕ → K) (hG : 0 ≤ G)
-    (hstep : ∀ n, Ω (n + 1) ≤ G * Ω n) : ∀ n, Ω n ≤ G ^ n * Ω 0 := by
-  intro n
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      calc Ω (n + 1) ≤ G * Ω n := hstep n
-        _ ≤ G * (G ^ n * Ω 0) := mul_le_mul_of_nonneg_left ih hG
-        _ = G ^ (n + 1) * Ω 0 := by rw [pow_succ]; ring
+    (hstep : ∀ n, Ω (n + 1) ≤ G * Ω n) : ∀ n, Ω n ≤ G ^ n * Ω 0 :=
+  (LowModeBlock.enstrophy_step_bounds_rate Ω hG hstep)
 
 /-- Finites are closed under powers. -/
 theorem IsFinite.pow {x : K} (h : IsFinite x) (n : ℕ) : IsFinite (x ^ n) := by
@@ -910,8 +879,8 @@ finite `G` is the open GP3 content — not decided here. -/
     every `Λ` is cleared at a finite mode index. -/
 -- Ref: [leitner2026] fluid-dynamics/q-ns-wellposedness (UV damping), p2-critical-exponent
 theorem damping_threshold {q ν Λ δ : K} (hδ : 0 ≤ δ) (k : ℕ)
-    (hthresh : Λ ≤ ν * (qIntGeo q k) ^ 2) :
-    1 + δ * Λ - δ * (ν * (qIntGeo q k) ^ 2) ≤ 1 := by
+    (hthresh : Λ ≤ ν * (qIntPoly q k) ^ 2) :
+    1 + δ * Λ - δ * (ν * (qIntPoly q k) ^ 2) ≤ 1 := by
   have := mul_le_mul_of_nonneg_left hthresh hδ
   linarith
 
@@ -976,43 +945,9 @@ must be; it is named and not asserted. -/
 theorem local_bootstrap {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω (n + 1) ≤ Ω n + δ * c * (Ω n) ^ 2)
-    (N : ℕ) (hhor : (N : K) * (δ * c * Ω 0) ≤ 1 / 4) :
-    ∀ n ≤ N, Ω n ≤ 2 * Ω 0 := by
-  have hΩ00 : 0 ≤ Ω 0 := hnn 0
-  have hδc : 0 ≤ δ * c := mul_nonneg hδ hc
-  have hdc0 : (0 : K) ≤ δ * c * Ω 0 := mul_nonneg hδc hΩ00
-  -- envelope-to-2Ω₀ conversion, used at every horizon step
-  have envelope_le : ∀ n : ℕ, n ≤ N →
-      Ω 0 + (n : K) * (4 * (δ * c) * (Ω 0) ^ 2) ≤ 2 * Ω 0 := by
-    intro n hn
-    have hcast : (n : K) ≤ (N : K) := by exact_mod_cast hn
-    have hmul1 : (n : K) * (δ * c * Ω 0) ≤ (N : K) * (δ * c * Ω 0) :=
-      mul_le_mul_of_nonneg_right hcast hdc0
-    have hmul1' : Ω 0 * ((n : K) * (δ * c * Ω 0))
-        ≤ Ω 0 * ((N : K) * (δ * c * Ω 0)) :=
-      mul_le_mul_of_nonneg_left hmul1 hΩ00
-    have hmul2 : Ω 0 * ((N : K) * (δ * c * Ω 0)) ≤ Ω 0 * (1 / 4) :=
-      mul_le_mul_of_nonneg_left hhor hΩ00
-    nlinarith [hmul1', hmul2]
-  -- strengthened linear-in-n envelope
-  have key : ∀ n, n ≤ N → Ω n ≤ Ω 0 + (n : K) * (4 * (δ * c) * (Ω 0) ^ 2) := by
-    intro n
-    induction n with
-    | zero => intro _; simp
-    | succ n ih =>
-        intro hn1
-        have hnN : n ≤ N := Nat.le_of_succ_le hn1
-        have hSn := ih hnN
-        have h2B : Ω n ≤ 2 * Ω 0 := le_trans hSn (envelope_le n hnN)
-        have hstepn := hstep n
-        have hsq : (Ω n) ^ 2 ≤ (2 * Ω 0) ^ 2 := by nlinarith [hnn n]
-        have hsq' : δ * c * (Ω n) ^ 2 ≤ δ * c * (2 * Ω 0) ^ 2 :=
-          mul_le_mul_of_nonneg_left hsq hδc
-        have hpush : ((n + 1 : ℕ) : K) = (n : K) + 1 := by push_cast; ring
-        rw [hpush]
-        nlinarith [hstepn, hSn, hsq']
-  intro n hn
-  exact le_trans (key n hn) (envelope_le n hn)
+    (N : ℕ) (hhor : 4 * ((N : K) * (δ * c * Ω 0)) ≤ 1) :
+    ∀ n ≤ N, Ω n ≤ 2 * Ω 0 :=
+  ((LowModeBlock.enstrophy_step_bounds Ω hnn).2 δ c hδ hc).1 N hstep (by linarith)
 
 /-- **Local persistence, finiteness form.** Under the bootstrap hypotheses with
     finite initial enstrophy, the low-mode block is finite at every step of the
@@ -1023,7 +958,7 @@ theorem local_bootstrap {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
 theorem local_persistence {δ c : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c)
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω (n + 1) ≤ Ω n + δ * c * (Ω n) ^ 2)
-    (N : ℕ) (hhor : (N : K) * (δ * c * Ω 0) ≤ 1 / 4)
+    (N : ℕ) (hhor : 4 * ((N : K) * (δ * c * Ω 0)) ≤ 1)
     (h0 : IsFinite (Ω 0)) : ∀ n ≤ N, IsFinite (Ω n) := by
   intro n hn
   obtain ⟨m, hm⟩ := h0
@@ -1061,20 +996,8 @@ theorem global_persistence_subthreshold {δ c ν μ : K}
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω (n + 1) ≤ Ω n + δ * (c * (Ω n) ^ 2 - ν * μ * Ω n))
     (hsub : c * Ω 0 ≤ ν * μ) :
-    ∀ n, Ω n ≤ Ω 0 := by
-  intro n
-  induction n with
-  | zero => exact le_refl _
-  | succ n ih =>
-      have hstepn := hstep n
-      have hΩn := hnn n
-      -- c·Ω_n ≤ c·Ω₀ ≤ ν·μ, so the production−dissipation term is ≤ 0
-      have hcΩ : c * Ω n ≤ ν * μ :=
-        le_trans (mul_le_mul_of_nonneg_left ih hc) hsub
-      have hneg : c * (Ω n) ^ 2 - ν * μ * Ω n ≤ 0 := by nlinarith
-      have hδneg : δ * (c * (Ω n) ^ 2 - ν * μ * Ω n) ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hδ hneg
-      linarith
+    ∀ n, Ω n ≤ Ω 0 :=
+  ((LowModeBlock.enstrophy_step_bounds Ω hnn).2 δ c hδ hc).2.1 ν μ hstep hsub
 
 /-- **Small-data global finiteness.** Sub-threshold finite data stays finite at
     every step, globally. -/
@@ -1112,29 +1035,10 @@ in-QOU residue of the millennium problem); not asserted. -/
 theorem riccati_lower_growth {δ c' : K} (hδ : 0 ≤ δ) (hc : 0 ≤ c')
     (Ω : ℕ → K) (hnn : ∀ n, 0 ≤ Ω n)
     (hstep : ∀ n, Ω n + δ * c' * (Ω n) ^ 2 ≤ Ω (n + 1)) :
-    ∀ n : ℕ, Ω 0 + (n : K) * (δ * c' * (Ω 0) ^ 2) ≤ Ω n := by
-  have hδc : 0 ≤ δ * c' := mul_nonneg hδ hc
-  -- monotonicity
-  have hmono : ∀ n, Ω 0 ≤ Ω n := by
-    intro n
-    induction n with
-    | zero => exact le_refl _
-    | succ n ih =>
-        have h1 := hstep n
-        have h2 : 0 ≤ δ * c' * (Ω n) ^ 2 := by positivity
-        linarith
-  intro n
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      have h1 := hstep n
-      have h0n := hmono n
-      have hsq : (Ω 0) ^ 2 ≤ (Ω n) ^ 2 := by nlinarith [hnn 0]
-      have hsq' : δ * c' * (Ω 0) ^ 2 ≤ δ * c' * (Ω n) ^ 2 :=
-        mul_le_mul_of_nonneg_left hsq hδc
-      have hpush : ((n + 1 : ℕ) : K) = (n : K) + 1 := by push_cast; ring
-      rw [hpush]
-      linarith
+    ∀ n : ℕ, Ω 0 + (n : K) * (δ * c' * (Ω 0) ^ 2) ≤ Ω n :=
+  fun n => by
+    have h := ((LowModeBlock.enstrophy_step_bounds Ω hnn).2 δ c' hδ hc).2.2 hstep n
+    linarith
 
 /-! ### PC5 — the overlap race, Lean brick
 

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-mass-roles-as-states",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mass-roles-as-states",
+  "kind": "remark",
+  "title": "Which state each role uses: binding cost, colour slot and Koide balance",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-mass-states-classification",
+    "papers/meqou-standard-model/blocks/def-mass-tower-su-q2-valued",
+    "papers/meqou-standard-model/blocks/def-mass-tower-colour-fidelity",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-mass-states-classification",
+  "tags": [
+    "mass-tower",
+    "quantum-group"
+  ],
+  "text": "mass-roles-as-states.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-poisson-hkr-connection",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:poisson-hkr-connection",
+  "kind": "remark",
+  "title": "HKR and skew-Poisson integration",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-poisson-object",
+    "papers/meqou-foundations/blocks/def-classical-limit-obstruction",
+    "papers/meqou-foundations/blocks/prop-skew-poisson-integration"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-poisson-object",
+  "cites": [
+    "references/yekutieli2010",
+    "references/leitner2006"
+  ],
+  "tags": [
+    "poisson",
+    "hkr",
+    "deformation-theory"
+  ],
+  "text": "poisson-hkr-connection.md",
+  "provenance": "authored"
+}

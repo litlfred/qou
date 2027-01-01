@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "ponce2016",
-  "type": "article",
+  "type": "article-journal",
   "title": "EPW: Electron-phonon coupling, transport and superconducting properties using maximally localized Wannier functions",
   "author": [
     {
@@ -29,5 +29,9 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1604.03525",
-  "note": "ACCESS: light ingest. arXiv:1604.03525v2 [cond-mat.mtrl-sci], identified from the first page (EPW v4, Computer Physics Communications program summary; journal reference blank in the preprint, not verified here). Given names beyond initials are unverified. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1604.03525v2.pdf), not committed here."
+  "note": "Comput. Phys. Commun. 209 (2016), 116-133, DOI 10.1016/j.cpc.2016.07.028 (verified 2026-12-30 against Crossref). ACCESS: light ingest; arXiv:1604.03525v2 [cond-mat.mtrl-sci], owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1604.03525v2.pdf), not committed here.",
+  "container-title": "Computer Physics Communications",
+  "volume": "209",
+  "page": "116-133",
+  "DOI": "10.1016/j.cpc.2016.07.028"
 }

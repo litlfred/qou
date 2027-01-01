@@ -37,7 +37,7 @@ theorem squareSeries_mul (hr0 : r ≠ 0) (hr : ‖r‖ < 1) {ξ : ℂ} (hξ : �
     have p1 := pochInf_shift hq (r ^ 2 * ξ ^ 2)
     have p2 := pochInf_shift hq (r ^ 6 * ξ ^ 2)
     rw [show r ^ 2 * ξ ^ 2 * r ^ 4 = r ^ 6 * ξ ^ 2 by ring] at p1
-    dsimp only
+    try dsimp only
     rw [show r ^ 2 * (r ^ 4 * ξ) ^ 2 = r ^ 6 * ξ ^ 2 * r ^ 4 by ring,
       show r ^ 2 * (r ^ 2 * ξ) ^ 2 = r ^ 6 * ξ ^ 2 by ring, p1]
     linear_combination pochInf (r ^ 4) (r ^ 6 * ξ ^ 2) * h + squareSeries r (r ^ 4 * ξ) * p2

@@ -52,11 +52,24 @@ unchanged (2/7). In-sandbox (integer + Fraction; no numpy/cvxpy/SnapPy). Complem
 # Ref: [fulman2004stein] https://arxiv.org/abs/math/0305423
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
-import math
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -85,7 +98,7 @@ def hook_dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // d
+    return _fact(n) // d
 
 
 def contents(l):
@@ -133,8 +146,8 @@ def skew(l, mu):
     for i in range(e):
         for j in range(e):
             m = l[i] - (i + 1) - mu[j] + (j + 1)
-            M[i][j] = Fraction(1, math.factorial(m)) if m >= 0 else Fraction(0)
-    return int(math.factorial(n) * _detF(M))
+            M[i][j] = Fraction(1, _fact(m)) if m >= 0 else Fraction(0)
+    return int(_fact(n) * _detF(M))
 
 
 def sk(l, mu):
@@ -181,14 +194,17 @@ def main() -> int:
             cov_ok = False
         ratio = Fraction(wnum, T1)
         rows.append((k, int(T2), int(T3), ratio))
+        ratio_s = f"{(ratio.numerator * 10000 + ratio.denominator // 2) // ratio.denominator / 10000 if False else (ratio.numerator * 10000 // ratio.denominator) // 10000}.{((ratio.numerator * 10000 + ratio.denominator // 2) // ratio.denominator) % 10000:04d}"
         print(f"{k:>3} {int(T2):>4} {str(T3<0):>8} {str(4*T3<=T1):>7} "
-              f"{str(4*T3<=T1 and wnum>=e3num):>5} {str(cov<=0):>6} {float(ratio):>12.4f}")
+              f"{str(4*T3<=T1 and wnum>=e3num):>5} {str(cov<=0):>6} {ratio_s:>12}")
 
     print(f"\npositive control (χ-identities = direct skew counts, all λ): {pc_ok}")
     print(f"T₂ = Σ(f^λ)²χ₂ = 0 exactly (conjugation): {t2_zero}")
     print(f"T₃ = Σ(f^λ)²χ₃ < 0 strictly (⇔ Cov(f^λ,Σc²) ≤ 0): {t3_neg and cov_ok}")
     print(f"⇒ (D) ⇔ 4T₃ ≤ T₁  holds (k≤{KMAX}): {D_ok}")
-    print(f"E[f^{{λ/(2,1)}}]/E[f^λ] → 1/3⁺  (stronger than (D)'s 1/4): last = {float(rows[-1][3]):.4f}")
+    last_r = rows[-1][3]
+    last_s = f"{(last_r.numerator * 10000 // last_r.denominator) // 10000}.{((last_r.numerator * 10000 + last_r.denominator // 2) // last_r.denominator) % 10000:04d}"
+    print(f"E[f^{{λ/(2,1)}}]/E[f^λ] → 1/3⁺  (stronger than (D)'s 1/4): last = {last_s}")
     print("\nRESIDUAL OPEN KERNEL: Cov_Planch(f^λ, Σ_□ c(□)²) ≤ 0 (verified k≤20 here, k≤32 total;")
     print("no closed form for T₃ ⇒ must be proved as an anti-correlation, not by comparing forms).")
 
@@ -229,7 +245,14 @@ def main() -> int:
             source=("(D) ⇔ 4T₃≤T₁ with T₂=0 exact and χ-identities positive-controlled vs direct "
                     "skew counts; via JM content formula ⇔ Cov(f^λ,Σc²)≤0. Verified k≤20 (T₃<0 "
                     "strict); residual open kernel = the covariance inequality. No fit; no c_k."))
-        out = w.save()
+        out = w.save(
+            {
+                "q0Anchor": "independent",
+                "q0AnchorReason": (
+                    "exact S_k Plancherel character and Jucys-Murphy content covariance reduction; never reads q0"
+                ),
+            }
+        )
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

@@ -1,0 +1,1 @@
+**:defterm[Right dual]{#right-dual}.** An object $X$ in a :refterm[monoidal category]{#monoidal-category} has a right dual if there exists an object $Y$ and an :refterm[exact pairing]{#meqou-foundations:exact-pairing} $(X, Y)$.

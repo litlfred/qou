@@ -25,6 +25,13 @@ DIFFERENT objects. This probe measures whether the super-exp helps and by how mu
 EXPLORATORY — asserts the finding, no production wiring, no fitted constant.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import json, sys
 from pathlib import Path
 import mpmath as mp
@@ -144,7 +151,10 @@ def main() -> int:
                 source=(f"super-exp a_D^(n)·Vol worst |err| = {mp.nstr(w_jet*100, 3)}% (>5%): volume is "
                         "the isospin carrier but a_D^(n) ≠ the magic-shell 2·A multiplicity; "
                         "closure needs (multiplicity)×Vol_n(K), Hopf-Vol=0 deuteron separate."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "Evaluates jet-filtration link-volume binding probe at proton-pinned Q_MP.",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

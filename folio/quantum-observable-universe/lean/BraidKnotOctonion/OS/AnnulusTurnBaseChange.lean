@@ -12,7 +12,7 @@ set_option linter.unusedSectionVars false
 The change of rings respects the braiding of a strand `F` with every object (`bc_beta_FW`), so it respects closing a
 strand, and it maps the closed turn with `j` turns to the closed turn with `j` turns (`bcA_ct`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.OS
@@ -67,7 +67,7 @@ theorem bc_beta_FW : ∀ w : Word,
     have h2 := braiding_tensor_right_hom (OSCat.F (ψ q) (ψ qi) (ψ t) (ψ δ)) (⟨[b]⟩ : OSCat (ψ q) (ψ qi) (ψ t) (ψ δ)) ⟨w⟩
     refine (congrArg (bc ψ) h1).trans (Eq.trans ?_ h2.symm)
     rw [bc_comp, bc_comp, bc_comp, bc_comp, bc_whiskerRight, bc_whiskerLeft, hb, ih]
-    simp only [associator_hom, associator_inv, bc_canon]
+    simp only [associator_hom, associator_inv, bc_canon]; rfl
 
 /-- a strand `F` next to a picture -/
 theorem bcS_wr {A B : OSCat q qi t δ} (x : HTr.Skein P A B) :
@@ -76,7 +76,7 @@ theorem bcS_wr {A B : OSCat q qi t δ} (x : HTr.Skein P A B) :
       HTr.wr (OSCat.F (ψ q) (ψ qi) (ψ t) (ψ δ)) (bcS ψ A B x) := by
   letI := Letters.braided hg; letI := Letters.braided (hg.map ψ)
   induction x using HTr.Skein.induction with
-  | hadd x y h h' => rw [map_add, map_add, map_add, map_add, h, h']
+  | hadd x y h h' => rw [map_add, map_add, map_add, map_add, h, h']; rfl
   | h W f =>
     rw [wr_cls, bcS_cls, bcS_cls, wr_cls]
     refine congrArg (cls R _) ?_
@@ -109,11 +109,12 @@ variable {s v : Pˣ} {δ : P} (hδ : ((s : P) - ((s⁻¹ : Pˣ) : P)) * δ = ((v
 
 /-- the change of rings on the pictures with one strand -/
 def bcE : End (⟨OSCat.E _ _ _ _⟩ : HTr P (T s v δ)) →* End (⟨OSCat.E _ _ _ _⟩ : HTr R (T (mapU ψ s) (mapU ψ v) (ψ δ))) where
-  toFun := bcS ψ (OSCat.E _ _ _ _) (OSCat.E _ _ _ _)
-  map_one' := bcS_id ψ
-  map_mul' x y := bcS_comp ψ y x
+  toFun x := CategoryTheory.End.of (bcS ψ (OSCat.E _ _ _ _) (OSCat.E _ _ _ _) x.asHom)
+  map_one' := CategoryTheory.End.ext (bcS_id ψ)
+  map_mul' x y := CategoryTheory.End.ext (bcS_comp ψ y.asHom x.asHom)
 
-theorem bcE_tU : Units.map (bcE ψ) (tU hδ) = tU (map_rel ψ hδ) := Units.ext (bcS_turn ψ _)
+theorem bcE_tU : Units.map (bcE ψ) (tU hδ) = tU (map_rel ψ hδ) :=
+  Units.ext (CategoryTheory.End.ext (bcS_turn ψ _))
 
 theorem bc_cupE :
     letI := Letters.braided (good hδ); letI := Letters.braided (good (map_rel ψ hδ))
@@ -126,7 +127,7 @@ theorem bc_cupE :
 theorem bcA_clE (x : End (⟨OSCat.E _ _ _ _⟩ : HTr P (T s v δ))) :
     bcA ψ hδ (clE hδ x) = clE (map_rel ψ hδ) (bcE ψ x) := by
   letI := Letters.braided (good hδ); letI := Letters.braided (good (map_rel ψ hδ))
-  exact bcS_close ψ (good hδ) _ _ x (bc_cupE ψ hδ) (bc_gen ψ .D)
+  exact CategoryTheory.End.ext (bcS_close ψ (good hδ) _ _ x.asHom (bc_cupE ψ hδ) (bc_gen ψ .D))
 
 /-- **The change of rings respects the closed turns.** -/
 theorem bcA_ct (j : ℤ) : bcA ψ hδ (ct hδ j) = ct (map_rel ψ hδ) j := by

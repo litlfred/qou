@@ -40,7 +40,7 @@ def main() -> int:
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
     mpi = P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     n = lambda x, k=8: mp.nstr(x, k)  # noqa: E731
     h = mp.mpf(1) / 2
     # R2: cell consistency

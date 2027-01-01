@@ -10,7 +10,7 @@ set_option autoImplicit false
 # Cones over a curve in the boundary of a convex body
 
 Let the boundary of a bounded polyhedral body around `c` be the union of two discs `D` and `D'` with the common
-boundary `J`, and let `coneSet c J` be the union of the segments from `c` to the points of `J`.
+boundary `J`, and let `coneOver c J` be the union of the segments from `c` to the points of `J`.
 
 * `isBallPair_cone` : the cone is a disc with boundary `J`.
 * `isStandard_cone` : the cone and `D` form a standard sphere.
@@ -27,9 +27,9 @@ open Set AffineMap
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
 
 /-- The union of the segments from `c` to the points of `J`. -/
-def coneSet (c : E) (J : Set E) : Set E := {x | ∃ y ∈ J, ∃ s : ℝ, 0 ≤ s ∧ s ≤ 1 ∧ lineMap c y s = x}
+def coneOver (c : E) (J : Set E) : Set E := {x | ∃ y ∈ J, ∃ s : ℝ, 0 ≤ s ∧ s ≤ 1 ∧ lineMap c y s = x}
 
-lemma image_coneSet (T : E →ᵃ[ℝ] F) (c : E) (J : Set E) : T '' coneSet c J = coneSet (T c) (T '' J) := by
+lemma image_coneSet (T : E →ᵃ[ℝ] F) (c : E) (J : Set E) : T '' coneOver c J = coneOver (T c) (T '' J) := by
   ext x
   constructor
   · rintro ⟨_, ⟨y, hy, s, h0, h1, rfl⟩, rfl⟩
@@ -78,7 +78,7 @@ section Simplex
 variable {n : ℕ} (b : AffineBasis (Option (Option (Fin (n + 1)))) ℝ E)
 
 /-- The facets that contain a vertex form the cone over the boundary of the opposite facet. -/
-lemma restBd_eq_cone : restBd b = coneSet (b none) (facetBd b) := by
+lemma restBd_eq_cone : restBd b = coneOver (b none) (facetBd b) := by
   have c0 : ∀ y s i, b.coord i (lineMap (b none) y s) = (1 - s) * b.coord i (b none) + s * b.coord i y := fun y s i => by
     rw [AffineMap.apply_lineMap, AffineMap.lineMap_apply_module]; simp only [smul_eq_mul]
   have cn : ∀ y s, b.coord none (lineMap (b none) y s) = (1 - s) + s * b.coord none y := fun y s => by
@@ -86,7 +86,7 @@ lemma restBd_eq_cone : restBd b = coneSet (b none) (facetBd b) := by
   have cs : ∀ y s j, b.coord (some j) (lineMap (b none) y s) = s * b.coord (some j) y := fun y s j => by
     rw [c0, b.coord_apply_ne (by simp), mul_zero, zero_add]
   ext x
-  simp only [restBd, facetBd, mem_iUnion, coneSet, mem_setOf_eq, mem_inter_iff, mem_facet_iff]
+  simp only [restBd, facetBd, mem_iUnion, coneOver, mem_setOf_eq, mem_inter_iff, mem_facet_iff]
   constructor
   · rintro ⟨j, hj, hx⟩
     have hsum := b.sum_coord_apply_eq_one x
@@ -129,7 +129,7 @@ lemma restBd_eq_cone : restBd b = coneSet (b none) (facetBd b) := by
 
 /-- **The simplex with one vertex moved to a point inside.** -/
 lemma exists_smaller_simplex [FiniteDimensional ℝ E] {c : E} (hc : b.coord none c ≠ 0) :
-    ∃ T : E ≃ E, IsPLHomeo ℝ T ∧ T '' restBd b = coneSet c (facetBd b) ∧ T '' facet b none = facet b none ∧
+    ∃ T : E ≃ E, IsPLHomeo ℝ T ∧ T '' restBd b = coneOver c (facetBd b) ∧ T '' facet b none = facet b none ∧
       T '' facetBd b = facetBd b := by
   let A : E →ᵃ[ℝ] E := AffineMap.id ℝ E + (LinearMap.toSpanSingleton ℝ E (c - b none)).toAffineMap.comp (b.coord none)
   have hA : ∀ x, A x = x + b.coord none x • (c - b none) := fun x => rfl
@@ -193,7 +193,7 @@ variable {E : Type} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] [D
 theorem exists_cone_homeo (b : AffineBasis (Option (Option (Fin (n + 1)))) ℝ E) (hr : ∀ i, 0 < r i)
     (hφ : BoundedBody φ) (hD : IsBallPair ℝ (n + 1) D J) (hD' : IsBallPair ℝ (n + 1) D' J) (hDD : D ∩ D' ⊆ J)
     (hS : ∀ x, x ∈ D ∪ D' ↔ x - c ∈ gaugeSphere φ r) :
-    ∃ H : E ≃ E, IsPLHomeo ℝ H ∧ H '' coneSet c J = restBd b ∧ H '' D = facet b none ∧ H '' J = facetBd b := by
+    ∃ H : E ≃ E, IsPLHomeo ℝ H ∧ H '' coneOver c J = restBd b ∧ H '' D = facet b none ∧ H '' J = facetBd b := by
   obtain ⟨U, V, hU, hUD, -, hUJ⟩ := exists_homeo_of_two_balls hD hD' hDD (isBallPair_facet b) (isBallPair_rest b)
     (by rw [inter_comm]; exact (restBd_inter_facet b).subset)
   rw [union_comm (facet b none), ← simplexBd_eq] at hU
@@ -232,7 +232,7 @@ theorem exists_cone_homeo (b : AffineBasis (Option (Option (Fin (n + 1)))) ℝ E
   have hpt : ∀ y ∈ D ∪ D', K y = U y := fun y hy => by simpa using hray y hy 1 zero_le_one
   have im : ∀ {A : Set E}, A ⊆ D ∪ D' → K '' A = U '' A := fun {A} hA => image_congr fun y hy => hpt y (hA hy)
   have JD : J ⊆ D ∪ D' := hD.subset.trans subset_union_left
-  have hcone : K '' coneSet c J = coneSet c' (facetBd b) := by
+  have hcone : K '' coneOver c J = coneOver c' (facetBd b) := by
     rw [← hUJ.image_eq]
     ext x
     constructor
@@ -250,14 +250,14 @@ theorem exists_cone_homeo (b : AffineBasis (Option (Option (Fin (n + 1)))) ℝ E
 /-- **The cone is a ball with boundary `J`.** -/
 theorem isBallPair_cone (b : AffineBasis (Option (Option (Fin (n + 1)))) ℝ E) (hr : ∀ i, 0 < r i)
     (hφ : BoundedBody φ) (hD : IsBallPair ℝ (n + 1) D J) (hD' : IsBallPair ℝ (n + 1) D' J) (hDD : D ∩ D' ⊆ J)
-    (hS : ∀ x, x ∈ D ∪ D' ↔ x - c ∈ gaugeSphere φ r) : IsBallPair ℝ (n + 1) (coneSet c J) J := by
+    (hS : ∀ x, x ∈ D ∪ D' ↔ x - c ∈ gaugeSphere φ r) : IsBallPair ℝ (n + 1) (coneOver c J) J := by
   obtain ⟨H, hH, h1, -, h3⟩ := exists_cone_homeo b hr hφ hD hD' hDD hS
   exact (isBallPair_rest b).of_image hH h1 h3
 
 /-- **The cone and the disc form a standard sphere.** -/
 theorem isStandard_cone (hr : ∀ i, 0 < r i) (hφ : BoundedBody φ) (hD : IsBallPair ℝ (n + 1) D J)
     (hD' : IsBallPair ℝ (n + 1) D' J) (hDD : D ∩ D' ⊆ J) (hS : ∀ x, x ∈ D ∪ D' ↔ x - c ∈ gaugeSphere φ r) :
-    IsStandard b (coneSet c J ∪ D) := by
+    IsStandard b (coneOver c J ∪ D) := by
   obtain ⟨H, hH, h1, h2, -⟩ := exists_cone_homeo b hr hφ hD hD' hDD hS
   exact ⟨H, hH, by rw [image_union, h1, h2, simplexBd_eq]⟩
 

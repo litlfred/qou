@@ -60,6 +60,7 @@ theorem tendsto_gauss_sum {p : ℕ} (hp : 1 ≤ p) (m : ℤ) :
     have hq2 : Tendsto (fun N : ℕ => 2 * Real.exp (-(π * (N * c)) / 4)
         / (1 - Real.exp (-(π * (N * c)) / 4))) atTop (𝓝 0) := by
       have := (hq.const_mul 2).div (hq.const_sub 1) (by norm_num)
+      simp only [Pi.div_def] at this
       simpa using this
     refine squeeze_zero_norm' ?_ hq2
     have hξ : Tendsto (fun N : ℕ => |(m : ℝ) / (4 * N)|) atTop (𝓝 0) := by

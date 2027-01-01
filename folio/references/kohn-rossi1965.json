@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kohn-rossi1965",
+  "type": "article-journal",
+  "title": "On the Extension of Holomorphic Functions from the Boundary of a Complex Manifold",
+  "author": [
+    {
+      "family": "Kohn",
+      "given": "J. J."
+    },
+    {
+      "family": "Rossi",
+      "given": "Hugo"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "81",
+  "issue": "2",
+  "page": "451",
+  "issued": {
+    "date-parts": [
+      [
+        1965
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970624",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON). Crossref and OpenAlex give the first page only."
+}

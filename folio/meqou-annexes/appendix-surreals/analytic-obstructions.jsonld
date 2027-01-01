@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-analytic-obstructions",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:analytic-obstructions",
+  "kind": "remark",
+  "title": "Analytic obstructions: what breaks under surreal replacement",
+  "uses": [
+    "papers/meqou-annexes/blocks/def-ecalle-borel-resummation",
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
+    "papers/meqou-foundations/blocks/def-classical-limit-functor",
+    "papers/meqou-standard-model/blocks/rem-kashaev-volume-density"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+  "cites": [
+    "references/alling1987",
+    "references/conway1976",
+    "references/costin-ehrlich-friedman2015",
+    "references/berarducci-mantova2018"
+  ],
+  "tags": [
+    "archimedean-bridge",
+    "surreal-numbers",
+    "analytic",
+    "hilbert-space",
+    "measure-theory",
+    "hyperbolic-volume",
+    "obstruction"
+  ],
+  "text": "analytic-obstructions.md",
+  "provenance": "authored"
+}

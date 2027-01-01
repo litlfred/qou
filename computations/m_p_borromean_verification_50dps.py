@@ -102,7 +102,7 @@ violation.
 Numerical verification of the Borromean baryon mass formula at q_0.
 
 Tests
-[`ident:borromean-baryon-mass-formula`](../../folio/quantum-observable-universe/braids-and-knots/borromean-baryon-mass-formula.md)
+[`ident:borromean-baryon-mass-formula`](../../folio/meqou-foundations/braids-and-knots/borromean-baryon-mass-formula.md)
 against CODATA proton + neutron masses at MPFR 50 dps.
 
 ## The formula (canonical, post-PR #1080)
@@ -242,7 +242,7 @@ M_MU_CODATA_MEV = _M_MU_MEV_VALIDATION  # CODATA muon (validation; codata_consta
 
 # VolDensity(𝓑₃, q) — the canonical per-knot Geom evaluation
 # (PR #1080, commit `3daeb1b4` on 2026-05-24).  Single Geom call
-# per knot/link.  See `prop:geom-universality` and
+# per knot/link.  See `geom-universality` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) and
 # `docs/lambda-scale-absorbed-into-vol-density.md` for the framing.
 #
 # Internally VolDensity = (Vol(𝓑₃)/ℏ_q²) × linking_weight, where

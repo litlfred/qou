@@ -73,6 +73,13 @@ Nothing is fitted except `p` and `k`, which is the entire content.
 """
 
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib
 import sys
@@ -298,7 +305,10 @@ def main() -> int:
         computed="1" if lsq_close else "0", expected="1", tolerance="0.5",
         source=("least squares over all four manifolds, p free, lands within "
                 "1e-2 of -1/2 across ~1 decade of |tau|"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic 1-loop asymptotic prefactor exponent audit; reads no value of q0.",
+    })
     print(f"  witness -> {out.name}")
     return 0 if (exact_half and lsq_close) else 1
 

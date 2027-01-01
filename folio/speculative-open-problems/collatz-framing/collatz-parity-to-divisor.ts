@@ -6,9 +6,9 @@ export default remark({
   interprets: "conj:q-collatz",
   uses: [
     "conj:q-collatz",
-    "conj:collatz-contact-boundary",
-    "quantum-observable-universe:def:two-q-adic-valuation",
-    "quantum-observable-universe:prop:q-syracuse-lift",
+    "rem:collatz-contact-boundary",
+    "meqou-foundations:def:skein-two-q-adic-valuation",
+    "meqou-foundations:prop:q-affine-syracuse-lift",
   ],
   tags: ["collatz", "kummer", "contact-order"],
 });

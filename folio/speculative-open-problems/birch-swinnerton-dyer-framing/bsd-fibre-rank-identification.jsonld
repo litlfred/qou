@@ -15,8 +15,8 @@
   "title": "Representation-fibre invariant rank versus arithmetic Mordell--Weil and Selmer rank",
   "uses": [
     "papers/speculative-open-problems/blocks/rem-bsd-bring-h1-and-kummer-torsion-wall",
-    "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
-    "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
+    "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve"
   ],
   "cites": [
     "references/tate1974"

@@ -1,4 +1,8 @@
 import HeckeTemperleyLieb.TLRectAddStrand
+import Mathlib.Algebra.Group.Nat.Range
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The monoidal structure of the Temperley–Lieb category (milestone M4b proper, M10 part 1)
@@ -512,7 +516,7 @@ theorem compPartner_tens {p : ℕ} (hp : p < n + n' + (k + k')) :
     rw [tensPi_tsh, compPartner_def, ptOf_tsh hq]
     obtain ⟨hD, hout⟩ := outer_ptOf n m k hq
     have := endOf_emb (embL d1 e1 d2 e2) (walkHyp d1 e1) (walkHyp _ _) hD hout
-    simp only at this
+    try simp only at this
     rw [this]
     obtain ⟨hyD, hyout, -, -⟩ := endOf_spec (walkHyp d1 e1) hD hout
     rw [posOf_tensL (old_of_DG hyD) hyout]
@@ -591,7 +595,7 @@ theorem card_filter_range_add {m m' : ℕ} (P Q R : ℕ → Prop) {iP : Decidabl
     {iQ : DecidablePred Q} {iR : DecidablePred R} (hQ : ∀ x < m, P x ↔ Q x) (hR : ∀ x < m', P (m + x) ↔ R x) :
     ((Finset.range (m + m')).filter P).card =
       ((Finset.range m).filter Q).card + ((Finset.range m').filter R).card := by
-  rw [Finset.range_add, Finset.filter_union,
+  rw [Finset.range_add_eq_union, Finset.filter_union,
     Finset.card_union_of_disjoint
       ((Finset.disjoint_range_addLeftEmbedding m (Finset.range m')).mono
         (Finset.filter_subset _ _) (Finset.filter_subset _ _)),

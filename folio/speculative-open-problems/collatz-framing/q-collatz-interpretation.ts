@@ -6,8 +6,8 @@ export default remark({
   interprets: "conj:q-collatz",
   uses: [
     "conj:q-collatz",
-    "conj:collatz-contact-boundary",
-    "quantum-observable-universe:prop:q-syracuse-lift",
+    "rem:collatz-contact-boundary",
+    "meqou-foundations:prop:q-affine-syracuse-lift",
   ],
   cites: ["collatz1937", "lagarias2010"],
   tags: ["collatz", "q-integer", "polynomials"],

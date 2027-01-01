@@ -1,0 +1,1 @@
+Kontsevich and Soibelman assume ind-constructibility to define measures on their $3$CY moduli stacks. The construction here does not need this assumption. The confluent Gröbner–Shirshov normal forms give a finite basis of standard monomials at every length, so each length slice is a finite-dimensional scheme. Finiteness therefore follows from the Diamond Lemma.

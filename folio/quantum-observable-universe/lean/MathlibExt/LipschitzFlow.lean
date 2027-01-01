@@ -1,21 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import MathlibContrib.Analysis.Calculus.LipschitzFlow
 
 /-!
-# A smooth field with compact support is Lipschitz
+# `MathlibExt.LipschitzFlow` (import shim)
 
-Used for the global flow in `QOU/Transcendental/MathlibExt/ReebFlow/Flow/`.
+This module moved to `MathlibContrib.Analysis.Calculus.LipschitzFlow` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import MathlibExt.LipschitzFlow` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open Set Topology
-open scoped ContDiff NNReal
-
-namespace MathlibExt.LipschitzFlow
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {v : E → E}
-
-theorem exists_lipschitz (hv : ContDiff ℝ ∞ v) (hc : HasCompactSupport v) :
-    ∃ C : ℝ≥0, LipschitzWith C v := hv.lipschitzWith_of_hasCompactSupport hc (by simp)
-
-end MathlibExt.LipschitzFlow

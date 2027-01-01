@@ -32,8 +32,15 @@ scope-(a) numerical probe. No fit; no c_k; nothing wired to production.
 # Ref: [fulman2004stein] https://doi.org/10.1090/S0002-9947-04-03499-3
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
-import math
+from decimal import Decimal
 import sys
 import time
 from pathlib import Path
@@ -48,6 +55,17 @@ from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps(50)
 NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 
 def partitions_of(n, m=None):
@@ -82,7 +100,7 @@ def C2(l):
 
 def analyse(n):
     """Return (kernel_int, g1, gp0, r) with g1, r as mpf; kernel_int exact Python int."""
-    nfact = math.factorial(n)
+    nfact = _factorial(n)
     Ck2 = n * (n - 1) // 2
 
     # Exact integer accumulators for g(1):
@@ -129,15 +147,15 @@ def main() -> int:
         all_bound &= bd
         max_rem = max(max_rem, rem)
         r_lo, r_hi = min(r_lo, r), max(r_hi, r)
-        rows.append((n, kneg, mneg, bd, float(r), float(rem)))
-        print(f"{n:2d} | {kern!s:>17.17} | {str(kneg):>7}   | {float(gp0):+.6f} | {str(mneg):>5}  | "
-              f"{float(r):.6f}    | {float(rem):.4f} | {bd}   [{time.time()-t0:6.1f}s]", flush=True)
+        rows.append((n, kneg, mneg, bd, r, rem))
+        print(f"{n:2d} | {kern!s:>17.17} | {str(kneg):>7}   | {_d(gp0):+.6f} | {str(mneg):>5}  | "
+              f"{_d(r):.6f}    | {_d(rem):.4f} | {bd}   [{time.time()-t0:6.1f}s]", flush=True)
 
     ok = all_kernel_neg and all_main_neg and all_bound
     print(f"\nkernel cov(n) <= 0            all 3<=n<={NMAX}: {all_kernel_neg}")
     print(f"main term g'(0) < 0          all 3<=n<={NMAX}: {all_main_neg}")
-    print(f"transfer ratio r in (0,2)    all 3<=n<={NMAX}: {all_bound}  (r range [{float(r_lo):.4f},{float(r_hi):.4f}])")
-    print(f"max |r-1| = {float(max_rem):.4f}  (bound needs < 1)")
+    print(f"transfer ratio r in (0,2)    all 3<=n<={NMAX}: {all_bound}  (r range [{_d(r_lo):.4f},{_d(r_hi):.4f}])")
+    print(f"max |r-1| = {_d(max_rem):.4f}  (bound needs < 1)")
     print(f"\nVERDICT: A3 remainder-domination bound holds to n={NMAX}: {ok}")
 
     try:
@@ -154,7 +172,7 @@ def main() -> int:
             "(unlike the pointwise route). Still NOT a proof: A3 needs rigorous Plancherel-cumulant "
             "control of the mixed cumulants g^(m)(0) (Kerov CLT / Sniady genus). scope-(a); no fit; "
             "no c_k; nothing wired; L2 2/7."
-            % (NMAX, float(r_lo), float(r_hi), float(max_rem), NMAX))
+            % (NMAX, _d(r_lo), _d(r_hi), _d(max_rem), NMAX))
         w.add_data("nmax", NMAX)
         w.add_data("kernel_nonpositive_all_n", bool(all_kernel_neg))
         w.add_data("main_term_negative_all_n", bool(all_main_neg))
@@ -173,7 +191,10 @@ def main() -> int:
                     "closed forms. Extends the prior n<=14 window past the n=29 point where the "
                     "sibling A2 pointwise route failed. Not a proof (needs Kerov-CLT cumulant "
                     "control). No fit; no c_k." % NMAX))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "pure S_n Plancherel/partition combinatorics (f^lambda and content moments); reads no q0",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

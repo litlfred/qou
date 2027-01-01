@@ -181,13 +181,13 @@ theorem convD_rung_product_bar_prune (c2 c3 c4 cb2 cb3 cb4 : R)
     norm_num
   refine ⟨?_, ?_, ?_⟩
   · have h2 := congrArg (fun P : Polynomial R => P.coeff 2) heq
-    dsimp only at h2
+    (try dsimp only at h2)
     rwa [coeff2, coeff2] at h2
   · have h3 := congrArg (fun P : Polynomial R => P.coeff 3) heq
-    dsimp only at h3
+    (try dsimp only at h3)
     rwa [coeff3, coeff3] at h3
   · have h4 := congrArg (fun P : Polynomial R => P.coeff 4) heq
-    dsimp only at h4
+    (try dsimp only at h4)
     rwa [coeff4, coeff4] at h4
 
 end ParitySplitAndConvDPrune

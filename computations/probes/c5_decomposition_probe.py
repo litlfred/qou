@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Numerical cross-check of c_5 closed-form identities proved in
-`folio/quantum-observable-universe/braids-and-knots/c5-involution-leibniz-decomposition.lean`.
+`folio/meqou-foundations/braids-and-knots/c5-involution-leibniz-decomposition.lean`.
 
 Per the "proven-but-unwired" audit (PR following #1252 Option E Phase 1a),
 the c5 file has 3 algebraic identities with no compute witness:
@@ -94,7 +94,7 @@ def main() -> int:
         name="lean_quantum_two_squared_eq_skein_squared_plus_four",
         computed=str(two_q**2),
         expected=str(h**2 + 4),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem quantum_two_squared_eq_skein_squared_plus_four",
     )
 
@@ -103,7 +103,7 @@ def main() -> int:
         name="lean_hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared",
         computed=str(b_sq_direct),
         expected=str(b_sq_via_quantum_two),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared",
     )
 
@@ -112,7 +112,7 @@ def main() -> int:
         name="lean_c5_decomposition_via_quantum_two",
         computed=str(c5_via_decomposition),
         expected=str(c5_via_quantum_two),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem c5_decomposition_via_quantum_two",
     )
 
@@ -121,7 +121,7 @@ def main() -> int:
         name="lean_c5RationalMap_at_skein_eq_c5Decomposition",
         computed=str(c5_via_skein),
         expected=str(c5_via_decomposition),
-        tolerance=1e-40,
+        tolerance="1e-40",
         source="theorem c5RationalMap_at_skein_eq_c5Decomposition",
     )
 

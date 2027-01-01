@@ -15,8 +15,8 @@
   "title": "Cyclotomic polynomial ratios $[2]_q^k / [p]_q$ versus orbit dynamics",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
-    "papers/speculative-open-problems/blocks/conj-collatz-contact-boundary",
-    "papers/quantum-observable-universe/blocks/prop-q-syracuse-lift"
+    "papers/speculative-open-problems/blocks/rem-collatz-contact-boundary",
+    "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
   "cites": [

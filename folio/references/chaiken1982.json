@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chaiken1982",
+  "type": "article-journal",
+  "title": "A combinatorial proof of the all minors matrix tree theorem",
+  "author": [
+    {
+      "family": "Chaiken",
+      "given": "Seth"
+    }
+  ],
+  "container-title": "SIAM Journal on Algebraic and Discrete Methods",
+  "volume": "3",
+  "page": "319-329",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "DOI": "10.1137/0603033",
+  "URL": "https://zbmath.org/?q=an:0495.05018",
+  "note": "VERIFIED 2026-12-29 against zbMATH Zbl 0495.05018 (title, author, SIAM J. Algebraic Discrete Methods 3, 319-329, 1982, DOI) and the doi.org handle record. Cited in lean-electrical-networks/chapter-09-matrix-tree.md for the all-minors form of the matrix-tree theorem (forests rooted in a vertex set). Light ingest: metadata only."
+}

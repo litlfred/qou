@@ -1,0 +1,5 @@
+The [Hopf-element decomposition](#prop:hopf-link-symmetric-decomposition) is evaluated here at $q_0$ and read against molecular van der Waals forces.
+
+The Hopf element $\sigma_1^2$ splits between the symmetric $e_+$ and antisymmetric $e_-$ blocks. At $q_0$, the symmetric weight fraction is $q^2/(q^2+q^{-2}) \approx {{ qou.computations.hbond-vdw-sdp.data.sigma1sq_pct_symmetric | precision: 1 }}\;\text{\%}\%$, so neither block dominates. The van der Waals force does not correspond to the $e_+$ block. It corresponds to the bar-odd residual $\sinh(2\lambda)(e_+-e_-)$, which the canonical $P_{\mathrm{avg}}$ projection discards. The symmetric block $e_+$ is the retained $\cosh$ carrier, distinct from the antisymmetric block $e_-$. Neither block alone is the van der Waals term.
+
+This is a structural identification only. The molecular dispersion energy scale is a separate archimedean question, about inter-molecular separation. The bare $e_+$ sits at the $\hbar_q$ scale, and the Hecke decomposition does not fix the long-distance suppression down to the $\sim 0.5\,\mathrm{kJ/mol}$ molecular van der Waals energy.

@@ -15,13 +15,15 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-adelic-critical-line-persistence",
     "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
-    "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
-    "papers/quantum-observable-universe/blocks/prop-bring-frobenius-traces",
-    "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
+    "papers/meqou-foundations/blocks/prop-bring-frobenius-traces",
+    "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve"
   ],
   "cites": [
     "references/tate1974",
-    "references/leitner2026"
+    "references/leitner2026",
+    "references/ulmer2002",
+    "references/ulmer2011"
   ],
   "tags": [
     "birch-swinnerton-dyer",

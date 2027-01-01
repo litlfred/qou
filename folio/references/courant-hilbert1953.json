@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "courant-hilbert1953",
+  "type": "book",
+  "title": "Methods of Mathematical Physics, Vol. 1",
+  "author": [
+    {
+      "family": "Courant",
+      "given": "Richard"
+    },
+    {
+      "family": "Hilbert",
+      "given": "David"
+    }
+  ],
+  "publisher": "Wiley-Interscience",
+  "issued": {
+    "date-parts": [
+      [
+        1953
+      ]
+    ]
+  },
+  "note": "Metadata from the bibliography of arXiv:2008.00677, 2026-12-28. The text of the book was not read."
+}

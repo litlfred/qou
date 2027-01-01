@@ -42,7 +42,7 @@ theorem transport_parallel (x : S3) (a : T3) {γ : ℝ → S3} {s c : ℝ} (hne 
   have hxx : ⟪x.v, x.v⟫ = 1 := by rw [real_inner_self_eq_norm_sq, x.norm_v, one_pow]
   have d2 : HasDerivAt (fun r => 1 + ⟪x.v, (γ r).v⟫) (c * (q * q - 1)) s := by
     have := ((hasDerivAt_const s x.v).inner ℝ hd).const_add 1
-    simpa [inner_smul_right, inner_sub_right, hxx, ← hq] using this
+    simpa [inner_smul_right, inner_sub_right, hxx, ← hq, x.norm_v] using this
   have d3 := ((d1.div d2 h1q).smul (hd.const_add x.v)).const_sub v
   refine ⟨_, d3.congr_of_eventuallyEq ?_, ?_⟩
   · filter_upwards [hnear] with r hr

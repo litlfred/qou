@@ -177,27 +177,27 @@ theorem subword_sigma0_inv_pos {q : R} (hq : 0 < q) (i : Fin 6) :
   fin_cases i
   · change 0 < gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩ = q ^ 2 + 1 := by
-      dsimp [gramDScaled, sigma0InvVecScaled]; ring
+      simp only [gramDScaled, sigma0InvVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩ = q ^ 5 + 2 * q ^ 3 + q := by
-      dsimp [gramDScaled, sigma0InvVecScaled]; ring
+      simp only [gramDScaled, sigma0InvVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩ = q ^ 3 := by
-      dsimp [gramDScaled, sigma0InvVecScaled]; ring
+      simp only [gramDScaled, sigma0InvVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩ = q ^ 6 + q ^ 4 := by
-      dsimp [gramDScaled, sigma0InvVecScaled]; ring
+      simp only [gramDScaled, sigma0InvVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩ = q ^ 6 + q ^ 4 := by
-      dsimp [gramDScaled, sigma0InvVecScaled]; ring
+      simp only [gramDScaled, sigma0InvVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * sigma0InvVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * sigma0InvVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * sigma0InvVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * sigma0InvVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * sigma0InvVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * sigma0InvVecScaled q ⟨5, by decide⟩ = q ^ 7 := by
-      dsimp [gramDScaled, sigma0InvVecScaled]; ring
+      simp only [gramDScaled, sigma0InvVecScaled]; ring
     rw [hid]; positivity
 
 /-- **Every Frobenius channel of `b3UnitVecScaled` is strictly positive for all `0 < q`.** -/
@@ -207,27 +207,27 @@ theorem subword_b3_unit_pos {q : R} (hq : 0 < q) (i : Fin 6) :
   fin_cases i
   · change 0 < gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩ = q ^ 3 := by
-      dsimp [gramDScaled, b3UnitVecScaled]; ring
+      simp only [gramDScaled, b3UnitVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩ = q ^ 4 + 1 := by
-      dsimp [gramDScaled, b3UnitVecScaled]; ring
+      simp only [gramDScaled, b3UnitVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩ = q ^ 6 + q ^ 4 := by
-      dsimp [gramDScaled, b3UnitVecScaled]; ring
+      simp only [gramDScaled, b3UnitVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩ = q ^ 7 := by
-      dsimp [gramDScaled, b3UnitVecScaled]; ring
+      simp only [gramDScaled, b3UnitVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩ = q ^ 7 + q ^ 5 + q ^ 3 + q := by
-      dsimp [gramDScaled, b3UnitVecScaled]; ring
+      simp only [gramDScaled, b3UnitVecScaled]; ring
     rw [hid]; positivity
   · change 0 < gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩
     have hid : gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * b3UnitVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * b3UnitVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * b3UnitVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * b3UnitVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * b3UnitVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * b3UnitVecScaled q ⟨5, by decide⟩ = q ^ 8 + q ^ 4 := by
-      dsimp [gramDScaled, b3UnitVecScaled]; ring
+      simp only [gramDScaled, b3UnitVecScaled]; ring
     rw [hid]; positivity
 
 private lemma bareProtonLeft_pos_bern0 {s d : R} (hs : 0 ≤ s) (hd : 0 ≤ d) (hsd : s + d = 1) :
@@ -252,7 +252,7 @@ private lemma bareProtonLeft_pos_chan0 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2) 
   have hu := bareProtonLeft_pos_upoly0 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 9 - 5 * (q ^ 2) ^ 8 + 10 * (q ^ 2) ^ 7 - 10 * (q ^ 2) ^ 6 + 17 * (q ^ 2) ^ 5 - 13 * (q ^ 2) ^ 4 + 13 * (q ^ 2) ^ 3 - 9 * (q ^ 2) ^ 2 + 5 * (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * bareProtonLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * bareProtonLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * bareProtonLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * bareProtonLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * bareProtonLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * bareProtonLeftVecScaled q ⟨5, by decide⟩ = (q) * ((q ^ 2) ^ 9 - 5 * (q ^ 2) ^ 8 + 10 * (q ^ 2) ^ 7 - 10 * (q ^ 2) ^ 6 + 17 * (q ^ 2) ^ 5 - 13 * (q ^ 2) ^ 4 + 13 * (q ^ 2) ^ 3 - 9 * (q ^ 2) ^ 2 + 5 * (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareProtonLeftVecScaled]; ring
+    simp only [gramDScaled, bareProtonLeftVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -279,7 +279,7 @@ private lemma bareProtonLeft_pos_chan1 {q : R} (_hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareProtonLeft_pos_upoly1 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 10 - 3 * (q ^ 2) ^ 9 + 8 * (q ^ 2) ^ 8 - 9 * (q ^ 2) ^ 7 + 14 * (q ^ 2) ^ 6 - 14 * (q ^ 2) ^ 5 + 13 * (q ^ 2) ^ 4 - 11 * (q ^ 2) ^ 3 + 7 * (q ^ 2) ^ 2 - 3 * (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * bareProtonLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * bareProtonLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * bareProtonLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * bareProtonLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * bareProtonLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * bareProtonLeftVecScaled q ⟨5, by decide⟩ = (1) * ((q ^ 2) ^ 10 - 3 * (q ^ 2) ^ 9 + 8 * (q ^ 2) ^ 8 - 9 * (q ^ 2) ^ 7 + 14 * (q ^ 2) ^ 6 - 14 * (q ^ 2) ^ 5 + 13 * (q ^ 2) ^ 4 - 11 * (q ^ 2) ^ 3 + 7 * (q ^ 2) ^ 2 - 3 * (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareProtonLeftVecScaled]; ring
+    simp only [gramDScaled, bareProtonLeftVecScaled]; ring
   have hqpow : 0 < (1 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -306,7 +306,7 @@ private lemma bareProtonLeft_pos_chan2 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2) 
   have hu := bareProtonLeft_pos_upoly2 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 8) + 3 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 7 * (q ^ 2) ^ 5 - 4 * (q ^ 2) ^ 4 + 6 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 2 * (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * bareProtonLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * bareProtonLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * bareProtonLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * bareProtonLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * bareProtonLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * bareProtonLeftVecScaled q ⟨5, by decide⟩ = (q ^ 2) * (-((q ^ 2) ^ 8) + 3 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 7 * (q ^ 2) ^ 5 - 4 * (q ^ 2) ^ 4 + 6 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 2 * (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareProtonLeftVecScaled]; ring
+    simp only [gramDScaled, bareProtonLeftVecScaled]; ring
   have hqpow : 0 < (q ^ 2 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -333,7 +333,7 @@ private lemma bareProtonLeft_pos_chan3 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2) 
   have hu := bareProtonLeft_pos_upoly3 (q ^ 2)
   have hpu : 0 < 2 * (q ^ 2) ^ 9 - 3 * (q ^ 2) ^ 8 + 6 * (q ^ 2) ^ 7 - 6 * (q ^ 2) ^ 6 + 10 * (q ^ 2) ^ 5 - 7 * (q ^ 2) ^ 4 + 8 * (q ^ 2) ^ 3 - 4 * (q ^ 2) ^ 2 + 4 * (q ^ 2) - 2 := by linarith
   have hq_id : gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * bareProtonLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * bareProtonLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * bareProtonLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * bareProtonLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * bareProtonLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * bareProtonLeftVecScaled q ⟨5, by decide⟩ = (q) * (2 * (q ^ 2) ^ 9 - 3 * (q ^ 2) ^ 8 + 6 * (q ^ 2) ^ 7 - 6 * (q ^ 2) ^ 6 + 10 * (q ^ 2) ^ 5 - 7 * (q ^ 2) ^ 4 + 8 * (q ^ 2) ^ 3 - 4 * (q ^ 2) ^ 2 + 4 * (q ^ 2) - 2) := by
-    dsimp [gramDScaled, bareProtonLeftVecScaled]; ring
+    simp only [gramDScaled, bareProtonLeftVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -360,7 +360,7 @@ private lemma bareProtonLeft_pos_chan4 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2) 
   have hu := bareProtonLeft_pos_upoly4 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 9) + 3 * (q ^ 2) ^ 8 - (q ^ 2) ^ 7 + 7 * (q ^ 2) ^ 6 - 3 * (q ^ 2) ^ 5 + 6 * (q ^ 2) ^ 4 - 5 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 - 2 * (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * bareProtonLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * bareProtonLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * bareProtonLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * bareProtonLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * bareProtonLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * bareProtonLeftVecScaled q ⟨5, by decide⟩ = (q) * (-((q ^ 2) ^ 9) + 3 * (q ^ 2) ^ 8 - (q ^ 2) ^ 7 + 7 * (q ^ 2) ^ 6 - 3 * (q ^ 2) ^ 5 + 6 * (q ^ 2) ^ 4 - 5 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 - 2 * (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareProtonLeftVecScaled]; ring
+    simp only [gramDScaled, bareProtonLeftVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -387,7 +387,7 @@ private lemma bareProtonLeft_pos_chan5 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2) 
   have hu := bareProtonLeft_pos_upoly5 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 8) + 7 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 12 * (q ^ 2) ^ 5 - 7 * (q ^ 2) ^ 4 + 10 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 5 * (q ^ 2) - 2 := by linarith
   have hq_id : gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * bareProtonLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * bareProtonLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * bareProtonLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * bareProtonLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * bareProtonLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * bareProtonLeftVecScaled q ⟨5, by decide⟩ = (q ^ 2) * (-((q ^ 2) ^ 8) + 7 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 12 * (q ^ 2) ^ 5 - 7 * (q ^ 2) ^ 4 + 10 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 5 * (q ^ 2) - 2) := by
-    dsimp [gramDScaled, bareProtonLeftVecScaled]; ring
+    simp only [gramDScaled, bareProtonLeftVecScaled]; ring
   have hqpow : 0 < (q ^ 2 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -426,7 +426,7 @@ private lemma bareNeutronLeft_pos_chan0 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareNeutronLeft_pos_upoly0 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 9 - 3 * (q ^ 2) ^ 8 + 3 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 7 * (q ^ 2) ^ 5 - 3 * (q ^ 2) ^ 4 + 6 * (q ^ 2) ^ 3 - 2 * (q ^ 2) ^ 2 + 3 * (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * bareNeutronLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * bareNeutronLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * bareNeutronLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * bareNeutronLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * bareNeutronLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * bareNeutronLeftVecScaled q ⟨5, by decide⟩ = (q) * ((q ^ 2) ^ 9 - 3 * (q ^ 2) ^ 8 + 3 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 7 * (q ^ 2) ^ 5 - 3 * (q ^ 2) ^ 4 + 6 * (q ^ 2) ^ 3 - 2 * (q ^ 2) ^ 2 + 3 * (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareNeutronLeftVecScaled]; ring
+    simp only [gramDScaled, bareNeutronLeftVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -453,7 +453,7 @@ private lemma bareNeutronLeft_pos_chan1 {q : R} (_hq : 0 < q) (hq1 : 1 ≤ q ^ 2
   have hu := bareNeutronLeft_pos_upoly1 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 10 - 2 * (q ^ 2) ^ 9 + 3 * (q ^ 2) ^ 8 - 3 * (q ^ 2) ^ 7 + 5 * (q ^ 2) ^ 6 - 4 * (q ^ 2) ^ 5 + 5 * (q ^ 2) ^ 4 - 3 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 - 2 * (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * bareNeutronLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * bareNeutronLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * bareNeutronLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * bareNeutronLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * bareNeutronLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * bareNeutronLeftVecScaled q ⟨5, by decide⟩ = (1) * ((q ^ 2) ^ 10 - 2 * (q ^ 2) ^ 9 + 3 * (q ^ 2) ^ 8 - 3 * (q ^ 2) ^ 7 + 5 * (q ^ 2) ^ 6 - 4 * (q ^ 2) ^ 5 + 5 * (q ^ 2) ^ 4 - 3 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 - 2 * (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareNeutronLeftVecScaled]; ring
+    simp only [gramDScaled, bareNeutronLeftVecScaled]; ring
   have hqpow : 0 < (1 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -480,7 +480,7 @@ private lemma bareNeutronLeft_pos_chan2 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareNeutronLeft_pos_upoly2 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 8) + (q ^ 2) ^ 7 - (q ^ 2) ^ 6 + 3 * (q ^ 2) ^ 5 + 3 * (q ^ 2) ^ 3 - (q ^ 2) ^ 2 + (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * bareNeutronLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * bareNeutronLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * bareNeutronLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * bareNeutronLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * bareNeutronLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * bareNeutronLeftVecScaled q ⟨5, by decide⟩ = (q ^ 2) * (-((q ^ 2) ^ 8) + (q ^ 2) ^ 7 - (q ^ 2) ^ 6 + 3 * (q ^ 2) ^ 5 + 3 * (q ^ 2) ^ 3 - (q ^ 2) ^ 2 + (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareNeutronLeftVecScaled]; ring
+    simp only [gramDScaled, bareNeutronLeftVecScaled]; ring
   have hqpow : 0 < (q ^ 2 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -507,7 +507,7 @@ private lemma bareNeutronLeft_pos_chan3 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareNeutronLeft_pos_upoly3 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 9 - (q ^ 2) ^ 8 + 2 * (q ^ 2) ^ 7 - 2 * (q ^ 2) ^ 6 + 5 * (q ^ 2) ^ 5 - (q ^ 2) ^ 4 + 5 * (q ^ 2) ^ 3 - (q ^ 2) ^ 2 + (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * bareNeutronLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * bareNeutronLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * bareNeutronLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * bareNeutronLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * bareNeutronLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * bareNeutronLeftVecScaled q ⟨5, by decide⟩ = (q) * ((q ^ 2) ^ 9 - (q ^ 2) ^ 8 + 2 * (q ^ 2) ^ 7 - 2 * (q ^ 2) ^ 6 + 5 * (q ^ 2) ^ 5 - (q ^ 2) ^ 4 + 5 * (q ^ 2) ^ 3 - (q ^ 2) ^ 2 + (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareNeutronLeftVecScaled]; ring
+    simp only [gramDScaled, bareNeutronLeftVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -534,7 +534,7 @@ private lemma bareNeutronLeft_pos_chan4 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareNeutronLeft_pos_upoly4 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 9) + (q ^ 2) ^ 8 + 4 * (q ^ 2) ^ 6 + (q ^ 2) ^ 5 + 3 * (q ^ 2) ^ 4 - (q ^ 2) ^ 3 + (q ^ 2) ^ 2 - (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * bareNeutronLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * bareNeutronLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * bareNeutronLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * bareNeutronLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * bareNeutronLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * bareNeutronLeftVecScaled q ⟨5, by decide⟩ = (q) * (-((q ^ 2) ^ 9) + (q ^ 2) ^ 8 + 4 * (q ^ 2) ^ 6 + (q ^ 2) ^ 5 + 3 * (q ^ 2) ^ 4 - (q ^ 2) ^ 3 + (q ^ 2) ^ 2 - (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareNeutronLeftVecScaled]; ring
+    simp only [gramDScaled, bareNeutronLeftVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -561,7 +561,7 @@ private lemma bareNeutronLeft_pos_chan5 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareNeutronLeft_pos_upoly5 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 8) + 3 * (q ^ 2) ^ 7 + (q ^ 2) ^ 6 + 7 * (q ^ 2) ^ 5 + 6 * (q ^ 2) ^ 3 - (q ^ 2) ^ 2 + 2 * (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * bareNeutronLeftVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * bareNeutronLeftVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * bareNeutronLeftVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * bareNeutronLeftVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * bareNeutronLeftVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * bareNeutronLeftVecScaled q ⟨5, by decide⟩ = (q ^ 2) * (-((q ^ 2) ^ 8) + 3 * (q ^ 2) ^ 7 + (q ^ 2) ^ 6 + 7 * (q ^ 2) ^ 5 + 6 * (q ^ 2) ^ 3 - (q ^ 2) ^ 2 + 2 * (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareNeutronLeftVecScaled]; ring
+    simp only [gramDScaled, bareNeutronLeftVecScaled]; ring
   have hqpow : 0 < (q ^ 2 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -600,7 +600,7 @@ private lemma bareProtonRight_pos_chan0 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareProtonRight_pos_upoly0 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 9 - 3 * (q ^ 2) ^ 8 + 6 * (q ^ 2) ^ 7 - 6 * (q ^ 2) ^ 6 + 11 * (q ^ 2) ^ 5 - 7 * (q ^ 2) ^ 4 + 9 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 3 * (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * bareProtonRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * bareProtonRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * bareProtonRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * bareProtonRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * bareProtonRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * bareProtonRightVecScaled q ⟨5, by decide⟩ = (q) * ((q ^ 2) ^ 9 - 3 * (q ^ 2) ^ 8 + 6 * (q ^ 2) ^ 7 - 6 * (q ^ 2) ^ 6 + 11 * (q ^ 2) ^ 5 - 7 * (q ^ 2) ^ 4 + 9 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 3 * (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareProtonRightVecScaled]; ring
+    simp only [gramDScaled, bareProtonRightVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -627,7 +627,7 @@ private lemma bareProtonRight_pos_chan1 {q : R} (_hq : 0 < q) (hq1 : 1 ≤ q ^ 2
   have hu := bareProtonRight_pos_upoly1 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 10 - 3 * (q ^ 2) ^ 9 + 8 * (q ^ 2) ^ 8 - 9 * (q ^ 2) ^ 7 + 14 * (q ^ 2) ^ 6 - 14 * (q ^ 2) ^ 5 + 13 * (q ^ 2) ^ 4 - 11 * (q ^ 2) ^ 3 + 7 * (q ^ 2) ^ 2 - 3 * (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * bareProtonRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * bareProtonRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * bareProtonRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * bareProtonRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * bareProtonRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * bareProtonRightVecScaled q ⟨5, by decide⟩ = (1) * ((q ^ 2) ^ 10 - 3 * (q ^ 2) ^ 9 + 8 * (q ^ 2) ^ 8 - 9 * (q ^ 2) ^ 7 + 14 * (q ^ 2) ^ 6 - 14 * (q ^ 2) ^ 5 + 13 * (q ^ 2) ^ 4 - 11 * (q ^ 2) ^ 3 + 7 * (q ^ 2) ^ 2 - 3 * (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareProtonRightVecScaled]; ring
+    simp only [gramDScaled, bareProtonRightVecScaled]; ring
   have hqpow : 0 < (1 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -654,7 +654,7 @@ private lemma bareProtonRight_pos_chan2 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareProtonRight_pos_upoly2 (q ^ 2)
   have hpu : 0 < -(2 * (q ^ 2) ^ 8) + 6 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 12 * (q ^ 2) ^ 5 - 6 * (q ^ 2) ^ 4 + 11 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 5 * (q ^ 2) - 2 := by linarith
   have hq_id : gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * bareProtonRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * bareProtonRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * bareProtonRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * bareProtonRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * bareProtonRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * bareProtonRightVecScaled q ⟨5, by decide⟩ = (q ^ 2) * (-(2 * (q ^ 2) ^ 8) + 6 * (q ^ 2) ^ 7 - 3 * (q ^ 2) ^ 6 + 12 * (q ^ 2) ^ 5 - 6 * (q ^ 2) ^ 4 + 11 * (q ^ 2) ^ 3 - 5 * (q ^ 2) ^ 2 + 5 * (q ^ 2) - 2) := by
-    dsimp [gramDScaled, bareProtonRightVecScaled]; ring
+    simp only [gramDScaled, bareProtonRightVecScaled]; ring
   have hqpow : 0 < (q ^ 2 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -681,7 +681,7 @@ private lemma bareProtonRight_pos_chan3 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareProtonRight_pos_upoly3 (q ^ 2)
   have hpu : 0 < 3 * (q ^ 2) ^ 7 - 2 * (q ^ 2) ^ 6 + 6 * (q ^ 2) ^ 5 - 4 * (q ^ 2) ^ 4 + 7 * (q ^ 2) ^ 3 - 4 * (q ^ 2) ^ 2 + 4 * (q ^ 2) - 2 := by linarith
   have hq_id : gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * bareProtonRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * bareProtonRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * bareProtonRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * bareProtonRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * bareProtonRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * bareProtonRightVecScaled q ⟨5, by decide⟩ = (q ^ 3) * (3 * (q ^ 2) ^ 7 - 2 * (q ^ 2) ^ 6 + 6 * (q ^ 2) ^ 5 - 4 * (q ^ 2) ^ 4 + 7 * (q ^ 2) ^ 3 - 4 * (q ^ 2) ^ 2 + 4 * (q ^ 2) - 2) := by
-    dsimp [gramDScaled, bareProtonRightVecScaled]; ring
+    simp only [gramDScaled, bareProtonRightVecScaled]; ring
   have hqpow : 0 < (q ^ 3 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -708,7 +708,7 @@ private lemma bareProtonRight_pos_chan4 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareProtonRight_pos_upoly4 (q ^ 2)
   have hpu : 0 < -(2 * (q ^ 2) ^ 9) + 7 * (q ^ 2) ^ 8 - 6 * (q ^ 2) ^ 7 + 14 * (q ^ 2) ^ 6 - 12 * (q ^ 2) ^ 5 + 15 * (q ^ 2) ^ 4 - 12 * (q ^ 2) ^ 3 + 8 * (q ^ 2) ^ 2 - 6 * (q ^ 2) + 2 := by linarith
   have hq_id : gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * bareProtonRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * bareProtonRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * bareProtonRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * bareProtonRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * bareProtonRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * bareProtonRightVecScaled q ⟨5, by decide⟩ = (q) * (-(2 * (q ^ 2) ^ 9) + 7 * (q ^ 2) ^ 8 - 6 * (q ^ 2) ^ 7 + 14 * (q ^ 2) ^ 6 - 12 * (q ^ 2) ^ 5 + 15 * (q ^ 2) ^ 4 - 12 * (q ^ 2) ^ 3 + 8 * (q ^ 2) ^ 2 - 6 * (q ^ 2) + 2) := by
-    dsimp [gramDScaled, bareProtonRightVecScaled]; ring
+    simp only [gramDScaled, bareProtonRightVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -735,7 +735,7 @@ private lemma bareProtonRight_pos_chan5 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2)
   have hu := bareProtonRight_pos_upoly5 (q ^ 2)
   have hpu : 0 < 2 * (q ^ 2) ^ 8 - 2 * (q ^ 2) ^ 7 + 5 * (q ^ 2) ^ 6 - 3 * (q ^ 2) ^ 5 + 7 * (q ^ 2) ^ 4 - 5 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 - 4 * (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * bareProtonRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * bareProtonRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * bareProtonRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * bareProtonRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * bareProtonRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * bareProtonRightVecScaled q ⟨5, by decide⟩ = (q ^ 2) * (2 * (q ^ 2) ^ 8 - 2 * (q ^ 2) ^ 7 + 5 * (q ^ 2) ^ 6 - 3 * (q ^ 2) ^ 5 + 7 * (q ^ 2) ^ 4 - 5 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 - 4 * (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareProtonRightVecScaled]; ring
+    simp only [gramDScaled, bareProtonRightVecScaled]; ring
   have hqpow : 0 < (q ^ 2 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -774,7 +774,7 @@ private lemma bareNeutronRight_pos_chan0 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2
   have hu := bareNeutronRight_pos_upoly0 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 9 - (q ^ 2) ^ 8 - (q ^ 2) ^ 7 + (q ^ 2) ^ 6 + (q ^ 2) ^ 5 + 3 * (q ^ 2) ^ 4 + 2 * (q ^ 2) ^ 3 + 2 * (q ^ 2) ^ 2 + (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨0, by decide⟩ ⟨0, by decide⟩ * bareNeutronRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨1, by decide⟩ * bareNeutronRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨2, by decide⟩ * bareNeutronRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨3, by decide⟩ * bareNeutronRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨4, by decide⟩ * bareNeutronRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨0, by decide⟩ ⟨5, by decide⟩ * bareNeutronRightVecScaled q ⟨5, by decide⟩ = (q) * ((q ^ 2) ^ 9 - (q ^ 2) ^ 8 - (q ^ 2) ^ 7 + (q ^ 2) ^ 6 + (q ^ 2) ^ 5 + 3 * (q ^ 2) ^ 4 + 2 * (q ^ 2) ^ 3 + 2 * (q ^ 2) ^ 2 + (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareNeutronRightVecScaled]; ring
+    simp only [gramDScaled, bareNeutronRightVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -801,7 +801,7 @@ private lemma bareNeutronRight_pos_chan1 {q : R} (_hq : 0 < q) (hq1 : 1 ≤ q ^ 
   have hu := bareNeutronRight_pos_upoly1 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 10 - (q ^ 2) ^ 9 + (q ^ 2) ^ 7 + 2 * (q ^ 2) ^ 5 + (q ^ 2) ^ 3 - (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨1, by decide⟩ ⟨0, by decide⟩ * bareNeutronRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨1, by decide⟩ * bareNeutronRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨2, by decide⟩ * bareNeutronRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨3, by decide⟩ * bareNeutronRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨4, by decide⟩ * bareNeutronRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨1, by decide⟩ ⟨5, by decide⟩ * bareNeutronRightVecScaled q ⟨5, by decide⟩ = (1) * ((q ^ 2) ^ 10 - (q ^ 2) ^ 9 + (q ^ 2) ^ 7 + 2 * (q ^ 2) ^ 5 + (q ^ 2) ^ 3 - (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareNeutronRightVecScaled]; ring
+    simp only [gramDScaled, bareNeutronRightVecScaled]; ring
   have hqpow : 0 < (1 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -828,7 +828,7 @@ private lemma bareNeutronRight_pos_chan2 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2
   have hu := bareNeutronRight_pos_upoly2 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 8) + (q ^ 2) ^ 7 + 3 * (q ^ 2) ^ 6 + 3 * (q ^ 2) ^ 5 + 4 * (q ^ 2) ^ 4 + 3 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 + (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨2, by decide⟩ ⟨0, by decide⟩ * bareNeutronRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨1, by decide⟩ * bareNeutronRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨2, by decide⟩ * bareNeutronRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨3, by decide⟩ * bareNeutronRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨4, by decide⟩ * bareNeutronRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨2, by decide⟩ ⟨5, by decide⟩ * bareNeutronRightVecScaled q ⟨5, by decide⟩ = (q ^ 2) * (-((q ^ 2) ^ 8) + (q ^ 2) ^ 7 + 3 * (q ^ 2) ^ 6 + 3 * (q ^ 2) ^ 5 + 4 * (q ^ 2) ^ 4 + 3 * (q ^ 2) ^ 3 + 3 * (q ^ 2) ^ 2 + (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareNeutronRightVecScaled]; ring
+    simp only [gramDScaled, bareNeutronRightVecScaled]; ring
   have hqpow : 0 < (q ^ 2 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -855,7 +855,7 @@ private lemma bareNeutronRight_pos_chan3 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2
   have hu := bareNeutronRight_pos_upoly3 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 7 + (q ^ 2) ^ 6 + (q ^ 2) ^ 5 + 2 * (q ^ 2) ^ 4 + 2 * (q ^ 2) ^ 3 + 2 * (q ^ 2) ^ 2 - 1 := by linarith
   have hq_id : gramDScaled q ⟨3, by decide⟩ ⟨0, by decide⟩ * bareNeutronRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨1, by decide⟩ * bareNeutronRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨2, by decide⟩ * bareNeutronRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨3, by decide⟩ * bareNeutronRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨4, by decide⟩ * bareNeutronRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨3, by decide⟩ ⟨5, by decide⟩ * bareNeutronRightVecScaled q ⟨5, by decide⟩ = (q ^ 3) * ((q ^ 2) ^ 7 + (q ^ 2) ^ 6 + (q ^ 2) ^ 5 + 2 * (q ^ 2) ^ 4 + 2 * (q ^ 2) ^ 3 + 2 * (q ^ 2) ^ 2 - 1) := by
-    dsimp [gramDScaled, bareNeutronRightVecScaled]; ring
+    simp only [gramDScaled, bareNeutronRightVecScaled]; ring
   have hqpow : 0 < (q ^ 3 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -882,7 +882,7 @@ private lemma bareNeutronRight_pos_chan4 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2
   have hu := bareNeutronRight_pos_upoly4 (q ^ 2)
   have hpu : 0 < -((q ^ 2) ^ 9) + (q ^ 2) ^ 8 + 2 * (q ^ 2) ^ 7 + 2 * (q ^ 2) ^ 6 + 3 * (q ^ 2) ^ 5 + (q ^ 2) ^ 4 + (q ^ 2) ^ 3 - (q ^ 2) ^ 2 - (q ^ 2) + 1 := by linarith
   have hq_id : gramDScaled q ⟨4, by decide⟩ ⟨0, by decide⟩ * bareNeutronRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨1, by decide⟩ * bareNeutronRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨2, by decide⟩ * bareNeutronRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨3, by decide⟩ * bareNeutronRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨4, by decide⟩ * bareNeutronRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨4, by decide⟩ ⟨5, by decide⟩ * bareNeutronRightVecScaled q ⟨5, by decide⟩ = (q) * (-((q ^ 2) ^ 9) + (q ^ 2) ^ 8 + 2 * (q ^ 2) ^ 7 + 2 * (q ^ 2) ^ 6 + 3 * (q ^ 2) ^ 5 + (q ^ 2) ^ 4 + (q ^ 2) ^ 3 - (q ^ 2) ^ 2 - (q ^ 2) + 1) := by
-    dsimp [gramDScaled, bareNeutronRightVecScaled]; ring
+    simp only [gramDScaled, bareNeutronRightVecScaled]; ring
   have hqpow : 0 < (q : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu
@@ -909,7 +909,7 @@ private lemma bareNeutronRight_pos_chan5 {q : R} (hq : 0 < q) (hq1 : 1 ≤ q ^ 2
   have hu := bareNeutronRight_pos_upoly5 (q ^ 2)
   have hpu : 0 < (q ^ 2) ^ 5 + 2 * (q ^ 2) ^ 4 + 2 * (q ^ 2) ^ 3 + (q ^ 2) ^ 2 - (q ^ 2) - 1 := by linarith
   have hq_id : gramDScaled q ⟨5, by decide⟩ ⟨0, by decide⟩ * bareNeutronRightVecScaled q ⟨0, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨1, by decide⟩ * bareNeutronRightVecScaled q ⟨1, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨2, by decide⟩ * bareNeutronRightVecScaled q ⟨2, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨3, by decide⟩ * bareNeutronRightVecScaled q ⟨3, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨4, by decide⟩ * bareNeutronRightVecScaled q ⟨4, by decide⟩ + gramDScaled q ⟨5, by decide⟩ ⟨5, by decide⟩ * bareNeutronRightVecScaled q ⟨5, by decide⟩ = (q ^ 4) * ((q ^ 2) ^ 5 + 2 * (q ^ 2) ^ 4 + 2 * (q ^ 2) ^ 3 + (q ^ 2) ^ 2 - (q ^ 2) - 1) := by
-    dsimp [gramDScaled, bareNeutronRightVecScaled]; ring
+    simp only [gramDScaled, bareNeutronRightVecScaled]; ring
   have hqpow : 0 < (q ^ 4 : R) := by positivity
   rw [hq_id]
   exact mul_pos hqpow hpu

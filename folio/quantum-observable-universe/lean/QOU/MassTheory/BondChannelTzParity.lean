@@ -151,6 +151,7 @@ theorem bondOfTz_even_iff (q : ℝ) :
 /-- `h(q) = q − q⁻¹` vanishes exactly at `q = 1`, among positive `q`. -/
 theorem hq_eq_zero_iff {q : ℝ} (hq0 : 0 < q) : hq q = 0 ↔ q = 1 := by
   unfold hq QStep.stepTwo
+  simp only [Ring.inverse_eq_inv']
   constructor
   · intro h
     have hne : q ≠ 0 := ne_of_gt hq0
@@ -172,6 +173,7 @@ theorem bondOfTz_even_iff_classical {q : ℝ} (hq0 : 0 < q) :
 theorem hq_pos_of_one_lt {q : ℝ} (hq1 : 1 < q) : 0 < hq q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
   unfold hq QStep.stepTwo
+  simp only [Ring.inverse_eq_inv']
   have : q⁻¹ < 1 := by
     rw [inv_lt_one_iff₀]
     right; exact hq1
@@ -371,7 +373,7 @@ theorem markovDefect_ne_zero {q : ℝ} (hq0 : 0 < q) : markovDefect q ≠ 0 := b
   have hq0' : q ≠ 0 := ne_of_gt hq0
   have key : markovDefect q = -((q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) := by
     unfold markovDefect zD hq
-    simp only [div_eq_mul_inv, mul_inv, ← inv_pow, QStep.stepTwo]
+    simp only [Ring.inverse_eq_inv', div_eq_mul_inv, ← inv_pow, QStep.stepTwo]
     have e1 := mul_inv_cancel₀ hq0'
     have e2 := mul_inv_cancel₀ hne
     linear_combination (q^2*(q ^ 2 + 1)⁻¹^2*(q^2 + 1)) * e1 + (q^4*(q ^ 2 + 1)⁻¹ - q^3*(q ^ 2 + 1)⁻¹*q⁻¹ + q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1) * e2
@@ -451,13 +453,13 @@ theorem bondOfTz_parity_ratio_eq {q : ℝ} (hq0 : 0 < q) (tz : ℝ) :
     linarith [this]
   rw [hodd, heven]
   have hev : zD q - hq q / 2 = (q ^ 4 + 1) / (2 * q * (q ^ 2 + 1)) := by
-    unfold zD hq; simp only [div_eq_mul_inv, mul_inv, QStep.stepTwo]
+    unfold zD hq; simp only [Ring.inverse_eq_inv', div_eq_mul_inv, mul_inv, QStep.stepTwo]
     have e1 := mul_inv_cancel₀ hqne
     have e2 : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
     linear_combination (-q*(q ^ 2 + 1)⁻¹*(q - 1)*(q + 1)/2) * e1 + ((q - q⁻¹)/2) * e2
   rw [hev]
   unfold parityRatioSlope hq
-  simp only [div_eq_mul_inv, mul_inv, inv_inv, QStep.stepTwo]
+  simp only [Ring.inverse_eq_inv', div_eq_mul_inv, mul_inv, inv_inv, QStep.stepTwo]
   have e1 := mul_inv_cancel₀ hqne
   linear_combination (-tz*(q ^ 4 + 1)⁻¹*(q^2 + 1)) * e1
 

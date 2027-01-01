@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison",
+  "kind": "remark",
+  "title": "128-dps chiral anomaly exhaustion certification and collider comparison for $N_g = 3$ versus $N_g = 4$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+  "cites": [
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990",
+    "references/witten1982",
+    "references/lep-ewg2006",
+    "references/janot-jadach2020",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "anomaly-exhaustion",
+    "three-generations",
+    "witness",
+    "comparison"
+  ],
+  "text": "chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison.md",
+  "provenance": "authored"
+}

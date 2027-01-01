@@ -89,7 +89,7 @@ def main():
     w.add_assertion("all_exact_pass", computed=1 if all_exact_pass else 0,
                      expected=1, tolerance=0,
                      source="All 5 exact identities below 10⁻⁴⁰")
-    print(f"\n  Witness: {w.save()}")
+    print(f"\n  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'Cross-checks L1 mass-table identities at proton-pinned Q_MP.'})}")
 
 
 if __name__ == "__main__":

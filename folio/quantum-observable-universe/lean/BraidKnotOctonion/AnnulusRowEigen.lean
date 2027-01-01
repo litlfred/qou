@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.AnnulusMeridian
 import MathlibExt.AnnulusOneStrand
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -18,7 +21,7 @@ the element with two boundary points.
 * `closeR_yy`, `closeL_yy`: the closure of `yy` is a multiple of `hh`.
 * `meridian_left`, `meridian_right`: Hadji and Morton, Lemma 1.4.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow
@@ -73,7 +76,7 @@ structure Tower (E : C) (b : E ⊗ E ⟶ E ⊗ E) (c : R) (x : ∀ n, tpow E n �
   up : ∀ n, E ◁ x n ≫ GamM c g n = cc c (n + 1) • x (n + 1)
   left : ∀ n, GamM c g n ≫ x (n + 1) = cc c (n + 1) • x (n + 1)
   right : ∀ n, x (n + 1) ≫ GamM c g n = cc c (n + 1) • x (n + 1)
-  abs : ∀ n, ∀ i < n, x (n + 1) ≫ (g n i : tpow E (n + 1) ⟶ tpow E (n + 1)) = c • x (n + 1)
+  abs : ∀ n, ∀ i < n, x (n + 1) ≫ (g n i).asHom = c • x (n + 1)
 
 variable {A B : C} {cup : 𝟙_ C ⟶ A ⊗ B} {cap : A ⊗ B ⟶ 𝟙_ C} {δ θ : R}
 
@@ -202,9 +205,11 @@ theorem meridian_left (hsu : s * u = 1) {x : ∀ n, tpow A n ⟶ tpow A n} (h0 :
     meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap) (hh R x n) =
       (θ * (s * u ^ (2 * n) - s) + δ) • hh R x n := by
   have hl := incl_loop (R := R) hδ
-  have h := congrArg (closeRL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap))
-    (yy_sides hsu h0 Tn Tp n)
+  have h := congrArg End.of (yy_sides hsu h0 Tn Tp n)
+  change (s - u) • End.of (yy s u x n) = s • End.of (sideR _ _) - u • End.of (sideL _ _) at h
+  replace h := congrArg (closeRL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap)) h
   rw [map_sub, map_smul, map_smul, map_smul] at h
+  replace h := congrArg End.asHom h
   change (s - u) • closeR _ _ (yy s u x n) = s • closeR _ _ (sideR _ _) - u • meridian _ _ _ at h
   have r1 := closeR_sideR_comp (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (cup := incl.map cup)
     (cap := incl.map cap) (hh R x n) (𝟙 _)
@@ -223,9 +228,11 @@ theorem meridian_right (hsu : s * u = 1) {x : ∀ n, tpow B n ⟶ tpow B n} (h0 
     meridian (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (incl.map cup) (incl.map cap) (hh R x n) =
       (θ * (u * s ^ (2 * n) - u) + δ) • hh R x n := by
   have hl := incl_loop (R := R) hδ
-  have h := congrArg (closeLL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap))
-    (yy_sides hsu h0 Tn Tp n)
+  have h := congrArg End.of (yy_sides hsu h0 Tn Tp n)
+  change (s - u) • End.of (yy s u x n) = s • End.of (sideR _ _) - u • End.of (sideL _ _) at h
+  replace h := congrArg (closeLL (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) R (incl.map cup) (incl.map cap)) h
   rw [map_sub, map_smul, map_smul, map_smul] at h
+  replace h := congrArg End.asHom h
   change (s - u) • closeL _ _ (yy s u x n) = s • closeL _ _ (sideR _ _) - u • closeL _ _ (sideL _ _) at h
   have r1 := closeL_sideL_comp (D := HTr R C) (A := ⟨A⟩) (B := ⟨B⟩) (cup := incl.map cup)
     (cap := incl.map cap) (hh R x n) (𝟙 _)

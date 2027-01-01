@@ -2,17 +2,20 @@ import QOU.InformationTheory.ToffoliHadamardUniversality
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
-# Toffoli and Hadamard conjugations move Aharonov's plane to every coordinate plane
+# Toffoli and Hadamard conjugations move one plane to every coordinate plane
 
 The algebra behind the density of the Toffoli–Hadamard group on three wires, over a commutative
-ring with `2 s² = 1`. Aharonov's circuit rotates the plane of `u₃ = |111⟩` and `w₃` and fixes the
+ring with `2 s² = 1`. A variant of Shi's circuit rotates the plane of `u₃ = |111⟩` and `w₃` and fixes the
 orthogonal complement (`four_mul_aharonov`). The generators of rotations in the planes of all pairs
 of basis states follow from that single plane by conjugation with circuits and linear combinations
 (`wedge_ket_mem`). No limit is taken here.
 
-D. Aharonov, *A simple proof that Toffoli and Hadamard are quantum universal*,
-arXiv:quant-ph/0301040.
+Y. Shi, *Both Toffoli and controlled-NOT need little help to do universal quantum computation*,
+arXiv:quant-ph/0205115.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -162,7 +165,7 @@ end
 
 set_option maxHeartbeats 2000000 in
 /-- **From one plane to all.** An additive group of kernels on three wires, closed under scalars and
-under conjugation by Toffoli–Hadamard circuits, that contains Aharonov's plane `u₃ ∧ w₃` contains
+under conjugation by Toffoli–Hadamard circuits, that contains the plane `u₃ ∧ w₃` contains
 the plane of every pair of basis states. Controlled signs isolate the summands of `u₃ ∧ w₃`, and
 Hadamard gates then reach the remaining basis states one bit at a time. -/
 theorem wedge_ket_mem {R : Type*} [CommRing R] {s : R} (hs : 2 * s ^ 2 = 1)
@@ -386,7 +389,7 @@ lemma hadamardAll3_involutive (hs : 2 * s ^ 2 = 1) (Φ : RealQState R 3) :
     | linear_combination Φ (mkBit3 false true true) * h6
     | linear_combination Φ (mkBit3 true true true) * h6
 
-/-- **Aharonov's circuit on every state.** Four times the circuit `W = H^{⊗3} CCZ H^{⊗3} CCZ` is
+/-- **The rotation circuit on every state.** Four times the circuit `W = H^{⊗3} CCZ H^{⊗3} CCZ` is
 four times the identity plus the rotation part in the plane of `u₃` and `w₃`: `W` fixes the
 orthogonal complement of that plane. -/
 theorem four_mul_aharonov (hs : 2 * s ^ 2 = 1) (Φ : RealQState R 3) (x : BitVec 3) :

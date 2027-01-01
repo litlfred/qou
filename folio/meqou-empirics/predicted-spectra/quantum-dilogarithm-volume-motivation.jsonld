@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-quantum-dilogarithm-volume-motivation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quantum-dilogarithm-volume-motivation",
+  "kind": "remark",
+  "title": "Three volumes of a knot: hyperbolic, Hecke weight, and dilogarithm",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume",
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-quantum-dilogarithm-volume",
+  "text": "quantum-dilogarithm-volume-motivation.md",
+  "provenance": "authored"
+}

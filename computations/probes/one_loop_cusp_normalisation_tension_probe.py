@@ -122,6 +122,13 @@ theorem then closed, a bound on what could have closed it, and a lead.
 """
 
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib
 import sys
@@ -395,7 +402,10 @@ def main() -> int:
         source=("delta = c with a c-independent offset reproduces 3/2 at c = 1 "
                 "and demands 2 at c = 2, a gap of 1/2 in the exponent — so the "
                 "dictionary needs a c-dependent step that is not written down"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic 1-loop cusp-normalisation N-power asymptotics; reads no value of q0.",
+    })
     print(f"  witness -> {out.name}")
     return 0 if (p_const and tension) else 1
 

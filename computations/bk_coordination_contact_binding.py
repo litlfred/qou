@@ -25,6 +25,14 @@ EXPLORATORY — scope-limited (a); b_αα a single empirical constant; α-geomet
 nucleus is the standard cluster assignment. No production wiring.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
+from decimal import Decimal
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -46,6 +54,10 @@ except ImportError:
 set_compute_dps()
 q = Q_MP
 M_E = M_E_MEV                       # already an mp.mpf at high precision (codata_constants)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def B_ame(Z, A):
@@ -76,7 +88,7 @@ def part1():
         err = (z - M_need) / M_need
         ok = ok and abs(err) < mp.mpf("0.05")
         rows[K] = dict(M_need=mp.nstr(M_need, 30), z=z, err=mp.nstr(err, 30))
-        print(f"  {K:<5}{float(M_need):>9.3f}{z:>7}{float(err)*100:>7.1f}%")
+        print(f"  {K:<5}{_d(M_need):>9.3f}{z:>7}{_d(err * 100):>7.1f}%")
     print("  Structural reading: z=A−1 is the coordination number (vertex degree) of")
     print("  the fully-coordinated A-body graph K_A, exact and Lean-provable. The claim")
     print("  'single-link multiplier = z' is the BOND-EXTENSIVE hypothesis (conditional).")
@@ -106,8 +118,8 @@ def part2():
     b_O = (B_ame(8, 16) - 4 * B_alpha) / 6
     b_aa = (b_C + b_O) / 2
     print("### PART 2 — α-cluster contact coordination (A>4), FORWARD from fixed b_αα")
-    print(f"  B(⁴He)={float(B_alpha):.3f} MeV;  b_αα fixed from ¹²C/¹⁶O = "
-          f"{float(b_aa):.3f} MeV  (¹²C {float(b_C):.3f}, ¹⁶O {float(b_O):.3f})")
+    print(f"  B(⁴He)={_d(B_alpha):.3f} MeV;  b_αα fixed from ¹²C/¹⁶O = "
+          f"{_d(b_aa):.3f} MeV  (¹²C {_d(b_C):.3f}, ¹⁶O {_d(b_O):.3f})")
     print(f"  B_pred = n_α·B(⁴He) + N_contacts·b_αα   (N_contacts from cluster geometry)")
     print(f"  {'iso':<6}{'nα':>3}{'N':>4}{'geometry':<28}{'B_pred':>9}{'B_AME':>9}{'err':>8}")
     rows = {}
@@ -128,11 +140,11 @@ def part2():
                         B_pred=mp.nstr(B_pred, 30), B_ame=mp.nstr(B_a, 30),
                         err=mp.nstr(err, 30))
         tag = "  (calib)" if nm in ("12C", "16O") else ("  (unbound pair)" if nm == "8Be" else "")
-        print(f"  {nm:<6}{na:>3}{N:>4}{geom:<28}{float(B_pred):>9.2f}"
-              f"{float(B_a):>9.2f}{float(err)*100:>7.2f}%{tag}")
+        print(f"  {nm:<6}{na:>3}{N:>4}{geom:<28}{_d(B_pred):>9.2f}"
+              f"{_d(B_a):>9.2f}{_d(err * 100):>7.2f}%{tag}")
     print(f"\n  Forward predictions on the bound 3+ clusters (²⁰Ne/²⁴Mg/⁴⁰Ca): "
-          f"worst |err| = {float(worst)*100:.2f}%")
-    print(f"  ⁸Be (n_α=2, err {float(err_8be)*100:+.1f}%) is the UNBOUND-PAIR exception:")
+          f"worst |err| = {_d(worst * 100):.2f}%")
+    print(f"  ⁸Be (n_α=2, err {_d(err_8be * 100):+.1f}%) is the UNBOUND-PAIR exception:")
     print(f"    the isolated α–α bond carries ≈0 (⁸Be sits just above 2·⁴He) — the bond")
     print(f"    energy switches on only inside a 3+ cluster (the triple-α gateway).")
     print("  ¹⁶O=tetrahedron(6) and ²⁴Mg=octahedron(12) are exact platonic edge counts;")
@@ -143,7 +155,7 @@ def part2():
 
 
 def main() -> int:
-    print(f"  q₀={float(q):.6f}  m_e={float(M_E):.6f}\n")
+    print(f"  q₀={_d(q):.6f}  m_e={_d(M_E):.6f}\n")
     p1, p1_ok = part1()
     p2, b_aa, p2_worst = part2()
 
@@ -178,9 +190,9 @@ def main() -> int:
             wb.add_assertion(
                 name="alpha_contact_coordination_predicts_binding_under_half_percent",
                 computed=str(int(p2_worst < mp.mpf("0.005"))), expected="1", tolerance=0,
-                source=(f"one b_αα={float(b_aa):.3f} MeV (fixed from ¹²C/¹⁶O) predicts ²⁰Ne/²⁴Mg/⁴⁰Ca "
+                source=(f"one b_αα={_d(b_aa):.3f} MeV (fixed from ¹²C/¹⁶O) predicts ²⁰Ne/²⁴Mg/⁴⁰Ca "
                         f"from standard α-cluster contact geometries; worst |err|="
-                        f"{float(p2_worst)*100:.2f}% (<0.5%). b_αα empirical, geometry standard."))
+                        f"{_d(p2_worst * 100):.2f}% (<0.5%). b_αα empirical, geometry standard."))
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:

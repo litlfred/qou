@@ -52,6 +52,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from named_inputs import NI as _NI  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -62,16 +63,16 @@ M_PI_CHARGED_SIG_STR = "0.00018"
 
 # Strictly isolated empirical comparison-boundary table (NEVER used upstream in any model formula)
 COMPARISON_BOUNDARY: dict[str, str] = {
-    "pdg2024_v_ud": "0.97373",
-    "pdg2024_v_ud_unc": "0.00031",
+    "hardy_towner2020_v_ud": "0.97373",
+    "hardy_towner2020_v_ud_unc": "0.00031",
     "pdg2024_v_us": "0.22431",
     "pdg2024_v_us_unc": "0.00085",
     "pdg2024_v_cb_incl": "0.0422",
     "pdg2024_v_cb_incl_unc": "0.0008",
     "pdg2024_v_ub_incl": "0.00413",
     "pdg2024_v_ub_incl_unc": "0.00026",
-    "hardy_towner2020_ft_s": "3072.27",
-    "hardy_towner2020_ft_unc_s": "0.72",
+    "hardy_towner2020_ft_s": "3072.24",
+    "hardy_towner2020_ft_unc_s": "1.85",
     "pdg2024_tau_n_s": "878.4",
     "pdg2024_tau_n_unc_s": "0.5",
     "pdg2024_lambda_axial": "1.2754",
@@ -81,12 +82,12 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "wilkinson1982_neutron_fC": "1.6887",
     "marciano_sirlin2006_delta_rv": "0.02361",
     "marciano_sirlin2006_delta_rv_unc": "0.00038",
-    "pdg2024_sin2_msbar_mz": "0.23122",
-    "pdg2024_sin2_msbar_mz_unc": "0.00004",
+    "pdg2024_sin2_msbar_mz": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
+    "pdg2024_sin2_msbar_mz_unc": _NI.uncertainty("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_mw_gev": "80.3692",
     "pdg2024_mw_unc_gev": "0.0133",
-    "pdg2024_mz_gev": "91.1876",
-    "pdg2024_mz_unc_gev": "0.0021",
+    "pdg2024_mz_gev": _NI.str("M_Z_GEV_PDG2024"),
+    "pdg2024_mz_unc_gev": _NI.uncertainty("M_Z_GEV_PDG2024"),
     "pdg2024_alpha_em_inv_mz_msbar": "127.951",
     "pdg2024_alpha_s_mz": "0.1180",
     "pdg2024_alpha_s_mz_unc": "0.0009",
@@ -386,7 +387,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── 1. Zero-fit Bring-Schwinger alpha_EM(0; q_0), N_v(q_0), M_W(q_0), M_Z(q_0) ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-B alpha cubic (comparison arm only): alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_form_b = _solve_real_cubic_closed_form(
         (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
@@ -396,7 +397,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     alpha_em_bloch = _solve_real_cubic_closed_form(
         -c3_bloch, -h_hab, -t_em, one, two / t_em
     )
-    a2pi = alpha_em_form_b / (two * pi)
+    # Form C alpha (owner tap "Move them all to Form C", 2026-12-27): the shared solver; the
+    # Bloch-B3 cubic above is the same equation, kept as an independent cross-check.
+    from alpha_em_form_c import alpha_form_c
+    alpha_em = alpha_form_c(q0)
+    if abs(alpha_em - alpha_em_bloch) > mp.mpf(10) ** (-(mp.dps - 10)):
+        raise AssertionError("Form C solver and Bloch-B3 cubic disagree")
+    a2pi = alpha_em / (two * pi)
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
     # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
@@ -416,13 +423,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     c2_w_os = one / (r_zw ** 2)
     s2_w_os = one - c2_w_os
 
-    mw_over_mp_l0 = mp.sqrt(pi * alpha_em_form_b / s2_w_os) * n_v
+    mw_over_mp_l0 = mp.sqrt(pi * alpha_em / s2_w_os) * n_v
     mz_over_mp_l0 = mw_over_mp_l0 * r_zw
     drho_yt1 = three / (mp.mpf(32) * (pi ** 2))
-    dr_weak_1l = (alpha_em_form_b / (four * pi * s2_w_os)) * (
+    dr_weak_1l = (alpha_em / (four * pi * s2_w_os)) * (
         ((seven - four * s2_w_os) / two) * mp.log(c2_w_os) + six
     )
-    dr_vp_l0 = (alpha_em_form_b / (three * pi)) * (
+    dr_vp_l0 = (alpha_em / (three * pi)) * (
         (mp.log((mz_over_mp_l0 * r_pe) ** 2) - five / three)
         + (mp.log((mz_over_mp_l0 * m_p_cal_mev / m_mu_qou_mev) ** 2) - five / three)
         + (mp.mpf(14) / three) * (mp.log(mz_over_mp_l0 ** 2) - five / three)
@@ -499,8 +506,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     v_ud_ag2 = z_ud_num / mp.sqrt(z_ud_num ** 2 + (two * a_num) ** 2)
     v_us_ag2 = (two * a_num) / mp.sqrt(z_ud_num ** 2 + (two * a_num) ** 2)
 
-    v_ud_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_ud"])
-    v_ud_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_ud_unc"])
+    v_ud_pdg = mp.mpf(COMPARISON_BOUNDARY["hardy_towner2020_v_ud"])
+    v_ud_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["hardy_towner2020_v_ud_unc"])
     v_us_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_us"])
     v_us_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_us_unc"])
     v_cb_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_v_cb_incl"])
@@ -625,7 +632,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     def _be_roberts_mev(z_int: int) -> mp.mpf:
         if z_int <= 0:
             return zero
-        return c_tf_roberts * (alpha_em_form_b ** 2) * m_e_mev * (mp.mpf(z_int) ** (seven / three))
+        return c_tf_roberts * (alpha_em ** 2) * m_e_mev * (mp.mpf(z_int) ** (seven / three))
 
     ame_raw = json.loads((_ROOT / "computations" / "data" / "ame2020.json").read_text(encoding="utf-8"))
     ame_entries = ame_raw["entries"] if isinstance(ame_raw, dict) and "entries" in ame_raw else ame_raw
@@ -662,6 +669,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     pdg_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mz_gev"])
     pdg_s2_onshell = one - (pdg_mw / pdg_mz) ** 2
     pdg_s2_msbar = mp.mpf(COMPARISON_BOUNDARY["pdg2024_sin2_msbar_mz"])
+
+    def _pct_vs_pdg_msbar(x: Any) -> str:
+        """Signed relative difference to the PDG 2024 MS-bar value, display only (mpf, no float)."""
+        rel = ((x - pdg_s2_msbar) / pdg_s2_msbar) * 100
+        return ("+" if rel >= 0 else "-") + mp.nstr(abs(rel), 3) + "%"
+
     pdg_s2_msbar_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_sin2_msbar_mz_unc"])
     pdg_inv_aem_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_em_inv_mz_msbar"])
     pdg_alpha_s_mz = mp.mpf(COMPARISON_BOUNDARY["pdg2024_alpha_s_mz"])
@@ -669,7 +682,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     s2_os_rel_pct = ((s2_w_os - pdg_s2_onshell) / pdg_s2_onshell) * hundred
 
     # QOU-derived internal alpha_EM^-1(M_Z(q_0); q_0) (zero empirical M_Z or alpha_EM(M_Z) input!)
-    inv_aem_0_qou = one / alpha_em_form_b
+    inv_aem_0_qou = one / alpha_em
     d_inva_vp_qou = (two / (three * pi)) * (
         mp.log(mz_over_mp_l2 * r_pe)
         + mp.log(mz_over_mp_l2 * m_p_cal_mev / m_mu_qou_mev)
@@ -787,7 +800,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "expected": "0",
             "tolerance": "0.3",
             "passed": abs(v_us_star_rel_pct) < mp.mpf("0.3") and abs(v_ud_star_rel_pct) < mp.mpf("0.1"),
-            "source": "PDG 2024 |V_us| = 0.22431(85) (+0.272%, +0.72 sigma) & |V_ud| = 0.97373(31) (+0.065%)",
+            "source": "PDG 2024 |V_us| = 0.22431(85) (+0.272%, +0.72 sigma) & Hardy & Towner 2020 |V_ud| = 0.97373(31) (+0.065%)",
         },
         {
             "name": "correlated_superallowed_ft_star_within_0p3sigma_hardy_towner2020",
@@ -796,7 +809,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "tolerance": "0.3",
             "passed": abs(ft_star_pull) < mp.mpf("0.3")
             and all(x < zero for x in emitter_shifts_pct),
-            "source": "Hardy & Towner 2020 Ft = 3072.27(72) s (QOU Ft^* = 3072.445 s, +0.0057%, +0.243 sigma)",
+            "source": "Hardy & Towner 2020 Ft = 3072.24(1.85) s (QOU Ft^* = 3072.445 s, +0.0067%, +0.111 sigma)",
         },
         {
             "name": "correlated_tau_n_star_qcg_within_0p5pct_and_identities_85dps_exact",
@@ -831,7 +844,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "m_e_MeV": fmt(m_e_mev, 25),
             "m_p_calibrated_MeV": fmt(m_p_cal_mev, OUT_DPS),
             "m_pi_charged_MeV": M_PI_CHARGED_STR,
-            "alpha_em_inv_0_form_b_85dps": fmt(inv_aem_0_qou, OUT_DPS),
+            "alpha_em_inv_0_form_c_85dps": fmt(inv_aem_0_qou, OUT_DPS),
+            "alpha_em_inv_0_form_b_85dps": fmt(one / alpha_em_form_b, OUT_DPS),
             "alpha_em_inv_0_bloch_b3_85dps": fmt(one / alpha_em_bloch, OUT_DPS),
             "alpha_em_inv_MZ_qou_85dps": fmt(inv_aem_mz_qou, OUT_DPS),
             "N_v_bring_schwinger_85dps": fmt(n_v, OUT_DPS),
@@ -860,8 +874,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "first_row_unitarity_sum": fmt(first_row_sum_3x3, OUT_DPS),
             "max_3x3_orthogonality_defect": fmt(max_unitarity_defect_3x3, 30),
             "so3_det_minus_one_defect": fmt(so3_det_defect, 30),
-            "V_ud_star_rel_pct_vs_pdg2024": fmt(v_ud_star_rel_pct, 25),
-            "V_ud_star_pull_sigma_vs_pdg2024": fmt(v_ud_star_pull, 20),
+            "V_ud_star_rel_pct_vs_hardy_towner2020": fmt(v_ud_star_rel_pct, 25),
+            "V_ud_star_pull_sigma_vs_hardy_towner2020": fmt(v_ud_star_pull, 20),
             "V_us_star_rel_pct_vs_pdg2024": fmt(v_us_star_rel_pct, 25),
             "V_us_star_pull_sigma_vs_pdg2024": fmt(v_us_star_pull, 20),
             "V_cb_star_rel_pct_vs_pdg2024_incl": fmt(v_cb_star_rel_pct, 25),
@@ -925,10 +939,14 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "honest_non_susy_desert_verdict": (
                 "Eliminating external empirical alpha_EM(M_Z) via the exact two-coupling projective "
                 "ratio (3 inv_aU + 3 b_2 L)/(8 inv_aU + (5 b_1 + 3 b_2) L) keeps sin^2 theta_W(M_Z)_MSbar "
-                "strictly separated from on-shell 1 - M_W^2/M_Z^2 = 0.223474 (+0.122% vs PDG on-shell). "
-                "Across Sweedler integer thresholds k = 17..18, Route B brackets PDG MS-bar 0.23122(4) "
-                "between 0.23531 (+1.77%) and 0.22710 (-1.78%) while Route A (T_EW/(2*pi), k=17) gives "
-                "0.23239 (+0.50%), and the Stage-T2 coupling-triangle theorem 115 invA1 - 333 invA2 + "
+                f"strictly separated from on-shell 1 - M_W^2/M_Z^2 = {mp.nstr(s2_w_os, 6)} "
+                f"({'+' if s2_os_rel_pct >= 0 else '-'}{mp.nstr(abs(s2_os_rel_pct), 3)}% vs PDG on-shell). "
+                f"Across Sweedler integer thresholds k = 17..18, Route B brackets PDG MS-bar "
+                f"{COMPARISON_BOUNDARY['pdg2024_sin2_msbar_mz']}(4) "
+                f"between {mp.nstr(s2_route_b_k17, 5)} ({_pct_vs_pdg_msbar(s2_route_b_k17)}) and "
+                f"{mp.nstr(s2_route_b_k18, 5)} ({_pct_vs_pdg_msbar(s2_route_b_k18)}) while Route A "
+                f"(T_EW/(2*pi), k=17) gives {mp.nstr(s2_route_a_tew_k17, 5)} "
+                f"({_pct_vs_pdg_msbar(s2_route_a_tew_k17)}), and the Stage-T2 coupling-triangle theorem 115 invA1 - 333 invA2 + "
                 "218 invA3 = 0 proves that any single-scale 1-loop non-SUSY minimal-SM desert flow in "
                 "this window forces invA3(M_Z) > 13 (alpha_s^1-loop(M_Z) in [0.0663, 0.0761] < 0.1180)."
             ),
@@ -958,7 +976,7 @@ def main() -> int:
     print(f"q0 (proton, 85 dps)          : {data['calibration_and_electroweak_scales']['q0_proton_85dps'][:36]}...")
     print(
         f"3x3 Skew-Cayley |V_ud^*|     : {ckm['V_ud_star_85dps'][:11]} "
-        f"(+{ckm['V_ud_star_rel_pct_vs_pdg2024'][:6]}%, +{ckm['V_ud_star_pull_sigma_vs_pdg2024'][:5]} sigma)"
+        f"(+{ckm['V_ud_star_rel_pct_vs_hardy_towner2020'][:6]}%, +{ckm['V_ud_star_pull_sigma_vs_hardy_towner2020'][:5]} sigma)"
     )
     print(
         f"3x3 Skew-Cayley |V_us^*|     : {ckm['V_us_star_85dps'][:11]} "
@@ -1003,7 +1021,7 @@ def main() -> int:
             "literature Wilkinson 1982 f_C (measured Delta m_np, row F25 External input; tier-1 remedy #18): "
             "full 3x3 rational skew-Cayley CKM unitarity (|V_ud^*| = 0.974365 [+0.065%], "
             "|V_us^*| = 0.224920 [+0.272%, +0.72 sigma], |V_cb^*| = 0.042660 [+1.09%], "
-            "|V_ub^*| = 0.004862), correlated superallowed Ft^* = 3072.445 s (+0.0057%, +0.24 sigma) "
+            "|V_ub^*| = 0.004862), correlated superallowed Ft^* = 3072.445 s (+0.0067%, +0.11 sigma) "
             "and free-neutron tau_n^* = 882.65 s (+0.48% q-CG), and self-contained two-coupling "
             "projective Georgi-Quinn-Weinberg running (Route A & Route B, zero external alpha_EM(M_Z), "
             "strictly separating on-shell 0.22347 from MS-bar sin^2 theta_W(M_Z))."
@@ -1036,7 +1054,7 @@ def main() -> int:
                     "V_ub": {"value": "0.00382", "uncertainty": "0.00020", "unit": "dimensionless", "citation": "PDG 2024 / HFLAV 2024"},
                     "Ft_superallowed_s": {"value": "3072.24", "uncertainty": "1.85", "unit": "s", "citation": "Hardy & Towner (2020) PRC 102, 045501"},
                     "tau_neutron_s": {"value": "878.4", "uncertainty": "0.5", "unit": "s", "citation": "PDG 2024"},
-                    "sin2_thetaW_MSbar_MZ": {"value": "0.23122", "uncertainty": "0.00004", "unit": "dimensionless", "citation": "PDG 2024 / LEP-SLD"},
+                    "sin2_thetaW_MSbar_MZ": {"value": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"), "uncertainty": _NI.uncertainty("SIN2_THETA_W_MSBAR_PDG2024"), "unit": "dimensionless", "citation": "PDG 2024 electroweak review (named input SIN2_THETA_W_MSBAR_PDG2024)"},
                 },
             },
         )

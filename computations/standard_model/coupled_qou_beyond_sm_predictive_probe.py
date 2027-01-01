@@ -18,6 +18,9 @@ STRICT CALIBRATION & ANTI-FIT PROTOCOL (`NO FITTING, EXCEPT CAL-1/2/3`, `selecte
   live strictly at `COMPARISON_BOUNDARY` for post-prediction residual evaluation.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import os
@@ -75,7 +78,7 @@ from shared_alpha_octupole_and_gm_spin_qbeta_probe import (  # noqa: E402
 )
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -110,7 +113,7 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_sin2_tw_mz_msbar_unc": "0.00004",
     "pdg2024_mw_gev": "80.3692",
     "pdg2024_mw_unc_gev": "0.0133",
-    "pdg2024_mz_gev": "91.1876",
+    "pdg2024_mz_gev": _NI.str("M_Z_GEV_PDG2024"),
     "pdg2024_mt_pole_gev": "172.57",
     "pdg2024_mt_pole_unc_gev": "0.29",
     "pdg2024_mb_msbar_gev": "4.183",
@@ -118,7 +121,7 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_mc_msbar_gev": "1.2730",
     "pdg2024_mc_msbar_unc_gev": "0.0046",
     "pdg2024_ms_2gev_mev": "93.5",
-    "pdg2024_ms_2gev_unc_mev": "3.4",
+    "pdg2024_ms_2gev_unc_mev": "0.8",
     "pdg2024_md_2gev_mev": "4.70",
     "pdg2024_md_2gev_unc_mev": "0.07",
     "nufit60_dm31_sq_no_ev2": "0.002513",
@@ -782,7 +785,7 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
     e_hartree_mev = m_e_codata * (alpha_q ** 2)
     e_hartree_ev = e_hartree_mev * million

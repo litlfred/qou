@@ -229,7 +229,8 @@ theorem exists_zip : ∃ F G : ℝ × ℝ × ℝ → ℝ × ℝ,
           (c3.add ((continuous_const.sub c2).div_const 2)).continuousOn
         rintro ⟨δ, x, s⟩ ⟨⟨⟨⟨h1, h2⟩, h3, h4, h5⟩, h6⟩, h7⟩
         dsimp only at h1 h2 h3 h4 h5 h6 h7
-        exact (pm h1 fun h => by linarith [h5 h, h4.1]).ne'
+        simp only [Set.mem_setOf_eq] at h6 h7
+        exact (pm (s := s + 1 - x) h1 fun h => by linarith [h5 h, h4.1]).ne'
       · exact ContinuousOn.congr (f := F₂) (c2.prodMk ((continuous_const.add c3).div_const 2)).continuousOn
           fun y hy => hF₂ hy.1.1.1.2 hy.1.2 hy.1.1.2.2.1.2 hy.2
     · refine ContinuousOn.congr (f := F₃) ?_ fun y hy => hF₃ hy.2
@@ -262,6 +263,7 @@ theorem exists_zip : ∃ F G : ℝ × ℝ × ℝ → ℝ × ℝ,
           (c2.prodMk ((continuous_const.mul c3).sub continuous_const)).continuousOn ?_
         rintro ⟨δ, x, s⟩ ⟨⟨⟨h1, h2, h3, h4⟩, h5⟩, h6⟩
         dsimp only [mem_setOf_eq] at h1 h2 h3 h4 h5 h6
+        try simp only [Set.mem_setOf_eq] at h1 h2 h3 h4 h5 h6
         exact hG₂ h1.2 h2.1 (by linarith) h6
     · refine ContinuousOn.congr (f := G₃) ?_ fun y hy =>
         hG₃ hy.1.1.1 hy.1.2.2.1.1 hy.1.2.2.1.2 hy.1.1.2 (hpos y hy.1) hy.2

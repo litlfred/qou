@@ -68,6 +68,25 @@ jobs:
         with:
           fetch-depth: 0  # need full history to push orphan branches
 
+      # Run 52187016723: the qou job got a runner shutdown signal at module
+      # 5543/5629 after 2h15 with no Lean error; the hosted runner most likely
+      # ran out of disk or memory. Free the preinstalled SDKs we never use,
+      # and log disk and memory so the next failure says which it was.
+      - name: Free runner disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / ; free -h
+
+      # Run 52208093316 had 60 GB of disk free and still got a shutdown
+      # signal at module 5623 of 5689: the 15 GB runner ran out of memory on
+      # the last, largest QOU modules. Swap lets those finish slowly instead.
+      - name: Add swap
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /mnt/swapfile && sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -h
+
       - name: Install elan + Lean toolchain
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -89,6 +108,35 @@ jobs:
           lake_cache_write_branch "${{ matrix.package }}-$slug" >> "$GITHUB_OUTPUT"
           echo "$EOF" >> "$GITHUB_OUTPUT"
 
+      # lake-cache.sh lives in the folio-assistant-sci platform layer, which
+      # a plain checkout of this repo does not contain. Mount the light
+      # platform (public layers at the SHAs pinned in .folio-assistant-pin)
+      # BEFORE building so both incremental partial-cache restore and the
+      # push step below can call lake-cache.sh.
+      - uses: oven-sh/setup-bun@v2
+      - name: Mount platform layers (for lake-cache.sh)
+        run: bash scripts/mount-platform-lite.sh
+
+      - name: Restore existing partial cache (incremental resume)
+        env:
+          BRANCH: ${{ steps.slug.outputs.orphan-branch }}
+          LAKE_ROOT: ${{ matrix.lake-root }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          SVC=""
+          for c in scripts/lake-cache.sh folio-assistant-sci/scripts/lake-cache.sh folio-assistant/folio-assistant-sci/scripts/lake-cache.sh cat-harness-tools/scripts/lake-cache.sh folio-assistant/cat-harness-tools/scripts/lake-cache.sh; do
+            [ -f "$c" ] && { SVC="$c"; break; }
+          done
+          if [ -z "$SVC" ]; then
+            echo "::warning::lake-cache.sh not found; skipping incremental restore"
+            exit 0
+          fi
+          bash "$SVC" restore \
+            --lake-root "$LAKE_ROOT" \
+            --package "$PACKAGE" \
+            --branch "$BRANCH" \
+            || echo "::notice::No existing partial cache on $BRANCH (fresh build)"
+
       - name: Build the package (populates .lake/)
         working-directory: ${{ matrix.lake-root }}
         run: |
@@ -96,7 +144,15 @@ jobs:
             lake exe cache get
             lake build  # warms .lake/build/lib for the workspace root
           else
-            lake build
+            # Fetch Mathlib's prebuilt oleans first. Without this, run
+            # 52208093316 built 3876 of its 5382 modules from Mathlib source,
+            # and the qou job never finished inside GitHub's 6 h limit.
+            lake exe cache get || echo "::warning::lake exe cache get failed; building dependencies from source"
+            # A failed or capped build still seeds what it built (Lake traces
+            # each finished module); the last step then fails the job, so a
+            # partial seed is never silent. The cap leaves time for the seed
+            # step: a runner died at 3 h 40 min in run 52343434101.
+            timeout 200m lake build || { echo "::warning::lake build failed or hit the time cap; seeding the modules it built"; touch "$RUNNER_TEMP/partial-build"; }
           fi
 
       - name: Push .lake/ to orphan branch
@@ -119,17 +175,35 @@ jobs:
           # own-package oleans — the defect currently live on
           # lake-cache/qou-v4-24-0 (7268 oleans, all dependencies). That
           # guard is the point of routing through the script.
+          #
+          # When `lake build` SUCCEEDED completely (no partial-build flag),
+          # pass `--force` so legitimate own-olean shrinkage (e.g. moving
+          # shared UGB modules into MathlibContrib) updates the cache instead
+          # of tripping the monotonic count guard; partial builds keep the
+          # strict non-force guard.
           SVC=""
-          for c in scripts/lake-cache.sh cat-harness-tools/scripts/lake-cache.sh folio-assistant/cat-harness-tools/scripts/lake-cache.sh; do
+          for c in scripts/lake-cache.sh folio-assistant-sci/scripts/lake-cache.sh folio-assistant/folio-assistant-sci/scripts/lake-cache.sh cat-harness-tools/scripts/lake-cache.sh folio-assistant/cat-harness-tools/scripts/lake-cache.sh; do
             [ -f "$c" ] && { SVC="$c"; break; }
           done
           [ -z "$SVC" ] && { echo "::error::lake-cache.sh not found"; exit 1; }
 
-          bash "$SVC" seed \
-            --lake-root "$LAKE_ROOT" \
-            --package "$PACKAGE" \
-            --branch "$BRANCH" \
+          SEED_ARGS=(
+            --lake-root "$LAKE_ROOT"
+            --package "$PACKAGE"
+            --branch "$BRANCH"
             --push
+          )
+          if [ ! -f "$RUNNER_TEMP/partial-build" ]; then
+            SEED_ARGS+=(--force)
+          fi
+
+          bash "$SVC" seed "${SEED_ARGS[@]}"
+
+      - name: Fail if the build was partial
+        run: |
+          if [ -f "$RUNNER_TEMP/partial-build" ]; then
+            echo "::error::lake build failed; a partial cache was seeded"; exit 1
+          fi
 
   cleanup:
     name: Report prune candidates (keep 2 per package) - never deletes

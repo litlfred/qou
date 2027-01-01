@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/primitive-braid-rep-conductor-seven-proof",
+    "path": "folio/meqou-standard-model/eightfold-way/primitive-braid-rep-conductor-seven-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "00a2f824dbe9",
+          "ts": "3b327303c611"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
+        "evidence": "Read 2026-12-27. The proof page follows the Lean modules of MathlibExt.BraidThreeDimThree: NormalForm (reflection, two parameters), FiniteImage and ReflectionOrbit (finite orbit, integrality, invariant Hermitian form), CellCertificate/CubicCells/IntegerPair (product inequality, exceptional L), ConductorSeven (monomial, self-dual, seventh power), Witness and OverComplex (example, Schur over C). Statement = conductor_seven_complete: k of characteristic zero, absolutely irreducible, finite modulo scalars, primitive, not projectively self-dual; a^n scalar iff 7 | n; existence over C. Example matrices are cyc*refl and refl*cyc with s=theta, u=1-theta; braid relation and seventh power checked numerically. Scope note (monomial conductor 14, A5 twist) is outside the lean.ref and unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "d1144622b99b",
+          "ts": "3b327303c611"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "89493017e6d5ea23ab054ff4e7f82691281e3e26",
+        "evidence": "Read again 2026-12-27 after the second reading (bean qou-cnd7). Changed: the reason for the product inequality now gives both bounds of CellCertificate (D^2 P <= 4 g^2 r^6 and <= 16/27 g^3 r^3, g = 2(2-r)^2(1+r)); 'at every place'; the reason why the form of the example is skew-symmetric when <e,e> = 0 (Witness: x11 = 0 gives theta(b01+b10) = 0). Statement = conductor_seven_complete, unchanged."
+      }
+    ]
+  }
+}

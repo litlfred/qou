@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:26:10.774047+00:00",
-  "commitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T15:39:38.626982+00:00",
+  "commitSha": "376ed9541cfc967834824ff3267dce2b23f6427e",
   "assertions": [
     {
       "name": "exact_reflection_holds_for_every_k",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 3,
   "computation": "kashaev-reflection",
   "scriptFile": "kashaev_reflection_probe.py",
-  "scriptHash": "ea73b473e09c",
-  "scriptCommitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
+  "scriptHash": "a519c713aa3d",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -426,5 +429,7 @@
       "measured_not_proved": "the -(pi/12N) cot term. It is standard Euler-Maclaurin, but proving it needs the singular j = 0 endpoint handled — that is where the -(1/2) log N and the additive constant come from, and it needs Stirling, not Euler-Maclaurin",
       "why_the_reflection_does_not_reach_it": "it pairs k with N-1-k, and both endpoints sit outside that pairing"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure Kashaev exact reflection L_k + L_{N-1-k} = log N and trapezoid remainder; never reads q0"
 }

@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mueger2003",
+  "type": "article-journal",
+  "title": "From subfactors to categories and topology I. Frobenius algebras in and Morita equivalence of tensor categories",
+  "author": [
+    {
+      "family": "Mueger",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "volume": "180",
+  "page": "81-157",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://doi.org/10.1016/S0022-4049(02)00247-5",
+  "note": "arXiv:math/0111204 [math.CT]. ACCESS: arXiv PDF opened 2026-12-28 (Lemma 3.4 read); light ingest, citation only, nothing placed in library/.",
+  "DOI": "10.1016/S0022-4049(02)00247-5",
+  "issue": "1-2",
+  "publisher": "Elsevier"
+}

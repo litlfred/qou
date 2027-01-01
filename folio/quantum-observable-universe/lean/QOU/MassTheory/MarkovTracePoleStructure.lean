@@ -40,7 +40,7 @@ a field with `q²` not a root of unity it is the Ocneanu-weighted seminormal tra
   `prf:gb-residue-spectral-sum`).
 * **Mass, as a hypothesis.**  `CategoricalMassMarkovIdentity` packages the mass identity of
   `prop:categorical-mass-markov` for the trace over `L`; from it and the base change
-  `mass_eq_abs_partialFraction` derives claim 2 of `prop:gb-residue-spectral-sum`.
+  `mass_eq_partialFraction` derives claim 2 of `prop:gb-residue-spectral-sum`.
 
 Headlines: `full_pole_structure_mass_trace`, `gb_residue_spectral_sum_decomposition`,
 `habiro_residue_sum_equivalence`, `knot_indexed_convolution_grid_depth_zero`.
@@ -469,8 +469,8 @@ theorem partialFraction_int (N : ℤ[X]) (e m : ℕ) :
     rwa [degree_X_pow] at this
   · have := degree_modByMonic_lt (N * a) hC
     rwa [hCdeg] at this
-  · have h1 := modByMonic_add_div (N * a) hC
-    have h2 := modByMonic_add_div (N * b) hXe
+  · have h1 := modByMonic_add_div (N * a) ((X ^ 4 + 1) ^ m)
+    have h2 := modByMonic_add_div (N * b) (X ^ e)
     linear_combination (-N) * hab - (X ^ e) * h1 - ((X ^ 4 + 1) ^ m) * h2
 
 /-- **Item 1 of the residue decomposition.**  With `u` and `u⁴+1` units (inverses `ui`, `w`),
@@ -620,7 +620,7 @@ theorem habiro_expansion_from : ∀ (d s : ℕ) (N : ℤ[X]), N.natDegree ≤ d 
       simpa [hD] using h
     have hDdeg : D.natDegree = s + 1 := by
       rw [hD, show (1 : ℤ[X]) = C 1 by simp, natDegree_X_pow_sub_C]
-    have hsplit := modByMonic_add_div N hDm
+    have hsplit := modByMonic_add_div N D
     have hD1 : D ≠ 1 := by intro h1; rw [h1] at hDdeg; simp at hDdeg
     have hr : (N %ₘ D).natDegree ≤ s := by
       by_cases h0 : N %ₘ D = 0
@@ -673,7 +673,7 @@ theorem habiro_expansion (N : ℤ[X]) :
 /-! ## The Habiro ring -/
 
 /-- The ideal `((q;q)_k)` of `ℤ[q]`. -/
-def pochIdeal (k : ℕ) : Ideal ℤ[X] := Ideal.span {poch k}
+noncomputable def pochIdeal (k : ℕ) : Ideal ℤ[X] := Ideal.span {poch k}
 
 theorem poch_succ (k : ℕ) : poch (k + 1) = poch k * (1 - X ^ (k + 1)) := by
   simp only [poch, pochFrom, Finset.prod_range_succ, zero_add]
@@ -684,7 +684,7 @@ theorem pochIdeal_succ_le (k : ℕ) : pochIdeal (k + 1) ≤ pochIdeal k := by
 
 /-- **The Habiro ring** `Ẑ[q] = lim_k ℤ[q]/((q;q)_k)`, as the compatible families in
 `∏_k ℤ[q]/((q;q)_k)`. -/
-def habiroRing : Subring ((k : ℕ) → ℤ[X] ⧸ pochIdeal k) where
+noncomputable def habiroRing : Subring ((k : ℕ) → ℤ[X] ⧸ pochIdeal k) where
   carrier := {f | ∀ k, Ideal.Quotient.factor (pochIdeal_succ_le k) (f (k + 1)) = f k}
   mul_mem' {a b} ha hb k := by simp [map_mul, ha k, hb k]
   one_mem' k := by simp
@@ -693,12 +693,12 @@ def habiroRing : Subring ((k : ℕ) → ℤ[X] ⧸ pochIdeal k) where
   neg_mem' {a} ha k := by simp [map_neg, ha k]
 
 /-- The Habiro ring as a type. -/
-abbrev Habiro := habiroRing
+noncomputable abbrev Habiro := habiroRing
 
 /-- `ℤ[q] → Ẑ[q]`. -/
 noncomputable def toHabiro : ℤ[X] →+* Habiro :=
   (Pi.ringHom fun k => Ideal.Quotient.mk (pochIdeal k)).codRestrict habiroRing
-    (fun p k => by simp [Ideal.Quotient.factor_mk])
+    (fun p k => Ideal.Quotient.factor_mk (pochIdeal_succ_le k) p)
 
 theorem toHabiro_apply (p : ℤ[X]) (k : ℕ) :
     (toHabiro p : (k : ℕ) → ℤ[X] ⧸ pochIdeal k) k = Ideal.Quotient.mk _ p := rfl
@@ -761,7 +761,7 @@ theorem isUnit_toHabiro_X : IsUnit (toHabiro X) := by
       _ = (Ideal.Quotient.mk (pochIdeal k) X * Ideal.Quotient.mk (pochIdeal k) (h (k + 1)))
           * Ideal.Quotient.mk (pochIdeal k) (h k) := by ring
       _ = _ := by rw [h1', one_mul]⟩
-  refine isUnit_of_mul_eq_one _ inv ?_
+  refine IsUnit.of_mul_eq_one inv ?_
   apply Subtype.ext
   funext k
   exact hlev k
@@ -982,32 +982,31 @@ single-level categorical mass), `intA` (the descended trace `∫_A ρ(β_𝒦)`)
 trace `tr_M(T_w)` computed in the Hecke algebra over the ring `L` of the mass, e.g.
 `H_n(ℝ, q₀)`):
 
-* `mass_eq_abs` is the definition of the single-level mass, `𝔪 = |∫_A ρ(β_𝒦)|`;
+* `mass_eq` is the definition of the single-level mass, `𝔪 = ∫_A ρ(β_𝒦)`;
 * `quotTrace_eq` is the descent in the same proposition: `∫_A` is the Markov trace over `L`
   descended to the quotient by its radical, so `∫_A ρ(β_𝒦) = tr_M(T_w)` over `L`.
 
 This is a hypothesis taken by `gb_residue_spectral_sum_decomposition`, not an axiom: neither
 identity is proved in this file (relating `ρ(β)` on the braid-group carrier to the Hecke carrier
 is open, see `prop:categorical-mass-markov`).  The passage from the trace over `L` to the generic
-trace is not assumed: it is `markovTrace_baseChange`.  Only `|·|` is used, so `L` is a commutative
-ring carrying a lattice (no order compatibility is needed). -/
-structure CategoricalMassMarkovIdentity {L : Type*} [CommRing L] [Lattice L]
+trace is not assumed: it is `markovTrace_baseChange`.  `L` is any commutative ring. -/
+structure CategoricalMassMarkovIdentity {L : Type*} [CommRing L]
     (𝔪 intA trL : L) : Prop where
-  /-- `prop:categorical-mass-markov`: `𝔪 = |∫_A ρ(β_𝒦)|`. -/
-  mass_eq_abs : 𝔪 = |intA|
+  /-- `prop:categorical-mass-markov`: `𝔪 = ∫_A ρ(β_𝒦)`. -/
+  mass_eq : 𝔪 = intA
   /-- `prop:categorical-mass-markov`, descent: `∫_A ρ(β_𝒦) = tr_M(T_w)` over `L`. -/
   quotTrace_eq : intA = trL
 
 /-- **Step 1 and claim 2, from the mass identity.**  Let `φ : K →+* L` be a ring homomorphism into
-a commutative ring carrying a lattice (for `L = ℝ`, `φ(u) = u₀ > 0`), and `U` the Markov trace over
+a commutative ring (for `L = ℝ`, `φ(u) = u₀ > 0`), and `U` the Markov trace over
 `L` at `(φ q, φ qi, φ z)`.  Under `CategoricalMassMarkovIdentity` for the trace `U` of
 `baseMap φ x`:
 * (Step 1) the trace over `L` is the generic trace evaluated, `tr_L(baseMap φ x) = φ(tr(x))`
-  (proved, `markovTrace_baseChange`), so `𝔪 = |φ(tr(x))|`;
+  (proved, `markovTrace_baseChange`), so `𝔪 = φ(tr(x))`;
 * (claim 2) for every decomposition `tr(x) = P(u) + A(u)·u^{-e} + B(u)·w^m` of claim 1,
-  `𝔪 = |P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m|`; the cyclotomic term lies in `L`, with
+  `𝔪 = P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m`; the cyclotomic term lies in `L`, with
   `B ∈ ℤ[u]`. -/
-theorem mass_eq_abs_partialFraction {L : Type*} [CommRing L] [Lattice L] (φ : K →+* L)
+theorem mass_eq_partialFraction {L : Type*} [CommRing L] (φ : K →+* L)
     {u ui w : K} (T : MarkovTraceFamily K (u ^ 2) (ui ^ 2) z)
     (U : MarkovTraceFamily L (φ (u ^ 2)) (φ (ui ^ 2)) (φ z)) (m : ℕ)
     {x : Hecke K (u ^ 2) (ui ^ 2) m}
@@ -1015,11 +1014,11 @@ theorem mass_eq_abs_partialFraction {L : Type*} [CommRing L] [Lattice L] (φ : K
     {𝔪 intA : L}
     (hmass : CategoricalMassMarkovIdentity 𝔪 intA (U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x))) :
     U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x) = φ (T.tr m x) ∧
-    𝔪 = |φ (T.tr m x)| ∧
+    𝔪 = φ (T.tr m x) ∧
     ∀ (e : ℕ) (P A B : ℤ[X]), T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m →
-      𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m| := by
+      𝔪 = aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m := by
   have hbc := (markovTrace_baseChange φ T U m hx).symm
-  have hstep1 : 𝔪 = |φ (T.tr m x)| := by rw [hmass.mass_eq_abs, hmass.quotTrace_eq, hbc]
+  have hstep1 : 𝔪 = φ (T.tr m x) := by rw [hmass.mass_eq, hmass.quotTrace_eq, hbc]
   refine ⟨hbc, hstep1, fun e P A B htr => ?_⟩
   have hφ : ∀ p : ℤ[X], φ (aeval u p) = aeval (φ u) p := fun p =>
     (Polynomial.aeval_algHom_apply φ.toIntAlgHom u p).symm
@@ -1040,9 +1039,9 @@ has order at most `m`.
 
 Claim 2 (the fourth conjunct) takes only the mass identity of `prop:categorical-mass-markov` as the
 hypothesis `CategoricalMassMarkovIdentity`, for the Markov trace `U` over a commutative ring `L`
-carrying a lattice and a ring homomorphism `φ : K →+* L`.  Step 1 (the trace over `L` is the
-generic trace evaluated along `φ`) is proved (`markovTrace_baseChange`); then `𝔪 = |φ(tr(x))|`
-and, for every decomposition of claim 1, `𝔪 = |P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m|`.
+and a ring homomorphism `φ : K →+* L`.  Step 1 (the trace over `L` is the
+generic trace evaluated along `φ`) is proved (`markovTrace_baseChange`); then `𝔪 = φ(tr(x))`
+and, for every decomposition of claim 1, `𝔪 = P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m`.
 The last two conjuncts are claim 3: for `n = 2` the denominator is `u⁴ + 1 = (u - ζ) · g` with
 `g(ζ) ≠ 0` at each primitive eighth root `ζ`, so every cyclotomic pole is simple; and
 `tr(σ₁) = u² - u²/(u⁴+1)`. -/
@@ -1061,13 +1060,13 @@ theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
         (∀ μ : L, ¬ IsPrimitiveRoot μ 8 → (((X : L[X]) ^ 4 + 1) ^ m).eval μ ≠ 0) ∧
         (∀ ζ : L, IsPrimitiveRoot ζ 8 →
           ∃ g : L[X], ((X : L[X]) ^ 4 + 1) ^ m = (X - C ζ) ^ m * g ∧ g.eval ζ ≠ 0)) ∧
-    (∀ (L : Type) [CommRing L] [Lattice L] (φ : K →+* L)
+    (∀ (L : Type) [CommRing L] (φ : K →+* L)
       (U : MarkovTraceFamily L (φ (u ^ 2)) (φ (ui ^ 2)) (φ z)) (𝔪 intA : L),
       CategoricalMassMarkovIdentity 𝔪 intA (U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x)) →
       U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x) = φ (T.tr m x) ∧
-      𝔪 = |φ (T.tr m x)| ∧
+      𝔪 = φ (T.tr m x) ∧
       ∀ (e : ℕ) (P A B : ℤ[X]), T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m →
-        𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m|) ∧
+        𝔪 = aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m) ∧
     (∀ (L : Type) [CommRing L] [IsDomain L], (2 : L) ≠ 0 → ∀ ζ : L, IsPrimitiveRoot ζ 8 →
       ∃ g : L[X], (X : L[X]) ^ 4 + 1 = (X - C ζ) * g ∧ g.eval ζ ≠ 0) ∧
     T.tr 1 (σ K (u ^ 2) (ui ^ 2) 1 (Fin.last 0)) = u ^ 2 - u ^ 2 * w :=
@@ -1077,7 +1076,7 @@ theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
         fun _ hζ => card_roots_X_pow_four_add_one h2 hζ,
         fun _ hμ => eval_cyc_pow_ne_zero h2 m hμ,
         fun _ hζ => cyc_pow_factor_at_root h2 m hζ⟩⟩,
-    fun _ _ _ φ U _ _ hmass => mass_eq_abs_partialFraction φ T U m hx hmass,
+    fun _ _ φ U _ _ hmass => mass_eq_partialFraction φ T U m hx hmass,
     fun _ _ _ h2 _ hζ => by simpa using cyc_pow_factor_at_root h2 1 hζ,
     markovTrace_σ_two hw T hz⟩
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerTheoremOneFour/IntegrandDecay/NormProdLe.lean",
+  "verdicts": {
+    "norm_prod_le": {
+      "hash": "47902a1e1dee",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `norm_prod_le` (Mathlib/Analysis/Normed/Group/Basic.lean:1178); the statements differ: local `theorem norm_prod_le {f g : ι → ℂ} (h : ∀ i, ‖f i‖ ≤ 2 ∧ ‖g i‖ ≤ 2) : ‖∏ i, f i * g i‖ ≤ 4 ^ Fintype.card ι`. Borrowed name, no reuse. Re-read 2026-12-29 after the v4.35 port changed the proof: the statement is unchanged."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

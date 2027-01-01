@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/cor-gauge-coupling-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:gauge-coupling-uniqueness",
+  "kind": "corollary",
+  "title": "Uniqueness of the scalar gauge coupling on $A \\otimes A$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
+    "papers/meqou-geometry-and-mass/blocks/rem-two-strand-singlet-unit-trace"
+  ],
+  "tags": [
+    "uniqueness",
+    "gauge-coupling",
+    "singlet",
+    "central-idempotent",
+    "no-other-alpha"
+  ],
+  "leanRef": "qou:QOU.Archimedean.gauge_coupling_uniqueness",
+  "text": "gauge-coupling-uniqueness.md",
+  "leanSource": "gauge-coupling-uniqueness.lean",
+  "provenance": "authored"
+}

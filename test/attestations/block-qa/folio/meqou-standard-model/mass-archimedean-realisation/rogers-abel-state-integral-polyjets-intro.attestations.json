@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/rogers-abel-state-integral-polyjets-intro",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/rogers-abel-state-integral-polyjets-intro"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7d7eb970dd41",
+          "ts": "15999116b219"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a25bb124a1ae67275b864d388f2016ae2416123a",
+        "evidence": "Lean QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum compiled with standard axioms (propext, Classical.choice, Quot.sound); page items 1-3 match its conjuncts."
+      },
+      {
+        "field_hash": {
+          "md": "07ec70ed0b31",
+          "ts": "15999116b219"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6dd7d67443f6",
+          "ts": "15999116b219"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      }
+    ]
+  }
+}

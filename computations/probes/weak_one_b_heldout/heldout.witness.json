@@ -1,9 +1,10 @@
 {
+ "scriptFile": "heldout_probe.py",
  "bV": "1.1246386",
  "P1": {
   "5/3": {
    "tau_fixed": "899.16851",
-   "tau_bdep": "899.17408",
+   "tau_bdep": "899.17409",
    "rel_shift": "6.202e-6",
    "dR_bV": "0.023139794",
    "dRC_bV": "0.00306832",
@@ -101,9 +102,16 @@
   }
  },
  "sanity_dRC_q0_vs_witness": {
-  "5/3": "-1.41e-73",
+  "5/3": "-1.06e-73",
   "sharedG": "-2.12e-73"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2026-12-30T02:30:40.435725+00:00",
+ "scriptHash": "a88210e48154",
+ "commitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+ "scriptCommitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

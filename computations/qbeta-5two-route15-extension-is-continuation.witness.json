@@ -228,5 +228,15 @@
     "what_is_still_owed": "those two Li_2 identities, if the Lean object is to be called the dilogarithm. Until then `extend` is a piecewise function that provably satisfies the ladder's hypotheses -- which is what the ladder needs, and less than what the name suggests.",
     "not_a_proof": "this is numerical confirmation of a paper derivation. It is run at generic points so that a coincidence cannot pass, which is the most a probe can do.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route15_extension_is_continuation_probe.py",
+  "scriptHash": "e2fc8d2af741",
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:29:26.229758+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

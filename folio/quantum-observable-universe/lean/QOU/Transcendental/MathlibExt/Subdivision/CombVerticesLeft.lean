@@ -20,6 +20,6 @@ theorem comb_vertices_left (j : Fin (m + 1)) (v : Fin (m + 1) → simplex.{u} n)
     comb (vertices m j) v = v j := by
   refine hom_ext_coord fun i => ?_
   rw [comb_apply]
-  simp [vertices, Pi.single_apply]
+  simp [vertices, ofCoords_apply, Pi.single_apply]
 
 end TopCat

@@ -8,6 +8,9 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `O_q(SU(2))` is the Tannaka coend of the fundamental representation
 

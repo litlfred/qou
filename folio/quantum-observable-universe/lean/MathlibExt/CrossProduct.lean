@@ -1,6 +1,9 @@
 import MathlibExt.ChainTensorSymm
 import MathlibExt.KunnethUnit
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The cross product in the homology of simplicial sets
 
@@ -78,7 +81,7 @@ variable (k : Type u) [CommRing k]
 
 /-- The exchange of the two factors. -/
 def exch (K L : SSet.{u}) : K ⊗ L ⟶ L ⊗ K where
-  app _ x := (x.2, x.1)
+  app _ := TypeCat.ofHom fun x => (x.2, x.1)
   naturality _ _ _ := rfl
 
 theorem exch_naturality {K K' L L' : SSet.{u}} (f : K ⟶ K') (g : L ⟶ L') :
@@ -147,7 +150,7 @@ theorem homologyMap_awSwap (X : SSet.{u} × SSet.{u}) (n : ℕ) :
 
 /-- The associativity of the product. -/
 def prodAssoc (K L M : SSet.{u}) : (K ⊗ L) ⊗ M ⟶ K ⊗ (L ⊗ M) where
-  app _ x := (x.1.1, (x.1.2, x.2))
+  app _ := TypeCat.ofHom fun x => (x.1.1, (x.1.2, x.2))
   naturality _ _ _ := rfl
 
 /-- The triple tensor product of chains. -/

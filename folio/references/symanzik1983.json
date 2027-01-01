@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "symanzik1983",
+  "title": "Continuum limit and improved action in lattice theories: (I). Principles and φ⁴ theory",
+  "author": [
+    {
+      "family": "Symanzik",
+      "given": "K."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "volume": "226",
+  "issue": "1",
+  "page": "187-204",
+  "DOI": "10.1016/0550-3213(83)90468-6",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1016/0550-3213(83)90468-6",
+  "container-title": "Nuclear Physics B",
+  "note": "verified 2026-12-27 on the Scilit record (title, author, volume, issue, pages 187-204, 1 Sep 1983, DOI). Part (II), O(N) sigma model, is the next paper, pp. 205-227."
+}

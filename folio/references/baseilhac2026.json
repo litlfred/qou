@@ -11,17 +11,25 @@
     "arxiv": "2604.16077v1"
   },
   "type": "article",
-  "title": "VOLUME CONJECTURE AND QUANTUM HYPERBOLIC INVARIANTS: THE FIGURE EIGHT KNOT COMPLEMENT",
+  "title": "Volume conjecture and quantum hyperbolic invariants: the figure eight knot complement",
   "author": [
     {
-      "family": "BASEILHAC",
-      "given": "STÉPHANE"
+      "family": "Baseilhac",
+      "given": "Stéphane"
     },
     {
-      "family": "ARIBI",
-      "given": "FATHI BEN"
+      "family": "Ben Aribi",
+      "given": "Fathi"
     }
   ],
   "URL": "https://arxiv.org/abs/2604.16077",
-  "note": "PDF library/arxiv-2604.16077v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-2604.16077v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record.",
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        4
+      ]
+    ]
+  }
 }

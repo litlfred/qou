@@ -19,7 +19,7 @@ and letting `N → ∞` gives the product. The ring may be `ℝ`, `ℂ`, a
 
 Archimedean step: T2 norm_inv_pochInf_le
 
--- Ref: [gasper-rahman2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*, 2nd ed.,
+-- Ref: [gasper-rahman-2004] G. Gasper, M. Rahman, *Basic Hypergeometric Series*, 2nd ed.,
 --   CUP 2004, §1.3 (Euler's identities) and §1.10–1.11 (the `q`-Gamma function, Jackson integral).
 -/
 

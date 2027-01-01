@@ -18,7 +18,7 @@ close up around the annulus. `clos x` closes all strands.
 * `GamM_kap`: a sum of crossings times the shift, split at its last crossing.
 * `arc_succ`: the recursion of Hadji and Morton, Lemma 1.5, for one sign of the crossing.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow
@@ -51,7 +51,7 @@ variable {E : C}
 
 /-- the crossings `b` between neighbours -/
 structure Cross (b : E ⊗ E ⟶ E ⊗ E) (g : ∀ n, ℕ → End (tpow E (n + 1))) : Prop where
-  zero : ∀ n, g (n + 1) 0 = (α_ E E (tpow E n)).inv ≫ b ▷ tpow E n ≫ (α_ E E (tpow E n)).hom
+  zero : ∀ n, g (n + 1) 0 = End.of ((α_ E E (tpow E n)).inv ≫ b ▷ tpow E n ≫ (α_ E E (tpow E n)).hom)
   succ : ∀ n i, g (n + 1) (i + 1) = sh (R := R) E (n + 1) (g n i)
 
 variable {b : E ⊗ E ⟶ E ⊗ E} {g : ∀ n, ℕ → End (tpow E (n + 1))}
@@ -65,7 +65,7 @@ theorem Gam_map {A B : Type*} [Ring A] [Ring B] [Algebra R A] [Algebra R B] (f :
 
 /-- `Gam` as a morphism -/
 def GamM (u : R) (g : ∀ n, ℕ → End (tpow E (n + 1))) (n : ℕ) : E ⊗ tpow E n ⟶ E ⊗ tpow E n :=
-  (Gam u (g n) 0 n : End (tpow E (n + 1)))
+  (Gam u (g n) 0 n : End (tpow E (n + 1))).asHom
 
 theorem GamM_zero : GamM u g 0 = 𝟙 _ := rfl
 
@@ -76,7 +76,7 @@ def hd (b : E ⊗ E ⟶ E ⊗ E) (P : C) : E ⊗ (E ⊗ P) ⟶ E ⊗ (E ⊗ P) :
 /-- `Gam` by its first crossing -/
 theorem GamM_succ (hg : Cross (R := R) b g) (n : ℕ) :
     GamM u g (n + 1) = 𝟙 _ + u • (hd b (tpow E n) ≫ E ◁ GamM u g n) := by
-  change (Gam u (g (n + 1)) 0 (n + 1) : End (tpow E (n + 1 + 1))) = _
+  change (Gam u (g (n + 1)) 0 (n + 1) : End (tpow E (n + 1 + 1))).asHom = _
   rw [Gam, Gam_map (sh (R := R) E (n + 1)) (g n) (g (n + 1)) (hg.succ n) n 0, hg.zero]
   rfl
 

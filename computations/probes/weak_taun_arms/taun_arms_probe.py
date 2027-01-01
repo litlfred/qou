@@ -1,6 +1,8 @@
 import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
 _REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 3))
 import sys, json
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
 sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
@@ -21,4 +23,6 @@ for arm in tau0:
         v = tau(arm, b); out[f"{arm}_b={name}"] = {"tau_s": mp.nstr(v,7), "rel_vs_bottle": mp.nstr((v-bottle)/bottle,4), "passes": bool(abs(v-bottle) <= bottle/100)}
     e = mp.mpf("1e-6")
     out[f"A1_dlntau_dlnb_{arm}"] = mp.nstr((mp.log(tau(arm, q0*(1+e))) - mp.log(tau(arm, q0*(1-e))))/(mp.log(1+e)-mp.log(1-e)), 6)
-print(json.dumps(out, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(out, "proton"), open("taun_arms.witness.json","w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+with (_HERE / "taun_arms.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)

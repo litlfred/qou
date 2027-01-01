@@ -19,7 +19,7 @@ into CI.
 | Schema | [`folio-assistant/schemas/block-qa.ts`](../../folio-assistant/schemas/block-qa.ts) (`BlockQaReport`, `QaCriterionEntry`) |
 | Skill | [`.claude/skills/local/one-voice-integration-watcher.md`](../../.claude/skills/local/one-voice-integration-watcher.md) |
 | CLI | `content/pipeline/qa-{sweep,staleness,merge-findings}.ts` |
-| Test sweep | `folio/quantum-observable-universe/organic-chemistry/` (16 blocks, 8 automated criteria pass / 3 adjudicated pass) |
+| Test sweep | `folio/meqou-standard-model/organic-chemistry/` (16 blocks, 8 automated criteria pass / 3 adjudicated pass) |
 
 ## Sibling scope map
 

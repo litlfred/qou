@@ -1,0 +1,78 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm",
+    "path": "folio/meqou-annexes/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "528669c0594b",
+          "ts": "19170876cdd9",
+          "lean": "11af09b93213",
+          "lean_statement": "25f04d56c38c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sibling4-w8a7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T22:57:31.114Z",
+        "reviewed_sha": "1754dc683ff6ca0016ca371ebea0dbe8044dd241",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package against updated Lean module (0 sorry, 0 axioms)."
+      },
+      {
+        "field_hash": {
+          "md": "62562a392c3a",
+          "ts": "45eed5d41791",
+          "lean": "11af09b93213"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "f2358c91ac5c",
+          "ts": "1138d7e03b37",
+          "lean": "11af09b93213",
+          "lean_statement": "25f04d56c38c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (25f04d56c38c) is unchanged since prior pass (agent:claude-opus-5-5:rename-review, md=62562a392c3a), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "8003cf062cb4",
+          "ts": "0cff662b1ba9",
+          "lean": "64d806571073",
+          "lean_statement": "25f04d56c38c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
+      }
+    ]
+  }
+}

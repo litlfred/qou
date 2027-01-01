@@ -1,0 +1,124 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:29.835Z\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:156
+msgctxt "title"
+msgid "$q$-Difference Kernel Prolongation and Conserved $\\mathfrak{sl}_2$ Periods"
+msgstr "إطالة نواة فروق-$q$ وأدوار $\\mathfrak{sl}_2$ المحفوظة"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:173
+msgctxt "title"
+msgid "Aether Cohomology and Three-Parameter Hodge Moduli"
+msgstr "كوهومولوجيا الأثير وفضاءات معلمات هودج ثلاثية الوسطاء"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:270
+msgctxt "title"
+msgid "Bar-Even Kernel Invariance and Magnitude Screens"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:37
+msgctxt "title"
+msgid "Brane-tower ideals and light-nuclide tables"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:399
+msgctxt "title"
+msgid "Compléments sur l'anneau de Habiro: Complements on the Habiro Ring"
+msgstr "Compléments sur l'anneau de Habiro: متممات حول حلقة هابيرو"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:470
+msgctxt "title"
+msgid "Compléments sur la mesure de Plancherel: Complements on Spectral Bounds"
+msgstr "Compléments sur la mesure de Plancherel: متممات حول الحدود الطيفية"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:447
+msgctxt "title"
+msgid "Compléments sur les pièces du dilogarithme: Complements on Dilogarithms"
+msgstr "Compléments sur les pièces du dilogarithme: متممات حول ثنائيات اللوغاريتم"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:332
+msgctxt "title"
+msgid "Confinement Normal-Form Forcing and the Per-Nucleon Shift"
+msgstr "فرض الصيغة الناظمية للحبس والإزاحة لكل نوية"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:47
+msgctxt "title"
+msgid "Gröbner–Shirshov Axiomatic Backing"
+msgstr "السند المسلّماتي لغروبنر–شيرشوف"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:4
+msgctxt "title"
+msgid "Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:1
+msgctxt "title"
+msgid "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection"
+msgstr "طبقات هوخشيلد $E_\\infty$، ويدوية الأشرطة، وانتقاء الحصر بالبرمجة الخطية"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:16
+msgctxt "title"
+msgid "Hoefsmit Convergence and the $z$-Habiro Completion"
+msgstr "تقارب هوفسميت وإتمام هابيرو $z$"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:90
+msgctxt "title"
+msgid "Interface averaging and the Bring resolvent"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:251
+msgctxt "title"
+msgid "Jackson $q$-Bessel Contiguity and Modular-Double $\\Phi_b$ Uniqueness"
+msgstr "تجاور دوال بيسل-$q$ لجاكسون ووحدانية الثنائي النمطي $\\Phi_b$"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:109
+msgctxt "title"
+msgid "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence"
+msgstr "ترشيح الارتباط برتبة النفث وعلاقة التراجع الفوق-متسامية لفروق-$q$"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:288
+msgctxt "title"
+msgid "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm"
+msgstr "جسر البلّورة لكاشيوارا–جونز واللوغاريتم الثنائي الكمومي"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:130
+msgctxt "title"
+msgid "Keystone Cyclotomic Tail Boundary and Extensive Brane-Tower Growth"
+msgstr "حدّ الذيل الدويري المحوري والنموّ الشمولي لبرج الأغشية"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:143
+msgctxt "title"
+msgid "Linear-chain bond count and binding closure"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:354
+msgctxt "title"
+msgid "Plancherel Measure Boundedness and Spectral-Sequence Collapse"
+msgstr "محدودية قياس بلانشيريل وانهيار المتتالية الطيفية"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:310
+msgctxt "title"
+msgid "The $q$-dimension decoration of torus knots"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:200
+msgctxt "title"
+msgid "The Bar-Odd Part of the Complex Volume"
+msgstr ""
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:210
+msgctxt "title"
+msgid "Toroidal Harmonics, Classical Shadow Vanishing, and $q$-Holonomic $c_k$ Recursion"
+msgstr "التوافقيات الطورية، وتلاشي الظل الكلاسيكي، والتراجع الهولونومي بـ $q$ للمتتالية $c_k$"
+
+#: folio/meqou-standard-model/mass-habiro-plancherel/mass-habiro-plancherel.ts:64
+msgctxt "title"
+msgid "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection"
+msgstr "هيمنة ويدربيرن ثنائية الصفوف وانتقاء فروبينيوس بأثر ماركوف"
