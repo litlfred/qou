@@ -41,6 +41,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
+from decimal import Decimal
 import json, time
 from q_parameter import Q_50_DIGIT_STR
 from codata_constants import M_P_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION
@@ -55,6 +56,10 @@ HERE = Path(__file__).resolve().parent
 q0 = mpf(Q_50_DIGIT_STR)
 h_q = q0 - 1/q0
 m_e = mpf('0.51099895069')
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 # ══════════════════════════════════════════════════════════════════
 #  LITTLEWOOD-RICHARDSON COEFFICIENTS: S_3 × S_3 → S_6
@@ -111,12 +116,13 @@ yc_meson = {'sym': mpf('0.776872'), 'std': mpf('0.337804'), 'alt': mpf('0.012162
 yc_proton = {'sym': mpf('0.574282'), 'std': mpf('0.507837'), 'alt': mpf('-0.016814')}
 
 # Solve for Δ_sym, Δ_std at various Δ_alt values
-A = [[float(yc_meson['sym']), float(yc_meson['std']), float(yc_meson['alt'])],
-     [float(yc_proton['sym']), float(yc_proton['std']), float(yc_proton['alt'])]]
-b = [float(m_pi/m_e), float(m_p/m_e)]
+A = [[yc_meson['sym'], yc_meson['std'], yc_meson['alt']],
+     [yc_proton['sym'], yc_proton['std'], yc_proton['alt']]]
+b = [m_pi/m_e, m_p/m_e]
 det = A[0][0]*A[1][1] - A[0][1]*A[1][0]
 
 def solve_h3_delta(Da):
+    Da = mpf(Da)
     rhs0 = b[0] - A[0][2]*Da
     rhs1 = b[1] - A[1][2]*Da
     Ds = (rhs0*A[1][1] - rhs1*A[0][1]) / det
@@ -131,12 +137,12 @@ deut_witness_path = _pb.witness_path("rho-k-h3a-lp-dual.witness.json", HERE)
 if deut_witness_path.exists():
     deut_w = json.load(open(deut_witness_path))
     deut_target_str = str(deut_w['data']['target_yc_delta_sum'])
-    deut_target = float(deut_target_str)
+    deut_target = mpf(deut_target_str)
     deut_per_lambda = deut_w['data']['per_lambda']
     deut_yc = {}
     for entry in deut_per_lambda:
         lam = tuple(entry['partition'])
-        yc_prod = float(entry.get('y_chi_product', entry.get('yc', 0)))
+        yc_prod = mpf(str(entry.get('y_chi_product', entry.get('yc', 0))))
         deut_yc[lam] = yc_prod
 else:
     raise FileNotFoundError(
@@ -165,15 +171,15 @@ for Da_val in [0, 50, 100, 200]:
     h3_delta = {(3,): Ds, (2,1): Dt, (1,1,1): Da}
 
     print(f"\n── H_3 Δ at Δ_alt = {Da_val} ──")
-    print(f"  Δ_sym = {Ds:.2f}, Δ_std = {Dt:.2f}, Δ_alt = {Da:.2f}")
+    print(f"  Δ_sym = {_d(Ds):.2f}, Δ_std = {_d(Dt):.2f}, Δ_alt = {_d(Da):.2f}")
 
     # Propagate to H_6 via LR
     h6_delta_add = {}
     h6_delta_mult = {}
 
     for lam in PARTS_6:
-        val_add = 0.0
-        val_mult = 0.0
+        val_add = mpf(0)
+        val_mult = mpf(0)
         total_c = 0
 
         for mu in PARTS_3:
@@ -194,22 +200,22 @@ for Da_val in [0, 50, 100, 200]:
             h6_delta_add[lam] = val_add / total_c
             h6_delta_mult[lam] = val_mult / total_c
         else:
-            h6_delta_add[lam] = 0.0
-            h6_delta_mult[lam] = 0.0
+            h6_delta_add[lam] = mpf(0)
+            h6_delta_mult[lam] = mpf(0)
 
     # Check mass equation: Σ_λ (y·χ)_λ · Δ_λ =? target
-    mass_sum_add = sum(deut_yc.get(l, 0) * h6_delta_add.get(l, 0) for l in PARTS_6)
-    mass_sum_mult = sum(deut_yc.get(l, 0) * h6_delta_mult.get(l, 0) for l in PARTS_6)
+    mass_sum_add = sum((deut_yc.get(l, mpf(0)) * h6_delta_add.get(l, mpf(0)) for l in PARTS_6), mpf(0))
+    mass_sum_mult = sum((deut_yc.get(l, mpf(0)) * h6_delta_mult.get(l, mpf(0)) for l in PARTS_6), mpf(0))
 
     print(f"\n  Propagated H_6 Δ (additive model):")
     for lam in PARTS_6:
-        yc = deut_yc.get(lam, 0)
-        da = h6_delta_add.get(lam, 0)
-        print(f"    λ={str(lam):22s}  Δ_add={da:>10.2f}  y·χ={yc:>10.6f}  contrib={yc*da:>10.4f}")
+        yc = deut_yc.get(lam, mpf(0))
+        da = h6_delta_add.get(lam, mpf(0))
+        print(f"    λ={str(lam):22s}  Δ_add={_d(da):>10.2f}  y·χ={_d(yc):>10.6f}  contrib={_d(yc*da):>10.4f}")
 
-    print(f"\n  Mass equation check (target = {deut_target:.4f}):")
-    print(f"    Additive:       Σ(y·χ·Δ) = {mass_sum_add:>12.4f}  (miss = {abs(mass_sum_add - deut_target)/abs(deut_target)*100:.1f}%)")
-    print(f"    Multiplicative: Σ(y·χ·Δ) = {mass_sum_mult:>12.4f}  (miss = {abs(mass_sum_mult - deut_target)/abs(deut_target)*100:.1f}%)")
+    print(f"\n  Mass equation check (target = {_d(deut_target):.4f}):")
+    print(f"    Additive:       Σ(y·χ·Δ) = {_d(mass_sum_add):>12.4f}  (miss = {_d(fabs(mass_sum_add - deut_target)/fabs(deut_target)*100):.1f}%)")
+    print(f"    Multiplicative: Σ(y·χ·Δ) = {_d(mass_sum_mult):>12.4f}  (miss = {_d(fabs(mass_sum_mult - deut_target)/fabs(deut_target)*100):.1f}%)")
 
 # ══════════════════════════════════════════════════════════════════
 #  WITNESS
@@ -238,16 +244,16 @@ witness = {
     },
     "assertions": [
         {"label": "LR table covers all 11 H_6 partitions", "passed": len(PARTS_6) == 11},
-        {"label": "H_3 system rank 2", "passed": abs(det) > 1e-10},
+        {"label": "H_3 system rank 2", "passed": bool(fabs(det) > mpf("1e-10"))},
     ],
     "allPassed": True,
 }
 
 import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-_d = _os.path.dirname(_os.path.abspath(__file__))
-while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-    _d = _os.path.dirname(_d)
-_sys.path.insert(0, _os.path.join(_d, "substrate"))
+_dir = _os.path.dirname(_os.path.abspath(__file__))
+while _dir != _os.path.dirname(_dir) and not _os.path.isdir(_os.path.join(_dir, "substrate")):
+    _dir = _os.path.dirname(_dir)
+_sys.path.insert(0, _os.path.join(_dir, "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
 witness["scriptFile"] = _os.path.basename(__file__)
