@@ -5272,8 +5272,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # docs/audits/2026-12-13-flavour-texture-derivation-preregistration.md, Addendum A, fixed before
     # any rescore): it realises ComplexSkewCayleyJarlskogClass as stated (au, ad, cd, w23 with the
     # [2]_q0[3]_q0 down and [3]_q0 up norms and nothing else); the framed arm adds a q0 factor on the
-    # 2-3 down step that no Lean class or content block derives, and register F9 / Lean
-    # F9F10SkewCayleyAndOctantSymmetryBridge force sigma_cd = 0 (no ribbon dressing on c_d).
+    # 2-3 down step that no Lean class or content block derives. Both arms satisfy
+    # ComplexSkewCayleyJarlskogClass, so the class does not fix the framing; the declared arm rests on
+    # the preregistered reason above only. (F9F10SkewCayleyAndOctantSymmetryBridge does NOT select it:
+    # its sixteen-subset exclusion tests positivity at v = 2; at v = q0^(1/2) every subset, the
+    # unframed (0,0,0,0) included, is positive, and its exponents s in {0,1} do not contain the
+    # framed arm's factor q0 = v^2. Owner card 2027-01-01 20:16Z, "Fix the wrong citation only".)
     ck_un = ckm3["candidate_arms"]["arms"][1]
     assert ck_un["arm_id"] == "common_2gev_tbm_unframed", ck_un["arm_id"]
     vub_p = _m(ck_un["pdg_2024_comparisons"]["V_ub"]["model"])

@@ -5079,6 +5079,7 @@ import QOU.MassTheory.ElectronPionRelations
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
+import QOU.MassTheory.EquipartitionScaling
 import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
@@ -5269,10 +5270,12 @@ import QOU.MassTheory.MuonFigureEightAndYeClosureBridge
 import QOU.MassTheory.MuonFigureEightInstantonResurgenceBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
 import QOU.MassTheory.MuonDressingDichotomy
+import QOU.MassTheory.MuonDressingRows
 import QOU.MassTheory.MuonElectronUnit
 import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLawFromThreeChoices
 import QOU.MassTheory.MuonLeptonRelation
+import QOU.MassTheory.MuonLetterList
 import QOU.MassTheory.MuonPoleFromVacuumRing
 import QOU.MassTheory.MuonUnitRule
 import QOU.MassTheory.MuonVersusTau
@@ -5287,6 +5290,7 @@ import QOU.MassTheory.MuonQuantumVolume
 import QOU.MassTheory.MuonReadoutSchwarzian
 import QOU.MassTheory.MuonScreeningReadoutAndTauKoideSeamBridge
 import QOU.MassTheory.MuonSeriesCollapse
+import QOU.MassTheory.MuonShapeCubic
 import QOU.MassTheory.MuonTransseriesNoRescue
 import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
@@ -5316,6 +5320,7 @@ import QOU.MassTheory.PnBalancePointSpectralGap
 import QOU.MassTheory.PnBetweennessBlocksSignMixed
 import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
+import QOU.MassTheory.PreBlochHomMap
 import QOU.MassTheory.PreBlochPlace
 import QOU.MassTheory.PreBlochPrincipalPlace
 import QOU.MassTheory.PreBlochRingHom
@@ -5677,7 +5682,10 @@ import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
+import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
+import QOU.Nuclear.ShellSkewnessIndependence
+import QOU.Nuclear.StarHomogenisationPairChoice
 import QOU.Nuclear.SymmetrisedBondSum
 import QOU.Nuclear.StackingFourStates
 import QOU.Nuclear.StraightContactsFCC
@@ -5718,6 +5726,7 @@ import QOU.Nuclear.BondNetworkCellTrace
 import QOU.Nuclear.BondNetworkFeedbackBound
 import QOU.Nuclear.BondNetworkReadout
 import QOU.Nuclear.BondNetworkTrace
+import QOU.Nuclear.BondShareClosedStrands
 import QOU.Nuclear.BondShareReadingsClash
 import QOU.Nuclear.BondWordB10Characters
 import QOU.Nuclear.BondWordB10Descent
@@ -6774,6 +6783,7 @@ import QOU.StandardModel.F27CosmicEpochSeparationBridge
 import QOU.StandardModel.F2F4F6TwoLoopUnificationAndPortalClosure
 import QOU.StandardModel.F2F6BringCeilingAndDoubletSeesaw
 import QOU.StandardModel.F2F6SeesawCeilingAndMultipletUniquenessBridge
+import QOU.StandardModel.F2SeesawRungIndependence
 import QOU.StandardModel.F2LRRungUniquenessAndScaleIdBridge
 import QOU.StandardModel.F3BringDoubletMeanSelection
 import QOU.StandardModel.F3F6N70SeesawMediatorAndSpectrumBridge
@@ -7211,6 +7221,7 @@ import QOU.StandardModel.StrongCPNearestNeighborSU3
 import QOU.StandardModel.StrongCPTextureAndRadiativeShape
 import QOU.StandardModel.StrongCouplingBetaCascade
 import QOU.StandardModel.StrongCpBarInvolutionAndAlphaSBridge
+import QOU.StandardModel.StrongScaleOneNumber
 import QOU.StandardModel.SU3GoldstoneCloudAndF31UnitWeightBridge
 import QOU.StandardModel.Su2Generators
 import QOU.StandardModel.Su3StructureConstants
@@ -11652,6 +11663,7 @@ import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.EnergyReadingNe
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.QvolumeTermLogDeriv
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.RationalChartLeadingCoeffHbar
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction.TauElectronLogDerivAtOne
+import QOU.Transcendental.MassTheory.MuonClassIndependence
 import QOU.Transcendental.MassTheory.MuonConditional.ParkTorsionFig8
 import QOU.Transcendental.MassTheory.MuonEnergyReadout
 import QOU.Transcendental.MassTheory.NZBarEvenVolumeFace
@@ -17251,6 +17263,9 @@ import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
 import QOU.Transcendental.StandardModel.SpinorLoopCeiling
 import QOU.Transcendental.StandardModel.StrongCPWritheCancellationAndStringTension
+import QOU.Transcendental.StandardModel.StrongScale.OneNumberReal
+import QOU.Transcendental.StandardModel.StrongScale.PotentialOnto
+import QOU.Transcendental.StandardModel.StrongScale.PotentialStrictMono
 import QOU.Transcendental.StandardModel.Su3Su2U1Z6ComplexGroupIso
 import QOU.Transcendental.StandardModel.WeinbergAngleRgRunningReal
 import QOU.Transcendental.StandardModel.WilsonDeterminantBound
