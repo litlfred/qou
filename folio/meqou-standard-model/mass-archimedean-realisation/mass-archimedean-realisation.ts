@@ -77,6 +77,8 @@ export default chapter({
         "verma-cube-lambda-minus-one",
         "verma-cube-lambda-minus-one-proof",
         "verma-cube-fixed-q-exceptions",
+        "verma-cube-bad-q-algebraic-units",
+        "verma-cube-bad-q-algebraic-units-proof",
       ],
     }),
     section({
@@ -126,6 +128,8 @@ export default chapter({
       label: "sec:rogers-abel-state-integral-polyjets",
       blocks: [
         "rogers-abel-state-integral-polyjets-intro",
+        "state-integral-lattice-finite-rank",
+        "state-integral-lattice-finite-rank-proof",
         "cl2-pentagon-and-faddeev-partial",
         "cl2-pentagon-and-faddeev-partial-proof",
       ],
@@ -216,11 +220,11 @@ export default chapter({
         "q-product-zeros-not-cusps",
         "q-product-zeros-not-cusps-proof",
         "faddeev-function-decay-phase",
-        "phi-q-wkb-greens-function",
         "degree-two-baryon-weight",
         "borromean-bloch-group-element",
         "borromean-bloch-group-element-significance",
-        "poincare-lefschetz-borromean",
+        "link-complement-first-homology",
+        "link-complement-first-homology-proof",
       ],
     }),
     section({

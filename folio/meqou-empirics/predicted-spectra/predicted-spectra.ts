@@ -391,6 +391,7 @@ export default chapter({
         "francium-extremal-metal",
         "francium-extremal-metal-table-data",
         "hydrogen-shell-writhe",
+        "hydrogen-shell-writhe-proof",
         "hydrogen-orbitals",
         "hydrogen-orbital-tables",
       ],

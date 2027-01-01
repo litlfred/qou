@@ -234,9 +234,9 @@ export default chapter({
         "sequential-capture-variance-factor-proof",
         "q-hecke-seminormal-character-closure",
         "q-hecke-seminormal-character-closure-proof",
-        "categorical-neutrality-saturated-shells",
         "full-twist-block-support",
         "full-twist-block-support-proof",
+        "categorical-neutrality-saturated-shells",
       ],
     }),
     // ═══ THE COMPLEX VOLUME $\mathfrak{V}$ ═══════════════════════════════════
@@ -315,6 +315,7 @@ export default chapter({
         "t-from-trace-cyclicity",
         "t-from-trace-cyclicity-proof",
         "frobenius-self-pairing-chirality",
+        "antipode-self-pairing-is-one",
         "chirality-self-pairing-values",
         "chirality-self-pairing-values-proof",
         "mirror-self-pairing",

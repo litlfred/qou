@@ -5,7 +5,7 @@ export default conjecture({
   tracking: ["qou-jyhx", "qou-cfkj"],
   title: "Hodge-dual coupling: the up/down flip carries the vacuum algebra onto its orientation reversal",
   lean: {
-    ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise",
+    ref: "qou:QOU.StandardModel.CkmMirrorNullLine.VacuumOrientationReversalPremise",
   },
   uses: [
     "thm:complex-skew-cayley-full-ckm-jarlskog",
@@ -33,6 +33,11 @@ export default conjecture({
     "hodge",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-29",
+      body: "Holomorphy clause dropped on owner card 2026-12-29 08:10:20Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM1DeGFxJkBwbmjtTYiHXUGA), verbatim option \"Lean + audit PR, drop clause\". The (1,1) entry of X^T E_s X is (1 - s) X11 X21, so for s != 1 the orientation reversal alone gives X11 = 0 and the same phase shape. Lean `QOU/StandardModel/CkmMirrorNullLine.lean`: zero-instance class `VacuumOrientationReversalPremise`, `vacuum_orientation_reversal_gives_phase_shape`, `vacuumMirrorCoupling_gives_orientationReversal` (old premise implies new), `orientationReversal_witness_nonholomorphic` (strictly weaker), `cup_null_iff` (null lines are the two axes). Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-holomorphic-clause-2026-12-29 (93ae15ce03). Audit docs/audits/2026-12-29-ckm-premise-no-holomorphy.md. Bean qou-jyhx stays open: why the up coupling is cup-null.",
+    },
     {
       kind: "status",
       date: "2026-12-22",

@@ -44,6 +44,11 @@ export default theorem({
   authorNotes: [
     {
       kind: "status",
+      date: "2027-01-01",
+      body: "Items 2 and 4 narrowed to what the cited Lean proves (owner card 2027-01-01, \"A Narrow it\"): item 2 is the arithmetic of the two Euler relations, item 4 the parity of spins reached by the Clebsch-Gordan rule. The surface and the modules are cited input below the theorem, and the species list is a reading. No number changed. The 2026-12-30 and 2026-11-28 notes describe the former wording. Bean qou-cj90.",
+    },
+    {
+      kind: "status",
       date: "2026-12-30",
       body: "Promoted to Stage-`T2` library module `QOU/BraidsAndKnots/TwoComponentSeifertOrbitalAndSpinStatsComplete.lean` (`two_component_seifert_orbital_and_spin_stats_complete`, bean qou-rlct), bundling all four items over `[CommRing R]` (`0 sorry`), deriving $g = \\ell$ and $b_1 = 2\\ell + 1$ from the connected bordered disk-band cellular Seifert surface (`SeifertDiskBandComplex`), and deriving $\\varepsilon_{2\\pi}(2j) = (-1)^{m_{\\mathrm{matter}}}$ by induction over iterated `IsAdmissibleClebschGordan` couplings (`IteratedClebschGordanSpin`).",
     },

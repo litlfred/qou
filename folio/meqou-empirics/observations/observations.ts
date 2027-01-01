@@ -292,7 +292,9 @@ export default chapter({
         "dressed-quark-numerology-at-q0",
         // Phase 7 orphan reconnection (2026-05-25):
         "m-tau-knot-prediction",
-        "miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+        "pion-exchange-magnetic-shift",
+        "second-doublet-threshold",
+        "pion-length-scale-maps",
         "miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison",
         "coupled-qou-beyond-sm-predictive-system-comparison",
         "nonabelian-koszul-and-generic-strand-pullback-comparison",
@@ -313,7 +315,7 @@ export default chapter({
     // sec:beta-decay-observations was split into the categorical
     // β-decay mechanism (Q-value + half-life + tritium worked
     // example) and the magic-shell consequences (trace ratio,
-    // double-magic LR-fusion, magic-numbers-from-q, Strutinsky).
+    // magic-numbers-from-q, Strutinsky).
     section({
       title:
         "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium",
@@ -359,7 +361,6 @@ export default chapter({
         // trace-ratio table extracted from
         // trace-ratio-interpretation.md.
         "trace-ratio-interpretation-table-data",
-        "double-magic-delta-i-bound",
       ],
     }),
     section({
@@ -367,7 +368,6 @@ export default chapter({
       label: "sec:beta-decay-magic-shells-k12-barrier-bypass",
       blocks: [
         "beta-decay-magic-shells-k12-barrier-bypass-intro",
-        "double-magic-delta-i-bound-table1-data",
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
         "spin-orbit-ladder-ribbon-exclusion",
@@ -420,7 +420,9 @@ export default chapter({
         "sdp-regime-switch-interpretation",
         "alpha-decay-gamow-tunneling",
         "row2-coulson-bent-and-bcs-alpha-preformation-comparison",
-        "surface-symmetry-skin-and-alpha-quartet-hypothesis",
+        "surface-skin-exchange-quartet-terms",
+        "exchange-and-skin-lower-mirror-splitting",
+        "exchange-and-skin-lower-mirror-splitting-proof",
         "surface-symmetry-skin-and-alpha-quartet-comparison",
       ],
     }),
