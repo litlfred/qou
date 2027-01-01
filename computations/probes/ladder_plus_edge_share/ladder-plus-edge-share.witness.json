@@ -4,263 +4,263 @@
  "coulomb": "coulomb_energy_mev default cell",
  "P|all": {
   "n": 2542,
-  "mean_abs_pct": "5.805",
-  "weighted_abs_pct": "4.485",
-  "median_signed_pct": "-5.302",
-  "rms_MeV": "52.06"
+  "mean_abs_pct": "6.221",
+  "weighted_abs_pct": "4.678",
+  "median_signed_pct": "-5.484",
+  "rms_MeV": "54.01"
  },
  "P|light A<=20": {
   "n": 95,
-  "mean_abs_pct": "12.99",
-  "weighted_abs_pct": "10.85",
-  "median_signed_pct": "-5.728",
-  "rms_MeV": "10.85"
+  "mean_abs_pct": "14.69",
+  "weighted_abs_pct": "13.36",
+  "median_signed_pct": "-9.268",
+  "rms_MeV": "13.41"
  },
  "P|medium 20<A<60": {
   "n": 325,
-  "mean_abs_pct": "9.946",
-  "weighted_abs_pct": "10.22",
-  "median_signed_pct": "-10.57",
-  "rms_MeV": "38.52"
+  "mean_abs_pct": "11.54",
+  "weighted_abs_pct": "11.6",
+  "median_signed_pct": "-12.12",
+  "rms_MeV": "43.01"
  },
  "P|heavy A>=60": {
   "n": 2122,
-  "mean_abs_pct": "4.849",
-  "weighted_abs_pct": "4.221",
-  "median_signed_pct": "-4.698",
-  "rms_MeV": "54.9"
+  "mean_abs_pct": "5.028",
+  "weighted_abs_pct": "4.357",
+  "median_signed_pct": "-4.838",
+  "rms_MeV": "56.6"
  },
  "P|all A>=4": {
   "n": 2540,
-  "mean_abs_pct": "5.779",
-  "weighted_abs_pct": "4.485",
-  "median_signed_pct": "-5.3",
-  "rms_MeV": "52.08"
+  "mean_abs_pct": "6.195",
+  "weighted_abs_pct": "4.678",
+  "median_signed_pct": "-5.483",
+  "rms_MeV": "54.03"
  },
  "P|light 4<=A<=20": {
   "n": 93,
-  "mean_abs_pct": "12.42",
-  "weighted_abs_pct": "10.82",
-  "median_signed_pct": "-5.707",
-  "rms_MeV": "10.96"
+  "mean_abs_pct": "14.16",
+  "weighted_abs_pct": "13.34",
+  "median_signed_pct": "-9.21",
+  "rms_MeV": "13.55"
  },
  "L|all": {
   "n": 2542,
-  "mean_abs_pct": "10.83",
-  "weighted_abs_pct": "8.987",
-  "median_signed_pct": "-9.406",
-  "rms_MeV": "103.3"
+  "mean_abs_pct": "11.21",
+  "weighted_abs_pct": "9.181",
+  "median_signed_pct": "-9.617",
+  "rms_MeV": "104.9"
  },
  "L|light A<=20": {
   "n": 95,
-  "mean_abs_pct": "38.71",
-  "weighted_abs_pct": "21.18",
-  "median_signed_pct": "-20.85",
-  "rms_MeV": "18.45"
+  "mean_abs_pct": "39.84",
+  "weighted_abs_pct": "23.12",
+  "median_signed_pct": "-22.23",
+  "rms_MeV": "20.02"
  },
  "L|medium 20<A<60": {
   "n": 325,
-  "mean_abs_pct": "14.16",
-  "weighted_abs_pct": "13.95",
-  "median_signed_pct": "-14.05",
-  "rms_MeV": "50.25"
+  "mean_abs_pct": "15.63",
+  "weighted_abs_pct": "15.29",
+  "median_signed_pct": "-15.65",
+  "rms_MeV": "54.39"
  },
  "L|heavy A>=60": {
   "n": 2122,
-  "mean_abs_pct": "9.068",
-  "weighted_abs_pct": "8.738",
-  "median_signed_pct": "-8.916",
-  "rms_MeV": "111.2"
+  "mean_abs_pct": "9.25",
+  "weighted_abs_pct": "8.878",
+  "median_signed_pct": "-9.094",
+  "rms_MeV": "112.7"
  },
  "L|all A>=4": {
   "n": 2540,
-  "mean_abs_pct": "10.34",
-  "weighted_abs_pct": "8.985",
-  "median_signed_pct": "-9.405",
-  "rms_MeV": "103.3"
+  "mean_abs_pct": "10.72",
+  "weighted_abs_pct": "9.18",
+  "median_signed_pct": "-9.613",
+  "rms_MeV": "104.9"
  },
  "L|light 4<=A<=20": {
   "n": 93,
-  "mean_abs_pct": "25.93",
-  "weighted_abs_pct": "20.72",
-  "median_signed_pct": "-20.78",
-  "rms_MeV": "18.42"
+  "mean_abs_pct": "27.09",
+  "weighted_abs_pct": "22.66",
+  "median_signed_pct": "-22.23",
+  "rms_MeV": "20.03"
  },
  "E|all": {
   "n": 2542,
-  "mean_abs_pct": "3.804",
-  "weighted_abs_pct": "3.859",
-  "median_signed_pct": "2.822",
-  "rms_MeV": "56.98"
+  "mean_abs_pct": "3.843",
+  "weighted_abs_pct": "3.808",
+  "median_signed_pct": "2.587",
+  "rms_MeV": "56.28"
  },
  "E|light A<=20": {
   "n": 95,
-  "mean_abs_pct": "15.68",
-  "weighted_abs_pct": "11.84",
-  "median_signed_pct": "6.889",
-  "rms_MeV": "13.83"
+  "mean_abs_pct": "15.43",
+  "weighted_abs_pct": "11.3",
+  "median_signed_pct": "4.856",
+  "rms_MeV": "14.27"
  },
  "E|medium 20<A<60": {
   "n": 325,
-  "mean_abs_pct": "3.283",
-  "weighted_abs_pct": "2.882",
-  "median_signed_pct": "-0.9386",
-  "rms_MeV": "13.1"
+  "mean_abs_pct": "4.271",
+  "weighted_abs_pct": "3.8",
+  "median_signed_pct": "-2.754",
+  "rms_MeV": "15.78"
  },
  "E|heavy A>=60": {
   "n": 2122,
-  "mean_abs_pct": "3.352",
-  "weighted_abs_pct": "3.877",
-  "median_signed_pct": "3.201",
-  "rms_MeV": "62.08"
+  "mean_abs_pct": "3.258",
+  "weighted_abs_pct": "3.785",
+  "median_signed_pct": "3.072",
+  "rms_MeV": "61.22"
  },
  "E|all A>=4": {
   "n": 2540,
-  "mean_abs_pct": "3.804",
-  "weighted_abs_pct": "3.859",
-  "median_signed_pct": "2.823",
-  "rms_MeV": "57.0"
+  "mean_abs_pct": "3.843",
+  "weighted_abs_pct": "3.808",
+  "median_signed_pct": "2.596",
+  "rms_MeV": "56.31"
  },
  "E|light 4<=A<=20": {
   "n": 93,
-  "mean_abs_pct": "15.95",
-  "weighted_abs_pct": "11.85",
-  "median_signed_pct": "7.387",
-  "rms_MeV": "13.98"
+  "mean_abs_pct": "15.69",
+  "weighted_abs_pct": "11.31",
+  "median_signed_pct": "5.152",
+  "rms_MeV": "14.42"
  },
  "LE|all": {
   "n": 2542,
-  "mean_abs_pct": "3.11",
-  "weighted_abs_pct": "1.917",
-  "median_signed_pct": "-1.39",
-  "rms_MeV": "24.89"
+  "mean_abs_pct": "3.377",
+  "weighted_abs_pct": "2.023",
+  "median_signed_pct": "-1.645",
+  "rms_MeV": "25.87"
  },
  "LE|light A<=20": {
   "n": 95,
-  "mean_abs_pct": "23.4",
-  "weighted_abs_pct": "8.069",
-  "median_signed_pct": "-6.744",
-  "rms_MeV": "7.966"
+  "mean_abs_pct": "24.0",
+  "weighted_abs_pct": "9.137",
+  "median_signed_pct": "-8.431",
+  "rms_MeV": "8.601"
  },
  "LE|medium 20<A<60": {
   "n": 325,
-  "mean_abs_pct": "4.562",
-  "weighted_abs_pct": "4.618",
-  "median_signed_pct": "-4.476",
-  "rms_MeV": "18.84"
+  "mean_abs_pct": "5.957",
+  "weighted_abs_pct": "5.889",
+  "median_signed_pct": "-6.164",
+  "rms_MeV": "22.34"
  },
  "LE|heavy A>=60": {
   "n": 2122,
-  "mean_abs_pct": "1.979",
-  "weighted_abs_pct": "1.783",
-  "median_signed_pct": "-1.018",
-  "rms_MeV": "26.17"
+  "mean_abs_pct": "2.059",
+  "weighted_abs_pct": "1.837",
+  "median_signed_pct": "-1.178",
+  "rms_MeV": "26.87"
  },
  "LE|all A>=4": {
   "n": 2540,
-  "mean_abs_pct": "2.644",
-  "weighted_abs_pct": "1.916",
-  "median_signed_pct": "-1.39",
-  "rms_MeV": "24.9"
+  "mean_abs_pct": "2.912",
+  "weighted_abs_pct": "2.022",
+  "median_signed_pct": "-1.64",
+  "rms_MeV": "25.88"
  },
  "LE|light 4<=A<=20": {
   "n": 93,
-  "mean_abs_pct": "11.12",
-  "weighted_abs_pct": "7.634",
-  "median_signed_pct": "-6.64",
-  "rms_MeV": "7.579"
+  "mean_abs_pct": "11.73",
+  "weighted_abs_pct": "8.703",
+  "median_signed_pct": "-8.305",
+  "rms_MeV": "8.258"
  },
  "E1|all": {
   "n": 2542,
-  "mean_abs_pct": "7.808",
-  "weighted_abs_pct": "8.883",
-  "median_signed_pct": "7.428",
-  "rms_MeV": "121.9"
+  "mean_abs_pct": "7.747",
+  "weighted_abs_pct": "8.777",
+  "median_signed_pct": "7.262",
+  "rms_MeV": "120.9"
  },
  "E1|light A<=20": {
   "n": 95,
-  "mean_abs_pct": "15.68",
-  "weighted_abs_pct": "11.84",
-  "median_signed_pct": "6.889",
-  "rms_MeV": "13.83"
+  "mean_abs_pct": "15.43",
+  "weighted_abs_pct": "11.3",
+  "median_signed_pct": "4.856",
+  "rms_MeV": "14.27"
  },
  "E1|medium 20<A<60": {
   "n": 325,
-  "mean_abs_pct": "2.985",
-  "weighted_abs_pct": "2.454",
-  "median_signed_pct": "0.03434",
-  "rms_MeV": "12.06"
+  "mean_abs_pct": "3.701",
+  "weighted_abs_pct": "3.066",
+  "median_signed_pct": "-1.549",
+  "rms_MeV": "13.59"
  },
  "E1|heavy A>=60": {
   "n": 2122,
-  "mean_abs_pct": "8.194",
-  "weighted_abs_pct": "9.148",
-  "median_signed_pct": "8.225",
-  "rms_MeV": "133.3"
+  "mean_abs_pct": "8.023",
+  "weighted_abs_pct": "9.012",
+  "median_signed_pct": "8.113",
+  "rms_MeV": "132.2"
  },
  "E1|all A>=4": {
   "n": 2540,
-  "mean_abs_pct": "7.811",
-  "weighted_abs_pct": "8.883",
-  "median_signed_pct": "7.429",
-  "rms_MeV": "121.9"
+  "mean_abs_pct": "7.751",
+  "weighted_abs_pct": "8.777",
+  "median_signed_pct": "7.263",
+  "rms_MeV": "121.0"
  },
  "E1|light 4<=A<=20": {
   "n": 93,
-  "mean_abs_pct": "15.95",
-  "weighted_abs_pct": "11.85",
-  "median_signed_pct": "7.387",
-  "rms_MeV": "13.98"
+  "mean_abs_pct": "15.69",
+  "weighted_abs_pct": "11.31",
+  "median_signed_pct": "5.152",
+  "rms_MeV": "14.42"
  },
  "LE1|all": {
   "n": 2542,
-  "mean_abs_pct": "4.923",
-  "weighted_abs_pct": "4.736",
-  "median_signed_pct": "3.448",
-  "rms_MeV": "67.26"
+  "mean_abs_pct": "5.015",
+  "weighted_abs_pct": "4.687",
+  "median_signed_pct": "3.21",
+  "rms_MeV": "66.45"
  },
  "LE1|light A<=20": {
   "n": 95,
-  "mean_abs_pct": "23.4",
-  "weighted_abs_pct": "8.069",
-  "median_signed_pct": "-6.744",
-  "rms_MeV": "7.966"
+  "mean_abs_pct": "24.0",
+  "weighted_abs_pct": "9.137",
+  "median_signed_pct": "-8.431",
+  "rms_MeV": "8.601"
  },
  "LE1|medium 20<A<60": {
   "n": 325,
-  "mean_abs_pct": "3.669",
-  "weighted_abs_pct": "3.514",
-  "median_signed_pct": "-3.524",
-  "rms_MeV": "14.34"
+  "mean_abs_pct": "4.921",
+  "weighted_abs_pct": "4.625",
+  "median_signed_pct": "-5.09",
+  "rms_MeV": "17.65"
  },
  "LE1|heavy A>=60": {
   "n": 2122,
-  "mean_abs_pct": "4.288",
-  "weighted_abs_pct": "4.777",
-  "median_signed_pct": "4.321",
-  "rms_MeV": "73.38"
+  "mean_abs_pct": "4.18",
+  "weighted_abs_pct": "4.676",
+  "median_signed_pct": "4.145",
+  "rms_MeV": "72.38"
  },
  "LE1|all A>=4": {
   "n": 2540,
-  "mean_abs_pct": "4.459",
-  "weighted_abs_pct": "4.734",
-  "median_signed_pct": "3.45",
-  "rms_MeV": "67.28"
+  "mean_abs_pct": "4.551",
+  "weighted_abs_pct": "4.685",
+  "median_signed_pct": "3.212",
+  "rms_MeV": "66.48"
  },
  "LE1|light 4<=A<=20": {
   "n": 93,
-  "mean_abs_pct": "11.12",
-  "weighted_abs_pct": "7.634",
-  "median_signed_pct": "-6.64",
-  "rms_MeV": "7.579"
+  "mean_abs_pct": "11.73",
+  "weighted_abs_pct": "8.703",
+  "median_signed_pct": "-8.305",
+  "rms_MeV": "8.258"
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2027-01-01T21:22:03.824838+00:00",
+ "computedAt": "2027-01-01T21:41:06.287261+00:00",
  "scriptFile": "ladder_plus_edge_share_probe.py",
  "scriptHash": "e7397972eb5b",
- "commitSha": "b458eeac61e108fa54a6b14b528a1281cef41e17",
- "scriptCommitSha": "8d6d9e433f29ccbea6a5a5ccfb0a02179b64d295",
+ "commitSha": "85f209e157c40bfc652648dc0cb35883d5de2f5e",
+ "scriptCommitSha": "273ccbcd1ede2e3071fd51f2230775df4ab72b5c",
  "durationMs": 0
 }

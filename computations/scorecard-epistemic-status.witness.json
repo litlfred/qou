@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T21:36:39.864523+00:00",
-  "commitSha": "5f9b3a1a4f841c3126c47d775f5b4478e89fd34e",
+  "computedAt": "2027-01-01T21:43:18.873133+00:00",
+  "commitSha": "85f209e157c40bfc652648dc0cb35883d5de2f5e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "2027b2a40257",
-  "scriptCommitSha": "5f9b3a1a4f841c3126c47d775f5b4478e89fd34e",
+  "scriptHash": "f31e0f4fa504",
+  "scriptCommitSha": "85f209e157c40bfc652648dc0cb35883d5de2f5e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -29,14 +29,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -1483,7 +1481,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
         "basis_excerpt": "Selected, not Conditional",
-        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on the production derived Coulomb, owner card 2026-12-04",
+        "gloss": "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on every Coulomb energy the model computes, never on the measured mirror split, owner card 2026-12-04",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
@@ -2228,9 +2226,9 @@
           "status": "Restated (owner card 2026-12-11, PR #13400): ⟨λ, λ+2ρ⟩ is proved to be the only instance, and the full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."
         },
         "A10": {
-          "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+          "item": "`StrongChargeSymmetric`: strong part equal for mirror nuclei (the better-bound of the two placements)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice."
+          "status": "Charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout). The side of the placement is not a choice: since 2027-01-01 production takes the better-bound of the two (`StrongPlacementMirror.lean`), which gives a nucleus and its mirror the same strong part."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",
