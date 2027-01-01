@@ -1,23 +1,23 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T22:47:49.329898+00:00",
-  "commitSha": "e9b0d17cbfdd9ec34ac4fe3df5c88be0f14c134c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:54:52.241172+00:00",
+  "commitSha": "2e190766aa70b4889533800dbc484c2d4fcf9f59",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
-      "computed": "2",
+      "computed": "0",
       "expected": "0",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "each basis file exists and contains its excerpt"
     }
   ],
-  "allPassed": false,
-  "durationMs": 3,
+  "allPassed": true,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f2c0f66301dc",
+  "scriptHash": "3d4bc8cae0f1",
   "scriptCommitSha": "e9b0d17cbfdd9ec34ac4fe3df5c88be0f14c134c",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "38d039e3ce43a9e6"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1259,9 +1259,15 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
         "basis_excerpt": "theorem zerofit_eoh_and_lvap_cleared_bridge",
-        "gloss": "100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis",
+        "gloss": "100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
+        "conjectures": [
+          {
+            "label": "def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
+            "md": "folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass",
+            "title": "Equilateral $K_3$ $\\Delta(1232)$ axial meson-exchange coupling for ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ beta decay and two-center Rydberg coupling for $\\mathrm{O\\text{--}H}$ bond dissociation and water latent heat"
+          }
+        ],
         "depends_on": [
           {
             "row": "m_e",
@@ -1298,9 +1304,15 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean",
         "basis_excerpt": "class CompositeBetaShapeAndBenchmarkClass",
-        "gloss": "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on conj:composite-beta-fns-and-3d-benchmark-qbeta",
-        "conjectures": [],
-        "conjecture_missing": "every hypothesis"
+        "gloss": "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on def:composite-beta-fns-and-3d-benchmark-qbeta",
+        "conjectures": [
+          {
+            "label": "def:composite-beta-fns-and-3d-benchmark-qbeta",
+            "md": "folio/meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md",
+            "lean_ref": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass",
+            "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling"
+          }
+        ]
       },
       "q_beta_free_neutron": {
         "status": "Selected",
@@ -1845,8 +1857,6 @@
       "mb_twostage_sweedler",
       "charge_Q",
       "vsepr",
-      "lvap_h2o_zerofit",
-      "beta_3d_sylvester_rows",
       "mu_p_mu_n",
       "bbn_mass5_gap",
       "bbn_mass8_gap",
@@ -1886,7 +1896,7 @@
         "A5": {
           "item": "`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
           "where": "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
-          "status": "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."
+          "status": "Open. Its Conditional row (one density + octahedra + TF edges) merged in PR #12792."
         },
         "A6": {
           "item": "`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap",
