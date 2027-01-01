@@ -15,7 +15,6 @@
   "title": "Crossing energy of a knot composite",
   "uses": [
     "papers/meqou-foundations/blocks/def-categorical-hamiltonian",
-    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
     "papers/meqou-standard-model/blocks/prop-pairwise-interaction-decomposition",
     "papers/meqou-foundations/blocks/rem-r-matrix-braiding"
   ],

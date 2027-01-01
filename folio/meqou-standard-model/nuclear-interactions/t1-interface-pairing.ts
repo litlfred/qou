@@ -10,7 +10,7 @@ export default definition({
   renamedFrom: ["conj:t1-interface-pairing"],
   title: "Like-pair pairing term",
   lean: { ref: "qou:QOU.Nuclear.T1InterfacePairing.PairBonus" },
-  uses: ["conj:pauli-ladder-fermi-spacing"],
+  uses: ["def:pauli-ladder-fermi-spacing"],
   tags: ["nuclear-binding", "pairing", "beta-decay"],
   authorNotes: [
     { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day. The block was split: the pairing term is this definition; the exact beta-minus shift counts are prop:t1-pairing-qbeta-shifts; the reading of P as the triplet interface on the scale U-1 is rem:t1-interface-pairing-reading. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },

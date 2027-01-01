@@ -1,6 +1,6 @@
 *This definition records a choice of the model, not a derived statement.*
 
-The **muon mass of the model** is fixed by the lepton relation $m_\mu / m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, with $\hbar_q = 1 - q^{-1}$ and $4_1$ the figure-eight knot, at the $q_0$ fixed by the [proton calibration](#meqou-standard-model:conj:proton-borromean-assembly).
+The **muon mass of the model** is fixed by the lepton relation $m_\mu / m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, with $\hbar_q = 1 - q^{-1}$ and $4_1$ the figure-eight knot, at the $q_0$ fixed by the [proton calibration](#meqou-standard-model:def:proton-borromean-assembly).
 
 The choice is this: the undressed muon has mass $m_e\,\mathrm{Vol}(4_1)$, and any number of letters of the two-letter vacuum ring $uv = q\,vu$ can be added to it, each weighing $q^{-1}$. Given the dressing, the relation is equivalent to that undressed mass ([the muon law and its unit](#prop:muon-law-and-its-unit)). The choice consists of six assumptions, and none of them is derived:
 
