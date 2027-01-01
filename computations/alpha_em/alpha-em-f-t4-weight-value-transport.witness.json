@@ -3,12 +3,12 @@
   "description": "F-construction T4: the canonical H\u2082 Jones\u2013Markov weight VALUES (\u00be,\u00bc) equal the T1 Chevalley\u2013Weil dims (3,1)/4 exactly at q=1; the anchor q=1 is forced (unique positive matching point, (q\u22121)\u00b2(q+1)\u00b2); the weights are singular at the T2 monodromy point q=i ((q\u00b2+1)\u00b2 pole, convention D). Dims (T1) + values (T4) of the #3999 premise both derived; T5 assembly remains the wall. No fit; no 8\u03c0; nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-f-t4-weight-value-transport.md",
   "tier": "symbolic-exact (sympy identities + factorization; corpus y_lambda_at cross-check) \u2014 Lean sibling HeckeTemperleyLieb/MarkovWeightValueTransport.lean",
-  "computedAt": "2026-12-20T17:05:57.080652+00:00",
-  "commitSha": "2b5738b503ca087047dde242c80085640c77ba59",
+  "computedAt": "2027-01-01T03:16:01.575324+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "engine": "sympy+mpmath",
   "engineVersion": "1.14.0/1.4.1",
   "scriptFile": "alpha_em_f_t4_weight_value_transport_probe.py",
-  "scriptHash": "943b1dcc457e",
+  "scriptHash": "b9cbfbb51e8b",
   "assertions": [
     {
       "name": "closed_forms_equal_corpus_y_lambda",
@@ -53,7 +53,7 @@
     "plan": "milestone qou-a46k: T1 #4039 (dims), T2 #4040 (module at q=i), T3 merged (rho-equivariance), T4 THIS (values), T5 open (assembly)",
     "scope_guard": "T5 functorial provenance untouched \u2014 nothing inhabits ArchimedeanTauRealization with provenance; no fit; no 8\u03c0; nothing wired; no tier change"
   },
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
