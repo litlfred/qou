@@ -30,3 +30,8 @@ Not on main yet: compiled locally, sorry-free; PR waits for the owner's card. Co
 ## 2027-01-01 claimed (thread "Derive the missing strong binding", epic qou-dtg3 drain)
 
 Claimed by the h1e0 thread (session https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd) on the coordinator's hand-off. Plan: prove, refute or sort under the owner ruling of 2027-01-01 (relabelling rule, PR #22398). Real open questions stay conjectures; a math PR waits on the owner's tap.
+
+
+## 2027-01-01 sorted: stays open
+
+Both deuteron readings stay conjectures by the owner's choice (Dec 4; reaffirmed by the coordinator 2027-01-01). Kept as a real open question under the 2027-01-01 rule; nothing relabelled.

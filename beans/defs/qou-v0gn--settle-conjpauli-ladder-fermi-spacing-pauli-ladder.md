@@ -63,3 +63,8 @@ Audit: docs/audits/2026-12-25-layer-spacing-exact-ladder.md (branch claude/h1e0-
 ## 2027-01-01 claimed (thread "Derive the missing strong binding", epic qou-dtg3 drain)
 
 Claimed by the h1e0 thread (session https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd) on the coordinator's hand-off. Plan: prove, refute or sort under the owner ruling of 2027-01-01 (relabelling rule, PR #22398). Real open questions stay conjectures; a math PR waits on the owner's tap.
+
+
+## 2027-01-01 relabelled (owner card tap 17:48:30Z, "Yes, sort all three")
+
+PR https://github.com/litlfred/qou/pull/22527 relabels the block under the 2027-01-01 rule (5zjp: remark marked as a reading; v0gn: definition, spacing named as a choice; w9n2: definition of the q0 calibration). No number changes. Close this bean when the PR lands: with the block no longer a conjecture, its goal (settle it) is met.
