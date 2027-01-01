@@ -7,7 +7,6 @@ export default remark({
   interprets: "prop:lepton-connector-monodromy",
   uses: [
     "prop:lepton-connector-monodromy",
-    "def:electron",
     "meqou-foundations:def:brings-surface",
     "meqou-geometry-and-mass:rem:bring-systole-torus-skein",
   ],

@@ -15,7 +15,6 @@
   "title": "The lepton layers read on a handle of Bring's surface",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-lepton-connector-monodromy",
-    "papers/meqou-standard-model/blocks/def-electron",
     "papers/meqou-foundations/blocks/def-brings-surface",
     "papers/meqou-geometry-and-mass/blocks/rem-bring-systole-torus-skein"
   ],
