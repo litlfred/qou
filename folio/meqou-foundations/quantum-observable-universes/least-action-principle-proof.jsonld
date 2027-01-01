@@ -17,6 +17,9 @@
     "papers/meqou-foundations/blocks/prop-least-action-principle",
     "papers/meqou-foundations/blocks/lem-degree-max-plus-homomorphism"
   ],
+  "cites": [
+    "references/jones1987"
+  ],
   "text": "least-action-principle-proof.md",
   "provenance": "authored"
 }

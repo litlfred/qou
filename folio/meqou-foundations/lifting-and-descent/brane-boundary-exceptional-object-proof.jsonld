@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-brane-boundary-exceptional-object",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:brane-boundary-exceptional-object",
+  "kind": "proof",
+  "title": "Proof that the invariant one-forms are simple at level one only",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-brane-boundary-exceptional-object"
+  ],
+  "text": "brane-boundary-exceptional-object-proof.md",
+  "provenance": "authored"
+}
