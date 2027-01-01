@@ -307,7 +307,7 @@ def main() -> int:
     builder.add_data("verdict", verdict)
     builder.add_assertion(
         name="torus_knot_h_expansion_unified_binomial_pattern_proved",
-        computed=float(all_pass),
+        computed=1.0 if all_pass else 0.0,
         expected=1.0,
         tolerance=0.0,
         unit="dimensionless (binary)",
@@ -320,7 +320,13 @@ def main() -> int:
             "All patterns confirmed symbolically (exact rational arithmetic)."
         ),
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic torus-knot h-expansion binomial-pattern verification "
+            "over Z[h]; never evaluates numerical q0"
+        ),
+    })
     print(f"\nWall: {time.time() - t0:.2f}s")
     return 0
 

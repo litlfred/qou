@@ -6,39 +6,41 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Generalized Bring Power-Sum Curve Tower `B_N ⊂ ℙ^{N-1}` & Minimal-Hyperbolic `N = 5` Uniqueness
+# Generalized Bring Power-Sum Adjunction-Genus Sequence, `N = 5` Sub-`49` Threshold & Bring–Jerrard Elimination Identity
 
-Zero Standard-Model assumptions: pure generic-QOU algebraic geometry and combinatorics over
-`ℕ`, `ℤ`, and `[CommRing R]` (division-free ring algebra, zero global instances, zero unproven
-postulates) answering whether Bring's surface (`N = 5`, `g = 4`) remains the canonical base
-surface for non-SM QOUs or changes as coordinate channels are added:
+Zero Standard-Model assumptions: pure integer arithmetic and commutative-ring algebra over
+`ℕ`, `ℤ`, and `[CommRing R]` (division-free, zero global instances, zero unproven postulates)
+for the defined adjunction-formula sequence `bringGenus N` modeling the `S_N`-symmetric
+power-sum tower `B_N ⊂ ℙ^{N-1}` (smoothness of `B_N` and identification of `bringGenus N`
+with the geometric genus are classical external inputs rather than claims proved here):
 
-1. **§1. Canonical `S_N`-Symmetric Power-Sum Complete-Intersection Tower `B_N ⊂ ℙ^{N-1}` (`N ≥ 3`):**
-   - `bring_adjunction_even_and_cleared_euler`: Proves `Even (N² - 5 N + 2)` for all `N : ℕ` and
-     the exact cleared adjunction formula `2 (2 g(B_N) - 2) = (N - 2)! (N² - 5 N + 2)`.
-   - `bring_tower_exact_values_n3_to_n9`: Exact certified degree, canonical degree `2g - 2`, and
-     genus `g(B_N)` for `N = 3..9` (`0, 0, 4, 49, 481, 4681, 47881`).
-   - `generalized_bring_tower_n5_unique_minimal_hyperbolic`: Proves for ALL `N ≥ 3`:
-     * `0 < g(B_N) ↔ 5 ≤ N` and `2 ≤ g(B_N) ↔ 5 ≤ N` (NO elliptic `g = 1` curve exists anywhere
-       in the entire `S_N` power-sum tower — it jumps directly from `g = 0` spheres to Bring's
-       hyperbolic `g = 4`!),
-     * `1 ≤ g(B_N) ≤ 48 ↔ N = 5` (unique sub-`49` hyperbolic curve in the entire infinite tower!),
-     * super-factorial growth `N * g(B_N) < g(B_{N+1})` for all `N ≥ 5`.
-   - `bring_jerrard_trinomial_unique_double_root_smoothness`: Over any `[CommRing R]`, proves
-     `((N : R) - 1) * a * (r₁ - r₂) = 0` for any two multiple roots of `P(T) = T^N + a T + b`,
-     proving at most one double root (hence `≥ N - 1 > N - 3` distinct coordinates, certifying
-     Jacobian smoothness of `B_N` for all `N ≥ 3`!).
+1. **§1. Defined Adjunction-Formula Sequence `bringGenus N` & Bring–Jerrard Elimination Identity:**
+   - `bring_adjunction_even_and_cleared_euler`: Proves `Even (N² - 5 N + 2)` for all `N : ℕ`,
+     the cleared identity `2 * bringTwoGMinusTwo N = bringDegree N * bringAdjunctionShiftTwice N`,
+     and `((N : R) - 2) * ((N : R) - 1) - 2 * N = N² - 5 N + 2` over any `[CommRing R]`.
+   - `bring_tower_exact_values_n3_to_n9`: Exact values of `bringDegree`, `bringTwoGMinusTwo`, and
+     `bringGenus` for `N = 3..9` (`bringGenus = 0, 0, 4, 49, 481, 4681, 47881`).
+   - `generalized_bring_tower_n5_unique_minimal_hyperbolic`: Proves for all `N ≥ 3`:
+     * `0 < bringGenus N ↔ 5 ≤ N` and `2 ≤ bringGenus N ↔ 5 ≤ N`,
+     * `1 ≤ bringGenus N ∧ bringGenus N ≤ 48 ↔ N = 5` (so the defined sequence takes a value in
+       `{1, ..., 48}` if and only if `N = 5`),
+     * paired with `bring_tower_superfactorial_growth`: `N * bringGenus N < bringGenus (N + 1)`
+       for all `N ≥ 5`.
+   - `bring_jerrard_trinomial_unique_double_root_smoothness`: Over any `[CommRing R]`, proves the
+     algebraic double-root elimination identity `((N : R) - 1) * a * (r₁ - r₂) = 0` from
+     `rᵢ^N + a rᵢ + b = 0` and `N rᵢ^{N-1} + a = 0` (`i = 1, 2`). Smoothness of `B_N` is NOT
+     proved here; only this ring identity is formalized.
 
-2. **§2. Contrast vs. 1-Base-Coordinate Hyperelliptic Branched-Cover Tower & Hurwitz Ceiling:**
-   - `hyperelliptic_branched_cover_riemann_hurwitz_and_hurwitz_bound`: Proves the Riemann–Hurwitz
-     identity `2 g - 2 = 2 (-2) + (2 g + 2)` (adding `2` branch channels per handle steps smoothly
-     through every genus `g = 0, 1, 2, 3, 4, ...` by breaking `S_N` symmetry) and proves that
-     `|S_N| = N! < 84 (g(B_N) - 1)` lies strictly inside the Hurwitz ceiling for every `N ≥ 5`.
+2. **§2. Hyperelliptic Algebraic Identity & Hurwitz Integer Inequality:**
+   - `hyperelliptic_branched_cover_riemann_hurwitz_and_hurwitz_bound`: Proves the ring identity
+     `2 * (-2) + (2 * g + 2) = 2 * g - 2` over `[CommRing R]` and the integer inequality
+     `N! < 84 * (bringGenus N - 1)` for every `N ≥ 5`.
 
-3. **§3. Generic-QOU Architectural Dichotomy & Zero-Global-Instance Tier-2 Quarantine:**
-   - `generic_qou_unified_vs_fixed_bring_base_dichotomy`: Contrasts unified `S_N` channel growth
-     (`2 g(B_N) ≥ 98` for all `N ≥ 6`) against a fixed minimal-hyperbolic `N = 5` Bring spacetime
-     base (`g = 4`, `2g = 8`, `dim M_4 = 9`, `d = 4`) plus independent internal fiber channels.
+3. **§3. Growth Bounds (`N = 5` vs. `N ≥ 6`) & Zero-Global-Instance Tier-2 Quarantine:**
+   - `generic_qou_unified_vs_fixed_bring_base_dichotomy`: Evaluates `(2 * bringGenus 5,
+     3 * bringGenus 5 - 3, 5!) = (8, 9, 120)`, bounds `2 * bringGenus N ≥ 98` and
+     `3 * bringGenus N - 3 ≥ 144` for all `N ≥ 6`, and proves additive monotonicity
+     `cF1 < cF2 → cBase + cF1 < cBase + cF2`.
    - `GenericQOUCurveTowerPremise` (`0` global instances) & `conditional_generic_qou_bring_selection`.
 -/
 
@@ -55,11 +57,12 @@ def bringDegree (N : ℕ) : ℕ :=
 def bringAdjunctionShiftTwice (N : ℕ) : ℤ :=
   (N : ℤ) ^ 2 - 5 * (N : ℤ) + 2
 
-/-- Exact canonical degree `2 g(B_N) - 2 = (N - 2)! * ((N² - 5 N + 2) / 2)` in `ℤ`. -/
+/-- Adjunction-formula canonical degree sequence `(N - 2)! * ((N² - 5 N + 2) / 2)` in `ℤ`. -/
 def bringTwoGMinusTwo (N : ℕ) : ℤ :=
   ((bringDegree N : ℕ) : ℤ) * (bringAdjunctionShiftTwice N / 2)
 
-/-- Exact geometric genus `g(B_N)` of the generalized Bring curve `B_N` (`N ≥ 3`). -/
+/-- Adjunction-formula genus sequence `max(0, ⌊bringTwoGMinusTwo N / 2⌋ + 1)` modeling `B_N`
+(defined directly by this formula; identification with the geometric genus of `B_N` is external). -/
 def bringGenus (N : ℕ) : ℕ :=
   Int.toNat (bringTwoGMinusTwo N / 2 + 1)
 
@@ -177,13 +180,12 @@ private lemma bringGenus_ge_49_of_ge_six {N : ℕ} (hN : 6 ≤ N) : 49 ≤ bring
       omega
     omega
 
-/-- **Minimal-Hyperbolic `N = 5` Bring-Surface Uniqueness Theorem:**
-For every `N ≥ 3` in the canonical `S_N`-symmetric power-sum curve tower `B_N ⊂ ℙ^{N-1}`:
-1. `0 < g(B_N) ↔ 5 ≤ N` (genus vanishes iff `N ∈ {3, 4}`);
-2. `2 ≤ g(B_N) ↔ 5 ≤ N` (**NO elliptic `g = 1` curve exists anywhere in the `S_N` tower** —
-   it jumps directly from `g = 0` spheres to Bring's hyperbolic `g = 4`!);
-3. `1 ≤ g(B_N) ∧ g(B_N) ≤ 48 ↔ N = 5` (Bring's surface `B_5` is the **UNIQUE** sub-`49`
-   hyperbolic curve in the entire infinite `S_N` power-sum tower!). -/
+/-- **Threshold and Sub-`49` Isolation for the Defined `bringGenus` Sequence:**
+For every `N ≥ 3`:
+1. `0 < bringGenus N ↔ 5 ≤ N` (`bringGenus N = 0` iff `N ∈ {3, 4}`);
+2. `2 ≤ bringGenus N ↔ 5 ≤ N` (`bringGenus N` never equals `1`);
+3. `1 ≤ bringGenus N ∧ bringGenus N ≤ 48 ↔ N = 5` (the defined sequence takes a value in
+   `{1, ..., 48}` if and only if `N = 5`, where `bringGenus 5 = 4`). -/
 theorem generalized_bring_tower_n5_unique_minimal_hyperbolic {N : ℕ} (hN : 3 ≤ N) :
     (0 < bringGenus N ↔ 5 ≤ N)
     ∧ (2 ≤ bringGenus N ↔ 5 ≤ N)
@@ -224,13 +226,11 @@ theorem generalized_bring_tower_n5_unique_minimal_hyperbolic {N : ℕ} (hN : 3 �
     · rintro rfl
       decide
 
-/-- **Bring–Jerrard Trinomial Smoothness / Unique Double-Root Theorem (`[CommRing R]`):**
-By Newton's identities, `p_1 = ... = p_{N-2} = 0` is equivalent to the monic root polynomial
-being a generalized Bring–Jerrard trinomial `P(T) = T^N + a T + b`. If `r₁, r₂ ∈ R` are any
-two multiple roots (`P(r_i) = 0` and `P'(r_i) = N r_i^{N-1} + a = 0`), then
-`((N : R) - 1) * a * (r₁ - r₂) = 0`. Hence in characteristic `0` with `a ≠ 0`, `P(T)` has at
-most ONE double root (`≥ N - 1 > N - 3` distinct coordinates), proving smoothness of `B_N`
-for every `N ≥ 3`. -/
+/-- **Bring–Jerrard Trinomial Double-Root Elimination Identity (`[CommRing R]`):**
+For any `N ≥ 1` and `a, b, r₁, r₂ ∈ R` satisfying `rᵢ^N + a rᵢ + b = 0` and
+`N rᵢ^{N-1} + a = 0` (`i = 1, 2`), proves the algebraic elimination identity
+`((N : R) - 1) * a * (r₁ - r₂) = 0`. Smoothness of `B_N` is NOT proved here; only this
+commutative-ring identity is formalized. -/
 theorem bring_jerrard_trinomial_unique_double_root_smoothness {R : Type*} [CommRing R]
     (N : ℕ) (hN : 1 ≤ N) (a b r1 r2 : R)
     (hP1 : r1 ^ N + a * r1 + b = 0)
@@ -338,5 +338,59 @@ theorem conditional_generic_qou_bring_selection {R : Type*}
     ∧ 0 < P.bring_aut_ratio_hurwitz
     ∧ P.bring_aut_ratio_hurwitz < 1 :=
   ⟨P.hbring_hyperbolic, P.hb6_jump_over_12x, P.hhurwitz_strict.1, P.hhurwitz_strict.2⟩
+
+/-- **Bundled Ring-First Package Theorem:** Unites all six arithmetic and `[CommRing R]`
+identities for the defined adjunction-formula sequence `bringGenus N` (`0 sorry`, zero `[Field]`
+or `Matrix` binders; smoothness of `B_N` and geometric-genus identification are external):
+1. Cleared adjunction parity and canonical-degree identity for all `N : ℕ`;
+2. Exact values of `bringDegree`, `bringTwoGMinusTwo`, and `bringGenus` for `N = 3..9`;
+3. Threshold and sub-`49` isolation (`0 < bringGenus N ↔ 2 ≤ bringGenus N ↔ 5 ≤ N`,
+   `1 ≤ bringGenus N ≤ 48 ↔ N = 5`) and super-factorial growth
+   `N * bringGenus N < bringGenus (N + 1)` for all `N ≥ 5`;
+4. Bring–Jerrard trinomial double-root algebraic elimination identity
+   `((N : R) - 1) * a * (r₁ - r₂) = 0` over any `[CommRing R]`;
+5. Algebraic hyperelliptic identity `2 * (-2) + (2 * g + 2) = 2 * g - 2` over `[CommRing R]`
+   and integer Hurwitz bound `N! < 84 * (bringGenus N - 1)` for all `N ≥ 5`;
+6. Growth bounds (`(2 * bringGenus 5, 3 * bringGenus 5 - 3, 5!) = (8, 9, 120)` vs.
+   `2 * bringGenus N ≥ 98` and `3 * bringGenus N - 3 ≥ 144` for all `N ≥ 6`, plus additive
+   monotonicity `cF1 < cF2 → cBase + cF1 < cBase + cF2`). -/
+theorem generalized_bring_tower_n5_uniqueness_and_hurwitz_package
+    {R : Type*} [CommRing R] :
+    (∀ N : ℕ,
+      Even (bringAdjunctionShiftTwice N)
+      ∧ 2 * bringTwoGMinusTwo N = ((bringDegree N : ℕ) : ℤ) * bringAdjunctionShiftTwice N
+      ∧ ((N : R) - 2) * ((N : R) - 1) - 2 * (N : R) = (N : R) ^ 2 - 5 * (N : R) + 2)
+    ∧ ((bringDegree 3 = 1 ∧ bringTwoGMinusTwo 3 = -2 ∧ bringGenus 3 = 0)
+      ∧ (bringDegree 4 = 2 ∧ bringTwoGMinusTwo 4 = -2 ∧ bringGenus 4 = 0)
+      ∧ (bringDegree 5 = 6 ∧ bringTwoGMinusTwo 5 = 6 ∧ bringGenus 5 = 4)
+      ∧ (bringDegree 6 = 24 ∧ bringTwoGMinusTwo 6 = 96 ∧ bringGenus 6 = 49)
+      ∧ (bringDegree 7 = 120 ∧ bringTwoGMinusTwo 7 = 960 ∧ bringGenus 7 = 481)
+      ∧ (bringDegree 8 = 720 ∧ bringTwoGMinusTwo 8 = 9360 ∧ bringGenus 8 = 4681)
+      ∧ (bringDegree 9 = 5040 ∧ bringTwoGMinusTwo 9 = 95760 ∧ bringGenus 9 = 47881))
+    ∧ ((∀ N : ℕ, 3 ≤ N →
+        (0 < bringGenus N ↔ 5 ≤ N)
+        ∧ (2 ≤ bringGenus N ↔ 5 ≤ N)
+        ∧ (1 ≤ bringGenus N ∧ bringGenus N ≤ 48 ↔ N = 5))
+      ∧ (∀ N : ℕ, 5 ≤ N → N * bringGenus N < bringGenus (N + 1)))
+    ∧ (∀ (N : ℕ), 1 ≤ N → ∀ (a b r1 r2 : R),
+      r1 ^ N + a * r1 + b = 0 →
+      r2 ^ N + a * r2 + b = 0 →
+      (N : R) * r1 ^ (N - 1) + a = 0 →
+      (N : R) * r2 ^ (N - 1) + a = 0 →
+      ((N : R) - 1) * a * (r1 - r2) = 0)
+    ∧ ((∀ g : R, 2 * (-2 : R) + (2 * g + 2) = 2 * g - 2)
+      ∧ (∀ N : ℕ, 5 ≤ N → N.factorial < 84 * (bringGenus N - 1)))
+    ∧ ((2 * bringGenus 5 = 8 ∧ 3 * bringGenus 5 - 3 = 9 ∧ Nat.factorial 5 = 120)
+      ∧ (∀ N : ℕ, 6 ≤ N → 98 ≤ 2 * bringGenus N ∧ 144 ≤ 3 * bringGenus N - 3)
+      ∧ (∀ cBase cF1 cF2 : ℕ, cF1 < cF2 → cBase + cF1 < cBase + cF2)) := by
+  refine ⟨fun N => bring_adjunction_even_and_cleared_euler (R := R) N,
+    bring_tower_exact_values_n3_to_n9,
+    ⟨fun _ hN => generalized_bring_tower_n5_unique_minimal_hyperbolic hN,
+      fun _ hN => bring_tower_superfactorial_growth hN⟩,
+    fun N hN a b r1 r2 hP1 hP2 hdP1 hdP2 =>
+      bring_jerrard_trinomial_unique_double_root_smoothness N hN a b r1 r2 hP1 hP2 hdP1 hdP2,
+    ⟨fun g => (hyperelliptic_branched_cover_riemann_hurwitz_and_hurwitz_bound g).1,
+      (hyperelliptic_branched_cover_riemann_hurwitz_and_hurwitz_bound (0 : R)).2⟩,
+    generic_qou_unified_vs_fixed_bring_base_dichotomy⟩
 
 end QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge

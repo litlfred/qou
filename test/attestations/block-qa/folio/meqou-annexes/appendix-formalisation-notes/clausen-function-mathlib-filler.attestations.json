@@ -659,6 +659,20 @@
         "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.md:17 still consists of two ~55-word sentences with a 15-word em-dash parenthetical and duplicated Vol(4_1) = 2 Cl_2(pi/3) trailing clause."
+      },
+      {
+        "field_hash": {
+          "md": "ae853fac03fc",
+          "ts": "4c0a1d9750ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r12",
+          "version": "v1"
+        },
+        "reviewed_tree": "c6c66b55198c049ac5b4cb722de89857213896d5",
+        "notes": "R12: Split the two ~55-word sentences in paragraph 4 into three clear sentences, removed the 15-word em-dash parenthetical, and eliminated the duplicated Vol(4_1) = 2 Cl_2(pi/3) trailing clause."
       }
     ]
   }

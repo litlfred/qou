@@ -49,7 +49,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sympy as sp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 import qbeta_ck_sseries_exact_rational as core  # noqa: E402
 
@@ -233,7 +236,13 @@ def main() -> int:
                "{3, 1/3} (and classical k) through (r≤3,E≤3) ⇒ D(ũ) is not "
                "q-holonomic at accessible order in the structurally-indicated base")
     print(f"\n  VERDICT: {verdict}")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "searches exact rational q-holonomic recurrences in base 3 for the "
+            "formal D-ladder series over Q; never evaluates q0"
+        ),
+    })
     return 0
 
 

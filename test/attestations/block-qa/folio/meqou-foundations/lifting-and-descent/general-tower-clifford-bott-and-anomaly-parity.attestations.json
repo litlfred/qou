@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/general-tower-clifford-bott-and-anomaly-parity",
+    "path": "folio/meqou-foundations/lifting-and-descent/general-tower-clifford-bott-and-anomaly-parity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d547badba81f",
+          "ts": "962a9a3c1c20",
+          "lean": "67900f48d99a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-k13-review-response",
+          "version": "v1"
+        },
+        "reviewed_tree": "6b15fa8b7678fbb4af61a3e969d84c856505617d",
+        "evidence": "Re-verified after merge-lane review edits against QOU.Foundations.GeneralTowerCliffordBottSpinor.general_tower_clifford_bott_and_anomaly_parity_package: retitled strictly to defined Bott mod-8 and mod-4 parity predicates on d=1..9, dimension-formula evaluations, and odd/even power sums w^k+(-w)^k; explicitly stated that Weyl/Majorana/anomaly predicates and dimension formulas are defined directly as parity/arithmetic conditions on d and that d=3 is the sole solution within d=1..9 of adjoining the three defined parity conditions."
+      }
+    ]
+  }
+}

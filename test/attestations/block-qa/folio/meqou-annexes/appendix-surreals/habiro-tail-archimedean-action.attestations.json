@@ -629,6 +629,23 @@
         },
         "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
         "evidence": "Reread. The two items are unchanged; the literature paragraph now says that the Costin-Garoufalidis conjecture holds for every torus knot, thm:torus-knot-kashaev-resurgence."
+      },
+      {
+        "field_hash": {
+          "md": "6d4f3a72d2de",
+          "ts": "5ebc799fbe31",
+          "lean": "5730893723a2",
+          "lean_statement": "0f9ee7c44342"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.QBeta.HabiroTailAction.habiro_tail_archimedean_action: summand-by-summand bar-evenness under q <-> q^{-1} over [CommRing R], alternating hyperbolic-sine factor -4 sinh^2(jt/2), and golden-ratio Landen action integral pi^2 / 5.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ]
   }
