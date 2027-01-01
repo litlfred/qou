@@ -74,7 +74,6 @@ export default chapter({
         "antiparticle-crossing-reversal-proof",
         "crossing-energy-decomposition",
         "crossing-energy-decomposition-proof",
-        "coulomb-charge",
         "skein-crossing-asymmetry-prop",
         "skein-crossing-asymmetry",
         "skein-crossing-asymmetry-prop-proof",

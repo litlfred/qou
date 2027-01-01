@@ -3,8 +3,8 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:two-component-seifert-orbital-and-spin-stats",
   title:
-    "Proof of direct braid-word Seifert orbital readout, Chebyshev " +
-    "eigenvalues, and Reshetikhin–Turaev spin–statistics",
+    "Proof of the two-cycle permutation, Euler-relation arithmetic, " +
+    "Chebyshev eigenvalues and spin parity",
   of: "thm:two-component-seifert-orbital-and-spin-stats",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete",
