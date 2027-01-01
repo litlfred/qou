@@ -10,7 +10,7 @@ tags:
     - instanton
     - bring
 created_at: 2026-12-31T23:06:39Z
-updated_at: 2026-12-31T23:45:14Z
+updated_at: 2027-01-01T02:58:16Z
 parent: qou-8lxd
 related:
     - qou-8w53
@@ -96,6 +96,17 @@ Note `docs/audits/2026-12-31-solitons-by-sector.md`; Lean `MathlibExt/BogomolnyR
 - `self-dual-curvature`: the corrected sentence also needs the connection to be pulled back from a closed four-dimensional quotient; on a general five-dimensional M the difference of the two norms is not topological either.
 
 Open: owner's choice of text and direction; reading the papers (arXiv is blocked in this container); agreement with the editor session on the two pages.
+
+## Owner taps and second round (2027-01-01)
+
+Owner card taps of 2026-12-31, relayed by swarm manager #2: Q1 *"A Test all, then pick (Recommended)"*; Q2 *"A Test as a reading (Recommended)"*. Both done in the note, sections 8 to 11.
+
+- The cone modulo the colour permutations S_3 is C^2 with coordinates x0, x1 (finite map, degree 6, branched over six lines). Blowing up both vertices gives Bring -> P^1, exceptional divisor onto exceptional divisor.
+- Reading of x0, x1 as space that agrees with the ruling "time is the U(1) loop": space is C^2/U(1) = R^3 and the common phase is time. All four real dimensions of C^2 cannot be space under that ruling.
+- Candidate F: the BPST instanton pulled back to the cone, six times the action, invariant under the phase. Cost: cone angle 4 pi along the branch lines.
+- Sphaleron, embedded Z-string, Nambu monopole: unstable; stated from memory, sources to read.
+- Neighbouring pages checked, exact before/after in section 11. The curvature formula for q in `rem:brings-qou-4tuple` item 4 needs an owner decision, not wording.
+- Correction to the findings above: in `calabi-yau` the sign is an orientation; the wrong sentence is the one on q.
 
 ## Literature checked
 
