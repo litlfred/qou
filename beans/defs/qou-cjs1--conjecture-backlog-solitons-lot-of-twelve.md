@@ -9,7 +9,7 @@ tags:
     - research
     - conjecture
 created_at: 2027-01-01T03:38:06Z
-updated_at: 2027-01-01T03:38:06Z
+updated_at: 2027-01-01T04:06:28Z
 parent: qou-cj90
 related:
     - qou-s4ld
@@ -44,3 +44,11 @@ Each conjecture keeps its own tracking bean, and that bean stays open while the 
 | vertex-is-exceptional-divisor | S | Item 3 is a cited theorem; "supported on" is undefined. |
 | brane-boundary-exceptional-object | R, part P | The invariant one-forms are not simple unless the Lie algebra is; item 2 applies a map on End(A) to subobjects of A. |
 | cosimplicial-crossed-groupoid | D, rest B | Proved for twisted cocycles (prop:twisted-cocycle-lift). |
+
+## 2027-01-01T04:06:28Z: Lean and note pushed
+
+Branch head 64a50c098c, no PR (a math PR needs the owner's tap). Eight modules in `MathlibExt/`: InvariantConnectionForm, HaarForcesQuantumTwo, CommutingBraidPairs, PositiveWordTraceDegree, LeastTraceVersusDegree, CrossingNotPointwise, InvariantFormsSimple, AlgebraicBPST. All compile without sorry; 16 ratchets clean. Exact before/after for each page: `docs/audits/2027-01-01-conjecture-backlog-solitons-lot.md`.
+
+Correction to the triage: the adelic stabiliser result needs no bound on n. All 52 traces were factored, and Phi_4 and Phi_8 are the only cyclotomic factors.
+
+Still open: the q-version of the BPST descent; sufficiency of the corrected Peter-Weyl hypothesis over a general ring; item 2 of the brane-boundary conjecture (not well posed); general gerbes. Waiting for the owner: every page text and every change of kind.
