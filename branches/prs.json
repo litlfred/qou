@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:40:03Z",
- "generatedBy": "preview-index.yml run 53210558459",
+ "generatedAt": "2027-01-01T22:43:42Z",
+ "generatedBy": "preview-index.yml run 53211072087",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,16 +80,105 @@
  },
  "prs": [
   {
-   "number": 22673,
-   "title": "Mass theory KG backfill, group 7: q-holonomic sums and products, dilogarithm terms, Frobenius counit",
+   "number": 19567,
+   "title": "Gauge-embedding premise: two models over \u2124, HiggsRealifiedDoubletEmbedding, named choice N71",
+   "stage": "draft",
+   "labels": [],
+   "head": "1db73b6528370bc8ded300ea1c2c9fa4c14acbc4",
+   "branch": "claude/gauge-embedding-premise-2026-12-25",
+   "updatedAt": "2027-01-01T22:43:27Z",
+   "createdAt": "2026-12-26T00:29:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "de0978377b3c0a7024b6ed7b5787145aab3667f5",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:42:11Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
    "stage": "ready",
    "labels": [],
-   "head": "7c99cb607122c4c597d95f9ed84d3e4ef859b2cd",
-   "branch": "claude/mass-kg-backfill-7-2027-01-01",
-   "updatedAt": "2027-01-01T22:39:41Z",
-   "createdAt": "2027-01-01T22:39:41Z",
+   "head": "e184d36907d8465005528d6283a61b49bbec36b6",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T22:41:40Z",
+   "createdAt": "2027-01-01T19:25:46Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "082744425fe11023a1dfdfd2e2e72fa325e54178",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:41:39Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 21395,
+   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "f64496de6c9a7f0f2ec5f1f817236db6d0cb7c02",
+   "branch": "claude/circle-modes-miss-shells",
+   "updatedAt": "2027-01-01T22:41:24Z",
+   "createdAt": "2026-12-28T20:03:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-circle-modes-miss-shells"
+  },
+  {
+   "number": 22674,
+   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
+   "stage": "ready",
+   "labels": [],
+   "head": "f5fd755b99ca2ae558767344b4ae006ea94aa6bc",
+   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
+   "updatedAt": "2027-01-01T22:41:14Z",
+   "createdAt": "2027-01-01T22:41:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
+   }
   },
   {
    "number": 22654,
@@ -98,8 +187,55 @@
    "labels": [],
    "head": "46b4ea31d47a5c9079377f10de6988f71a764449",
    "branch": "claude/two-early-lemmas-2027-01-01",
-   "updatedAt": "2027-01-01T22:39:18Z",
+   "updatedAt": "2027-01-01T22:41:07Z",
    "createdAt": "2027-01-01T22:06:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22649,
+   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
+   "branch": "claude/observation-to-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T22:41:06Z",
+   "createdAt": "2027-01-01T21:58:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22555,
+   "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
+   "stage": "ready",
+   "labels": [],
+   "head": "93e6c4e1a52924e7c227cfae318586960f5adfc3",
+   "branch": "claude/dtg4-cottingham-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:40:36Z",
+   "createdAt": "2027-01-01T18:49:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22673,
+   "title": "Mass theory KG backfill, group 7: q-holonomic sums and products, dilogarithm terms, Frobenius counit",
+   "stage": "ready",
+   "labels": [],
+   "head": "7c99cb607122c4c597d95f9ed84d3e4ef859b2cd",
+   "branch": "claude/mass-kg-backfill-7-2027-01-01",
+   "updatedAt": "2027-01-01T22:39:41Z",
+   "createdAt": "2027-01-01T22:39:41Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -131,53 +267,6 @@
    }
   },
   {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "0369ad29c23b3c4b657ab26019d08230b8164a10",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:38:32Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "031128cd20917db88325b2630099f168b70264f4",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:38:10Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22649,
-   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
-   "branch": "claude/observation-to-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T22:37:53Z",
-   "createdAt": "2027-01-01T21:58:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
    "number": 22652,
    "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
    "stage": "draft",
@@ -202,23 +291,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
-  },
-  {
-   "number": 22661,
-   "title": "m\u0304_b k_H = 2 display row no longer counted in summaries, headline, paper table (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "7c435b5328f95e176bb5129693eedd2e7ee3eaee",
-   "branch": "claude/mb-display-row-uncounted-2027-01-01",
-   "updatedAt": "2027-01-01T22:37:03Z",
-   "createdAt": "2027-01-01T22:19:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    }
   },
   {
@@ -495,21 +567,6 @@
    "thread": {}
   },
   {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "4014bc5d011338cca89fd7f986e315d319fde44e",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T20:52:29Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
    "number": 22614,
    "title": "Say what is forced and what is chosen in four nuclear model choices",
    "stage": "ready",
@@ -656,53 +713,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21395,
-   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "fd242dab2a8f87afbe8a3116aecd05f77c26aaab",
-   "branch": "claude/circle-modes-miss-shells",
-   "updatedAt": "2027-01-01T19:02:09Z",
-   "createdAt": "2026-12-28T20:03:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-circle-modes-miss-shells",
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22555,
-   "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1142d41442e00aa86210dd4b130a7e2539ed6d1d",
-   "branch": "claude/dtg4-cottingham-def-2027-01-01",
-   "updatedAt": "2027-01-01T18:49:44Z",
-   "createdAt": "2027-01-01T18:49:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -2613,27 +2623,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19567,
-   "title": "Gauge-embedding premise: two models over \u2124, HiggsRealifiedDoubletEmbedding, named choice N71",
-   "stage": "ready",
-   "labels": [],
-   "head": "1db73b6528370bc8ded300ea1c2c9fa4c14acbc4",
-   "branch": "claude/gauge-embedding-premise-2026-12-25",
-   "updatedAt": "2026-12-27T02:44:51Z",
-   "createdAt": "2026-12-26T00:29:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    },
    "checks": {
     "preflight": "ok",
