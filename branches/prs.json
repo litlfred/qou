@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T17:18:13Z",
- "generatedBy": "preview-index.yml run 53171898709",
+ "generatedAt": "2027-01-01T17:21:45Z",
+ "generatedBy": "preview-index.yml run 53172310851",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -124,6 +124,21 @@
   }
  },
  "prs": [
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "draft",
+   "labels": [],
+   "head": "78edf9982c4e228858b05607be233f57d007d451",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T17:18:06Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
   {
    "number": 22507,
    "title": "beans: claim four bond-share items of qou-dtg1",
@@ -262,23 +277,6 @@
    }
   },
   {
-   "number": 22357,
-   "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "74fcd76e93fdcc9a370892a8039a12ea38c8213b",
-   "branch": "claude/axp1-tranche-a13-surreals-final-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T16:55:27Z",
-   "createdAt": "2027-01-01T01:50:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 21418,
    "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
    "stage": "merge",
@@ -380,21 +378,6 @@
    "createdAt": "2027-01-01T16:49:33Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "draft",
-   "labels": [],
-   "head": "416a8c766ca0ec557222d17d0415f97c4d9ce671",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T16:48:27Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 22498,
@@ -1518,26 +1501,6 @@
    "createdAt": "2027-01-01T03:55:38Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22372,
-   "title": "Promote 11 Vol 2 hyperbolic-tiling, dilogarithm-limit, volume-conjecture, and Milnor-bridge theorems to Vol 1 (Tranche V2-4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f470a5b1836b7e571ff386578b28aa8e16e47b3e",
-   "branch": "claude/vol2-pullup-general-math-tranche4-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T02:50:40Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22352,
