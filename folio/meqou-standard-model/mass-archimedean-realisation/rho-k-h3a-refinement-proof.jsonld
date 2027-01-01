@@ -15,7 +15,7 @@
   "title": "Proof of the $H_{3A}$ Wedderburn refinement of $\\rho_K$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-rho-k-h3a-refinement",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
   "text": "rho-k-h3a-refinement-proof.md",
   "provenance": "authored"

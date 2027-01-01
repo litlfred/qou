@@ -149,6 +149,80 @@ def fit(target, feats, names):
     return {n: str(v) for n, v in zip(names, sol) if v != 0}
 
 
+def all_words(n):
+    import itertools
+    return itertools.product(LET, repeat=n)
+
+
+def lean_counters(w):
+    """Mirror of `counters` in QOU/BraidsAndKnots/HeckeSecondOrderThreeStrands.lean."""
+    pos = [0, 1, 2]
+    a = b = c = m = 0
+    for x in w:
+        i = abs(x) - 1
+        e = 1 if x > 0 else -1
+        left, right = pos[i], pos[i + 1]
+        ou = (left, right) if e == 1 else (right, left)
+        inv = lambda u, v: 1 if pos.index(v) < pos.index(u) else 0
+        dm = 0
+        if ou == (2, 1):
+            dm = e * (a - inv(0, 1))
+        elif ou == (2, 0):
+            dm = e * c
+        elif ou == (1, 0):
+            dm = e * (b - inv(0, 2))
+        m += dm
+        if ou == (0, 1):
+            a += e
+        elif ou == (0, 2):
+            b += e
+        elif ou == (1, 2):
+            c += e
+        pos[i], pos[i + 1] = right, left
+    return a, b, c, m
+
+
+def d5_d6(max_len=6):
+    """D5: per arrangement, each coefficient of F2 is a quadratic in (o01, o02, o12, m).
+    D6: the Lean counters are those quantities."""
+    H3 = Hecke(3)
+    rows = {}
+    d6 = True
+    pure_lk = True
+    n = 0
+    for L in range(max_len + 1):
+        for w in all_words(L):
+            n += 1
+            seq, pos = crossings(w)
+            o = Counter()
+            lk = Counter()
+            for cr in seq:
+                o[(cr[0], cr[1])] += cr[2]
+                lk[cr[3]] += cr[2]
+            m = gauss_triple(seq)
+            st = (o[(0, 1)], o[(0, 2)], o[(1, 2)], m)
+            if lean_counters(w) != st:
+                d6 = False
+            if pos == (0, 1, 2) and (2 * st[0], 2 * st[1], 2 * st[2]) != (lk[(0, 1)], lk[(0, 2)], lk[(1, 2)]):
+                pure_lk = False
+            x = H3.ev(w)
+            s2 = {g: cf.get(2, 0) for g, cf in x.items() if cf.get(2, 0)}
+            a, b, c, _ = st
+            rows.setdefault(pos, []).append(([1, a, b, c, a * a, b * b, c * c, a * b, a * c, b * c, m], s2))
+    names = ["1", "a", "b", "c", "aa", "bb", "cc", "ab", "ac", "bc", "m"]
+    table = {}
+    ok = True
+    for pos, rs in sorted(rows.items()):
+        M = sp.Matrix([r[0] for r in rs])
+        for g in sorted({g for r in rs for g in r[1]}):
+            f = fit([2 * r[1].get(g, 0) for r in rs], [r[0] for r in rs], names)
+            if f is None:
+                ok = False
+            table[f"arr={pos} g={g}"] = f
+    return {"words": n, "D5_quadratic_fit_per_arrangement": ok, "D5_table_of_2F2": table,
+            "D6_lean_counters_match": d6, "D6_pure_counters_are_linking_numbers": pure_lk}
+
+
 def main(max_len=8):
     H3 = Hecke(3)
     rows = []
@@ -187,6 +261,10 @@ def main(max_len=8):
     R["D4_difference_all_features"] = fit([x - y for x, y in zip(be, ga)], feats, NAMES)
     R["coefficient_of_T0T1"] = fit(be, feats, NAMES)
     R["coefficient_of_T1T0"] = fit(ga, feats, NAMES)
+    R["D5_D6_all_words_length_le_6"] = d5_d6()
+    assert R["D5_D6_all_words_length_le_6"]["D5_quadratic_fit_per_arrangement"]
+    assert R["D5_D6_all_words_length_le_6"]["D6_lean_counters_match"]
+    assert R["D5_D6_all_words_length_le_6"]["D6_pure_counters_are_linking_numbers"]
     out = Path(__file__).with_name("filtration-story-degree2.result.json")
     out.write_text(json.dumps(R, indent=1, sort_keys=True) + "\n")
     print(json.dumps(R, indent=1, sort_keys=True))

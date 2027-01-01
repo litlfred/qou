@@ -20,6 +20,11 @@ export default conjecture({
   tracking: ["qou-vr0o"],
   tags: ["lichnerowicz", "weitzenbock", "q-laplacian", "categorical-dirac", "spin-geometry"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-31",
+      body: "Algebraic contact-metric Clifford closure proved unconditionally in `QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge.categorical_lichnerowicz_contact_anticomm_and_obstruction` (axioms `[propext, Quot.sound]`): horizontal–vertical anticommutation `D_H * D_V + D_V * D_H = 0` eliminates the mixed cross-term identically (`(𝔇_q)^2 = q⁻² • D_H^2 + D_V^2`), whereas dropping the Clifford factor leaves the explicit defect `(2 q⁻¹) • (D_H * D_V)`. General non-commuting curved frames remain open.",
+    },
     { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalLichnerowiczClass`, `0` global instances, `fake_retirements = 0`) with proved classical limit `categorical_lichnerowicz_classical_limit`." },
     {
       kind: "status",

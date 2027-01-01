@@ -22,6 +22,23 @@
         "reviewed_at": "2026-12-16T11:43:02.218Z",
         "reviewed_sha": "e15fae22cb4db4e591b5c991c3277db5d58867ef",
         "evidence": "Statement (x, u in R^d, A = {i : u_i > 0}, M symmetric, p(O, j); stationarity x_j = sum_{i in A} M_ji u_i on A and x_j = 0 off A; then (1) sum_j x_j p(O,j) = sum_{i,j in A} u_i M_ij p(O,j), (2) i in A iff u_i > 0, (3) x != 0 implies A nonempty) matches QOU.ParticleInteractions.confinement_frobenius_reciprocity at e15fae22cb: hypotheses hsymm, hlin (physExp O = sum_j x_j pairing O j), hstat, hsupp; conclusions item 1, mem_activeSet, and ((exists i, x i != 0) -> (activeSet u).Nonempty). Lean allows d = 0, more general than d >= 1. Proof route matches: drop off-support terms (Finset.sum_subset), substitute stationarity, exchange sums, apply symmetry; item 3 by contradiction from support. Reviewer read the diff; authoring thread reports lean-direct exit 0; sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "0e63fc331dd5",
+          "ts": "4866561befdb",
+          "lean": "5040eec2dc40",
+          "lean_statement": "aada6de3a6ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.ParticleInteractions.confinement_frobenius_reciprocity: for symmetric Ginv on Fin d, stationarity on active set A={i: u_i > 0}, and zero support outside A, sum_j x_j p(O,j) = sum_{i,j in A} u_i M_{ij} p(O,j) and x != 0 implies A nonempty.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }

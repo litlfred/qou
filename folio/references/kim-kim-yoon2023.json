@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kim-kim-yoon2023",
+  "library": {
+    "docId": "arxiv-1904.06622v2",
+    "dir": "library/arxiv-1904.06622v2",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "Octahedral developing of knot complement II: Ptolemy coordinates and applications",
+  "author": [
+    {
+      "family": "Kim",
+      "given": "Hyuk"
+    },
+    {
+      "family": "Kim",
+      "given": "Seonhwa"
+    },
+    {
+      "family": "Yoon",
+      "given": "Seokbeom"
+    }
+  ],
+  "container-title": "Journal of Knot Theory and Its Ramifications",
+  "volume": "32",
+  "issue": "9",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "DOI": "10.1142/S0218216523500578",
+  "URL": "https://doi.org/10.1142/S0218216523500578",
+  "note": "arXiv:1904.06622. Article number 2350057. Metadata from the Crossref and arXiv API records. Referenced (fair-use) entry at library/arxiv-1904.06622v2/ (arXiv v2); licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-31 for the mass-tower work (Ptolemy coordinates of the octahedral triangulations)."
+}

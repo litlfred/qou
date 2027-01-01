@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-tetrahedral-drift-sweedler-euler",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tetrahedral-drift-sweedler-euler",
+  "kind": "proof",
+  "title": "Proof: tetrahedral drift cancellation, geometric mean uniqueness, and the Euler derivation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-tetrahedral-drift-sweedler-euler"
+  ],
+  "text": "tetrahedral-drift-sweedler-euler-proof.md",
+  "provenance": "authored"
+}

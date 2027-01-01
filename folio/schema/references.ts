@@ -670,6 +670,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gellmann1962" },
 
   { id: "gellmannoakesrenner1968" },
+  { id: "goldberger-treiman1958" },
+  { id: "witten1979-u1" },
+  { id: "veneziano1979" },
+  { id: "parker2018" },
+  { id: "morel2020" },
+  { id: "hughes1980" },
+  { id: "hughes1981" },
+  { id: "nielsen1981" },
+  { id: "roberts1968" },
   { id: "colemanglashow1961" },
 
   { id: "lenstra1983" },
@@ -2154,6 +2163,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Terwilliger 2001 (Leonard pairs: classification via two tridiagonal ops) ──
   { id: "terwilliger2001" },
+  { id: "askey-wilson1979" },
+  { id: "berenstein-zwicknagl2008" },
 
   // ── Ponsot–Teschner 2001 (non-compact 6j / modular double: b ↔ 1/b) ──
   { id: "ponsot-teschner2001" },
@@ -2676,7 +2687,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "arxiv-1204.4824v2" },
   { id: "arxiv-1301.4504v4" },
   { id: "arxiv-1302.0342v1" },
-  { id: "garoufalidis2013" },
   { id: "tran2014" },
   { id: "morita2014" },
   // Morita 2012b: the divergent BILATERAL series 1ψ0 by first-kind q-Borel–Laplace.
@@ -5211,6 +5221,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-31: Douglas Ulmer function-field BSD and large-rank elliptic curve prior art.
   { id: "ulmer2002" },
   { id: "ulmer2011" },
+  // 2026-12-31: mass-tower sources intake (referenced entries under library/).
+  { id: "huynh-le2007" },
+  { id: "kim-kim-yoon2018" },
+  { id: "kim-kim-yoon2023" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

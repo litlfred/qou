@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ describe a [QOU](#meqou-foundations:def:quantum-observable-universe) governed by [aether deformation parameter](#meqou-foundations:def:aether-parameter) $q \in \mathrm{End}(\emptystrand)$, with $q > 1$. Let $\Delta_q = d_q\delta_q + \delta_q d_q$ act as the [$q$-Laplacian](#meqou-foundations:rem:q-laplacian-interpretation) on $\Omega^k(A)$, and set the kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) > 0$.
+Let $(\mathbf{C}, A, \tau)$ describe a [QOU](#meqou-foundations:def:quantum-observable-universe) governed by [aether deformation parameter](#meqou-foundations:def:aether-parameter) $q \in \mathrm{End}(\emptystrand)$, with $q > 1$. Let $\Delta_q = d_q\delta_q + \delta_q d_q$ act as the [$q$-Laplacian](#meqou-foundations:rem:q-laplacian-interpretation) on $\Omega^k(A)$, and set the kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) > 0$. Here $\nu_q$ is read as a viscosity through the identification [N75](#meqou-foundations:named-choice-n75), which this statement uses as a hypothesis.
 
 **Categorical statement.**
 Let $v_0 \in \ker(\delta_q|_{\Omega^1(A)})$ be a divergence-free initial velocity 1-form carrying finite [Frobenius norm](#meqou-foundations:def:frobenius-pairing) $\lVert v_0 \rVert_A^2 = \int_A v_0^\dagger \wedge v_0 < \infty$. The [q-deformed Navier--Stokes system](#def:q-navier-stokes) then admits a **unique global solution**
@@ -40,7 +40,7 @@ $$
   \nabla_A \cdot \tau(v) = 0,
 $$
 
-satisfying the coordinate equation
+satisfying the component equation
 
 $$
   \partial_t v + (v \cdot \nabla_A) v

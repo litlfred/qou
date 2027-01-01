@@ -18,8 +18,8 @@ platform for browsing, reviewing, and exploring the work.
 | | |
 |---|---|
 | **Web view** | [litlfred.github.io/qou](https://litlfred.github.io/qou/) |
-| **Build & verify** | [How to Build & Independently Verify](docs/HOW-TO-BUILD.md) (Lean 4, PDFs, site, 80-dps witnesses; web view: [litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)) |
-| **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) · [build status](https://litlfred.github.io/qou/papers/status.html): which commit each PDF is from, and whether the latest build failed |
+| **Build & verify** | [How to Build & Independently Verify](docs/HOW-TO-BUILD.md) (Lean 4, PDFs, site, 80-dps witnesses — no AI agent required; web view: [litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/), companion `MathlibContrib`: [litlfred.github.io/mathlib4/how-to-build/](https://litlfred.github.io/mathlib4/how-to-build/)) |
+| **PDF** | [Complete 5-volume monograph (`meqou-complete.pdf`)](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-complete/meqou-complete.pdf) (per-volume & per-chapter PDFs in [Contents](#contents)) · [build status](https://litlfred.github.io/qou/papers/status.html): which commit each PDF is from, and whether the latest build failed |
 | **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
 | **Workplan** | [Plans and work](https://litlfred.github.io/qou/en/beans/): the open work items, rendered (source: the [`cat/cat-harness/beans`](../../tree/cat/cat-harness/beans) branch) |
@@ -425,9 +425,11 @@ changed.
 | Artefact | On `gh-pages` (any collaborator) |
 |----------|----------------------------------|
 | Folio landing page | [index.html](https://github.com/litlfred/qou/blob/gh-pages/index.html) |
-| Papers: PDF, per-chapter PDFs, flattened LaTeX | [papers/](https://github.com/litlfred/qou/tree/gh-pages/papers) |
+| How to build & verify (HTML) | [how-to-build/index.html](https://github.com/litlfred/qou/blob/gh-pages/how-to-build/index.html) ([web view](https://litlfred.github.io/qou/how-to-build/)) |
+| Complete 5-volume monograph (PDF) | [meqou-complete.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-complete/meqou-complete.pdf) |
+| Papers: per-volume PDFs, per-chapter PDFs, flattened LaTeX | [papers/](https://github.com/litlfred/qou/tree/gh-pages/papers) |
 | PDF build status | [papers/status.json](https://github.com/litlfred/qou/blob/gh-pages/papers/status.json) |
-| Glossary (PDF) | [glossary.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/glossary.pdf) |
+| Annexes & Glossary (PDF) | [meqou-annexes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/meqou-annexes.pdf) · [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/notation.pdf) |
 | Lean library | [en/lean/](https://github.com/litlfred/qou/tree/gh-pages/en/lean) |
 | Python API docs | [en/python-api/](https://github.com/litlfred/qou/tree/gh-pages/en/python-api) |
 | Rust API docs | [en/rust-api/](https://github.com/litlfred/qou/tree/gh-pages/en/rust-api) |
@@ -472,8 +474,8 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `folio/<paper>/` | **Authoritative content objects** (`.ts` + `.md` + `.lean` triples) |
 | `folio/schema/` | Type system, Zod schemas, builder functions |
 | `folio/pipeline/` | Folio-specific audits; validation, rendering and build pipelines come from the platform |
-| `folio/quantum-observable-universe/` | Main paper — chapters, appendices, Lean |
-| `folio/quantum-observable-universe/lean/` | Lean 4 formalization (`lakefile.toml`, `QOU/`) |
+| `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/` | Five MEQOU monograph volumes (Volumes 0–3 and Annexes A–K), assembled as one book by `folio/compilations/meqou-complete.ts` |
+| `folio/quantum-observable-universe/lean/` | Shared Lean 4 formalization (`lakefile.toml`, `QOU/` + 8 reservoir libraries, requiring `MathlibContrib` from [`litlfred/mathlib4`](https://github.com/litlfred/mathlib4/tree/main/MathlibContrib)) |
 | `folio-assistant/` | Platform: MCP server, auth, viewer, chat UI |
 | `fsh-guts/deprecated/` | PARKED pre-Skills/Tools client-side rendering: the 11 interactive HTML/WebGL simulators and `ruby-3d-viewer.html`. Moved 2026-09-26 on owner ruling (static just-the-docs render instead); kept, not deleted — "we can pull out later if we need". |
 | `computations/` | Python compute scripts + `*.witness.json` (in-repo Layer 3) |
@@ -536,14 +538,15 @@ The compute pipeline is layered into reusable packages so external researchers c
 
 ## Building & Independent Verification
 
-Complete, copy-pasteable instructions to reproduce and verify every Lean 4 proof (fast cached or cold zero-trust from source), 80-decimal-place numerical witness, typeset PDF, and interactive HTML/WebGL page on a clean machine **with no AI tooling required** live in **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)**, alongside the companion `MathlibContrib` guide in **[`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md)**).
+Complete, copy-pasteable instructions to reproduce and verify every Lean 4 proof (fast cached or cold zero-trust from source), 80-decimal-place numerical witness, typeset PDF (`meqou-complete.pdf` and standalone volumes), and interactive HTML/WebGL page on a clean machine **with no AI tooling required** live in **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)**, alongside the companion `MathlibContrib` guide at **[litlfred.github.io/mathlib4/how-to-build/](https://litlfred.github.io/mathlib4/how-to-build/)** / **[`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md)**).
 
 ### Quickstart: platform bootstrap, content validation, and PDF build
 
 ```bash
 bash scripts/setup-folio-assistant.sh                                      # Mount pinned platform layers (index.lock.json) + bun install
-bash scripts/kg-update-check.sh --check                                    # Verify JSON-LD Knowledge Graph nodes
+bash scripts/kg-update-check.sh --check                                    # Verify JSON-LD Knowledge Graph nodes + CompositePublication
 bun run scripts/run-validate.ts folio/meqou-foundations                    # Validate content objects (meqou-foundations .. meqou-annexes)
+bash scripts/build-paper-pdf.sh --composite meqou-complete --out-dir build/pdf/meqou-complete
 bash scripts/build-paper-pdf.sh --paper meqou-foundations --out-dir build/pdf/meqou-foundations
 ```
 

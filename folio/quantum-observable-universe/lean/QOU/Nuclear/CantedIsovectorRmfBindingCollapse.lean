@@ -9,12 +9,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Canted Isovector Decomposition, Uniform FCC Wigner–Madelung Coulomb, and Zero-Fit `N43` Walecka QHD-I RMF Shell Collapse
+# Canted Isovector Decomposition, Uniform FCC Wigner–Madelung Coulomb, and `N43` Walecka QHD-I RMF Shell Collapse (comparison only)
+
+**Status (owner card 2027-01-01, "Keep, label as not derived").** Not derived from QOU;
+comparison only. The probe this file backs uses a Strutinsky smoothing of order 4 and width
+6/5 ħω₀, which QOU does not derive. Under the owner ruling of 2026-12-15 ("No standard fix
+(a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU
+itself drives it") no derivation may cite this module, its probe, its witness or its audit
+page. The theorems below are true algebra; what is withdrawn is the "zero fit" reading of
+the numbers they are attached to.
 
 Pure Stage-`T2` `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]` / `ℤ` / `ℕ`
 formalization (zero `ℝ`/`ℂ` imports, zero `[Field]`, zero `field_simp`, zero `Matrix`,
 zero `Classical`, zero `noncomputable`, zero `sorry`, zero custom axioms) backing the
-zero-fit full-atlas (`2,548` AME2020 nuclides) binding and bare two-mass `Q_β⁻` / `Q_α`
+full-atlas (`2,548` AME2020 nuclides) binding and bare two-mass `Q_β⁻` / `Q_α`
 accuracy collapse from `#18906` (`arm_C`: `1.483%` binding, `159.55%` `Q_β⁻`, `209.09%` `Q_α`)
 to `< 0.5%` binding, `< 19%` `Q_β⁻`, and `< 16%` `Q_α` while preserving exact strong mirror
 symmetry (`0.0` across all `37` measured `T = 1/2` mirror doublets).

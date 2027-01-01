@@ -12,7 +12,7 @@
   ],
   "label": "conj:fibre-preserves-fpdim",
   "kind": "conjecture",
-  "title": "The fibre functor preserves Frobenius–Perron dimension (Kesten form of N46)",
+  "title": "The fibre functor preserves Frobenius–Perron dimension",
   "uses": [
     "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth",
     "papers/meqou-foundations/blocks/prop-fibre-functors-from-forms"
@@ -25,11 +25,10 @@
   "tags": [
     "fibre-functor",
     "growth",
-    "named-choice",
     "conditional",
     "coamenability"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FibreCoamenability.rank_eq_two_of_FPdim",
+  "leanRef": "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.axiom_N0_discharges_preserves_FPdim",
   "text": "fibre-preserves-fpdim.md",
   "provenance": "authored"
 }

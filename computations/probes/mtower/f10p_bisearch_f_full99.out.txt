@@ -1,0 +1,2 @@
+f, A=3, box 3x3, (9,9), full table: rows 3032, unknowns 1600, nullity 7
+f, A=5, box 3x3, (9,9), full table: rows 3032, unknowns 1600, nullity 7
