@@ -14,7 +14,7 @@
   "kind": "corollary",
   "title": "LR comultiplication bridge for tensor-product braids (trivial-interface, k-factor specialisation)",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-lr-coefficient-hecke",
+    "papers/meqou-foundations/blocks/prop-hecke-littlewood-richardson-branching",
     "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
     "papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers",
     "papers/meqou-geometry-and-mass/blocks/prop-hecke-branching-trace-decomposition",
