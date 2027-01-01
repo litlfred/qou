@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T18:16:31.094002+00:00",
-  "commitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-31T15:39:06.133874+00:00",
+  "commitSha": "376ed9541cfc967834824ff3267dce2b23f6427e",
   "assertions": [
     {
       "name": "covariance_epic_phase1_two_routes_eliminated",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "wlambda-covariance-epic-phase1",
   "scriptFile": "wlambda_covariance_epic_phase1.py",
   "scriptHash": "4b8355f30fbc",
-  "scriptCommitSha": "5bc34bfab119248aa69e2e2c52dfcbe6bed203bf",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [

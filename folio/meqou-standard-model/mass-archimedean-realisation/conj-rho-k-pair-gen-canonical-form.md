@@ -24,7 +24,7 @@ $$
 |---|---|---|
 | Naive log-additive | $\alpha z^2 \sum \ln\|V_i V_j\|$ | Degrades vs LO + single-gen |
 | Wedderburn-decomposed | $\alpha z^2 \sum \|V_i V_j\|_{\text{Wedderburn}}$ (with $w_{sym}, w_{std}, w_{alt}$) | Degrades (wrong functional form) |
-| Six-term theorem $T_3$ | $-z^2 \sum \text{Li}_2^q(-\|V_i V_j\|)$ | Expected per [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md); not yet evaluated |
+| Unified mass formula $T_3$ | $-z^2 \sum \text{Li}_2^q(-\|V_i V_j\|)$ | Expected per [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md); not yet evaluated |
 
 The Kashaev-limit form (six-term $T_3$) provides the anticipated canonical form. Its derivation as a leading-order expansion in $\hbar_q$ remains incomplete. This must parallel the single-generator Kashaev derivation $\alpha \sum \ln|V_i|$.
 
@@ -36,7 +36,7 @@ The Kashaev-limit form (six-term $T_3$) provides the anticipated canonical form.
 | $f_2 = -\text{Li}_2^q(-\|V_i V_j\|) \cdot z^2$ | Conjectural | Matches six-term $T_3$; derivation pending |
 | Naive log-additive form | Refuted | Numerical pair-generator extension |
 | Wedderburn-coupled form | Partial | Correct Wedderburn weights, wrong functional form |
-| Six-term theorem [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md) | Theorem | Proved independently |
+| [Unified mass formula: tower + Frobenius co-Casimir correction](../mass-archimedean-realisation/knot-mass-formula-unified.md) | Conjectural | Not proved; its Lean takes the formula as a structure field. For the proton it falls short of the measured mass by a factor of about $396$ |
 
 **Wedderburn-coupling structure**
 

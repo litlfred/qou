@@ -305,6 +305,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Nature | Lloyd (2000), *Ultimate Physical Limits to Computation* | arXiv:quant-ph/9908043 |
 | Springer Nature | Nature | Abdo et al. (2009), *A limit on the variation of the speed of light arising from quantum gravity effects* | None recorded |
 | Springer Nature | Nature | Pawlowski et al. (2009), *Information Causality as a Physical Principle* | None recorded |
+| Springer Nature | Nature | Morel et al. (2020), *Determination of the fine-structure constant with an accuracy of 81 parts per trillion* | None recorded |
 | Springer Nature | Nature | Zhang et al. (2024), *Frequency ratio of the 229mTh nuclear isomeric transition and the 87Sr atomic clock* | None recorded |
 | Springer Nature | Nature | Guo et al. (2025), *Many-body interference in kagome crystals* | None recorded |
 | Springer Nature | Nature Materials | Gu et al. (2026), *Non-monotonic magnetic friction from collective rotor dynamics* | None recorded |
@@ -530,8 +531,11 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Nuclear Physics B | Buras et al. (1978), *Aspects of the grand unification of strong, weak and electromagnetic interactions* | None recorded |
 | Elsevier | Nuclear Physics B | Ellis & Gaillard (1979), *Strong and weak CP violation* | None recorded |
 | Elsevier | Nuclear Physics B | Georgi (1979), *Towards a grand unified theory of flavor* | None recorded |
+| Elsevier | Nuclear Physics B | Veneziano (1979), *U(1) without instantons* | None recorded |
+| Elsevier | Nuclear Physics B | Witten (1979), *Current algebra theorems for the U(1) "Goldstone boson"* | None recorded |
 | Elsevier | Nuclear Physics B | Sikivie et al. (1980), *Isospin breaking in technicolor models* | arXiv:2407.05085v3 |
 | Elsevier | Nuclear Physics B | Sikivie et al. (1980), *Isospin breaking in technicolor models* | None recorded |
+| Elsevier | Nuclear Physics B | Hughes (1981), *More comments on asymptotic freedom* | None recorded |
 | Elsevier | Nuclear Physics B | Dumbrajs et al. (1983), *Compilation of coupling constants and low-energy parameters* | None recorded |
 | Elsevier | Nuclear Physics B | Machacek & Vaughn (1983), *Two-loop renormalization group equations in a general quantum field theory. 1. Wave function renormalization* | None recorded |
 | Elsevier | Nuclear Physics B | Symanzik (1983), *Continuum limit and improved action in lattice theories: (I). Principles and phi4 theory* | None recorded |
@@ -566,6 +570,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Physics Letters B | Belavin et al. (1975), *Pseudoparticle solutions of the Yang-Mills equations* | None recorded |
 | Elsevier | Physics Letters B | Minkowski (1977), *mu to egamma at a rate of one out of 10**9 muon decays?* | None recorded |
 | Elsevier | Physics Letters B | Georgi & Jarlskog (1979), *A new lepton-quark mass relation in a unified theory* | None recorded |
+| Elsevier | Physics Letters B | Hughes (1980), *Some comments on asymptotic freedom* | None recorded |
 | Elsevier | Physics Letters B | Pendleton & Ross (1981), *Mass and mixing angle predictions from infra-red fixed points* | None recorded |
 | Elsevier | Physics Letters B | Witten (1982), *An SU(2) anomaly* | None recorded |
 | Elsevier | Physics Letters B | Aubert & European Muon Collaboration (1983), *The ratio of the nucleon structure functions F\_2N for iron and deuterium* | None recorded |
@@ -677,6 +682,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review | Bohr et al. (1958), *Possible Analogy between the Excitation Spectra of Nuclei and Those of the Superconducting Metallic State* | None recorded |
 | American Physical Society (APS) | Physical Review | Feynman & Gell-Mann (1958), *Theory of the Fermi interaction* | None recorded |
 | American Physical Society (APS) | Physical Review | Gallagher & Moszkowski (1958), *Coupling of Angular Momenta in Odd-Odd Nuclei* | None recorded |
+| American Physical Society (APS) | Physical Review | Goldberger & Treiman (1958), *Decay of the Pi Meson* | None recorded |
 | American Physical Society (APS) | Physical Review | Goldhaber et al. (1958), *Helicity of neutrinos* | None recorded |
 | American Physical Society (APS) | Physical Review | Sudarshan & Marshak (1958), *Chirality Invariance and the Universal Fermi Interaction* | arXiv:1812.11629 |
 | American Physical Society (APS) | Physical Review | Aharonov & Bohm (1959), *Significance of electromagnetic potentials in the quantum theory* | None recorded |
@@ -690,6 +696,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review | Schrieffer & Wolff (1966), *Relation between the Anderson and Kondo Hamiltonians* | None recorded |
 | American Physical Society (APS) | Physical Review | Sirlin (1967), *General properties of the electromagnetic corrections to the beta decay of a physical nucleon* | None recorded |
 | American Physical Society (APS) | Physical Review | Gell-Mann et al. (1968), *Behavior of Current Divergences under SU(3) x SU(3)* | None recorded |
+| American Physical Society (APS) | Physical Review | Roberts (1968), *Upper- and Lower-Bound Energy Calculations for Atoms and Molecules in the Thomas-Fermi Theory* | None recorded |
 | American Physical Society (APS) | Physical Review | Dashen (1969), *Chiral SU(3) x SU(3) as a Symmetry of the Strong Interactions* | None recorded |
 | American Physical Society (APS) | Physical Review | Mariscotti et al. (1969), *Phenomenological analysis of ground-state bands in even-even nuclei* | None recorded |
 | American Physical Society (APS) | Physical Review A | Schwinger (1981), *Thomas-Fermi model: The second correction* | None recorded |
@@ -770,7 +777,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review D | Ding et al. (2019), *Neutrino mass and mixing with A5 modular symmetry* | arXiv:1903.12588 |
 | American Physical Society (APS) | Physical Review D | Lu et al. (2020), *Modular symmetry origin of texture zeros and quark lepton unification* | arXiv:1912.07573 |
 | American Physical Society (APS) | Physical Review D | Takenaka & Super-Kamiokande Collaboration (2020), *Search for proton decay via p -> e+ pi0 and p -> mu+ pi0 with an enlarged fiducial volume in Super-Kamiokan...* | None recorded |
-| American Physical Society (APS) | Physical Review D | Takenaka & Super-Kamiokande Collaboration (2020), *Search for proton decay via p->e+pi0 and p->mu+pi0 with an enlarged fiducial volume in Super-Kamiokande I-IV* | None recorded |
+| American Physical Society (APS) | Physical Review D | Takenaka & Super-Kamiokande Collaboration (2020), *Search for proton decay via p->e+pi0 and p->mu+pi0 with an enlarged fiducial volume in Super-Kamiokande I-IV* | arXiv:2010.16098 |
 | American Physical Society (APS) | Physical Review D | Hayen (2021), *Standard Model O(alpha) renormalization of g\_A and its impact on new physics searches* | None recorded |
 | American Physical Society (APS) | Physical Review D | Huang & Zhou (2021), *Precise values of running quark and lepton masses in the standard model* | None recorded |
 | American Physical Society (APS) | Physical Review D | Yao et al. (2021), *Fermion masses and mixing from the double cover and metaplectic cover of the A5 modular group* | arXiv:2011.03501 |
@@ -841,7 +848,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review Letters | Li et al. (2007), *Isotopic dependence of the giant monopole resonance in the even-A 112-124Sn isotopes and the asymmetry term...* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Navascués et al. (2007), *Bounding the set of quantum correlations* | arXiv:quant-ph/0607119 |
 | American Physical Society (APS) | Physical Review Letters | Vidal (2007), *Entanglement Renormalization* | None recorded |
-| American Physical Society (APS) | Physical Review Letters | Lam (2008), *Determining Horizontal Symmetry from Neutrino Mixing* | None recorded |
+| American Physical Society (APS) | Physical Review Letters | Lam (2008), *Determining Horizontal Symmetry from Neutrino Mixing* | arXiv:0804.2622 |
 | American Physical Society (APS) | Physical Review Letters | Jurgenson et al. (2009), *Evolution of nuclear many-body forces with the similarity renormalization group* | arXiv:0905.1873v2 |
 | American Physical Society (APS) | Physical Review Letters | Nörtershäuser (2009), *Nuclear charge radii of 7,9,10Be and the one-neutron halo nucleus 11Be* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Kandula et al. (2010), *Extreme Ultraviolet Frequency Comb Metrology* | None recorded |
@@ -952,7 +959,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Stephenson & Zhang (1997), *Growth of graded Noetherian rings* | None recorded |
 | American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Zhang (1998), *Non-Noetherian regular rings of dimension 2* | None recorded |
 | American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Bullock & Przytycki (2000), *Multiplicative structure of Kauffman bracket skein module quantizations* | arXiv:math/9902117 |
-| American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Chirvasitu et al. (2019), *Gelfand-Kirillov dimension of cosemisimple Hopf algebras* | None recorded |
+| American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Chirvasitu et al. (2019), *Gelfand-Kirillov dimension of cosemisimple Hopf algebras* | arXiv:1807.01894 |
 | American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Dang & Purcell (2019), *Cusp shape and tunnel number* | None recorded |
 | American Mathematical Society (AMS) | Proceedings of the St. Petersburg Mathematical Society | Kerov (1996), *A differential model for the growth of Young diagrams* | None recorded |
 | American Mathematical Society (AMS) | Quanta of Maths | Zagier (2010), *Quantum Modular Forms* | None recorded |
@@ -1181,6 +1188,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | IOP Publishing | The Astrophysical Journal Letters | Fonseca & others (2021), *Refined mass and geometric measurements of the high-mass PSR J0740+6620* | arXiv:2104.00880 |
 | IOP Publishing | The Astrophysical Journal Letters | Riley et al. (2021), *A NICER view of the massive pulsar PSR J0740+6620 informed by radio timing and XMM-Newton spectroscopy* | None recorded |
 | AIP Publishing | American Journal of Physics | Merli et al. (1976), *On the statistical aspect of electron interference phenomena* | None recorded |
+| AIP Publishing | American Journal of Physics | Nielsen (1981), *Asymptotic freedom as a spin effect* | None recorded |
 | AIP Publishing | American Journal of Physics | Tonomura et al. (1989), *Demonstration of single-electron buildup of an interference pattern* | None recorded |
 | AIP Publishing | American Journal of Physics | Cserti (2000), *Application of the lattice Green's function for calculating the resistance of an infinite network of resistors* | arXiv:cond-mat/9909120 |
 | AIP Publishing | Journal of Mathematical Physics | Coldwell-Horsfall & Maradudin (1960), *Zero-Point Energy of an Electron Lattice* | None recorded |
@@ -1383,7 +1391,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Société Mathématique de France (SMF) | Monograph / Book | Ramis et al. (2013), *Local analytic classification of q-difference equations* | arXiv:0903.0853 |
 | Taylor & Francis | Communications in Algebra | Keigher (1997), *On the ring of Hurwitz series* | None recorded |
 | Taylor & Francis | Communications in Algebra | Bokut & Shiao (2001), *Gröbner-Shirshov bases for Coxeter groups* | None recorded |
-| Taylor & Francis | Communications in Algebra | Bichon (2003), *The representation category of the quantum group of a non-degenerate bilinear form* | None recorded |
+| Taylor & Francis | Communications in Algebra | Bichon (2003), *The representation category of the quantum group of a non-degenerate bilinear form* | arXiv:math/0111114 |
 | Taylor & Francis | Communications in Algebra | Ito & Terwilliger (2007), *The q-tetrahedron algebra and its finite-dimensional irreducible modules* | arXiv:math/0602199 |
 | Taylor & Francis | Communications in Partial Differential Equations | Chae & Wolf (2017), *Removing discretely self-similar singularities for the 3D Navier-Stokes equations* | arXiv:1610.09464 |
 | Taylor & Francis | Monograph / Book | Born (1978), *My Life: Recollections of a Nobel Laureate* | None recorded |
@@ -1397,6 +1405,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | AAAS (Science) | Science | Hessels et al. (2006), *A radio pulsar spinning at 716 Hz* | None recorded |
 | AAAS (Science) | Science | Yagi & Yunes (2013), *I-Love-Q: Unexpected Universal Relations for Neutron Stars and Quark Stars* | arXiv:1302.4499 |
 | AAAS (Science) | Science | Borsányi et al. (2015), *Ab initio calculation of the neutron-proton mass difference* | arXiv:1406.4088v2 |
+| AAAS (Science) | Science | Parker et al. (2018), *Measurement of the fine-structure constant as a test of the Standard Model* | None recorded |
 | AAAS (Science) | Science | Gauthier et al. (2019), *Giant vortex clusters in a two-dimensional quantum fluid* | arXiv:1801.06951 |
 | AAAS (Science) | Science | Luo et al. (2023), *Large effective magnetic fields from chiral phonons in rare-earth halides* | None recorded |
 | AAAS (Science) | Science | Aker et al. (2025), *Direct neutrino-mass measurement based on 259 days of KATRIN data* | None recorded |

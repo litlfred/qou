@@ -7,7 +7,7 @@ Each exposes different structure:
 |---|---|---|
 | **(GB-NF)** $\mathfrak{m} = m_e \cdot \rho_K \cdot \lvert\!\mathrm{tr}_M\!\bigl(\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)\bigr)\!\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $\rho_K$ | algebraic |
 | **(constituent)** $\mathfrak{m} = Z m_{\mathfrak{p}} + N m_{\mathfrak{n}} + Z m_e + \alpha \sum_i \ln\lvert\hat{V}_i^{\mathrm{full}}\rvert$ | $m_e$, $\mathcal{B}_K$, $q_0$, $m_\mu$ | $0.18\%$ mean error, $Z\!=\!1\!\dots\!20$, utilizing the exact muon-anchored Hecke energy |
-| **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Exact canonical derivation matching CODATA \cite{codata2022} ([unified mass formula](#conj:knot-mass-formula-unified)) |
+| **(muon-anchored)** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$ | $m_e$, $q_0$, $m_\mu$ | Reproduces CODATA \cite{codata2022} by construction: $q_0$ is pinned on this identity, and the offset $12 = 2 \cdot 6$ is a [fitted integer](#rem:proton-residual-constant-fitted) |
 
 The (GB-NF) form constitutes the abstract algebraic statement. The
 other two constitute concrete evaluations that fix $\rho_K$ via different
@@ -96,11 +96,11 @@ the nucleon-mass anchors $m_{\mathfrak{p}}$ and $m_{\mathfrak{n}}$ from $H_3(q_0
 Once these anchors become categorically self-determined, the
 constituent decomposition plus binding correction recovers atomic
 mass ratios to sub-percent across the full $A = 1..20$ range
-([Wedderburn functional read as an atomic mass](#rem:wedderburn-functional-atomic-reading)). The definitive
-resolution is the **muon-anchored Hecke energy** identity:
-$m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)$, which fixes the
-nucleon-mass ratio $m_{\mathfrak{p}}/m_e$ natively (through the muon ratio
-$m_\mu/m_e$) without empirical proton calibration fits.
+([Wedderburn functional read as an atomic mass](#rem:wedderburn-functional-atomic-reading)). The identity used is
+$m_{\mathfrak{p}} = 2(m_\mu \cdot F_{\mathrm{Bor}} - 6 m_e)$. It is the calibration
+that pins $q_0$: the proton-to-electron mass ratio is the input, the offset
+$12 = 2 \cdot 6$ is a fitted integer, and the muon mass is then a conditional output
+of the muon–lepton relation, not a calibration input.
 
 **Connection to the $\alpha_{\mathrm{shift}}$ framework.**
 The Habiro denominator factorisation provides the exact structure for $D(u)$:
@@ -109,15 +109,15 @@ $$
   D(u) \;=\; 2^{2A+1} \cdot u^{\mathrm{shift}} \cdot (1 + u^2)^{3A-1}.
 $$
 
-By anchoring the mass ratio to the muon-anchored Hecke energy rather than an empirical proton fit, the formula demonstrates that $\rho_K$ is categorically self-determined and not an ad-hoc calibration scalar. The small binding correction is thus a clean JSJ/q-CLT trace extrapolation.
+With $q_0$ pinned on the proton identity, $\rho_K$ is a function of $q_0$ and adds no further calibration scalar. The small binding correction is a JSJ/q-CLT trace extrapolation.
 
 **Reading the three forms**
 
 The three forms encode the same physical mass $\mathfrak{m}(K)$
 parameterised by different calibration data:
 
-* **(constituent)** anchors at the nucleon level but evaluates the exact constituent masses through the **muon-anchored Hecke energy** $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$, rendering CODATA fits unnecessary. Sub-percent for $Z = 1$..$20$.
-* **(muon-anchored)** is the definitive structural mass form. It computes the mass ratio without any phenomenological proton calibration or empirical spectral parameter tuning, resolving the atomic mass ratio strictly from the topological aether; the MeV figure follows from the $m_e$ scale and is a rendering, not an absolute-mass claim.
+* **(constituent)** anchors at the nucleon level but evaluates the exact constituent masses through the identity $m_{\mathfrak{p}} = 2(m_\mu F_{\mathrm{Bor}} - 6m_e)$, on which $q_0$ is pinned. Sub-percent for $Z = 1$..$20$.
+* **(muon-anchored)** is the identity on which $q_0$ is calibrated; it reproduces the proton-to-electron ratio by construction and is not a prediction of it. The MeV figure follows from the $m_e$ scale and is a rendering, not an absolute-mass claim.
 * **(GB-NF)** states the algebraic statement. The atomic mass is
   proportional to the Markov trace of the normal form, with the
   proportionality constant $\rho_K$ as the categorical density.

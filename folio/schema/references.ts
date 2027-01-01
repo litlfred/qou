@@ -670,6 +670,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gellmann1962" },
 
   { id: "gellmannoakesrenner1968" },
+  { id: "goldberger-treiman1958" },
+  { id: "witten1979-u1" },
+  { id: "veneziano1979" },
+  { id: "parker2018" },
+  { id: "morel2020" },
+  { id: "hughes1980" },
+  { id: "hughes1981" },
+  { id: "nielsen1981" },
+  { id: "roberts1968" },
   { id: "colemanglashow1961" },
 
   { id: "lenstra1983" },
@@ -5211,6 +5220,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-31: Douglas Ulmer function-field BSD and large-rank elliptic curve prior art.
   { id: "ulmer2002" },
   { id: "ulmer2011" },
+  // 2026-12-31: mass-tower sources intake (referenced entries under library/).
+  { id: "huynh-le2007" },
+  { id: "kim-kim-yoon2018" },
+  { id: "kim-kim-yoon2023" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
