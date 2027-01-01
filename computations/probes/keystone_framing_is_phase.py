@@ -126,7 +126,7 @@ def run():
 def report(res):
     print("# Keystone geometric W_λ — the framing θ_λ^f is a PURE PHASE (observable framing-free) — no fit\n")
     print(f"Seifert framing f = {res['f_geom']} (Σ(2,3,5) = −1 surgery on the left trefoil); "
-          f"orbifold Euler e = {float(mpf(res['orbifold_euler'])):.6f} ≠ 0.\n")
+          f"orbifold Euler e = {mp.nstr(mpf(res['orbifold_euler']), 7)} ≠ 0.\n")
     print(f"At a fibre root of unity ζ = e^{{2πi/{res['N_root_of_unity']}}}:")
     print(f"- θ_λ(ζ) = ζ^{{c(λ)}} is a PURE PHASE (|θ|=1) for every block: "
           f"{res['theta_is_phase_all_blocks']}.")
@@ -142,7 +142,7 @@ def report(res):
     print("| λ | q₀^{f·c(λ)} (amplitude-ordering residual, NOT the observable) |")
     print("|---|--:|")
     for k, v in res["q0_amplitude_residual"].items():
-        print(f"| {k} | {float(mpf(v)):.5f} |")
+        print(f"| {k} | {mp.nstr(mpf(v), 6)} |")
     print("\n## Honest refocus of the open object\n")
     print("- The framing is NOT the open piece — it is a phase, irrelevant to the observable.")
     print("- The genuine remaining piece is the MODULUS identification |S_{0λ}^{Σ(2,3,5)}(ζ)| =")

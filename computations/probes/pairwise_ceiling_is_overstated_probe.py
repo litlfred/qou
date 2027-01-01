@@ -102,8 +102,10 @@ from the sibling probe unchanged.
 from __future__ import annotations
 
 import json
+import re
 import sys
 import warnings
+from decimal import Decimal
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -160,6 +162,10 @@ def ame_table():
             for r in rows if r.get("binding_energy_total_keV") is not None}
 
 
+def _fmt_sci(val, spec: str) -> str:
+    return re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(Decimal(mp.nstr(val, 20)), spec))
+
+
 def main() -> int:
     with mp.workdps(max(70, mp.mp.dps)):
         return _run_main()
@@ -186,13 +192,13 @@ def _run_main() -> int:
         d = abs(MEASURED_BOND[k] - closed[k])
         worst = max(worst, d)
         print(f"     {k:<4s} measured {mp.nstr(MEASURED_BOND[k], 13)}   "
-              f"-log(z+d) {mp.nstr(closed[k], 13)}   |d| {float(d):.2e}")
+              f"-log(z+d) {mp.nstr(closed[k], 13)}   |d| {_fmt_sci(d, '.2e')}")
     ok = worst < mp.mpf("1e-11")
-    print(f"     agree to {float(worst):.1e} — a trace computation on one side,")
+    print(f"     agree to {_fmt_sci(worst, '.1e')} — a trace computation on one side,")
     print(f"     an algebraic expression on the other, neither derived from the")
     print(f"     other. The bond constants are solid.")
     assertions.append(("A1_bond_constants_agree_two_routes", ok,
-                       f"max |measured - closed form| = {float(worst):.2e}"))
+                       f"max |measured - closed form| = {_fmt_sci(worst, '.2e')}"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A2. all-pairs is sub-additive, so the ceiling is overstated ────
@@ -220,8 +226,8 @@ def _run_main() -> int:
         c, a = alpha * v["chain"], alpha * v["allpairs"]
         b = B[(v["Z"], v["A"])]
         ratio[k] = b / a
-        print(f"     {k:<5s} {float(c):12.6f} {float(a):14.6f} "
-              f"{float(b):11.6f} {float(ratio[k]):13.5f}")
+        print(f"     {k:<5s} {Decimal(mp.nstr(c, 20)):12.6f} {Decimal(mp.nstr(a, 20)):14.6f} "
+              f"{Decimal(mp.nstr(b, 20)):11.6f} {Decimal(mp.nstr(ratio[k], 20)):13.5f}")
     above = [k for k in ("3H", "3He") if ratio[k] > 1]
     ok = set(above) == {"3H", "3He"}
     print(f"     above the measured all-pairs ceiling: {above}")
@@ -248,20 +254,20 @@ def _run_main() -> int:
     # ── A5. and what I am NOT claiming ─────────────────────────────────
     print("\n  5. the 3H agreement is one number out of three")
     devs = {k: abs(ratio[k] - 1) for k in MEASURED_L}
-    print(f"     3H  {float(100 * devs['3H']):.2f} %   "
-          f"3He {float(100 * devs['3He']):.2f} %   "
-          f"2H  {float(100 * devs['2H']):.2f} %")
+    print(f"     3H  {Decimal(mp.nstr(100 * devs['3H'], 20)):.2f} %   "
+          f"3He {Decimal(mp.nstr(100 * devs['3He'], 20)):.2f} %   "
+          f"2H  {Decimal(mp.nstr(100 * devs['2H'], 20)):.2f} %")
     spread = max(devs.values()) / min(devs.values())
     ok = spread > 10
-    print(f"     spread {float(spread):.0f}x — three points that scattered are")
+    print(f"     spread {Decimal(mp.nstr(spread, 20)):.0f}x — three points that scattered are")
     print(f"     not a pattern, and reading 3H's 0.42 % as predictive would be")
     print(f"     the single-isotope coincidence this series refutes elsewhere.")
     print(f"     Reported because omitting it would be selective.")
     assertions.append(("A5_not_a_pattern", ok,
-                       f"deviations {float(100 * devs['3H']):.2f}%, "
-                       f"{float(100 * devs['3He']):.2f}%, "
-                       f"{float(100 * devs['2H']):.2f}% — spread "
-                       f"{float(spread):.0f}x"))
+                       f"deviations {Decimal(mp.nstr(100 * devs['3H'], 20)):.2f}%, "
+                       f"{Decimal(mp.nstr(100 * devs['3He'], 20)):.2f}%, "
+                       f"{Decimal(mp.nstr(100 * devs['2H'], 20)):.2f}% — spread "
+                       f"{Decimal(mp.nstr(spread, 20)):.0f}x"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     all_ok = all(p for _, p, _ in assertions)
@@ -308,7 +314,7 @@ def _run_main() -> int:
         wb.add_data("bond_constants",
                     {k: {"measured": mp.nstr(MEASURED_BOND[k], 13),
                          "closed_form": mp.nstr(closed[k], 13),
-                         "diff": f"{float(abs(MEASURED_BOND[k] - closed[k])):.2e}"}
+                         "diff": _fmt_sci(abs(MEASURED_BOND[k] - closed[k]), ".2e")}
                      for k in MEASURED_BOND})
         wb.add_data("saturation", {k: mp.nstr(v, 8)
                                    for k, v in SATURATION.items()})

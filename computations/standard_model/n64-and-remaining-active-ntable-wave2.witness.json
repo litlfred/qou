@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T19:00:43.936190+00:00",
-  "commitSha": "b25494241b6fd39f09b4465d954a08e54b72b21f",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:10.360894+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "assertions": [
     {
       "name": "sympy_all_ten_identities_zero_defect",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 96,
+  "durationMs": 13,
   "computation": "n64-and-remaining-active-ntable-wave2",
   "scriptFile": "n64_and_remaining_active_ntable_wave2_probe.py",
-  "scriptHash": "323c5fab27b5",
-  "scriptCommitSha": "b25494241b6fd39f09b4465d954a08e54b72b21f",
+  "scriptHash": "1d3fe74bbef9",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -84,13 +84,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -322,5 +324,8 @@
         "n18SlotDefectStrictlyPositive": true
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates N64 and remaining Wave-2 active N-table closures at canonical proton pin q_at",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

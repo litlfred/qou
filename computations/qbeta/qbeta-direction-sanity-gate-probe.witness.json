@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T06:44:55.398487+00:00",
-  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T05:33:05.327171+00:00",
+  "commitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "assertions": [
     {
       "name": "direction_sanity_gate_verified",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 333,
+  "durationMs": 61,
   "computation": "qbeta-direction-sanity-gate-probe",
   "scriptFile": "qbeta_direction_sanity_gate_probe.py",
-  "scriptHash": "fa2c044b1729",
-  "scriptCommitSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
+  "scriptHash": "3c5ce0cd4655",
+  "scriptCommitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
