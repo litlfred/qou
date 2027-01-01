@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/figure-eight-bloch-class",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/figure-eight-bloch-class"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1d327e4c3fad",
+          "ts": "9567eaa4a4d2",
+          "lean": "5b09f5d83c37",
+          "lean_statement": "347a7687f79e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fig8-bloch-class-author-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "b46bd20b54531fb596493489a8731836b2adc626",
+        "severity": "major",
+        "evidence": "Compared item by item with QOU.Core.FigureEightComplement.figureEight_blochClass (lake build exit 0, axioms propext, Classical.choice, Quot.sound). Item 1: first conjunct (any nontrivial commutative ring). Item 2: conjuncts 2 to 6, a complete structure being a Surgery figCusps with every lam = 0. Item 3: last two conjuncts.",
+        "notes": "The reviewer is the author of the block; no second reader yet."
+      }
+    ]
+  }
+}

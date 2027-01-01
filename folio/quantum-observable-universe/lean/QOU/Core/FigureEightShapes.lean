@@ -40,7 +40,8 @@ theorem edgeProd_first {M : Type*} [CommMonoid M] (x : Fin 2 × Fin 3 → M) :
     edgeProd figGluing x (0, 0, 1) = x (0, 0) * x (0, 2) ^ 2 * (x (1, 1) * x (1, 0) ^ 2) := by
   have k : ∀ j : Fin 6, edgeKey (figGluing.next^[j] (0, 0, 1)) = ![(0, 0), (1, 0), (0, 2), (1, 1), (0, 2), (1, 0)] j := by decide
   rw [edgeProd, minimalPeriod_figGluing (by decide), ← Fin.prod_univ_eq_prod_range (fun j => x (edgeKey (figGluing.next^[j] (0, 0, 1)))) 6]
-  simp only [k, Fin.prod_univ_six, Matrix.cons_val]
+  simp only [k, Fin.prod_univ_six]
+  show x (0, 0) * x (1, 0) * x (0, 2) * x (1, 1) * x (0, 2) * x (1, 0) = _
   rw [pow_two, pow_two]
   ac_rfl
 

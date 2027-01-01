@@ -1,6 +1,6 @@
-*Let $T_0$ and $T_1$ be the two tetrahedra of [the complement of the figure-eight knot](#thm:figure-eight-complement), with the face pairings given there. A tetrahedron of the shape $z$ has the parameters $z$, $z' = 1/(1-z)$ and $z'' = 1 - 1/z$ at its three pairs of opposite edges. Classes $[z]$ are taken in the [pre-Bloch group](#meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class).*
+*Let $T_0$ and $T_1$ be the two tetrahedra of [the complement of the figure-eight knot](#thm:figure-eight-complement), with the face pairings given there. A tetrahedron of the shape $z$ has the parameters $z$, $z' = 1/(1-z)$ and $z'' = 1 - 1/z$ at its three pairs of opposite edges. Classes $[z]$ are taken in the [pre-Bloch group](#meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class); over a ring it has the same symbols and relations, for elements such that $z$ and $1 - z$ are units.*
 
-1. *(over a ring) Let $R$ be a nontrivial commutative ring, and let $z_0, z_1, 1 - z_0, 1 - z_1$ be units of $R$. The equation of the first edge and the equation of a closed curve around the cusp,*
+1. *(over a ring) Let $R$ be a nontrivial commutative ring, and let $z_0, z_1, 1 - z_0, 1 - z_1$ be units of $R$. The equation of one of the two edges and the equation of a closed curve around the cusp,*
 $$
   z_0\,(z_0'')^2 \cdot z_1'\, z_1^2 = 1, \qquad z_0'' = z_1'',
 $$
@@ -18,4 +18,4 @@ $$
 
 *Item 3.* The images of the two tetrahedra under the group of the manifold tile $\mathbb{H}^3$, so the volume of the quotient is the sum of their volumes. [The volume of an ideal tetrahedron](#thm:ideal-tetrahedron-volume) of the shape $z$ is $D(z)$, and $D$ is additive on classes. $\square$
 
-**Remark.** Item 2 is the geometric reading of $2[\zeta]$, due to Thurston \cite{thurston1978}. A 2--3 move does not change the class, so every triangulation that comes from this one by such moves, with shapes different from $0$, $1$ and $\infty$, has the class $2[\zeta]$ as well.
+**Remark.** Item 2 is the geometric reading of $2[\zeta]$, due to Thurston \cite{thurston1978}. By the five-term relation a 2--3 move does not change the class, so every triangulation that comes from this one by such moves, with shapes different from $0$, $1$ and $\infty$, has the class $2[\zeta]$ as well.

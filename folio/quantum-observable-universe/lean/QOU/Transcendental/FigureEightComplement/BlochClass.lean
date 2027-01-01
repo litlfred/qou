@@ -1,3 +1,4 @@
+import QOU.MassTheory.FigureEightShapeClass
 import QOU.Transcendental.FigureEightComplement.CompleteShapes
 import QOU.Transcendental.FigureEightComplement.HyperbolicStructure
 import QOU.Transcendental.FigureEightComplement.TilingClass
@@ -24,6 +25,8 @@ set_option autoImplicit false
 
 namespace QOU.Core.FigureEightComplement
 
+open QOU.HyperbolicVolume.Angled Topology QOU.Archimedean.KnotComplementPoincare QOU.Core.QuaternionPoincare QOU.Core.DevelopedTets
+open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Core.RileyIdealTriangulations
 open QOU.Core.SimplexGluing QOU.Core.OctahedralGluing QOU.FluidDynamics
 open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincareGlobalStep
 open QOU.Archimedean.KnotComplementVolume QOU.Archimedean.HyperbolicManifoldVolume QOU.Archimedean.HyperbolicVolume
@@ -33,14 +36,23 @@ open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TriangulationBlochClass
 /-- **The Bloch class of the figure-eight knot complement is `2[ζ]`** for `ζ = e^{iπ/3}`, with `ζ ^ 2 - ζ + 1 = 0`.
 
 The complement of the knot, drawn by its standard diagram, is the quotient of `ℍ³` by Riley's group (item 1). Two ideal tetrahedra with the face pairings of
-the complement form this quotient as a complete hyperbolic manifold (item 2). The sum of the classes of the shapes of any such two tetrahedra is `2[ζ]` (item 3).
-This class is in the Bloch group, and its regulator is the volume of the quotient, `2 Cl₂(π/3)` (item 4). -/
-theorem figureEight_blochClass {Ψ : Bool → ℝ → Pillowcase ℝ ≃ Pillowcase ℝ} (hΨ : HalfTwists Ψ) :
+the complement form this quotient as a complete hyperbolic manifold (item 2). Any such two tetrahedra have the shape `ζ`, and the sum of their classes is `2[ζ]` (item 3).
+This class is in the Bloch group, and its regulator is the volume of the quotient, `2 Cl₂(π/3)` (item 4).
+
+Item 0 is the algebra, over any commutative ring `R`: the edge equation and the equation of the curve `cuspL` hold exactly when both shapes are one root `z` of
+`z ^ 2 - z + 1`, and then the class is `2[z]`, in the Bloch group. -/
+theorem figureEight_blochClass {R : Type*} [CommRing R] [Nontrivial R] [DecidableEq R] {Ψ : Bool → ℝ → Pillowcase ℝ ≃ Pillowcase ℝ} (hΨ : HalfTwists Ψ) :
+    (∀ x : Fin 2 × Fin 3 → Rˣ, (∀ i c, (1 - (x (i, c) : R)) * x (i, c + 1) = 1) →
+      ((edgeProd figGluing x (0, 0, 1) = 1 ∧ cuspL.eval (linkCochain fun e => Additive.ofMul (x e)) = 0) ↔
+        x (1, 0) = x (0, 0) ∧ (x (0, 0) : R) ^ 2 - x (0, 0) + 1 = 0) ∧
+      (edgeProd figGluing x (0, 0, 1) = 1 → cuspL.eval (linkCochain fun e => Additive.ofMul (x e)) = 0 →
+        shapeClass (fun i => (x (i, 0) : R)) = fig8Class (x (0, 0) : R) ∧ shapeClass (fun i => (x (i, 0) : R)) ∈ BlochGroup R)) ∧
     (∃ s : Bridge ℝ 0 1 Word.figureEight.cupSlope.1 Word.figureEight.cupSlope.2 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       ∃ q : ↥(upperHalf : Set (Fin 3 → ℝ)) → ↥((s '' Word.figureEight.drawnLink Ψ)ᶜ), IsQuotientMap q ∧
         ∀ x y, q x = q y ↔ ∃ γ ∈ rileyGroup₄₁, poincareExt (γ : SL2C) x.1 = y.1) ∧
     (∃ M : Surgery figCusps, M.Γ = rileyGroup₄₁ ∧ ∀ j, M.lam j = 0) ∧
-    (∀ M : Surgery figCusps, (∀ j, M.lam j = 0) → shapeClass M.tiling.shape = fig8Class regularShape) ∧
+    (∀ M : Surgery figCusps, (∀ j, M.lam j = 0) →
+      (M.tiling.shape = fun _ => regularShape) ∧ shapeClass M.tiling.shape = fig8Class regularShape) ∧
     regularShape ^ 2 - regularShape + 1 = 0 ∧ fig8Class regularShape ∈ BlochGroup ℂ ∧
     quotientVolume rileyGroup₄₁ = ENNReal.ofReal (regulator (fig8Class regularShape)) ∧
     regulator (fig8Class regularShape) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
@@ -49,8 +61,11 @@ theorem figureEight_blochClass {Ψ : Bool → ℝ → Pillowcase ℝ ≃ Pillowc
   have key : ∀ M : Surgery figCusps, (∀ j, M.lam j = 0) → shapeClass M.tiling.shape = fig8Class regularShape := fun M h => by
     rw [shape_of_complete M h, ← shapeClass_fig8]
     exact congrArg shapeClass (funext fun i => by fin_cases i <;> rfl)
-  refine ⟨⟨s, q, hq, orb⟩, ⟨M, hΓ, h0⟩, key, zeta6_phi6, fig8Class_mem_blochGroup zeta6_phi6, ?_, regulator_fig8Class⟩
-  haveI := M.countable
+  refine ⟨fun x hx => ⟨complete_iff hx, fun he hc => ?_⟩, ⟨s, q, hq, orb⟩, ⟨M, hΓ, h0⟩,
+    fun M h => ⟨shape_of_complete M h, key M h⟩, zeta6_phi6, fig8Class_mem_blochGroup zeta6_phi6, ?_, regulator_fig8Class⟩
+  · obtain ⟨a, -, b⟩ := shapeClass_figGluing hx he hc
+    exact ⟨a, b⟩
+  have := M.countable
   rw [← key M h0, ← hΓ]
   exact regulator_shapeClass M.tiling
 

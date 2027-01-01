@@ -11,7 +11,7 @@ export default corollary({
     {
       kind: "status",
       date: "2027-01-01",
-      body: "Item 1: `complete_iff` (`QOU.Core.FigureEightShapes`, any commutative ring) and `shapeClass_figGluing` (`QOU.MassTheory.FigureEightShapeClass`). Items 2 and 3: `figureEight_blochClass`, from `shape_of_complete`, `figureEight_exists_surgery`, `figureEight_complement` and `regulator_shapeClass`, which holds for every ideal tiling.",
+      body: "All items: `figureEight_blochClass`. Item 1 comes from `complete_iff` (`QOU.Core.FigureEightShapes`) and `shapeClass_figGluing` (`QOU.MassTheory.FigureEightShapeClass`), and items 2 and 3 from `shape_of_complete`, `figureEight_exists_surgery`, `figureEight_complement` and `regulator_shapeClass`, which holds for every ideal tiling.",
     },
   ],
 });
