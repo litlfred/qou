@@ -1,0 +1,9 @@
+lead 2: resultant = -(q^2-1)^2 ((q^14+1)/(q^2+1))^2 / q^14, so every zero is a root of unity
+lead 5: block (5,) dim 1 trace 1 fixed 1 sign twin (1, 1, 1, 1, 1)
+lead 5: block (4, 1) dim 4 trace -1 fixed 0 sign twin (2, 1, 1, 1)
+lead 5: block (3, 2) dim 5 trace 0 fixed 1 sign twin (2, 2, 1)
+lead 5: block (3, 1, 1) dim 6 trace 1 fixed 2 sign twin (3, 1, 1)
+lead 5: block (2, 2, 1) dim 5 trace 0 fixed 1 sign twin (3, 2)
+lead 5: block (2, 1, 1, 1) dim 4 trace -1 fixed 0 sign twin (4, 1)
+lead 5: block (1, 1, 1, 1, 1) dim 1 trace 1 fixed 1 sign twin (5,)
+lead 4: 4x^4 - 9x^3 + 9x^2 - 4x + 1 = 0, irreducible over Q, degree 4

@@ -18,7 +18,7 @@ and by exactly one twist.
    rank-$2$ comparison could not reach, which is why the Newton-polygon
    obstruction does not apply to it.
 2. **No Stokes obstruction on that piece.** On the $\{+1,-1\}$ graded part the
-   unipotent part of the connecting datum is trivial and the connection isomorphism
+   unipotent part of the connecting datum is trivial and the connecting matrix
    is constant, so $\mathcal{K}^{\otimes 2}$ and $\mathcal{G}$ agree as graded
    modules *with* their Stokes data.
 3. **One residual, and it is a parity.** The sole difference is the diagonal

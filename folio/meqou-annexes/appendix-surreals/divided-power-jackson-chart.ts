@@ -14,9 +14,9 @@ export default remark({
     "polylogarithm",
     "figure-eight-knot",
   ],
-  interprets: "thm:divided-power-exp-log",
+  interprets: "meqou-geometry-and-mass:thm:dp-exponential-and-logarithm",
   uses: [
-    "thm:divided-power-exp-log",
+    "meqou-geometry-and-mass:thm:dp-exponential-and-logarithm",
     "meqou-empirics:rem:epistemic-status-of-calibrations",
   ],
   cites: ["berthelot1974"],

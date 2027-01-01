@@ -16,7 +16,7 @@ export default conjecture({
     "open-problem",
     "speculative",
   ],
-  uses: ["conj:classical-limit-stpart", "def:surreal-blowup-calculus"],
+  uses: ["conj:classical-limit-stpart", "meqou-foundations:def:surreal-named-blowup-calculus"],
   cites: ["conway1976"],
   authorNotes: [
     {

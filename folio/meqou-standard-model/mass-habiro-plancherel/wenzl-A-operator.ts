@@ -21,7 +21,7 @@ export default definition({
   defines: ["wenzl-a-operator"],
   title:
     "Wenzl A-operator $A^\\lambda_{\\mu\\nu}(I)$: the $(\\mu, \\nu)$-block of an interface generator",
-  uses: ["prop:lr-coefficient-hecke"],
+  uses: ["meqou-foundations:prop:hecke-littlewood-richardson-branching"],
   cites: ["wenzl1988", "hoefsmit1974"],
   lean: {
     ref: "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator",

@@ -14,6 +14,6 @@ $$
 
 The right-hand side is proved; what is identified is the physical volume $\hat V_\ell^{\mathrm{full}}$ on the left, which no other block defines independently of this formula.
 
-The framework embeds nucleons on the Bring surface via 3 quark color tubes. The lepton embedding utilizes the 3 $H_3$ Wedderburn channels. Both configurations project 3-fold :refterm[aether]{#meqou-annexes:aether} representations into single observables. The $H_3$ evaluation satisfies the cohomological discipline linking 3 calibration inputs to 3 Wedderburn channels.
+Nucleons embed on Bring's surface through three quark color tubes, whereas the lepton ansatz above sums over the three Wedderburn channels of $H_3(q)$ (symmetric, standard, and alternating). Both assemble a three-channel :refterm[aether]{#meqou-annexes:aether} representation into a single observable.
 
-Evaluating the :refterm[electron]{#electron-knot} $\sigma_1^3$ gives $\hat V_e^{\mathrm{full}} \approx 0.524$ at the proton pin $q_0$. The tau candidate $T(2,7)$ gives $\hat V \approx 1.314 > q_0$, breaching the $\mathrm{Li}_2^q$ convergence radius and diverging. The lepton mass evaluation requires the Higgs coupling resolution.
+Evaluating the :refterm[electron]{#electron-knot} word $\sigma_1^3$ gives $\hat V_e^{\mathrm{full}} \approx 0.524$ at the proton pin $q_0$. For the tau candidate $T(2,7)$, the sum yields $\hat V \approx 1.314 > q_0$, which lies outside the convergence radius of $\mathrm{Li}_2^q$, so the series diverges. Extending this evaluation to the tau therefore requires a separate construction.

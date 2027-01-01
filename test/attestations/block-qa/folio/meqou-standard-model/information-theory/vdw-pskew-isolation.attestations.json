@@ -86,6 +86,22 @@
         "reviewed_at": "2026-12-09T23:26:55.956Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.VdwPskew.hopf_bar_even_odd_decomposition and vdw_is_bar_odd_residual (vdw-pskew-isolation.lean:56,66, sorry-free over [CommRing R]): 2*(q^2*a + qi^2*b) = (q^2 + qi^2)*(a + b) + (q^2 - qi^2)*(a - b) and bar-odd residual isolation under a + b = 1."
+      },
+      {
+        "field_hash": {
+          "md": "1ec35de702c3",
+          "ts": "329abd4b632c",
+          "lean": "f528b2f5a7d8",
+          "lean_statement": "842799ac31a5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ],
     "proof-statement-integrity": [

@@ -91,6 +91,22 @@
         },
         "reviewed_tree": "6df10069feb338387b3b34587f0adf33a24297c4",
         "evidence": "The page's five items agree with hecke_sign_channel_is_fermi; the mirror statement now needs only that q is a unit, as on the page."
+      },
+      {
+        "field_hash": {
+          "md": "bff2b611d029",
+          "ts": "bce726384afc",
+          "lean": "eb0dc7665584",
+          "lean_statement": "d58d9f0845e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
       }
     ]
   }

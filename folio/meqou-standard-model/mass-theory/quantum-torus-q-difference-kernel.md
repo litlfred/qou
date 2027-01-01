@@ -2,4 +2,4 @@
 
 **Proof.** $La\,L^{-1} = \sigma(a)$ by the defining relation. For $f = \sum_m f_m M^m$, $\sigma(f) = f$ means $f_m u^m = f_m$ for every $m$, and $u^m \ne 1$ for $m \ne 0$ forces $f_m = 0$. $\square$
 
-This is the algebraic form of "zero derivative means constant" for difference equations. The shift $\sigma$ plays the part that $\exp(\hbar\,\partial)$ plays for differential equations, and the [transfer-operator difference equation](#meqou-foundations:prop:transfer-matrix-difference-equation) is a finite-dimensional instance.
+This is the algebraic form of "zero derivative means constant" for difference equations. The shift $\sigma$ plays the part that $\exp(\hbar\,\partial)$ plays for differential equations, and the [transfer-matrix difference equation](#meqou-foundations:prop:transfer-matrix-difference-equation) is a finite-dimensional instance.

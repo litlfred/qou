@@ -12,7 +12,7 @@ R\text{-mod}$ the fibre functor.
 
 **Theorem (two-strand spectral completeness).**
 *Assume that the Frobenius $R$-algebra $E := \mathrm{End}_{\mathbf{C}}(A \otimes A)$
-is freely generated as a rank-$2$ $R$-module by $\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}$, and that the
+is a free $R$-module with basis $\{\mathrm{id}_{A \otimes A},\, c_{A,A}\}$, and that the
 braiding satisfies the unimodular square-root Hecke relation
 $(c_{A,A} - q^{1/2})(c_{A,A} + q^{-1/2}) = 0$. Put*
 $$
@@ -44,4 +44,4 @@ $$
 
 The identification of $V_-$ with the unit object, and the integer-power Hecke
 normalisation, are discussed in
-[the singlet remark](#rem:em-spectral-singlet-unit-object).
+[the singlet remark](#meqou-geometry-and-mass:rem:two-strand-singlet-unit-trace).

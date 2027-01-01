@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Knot operator selection via Frobenius dual (the demand–supply pairing)",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-rj-canonical-inner-product",
+    "papers/meqou-geometry-and-mass/blocks/prop-rosso-jones-hecke-canonical-bilinear-form",
     "papers/meqou-standard-model/blocks/def-breit-wheeler-pair-production"
   ],
   "tags": [

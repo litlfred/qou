@@ -15,7 +15,7 @@
   "title": "Placement of knot-indexed trace and character operations in the $(n, K)$ bi-filtration grid",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-knot-indexed-convolution-grid",
-    "papers/meqou-annexes/blocks/prop-chern-simons-orientation"
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign"
   ],
   "tags": [
     "extracted-table"

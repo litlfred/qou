@@ -13,7 +13,7 @@ $$
 
 *Writing $n = a - b + 1$ and $C = c - k^2/4 + k$, this is $4C + 1 = n^2$. Every $n \ge 1$ occurs, even $n$ included: the one-row diagram $(n-1)$ gives $4C + 1 = n^2$.*
 
-**Proof.** Each Murphy element $L_i$ acts diagonally on the seminormal weight decomposition, with eigenvalue $q^{2\,\mathrm{content}}$ at the cell that holds the value $i+1$ (the Jucys–Murphy eigenvalue theorem, proved in this library). Multiplying over $i$ visits every cell of the diagram once. The order of the visit depends on the tableau, but the total does not, so $\Theta_{\times}$ is the scalar $q^{2c}$ on the whole module.
+**Proof.** Each Murphy element $L_i$ acts diagonally on the seminormal basis, with entry $q^{2\,\mathrm{content}}$ at the cell that holds the value $i+1$ (the Jucys–Murphy eigenvalue theorem, proved in this library). Multiplying over $i$ visits every cell of the diagram once. The order of the visit depends on the tableau, but the total does not, so $\Theta_{\times}$ is the scalar $q^{2c}$ on the whole module.
 
 The product is the full twist. Write $\Delta_{m+1} = \Delta_m\,(\sigma_m \cdots \sigma_0)$ for the positive half twist. Far commutation alone gives the second factorisation $\Delta_{m+1} = (\sigma_0 \cdots \sigma_m)\,\Delta_m$. Hence
 

@@ -6,7 +6,7 @@ export default remark({
   title: "Conditional light-binding signs",
   uses: [
     "prop:kirchhoff-tellegen-ckm-light-binding",
-    "conj:kirchhoff-tellegen-port-reduction-hypothesis",
+    "rem:kirchhoff-tellegen-port-reduction-reading",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: ["ame2020"],

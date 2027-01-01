@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:zeta8-level2-verlinde-reading",
   title: "Level-2 SU(2) Verlinde reading of the $\\zeta_8$ witness",
-  interprets: "prop:zeta8-witness-level2-su2",
-  uses: ["prop:zeta8-witness-level2-su2"],
+  interprets: "meqou-foundations:prop:primitive-eighth-root-hecke-order",
+  uses: ["meqou-foundations:prop:primitive-eighth-root-hecke-order"],
   cites: ["wenzl1988", "jones1987", "goodman-delaharpe-jones1989", "witten1989"],
   tags: ["level-2-su2", "verlinde-truncation", "wenzl-projector", "habiro-ring"],
   authorNotes: [

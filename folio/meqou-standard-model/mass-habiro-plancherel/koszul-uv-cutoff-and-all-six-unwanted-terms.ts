@@ -18,7 +18,7 @@ export default theorem({
     ],
   },
   uses: [
-    "prop:graded-trace-residue-vanishing",
+    "meqou-foundations:prop:graded-trace-additive-cutoff",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

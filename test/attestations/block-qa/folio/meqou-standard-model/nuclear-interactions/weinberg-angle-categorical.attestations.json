@@ -804,6 +804,21 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: weinberg-angle-categorical.md:23-24 still pivots from 'This fails to match the target cot theta_W ~ 1.823' straight into 'Expressing theta_W as a ratio of categorical scalars remains structurally consistent.' without reconciling the proved q^{-4} projector collapse noted in authorNotes."
+      },
+      {
+        "field_hash": {
+          "md": "323fa19b68a7",
+          "ts": "279fb22f9f64",
+          "lean": "8b7687930e84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated weinberg-angle-categorical.{md,ts}: stated the proved q^{-4} single-generator projector collapse as a recorded negative result without pivoting back to 'remains structurally consistent'."
       }
     ],
     "trap-em-dash": [
@@ -873,6 +888,21 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: weinberg-angle-categorical.md:24 still retains the triumphal summary 'Proving this conjecture supplies sin theta_W, cos theta_W in R as categorical scalars, closing the Weinberg-angle gap.' immediately after .md:23 reports cot theta_W = q^{-4} ~ 0.6588 vs 1.823."
+      },
+      {
+        "field_hash": {
+          "md": "323fa19b68a7",
+          "ts": "279fb22f9f64",
+          "lean": "8b7687930e84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated weinberg-angle-categorical.md:24: removed triumphal closing sentence ('Proving this conjecture supplies ... closing the Weinberg-angle gap.')."
       }
     ],
     "trap-meta-commentary": [

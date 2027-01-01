@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-zeta5-ring-and-skew-plaquette-invariant",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-zeta5-ring-and-skew-plaquette-invariant",
+  "kind": "proof",
+  "title": "Proof of thm:bring-zeta5-ring-and-skew-plaquette-invariant",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-bring-zeta5-ring-and-skew-plaquette-invariant"
+  ],
+  "tags": [
+    "brings-surface",
+    "cyclotomic-ring",
+    "jarlskog-invariant",
+    "braid-b3"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.specht21_odd_winding_positivity_and_local_patch_monotonicity",
+  "leanVerified": true,
+  "text": "bring-zeta5-ring-and-skew-plaquette-invariant-proof.md",
+  "provenance": "authored"
+}

@@ -5,7 +5,7 @@ export default proposition({
   title: "What distinguishes $q$ from $-q$",
   lean: { ref: "qou:QOU.PreTranscription.T2SignOfQ.sign_of_q" },
   uses: [
-    "conj:muon-lepton-relation",
+    "def:muon-lepton-relation",
     "meqou-foundations:def:f-bor-borromean-observable",
     "meqou-standard-model:prop:em-coupling-projection",
     "meqou-foundations:prop:positive-trace-real-parameter",

@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.BraidKnot.Terms26HigherOperations",
     validation: "not_checked",
   },
-  uses: ["prop:spectral-sequence-h3-explicit"],
+  uses: ["meqou-foundations:prop:hecke-h3-cocenter-length-filtration"],
   authorNotes: [
     {
       kind: "note",

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hecke-parabolic-tensor-character-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-parabolic-tensor-character-factorisation",
+  "kind": "proof",
+  "title": "Proof of cor:hecke-parabolic-tensor-character-factorisation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/cor-hecke-parabolic-tensor-character-factorisation"
+  ],
+  "tags": [
+    "littlewood-richardson",
+    "hecke-character",
+    "parabolic-subalgebra"
+  ],
+  "text": "hecke-parabolic-tensor-character-factorisation-proof.md",
+  "provenance": "authored"
+}

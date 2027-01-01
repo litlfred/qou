@@ -18,7 +18,7 @@
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "foreshadows": [
-    "papers/meqou-annexes/blocks/def-standard-part-functor"
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor"
   ],
   "cites": [
     "references/robinson1966",

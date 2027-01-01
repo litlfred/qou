@@ -231,14 +231,17 @@ def main() -> int:
     })
     builder.add_assertion(
         "delta_tr_is_not_form_A_delta_net",
-        computed=float(1 if not same_leading else 0),
+        computed=1.0 if not same_leading else 0.0,
         expected=1.0,
         tolerance=0.0,
         source=("Leading Taylor coefficients differ (Δ(net)_A=-2ε, "
                 "Δtr_M=-5/4ε), so the Habiro trace difference is not "
                 "Form A's net-winding slot."),
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Habiro delta_tr_M vs Form-A net-winding comparison at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"  Witness: qbeta-delta-tr-vs-formA.witness.json")
     return 0
 

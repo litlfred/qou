@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Categorical Bohr radius $a_0^{\\mathrm{cat}} = \\hbar/(m_e c\\,\\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open)",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-curvature-rank-no-gb-stratification",
+    "papers/meqou-geometry-and-mass/blocks/prop-bmw-section-infinite-curvature-rank",
     "papers/meqou-empirics/blocks/prop-bohr-model-from-scale-balance",
     "papers/meqou-empirics/blocks/cor-bohr-model-physical-scale",
     "papers/meqou-empirics/blocks/conj-bohr-model-closure",

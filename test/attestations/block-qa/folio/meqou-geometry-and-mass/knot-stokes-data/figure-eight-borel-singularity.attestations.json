@@ -1,0 +1,71 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/knot-stokes-data/figure-eight-borel-singularity",
+    "path": "folio/meqou-geometry-and-mass/knot-stokes-data/figure-eight-borel-singularity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ffdac3f1e984",
+          "ts": "22a0e9c4e8ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "272f7584380dfe3cb2bb9facb42d248ad2a8cade",
+        "evidence": "Statement read against figureEight_borel_singularity: c0 = 3^(-1/4); asymptotics on (0,1/8]; B holomorphic on the ball of radius 2 volR = V/pi with the stated series; singular part 3/(2pi)(c0/(V/pi-z) + B(V/pi-z) log) + h for every 0<s<V/pi. J is J0 G for IsState G, equal to the integral on 0 < Re w < Re(b+1/b)/2 by state_eq_line; existence and uniqueness by exists_isState. Volume identification is cited, as the text says. Axioms: standard three."
+      },
+      {
+        "field_hash": {
+          "md": "68dc2ea2e09b",
+          "ts": "22a0e9c4e8ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "ab65bfed5913a6d3fc61efa4366a4ae77ab57afb",
+        "evidence": "Statement unchanged; only the Non-claims line now points to the theorem on further singularities. Same content as figureEight_borel_singularity."
+      },
+      {
+        "field_hash": {
+          "md": "9ed52f722dfd",
+          "ts": "6262089e87b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a6a-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "Statement unchanged (only cross-paper link prefix `#meqou-geometry-and-mass:thm:figure-eight-complement` stripped to local `#thm:figure-eight-complement` on promotion from Annex H to Volume 1 `knot-stokes-data`). Re-read `.md` against `QOU.QCalculus.FigureEightResurgence.figureEight_borel_singularity`: c_0 = 3^(-1/4), asymptotic bound on (0, 1/8], Borel convergence on |zeta| < 2*volR = V/pi, and singular part 3/(2*pi)(c_0/(V/pi - zeta) + B(V/pi - zeta) log(V/pi - zeta)) + h match."
+      },
+      {
+        "field_hash": {
+          "md": "9ed52f722dfd",
+          "ts": "afcda5c6c039",
+          "lean": "ec8df357fd9c",
+          "lean_statement": "34881cbcdccb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "248c76ed35aa65d63d37e16acf7356585c448f81",
+        "notes": "Cold verification after cross-paper move and renamedFrom addition: pass."
+      }
+    ]
+  }
+}

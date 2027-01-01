@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Terms 2 and 6: infinite Wedderburn / Habiro-cyclotomic sum and GB root-of-unity residue sum",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-spectral-sequence-h3-explicit"
+    "papers/meqou-foundations/blocks/prop-hecke-h3-cocenter-length-filtration"
   ],
   "tags": [
     "spectral-sequence",

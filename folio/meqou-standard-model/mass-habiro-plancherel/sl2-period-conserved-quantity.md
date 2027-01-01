@@ -3,7 +3,7 @@ The one-parameter recurrence
 
 $$
 a_D^{(n+2)} = \tau\,a_D^{(n+1)} - a_D^{(n)},
-\qquad \tau = \mathrm{tr}\, B,\ \Lambda^2 B = 1,
+\qquad \tau = \mathrm{tr}\, B,\ \det B = 1,
 $$
 
 on the prolonged Seiberg--Witten periods admits a **conserved first integral** —
@@ -17,11 +17,11 @@ H_n := \bigl(a_D^{(n+1)}\bigr)^2 - \tau\,a_D^{(n+1)}a_D^{(n)} + \bigl(a_D^{(n)}\
 \;}
 $$
 
-so $H_n = H_0$ for every $n$. The invariant exists because $B \in \mathrm{SL}_2$ is unimodular: it is the
+so $H_n = H_0$ for every $n$. The invariant exists because $\det B = 1$: it is the
 quadratic form fixed by $B \in \mathrm{SL}_2$ acting on $(a_D^{(n)}, a_D^{(n+1)})$.
 
 **Fork consequence (conditional on factorial growth of the periods).** A genuine
-depth-$2$, unimodular orbit keeps $H_n$ constant and grows at most geometrically;
+depth-$2$, $\det = 1$ orbit keeps $H_n$ constant and grows at most geometrically;
 in the hyperbolic case $\tau = 2\cosh\theta > 2$ with $a_D^{(n)}$ eventually of one
 sign, the conic $H_n = H_0$ forces the ratio $a_D^{(n+1)}/a_D^{(n)}$ to a root
 $e^{\pm\theta}$ of $x^2 - \tau x + 1$. Suppose now that the prolonged period, the

@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:ladder-recursion-from-q-difference",
+    "meqou-foundations:prop:q-difference-coefficient-recursions",
     "lem:hahn-exton-second-order-qdifference",
     "prop:q-beta-over-e0-classical-vanishing",
     "meqou-geometry-and-mass:prop:t-beta-markov-frobenius-collapse",

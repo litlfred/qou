@@ -177,6 +177,20 @@
           "reviewed_at": "2026-12-31T12:01:00.000Z",
           "md": "1d355b09768e"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9f24037955f1",
+          "ts": "0361147d905b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
       }
     ]
   }

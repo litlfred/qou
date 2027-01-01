@@ -1,4 +1,4 @@
-*Let $d \ge 1$, let $x, u \in \mathbb{R}^d$, and let $A = \{\, i : u_i > 0 \,\}$. Let $M = (M_{ij})_{1 \le i,j \le d}$ be a symmetric real bilinear kernel, and for each observable $O$ let $p(O, j) \in \mathbb{R}$, $j = 1, \ldots, d$. Assume stationarity on $A$ and support in $A$:*
+*Let $d \ge 1$, let $x, u \in \mathbb{R}^d$, and let $A = \{\, i : u_i > 0 \,\}$. Let $M = (M_{ij})$ be a symmetric real $d \times d$ matrix, and for each observable $O$ let $p(O, j) \in \mathbb{R}$, $j = 1, \ldots, d$. Assume stationarity on $A$ and support in $A$:*
 
 $$
   x_j = \sum_{i \in A} M_{ji}\, u_i \quad (j \in A),

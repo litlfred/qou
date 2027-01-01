@@ -495,6 +495,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: negative-debt-confinement.ts:7 still promises 'and the nine-strand direction' with no nine-strand content in .md, and negative-debt-confinement.md:16 still ends with the unsupported physics claim 'because the d--d interaction is more confining than u--u'."
+      },
+      {
+        "field_hash": {
+          "md": "510418f477b7",
+          "ts": "ec2dd93bd9a5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated negative-debt-confinement.{md,ts}: aligned .ts title (removing unfulfilled 'and the nine-strand direction') and replaced unsupported 'd--d interaction is more confining than u--u' with the algebraic cancellation ratio."
       }
     ],
     "trap-nonspeakable": [
