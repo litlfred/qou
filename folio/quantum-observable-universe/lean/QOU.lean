@@ -5299,6 +5299,7 @@ import QOU.MassTheory.TransversePairingClusterDecomposition
 import QOU.MassTheory.TransverseSurfaceCurvature
 import QOU.MassTheory.TrefoilColoringBarEven
 import QOU.MassTheory.TriangulationBlochClass
+import QOU.MassTheory.FigureEightShapeClass
 import QOU.MassTheory.TripleCollisionResidueConstant
 import QOU.MassTheory.TrivialBlockWrithe
 import QOU.MassTheory.TropicalClassTransport
@@ -8753,6 +8754,9 @@ import QOU.Transcendental.FccMadelung.SurfaceFarField
 import QOU.Transcendental.FccMadelung.SurfaceNearField
 import QOU.Transcendental.FieldWithOneElement.ProjectiveLineZeta
 import QOU.Transcendental.FigureEightComplement.HyperbolicStructure
+import QOU.Transcendental.FigureEightComplement.BlochClass
+import QOU.Transcendental.FigureEightComplement.CompleteShapes
+import QOU.Transcendental.FigureEightComplement.TilingClass
 import QOU.Transcendental.FigureEightComplement.Tetrahedra
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.Transcendental.FluidDynamics.DSSObstructions.DssL3NormNotTendstoAtTop
@@ -9922,6 +9926,7 @@ import QOU.BraidsAndKnots.algebraic_quantum_volume_specialization
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
 import QOU.Core.FigureEightCusp
+import QOU.Core.FigureEightShapes
 import QOU.Core.FigureEightSigns
 import QOU.Core.NonAbelianKoszulAsymptoticFreedomAndDarkBaryonBridge
 import QOU.Core.GluingOrder

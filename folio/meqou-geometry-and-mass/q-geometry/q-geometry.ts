@@ -228,6 +228,7 @@ export default chapter({
         "figure-eight-ideal-triangulation",
         "figure-eight-complement",
         "figure-eight-complement-proof",
+        "figure-eight-bloch-class",
         "m004-angle-structure-symmetric-optimum",
         "m004-angle-structure-symmetric-optimum-proof",
         "l6a4-angle-structure-symmetric-point",
