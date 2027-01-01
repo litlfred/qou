@@ -8,7 +8,7 @@ $$
 
 where $z_i = |\hat{V}_i^{\mathrm{full}}|$ are the per-generator additive Wedderburn traced-volume magnitudes, and $\Phi_q$ is the quantum dilogarithm.
 
-For low :refterm[isotopes]{#isotope-word} $\{D, T, {}^3\mathrm{He}\}$, the per-generator volumes satisfy $z_i \in [0.85, 1.0]$, just below the first pole of $\Phi_q$ at $z = q_0 \approx 1.11$. Numerical evaluations $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$ show each summand is enormous; the analytic :refterm[brane]{#meqou-annexes:brane} tower dominates the mass formula by orders of magnitude beyond the empirical binding.
+For low :refterm[isotopes]{#isotope-word} $\{D, T, {}^3\mathrm{He}\}$, the per-generator volumes satisfy $z_i \in [0.85, 1.0]$, just below the first pole of $\Phi_q$ at $z = q_0 \approx 1.11$. Numerical evaluations $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$ exceed the empirical binding scale by five orders of magnitude, causing the analytic :refterm[brane]{#meqou-annexes:brane} tower to dominate the mass formula.
 
 Two regularizations exist but neither uniformly closes the gap:
 1. **Yekutieli truncation** at GB filtration depth $k_{\max}$ (empirical, not structural).
@@ -71,7 +71,7 @@ Independently of these candidate forms, the LP dual active set distinguishes the
 
 **Structural finding: $Z \leftrightarrow N$ isospin symmetry**
 
-At the canonical Markov-trace operator-volume level, the two magic-shell sub-braids are isomorphic Hecke elements: $\mathrm{tr}_M(\sigma_{pp}) = \mathrm{tr}_M(\sigma_{nn}) = 0.0622$, rendering $Z \leftrightarrow N$ isospin symmetry exact.
+At the canonical Markov-trace operator-volume level, the two magic-shell sub-braids are isomorphic Hecke elements with equal Markov trace $\mathrm{tr}_M(\sigma_{pp}) = \mathrm{tr}_M(\sigma_{nn}) \approx 0.0622$, preserving $Z \leftrightarrow N$ isospin symmetry at this level.
 
 **Structural conclusion**
 

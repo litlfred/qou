@@ -220,7 +220,20 @@ def taylor_coeffs(F: Callable[[mpf], mpf], k_max: int,
 
     Returns a list aligned with k = 2 .. k_max (length k_max - 1).
     """
-    import math
+    def _fact(n: int) -> int:
+        r = 1
+        for i in range(2, n + 1):
+            r *= i
+        return r
+
+    def _comb(n: int, k_: int) -> int:
+        if k_ < 0 or k_ > n:
+            return 0
+        k_ = min(k_, n - k_)
+        r = 1
+        for i in range(k_):
+            r = r * (n - i) // (i + 1)
+        return r
     out: list[mpf] = []
     for k in range(2, k_max + 1):
         # k-th central finite difference at 0 using the binomial
@@ -229,11 +242,11 @@ def taylor_coeffs(F: Callable[[mpf], mpf], k_max: int,
         coeff = mpf(0)
         for j in range(k + 1):
             sign = mpf(1) if (j % 2 == 0) else mpf(-1)
-            cnk = mpf(math.comb(k, j))
+            cnk = mpf(_comb(k, j))
             arg = mpf(k - 2 * j) / mpf(2) * step
             coeff += sign * cnk * F(arg)
         deriv = coeff / step ** k
-        out.append(deriv / mpf(math.factorial(k)))
+        out.append(deriv / mpf(_fact(k)))
     return out
 
 

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T00:55:19.096852+00:00",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "computedAt": "2027-01-01T12:32:05.838176+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "wn_kernel_derives_or_refutes",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "binding-wn-kernel-derive-refute",
   "scriptFile": "binding_wn_kernel_derive_refute.py",
-  "scriptHash": "73d756a35405",
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptHash": "f780ce110714",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

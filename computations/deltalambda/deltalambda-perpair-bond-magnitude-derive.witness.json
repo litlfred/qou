@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:20:41.542628+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2027-01-01T02:37:48.254626+00:00",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "assertions": [
     {
       "name": "z_naive_unphysical_at_A4",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "deltalambda-perpair-bond-magnitude-derive",
   "scriptFile": "deltalambda_perpair_bond_magnitude_derive_probe.py",
-  "scriptHash": "1f7f0ab98f1d",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptHash": "c1021a794a8b",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

@@ -523,6 +523,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:62 still closes Implications with the redundant denial 'It is not a categorical-level closed form.'"
+      },
+      {
+        "field_hash": {
+          "md": "16cd65ccd4c9",
+          "ts": "4a8aa549e681"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Removed redundant closing denial 'It is not a categorical-level closed form.' from Implications."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -703,6 +717,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:61-62 still bookends Implications with 'The correction is a genuine two-loop effect.' and 'The finer O(alpha^2) correction is a genuine two-loop vacuum-polarisation effect.'"
+      },
+      {
+        "field_hash": {
+          "md": "16cd65ccd4c9",
+          "ts": "4a8aa549e681"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Removed bookended 'genuine two-loop effect' restatement across Implications lines 61-62."
       }
     ],
     "trap-performed-warmth": [
@@ -769,6 +797,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:40,46,66 still asserts '**Decisively ruled out**', 'A direct closed-form correction in any natural q-arithmetic basis at low degree is impossible.', and 'striking numerical match'."
+      },
+      {
+        "field_hash": {
+          "md": "16cd65ccd4c9",
+          "ts": "4a8aa549e681"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Replaced '**Decisively ruled out**', 'impossible' overclaim, and 'striking numerical match' with scoped factual phrasing."
       }
     ],
     "trap-nonspeakable": [
@@ -818,6 +860,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md:57,62 still retains the six-noun chain 'The aether pentagon-coherence factors the quantum observable universe mass-formula state sum through a class in the Bloch group B(C).' and 'Quantum electrodynamics first requires a two-loop diagram at this rung.'"
+      },
+      {
+        "field_hash": {
+          "md": "16cd65ccd4c9",
+          "ts": "4a8aa549e681"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Unpacked the six-noun chain on pentagon coherence / Bloch group and rewrote the two-loop QED sentence cleanly."
       }
     ]
   }

@@ -168,7 +168,7 @@ def main() -> int:
         # Truncate to 35 chars for the column
         if len(series_str) > 33:
             series_str = series_str[:30] + "..."
-        c3_str = str(sp.nsimplify(c3_pred, rational=True, tolerance=1e-12))
+        c3_str = str(sp.nsimplify(c3_pred, rational=True, tolerance=sp.Rational(1, 10**12)))
         print(f"  {name:<55} {series_str:<35} {c3_str}")
         results.append({
             "candidate": name,
@@ -260,7 +260,10 @@ def main() -> int:
                 "current structural derivation."),
     )
 
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates N=3 c_3 candidate Taylor audit and J_Hopf(q0) at canonical proton anchor q_parameter.Q_50_DIGIT_STR",
+    })
     print(f"  Witness: qbeta-c3-candidate-audit.witness.json")
     return 0
 

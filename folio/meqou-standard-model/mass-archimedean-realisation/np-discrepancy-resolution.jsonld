@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "n/p discrepancy resolution: calibration-dependent, not structural",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-knot-mass-formula-unified"
+    "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-knot-mass-formula-unified",
+  "interprets": "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower",
   "tags": [
     "proton",
     "neutron",
