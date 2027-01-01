@@ -22,5 +22,5 @@ export default definition({
   lean: { ref: "qou:QOU.Archimedean.TransferMatrixOperator",
     validation: "leanok",
   },
-  uses: [],
+  uses: ["meqou-foundations:def:hecke-transfer-matrix-operator"],
 });

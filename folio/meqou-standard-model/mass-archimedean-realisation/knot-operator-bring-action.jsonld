@@ -15,7 +15,7 @@
   "title": "Knot-operator actions on the Bring surface and $\\mathrm{SO}(3)$ structure",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-hecke-quandle",
-    "papers/meqou-standard-model/blocks/prop-markov-trace-ratio-exact"
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-jones-ratio-writhe-and-gram-invariance"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-brings-surface",
   "cites": [

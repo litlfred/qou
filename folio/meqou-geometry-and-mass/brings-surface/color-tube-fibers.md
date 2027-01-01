@@ -10,9 +10,9 @@ Let $z \in \mathbb{P}^1(\mathbb{C})$. The **:defterm[color tube]{#color-tube-fib
 \end{equation}
 ```
 
-The curves $G_z$ and $B_z$ are defined by the same equation with coordinates $\mathbf{g}_z$ and $\mathbf{b}_z$, respectively. The coordinates relate to the Lagrange resolvents by
+The curves $G_z$ and $B_z$ are defined by the same equation with coordinates $\mathbf{g}_z$ and $\mathbf{b}_z$, respectively. At a point of Bring's surface over $z$, the three roots are the shifted color coordinates
 
 $$
-  \mathbf{r}_z = w_2 - z, \qquad \mathbf{g}_z = w_3 - z, \qquad
-  \mathbf{b}_z = w_4 - z.
+  \mathbf{r}_z = \frac{x_2}{x_1} - z, \qquad \mathbf{g}_z = \frac{x_3}{x_1} - z, \qquad
+  \mathbf{b}_z = \frac{x_4}{x_1} - z.
 $$
