@@ -3347,6 +3347,7 @@ import MathlibExt.KoszulPair.QuantumForm
 import MathlibExt.KoszulPair.QuantumStrand
 import MathlibExt.KoszulPair.NoSelfPairing
 import MathlibExt.KoszulPair.NoPairingStrand
+import MathlibExt.KoszulPair.QuantumCrossing
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
