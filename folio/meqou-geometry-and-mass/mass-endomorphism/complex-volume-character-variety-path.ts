@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:binding-qbeta-complex-volume",
+  interprets: "rem:binding-qbeta-complex-volume",
   label: "rem:complex-volume-character-variety-path",
   title:
     "Bound $\\leftrightarrow$ free as a character-variety path: the deformation reading of $\\mathfrak{V}$",
@@ -10,7 +10,7 @@ export default remark({
     validation: "leanok",
   },
   uses: [
-    "conj:binding-qbeta-complex-volume",
+    "rem:binding-qbeta-complex-volume",
   ],
   cites: [
     "murakami-h2011",

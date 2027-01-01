@@ -227,6 +227,8 @@ export default chapter({
         "knot-fundamental-groups-intro",
         "braid-closure-geometry",
         "braid-closure-geometry-proof",
+        "self-crossings-and-odd-cycles",
+        "self-crossings-and-odd-cycles-proof",
         "braid-closure-sim",
         "embeddable-knot-operator",
         "bond-order-le-three",

@@ -78,7 +78,7 @@ The identification of the bar-odd face with the decay observable
 $\mathfrak{Q}_\beta = \mathrm{Im}\,\mathfrak{V}$ — and with it any
 "decay equals binding" reading of the Gram-ghost mode — is conditional
 on the complex-volume unification
-([binding–$Q_\beta$ complex volume](#meqou-geometry-and-mass:conj:binding-qbeta-complex-volume)).
+([binding–$Q_\beta$ complex volume](#meqou-geometry-and-mass:rem:binding-qbeta-complex-volume)).
 $\Phi_b$ touches binding **only** through that unproven channel
 identity; no statement here assumes it. The channel is taken as an
 explicit hypothesis ($u(q_0)$ map + deformed volume + the identity

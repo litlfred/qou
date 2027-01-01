@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T23:07:51.493872+00:00",
-  "commitSha": "d55b285a694b89b5f314dbfed66b9bc01ab64ac9",
+  "computedAt": "2027-01-01T23:14:27.957410+00:00",
+  "commitSha": "dec541898c5790e0ff9d2652c3421696e6e34c6e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0614336d8655",
-  "scriptCommitSha": "d55b285a694b89b5f314dbfed66b9bc01ab64ac9",
+  "scriptHash": "6778263c30d5",
+  "scriptCommitSha": "dec541898c5790e0ff9d2652c3421696e6e34c6e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1358,12 +1358,6 @@
         "basis_excerpt": "C9-Lambda",
         "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)",
         "conjectures": [
-          {
-            "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/meqou-empirics/observations/nine-strand-saddle-factorises.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
-          },
           {
             "label": "rem:nine-strand-hopf-quantum",
             "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",

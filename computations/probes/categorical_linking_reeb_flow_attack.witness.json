@@ -1,13 +1,13 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:05:38.970967+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "computedAt": "2027-01-01T23:07:48.024783+00:00",
+  "commitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "durationMs": 0,
   "computation": "categorical_linking_reeb_flow_attack",
   "scriptFile": "categorical_linking_reeb_flow_probe.py",
-  "scriptHash": "3c0bebf056d8",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "399c6531ba99",
+  "scriptCommitSha": "1af34305c0dcf05cf96e86fa4befcde0c33fe127",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
