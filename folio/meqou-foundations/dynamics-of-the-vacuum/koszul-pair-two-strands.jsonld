@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-koszul-pair-two-strands",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:koszul-pair-two-strands",
+  "kind": "remark",
+  "title": "Two strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-koszul-dirac",
+    "papers/meqou-foundations/blocks/def-koszul-pair"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-koszul-dirac",
+  "tags": [
+    "koszul",
+    "example"
+  ],
+  "text": "koszul-pair-two-strands.md",
+  "provenance": "authored"
+}

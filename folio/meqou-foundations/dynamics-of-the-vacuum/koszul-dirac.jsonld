@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-koszul-dirac",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:koszul-dirac",
+  "kind": "proposition",
+  "title": "The Dirac operator of the Koszul pair counts strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-koszul-pair",
+    "papers/meqou-foundations/blocks/def-odd-dirac-operator"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-koszul-dirac"
+  ],
+  "tags": [
+    "koszul",
+    "dirac",
+    "laplacian",
+    "exactness",
+    "ring-level"
+  ],
+  "leanRef": "qou:MathlibExt.KoszulPair.koszul_dirac",
+  "text": "koszul-dirac.md",
+  "provenance": "authored"
+}

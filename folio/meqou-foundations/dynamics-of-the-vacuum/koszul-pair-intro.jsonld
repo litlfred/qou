@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-koszul-pair-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:koszul-pair-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-koszul-pair",
+    "papers/meqou-foundations/blocks/prop-koszul-dirac",
+    "papers/meqou-foundations/blocks/def-odd-dirac-operator",
+    "papers/meqou-foundations/blocks/prop-two-eigenvalue-strand"
+  ],
+  "text": "koszul-pair-intro.md",
+  "provenance": "authored"
+}

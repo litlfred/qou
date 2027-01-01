@@ -219,6 +219,18 @@ export default chapter({
     }),
 
     section({
+      title: "The Koszul pair of a strand",
+      label: "sec:vacuum-koszul",
+      blocks: [
+        "koszul-pair-intro",
+        "koszul-pair",
+        "koszul-dirac",
+        "koszul-dirac-proof",
+        "koszul-pair-two-strands",
+      ],
+    }),
+
+    section({
       title: "The Lagrangian",
       label: "sec:vacuum-lagrangian",
       blocks: [

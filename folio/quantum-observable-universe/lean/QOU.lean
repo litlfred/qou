@@ -3384,6 +3384,7 @@ import MathlibExt.NoetherAxioms
 import MathlibExt.KoszulPair.Splitting
 import MathlibExt.KoszulPair.Pair
 import MathlibExt.KoszulPair.Trace
+import MathlibExt.KoszulPair.Dirac
 import MathlibExt.KoszulPair.CubeChain
 import MathlibExt.KoszulPair.QuantumForm
 import MathlibExt.KoszulPair.QuantumStrand

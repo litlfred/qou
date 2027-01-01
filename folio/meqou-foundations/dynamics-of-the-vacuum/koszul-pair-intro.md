@@ -1,0 +1,5 @@
+Copies of one strand can be kept in two ways. In the symmetric powers $S^p Y$ a crossing of neighbours acts by one of its eigenvalues, and in the [exterior powers](#def:exterior-states) $\Lambda^j Y$ it acts by the other. This section joins the two: some strands are on the symmetric side, the others are on the exterior side, and one strand at a time may change sides.
+
+[The two maps that do this](#def:koszul-pair), $d$ and $\partial$, form the Koszul pair of the strand. The [main result](#prop:koszul-dirac) is that $d\partial + \partial d$ is a number, the quantum number $\langle N \rangle$ of the $N$ strands. So the strand supplies an [odd Dirac operator](#def:odd-dirac-operator), $D = d + \partial$, whose square counts strands. Where this number is a unit, both complexes are exact. The [case of two strands](#rem:koszul-pair-two-strands) shows the whole argument in one line.
+
+Only the crossing and its two eigenvalues are used. No volume form, no dual and no degree is assumed, and the ring is any commutative ring.
