@@ -1,4 +1,4 @@
-Item (4) of the [surreal rate calculus](#prop:surreal-rate-calculus) is
+Item (4) of the [surreal rate calculus](#meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus) is
 an order separation in $\mathbb{R}(\varepsilon)$: the cost $\delta^2\,\Omega_q$ of any
 standard-scale perturbation $\delta > 0$ **strictly exceeds** the
 available mass-gap dissipation $\Delta_q$. The cost is transfinite, the

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Algebraic shortcut: Kontsevich--Soibelman's multiplicative invariant from the Markov property",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization",
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
     "papers/unital-groebner-bases/blocks/cor-pbw"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-markov-trace-factorization",
+  "interprets": "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
   "cites": [
     "references/kontsevich-soibelman-2008",
     "references/bergman1978"

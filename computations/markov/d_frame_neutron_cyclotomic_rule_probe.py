@@ -128,8 +128,8 @@ def main() -> int:
     from markov_trace_canonical import tr_M_element
     from mass_at_3A_proper import atom_braid_word_3A
 
-    hn = float(_h_num)
-    ZERO, FULL, AVG = 0.0, -hn, -hn / 2
+    hn = _h_num
+    ZERO, FULL, AVG = 0, -hn, -hn / 2
 
     def measure(word):
         div = mkp.SymbolicHeckeDivision()

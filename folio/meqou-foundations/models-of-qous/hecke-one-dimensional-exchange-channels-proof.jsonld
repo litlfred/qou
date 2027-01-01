@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-one-dimensional-exchange-channels",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-one-dimensional-exchange-channels",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-one-dimensional-exchange-channels",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-one-dimensional-exchange-channels",
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
+  ],
+  "tags": [
+    "classical-limit",
+    "hecke-algebra",
+    "symmetric-group",
+    "exclusion-channel",
+    "symmetric-channel"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.ExchangeStatisticsAtOne.exchange_statistics",
+  "text": "hecke-one-dimensional-exchange-channels-proof.md",
+  "provenance": "authored"
+}

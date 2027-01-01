@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-dp-cluster-and-recurrence-bridges",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dp-cluster-and-recurrence-bridges",
+  "kind": "proof",
+  "title": "Proof of the divided-power recurrence, cumulant, torsion, and Habiro jet bridges",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-cluster-and-recurrence-bridges",
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
+  ],
+  "leanVerified": true,
+  "text": "dp-cluster-and-recurrence-bridges-proof.md",
+  "provenance": "authored"
+}

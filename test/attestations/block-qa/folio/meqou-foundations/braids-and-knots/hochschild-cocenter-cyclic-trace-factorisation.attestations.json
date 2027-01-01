@@ -1,0 +1,93 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/hochschild-cocenter-cyclic-trace-factorisation",
+    "path": "folio/meqou-foundations/braids-and-knots/hochschild-cocenter-cyclic-trace-factorisation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a0b9ef4b7617",
+          "ts": "f6400b4fedc8",
+          "lean": "ddedc08dffae",
+          "lean_statement": "11e9e98a2e2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:15:33.817Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "a0b9ef4b7617",
+          "ts": "f6400b4fedc8",
+          "lean": "ddedc08dffae",
+          "lean_statement": "11e9e98a2e2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:20:05.889Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "a0b9ef4b7617",
+          "ts": "a950f29a3a51",
+          "lean": "ddedc08dffae",
+          "lean_statement": "11e9e98a2e2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:cocenter-trace-and-outer-derivation-wall (.md, -proof.md, and co-located .lean): QOU.Information.cocenter_trace_and_outer_derivation_wall bundles all 4 numbered clauses over [CommRing R] [Ring A] [Algebra R A] — commutatorSubmodule <= ker tau & traceCocenter descent, contrapositive not-IsCyclic witness, trace conjugation invariance & conjOp-minus-id kernel membership, FactorsThroughCensus counterexample pair on Fin 2 -> Bool, and innerDerivation Leibniz rule + commutator/kernel vanishing."
+      },
+      {
+        "field_hash": {
+          "md": "35ab6254edd9",
+          "ts": "faeda2a489fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-6): inspected full statement, narrative proof, and Lean theorem QOU.Information.cocenter_trace_and_outer_derivation_wall. Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "35ab6254edd9",
+          "ts": "c3a8c168603c",
+          "lean": "ddedc08dffae",
+          "lean_statement": "11e9e98a2e2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22385): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      }
+    ]
+  }
+}
