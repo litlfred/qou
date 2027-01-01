@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-29T19:39:53.153142+00:00",
-  "commitSha": "9b032d0897233969794e1ba0b5d7e80211586d1c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T00:24:15.594085+00:00",
+  "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
   "assertions": [
     {
       "name": "P1_tfsd_reproduces_committed_production",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 16,
   "computation": "atomic-electron-binding-qbeta-ablation",
   "scriptFile": "atomic_electron_binding_qbeta_ablation_probe.py",
-  "scriptHash": "2a5bf78ae2c4",
-  "scriptCommitSha": "9b032d0897233969794e1ba0b5d7e80211586d1c",
+  "scriptHash": "501d254328c4",
+  "scriptCommitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -34,12 +34,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -194,5 +197,7 @@
       }
     ],
     "decision": "formula choice immaterial at today's model error"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

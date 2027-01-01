@@ -112,7 +112,7 @@ export default theorem({
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],
-  uses: ["thm:channel-ranks", "def:quantum-observable-universe"],
+  uses: ["thm:channel-ranks", "def:quantum-observable-universe", "def:fundamental-object", "def:strand-degree", "prop:fundamental-strand-degree", "def:frobenius-pairing"],
   proofs: ["prf:su2-emergence"],
   examples: ["ex:su2-emergence"],
   tags: ["emergence", "gauge-group", "su2"],

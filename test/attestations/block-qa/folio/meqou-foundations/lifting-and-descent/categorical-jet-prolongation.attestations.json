@@ -328,6 +328,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:exposition-lane-review at 2026-12-22T18:34:30.000Z (md 1b268492877b) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "d0d42a709243",
+          "ts": "a0044a5f104c",
+          "lean": "baec7bccd214",
+          "lean_statement": "be7304f39eae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave5-lk0b-rlct-s4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b9a050edca17d4098db34751cb2c70494baa1e7",
+        "evidence": "Cold 4-key review (qou-rlct): QOU.LiftingDescent.JetProlongation.categorical_jet_prolongation (promoted to TwistedFrobeniusHopf/CategoricalJetProlongationStatement.lean) proves all claims of prop:categorical-jet-prolongation: (1) jet_splitting monoid-map section/evaluation splitting j^1 o ell = id_A in any braided abelian monoidal category with right-exact biadditive tensor, (2) two-sided invariant normalised Haar integral on k[T, T^-1] over [CommRing k], and (3) non-existence of section-compatible multiplicative comultiplications on J^1(k[T, T^-1]) and J^1(k[X]) whenever (2 : k) != 0. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound]).",
+        "notes": "Cold Wave-5 review after library promotion / bundling under Lean v4.35.0."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1120,6 +1137,23 @@
         "severity": "minor",
         "evidence": "Intensifier flood across statement + proof sketch: 'strictly inherits', 'formally constitutes', 'strictly splits', 'naturally extend', 'establishing ... as a complete Frobenius-Hopf object', 'precisely satisfies the four quantum-universe axioms'. Density pattern consistent with a prior de-hedging sweep. >2 sentences affected -> structural, not edited (proposition statement is math-adjacent).",
         "notes": "proposed: delete the adverbs ('inherits', 'constitutes', 'splits', 'extend', 'a Frobenius-Hopf object', 'satisfies'); KEEP 'strictly monoidal' in Step 2 -- that is the technical term for a strict monoidal functor, not padding."
+      },
+      {
+        "field_hash": {
+          "md": "d0d42a709243",
+          "ts": "a0044a5f104c",
+          "lean": "baec7bccd214",
+          "lean_statement": "be7304f39eae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): restated (2026-11-23 / 2026-12-22) on jet splitting and failure of Hopf inheritance on k[t,t^-1] and k[X]; all de-hedging intensifiers ('strictly inherits', 'formally constitutes', 'strictly splits', 'precisely satisfies') were removed."
       }
     ],
     "trap-nonspeakable": [

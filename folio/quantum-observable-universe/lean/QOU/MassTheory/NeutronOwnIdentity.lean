@@ -47,8 +47,7 @@ two-term trace. That step is cited, not re-proved here.
   (`NeutronIdentityN0`, `NeutronIdentityN1`); this file proves what each one implies.
 * Anything about `Vol(4₁)`, `ℏ_q` or the muon pin: `mμ` is a free symbol.
 * Every statement is over a generic commutative ring `R` (§7c), with `Ring.inverse` for `⁻¹`
-  and `IsUnit` for `≠ 0`; the field statements are kept as corollaries under one `[Field R]`
-  binder. Nothing needs an order.
+  and `IsUnit` for `≠ 0`. Nothing needs an order.
 -/
 
 noncomputable section
@@ -185,49 +184,5 @@ theorem n1_difference (q mμ me mp mn : R)
   ring
 
 end RingForms
-
-/-! ### Field forms
-
-Over a field `Ring.inverse` is `⁻¹` and `IsUnit` is `≠ 0`; these are the original statements. -/
-
-section FieldForms
-
-variable {R : Type*} [Field R]
-
-theorem qd2_field (q : R) : qd2 q = q + q⁻¹ := by simp [qd2, Ring.inverse_eq_inv]
-
-theorem FBor_field (q : R) : FBor q = wholeTrace q * qfact3 q / q ^ 3 := by
-  simp only [FBor, Ring.inverse_eq_inv, div_eq_mul_inv]
-
-theorem extremalV3_eq_one (q : R) (hq : q ≠ 0) : extremalV q ^ 3 = 1 :=
-  extremalV3_eq_oneR q (isUnit_iff_ne_zero.mpr hq)
-
-theorem wholeTrace_eq_trM (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    wholeTrace q =
-      QOU.BraidsAndKnots.trM_borromean_num (q - q⁻¹) /
-        QOU.BraidsAndKnots.trM_borromean_den (q - q⁻¹) := by
-  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
-    wholeTrace_eq_trMR q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2)
-
-theorem wholeTrace_reflect (q : R) (hq : q ≠ 0) :
-    sectorTrace q (q⁻¹ ^ 3) q⁻¹ q (q ^ 3) = wholeTrace q := by
-  simpa only [Ring.inverse_eq_inv] using wholeTrace_reflectR q (isUnit_iff_ne_zero.mpr hq)
-
-theorem FNeutronN0_eq_FBor (q : R) (hq : q ≠ 0) : FNeutronN0 q = FBor q :=
-  FNeutronN0_eq_FBorR q (isUnit_iff_ne_zero.mpr hq)
-
-theorem neutron_identity_forces_equal_mass (q mμ me mp mn : R) (hq : q ≠ 0)
-    (hp : ProtonIdentity q mμ me mp) (hn : NeutronIdentityN0 q mμ me mn) : mn = mp :=
-  neutron_identity_forces_equal_massR q mμ me mp mn (isUnit_iff_ne_zero.mpr hq) hp hn
-
-theorem sector_ratio (q : R) (hq : q ≠ 0) (_hq2 : q ^ 2 + 1 ≠ 0) :
-    sectorF q q⁻¹ (borromeanV3B q) = q⁻¹ ^ 2 * sectorF q q (borromeanV3A q) := by
-  simpa only [Ring.inverse_eq_inv] using sector_ratioR q (isUnit_iff_ne_zero.mpr hq)
-
-theorem NeutronIdentityN1_iff_field (q mμ me mn : R) :
-    NeutronIdentityN1 q mμ me mn ↔ mn = 2 * mμ * (q⁻¹ ^ 2 * FBor q) - 12 * me := by
-  simp only [NeutronIdentityN1, Ring.inverse_eq_inv]
-
-end FieldForms
 
 end QOU.MassTheory.NeutronOwnIdentity

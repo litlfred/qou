@@ -907,6 +907,23 @@
         "severity": "minor",
         "evidence": "Three unqualified intensifiers in four sentences: 'converges strictly to a topology-independent q-dimension-weighted average', 'Double-magic nuclei converge strongly to the unknot', 'The quotient tracks exclusively the A(A-1)/2 inter-nucleon crossings'. 'strictly' and 'strongly' additionally collide with their technical senses in convergence theory, where neither is what is meant.",
         "notes": "proposed (math-adjacent, so not fixed inline): drop all three adverbs - 'converges to', 'converge to', 'tracks the A(A-1)/2 inter-nucleon crossings'. Recomputed the one checkable numeric: A(A-1)/2 = C(A,2) is the correct inter-nucleon pair count, so the arithmetic is fine; only the hedging is stripped."
+      },
+      {
+        "field_hash": {
+          "md": "c31af82292eb",
+          "ts": "c1307d62c154",
+          "lean": "9ddbf1a2601f",
+          "lean_statement": "449580def79b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of jet-filtered-knot-factor.md: restated and proved as prop:jet-filtered-knot-factor ('The pairs of nucleons do not determine a link'); all three flagged intensifiers ('converges strictly', 'converge strongly', 'tracks exclusively') eliminated.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

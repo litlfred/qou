@@ -1,8 +1,9 @@
-Every construction in this paper is formulated once over an
-arbitrary commutative ring $R$ and specialises to any base. A
-reader working over $\mathbb{Z}_p$, $\mathbb{F}_p$, or
-$\mathbb{C}$ reads the same axioms and the same proofs; only the
-ground ring changes. To keep that substitution visible, all
+Where possible, the algebraic constructions in this paper are
+formulated over an arbitrary commutative ring $R$ so that they
+specialise uniformly across bases such as $\mathbb{Z}_p$,
+$\mathbb{F}_p$, and $\mathbb{C}$ (subject to invertibility
+hypotheses such as $q \in R^{\times}$ or $[n]_q \in R^{\times}$
+where stated). To keep that substitution visible, all
 algebraic groups and projective spaces are written with their
 base ring $R$ explicit:
 

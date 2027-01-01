@@ -25,6 +25,7 @@
     "tropical",
     "selection-rule"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.LeastActionPrincipleClass",
   "text": "least-action-principle.md",
   "provenance": "authored"
 }

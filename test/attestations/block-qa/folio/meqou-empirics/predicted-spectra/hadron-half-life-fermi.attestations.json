@@ -172,6 +172,35 @@
         "severity": "minor",
         "evidence": "Two unqualified universals that the block's own text undercuts. (1) 'The pure number ratio $v/m_e \\approx 4.8\\times10^5$ derives strictly from topology.' - but v/m_e = N_v/3, and the block's own 'Open computations' section opens by saying N_v 'must be derived ... from the Skein algebra'. The ratio is asserted to be derived in one section and listed as underived two sections later. (2) 'Every standard-physics constant decomposes into $q$-dependent factors times $\\mu_0$' - a universal over all of physics, supported by three examples, one of which (v) is the open item above and another of which (alpha) is quoted with an error figure that matches no route in the chapter (see notes).",
         "notes": "Structural (factual scoping), not edited. Proposed fix for (1): 'The pure number ratio v/m_e = N_v/3 is fixed once N_v is derived from the Skein algebra; that derivation is open (below).' For (2): 'The constants entering the half-life formula decompose into q-dependent factors times mu_0:' - drop 'Every standard-physics'. THREE NUMERIC/CONTENT ITEMS REPORTED SEPARATELY: (a) the '2.1 ppm deviation from CODATA' matches NOTHING - recomputed, the bare alpha = q^{-1}/([9]_q[10]_q) quoted in that very sentence is off by 1553 ppm, the Chern-Simons-corrected value by 0.399 ppm, the fixed-point cubic by 0.0007 ppm and the PSLQ form by 0.003-0.006 ppm; the nearest thing in the corpus is the additive Bring zero-mode residual of -4.2 ppm, of which 2.1 is exactly half. The same sentence also attributes the BARE formula to 'the Chern-Simons correction', which is a second mismatch. (b) PARAMETER RELABELLING: 'the Fermi constant is not an independent parameter' holds only because G_F is re-expressed through N_v = v/(E_x mu_0), and N_v is undetermined - so one free input has been renamed, not eliminated, and v approx 246 GeV is an experimental input outside CAL-1/2/3. (c) SYMBOL COLLISION: 's' is used here for a crossing asymmetry vanishing at q=1, while prop:golden-skew-dual-node and its proof use s = sqrt(q), which equals 1 at q=1. Also '10-17% overshoot in heavy-nucleus half-life predictions' carries no witness or citation."
+      },
+      {
+        "field_hash": {
+          "md": "83b55b008fdf",
+          "ts": "082f85f3d286"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): while v/m_e and the bare alpha residual were corrected, folio/meqou-empirics/predicted-spectra/hadron-half-life-fermi.md:34 still asserts the universal 'Every standard-physics constant decomposes into q-dependent factors times mu_0' while listing N_v as open below."
+      },
+      {
+        "field_hash": {
+          "md": "6c585e2ea3d8",
+          "ts": "082f85f3d286"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Replaced universal 'Every standard-physics constant decomposes into q-dependent factors times mu_0' with scoped beta-decay parametrisation noting N_v remains open."
       }
     ],
     "trap-nonspeakable": [

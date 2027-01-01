@@ -7,7 +7,7 @@ export default theorem({
     validation: "trivial",
   },
   title:
-    "Dimension-five Weinberg-operator coefficient identities: $\mathrm{SU}(2)_L$ elimination, positivity and Higgs-leg cancellation",
+    "Dimension-five Weinberg-operator coefficient identities: $\\mathrm{SU}(2)_L$ elimination, positivity and Higgs-leg cancellation",
   uses: [
     "meqou-foundations:def:aether-parameter",
     "thm:two-stage-weinberg-chiral-threshold-rg",

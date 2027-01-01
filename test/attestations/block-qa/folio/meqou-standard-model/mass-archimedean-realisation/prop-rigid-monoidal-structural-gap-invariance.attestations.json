@@ -107,6 +107,21 @@
           "id": "agent:independent-review-ae73965b",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "478438b96c63",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after prose qualifier cleanup: convention independence of Delta_{F,G}(H) = F(H) - G(|tau(beta_H)|) matches QOU.BraidKnot.RigidMonoidalStructuralGapInvariance."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -641,6 +656,21 @@
         "severity": "minor",
         "evidence": "The closing sentence is a reflex triple: 'This rigidly unifies pair-knot selection at magic shells, substrate-binding symmetry, and convention independence.' The three items are not parallel (a selection rule, a symmetry, and a meta-property of the formula), and only the third is what the proposition proves.",
         "notes": "PROPOSED (not applied - the sentence makes a scope claim about what the proposition covers, so trimming it changes the claim): drop the sentence, or keep only what is established: 'The Markov trace and the LP-dual operator selection are spin-invariant.'"
+      },
+      {
+        "field_hash": {
+          "md": "2069edf2f7f4",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: reflex triple closer ('This rigidly unifies...') replaced by explicit bar-equivariance and spin-non-invariance scope paragraph."
       }
     ],
     "trap-closing-aphorism": [
@@ -660,6 +690,21 @@
         "severity": "minor",
         "evidence": "'This rigidly unifies ...' is a summarising flourish placed at the end of the paragraph; 'rigidly unifies' is not a mathematical relation and no unification is exhibited in the block.",
         "notes": "PROPOSED (not applied - same sentence as the trap-triples finding; fix once)."
+      },
+      {
+        "field_hash": {
+          "md": "2069edf2f7f4",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: 'This rigidly unifies...' aphoristic closer removed."
       }
     ],
     "trap-meta-commentary": [
@@ -731,6 +776,37 @@
         "severity": "minor",
         "evidence": "Three unearned intensifiers, one of which is a scope over-claim the block's own proof does not support: 'It is strictly invariant under any choice of operator-volume convention' - the proof block establishes agreement only across the SIX probed convention families ('Let c and c' be any two probed conventions'), not over all conventions. Also 'strictly spin-invariant' and 'rigidly unifies'.",
         "notes": "PROPOSED (not applied - narrowing 'any choice' to 'the probed conventions' is a change to the proposition's claim and needs author sign-off): '...is invariant across the six probed operator-volume conventions.' Convention D is correctly labelled in the proof (z = q^3/(q^2+1)); no convention-C leakage found in either block."
+      },
+      {
+        "field_hash": {
+          "md": "2069edf2f7f4",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: prop-rigid-monoidal-structural-gap-invariance.md:7 still asserts 'strictly invariant under any choice of operator-volume convention'."
+      },
+      {
+        "field_hash": {
+          "md": "478438b96c63",
+          "ts": "de580c911ce3",
+          "lean": "1e5e47640db7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced 'strictly invariant under any choice of operator-volume convention' on line 7 with 'takes the same value under every operator-volume convention'."
       }
     ],
     "trap-nonspeakable": [

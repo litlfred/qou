@@ -33,7 +33,7 @@
     "habiro-ring",
     "speculative"
   ],
-  "leanRef": "qou:MathlibExt.QuantumModularCocycle.defect_sub_mem_coboundary_iff",
+  "leanRef": "qou:QuantumModular.defect_sub_mem_coboundary_iff",
   "text": "rh-quantum-modular-continuation.md",
   "provenance": "authored"
 }

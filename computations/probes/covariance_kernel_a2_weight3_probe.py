@@ -115,10 +115,10 @@ def check_exact(members, nmax=45):
 
 
 def slack(w, f):
-    fmin = min(f)
+    f_min = min(f)
     worst = None
     for j in range(len(f)):
-        if f[j] == fmin:
+        if f[j] == f_min:
             continue
         G = sum(w[i] * min(f[i], f[j]) for i in range(len(f)))
         r = Fraction(-G, sum(abs(v) for v in w) * max(f))

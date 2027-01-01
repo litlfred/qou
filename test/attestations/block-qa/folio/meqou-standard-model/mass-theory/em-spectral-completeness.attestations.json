@@ -137,6 +137,40 @@
         "reviewed_at": "2026-12-11T16:29:57.560Z",
         "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
         "evidence": "Hypothesis (E free on {id,c}, Hecke relation) = structure TwoStrand (em-spectral-completeness.lean:40-48); em_spectral_completeness_two_strand (:217) gives item 1 (sum, product, nonzero, central, unique pair), item 2 corners R e+-, item 3 c decomposition + eigenvalue iff, item 4 trace additivity; half_power_bezout supplies d from unit q-q^-1, trace_singlet_iff + qint_three_add_one give tr(e-)=1 iff tr(e+)=[3]. IsDomain matches md (R a localisation of Z[q^+-1/2]). Proof explains each item. V-~1 moved to rem:em-spectral-singlet-unit-object. Compiled, standard axioms. Minor: categorical part of item 2 (End(V+-)~R where C splits idempotents) and tr(id)=[2]^2 (multiplicativity of dim) are argued in prose, hypothesis h1 in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "d0539a881f10",
+          "ts": "4d52b3b246d4",
+          "lean": "85ab04775efc",
+          "lean_statement": "26387f86ce84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-vol3-editorial-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:00.000Z",
+        "reviewed_tree": "ec1c9b28bce4d3b530aeba7d8b84c7b28ec5f408",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after non-mathematical editorial wording cleanup: 1-word prose edit ('unimodular half-power Hecke relation' -> 'unimodular square-root Hecke relation', explicit formula unchanged); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "6958859dcce6",
+          "ts": "4d52b3b246d4",
+          "lean": "85ab04775efc",
+          "lean_statement": "26387f86ce84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand: uniqueness of non-zero orthogonal central idempotents {e_+, e_-} on rank-2 End_C(A otimes A), rank-1 corners, spectral decomposition c_{A,A} = q^{1/2} e_+ - q^{-1/2} e_-, and trace completeness [3]_q + 1 = [2]_q^2.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ],
     "proof-statement-integrity": [

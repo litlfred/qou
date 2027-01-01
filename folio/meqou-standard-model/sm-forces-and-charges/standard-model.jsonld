@@ -14,10 +14,14 @@
   "kind": "definition",
   "title": "The Standard Model",
   "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-universe-model",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
     "papers/meqou-foundations/blocks/def-fundamental-object",
     "papers/meqou-foundations/blocks/def-strand-force",
     "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-hecke-strand",
     "papers/meqou-foundations/blocks/def-strand-sector",
     "papers/meqou-foundations/blocks/def-independent-strands",
     "papers/meqou-foundations/blocks/def-elementary-strand",
@@ -34,6 +38,8 @@
   ],
   "defines": [
     "standard-model",
+    "sm-matter-object",
+    "sm-generation",
     "weak-force",
     "strong-force",
     "hypercharge-force"

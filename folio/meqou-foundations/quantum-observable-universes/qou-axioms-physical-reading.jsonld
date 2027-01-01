@@ -15,7 +15,17 @@
   "title": "Physical reading of the observable-universe conditions",
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
-    "papers/meqou-foundations/blocks/rem-yekutieli-stokes"
+    "papers/meqou-foundations/blocks/rem-yekutieli-stokes",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/prop-objects-with-duals",
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/prop-left-trace-equals-right-trace",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-observable-universe",
   "tags": [

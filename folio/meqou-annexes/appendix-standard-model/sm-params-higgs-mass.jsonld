@@ -12,7 +12,7 @@
   ],
   "label": "rem:sm-params-higgs-mass",
   "kind": "remark",
-  "title": "Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality ledger",
+  "title": "Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality summary",
   "uses": [
     "papers/meqou-annexes/blocks/thm-higgs-plancherel-and-spectral-quartic",
     "papers/meqou-annexes/blocks/prose-sm-params-higgs",

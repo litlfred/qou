@@ -12,7 +12,12 @@
   ],
   "label": "prf:qbeta-convention-d-bar-parity",
   "kind": "proof",
-  "leanRef": "qou:QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_package",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-qbeta-convention-d-bar-parity",
+    "papers/meqou-geometry-and-mass/blocks/prop-h3-markov-wenzl-weights"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete",
+  "leanVerified": true,
   "text": "qbeta-convention-d-bar-parity-proof.md",
   "provenance": "authored"
 }

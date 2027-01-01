@@ -25,6 +25,6 @@ $$
 
 *Its comparison with the measured atomic masses of the :refterm[isotopes]{#isotope-word} from $\mathfrak{p}$ through $^7$Li is given in [the comparison remark](#meqou-empirics:rem:derived-mass-formula-light-isotopes-comparison).*
 
-The categorical scorecard, the proton-neutron mass splitting, and the
+The categorical comparison table, the proton-neutron mass splitting, and the
 binding under-prediction pattern are collected in
-[the derived-mass-formula scorecard](#rem:derived-mass-formula-light-isotopes-context).
+[the derived-mass-formula comparison](#rem:derived-mass-formula-light-isotopes-context).

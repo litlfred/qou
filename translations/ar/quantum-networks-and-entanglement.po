@@ -1,42 +1,56 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.490Z\n"
 "Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
-msgctxt "title"
-msgid "Quantum Networks and Entanglement"
-msgstr "الشبكات الكمومية والتشابك"
-
-#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
-msgctxt "title"
-msgid "Electrical networks and Kron reduction"
-msgstr "الشبكات الكهربائية واختزال كرون"
-
-#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:83
 msgctxt "title"
 msgid "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination"
 msgstr "قوانين الدارات لـ $\\mathrm{SU}_q(2)$، ومحاثة المدوِّر، وحذف غروبنر"
 
-#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:67
+msgctxt "title"
+msgid "Active pairs and the order of the states"
+msgstr ""
+
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:111
+msgctxt "title"
+msgid "Continuum Maxwell limit and constructive base-ring strata"
+msgstr ""
+
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:19
+msgctxt "title"
+msgid "Electrical networks and Kron reduction"
+msgstr "الشبكات الكهربائية واختزال كرون"
+
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:95
 msgctxt "title"
 msgid "Network collisions, rebound forces, and current rerouting"
 msgstr "تصادمات الشبكات، وقوى الارتداد، وإعادة توجيه التيار"
 
-#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
-msgctxt "title"
-msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
-msgstr "إسقاط كارتان الكهروضعيف، ونهاية ماكسويل المتصلة، وطبقات حلقة الأساس البنائية"
-
-#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
-msgctxt "title"
-msgid "Huygens $q$-geodesics and tetrahedral belt folding"
-msgstr "جيوديسيات-$q$ لهويغنز وطيّ الحزام رباعي الوجوه"
-
-#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:119
 msgctxt "title"
 msgid "Notes et remarques: Kron reductions and Huygens $q$-geodesics"
 msgstr "Notes et remarques: اختزالات كرون وجيوديسيات-$q$ لهويغنز"
+
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:4
+msgctxt "title"
+msgid "Quantum Networks and Entanglement"
+msgstr "الشبكات الكمومية والتشابك"
+
+#: folio/meqou-foundations/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts:53
+msgctxt "title"
+msgid "The confinement ILP"
+msgstr ""
+
+#~ msgctxt "title"
+#~ msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
+#~ msgstr "إسقاط كارتان الكهروضعيف، ونهاية ماكسويل المتصلة، وطبقات حلقة الأساس البنائية"
+
+#~ msgctxt "title"
+#~ msgid "Huygens $q$-geodesics and tetrahedral belt folding"
+#~ msgstr "جيوديسيات-$q$ لهويغنز وطيّ الحزام رباعي الوجوه"

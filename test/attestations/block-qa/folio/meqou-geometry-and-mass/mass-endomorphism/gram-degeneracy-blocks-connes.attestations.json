@@ -295,6 +295,21 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (d3da4d48f295) is unchanged since prior pass (agent:rt3-followon-review-2026-12-27, md=f2192b93f2e5), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "06c7bb7eaa0e",
+          "ts": "4fef058d3a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.MassTheory.Backing.GramDegeneracyBlocksConnes.connes_sup_unbounded: any seminorm-null direction L(k)=0 separated by states phi(k) != psi(k) makes {|phi(a)-psi(a)| : L(a)<=1} unbounded above via affine rays a + t k.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }

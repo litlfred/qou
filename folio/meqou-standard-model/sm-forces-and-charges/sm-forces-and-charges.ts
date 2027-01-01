@@ -38,7 +38,7 @@ export default chapter({
     section({
       title: "What follows, and other forces",
       label: "sec:sm-fc-assumptions",
-      blocks: ["sm-axioms-account", "sm-fc-other-forces"],
+      blocks: ["sm-three-generations-complete", "sm-three-generations-complete-proof", "sm-axioms-account", "sm-fc-other-forces"],
     }),
     section({
       title: "Beyond the Standard Model",
@@ -62,6 +62,8 @@ export default chapter({
         "sm-fc-beyond-sm-intro",
         "coupled-qou-beyond-sm-predictive-system",
         "coupled-qou-beyond-sm-predictive-system-proof",
+        "nonabelian-koszul-and-generic-strand-pullback",
+        "nonabelian-koszul-and-generic-strand-pullback-proof",
       ],
     }),
   ],

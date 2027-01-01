@@ -22,6 +22,7 @@
     "laplacian",
     "nodal-domains"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.courant_two_nodal_domains_of_strict_third_domain_gap",
   "text": "courant-two-nodal-domains.md",
   "provenance": "authored"
 }

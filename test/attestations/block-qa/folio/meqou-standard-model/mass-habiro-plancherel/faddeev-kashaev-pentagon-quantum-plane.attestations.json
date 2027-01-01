@@ -42,6 +42,23 @@
         "reviewed_at": "2026-12-10T20:45:44.122Z",
         "reviewed_sha": "e67b0b00a2d1c9a1ccb1701a6040bfef2f1b4221",
         "notes": "Independent review 2026-12-10. Narrative: Phi_q(v)Phi_q(u)=Phi_q(u)Phi_q(-vu)Phi_q(v), uv=q vu, Phi_q(z)=prod(1-q^{-k}z)^{-1} as series in p=q^{-1}, 1-p^i invertible. Lean faddeev_kashaev_pentagon_corpus_normalisation: CommRing K, hp: all i IsUnit(1-p^(i+1)), pentagon_rescaled at c=p (a=v,b=u, ab=p ba); middle term -(pu)(pv)=-p^2 uv = p(-vu) matches Phi_q(-vu)=e_p(p(-vu)). Compiled single-threaded on Lean v4.24.0 against cached Mathlib, no errors; #print axioms: standard only, no sorry. Identity independently re-checked exactly (Fractions, q=3 and 5/2, total degree <=6): -vu form holds, uv / vu forms and the old display fail."
+      },
+      {
+        "field_hash": {
+          "md": "a75a4b674ebf",
+          "ts": "8d84c483c885",
+          "lean": "861914e4cf07",
+          "lean_statement": "443a382cb3fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.FaddeevKashaevPentagon.faddeev_kashaev_pentagon_corpus_normalisation: under IsUnit (1 - p^(i+1)) and quantum-plane relation ab = p ba (uv = q vu), qmul eSeries(a) eSeries(b) = eSeries(b) eSeries(-ba) eSeries(a).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ],
     "proof-substantive": [
@@ -61,6 +78,23 @@
         "reviewed_at": "2026-12-10T20:45:44.147Z",
         "reviewed_sha": "e67b0b00a2d1c9a1ccb1701a6040bfef2f1b4221",
         "notes": "Lean proves a genuine coefficientwise identity in the completed quantum plane by a multiplicative graded rescaling of kirillov_theorem_I (itself sorry-free); no True/trivial/axiom."
+      },
+      {
+        "field_hash": {
+          "md": "a75a4b674ebf",
+          "ts": "8d84c483c885",
+          "lean": "861914e4cf07",
+          "lean_statement": "443a382cb3fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold substantive proof check: non-trivial formal q-series pentagon identity in the non-commutative completed quantum plane with explicit -vu = -q^{-1}uv middle factor.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ]
   }

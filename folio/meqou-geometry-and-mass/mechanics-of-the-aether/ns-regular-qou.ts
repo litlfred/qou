@@ -21,6 +21,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: ["def:q-navier-stokes"],
+  cites: ["tao2016"],
   tags: [
     "definition",
     "navier-stokes",

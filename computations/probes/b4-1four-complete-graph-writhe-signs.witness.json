@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:20:42.524404+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2027-01-01T13:13:13.220874+00:00",
+  "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "assertions": [
     {
       "name": "pp_sign_positive_from_convention",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 11,
   "computation": "b4-1four-complete-graph-writhe-signs",
   "scriptFile": "b4_1four_complete_graph_writhe_signs.py",
-  "scriptHash": "cfc9ebf27b35",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptHash": "44b44ca4f6b3",
+  "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "cd464d12ce2f",
+          "ts": "b83629be79ab",
+          "lean": "caf8bde021bf",
+          "lean_statement": "eadf2d2400a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave5-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): sweedler-noncommutative-jet.md matches QOU.LiftingDescent.Sweedler.sweedler_jet_every_item (SweedlerJetIso.lean:281-300) over arbitrary CommRing k: OmegaU k = ker lmul', bimodule action (a ⊗ b)*w, dg = 1 ⊗ g - g ⊗ 1, dg·g = -(g·dg), and unique k-algebra isomorphism Sweedler k ≃ₐ[k] TrivSqZeroExt (KZ2 k) (OmegaU k) sending G ↦ (g,0) and X ↦ (0,dg); -proof.md matches jetMap_injective and jetMap_surjective (0 sorry)."
       }
     ]
   }

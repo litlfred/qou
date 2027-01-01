@@ -71,6 +71,21 @@
         "severity": "minor",
         "evidence": "Three dashes, one of them UNSPACED and inconsistent with the rest of the file: 'This domain is categorical and discrete-devoid of $\\pi$, $\\zeta(3)$, or real-analytic transcendentals.' (em-dash with no surrounding spaces, appending a gloss where a colon belongs). The other two are a genuine paired parenthetical ('QOU observables - masses, binding energies, the fine-structure constant - are real numbers') and a substantive correction.",
         "notes": "fix applied: 'categorical and discrete-devoid of' -> 'categorical and discrete: devoid of'. Content unchanged; the colon carries the gloss and the typography now matches the rest of the block."
+      },
+      {
+        "field_hash": {
+          "md": "c4e8927e9824",
+          "ts": "63cfa0f6e41c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of archimedean-functor-uniqueness-context.md: unspaced em-dash ('categorical and discrete-devoid of') replaced by a colon; only one paired parenthetical dash remains.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-triples": [
@@ -176,6 +191,21 @@
         "severity": "minor",
         "evidence": "'On the pre-archimedean side it has a completely rigorous motivic / algebraic representation' - 'completely' modifies 'rigorous', which is not a scalar property.",
         "notes": "fix applied: 'a completely rigorous motivic / algebraic representation' -> 'a rigorous motivic / algebraic representation'. Other strong quantifiers were weighed and KEPT because each is a load-bearing claim: 'Transcendental numbers enter the framework exclusively at the boundary of observation' and 'The observable particle spectrum consists entirely of knots that embed within this genus-4 handlebody' are the block's assertions, not emphasis."
+      },
+      {
+        "field_hash": {
+          "md": "c4e8927e9824",
+          "ts": "63cfa0f6e41c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of archimedean-functor-uniqueness-context.md: 'completely rigorous' reduced to 'rigorous'.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [

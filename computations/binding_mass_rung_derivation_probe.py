@@ -88,9 +88,9 @@ def main() -> int:
         ratio = frac / hbar2
         if name == "56Fe":
             frac_fe = ratio
-        print(f"  {name:<6}{A:>4}{float(BpA):>12.4f}{float(frac):>12.6f}{float(ratio):>10.4f}")
+        print(f"  {name:<6}{A:>4}{mp.nstr(BpA, 6):>12}{mp.nstr(frac, 6):>12}{mp.nstr(ratio, 5):>10}")
     print(f"  ⇒ the fraction RISES toward ℏ_q² with A (light nuclei under-saturated);")
-    print(f"    at ⁵⁶Fe it is {float(frac_fe):.3f}·ℏ_q² — the framework's ℏ_q²≈{float(hbar2)*100:.3f}%")
+    print(f"    at ⁵⁶Fe it is {mp.nstr(frac_fe, 4)}·ℏ_q² — the framework's ℏ_q²≈{mp.nstr(hbar2 * 100, 4)}%")
     print(f"    sits at the empirical saturated binding fraction (~0.9%/nucleon).")
 
     print("\n### Verdict (formalize-first):")

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:bsd-bring-h1-and-kummer-torsion-wall",
   title: "Division-free commutative-ring rank-zero collapse and Kummer torsion blindness to free Mordell--Weil rank",
   lean: {
-    ref: "qou:BraidKnotOctonion.KummerObstruction.not_detects_kummer",
+    ref: "qou:QOU.KummerObstruction.not_detects_kummer",
     validation: "leanok",
   },
   authorNotes: [

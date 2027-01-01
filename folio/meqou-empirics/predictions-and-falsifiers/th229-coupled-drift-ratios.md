@@ -3,7 +3,7 @@ $$\frac{\delta\omega_{\mathrm{Th}}}{\omega_{\mathrm{Th}}} = K_\alpha\,\frac{\del
 
 ### Exact Zero-Fit Coupled Drift Ratios Under Local $q(x)$
 
-In this framework every dimensionless coupling and mass ratio is an algebraic function of the single substrate parameter $q(x)$. Any hypothetical local variation $\delta q / q$ therefore drives all fundamental constants along a single locked trajectory with logarithmic sensitivities $\kappa_{\mathcal{O}} = \mathrm{d}\ln\mathcal{O}/\mathrm{d}\ln q\big|_{q_0}$:
+In this framework every dimensionless coupling and mass ratio is an algebraic function of the single aether parameter $q(x)$. Any hypothetical local variation $\delta q / q$ therefore drives all fundamental constants along a single locked trajectory with logarithmic sensitivities $\kappa_{\mathcal{O}} = \mathrm{d}\ln\mathcal{O}/\mathrm{d}\ln q\big|_{q_0}$:
 
 | Fundamental Ratio $\mathcal{O}(q)$ | Logarithmic Sensitivity $\kappa_{\mathcal{O}}$ at $q_0$ | Locked Ratio $R_{\mathcal{O}/\alpha} = (\delta\mathcal{O}/\mathcal{O})/(\delta\alpha/\alpha)$ | Sign Lock |
 |---|---|---|---|

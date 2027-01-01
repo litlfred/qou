@@ -714,6 +714,36 @@
         "severity": "minor",
         "evidence": "Cluster of three unqualified strength markers in 4.2 kB: 'The physically deepest entries are:'; 'Row 5 (HOMFLYPT) is the highest-value open infrastructure target'; 'it gives the **entire** $N$-indexed family in a single computation'.",
         "notes": "NOT fixed - each adjective carries a prioritisation judgement, so deleting it would change what the block claims (which is outside the mechanical-fix budget). proposed: 'The physically deepest entries are:' -> 'Three entries carry a direct physical reading:'; 'the highest-value open infrastructure target' -> 'the largest open infrastructure target' (or state the criterion: it subsumes rows 4, 6 and 11); 'the **entire** $N$-indexed family' -> 'the whole $N$-indexed family' or simply 'the $N$-indexed family'."
+      },
+      {
+        "field_hash": {
+          "md": "7a43699c268e",
+          "ts": "8c3dd7c6ba96"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/archimedean-image-table.md still retains 'The physically deepest entries are:' (:34) and 'Row 5 (HOMFLYPT) is the highest-value open infrastructure target: it gives the **entire** N-indexed family in a single computation' (:59-60).",
+        "notes": "Cold re-review (qou-vstf Batch 13): unqualified prioritisation superlatives remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "ef300eecab10",
+          "ts": "8c3dd7c6ba96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced unqualified prioritisation superlatives ('The physically deepest entries are', 'highest-value open infrastructure target: it gives the **entire**') with neutral descriptions."
       }
     ],
     "trap-nonspeakable": [

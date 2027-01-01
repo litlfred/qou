@@ -84,6 +84,36 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (52cf402ab5bf) is unchanged since prior pass (agent:rt3-rank2-review-2026-12-29, md=d1d11887cf0e), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "12b99687ede2",
+          "ts": "54763b9e28b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:01:00.000Z",
+        "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "77d252fdc4ff",
+          "ts": "54763b9e28b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-phase2-vol012-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:22:00.000Z",
+        "reviewed_tree": "f6bac69c97a1e35f44e7e7caec1e22b3aa262c65",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired N-table reference cleanup: Replaced retired N39 anchor reference with plain prose 'superseded odd-winding torus-knot ladder'; mathematical statement, .ts, and .lean are unchanged from origin/main."
       }
     ]
   }

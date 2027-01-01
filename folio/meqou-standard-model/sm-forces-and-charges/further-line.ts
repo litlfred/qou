@@ -1,7 +1,7 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
-  lean: { ref: "qou:MathlibExt.StrandsJoined.further_line", validation: "leanok" },
+  lean: { ref: "qou:MathlibExt.StrandsJoined.further_line_complete", validation: "leanok" },
   proofs: ["prf:further-line"],
   uses: ["def:standard-model", "prop:sm-anomalies"],
   label: "prop:further-line",

@@ -281,7 +281,14 @@ open QOU.SchurWeyl
 theorem conventionD_support_iff (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → (q ^ 2 : K) ^ k ≠ 1) (μ : YoungDiagram) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) μ ≠ 0 ↔ μ.colLen 0 ≤ 2 := by
-  rw [Ne, ocneanuWeight_conventionD_eq_zero_iff q hq hq21 hgen μ]
+  have hiff := ocneanuWeight_conventionD_eq_zero_iff q hq.isUnit hq21.isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hgen k hk)
+    (fun i hi => (sub_ne_zero.mpr (by
+      intro hc
+      have h1 : (q ^ 2 : K) ^ (i : ℤ) = 1 := by rw [zpow_natCast]; exact hc.symm
+      exact hgen i (by exact_mod_cast hi.ne') h1)).isUnit) μ
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hiff
+  rw [Ne, hiff]
   omega
 
 /-- **Term 4 at convention D, every `n`.** For any finite family `P` of Young diagrams

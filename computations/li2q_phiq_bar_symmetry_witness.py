@@ -251,7 +251,7 @@ def _main() -> int:
                                    else mp.mpf(r["claim_sum_log_phi_sum_to_zero"]))
                           for r in rows),
         expected=0.0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         unit="absolute",
         source=(
             "Algebraic identity log Φ_{q⁻¹}(z) = -log Φ_q(z) for "
@@ -263,7 +263,7 @@ def _main() -> int:
         "CORRECT identity: Li_2^q(z) = (h/2)(log Φ_{q⁻¹} - log Φ_q) holds",
         computed=max_rel_diff_correct,
         expected=0.0,
-        tolerance=1e-4,  # series truncation at 60 dps
+        tolerance="0.0001",  # series truncation at 60 dps
         unit="relative",
         source=(
             "Bar-anti-symmetrization with (h/2) factor recovers "

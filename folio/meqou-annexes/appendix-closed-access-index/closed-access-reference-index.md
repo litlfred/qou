@@ -21,11 +21,13 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Advances in Quantum Computation and Quantum Cellular... | Peña (2022), *QGoL: A Quantum Game of Life* | None recorded |
 | Springer Nature | Algebras and Representation Theory | Berger & Marconnet (2006), *Koszul and Gorenstein properties for homogeneous algebras* | arXiv:math/0310070 |
 | Springer Nature | Algebras and Representation Theory | Majid (2017), *Hodge Star as Braided Fourier Transform* | arXiv:1511.00190 |
+| Springer Nature | Algebras and Representation Theory | Crampé & Poulain d'Andecy (2023), *Fused braids and centralisers of tensor representations of U\_q(gl\_N)* | arXiv:2001.11372 |
 | Springer Nature | Annales Henri Poincaré | Gaiotto et al. (2013), *Spectral networks* | arXiv:1204.4824v2 |
 | Springer Nature | Annales Henri Poincaré | Kashaev et al. (2016), *A TQFT of Turaev--Viro Type on Shaped Triangulations* | None recorded |
 | Springer Nature | Annales Henri Poincaré | Baseilhac et al. (2019), *The Heun--Askey--Wilson Algebra and the Heun Operator of Askey--Wilson Type* | None recorded |
 | Springer Nature | Annals of Combinatorics | Féray (2010), *Stanley's formula for characters of the symmetric group* | None recorded |
 | Springer Nature | Annals of Global Analysis and Geometry | Butruille (2005), *Classification des variétés approximativement kähleriennes homogènes* | arXiv:math/0401152v2 |
+| Springer Nature | Annals of Global Analysis and Geometry | Cap & Gover (2010), *A holonomy characterisation of Fefferman spaces* | arXiv:math/0611939 |
 | Springer Nature | Applied Algebra, Algebraic Algorithms and Error-Corr... | Conti & Traverso (1991), *Buchberger algorithm and integer programming* | None recorded |
 | Springer Nature | Archiv der Mathematik | Härterich (1999), *Murphy bases of generalized Temperley-Lieb algebras* | None recorded |
 | Springer Nature | Archive for History of Exact Sciences | Shen (1988), *Historical development of the Chinese remainder theorem* | None recorded |
@@ -61,12 +63,10 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Communications in Mathematical Physics | Reshetikhin & Turaev (1990), *Ribbon graphs and their invariants derived from quantum groups* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Wenzl (1990), *Quantum groups and subfactors of type B, C, and D* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Bozejko & Speicher (1991), *An example of a generalized Brownian motion* | None recorded |
-| Springer Nature | Communications in Mathematical Physics | Cheng et al. (1991), *Yang-Baxterization of braid group representations* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Feng & Tsygan (1991), *Hochschild and cyclic homology of quantum groups* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Freed & Gompf (1991), *Computer calculation of Witten's 3-manifold invariant* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Levendorskii & Soibelman (1991), *Algebras of functions on compact quantum groups, Schubert cells and quantum tori* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Andersen (1992), *Tensor products of quantized tilting modules* | None recorded |
-| Springer Nature | Communications in Mathematical Physics | Jeffrey (1992), *Chern-Simons-Witten invariants of lens spaces and torus bundles, and the semiclassical approximation* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Brzezinski & Majid (1993), *Quantum group gauge theory on quantum spaces* | arXiv:hep-th/9208007 |
 | Springer Nature | Communications in Mathematical Physics | Nenciu (1993), *Linear adiabatic theory. Exponential estimates* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Schupp et al. (1993), *Bicovariant quantum algebras and quantum Lie algebras* | arXiv:hep-th/9210150 |
@@ -78,14 +78,16 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Communications in Mathematical Physics | Schmüdgen & Schüler (1995), *Classification of bicovariant differential calculi on quantum groups* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Kuperberg (1996), *Spiders for rank 2 Lie algebras* | arXiv:q-alg/9712003v1 |
 | Springer Nature | Communications in Mathematical Physics | Kuperberg (1996), *Spiders for Rank 2 Lie Algebras* | None recorded |
-| Springer Nature | Communications in Mathematical Physics | Chamseddine & Connes (1997), *The spectral action principle* | arXiv:hep-th/9606001 |
+| Springer Nature | Communications in Mathematical Physics | Chamseddine & Connes (1997), *The spectral action principle* | None recorded |
+| Springer Nature | Communications in Mathematical Physics | Di Francesco et al. (1997), *Meanders and the Temperley-Lieb algebra* | arXiv:hep-th/9602025 |
+| Springer Nature | Communications in Mathematical Physics | Heckenberger & Schmüdgen (1997), *Levi-Civita connections on the quantum groups SL\_q(N), O\_q(N) and Sp\_q(N)* | arXiv:q-alg/9512001 |
 | Springer Nature | Communications in Mathematical Physics | Rozansky (1997), *Higher order terms in the Melvin-Morton expansion of the colored Jones polynomial* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Du et al. (1998), *Quantum Weyl Reciprocity and Tilting Modules* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Fröhlich et al. (1998), *Supersymmetric quantum theory and differential geometry* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Hajac & Majid (1999), *Projective module description of the q-monopole* | arXiv:math/9803003 |
 | Springer Nature | Communications in Mathematical Physics | Lawrence & Rozansky (1999), *Witten-Reshetikhin-Turaev invariants of Seifert manifolds* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Faddeev et al. (2001), *Strongly coupled quantum discrete Liouville theory I: algebraic approach and duality* | arXiv:hep-th/0006156v1 |
-| Springer Nature | Communications in Mathematical Physics | Ponsot & Teschner (2001), *Clebsch-Gordan and Racah-Wigner coefficients for a continuous series of representations of U\_q(mathrm(sl)(...* | arXiv:math/0007097 |
+| Springer Nature | Communications in Mathematical Physics | Ponsot & Teschner (2001), *Clebsch-Gordan and Racah-Wigner coefficients for a continuous series of representations of U\_q(mathrm(sl)(...* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Bovier et al. (2002), *Metastability and low lying spectra in reversible Markov chains* | arXiv:math/0007160v1 |
 | Springer Nature | Communications in Mathematical Physics | Freedman et al. (2002), *A modular functor which is universal for quantum computation* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Freedman et al. (2002), *The two-eigenvalue problem and density of Jones representation of braid groups* | None recorded |
@@ -94,6 +96,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Communications in Mathematical Physics | Gukov (2005), *Three-Dimensional Quantum Gravity, Chern-Simons Theory, and the A-Polynomial* | arXiv:hep-th/0306165v1 |
 | Springer Nature | Communications in Mathematical Physics | Majid (2005), *Noncommutative Riemannian and spin geometry of the standard q-sphere* | arXiv:math/0307351 |
 | Springer Nature | Communications in Mathematical Physics | Volkov (2005), *Noncommutative Hypergeometry* | arXiv:math/0312084v1 |
+| Springer Nature | Communications in Mathematical Physics | Bichon et al. (2006), *Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups* | arXiv:math/0502018v2 |
 | Springer Nature | Communications in Mathematical Physics | Goswami (2009), *Quantum group of isometries in classical and noncommutative geometry* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Isaev & Pyatov (2009), *Spectral extension of the quantum group cotangent bundle* | arXiv:0812.2225 |
 | Springer Nature | Communications in Mathematical Physics | Komendarczyk (2009), *The Third Order Helicity of Magnetic Fields via Link Maps* | arXiv:0808.1533v3 |
@@ -105,6 +108,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Communications in Mathematical Physics | Harlow & Ooguri (2021), *Symmetries in Quantum Field Theory and Quantum Gravity* | None recorded |
 | Springer Nature | Communications in Mathematical Physics | Carpi et al. (2023), *Haploid algebras in C*-tensor categories and the Schellekens list* | arXiv:2211.12790 |
 | Springer Nature | Communications in Mathematical Physics | Garoufalidis et al. (2025), *Resurgence of Chern-Simons theory at the trivial flat connection* | arXiv:2111.04763 |
+| Springer Nature | Discrete & Computational Geometry | Hales et al. (2010), *A revision of the proof of the Kepler conjecture* | arXiv:0902.0350v1 |
 | Springer Nature | Discrete & Computational Geometry | Oppenheim (2018), *Local Spectral Expansion Approach to High Dimensional Expanders Part I: Descent of Spectral Gaps* | None recorded |
 | Springer Nature | Doklady Akademii Nauk SSSR | Obukhov (1941), *On the distribution of energy in the spectrum of turbulent flow* | None recorded |
 | Springer Nature | Doklady Akademii Nauk SSSR | Kantorovich (1942), *On the translocation of masses* | None recorded |
@@ -123,6 +127,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Frontiers in Number Theory, Physics, and Geometry II | Zagier (2007), *The Dilogarithm Function* | None recorded |
 | Springer Nature | Functional Analysis and Its Applications | Vershik & Kerov (1981), *Asymptotic theory of characters of the symmetric group* | None recorded |
 | Springer Nature | Functional Analysis and Its Applications | Vaksman & Soibelman (1988), *Algebra of functions on the quantum group SU(2)* | None recorded |
+| Springer Nature | Geometriae Dedicata | Inoue & Kabaya (2014), *Quandle homology and complex volume* | arXiv:1012.2923 |
 | Springer Nature | Geometriae Dedicata | Baseilhac & Benedetti (2018), *On the quantum Teichmüller invariants of fibred cusped 3-manifolds* | arXiv:1704.05667 |
 | Springer Nature | Groupes de monodromie en géométrie algébrique. I (SG... | Grothendieck (1972), *Modèles de Néron et monodromie* | None recorded |
 | Springer Nature | Il Nuovo Cimento | Gell-Mann (1956), *The interpretation of the new particles as displaced charge multiplets* | None recorded |
@@ -163,6 +168,8 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Inventiones Mathematicae | Habiro (2008), *A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres* | arXiv:math/0605314 |
 | Springer Nature | Inventiones Mathematicae | Brundan & Kleshchev (2009), *Blocks of cyclotomic Hecke algebras and Khovanov--Lauda algebras* | None recorded |
 | Springer Nature | Inventiones mathematicae | Bonahon & Wong (2016), *Representations of the Kauffman bracket skein algebra I: invariants and miraculous cancellations* | None recorded |
+| Springer Nature | Inventiones Mathematicae | Boutillier et al. (2017), *The Z-invariant massive Laplacian on isoradial graphs* | arXiv:1504.00792v2 |
+| Springer Nature | Inventiones Mathematicae | Bridgeland (2019), *Riemann-Hilbert problems from Donaldson-Thomas theory* | arXiv:1611.03697v5 |
 | Springer Nature | Israel Journal of Mathematics | Ulbrich (1990), *On Hopf algebras and rigid monoidal categories* | None recorded |
 | Springer Nature | Journal of Algebraic Combinatorics | Fomin (1994), *Duality of graded graphs* | None recorded |
 | Springer Nature | Journal of Automated Reasoning | Roux (2016), *Formal proofs of rounding error bounds --- with application to an automatic positive definiteness check* | None recorded |
@@ -176,9 +183,11 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Journal of High Energy Physics | Degrassi et al. (2012), *Higgs mass and vacuum stability in the Standard Model at NNLO* | None recorded |
 | Springer Nature | Journal of High Energy Physics | Elias-Miró et al. (2012), *Stabilization of the electroweak vacuum by a scalar threshold effect* | arXiv:1203.0237 |
 | Springer Nature | Journal of High Energy Physics | Buttazzo et al. (2013), *Investigating the near-criticality of the Higgs boson* | arXiv:1307.3536 |
+| Springer Nature | Journal of High Energy Physics | Harlow & Hayden (2013), *Quantum Computation vs. Firewalls* | arXiv:1301.4504v4 |
 | Springer Nature | Journal of Mathematical Sciences | Orlov (1997), *Equivalences of derived categories and K3 surfaces* | arXiv:alg-geom/9606006 |
 | Springer Nature | Journal of Mathematical Sciences | Kashaev & Tirkkonen (2003), *A proof of the volume conjecture on torus knots* | None recorded |
 | Springer Nature | Journal of Mathematical Sciences | Vershik & Okounkov (2005), *A new approach to the representation theory of the symmetric groups. II* | arXiv:math/0503040v3 |
+| Springer Nature | Journal of Mathematical Sciences | Litvinov (2007), *Maslov dequantization, idempotent and tropical mathematics: a brief introduction* | arXiv:math/0507014 |
 | Springer Nature | Journal of Soviet Mathematics | Kerov (1993), *Generalized Robinson-Schensted-Knuth correspondence* | None recorded |
 | Springer Nature | Journal of Statistical Physics | Lieb & Narnhofer (1975), *The Thermodynamic Limit for Jellium* | None recorded |
 | Springer Nature | Journal of Statistical Physics | Jansen & Kolesnikov (2022), *Cluster Expansions: Necessary and Sufficient Convergence Conditions* | None recorded |
@@ -195,6 +204,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Letters in Mathematical Physics | Kontsevich (2003), *Deformation quantization of Poisson manifolds* | arXiv:q-alg/9709040v1 |
 | Springer Nature | Letters in Mathematical Physics | Krähmer (2004), *Dirac operators on quantum flag manifolds* | arXiv:math/0305071 |
 | Springer Nature | Letters in Mathematical Physics | Isaev & Ogievetsky (2008), *On the idempotents of Hecke algebras* | arXiv:0804.4214v1 |
+| Springer Nature | Letters in Mathematical Physics | Teschner & Vartanov (2014), *6j symbols for the modular double, quantum hyperbolic geometry, and supersymmetric gauge theories* | arXiv:1202.4698v3 |
 | Springer Nature | Letters in Mathematical Physics | Itoh (2015), *A q-analogue of derivations on the tensor algebra and the q-Schur-Weyl duality* | arXiv:1411.4125 |
 | Springer Nature | Matematicheskie Zametki | Matveev (1982), *Distributive groupoids in knot theory* | None recorded |
 | Springer Nature | Mathematical Methods of Operations Research | Bartl (2012), *A very short algebraic proof of the Farkas Lemma* | None recorded |
@@ -283,7 +293,6 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Monograph / Book | Blair (2010), *Riemannian Geometry of Contact and Symplectic Manifolds* | None recorded |
 | Springer Nature | Monograph / Book | Koekoek et al. (2010), *Hypergeometric Orthogonal Polynomials and Their q-Analogues* | None recorded |
 | Springer Nature | Monograph / Book | Arakawa et al. (2014), *Bernoulli Numbers and Zeta Functions* | None recorded |
-| Springer Nature | Monograph / Book | Beck & Robins (2015), *Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra* | None recorded |
 | Springer Nature | Monograph / Book | 't Hooft (2016), *The Cellular Automaton Interpretation of Quantum Mechanics* | arXiv:1405.1548 |
 | Springer Nature | Monograph / Book | Finster (2016), *The Continuum Limit of Causal Fermion Systems* | None recorded |
 | Springer Nature | Monograph / Book | Ratcliffe (2019), *Foundations of Hyperbolic Manifolds* | None recorded |
@@ -296,6 +305,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Nature | Lloyd (2000), *Ultimate Physical Limits to Computation* | arXiv:quant-ph/9908043 |
 | Springer Nature | Nature | Abdo et al. (2009), *A limit on the variation of the speed of light arising from quantum gravity effects* | None recorded |
 | Springer Nature | Nature | Pawlowski et al. (2009), *Information Causality as a Physical Principle* | None recorded |
+| Springer Nature | Nature | Morel et al. (2020), *Determination of the fine-structure constant with an accuracy of 81 parts per trillion* | None recorded |
 | Springer Nature | Nature | Zhang et al. (2024), *Frequency ratio of the 229mTh nuclear isomeric transition and the 87Sr atomic clock* | None recorded |
 | Springer Nature | Nature | Guo et al. (2025), *Many-body interference in kagome crystals* | None recorded |
 | Springer Nature | Nature Materials | Gu et al. (2026), *Non-monotonic magnetic friction from collective rotor dynamics* | None recorded |
@@ -305,10 +315,12 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Numerische Mathematik | Benders (1962), *Partitioning procedures for solving mixed-variables programming problems* | None recorded |
 | Springer Nature | Orthogonal Polynomials: Theory and Practice | Koornwinder (1990), *Orthogonal polynomials in connection with quantum groups* | None recorded |
 | Springer Nature | Probability Theory and Related Fields | Féray & Méliot (2012), *Asymptotics of q-Plancherel measures* | arXiv:1001.2180v2 |
+| Springer Nature | Probability Theory and Related Fields | Dolega & Sniady (2019), *Gaussian fluctuations of Jack-deformed random Young diagrams* | arXiv:1704.02352v2 |
 | Springer Nature | Proceedings of the Indian Academy of Sciences, Secti... | Pancharatnam (1956), *Generalized theory of interference, and its applications: Part I. Coherent pencils* | None recorded |
 | Springer Nature | Proceedings of the Steklov Institute of Mathematics | Suslin (1991), *K\_3 of a field, and the Bloch group* | None recorded |
 | Springer Nature | Publications Mathématiques de l'IHÉS | Grothendieck (1966), *On the de Rham cohomology of algebraic varieties* | None recorded |
 | Springer Nature | Publications Mathématiques de l'IHÉS | Grothendieck (1967), *Éléments de géométrie algébrique : IV. Étude locale des schémas et des morphismes de schémas, Quatrième partie* | None recorded |
+| Springer Nature | Publications mathématiques de l'IHÉS | Mostow (1968), *Quasi-conformal mappings in n-space and the rigidity of hyperbolic space forms* | None recorded |
 | Springer Nature | Publications Mathématiques de l'IHÉS | Deligne & Mumford (1969), *The irreducibility of the space of curves of given genus* | None recorded |
 | Springer Nature | Publications Mathématiques de l'IHÉS | Raynaud (1970), *Spécialisation du foncteur de Picard* | None recorded |
 | Springer Nature | Publications Mathématiques de l'IHÉS | Deligne (1971), *Théorie de Hodge : II* | None recorded |
@@ -320,6 +332,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Research in the Mathematical Sciences | Garoufalidis et al. (2023), *Peacock Patterns and Resurgence in Complex Chern--Simons Theory* | arXiv:2012.00062v3 |
 | Springer Nature | Selecta Mathematica | Manin & Marcolli (2002), *Continued fractions, modular symbols, and noncommutative geometry* | None recorded |
 | Springer Nature | Selecta Mathematica | Morrison et al. (2017), *Categories generated by a trivalent vertex* | arXiv:1501.06869 |
+| Springer Nature | Selecta Mathematica (N.S.) | Taylor & Woodward (2005), *6j symbols for U\_q(mathfrak(sl)\_2) and non-Euclidean tetrahedra* | arXiv:math/0305113 |
 | Springer Nature | Selecta Mathematica (New Series) | Kashiwara et al. (1995), *Decomposition of q-deformed Fock spaces* | arXiv:q-alg/9508006 |
 | Springer Nature | Selecta Mathematica (New Series) | Drinfeld et al. (2010), *On braided fusion categories I* | arXiv:0906.0620 |
 | Springer Nature | Selecta Mathematica, New Series | Okounkov & Vershik (1996), *A new approach to representation theory of symmetric groups* | arXiv:math/0503040v3 |
@@ -333,6 +346,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | The European Physical Journal C | Albright & Rodejohann (2009), *Comparing trimaximal mixing and its variants with deviations from tri-bimaximal mixing* | None recorded |
 | Springer Nature | The Grothendieck Festschrift | Deligne (1990), *Catégories tannakiennes* | None recorded |
 | Springer Nature | The Grothendieck Festschrift, Vol. I | Artin et al. (1990), *Some algebras associated to automorphisms of elliptic curves* | None recorded |
+| Springer Nature | The Ramanujan Journal | Garoufalidis (2016), *The 3D index of an ideal triangulation and angle structures* | arXiv:1208.1663v2 |
 | Springer Nature | Theoretical and Mathematical Physics | Zhedanov (1991), *'Hidden symmetry' of Askey-Wilson polynomials* | None recorded |
 | Springer Nature | Theoretical and Mathematical Physics | Fock & Chekhov (1999), *A quantum Teichmüller space* | arXiv:math/9908165 |
 | Springer Nature | Theory and Applications of Special Functions | Stokman (2005), *Askey-Wilson functions and quantum groups* | arXiv:math/0301330 |
@@ -353,6 +367,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Springer Nature | Zeitschrift für Physik C Particles and Fields | Gray et al. (1990), *Three-loop relation of quark MS-bar and pole masses* | None recorded |
 | Elsevier | Actes du Congrès International des Mathématiciens (N... | Brieskorn (1971), *Singular elements of semi-simple algebraic groups* | None recorded |
 | Elsevier | Advances in Applied Mathematics | Rivin (2003), *Combinatorial optimization in geometry* | arXiv:math/9907032v1 |
+| Elsevier | Advances in Applied Mathematics | Gurevich & Saponov (2013), *Braided algebras and their applications to noncommutative geometry* | arXiv:1211.5506 |
 | Elsevier | Advances in Mathematics | Bergman (1978), *The diamond lemma for ring theory* | None recorded |
 | Elsevier | Advances in Mathematics | Culler (1986), *Lifting representations to covering groups* | None recorded |
 | Elsevier | Advances in Mathematics | Joyal & Street (1991), *The geometry of tensor calculus, I* | None recorded |
@@ -362,7 +377,9 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Advances in Mathematics | Biane (1998), *Representations of symmetric groups and free probability* | None recorded |
 | Elsevier | Advances in Mathematics | Van Daele (1998), *An algebraic framework for group duality* | None recorded |
 | Elsevier | Advances in Mathematics | Barrett & Westbury (1999), *Spherical categories* | arXiv:hep-th/9310164v2 |
+| Elsevier | Advances in Mathematics | Müger (2000), *Galois theory for braided tensor categories and the modular closure* | arXiv:math/9812040 |
 | Elsevier | Advances in Mathematics | Bressler et al. (2002), *Riemann--Roch theorems via deformation quantization. I* | arXiv:math/9904121 |
+| Elsevier | Advances in Mathematics | Kirillov & Ostrik (2002), *On a q-analogue of the McKay correspondence and the ADE classification of widehat(mathfrak(sl))\_2 conforma...* | arXiv:math/0101219 |
 | Elsevier | Advances in Mathematics | Bressler et al. (2007), *Deformation quantization of gerbes* | None recorded |
 | Elsevier | Advances in Mathematics | Murakami (2007), *A version of the volume conjecture* | arXiv:math/0603217v3 |
 | Elsevier | Advances in Mathematics | Thiem & Vinroot (2007), *On the characteristic map of finite unitary groups* | None recorded |
@@ -372,6 +389,10 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Advances in Mathematics | Gaiotto et al. (2013), *Wall-crossing, Hitchin systems, and the WKB approximation* | arXiv:0907.3987 |
 | Elsevier | Advances in Mathematics | Horak & Jost (2013), *Spectra of combinatorial Laplace operators on simplicial complexes* | None recorded |
 | Elsevier | Advances in Mathematics | Creutzig & Milas (2014), *False theta functions and the Verlinde formula* | None recorded |
+| Elsevier | Advances in Mathematics | Kolb (2014), *Quantum symmetric Kac-Moody pairs* | arXiv:1207.6036 |
+| Elsevier | Advances in Mathematics | Yekutieli (2015), *Twisted Deformation Quantization of Algebraic Varieties* | arXiv:0905.0488v5 |
+| Elsevier | Advances in Mathematics | Enciso et al. (2017), *Vortex reconnection in the three dimensional Navier--Stokes equations* | arXiv:1606.06176 |
+| Elsevier | Advances in Mathematics | Billey et al. (2020), *Tableau posets and the fake degrees of coinvariant algebras* | arXiv:1809.07386 |
 | Elsevier | Advances in Nuclear Physics | Serot & Walecka (1986), *The relativistic nuclear many-body problem* | None recorded |
 | Elsevier | Algebraic Analysis | Faddeev et al. (1988), *Quantization of Lie Groups and Lie Algebras* | None recorded |
 | Elsevier | Algebraic Number Theory | Tate (1967), *Fourier Analysis in Number Fields and Hecke's Zeta-Functions* | None recorded |
@@ -395,16 +416,21 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Comptes Rendus de l'Académie des Sciences, Paris | Lichnerowicz (1963), *Spineurs harmoniques* | None recorded |
 | Elsevier | Comptes Rendus de l'Académie des Sciences, Paris | Matsumoto (1964), *Générateurs et relations des groupes de Weyl généralisés* | None recorded |
 | Elsevier | Comptes Rendus hebdomadaires des séances de l'Académ... | Moreau (1961), *Constantes d'un îlot tourbillonnaire en fluide parfait barotrope* | None recorded |
+| Elsevier | Comptes Rendus Mathématique | Zhao (2008), *Multiple polylogarithm values at roots of unity* | arXiv:0810.1064v1 |
 | Elsevier | Comptes Rendus Mathématique | Bugeaud (2011), *Classification analytique et théorie de Galois locales des modules aux q-différences à pentes non entières* | None recorded |
 | Elsevier | Comptes Rendus Mathématiques de l'Académie des Scien... | Wenzl (1987), *On sequences of projections* | None recorded |
+| Elsevier | Computer Physics Communications | Poncé et al. (2016), *EPW: Electron-phonon coupling, transport and superconducting properties using maximally localized Wannier f...* | arXiv:1604.03525 |
 | Elsevier | Contributions to Analysis | Mumford (1974), *Prym Varieties I* | None recorded |
 | Elsevier | Differential Geometry and its Applications | Nurowski & Trautman (2002), *Robinson manifolds as the Lorentzian analogs of Hermite manifolds* | None recorded |
-| Elsevier | Differential Geometry and its Applications | Nicolaescu (2005), *Geometric connections and geometric Dirac operators on contact manifolds* | arXiv:math/0101155 |
+| Elsevier | Differential Geometry and its Applications | Nicolaescu (2005), *Geometric connections and geometric Dirac operators on contact manifolds* | None recorded |
 | Elsevier | Differential Geometry and its Applications | Petit (2005), *Spin-structures and Dirac operators on contact manifolds* | None recorded |
+| Elsevier | Discrete Mathematics | Sniady (2006), *Asymptotics of characters of symmetric groups, genus expansion and free probability* | arXiv:math/0411647v2 |
 | Elsevier | Dix exposés sur la cohomologie des schémas | Grothendieck (1968), *Crystals and the de Rham cohomology of schemes* | None recorded |
 | Elsevier | Electronic Notes in Theoretical Computer Science | Selinger (2007), *Dagger compact closed categories and completely positive maps* | None recorded |
 | Elsevier | European Journal of Combinatorics | Pachner (1991), *P.L. homeomorphic manifolds are equivalent by elementary shellings* | None recorded |
 | Elsevier | Expositiones Mathematicae | Kegel et al. (2026), *On a volume invariant of 3--manifolds* | arXiv:2402.04839v2 |
+| Elsevier | Historia Mathematica | Selenius (1975), *Rationale of the chakravala process of Jayadeva and Bhaskara II* | None recorded |
+| Elsevier | Historia Mathematica | Singh (1985), *The so-called Fibonacci numbers in ancient and medieval India* | None recorded |
 | Elsevier | Historia Mathematica | Grcar (2011), *How ordinary elimination became Gaussian elimination* | arXiv:0907.2397 |
 | Elsevier | Indagationes Mathematicae (Proceedings) | Koornwinder (1989), *Representations of the twisted SU(2) quantum group and some q-hypergeometric orthogonal polynomials* | None recorded |
 | Elsevier | International Journal of Mass Spectrometry | Ringle et al. (2013), *Penning trap mass spectrometry of rare isotopes produced via projectile fragmentation at the LEBIT facility* | None recorded |
@@ -414,16 +440,24 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Journal of Algebra | Lin (1977), *Semiperfect coalgebras* | None recorded |
 | Elsevier | Journal of Algebra | Murphy (1981), *A new construction of Young's seminormal representation of the symmetric groups* | None recorded |
 | Elsevier | Journal of Algebra | Murphy (1992), *On the representation theory of the symmetric groups and associated Hecke algebras* | None recorded |
+| Elsevier | Journal of Algebra | Ariki et al. (1995), *Schur--Weyl reciprocity for the Hecke algebra of (mathbb(Z)/rmathbb(Z))wr S\_n* | arXiv:hep-th/9310078 |
 | Elsevier | Journal of Algebra | Murphy (1995), *The Representations of Hecke Algebras of Type An* | None recorded |
+| Elsevier | Journal of Algebra | Böhm et al. (1999), *Weak Hopf Algebras I: Integral Theory and C*-structure* | arXiv:math/9805116v3 |
+| Elsevier | Journal of Algebra | Yekutieli & Zhang (1999), *Rings with Auslander Dualizing Complexes* | arXiv:math/9804005v3 |
 | Elsevier | Journal of Algebra | Kang et al. (2002), *Hecke algebras, Specht modules and Gröbner--Shirshov bases* | None recorded |
 | Elsevier | Journal of Algebra | Kimura (2003), *Classification of automorphism groups, up to topological equivalence, of compact Riemann surfaces of genus 4* | None recorded |
+| Elsevier | Journal of Algebra | Bellingeri (2004), *On presentations of surface braid groups* | arXiv:math/0110129 |
 | Elsevier | Journal of Algebra | Wedhorn (2004), *On Tannakian duality over valuation rings* | None recorded |
+| Elsevier | Journal of Algebra | Heckenberger & Kolb (2006), *De Rham complex for quantized irreducible flag manifolds* | arXiv:math/0307402 |
 | Elsevier | Journal of Algebra | Lehrer & Zhang (2006), *Strongly multiplicity free modules for Lie algebras and quantum groups* | None recorded |
 | Elsevier | Journal of Algebra | Birman et al. (2007), *Conjugacy in Garside groups III: periodic braids* | arXiv:math/0609616 |
+| Elsevier | Journal of Algebra | Dubois-Violette (2007), *Multilinear forms and graded algebras* | arXiv:math/0604279 |
 | Elsevier | Journal of Algebra | Hartwig & Terwilliger (2007), *The Tetrahedron algebra, the Onsager algebra, and the mathfrak(sl)\_2 loop algebra* | arXiv:math-ph/0511004 |
 | Elsevier | Journal of Algebra | Brown & Zhang (2008), *Dualising complexes and twisted Hochschild (co)homology for Noetherian Hopf algebras* | arXiv:math/0603732v2 |
 | Elsevier | Journal of Algebra | Solleveld (2013), *Hochschild homology of affine Hecke algebras* | arXiv:1108.5286 |
 | Elsevier | Journal of Algebra | Suárez-Alvarez & Vivas (2015), *Automorphisms and isomorphisms of quantum generalized Weyl algebras* | arXiv:1206.4417 |
+| Elsevier | Journal of Algebra | Bhowmick & Mukhopadhyay (2020), *Covariant connections on bicovariant differential calculus* | arXiv:1912.04689 |
+| Elsevier | Journal of Algebra | Feng et al. (2023), *Reconstructing braided subcategories of SU(N)\_k* | arXiv:2202.00121 |
 | Elsevier | Journal of Combinatorial Theory, Series A | Halverson (1995), *A q-rational Murnaghan-Nakayama rule* | None recorded |
 | Elsevier | Journal of Combinatorial Theory, Series A | Gijswijt et al. (2006), *New upper bounds for nonbinary codes based on the Terwilliger algebra and semidefinite programming* | None recorded |
 | Elsevier | Journal of Combinatorial Theory, Series B | Walsh (1975), *Hypermaps versus bipartite maps* | None recorded |
@@ -436,6 +470,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Journal of Geometry and Physics | Majid (1998), *Classification of bicovariant differential calculi* | arXiv:q-alg/9608016 |
 | Elsevier | Journal of Geometry and Physics | Iochum et al. (2001), *Distances in finite spaces from noncommutative geometry* | arXiv:hep-th/9912217 |
 | Elsevier | Journal of Geometry and Physics | Foth (2002), *Tetraplectic structures, tri-momentum maps, and quaternionic flag manifolds* | arXiv:math/0103042 |
+| Elsevier | Journal of Geometry and Physics | Carey et al. (2009), *Spectral flow invariants and twisted cyclic theory from the Haar state on SU\_q(2)* | arXiv:0802.0317v1 |
 | Elsevier | Journal of Geometry and Physics | Ó Buachalla (2016), *Noncommutative complex structures on quantum homogeneous spaces* | arXiv:1108.2374 |
 | Elsevier | Journal of Mathematical Analysis and Applications | Koelink & Swarttouw (1994), *On the zeros of the Hahn-Exton q-Bessel function and associated q-Lommel polynomials* | arXiv:math/9703215v1 |
 | Elsevier | Journal of Mathematical Analysis and Applications | Christiansen (2003), *The moment problem associated with the Stieltjes--Wigert polynomials* | None recorded |
@@ -446,6 +481,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Journal of Pure and Applied Algebra | Broughton (1991), *Classifying finite group actions on surfaces of low genus* | None recorded |
 | Elsevier | Journal of Pure and Applied Algebra | Lyubashenko (1995), *Modular transformations for tensor categories* | None recorded |
 | Elsevier | Journal of Pure and Applied Algebra | Lafont (2003), *Towards an algebraic theory of Boolean circuits* | None recorded |
+| Elsevier | Journal of Pure and Applied Algebra | Mueger (2003), *From subfactors to categories and topology I. Frobenius algebras in and Morita equivalence of tensor catego...* | arXiv:math/0111204 |
 | Elsevier | Journal of Pure and Applied Algebra | Gatermann & Parrilo (2004), *Symmetry groups, semidefinite programs, and sums of squares* | arXiv:math/0211450 |
 | Elsevier | Journal of Pure and Applied Algebra | Bocklandt et al. (2010), *Superpotentials and higher order derivations* | arXiv:0802.0162 |
 | Elsevier | Journal of Pure and Applied Algebra | Yekutieli (2012), *MC Elements in Pronilpotent DG Lie Algebras* | arXiv:1103.1035v4 |
@@ -467,6 +503,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Monograph / Book | Lewin (1981), *Polylogarithms and Associated Functions* | None recorded |
 | Elsevier | Monograph / Book | Alling (1987), *Foundations of Analysis over Surreal Number Fields* | None recorded |
 | Elsevier | Monograph / Book | Connes (1994), *Noncommutative Geometry* | None recorded |
+| Elsevier | Nonlinear Analysis | Chae (2015), *Remarks on the asymptotically discretely self-similar solutions of the Navier-Stokes and the Euler equations* | arXiv:1306.0305 |
 | Elsevier | Nuclear Physics | Bloch & Horowitz (1958), *Sur la détermination des premiers états d'un système de fermions dans le cas dégénéré* | None recorded |
 | Elsevier | Nuclear Physics | Migdal (1959), *Superfluidity and the moments of inertia of nuclei* | None recorded |
 | Elsevier | Nuclear Physics | Glashow (1961), *Partial-symmetries of weak interactions* | None recorded |
@@ -494,8 +531,11 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Nuclear Physics B | Buras et al. (1978), *Aspects of the grand unification of strong, weak and electromagnetic interactions* | None recorded |
 | Elsevier | Nuclear Physics B | Ellis & Gaillard (1979), *Strong and weak CP violation* | None recorded |
 | Elsevier | Nuclear Physics B | Georgi (1979), *Towards a grand unified theory of flavor* | None recorded |
+| Elsevier | Nuclear Physics B | Veneziano (1979), *U(1) without instantons* | None recorded |
+| Elsevier | Nuclear Physics B | Witten (1979), *Current algebra theorems for the U(1) "Goldstone boson"* | None recorded |
 | Elsevier | Nuclear Physics B | Sikivie et al. (1980), *Isospin breaking in technicolor models* | arXiv:2407.05085v3 |
 | Elsevier | Nuclear Physics B | Sikivie et al. (1980), *Isospin breaking in technicolor models* | None recorded |
+| Elsevier | Nuclear Physics B | Hughes (1981), *More comments on asymptotic freedom* | None recorded |
 | Elsevier | Nuclear Physics B | Dumbrajs et al. (1983), *Compilation of coupling constants and low-energy parameters* | None recorded |
 | Elsevier | Nuclear Physics B | Machacek & Vaughn (1983), *Two-loop renormalization group equations in a general quantum field theory. 1. Wave function renormalization* | None recorded |
 | Elsevier | Nuclear Physics B | Symanzik (1983), *Continuum limit and improved action in lattice theories: (I). Principles and phi4 theory* | None recorded |
@@ -506,6 +546,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Nuclear Physics B | Choi et al. (1993), *Is CP a Gauge Symmetry?* | arXiv:hep-ph/9205202 |
 | Elsevier | Nuclear Physics B | Khriplovich & Vainshtein (1994), *Infinite renormalization of theta-term and Jarlskog invariant for CP-violation* | arXiv:hep-ph/9308334 |
 | Elsevier | Nuclear Physics B | Seiberg & Witten (1994), *Electric-magnetic duality, monopole condensation, and confinement in N=2 supersymmetric Yang-Mills theory* | None recorded |
+| Elsevier | Nuclear Physics B | Seiberg & Witten (1994), *Monopoles, duality and chiral symmetry breaking in N=2 supersymmetric QCD* | arXiv:hep-th/9408099v1 |
 | Elsevier | Nuclear Physics B | Fuchs et al. (1996), *A matrix S for all simple current extensions* | arXiv:hep-th/9601078 |
 | Elsevier | Nuclear Physics B | Chetyrkin et al. (1998), *Decoupling relations to O(alphas3) and their connection to low-energy theorems* | arXiv:hep-ph/9708255 |
 | Elsevier | Nuclear Physics B | Alford et al. (1999), *Color-flavor locking and chiral symmetry breaking in high density QCD* | None recorded |
@@ -517,6 +558,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Nuclear Physics B | Ooguri & Vafa (2007), *On the Geometry of the String Landscape and the Swampland* | None recorded |
 | Elsevier | Nuclear Physics B - Proceedings Supplements | Connes & Lott (1991), *Particle models and noncommutative geometry* | None recorded |
 | Elsevier | Nuclear Physics B - Proceedings Supplements | Wess & Zumino (1991), *Covariant differential calculus on the quantum hyperplane* | None recorded |
+| Elsevier | Nuclear Physics B - Proceedings Supplements | Gavrilik (2001), *Quantum algebras in phenomenological description of particle properties* | arXiv:hep-ph/0103325v4 |
 | Elsevier | Physica | Hugenholtz & Van Hove (1958), *A theorem on the single particle energy in a Fermi gas with interaction* | None recorded |
 | Elsevier | Physica A: Statistical Mechanics and its Applications | Marsh et al. (2006), *Influence of global correlations on central limit theorems and entropic extensivity* | None recorded |
 | Elsevier | Physica D: Nonlinear Phenomena | Margolus & Levitin (1998), *The Maximum Speed of Dynamical Evolution* | arXiv:quant-ph/9710043 |
@@ -528,11 +570,13 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Physics Letters B | Belavin et al. (1975), *Pseudoparticle solutions of the Yang-Mills equations* | None recorded |
 | Elsevier | Physics Letters B | Minkowski (1977), *mu to egamma at a rate of one out of 10**9 muon decays?* | None recorded |
 | Elsevier | Physics Letters B | Georgi & Jarlskog (1979), *A new lepton-quark mass relation in a unified theory* | None recorded |
+| Elsevier | Physics Letters B | Hughes (1980), *Some comments on asymptotic freedom* | None recorded |
 | Elsevier | Physics Letters B | Pendleton & Ross (1981), *Mass and mixing angle predictions from infra-red fixed points* | None recorded |
 | Elsevier | Physics Letters B | Witten (1982), *An SU(2) anomaly* | None recorded |
 | Elsevier | Physics Letters B | Aubert & European Muon Collaboration (1983), *The ratio of the nucleon structure functions F\_2N for iron and deuterium* | None recorded |
 | Elsevier | Physics Letters B | Koide (1983), *A fermion-boson composite model of quarks and leptons* | None recorded |
 | Elsevier | Physics Letters B | Nelson (1984), *Naturally weak CP violation* | None recorded |
+| Elsevier | Physics Letters B | Khriplovich (1986), *Quark electric dipole moment and induced theta term in the Kobayashi-Maskawa model* | None recorded |
 | Elsevier | Physics Letters B | Frampton & Glashow (1987), *Chiral color: an alternative to the standard model* | arXiv:0910.0307 |
 | Elsevier | Physics Letters B | Weinberg (1990), *Nuclear forces from chiral lagrangians* | None recorded |
 | Elsevier | Physics Letters B | Amaldi et al. (1991), *Comparison of grand unified theories with electroweak and strong coupling constants measured at LEP* | None recorded |
@@ -558,6 +602,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Physics Letters B | Platter et al. (2005), *On the correlation between the binding energies of the triton and the alpha-particle* | arXiv:nucl-th/0409040v2 |
 | Elsevier | Physics Letters B | Yako et al. (2005), *Determination of the Gamow--Teller quenching factor from charge exchange reactions on 90Zr* | arXiv:nucl-ex/0411011 |
 | Elsevier | Physics Letters B | Xing & Zhang (2006), *On the Koide-like relations for the running masses of charged leptons, neutrinos and quarks* | arXiv:hep-ph/0602134 |
+| Elsevier | Physics Letters B | Ross & Serna (2008), *Unification and fermion mass structure* | arXiv:0704.1248 |
 | Elsevier | Physics Letters B | Branco et al. (2010), *Nearest-neighbour interaction from an Abelian symmetry and deviations from Hermiticity* | arXiv:1001.5065 |
 | Elsevier | Physics Letters B | Rodejohann & Zhang (2011), *Extension of an empirical charged lepton mass relation to the neutrino sector* | None recorded |
 | Elsevier | Physics Letters B | King (2012), *Tri-bimaximal-Cabibbo Mixing* | None recorded |
@@ -570,9 +615,12 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Physics Reports | Eides et al. (2001), *Theory of light hydrogenlike atoms* | arXiv:hep-ph/0002158 |
 | Elsevier | Physics Reports | Eides et al. (2001), *Theory of light hydrogenlike atoms* | None recorded |
 | Elsevier | Physics Reports | ALEPH, DELPHI, L3, OPAL and SLD Collaborations; LEP Electroweak Working Group; SLD Electroweak and Heavy Flavour Groups (2006), *Precision electroweak measurements on the Z resonance* | None recorded |
+| Elsevier | Physics Reports | Nath & Fileviez Perez (2007), *Proton Stability in Grand Unified Theories, in Strings and in Branes* | arXiv:hep-ph/0601023v3 |
 | Elsevier | Physics Reports | Djouadi (2008), *The anatomy of electro-weak symmetry breaking. I: The Higgs boson in the Standard Model* | arXiv:hep-ph/0503172 |
 | Elsevier | Physics Reports | Blanes et al. (2009), *The Magnus expansion and some of its applications* | arXiv:0810.5488 |
+| Elsevier | Physics Reports | Heinemeyer et al. (2019), *Reduction of Couplings and its application in Particle Physics* | arXiv:1904.00410 |
 | Elsevier | Progress in Particle and Nuclear Physics | Fritzsch & Xing (2000), *Mass and flavor mixing schemes of quarks and leptons* | None recorded |
+| Elsevier | Progress in Particle and Nuclear Physics | Savran et al. (2013), *Experimental studies of the pygmy dipole resonance* | None recorded |
 | Elsevier | Progress in Particle and Nuclear Physics | Deur et al. (2016), *The QCD Running Coupling* | arXiv:1604.08082v5 |
 | Elsevier | Progress in Particle and Nuclear Physics | Garg & Colò (2018), *The compression-mode giant resonances and nuclear incompressibility* | arXiv:1801.03672 |
 | Elsevier | Reports on Mathematical Physics | Jucys (1974), *Symmetric polynomials and the center of the symmetric group ring* | None recorded |
@@ -597,8 +645,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Elsevier | Topology '90 (Columbus, OH, 1990) | Neumann (1992), *Combinatorics of triangulations and the Chern-Simons invariant for hyperbolic 3-manifolds* | None recorded |
 | Elsevier | Topology '90 (Columbus, OH, 1990) | Neumann & Reid (1992), *Arithmetic of hyperbolic manifolds* | None recorded |
 | Elsevier | Topology and Geometry in Dimension Three | Agol (2011), *Ideal triangulations of pseudo-Anosov mapping tori* | arXiv:1008.1606 |
-| American Physical Society (APS) | Journal / Monograph | Nogga et al. (2003), *The three-nucleon bound state using realistic potential models* | arXiv:nucl-th/0202037 |
-| American Physical Society (APS) | Journal / Monograph | Flavour Lattice Averaging Group (FLAG) (2024), *FLAG Review 2024* | arXiv:2411.04268 |
+| Elsevier | Topology and Physics (Contemporary Mathematics) | Dimofte & Gukov (2011), *Quantum field theory and the volume conjecture* | arXiv:1003.4808v2 |
 | American Physical Society (APS) | Physical Review | Slater (1930), *Atomic Shielding Constants* | None recorded |
 | American Physical Society (APS) | Physical Review | Wigner (1934), *On the Interaction of Electrons in Metals* | None recorded |
 | American Physical Society (APS) | Physical Review | Breit & Wigner (1936), *Capture of Slow Neutrons* | None recorded |
@@ -635,6 +682,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review | Bohr et al. (1958), *Possible Analogy between the Excitation Spectra of Nuclei and Those of the Superconducting Metallic State* | None recorded |
 | American Physical Society (APS) | Physical Review | Feynman & Gell-Mann (1958), *Theory of the Fermi interaction* | None recorded |
 | American Physical Society (APS) | Physical Review | Gallagher & Moszkowski (1958), *Coupling of Angular Momenta in Odd-Odd Nuclei* | None recorded |
+| American Physical Society (APS) | Physical Review | Goldberger & Treiman (1958), *Decay of the Pi Meson* | None recorded |
 | American Physical Society (APS) | Physical Review | Goldhaber et al. (1958), *Helicity of neutrinos* | None recorded |
 | American Physical Society (APS) | Physical Review | Sudarshan & Marshak (1958), *Chirality Invariance and the Universal Fermi Interaction* | arXiv:1812.11629 |
 | American Physical Society (APS) | Physical Review | Aharonov & Bohm (1959), *Significance of electromagnetic potentials in the quantum theory* | None recorded |
@@ -648,6 +696,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review | Schrieffer & Wolff (1966), *Relation between the Anderson and Kondo Hamiltonians* | None recorded |
 | American Physical Society (APS) | Physical Review | Sirlin (1967), *General properties of the electromagnetic corrections to the beta decay of a physical nucleon* | None recorded |
 | American Physical Society (APS) | Physical Review | Gell-Mann et al. (1968), *Behavior of Current Divergences under SU(3) x SU(3)* | None recorded |
+| American Physical Society (APS) | Physical Review | Roberts (1968), *Upper- and Lower-Bound Energy Calculations for Atoms and Molecules in the Thomas-Fermi Theory* | None recorded |
 | American Physical Society (APS) | Physical Review | Dashen (1969), *Chiral SU(3) x SU(3) as a Symmetry of the Strong Interactions* | None recorded |
 | American Physical Society (APS) | Physical Review | Mariscotti et al. (1969), *Phenomenological analysis of ground-state bands in even-even nuclei* | None recorded |
 | American Physical Society (APS) | Physical Review A | Schwinger (1981), *Thomas-Fermi model: The second correction* | None recorded |
@@ -655,6 +704,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review A | Fadeev et al. (2020), *Sensitivity of 229Th nuclear clock transition to variation of the fine-structure constant* | None recorded |
 | American Physical Society (APS) | Physical Review B | Wilson (1971), *Renormalization Group and Critical Phenomena. I. Renormalization Group and the Kadanoff Scaling Picture* | None recorded |
 | American Physical Society (APS) | Physical Review B | Büttiker (1986), *Role of quantum coherence in series resistors* | None recorded |
+| American Physical Society (APS) | Physical Review B | Savrasov & Savrasov (1996), *Electron-phonon interactions and related physical properties of metals from linear-response theory* | arXiv:cond-mat/9604124 |
 | American Physical Society (APS) | Physical Review B | Levin & Wen (2005), *String-net condensation: A physical mechanism for topological phases* | arXiv:cond-mat/0404617v2 |
 | American Physical Society (APS) | Physical Review B | Freedman et al. (2012), *Galois Conjugates of Topological Phases* | arXiv:1106.3267 |
 | American Physical Society (APS) | Physical Review C | Davies & Nix (1976), *Calculation of moments, potentials, and energies for an arbitrarily shaped diffuse-surface nuclear density...* | None recorded |
@@ -670,6 +720,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review C | Schiavilla et al. (1998), *Weak capture of protons by protons* | None recorded |
 | American Physical Society (APS) | Physical Review C | Khaustov et al. (2000), *Evidence of Xi hypernuclear production in the 12C(K-,K+)12XiBe reaction* | None recorded |
 | American Physical Society (APS) | Physical Review C | Kaiser (2001), *Isospin breaking in neutron beta-decay and SU(3) violation in semi-leptonic hyperon decays* | arXiv:nucl-th/0105043 |
+| American Physical Society (APS) | Physical Review C | Nogga et al. (2003), *Three-nucleon bound states using realistic potential models* | arXiv:nucl-th/0202037 |
 | American Physical Society (APS) | Physical Review C | Fukuda & others (2004), *Coulomb and nuclear breakup of a halo nucleus 11Be* | arXiv:nucl-ex/0409020 |
 | American Physical Society (APS) | Physical Review C | Youngblood et al. (2004), *Isoscalar E0--E3 strength in 116Sn, 144Sm, 154Sm, and 208Pb* | None recorded |
 | American Physical Society (APS) | Physical Review C | Klähn et al. (2006), *Constraints on the high-density nuclear equation of state from the phenomenology of compact stars and heavy...* | None recorded |
@@ -708,6 +759,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review D | Damour et al. (1993), *Nonsymmetric gravity theories: Inconsistencies and a cure* | arXiv:gr-qc/9207003 |
 | American Physical Society (APS) | Physical Review D | Deshpande et al. (1993), *Implications of LEP results for SO(10) grand unification with two intermediate stages* | arXiv:hep-ph/9211232 |
 | American Physical Society (APS) | Physical Review D | Langacker & Polonsky (1993), *Uncertainties in coupling constant unification* | arXiv:hep-ph/9210235 |
+| American Physical Society (APS) | Physical Review D | Susskind & Thorlacius (1994), *Gedanken experiments involving black holes* | arXiv:hep-th/9308100v1 |
 | American Physical Society (APS) | Physical Review D | Golterman & Peris (2000), *The 7/11 rule: an estimate of m\_rho/f\_pi* | arXiv:hep-ph/9908252 |
 | American Physical Society (APS) | Physical Review D | Ma & Rajasekaran (2001), *Softly broken A\_4 symmetry for nearly degenerate neutrino masses* | None recorded |
 | American Physical Society (APS) | Physical Review D | Mescia & Smith (2007), *Improved estimates of rare K decay matrix-elements from Kl3 decays* | None recorded |
@@ -717,6 +769,8 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review D | Antusch & Maurer (2011), *Large neutrino mixing angle theta\_(13)(mathrm(MNS)) and quark-lepton mass ratios in unified flavour models* | None recorded |
 | American Physical Society (APS) | Physical Review D | Banks & Seiberg (2011), *Symmetries and Strings in Field Theory and Gravity* | None recorded |
 | American Physical Society (APS) | Physical Review D | El-Showk et al. (2012), *Solving the 3D Ising model with the conformal bootstrap* | arXiv:1203.6064 |
+| American Physical Society (APS) | Physical Review D | Antusch et al. (2014), *GUT predictions for quark-lepton Yukawa coupling ratios with messenger masses from non-singlets* | arXiv:1311.0877 |
+| American Physical Society (APS) | Physical Review D | Dupuis & Girelli (2014), *Observables in loop quantum gravity with a cosmological constant* | arXiv:1311.6841 |
 | American Physical Society (APS) | Physical Review D | Aoki et al. (2017), *Improved lattice computation of proton decay matrix elements* | arXiv:1705.01338 |
 | American Physical Society (APS) | Physical Review D | Kucharski et al. (2017), *BPS States, Knots, and Quivers* | arXiv:1707.02991v1 |
 | American Physical Society (APS) | Physical Review D | Basak et al. (2019), *Lattice computation of the electromagnetic contributions to kaon and pion masses* | arXiv:1807.05556 |
@@ -729,9 +783,11 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review D | Yao et al. (2021), *Fermion masses and mixing from the double cover and metaplectic cover of the A5 modular group* | arXiv:2011.03501 |
 | American Physical Society (APS) | Physical Review D | Kazakov & Zheng (2023), *Bootstrap for lattice Yang-Mills theory* | arXiv:2203.11360 |
 | American Physical Society (APS) | Physical Review D | Singh et al. (2023), *Knot-quiver correspondence for double twist knots* | None recorded |
+| American Physical Society (APS) | Physical Review D | Osipov (2024), *Ratios of the light quark masses: Cubic curve versus ellipse* | arXiv:2404.13618 |
+| American Physical Society (APS) | Physical Review D | Flavour Lattice Averaging Group (FLAG) (2026), *FLAG Review 2024* | arXiv:2411.04268 |
 | American Physical Society (APS) | Physical Review E | Garbaczewski et al. (1997), *Burgers' Flows as Markovian Diffusion Processes* | arXiv:cond-mat/9802013v1 |
 | American Physical Society (APS) | Physical Review Letters | Coleman & Glashow (1961), *Electrodynamic Properties of Baryons in the Unitary Symmetry Scheme* | None recorded |
-| American Physical Society (APS) | Physical Review Letters | Cabibbo (1963), *Unitary symmetry and leptonic decays* | None recorded |
+| American Physical Society (APS) | Physical Review Letters | Cabibbo (1963), *Unitary Symmetry and Leptonic Decays* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Ademollo & Gatto (1964), *Nonrenormalization Theorem for the Strangeness-Violating Vector Currents* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Christenson et al. (1964), *Evidence for the 2pi Decay of the K\_20 Meson* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Englert & Brout (1964), *Broken Symmetry and the Mass of Gauge Vector Mesons* | None recorded |
@@ -777,6 +833,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review Letters | Youngblood et al. (1999), *Incompressibility of Nuclear Matter from the Giant Monopole Resonance* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Madison et al. (2000), *Vortex formation in a stirred Bose-Einstein condensate* | arXiv:cond-mat/9912015 |
 | American Physical Society (APS) | Physical Review Letters | Aubert (2001), *Observation of CP Violation in the B0 Meson System* | arXiv:hep-ex/0107013 |
+| American Physical Society (APS) | Physical Review Letters | Dobrescu & Poppitz (2001), *Number of fermion generations derived from anomaly cancellation* | arXiv:hep-ph/0102010 |
 | American Physical Society (APS) | Physical Review Letters | Horowitz & Piekarewicz (2001), *Neutron star structure and the neutron radius of 208Pb* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Takahashi & others (2001), *Observation of a 6\_LambdaLambdaHe double hypernucleus* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Noumi et al. (2002), *Sigma-nucleus potential in A=28* | None recorded |
@@ -798,6 +855,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review Letters | Tamii et al. (2011), *Complete electric dipole response and the neutron skin in 208Pb* | arXiv:1104.5431 |
 | American Physical Society (APS) | Physical Review Letters | Walker-Loud et al. (2012), *Electromagnetic Self-Energy Contribution to M\_p - M\_n and the Isovector Nucleon Magnetic Polarizability* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | El-Showk & Paulos (2013), *Bootstrapping Conformal Field Theories with the Extremal Functional Method* | arXiv:1211.2810 |
+| American Physical Society (APS) | Physical Review Letters | Kedia et al. (2013), *Tying knots in light fields* | arXiv:1302.0342v1 |
 | American Physical Society (APS) | Physical Review Letters | Yue et al. (2013), *Improved determination of the neutron lifetime* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | González-Alonso & Martin Camalich (2014), *Isospin breaking in the nucleon mass and the sensitivity of beta decays to new physics* | arXiv:1309.4434 |
 | American Physical Society (APS) | Physical Review Letters | Cardoso et al. (2016), *Is the gravitational-wave ringdown a probe of the event horizon?* | arXiv:1602.07309 |
@@ -806,6 +864,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review Letters | Czarnecki et al. (2018), *Neutron lifetime and axial coupling connection* | arXiv:1802.01804 |
 | American Physical Society (APS) | Physical Review Letters | Fattoyev et al. (2018), *Neutron skins and neutron stars in the multimessenger era* | arXiv:1711.06615 |
 | American Physical Society (APS) | Physical Review Letters | Heidenreich et al. (2018), *Emergence of Weak Coupling at Large Distance in Quantum Gravity* | None recorded |
+| American Physical Society (APS) | Physical Review Letters | Seng et al. (2018), *Reduced hadronic uncertainty in the determination of V\_(ud)* | arXiv:1807.10197 |
 | American Physical Society (APS) | Physical Review Letters | Seng et al. (2018), *Reduced hadronic uncertainty in the determination of V\_(ud)* | arXiv:1807.10197 |
 | American Physical Society (APS) | Physical Review Letters | Tarasov et al. (2018), *Discovery of 60Ca and Implications for the Stability of 70Ca* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Abel & nEDM Collaboration (2020), *Measurement of the Permanent Electric Dipole Moment of the Neutron* | None recorded |
@@ -818,7 +877,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Physical Review Letters | Cirigliano et al. (2022), *Pion-induced radiative corrections to neutron beta decay* | arXiv:2202.10439 |
 | American Physical Society (APS) | Physical Review Letters | Filzinger et al. (2023), *Improved Limits on the Coupling of Ultralight Bosonic Dark Matter to Photons from Optical Atomic Clock Comp...* | None recorded |
 | American Physical Society (APS) | Physical Review Letters | Tiedau et al. (2024), *Laser Excitation of the Th-229 Nucleus* | None recorded |
-| American Physical Society (APS) | Physical Review Letters | Abe et al. (2025), *Search for Majorana neutrinos with the complete KamLAND-Zen dataset* | None recorded |
+| American Physical Society (APS) | Physical Review Letters | Abe et al. (2025), *Search for Majorana neutrinos with the complete KamLAND-Zen dataset* | arXiv:2406.11438 |
 | American Physical Society (APS) | Reviews of Modern Physics | Bethe & Bacher (1936), *Nuclear Physics A. Stationary States of Nuclei* | None recorded |
 | American Physical Society (APS) | Reviews of Modern Physics | Feynman (1948), *Space-Time Approach to Non-Relativistic Quantum Mechanics* | None recorded |
 | American Physical Society (APS) | Reviews of Modern Physics | Gödel (1949), *An Example of a New Type of Cosmological Solutions of Einstein's Field Equations of Gravitation* | None recorded |
@@ -832,6 +891,8 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Physical Society (APS) | Reviews of Modern Physics | Fetter (2009), *Rotating trapped Bose-Einstein condensates* | arXiv:0801.2952 |
 | American Physical Society (APS) | Reviews of Modern Physics | Heyde et al. (2010), *Magnetic dipole excitations in nuclei: elementary modes of nucleonic motion* | None recorded |
 | American Physical Society (APS) | Reviews of Modern Physics | Gal et al. (2016), *Strangeness in nuclear physics* | arXiv:1605.00557 |
+| American Physical Society (APS) | Reviews of Modern Physics | Giustino (2017), *Electron-phonon interactions from first principles* | arXiv:1603.06965 |
+| American Physical Society (APS) | Reviews of Modern Physics | Hammer et al. (2020), *Nuclear effective field theory: status and perspectives* | arXiv:1906.12122v2 |
 | American Mathematical Society (AMS) | A Celebration of the Mathematical Legacy of Raoul Bo... | Freed et al. (2010), *Topological quantum field theories from compact Lie groups* | arXiv:0905.0731 |
 | American Mathematical Society (AMS) | Advances in Soviet Mathematics | Kazhdan & Wenzl (1993), *Reconstructing monoidal categories* | None recorded |
 | American Mathematical Society (AMS) | Algebra i Analiz | Vaksman & Soibelman (1990), *Algebra of functions on the quantum group SU(n+1), and odd-dimensional quantum spheres* | None recorded |
@@ -840,9 +901,11 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Mathematical Society (AMS) | Chern-Simons Gauge Theory: 20 Years After | Witten (2011), *Analytic Continuation Of Chern-Simons Theory* | arXiv:1001.2933v4 |
 | American Mathematical Society (AMS) | Classical Groups and Related Topics (Beijing, 1987) | Lusztig (1989), *Modular representations and quantum groups* | None recorded |
 | American Mathematical Society (AMS) | Geometric Topology (Proceedings of the 1993 Georgia... | Bar-Natan (1997), *Non-associative tangles* | None recorded |
+| American Mathematical Society (AMS) | Geometry and Topology Down Under | Hodgson & Masai (2013), *On the number of hyperbolic 3-manifolds of a given volume* | arXiv:1203.6551v1 |
 | American Mathematical Society (AMS) | Geometry of the Laplace Operator | Kazhdan & Lusztig (1980), *Schubert varieties and Poincaré duality* | None recorded |
 | American Mathematical Society (AMS) | Groups, Algebras and Applications | Lorenz (2011), *Some applications of Frobenius algebras to Hopf algebras* | arXiv:1008.4054 |
 | American Mathematical Society (AMS) | Interactions Between Hyperbolic Geometry, Quantum To... | Futer & Guéritaud (2011), *From angled triangulations to hyperbolic structures* | None recorded |
+| American Mathematical Society (AMS) | Interactions Between Hyperbolic Geometry, Quantum To... | Murakami (2011), *An introduction to the volume conjecture* | arXiv:1002.0126v1 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Stanley (1988), *Differential posets* | None recorded |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Lusztig (1989), *Affine Hecke algebras and their graded version* | None recorded |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Habegger & Lin (1990), *The classification of links up to link-homotopy* | None recorded |
@@ -850,10 +913,12 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Kazhdan & Lusztig (1993), *Tensor structures arising from affine Lie algebras. I* | None recorded |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Hain (1997), *Infinitesimal presentations of the Torelli groups* | arXiv:alg-geom/9512001v2 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Goncharov (1999), *Volumes of hyperbolic manifolds and mixed Tate motives* | None recorded |
+| American Mathematical Society (AMS) | Journal of the American Mathematical Society | Knutson & Tao (1999), *The honeycomb model of mathrm(GL)\_n(mathbb(C)) tensor products I: Proof of the saturation conjecture* | arXiv:math/9807160 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Borodin et al. (2000), *Asymptotics of Plancherel measures for symmetric groups* | arXiv:math/9905032v2 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Bigelow (2001), *Braid groups are linear* | arXiv:math/0005038v1 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Bachoc & Vallentin (2008), *New upper bounds for kissing numbers from semidefinite programming* | arXiv:math/0608426 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Donoho & Tanner (2009), *Counting faces of randomly projected polytopes when the projection radically lowers dimension* | None recorded |
+| American Mathematical Society (AMS) | Journal of the American Mathematical Society | Tao (2016), *Finite time blowup for an averaged three-dimensional Navier-Stokes equation* | arXiv:1402.0290 |
 | American Mathematical Society (AMS) | Journal of the American Mathematical Society | Bürgisser et al. (2019), *No occurrence obstructions in geometric complexity theory* | None recorded |
 | American Mathematical Society (AMS) | Leningrad Mathematical Journal | Drinfeld (1990), *Quasi-Hopf algebras* | None recorded |
 | American Mathematical Society (AMS) | Leningrad Mathematical Journal | Drinfeld (1991), *On quasitriangular quasi-Hopf algebras and a group closely connected with Gal(Q/Q)* | None recorded |
@@ -885,6 +950,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Mathematical Society (AMS) | Monograph / Book | Witherspoon (2019), *Hochschild Cohomology for Algebras* | None recorded |
 | American Mathematical Society (AMS) | Monograph / Book | Anonymous (2022), *Automorphisms of Riemann Surfaces, Subgroups of Mapping Class Groups and Related Topics* | None recorded |
 | American Mathematical Society (AMS) | Motives (Seattle, WA, 1991), Part 2 | Hain (1994), *Classical Polylogarithms* | arXiv:alg-geom/9202022 |
+| American Mathematical Society (AMS) | Noncommutative Geometry and Physics: Renormalization... | Yekutieli (2012), *Twisted Deformation Quantization of Algebraic Varieties (Survey)* | arXiv:0801.3233v4 |
 | American Mathematical Society (AMS) | Notices of the American Mathematical Society | Vinzant (2014), *What is ... a spectrahedron?* | None recorded |
 | American Mathematical Society (AMS) | Proceedings of Symposia in Applied Mathematics | Abramsky & Heunen (2012), *H*-algebras and nonunital Frobenius algebras: First steps in infinite-dimensional categorical quantum mecha...* | arXiv:1011.6123 |
 | American Mathematical Society (AMS) | Proceedings of Symposia in Pure Mathematics | McKay (1980), *Graphs, singularities, and finite groups* | None recorded |
@@ -893,7 +959,8 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Stephenson & Zhang (1997), *Growth of graded Noetherian rings* | None recorded |
 | American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Zhang (1998), *Non-Noetherian regular rings of dimension 2* | None recorded |
 | American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Bullock & Przytycki (2000), *Multiplicative structure of Kauffman bracket skein module quantizations* | arXiv:math/9902117 |
-| American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Chirvasitu et al. (2019), *Gelfand-Kirillov dimension of cosemisimple Hopf algebras* | arXiv:1807.01894 |
+| American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Chirvasitu et al. (2019), *Gelfand-Kirillov dimension of cosemisimple Hopf algebras* | None recorded |
+| American Mathematical Society (AMS) | Proceedings of the American Mathematical Society | Dang & Purcell (2019), *Cusp shape and tunnel number* | None recorded |
 | American Mathematical Society (AMS) | Proceedings of the St. Petersburg Mathematical Society | Kerov (1996), *A differential model for the growth of Young diagrams* | None recorded |
 | American Mathematical Society (AMS) | Quanta of Maths | Zagier (2010), *Quantum Modular Forms* | None recorded |
 | American Mathematical Society (AMS) | Soviet Mathematics Doklady | Vershik & Kerov (1977), *Asymptotics of the Plancherel measure of the symmetric group and the limiting form of Young tableaux* | None recorded |
@@ -915,7 +982,6 @@ This annex lists every cited work whose version of record is closed-access, grou
 | American Mathematical Society (AMS) | Transactions of the American Mathematical Society | Halverson & Ram (1996), *Murnaghan--Nakayama rules for characters of Iwahori--Hecke algebras of classical type* | None recorded |
 | American Mathematical Society (AMS) | Transactions of the American Mathematical Society | Frohman & Gelca (2000), *Skein modules and the noncommutative torus* | arXiv:math/9806107 |
 | American Mathematical Society (AMS) | Transactions of the American Mathematical Society | Garcia & Putinar (2005), *Complex symmetric operators and applications* | None recorded |
-| American Mathematical Society (AMS) | Transactions of the American Mathematical Society | Kenyon & Wilson (2011), *Boundary partitions in trees and dimers* | arXiv:math/0608422v4 |
 | American Mathematical Society (AMS) | Transactions of the American Mathematical Society | Latrémolière (2016), *The quantum Gromov--Hausdorff propinquity* | arXiv:1302.4058 |
 | American Mathematical Society (AMS) | Transactions of the American Mathematical Society | Berarducci & Mantova (2019), *Transseries as germs of surreal functions* | arXiv:1703.01995v3 |
 | American Mathematical Society (AMS) | Transactions of the American Mathematical Society | Clark & Voight (2019), *Algebraic curves uniformized by congruence subgroups of triangle groups* | None recorded |
@@ -925,8 +991,10 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Cambridge University Press | Canadian Journal of Mathematics | Minakshisundaram & Pleijel (1949), *Some properties of the eigenfunctions of the Laplace-operator on Riemannian manifolds* | None recorded |
 | Cambridge University Press | Canadian Journal of Mathematics | Frame et al. (1954), *The hook graphs of the symmetric group* | None recorded |
 | Cambridge University Press | Canadian Journal of Mathematics | Higman (1955), *On orders in separable algebras* | None recorded |
+| Cambridge University Press | Catalan Numbers | Pak (2015), *History of Catalan numbers* | arXiv:1408.5711 |
 | Cambridge University Press | Compositio Mathematica | Mumford (1972), *An analytic construction of degenerating curves over complete local rings* | None recorded |
 | Cambridge University Press | Compositio Mathematica | Bondal & Orlov (2001), *Reconstruction of a variety from the derived category and groups of autoequivalences* | None recorded |
+| Cambridge University Press | Compositio Mathematica | Besser (2002), *Finite and p-adic polylogarithms* | arXiv:math/0006051v1 |
 | Cambridge University Press | Compositio Mathematica | Geer et al. (2009), *Modified quantum dimensions and re-normalized link invariants* | arXiv:0711.4229v2 |
 | Cambridge University Press | Compositio Mathematica | Brochier et al. (2018), *On dualizability of braided tensor categories* | arXiv:1804.07538 |
 | Cambridge University Press | Ergodic Theory and Dynamical Systems | Ruelle (1982), *Repellers for Real Analytic Maps and Topological Pressure* | None recorded |
@@ -987,6 +1055,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Cambridge University Press | Monograph / Book | Coecke & Kissinger (2017), *Picturing Quantum Processes: A First Course in Quantum Theory and Diagrammatic Reasoning* | None recorded |
 | Cambridge University Press | Nagoya Mathematical Journal | Azumaya (1951), *On Maximally Central Algebras* | None recorded |
 | Cambridge University Press | Nagoya Mathematical Journal | Teranishi (1986), *The ring of invariants of matrices* | None recorded |
+| Cambridge University Press | New Directions in Hopf Algebras | Letzter (2002), *Coideal subalgebras and quantum symmetric pairs* | arXiv:math/0103228v2 |
 | Cambridge University Press | Operator Algebras and Applications | Ocneanu (1989), *Quantized groups, string algebras, and Galois theory for algebras* | None recorded |
 | Cambridge University Press | Proceedings of the Glasgow Mathematical Association | Macbeath (1961), *On a Theorem of Hurwitz* | None recorded |
 | Cambridge University Press | The Eightfold Way | Elkies (1999), *The Klein Quartic in Number Theory* | None recorded |
@@ -1007,6 +1076,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Narasimhan & Seshadri (1965), *Stable and unitary vector bundles on a compact Riemann surface* | None recorded |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Serre & Tate (1968), *Good reduction of abelian varieties* | None recorded |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Quillen (1969), *Rational homotopy theory* | None recorded |
+| Princeton University Press / Annals of Mathematics | Annals of Mathematics | Ebin & Marsden (1970), *Groups of Diffeomorphisms and the Motion of an Incompressible Fluid* | None recorded |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Orlik & Wagreich (1971), *Isolated singularities of algebraic surfaces with C* action* | None recorded |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Parthasarathy (1972), *Dirac operator and the discrete series* | None recorded |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Bialynicki-Birula (1973), *Some theorems on actions of algebraic groups* | None recorded |
@@ -1023,12 +1093,14 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Shishikura (1998), *The Hausdorff Dimension of the Boundary of the Mandelbrot Set and Julia Sets* | arXiv:math/9201282 |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Johansson (2001), *Discrete orthogonal polynomial ensembles and the Plancherel measure* | arXiv:math/9906120v3 |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Cohn & Elkies (2003), *New upper bounds on sphere packings I* | arXiv:math/0110009v3 |
+| Princeton University Press / Annals of Mathematics | Annals of Mathematics | Etingof et al. (2005), *On fusion categories* | arXiv:math/0203060v11 |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Furusho (2010), *Pentagon and hexagon equations* | arXiv:math/0702128v3 |
+| Princeton University Press / Annals of Mathematics | Annals of Mathematics | Brown (2012), *Mixed Tate motives over Z* | arXiv:1102.1312 |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Elias & Williamson (2014), *The Hodge theory of Soergel bimodules* | arXiv:1212.0791 |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics | Viazovska (2017), *The sphere packing problem in dimension 8* | arXiv:1603.04246 |
+| Princeton University Press / Annals of Mathematics | Annals of Mathematics (2) | Alexander & Briggs (1927), *On Types of Knotted Curves* | None recorded |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics Studies | Milnor (1968), *Singular Points of Complex Hypersurfaces* | None recorded |
 | Princeton University Press / Annals of Mathematics | Annals of Mathematics. Second Series | Gerstenhaber (1964), *On the Deformation of Rings and Algebras* | None recorded |
-| Princeton University Press / Annals of Mathematics | Linear Inequalities and Related Systems | Goldman & Tucker (1956), *Theory of Linear Programming* | None recorded |
 | Princeton University Press / Annals of Mathematics | Monograph / Book | Cartan & Eilenberg (1956), *Homological Algebra* | None recorded |
 | Princeton University Press / Annals of Mathematics | Monograph / Book | Rockafellar (1970), *Convex Analysis* | None recorded |
 | Princeton University Press / Annals of Mathematics | Monograph / Book | Lawson & Michelsohn (1989), *Spin Geometry* | None recorded |
@@ -1043,6 +1115,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Wiley (incl. London Mathematical Society) | Bulletin of the London Mathematical Society | Beukers (1979), *A Note on the Irrationality of zeta(2) and zeta(3)* | None recorded |
 | Wiley (incl. London Mathematical Society) | Bulletin of the London Mathematical Society | Reid (1990), *A note on trace-fields of Kleinian groups* | None recorded |
 | Wiley (incl. London Mathematical Society) | Bulletin of the London Mathematical Society | Biggs (1997), *Algebraic Potential Theory on Graphs* | None recorded |
+| Wiley (incl. London Mathematical Society) | Bulletin of the London Mathematical Society | Reyes-Carocca & Speziali (2024), *Infinitely many Riemann surfaces with a transitive action on the Weierstrass points* | arXiv:2211.08164v2 |
 | Wiley (incl. London Mathematical Society) | Centaurus | Kragh (2002), *The Vortex Atom: A Victorian Theory of Everything* | None recorded |
 | Wiley (incl. London Mathematical Society) | Communications on Pure and Applied Mathematics | Magnus (1954), *On the exponential solution of differential equations for a linear operator* | None recorded |
 | Wiley (incl. London Mathematical Society) | Communications on Pure and Applied Mathematics | Wigner (1960), *The Unreasonable Effectiveness of Mathematics in the Natural Sciences* | None recorded |
@@ -1055,6 +1128,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Wiley (incl. London Mathematical Society) | Journal of the Royal Statistical Society, Series B (... | Birch (1963), *Maximum Likelihood in Three-Way Contingency Tables* | None recorded |
 | Wiley (incl. London Mathematical Society) | Journal of Topology | Ben-Zvi et al. (2018), *Integrating quantum groups over surfaces* | arXiv:1501.04652 |
 | Wiley (incl. London Mathematical Society) | Mathematika | Mahler (1960), *An application of Jensen's formula to polynomials* | None recorded |
+| Wiley (incl. London Mathematical Society) | Modern Nonlinear Optics, Part 2 (Advances in Chemica... | Broda (2002), *Non-Abelian Stokes theorem in action* | arXiv:math-ph/0012035v3 |
 | Wiley (incl. London Mathematical Society) | Monograph / Book | Courant & Hilbert (1953), *Methods of Mathematical Physics, Vol. 1* | arXiv:2008.00677 |
 | Wiley (incl. London Mathematical Society) | Monograph / Book | Mayer & Jensen (1955), *Elementary Theory of Nuclear Shell Structure* | None recorded |
 | Wiley (incl. London Mathematical Society) | Monograph / Book | Kobayashi & Nomizu (1963), *Foundations of Differential Geometry, Volume I* | None recorded |
@@ -1065,6 +1139,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Wiley (incl. London Mathematical Society) | Monograph / Book | Jackson (1999), *Classical Electrodynamics* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Young (1901), *On quantitative substitutional analysis* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Jackson (1905), *The application of basic numbers to Bessel's and Legendre's functions* | None recorded |
+| Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Rogers (1907), *On function sum theorems connected with the series sum xn / n2* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Wedderburn (1908), *On hypercomplex numbers* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Whipple (1917), *A symmetrical relation between Legendre's functions with parameters cosh alpha and coth alpha* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Young (1932), *On Quantitative Substitutional Analysis (Sixth Paper)* | None recorded |
@@ -1075,24 +1150,30 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Fintushel & Stern (1990), *Instanton homology of Seifert fibred homology three spheres* | None recorded |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Ram (1997), *Seminormal representations of Weyl groups and Iwahori--Hecke algebras* | arXiv:math/9511223 |
 | Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Müger (2003), *On the structure of modular categories* | arXiv:math/0201017 |
+| Wiley (incl. London Mathematical Society) | Proceedings of the London Mathematical Society | Virelizier (2006), *Kirby elements and quantum invariants* | arXiv:math/0312337 |
 | Wiley (incl. London Mathematical Society) | Transactions of the New York Academy of Sciences | Weinberg (1977), *The Problem of Mass* | None recorded |
 | IOP Publishing | Classical and Quantum Gravity | Lewandowski et al. (1990), *Einstein's equations and realizability of CR manifolds* | None recorded |
 | IOP Publishing | Classical and Quantum Gravity | Domagala & Lewandowski (2004), *Black hole entropy from quantum geometry* | arXiv:gr-qc/0407051v2 |
 | IOP Publishing | Classical and Quantum Gravity | Meissner (2004), *Black hole entropy in loop quantum gravity* | arXiv:gr-qc/0407052v1 |
 | IOP Publishing | Classical and Quantum Gravity | Bilson-Thompson et al. (2007), *Quantum gravity and the standard model* | None recorded |
+| IOP Publishing | Classical and Quantum Gravity | Charles & Livine (2015), *Closure constraints for hyperbolic tetrahedra* | arXiv:1501.00855 |
 | IOP Publishing | Classical and Quantum Gravity | Finster et al. (2022), *A mechanism of baryogenesis for causal fermion systems* | arXiv:2111.05556 |
 | IOP Publishing | Czechoslovak Journal of Physics | Isaev & Ogievetsky (2005), *On representations of Hecke algebras* | None recorded |
 | IOP Publishing | Europhysics Letters | Hansen & Jonson (1987), *The neutron halo of extremely neutron-rich nuclei* | None recorded |
 | IOP Publishing | Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya | Mal'cev (1949), *Nilpotent torsion-free groups* | None recorded |
 | IOP Publishing | Journal of Cosmology and Astroparticle Physics | DESI Collaboration (2025), *DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations* | arXiv:2404.03002 |
+| IOP Publishing | Journal of Physics A | Moshinsky & Szczepaniak (1989), *The Dirac oscillator* | None recorded |
 | IOP Publishing | Journal of Physics A: Mathematical and General | Kibler & Négadi (1991), *On the q-analogue of the hydrogen atom* | arXiv:quant-ph/0408151 |
+| IOP Publishing | Journal of Physics A: Mathematical and General | Négadi & Kibler (1992), *A q-deformed Aufbau Prinzip* | arXiv:quant-ph/0409177 |
 | IOP Publishing | Journal of Physics A: Mathematical and General | Joyce (1998), *On the cubic modular transformation and the cubic lattice Green functions* | None recorded |
 | IOP Publishing | Journal of Physics A: Mathematical and General | Faddeev & Kashaev (2002), *Strongly coupled quantum discrete Liouville theory. II. Geometric interpretation of the evolution operator* | arXiv:hep-th/0201049 |
 | IOP Publishing | Journal of Physics A: Mathematical and Theoretical | Guttmann (2010), *Lattice Green functions in all dimensions* | arXiv:1004.1435v1 |
 | IOP Publishing | Journal of Physics A: Mathematical and Theoretical | Kuniba et al. (2016), *Multispecies TASEP and the tetrahedron equation* | arXiv:1509.09018v1 |
+| IOP Publishing | Journal of Physics A: Mathematical and Theoretical | Gorbounov & Talalaev (2020), *Electrical varieties as vertex integrable statistical models* | arXiv:1905.03522 |
 | IOP Publishing | Journal of Physics A: Mathematical and Theoretical | Finster et al. (2024), *Causal fermion systems as an effective collapse theory* | arXiv:2405.19254 |
 | IOP Publishing | Journal of Physics and Chemistry of Solids | Mackenzie et al. (1962), *Bonds broken at atomically flat crystal surfaces---I: Face-centred and body-centred cubic crystals* | None recorded |
 | IOP Publishing | Journal of Physics G: Nuclear and Particle Physics | Foot et al. (1993), *Electric charge quantization* | arXiv:hep-ph/9209259 |
+| IOP Publishing | Journal of Physics G: Nuclear and Particle Physics | Raychev et al. (1998), *An application of the three-dimensional q-deformed harmonic oscillator to the nuclear shell model* | arXiv:nucl-th/9709034 |
 | IOP Publishing | Journal of Physics G: Nuclear and Particle Physics | An & JUNO Collaboration (2016), *Neutrino physics with JUNO* | None recorded |
 | IOP Publishing | Journal of Physics: Condensed Matter | Giannozzi & et al. (2009), *QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials* | None recorded |
 | IOP Publishing | Nonlinearity | Etnyre & Ghrist (2000), *Contact topology and hydrodynamics: I. Beltrami fields and the Seifert conjecture* | arXiv:dg-ga/9708011 |
@@ -1106,36 +1187,8 @@ This annex lists every cited work whose version of record is closed-access, grou
 | IOP Publishing | The Astrophysical Journal Letters | Riley et al. (2019), *A NICER view of PSR J0030+0451: millisecond pulsar parameter estimation* | None recorded |
 | IOP Publishing | The Astrophysical Journal Letters | Fonseca & others (2021), *Refined mass and geometric measurements of the high-mass PSR J0740+6620* | arXiv:2104.00880 |
 | IOP Publishing | The Astrophysical Journal Letters | Riley et al. (2021), *A NICER view of the massive pulsar PSR J0740+6620 informed by radio timing and XMM-Newton spectroscopy* | None recorded |
-| World Scientific | Advances in Algebra and Combinatorics: Proceedings o... | Bokut & Chen (2008), *Gröbner-Shirshov bases: Some new results* | None recorded |
-| World Scientific | Communications in Contemporary Mathematics | Ardizzoni et al. (2025), *Infinitesimal braidings and pre-Cartier bialgebras* | arXiv:2306.00558 |
-| World Scientific | International Journal of Mathematics | Bass (1992), *The Ihara-Selberg zeta function of a tree lattice* | None recorded |
-| World Scientific | International Journal of Mathematics | Hikami (2005), *On the quantum invariant for the Brieskorn homology spheres* | arXiv:math-ph/0405028v2 |
-| World Scientific | International Journal of Mathematics | Ohtsuki (2017), *On the asymptotic expansion of the Kashaev invariant of the hyperbolic knots with seven crossings* | None recorded |
-| World Scientific | International Journal of Modern Physics A | Finkelstein (2007), *The elementary particles as quantum knots in electroweak theory* | arXiv:hep-th/0701124 |
-| World Scientific | International Journal of Modern Physics A | Finkelstein (2009), *Knots and preons* | arXiv:0806.3105v3 |
-| World Scientific | International Journal of Modern Physics A | Todorov & Dubois-Violette (2018), *Deducing the symmetry of the standard model from the automorphism and structure groups of the exceptional J...* | arXiv:1806.09450v1 |
-| World Scientific | International Journal of Modern Physics B | Jones (1990), *Baxterization* | None recorded |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Rosso & Jones (1993), *On the invariants of torus knots derived from quantum groups* | None recorded |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Ohtsuki (1996), *Finite type invariants of integral homology 3-spheres* | None recorded |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Aiston & Morton (1998), *Idempotents of Hecke algebras of type A* | arXiv:q-alg/9702017 |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Andersen & Hansen (2006), *Asymptotics of the quantum invariants for surgeries on the figure 8 knot* | arXiv:math/0506456v1 |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Dubois et al. (2009), *Non-abelian Reidemeister torsion for twist knots* | arXiv:0706.2213v3 |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Garoufalidis & Sun (2010), *The non-commutative A-polynomial of twist knots* | arXiv:0802.4074 |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Tran (2015), *The strong AJ conjecture for cables of torus knots* | arXiv:1404.0331v1 |
-| World Scientific | Journal of Knot Theory and Its Ramifications | Lovejoy & Osburn (2021), *The colored Jones polynomial and Kontsevich-Zagier series for double twist knots* | None recorded |
-| World Scientific | Modern Physics Letters A | Koide (1990), *Charged lepton mass sum rule from U(3)-family Higgs potential model* | None recorded |
-| World Scientific | Modern Physics Letters A | Rusakov (1990), *Loop averages and partition functions in U(N) gauge theory on two-dimensional manifolds* | None recorded |
-| World Scientific | Modern Physics Letters A | Giunti et al. (1991), *Running coupling constants and grand unification models* | None recorded |
-| World Scientific | Modern Physics Letters A | Faddeev & Kashaev (1994), *Quantum dilogarithm* | arXiv:hep-th/9310070v1 |
-| World Scientific | Monograph / Book | Kauffman (1991), *Knots and Physics* | None recorded |
-| World Scientific | Monograph / Book | Anonymous (1995), *The Book of Traces* | None recorded |
-| World Scientific | Monograph / Book | Ohtsuki (2002), *Quantum Invariants: A Study of Knots, 3-Manifolds, and Their Sets* | None recorded |
-| World Scientific | Monograph / Book | Yekutieli (2015), *Nonabelian Multiplicative Integration on Surfaces* | arXiv:1007.1250v4 |
-| World Scientific | New Developments in the Theory of Knots | Kirillov & Reshetikhin (1990), *Representations of the algebra U\_q(sl(2)), q-orthogonal polynomials and invariants of links* | None recorded |
-| World Scientific | Reviews in Mathematical Physics | Fröhlich & Gabbiani (1990), *Braid statistics in local quantum theory* | None recorded |
-| World Scientific | Reviews in Mathematical Physics | Fiore (2006), *On the hermiticity of q-differential operators and forms on the quantum Euclidean spaces mathbb(R)\_qN* | arXiv:math/0403463 |
-| World Scientific | Reviews in Mathematical Physics | Landi & Zampini (2011), *Calculi, Hodge operators and Laplacians on a quantum Hopf fibration* | arXiv:1003.4045 |
 | AIP Publishing | American Journal of Physics | Merli et al. (1976), *On the statistical aspect of electron interference phenomena* | None recorded |
+| AIP Publishing | American Journal of Physics | Nielsen (1981), *Asymptotic freedom as a spin effect* | None recorded |
 | AIP Publishing | American Journal of Physics | Tonomura et al. (1989), *Demonstration of single-electron buildup of an interference pattern* | None recorded |
 | AIP Publishing | American Journal of Physics | Cserti (2000), *Application of the lattice Green's function for calculating the resistance of an infinite network of resistors* | arXiv:cond-mat/9909120 |
 | AIP Publishing | Journal of Mathematical Physics | Coldwell-Horsfall & Maradudin (1960), *Zero-Point Energy of an Electron Lattice* | None recorded |
@@ -1143,6 +1196,8 @@ This annex lists every cited work whose version of record is closed-access, grou
 | AIP Publishing | Journal of Mathematical Physics | McGuire (1964), *Study of Exactly Soluble One-Dimensional N-Body Problems* | None recorded |
 | AIP Publishing | Journal of Mathematical Physics | Katsura et al. (1971), *Lattice Green's function. Introduction* | None recorded |
 | AIP Publishing | Journal of Mathematical Physics | Günaydin & Gürsey (1973), *Quark structure and octonions* | None recorded |
+| AIP Publishing | Journal of Mathematical Physics | Inoue (1974), *Lattice Green's function for the face centered cubic lattice* | None recorded |
+| AIP Publishing | Journal of Mathematical Physics | Mano (1974), *A remark on the Green's function for the face-centered cubic lattices* | None recorded |
 | AIP Publishing | Journal of Mathematical Physics | Sokal (1980), *An improvement of Watson's theorem on Borel summability* | None recorded |
 | AIP Publishing | Journal of Mathematical Physics | Dubois-Violette et al. (1990), *Noncommutative differential geometry and new models of gauge theory* | None recorded |
 | AIP Publishing | Journal of Mathematical Physics | Dubois-Violette et al. (1990), *Noncommutative differential geometry of matrix algebras* | None recorded |
@@ -1163,11 +1218,48 @@ This annex lists every cited work whose version of record is closed-access, grou
 | AIP Publishing | The Journal of Chemical Physics | Widom (1963), *Some topics in the theory of fluids* | None recorded |
 | AIP Publishing | The Journal of Chemical Physics | Cusachs (1965), *Semiempirical Molecular Orbitals for General Polyatomic Molecules. II. One-Electron Model Prediction of the...* | None recorded |
 | AIP Publishing | The Journal of Chemical Physics | Zhao et al. (2004), *The reduced density matrix method for electronic structure calculations and the role of three-index represe...* | None recorded |
+| AIP Publishing | The Journal of Chemical Physics | Willand et al. (2013), *Norm-conserving pseudopotentials with chemical accuracy compared to all-electron calculations* | arXiv:1212.6011 |
+| World Scientific | Advances in Algebra and Combinatorics: Proceedings o... | Bokut & Chen (2008), *Gröbner-Shirshov bases: Some new results* | None recorded |
+| World Scientific | Communications in Contemporary Mathematics | Ardizzoni et al. (2025), *Infinitesimal braidings and pre-Cartier bialgebras* | arXiv:2306.00558 |
+| World Scientific | Infinite Dimensional Analysis, Quantum Probability a... | Banica & Vergnioux (2009), *Growth estimates for discrete quantum groups* | arXiv:math/0611232 |
+| World Scientific | International Journal of Mathematics | Bass (1992), *The Ihara-Selberg zeta function of a tree lattice* | None recorded |
+| World Scientific | International Journal of Mathematics | Murakami (2004), *Asymptotic behaviors of the colored Jones polynomials of a torus knot* | arXiv:math/0405126v1 |
+| World Scientific | International Journal of Mathematics | Hikami (2005), *On the quantum invariant for the Brieskorn homology spheres* | arXiv:math-ph/0405028v2 |
+| World Scientific | International Journal of Mathematics | Ohtsuki (2017), *On the asymptotic expansion of the Kashaev invariant of the hyperbolic knots with seven crossings* | None recorded |
+| World Scientific | International Journal of Modern Physics A | Hikami (2001), *Hyperbolic Structure Arising from a Knot Invariant* | arXiv:math-ph/0105039v1 |
+| World Scientific | International Journal of Modern Physics A | Finkelstein (2007), *The elementary particles as quantum knots in electroweak theory* | arXiv:hep-th/0701124 |
+| World Scientific | International Journal of Modern Physics A | Finkelstein (2009), *Knots and preons* | arXiv:0806.3105v3 |
+| World Scientific | International Journal of Modern Physics A | Todorov & Dubois-Violette (2018), *Deducing the symmetry of the standard model from the automorphism and structure groups of the exceptional J...* | arXiv:1806.09450v1 |
+| World Scientific | Journal of Knot Theory and Its Ramifications | Rosso & Jones (1993), *On the invariants of torus knots derived from quantum groups* | None recorded |
+| World Scientific | Journal of Knot Theory and Its Ramifications | Ohtsuki (1996), *Finite type invariants of integral homology 3-spheres* | None recorded |
+| World Scientific | Journal of Knot Theory and Its Ramifications | Aiston & Morton (1998), *Idempotents of Hecke algebras of type A* | arXiv:q-alg/9702017v2 |
+| World Scientific | Journal of Knot Theory and Its Ramifications | Andersen & Hansen (2006), *Asymptotics of the quantum invariants for surgeries on the figure 8 knot* | arXiv:math/0506456v1 |
+| World Scientific | Journal of Knot Theory and Its Ramifications | Dubois et al. (2009), *Non-abelian Reidemeister torsion for twist knots* | arXiv:0706.2213v3 |
+| World Scientific | Journal of Knot Theory and Its Ramifications | Garoufalidis & Sun (2010), *The non-commutative A-polynomial of twist knots* | arXiv:0802.4074 |
+| World Scientific | Journal of Knot Theory and Its Ramifications | Lovejoy & Osburn (2021), *The colored Jones polynomial and Kontsevich-Zagier series for double twist knots* | None recorded |
+| World Scientific | Modern Physics Letters A | Koide (1990), *Charged lepton mass sum rule from U(3)-family Higgs potential model* | None recorded |
+| World Scientific | Modern Physics Letters A | Rusakov (1990), *Loop averages and partition functions in U(N) gauge theory on two-dimensional manifolds* | None recorded |
+| World Scientific | Modern Physics Letters A | Giunti et al. (1991), *Running coupling constants and grand unification models* | None recorded |
+| World Scientific | Modern Physics Letters A | Faddeev & Kashaev (1994), *Quantum dilogarithm* | arXiv:hep-th/9310070v1 |
+| World Scientific | Monograph / Book | Kauffman (1991), *Knots and Physics* | None recorded |
+| World Scientific | Monograph / Book | Anonymous (1995), *The Book of Traces* | None recorded |
+| World Scientific | Monograph / Book | Ohtsuki (2002), *Quantum Invariants: A Study of Knots, 3-Manifolds, and Their Sets* | None recorded |
+| World Scientific | Monograph / Book | Yekutieli (2015), *Nonabelian Multiplicative Integration on Surfaces* | arXiv:1007.1250v4 |
+| World Scientific | New Developments in the Theory of Knots | Kirillov & Reshetikhin (1990), *Representations of the algebra U\_q(sl(2)), q-orthogonal polynomials and invariants of links* | None recorded |
+| World Scientific | Operads and Universal Algebra | Bokut et al. (2012), *Gröbner-Shirshov bases for categories* | arXiv:1101.1563v1 |
+| World Scientific | Reviews in Mathematical Physics | Fröhlich & Gabbiani (1990), *Braid statistics in local quantum theory* | None recorded |
+| World Scientific | Reviews in Mathematical Physics | Fiore (2006), *On the hermiticity of q-differential operators and forms on the quantum Euclidean spaces mathbb(R)\_qN* | arXiv:math/0403463 |
+| World Scientific | Reviews in Mathematical Physics | Landi & Zampini (2011), *Calculi, Hodge operators and Laplacians on a quantum Hopf fibration* | arXiv:1003.4045 |
 | Oxford University Press | Information and Inference: A Journal of the IMA | Amelunxen et al. (2014), *Living on the edge: Phase transitions in convex programs with random data* | arXiv:1303.6672 |
 | Oxford University Press | International Mathematics Research Notices | Cherednik (1992), *Double affine Hecke algebras, Knizhnik-Zamolodchikov equations, and Macdonald's operators* | None recorded |
+| Oxford University Press | International Mathematics Research Notices | Baranovsky & Ginzburg (1996), *Conjugacy classes in loop groups and G-bundles on elliptic curves* | arXiv:alg-geom/9607008 |
+| Oxford University Press | International Mathematics Research Notices | Biane (2001), *Approximate factorization and concentration for characters of symmetric groups* | arXiv:math/0006111v2 |
+| Oxford University Press | International Mathematics Research Notices | Francaviglia (2003), *Hyperbolic volume of representations of fundamental groups of cusped 3-manifolds* | arXiv:math/0305275v1 |
 | Oxford University Press | International Mathematics Research Notices | Papadima & Suciu (2004), *Chen Lie algebras* | arXiv:math/0307087v1 |
 | Oxford University Press | International Mathematics Research Notices | Schwer (2006), *Galleries, Hall-Littlewood polynomials, and structure constants of the spherical Hecke algebra* | arXiv:math/0506287 |
+| Oxford University Press | International Mathematics Research Notices | Futer et al. (2010), *Cusp areas of Farey manifolds and applications to knot theory* | arXiv:0808.2716v4 |
 | Oxford University Press | International Mathematics Research Notices | Bruguières & Natale (2011), *Exact sequences of tensor categories* | None recorded |
+| Oxford University Press | International Mathematics Research Notices | Neshveyev & Tuset (2012), *Autoequivalences of the tensor category of U\_qmathfrak(g)-modules* | arXiv:1012.4700 |
 | Oxford University Press | International Mathematics Research Notices | Frigerio & Moraschini (2021), *Ideal simplicial volume of manifolds with boundary* | arXiv:1802.05223 |
 | Oxford University Press | Monograph / Book | Dirac (1958), *The Principles of Quantum Mechanics* | None recorded |
 | Oxford University Press | Monograph / Book | Behrens & Bühring (1982), *Electron Radial Wave Functions and Nuclear Beta-decay* | None recorded |
@@ -1183,6 +1275,44 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Oxford University Press | The Quarterly Journal of Mathematics | Garside (1969), *The braid group and other groups* | None recorded |
 | Oxford University Press | The Quarterly Journal of Mathematics | El-Rifai & Morton (1994), *Algorithms for positive braids* | None recorded |
 | Oxford University Press | The Structural Foundations of Quantum Gravity | Baez (2006), *Quantum quandaries: a category-theoretic perspective* | arXiv:quant-ph/0404040 |
+| De Gruyter | Algebraic Geometry and Topology: A Symposium in Hono... | Milnor (1957), *Isotopy of links* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Abel (1826), *Auflösung einer mechanischen Aufgabe* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Helmholtz (1858), *Über Integrale der hydrodynamischen Gleichungen, welche den Wirbelbewegungen entsprechen* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Farkas (1902), *Theorie der einfachen Ungleichungen* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Mahler (1932), *Zur Approximation der Exponentialfunktion und des Logarithmus. Teil I.* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Hasse & Schmidt (1937), *Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper...* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Kleshchev (1995), *Branching rules for modular representations of symmetric groups, II* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Geck & Lambropoulou (1997), *Markov traces and knot invariants related to Iwahori--Hecke algebras of type B* | arXiv:math/0405508v1 |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Heckenberger & Schmüdgen (1998), *Classification of bicovariant differential calculi on the quantum groups SL\_q(n+1) and Sp\_q(2n)* | arXiv:q-alg/9707032 |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Orellana (1999), *Weights of Markov traces on Hecke algebras* | arXiv:math/9806163v1 |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Paris & Rolfsen (2000), *Geometric subgroups of mapping class groups* | None recorded |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Einsiedler et al. (2006), *Non-archimedean amoebas and tropical varieties* | arXiv:math/0408311 |
+| De Gruyter | Journal für die reine und angewandte Mathematik | Murakami & Yokota (2007), *The colored Jones polynomials of the figure-eight knot and its Dehn surgery spaces* | arXiv:math/0401084v3 |
+| De Gruyter | Journal für die reine und angewandte Mathematik (Cre... | Koroteev & Zeitlin (2023), *q-Opers, QQ-systems, and Bethe Ansatz II: Generalized Minors* | arXiv:2108.04184 |
+| De Gruyter | Linear Inequalities and Related Systems | Goldman & Tucker (1956), *Theory of Linear Programming* | None recorded |
+| De Gruyter | Monograph / Book | Birman (1974), *Braids, Links, and Mapping Class Groups* | None recorded |
+| De Gruyter | Monograph / Book | Milnor & Stasheff (1974), *Characteristic Classes* | None recorded |
+| De Gruyter | Monograph / Book | Turaev (1994), *Quantum Invariants of Knots and 3-Manifolds* | None recorded |
+| De Gruyter | Monograph / Book | Turaev (2010), *Quantum Invariants of Knots and 3-Manifolds* | None recorded |
+| International Press of Boston | Advances in Theoretical and Mathematical Physics | Nekrasov (2003), *Seiberg--Witten prepotential from instanton counting* | arXiv:hep-th/0206161v1 |
+| International Press of Boston | Advances in Theoretical and Mathematical Physics | Chamseddine et al. (2007), *Gravity and the standard model with neutrino mixing* | None recorded |
+| International Press of Boston | Advances in Theoretical and Mathematical Physics | Dimofte et al. (2013), *3-Manifolds and 3d Indices* | arXiv:1112.5179v1 |
+| International Press of Boston | Asian Journal of Mathematics | Lawrence & Zagier (1999), *Modular forms and quantum invariants of 3-manifolds* | None recorded |
+| International Press of Boston | Communications in Number Theory and Physics | Dimofte et al. (2009), *Exact results for perturbative Chern-Simons theory with complex gauge group* | arXiv:0903.2472v1 |
+| International Press of Boston | Communications in Number Theory and Physics | Garoufalidis & Kashaev (2015), *Evaluation of State Integrals at Rational Points* | arXiv:1411.6062v2 |
+| International Press of Boston | Communications in Number Theory and Physics | Crew et al. (2025), *Resurgence, Habiro elements and strange identities* | arXiv:2304.07001v3 |
+| International Press of Boston | Current Developments in Mathematics | Lurie (2009), *On the classification of topological field theories* | arXiv:0905.0465 |
+| International Press of Boston | Journal of Differential Geometry | Gray (1970), *Nearly Kähler manifolds* | None recorded |
+| International Press of Boston | Journal of Differential Geometry | Lichnerowicz (1977), *Les variétés de Poisson et leurs algèbres de Lie associées* | None recorded |
+| International Press of Boston | Journal of Differential Geometry | Webster (1978), *Pseudo-Hermitian structures on a real hypersurface* | None recorded |
+| International Press of Boston | Journal of Differential Geometry | Jerison & Lee (1987), *The Yamabe problem on CR manifolds* | None recorded |
+| International Press of Boston | Journal of Differential Geometry | Beasley & Witten (2005), *Non-abelian localization for Chern-Simons theory* | None recorded |
+| International Press of Boston | Mathematical Research Letters | Etingof & Ostrik (2004), *Module categories over representations of SL\_q(2) and graphs* | arXiv:math/0302130 |
+| International Press of Boston | Mathematical Research Letters | Dolgushev & Rubtsov (2005), *A simple algebraic proof of the algebraic index theorem* | arXiv:math/0408210v3 |
+| International Press of Boston | Mathematical Research Letters | Garoufalidis & Kashaev (2017), *From State Integrals to q-Series* | arXiv:1304.2705v1 |
+| International Press of Boston | Pure and Applied Mathematics Quarterly | Ram (2006), *Alcove Walks, Hecke Algebras, Spherical Functions, Crystals and Column Strict Tableaux* | arXiv:math/0601343 |
+| International Press of Boston | Pure and Applied Mathematics Quarterly | Garoufalidis & Kashaev (2023), *The descendant colored Jones polynomials* | None recorded |
+| International Press of Boston | Surveys in Differential Geometry | Sparks (2011), *Sasaki-Einstein Manifolds* | arXiv:1004.2461v2 |
 | Royal Society Publishing | Proceedings of the Royal Society A | Townsend (1951), *On the fine-scale structure of turbulence* | None recorded |
 | Royal Society Publishing | Proceedings of the Royal Society A | Atiyah et al. (1978), *Self-duality in four-dimensional Riemannian geometry* | None recorded |
 | Royal Society Publishing | Proceedings of the Royal Society of Edinburgh | Thomson (1869), *On Vortex Atoms* | None recorded |
@@ -1201,44 +1331,13 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Royal Society Publishing | Proceedings of the Royal Society of London. Series A... | Moffatt & Ricca (1992), *Helicity and the Calugareanu invariant* | None recorded |
 | Royal Society Publishing | Transactions of the Royal Society of Edinburgh | Tait (1877), *On Knots* | None recorded |
 | Royal Society Publishing | Transactions of the Royal Society of Edinburgh | Haseman (1918), *On Knots, with a Census of the Amphicheirals with Twelve Crossings* | None recorded |
-| International Press of Boston | Advances in Theoretical and Mathematical Physics | Chamseddine et al. (2007), *Gravity and the standard model with neutrino mixing* | None recorded |
-| International Press of Boston | Advances in Theoretical and Mathematical Physics | Dimofte et al. (2013), *3-Manifolds and 3d Indices* | arXiv:1112.5179v1 |
-| International Press of Boston | Asian Journal of Mathematics | Lawrence & Zagier (1999), *Modular forms and quantum invariants of 3-manifolds* | None recorded |
-| International Press of Boston | Communications in Number Theory and Physics | Garoufalidis & Kashaev (2015), *Evaluation of State Integrals at Rational Points* | arXiv:1411.6062v2 |
-| International Press of Boston | Communications in Number Theory and Physics | Crew et al. (2025), *Resurgence, Habiro elements and strange identities* | arXiv:2304.07001v3 |
-| International Press of Boston | Current Developments in Mathematics | Lurie (2009), *On the classification of topological field theories* | arXiv:0905.0465 |
-| International Press of Boston | Journal of Differential Geometry | Gray (1970), *Nearly Kähler manifolds* | None recorded |
-| International Press of Boston | Journal of Differential Geometry | Lichnerowicz (1977), *Les variétés de Poisson et leurs algèbres de Lie associées* | None recorded |
-| International Press of Boston | Journal of Differential Geometry | Webster (1978), *Pseudo-Hermitian structures on a real hypersurface* | None recorded |
-| International Press of Boston | Journal of Differential Geometry | Jerison & Lee (1987), *The Yamabe problem on CR manifolds* | None recorded |
-| International Press of Boston | Journal of Differential Geometry | Beasley & Witten (2005), *Non-abelian localization for Chern-Simons theory* | None recorded |
-| International Press of Boston | Mathematical Research Letters | Etingof & Ostrik (2004), *Module categories over representations of SL\_q(2) and graphs* | arXiv:math/0302130 |
-| International Press of Boston | Mathematical Research Letters | Dolgushev & Rubtsov (2005), *A simple algebraic proof of the algebraic index theorem* | arXiv:math/0408210v3 |
-| International Press of Boston | Mathematical Research Letters | Garoufalidis & Kashaev (2017), *From State Integrals to q-Series* | arXiv:1304.2705 |
-| International Press of Boston | Pure and Applied Mathematics Quarterly | Ram (2006), *Alcove Walks, Hecke Algebras, Spherical Functions, Crystals and Column Strict Tableaux* | arXiv:math/0601343 |
-| International Press of Boston | Pure and Applied Mathematics Quarterly | Garoufalidis & Kashaev (2023), *The descendant colored Jones polynomials* | None recorded |
-| International Press of Boston | Surveys in Differential Geometry | Sparks (2011), *Sasaki-Einstein Manifolds* | arXiv:1004.2461v2 |
-| De Gruyter | Algebraic Geometry and Topology: A Symposium in Hono... | Milnor (1957), *Isotopy of links* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Abel (1826), *Auflösung einer mechanischen Aufgabe* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Helmholtz (1858), *Über Integrale der hydrodynamischen Gleichungen, welche den Wirbelbewegungen entsprechen* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Farkas (1902), *Theorie der einfachen Ungleichungen* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Mahler (1932), *Zur Approximation der Exponentialfunktion und des Logarithmus. Teil I.* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Hasse & Schmidt (1937), *Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper...* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Kleshchev (1995), *Branching rules for modular representations of symmetric groups, II* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Geck & Lambropoulou (1997), *Markov traces and knot invariants related to Iwahori--Hecke algebras of type B* | arXiv:math/0405508v1 |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Orellana (1999), *Weights of Markov traces on Hecke algebras* | arXiv:math/9806163v1 |
-| De Gruyter | Journal für die reine und angewandte Mathematik | Paris & Rolfsen (2000), *Geometric subgroups of mapping class groups* | None recorded |
-| De Gruyter | Journal für die reine und angewandte Mathematik (Cre... | Koroteev & Zeitlin (2023), *q-Opers, QQ-systems, and Bethe Ansatz II: Generalized Minors* | arXiv:2108.04184 |
-| De Gruyter | Monograph / Book | Birman (1974), *Braids, Links, and Mapping Class Groups* | None recorded |
-| De Gruyter | Monograph / Book | Milnor & Stasheff (1974), *Characteristic Classes* | None recorded |
-| De Gruyter | Monograph / Book | Turaev (1994), *Quantum Invariants of Knots and 3-Manifolds* | None recorded |
-| De Gruyter | Monograph / Book | Turaev (2010), *Quantum Invariants of Knots and 3-Manifolds* | None recorded |
 | Mathematical Sciences Publishers (MSP) | Algebra & Number Theory | Snyder & Tingley (2009), *The half-twist for U\_q(g) representations* | None recorded |
 | Mathematical Sciences Publishers (MSP) | Algebra & Number Theory | Lam & Pylyavskyy (2015), *Electrical networks and Lie theory* | arXiv:1103.3475v3 |
 | Mathematical Sciences Publishers (MSP) | Algebraic & Geometric Topology | Baseilhac & Benedetti (2007), *Quantum hyperbolic geometry* | None recorded |
 | Mathematical Sciences Publishers (MSP) | Algebraic & Geometric Topology | Tran (2013), *Proof of a stronger version of the AJ conjecture for torus knots* | arXiv:1111.5065 |
 | Mathematical Sciences Publishers (MSP) | Algebraic &amp; Geometric Topology | Garoufalidis et al. (2015), *The Ptolemy field of 3-manifold-representations* | arXiv:1401.5542v1 |
 | Mathematical Sciences Publishers (MSP) | Geometry & Topology | Bonahon & Wong (2011), *Quantum traces for representations of surface groups in SL2(C)* | arXiv:1003.5250 |
+| Mathematical Sciences Publishers (MSP) | Geometry & Topology | Garoufalidis & Lê (2011), *Asymptotics of the colored Jones function of a knot* | arXiv:math/0508100v6 |
 | Mathematical Sciences Publishers (MSP) | Geometry & Topology | Morrison & Walker (2012), *Blob homology* | arXiv:1009.5025 |
 | Mathematical Sciences Publishers (MSP) | Geometry & Topology | Dimofte & Garoufalidis (2013), *The quantum content of the gluing equations* | arXiv:1202.6268v2 |
 | Mathematical Sciences Publishers (MSP) | Geometry & Topology | Garoufalidis et al. (2015), *1-Efficient Triangulations and the Index of a Cusped Hyperbolic 3-Manifold* | arXiv:1303.5278 |
@@ -1248,6 +1347,21 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Mathematical Sciences Publishers (MSP) | Pacific Journal of Mathematics | Riera & Rodríguez (1992), *The period matrix of Bring's curve* | None recorded |
 | Mathematical Sciences Publishers (MSP) | Pacific Journal of Mathematics | Weber (2005), *Kepler's small stellated dodecahedron as a Riemann surface* | None recorded |
 | Mathematical Sciences Publishers (MSP) | Pacific Journal of Mathematics | Nikolaus & Waldorf (2013), *Four equivalent versions of nonabelian gerbes* | arXiv:1103.4815v3 |
+| EMS Press | Commentarii Mathematici Helvetici | Eckmann (1944), *Harmonische Funktionen und Randwertaufgaben in einem Komplex* | None recorded |
+| EMS Press | Commentarii Mathematici Helvetici | Cheng (1976), *Eigenfunctions and nodal sets* | arXiv:2302.02540v3 |
+| EMS Press | Commentarii Mathematici Helvetici | Scharlemann & Thompson (1989), *Link genus and the Conway moves* | None recorded |
+| EMS Press | Journal of Noncommutative Geometry | Yekutieli (2014), *Combinatorial Descent Data for Gerbes* | arXiv:1109.1919v3 |
+| EMS Press | Journal of the European Mathematical Society | Bovier et al. (2004), *Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times* | arXiv:math/0207182 |
+| EMS Press | Journal of the European Mathematical Society | Berarducci & Mantova (2018), *Surreal numbers, derivations and transseries* | arXiv:1503.00315v3 |
+| EMS Press | Journal of the European Mathematical Society | Frenkel et al. (2023), *q-Opers, QQ-Systems, and Bethe Ansatz* | arXiv:2002.07344 |
+| EMS Press | Journal of the European Mathematical Society | Aistleitner & Borda (2025), *A conjecture of Zagier and the value distribution of quantum modular forms* | arXiv:2110.07407 |
+| EMS Press | Monograph / Book | Dehornoy et al. (2015), *Foundations of Garside Theory* | arXiv:1309.0796 |
+| EMS Press | Proceedings of the International Congress of Mathema... | Ghys (2007), *Knots and dynamics* | None recorded |
+| EMS Press | Publications of the Research Institute for Mathemati... | Woronowicz (1987), *Twisted SU(2) group. An example of a non-commutative differential calculus* | None recorded |
+| EMS Press | Publications of the Research Institute for Mathemati... | Habiro (2004), *Cyclotomic completions of polynomial rings* | arXiv:math/0209324v1 |
+| EMS Press | Quantum Topology | Geer et al. (2013), *Traces on ideals in pivotal categories* | arXiv:1103.1660 |
+| EMS Press | Quantum Topology | Ohtsuki (2016), *On the asymptotic expansion of the Kashaev invariant of the 5\_2 knot* | None recorded |
+| EMS Press | Trends in Representation Theory of Algebras and Rela... | Ariki (2008), *Finite dimensional Hecke algebras* | arXiv:0708.0446 |
 | Duke University Press | Duke Mathematical Journal | Birkhoff (1937), *Rings of sets* | None recorded |
 | Duke University Press | Duke Mathematical Journal | Birman et al. (1983), *Abelian and solvable subgroups of the mapping class groups* | None recorded |
 | Duke University Press | Duke Mathematical Journal | Beilinson et al. (1990), *A geometric setting for the quantum deformation of mathrm(GL)\_n* | None recorded |
@@ -1256,43 +1370,45 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Duke University Press | Duke Mathematical Journal | Koelink (1994), *The quantum group of plane motions and the Hahn-Exton q-Bessel function* | None recorded |
 | Duke University Press | Duke Mathematical Journal | Kostant (1999), *A cubic Dirac operator and the emergence of Euler number multiplets of representations for equal rank subgr...* | None recorded |
 | Duke University Press | Duke Mathematical Journal | Neumann & Yang (1999), *Bloch invariants of hyperbolic 3-manifolds* | arXiv:math/9712224 |
-| Duke University Press | Duke Mathematical Journal | Lê (2000), *Integrality and symmetry of quantum link invariants* | None recorded |
+| Duke University Press | Duke Mathematical Journal | Toledano Laredo (2002), *A Kohno-Drinfeld theorem for quantum Weyl groups* | arXiv:math/0009181 |
+| Duke University Press | Duke Mathematical Journal | Lu et al. (2007), *Regular algebras of dimension 4 and their A-infinity-Ext-algebras* | arXiv:math/0411497v1 |
 | Duke University Press | Duke Mathematical Journal | Zickert (2009), *The volume and Chern-Simons invariant of a representation* | None recorded |
 | Duke University Press | Duke Mathematical Journal | Webster & Williamson (2011), *The geometry of Markov traces* | arXiv:0911.4494v2 |
+| Duke University Press | Duke Mathematical Journal | Elias & Hogancamp (2025), *Categorical diagonalization of full twists* | arXiv:1801.00191 |
 | Duke University Press | Journal of Mathematics of Kyoto University | Ariki (1996), *On the decomposition numbers of the Hecke algebra of G(m, 1, n)* | None recorded |
 | Société Mathématique de France (SMF) | Annales scientifiques de l'École Normale Supérieure | Atiyah (1971), *Riemann surfaces and spin structures* | None recorded |
 | Société Mathématique de France (SMF) | Annales scientifiques de l'École Normale Supérieure | Borel (1974), *Stable real cohomology of arithmetic groups* | None recorded |
 | Société Mathématique de France (SMF) | Annales Scientifiques de l'École Normale Supérieure | Borel (1977), *Cohomologie de SL\_n et valeurs de fonctions zêta aux points entiers* | None recorded |
 | Société Mathématique de France (SMF) | Annales scientifiques de l'École normale supérieure | Pimsner & Popa (1986), *Entropy and index for subfactors* | None recorded |
 | Société Mathématique de France (SMF) | Annales Scientifiques de l'École Normale Supérieure | Deligne & Goncharov (2005), *Groupes fondamentaux motiviques de Tate mixte* | arXiv:math/0302267v2 |
+| Société Mathématique de France (SMF) | Annales scientifiques de l'École normale supérieure | Goncharov & Kenyon (2013), *Dimers and cluster integrable systems* | arXiv:1107.5588v2 |
 | Société Mathématique de France (SMF) | Annales scientifiques de l'École Normale Supérieure (4) | Loday (1976), *K-théorie algébrique et représentations de groupes* | None recorded |
 | Société Mathématique de France (SMF) | Astérisque | Apéry (1979), *Irrationalité de zeta(2) et zeta(3)* | None recorded |
 | Société Mathématique de France (SMF) | Astérisque | Bennequin (1983), *Entrelacements et équations de Pfaff* | None recorded |
 | Société Mathématique de France (SMF) | Astérisque | Schäppi (2013), *The formal theory of Tannaka duality* | arXiv:1112.5213 |
 | Société Mathématique de France (SMF) | Bulletin de la Société Mathématique de France | Frenkel (1957), *Cohomologie non abélienne et espaces fibrés* | None recorded |
+| Société Mathématique de France (SMF) | Monograph / Book | Neshveyev & Tuset (2013), *Compact quantum groups and their representation categories* | None recorded |
 | Société Mathématique de France (SMF) | Monograph / Book | Ramis et al. (2013), *Local analytic classification of q-difference equations* | arXiv:0903.0853 |
-| Société Mathématique de France (SMF) | Monograph / Book | Neshveyev & Tuset (2014), *Compact quantum groups and their representation categories* | None recorded |
-| EMS Press | Commentarii Mathematici Helvetici | Eckmann (1944), *Harmonische Funktionen und Randwertaufgaben in einem Komplex* | None recorded |
-| EMS Press | Commentarii Mathematici Helvetici | Cheng (1976), *Eigenfunctions and nodal sets* | arXiv:2302.02540v3 |
-| EMS Press | Commentarii Mathematici Helvetici | Scharlemann & Thompson (1989), *Link genus and the Conway moves* | None recorded |
-| EMS Press | Journal of the European Mathematical Society | Bovier et al. (2004), *Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times* | arXiv:math/0207182 |
-| EMS Press | Journal of the European Mathematical Society | Berarducci & Mantova (2018), *Surreal numbers, derivations and transseries* | arXiv:1503.00315v3 |
-| EMS Press | Journal of the European Mathematical Society | Aistleitner & Borda (2025), *A conjecture of Zagier and the value distribution of quantum modular forms* | arXiv:2110.07407 |
-| EMS Press | Monograph / Book | Dehornoy et al. (2015), *Foundations of Garside Theory* | arXiv:1309.0796 |
-| EMS Press | Proceedings of the International Congress of Mathema... | Ghys (2007), *Knots and dynamics* | None recorded |
-| EMS Press | Publications of the Research Institute for Mathemati... | Woronowicz (1987), *Twisted SU(2) group. An example of a non-commutative differential calculus* | None recorded |
-| EMS Press | Publications of the Research Institute for Mathemati... | Habiro (2004), *Cyclotomic completions of polynomial rings* | arXiv:math/0209324v1 |
-| EMS Press | Quantum Topology | Ohtsuki (2016), *On the asymptotic expansion of the Kashaev invariant of the 5\_2 knot* | None recorded |
 | Taylor & Francis | Communications in Algebra | Keigher (1997), *On the ring of Hurwitz series* | None recorded |
 | Taylor & Francis | Communications in Algebra | Bokut & Shiao (2001), *Gröbner-Shirshov bases for Coxeter groups* | None recorded |
-| Taylor & Francis | Communications in Algebra | Bichon (2003), *The representation category of the quantum group of a non-degenerate bilinear form* | arXiv:math/0111114 |
+| Taylor & Francis | Communications in Algebra | Bichon (2003), *The representation category of the quantum group of a non-degenerate bilinear form* | None recorded |
 | Taylor & Francis | Communications in Algebra | Ito & Terwilliger (2007), *The q-tetrahedron algebra and its finite-dimensional irreducible modules* | arXiv:math/0602199 |
+| Taylor & Francis | Communications in Partial Differential Equations | Chae & Wolf (2017), *Removing discretely self-similar singularities for the 3D Navier-Stokes equations* | arXiv:1610.09464 |
 | Taylor & Francis | Monograph / Book | Born (1978), *My Life: Recollections of a Nobel Laureate* | None recorded |
 | Taylor & Francis | Philosophical Magazine | Zeeman (1897), *On the influence of magnetism on the nature of the light emitted by a substance* | None recorded |
 | Taylor & Francis | Philosophical Magazine | Bohr (1913), *On the Constitution of Atoms and Molecules* | None recorded |
 | Taylor & Francis | Philosophical Magazine | Landauer (1970), *Electrical resistance of disordered one-dimensional lattices* | None recorded |
 | Taylor & Francis | The American Mathematical Monthly | Kac (1966), *Can one hear the shape of a drum?* | None recorded |
 | Taylor & Francis | The London, Edinburgh, and Dublin Philosophical Maga... | Scott (1952), *LXXXII. The binding energy of the Thomas-Fermi atom* | None recorded |
+| AAAS (Science) | Science | Abo-Shaeer et al. (2001), *Observation of vortex lattices in Bose-Einstein condensates* | None recorded |
+| AAAS (Science) | Science | Lattimer & Prakash (2004), *The physics of neutron stars* | None recorded |
+| AAAS (Science) | Science | Hessels et al. (2006), *A radio pulsar spinning at 716 Hz* | None recorded |
+| AAAS (Science) | Science | Yagi & Yunes (2013), *I-Love-Q: Unexpected Universal Relations for Neutron Stars and Quark Stars* | arXiv:1302.4499 |
+| AAAS (Science) | Science | Borsányi et al. (2015), *Ab initio calculation of the neutron-proton mass difference* | arXiv:1406.4088v2 |
+| AAAS (Science) | Science | Parker et al. (2018), *Measurement of the fine-structure constant as a test of the Standard Model* | None recorded |
+| AAAS (Science) | Science | Gauthier et al. (2019), *Giant vortex clusters in a two-dimensional quantum fluid* | arXiv:1801.06951 |
+| AAAS (Science) | Science | Luo et al. (2023), *Large effective magnetic fields from chiral phonons in rare-earth halides* | None recorded |
+| AAAS (Science) | Science | Aker et al. (2025), *Direct neutrino-mass measurement based on 259 days of KATRIN data* | None recorded |
 | SIAM | Monograph / Book | Murota (2003), *Discrete Convex Analysis* | None recorded |
 | SIAM | Monograph / Book | De Loera et al. (2013), *Algebraic and Geometric Ideas in the Theory of Discrete Optimization* | None recorded |
 | SIAM | SIAM Journal on Computing | Mulmuley & Sohoni (2001), *Geometric Complexity Theory I: An Approach to the P vs. NP and Related Problems* | None recorded |
@@ -1301,13 +1417,6 @@ This annex lists every cited work whose version of record is closed-access, grou
 | SIAM | SIAM Journal on Optimization | Lasserre (2001), *Global Optimization with Polynomials and the Problem of Moments* | None recorded |
 | SIAM | SIAM Journal on Optimization | Gouveia et al. (2010), *Theta bodies for polynomial ideals* | arXiv:0809.3480 |
 | SIAM | SIAM Review | Lim (2020), *Hodge Laplacians on graphs* | arXiv:1507.05379 |
-| AAAS (Science) | Science | Abo-Shaeer et al. (2001), *Observation of vortex lattices in Bose-Einstein condensates* | None recorded |
-| AAAS (Science) | Science | Lattimer & Prakash (2004), *The physics of neutron stars* | None recorded |
-| AAAS (Science) | Science | Hessels et al. (2006), *A radio pulsar spinning at 716 Hz* | None recorded |
-| AAAS (Science) | Science | Yagi & Yunes (2013), *I-Love-Q: Unexpected Universal Relations for Neutron Stars and Quark Stars* | arXiv:1302.4499 |
-| AAAS (Science) | Science | Gauthier et al. (2019), *Giant vortex clusters in a two-dimensional quantum fluid* | arXiv:1801.06951 |
-| AAAS (Science) | Science | Luo et al. (2023), *Large effective magnetic fields from chiral phonons in rare-earth halides* | None recorded |
-| AAAS (Science) | Science | Aker et al. (2025), *Direct neutrino-mass measurement based on 259 days of KATRIN data* | None recorded |
 | Pearson / Addison-Wesley | Monograph / Book | Lebedev (1965), *Special Functions and Their Applications* | None recorded |
 | Pearson / Addison-Wesley | Monograph / Book | Bohr & Mottelson (1969), *Nuclear Structure, Volume I: Single-Particle Motion* | None recorded |
 | Pearson / Addison-Wesley | Monograph / Book | Sweedler (1969), *Hopf Algebras* | None recorded |
@@ -1335,6 +1444,7 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Other Commercial & Academic Publishers | Annales de l'Institut Henri Poincaré, Probabilités e... | Blitvic (2014), *Two-parameter non-commutative Central Limit Theorem* | arXiv:1205.4003v1 |
 | Other Commercial & Academic Publishers | Annales de Physique | de Broglie (1925), *Recherches sur la théorie des Quanta* | None recorded |
 | Other Commercial & Academic Publishers | Annali della Scuola Normale Superiore di Pisa, Class... | Yang & Yau (1980), *Eigenvalues of the Laplacian of compact Riemann surfaces and minimal submanifolds* | None recorded |
+| Other Commercial & Academic Publishers | Annals of Formalized Mathematics | Dvorák & Kolmogorov (2024), *Duality theory in linear optimization and its extensions --- formally verified* | arXiv:2409.08119 |
 | Other Commercial & Academic Publishers | Annual Review of Astronomy and Astrophysics | Sneden et al. (2008), *Neutron-Capture Elements in the Early Galaxy* | None recorded |
 | Other Commercial & Academic Publishers | Annual Review of Nuclear Science | Nolen & Schiffer (1969), *Coulomb energies* | None recorded |
 | Other Commercial & Academic Publishers | Banach Center Publications | Dabrowski & Sitarz (2003), *Dirac operator on the standard Podles quantum sphere* | arXiv:math/0209048 |
@@ -1344,24 +1454,26 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Other Commercial & Academic Publishers | Complex Geometry Seminar | Rodríguez & González (1986), *On automorphisms of compact Riemann surfaces of genus four* | None recorded |
 | Other Commercial & Academic Publishers | Conference Proceedings | Jacoby & Lawrence (2004), *Some computations of Ohtsuki series* | None recorded |
 | Other Commercial & Academic Publishers | Czechoslovak Mathematical Journal | Calugareanu (1961), *Sur les classes d'isotopie des nuds tridimensionnels et leurs invariants* | None recorded |
+| Other Commercial & Academic Publishers | Differential and Integral Equations | Beirão da Veiga & Berselli (2002), *On the regularizing effect of the vorticity direction in incompressible viscous flows* | None recorded |
 | Other Commercial & Academic Publishers | Diophantine Geometry | Vojta (2007), *Jets via Hasse--Schmidt derivations* | arXiv:math/0407113v3 |
 | Other Commercial & Academic Publishers | Discrete and Continuous Dynamical Systems | Tao (2019), *On the universality of the incompressible Euler equation on compact manifolds* | None recorded |
+| Other Commercial & Academic Publishers | Electronic Proceedings in Theoretical Computer Science | Collins & Duncan (2020), *Hopf-Frobenius algebras and a simpler Drinfeld double* | arXiv:1905.00797 |
 | Other Commercial & Academic Publishers | Elementary Particle Theory: Proceedings of the 8th N... | Salam (1968), *Weak and electromagnetic interactions* | None recorded |
 | Other Commercial & Academic Publishers | Fundamenta Mathematicae | Kuratowski (1922), *Une méthode d'élimination des nombres transfinis des raisonnements mathématiques* | None recorded |
-| Other Commercial & Academic Publishers | Historia Mathematica | Selenius (1975), *Rationale of the chakravala process of Jayadeva and Bhaskara II* | None recorded |
-| Other Commercial & Academic Publishers | Historia Mathematica | Singh (1985), *The so-called Fibonacci numbers in ancient and medieval India* | None recorded |
-| Other Commercial & Academic Publishers | Hopf algebras in noncommutative geometry | Ohn (2005), *Quantum SL(3,C)'s: the missing case* | arXiv:math/0210244 |
+| Other Commercial & Academic Publishers | Gazette des Mathématiciens | Di Vizio et al. (2003), *Équations aux q-différences* | None recorded |
+| Other Commercial & Academic Publishers | Hopf Algebras in Noncommutative Geometry and Physics | Ohn (2005), *Quantum SL(3,C)'s: the missing case* | arXiv:math/0210244 |
 | Other Commercial & Academic Publishers | IBM Journal of Research and Development | Landauer (1961), *Irreversibility and Heat Generation in the Computing Process* | None recorded |
 | Other Commercial & Academic Publishers | IBM Journal of Research and Development | Bennett (1973), *Logical Reversibility of Computation* | None recorded |
 | Other Commercial & Academic Publishers | IEEE Transactions on Circuits and Systems I: Regular... | Dörfler & Bullo (2013), *Kron reduction of graphs with applications to electrical networks* | None recorded |
 | Other Commercial & Academic Publishers | IEEE Transactions on Information Theory | Schrijver (2005), *New code upper bounds from the Terwilliger algebra and semidefinite programming* | None recorded |
+| Other Commercial & Academic Publishers | Indiana University Mathematics Journal | Constantin & Fefferman (1993), *Direction of vorticity and the problem of global regularity for the Navier-Stokes equations* | None recorded |
 | Other Commercial & Academic Publishers | Indiana University Mathematics Journal | Cima et al. (2010), *Truncated Toeplitz operators: spatial isomorphism, unitary equivalence, and similarity* | None recorded |
 | Other Commercial & Academic Publishers | Isis | Rashed (1990), *A Pioneer in Anaclastics: Ibn Sahl on Burning Mirrors and Lenses* | None recorded |
 | Other Commercial & Academic Publishers | J. Qufu Norm. Univ., Nat. Sci. Ed. | Collatz (1986), *On the motivation and origin of the (3n+1)-problem* | None recorded |
 | Other Commercial & Academic Publishers | Journal of the Faculty of Science, University of Tok... | Iwahori (1964), *On the structure of a Hecke ring of a Chevalley group over a finite field* | None recorded |
 | Other Commercial & Academic Publishers | Journal of the Optical Society of America | Kronig (1926), *On the theory of dispersion of X-rays* | None recorded |
 | Other Commercial & Academic Publishers | Kongelige Danske Videnskabernes Selskab, Matematisk-... | Nilsson (1955), *Binding states of individual nucleons in strongly deformed nuclei* | None recorded |
-| Other Commercial & Academic Publishers | Management Science | Kantorovich (1939), *Mathematical methods of organizing and planning production* | None recorded |
+| Other Commercial & Academic Publishers | Management Science | Kantorovich (1960), *Mathematical methods of organizing and planning production* | None recorded |
 | Other Commercial & Academic Publishers | Matematisk-fysiske Skrifter udgivet af Det Kongelige... | Fröman (1957), *Alpha Decay of Deformed Nuclei* | None recorded |
 | Other Commercial & Academic Publishers | Mathematics of Operations Research | Laurent (2003), *A Comparison of the Sherali-Adams, Lovász-Schrijver, and Lasserre Relaxations for 0--1 Programming* | None recorded |
 | Other Commercial & Academic Publishers | Michigan Mathematical Journal | Mahler (1964), *An inequality for the discriminant of a polynomial* | None recorded |
@@ -1391,14 +1503,17 @@ This annex lists every cited work whose version of record is closed-access, grou
 | Other Commercial & Academic Publishers | Operators and Matrices | Cima et al. (2008), *Truncated Toeplitz operators on finite dimensional spaces* | None recorded |
 | Other Commercial & Academic Publishers | Philips Research Reports Supplements | Delsarte (1973), *An algebraic approach to the association schemes of coding theory* | None recorded |
 | Other Commercial & Academic Publishers | Physical Chemistry Chemical Physics | Eibenberger et al. (2013), *Matter--wave interference of particles selected from a molecular library with masses exceeding 10 000 amu* | arXiv:1310.8343 |
-| Other Commercial & Academic Publishers | Proceedings of the 19th Annual IEEE Symposium on Log... | Abramsky & Coecke (2004), *A categorical semantics of quantum protocols* | arXiv:quant-ph/0402130 |
+| Other Commercial & Academic Publishers | Proceedings of the 19th Annual IEEE Symposium on Log... | Abramsky & Coecke (2004), *A categorical semantics of quantum protocols* | None recorded |
 | Other Commercial & Academic Publishers | Proceedings of the 9th ACM SIGPLAN International Con... | The mathlib Community (2020), *The Lean mathematical library* | None recorded |
+| Other Commercial & Academic Publishers | Proceedings of the American Academy of Arts and Scie... | Birkhoff (1913), *The Generalized Riemann Problem for Linear Differential Equations and the Allied Problems for Linear Differ...* | None recorded |
 | Other Commercial & Academic Publishers | Proceedings of the Hyderabad Conference on Algebraic... | Lakshmibai & Seshadri (1991), *Standard monomial theory* | None recorded |
 | Other Commercial & Academic Publishers | Proceedings of the Koninklijke Nederlandse Akademie... | Casimir (1948), *On the attraction between two perfectly conducting plates* | None recorded |
 | Other Commercial & Academic Publishers | Proceedings of the Physico-Mathematical Society of J... | Yukawa (1935), *On the Interaction of Elementary Particles. I* | None recorded |
+| Other Commercial & Academic Publishers | Pure Mathematical Sciences | Kattan & Singerman (2024), *Hecke--Farey coordinates for Bring's surface* | arXiv:2402.08782v1 |
 | Other Commercial & Academic Publishers | Quantum Groups and Their Applications in Physics (Pr... | Faddeev (1996), *Current-like variables in massive and massless integrable models* | arXiv:hep-th/9408041 |
 | Other Commercial & Academic Publishers | Quantum Information and Computation | Shi (2003), *Both Toffoli and Controlled-NOT need little help to do universal quantum computation* | arXiv:quant-ph/0205115 |
 | Other Commercial & Academic Publishers | Quantum Information and Computation IX | Kauffman & Lomonaco (2016), *Braiding with Majorana fermions* | arXiv:1603.07827v1 |
+| Other Commercial & Academic Publishers | Real Analysis Exchange | Edgar (2010), *Transseries for beginners* | arXiv:0801.4877v5 |
 | Other Commercial & Academic Publishers | Recueil Mathématique (Matematicheskii Sbornik) | Markov (1936), *Über die freie Äquivalenz der geschlossenen Zöpfe* | None recorded |
 | Other Commercial & Academic Publishers | Reports on Mathematical Physics | Pusz & Woronowicz (1989), *Twisted second quantization* | None recorded |
 

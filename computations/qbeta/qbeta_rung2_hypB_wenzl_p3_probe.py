@@ -219,7 +219,13 @@ def main() -> int:
                "— the forms differ by a factor of ~4200 at the substrate",
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates rung-2 vs Wenzl p_3 Hyp-B separation at canonical "
+            "proton pin q_parameter.Q_50_DIGIT_STR"
+        ),
+    })
     print(f"  Witness: qbeta-rung2-hyp-b-wenzl-p3-probe.witness.json")
     return 0
 

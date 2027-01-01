@@ -13,10 +13,26 @@ Emits `computations/probes/divided-power-todd-exact-recurrence-probe.witness.jso
 
 from __future__ import annotations
 
-import math
 import sys as _sys
 from fractions import Fraction
 from pathlib import Path as _Path
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(k):
+        r = r * (n - i) // (i + 1)
+    return r
 
 _REPO_ROOT = _Path(__file__).resolve().parents[2]
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -49,12 +65,12 @@ def main() -> int:
 
     # 1. Pure-integer Hurwitz moment-cumulant recursion through N = 40
     n_moment_max = 40
-    kappa = [0] + [math.factorial(k - 1) for k in range(1, n_moment_max + 1)]
+    kappa = [0] + [_factorial(k - 1) for k in range(1, n_moment_max + 1)]
     mu_dp = hurwitz_moments_from_cumulants(kappa)
     moment_mismatches = sum(
-        1 for n in range(n_moment_max + 1) if mu_dp[n] != math.factorial(n)
+        1 for n in range(n_moment_max + 1) if mu_dp[n] != _factorial(n)
     )
-    fact_40_bits = math.factorial(n_moment_max).bit_length()
+    fact_40_bits = _factorial(n_moment_max).bit_length()
 
     # 2. Pure-integer dyadicToddInt vs IsToddSeq binomial convolution through N = 60
     max_todd = 60
@@ -68,7 +84,7 @@ def main() -> int:
         for i in range(n):
             j = n - i
             sign = -1 if (j + 1) % 2 == 1 else 1
-            conv += sign * math.comb(n, i) * b_prime[i]
+            conv += sign * _comb(n, i) * b_prime[i]
         want = Fraction(1, 1) if n == 1 else Fraction(0, 1)
         if conv != want:
             is_todd_mismatches += 1
@@ -77,7 +93,7 @@ def main() -> int:
     euler_maclaurin_mismatches = sum(
         1
         for n in range(1, max_todd + 1)
-        if sum(math.comb(n + 1, k) * b_minus[k] for k in range(n + 1)) != 0
+        if sum(_comb(n + 1, k) * b_minus[k] for k in range(n + 1)) != 0
     )
 
     # 3. Proton-pinned substrate anchor q_0 evaluation (physical_proton only, 0 fitting)

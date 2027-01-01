@@ -144,6 +144,9 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SUBSTRATE_PY = os.path.join(ROOT, "tools", "qou-substrate", "python")
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 SCAN_ROOT = os.path.join(ROOT, "computations")
 BASELINE = os.path.join(ROOT, "computations",
                         "witness-failed-assertion-baseline.json")
@@ -207,6 +210,56 @@ def _load_baseline() -> dict[str, int]:
     return {k: int(v) for k, v in (b.get("witnesses") or {}).items()}
 
 
+def _monotonic_ratchet_witnesses(
+    found: dict[str, dict],
+    existing: dict[str, int],
+) -> tuple[
+    dict[str, int],
+    list[tuple[str, int, int]],
+    list[str],
+    list[tuple[str, int, int]],
+]:
+    """Drain-only baseline update.
+
+    When ``existing`` is non-empty, ``--write-baseline`` may only shrink or
+    prune existing entries:
+      * ``rel not in existing`` -> refused (returned in ``new_unbanked``);
+      * ``found[rel].count > existing[rel]`` -> capped at ``existing[rel]``
+        (returned in ``grown_unbanked``);
+      * ``found[rel].count < existing[rel]`` -> lowered or dropped (returned in
+        ``drained``).
+    When ``existing`` is empty (cold bootstrap with no baseline on disk),
+    initializes directly from ``found``.
+    """
+    if not existing:
+        ratcheted = {k: int(v["count"]) for k, v in sorted(found.items())}
+        return ratcheted, [], [], []
+
+    ratcheted: dict[str, int] = {}
+    drained: list[tuple[str, int, int]] = []
+    new_unbanked: list[str] = []
+    grown_unbanked: list[tuple[str, int, int]] = []
+
+    for rel, was in sorted(existing.items()):
+        now = int(found.get(rel, {}).get("count", 0))
+        if now <= 0:
+            drained.append((rel, was, 0))
+        elif now < was:
+            ratcheted[rel] = now
+            drained.append((rel, was, now))
+        elif now == was:
+            ratcheted[rel] = was
+        else:
+            ratcheted[rel] = was
+            grown_unbanked.append((rel, was, now))
+
+    for rel in sorted(found):
+        if rel not in existing:
+            new_unbanked.append(rel)
+
+    return ratcheted, drained, new_unbanked, grown_unbanked
+
+
 def _self_test() -> int:
     cases = [
         ({"allPassed": False, "assertions": []}, ["<allPassed>"]),
@@ -228,7 +281,44 @@ def _self_test() -> int:
         if got != want:
             print(f"  self-test {i}: got {got!r}, want {want!r}")
             bad += 1
-    print(f"self-test: {len(cases) - bad}/{len(cases)} passed")
+
+    # Drain-only monotonic baseline ratchet self-test (qou-ad4t).
+    rat, dr, nw, gr = _monotonic_ratchet_witnesses(
+        found={
+            "computations/partial.witness.json": {"count": 1},
+            "computations/same.witness.json": {"count": 2},
+            "computations/grown.witness.json": {"count": 4},
+            "computations/new_red.witness.json": {"count": 1},
+        },
+        existing={
+            "computations/gone.witness.json": 2,
+            "computations/partial.witness.json": 3,
+            "computations/same.witness.json": 2,
+            "computations/grown.witness.json": 2,
+        },
+    )
+    if rat != {
+        "computations/grown.witness.json": 2,
+        "computations/partial.witness.json": 1,
+        "computations/same.witness.json": 2,
+    }:
+        print(f"  self-test monotonic ratcheted mismatch: {rat!r}")
+        bad += 1
+    if dr != [
+        ("computations/gone.witness.json", 2, 0),
+        ("computations/partial.witness.json", 3, 1),
+    ]:
+        print(f"  self-test monotonic drained mismatch: {dr!r}")
+        bad += 1
+    if nw != ["computations/new_red.witness.json"]:
+        print(f"  self-test monotonic new_unbanked mismatch: {nw!r}")
+        bad += 1
+    if gr != [("computations/grown.witness.json", 2, 4)]:
+        print(f"  self-test monotonic grown_unbanked mismatch: {gr!r}")
+        bad += 1
+
+    total_checks = len(cases) + 4
+    print(f"self-test: {total_checks - bad}/{total_checks} passed")
     return 1 if bad else 0
 
 
@@ -241,6 +331,10 @@ def main(argv: list[str]) -> int:
     total_asserts = sum(v["count"] for v in found.values())
 
     if "--write-baseline" in argv:
+        existing = _load_baseline()
+        ratcheted, drained_wb, new_unbanked, grown_unbanked = (
+            _monotonic_ratchet_witnesses(found, existing)
+        )
         payload = {
             "note": (
                 "Witnesses committed with a recorded assertion failure. This "
@@ -249,8 +343,8 @@ def main(argv: list[str]) -> int:
                 "categories) and re-run. Adding a file here to silence it "
                 "defeats the mechanism."
             ),
-            "count": total_files,
-            "witnesses": {k: v["count"] for k, v in sorted(found.items())},
+            "count": len(ratcheted),
+            "witnesses": ratcheted,
         }
         # Provenance stamp (bean qou-4un2): this producer writes its
         # witness directly, so nothing else records which script made
@@ -269,8 +363,17 @@ def main(argv: list[str]) -> int:
             indent=2,
             ensure_ascii=True,
         )
-        print(f"wrote baseline: {total_files} witnesses, "
-              f"{total_asserts} failed assertion(s)")
+        banked_asserts = sum(ratcheted.values())
+        print(
+            f"wrote monotonic baseline: {len(ratcheted)} witnesses "
+            f"(was {len(existing)}, drained {len(drained_wb)}), "
+            f"{banked_asserts} baselined failed assertion(s)"
+        )
+        if new_unbanked or grown_unbanked:
+            print(
+                f"NOT BANKED (drain-only guard): {len(new_unbanked)} NEW, "
+                f"{len(grown_unbanked)} GROWN live red witness(es) refused"
+            )
         return 0
 
     baseline = _load_baseline()

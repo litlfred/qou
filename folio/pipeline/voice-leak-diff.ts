@@ -20,10 +20,9 @@
  * sub-kind.
  */
 import { spawnSync } from "node:child_process";
-import { audit, scanText, type LeakClass, type LeakHit } from "./voice-leak-audit";
+import { audit, discoverPaperDirs, scanText, type LeakClass, type LeakHit } from "./voice-leak-audit";
 
-const PAPER = "folio/quantum-observable-universe";
-const CLASSES = new Set<LeakClass>(["L1", "L2", "L3"]);
+const CLASSES = new Set<LeakClass>(["L1", "L2", "L3", "L5"]);
 
 /** Hits of `head` beyond the count its sub-kind had in `base`. */
 export function added(base: LeakHit[], head: LeakHit[]): LeakHit[] {
@@ -60,13 +59,17 @@ if (import.meta.main) {
   const i = process.argv.indexOf("--base");
   const ref = i > 0 ? process.argv[i + 1] : "origin/main";
   const base = ref && git("merge-base", ref, "HEAD")?.trim();
-  const names = base && git("diff", "--no-renames", "--name-only", "--diff-filter=d", base, "--", PAPER);
+  const paperDirs = discoverPaperDirs();
+  const names = base && paperDirs.length
+    ? git("diff", "--no-renames", "--name-only", "--diff-filter=d", base, "--", ...paperDirs)
+    : "";
   if (!base || names === undefined) {
     console.error(`voice-leak-diff: UNCHECKED, cannot compare with ${ref}`);
     process.exit(2);
   }
   const touched = new Set(names.split("\n").filter((f) => f.endsWith(".md")));
-  const { reports } = touched.size ? await audit(PAPER, CLASSES) : { reports: [] };
+  const touchedDirs = paperDirs.filter((d) => [...touched].some((f) => f.startsWith(`${d}/`)));
+  const { reports } = touchedDirs.length ? await audit(touchedDirs, CLASSES) : { reports: [] };
   let n = 0;
   for (const r of reports) {
     if (!touched.has(r.file)) continue;
@@ -78,7 +81,7 @@ if (import.meta.main) {
   }
   console.log(
     n
-      ? `voice-leak-diff: WARNING, ${n} new line(s) name Lean or speak in the first person. Restate them in mathematical terms and move Lean names to the block's .ts authorNotes. This does not block the merge.`
+      ? `voice-leak-diff: WARNING, ${n} new line(s) contain voice or internal-audit leaks. Restate them in mathematical terms and move Lean/audit notes to the block's .ts authorNotes. This does not block the merge.`
       : `voice-leak-diff: none new in ${touched.size} changed prose file(s)`,
   );
 }

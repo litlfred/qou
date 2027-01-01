@@ -20,7 +20,7 @@ export default proposition({
     },
   ],
   label: "prop:reeb-operations-per-planck",
-  lean: { ref: "qou:QOU.Information.reeb_operations_per_planck_count", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Information.reeb_operations_per_planck_complete", validation: "leanok" },
   title: "Discrete iterations per Reeb circuit",
   tags: [
     "planck-time",

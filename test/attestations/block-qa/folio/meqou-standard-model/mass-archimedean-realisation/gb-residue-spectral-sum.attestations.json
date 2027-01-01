@@ -165,6 +165,23 @@
         "notes": "The Lean proof contains a sorry placeholder, indicating it is incomplete.",
         "evidence": "folio/meqou-standard-model/mass-theory/gb-residue-spectral-sum.lean:1 — sorry placeholder present",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "a094ce0c96bd",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): gb-residue-spectral-sum-proof.md proves Claims 1 and 3 over Z[u] via Bezout coprimality of u^e and (u^4+1)^(n-1) and monic polynomial division (matching MarkovTracePoleStructure.gb_residue_spectral_sum_decomposition), and explicitly declares the real u_0 = q_0^(1/2) > 0 evaluation step in Step 4 for Claim 2."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -369,6 +386,23 @@
         },
         "reviewed_tree": "23c09960b08c0841343c94e8b18d63dc70d1ab02",
         "notes": "Second review of the change that takes the Markov trace itself, not its absolute value, as the single-level mass: statement, narrative proof and Lean declaration agree."
+      },
+      {
+        "field_hash": {
+          "md": "b92412dbeb06",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w2",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
       }
     ],
     "proof-rater-strategy-clarity": [

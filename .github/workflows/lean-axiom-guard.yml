@@ -73,7 +73,13 @@ jobs:
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           ./scripts/lean-cache-restore.sh \
-            || echo "cache restore unavailable — the guard step will neutral-skip"
+            || echo "cache restore unavailable — trying Mathlib cloud cache fallback"
+          mathlib_oleans=$(find .lake/packages/mathlib folio/quantum-observable-universe/lean/.lake/packages/mathlib -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
+          if [ "${mathlib_oleans:-0}" -lt 2000 ]; then
+            echo "mathlib oleans (${mathlib_oleans:-0}) < 2000 — fetching Mathlib cache via lake exe cache get"
+            (cd folio/quantum-observable-universe/lean && lake exe cache get) \
+              || echo "::warning::lake exe cache get failed — the guard step will neutral-skip"
+          fi
 
       - name: Decide whether the environment is warm enough to gate on
         id: warm
@@ -83,7 +89,7 @@ jobs:
             echo "warm=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          mathlib_oleans=$(find .lake/packages/mathlib -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
+          mathlib_oleans=$(find .lake/packages/mathlib folio/quantum-observable-universe/lean/.lake/packages/mathlib -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
           if [ "${mathlib_oleans:-0}" -lt 2000 ]; then
             echo "::warning::olean cache unavailable (${mathlib_oleans:-0} mathlib oleans) — axiom guard neutral-skipped"
             echo "warm=no" >> "$GITHUB_OUTPUT"

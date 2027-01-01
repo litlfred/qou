@@ -1,0 +1,386 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:02:57.907282+00:00",
+  "commitSha": "6d8b1c7be12764f36765ebe5cd31fe7bd9e5008e",
+  "assertions": [
+    {
+      "name": "sympy_all_7_f28_and_f37_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact partial-fraction & algebraic verification"
+    },
+    {
+      "name": "dual_engine_130_vs_120dps_strict_diff_below_1e110",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "130-dps flint.arb vs 120-dps mpmath strict midpoint+radius check"
+    },
+    {
+      "name": "f28_bagfree_weinberg_a1_rZ_within_1sigma_of_both_Distler_and_CREMA",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Bag-free #21815 weinberg_chiral_vmd_a1_core r_Z vs Distler 1.045 & CREMA 1.082 fm"
+    },
+    {
+      "name": "f28_bagfree_chiral_Lambda_chi_rZ_within_0p3sigma_of_Distler_1p045fm",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Bag-free #21815 vmd_chiral_scale_Lambda_chi r_Z vs Distler 1.045 +/- 0.016 fm"
+    },
+    {
+      "name": "f28_bagfree_pure_21cm_HFS_within_0p4pct_of_H_maser_and_beats_old_cloudy_bag",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Bag-free U_q(sl_2) N3 + #21815 Weinberg a1-core 21-cm HFS vs 1420.40575 MHz (+0.36% vs old +0.67%)"
+    },
+    {
+      "name": "f37_fcc_1D_Green_recurrence_n_minus20_to_20_residual_below_1e120",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact 1D lattice Helmholtz-Yukawa Green's equation across n = -20..20"
+    },
+    {
+      "name": "f37_fcc_3D_and_1D_second_moments_match_continuum_6_over_m2_to_1e120",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact FCC 3D/1D lattice second moments <r^2> = 3<z^2> = 6/m^2"
+    },
+    {
+      "name": "f37_strict_plane_contraction_ordering_q111_inv_lt_q100_inv_lt_1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Strict FCC plane contraction ordering 0 < q_(111)^-1 < q_(100)^-1 < 1"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 79,
+  "computation": "bag-free-zemach-hfs-and-lattice-yukawa-f28-f37",
+  "scriptFile": "bag_free_zemach_hfs_and_lattice_yukawa_f28_f37_probe.py",
+  "scriptHash": "8d84dd3039be",
+  "scriptCommitSha": "6d8b1c7be12764f36765ebe5cd31fe7bd9e5008e",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/bag_free_zemach_hfs_and_lattice_yukawa_f28_f37_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/bag_free_zemach_hfs_and_lattice_yukawa_f28_f37_probe.py"
+  },
+  "description": "130-dps flint.arb + 120-dps mpmath + exact SymPy (85-dps output, 0 quadratures, 0 raw floats, 0 fitted parameters, selected=none, fake_retirements=0, q0Anchor=proton) certifying F28 bag-free / R_Bor-free proton Zemach radius & 21-cm HFS (severing F28 from F20 via #21815 chiral-VMD radii and bag-free U_q(sl_2) mu_p) and F37 exact 1D/3D FCC lattice Helmholtz-Yukawa Green's function, unique exponential decay factor q^-1, and continuum-matching 3D second moment <r^2>_FCC = 6/m^2.",
+  "parameters": {
+    "flint_work_dps": 130,
+    "mpmath_work_dps": 120,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "F28_R_Bor_dependency": "SEVERED_bag_free_chiral_VMD_and_Uqsl2",
+    "F37_operator_bridge": "PROVED_exact_lattice_Helmholtz_Yukawa_Green_and_FCC_second_moment"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.Nuclear.BagFreeZemachHFSAndLatticeYukawaF28F37Bridge",
+      "premise_structure": "QOU.Nuclear.BagFreeZemachHFSAndLatticeYukawaF28F37Bridge.BagFreeF28AndLatticeYukawaF37Premise",
+      "global_instances": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Strict Tier-1 vs Tier-2 separation (selected='none', fitted_parameters=0, fake_retirements=0). F28's dependency on F20 (R_Bor) is COMPLETELY SEVERED by feeding #21815 bag-free chiral-VMD radii and bag-free U_q(sl_2) proton magnetic moments; continuum Sachs-dipole form-factor & QED radiative ansatz remain transparently quarantined as Tier-2. F37's exact 1D/3D lattice Helmholtz-Yukawa Green's function, unique exponential decay factor q^-1, FCC plane isotropy, and continuum-matching 3D second moment <r^2>_FCC = 6/m^2 are proved unconditionally in Stage-T2 Lean 4; physical identification of the nuclear crossing-strand operator with the N47 FCC Helmholtz operator remains transparently quarantined.",
+      "tier1_exact_lean_and_symbolic": [
+        "Stage-T2 Lean 4 (BagFreeZemachHFSAndLatticeYukawaF28F37Bridge.lean): F28 unequal-dipole RMS quadratic excess & 21-cm HFS suppression/monotonicity; F37 exact 1D Helmholtz-Yukawa Green's equation + semigroup + inductive uniqueness + positive mass-gap strict contraction + 3D FCC plane isotropy & continuum-matching second moment m^2 S_2 = 6 S_0",
+        "Exact SymPy partial-fraction residue verification of all 7 algebraic defects = 0"
+      ],
+      "tier2_quarantined_boundaries": [
+        "Zero-global-instance Lean structure BagFreeF28AndLatticeYukawaF37Premise: continuum dipole form factor & QED radiative corrections (F28, now strictly F20/R_Bor-free) and physical identification of the nuclear crossing-strand operator with the N47 FCC Helmholtz operator (F37)"
+      ]
+    },
+    "sympy_exact_certification": {
+      "defects": {
+        "f28_partial_fraction_defect": 0,
+        "f28_unequal_dipole_zemach_residue_defect": 0,
+        "f28_rms_radius_closed_form_defect": 0,
+        "f28_rms_quadratic_excess_defect": 0,
+        "f37_1d_discrete_second_moment_defect": 0,
+        "f37_fcc_plane_isotropy_defect": 0,
+        "f37_fcc_3d_and_1d_continuum_moment_bridge_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_strict_diff": "5.8601367150133749787e-118",
+      "per_observable_strict_diffs": {
+        "F28_rZ_weinberg_a1_fm": "2.44665781473520e-121",
+        "F28_friar_r3_weinberg_a1_fm3": "2.54485339584085e-121",
+        "F28_nu21_bagfree_N3_MHz": "5.86013671501337e-118",
+        "F37_N47_q111_inv": "4.13870536966275e-122",
+        "F37_N47_q100_inv": "4.51636458651857e-122",
+        "F37_N47_xi111_fm": "5.23182219258635e-122",
+        "F37_N47_xi100_fm": "1.65316011965012e-122",
+        "F37_1pi_q111_inv": "2.78842613636006e-122",
+        "F37_1pi_q100_inv": "5.63256805503904e-123"
+      }
+    },
+    "f28_bag_free_zemach_and_21cm_hfs": {
+      "upstream_sources": {
+        "bag_free_radii": "computations/standard_model/nucleon-em-axial-radii-and-octet-sum-rules-bridge.witness.json (#21815, zero R_Bor)",
+        "bag_free_mu_p": "computations/standard_model/lamb-rydberg-nucleon-moments-and-discrete-hvp-f47.witness.json (zero R_Bor)",
+        "qou_qed_metrology": "quantum-metrology-and-alpha-recoil-bridge + bound-state-qed-positronium-lamb-bridge (Form C)"
+      },
+      "arms": {
+        "weinberg_chiral_vmd_a1_core": {
+          "r_E_p_fm_85dps": "0.8378182522729051357021923182295581861553046302980914683849758483841341008128413954578",
+          "r_M_p_fm_85dps": "0.8412745172857669695645549314373422456748933783616699395128413237046758743241654977984",
+          "r_Z_bagfree_fm_85dps": "1.060310021643925372107830944749694338395506566407834864688343411499908460146814704751",
+          "r_Z_arithmetic_mean_lower_bound_fm_85dps": "1.060308224608339876496140644804906046348191125554923619468513346378963408468332039459",
+          "r_Z_quadratic_splitting_excess_ppm": "1.69482377274",
+          "r_Z_sigma_vs_Distler2011_1p045": "0.9568763527",
+          "r_Z_sigma_vs_CREMA2013_1p082": "-0.5862156312",
+          "friar_r3_fm3_85dps": "2.228220376281119631437391427030969007299126859380515437559464781151656882982193880042",
+          "friar_r3_sigma_vs_CREMA2013": "-0.2611226482",
+          "delta_Z_ppm": "-40.0520979340526",
+          "pure_21cm_hyperfine_arms": {
+            "N3_BagFree_Uqsl2_K1_plus_Z2ND_R4": {
+              "mu_p_nm": "2.802858256831595012657148514284345939556138923770354952719849759113783045511059938073",
+              "nu_F_MHz_85dps": "1423.925898268827921476738314587344692504211882408853678327833377700099662394832796017",
+              "delta_Z_ppm": "-40.0520979340526",
+              "nu_21_bagfree_MHz_85dps": "1425.496793201067420900075738013089839421414957377051972714867828276769381332723039447",
+              "rel_err_vs_H_maser_pct": "0.358421628942"
+            },
+            "N4_BagFree_Uqsl2_K2_plus_Z2ND_R4": {
+              "mu_p_nm": "2.804638622089903413872954986372404055529671662753074149865124830752127447264520156494",
+              "nu_F_MHz_85dps": "1424.830370763469566044579923365550504717374039105120521230454085798045651623210427864",
+              "delta_Z_ppm": "-40.0520979340526",
+              "nu_21_bagfree_MHz_85dps": "1426.402263522393663301936827829928596004540958327169767790559272603447044734525766130",
+              "rel_err_vs_H_maser_pct": "0.422168929331"
+            },
+            "N1_BagFree_Uqsl2_K1_1BodyOnly": {
+              "mu_p_nm": "2.671453178629176816702836203238158636258962367066570755792766637804756755354071305550",
+              "nu_F_MHz_85dps": "1357.168653745168742228603068438421191001649073672359844379702631010498894867823128117",
+              "delta_Z_ppm": "-40.0520979340526",
+              "nu_21_bagfree_MHz_85dps": "1358.665901153165592636310938408948812633566839781293229911938260008672726870282239699",
+              "rel_err_vs_H_maser_pct": "-4.34663479347"
+            },
+            "isolated_CODATA_mu_p_Zemach_shift_check": {
+              "mu_p_nm_ref": "2.79284734463",
+              "delta_Z_ppm": "-40.0520979340526",
+              "nu_21_MHz_85dps": "1420.405375108265681149357096539262825747628835774688232997303963689353420972556583124",
+              "rel_diff_vs_H_maser_ppm": "-0.265177562010"
+            }
+          }
+        },
+        "vmd_chiral_scale_Lambda_chi": {
+          "r_E_p_fm_85dps": "0.8238877180341170743806269115497979247768513569632193025710339496490833364522920175987",
+          "r_M_p_fm_85dps": "0.8363338664074818882542593404543439742043121610870579439445791827696463388316529658163",
+          "r_Z_bagfree_fm_85dps": "1.048415075773160325581784370722637347113662278254852888669475740218193038288637404805",
+          "r_Z_arithmetic_mean_lower_bound_fm_85dps": "1.048391507944138928359673010456556246788869252556688805006948174897324965477814891190",
+          "r_Z_quadratic_splitting_excess_ppm": "22.4799884803",
+          "r_Z_sigma_vs_Distler2011_1p045": "0.2134422358",
+          "r_Z_sigma_vs_CREMA2013_1p082": "-0.9077006548",
+          "friar_r3_fm3_85dps": "2.118911291320124094163548548194725275567318473878572723433102151459806416772791049875",
+          "friar_r3_sigma_vs_CREMA2013": "-0.9443044292",
+          "delta_Z_ppm": "-39.6027788413240",
+          "pure_21cm_hyperfine_arms": {
+            "N3_BagFree_Uqsl2_K1_plus_Z2ND_R4": {
+              "mu_p_nm": "2.802858256831595012657148514284345939556138923770354952719849759113783045511059938073",
+              "nu_F_MHz_85dps": "1423.925898268827921476738314587344692504211882408853678327833377700099662394832796017",
+              "delta_Z_ppm": "-39.6027788413240",
+              "nu_21_bagfree_MHz_85dps": "1425.497433729647743022583895670695970270226488566242641912494846642075726215815760062",
+              "rel_err_vs_H_maser_pct": "0.358466723703"
+            },
+            "N4_BagFree_Uqsl2_K2_plus_Z2ND_R4": {
+              "mu_p_nm": "2.804638622089903413872954986372404055529671662753074149865124830752127447264520156494",
+              "nu_F_MHz_85dps": "1424.830370763469566044579923365550504717374039105120521230454085798045651623210427864",
+              "delta_Z_ppm": "-39.6027788413240",
+              "nu_21_bagfree_MHz_85dps": "1426.402904457835384348060495313823314007322270236732248847267688503241246281347612044",
+              "rel_err_vs_H_maser_pct": "0.422214052736"
+            },
+            "N1_BagFree_Uqsl2_K1_1BodyOnly": {
+              "mu_p_nm": "2.671453178629176816702836203238158636258962367066570755792766637804756755354071305550",
+              "nu_F_MHz_85dps": "1357.168653745168742228603068438421191001649073672359844379702631010498894867823128117",
+              "delta_Z_ppm": "-39.6027788413240",
+              "nu_21_bagfree_MHz_85dps": "1358.666511652147385128447153827160119719151224553733865999622200709424619481842745515",
+              "rel_err_vs_H_maser_pct": "-4.34659181287"
+            },
+            "isolated_CODATA_mu_p_Zemach_shift_check": {
+              "mu_p_nm_ref": "2.79284734463",
+              "delta_Z_ppm": "-39.6027788413240",
+              "nu_21_MHz_85dps": "1420.406013349083015404748848422642154744562208687425319685540563112246339534849893969",
+              "rel_diff_vs_H_maser_ppm": "0.184159408458"
+            }
+          }
+        },
+        "vmd_phi_core": {
+          "r_E_p_fm_85dps": "0.8545171489711832511285042965005183620938274685062340267617027442746253238714326532175",
+          "r_M_p_fm_85dps": "0.8472671166794381797379687720354180757819003997795717160256601598660500762162305670376",
+          "r_Z_bagfree_fm_85dps": "1.074645180993303176015145841676031414310403453690241524819884513877389656333178105593",
+          "r_Z_arithmetic_mean_lower_bound_fm_85dps": "1.074637379239436124800146548508933919995222511907263482816619488000085277305913707346",
+          "r_Z_quadratic_splitting_excess_ppm": "7.25989437718",
+          "r_Z_sigma_vs_Distler2011_1p045": "1.852823812",
+          "r_Z_sigma_vs_CREMA2013_1p082": "-0.1987788921",
+          "friar_r3_fm3_85dps": "2.364128276942172284531332495644415026249050708894229462529937373283762361697476922454",
+          "friar_r3_sigma_vs_CREMA2013": "0.5883017309",
+          "delta_Z_ppm": "-40.5935935291535",
+          "pure_21cm_hyperfine_arms": {
+            "N3_BagFree_Uqsl2_K1_plus_Z2ND_R4": {
+              "mu_p_nm": "2.802858256831595012657148514284345939556138923770354952719849759113783045511059938073",
+              "nu_F_MHz_85dps": "1423.925898268827921476738314587344692504211882408853678327833377700099662394832796017",
+              "delta_Z_ppm": "-40.5935935291535",
+              "nu_21_bagfree_MHz_85dps": "1425.496021269915609966878217539557173820494419452450590530512040078180625091125923200",
+              "rel_err_vs_H_maser_pct": "0.358367283122"
+            },
+            "N4_BagFree_Uqsl2_K2_plus_Z2ND_R4": {
+              "mu_p_nm": "2.804638622089903413872954986372404055529671662753074149865124830752127447264520156494",
+              "nu_F_MHz_85dps": "1424.830370763469566044579923365550504717374039105120521230454085798045651623210427864",
+              "delta_Z_ppm": "-40.5935935291535",
+              "nu_21_bagfree_MHz_85dps": "1426.401491100914023217745815992088990294938686582848265602397847637539749023359628367",
+              "rel_err_vs_H_maser_pct": "0.422114548991"
+            },
+            "N1_BagFree_Uqsl2_K1_1BodyOnly": {
+              "mu_p_nm": "2.671453178629176816702836203238158636258962367066570755792766637804756755354071305550",
+              "nu_F_MHz_85dps": "1357.168653745168742228603068438421191001649073672359844379702631010498894867823128117",
+              "delta_Z_ppm": "-40.5935935291535",
+              "nu_21_bagfree_MHz_85dps": "1358.665165412096931060537280762951031423943670786274332650182584371379833771181003601",
+              "rel_err_vs_H_maser_pct": "-4.34668659142"
+            },
+            "isolated_CODATA_mu_p_Zemach_shift_check": {
+              "mu_p_nm_ref": "2.79284734463",
+              "delta_Z_ppm": "-40.5935935291535",
+              "nu_21_MHz_85dps": "1420.404605934204767559981645659121433128572840511313972752698808364031112799749087954",
+              "rel_diff_vs_H_maser_ppm": "-0.806694702416"
+            }
+          }
+        },
+        "vmd_nucleon_core": {
+          "r_E_p_fm_85dps": "0.8791969717208686574619605766877891657287551983031026737948760989939874735509464045314",
+          "r_M_p_fm_85dps": "0.8562605008566628406413240515226289086360343944879761757931858857371738869485083621024",
+          "r_Z_bagfree_fm_85dps": "1.095977798804059455116608024508862343893208073216689602264634796315868806132903258434",
+          "r_Z_arithmetic_mean_lower_bound_fm_85dps": "1.095901230112265263527458936957853809613948931694819752250502504910553891884385229270",
+          "r_Z_quadratic_splitting_excess_ppm": "69.8682414896",
+          "r_Z_sigma_vs_Distler2011_1p045": "3.186112425",
+          "r_Z_sigma_vs_CREMA2013_1p082": "0.3777783461",
+          "friar_r3_fm3_85dps": "2.574940746582853147195769228510674674978037652778059259038006106342679482349756418899",
+          "friar_r3_sigma_vs_CREMA2013": "1.905879666",
+          "delta_Z_ppm": "-41.3994107715686",
+          "pure_21cm_hyperfine_arms": {
+            "N3_BagFree_Uqsl2_K1_plus_Z2ND_R4": {
+              "mu_p_nm": "2.802858256831595012657148514284345939556138923770354952719849759113783045511059938073",
+              "nu_F_MHz_85dps": "1423.925898268827921476738314587344692504211882408853678327833377700099662394832796017",
+              "delta_Z_ppm": "-41.3994107715686",
+              "nu_21_bagfree_MHz_85dps": "1425.494872534011358280853452127398884005822151743907645656944801033020563316127904862",
+              "rel_err_vs_H_maser_pct": "0.358286409336"
+            },
+            "N4_BagFree_Uqsl2_K2_plus_Z2ND_R4": {
+              "mu_p_nm": "2.804638622089903413872954986372404055529671662753074149865124830752127447264520156494",
+              "nu_F_MHz_85dps": "1424.830370763469566044579923365550504717374039105120521230454085798045651623210427864",
+              "delta_Z_ppm": "-41.3994107715686",
+              "nu_21_bagfree_MHz_85dps": "1426.400341635336949184619258361109667223261885678388058812221155341907415633924640975",
+              "rel_err_vs_H_maser_pct": "0.422033623834"
+            },
+            "N1_BagFree_Uqsl2_K1_1BodyOnly": {
+              "mu_p_nm": "2.671453178629176816702836203238158636258962367066570755792766637804756755354071305550",
+              "nu_F_MHz_85dps": "1357.168653745168742228603068438421191001649073672359844379702631010498894867823128117",
+              "delta_Z_ppm": "-41.3994107715686",
+              "nu_21_bagfree_MHz_85dps": "1358.664070531834849005619130493018253895316689714043969923745911774053133253572202778",
+              "rel_err_vs_H_maser_pct": "-4.34676367364"
+            },
+            "isolated_CODATA_mu_p_Zemach_shift_check": {
+              "mu_p_nm_ref": "2.79284734463",
+              "delta_Z_ppm": "-41.3994107715686",
+              "nu_21_MHz_85dps": "1420.403461301217333823640112370370026470733191624781395739664754078264848681531564378",
+              "rel_diff_vs_H_maser_ppm": "-1.61254400710"
+            }
+          }
+        }
+      },
+      "experimental_comparison_boundary": {
+        "r_Z_Distler_Friar_fm": "1.045 +/- 0.016",
+        "r_Z_CREMA2013_muonic_H_fm": "1.082 +/- 0.037",
+        "friar_r3_CREMA2013_fm3": "2.27 +/- 0.16",
+        "delta_Z_empirical_ppm": "-39.460000",
+        "nu_21_H_maser_MHz": "1420.405751768"
+      }
+    },
+    "f37_fcc_lattice_helmholtz_yukawa_green_bridge": {
+      "upstream_n47_scales_fm_85dps": {
+        "hbar_c_MeV_fm": "197.3269804593024658908944081867211037272727035563164005962674339804382849551786220439",
+        "bar_lambda_pi_fm": "1.413816931079023752035760652289651864749197186855438324678088482667693949663525494511",
+        "d_FCC_N47_fm": "2.120725396618535628053640978434477797123795780283157487017132724001540924495288241767",
+        "d_111_triangular_plane_spacing_fm": "1.731565035425630063633768904909184967153277784779386524699664966182226634744108604192",
+        "d_100_square_plane_spacing_fm": "1.499579308983497085560009980316795569875904658875736493375246729116322356828918799363"
+      },
+      "regimes": {
+        "N47_two_pion_a_eq_d_over_3": {
+          "description": "N47 folded-Yukawa 2-pion range a = bar_lambda_pi / 2 = d / 3",
+          "continuum_range_a_fm_85dps": "0.7069084655395118760178803261448259323745985934277191623390442413338469748317627472555",
+          "mu_FCC_sq_85dps": "18.00000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "mu_111_sq_85dps": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+          "mu_100_sq_85dps": "4.500000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "q_111_inv_contraction_per_layer_85dps": "0.1270166537925831148207346002176003891670782947084091734124262338865169080630209664807",
+          "q_100_inv_contraction_per_layer_85dps": "0.1576707807867545876339426080194422311396005809697846742010248201787842402467838048090",
+          "xi_eff_111_fm_85dps": "0.8391654204179037365871738209037235447948838800578017690903765036407905302010912680693",
+          "xi_eff_100_fm_85dps": "0.8117918454833316628711175896090112543136011549252510563099050338586224811252176367431",
+          "lattice_plane_anisotropy_pct": "3.87229411854",
+          "exact_3D_FCC_second_moment_r2_fm2_85dps": "2.998317471908563497247279513090855246190016434058474435383143946361607233126301794930",
+          "exact_continuum_Yukawa_6_over_m2_fm2_85dps": "2.998317471908563497247279513090855246190016434058474435383143946361607233126301794930",
+          "second_moment_exact_defect": "1.35248710221471e-130",
+          "max_1D_Green_recurrence_residual_n_minus20_to_20": "1.83843331233140e-129"
+        },
+        "one_pion_OPEP_a_eq_bar_lambda_pi": {
+          "description": "One-pion exchange range a = bar_lambda_pi = (2/3) d",
+          "continuum_range_a_fm_85dps": "1.413816931079023752035760652289651864749197186855438324678088482667693949663525494511",
+          "mu_FCC_sq_85dps": "4.500000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+          "mu_111_sq_85dps": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "mu_100_sq_85dps": "1.125000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "q_111_inv_contraction_per_layer_85dps": "0.3138593383654928350373471329452676704449338855043019080750306323585248196356488432431",
+          "q_100_inv_contraction_per_layer_85dps": "0.3619142054813408712834591860084100129024212251335589589632613824997157328380857360707",
+          "xi_eff_111_fm_85dps": "1.494260920124305192725652897909538719447225121336717880266609879404531609933519803135",
+          "xi_eff_100_fm_85dps": "1.475458372859037176454855562632118803682084975364165714565358156909008531636220000213",
+          "lattice_plane_anisotropy_pct": "1.32991385603",
+          "exact_3D_FCC_second_moment_r2_fm2_85dps": "11.99326988763425398898911805236342098476006573623389774153257578544642893250520717972",
+          "exact_continuum_Yukawa_6_over_m2_fm2_85dps": "11.99326988763425398898911805236342098476006573623389774153257578544642893250520717972",
+          "second_moment_exact_defect": "5.40994840885883e-130",
+          "max_1D_Green_recurrence_residual_n_minus20_to_20": "7.04031648599827e-130"
+        }
+      }
+    },
+    "runtime_ms": 6932
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

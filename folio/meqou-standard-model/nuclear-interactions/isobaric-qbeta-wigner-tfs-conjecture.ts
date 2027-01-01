@@ -23,6 +23,8 @@ export default conjecture({
     "nilsson1955",
     "bohr-wheeler1939",
     "thomas1927-tf",
+    "roberts1968",
+    "scott1952",
   ],
   tags: [
     "beta-decay",

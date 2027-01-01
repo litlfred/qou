@@ -60,7 +60,7 @@ gauge-consistent Option A (`M_4C = M_U > M_R`):
    global instances) & `n70_bring_tower_and_majorana_parity_capstone`.**
 
 -- Ref: [leitner2026-qk25] docs/audits/2026-12-25-qou-qk25-kr14-f19-reconciliation.md (#19271).
--- Ref: [leitner2026-n70] folio/quantum-observable-universe/introduction/intro-named-choices.md (N70, F2).
+-- Ref: [leitner2026-n70] folio/meqou-foundations/introduction/intro-named-choices.md (N70, F2).
 -/
 
 set_option autoImplicit false

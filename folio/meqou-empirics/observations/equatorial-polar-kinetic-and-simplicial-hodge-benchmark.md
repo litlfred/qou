@@ -21,11 +21,11 @@ Evaluating the dimensionless diffusivity ratio and simplicial kinetic invariants
 | $O_h$ vertex-star one-cell + $q_0^{-4} a_{\mathrm{sym}}^{\mathrm{kin,FCC}}(\bar\lambda_\pi)$ + Kramers pairing (no shell) | $13.55\%$ / $13.82\%$ / $14.64\%$ | $705 / 1{,}009$ ($69.9\%$) | $68.6\%$ / $296.9\%$ |
 | $T_d$ central-$K_4$ barycentre-star one-cell + $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)$ + Kramers pairing (no shell) | $13.25\%$ / $13.57\%$ / $14.29\%$ | $658 / 1{,}009$ ($65.2\%$) | $75.8\%$ / $272.3\%$ |
 
-On the production mass table every star arm lowers the binding error and the $Q_{\beta^-}$ median error below the production baseline and more than doubles the exothermic count; the absolute level is set by the production table, whose site-sum Coulomb raised every row by about $10$ percentage points.
+On the production mass table every star variant lowers the binding error and the $Q_{\beta^-}$ median error below the production baseline and more than doubles the exothermic count; the absolute level is set by the production table, whose site-sum Coulomb raised every row by about $10$ percentage points.
 
-*Comparison basis.* On the mass table of 15 December 2026, before the site-sum Coulomb replaced the ball Coulomb $c = q_0^2$, the same arms read as follows. This table is a comparison, not a prediction:
+*Comparison basis.* On the earlier ball-Coulomb mass table ($c = q_0^2$), before the site-sum Coulomb replaced the ball Coulomb, the same variants read as follows. This table is a comparison, not a prediction:
 
-| Formulation, 15 December 2026 table | $2{,}542$-nuclide binding mean / median / weighted error | $1{,}009$ composite $Q_{\beta^-}$ exothermic count | $1{,}009$ composite $Q_{\beta^-}$ median / mean error |
+| Formulation (earlier ball-Coulomb table) | $2{,}542$-nuclide binding mean / median / weighted error | $1{,}009$ composite $Q_{\beta^-}$ exothermic count | $1{,}009$ composite $Q_{\beta^-}$ median / mean error |
 |---|---:|---:|---:|
 | Three-strand port-capped contact network (ball-Coulomb baseline, $c = q_0^2$) | $5.84\%$ / $5.41\%$ / $4.50\%$ | $455 / 1{,}009$ ($45.1\%$) | $122.1\%$ / $381.5\%$ |
 | Discrete site-by-site one-cell edge share + shell term | $2.71\%$ / $1.75\%$ / $2.09\%$ | $463 / 1{,}009$ ($45.9\%$) | $122.2\%$ / $376.8\%$ |

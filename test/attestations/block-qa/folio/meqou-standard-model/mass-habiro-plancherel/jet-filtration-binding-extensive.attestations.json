@@ -66,6 +66,23 @@
         },
         "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
         "evidence": "Statement is now monotonicity in the body-order cutoff M, which is what the Lean proves; the extensivity claim the Lean does not prove is dropped."
+      },
+      {
+        "field_hash": {
+          "md": "df65f186f011",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "proof-statement-integrity": [
@@ -179,6 +196,23 @@
           "agent_date": "2026-07-07"
         },
         "evidence": "Block contains unsupported statements or placeholders (sorry/admit/TODO). Author resolution needed."
+      },
+      {
+        "field_hash": {
+          "md": "c66792d82246",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): QOU.Mass.jetBinding_extensive (QOU/MassTheory/JetFiltrationExtensive.lean:77-82) proves monotonicity A <= A' -> jetBinding me aD w A <= jetBinding me aD w A' and strict increase at 2 <= A + 1 under inhabited sign hypotheses (0 <= me, forall n, 0 <= aD n, forall n, 0 <= w n). Zero sorry, zero custom axioms, no false/contradictory premise; .md:52-108 and -proof.md:111-127 state scope boundaries explicitly."
       }
     ],
     "proof-no-decide-masking": [
@@ -888,6 +922,40 @@
         "severity": "minor",
         "evidence": "Three spaced em-dashes in a short block, all appending rather than parenthesising: '... structurally lacked - a bounded per-block phase cannot grow with the nucleon number A'; '(the surd-branch falling-factorial growth) - the quantitative extensive channel;'; 'The proof is elementary - monotonicity of a finite sum of non-negative terms over the nested index sets'. The third stands in for a colon.",
         "notes": "proposed (three separate sentences, so above the 2-sentence inline bar): colon in 'The proof is elementary: monotonicity of a finite sum ...'; semicolon or new sentence for 'structurally lacked'; the list-item dash can become a parenthetical."
+      },
+      {
+        "field_hash": {
+          "md": "c66792d82246",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "Cold re-review: jet-filtration-binding-extensive.md:26,34,47,53 still retains four clause-appending spaced em-dashes ('The proof is elementary — monotonicity...', '— the quantitative extensive channel', 'settled as a growth class — the period is...', 'not a closed form for lw — it outgrows it')."
+      },
+      {
+        "field_hash": {
+          "md": "df65f186f011",
+          "ts": "def3fc5fc33b",
+          "lean": "dad471d6a141",
+          "lean_statement": "a251785da2c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced all four clause-appending spaced em-dashes with colons, commas, or explicit causal clauses (0 U+2014 remaining).",
+        "notes": "Wave 1 block-QA drain: removed all spaced em-dashes."
       }
     ],
     "trap-triples": [

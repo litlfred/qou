@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-29T18:11:47.091275+00:00",
-  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T00:54:24.842512+00:00",
+  "commitSha": "4a498679e11a139af4c182355bae6ed538837c86",
   "assertions": [
     {
       "name": "sympy_all_7_algebraic_identities_exact",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 21,
   "computation": "n20-f5-koszul-totality-and-weinberg-period",
   "scriptFile": "n20_f5_koszul_totality_and_weinberg_period_probe.py",
-  "scriptHash": "b7279e6ad76a",
-  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
+  "scriptHash": "b3baca0a8822",
+  "scriptCommitSha": "4a498679e11a139af4c182355bae6ed538837c86",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -146,12 +146,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -303,7 +306,7 @@
       "mpmath_work_dps": 115,
       "max_rel_diff": "2.08844797313e-109",
       "max_arb_radius": "1.270674962e-112",
-      "elapsed_ms": 1447
+      "elapsed_ms": 1193
     }
   },
   "caveats": [

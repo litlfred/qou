@@ -152,6 +152,23 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/meqou-foundations/braids-and-knots/vertex-is-exceptional-divisor.lean:1",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "fe0fc2761244",
+          "ts": "9f742369cd42",
+          "lean": "5c96da299d7c",
+          "lean_statement": "53511427e987"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 5): .ts manifest is kind conjecture (conj:vertex-is-exceptional-divisor, renamed from prop:vertex-is-exceptional-divisor, tracked by qou-qb7u); wall-side-proof has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -185,6 +202,39 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "vertex-is-exceptional-divisor.lean:69 `def vertex_is_exceptional_divisor (D : DivisorSupport) (Φ : VertexAction D) : Prop :=` — named, never proved (:66 `a proof awaits`); DivisorSupport (:43-51) has arbitrary V, A₀, onDivisor; no Hecke generator, P¹ or Reeb bundle; vertex_completeness (:101-104) is also only a def",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "fe0fc2761244",
+          "ts": "9f742369cd42",
+          "lean": "5c96da299d7c",
+          "lean_statement": "53511427e987"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:vertex-is-exceptional-divisor, renamed from prop:vertex-is-exceptional-divisor, tracked by qou-qb7u); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "f1e452cee046",
+          "ts": "9f742369cd42",
+          "lean": "5c96da299d7c",
+          "lean_statement": "53511427e987"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [

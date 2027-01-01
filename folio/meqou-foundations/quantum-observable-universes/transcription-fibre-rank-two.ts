@@ -13,6 +13,8 @@ export default proposition({
     "lem:su2-emergence-dagger-unitarity",
     "conj:fibre-polynomial-growth",
     "prop:fibre-functors-from-forms",
+    "def:fundamental-object",
+    "def:strand-degree",
   ],
   cites: ["bichon2003", "zhang1998"],
   tags: ["fibre-functor", "unitarity", "volume-constraint", "key-result"],

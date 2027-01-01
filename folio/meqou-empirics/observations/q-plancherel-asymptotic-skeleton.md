@@ -39,6 +39,6 @@ Two published routes reach a limit-shape and fluctuation theorem for a deformed 
 
 **What is still open**
 
-**The transfer to $w_\lambda^{(n)}(q) = \dim_q^2/[n]_q!$ is unestablished.** It matters only for the comparison arm of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of [the Molien-weight proposition](#meqou-standard-model:prop:molien-weight-probability), which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
+**The transfer to $w_\lambda^{(n)}(q) = \dim_q^2/[n]_q!$ is unestablished.** It matters only for the comparison branch of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of [the Molien-weight proposition](#meqou-standard-model:prop:molien-weight-probability), which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
 
 **Clause 3 remains conjectural**, isolating two open problems: $q$-deformed Kerov–Vershik convergence, and the operator-algebra realisation of the limit.

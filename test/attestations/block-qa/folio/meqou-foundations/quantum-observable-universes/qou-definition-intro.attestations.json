@@ -668,6 +668,21 @@
         "severity": "minor",
         "evidence": "\"exactly satisfies these constraints over an arbitrary commutative ring\".",
         "notes": "FLAGGED, not fixed. Refuted by the sibling Lean: QOU.QuantumObservableUniverse.exists_instance (quantum-observable-universe-exists.lean) requires q*qinv=1, IsUnit (q-qinv), IsUnit (6:R) and q^k != 1 for all k>=2, and its own docstring states that quantifying over every field is false because 'F_2 has no q not in {0,1} at all'. Not arbitrary. proposed: 'over any commutative ring carrying a generic q'."
+      },
+      {
+        "field_hash": {
+          "md": "73d2f72ff6a3",
+          "ts": "5bb386eb6959"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of qou-definition-intro.md: rewritten around the Noether (N0-N2) and Wigner (W0-W3) axioms; 'exactly satisfies these constraints over an arbitrary commutative ring' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

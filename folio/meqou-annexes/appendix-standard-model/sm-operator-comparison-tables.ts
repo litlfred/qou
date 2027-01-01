@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:sm-operator-comparison-tables",
-  title: "Operator ledger tables: the four comparison regimes, Rows 28--36, and the structural correspondence",
+  title: "Operator catalogue tables: the four comparison regimes, Rows 28--36, and the structural correspondence",
   uses: [
     "prop:gauge-hecke-braid-three-faithful",
     "prose:sm-operator-ledger-tables",
