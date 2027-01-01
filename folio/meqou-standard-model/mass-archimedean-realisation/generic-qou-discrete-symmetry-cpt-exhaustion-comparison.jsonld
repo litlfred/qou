@@ -12,7 +12,7 @@
   ],
   "label": "rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison",
   "kind": "remark",
-  "title": "135-dps audit and physical operator-fate ledger for generic-QOU discrete symmetries and CPT",
+  "title": "135-dps audit and discrete-symmetry ledger (CPT theorem open)",
   "uses": [
     "papers/meqou-foundations/blocks/thm-generic-qou-discrete-symmetry-cpt-exhaustion",
     "papers/meqou-foundations/blocks/def-aether-parameter"

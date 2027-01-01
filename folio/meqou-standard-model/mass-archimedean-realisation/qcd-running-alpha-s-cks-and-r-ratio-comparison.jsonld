@@ -12,7 +12,7 @@
   ],
   "label": "rem:qcd-running-alpha-s-cks-and-r-ratio-comparison",
   "kind": "remark",
-  "title": "85-dps 4-loop QCD running coupling and $e^+e^- \\to \\mathrm{hadrons}$ $R(s)$ comparison against world data",
+  "title": "85-dps numerical integration of 4-loop QCD running and $R(s)$ compared against world data",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-qcd-running-alpha-s-cks-and-r-ratio",
     "papers/meqou-foundations/blocks/def-aether-parameter"

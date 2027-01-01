@@ -12,7 +12,7 @@
   ],
   "label": "thm:qcd-running-alpha-s-cks-and-r-ratio",
   "kind": "theorem",
-  "title": "QCD $\\beta$-function boundaries, Chetyrkin--Kniehl--Steinhauser threshold matching, and $e^+e^- \\to \\mathrm{hadrons}$ $R(s)$ analytic continuation",
+  "title": "Algebraic identities for entered perturbative QCD $\\beta$-coefficients, CKS matching factors, and parton $R(s)$ sums",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-markov-trace-ratio-exact",
     "papers/meqou-foundations/blocks/def-aether-parameter"

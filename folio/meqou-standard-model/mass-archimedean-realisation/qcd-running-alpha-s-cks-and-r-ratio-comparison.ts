@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:qcd-running-alpha-s-cks-and-r-ratio-comparison",
   title:
-    "85-dps 4-loop QCD running coupling and $e^+e^- \\to \\mathrm{hadrons}$ $R(s)$ comparison against world data",
+    "85-dps numerical integration of 4-loop QCD running and $R(s)$ compared against world data",
   interprets: "thm:qcd-running-alpha-s-cks-and-r-ratio",
   uses: [
     "thm:qcd-running-alpha-s-cks-and-r-ratio",

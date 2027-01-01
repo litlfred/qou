@@ -22,6 +22,38 @@
         },
         "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
         "evidence": "Cold line-by-line review against QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge.qcd_running_alpha_s_cks_and_r_ratio_package: all 8 grouped conjuncts (1-loop beta0 asymptotic freedom boundary nf<=16 and monotonicity, 2-loop beta1 boundary nf<=8 and Banks-Zaks window 9<=nf<=16, cleared 3-loop beta2 values at nf=3..6, 1-loop running monotonicity a_hi < a_lo, CKS O(a^4) matching invertibility + 2-loop positivity + MS-bar-to-pole shift, parton R(s) staircase 6/10/11 + step ratio + nf=3 singlet sum=0, color-factor Nc=3 discrimination, and strict negative Minkowskian analytic-continuation shift) match verbatim over Z and [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "b631736c8d0d",
+          "ts": "5402beac6d1c",
+          "lean": "aac7fcc23137"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "17aefbd27246e8eb0aee54da6300fe0cbd6cdec6",
+        "notes": "Matches qcd_running_alpha_s_cks_and_r_ratio_package 1-to-1 (Lean EXIT 0, 0 sorry)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "b631736c8d0d",
+          "ts": "5402beac6d1c",
+          "lean": "aac7fcc23137"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "17aefbd27246e8eb0aee54da6300fe0cbd6cdec6",
+        "notes": "Retitled honestly; explicitly labeled entered perturbative beta-coefficients/charges as definitions and 1-loop running as assumed hypothesis; removed tautological definition restatements."
       }
     ]
   }

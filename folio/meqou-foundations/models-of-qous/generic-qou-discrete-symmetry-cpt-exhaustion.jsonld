@@ -12,7 +12,7 @@
   ],
   "label": "thm:generic-qou-discrete-symmetry-cpt-exhaustion",
   "kind": "theorem",
-  "title": "Generic $\\mathbb{Z}_2^3$ involutive grading, $A_d^*$ central-inversion parity, noncommutative $q$-plane anti-automorphism, and unitary rephasing phase counts",
+  "title": "$\\mathbb{Z}_2^3$ sign-triple products, simplex power-sum parity, $q$-plane anti-automorphism, and unitary rephasing counts",
   "uses": [
     "papers/meqou-foundations/blocks/prop-symmetric-point-channel-collapse",
     "papers/meqou-foundations/blocks/def-aether-parameter"

@@ -10,51 +10,13 @@ import Mathlib.Tactic.Linarith
 set_option autoImplicit false
 
 /-!
-# Track-2 Pillar 1B: First-Principles Generic-QOU Discrete-Symmetry (`ℤ₂` Inversion, `C`, `P`, `T`,
-# and `CPT`) Exhaustion & Exact Fate of Unwanted Odd/CP Operators
+# Algebraic `ℤ₂³` Sign-Triple Products, `A_d^*` Power-Sum Parity, `q`-Plane Anti-Automorphism, and `U(N_g)` Rephasing Counts
 
-Pure Stage-`T2` (`[Ring A]`, `[CommRing R]`, and `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`,
-division-free, radical-free, zero unproved placeholders, zero classical choice, zero measured literals)
-first-principles exhaustion pulling every primary theorem back to **generic QOU `(d, r_V, r_W, N_g)`
-and arbitrary real `q > 1` FIRST**, and specializing corollarially to SM `(4, 3, 2, 3)` and
-`SU(7)_dark` (`fake_retirements = 0`):
-
-1. **§1. Complete `ℤ₂³` (`C, P, T`) Action Table & Noncommutative `q`-Plane `CPT` Anti-Automorphism:**
-   - Proves exact `ℤ₂³` involutive closure (`sC² = sP² = sT² = 1 ⇒ (sC sP sT)² = 1`) and
-     multiplicative parity signatures for every operator class (`A_d^*` odd/even lattice terms,
-     topological `θ_a F_a F̃_a`, Yukawa / Jarlskog CP-odd invariants).
-   - Proves for **ALL QOU dimensions `d : ℕ`** and **ALL degrees `k : ℕ`** on the simplex
-     `Fin (d + 1) → R` that central inversion `P_lat : x ↦ -x` transforms power-sum invariants as
-       `simplexPowerSum d k (fun i => -x i) = (-1) ^ k * simplexPowerSum d k x`,
-     annihilating EVERY odd-degree invariant (`e₃, e₅, e₇, ...`, forcing `I_k = 0` over any ordered
-     ring) while preserving every even-degree invariant (`e₂, e₄, e₆, ...`).
-   - Proves over **any noncommutative `[Ring A]`** with central invertible `q` (`q * qi = 1`):
-     - Reeb-clock reversal `T_rev : q ↦ q⁻¹` alone **breaks** the fundamental `q`-plane relation
-       `y * x = q * x * y` whenever `q² ≠ 1` (true for all real `q > 1`),
-     - Combining `T_rev` (`q ↦ q⁻¹`) with anti-automorphic order reversal (`C × P`: `(a * b)^Θ =
-       b^Θ * a^Θ`) yields an **exact involutive `CPT` symmetry** (`y^Θ * x^Θ = q * x^Θ * y^Θ`,
-       `CPT² = id`) for ALL real `q > 1` and ALL `(d, r_V, r_W, N_g)`.
-
-2. **§2. Exhaustive Classification of What Each Discrete Symmetry Kills vs. Cannot Kill:**
-   - **Killed by `P_lat` (`ℤ₂` inversion):** all odd `A_d^*` invariants (`e₃, e₅, ...`), proving
-     strict dispersion suppression `(E/M_P)² < E/M_P` (cleared `E² < E * M_P`) when `e₃` is killed.
-   - **Killed by real-`q` orientation (`CP` in gauge sector), NOT killed by `CPT`:** all
-     `n_simple - 1` physical topological Strong-CP angles (`θ̄₃` in SM, `θ̄₃, θ̄₇^{dark}` in
-     SM × `SU(7)_dark`) have `sCPT = +1` (allowed by `CPT`) and `sCP = -1` (killed by `CP`/real-`q`).
-   - **Provably NOT killed by `C` or `P` individually:** chiral projection `2 P_L = 1 - χ`,
-     `2 P_R = 1 + χ` (`χ² = 1`) proves exact idempotence, orthogonality `(2 P_L)(2 P_R) = 0`, and
-     maximal `P`-flip `2 P_L ↦ 2 P_R` (`2 P_R - 2 P_L = 2 χ ≠ 0`).
-   - **Exact CKM Jarlskog & Majorana CP-Phase Counting for Generic `N_g`:**
-     - Exact cleared identity `N_g(N_g + 1) - 2(2 N_g - 1) = (N_g - 1)(N_g - 2)` and exact
-       `U(N_g)` parameter conservation `N_g(N_g - 1) + (N_g - 1)(N_g - 2) + 2(2 N_g - 1) = 2 N_g²`.
-     - Proves `N_CP(1) = 0`, `N_CP(2) = 0`, **`N_CP(3) = 1` (unique minimal CP-violating `N_g`!)**,
-       `N_CP(4) = 3`, `N_CP(5) = 6`, and strictly `0 < N_CP(N_g)` for all `3 ≤ N_g`.
-     - Majorana lepton contrast: `2 N_CP^{Maj}(N_g) = N_g(N_g - 1)` (`0, 1, 3, 6, 10` for `N_g = 1..5`).
-
-3. **§3. Honest Uninstantiated Tier-2 Quarantine Premise (`fake_retirements = 0`) & Constructive
-   `ℤ` Non-Vacuity Check.**
-
-No measured value enters any statement or proof.
+Pure algebraic (`[Ring A]`, `[CommRing R]`, and `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`,
+division-free, radical-free, zero unproved placeholders, zero measured literals) identities backing
+`thm:generic-qou-discrete-symmetry-cpt-exhaustion`. **Scope boundary:** the physical CPT theorem and
+dynamical vanishing of odd lattice or Strong-CP operators remain open; the lemmas in §3 record only
+elementary consequences of assumed oddness (`-v = v → v = 0`).
 -/
 
 namespace QOU.Foundations.GenericQOUDiscreteSymmetryCPTAndUnwantedOperatorExhaustionBridge
@@ -376,15 +338,14 @@ theorem int_nonvacuity_sanity :
   unfold ckmCPPhasesCleared2 majoranaCPPhasesCleared2
   decide
 
-/-- Bundled Stage-`T2` monograph package uniting `ℤ₂³` involutive closure and operator parity
-table, universal `A_d^*` simplex power-sum central inversion `p_k(-x) = (-1)^k p_k(x)`,
-exact noncommutative `q`-plane `CPT` anti-automorphism invariance and involutivity vs bare
-`T`-reversal annihilation, cleared chiral projector maximal parity flip, generic-`N_g` unitary
-rephasing phase identities and `N_g = 1..5` ladder, and the conditional IR discrete-symmetry lock. -/
+/-- Bundled algebraic monograph package uniting `ℤ₂³` involutive closure and sign-triple products,
+simplex power-sum central-inversion parity `p_k(-x) = (-1)^k p_k(x)`, noncommutative `q`-plane
+order-reversed relation equivalence vs bare parameter-inversion annihilator, cleared chiral
+projector identities, and `U(N_g)` rephasing counts + `N_g ≥ 3` positivity (omitting tautological
+`-v = v → v = 0` premise restatements; the physical CPT theorem remains open). -/
 theorem generic_qou_discrete_symmetry_cpt_exhaustion_package
     {A : Type*} [Ring A]
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    [P : DiscreteSymmetryIRQuarantinePremise R]
     (g : DiscreteParityTriple R) (d k mDeg : ℕ) (x : Fin (d + 1) → R)
     (q qi xA yA xB yB : A)
     (hq_inv : q * qi = 1) (hqi_inv : qi * q = 1)
@@ -414,9 +375,8 @@ theorem generic_qou_discrete_symmetry_cpt_exhaustion_package
        ckmCPPhasesCleared2 (3 : R) = 2 * 1 ∧ ckmCPPhasesCleared2 (4 : R) = 2 * 3 ∧
        ckmCPPhasesCleared2 (5 : R) = 2 * 6 ∧
        majoranaCPPhasesCleared2 (1 : R) = 2 * 0 ∧ majoranaCPPhasesCleared2 (2 : R) = 2 * 1 ∧
-       majoranaCPPhasesCleared2 (3 : R) = 2 * 3)) ∧
-    (P.c_cubic_e3 = 0 ∧ P.theta_bar_strong = 0 ∧
-      P.E_ir ^ 2 < P.E_ir * P.M_planck ∧ 0 < ckmCPPhasesCleared2 P.Ng) := by
+       majoranaCPPhasesCleared2 (3 : R) = 2 * 3) ∧
+      (3 ≤ Ng → 0 < ckmCPPhasesCleared2 Ng)) := by
   exact ⟨z2_cubed_cp_and_cpt_involutive g,
     operator_class_discrete_parity_table,
     ⟨generic_aDStar_power_sum_central_inversion d k x,
@@ -425,8 +385,9 @@ theorem generic_qou_discrete_symmetry_cpt_exhaustion_package
     ⟨noncommutative_qplane_cpt_involutive hq_inv hqi_inv hrel_A,
       bare_t_reversal_forces_q_minus_qi_annihilator hrel_orig hrel_trev⟩,
     chiral_projection_maximal_parity_flip hchi,
-    ⟨generic_ng_ckm_and_majorana_phase_identities Ng, ckm_cp_phase_ladder_ng1_to_ng5⟩,
-    combined_generic_qou_discrete_symmetry_lock R⟩
+    ⟨generic_ng_ckm_and_majorana_phase_identities Ng,
+      ckm_cp_phase_ladder_ng1_to_ng5,
+      fun hNg => generic_ng_cp_violation_threshold hNg⟩⟩
 
 end QuarantinePremise
 

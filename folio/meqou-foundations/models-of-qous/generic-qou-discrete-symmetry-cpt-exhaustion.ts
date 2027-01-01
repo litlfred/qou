@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:generic-qou-discrete-symmetry-cpt-exhaustion",
   title:
-    "Generic $\\mathbb{Z}_2^3$ involutive grading, $A_d^*$ central-inversion parity, noncommutative $q$-plane anti-automorphism, and unitary rephasing phase counts",
+    "$\\mathbb{Z}_2^3$ sign-triple products, simplex power-sum parity, $q$-plane anti-automorphism, and unitary rephasing counts",
   lean: {
     ref: "qou:QOU.Foundations.GenericQOUDiscreteSymmetryCPTAndUnwantedOperatorExhaustionBridge.generic_qou_discrete_symmetry_cpt_exhaustion_package",
     validation: "leanok",

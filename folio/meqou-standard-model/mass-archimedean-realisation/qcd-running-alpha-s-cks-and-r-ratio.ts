@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:qcd-running-alpha-s-cks-and-r-ratio",
   title:
-    "QCD $\\beta$-function boundaries, Chetyrkin--Kniehl--Steinhauser threshold matching, and $e^+e^- \\to \\mathrm{hadrons}$ $R(s)$ analytic continuation",
+    "Algebraic identities for entered perturbative QCD $\\beta$-coefficients, CKS matching factors, and parton $R(s)$ sums",
   lean: {
     ref: "qou:QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge.qcd_running_alpha_s_cks_and_r_ratio_package",
     validation: "leanok",

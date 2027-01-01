@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:generic-qou-discrete-symmetry-cpt-exhaustion-comparison",
   title:
-    "135-dps audit and physical operator-fate ledger for generic-QOU discrete symmetries and CPT",
+    "135-dps audit and discrete-symmetry ledger (CPT theorem open)",
   interprets: "meqou-foundations:thm:generic-qou-discrete-symmetry-cpt-exhaustion",
   uses: [
     "meqou-foundations:thm:generic-qou-discrete-symmetry-cpt-exhaustion",
