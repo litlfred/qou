@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "c8a3dac72f325c11be6a019352561f049d9442f7",
         "evidence": "Step 2 and step 3 reworded after the second reading: segments occur twice on each cut-open part; statement and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "1d1a693c3249",
+          "ts": "1cb222df8cc1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }
