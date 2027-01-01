@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T12:23:21Z",
- "generatedBy": "preview-index.yml run 53137739451",
+ "generatedAt": "2027-01-01T13:17:15Z",
+ "generatedBy": "preview-index.yml run 53143719325",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -114,6 +114,116 @@
   }
  },
  "prs": [
+  {
+   "number": 22447,
+   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 13, Z->N Batch 6): 25 statements restated coordinate-freely (59 -> 0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "61ef8fb193727bf5248f356e5b125f45bc775b28",
+   "branch": "claude/x2v3-chart-in-definition-statements-w13-2027-01-01",
+   "updatedAt": "2027-01-01T13:15:13Z",
+   "createdAt": "2027-01-01T13:14:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22446,
+   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 11, Z->N Batch 5): 24 statements restated coordinate-freely (51 -> 0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "de2cafad3a19c9d965fbe467ecadccebb7855ebf",
+   "branch": "claude/x2v3-chart-in-definition-statements-w11-2027-01-01",
+   "updatedAt": "2027-01-01T12:56:41Z",
+   "createdAt": "2027-01-01T12:56:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22445,
+   "title": "refactor(lean): strangle base-ring exceptions wave 10 (18 A->M core modules to CommRing)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d8241d9828a2e0f8f4eb83690629d09a39eab131",
+   "branch": "claude/strangle-base-ring-exceptions-w10-2027-01-01",
+   "updatedAt": "2027-01-01T12:55:20Z",
+   "createdAt": "2027-01-01T12:55:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22443,
+   "title": "qou-x2v3 Wave 8: restate 25 disjoint A..M statement blocks in coordinate-free form (Batch 3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7c409c9e8b9916d7d3aab719a76f429b06a4a1f6",
+   "branch": "claude/x2v3-chart-in-definition-statements-w8-2027-01-01",
+   "updatedAt": "2027-01-01T12:47:44Z",
+   "createdAt": "2027-01-01T12:47:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22442,
+   "title": "computations: Wave 50 zero-drift float64 + q0Anchor drain (20 witnesses, -97 -> 0 hits, +11 q0Anchor)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "937a6e621e224588c2f83f12196eabc35fbb8d86",
+   "branch": "claude/stabilize-witness-q0-wave50-2027-01-01",
+   "updatedAt": "2027-01-01T12:37:12Z",
+   "createdAt": "2027-01-01T12:37:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22441,
+   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 9, Z->N Batch 4): 24 statements restated coordinate-freely (33 -> 0)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e1a7691267256009f1400a189da1742eeff93858",
+   "branch": "claude/x2v3-chart-in-definition-statements-w9-2027-01-01",
+   "updatedAt": "2027-01-01T12:33:47Z",
+   "createdAt": "2027-01-01T12:33:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22439,
+   "title": "qou-x2v3 Wave 6: restate 25 disjoint A..M statement blocks in coordinate-free form",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bf6909ebbfb0c457dcd56cde2338ecccbe8810b8",
+   "branch": "claude/x2v3-chart-in-definition-statements-w6-2027-01-01",
+   "updatedAt": "2027-01-01T12:28:25Z",
+   "createdAt": "2027-01-01T12:28:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
   {
    "number": 22438,
    "title": "Drain chart-in-definition statements (qou-x2v3 Wave 7, Z->N Batch 3): 24 statements restated coordinate-freely (24 -> 0)",
@@ -539,18 +649,6 @@
    "thread": {}
   },
   {
-   "number": 22380,
-   "title": "qou-0nqs step 3: exact curvature term on the SU(2) state bundle (no page change)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2b0ba694272464063fd9503f0536e3bd8595f27d",
-   "branch": "claude/nu-q-curvature-term-2027-01-01",
-   "updatedAt": "2027-01-01T04:08:21Z",
-   "createdAt": "2027-01-01T03:10:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22408,
    "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
    "stage": "merge",
@@ -714,20 +812,6 @@
    "branch": "claude/restate-two-conjectures-2027-01-01",
    "updatedAt": "2027-01-01T03:56:55Z",
    "createdAt": "2027-01-01T03:55:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22389,
-   "title": "b9cj: zero datum refutes conj:universality as stated (Lean, no page change)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5c179fba538278dd664d53c8b8d345d9ba05d84b",
-   "branch": "claude/b9cj-universality-zero-datum-2027-01-01",
-   "updatedAt": "2027-01-01T03:53:32Z",
-   "createdAt": "2027-01-01T03:35:43Z",
    "author": "litlfred",
    "thread": {}
   },
