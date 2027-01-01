@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:59:55Z",
- "generatedBy": "preview-index.yml run 53085293028",
+ "generatedAt": "2027-01-01T04:05:15Z",
+ "generatedBy": "preview-index.yml run 53085943079",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,14 +110,116 @@
  },
  "prs": [
   {
+   "number": 22407,
+   "title": "Surreal appendix: four conjecture blocks restated under the one-rule card (proved parts as propositions, readings as remarks)",
+   "stage": "draft",
+   "labels": [],
+   "head": "98fc957552d04ce8590c3f363ea6ec9d32af2a43",
+   "branch": "claude/conjecture-lot-surreals-2027-01-01",
+   "updatedAt": "2027-01-01T04:04:48Z",
+   "createdAt": "2027-01-01T04:04:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22392,
    "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
    "stage": "draft",
    "labels": [],
-   "head": "edbb8ce73589c24f44ec938906cd5df0abb26447",
+   "head": "9a7c0244095c9dfe20e9d6bedfffa9f75bdb4be0",
    "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T03:59:15Z",
+   "updatedAt": "2027-01-01T04:04:09Z",
    "createdAt": "2027-01-01T03:39:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22393,
+   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
+   "stage": "draft",
+   "labels": [],
+   "head": "8acede503fc052f745aeeddd6eddf04ebb3bdf2b",
+   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
+   "updatedAt": "2027-01-01T04:03:45Z",
+   "createdAt": "2027-01-01T03:39:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
+   "number": 22390,
+   "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
+   "stage": "draft",
+   "labels": [],
+   "head": "c6c003494132bf604674282a55ebff8f0eea0751",
+   "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
+   "updatedAt": "2027-01-01T04:03:06Z",
+   "createdAt": "2027-01-01T03:37:12Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22406,
+   "title": "Vol 2 -> Vol 0 pull-up (Tranche V2-8): Hecke folding, Bratteli branching, sl_3 webs, Wedderburn SDPs, and zonotope stiffness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "584d758270f1b73464b0cf005cbec4c1772e5b21",
+   "branch": "claude/vol2-pullup-general-math-tranche8-2027-01-01",
+   "updatedAt": "2027-01-01T04:02:41Z",
+   "createdAt": "2027-01-01T04:02:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22405,
+   "title": "Base-Ring Strangle Wave 5: Refactor 19 core Lean modules to CommRing (-23 markers)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2a410fa390312971e48783202a7a6822c1577cf8",
+   "branch": "claude/strangle-base-ring-exceptions-w5-2027-01-01",
+   "updatedAt": "2027-01-01T04:01:58Z",
+   "createdAt": "2027-01-01T04:01:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22404,
+   "title": "precision(wave43): stamp 16 q0Anchor & drain 43 float64 hits across 20 zero-drift witnesses (641 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "43a0f2e9d8d58dd32b8969d3ca6b8f791b33d2be",
+   "branch": "claude/stabilize-witness-q0-wave43-2027-01-01",
+   "updatedAt": "2027-01-01T04:01:04Z",
+   "createdAt": "2027-01-01T04:01:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22403,
+   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "00ec261aa793f7a0ff63002637e169d20f40f3a7",
+   "branch": "claude/backlog-r-card-restatements-2027-01-01",
+   "updatedAt": "2027-01-01T03:59:35Z",
+   "createdAt": "2027-01-01T03:59:35Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -175,21 +277,6 @@
    "thread": {}
   },
   {
-   "number": 22393,
-   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
-   "stage": "draft",
-   "labels": [],
-   "head": "fdcc3b5b536f377330e24a69269f4de0b492a369",
-   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
-   "updatedAt": "2027-01-01T03:55:27Z",
-   "createdAt": "2027-01-01T03:39:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
-   }
-  },
-  {
    "number": 22389,
    "title": "b9cj: zero datum refutes conj:universality as stated (Lean, no page change)",
    "stage": "merge",
@@ -237,18 +324,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
    }
-  },
-  {
-   "number": 22398,
-   "title": "Owner rulings of 2027-01-01: conjecture relabelling rule, moves, strand binding",
-   "stage": "ready",
-   "labels": [],
-   "head": "ae16d4dd51bb4b0ea7db47b9357b5b3b393b0e4d",
-   "branch": "claude/owner-rulings-2027-01-01",
-   "updatedAt": "2027-01-01T03:50:08Z",
-   "createdAt": "2027-01-01T03:50:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22394,
@@ -675,18 +750,6 @@
    "thread": {}
   },
   {
-   "number": 22378,
-   "title": "qou-0nqs step 2: QNS literature + exact effective-velocity check (no page change)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ae4766d027b96679790c740382e6e90752dbf1f2",
-   "branch": "claude/nu-q-qns-literature-velocity-check-2027-01-01",
-   "updatedAt": "2027-01-01T03:45:19Z",
-   "createdAt": "2027-01-01T03:07:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22397,
    "title": "precision(wave42): drain 84 float64 hits & stamp 4 q0Anchor across 20 zero-drift witnesses (621 cumulative)",
    "stage": "merge",
@@ -726,18 +789,6 @@
    "branch": "claude/b9cj-kummer-level-2027-01-01",
    "updatedAt": "2027-01-01T03:40:25Z",
    "createdAt": "2027-01-01T03:40:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22390,
-   "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
-   "stage": "draft",
-   "labels": [],
-   "head": "9b6196910dd82aa5e027ee4c28ad6df519725b98",
-   "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
-   "updatedAt": "2027-01-01T03:40:22Z",
-   "createdAt": "2027-01-01T03:37:12Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -986,23 +1037,6 @@
    "createdAt": "2026-12-31T22:20:17Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22273,
-   "title": "stabilize(witness): drain 19 Wave-23 q0-anchor-missing probes and 9 float64 hits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "996662fb157aedded469ee9f47324e518d54d26a",
-   "branch": "claude/stabilize-witness-q0-wave23-2026-12-31",
-   "updatedAt": "2027-01-01T00:21:32Z",
-   "createdAt": "2026-12-31T22:30:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 21602,
@@ -3169,24 +3203,6 @@
     "url": "https://claude.ai/code/session_01Qmmkt5d6FPA6gjysU78cXy"
    },
    "preview": "claude-project-thread-5nyo59"
-  },
-  {
-   "number": 21350,
-   "title": "Define intention and observation in the category",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T20:39:02Z",
-   "createdAt": "2026-12-28T17:24:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   },
-   "preview": "claude-project-thread-kgqssd"
   },
   {
    "number": 21350,
