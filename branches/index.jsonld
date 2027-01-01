@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T19:18:10Z",
+  "prov:generatedAtTime": "2027-01-01T19:23:09Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -54,23 +54,6 @@
       "title": "The pairing of two particles, and the observation chapter"
     },
     {
-      "@id": "./claude-computation-chapter-2026-12-29/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-computation-chapter-2026-12-29/_build-record.json"
-      },
-      "slug": "claude-computation-chapter-2026-12-29",
-      "branch": "claude/computation-chapter-2026-12-29",
-      "commit": "0b3ee4fce1f949c0e131d38393e0f86f8aa584c9",
-      "builtAt": "2026-12-29T01:35:11Z",
-      "newPages": 190,
-      "pr": 21460,
-      "title": "Computation chapter closing Volume I: normal forms and confinement levels"
-    },
-    {
       "@id": "./claude-project-thread-0h1f1l/",
       "@type": [
         "prov:Entity",
@@ -86,23 +69,6 @@
       "newPages": 151,
       "pr": 21365,
       "title": "New chapter: two photons make a particle pair"
-    },
-    {
-      "@id": "./claude-project-thread-wzqxy9/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-wzqxy9/_build-record.json"
-      },
-      "slug": "claude-project-thread-wzqxy9",
-      "branch": "claude/project-thread-wzqxy9",
-      "commit": "097afcce8dfc87f0cc5b50fd208b3141180aa01d",
-      "builtAt": "2026-12-29T00:21:11Z",
-      "newPages": 133,
-      "pr": 21452,
-      "title": "Close Volume I with an Information chapter"
     },
     {
       "@id": "./claude-jones-prime-power-levels/",

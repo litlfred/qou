@@ -1,9 +1,9 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:18:10Z",
- "generatedBy": "preview-index.yml run 53186313548",
- "checksIncluded": false,
+ "generatedAt": "2027-01-01T19:23:09Z",
+ "generatedBy": "",
+ "checksIncluded": true,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
@@ -17,20 +17,10 @@
    "builtAt": "2026-12-29T02:12:58Z",
    "newPages": 95
   },
-  "claude-computation-chapter-2026-12-29": {
-   "commit": "0b3ee4fce1f949c0e131d38393e0f86f8aa584c9",
-   "builtAt": "2026-12-29T01:35:11Z",
-   "newPages": 190
-  },
   "claude-project-thread-0h1f1l": {
    "commit": "3423bc82035033f61a900baf5c5cc47589f17159",
    "builtAt": "2026-12-29T01:15:23Z",
    "newPages": 151
-  },
-  "claude-project-thread-wzqxy9": {
-   "commit": "097afcce8dfc87f0cc5b50fd208b3141180aa01d",
-   "builtAt": "2026-12-29T00:21:11Z",
-   "newPages": 133
   },
   "claude-jones-prime-power-levels": {
    "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
@@ -110,6 +100,87 @@
  },
  "prs": [
   {
+   "number": 21687,
+   "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
+   "stage": "draft",
+   "labels": [],
+   "head": "0bafc32de2c3b011d140c2e9f7e6f33e7ff52f9b",
+   "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
+   "updatedAt": "2027-01-01T19:19:37Z",
+   "createdAt": "2026-12-30T01:43:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 22570,
+   "title": "Three approved sentences after #22488: conjectured positivity, and quarks over the exceptional divisor",
+   "stage": "draft",
+   "labels": [],
+   "head": "36dfe09bd7967b46ab760a463015b1b7f665fc79",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T19:18:40Z",
+   "createdAt": "2027-01-01T19:18:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22567,
+   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
+   "stage": "ready",
+   "labels": [],
+   "head": "67c2e7620db13e16ad509a36c307b0304f5a3937",
+   "branch": "claude/surreals-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T19:18:14Z",
+   "createdAt": "2027-01-01T19:12:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22518,
+   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
+   "stage": "ready",
+   "labels": [],
+   "head": "84794eabb07d1a3ab06a2a616a996f219b7a96e5",
+   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
+   "updatedAt": "2027-01-01T19:18:12Z",
+   "createdAt": "2027-01-01T17:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [],
+   "head": "5fc9646bb9c42ea9c91f16ea7132d0e7ee0850f2",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T19:17:58Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22563,
    "title": "Scorecard: list every computed version instead of the one nearest the measurement",
    "stage": "ready",
@@ -122,6 +193,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -137,6 +214,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -152,6 +235,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -167,21 +256,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   }
-  },
-  {
-   "number": 22567,
-   "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
-   "stage": "ready",
-   "labels": [],
-   "head": "1ffaa7ba204c58cf176da59875d3c5c8a18cdbcc",
-   "branch": "claude/surreals-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T19:15:24Z",
-   "createdAt": "2027-01-01T19:12:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -209,51 +289,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22532,
-   "title": "Lepton equipartition: a proved proposition and a definition that chooses the tau mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "0d40110092bf6e0c6d9b8eb12a481a5eed0ac240",
-   "branch": "claude/settle-lepton-equipartition",
-   "updatedAt": "2027-01-01T19:13:51Z",
-   "createdAt": "2027-01-01T18:10:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22524,
-   "title": "Muon relation: a proved proposition and a definition that records the choice",
-   "stage": "ready",
-   "labels": [],
-   "head": "016b2b473ba10b1f263dc0073fe505f70e48e14f",
-   "branch": "claude/settle-muon-lepton-relation",
-   "updatedAt": "2027-01-01T19:13:51Z",
-   "createdAt": "2027-01-01T17:42:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22503,
-   "title": "scorecard: plain muon law back as the headline, eta correction labelled as assumed",
-   "stage": "ready",
-   "labels": [],
-   "head": "20edb5eff37aaec6ae08f2c38c9f0b0ac7d07ed2",
-   "branch": "claude/scorecard-plain-muon-law",
-   "updatedAt": "2027-01-01T19:13:51Z",
-   "createdAt": "2027-01-01T16:41:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -269,6 +310,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -299,6 +346,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -314,6 +367,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -329,19 +388,13 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
-  },
-  {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [],
-   "head": "4312b28351921ee13cabc4a00c3f6e4d0dc28284",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T19:07:17Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 19862,
@@ -353,7 +406,13 @@
    "updatedAt": "2027-01-01T19:06:44Z",
    "createdAt": "2026-12-26T12:32:33Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 22565,
@@ -394,6 +453,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6SxmV46zcaaJMjVb"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -414,7 +479,13 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    },
-   "preview": "claude-volume-conjecture-statement"
+   "preview": "claude-volume-conjecture-statement",
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 22558,
@@ -441,6 +512,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -461,7 +538,13 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    },
-   "preview": "claude-volume-conjecture-connected-sums-five-two"
+   "preview": "claude-volume-conjecture-connected-sums-five-two",
+   "checks": {
+    "preflight": "ok",
+    "qa": "skip",
+    "build": "run",
+    "anyFail": false
+   }
   },
   {
    "number": 22562,
@@ -488,6 +571,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -503,6 +592,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -523,7 +618,13 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
-   "preview": "claude-spin-isospin-in-su4"
+   "preview": "claude-spin-isospin-in-su4",
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 21395,
@@ -543,7 +644,13 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
-   "preview": "claude-circle-modes-miss-shells"
+   "preview": "claude-circle-modes-miss-shells",
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 22513,
@@ -558,6 +665,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -573,6 +686,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -588,6 +707,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -603,6 +728,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -618,6 +749,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -633,6 +770,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -648,6 +791,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -663,6 +812,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -678,6 +833,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -693,6 +854,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -708,21 +875,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22518,
-   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
-   "stage": "ready",
-   "labels": [],
-   "head": "15a837f6b44e6053a37cb9d61a94552f24f6bba4",
-   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
-   "updatedAt": "2027-01-01T18:50:24Z",
-   "createdAt": "2027-01-01T17:27:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -738,6 +896,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -753,6 +917,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -768,6 +938,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -795,6 +971,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -815,7 +997,13 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
-   "preview": "claude-retire-four-settled-conjectures"
+   "preview": "claude-retire-four-settled-conjectures",
+   "checks": {
+    "preflight": "ok",
+    "qa": "skip",
+    "build": "run",
+    "anyFail": false
+   }
   },
   {
    "number": 22535,
@@ -830,6 +1018,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -857,6 +1051,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -872,6 +1072,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -953,6 +1159,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -968,6 +1180,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -995,6 +1213,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -1022,6 +1246,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -1034,7 +1264,13 @@
    "updatedAt": "2027-01-01T18:07:27Z",
    "createdAt": "2027-01-01T17:55:22Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 22507,
@@ -1049,6 +1285,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -1106,6 +1348,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -1126,7 +1374,13 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
-   "preview": "claude-link-complement-first-homology"
+   "preview": "claude-link-complement-first-homology",
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 19765,
@@ -1741,18 +1995,6 @@
    }
   },
   {
-   "number": 21761,
-   "title": "Audit: per-PR review of the 12-24..26 Wave bridges (26 bridges, report only)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6e3efc86a8977062f2eca6270a22243561e4687e",
-   "branch": "claude/wave-bridges-review-2026-12-30",
-   "updatedAt": "2026-12-30T13:07:35Z",
-   "createdAt": "2026-12-30T13:07:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20814,
    "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
    "stage": "merge",
@@ -1859,51 +2101,6 @@
     "qa": "skip",
     "build": "ok",
     "anyFail": false
-   }
-  },
-  {
-   "number": 21687,
-   "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
-   "stage": "draft",
-   "labels": [],
-   "head": "0bafc32de2c3b011d140c2e9f7e6f33e7ff52f9b",
-   "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
-   "updatedAt": "2026-12-30T04:11:05Z",
-   "createdAt": "2026-12-30T01:43:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21682,
-   "title": "Move the measurement chapter to Volume 0 (Foundations)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7590e55fabfbbe2d4efdea61a94c7366ca27decf",
-   "branch": "claude/measurement-to-foundations-2026-12-30",
-   "updatedAt": "2026-12-30T04:11:04Z",
-   "createdAt": "2026-12-30T01:24:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
-   }
-  },
-  {
-   "number": 21674,
-   "title": "Move gravity and stochastic mechanics general results into the aether chapter",
-   "stage": "draft",
-   "labels": [],
-   "head": "b1d414273b49660fb9afb58b885e9283045d1476",
-   "branch": "claude/gravity-stochastic-into-aether-2026-12-30",
-   "updatedAt": "2026-12-30T04:11:03Z",
-   "createdAt": "2026-12-30T01:04:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
    }
   },
   {
@@ -2912,24 +3109,6 @@
    }
   },
   {
-   "number": 21460,
-   "title": "Computation chapter closing Volume I: normal forms and confinement levels",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "7f539ab0e8d272717eb769e432c1589229c47c89",
-   "branch": "claude/computation-chapter-2026-12-29",
-   "updatedAt": "2026-12-29T03:25:43Z",
-   "createdAt": "2026-12-29T00:23:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
-   },
-   "preview": "claude-computation-chapter-2026-12-29"
-  },
-  {
    "number": 21360,
    "title": "The pairing of two particles, and the observation chapter",
    "stage": "draft",
@@ -2973,24 +3152,6 @@
    "createdAt": "2026-12-28T22:28:05Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21452,
-   "title": "Close Volume I with an Information chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "097afcce8dfc87f0cc5b50fd208b3141180aa01d",
-   "branch": "claude/project-thread-wzqxy9",
-   "updatedAt": "2026-12-28T22:51:41Z",
-   "createdAt": "2026-12-28T22:51:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7yyA5EhkiubD1p18Q"
-   },
-   "preview": "claude-project-thread-wzqxy9"
   },
   {
    "number": 21439,
@@ -4238,27 +4399,6 @@
    }
   },
   {
-   "number": 20061,
-   "title": "StandardModel KG backfill F/G/H/M: 28 results incl. mined bundles",
-   "stage": "ready",
-   "labels": [],
-   "head": "3633f5983c37fefc8f0555038a7c46d28b68a3cb",
-   "branch": "claude/sm-kg-backfill-fghm-2026-12-26",
-   "updatedAt": "2026-12-26T16:40:15Z",
-   "createdAt": "2026-12-26T16:38:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPcyUqHg9S6u8MTGX84"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 19883,
    "title": "g_A: the Markov premise is the bare closure of the struck strand (Lean + audit)",
    "stage": "ready",
@@ -4306,42 +4446,6 @@
    "branch": "claude/ylambda-case-sensitive-2026-12-26",
    "updatedAt": "2026-12-26T16:10:00Z",
    "createdAt": "2026-12-26T15:50:19Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20022,
-   "title": "StandardModel KG backfill I1: braid faithfulness, commutants, pure braids",
-   "stage": "ready",
-   "labels": [],
-   "head": "57340ac7e2224e46e71a0eb5e430944c6f6c555d",
-   "branch": "claude/sm-kg-backfill-i-braid-2026-12-26",
-   "updatedAt": "2026-12-26T16:02:05Z",
-   "createdAt": "2026-12-26T16:02:05Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20008,
-   "title": "Rad\u00f3: each edge in two triangles, links connected (qou-eutb steps 1\u20133a)",
-   "stage": "ready",
-   "labels": [],
-   "head": "cb37d8b79b9cd1abf3faf0dce0dc164074c4677b",
-   "branch": "claude/rado-closed-surface-2026-12-26",
-   "updatedAt": "2026-12-26T15:47:35Z",
-   "createdAt": "2026-12-26T15:47:35Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
@@ -4849,27 +4953,6 @@
    "branch": "claude/hypercharge-fibre-derivation-2026-12-26",
    "updatedAt": "2026-12-26T10:58:28Z",
    "createdAt": "2026-12-26T10:58:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19630,
-   "title": "Neutrino word written \u03c3\u2080 \u2208 B\u2082 in the lepton-number remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "aefdbf8f44e5d9e5ce7d52ced79afea9c121989e",
-   "branch": "claude/neutrino-sigma0-2026-12-26",
-   "updatedAt": "2026-12-26T07:46:27Z",
-   "createdAt": "2026-12-26T07:46:25Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",

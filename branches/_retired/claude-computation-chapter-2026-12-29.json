@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-computation-chapter-2026-12-29",
+  "branch": "claude/computation-chapter-2026-12-29",
+  "pr": 21460,
+  "prClosedAt": "2027-01-01T19:19:20Z",
+  "prMerged": false,
+  "buildRecord": {
+    "builtAt": "2026-12-29T01:35:11Z",
+    "commit": "0b3ee4fce1f949c0e131d38393e0f86f8aa584c9",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}
