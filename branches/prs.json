@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:56:02Z",
- "generatedBy": "preview-index.yml run 53191080687",
+ "generatedAt": "2027-01-01T19:59:26Z",
+ "generatedBy": "preview-index.yml run 53191432795",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,19 +95,107 @@
  },
  "prs": [
   {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "7e5e4d9c44d3bbfbfd3ec6721cd8a0b840bd20de",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T19:59:08Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22579,
+   "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
+   "stage": "ready",
+   "labels": [],
+   "head": "cd8534b219fd81c9d18d34b6d3a77f92cccf8617",
+   "branch": "claude/open-trace-bundle-class-2027-01-01",
+   "updatedAt": "2027-01-01T19:57:55Z",
+   "createdAt": "2027-01-01T19:38:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "80660ba53e793aecc1f32cf4995fc6a9791859d8",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T19:57:48Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
    "number": 22582,
    "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
    "stage": "draft",
    "labels": [],
-   "head": "33a2410e817bcb12ae1528f65cb975d41cb75588",
+   "head": "0e3b73efdd04f629c3b49776e3db6b1873e2db03",
    "branch": "claude/charge-line-stokes-figure-2027-01-01",
-   "updatedAt": "2027-01-01T19:55:32Z",
+   "updatedAt": "2027-01-01T19:57:18Z",
    "createdAt": "2027-01-01T19:49:36Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
    }
+  },
+  {
+   "number": 22587,
+   "title": "Lean: perfect pairing of level i with level 4 \u2212 i (volume duality, inverse half at k = 4)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9e7d648ce9daf122a22ff981ab78f503a6937622",
+   "branch": "claude/volume-duality-inverse-2027-01-01",
+   "updatedAt": "2027-01-01T19:56:52Z",
+   "createdAt": "2027-01-01T19:56:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21511,
+   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
+   "stage": "ready",
+   "labels": [],
+   "head": "7e9beb7b2dd6cbd3bca2d59bc2037c8b52cccbe5",
+   "branch": "claude/confinement-time-layers-2026-12-29",
+   "updatedAt": "2027-01-01T19:56:03Z",
+   "createdAt": "2026-12-29T09:02:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 22586,
+   "title": "Koszul pair of a strand, and a map of where each piece comes from",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ba49ea23f11d711f885407f35a84370ec8e30ab8",
+   "branch": "claude/where-each-piece-comes-from-2027-01-01",
+   "updatedAt": "2027-01-01T19:55:51Z",
+   "createdAt": "2027-01-01T19:55:02Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22575,
@@ -123,20 +211,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
    }
-  },
-  {
-   "number": 22586,
-   "title": "Koszul pair of a strand, and a map of where each piece comes from",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "0e684f2a1d43919da247d299b94ae47da6e060ad",
-   "branch": "claude/where-each-piece-comes-from-2027-01-01",
-   "updatedAt": "2027-01-01T19:55:03Z",
-   "createdAt": "2027-01-01T19:55:02Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22554,
@@ -166,18 +240,6 @@
    }
   },
   {
-   "number": 22584,
-   "title": "Fix three cross-volume links on the link-complement homology pages",
-   "stage": "ready",
-   "labels": [],
-   "head": "6eec2705cd41bf2b05a293eadb8b61c03d4264ff",
-   "branch": "claude/link-complement-refs-2027-01-01",
-   "updatedAt": "2027-01-01T19:53:38Z",
-   "createdAt": "2027-01-01T19:53:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22580,
    "title": "The mass is the coloured Jones polynomial at two colours",
    "stage": "ready",
@@ -193,23 +255,6 @@
    }
   },
   {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "e42d55c3fcdd1a1e94336de7f7c8d8799465dd68",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T19:51:45Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
    "number": 22507,
    "title": "beans: claim four bond-share items of qou-dtg1",
    "stage": "ready",
@@ -222,66 +267,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22583,
-   "title": "The electron unit of the generator mode is a definition; rows resting on it are Selected",
-   "stage": "ready",
-   "labels": [],
-   "head": "3a43431afd95df127e969635f600bf633ab7b3d7",
-   "branch": "claude/electron-unit-definition-2027-01-01",
-   "updatedAt": "2027-01-01T19:50:09Z",
-   "createdAt": "2027-01-01T19:50:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 20537,
-   "title": "Nuclear: mean crossings, mirror traces and colour (3 blocks); the Coulomb exclusion needs all sixteen sectors",
-   "stage": "ready",
-   "labels": [],
-   "head": "b36a24278ab5c27ef97f80fb2bb2ad2aee4d2613",
-   "branch": "claude/nuclear-kg-backfill-counting-2026-12-27",
-   "updatedAt": "2027-01-01T19:47:49Z",
-   "createdAt": "2026-12-27T10:49:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
-   "number": 22579,
-   "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
-   "stage": "ready",
-   "labels": [],
-   "head": "d387f3af357492a2449096c6c160e81e385fb978",
-   "branch": "claude/open-trace-bundle-class-2027-01-01",
-   "updatedAt": "2027-01-01T19:47:24Z",
-   "createdAt": "2027-01-01T19:38:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
-   }
-  },
-  {
-   "number": 22581,
-   "title": "One rule on seven conjectures: two definitions, one reading, one cited proposition (Carl's tap)",
-   "stage": "ready",
-   "labels": [],
-   "head": "21f2ca9da699d5af3776487c221edfd48cfbdc1f",
-   "branch": "claude/mass-loose-one-rule-2027-01-01",
-   "updatedAt": "2027-01-01T19:47:05Z",
-   "createdAt": "2027-01-01T19:42:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
@@ -323,21 +308,6 @@
    "branch": "claude/b9cj-t2-braid-relabels-2027-01-01",
    "updatedAt": "2027-01-01T19:45:10Z",
    "createdAt": "2027-01-01T18:15:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 22536,
-   "title": "b9cj knot relabels: toroidal harmonics and Pachner pentagon to cited propositions, brane-tower n\u22c6 to a reading",
-   "stage": "ready",
-   "labels": [],
-   "head": "b1aa04a2709af99b1c3e0994910f18a9fce68521",
-   "branch": "claude/b9cj-knot-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T19:44:46Z",
-   "createdAt": "2027-01-01T18:17:36Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -402,21 +372,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
-   "number": 22578,
-   "title": "Lean: the Koszul row as a torsion, a braid with its axis, and the free crossing of a charge line",
-   "stage": "ready",
-   "labels": [],
-   "head": "663653f8f9dc775970efc4060ec4f18249642ad7",
-   "branch": "claude/koszul-row-torsion-2027-01-01",
-   "updatedAt": "2027-01-01T19:37:59Z",
-   "createdAt": "2027-01-01T19:37:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGtM9zcdCLRGKszdL3UNNbn"
    }
   },
   {
@@ -516,21 +471,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
-   }
-  },
-  {
-   "number": 22573,
-   "title": "Nuclear spacing 3/2: not derivable from the other lattice premises (N47)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2a68a352fb3c6b0777bd945bcd2c90e8be242c06",
-   "branch": "claude/nuclear-spacing-independence-2027-01-01",
-   "updatedAt": "2027-01-01T19:27:58Z",
-   "createdAt": "2027-01-01T19:27:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXa1X2z3iRByAXmgcCCfRGR"
    }
   },
   {
@@ -1943,27 +1883,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21511,
-   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
-   "stage": "ready",
-   "labels": [],
-   "head": "28f6e846353ef539e5b75c172309988808840f6d",
-   "branch": "claude/confinement-time-layers-2026-12-29",
-   "updatedAt": "2026-12-30T12:32:07Z",
-   "createdAt": "2026-12-29T09:02:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
    },
    "checks": {
     "preflight": "ok",
