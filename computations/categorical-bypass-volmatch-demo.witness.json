@@ -1,13 +1,13 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T02:36:20.933178+00:00",
-  "commitSha": "ce96c1700b4753407d9294921da0340161caace7",
-  "durationMs": 16,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T23:00:33.752444+00:00",
+  "commitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
+  "durationMs": 7,
   "computation": "categorical-bypass-volmatch-demo",
   "scriptFile": "categorical_bypass_volmatch_demo.py",
-  "scriptHash": "f71453ead0cb",
-  "scriptCommitSha": "ce96c1700b4753407d9294921da0340161caace7",
+  "scriptHash": "52f3584447db",
+  "scriptCommitSha": "bc96d5e9af7001b038287ac357d8be58d71d30bf",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

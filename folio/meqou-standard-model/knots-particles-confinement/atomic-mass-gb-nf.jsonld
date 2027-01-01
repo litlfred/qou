@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "Categorical density $\\rho_K$: atomic mass as Markov trace of the Gröbner–Shirshov normal form",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot",
     "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov",
     "papers/unital-groebner-bases/blocks/cor-pbw"
   ],

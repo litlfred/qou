@@ -38,6 +38,12 @@ and shows S_free per isotope so the magnitude of the exchange effect is explicit
 Output: symmetrized-binding-probe.witness.json
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -70,7 +76,11 @@ import json
 import sys
 import time
 from collections import Counter
-from math import factorial
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 from pathlib import Path
 
 import mpmath as mp
@@ -150,7 +160,7 @@ def main() -> int:
     print("=" * 100)
     print(" Symmetrized constituent → binding.  B = scale·(tr_free − tr_atom);  "
           "log form B_log = scale·log(tr_free/tr_atom)")
-    print(f"   Q_β = {float(Q_BETA_MEV):.5f} MeV   E_0 = {float(E0_MEV):.5f} MeV   "
+    print(f"   Q_β = {_df(Q_BETA_MEV):.5f} MeV   E_0 = {_df(E0_MEV):.5f} MeV   "
           f"(both reported — scale is disputed in-repo)")
     print("=" * 100)
     print(f" {'iso':>4}{'naive_free':>12}{'h_Z·h_N':>11}{'e_Z·e_N':>11}"
@@ -173,7 +183,7 @@ def main() -> int:
         b_log_qb = Q_BETA_MEV * mp.log(tr_free_naive / tr_atom)
         b_log_e0 = E0_MEV * mp.log(tr_free_naive / tr_atom)
         ame = AME_BA_MEV.get((Z, N))
-        ame_f = float(ame) if ame is not None else None
+        ame_f = _df(ame) if ame is not None else None
         s_free_bos_4he = frob(pp, 2) * frob(pn, 2) / ((tau_p ** 2) * (tau_n ** 2))
 
         rows.append({
@@ -188,9 +198,9 @@ def main() -> int:
             "B_lin_Qbeta_over_AME": mp.nstr(b_lin_qb / ame, 30) if ame else None,
             "B_log_Qbeta_over_AME": mp.nstr(b_log_qb / ame, 30) if ame else None,
         })
-        print(f" {lab:>4}{float(tr_free_naive):>12.5f}{float(h_free):>11.4f}"
-              f"{float(e_free):>11.4f}{float(S_bos):>12.4f}{float(tr_atom):>10.5f}"
-              f"{float(b_lin_qb):>11.5f}{float(b_log_qb):>11.5f}"
+        print(f" {lab:>4}{_df(tr_free_naive):>12.5f}{_df(h_free):>11.4f}"
+              f"{_df(e_free):>11.4f}{_df(S_bos):>12.4f}{_df(tr_atom):>10.5f}"
+              f"{_df(b_lin_qb):>11.5f}{_df(b_log_qb):>11.5f}"
               f"{(ame_f or 0):>9.4f}")
     print(" " + "-" * 98)
 
