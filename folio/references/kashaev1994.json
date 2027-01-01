@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kashaev1994",
+  "type": "article-journal",
+  "title": "Quantum dilogarithm as a 6j-symbol",
+  "author": [
+    {
+      "family": "Kashaev",
+      "given": "Rinat M."
+    }
+  ],
+  "container-title": "Modern Physics Letters A",
+  "volume": "9",
+  "issue": "40",
+  "page": "3757-3768",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-th/9411147",
+  "note": "arXiv:hep-th/9411147. The quantum dilogarithm as a 6j-symbol: the pentagon identity for it is the invariance of the tetrahedral state sum under the 2-3 Pachner move. Cited from prop:pachner-pentagon-borromean (b9cj knot relabels, 2027-01-01). UNVERIFIED: issue and pages from the standard citation; the journal record was not reachable in this session."
+}

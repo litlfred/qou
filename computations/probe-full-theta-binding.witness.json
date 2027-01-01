@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:54:24.858001+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2027-01-01T20:10:52.552044+00:00",
+  "commitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "assertions": [
     {
       "name": "full_theta_does_not_close_A3plus_absolute_one_param",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 13,
   "computation": "probe-full-theta-binding",
   "scriptFile": "probe_full_theta_binding.py",
-  "scriptHash": "6c9789436091",
-  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
+  "scriptHash": "f34281960fbb",
+  "scriptCommitSha": "0706ce5813d76acfbcb988d4106b6b2f71a48e53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -128,5 +128,8 @@
       }
     },
     "best_component": "im"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates full-order per-block q-Reeb theta_lambda binding probe at proton-pinned substrate q0 = Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

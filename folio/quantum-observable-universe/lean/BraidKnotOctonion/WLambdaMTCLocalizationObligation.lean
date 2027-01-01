@@ -1,5 +1,4 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic
 import BraidKnotOctonion.KeystoneC2QDimTranspose
 
@@ -99,18 +98,18 @@ class BeasleyWittenLocalization (R : Type*) [CommRing R] where
   loc_matches_mul_inverse :
     ∀ p ∈ parts, loc p = qDim p ^ 2 * Ring.inverse (∑ m ∈ parts, qDim m ^ 2)
 
-section FieldForm
+section RingForm
 
-/-! ### Field form: over a field the class is the division form `loc = d_q²/D²`, `D² ≠ 0` -/
+/-! ### Unit-ring form: `D²` a unit and `loc = d_q² · Ring.inverse D²` -/
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Build the class from the field-form data (`D² ≠ 0`, `loc = d_q²/D²`). -/
-def BeasleyWittenLocalization.ofField {Part : Type*} (parts : Finset Part) (conj : Part → Part)
+/-- Build the class from unit-ring data (`IsUnit D²`, `loc = d_q² · Ring.inverse D²`). -/
+def BeasleyWittenLocalization.ofUnit {Part : Type*} (parts : Finset Part) (conj : Part → Part)
     (conj_mem : ∀ p ∈ parts, conj p ∈ parts) (qDim : Part → R)
     (qDim_conj : ∀ p ∈ parts, qDim (conj p) = qDim p)
-    (globalDim_ne : (∑ p ∈ parts, qDim p ^ 2) ≠ 0) (loc : Part → R)
-    (loc_matches : ∀ p ∈ parts, loc p = qDim p ^ 2 / (∑ m ∈ parts, qDim m ^ 2)) :
+    (globalDim_unit : IsUnit (∑ p ∈ parts, qDim p ^ 2)) (loc : Part → R)
+    (loc_matches : ∀ p ∈ parts, loc p = qDim p ^ 2 * Ring.inverse (∑ m ∈ parts, qDim m ^ 2)) :
     BeasleyWittenLocalization R where
   Part := Part
   parts := parts
@@ -118,22 +117,22 @@ def BeasleyWittenLocalization.ofField {Part : Type*} (parts : Finset Part) (conj
   conj_mem := conj_mem
   qDim := qDim
   qDim_conj := qDim_conj
-  globalDim_unit := globalDim_ne.isUnit
+  globalDim_unit := globalDim_unit
   loc := loc
-  loc_matches_mul_inverse := fun p hp => by
-    rw [loc_matches p hp, Ring.inverse_eq_inv', div_eq_mul_inv]
+  loc_matches_mul_inverse := loc_matches
 
-/-- Field form of `globalDim_unit`: `D² ≠ 0`. -/
-theorem BeasleyWittenLocalization.globalDim_ne (h : BeasleyWittenLocalization R) :
+/-- Over any nontrivial commutative ring, `globalDim_unit` implies `D² ≠ 0`. -/
+theorem BeasleyWittenLocalization.globalDim_ne [Nontrivial R] (h : BeasleyWittenLocalization R) :
     (∑ p ∈ h.parts, h.qDim p ^ 2) ≠ 0 :=
   h.globalDim_unit.ne_zero
 
-/-- Field form of the matching obligation: `loc λ = d_q(λ)²/D²`. -/
-theorem BeasleyWittenLocalization.loc_matches (h : BeasleyWittenLocalization R) :
-    ∀ p ∈ h.parts, h.loc p = h.qDim p ^ 2 / (∑ m ∈ h.parts, h.qDim m ^ 2) := fun p hp => by
-  rw [h.loc_matches_mul_inverse p hp, Ring.inverse_eq_inv', div_eq_mul_inv]
+/-- Cleared-denominator form of the matching obligation: `loc λ · D² = d_q(λ)²`. -/
+theorem BeasleyWittenLocalization.loc_mul_globalDim (h : BeasleyWittenLocalization R) :
+    ∀ p ∈ h.parts, h.loc p * (∑ m ∈ h.parts, h.qDim m ^ 2) = h.qDim p ^ 2 := fun p hp => by
+  rw [h.loc_matches_mul_inverse p hp, mul_assoc, Ring.inverse_mul_cancel _ h.globalDim_unit,
+    mul_one]
 
-end FieldForm
+end RingForm
 
 variable {R : Type*} [CommRing R] [h : BeasleyWittenLocalization R]
 
@@ -166,13 +165,16 @@ matching holds against the actual `n=2` block combinatorics. (Stronger `n=4` and
 with the genuine non-trivial `d_q` values — the physical electron/muon blocks — are supplied in
 [`KeystoneWLambdaPhysicalBlocks.lean`](KeystoneWLambdaPhysicalBlocks.lean).) -/
 instance localization_two : BeasleyWittenLocalization ℚ :=
-  BeasleyWittenLocalization.ofField (Part := Bool) {false, true} not (by decide) (fun _ => 1)
+  BeasleyWittenLocalization.ofUnit (Part := Bool) {false, true} not (by decide) (fun _ => 1)
     (fun _ _ => rfl)
-    (by rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]; norm_num)
+    (by
+      rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]
+      exact isUnit_iff_ne_zero.mpr (by norm_num))
     (fun _ => 1 / 2)
     (by
       intro p _
-      rw [Finset.sum_pair (by decide : (false : Bool) ≠ true)]; norm_num)
+      rw [Finset.sum_pair (by decide : (false : Bool) ≠ true), Ring.inverse_eq_inv']
+      norm_num)
 
 end QOU.BraidKnot.Keystone.Example
 

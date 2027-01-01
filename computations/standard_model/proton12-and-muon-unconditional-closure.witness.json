@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-31T08:45:02.163465+00:00",
-  "commitSha": "4eba91143c7d48c731811bb3bf8a166682607eef",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T20:46:36.410295+00:00",
+  "commitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 613,
+  "durationMs": 44,
   "computation": "proton12-and-muon-unconditional-closure",
   "scriptFile": "proton12_and_muon_unconditional_closure_probe.py",
-  "scriptHash": "afd025eaad93",
-  "scriptCommitSha": "4eba91143c7d48c731811bb3bf8a166682607eef",
+  "scriptHash": "783ecd08f727",
+  "scriptCommitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "precisionMetadata": {
     "compute_dps": 130,
     "output_dps": 85,
@@ -58,13 +58,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -72,6 +74,8 @@
     ],
     "reproduce": "python3 -u computations/standard_model/proton12_and_muon_unconditional_closure_probe.py"
   },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates W5 proton-12 Gauss-law discharge and muon S-modular Dedekind-eta closure at proton-pinned substrate q0",
   "meta": {
     "lean_file": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
     "pillar": "W5 Gap Closure — Proton Integer 12 Gauss-Law Discharge & Muon +211.21 ppb / MuonLeptonRelation Closure",
@@ -215,5 +219,6 @@
       "Route-II Type-B (12 -> 12 - delta_k) algebraically obstructed (+518 sigma on Form-C 1/alpha); Route-III Dedekind-eta Koszul screening uniquely preserves c = 12, q_0, and Form-C 1/alpha (-0.157 sigma) while collapsing the muon gap 512x (+211.21 ppb -> +0.413 ppb, +0.0186 sigma ratio / +0.019 sigma MeV, zero fitted parameters)."
     ],
     "minimal_remaining_analytic_bridge_honest": "Two minimal dynamical substrate identifications remain quarantined (fake_retirements = 0): (P1) why Rule-M degree-0 boundary counterterm carries unit normalization m(Re) = 1 m_e (F31UnitWeightPremise, #21807); (P2) why the bare figure-eight connector carries m(R) = Vol(4_1) m_e and receives the S-modular 4_1 Dedekind-eta screening factor (1 + E_hbar) with unit instanton coefficient S_inst = 1 (MuonKoszulEtaDressingPremise, #21768)."
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

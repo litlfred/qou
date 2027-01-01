@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/conj-tau-M-asymptotic-rep-theory",
     "papers/meqou-standard-model/blocks/prop-habiro-residue-sum-equivalence",
-    "papers/meqou-standard-model/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
+    "papers/meqou-standard-model/blocks/rem-q-beta-c-k-recursion-from-habiro-q-difference",
     "papers/meqou-geometry-and-mass/blocks/thm-explicit-central-idempotent-cross-checks"
   ],
   "interprets": "papers/meqou-standard-model/blocks/conj-tau-M-asymptotic-rep-theory",

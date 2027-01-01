@@ -20,6 +20,14 @@ export default definition({
   authorNotes: [
     {
       kind: "status",
+      date: "2027-01-01",
+      body:
+        "**Divisibility by the loop (owner card tap 2027-01-01 19:27Z).** The sentence on the framing-corrected form now says " +
+        "\"at least once\": the form is $[2]$ times the coloured trace at two colours (`jonesFn_eq_colouredJones`), and for the " +
+        "trivial braid on two strands it is $[2]^2$.",
+    },
+    {
+      kind: "status",
       date: "2026-11-27",
       body:
         "**Mass is valued in the ring (owner ruling 2026-11-27, bean qou-5o1v, constructive item 2.1).** " +

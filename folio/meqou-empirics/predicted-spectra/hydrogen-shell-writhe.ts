@@ -1,7 +1,9 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:hydrogen-shell-writhe",
+export default proposition({
+  label: "prop:hydrogen-shell-writhe",
+  renamedFrom: ["conj:hydrogen-shell-writhe"],
+  proofs: ["prf:hydrogen-shell-writhe"],
   title:
     "Electron shell number from the writhe of the level word",
   tags: ["hydrogen", "shell", "writhe", "braid-word", "markov-stabilisation", "orbital"],
@@ -9,7 +11,13 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: ["meqou-standard-model:def:electron-knot"],
+  cites: ["kassel2008"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Conjecture to proposition under the owner's relabelling rule of 2027-01-01. The statement is the writhe count, which the cited Lean proves. The Hopf closure rests on Markov's theorem, cited and not formalised. The orbital count is thm:two-component-seifert-orbital-and-spin-stats. The 1/n^2 energies are stated as not derived. The heading conditional on def:borromean-quark is dropped: nothing uses it. Bean qou-cj90.",
+    },
     {
       kind: "caveat",
       date: "2026-11-28",

@@ -34,7 +34,7 @@
     "papers/meqou-empirics/blocks/conj-cottingham-np-split",
     "papers/meqou-empirics/blocks/ident-type-b-higgs-pole-split",
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point",
-    "papers/meqou-empirics/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture"
+    "papers/meqou-empirics/blocks/def-pion-length-scale-maps"
   ],
   "cites": [
     "references/codata2022"

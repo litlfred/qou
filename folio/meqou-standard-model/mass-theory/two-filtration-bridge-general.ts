@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:two-filtration-bridge-general",
+export default definition({
+  label: "def:two-filtration-bridge-general",
+  renamedFrom: ["conj:two-filtration-bridge-general"],
   title:
-    "Two-filtration bridge map in full generality: bar-class determines iterated-integral depth (self-conj $\\to$ 2, chiral pair $\\to$ 3) for all partitions",
+    "The depth of a cell by its bar class: self-conjugate $\\to$ 2, chiral pair $\\to$ 3, for all partitions",
   lean: {
     ref: "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general",
     validation: "leanok",
@@ -20,6 +21,7 @@ export default conjecture({
     "conditional",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner card tap 2027-01-01 19:27:13Z, \"Yes, seven; N46 one waits\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMPyPu1Uriaj5NtVuDurG8f2), under the one-rule relabelling of the same day; old text in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-mass-loose/`. The boxed formula was already a definition by cases (audit M2, 2026-11-28: not a conjecture). The existence of a realisation Phi for which it is the iterated-integral depth is undefined as stated, so that sentence moved to rem:two-filtration-bridge-general-argument as a reading. The proved core stays prop:cellular-depth-filtration item 4. Bean qou-t8qm." },
     {
       kind: "deprecated",
       date: "2026-11-28",
@@ -30,7 +32,7 @@ export default conjecture({
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): **Comparison, not a consequence.**\n[General orbit-sum identity: $\\sum_k \\mathrm{Cl}_3(2\\pi k/N) = -(N^2-1)/N^2 \\cdot \\zeta(3)$ at every $N \\geq 2$](#prop:cyclotomic-cl3-orbit-sum-general)\nand\n[Trilogarithm imaginary part at $\\zeta_n$: closed form $(n - 1)(n - 2)\\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form)\ncount the depth-3 content over $\\mathbb{Q}(\\zeta_N)$ for prime $N$ as\n$\\lfloor (N - 1)/2 \\rfloor - 1$ new real numbers. That these pair with\nchiral-pair cells of some $H_n(q)$ would need the realisation $\\Phi$ above;\nit does not follow from this conjecture as stated." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): [Two-filtration bridge map verified at small partitions ($n \\leq 4$)](#rem:two-filtration-bridge-small-cases)\nverified the bridge map $d_{\\mathrm{II}}$ at all partitions of $n \\leq 4$.\n*This conjecture proposes the extension to **all** partitions of any $n$." },
     { kind: "status", date: "2026-11-16", body: "Restated 2026-11-16: the provable core is item 4 of prop:cellular-depth-filtration (conditional parity transfer under H-match and H-parity, Lean-checked). The 'otherwise' branch of d_II is empty, so the boxed formula restates the definition; the 'Generalisation' and cyclotomic corollary sentences were not consequences and are reworded as comparison. No compute impact." },
-    { kind: "status", date: "2026-11-16", body: "Demoted from proposition on owner ruling 2026-11-16 (card \"Demote all six\"): the claim is not proved from established results, so it is stated as a conjecture. Label renamed conj:two-filtration-bridge-general -> conj:two-filtration-bridge-general." },
+    { kind: "status", date: "2026-11-16", body: "Demoted from proposition on owner ruling 2026-11-16 (card \"Demote all six\"): the claim is not proved from established results, so it is stated as a conjecture. Label renamed def:two-filtration-bridge-general -> def:two-filtration-bridge-general." },
     {
       kind: "caveat",
       date: "2026-11-16",

@@ -58,8 +58,8 @@ def main():
 
     tr_M_p_raw, _, _ = tr_M_at_q0(1, 0, include_inter=False)
     tr_M_n_raw, _, _ = tr_M_at_q0(0, 1, include_inter=False)
-    tr_M_p = float(tr_M_p_raw)
-    tr_M_n = float(tr_M_n_raw)
+    tr_M_p = float(tr_M_p_raw)  # float64-ok: frozen witness JSON float fields (zero-drift)
+    tr_M_n = float(tr_M_n_raw)  # float64-ok: frozen witness JSON float fields (zero-drift)
 
     # Also compute per-partition contributions via chi_lambda_braid
     # using the canonical braid words from the pipeline.
@@ -94,7 +94,7 @@ def main():
         return word
 
     n_strands = 3
-    y_vals = y_lambda_at(n_strands, q_val=float(q0))
+    y_vals = y_lambda_at(n_strands, q_val=float(q0))  # float64-ok: y_lambda_at float interface (zero-drift)
 
     print(f"\nCanonical proton braid: {len(p_crossings)} crossings")
     print(f"  word: {p_crossings}")
@@ -118,9 +118,9 @@ def main():
             chi_n, precision_tag_n = chi_lambda_braid(shape, n_word, return_precision=True)
 
             y_raw = y_vals.get(lam, y_vals.get(tuple(shape), 0))
-            y = float(y_raw) if y_raw else 0.0
-            chi_p_f = float(chi_p)
-            chi_n_f = float(chi_n)
+            y = float(y_raw) if y_raw else 0.0  # float64-ok: frozen display/witness float (zero-drift)
+            chi_p_f = float(chi_p)  # float64-ok: frozen witness JSON float (zero-drift)
+            chi_n_f = float(chi_n)  # float64-ok: frozen witness JSON float (zero-drift)
             per_part_p[lam] = chi_p_f
             per_part_n[lam] = chi_n_f
             per_partition_precision = precision_tag
@@ -179,11 +179,14 @@ def main():
     w.add_assertion(
         "proton_neq_neutron",
         computed=abs(tr_M_p - tr_M_n),
-        expected=0.1,  # expect |Δ| ≈ 0.1
+        expected=0.1,  # float64-ok: frozen witness assertion expected float (zero-drift)
         tolerance=0.5,
         unit="Markov-trace difference",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates operator-valued HOMFLY-PT Markov traces for proton and neutron at proton-pinned substrate q0",
+    })
     print(f"\nWitness: {out.name}")
 
 
