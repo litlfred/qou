@@ -225,6 +225,22 @@
         },
         "reviewed_tree": "175d85d2159ef708ee6ae3e50329f5d475509c77",
         "notes": "Item (i) rests on prop:torus-knot-generators. (ii) monotonicity, (iii) rank bound for the evaluation map for g<=5, (iv) genus and six knots: each in cohomological_embedding_statement and in the narrative. The block support is the named input."
+      },
+      {
+        "field_hash": {
+          "md": "b545aa801c15",
+          "ts": "4507f2e58666",
+          "lean": "c8288008788f",
+          "lean_statement": "3be3874c9e82"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "a8224e12301673a5970917e9f23c1fd44edfcd08",
+        "notes": "As the verdict before; the proof now says nontrivial commutative ring for the rank bound, as in Lean."
       }
     ],
     "milnor-amalgamated-flow": [
