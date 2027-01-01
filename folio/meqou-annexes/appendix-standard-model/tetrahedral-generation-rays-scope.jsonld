@@ -15,7 +15,7 @@
   "title": "Three generation vectors from the four-sheet tetrahedron, and what they leave open",
   "uses": [
     "papers/meqou-foundations/blocks/prop-s3-commutant-trace-free-degeneracy",
-    "papers/meqou-annexes/blocks/prop-tm1-mixing-laws"
+    "papers/meqou-geometry-and-mass/blocks/prop-tm1-cleared-rank-one-projectors"
   ],
   "tags": [
     "standard-model",

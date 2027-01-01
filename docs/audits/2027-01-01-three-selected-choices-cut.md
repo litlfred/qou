@@ -54,3 +54,14 @@ and double-counting arguments, not by closeness. The B1/B2 argument uses the fac
 decays, a qualitative observation. The radius equation holds for every unit Λ_D (`dipole_satisfiable`),
 and no other hypothesis of the package mentions Λ_D, so the anchor is independent. Nothing in the corpus
 derives c = 1/q.
+
+## 4. The sinh normaliser's letter weight (follow-up, same day)
+
+The balanced one-letter Koszul factor of a letter of weight t² is t⁻¹ − t. Its sign flip under the dual
+letter (W0) holds for every t, and the weights 1/q and 1/q² give different normalisers (`two_weights_differ`),
+so the axioms alone leave the weight free. For a letter of V, in the letter basis of the braiding r·c_q, the
+cap compatible with the crossing and the cup from the snake identity give the pivotal map −diag(q⁻¹, q)
+(`pivotal`), whose trace is main's loop value −(q + q⁻¹). W2 in degree two, (−c)·s = 1, moves the sign to
+the cap: the time-weighted pivotal map is diag(q⁻¹, q) (`w2_pivotal`). So the size q^(±1) and the sign are
+derived, and one named premise remains (owner card 2027-01-01): the Jackson grid weight is the pivotal
+weight of a letter of V. This does not give the muon's assumption 4, which needs both letters at 1/q.

@@ -276,6 +276,7 @@ export default chapter({
         "q-pochhammer-partial-product",
         "faddeev-kashaev-pentagon-quantum-plane",
         "faddeev-kashaev-pentagon-quantum-plane-proof",
+        "quantum-pentagon-one-parameter",
         "q-rogers-pentagon-archimedean",
         "q-rogers-pentagon-archimedean-proof",
         "pachner-pentagon-borromean",

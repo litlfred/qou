@@ -1,0 +1,7 @@
+*Let $Y_i$ be [Hecke strands](#def:hecke-strand) over a commutative ring $R$, finitely or infinitely many but at least one, with parameters $r_i, q_i$, antisymmetric factors $c_i = -r_i q_i^{-1}$ and [crossing ratios](#def:coherent-strands) $t_i = q_i^2$.*
+
+1. *(Pullback) Let $\varphi \colon R \to R'$ be a ring map and $F$ an additive braided monoidal functor to an $R'$-linear category with $F(s f) = \varphi(s)\, F(f)$ for $s \in R$. Then the crossing of $F(Y_i)$ with itself has the factors $\varphi(c_i)$ and $-\varphi(t_i)\varphi(c_i)$. So coherent strands stay coherent.*
+2. *(The coherent part) The ratios $\varphi(t_i)$ are all equal exactly when $\varphi$ kills every difference $t_i - t_j$, that is, when $\varphi$ factors through $R / (t_i - t_j)$.*
+3. *(Lines) Let $L$ be a strand that crosses itself by a scalar and goes once around each $Y_i$ by a scalar. Then $Y_i \otimes L$ has the same crossing ratio as $Y_i$.*
+4. *(One $q$) If the strands are coherent, then one $q$ serves for all of them: each crossing is $r_i'\,g_i'$ with $(g_i' - q)(g_i' + q^{-1}) = 0$ and $c_i = -r_i' q^{-1}$, for a unit $r_i'$. Conversely, suppose that one $q$ serves for all, and that no nonzero scalar kills any of the symmetric parts $\beta_{Y_i, Y_i} - c_i$. Then the strands are coherent.*
+5. *(Mirror) The inverse crossing has the factor $c_i^{-1}$ and the ratio $t_i^{-1}$. This is equal to $t_i$ exactly when $t_i^2 = 1$.*
