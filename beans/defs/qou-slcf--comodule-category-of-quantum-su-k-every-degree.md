@@ -15,7 +15,7 @@ parent: qou-sdgk
 
 **Asked by** swarm manager #2 (qou-sw31), 2027-01-01T14:15:34Z: a search and a short plan, no build yet. Follows draft PR #22458 (frozen at `3bfa333eaf`), which proves N0, N1, N2, W2 and W3 for a strand from two hypotheses: the crossing on the fibre, and the quantum volume form.
 
-**Pause lifted for the crossing form.** Owner card, 2027-01-01 about 14:25Z, relayed by swarm manager #2 (message queued 14:23:25Z): option "A Steps 1 and 2 (Recommended)", "Lifts the pause on the crossing rule only. Lean work, no page text." The other paused items of qou-vwl3 stay paused. Order: step 1, then step 2, each in its own draft PR; the condition on `[k-1]!` goes into Lean with step 1.
+**Pause lifted for the crossing form.** Owner card, 2027-01-01 about 14:25Z, relayed by swarm manager #2 (message queued 14:23:25Z): option "A Steps 1 and 2 (Recommended)", "Lifts the pause on the crossing rule only. Lean work, no page text." The other paused items of qou-vwl3 stay paused. Order: step 1, then step 2, each in its own draft PR.
 
 ## What the search found
 
@@ -36,6 +36,8 @@ So general k costs no more than k = 3 for everything except possibly the crossin
 2. **Crossing form, every k.** Needs a unit r with r^k q = 1, so that the determinant crosses everything trivially (k = 2: r = 1/s, q = s^2). Then the comodules are braided and the crossing on the fibre is the one of PR #22458. Discharges the crossing hypothesis.
 3. **Then** N1, W2, W3 and "no self-pairing" follow from PR #22458. Time and Frame afterwards.
 
-## A condition on q found while planning (by hand and exact computation, not in Lean)
+## The factorial `[k-1]!` is not a condition on the strand (corrected 2027-01-01)
 
-If coform and top projection both have the q-antisymmetric values, the snake identity reads `(-q)^(k-1) [k-1]! e f = 1` up to sign, where `[k-1]!` is the product of `1 + q^2 + ... + q^(2(m-1))` for m = 1, ..., k-1. So a volume form of this shape exists exactly if `[k-1]!` is a unit: no condition for k = 2, `1 + q^2` a unit for k = 3. Checked with exact polynomials for k = 2, ..., 6. N0 and N2 hold for every unit q only once such a volume form is given.
+An earlier version of this bean said that a quantum volume form exists only if `[k-1]!` is a unit. That was wrong: `VolumeForm` asks for the snake identities in degree two only (`DegreeTwoSnakes` is `True` from degree three on), and W2 does not ask for them. So step 1 should hold for every unit q.
+
+What is true (by hand, exact polynomials for k = 2, ..., 6, not in Lean): if coform and volume form both have the q-antisymmetric values, then the snake of the two is `(-q)^(k-1) [k-1]!` times the identity, with `[k-1]!` the product of `1 + q^2 + ... + q^(2(m-1))` for m = 1, ..., k-1. So only the extra snake identity in degree k >= 3 needs it to be a unit.
