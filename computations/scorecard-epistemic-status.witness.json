@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T23:11:10.228142+00:00",
-  "commitSha": "5c63862e728e42cdc4de1b0f02657d0cf3ad0dde",
+  "computedAt": "2027-01-01T23:23:44.791148+00:00",
+  "commitSha": "37bae5332b50b8f451aef60ac339ad493e852a73",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "faeb04f583b1",
-  "scriptCommitSha": "41d20c2dd159e9ac116fa2e902132ebe424a0e43",
+  "scriptHash": "b0867ed0e591",
+  "scriptCommitSha": "840d4389d1aa65018714a3a05bf10aec94a8209b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1098,7 +1098,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:coulomb-cell-fibre-steps; also rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
+        "gloss": "rests on a choice of the model, stated as def:coulomb-cell-fibre-steps; also rests on a choice of the model, stated in def:site-packed-charge, def:coulomb-cell-fibre-steps (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
         "rests_on": [
           "C3",
           "A17"

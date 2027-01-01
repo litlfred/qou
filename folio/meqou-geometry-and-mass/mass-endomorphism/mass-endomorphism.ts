@@ -93,6 +93,8 @@ export default chapter({
         "rogers-abel-five-term",
         "rogers-five-term-one-complex-argument",
         "rogers-five-term-one-complex-argument-proof",
+        "higher-dilogarithm-terms-fail-five-term",
+        "higher-dilogarithm-terms-fail-five-term-proof",
       ],
     }),
     section({
@@ -193,6 +195,8 @@ export default chapter({
         "convention-d-kills-antisymmetriser-proof",
         "hecke-radical-is-tl-kernel",
         "hecke-radical-is-tl-kernel-proof",
+        "trace-radical-and-zero-divisors",
+        "trace-radical-and-zero-divisors-proof",
         "hecke-radical-is-temperley-lieb",
         "markov-branching-three-term",
         "markov-branching-three-term-proof",

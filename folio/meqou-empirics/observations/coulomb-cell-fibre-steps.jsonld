@@ -12,11 +12,12 @@
   ],
   "label": "def:coulomb-cell-fibre-steps",
   "kind": "definition",
-  "title": "The Coulomb cell is two meridian steps",
+  "title": "The Coulomb cell of the nuclear charge radius",
   "tags": [
     "coulomb",
     "nuclear-radius",
-    "mirror-nuclei"
+    "mirror-nuclei",
+    "model-choice"
   ],
   "leanRef": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
   "text": "coulomb-cell-fibre-steps.md",
