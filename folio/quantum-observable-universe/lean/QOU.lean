@@ -3102,6 +3102,7 @@ import QOU.BraidsAndKnots.HeckeWordTransferEngine
 import QOU.BraidsAndKnots.HeckeWordTransferSecondOrder
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.BraidsAndKnots.HomflySplit
+import QOU.BraidsAndKnots.LadderProductFitsAnySeries
 import QOU.BraidsAndKnots.Weaving.PositivityN5
 import QOU.BraidsAndKnots.MarkovToCox
 import QOU.BraidsAndKnots.WhiteheadCarrier
