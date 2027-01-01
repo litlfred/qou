@@ -9,11 +9,10 @@ The table is in three parts by how each value was made, so an agreement that res
 | Methane bond angle $\theta(\mathrm{CH_4})$ ($T_d$ vector sum, deg) | $109.4712$ | $109.4712$ \cite{codata2022} | $0$ (exact) | :refterm[derived]{#meqou-annexes:estimate-status-derived} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Carbon dioxide bond angle $\theta(\mathrm{CO_2})$ ($D_{\infty h}$ vector sum, deg) | $180.00$ | $180.00$ \cite{codata2022} | $0$ (exact) | :refterm[derived]{#meqou-annexes:estimate-status-derived} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 
-**Part 2. Conditional on a named conjecture or identification** ($29$ rows)
+**Part 2. Conditional on a named conjecture or identification** ($28$ rows)
 
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
-| Tau-to-electron mass ratio | $3477.44$ | $3477.23$ \cite{codata2022} | $+61$ ppm ($0.9\sigma$) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on [lepton-equipartition](#meqou-empirics:conj:lepton-equipartition); depends on rows :refterm[electron mass]{#row-m-e}, :refterm[muon mass]{#row-m-mu} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Inverse fine-structure constant $1/\alpha$ (Form C) | $137.035999174$ | $137.035999177$ \cite{codata2022} | $-0.02$ ppb ($0.2\sigma$) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on [alpha-em-two-loop-bloch-schwinger](#meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger) | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Electron anomalous magnetic moment $a_e$ (12-digit, Form C) | $0.00115965218054$ | $0.00115965218059$ \cite{codata2022} | $-0.044$ ppb ($0.4\sigma$) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (`PrecisionElectronGMinus2ExactThreeLoopAndTruncationBridge`, zero free fits) | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Hydrogen $1S\text{–}2S$ optical transition (15-digit, Hz) | $2466061413268338.25$ | $2466061413187018$ \cite{codata2022} | $+0.033$ ppb (Muonium $+0.18\sigma$) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (`Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge`, zero free fits) | :refterm[discrepant]{#meqou-annexes:estimate-status-discrepant} |
@@ -43,11 +42,12 @@ The table is in three parts by how each value was made, so an agreement that res
 | $\beta^-$ decays of $1{,}009$ nuclei (Mission 8 bare two-mass) | $977$ of $1{,}009$ exothermic | $1{,}009$ $Q_{\beta^-}$ \cite{ame2020} | median $13.54\%$ ($557\;\mathrm{keV}$ median) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil; Selected input: the Pathway A1 split) | :refterm[not compared]{#meqou-annexes:estimate-status-not-compared} |
 | $\alpha$-decays of $1{,}051$ nuclei (Mission 8 bare two-mass) | $1041$ of $1{,}051$ exothermic | AME2020 \cite{ame2020} | median $11.94\%$ global ($10.30\%$ actinides) | :refterm[conditional]{#meqou-annexes:estimate-status-conditional} (`HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge`, zero free fits, zero CM recoil) | :refterm[not compared]{#meqou-annexes:estimate-status-not-compared} |
 
-**Part 3. Resting on a selection (a choice or fit) or not yet classified** ($2$ rows)
+**Part 3. Resting on a selection (a choice or fit) or not yet classified** ($3$ rows)
 
 | Quantity | Model | Experiment | Difference | How it was made | Agreement |
 |---|---|---|---|---|---|
 | Muon mass $m_\mu$ (MeV) | $105.65839781$ | $105.65837550 \pm 2.3\times 10^{-6}$ \cite{codata2022} | $+211.21$ ppb ($+9.70\sigma$) | :refterm[selected]{#meqou-annexes:estimate-status-selected}; depends on rows :refterm[proton-to-electron mass ratio]{#row-m-p} | :refterm[discrepant]{#meqou-annexes:estimate-status-discrepant} |
+| Tau-to-electron mass ratio | $3477.44$ | $3477.23$ \cite{codata2022} | $+61$ ppm ($0.9\sigma$) | :refterm[selected]{#meqou-annexes:estimate-status-selected}; depends on rows :refterm[electron mass]{#row-m-e}, :refterm[muon mass]{#row-m-mu} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 | Kaon-to-pion mass ratio (order-2 EM jet; strong core $\sqrt{[3]_q[4]_q}$ Conditional) | $3.5371186$ | $3.5371184$ \cite{pdg2024} | $+51$ ppb | :refterm[selected]{#meqou-annexes:estimate-status-selected} | :refterm[within 1σ]{#meqou-annexes:estimate-status-within-1-sigma} |
 
 *Diagnostic, unscored.* 5 further routes to light-nuclear binding have been tried and recorded with their verdicts in the full scorecard; all are negative: whole-word bound under cluster decomposition; ports per nucleon and per pair (stretch sign); Nahm multi-slot sum (pentagon / quantum exponential); glued modes (PSD glue between nucleon modes); cable full-twist couplers T1/T2 on the whole nucleus word.
@@ -60,7 +60,7 @@ A row can be built on another row: an inherited value, a pin, or a product of tw
 | :defterm[proton-to-electron mass ratio]{#row-m-p} | `m_p` | Calibration | no other row |
 | :defterm[muon mass with an assumed eta correction (unproved)]{#row-m-mu-eta-screened} | `m_mu_eta_screened` | Selected | :refterm[proton-to-electron mass ratio]{#row-m-p} (proton calibration fixes q0 with exact integer c = 12); :refterm[electron mass]{#row-m-e} (electron mass sets the overall MeV scale) |
 | :defterm[electron mass]{#row-m-e} | `m_e` | Calibration | no other row |
-| :defterm[tau-to-electron mass ratio]{#row-m-tau-over-m-e} | `m_tau_over_m_e` | Conditional | :refterm[electron mass]{#row-m-e} (welded to the electron mass); :refterm[muon mass]{#row-m-mu} (welded to the model muon mass) |
+| :defterm[tau-to-electron mass ratio]{#row-m-tau-over-m-e} | `m_tau_over_m_e` | Selected | :refterm[electron mass]{#row-m-e} (welded to the electron mass); :refterm[muon mass]{#row-m-mu} (welded to the model muon mass) |
 | :defterm[charged-kaon mass]{#row-m-k} | `m_k` | Selected | :refterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} (kaon mass is the kaon-to-pion ratio times the pion mass); :refterm[charged-pion mass]{#row-m-pi} (the pion mass is the multiplier) |
 | :defterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} | `mk_over_mpi` | Selected | no other row |
 | :defterm[charged-pion mass]{#row-m-pi} | `m_pi` | Calibration | no other row |
