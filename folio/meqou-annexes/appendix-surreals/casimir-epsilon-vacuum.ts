@@ -10,8 +10,8 @@ export default conjecture({
   },
   uses: [
     "conj:vacuum-epsilon",
-    "prop:standard-part-of-universe",
-    "def:standard-part-functor",
+    "meqou-geometry-and-mass:prop:standard-part-qou-universe",
+    "meqou-foundations:def:surreal-standard-part-functor",
     "meqou-standard-model:rem:hoefsmit-scattering-pipeline",
     "meqou-foundations:def:quantum-planck-constant",
     "meqou-geometry-and-mass:conj:root-of-unity-truncation",

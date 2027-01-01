@@ -26,7 +26,7 @@ $\mathcal{K}_p$ with $p \geq 6$ \cite[Cor. 1.4]{chen-zhu-twist-knots-ii-2023}.
 These proofs give a full asymptotic expansion whose leading term is the
 volume together with the Chern–Simons invariant, modulo
 $\pi^2\sqrt{-1}\,\mathbb{Z}$. Torus knots are not hyperbolic; for them the
-Kashaev invariant [grows at most like $N^{3/2}$](#thm:torus-knot-kashaev-invariants)
+Kashaev invariant [grows at most like $N^{3/2}$](#meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero)
 \cite{kashaev-tirkkonen2014}, so the limit is $0$, which is
 $v_3 \lVert S^3 \setminus K \rVert$.
 
