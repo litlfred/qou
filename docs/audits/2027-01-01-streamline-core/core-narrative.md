@@ -98,7 +98,7 @@ It follows the introduction, its list of key results, the named choices, and the
 
 ## Five themes that stay with their main results
 
-The owner decided on 2027-01-01, on a card: *"C All five"*: *"All five themes stay with their main results."* The blocks below are my choice of main results; the owner has not seen them by name. They count as further starting points. The rest of these chapters is judged by reuse, like everything else.
+The owner decided on 2027-01-01, on a card: *"C All five"*: *"All five themes stay with their main results."* The blocks below are my choice of main results; the owner accepted them on 2027-01-01 (*"A Yes, as listed (Recommended)"*, relayed by the swarm manager). They count as further starting points. The rest of these chapters is judged by reuse, like everything else.
 
 | | Theme | Main results |
 |---|---|---|
@@ -136,7 +136,7 @@ These numbers replace those of the first version of this page (271 for the claim
 
 Outside the needs of the claims, 261 results already have their Lean in `MathlibContrib`. They are listed in [`lean-already-general.md`](lean-already-general.md).
 
-The four chapters to be read first. The first proposal is [`chapter-knots-particles-confinement.md`](chapter-knots-particles-confinement.md), the second [`chapter-mass-habiro-plancherel.md`](chapter-mass-habiro-plancherel.md), the third [`chapter-mass-archimedean-realisation.md`](chapter-mass-archimedean-realisation.md), the fourth [`chapter-nuclear-interactions.md`](chapter-nuclear-interactions.md).
+The four chapters to be read first. The first proposal is [`chapter-knots-particles-confinement.md`](chapter-knots-particles-confinement.md), the second [`chapter-mass-habiro-plancherel.md`](chapter-mass-habiro-plancherel.md), the third [`chapter-mass-archimedean-realisation.md`](chapter-mass-archimedean-realisation.md), the fourth [`chapter-nuclear-interactions.md`](chapter-nuclear-interactions.md). The fifth proposal is [`chapter-observations.md`](chapter-observations.md), because the model of binding depends on it.
 
 | Chapter | Results | Needed | Reused | To be read |
 |---|---|---|---|---|

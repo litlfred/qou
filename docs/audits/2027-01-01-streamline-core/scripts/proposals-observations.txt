@@ -1,0 +1,395 @@
+observations-intro|S|200|one opening for the shorter chapter
+observations-chapter-thread|I|40|sec:observations-intro; the order of the sections
+aether-consistency-intro|S|100|section opening
+substrate-from-leptons-intro|S|100|section opening
+einstein-aether|S|120|what Einstein meant by the relativistic ether, as external history
+aether-consistency-window|S|100|several measurements each give a range for q; the text should say how well they agree, and not only that they overlap
+aether-consistency-window-interpretation|I|60|rem:aether-consistency-window; what the comparison tests, without the part on cosmology
+substrate-consistency-window-table1-data|S|130|the values of q from each measurement, one table instead of four
+substrate-consistency-window-table2-data|R||table of numbers; its rows are in the accuracy table or in the table that stays
+substrate-consistency-window-table3-data|R||table of numbers; its rows are in the accuracy table or in the table that stays
+substrate-consistency-window-table4-data|R||table of numbers; its rows are in the accuracy table or in the table that stays
+three-calibration-discipline|I|60|rem:epistemic-status-of-calibrations; that each step is homogeneous in the three inputs
+three-calibration-discipline-discussion|I|60|rem:epistemic-status-of-calibrations; that each step is homogeneous in the three inputs
+higgs-t28|V||conjecture, stays open there
+double-slit-intro|V||the double slit: a reading and its pictures, which no result uses
+double-slit-massive-pattern|V||the double slit: a reading and its pictures, which no result uses
+double-slit-two-modes|V||the double slit: a reading and its pictures, which no result uses
+q-deformed-double-slit|V||the double slit: a reading and its pictures, which no result uses
+q-double-slit-pattern@fig|V||the double slit: a reading and its pictures, which no result uses
+q-double-slit-pattern@sim|V||the double slit: a reading and its pictures, which no result uses
+epistemic-status-of-calibrations|S|450|claim x needs it; what each calibration is, and what it is not
+mu-p-residual-two-readings|S|600|the gap between the muon and the proton value of q, kept as an open miss
+skein-mass-relation|I|40|rem:epistemic-status-of-calibrations; the relation behind both
+knot-volumes-verification|R||a numerical check of known volumes
+knot-volumes-verification-table1-data|R||a numerical check of known volumes
+knot-volumes-verification-table2-data|R||a numerical check of known volumes
+building-block-knots|R||repeats the dictionary of particle words, which has its own chapter
+building-block-knots-table1-data|R||repeats the dictionary of particle words, which has its own chapter
+building-block-knots-table2-data|R||repeats the dictionary of particle words, which has its own chapter
+building-block-knots-table3-data|R||repeats the dictionary of particle words, which has its own chapter
+building-block-knots-table4-data|R||repeats the dictionary of particle words, which has its own chapter
+building-block-knots-table5-data|R||repeats the dictionary of particle words, which has its own chapter
+building-block-knots-table6-data|R||repeats the dictionary of particle words, which has its own chapter
+building-block-knots-table7-data|R||repeats the dictionary of particle words, which has its own chapter
+mass-predictions-intro|S|120|section opening: how a prediction is compared
+neutron-prediction-comparison|S|150|the line of stable nuclei against the observed one, with its misses
+neutron-prediction-comparison-interpretation|I|40|rem:neutron-prediction-comparison; where it misses
+neutron-prediction-comparison-table-data|I|60|rem:neutron-prediction-comparison; the count of elements by size of the miss
+elliptic-stability-locus|V||the line of stability as an elliptic curve; a reading without a user
+stability-cubic-plot|V||pictures and ranges of the stability line that no result uses
+stability-cubic-plot-table-data|V||pictures and ranges of the stability line that no result uses
+q-stability-ranges|V||pictures and ranges of the stability line that no result uses
+q-stability-ranges-table-data|V||pictures and ranges of the stability line that no result uses
+mass-ratio-predictions|R||repeats the mass identity
+mass-predictions-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+cmb-torsion-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+gravity-emergent-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+topological-defects-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+photonic-hall-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+fine-structure-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+lepton-anomalies-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+proton-radius-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+entropic-gravity-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+crystal-resonance-data|R||list of data sets; the sources are in the bibliography and in the accuracy table
+mass-comparison-table|R||older tables of masses, now replaced by the accuracy table
+mass-comparison-table-table1-data|R||older tables of masses, now replaced by the accuracy table
+mass-comparison-table-table2-data|R||older tables of masses, now replaced by the accuracy table
+mass-comparison-table-table3-data|R||older tables of masses, now replaced by the accuracy table
+mass-comparison-table-table4-data|R||older tables of masses, now replaced by the accuracy table
+atom-mass-full-hecke|R||older tables of masses, now replaced by the accuracy table
+atom-mass-full-hecke-table-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table1-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table2-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table3-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table4-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table6-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table7-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table8-data|R||older tables of masses, now replaced by the accuracy table
+mass-formula-validation-table9-data|R||older tables of masses, now replaced by the accuracy table
+feynman-qou-comparison-table2-data|R||older tables of masses, now replaced by the accuracy table
+recomputed-low-isotope-mass-table|R||older tables of masses, now replaced by the accuracy table
+recomputed-low-isotope-mass-table-table1-data|R||older tables of masses, now replaced by the accuracy table
+recomputed-low-isotope-mass-table-table2-data|R||older tables of masses, now replaced by the accuracy table
+recomputed-low-isotope-mass-table-table3-data|R||older tables of masses, now replaced by the accuracy table
+recomputed-low-isotope-mass-table-table4-data|R||older tables of masses, now replaced by the accuracy table
+conditional-hypotheses-preamble|S|200|opens the one page on the model of nuclear binding: its choices, and which rows use them
+bond-share-is-contact-count|S|130|a choice of the binding model in use: the share of a bond
+edge-share-markov-power-uncapped|V||conjecture on the share of a bond, stays open there
+closed-edge-carries-turnback|V||conjecture on the share of a bond, stays open there
+bond-share-is-projector-trace|V||conjecture on the share of a bond, stays open there
+bond-energy-counts-both-ends|V||conjecture on the share of a bond, stays open there
+quartet-bonds-close-loop|V||conjecture on the share of a bond, stays open there
+closes-only-on-zero-weight|V||conjecture on the share of a bond, stays open there
+per-nucleon-port-budget|V||conjecture on the share of a bond, stays open there
+projector-share-port-bound|V||goes with its conjecture on the share of a bond
+two-ended-share-half|V||goes with its conjecture on the share of a bond
+quartet-loop-half|V||goes with its conjecture on the share of a bond
+min-rule-largest-local-budget|V||goes with its conjecture on the share of a bond
+quartet-weight-not-port-share|V||goes with its conjecture on the share of a bond
+quartet-cell-term|V||goes with its conjecture on the share of a bond
+layer-spacing-law|V||conjecture, stays open there
+coulomb-cell-fibre-steps|V||conjecture, stays open there
+hbar-derivative-reading|V||conjecture, stays open there
+fold-level-ladder-how-it-fits|V||goes with the conjecture on the spacing of layers
+invariant-cell-empty-or-full|M||an invariant of the exterior algebra lives in the empty or the full cell; general algebra
+modular-level-weight|V||levels weighted by the modular operator; no result uses it
+folded-density-radius-law|M||second moments of folded densities; general, and its use stays as a citation
+yukawa-profile-second-moment|M||second moments of folded densities; general, and its use stays as a citation
+folded-yukawa-well-volume-and-matching|M||second moments of folded densities; general, and its use stays as a citation
+bond-fall-off-along-a-line|M||response of an operator on a finite set of sites; general linear algebra
+bond-layer-and-point-response|M||response of an operator on a finite set of sites; general linear algebra
+coulomb-radius-law-h|V||two laws for the charge radius that exclude one another; neither is chosen
+coulomb-radius-law-l2|V||two laws for the charge radius that exclude one another; neither is chosen
+fcc-site-sum-ball-limit-conjectures|V||the lattice sum for the charge energy and its readings
+watson-fcc-thomson-blob-coulomb|V||the lattice sum for the charge energy and its readings
+fcc-discrete-poisson-coulomb|V||the lattice sum for the charge energy and its readings
+fcc-charge-pair-energy|M||the lattice Green function between two charges on the face-centred cubic lattice; general
+mirror-coulomb-error-cancellation|M||how errors cancel between two mirror systems; inequalities in an ordered ring
+conditional-hypotheses-ew-nine-strand-intro|S|120|section opening: electroweak numbers and the conjectures behind them
+alpha-em-two-loop-bloch-schwinger|S|190|claim x needs it; the two-loop form of the fine-structure constant, still a conjecture
+em-coupling-form-b-additive|S|90|the shorter form with one term dropped, a named choice used by a row of the accuracy table
+form-b-two-loop-exclusive|S|200|the two forms have no common solution, so they cannot both be right
+electroweak-vev-fixed-point|S|150|an identification that rows of the accuracy table rest on: the electroweak scale
+electroweak-vev-tree-factor-pointer|I|30|ident:electroweak-vev-fixed-point; that the factor in its first term is a choice
+electroweak-unitarity-triangle-and-weinberg-rg|V||an identification that rests on a long theorem proposed for the speculations; goes with it
+type-b-higgs-pole-split|V||an identification that rests on a long theorem proposed for the speculations; goes with it
+borromean-diquark-quadrupole-split|V||an identification that rests on a long theorem proposed for the speculations; goes with it
+cabibbo-flavor-breaking-and-exchange-moment|V||an identification that rests on a long theorem proposed for the speculations; goes with it
+weak-axial-cabibbo-cayley|S|130|conjecture that several rows of the accuracy table rest on; stays open
+neutron-lifetime-weak-bridge|S|110|conjecture that rows of the accuracy table rest on; stays open
+heavy-quark-yukawa-boundary-locks|V||conjecture, stays open there
+chiral-light-quark-mass-laws|V||conjecture, stays open there
+nine-strand-saddle-factorises|V||conjecture, stays open there
+weyl-balanced-finite-qdilog-scale|V||conjecture, stays open there
+nine-strand-electron-anchor|V||conjecture, stays open there
+heavy-quark-q-clebsch-quantum-trace|V||goes with its conjecture
+chiral-mass-laws-content|V||goes with its conjecture
+nine-strand-hopf-quantum|V||goes with its conjecture
+tritium-mirror-coulomb-closure|V||tritium and helium-3 under mirror symmetry; a reading and its algebra
+tritium-charge-symmetry-reading|V||tritium and helium-3 under mirror symmetry; a reading and its algebra
+conditional-hypotheses-ports-beta-leptons-intro|S|120|section opening: the lepton relation and the sign of q
+np-split-galois-pairing|V||readings of the split between proton and neutron that no result uses
+np-bound-electron-linking|V||readings of the split between proton and neutron that no result uses
+weak-amplitude-weight-trace|V||conjecture, stays open there
+gibbs-vertex-state|V||conjecture, stays open there
+muon-lepton-relation|K||claim x needs it; the muon relation, a choice of the model
+muon-lepton-relation-comparison|S|150|the miss of the muon relation
+muon-law-and-its-unit|S|350|claim x needs it; what the law of masses gives and what it leaves open
+muon-dressing-not-fixed|S|350|claim x needs it; a negative: the law does not fix the dressing
+muon-word-and-step-independent|S|300|claim x needs it; a negative: word and step are independent
+muon-law-form-fixes-letters|S|300|claim x needs it; the form of the law fixes the number of letters
+lepton-equipartition|K||the tau mass, a choice of the model that the accuracy table marks as selected
+equipartition-chooses-the-tau|S|300|the choice determines the tau mass, and nothing else limits it
+equipartition-not-from-symmetry|S|220|a negative: the symmetry of three generations cannot give the choice
+sign-of-q-from-lepton-relation|S|280|which sign and size of q the relations allow
+q-above-one-from-mass-relations|I|120|prop:sign-of-q-from-lepton-relation; q is above one
+real-q-from-lepton-relation|I|90|prop:sign-of-q-from-lepton-relation; q is real
+normaliser-at-the-two-roots|V||how the normalising factor of the singlet enters; no claim needs it
+singlet-sum-over-orderings|V||how the normalising factor of the singlet enters; no claim needs it
+hbar-square-cone-jackson|V||readings of the muon relation as areas and curvature
+cone-nonabelian-stokes|V||readings of the muon relation as areas and curvature
+conditional-hypotheses-isospin-deuteron-radiative-intro|R||section opening; the section goes or is joined to another
+mass-predictions-derivations-preamble|R||section opening; the section goes or is joined to another
+mass-predictions-derivations-terminal-resolution-proof-preamble|R||section opening; the section goes or is joined to another
+mass-predictions-method-feynman-qou-comparison-preamble|R||section opening; the section goes or is joined to another
+beta-decay-mechanism-hadron-half-life-preamble|R||section opening; the section goes or is joined to another
+beta-decay-magic-shells-preamble|R||section opening; the section goes or is joined to another
+beta-decay-magic-shells-k12-barrier-bypass-preamble|R||section opening; the section goes or is joined to another
+large-scale-intro|R||section opening; the section goes or is joined to another
+strangelet-intro|R||section opening; the section goes or is joined to another
+strangelet-cfl-eos-signatures-intro|R||section opening; the section goes or is joined to another
+breit-wheeler-pair-creation-intro|R||section opening; the section goes or is joined to another
+complexity-interpretation-intro|R||section opening; the section goes or is joined to another
+non-comm-probability-q-clt-intro|R||section opening; the section goes or is joined to another
+macroscopic-washout-transcendence-intro|R||section opening; the section goes or is joined to another
+transcendence-signatures-intro|R||section opening; the section goes or is joined to another
+simulations-intro|R||section opening; the section goes or is joined to another
+comparisons-quantum-networks-and-entanglement-intro|R||section opening; the section goes or is joined to another
+comparisons-brings-surface-intro|R||section opening; the section goes or is joined to another
+comparisons-mass-endomorphism-intro|R||section opening; the section goes or is joined to another
+comparisons-knots-particles-confinement-intro|R||section opening; the section goes or is joined to another
+comparisons-eightfold-way-intro|R||section opening; the section goes or is joined to another
+comparisons-mass-theory-intro|R||section opening; the section goes or is joined to another
+comparisons-mechanics-of-the-aether-intro|R||section opening; the section goes or is joined to another
+comparisons-fluid-dynamics-intro|R||section opening; the section goes or is joined to another
+comparisons-molecular-construction-intro|R||section opening; the section goes or is joined to another
+comparisons-organic-chemistry-intro|R||section opening; the section goes or is joined to another
+crystal-resonance-intro|R||section opening; the section goes or is joined to another
+particle-conjectures-intro|R||section opening; the section goes or is joined to another
+cottingham-np-split|V||conjecture, stays open there
+baryon-number-superselection|V||conjecture, stays open there
+ruled-trace-deuteron-bond|V||conjecture, stays open there
+deuteron-counit-skein-binding|V||conjecture, stays open there
+seifert-gram-jacobian|V||conjecture, stays open there
+beta-transfer-matrix-per-quark-scale|V||conjecture, stays open there
+fcc-gamow-teller-halflife-selection|V||conjecture, stays open there
+inner-gamma-w-radiative-box-beta-shift|V||conjecture, stays open there
+lamb-self-energy-real-state|V||conjecture, stays open there
+lamb-higher-order-terms|V||conjecture, stays open there
+substrate-parameter-locality|V||conjecture, stays open there
+alpha-preformation-unity|V||alpha decay with the cluster taken as formed; a choice with its bound and its reading
+alpha-width-below-wkb|V||alpha decay with the cluster taken as formed; a choice with its bound and its reading
+alpha-preformation-reading|V||alpha decay with the cluster taken as formed; a choice with its bound and its reading
+alpha-decay-gamow-tunneling|V||alpha decay with the cluster taken as formed; a choice with its bound and its reading
+neutron-outer-radiative-dressing|V||the radiative correction of neutron decay from the literature, and how it is used
+sirlin-outer-dressing-endpoint|V||the radiative correction of neutron decay from the literature, and how it is used
+lamb-literature-cut-moment|V||goes with the conjecture on the Lamb shift
+feynman-qou-comparison|S|120|the classical mass formula term by term; a pairing and not a derivation, as the page says of the Coulomb term
+feynman-qou-comparison-table1-data|I|80|rem:feynman-qou-comparison; the terms side by side
+bw-mass-decomposition-dictionary|I|40|rem:feynman-qou-comparison; the same dictionary
+bw-mass-decomposition-dictionary-table-data|I|40|rem:feynman-qou-comparison; the same dictionary
+neutron-proton-mass-splitting-comparison|S|200|the neutron and proton masses compared, with the misses of both model values
+dressed-quark-numerology-at-q0|R||numerical coincidences at one value of q
+m-tau-knot-prediction|V||a second way to the tau mass, from a knot
+pion-exchange-magnetic-shift|V||choices that turn network numbers into lengths and energies; several values each, none chosen
+second-doublet-threshold|V||choices that turn network numbers into lengths and energies; several values each, none chosen
+pion-length-scale-maps|V||choices that turn network numbers into lengths and energies; several values each, none chosen
+miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+coupled-qou-beyond-sm-predictive-system-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+nonabelian-koszul-and-generic-strand-pullback-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+row2-coulson-bent-and-bcs-alpha-preformation-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+categorical-mass-markov-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+surface-symmetry-skin-and-alpha-quartet-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+tetrahedron-loop-routing-numerical-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+bring-s5-isotropy-and-lattice-greens-pole-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+generalized-bring-tower-and-n5-uniqueness-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+strange-fusion-pair-selection-and-dashen-shift-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+cottingham-inelastic-breit-darwin-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+nonet-annular-singlet-and-borromean-discharge-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+chiral-quark-b3-slots-and-jarlskog-cp-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+kutzelnigg-hybridization-and-zero-fit-lvap-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+core-valence-koszul-hybridization-and-bond-angles-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+organic-gb-confinement-toolbox-comparison|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+chain-ring-comparison-table1-data|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+chain-ring-comparison-table2-data|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+chain-ring-comparison-interpretation|V||comparison of a long theorem; goes where its theorem goes, and its chapter is not read yet
+terminal-resolution-cz|V||the charged leptons worked out through one fibre; a worked case that no result uses
+beta-decay-observations-intro|S|100|section opening: beta decay against measurement
+qvalue-observation|S|150|claim x in numbers: the energy of a decay, with its misses
+qvalue-observation-table-data|I|80|rem:qvalue-observation; the values
+hadron-half-life-verification|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-verification-table1-data|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-verification-table2-data|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-verification-table3-data|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-verification-table4-data|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-verification-table5-data|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-verification-table6-data|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-verification-table7-data|V||half-lives from the decay formula, with their tables and uncertainties
+hadron-half-life-regimes|V||half-lives from the decay formula, with their tables and uncertainties
+half-life-shell-worked|V||half-lives from the decay formula, with their tables and uncertainties
+half-life-shell-worked-table-data|V||half-lives from the decay formula, with their tables and uncertainties
+half-life-as-q-probe|V||half-lives from the decay formula, with their tables and uncertainties
+n-v-tower-depth-ninety|V||a depth of ninety picked by its residual, and the conjecture that uses it; stays open there
+n-v-leading-order-derivation|V||a depth of ninety picked by its residual, and the conjecture that uses it; stays open there
+tritium-decay-knot-equation|I|60|rem:qvalue-observation; tritium written as a braid, in one line
+nitrogen-14-threading|V||nitrogen and carbon of mass fourteen, and ratios of traces
+trace-ratio-interpretation|V||nitrogen and carbon of mass fourteen, and ratios of traces
+trace-ratio-interpretation-table-data|V||nitrogen and carbon of mass fourteen, and ratios of traces
+magic-numbers-from-q|V||conjecture, stays open there; the computation goes with it
+magic-numbers-from-q-computation|V||conjecture, stays open there; the computation goes with it
+spin-orbit-ladder-ribbon-exclusion|S|350|a negative: one ribbon twist cannot give the measured magic numbers
+k12-barrier-bypass|V||readings of shell structure that no claim needs
+q-deformed-nuclear-models-comparison|V||readings of shell structure that no claim needs
+shell-threading-energy|V||readings of shell structure that no claim needs
+strutinsky-from-graded-trace|V||readings of shell structure that no claim needs
+gravity-emergent|V||gravity, cosmology and local q as readings; no claim needs them
+gravity-spectral-prefactor-interpretation|V||gravity, cosmology and local q as readings; no claim needs them
+topological-defects|V||gravity, cosmology and local q as readings; no claim needs them
+entropic-gravity|V||gravity, cosmology and local q as readings; no claim needs them
+local-aether-q-comparison|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy-table1-data|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy-table2-data|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy-table3-data|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy-table4-data|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy-table5-data|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy-table6-data|V||gravity, cosmology and local q as readings; no claim needs them
+w-boson-mass-discrepancy-table7-data|V||gravity, cosmology and local q as readings; no claim needs them
+nuclear-stability-observations-intro|R||section opening; joined to the page on the line of stable nuclei
+valley-table|I|80|rem:neutron-prediction-comparison; a few elements across the table
+valley-table-data|I|80|rem:neutron-prediction-comparison; a few elements across the table
+hydrogen-knot-structure|S|200|the simplest atom, worked out; the page still draws the electron as a trefoil, and the text has to use its word σ₀σ₁σ₀
+hydrogen-knot-structure-table1-data|I|40|ex:hydrogen-knot-structure; its parts and masses
+hydrogen-knot-structure-table2-data|I|40|ex:hydrogen-knot-structure; its parts and masses
+hydrogen-knot-structure-table3-data|R||table of known spectral lines
+sdp-regime-switch|V||the semidefinite program and its signs; no claim needs them
+sdp-regime-switch-table-data|V||the semidefinite program and its signs; no claim needs them
+sdp-regime-switch-interpretation|V||the semidefinite program and its signs; no claim needs them
+surface-skin-exchange-quartet-terms|V||four changes to the binding energy, none of them chosen
+exchange-and-skin-lower-mirror-splitting|V||four changes to the binding energy, none of them chosen
+strangelet-witten-stability|V||strange matter in stars and its decay; readings without a user
+hopf-diquark-remark|V||strange matter in stars and its decay; readings without a user
+hopf-diquark-physical|V||strange matter in stars and its decay; readings without a user
+hopf-diquark-crossing-energy|V||strange matter in stars and its decay; readings without a user
+strangelet-merger-signature|V||strange matter in stars and its decay; readings without a user
+strangelet-double-beta|V||strange matter in stars and its decay; readings without a user
+strangelet-double-beta-minimal-path|V||strange matter in stars and its decay; readings without a user
+strangelet-double-beta-interpretation|V||strange matter in stars and its decay; readings without a user
+strangelet-quark-charges|I|40|prop:strangelet-crossing-energy; how the charges of its quarks are read
+precision-tests-intro|S|100|section opening: precision tests
+fine-structure-observation|S|250|the fine-structure constant against measurement, with its miss
+fine-structure-observation-table1-data|I|90|rem:fine-structure-observation; the values
+fine-structure-observation-table2-data|R||table of sensitivities that repeats the accuracy table
+color-confinement-observation|V||colour vision compared with colour charge
+color-confinement-observation-table-data|V||colour vision compared with colour charge
+physics-names-knot-operations|I|120|sec:observations-intro; that physics names are labels for classes of braids, in a few lines
+physics-names-knot-operations-table-data|R||long table of names; the glossary has them
+lepton-discrepancies|V||lepton anomalies as readings
+proton-gravity-tests-intro|V||the radius of the proton in two measurements
+proton-radius-puzzle|V||the radius of the proton in two measurements
+charge-radius-routes-scope|V||the radius of the proton in two measurements
+fcc-bragg-reflection|M||Bragg reflection on the face-centred cubic lattice; known mathematics
+crystal-probe-q|V||experiments with crystals, condensates and vortices, existing or proposed
+aether-telescope|V||experiments with crystals, condensates and vortices, existing or proposed
+lattice-layout|V||experiments with crystals, condensates and vortices, existing or proposed
+magnetic-friction|V||experiments with crystals, condensates and vortices, existing or proposed
+crystal-resonance-planned|V||experiments with crystals, condensates and vortices, existing or proposed
+crystal-resonance-experiments|V||experiments with crystals, condensates and vortices, existing or proposed
+bec-vortex-data|V||experiments with crystals, condensates and vortices, existing or proposed
+ns-blowup-physical-evidence|V||experiments with crystals, condensates and vortices, existing or proposed
+pair-creation-energy|V||pair creation: three meanings of the cost of turning a particle round
+fermion-boson-chart-localization|V||readings of the crossing energy and of time reversal
+crossing-energy-interpretation|V||readings of the crossing energy and of time reversal
+einstein-nonsymmetric-metric-comparison|V||readings of the crossing energy and of time reversal
+time-reversal-energy-barrier|V||readings of the crossing energy and of time reversal
+virtual-subword-remark|V||readings of the crossing energy and of time reversal
+vacuum-polarization-virtual-pairs|V||readings of the crossing energy and of time reversal
+vacuum-polarization-virtual-pairs-table-data|V||readings of the crossing energy and of time reversal
+cp-violation-evidence|V||readings of the crossing energy and of time reversal
+algebraic-gns-completion|V||the trace seen as probability: completion, dictionary, variance and limits
+algebraic-gns-embedding-interpretation|V||the trace seen as probability: completion, dictionary, variance and limits
+non-commutative-probability-dictionary-table-data|V||the trace seen as probability: completion, dictionary, variance and limits
+centered-hecke-variance-positive-interpretation|V||the trace seen as probability: completion, dictionary, variance and limits
+centered-hecke-variance-positive-table-data|V||the trace seen as probability: completion, dictionary, variance and limits
+centered-hecke-variance-positive-comparison|V||the trace seen as probability: completion, dictionary, variance and limits
+archimedean-macroscopic-washout|V||the trace seen as probability: completion, dictionary, variance and limits
+brane-tower-q-laplacian-decay-interpretation|V||the trace seen as probability: completion, dictionary, variance and limits
+brane-tower-q-laplacian-decay-comparison|V||the trace seen as probability: completion, dictionary, variance and limits
+observables-algebraic-independence|V||the trace seen as probability: completion, dictionary, variance and limits
+q-plancherel-asymptotic-skeleton|V||conjecture, stays open there
+cfs-comparison-summary|S|150|how the approach differs from causal fermion systems, a neighbouring theory
+q-double-slit|V||interactive pictures that go with pages that leave
+double-slit-analytical|V||interactive pictures that go with pages that leave
+beta-decay-halflife|V||interactive pictures that go with pages that leave
+beta-decay-simulator-table-data|V||interactive pictures that go with pages that leave
+brings-surface@sim|S|60|picture of the surface of claim 24; its home is the chapter on that surface
+quantum-brings-surface|R||a second version of the same picture
+outro-observations|S|80|closing of the chapter
+tetrahedral-electrical-stokes-binding-benchmark|S|450|the tetrahedral model against measurement, with all its misses; its numbers go to the accuracy table
+lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+su3-goldstone-cloud-and-unit-tetrahedron-weight-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+unified-iterative-correction-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+atomic-q-reeb-mirror-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+type-b-muon-equipartition-discharge-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+tower-pair-equality-fixed-level-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+inner-gamma-w-radiative-box-beta-shift-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+cabibbo-flavor-breaking-and-exchange-moment-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+fcc-gamow-teller-halflife-benchmarks|V||comparison of a long theorem that goes to the speculations; goes with it
+electroweak-unitarity-triangle-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+borromean-diquark-quadrupole-split-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+cottingham-np-split-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+neutron-proton-cottingham-kms-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+type-b-higgs-pole-split-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+few-body-tensor-hall-post-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+yukawa-resolvent-formfactor-a3-coulomb-shape-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+triton-axial-mec-and-zerofit-h2o-lvap-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+fujita-miyazawa-3n-bbn-qvalues-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+alpha-cluster-dumbbell-and-halo-geometry-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+simplicial-jm4-topological-regime-splice-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+color-tube-extensive-channel-and-spectral-pair-weight-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark|V||comparison of a long theorem that goes to the speculations; goes with it
+unified-2548-nuclide-topological-atlas-weld-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+unified-bstarstar-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+jucys-murphy-four-row-wigner-cusp-benchmark|V||comparison of a long theorem that goes to the speculations; goes with it
+framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+nilsson-deformed-shell-and-oddodd-pairing-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+otsuka-monopole-tensor-iron-peak-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+level-3a-two-row-isobaric-parabola-benchmark|V||comparison of a long theorem that goes to the speculations; goes with it
+isobaric-perturbation-wigner-and-atomic-rearrangement-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+lipkin-nogami-shared-core-qbeta-qalpha-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+droplet-isobaric-and-davies-nix-slope-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+seniority-alpha-preformation-and-qalpha-split-benchmark|V||comparison of a long theorem that goes to the speculations; goes with it
+radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark|V||comparison of a long theorem that goes to the speculations; goes with it
+shared-cluster-octupole-alpha-and-spin-projected-beta-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+composite-beta-shape-and-benchmark-upgrade-comparison|V||comparison of a long theorem that goes to the speculations; goes with it
+equatorial-polar-kinetic-and-simplicial-hodge-benchmark|V||comparison of a long theorem that goes to the speculations; goes with it
+half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark|V||comparison of a long theorem that goes to the speculations; goes with it
+qbeta-counit-descending-comparison|R||comparison of an identity that goes to the Recycle Bin
+borromean-pure-braid-uniqueness-and-neutron-orientation-comparison|I|40|thm:borromean-pure-braid-uniqueness-and-neutron-orientation; that the census was complete
+proton-muon-stokes-ahat-and-factor-two-comparison|S|250|the proton relation against measurement, with its fitted number named
+flavor-split-aether-comparison|V||the split of the two light quarks compared with measurement
+flavor-split-aether-codata-comparison|V||the split of the two light quarks compared with measurement
+derived-mass-formula-light-isotopes-comparison|S|120|the masses of the lightest atoms against measurement
+derived-mass-formula-light-isotopes-table1-data|I|70|rem:derived-mass-formula-light-isotopes-comparison; the values
+muon-n5-connector-and-frechet-comparison|V||details of the lepton connector next to measurement
+binding-error-amplification-comparison|S|150|why a small error of a binding energy is a large error of a decay energy
+comparisons-nuclear-interactions-intro|S|80|section opening: the nuclear model against measurement
+planck-computation-at-q0|R||one number at one value of q
+q-heat-kernel-computational-fallback|V||how the heat kernel is computed at the physical value
+normaliser-power-from-mass-relations|I|80|prop:sign-of-q-from-lepton-relation; the mass relations exclude one power of the normalising factor and tie the other two to the size of q
+folded-yukawa-shell-term|S|180|a choice of the binding model in use, still a conjecture: the energy of its shells

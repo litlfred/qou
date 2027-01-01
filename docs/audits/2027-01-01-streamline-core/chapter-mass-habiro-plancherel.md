@@ -1,6 +1,6 @@
 # Chapter "Habiro completion and Plancherel measure": a proposal for each block
 
-Status: proposal for the owner. No page is moved, changed or retired by this document.
+Status: accepted by the owner as the plan on 2027-01-01 (*"A Accept all three (Recommended)"*, relayed by the swarm manager). No page is moved, changed or retired by this document. Before a block leaves, its full proof and its users are read, and the owner sees the shortened texts.
 
 | | Now | After |
 |---|---|---|
