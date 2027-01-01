@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:40:09Z",
- "generatedBy": "preview-index.yml run 53146260377",
+ "generatedAt": "2027-01-01T13:43:07Z",
+ "generatedBy": "preview-index.yml run 53146587934",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,88 @@
   }
  },
  "prs": [
+  {
+   "number": 22394,
+   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f0063893f72069aab1c1ec37c4dc72eaed27d5d5",
+   "branch": "claude/conjecture-lot-ntable-2027-01-01",
+   "updatedAt": "2027-01-01T13:42:01Z",
+   "createdAt": "2027-01-01T03:40:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "draft",
+   "labels": [],
+   "head": "4c51b40f01a12fe522035cff11d0d255dc280502",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T13:41:50Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22464,
+   "title": "Lean: quotient-atom term count, filling converse, unit-factor braiding, three-nucleon counterexample",
+   "stage": "draft",
+   "labels": [],
+   "head": "e3278ec10efdd36199892adcc2d1e7d68814b0eb",
+   "branch": "claude/conj-shells-words-lean-2027-01-01",
+   "updatedAt": "2027-01-01T13:41:49Z",
+   "createdAt": "2027-01-01T13:41:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22463,
+   "title": "Lean: simplex iterated integral equals \u2212Li\u2082(\u2212z) (analytic core, qou-8p6w)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d6a7b130f889f5d19a6bfed94a902add1215d4ba",
+   "branch": "claude/dilog-double-integral-lean-2027-01-01",
+   "updatedAt": "2027-01-01T13:41:34Z",
+   "createdAt": "2027-01-01T13:41:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22393,
+   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b55e6f2ee610701dec423aca2849fe8de20dbe31",
+   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
+   "updatedAt": "2027-01-01T13:40:29Z",
+   "createdAt": "2027-01-01T03:39:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
+   "number": 22462,
+   "title": "b9cj: finite-mode diagonal extraction (truncated q-Aubin-Lions step; Lean, no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "586222ba27a7e9ffd0f4a2f44b34d44481cdf67d",
+   "branch": "claude/b9cj-finite-mode-extraction-2027-01-01",
+   "updatedAt": "2027-01-01T13:39:57Z",
+   "createdAt": "2027-01-01T13:39:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22461,
    "title": "Proposed wording for four gauge-algebra conjecture pages (owner to read)",
@@ -325,36 +407,6 @@
    "thread": {}
   },
   {
-   "number": 22393,
-   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
-   "stage": "draft",
-   "labels": [],
-   "head": "b55e6f2ee610701dec423aca2849fe8de20dbe31",
-   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
-   "updatedAt": "2027-01-01T13:26:41Z",
-   "createdAt": "2027-01-01T03:39:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
-   }
-  },
-  {
-   "number": 22394,
-   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
-   "stage": "draft",
-   "labels": [],
-   "head": "f0063893f72069aab1c1ec37c4dc72eaed27d5d5",
-   "branch": "claude/conjecture-lot-ntable-2027-01-01",
-   "updatedAt": "2027-01-01T13:26:33Z",
-   "createdAt": "2027-01-01T03:40:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
    "number": 22395,
    "title": "b9cj: Kummer level of the NS obstruction, non-vacuous Lean (no page change)",
    "stage": "draft",
@@ -434,20 +486,6 @@
    "thread": {}
   },
   {
-   "number": 22446,
-   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 11, Z->N Batch 5): 24 statements restated coordinate-freely (51 -> 0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "de2cafad3a19c9d965fbe467ecadccebb7855ebf",
-   "branch": "claude/x2v3-chart-in-definition-statements-w11-2027-01-01",
-   "updatedAt": "2027-01-01T12:56:41Z",
-   "createdAt": "2027-01-01T12:56:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22445,
    "title": "refactor(lean): strangle base-ring exceptions wave 10 (18 A->M core modules to CommRing)",
    "stage": "merge",
@@ -463,68 +501,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
    }
-  },
-  {
-   "number": 22443,
-   "title": "qou-x2v3 Wave 8: restate 25 disjoint A..M statement blocks in coordinate-free form (Batch 3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7c409c9e8b9916d7d3aab719a76f429b06a4a1f6",
-   "branch": "claude/x2v3-chart-in-definition-statements-w8-2027-01-01",
-   "updatedAt": "2027-01-01T12:47:44Z",
-   "createdAt": "2027-01-01T12:47:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22441,
-   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 9, Z->N Batch 4): 24 statements restated coordinate-freely (33 -> 0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e1a7691267256009f1400a189da1742eeff93858",
-   "branch": "claude/x2v3-chart-in-definition-statements-w9-2027-01-01",
-   "updatedAt": "2027-01-01T12:33:47Z",
-   "createdAt": "2027-01-01T12:33:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22439,
-   "title": "qou-x2v3 Wave 6: restate 25 disjoint A..M statement blocks in coordinate-free form",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bf6909ebbfb0c457dcd56cde2338ecccbe8810b8",
-   "branch": "claude/x2v3-chart-in-definition-statements-w6-2027-01-01",
-   "updatedAt": "2027-01-01T12:28:25Z",
-   "createdAt": "2027-01-01T12:28:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22438,
-   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 7, Z->N Batch 3): 24 statements restated coordinate-freely (24 -> 0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "45f5e6b272398f2dd9fc1d773b471e5f042aee2e",
-   "branch": "claude/x2v3-chart-in-definition-statements-w7-2027-01-01",
-   "updatedAt": "2027-01-01T12:20:52Z",
-   "createdAt": "2027-01-01T12:20:41Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22437,
@@ -561,82 +537,6 @@
    }
   },
   {
-   "number": 22433,
-   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 5, Z->N Batch 2): 24 statements restated coordinate-freely (26 -> 0)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e2cc1159ba25c287ee38e81998eed23089729ad7",
-   "branch": "claude/x2v3-chart-in-definition-statements-w5-2027-01-01",
-   "updatedAt": "2027-01-01T06:04:52Z",
-   "createdAt": "2027-01-01T06:04:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22432,
-   "title": "qou-x2v3 Wave 4: restate 25 disjoint A..M definition and statement blocks in coordinate-free form",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "59af7f70095cf12777f1f12c72dee470bb14d960",
-   "branch": "claude/x2v3-chart-in-definition-drain-w4-2027-01-01",
-   "updatedAt": "2027-01-01T06:03:46Z",
-   "createdAt": "2027-01-01T06:03:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22431,
-   "title": "Drain chart-in-definition statements (qou-x2v3 Wave 3, Z->N): 22 statements -> 0 hits (720p/2182h -> 698p/2156h)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2f7a557137efd0fa9793547173f5ec96aa0e7bef",
-   "branch": "claude/x2v3-chart-in-definition-statements-w3-2027-01-01",
-   "updatedAt": "2027-01-01T05:48:46Z",
-   "createdAt": "2027-01-01T05:48:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22429,
-   "title": "qou-x2v3 Wave 1: restate 24 disjoint chart-in-definition blocks in coordinate-free form",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e33023c91161f52ec0b143a4e37afb5984b66975",
-   "branch": "claude/x2v3-chart-in-definition-drain-w1-2027-01-01",
-   "updatedAt": "2027-01-01T05:44:22Z",
-   "createdAt": "2027-01-01T05:44:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22427,
-   "title": "Drain chart-in-definition definitions (qou-x2v3 Wave 2, Z->N): 19 definitions -> 0 hits (104p/259h -> 85p/220h)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5ab10c2169bbfeabb2cda9f969e1848ff6f40407",
-   "branch": "claude/x2v3-chart-in-definition-drain-w2-2027-01-01",
-   "updatedAt": "2027-01-01T05:38:36Z",
-   "createdAt": "2027-01-01T05:38:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22426,
    "title": "Strangle base-ring exceptions Wave 4: 15 core modules to [CommRing] (47 -> 0 markers)",
    "stage": "merge",
@@ -668,37 +568,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22424,
-   "title": "Drain half-power strangler ratchet (qou-stm0 / qou-ewqp Wave 3): final 14 class (a) + 1 class (b) + 8 class (?) .md files, 49 -> 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "54fe0830062c5d387884bd3d959b88476b8b7436",
-   "branch": "claude/stm0-half-power-ring-drain-w3-2027-01-01",
-   "updatedAt": "2027-01-01T05:29:44Z",
-   "createdAt": "2027-01-01T05:29:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22421,
-   "title": "Drain live non-da-* block-QA fail backlog (Wave 2, Z->N): 22 blocks, 29 fails -> 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "42a15206234b9a84a82cdd0eb5f1538db2a10a88",
-   "branch": "claude/drain-block-qa-trap-fails-w2-2027-01-01",
-   "updatedAt": "2027-01-01T05:21:46Z",
-   "createdAt": "2027-01-01T05:21:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
