@@ -10,10 +10,12 @@ charge `x` and strand `j` the charge `y`, so the matter is `Y i ⊗ L^x`, `Y j �
 * `order_eq_six`: the order of the shared centre is six.
 * `line_occurs_iff`: **the line `L^m` occurs, without a strand, exactly if `m` is a multiple of six.**
 * `shared_centre_roots`: the shared centre, with values in a commutative group, is the group of sixth roots of one.
-* `six_dvd_charge`: **the electric charge of an object that occurs is whole up to a third for each strand of degree three.** With
-  `t` twice the third component of isospin and `m` the charge of `L`, six times the electric charge is `3 t + m`. It is
-  `x n` modulo six, where `n` is the number of strands of degree three.
-* `charge_whole`: so an object without strands of degree three, modulo three, has whole electric charge.
+* `six_dvd_charge`: let `m` be the charge of `L` on an object that occurs, `n` its number of strands of degree three, and `t` an
+  integer with the parity of its number of strands of degree two. Then `3 t + m` is `x n` modulo six.
+* `charge_whole`: so if `n` is a multiple of three, `3 t + m` is a multiple of six.
+
+These two are arithmetic. They are about the electric charge once `t` is read as twice the third component of isospin and
+`± m / 6` as the hypercharge, which are choices and not results.
 
 The degrees two and three are put in.
 -/
@@ -59,7 +61,7 @@ theorem shared_centre_roots (A : Type*) [CommGroup A] :
   order_eq_six hall hi hj hb hc ▸ ⟨sharedCentreRoots k c A⟩
 
 include hall hi hj hb hc in
-/-- **Electric charge.** Let `m` be a charge that occurs with `n l` strands of each kind, and let `t` have the parity of the number of
+/-- **The arithmetic of the electric charge.** Let `m` be a charge that occurs with `n l` strands of each kind, and let `t` have the parity of the number of
 strands of degree two. Then `3 t + m` is `n i * c i` modulo six. -/
 theorem six_dvd_charge [DecidableEq ι] (hij : i ≠ j) (n : ι → ℤ) (m t : ℤ)
     (h : ((fun l => ((n l : ℤ) : ZMod (k l))), m) ∈ matter k c) (ht : (2 : ℤ) ∣ t - n j) : (6 : ℤ) ∣ 3 * t + m - n i * c i := by
@@ -74,7 +76,7 @@ theorem six_dvd_charge [DecidableEq ι] (hij : i ≠ j) (n : ι → ℤ) (m t : 
   rcases charges hb hc with h1 | h1 <;> rw [h1.1, h1.2] at ha <;> rw [h1.1] <;> omega
 
 include hall hi hj hb hc in
-/-- **Without strands of degree three, modulo three, the electric charge is whole.** -/
+/-- If the number of strands of degree three is a multiple of three, then `3 t + m` is a multiple of six. -/
 theorem charge_whole [DecidableEq ι] (hij : i ≠ j) (n : ι → ℤ) (m t : ℤ)
     (h : ((fun l => ((n l : ℤ) : ZMod (k l))), m) ∈ matter k c) (ht : (2 : ℤ) ∣ t - n j) (h3 : (3 : ℤ) ∣ n i) :
     (6 : ℤ) ∣ 3 * t + m := by
