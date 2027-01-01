@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-31T23:48:35Z",
- "generatedBy": "preview-index.yml run 53057596158",
+ "generatedAt": "2027-01-01T00:03:20Z",
+ "generatedBy": "preview-index.yml run 53059170391",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,122 @@
   }
  },
  "prs": [
+  {
+   "number": 22335,
+   "title": "stabilize(witness): Wave-31 zero-drift float64-guard drain across 20 stamped witnesses (-75 -> 0 hits; 401 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1b3ce80b0dd75dfb7db9f7281ce364317d442cd7",
+   "branch": "claude/stabilize-witness-q0-wave31-2026-12-31",
+   "updatedAt": "2027-01-01T00:02:18Z",
+   "createdAt": "2027-01-01T00:02:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22334,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A5a): promote 6 Annex C skew-Cayley, tetrahedral-drift, pressure, ellipse, trace-action, and full-twist cores into Volume 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6b638e314df8ef09eb75bc9230854d2bd06fdf6e",
+   "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
+   "updatedAt": "2027-01-01T00:02:18Z",
+   "createdAt": "2027-01-01T00:02:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22332,
+   "title": "vstf(phase2-r12): remediate all 5 clean non-PROVABLE Annexes blocks (100% 5-volume clean drain!)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7fd24c4b24c60fe090c74f4e27a66d1ce6c63ae1",
+   "branch": "claude/vstf-phase2-remediate-batch-r12-annexes-2026-12-31",
+   "updatedAt": "2026-12-31T23:59:48Z",
+   "createdAt": "2026-12-31T23:59:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22331,
+   "title": "Koszul Slice K16: Wire GHZ/Peres-Mermin/SU(2) braid & nuclear BCS pairing bridges into monograph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "219e3a320112f7bdc66893e47b1750d8524f5dd1",
+   "branch": "claude/koszul-slice-k16-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:59:48Z",
+   "createdAt": "2026-12-31T23:59:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22329,
+   "title": "vstf(phase2-r11): remediate final 9 clean non-PROVABLE Vol II blocks (100% Vols 0\u2013III drain!)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "14b5befa28f5fcfd90626a29382ae40bd496ffdb",
+   "branch": "claude/vstf-phase2-remediate-batch-r11-2026-12-31",
+   "updatedAt": "2026-12-31T23:53:07Z",
+   "createdAt": "2026-12-31T23:53:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22328,
+   "title": "stabilize(witness): Wave-30 zero-drift float64-guard drain across 20 stamped witnesses (-66 -> 0 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ce7b67b7ecee21478c25dcfccd3a2490367d8836",
+   "branch": "claude/stabilize-witness-q0-wave30-2026-12-31",
+   "updatedAt": "2026-12-31T23:51:37Z",
+   "createdAt": "2026-12-31T23:51:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22327,
+   "title": "Koszul Slice K15: Wire Riemann-Weyl-Lovelock d=3 uniqueness & chiral anomaly exhaustion bridges into monograph",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1c8d2d849e2f210d8db612b100f76d768cd6daab",
+   "branch": "claude/koszul-slice-k15-paper-wiring-2026-12-31",
+   "updatedAt": "2026-12-31T23:48:49Z",
+   "createdAt": "2026-12-31T23:48:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22326,
    "title": "positive-word pole order: lattice bound in Lean + proposed proposition (draft)",
