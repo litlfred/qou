@@ -10,7 +10,7 @@ export default proposition({
   uses: [
     "meqou-foundations:def:quantum-observable-universe",
     "prop:framing-spin-orbit-belt-scale",
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
   ],
   cites: [
     "wigner1937",
