@@ -12,7 +12,7 @@
   ],
   "label": "lem:figure-eight-kashaev-saddle-analysis",
   "kind": "lemma",
-  "title": "Saddle analysis of $\\langle 4_1 \\rangle_N$: log-sine form, critical points, and global minimum of $\\mathrm{Cl}_2$",
+  "title": "Saddle analysis of $\\langle 4_1 \\rangle_N$: the log-sine form, the two critical points, and the global minimum of $\\mathrm{Cl}_2$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading"
   ],

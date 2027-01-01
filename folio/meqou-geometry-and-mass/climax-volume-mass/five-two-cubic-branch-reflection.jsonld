@@ -12,7 +12,7 @@
   ],
   "label": "prop:five-two-cubic-branch-reflection",
   "kind": "proposition",
-  "title": "Branch data of the $5_2$ cubic $y^3 - 2y^2 + 3y - 1 = 0$ and the Rogers reflection sum",
+  "title": "Branch data of the $5_2$ cubic, and the reflection sum over its three roots",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-rogers-dilogarithm-reflection"
   ],

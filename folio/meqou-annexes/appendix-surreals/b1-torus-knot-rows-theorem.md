@@ -19,7 +19,7 @@ The sign here is the one of the phases in the expansion of the Kashaev invariant
 For each torus-knot row $K = T(p, q)$ in the depth correspondence:
 1. **Volume**: $\mathrm{Vol}(K) = 0 \in \mathcal{P}_2 / \mathcal{P}_1$, since $0$ lies in every step.
 2. **Chern–Simons**: $\mathrm{CS}_k(T(p, q)) \in \pi^2 \cdot \mathbb{Q} \subset \mathcal{P}_2$ for every $k$, decomposable.
-3. **Volume Conjecture for torus knots**: This is [proved](#meqou-standard-model:thm:torus-knot-kashaev-invariants); it is the theorem of Kashaev and Tirkkonen \cite{kashaev-tirkkonen2014}. The Kashaev invariant $J_{T(p,q)}^{(N)}(e^{2\pi i/N})$ grows at most like $N^{3/2}$, so its exponential growth rate is $0 = \mathrm{Vol}(K)$. The oscillating terms of its expansion carry, up to the sign $(-1)^k$, the phases $e^{-i\pi N k^2/(2pq)} = e^{iN c_k/(2\pi)}$ with $c_k = -k^2\pi^2/(pq)$, and $c_k$ represents the value $\mathrm{CS}_k$ above.
+3. **Volume Conjecture for torus knots**: This is [proved](#meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero); it is the theorem of Kashaev and Tirkkonen \cite{kashaev-tirkkonen2014}. The Kashaev invariant $J_{T(p,q)}^{(N)}(e^{2\pi i/N})$ grows at most like $N^{3/2}$, so its exponential growth rate is $0 = \mathrm{Vol}(K)$. The oscillating terms of its expansion carry, up to the sign $(-1)^k$, the phases $e^{-i\pi N k^2/(2pq)} = e^{iN c_k/(2\pi)}$ with $c_k = -k^2\pi^2/(pq)$, and $c_k$ represents the value $\mathrm{CS}_k$ above.
 
 Combining these: the periods of a torus-knot row lie in the predicted step, and the row is degenerate. No dilogarithm value and no trilogarithm value arises here.
 

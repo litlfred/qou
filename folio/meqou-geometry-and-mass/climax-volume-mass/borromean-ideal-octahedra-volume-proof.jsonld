@@ -12,6 +12,18 @@
   ],
   "label": "prf:borromean-ideal-octahedra-volume",
   "kind": "proof",
+  "title": "Proof of the octahedral tiling of the Borromean rings",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume",
+    "papers/meqou-geometry-and-mass/blocks/prop-ideal-gluing-presentation",
+    "papers/meqou-geometry-and-mass/blocks/prop-thurston-volume-additivity",
+    "papers/meqou-geometry-and-mass/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "cites": [
+    "references/ratcliffe"
+  ],
+  "leanRef": "qou:QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling",
+  "leanVerified": true,
   "text": "borromean-ideal-octahedra-volume-proof.md",
   "provenance": "authored"
 }

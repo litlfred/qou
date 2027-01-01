@@ -12,7 +12,7 @@
   ],
   "label": "thm:q-pochhammer-dilogarithm-limit",
   "kind": "theorem",
-  "title": "Uniform convergence of the rescaled $q$-Pochhammer logarithm to $\\mathrm{Li}_2$ across the branch point",
+  "title": "The rescaled logarithm of the $q$-Pochhammer partial product tends to $\\mathrm{Li}_2$",
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-q-pochhammer-dilogarithm-limit"
   ],
@@ -22,8 +22,10 @@
     "references/zagier1986"
   ],
   "tags": [
+    "tier:keystone",
     "q-pochhammer",
     "dilogarithm",
+    "bloch-wigner",
     "archimedean",
     "saddle-point"
   ],

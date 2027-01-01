@@ -12,6 +12,17 @@
   ],
   "label": "prf:torus-knot-costin-garoufalidis-resurgence",
   "kind": "proof",
+  "title": "Proof of the conjecture of Costin and Garoufalidis for torus knots",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-costin-garoufalidis-resurgence",
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero"
+  ],
+  "cites": [
+    "references/crew2023"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots",
+  "leanVerified": true,
   "text": "torus-knot-costin-garoufalidis-resurgence-proof.md",
   "provenance": "authored"
 }

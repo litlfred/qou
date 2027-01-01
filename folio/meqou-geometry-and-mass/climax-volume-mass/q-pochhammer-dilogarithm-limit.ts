@@ -2,7 +2,9 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:q-pochhammer-dilogarithm-limit",
-  title: "Uniform convergence of the rescaled $q$-Pochhammer logarithm to $\\mathrm{Li}_2$ across the branch point",
+  renamedFrom: ["thm:dilogarithm-archimedean-limit", "conj:dilogarithm-archimedean-limit"],
+  title:
+    "The rescaled logarithm of the $q$-Pochhammer partial product tends to $\\mathrm{Li}_2$",
   lean: {
     ref: "qou:QOU.Archimedean.dilogarithm_limit",
     validation: "leanok",
@@ -10,5 +12,12 @@ export default theorem({
   uses: [],
   proofs: ["prf:q-pochhammer-dilogarithm-limit"],
   cites: ["faddeev1994", "kashaev1997", "zagier1986"],
-  tags: ["q-pochhammer", "dilogarithm", "archimedean", "saddle-point"],
+  tags: [
+    "tier:keystone",
+    "q-pochhammer",
+    "dilogarithm",
+    "bloch-wigner",
+    "archimedean",
+    "saddle-point",
+  ],
 });

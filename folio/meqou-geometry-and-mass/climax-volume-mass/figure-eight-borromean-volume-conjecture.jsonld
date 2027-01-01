@@ -12,13 +12,14 @@
   ],
   "label": "thm:figure-eight-borromean-volume-conjecture",
   "kind": "theorem",
-  "title": "Volume conjecture with explicit finite-$N$ bands for the figure-eight knot and Borromean rings",
+  "title": "The volume conjecture for the figure-eight knot and the Borromean rings",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
     "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots",
+    "papers/meqou-geometry-and-mass/blocks/thm-borromean-n-dim-jones",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
-    "papers/meqou-geometry-and-mass/blocks/lem-figure-eight-kashaev-squeeze",
-    "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume"
+    "papers/meqou-geometry-and-mass/blocks/prop-borromean-ideal-octahedra-volume",
+    "papers/meqou-geometry-and-mass/blocks/lem-figure-eight-kashaev-squeeze"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-figure-eight-borromean-volume-conjecture"

@@ -1,26 +1,33 @@
-Let $0 < q < 1$, set $\ell = \log(1/q) > 0$, write $\Phi_n(x; q) = \prod_{k < n}(1 - x q^k)^{-1}$, and let $\Phi_\infty(x; q) = \lim_{n \to \infty} \Phi_n(x; q)$ \cite{zagier1986}.
+Let $\Phi_n(x;q) = \prod_{k<n}(1 - xq^k)^{-1}$ be the $q$-Pochhammer partial product and $\Phi_\infty = \lim_n \Phi_n$. For $0 < q < 1$ write $\ell = \log(1/q)$.
 
-1. **Finite partial product.** For every $0 \le x < 1$ and every $n \ge 0$, with $y = x q^n$,
+*Let $0 < q < 1$ and $0 \le x < 1$.*
+
+1. *For every $n$, with $y = xq^n$,*
 
 $$
-  \ell \log \Phi_n(x; q) = \mathrm{Li}_2(x) - \mathrm{Li}_2(y) + \frac{\ell}{2}\log\frac{1 - y}{1 - x} + E_n,
+  \ell\,\log\Phi_n(x;q) \;=\; \mathrm{Li}_2(x) - \mathrm{Li}_2(y) + \frac{\ell}{2}\,\log\frac{1-y}{1-x} + E_n,
   \qquad
-  0 \le E_n \le \frac{\ell^2}{12}\left(\frac{x}{1 - x} - \frac{y}{1 - y}\right).
+  0 \;\le\; E_n \;\le\; \frac{\ell^2}{12}\left(\frac{x}{1-x} - \frac{y}{1-y}\right).
 $$
 
-2. **Infinite product.** Letting $n \to \infty$,
+2. *For the infinite product,*
 
 $$
-  \ell \log \Phi_\infty(x; q) = \mathrm{Li}_2(x) + \frac{\ell}{2}\log\frac{1}{1 - x} + E,
+  \ell\,\log\Phi_\infty(x;q) \;=\; \mathrm{Li}_2(x) + \frac{\ell}{2}\,\log\frac{1}{1-x} + E,
   \qquad
-  0 \le E \le \frac{\ell^2}{12}\,\frac{x}{1 - x}.
+  0 \;\le\; E \;\le\; \frac{\ell^2}{12}\,\frac{x}{1-x}.
 $$
 
-3. **Finite-$q$ Euler reflection.** For every $0 < x < 1$,
+3. *For $0 < x < 1$, Euler's reflection formula holds at finite $q$ in the form*
 
 $$
-  \ell \log\bigl(\Phi_\infty(x; q)\,\Phi_\infty(1 - x; q)\bigr)
-  = \frac{\pi^2}{6} - \log x\,\log(1 - x) + \frac{\ell}{2}\log\frac{1}{x(1 - x)} + E',
+  \ell\,\log\bigl(\Phi_\infty(x;q)\,\Phi_\infty(1-x;q)\bigr) \;=\; \frac{\pi^2}{6} - \log x\,\log(1-x) + \frac{\ell}{2}\,\log\frac{1}{x(1-x)} + E',
 $$
 
-with $0 \le E' \le \frac{\ell^2}{12}\bigl(\frac{x}{1 - x} + \frac{1 - x}{x}\bigr)$.
+   *with*
+
+$$
+  0 \;\le\; E' \;\le\; \frac{\ell^2}{12}\left(\frac{x}{1-x} + \frac{1-x}{x}\right).
+$$
+
+**Scope.** This gives the explicit rate in part 1 of the [dilogarithm limit](#thm:q-pochhammer-dilogarithm-limit) \cite{zagier1986}, for each $q \in (0, 1)$ and not only as $q \to 1$. The constant $\tfrac1{12}$ is the best possible.

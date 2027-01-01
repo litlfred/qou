@@ -10,6 +10,38 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "f53a419bd718",
+          "ts": "92a45eff8261",
+          "lean": "41733b416de2",
+          "lean_statement": "a3300a80a0ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f2f5701c798fbf4c1f0a49fd2225645278db2e1",
+        "evidence": "Read against MtowerProductForm.product_form: complex q, x with |q| > 1, |x| < |q|; both series absolutely summable and equal up to h. The Lean series starts at n = 0 with term 0. The proof follows norm_term_le, summable_term, hasSum_nodes, hasSum_log, tsum_coeff."
+      },
+      {
+        "field_hash": {
+          "md": "f53a419bd718",
+          "ts": "92a45eff8261",
+          "lean": "41733b416de2",
+          "lean_statement": "a3300a80a0ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "31a79db5c706025a1c8b32c2176e2f01a6133dd9",
+        "evidence": "Read against MtowerProductForm.product_form: complex q, x with |q| > 1, |x| < |q|; both series absolutely summable and equal up to h. The Lean series starts at n = 0 with term 0. The proof follows norm_term_le, summable_term, hasSum_nodes, hasSum_log, tsum_coeff. Independent reading: pass."
+      },
+      {
+        "field_hash": {
           "md": "0d721cc37969",
           "ts": "941cd20691dc"
         },
@@ -21,6 +53,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form: matches absolute convergence and identity -Li_2^q(-x) = h sum_{m>=0} ln(1 + x q^{-(2m+1)}) for |q|>1, |x|<|q|."
+      },
+      {
+        "field_hash": {
+          "md": "3e257e27150e",
+          "ts": "958dc5821d7b",
+          "lean": "fb1de194c2dd",
+          "lean_statement": "355c4fd5ca3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

@@ -12,6 +12,12 @@
   ],
   "label": "prf:q-dilogarithm-product-form",
   "kind": "proof",
+  "title": "Proof of the product form of $-\\mathrm{Li}_2^q(-x)$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-dilogarithm-product-form"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form",
+  "leanVerified": true,
   "text": "q-dilogarithm-product-form-proof.md",
   "provenance": "authored"
 }

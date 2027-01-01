@@ -2,7 +2,16 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:borromean-ideal-octahedra-volume",
-  title: "Two-octahedron $\\mathrm{SL}(2, \\mathbb{Z}[i])$ tiling of the Borromean complement and volume $8G$",
+  renamedFrom: ["prop:borromean-octahedral-tiling"],
+  title: "The Borromean rings: two ideal octahedra over $\\mathbb{Z}[i]$ and volume $8G$",
+  tags: [
+    "borromean",
+    "hyperbolic-volume",
+    "ideal-tetrahedron",
+    "octahedron",
+    "bloch-wigner",
+    "catalan",
+  ],
   lean: {
     ref: "qou:QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling",
     validation: "leanok",
@@ -15,5 +24,4 @@ export default proposition({
   ],
   proofs: ["prf:borromean-ideal-octahedra-volume"],
   cites: ["thurston1978"],
-  tags: ["borromean", "hyperbolic-volume", "ideal-tetrahedron", "octahedron", "bloch-wigner", "catalan"],
 });

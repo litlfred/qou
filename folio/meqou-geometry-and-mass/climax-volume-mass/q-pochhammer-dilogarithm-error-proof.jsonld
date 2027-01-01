@@ -12,6 +12,12 @@
   ],
   "label": "prf:q-pochhammer-dilogarithm-error",
   "kind": "proof",
+  "title": "Proof of the explicit dilogarithm limit error",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-error"
+  ],
+  "leanRef": "qou:QOU.Archimedean.dilogarithm_limit_error",
+  "leanVerified": true,
   "text": "q-pochhammer-dilogarithm-error-proof.md",
   "provenance": "authored"
 }

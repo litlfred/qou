@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-archimedean-realisation/torus-knot-kashaev-invariants-proof",
-    "path": "folio/meqou-standard-model/mass-archimedean-realisation/torus-knot-kashaev-invariants-proof"
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero-proof",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -35,6 +35,22 @@
         },
         "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
         "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "c3994944f555",
+          "ts": "9a51b1cbc168",
+          "lean": "e7021c70b7bb",
+          "lean_statement": "d0bdad8c8f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

@@ -10,6 +10,41 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "4f5a0fdf4add",
+          "ts": "b4b062307a3f",
+          "lean": "59692aaf1364",
+          "lean_statement": "2478afb2a8ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:06.935Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: E(N) = |½Cl₂(2h)| + h|log(2 sin h)| + 7h(|log(2 sin h)| + log 2), h = π/N; E ≥ 0, E → 0; for N ≥ 4, 1 ≤ k ≤ N−1 the Riemann deviation is ≤ E(N); −½Cl₂(2kh) ≤ ½Cl₂(π/3); (2π/N) log⟨4₁⟩_N → 2Cl₂(π/3). Lean FigureEightVolumeSqueeze: masterErr is E(N) term for term, masterErr_nonneg, tendsto_masterErr, abs_deviation_le_masterErr (same ranges), F_le_half_vol, tendsto_two_pi_log_kashaev / tendsto_log_kashaev_vol. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "e5c0764b4b1f",
+          "ts": "98a99e0994e5",
+          "lean": "fa9d918d8a35",
+          "lean_statement": "fc7f1a408ffe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-equiv-reviewer-d1778431",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
+        "evidence": "QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package proves all five claims of figure-eight-kashaev-riemann-squeeze.md sorry-free: 0 ≤ masterErr N with explicit Cl_2(2π/N) series representation for 2 ≤ N, Tendsto masterErr atTop (nhds 0), uniform deviation |(π/N) ∑_{j=1}^k log(2 sin(jπ/N)) + Cl_2(2kπ/N)/2| ≤ masterErr N for 4 ≤ N and 1 ≤ k ≤ N - 1, interior grid bound -Cl_2(2kπ/N)/2 ≤ Cl_2(π/3)/2, and (2π/N) log (kashaev N) → 2 Cl_2(π/3). The inline Proof unfolds masterErr_nonneg, tendsto_master_error, the four-piece π/2-stitched monotone integral comparison yielding 1 + 2 + 2 + 2 = 7 copies of c_N uniformly in k (abs_deviation_le), F_le_half_vol, and the upper/lower squeeze at k* = ⌊5N/6⌋.",
+        "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
+      },
+      {
+        "field_hash": {
           "md": "9ed160357412",
           "ts": "0e7d7b094214"
         },
@@ -21,6 +56,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification against QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package: matches E(N) -> 0, uniform Riemann-sum bound for 1<=k<=N-1, and limit (2pi/N) log <4_1>_N -> 2 Cl_2(pi/3)."
+      },
+      {
+        "field_hash": {
+          "md": "e9640935712c",
+          "ts": "bfd157e22aa5",
+          "lean": "fa9d918d8a35",
+          "lean_statement": "fc7f1a408ffe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

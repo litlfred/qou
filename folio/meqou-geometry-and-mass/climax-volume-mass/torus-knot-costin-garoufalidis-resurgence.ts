@@ -2,13 +2,14 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:torus-knot-costin-garoufalidis-resurgence",
-  title: "Costin--Garoufalidis resurgence and median resummation for all torus knots $T(s, t)$",
+  renamedFrom: ["thm:torus-knot-kashaev-resurgence"],
+  title: "The conjecture of Costin and Garoufalidis for torus knots",
   lean: {
     ref: "qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots",
     validation: "leanok",
   },
-  uses: ["def:habiro-ring", "thm:torus-knot-kashaev-volume-zero"],
-  proofs: ["prf:torus-knot-costin-garoufalidis-resurgence"],
+  uses: ["thm:knot-habiro-cyclotomic-expansion", "thm:torus-knot-n-dim-jones"],
   cites: ["crew2023"],
-  tags: ["resurgence", "median-resummation", "kashaev", "torus-knot", "partial-theta", "habiro-ring"],
+  proofs: ["prf:torus-knot-costin-garoufalidis-resurgence"],
+  tags: ["resurgence", "median-resummation", "kashaev", "torus-knot", "partial-theta", "habiro-ring", "classical"],
 });

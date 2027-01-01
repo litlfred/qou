@@ -12,7 +12,7 @@
   ],
   "label": "thm:q-pochhammer-dilogarithm-error",
   "kind": "theorem",
-  "title": "Two-sided finite-$q$ error bounds for the $q$-Pochhammer dilogarithm limit and Euler reflection",
+  "title": "The dilogarithm limit with an explicit two-sided error",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-limit"
   ],

@@ -12,7 +12,7 @@
   ],
   "label": "lem:figure-eight-kashaev-squeeze",
   "kind": "lemma",
-  "title": "Uniform Riemann-sum bound for log-sine sums and convergence of $\\frac{2\\pi}{N}\\log\\langle 4_1\\rangle_N$",
+  "title": "A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\\frac{2\\pi}{N}\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3)$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/lem-figure-eight-kashaev-saddle-analysis",
     "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading"

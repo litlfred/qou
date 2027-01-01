@@ -12,8 +12,9 @@
   ],
   "label": "thm:torus-knot-kashaev-volume-zero",
   "kind": "theorem",
-  "title": "Kashaev invariants of torus knots $T(s, t)$ and zero exponential volume growth",
+  "title": "The Kashaev invariants of a torus knot and the volume conjecture for torus knots",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones",
     "papers/meqou-geometry-and-mass/blocks/prop-torus-link-simplicial-volume-zero"
   ],
   "proofs": [
@@ -28,7 +29,8 @@
     "kashaev",
     "torus-knot",
     "partial-theta",
-    "asymptotics"
+    "asymptotics",
+    "classical"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.torus_knot_kashaev",
   "text": "torus-knot-kashaev-volume-zero.md",

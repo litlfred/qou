@@ -1,5 +1,3 @@
-Let $L \subset \mathbb{R}^3$ be a tame knot or link (ambient isotopic to a smooth closed curve collection). Write $\kappa$ for the curvature of a smooth representative and $b(L)$ for the bridge number (the minimum over smooth representatives and generic unit directions $u \in S^2$ of the number of local maxima of the height function $x \mapsto \langle u, x \rangle$). Then \cite{milnor1950}
+*Let $L \subset \mathbb{R}^3$ be a tame knot or link, with total curvature $\int \kappa\, ds$ summed over its components. The infimum of the total curvature over smooth representatives of the isotopy class of $L$ equals $2\pi\, b(L)$, where $b(L)$ is the bridge number.*
 
-$$
-  \inf_{L' \simeq L} \int_{L'} \kappa\, ds \;=\; 2\pi\, b(L).
-$$
+**Scope.** The theorem is due to Milnor \cite{milnor1950}. A link is tame here when it is ambient isotopic to a smooth link, the isotopy class is the topological ambient one, and the bridge number $b(L)$ is the least number of maxima of a height function with nondegenerate critical points, over all smooth representatives and unit directions.

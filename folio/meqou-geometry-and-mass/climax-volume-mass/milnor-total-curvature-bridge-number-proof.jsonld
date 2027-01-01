@@ -12,6 +12,15 @@
   ],
   "label": "prf:milnor-total-curvature-bridge-number",
   "kind": "proof",
+  "title": "Proof of Milnor's total-curvature and bridge-number theorem",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-milnor-total-curvature-bridge-number"
+  ],
+  "cites": [
+    "references/milnor1950"
+  ],
+  "leanRef": "qou:QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three",
+  "leanVerified": true,
   "text": "milnor-total-curvature-bridge-number-proof.md",
   "provenance": "authored"
 }

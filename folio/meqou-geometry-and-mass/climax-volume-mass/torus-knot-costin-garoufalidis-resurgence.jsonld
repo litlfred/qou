@@ -12,10 +12,10 @@
   ],
   "label": "thm:torus-knot-costin-garoufalidis-resurgence",
   "kind": "theorem",
-  "title": "Costin--Garoufalidis resurgence and median resummation for all torus knots $T(s, t)$",
+  "title": "The conjecture of Costin and Garoufalidis for torus knots",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
-    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero"
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-torus-knot-costin-garoufalidis-resurgence"
@@ -29,7 +29,8 @@
     "kashaev",
     "torus-knot",
     "partial-theta",
-    "habiro-ring"
+    "habiro-ring",
+    "classical"
   ],
   "leanRef": "qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots",
   "text": "torus-knot-costin-garoufalidis-resurgence.md",

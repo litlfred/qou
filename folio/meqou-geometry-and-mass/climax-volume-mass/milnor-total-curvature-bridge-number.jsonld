@@ -12,7 +12,7 @@
   ],
   "label": "prop:milnor-total-curvature-bridge-number",
   "kind": "proposition",
-  "title": "Milnor's theorem: infimal total curvature of a tame link equals $2\\pi$ times its bridge number",
+  "title": "Milnor's theorem: the least total curvature in an isotopy class is $2\\pi$ times the bridge number",
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-milnor-total-curvature-bridge-number"
   ],
@@ -23,6 +23,7 @@
     "total-curvature",
     "bridge-number",
     "fary-milnor",
+    "classical",
     "knot-theory"
   ],
   "leanRef": "qou:QOU.Transcendental.Knot.MilnorSmooth.milnor_bridge_three",

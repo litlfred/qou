@@ -25,7 +25,7 @@ export default proposition({
     "andersen-hansen2006",
     "lovejoy-osburn",
   ],
-  uses: ["def:ecalle-borel-resummation", "meqou-standard-model:thm:torus-knot-kashaev-resurgence"],
+  uses: ["def:ecalle-borel-resummation", "meqou-geometry-and-mass:thm:torus-knot-costin-garoufalidis-resurgence"],
   authorNotes: [
     {
       kind: "note",

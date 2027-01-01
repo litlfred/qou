@@ -4,7 +4,7 @@ The two tables below list mathematical results that stand on their own, apart fr
 
 | Result | Standard treatment | What changes here |
 |---|---|---|
-| [Volume conjecture for $4_1$ and the Borromean rings](#meqou-standard-model:thm:volume-conjecture-figure-eight-borromean) | Known for these two links, by analytic asymptotics of the coloured Jones polynomial | All the algebra stays in the :refterm[Habiro ring]{#meqou-geometry-and-mass:habiro-ring}; analysis is confined to one elementary Riemann-sum limit |
+| [Volume conjecture for $4_1$ and the Borromean rings](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture) | Known for these two links, by analytic asymptotics of the coloured Jones polynomial | All the algebra stays in the :refterm[Habiro ring]{#meqou-geometry-and-mass:habiro-ring}; analysis is confined to one elementary Riemann-sum limit |
 | [Torsion denominators of the $4_1$ saddle cumulants](#meqou-annexes:thm:garoufalidis-zagier-torsion-denominators) | The powers of $3$ and $24$ are read off the asymptotic expansion | They are traced to the saddle normalisation, by an elementary structural proof |
 | [Jacobi triple product](#meqou-standard-model:thm:mtower-jacobi-triple-product-rothe) | Proved with infinite products or formal power series over a field | Built from finite two-sided Rothe identities, over any commutative ring |
 | [Kron reduction and Schur complements](#prop:kron-groebner-elimination) | Gaussian elimination: divides by pivots, so needs a field | The same reduction as division-free Buchberger elimination, over any commutative ring |

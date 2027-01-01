@@ -12,6 +12,12 @@
   ],
   "label": "prf:q-pochhammer-dilogarithm-limit",
   "kind": "proof",
+  "title": "Proof of the dilogarithm limit",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-limit"
+  ],
+  "leanRef": "qou:QOU.Archimedean.dilogarithm_limit",
+  "leanVerified": true,
   "text": "q-pochhammer-dilogarithm-limit-proof.md",
   "provenance": "authored"
 }

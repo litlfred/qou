@@ -12,14 +12,13 @@
   ],
   "label": "prop:q-dilogarithm-product-form",
   "kind": "proposition",
-  "title": "Absolutely convergent logarithm-product form of the $q$-dilogarithm $-\\mathrm{Li}_2^q(-x)$",
+  "title": "The product form of $-\\mathrm{Li}_2^q(-x)$",
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-q-dilogarithm-product-form"
   ],
   "tags": [
-    "q-dilogarithm",
-    "archimedean",
-    "product-form"
+    "mass-tower",
+    "q-dilogarithm"
   ],
   "leanRef": "qou:QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form",
   "text": "q-dilogarithm-product-form.md",

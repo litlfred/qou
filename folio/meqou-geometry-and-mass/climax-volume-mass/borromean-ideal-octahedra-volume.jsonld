@@ -12,7 +12,7 @@
   ],
   "label": "prop:borromean-ideal-octahedra-volume",
   "kind": "proposition",
-  "title": "Two-octahedron $\\mathrm{SL}(2, \\mathbb{Z}[i])$ tiling of the Borromean complement and volume $8G$",
+  "title": "The Borromean rings: two ideal octahedra over $\\mathbb{Z}[i]$ and volume $8G$",
   "uses": [
     "papers/meqou-foundations/blocks/prop-artin-faithful-action",
     "papers/meqou-geometry-and-mass/blocks/prop-ideal-gluing-presentation",

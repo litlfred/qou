@@ -2,12 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-dilogarithm-product-form",
-  title: "Absolutely convergent logarithm-product form of the $q$-dilogarithm $-\\mathrm{Li}_2^q(-x)$",
-  lean: {
-    ref: "qou:QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form",
-    validation: "leanok",
-  },
+  renamedFrom: ["prop:mtower-product-form"],
+  title: "The product form of $-\\mathrm{Li}_2^q(-x)$",
+  lean: { ref: "qou:QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form", validation: "leanok" },
   uses: [],
   proofs: ["prf:q-dilogarithm-product-form"],
-  tags: ["q-dilogarithm", "archimedean", "product-form"],
+  tags: ["mass-tower", "q-dilogarithm"],
 });

@@ -12,6 +12,13 @@
   ],
   "label": "prf:five-two-cubic-branch-reflection",
   "kind": "proof",
+  "title": "Proof of the branch data and reflection sum for the $5_2$ cubic",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-five-two-cubic-branch-reflection",
+    "papers/meqou-geometry-and-mass/blocks/lem-rogers-dilogarithm-reflection"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum",
+  "leanVerified": true,
   "text": "five-two-cubic-branch-reflection-proof.md",
   "provenance": "authored"
 }
