@@ -76,34 +76,30 @@ namespace QOU.FluidDynamics.QLegendreClassical
 
 open Finset QOU.FluidDynamics
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **`λ` in the variables `δ, u`.** With `P = 1 + δ` and `w = 1 + u`,
-    `λ = (1+δ) u (u(1+δ) + δ) / (δ² (1+u))`. -/
-theorem lamz_eq' {δ u : K} (hδ : 0 < δ) (hu : 0 ≤ u) :
-    lamz (1 + δ) (1 + u) = (1 + δ) * u * (u * (1 + δ) + δ) / (δ ^ 2 * (1 + u)) := by
-  have h1 : (0 : K) < 1 + u := by linarith
-  rw [lamz, div_eq_div_iff (by
-    have : (1 + δ - 1) ^ 2 = δ ^ 2 := by ring
-    rw [this]; positivity) (by positivity)]
-  ring
+    `λ = (1+δ) u (u(1+δ) + δ) · (δ² (1+u))⁻¹`. -/
+theorem lamz_eq' {δ u : K} :
+    lamz (1 + δ) (1 + u) =
+      (1 + δ) * u * (u * (1 + δ) + δ) * Ring.inverse (δ ^ 2 * (1 + u)) := by
+  rw [lamz]
+  congr 1 <;> ring
 
 /-- **Upper bound on the dissipation weight.** For `0 < ν ≤ δ ≤ 1` and `u ≥ 0`,
-    `ν · λ ≤ 4 u (u + δ) / δ`. -/
+    `δ · (ν · λ) ≤ 4 u (u + δ)`. -/
 theorem nu_lamz_le {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : 0 ≤ u)
-    (hνδ : ν ≤ δ) :
-    ν * lamz (1 + δ) (1 + u) ≤ 4 * u * (u + δ) / δ := by
-  rw [lamz_eq' hδ hu, le_div_iff₀ hδ]
+    (hνδ : ν ≤ δ) (hδu : IsUnit δ) (hu1 : IsUnit (1 + u)) :
+    δ * (ν * lamz (1 + δ) (1 + u)) ≤ 4 * u * (u + δ) := by
+  rw [lamz_eq']
   have h1 : (0 : K) < 1 + u := by linarith
   have hd : (0 : K) < δ ^ 2 * (1 + u) := by positivity
-  generalize hX : (1 + δ) * u * (u * (1 + δ) + δ) / (δ ^ 2 * (1 + u)) = X
+  have hdu : IsUnit (δ ^ 2 * (1 + u)) := (hδu.pow 2).mul hu1
+  set X : K := (1 + δ) * u * (u * (1 + δ) + δ) * Ring.inverse (δ ^ 2 * (1 + u)) with hX
   have hXe : X * (δ ^ 2 * (1 + u)) = (1 + δ) * u * (u * (1 + δ) + δ) := by
-    rw [← hX]
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (u*(δ + 1)*(δ*δ⁻¹ + 1)*(δ*u + δ
-        + u)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) (left_ne_zero_of_mul hd.ne')))
-        + (δ^2*u*δ⁻¹^2*(δ + 1)*(δ*u + δ + u)) * (mul_inv_cancel₀ (right_ne_zero_of_mul hd.ne'))
-  have hX0 : 0 ≤ X := by rw [← hX]; positivity
+    rw [hX, mul_assoc, Ring.inverse_mul_cancel _ hdu, mul_one]
+  have hX0 : 0 ≤ X :=
+    mul_nonneg (by positivity) (ring_inverse_pos hd hdu).le
   have hnum : (1 + δ) * u * (u * (1 + δ) + δ) ≤ 4 * u * (u + δ) := by
     have a1 : 0 ≤ u * δ := mul_nonneg hu hδ.le
     have a2 : 0 ≤ u * u := mul_nonneg hu hu
@@ -111,7 +107,8 @@ theorem nu_lamz_le {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : 0 ≤ u)
     have a4 : u * u * δ ≤ u * u := by nlinarith
     have a5 : u * u * δ * δ ≤ u * u := by nlinarith
     nlinarith
-  calc ν * X * δ ≤ δ * X * δ := by
+  calc δ * (ν * X) = ν * X * δ := by ring
+    _ ≤ δ * X * δ := by
         have := mul_le_mul_of_nonneg_right hνδ hX0
         nlinarith
     _ = X * δ ^ 2 := by ring
@@ -122,61 +119,77 @@ theorem nu_lamz_le {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : 0 ≤ u)
     _ ≤ 4 * u * (u + δ) := hnum
 
 /-- **Lower bound on the dissipation weight.** For `0 < δ ≤ 12 ν` and `u ≥ 0`,
-    `u (u + δ) / (12 δ (1 + u)) ≤ ν · λ`. -/
-theorem nu_lamz_ge {δ u ν : K} (hδ : 0 < δ) (hu : 0 ≤ u) (hνδ : δ ≤ 12 * ν) :
-    u * (u + δ) / (12 * δ * (1 + u)) ≤ ν * lamz (1 + δ) (1 + u) := by
-  rw [lamz_eq' hδ hu]
+    `u (u + δ) ≤ (12 δ (1 + u)) · (ν · λ)`. -/
+theorem nu_lamz_ge {δ u ν : K} (hδ : 0 < δ) (hu : 0 ≤ u) (hνδ : δ ≤ 12 * ν)
+    (hδu : IsUnit δ) (hu1 : IsUnit (1 + u)) :
+    u * (u + δ) ≤ (12 * δ * (1 + u)) * (ν * lamz (1 + δ) (1 + u)) := by
+  rw [lamz_eq']
   have h1 : (0 : K) < 1 + u := by linarith
   have hν : 0 < ν := by linarith
-  rw [div_le_iff₀ (by positivity)]
-  have hfac : ν * ((1 + δ) * u * (u * (1 + δ) + δ) / (δ ^ 2 * (1 + u))) *
-      (12 * δ * (1 + u)) = (12 * ν) * (1 + δ) * u * (u * (1 + δ) + δ) / δ := by
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (-12*u*ν*δ⁻¹*(δ + 1)*(δ*u + δ + u)*(δ*u*δ⁻¹*(1 + u)⁻¹ + δ*δ⁻¹*(1
-        + u)⁻¹ - δ*δ⁻¹ - 1)) * (mul_inv_cancel₀ hδ.ne') + (12*δ^2*u*ν*δ⁻¹^3*(δ + 1)*(δ*u + δ
-        + u)) * (mul_inv_cancel₀ h1.ne')
-  rw [hfac, le_div_iff₀ hδ]
+  have hdu : IsUnit (δ ^ 2 * (1 + u)) := (hδu.pow 2).mul hu1
+  have hcancel : δ ^ 2 * (1 + u) * Ring.inverse (δ ^ 2 * (1 + u)) = 1 :=
+    Ring.mul_inverse_cancel _ hdu
+  have hfac : δ * ((12 * δ * (1 + u)) * (ν * ((1 + δ) * u * (u * (1 + δ) + δ) *
+      Ring.inverse (δ ^ 2 * (1 + u))))) =
+      (12 * ν) * (1 + δ) * u * (u * (1 + δ) + δ) := by
+    calc δ * ((12 * δ * (1 + u)) * (ν * ((1 + δ) * u * (u * (1 + δ) + δ) *
+            Ring.inverse (δ ^ 2 * (1 + u)))))
+        = (12 * ν) * (1 + δ) * u * (u * (1 + δ) + δ) *
+            (δ ^ 2 * (1 + u) * Ring.inverse (δ ^ 2 * (1 + u))) := by ring
+      _ = (12 * ν) * (1 + δ) * u * (u * (1 + δ) + δ) := by rw [hcancel, mul_one]
   have a0 : 0 ≤ u * (u + δ) := by positivity
   have a1 : u * (u + δ) ≤ (1 + δ) * u * (u * (1 + δ) + δ) := by
     have : 0 ≤ u * δ := mul_nonneg hu hδ.le
     nlinarith [mul_nonneg this hδ.le, mul_nonneg (mul_nonneg hu hu) hδ.le,
       mul_nonneg (mul_nonneg (mul_nonneg hu hu) hδ.le) hδ.le]
   have a2 : 0 ≤ (1 + δ) * u * (u * (1 + δ) + δ) := le_trans a0 a1
-  calc u * (u + δ) * δ ≤ (1 + δ) * u * (u * (1 + δ) + δ) * δ :=
-        mul_le_mul_of_nonneg_right a1 hδ.le
-    _ ≤ (1 + δ) * u * (u * (1 + δ) + δ) * (12 * ν) :=
-        mul_le_mul_of_nonneg_left hνδ a2
-    _ = 12 * ν * (1 + δ) * u * (u * (1 + δ) + δ) := by ring
+  have hmul : δ * (u * (u + δ)) ≤ δ * ((12 * δ * (1 + u)) *
+      (ν * ((1 + δ) * u * (u * (1 + δ) + δ) * Ring.inverse (δ ^ 2 * (1 + u))))) := by
+    rw [hfac]
+    calc δ * (u * (u + δ)) = u * (u + δ) * δ := by ring
+      _ ≤ (1 + δ) * u * (u * (1 + δ) + δ) * δ := mul_le_mul_of_nonneg_right a1 hδ.le
+      _ ≤ (1 + δ) * u * (u * (1 + δ) + δ) * (12 * ν) := mul_le_mul_of_nonneg_left hνδ a2
+      _ = 12 * ν * (1 + δ) * u * (u * (1 + δ) + δ) := by ring
+  exact le_of_mul_le_mul_left hmul hδ
 
 /-- **Dissipation on shallow modes.** If every mode of `S` has
     `4 u_s (u_s + δ) ≤ η δ`, the dissipation on `S` is at most `η` times the
     energy on `S`. -/
 theorem dissipation_le_of_shallow {ι : Type*} (S : Finset ι) {δ ν η : K}
     (u a : ι → K) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hνδ : ν ≤ δ)
+    (hδu : IsUnit δ) (hu1 : ∀ s ∈ S, IsUnit (1 + u s))
     (hu : ∀ s ∈ S, 0 ≤ u s) (hη : ∀ s ∈ S, 4 * u s * (u s + δ) ≤ η * δ) :
     ∑ s ∈ S, ν * lamz (1 + δ) (1 + u s) * a s ^ 2 ≤ η * ∑ s ∈ S, a s ^ 2 := by
   rw [mul_sum]
   refine sum_le_sum fun s hs => ?_
-  have h1 := nu_lamz_le hδ hδ1 (hu s hs) hνδ
-  have h2 : 4 * u s * (u s + δ) / δ ≤ η := by
-    rw [div_le_iff₀ hδ]; exact hη s hs
-  exact mul_le_mul_of_nonneg_right (h1.trans h2) (sq_nonneg _)
+  have h1 := nu_lamz_le hδ hδ1 (hu s hs) hνδ hδu (hu1 s hs)
+  have h2 : ν * lamz (1 + δ) (1 + u s) ≤ η := by
+    have : δ * (ν * lamz (1 + δ) (1 + u s)) ≤ δ * η := by
+      calc δ * (ν * lamz (1 + δ) (1 + u s)) ≤ 4 * u s * (u s + δ) := h1
+        _ ≤ η * δ := hη s hs
+        _ = δ * η := by ring
+    exact le_of_mul_le_mul_left this hδ
+  exact mul_le_mul_of_nonneg_right h2 (sq_nonneg _)
 
 /-- **Shallow modes carry infinitesimal dissipation.** If `η` is infinitesimal,
     `4 u_s (u_s + δ) ≤ η δ` on `S`, and the energy on `S` is finite, then the
     dissipation on `S` is infinitesimal. -/
 theorem dissipation_infinitesimal_of_shallow {ι : Type*} (S : Finset ι)
     {δ ν η : K} (u a : ι → K) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hν : 0 < ν)
-    (hνδ : ν ≤ δ) (hu : ∀ s ∈ S, 0 ≤ u s)
+    (hνδ : ν ≤ δ) (hδu : IsUnit δ) (hu1 : ∀ s ∈ S, IsUnit (1 + u s))
+    (hu : ∀ s ∈ S, 0 ≤ u s)
     (hη : ∀ s ∈ S, 4 * u s * (u s + δ) ≤ η * δ) (hηi : Infinitesimal η)
     (hE : IsFinite (∑ s ∈ S, a s ^ 2)) :
     Infinitesimal (∑ s ∈ S, ν * lamz (1 + δ) (1 + u s) * a s ^ 2) := by
-  have hle := dissipation_le_of_shallow S u a hδ hδ1 hνδ hu hη
+  have hle := dissipation_le_of_shallow S u a hδ hδ1 hνδ hδu hu1 hu hη
   have hD0 : 0 ≤ ∑ s ∈ S, ν * lamz (1 + δ) (1 + u s) * a s ^ 2 := by
     refine sum_nonneg fun s hs => ?_
     have hus := hu s hs
+    have h1 : (0 : K) < 1 + u s := by linarith
+    have hd : (0 : K) < δ ^ 2 * (1 + u s) := by positivity
     have hL : 0 ≤ lamz (1 + δ) (1 + u s) := by
-      rw [lamz_eq' hδ hus]; positivity
+      rw [lamz_eq']
+      exact mul_nonneg (by positivity) (ring_inverse_pos hd ((hδu.pow 2).mul (hu1 s hs))).le
     exact mul_nonneg (mul_nonneg hν.le hL) (sq_nonneg _)
   have hprod : Infinitesimal (η * ∑ s ∈ S, a s ^ 2) := hηi.mul_finite hE
   intro n
@@ -194,32 +207,37 @@ theorem dissipation_infinitesimal_of_shallow {ι : Type*} (S : Finset ι)
     infinitesimal `η` some mode of `S` has `η δ < 4 u (u + δ)`. -/
 theorem deep_mode_of_dissipation {ι : Type*} (S : Finset ι) {δ ν : K}
     (u a : ι → K) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hν : 0 < ν) (hνδ : ν ≤ δ)
+    (hδu : IsUnit δ) (hu1 : ∀ s ∈ S, IsUnit (1 + u s))
     (hu : ∀ s ∈ S, 0 ≤ u s) (hE : IsFinite (∑ s ∈ S, a s ^ 2))
     (hD : ¬ Infinitesimal (∑ s ∈ S, ν * lamz (1 + δ) (1 + u s) * a s ^ 2))
     {η : K} (hηi : Infinitesimal η) :
     ∃ s ∈ S, η * δ < 4 * u s * (u s + δ) := by
   by_contra h
   push_neg at h
-  exact hD (dissipation_infinitesimal_of_shallow S u a hδ hδ1 hν hνδ hu h hηi hE)
+  exact hD (dissipation_infinitesimal_of_shallow S u a hδ hδ1 hν hνδ hδu hu1 hu h hηi hE)
 
 /-- **Dissipation on deep modes.** If every mode of `S` has
-    `c ≤ u_s (u_s + δ) / (δ (1 + u_s))` and `δ ≤ 12 ν`, then the dissipation on
-    `S` is at least `c / 12` times the energy on `S`. -/
+    `c · (δ (1 + u_s)) ≤ u_s (u_s + δ)` and `δ ≤ 12 ν`, then `12` times the
+    dissipation on `S` is at least `c` times the energy on `S`. -/
 theorem dissipation_ge_of_deep {ι : Type*} (S : Finset ι) {δ ν c : K}
-    (u a : ι → K) (hδ : 0 < δ) (hνδ : δ ≤ 12 * ν) (hu : ∀ s ∈ S, 0 ≤ u s)
-    (hc : ∀ s ∈ S, c ≤ u s * (u s + δ) / (δ * (1 + u s))) :
-    c / 12 * ∑ s ∈ S, a s ^ 2 ≤ ∑ s ∈ S, ν * lamz (1 + δ) (1 + u s) * a s ^ 2 := by
-  rw [mul_sum]
+    (u a : ι → K) (hδ : 0 < δ) (hνδ : δ ≤ 12 * ν)
+    (hδu : IsUnit δ) (hu1 : ∀ s ∈ S, IsUnit (1 + u s))
+    (hu : ∀ s ∈ S, 0 ≤ u s)
+    (hc : ∀ s ∈ S, c * (δ * (1 + u s)) ≤ u s * (u s + δ)) :
+    c * ∑ s ∈ S, a s ^ 2 ≤ 12 * ∑ s ∈ S, ν * lamz (1 + δ) (1 + u s) * a s ^ 2 := by
+  rw [mul_sum, mul_sum]
   refine sum_le_sum fun s hs => ?_
-  have h1 := nu_lamz_ge hδ (hu s hs) hνδ
+  have h1 := nu_lamz_ge hδ (hu s hs) hνδ hδu (hu1 s hs)
   have hus : (0 : K) < 1 + u s := by linarith [hu s hs]
-  have h2 : c / 12 ≤ u s * (u s + δ) / (12 * δ * (1 + u s)) := by
-    have : u s * (u s + δ) / (12 * δ * (1 + u s))
-        = (u s * (u s + δ) / (δ * (1 + u s))) / 12 := by
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · ring
-    rw [this]
-    exact div_le_div_of_nonneg_right (hc s hs) (by norm_num)
-  exact mul_le_mul_of_nonneg_right (h2.trans h1) (sq_nonneg _)
+  have hδus : (0 : K) < δ * (1 + u s) := mul_pos hδ hus
+  have h2 : c ≤ 12 * (ν * lamz (1 + δ) (1 + u s)) := by
+    have hmul : c * (δ * (1 + u s)) ≤ (12 * (ν * lamz (1 + δ) (1 + u s))) * (δ * (1 + u s)) := by
+      calc c * (δ * (1 + u s)) ≤ u s * (u s + δ) := hc s hs
+        _ ≤ (12 * δ * (1 + u s)) * (ν * lamz (1 + δ) (1 + u s)) := h1
+        _ = (12 * (ν * lamz (1 + δ) (1 + u s))) * (δ * (1 + u s)) := by ring
+    exact le_of_mul_le_mul_right hmul hδus
+  calc c * a s ^ 2 ≤ 12 * (ν * lamz (1 + δ) (1 + u s)) * a s ^ 2 :=
+        mul_le_mul_of_nonneg_right h2 (sq_nonneg _)
+    _ = 12 * (ν * lamz (1 + δ) (1 + u s) * a s ^ 2) := by ring
 
 end QOU.FluidDynamics.QLegendreClassical

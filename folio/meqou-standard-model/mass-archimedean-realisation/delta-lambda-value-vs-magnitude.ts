@@ -5,9 +5,9 @@ export default remark({
   renamedFrom: ["alg:delta-lambda-closure", "alg:per-isotope-binding"],
   title:
     "Per-partition $\\Delta_\\lambda$ value versus open super-pairwise many-body binding magnitude",
-  interprets: "prop:delta-lambda-dt-index-unification",
+  interprets: "meqou-foundations:prop:partition-a-function-euler-characteristic",
   uses: [
-    "prop:delta-lambda-dt-index-unification",
+    "meqou-foundations:prop:partition-a-function-euler-characteristic",
     "rem:term6-binding-density",
   ],
   cites: ["springer1976", "shoji2019", "garoufalidis-gu-marino2021"],

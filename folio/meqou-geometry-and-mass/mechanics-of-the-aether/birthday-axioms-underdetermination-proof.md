@@ -1,0 +1,3 @@
+*Item 1.* On $\mathbb{R}^*$, $\mathrm{birthday}_\flat(0) = 0$ and $\mathrm{birthday}_\flat(1) = 1$ by definition, $\mathrm{birthday}_\flat(-x) = \mathrm{birthday}_\flat(x)$ because $-x = 0 \iff x = 0$, and every upper-bound axiom (additivity, multiplicativity, real-embedding bound $\le \omega$) holds because $\mathrm{birthday}_\flat(x) \le 1$ everywhere (and $1 \le 1 \oplus 1$ when nonzero). Evaluating at $n = 2$ gives $\mathrm{birthday}_\flat(2) = 1 \neq 2$, refuting $\forall n,\, \mathrm{birthday}(n) = n$.
+
+*Item 2.* In any model, $\mathrm{birthday}(0) = 0$, $\mathrm{birthday}(1) = 1$, and by induction $\mathrm{birthday}(n + 1) \le \mathrm{birthday}(n) \oplus \mathrm{birthday}(1) \le n + 1$. $\square$

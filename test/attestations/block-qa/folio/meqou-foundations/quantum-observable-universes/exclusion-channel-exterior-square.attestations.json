@@ -1,0 +1,129 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/exclusion-channel-exterior-square",
+    "path": "folio/meqou-foundations/quantum-observable-universes/exclusion-channel-exterior-square"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ab60c9141fc9",
+          "ts": "3460f78b7ae1",
+          "lean": "5ac398963439",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a4-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
+        "evidence": "Read particle-free Volume 0 statement against verified Lean theorem (lean hash `5ac398963439`, lean_statement hash `465a007cdb97`): all quantified hypotheses, ring assumptions, and items match the Lean theorem statement verbatim; 0 sorry, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "4d8e353cc124",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold 3-round-trip verification of moved Volume 0 proposition, full Annex C scope caveats, and linked Lean theorem: pass."
+      },
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "f0f68757aa83",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a40a451590e1ae910d7183c6d9760d73ac77107b",
+        "notes": "Cold review after .ts title LaTeX escape fix: pass."
+      }
+    ],
+    "voice-status-leak": [
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "4d8e353cc124",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review: scholarly monograph statement, proof, and scope remarks; zero status or migration narration."
+      },
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "f0f68757aa83",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a40a451590e1ae910d7183c6d9760d73ac77107b",
+        "notes": "Cold review after .ts title LaTeX escape fix: pass."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "4d8e353cc124",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review: zero bean IDs, branch names, or agent workflow jargon in .md prose."
+      },
+      {
+        "field_hash": {
+          "md": "8fa88ff286a9",
+          "ts": "f0f68757aa83",
+          "lean": "fc542b718601",
+          "lean_statement": "465a007cdb97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a40a451590e1ae910d7183c6d9760d73ac77107b",
+        "notes": "Cold review after .ts title LaTeX escape fix: pass."
+      }
+    ]
+  }
+}

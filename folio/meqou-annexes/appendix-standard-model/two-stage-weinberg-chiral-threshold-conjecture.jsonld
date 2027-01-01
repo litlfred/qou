@@ -14,7 +14,7 @@
   "kind": "identification",
   "title": "Two-stage Left--Right braided parity threshold identification $(M_R(q_0), M_U(q_0))$ and fixed-$\\mathcal{F}t$ bottle-vs-beam free-neutron lifetime $\\tau_n^\\star(q_0)$ assignment",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-btest-weinberg-unification-scale-free",
+    "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point"

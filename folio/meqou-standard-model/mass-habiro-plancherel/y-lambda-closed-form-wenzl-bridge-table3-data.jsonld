@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Partition counts $p(n)$ and symbolic evaluation times for Wenzl hook-content weights",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
   "tags": [
     "extracted-table"

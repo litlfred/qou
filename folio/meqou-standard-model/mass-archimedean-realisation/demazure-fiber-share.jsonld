@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "The Demazure-fiber functional below the longest element: a $q$-weighted share",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-demazure-fiber-markov-trace",
+    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation",
     "papers/meqou-standard-model/blocks/prop-demazure-standard-columns",
     "papers/meqou-standard-model/blocks/prop-demazure-character-formula"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-demazure-fiber-markov-trace",
+  "interprets": "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation",
   "tags": [
     "demazure",
     "crystal",

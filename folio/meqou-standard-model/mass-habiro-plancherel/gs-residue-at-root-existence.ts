@@ -10,7 +10,7 @@ export default conjecture({
   },
   cites: ["habiro2004cyclotomic"],
   uses: [
-    "prop:graded-trace-block-sum",
+    "meqou-foundations:prop:block-energy-graded-markov-trace",
     "meqou-geometry-and-mass:def:habiro-ring",
   ],
   computation: {

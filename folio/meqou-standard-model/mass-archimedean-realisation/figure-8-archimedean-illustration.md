@@ -30,7 +30,7 @@ $$
 
 with the $\hat{V}_i(q)$ explicitly determined by the three-strand
 braid word above (cf.
-[Exact factorization of the nuclear Markov trace](#thm:markov-trace-factorization)).
+[Exact factorization of the nuclear Markov trace](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)).
 At this level no $\pi$, no $\zeta$-values, no real-analytic
 transcendentals appear: the entire object is a Laurent polynomial
 in $q^{\pm 1/2}$ and lies in the aether ring $R$.
