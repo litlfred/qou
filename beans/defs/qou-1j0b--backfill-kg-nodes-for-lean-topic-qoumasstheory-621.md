@@ -22,3 +22,5 @@ Library modules in topic `QOU.MassTheory` with no block in the paper: 621 need a
 
 - 2027-01-01, group 3: PR 22650 merged.
 - 2027-01-01, group 4: branch claude/mass-kg-backfill-4-2027-01-01 (d588c78be8b), two results (prop:bloch-class-of-twist-knots, prop:content-sums-over-partitions), 68 files labelled internal, checks pass. The PR waits for the owner's tap.
+- 2027-01-01, group 4: PR 22659 open and ready.
+- 2027-01-01, group 5: branch claude/mass-kg-backfill-5-2027-01-01 (4b1a446d6ac) on top of group 4, two results (prop:self-crossings-and-odd-cycles, prop:q-dimension-with-a-long-first-row), 45 files labelled internal, checks pass. The PR waits for the owner's tap. About 240 modules are left.
