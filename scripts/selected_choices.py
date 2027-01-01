@@ -28,7 +28,6 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "LADDER": ("Shells and pairing", "Pauli ladder spacing"),
     "BONUS": ("Shells and pairing", "like-pair bonus"),
     "LEN": ("Shape and charge", "nuclear length 3/2 (N47)"),
-    "MIRR": ("Shape and charge", "side of a mirror pair that takes the preferred sites"),
     "FIBRE": ("Shape and charge", "Coulomb cell of two fibre steps, $c = q_0^2$"),
     "BALL": ("Shape and charge", "uniform sphere for the charge"),
     "PROL": ("Shape and charge", "placement rule for the prolate deformation"),
@@ -53,12 +52,14 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "HREAD": ("Neutrinos and electroweak", "reading of the Plancherel premise for the Higgs mass"),
     "WZSURF": ("Neutrinos and electroweak", "$W$ and $Z$ masses read on the carriers' fibre surfaces"),
     "GENUS4": ("Neutrinos and electroweak", "the two torus knots of genus 4 set the electromagnetic coupling (N76)"),
+    "ORGBOND": ("Molecules", "Hartree--Wedderburn organic bond scales at $q_0$"),
 }
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
 RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
     (r"^Fine-structure|^Rydberg constant|^Water latent heat|^\$L_\{\\mathrm\{vap", "GENUS4"),
+    (r"^\$D_0\(\\mathrm\{C\{-\}C\}\)|^Homologous \$\\Delta_f H|^Cycloalkane ring strain|^Carbonyl \$D\(", "ORGBOND"),
     (r"^Muon |assumed .*eta", "MUON"),
     (r"^Tau", "MUON EQUI"),
     (r"^Free-neutron lifetime .*shared-\$G\$", "GSHARE AXCAB GENUS4"),
@@ -92,17 +93,17 @@ RULES: list[tuple[str, str]] = [
     (r"Half-Twist Dihedral", "HOM LADDER BONUS"),
     (r"half-twist edge share", "EUNIT"),
     (r"Radial-[Ss]tar", "EDGE HOM"),
-    (r"Equatorial Belt", "EUNIT CONTACT MIRR LEN FIBRE"),
+    (r"Equatorial Belt", "EUNIT CONTACT LEN FIBRE"),
     (r"^Turnback", "EDGE TURN"),
     (r"^One-cell edge", "EDGE"),
     (r"^Ladder plus edge share", "EUNIT LADDER LEN"),
     (r"^Full bond share on|^Projector bond|^Two-ended", "EUNIT"),
     (r"^Quartet cell|^Closed-loop quartet", "LEN FIBRE"),
-    (r"Production binding \+ Pauli ladder \+ T = 1", "BONUS LADDER LEN CONTACT MIRR EUNIT"),
-    (r"Production binding \+ Pauli ladder|^Pauli-ladder variant", "LADDER LEN CONTACT MIRR EUNIT"),
+    (r"Production binding \+ Pauli ladder \+ T = 1", "BONUS LADDER LEN CONTACT EUNIT"),
+    (r"Production binding \+ Pauli ladder|^Pauli-ladder variant", "LADDER LEN CONTACT EUNIT"),
     (r"TF edges, plus the Pauli", "LADDER LEN"),
     (r"^One density", "LEN"),
-    (r"min of its vertex caps|^Contact budget", "EUNIT CONTACT MIRR"),
+    (r"min of its vertex caps|^Contact budget", "EUNIT CONTACT"),
     (r"^Coupled \$\{\}\^3S_1|^Fujita|dumbbell", "-"),
     (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
     (r"Pion-Compton|1D Ruled", "LEN"),
@@ -110,7 +111,7 @@ RULES: list[tuple[str, str]] = [
     (r"Gamow WKB resonance", "BALL GENUS4"),
     (r"^Mirror-nuclei Coulomb, ball", "FIBRE BALL"),
     (r"Coulomb|Sylvester|branch split", "LEN"),
-    (r"[Ss]implicial|All AME2020|[Tt]etrahedral", "EUNIT CONTACT MIRR LEN FIBRE"),
+    (r"[Ss]implicial|All AME2020|[Tt]etrahedral", "EUNIT CONTACT LEN FIBRE"),
 ]
 
 _MARK = "[Selected]("

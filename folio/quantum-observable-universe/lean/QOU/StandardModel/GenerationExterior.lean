@@ -14,7 +14,7 @@ strands are `W ⊗ L^x` and `V ⊗ L^y`.
   states `Λᵃ W ⊗ Λᵇ V ⊗ L^(a x + b y)` with `P (a + b)`. So `evenSum` is the even exterior object and `oddSum` the odd one,
   in the sense of `def:exterior-states-of-a-sum`.
 * `exterior_dual_iff`: for `k + l` odd, the odd exterior object is a dual of the even one exactly if `k x + l y = 0`. This is
-  the equivalence under "Immediate consequences" of `def:standard-model`, for all degrees with an odd sum. The direction from
+  the equivalence under "Immediate consequences" in `rem:standard-model-consequences`, for all degrees with an odd sum. The direction from
   the duality to the charges needs that the square `u` of the crossing of `L` with itself has `u ^ m - 1` a unit for every
   `m ≠ 0`. Over a field this says that `u` is not a root of unity, which is the clause on lines of `def:elementary-strand`.
 * `det_unit_iff`: under the same condition, the top exterior object is the unit object exactly if `k x + l y = 0`.

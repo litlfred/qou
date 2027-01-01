@@ -16,11 +16,15 @@ def main():
         wl = mp.mpf("0.7880974388970851141435566642891033409380116101672681809783713303708207")
         cellL = Delta * (4 + 2 * wl) * b
         cell = mp.mpf(1) / 2 * (4 + 2 * wl) * b
+        import sys
+        sys.path.insert(0, os.path.join(H, "..", "binding_error_budget"))
+        from other_side import sides  # a nucleus takes the better-bound of its two placements (owner card 2027-01-01 20:19Z)
         c = json.load(open(os.path.join(H, "..", "binding_error_budget", "rows_cache.json")))
         bands = {"all": (2, 400), "light A<=20": (2, 20), "21-40": (21, 40), "41-60": (41, 60), "61-100": (61, 100), "101-150": (101, 150), "151-300": (151, 400)}
         E = {k: {a: [] for a in ("QL-H", "QL-L2", "QH-H", "QH-L2")} for k in bands}
         for r in c["rows"]:
             Z, N = r["Z"], r["N"]; A = Z + N; nq = min(Z // 2, N // 2)
+            r = max(sides(r), key=lambda s: ub * mp.mpf(s["edge_unc"]) + mp.mpf(s["face"]) + mp.mpf(s["tet"]) + mp.mpf(s["hinge"]))
             e, f, t, h, C, sh, Ba = (mp.mpf(r[x]) for x in ("edge_unc", "face", "tet", "hinge", "Cc", "shell", "Bame"))
             B0 = e * ub + f + t + h - C + sh
             BQ, BH = B0 + nq * cellL, B0 + nq * cell

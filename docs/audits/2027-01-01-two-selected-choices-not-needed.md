@@ -2,7 +2,7 @@
 
 **Date:** 2027-01-01. **Choices:** the mirror side of the strong placement; the pairing table's reference mass number (N52).
 **Wired on the owner's tap of 2027-01-01 19:26Z** ("Prove it and switch the calculation") in the Lipkin–Nogami production
-arm only. The comprehensive mass table keeps the `min(Z, N)` rule.
+arm; and, for the mirror side, on the tap of 20:19Z ("Yes, use the better-bound side") in the comprehensive mass table too.
 
 ## 1. The mirror side
 
@@ -24,9 +24,14 @@ That last condition fails: for 109 pairs with `A <= 239`, all with `N - Z <= 7`,
 What remains assumed: the ground state is the placement with the greatest binding. Only two placements per nucleus are
 compared, so this is a lower bound for the greatest one.
 
-Size of a change in the comprehensive mass table: 213 of 14,970 tabulated nuclides, 57 of 2,542 measured ones, by at most 18.5 MeV. Median
-absolute binding error of this table 16.315 % to 16.264 %; on the 57 moved nuclides 17.22 % to 15.43 %; composite beta
-energies 189.57 % to 190.71 %.
+In the comprehensive mass table (after the shell-term repair of PR 22572) the rule moves 213 of 14,970 tabulated nuclides, 57 of 2,542 measured
+ones, as computed beforehand in `computations/probes/mirror_better_side`. Binding error: median 16.706 % to 16.649 %, mean 16.348 % to 16.305 %.
+The beta energies of this table get slightly worse: median 194.47 % to 195.58 %. The rule was fixed before the rerun.
+
+Eight comparison rows (ladder plus edge share, one-cell, turnback, projector, two-ended, unknown mechanism, and the two quartet pairs) read an
+older saved table that always placed protons first. They now read both placements (`computations/probes/binding_error_budget/other_side.py`) and
+each arm takes the larger binding. Some comparison tables with their own code still place `min(Z, N)` first: the state-keyed TL4/TL6 arms and the
+N44 and recoil tables built on them. Their rows are Conditional, not Selected, so they are outside the count.
 
 The Lipkin–Nogami production arm uses the same rule for `A <= 16` only; its bulk part is read at equal numbers of protons
 and neutrons, where the two sides agree. There the other side binds more for four mirror pairs, `(5,6)`, `(6,7)`, `(6,8)`

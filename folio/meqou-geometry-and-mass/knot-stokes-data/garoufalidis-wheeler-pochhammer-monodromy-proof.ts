@@ -7,6 +7,6 @@ export default proof({
     "Proof: the monodromy of the $q$-Pochhammer difference equation is $1$",
   uses: [
     "prop:garoufalidis-wheeler-pochhammer-monodromy",
-    "meqou-standard-model:thm:mtower-jacobi-triple-product-rothe",
+    "lem:finite-bilateral-rothe",
   ],
 });

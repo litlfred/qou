@@ -855,14 +855,12 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). "
            "Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), "
            "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
-    "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+    "A10": ("`StrongChargeSymmetric`: strong part equal for mirror nuclei (the better-bound of the two placements)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-            "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts "
-            "(`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) "
-            "and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: "
-            "`strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on "
-            "this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it "
-            "takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."),
+            "Charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains "
+            "is an identification (the strong part is a readout). The side of the placement is not a choice: since "
+            "2027-01-01 production takes the better-bound of the two (`StrongPlacementMirror.lean`), "
+            "which gives a nucleus and its mirror the same strong part."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),

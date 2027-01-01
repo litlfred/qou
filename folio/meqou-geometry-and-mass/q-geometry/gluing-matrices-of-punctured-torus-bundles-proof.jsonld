@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-gluing-matrices-of-punctured-torus-bundles",
     "papers/meqou-geometry-and-mass/blocks/prop-gluing-equations-give-a-bloch-class"
   ],
-  "leanRef": "qou:QOU.Archimedean.RaLSymplectic.raClass_mem_blochGroup_all",
+  "leanRef": "qou:QOU.Archimedean.PuncturedTorusBundleClass.two_smul_mem_blochGroup",
   "text": "gluing-matrices-of-punctured-torus-bundles-proof.md",
   "provenance": "authored"
 }
