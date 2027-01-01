@@ -20,6 +20,11 @@ The well (all lengths from the corpus CAL-3 length lambda_bar_pi, nothing fitted
 Shell energy: Strutinsky smoothing (Gaussian width 1.2 hbar*omega, Laguerre order 2) with the
 continuum-safe free-box subtraction of Kruppa (1998). dB_shell = -(dE_Z + dE_N).
 
+STATUS (owner card 2027-01-01 17:26:52Z, "Keep Conditional, say so"): the smoothing order
+(Laguerre order 2, i.e. the degree-4 correction 15/8 - 5/2 x^2 + 1/2 x^4, "order 4") and the
+width GAMMA_HW = 1.2 = 6/5 hbar*omega are two selected parameters, not derived from QOU. Every row
+that rests on this term stays Conditional and names them; no value changed.
+
 PRECISION (float64-intentional): the radial levels come from a finite-difference
 Hamiltonian in a box R + 8 lambda_bar_pi (LAPACK tridiagonal eigensolver), and the smoothing
 is float64. The term is evaluated on a 1/12 fm and a 1/24 fm grid and Richardson-extrapolated

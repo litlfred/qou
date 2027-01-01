@@ -1338,6 +1338,24 @@ def _dashboard_tables(rows: list[str]) -> str:
     return "\n\n".join(out)
 
 
+# Owner card 2027-01-01 17:26:52Z, "Keep Conditional, say so": the folded-Yukawa shell term in the
+# main mass table smooths its levels with a Strutinsky average of order 4 and width 6/5 hbar*omega
+# (nuclear_shell_term.py: GAMMA_HW = 1.2, _LAG2 = (15/8, -5/2, 1/2)). Neither number is derived from
+# QOU, so every row resting on conj:folded-yukawa-shell-term stays Conditional and names the two.
+_SHELL_SEL_NOTE = (" (`2` selected smoothing parameters, not derived: Strutinsky order `4`, "
+                   "width `6/5` $\\hbar\\omega$)")
+_SHELL_LINK_FORMS = (
+    "[`conj:folded-yukawa-shell-term`](folio/meqou-empirics/observations/folded-yukawa-shell-term.md)",
+    "(`conj:folded-yukawa-shell-term`)",
+)
+
+
+def _name_shell_term_selection(text: str) -> str:
+    for form in _SHELL_LINK_FORMS:
+        text = text.replace(form, form + _SHELL_SEL_NOTE)
+    return text
+
+
 def render_scorecard(root: Path) -> tuple[str, list[str]]:
     """Render ACCURACY.md only (kept for callers that need the scorecard alone)."""
     scorecard, _dashboard, errors = render_all(root)
@@ -7996,6 +8014,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     })
 
     dashboard = _qualify_dashboard_cross_paper_links(dashboard)
+    rendered = _name_shell_term_selection(rendered)
 
     return rendered, dashboard, errors
 
