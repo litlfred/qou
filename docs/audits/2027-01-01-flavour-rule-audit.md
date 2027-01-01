@@ -37,7 +37,7 @@ The first script uses exact rational functions of `q` and 70-digit arithmetic, a
 
 ## 2. Numbers
 
-S and M are defined in the result. `p = q` is used for sizes: the corpus leaves `p` free, and `p = q` is the convention its computed masses already use. The zeros under S do not use it. No reading is preferred because of an error; the errors are printed because ACCURACY.md prints them.
+S and M are defined in the result. `p = q` is used for sizes: named choice N71 takes `F` coherent with the colour `W` (owner, 2027-01-01, 21:58Z), which gives `F` the `q` of the model. The zeros under S do not use it. No reading is preferred because of an error; the errors are printed because ACCURACY.md prints them.
 
 **What a difference under M means.** Exchanging up and down everywhere changes nothing under M. But the page words are `[u,u,d]` and `[u,d,d]`, and the exchange turns `[u,u,d]` into `[d,d,u]`. What is left is the place of the like pair in the word, not a difference between up and down. In a chain it is the number of mixed bonds.
 
