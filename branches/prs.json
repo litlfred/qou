@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:36:58Z",
- "generatedBy": "preview-index.yml run 53166869562",
+ "generatedAt": "2027-01-01T16:40:29Z",
+ "generatedBy": "preview-index.yml run 53167224573",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -125,19 +125,69 @@
  },
  "prs": [
   {
-   "number": 21499,
-   "title": "math(mass-tower): exterior cube of the slot module vanishes at \u03bb = \u22121, every depth, generic q",
+   "number": 22275,
+   "title": "feat(meqou): Koszul Slice K10 \u2014 wire supertrace Diophantine/Veltman & (N_g, N_H) Yukawa/FCNC/Jarlskog identities",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "794c31f32bede93ed862e29f05ee1441ce04c285",
+   "branch": "claude/koszul-slice-k10-paper-wiring-2026-12-31",
+   "updatedAt": "2027-01-01T16:39:29Z",
+   "createdAt": "2026-12-31T22:32:08Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 21421,
+   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
    "stage": "ready",
    "labels": [],
-   "head": "8957b3cd1ea205a09d0aeabe7f3317eccc0e45c6",
-   "branch": "claude/verma-cube-lambda-minus-one-proof",
-   "updatedAt": "2027-01-01T16:36:43Z",
-   "createdAt": "2026-12-29T08:28:16Z",
+   "head": "1f49275419699ab4d4f30c95fa1e2e9f25543b57",
+   "branch": "claude/muon-five-leads",
+   "updatedAt": "2027-01-01T16:39:26Z",
+   "createdAt": "2026-12-28T21:28:14Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
+  },
+  {
+   "number": 22502,
+   "title": "Label the merged #21750 CKM result as selected, not derived",
+   "stage": "ready",
+   "labels": [],
+   "head": "9bab76ba6d2520d31fb1397af592a24b253fece7",
+   "branch": "claude/label-ckm-21750-selected-2027-01-01",
+   "updatedAt": "2027-01-01T16:38:40Z",
+   "createdAt": "2027-01-01T16:38:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "3ea2926beb06d503f33add7805b879cba9ccaa45",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T16:38:34Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
    "number": 22492,
@@ -146,7 +196,7 @@
    "labels": [],
    "head": "416a8c766ca0ec557222d17d0415f97c4d9ce671",
    "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T16:36:08Z",
+   "updatedAt": "2027-01-01T16:38:14Z",
    "createdAt": "2027-01-01T15:48:05Z",
    "author": "litlfred",
    "thread": {
@@ -159,9 +209,9 @@
    "title": "Im Li\u2083(\u03b6\u2085) = 4\u03c0\u00b3/125 (Lean) and corrected depth row",
    "stage": "draft",
    "labels": [],
-   "head": "24550c17bb46bd2bfc6b61a95487a2fb63c65c1c",
+   "head": "97fa0453577fc7fd7c15ce5f21c9b6cb8a9b6104",
    "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
-   "updatedAt": "2027-01-01T16:35:48Z",
+   "updatedAt": "2027-01-01T16:37:28Z",
    "createdAt": "2027-01-01T13:54:47Z",
    "author": "litlfred",
    "thread": {
@@ -330,24 +380,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    },
    "preview": "claude-volume-conjecture-statement"
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "3ea2926beb06d503f33add7805b879cba9ccaa45",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T16:27:28Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   },
-   "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
    "number": 21487,
@@ -701,21 +733,6 @@
    "createdAt": "2027-01-01T14:20:42Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21421,
-   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "12d93e2245a959b908db10efcc80ecfc9f6d47ad",
-   "branch": "claude/muon-five-leads",
-   "updatedAt": "2027-01-01T14:10:59Z",
-   "createdAt": "2026-12-28T21:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
   },
   {
    "number": 22472,
@@ -1456,23 +1473,6 @@
    "createdAt": "2026-12-31T16:29:57Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22275,
-   "title": "feat(meqou): Koszul Slice K10 \u2014 wire Generic-QOU supertrace/Veltman & flavor/Yukawa/FCNC/Jarlskog bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "96e0678506b251f302afb56c17609d076774617f",
-   "branch": "claude/koszul-slice-k10-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T22:32:10Z",
-   "createdAt": "2026-12-31T22:32:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22228,
