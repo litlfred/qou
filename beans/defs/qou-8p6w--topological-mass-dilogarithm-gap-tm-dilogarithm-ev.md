@@ -147,3 +147,6 @@ Order: Q10 compute fix, then 2, then 1.
 ## 2027-01-01 ~03:10Z: rename draft #22325 (head 1e1c95756f)
 - K₀ lift and the "rest mass" pages reworded to binding cost (5 pages, labels kept). The proton-identity proposition's items 1–3 still hold (the Lean already uses U|𝓜|). Its conclusion "a second mass functional" only worked under the mass reading and is replaced.
 - Card sent: approve / demote to remark / retire. About 13 further pages are flagged for a later card.
+
+## 2027-01-01T14:25Z: analytic core in Lean, draft PR #22463 (head d6a7b130f8)
+QOU.LiftingDescent.DilogSimplexIntegral.iterated_integral_eq_tsum: for 0<z<1, ∫₀ᶻ(1/t)∫₀ᵗ ds/(1+s) dt = ∑(−1)ⁿzⁿ⁺¹/(n+1)² (= −Li₂(−z)); lean-direct exit 0, axioms propext/Classical.choice/Quot.sound, re-checked by the parent. Still open here: Fubini form over the simplex, Yekutieli 2D Stokes, tangential base point limit. Stays in-progress.
