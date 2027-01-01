@@ -17,7 +17,7 @@
     "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger",
-    "papers/meqou-annexes/blocks/conj-majorana-condensate-scale"
+    "papers/meqou-annexes/blocks/def-majorana-condensate-scale"
   ],
   "interprets": "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
   "cites": [

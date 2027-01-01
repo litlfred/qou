@@ -1,4 +1,4 @@
-import CompactQuantumMetrics.OqSLCentre
+import CompactQuantumMetrics.OqSLShapeChannels
 import QOU.MassTheory.MTower.StrandBindingCostGeneral
 
 /-!

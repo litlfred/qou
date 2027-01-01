@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Numerical conditions for the Standard-Model truncation",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
+    "papers/meqou-annexes/blocks/rem-sm-gauge-truncation",
     "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
     "papers/meqou-foundations/blocks/thm-su2-emergence"
   ],
-  "interprets": "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
+  "interprets": "papers/meqou-annexes/blocks/rem-sm-gauge-truncation",
   "cites": [
     "references/geng-marshak1989",
     "references/tong2017"

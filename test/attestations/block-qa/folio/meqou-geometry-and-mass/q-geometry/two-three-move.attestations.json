@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/two-three-move",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/two-three-move"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f78ea0005a12",
+          "ts": "a9ba4508218b",
+          "lean": "0375c2872cb3",
+          "lean_statement": "9a6016a90393"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-two-three-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "aed0eaa69a7782a3b962043b5c7bf6754e33510a",
+        "evidence": "All items match two_three_move. Orders in param_axis and param_outer are even permutations of the five listed tetrahedra; the shapes of 0134, 0243, 1243 were recomputed on random rational points; [z] = 0 for other z is the definition of gen; item 4 matches Glue.IsMove.",
+        "notes": "Third reading, after two rounds of corrections. The reviewer did not write the block. The Lean was read, not recompiled."
+      }
+    ]
+  }
+}
