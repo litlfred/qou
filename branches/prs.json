@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:19:28Z",
- "generatedBy": "preview-index.yml run 53193831912",
+ "generatedAt": "2027-01-01T20:22:54Z",
+ "generatedBy": "preview-index.yml run 53194304388",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,6 +95,85 @@
  },
  "prs": [
   {
+   "number": 22601,
+   "title": "One strand of any degree: a short general chapter in the Foundations volume",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "d3cb088e232f3f10956124fd679092d4149c767a",
+   "branch": "claude/general-strand-chapter-draft-2027-01-01",
+   "updatedAt": "2027-01-01T20:20:56Z",
+   "createdAt": "2027-01-01T20:20:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPeqEHyztCMMBUQU5qD"
+   }
+  },
+  {
+   "number": 22580,
+   "title": "The mass is the coloured Jones polynomial at two colours",
+   "stage": "ready",
+   "labels": [],
+   "head": "109b4b5cc643404aac086317be44929d42c201c4",
+   "branch": "claude/coloured-trace-ring-mass",
+   "updatedAt": "2027-01-01T20:20:55Z",
+   "createdAt": "2027-01-01T19:39:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22591,
+   "title": "List the six assumptions behind the muon's mass and prove that none is forced",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "1244fe467bc7c5f246ef2b930734381672b6e2b2",
+   "branch": "claude/muon-choice-assumptions-2027-01-01",
+   "updatedAt": "2027-01-01T20:20:28Z",
+   "createdAt": "2027-01-01T20:12:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJaUpbc3CELWjd8izDQyp3M"
+   }
+  },
+  {
+   "number": 22600,
+   "title": "F19 window note (stays Selected) and CKM framing citation fix",
+   "stage": "ready",
+   "labels": [],
+   "head": "86c1482844247c8c077f32ce07d51d008ab89347",
+   "branch": "claude/f19-window-note-2027-01-01",
+   "updatedAt": "2027-01-01T20:19:41Z",
+   "createdAt": "2027-01-01T20:19:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22599,
+   "title": "Lean: the strand's symmetric series, the dilogarithm and the terms of Kashaev's figure-eight sum",
+   "stage": "ready",
+   "labels": [],
+   "head": "0fc1e43d396528775a44601f18ada9d8f40e9011",
+   "branch": "claude/strand-series-kashaev-2027-01-01",
+   "updatedAt": "2027-01-01T20:19:28Z",
+   "createdAt": "2027-01-01T20:19:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3iWk18BMUfPhZZdKq3ymN4"
+   }
+  },
+  {
    "number": 22490,
    "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
    "stage": "ready",
@@ -134,33 +213,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
-   }
-  },
-  {
-   "number": 22554,
-   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
-   "stage": "ready",
-   "labels": [],
-   "head": "5b183eda7e0aef82c189645cecebf79188d37fc3",
-   "branch": "claude/port-cap-at-most-2027-01-01",
-   "updatedAt": "2027-01-01T20:18:04Z",
-   "createdAt": "2027-01-01T18:47:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22580,
-   "title": "The mass is the coloured Jones polynomial at two colours",
-   "stage": "ready",
-   "labels": [],
-   "head": "daeadf311a63056671a5927409b0e99f4272eb51",
-   "branch": "claude/coloured-trace-ring-mass",
-   "updatedAt": "2027-01-01T20:18:00Z",
-   "createdAt": "2027-01-01T19:39:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
@@ -226,36 +278,6 @@
    }
   },
   {
-   "number": 22562,
-   "title": "feat(lean): Schur-Weyl for the strand over every commutative ring (qou-vwl3, qou-hib2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "5e64dc66e0c1ee49d387257299d6ff2909585cb6",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T20:14:52Z",
-   "createdAt": "2027-01-01T19:03:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
-   }
-  },
-  {
-   "number": 22551,
-   "title": "Lean: the Standard Model in a quantum observable universe, assembled from strands",
-   "stage": "ready",
-   "labels": [],
-   "head": "9e6cfc61e85906acbe91f4fe9ec818457411069c",
-   "branch": "claude/standard-model-assembly-2027-01-01",
-   "updatedAt": "2027-01-01T20:14:51Z",
-   "createdAt": "2027-01-01T18:42:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22574,
    "title": "Regenerate the notation indices on main, not in each PR",
    "stage": "ready",
@@ -278,23 +300,6 @@
    "createdAt": "2027-01-01T20:12:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22591,
-   "title": "List the six assumptions behind the muon's mass and prove that none is forced",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "7e7de2059b2b7a620785258c70f3fb05c9c5d824",
-   "branch": "claude/muon-choice-assumptions-2027-01-01",
-   "updatedAt": "2027-01-01T20:12:31Z",
-   "createdAt": "2027-01-01T20:12:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJaUpbc3CELWjd8izDQyp3M"
-   }
   },
   {
    "number": 22492,
