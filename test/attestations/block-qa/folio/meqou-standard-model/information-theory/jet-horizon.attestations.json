@@ -599,6 +599,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bfc8040704bd",
+          "ts": "7d33a54bca57",
+          "lean": "53255b45663e",
+          "lean_statement": "49c9661e510c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/InformationTheory/JetHorizon.lean :: QOU.GradedJetAlgebra and QOU.JetHorizon (degree_zero_vanishes on sections 0): closed codimension-1 locus H = V(h) in an open subset U subset M_0 where degree-0 sections vanish.",
+        "notes": "Removed unused affine-chart qualification on open subset U subset M_0 (qou-x2v3 Wave 1, issue #22423)."
       }
     ],
     "proof-statement-integrity": [

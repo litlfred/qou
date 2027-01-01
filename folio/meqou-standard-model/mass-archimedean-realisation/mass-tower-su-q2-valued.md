@@ -1,4 +1,4 @@
-*Let $q > 1$, $h = q - q^{-1}$, and let $V_k$ be the simple $U_q(\mathfrak{sl}_2)$-module of highest weight $k$. The* representation ring *$K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))$ has basis $\{[V_k]\}_{k \ge 0}$, unit $[V_0]$, and product given by the Clebsch–Gordan rule*
+*Let $q > 1$, $h = q - q^{-1}$, and let $V_k$ be the simple $U_q(\mathfrak{sl}_2)$-module of highest weight $k$. The* representation ring *$K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))$ is the free abelian group on the simple isomorphism classes $\{[V_k]\}_{k \ge 0}$, with unit $[V_0]$ and product given by the Clebsch–Gordan rule*
 
 $$
   [V_1]\,[V_{k+1}] = [V_{k+2}] + [V_k].
@@ -13,7 +13,7 @@ $$
 
 *Its coefficient on $[V_k]$ is the colour-$k$ slot. A* state *is an additive map $\varphi : K_0 \otimes \mathbb R \to \mathbb R$ with $\varphi[V_0] = 1$, and the scalar binding cost in the state $\varphi$ is $\varphi(\mathbf M(W))$.*
 
-Equivalently, with the slot arguments collected as $\sum_k [V_k] \otimes x_k(W)$ and the vacuum-loop-subtracted slot map $S : x \mapsto f(x) - f(1)$ applied coefficientwise, $\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)$, and the vacuum, with every $x_k = 1$, has $\mathbf M = 0$. The binding cost of the colour–fidelity chart is the Markov state applied to $\mathbf M(W)$:
+Equivalently, with the slot arguments collected as $\sum_k [V_k] \otimes x_k(W)$ and the vacuum-loop-subtracted slot map $S : x \mapsto f(x) - f(1)$ applied coefficientwise, $\mathbf M(W) = S\bigl(\sum_k [V_k] \otimes x_k(W)\bigr)$, and the vacuum, with every $x_k = 1$, has $\mathbf M = 0$. The [colour–fidelity binding cost](#def:mass-tower-colour-fidelity) is the Markov state applied to $\mathbf M(W)$:
 
 $$
   \mathcal M(W) = \varphi_{\mathrm{M}}\bigl(\mathbf M(W)\bigr),
