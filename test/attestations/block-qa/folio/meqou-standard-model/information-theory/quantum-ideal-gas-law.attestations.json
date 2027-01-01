@@ -187,6 +187,23 @@
         },
         "reviewed_tree": "4af78a179f208d413c0470f98bae9717b1c6ea95",
         "evidence": "The leading law PV = NT matches QOU.Information.IdealGasSiteCounting.pV_eq_NT (-x F'(x) = N T), with freeEnergy_eq and freeEnergy_scaling backing the proof's free-energy step; the anomaly-corrected form stays a conjecture, matching AnomalyCorrectedScaling and freeGas_anomaly_iff (holds for the free gas only with c = 0)."
+      },
+      {
+        "field_hash": {
+          "md": "199c3cb1bc1c",
+          "ts": "4f8a6b1366ad",
+          "lean": "789fe134777c",
+          "lean_statement": "7ef538e6d148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against quantum-ideal-gas-law.lean :: IdealKnotGas, ideal_gas_leading_order, ideal_gas_full, and QOU.Information.IdealGasSiteCounting over ArchimedeanAetherField M: free-knot-gas equation of state P_q V_q = N T_q and conjectured boundary-anomaly term in an archimedean quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
       }
     ],
     "proof-statement-integrity": [

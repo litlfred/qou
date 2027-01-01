@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/categorical-hamiltonian",
+    "path": "folio/meqou-foundations/quantum-observable-universes/categorical-hamiltonian"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "45dcc7e228a9",
+          "ts": "c661b9e8ead2",
+          "lean": "36fe78f1baf9",
+          "lean_statement": "dac17bcf1d70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.Core.CategoricalHamiltonianLegendre (CategoricalHamiltonianVel, canonicalHamiltonian, categoricalHamiltonianVel_eq, phase_space_legendre_identity, three_unit_chart_bridge) over [CommRing R] / [Field K] and [BraidedCategory C]: velocity-form and canonical Reeb-momentum Legendre transforms and 3-unit energy charts in a quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      }
+    ]
+  }
+}

@@ -476,6 +476,25 @@
         "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
         "evidence": "Technical definition of tower traversal; clean on all ten categories."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "91638c142def",
+          "ts": "e0f0b20b52fb",
+          "lean": "042047516519",
+          "lean_statement": "741306cd4746"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against glossary-descent.lean :: DescentData: reverse traversal r_n : A_n = T(A_{n-1}) -> A_{n-1} along the recursive brane tower of a quantum universe, distinguished from the Krull-dimension geometric descent tower below A.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / archimedean QU / [CommRing R] Lean statement (qou-qdwi Wave 3, issue #22373)."
+      }
     ]
   }
 }
