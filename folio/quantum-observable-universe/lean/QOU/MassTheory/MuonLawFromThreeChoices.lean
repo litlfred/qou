@@ -98,4 +98,28 @@ theorem not_muonLeptonRelation_ringMass {q v mE : R} (hq : 1 < q) (hqu : IsUnit 
 
 end Ordered
 
+universe u v w
+
+/-- **The muon law and its unit**, the four items of `prop:muon-law-and-its-unit` in one statement: the law is equivalent to the choice of
+unit; the unit is free; three assumptions give the law; the ring masses do not satisfy it. -/
+theorem muon_law_and_its_unit :
+    (∀ (M : Type u) (R : Type v) [AddCommGroup M] [CommRing R] (q v mE : R), IsUnit (hbarQ q) →
+      ∀ (s : M →+ M) (m : M →+ R), (∀ x, m (s x) = Ring.inverse q * m x) →
+      ∀ A K B : M, A = K + B → (2 : ℤ) • s A = s (s A) + K → (MuonLeptonRelation q v (m A) mE ↔ m B = mE * v)) ∧
+    (∀ (R : Type v) [CommRing R] (q : R), IsUnit (hbarQ q) → ∀ b : R,
+      ∃ (s m : R →+ R) (A K B : R), (∀ x, m (s x) = Ring.inverse q * m x) ∧ A = K + B ∧ (2 : ℤ) • s A = s (s A) + K ∧ m B = b) ∧
+    (∀ (M : Type u) (G : Type w) (R : Type v) [AddCommGroup M] [AddCommGroup G] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      [Archimedean R] (q mE : R), IsUnit (hbarQ q) →
+      ∀ (s : M →+ M) (m : M →+ R), (∀ x, m (s x) = Ring.inverse q * m x) →
+      ∀ A K B : M, A = K + B → (2 : ℤ) • s A = s (s A) + K →
+      ∀ vol bare : G →+ R, (∀ x y, vol x ≤ vol y → bare x ≤ bare y) →
+      ∀ x y : G, 0 < vol x → 0 < vol y → bare y = mE * vol y → m B = bare x → MuonLeptonRelation q (vol x) (m A) mE) ∧
+    (∀ (R : Type v) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q v mE : R), 1 < q → IsUnit q →
+      IsUnit (q ^ 6 * (q ^ 4 + 1)) → 1 ≤ v → 0 < mE → ¬ MuonLeptonRelation q v (MuonLevelRatio.ringRatio q * mE) mE) :=
+  ⟨fun _ _ _ _ _ _ _ hu s m hs _ _ _ hA hK => relation_iff_unit hu s m hs hA hK,
+   fun _ _ _ hu b => exists_dressing hu b,
+   fun _ _ _ _ _ _ _ _ _ _ _ hu s m hs _ _ _ hA hK vol bare hmono _ _ hx hy hunit hB =>
+     muonLeptonRelation_of_choices hu s m hs hA hK vol bare hmono hx hy hunit hB,
+   fun _ _ _ _ _ _ _ hq hqu hD hv hE => not_muonLeptonRelation_ringMass hq hqu hD hv hE⟩
+
 end QOU.MassTheory.MuonLawFromThreeChoices

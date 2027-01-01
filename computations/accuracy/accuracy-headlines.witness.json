@@ -499,12 +499,12 @@
         "pull_sigma": "0.0020"
       },
       "m_mu": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "9.7025"
       },
       "m_mu_eta_screened": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "within-1-sigma",
         "pull_sigma": "0.0171"
       },

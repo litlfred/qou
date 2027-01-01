@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T16:36:54.420144+00:00",
-  "commitSha": "41841ae5c40382b3c80ea3f939688ef93a61ace5",
+  "computedAt": "2027-01-01T17:34:35.195891+00:00",
+  "commitSha": "d34c5e948276b42faef711cc6f19d1df0997c973",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "88b4e69cc049",
-  "scriptCommitSha": "41841ae5c40382b3c80ea3f939688ef93a61ace5",
+  "scriptHash": "b76c5a8f80e5",
+  "scriptCommitSha": "d34c5e948276b42faef711cc6f19d1df0997c973",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -128,20 +128,12 @@
         "name": "charged-pion mass"
       },
       "m_mu": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
-        "basis_excerpt": "theorem discharge_muonLeptonRelation_of_two_letter_koszul",
-        "gloss": "bare unscreened lepton carrier m_mu/m_e = Vol(4_1)/hbar_q^2 evaluated at proton-pinned q0; ProtonKoszulAugmentationPremise (Gauss-law colour-singlet projection) and MuonLeptonRelation (2-letter Koszul resolution) are constructively discharged in ProtonTwelveAndMuonUnconditionalClosureBridge, leaving minimal leaf MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise); the +211.21 ppb (+9.70 sigma) residual is open; the eta-corrected variant (m_mu_eta_screened) is an unproved assumption",
-        "conjectures": [
-          {
-            "label": "conj:muon-lepton-relation",
-            "md": "folio/meqou-empirics/observations/muon-lepton-relation.md",
-            "lean_ref": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
-            "title": "Lepton relation for the muon mass"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/MuonLawFromThreeChoices.lean",
+        "basis_excerpt": "theorem relation_iff_unit",
+        "gloss": "rests on a choice of the model, def:muon-lepton-relation: m_mu/m_e = Vol(4_1)/hbar_q^2 at the proton-pinned q0. Given the two-letter dressing, the relation is equivalent to an undressed mass m_e Vol(4_1), which is not derived (prop:muon-law-and-its-unit); the classical volume and the truncation at the leading term were kept by closeness to the measured mass; the proton pin keeps ProtonKoszulAugmentationPremise (zero instances); the +211.21 ppb (+9.70 sigma) residual is open; the eta-corrected variant (m_mu_eta_screened) is an unproved assumption",
         "depends_on": [
           {
             "row": "m_p",
@@ -156,21 +148,12 @@
         "name": "muon mass"
       },
       "m_mu_eta_screened": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
         "basis_excerpt": "theorem screened_muonLeptonRelation_of_eta_dressing",
-        "gloss": "ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, and the proton law keeps the same factor uncorrected (docs/audits/2027-01-01-muon-eta-correction-is-assumed.md); it gives m_mu/m_e = 206.768282785 (+0.413 ppb, +0.0186 sigma; m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022); conditional on MuonKoszulEtaDressingPremise (zero instances) inside MinimalResidualSubstrateBridge",
-        "conjectures": [
-          {
-            "label": "conj:muon-lepton-relation",
-            "md": "folio/meqou-empirics/observations/muon-lepton-relation.md",
-            "lean_ref": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
-            "title": "Lepton relation for the muon mass"
-          }
-        ],
-        "conjecture_missing": "minimal substrate leaf MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise, zero global instances)",
+        "gloss": "rests on the same choice as m_mu, def:muon-lepton-relation, and on an ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, and the proton law keeps the same factor uncorrected (docs/audits/2027-01-01-muon-eta-correction-is-assumed.md); it gives m_mu/m_e = 206.768282785 (+0.413 ppb, +0.0186 sigma; m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022); MuonKoszulEtaDressingPremise, which states it, has zero instances",
         "depends_on": [
           {
             "row": "m_p",
@@ -2958,8 +2941,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 13,
-      "Conditional": 84,
+      "Selected": 15,
+      "Conditional": 82,
       "Identification": 1,
       "Unclassified": 0
     },
@@ -3165,9 +3148,9 @@
           "status": "PR #10488 (merged): every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."
         },
         "D6": {
-          "item": "`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (discharged via 2-letter Koszul resolution)",
-          "where": "`QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
-          "status": "Algebraic carrier discharged (discharge_muonLeptonRelation_of_two_letter_koszul); the +211.21 ppb residual is open; the eta correction (screened_muonLeptonRelation_of_eta_dressing) is taken as a hypothesis, not derived; MuonKoszulEtaDressingPremise has no instance."
+          "item": "`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (a choice of the model, `def:muon-lepton-relation`)",
+          "where": "`QOU/MassTheory/MuonLawFromThreeChoices.lean`, `QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
+          "status": "Equivalent, given the two-letter dressing, to an undressed mass m_e·Vol(4₁) (`relation_iff_unit`), which is not derived; false for the ring masses of the two words (`not_muonLeptonRelation_ringMass`); the +211.21 ppb residual is open; the eta correction (screened_muonLeptonRelation_of_eta_dressing) is taken as a hypothesis, not derived; MuonKoszulEtaDressingPremise has no instance."
         },
         "D7": {
           "item": "Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12 (Gauss-law colour-singlet discharge of ProtonKoszulAugmentationPremise)",
