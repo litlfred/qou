@@ -1,4 +1,6 @@
-# Zero-Fit `N43 + N47` Wigner `|N - Z|` Cusp, `A = 5 / ^8Be` Unbinding, Casten Mid-Shell Deformation & `Q_β^- / Q_α` Audit (2026-12-26)
+# Zero-Fit `N43 + N47` Wigner `|N - Z|` Cusp, `A = 5 / ^8Be` Unbinding, Casten Mid-Shell Deformation & `Q_β^- / Q_α` Audit (2026-12-26) (comparison only)
+
+> **Status (owner card 2027-01-01 16:29:01Z, "Do both").** Not derived from QOU; comparison only. The probe behind this page builds its shell table with a Strutinsky smoothing of order 4 (Hermite–Gaussian) and width $\gamma = 6/5\,\hbar\omega_0$, which QOU does not derive. The owner ruling of 2026-12-15 says: *"No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it."* So no derivation may cite this page, its probe, its witness or its Lean bridge, and any "zero fit" wording below does not hold for numbers that pass through that table. The numbers below are kept as a record.
 
 **Scope:** Non-circular Stage-`T2` algebraic and full-atlas (`2,548` AME2020 nuclides, `1,009` bare two-mass `Q_β^-` transitions, `1,051` bare `Q_α` emitters, `37` `T = 1/2` mirror doublets) audit of zero-fit Wigner `SU(2)/SU(4)` spin-isospin cusps, `A = 5 / ^8Be` unbinding boundaries, and Casten valence-product `P = N_p N_n / (N_p + N_n)` mid-shell deformation on top of QOU's `N43 + N47` nuclear binding framework (`fitted_parameters = 0`, `selected = "none"`, `fake_retirements = 0`).
 

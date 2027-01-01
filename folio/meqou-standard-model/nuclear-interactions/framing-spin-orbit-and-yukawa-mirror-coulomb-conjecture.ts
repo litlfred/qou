@@ -12,7 +12,7 @@ export default definition({
   uses: [
     "prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
     "conj:strong-charge-symmetric",
-    "conj:site-packed-charge",
+    "def:site-packed-charge",
   ],
   cites: ["mayer1949", "haxel-jensen-suess1949", "nolen-schiffer1969"],
   tags: [
