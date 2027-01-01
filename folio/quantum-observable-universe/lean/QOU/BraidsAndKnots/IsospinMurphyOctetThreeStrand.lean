@@ -221,29 +221,25 @@ section Bridge
 
 open StrangeStrandOctet
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-! ### The isospin values over a field (corollaries of the ring forms) -/
+/-! ### The isospin values over a commutative ring with `2` invertible (corollaries of the ring forms) -/
 
 /-- Isospin weight `I₃ = (1/2, −1/2, 0)`, order `u < d < s`, `h = q − q⁻¹`:
-`D_N = −3q²`. Over a field with `2 ≠ 0` (the weights use `1/2`). -/
-theorem isospin_nucleon_split (q : K) (h2 : (2 : K) ≠ 0) :
-    splitN q 0 (q - q⁻¹) (1 / 2) (-1 / 2) = -3 * q ^ 2 := by
-  letI := invertibleOfNonzero h2
-  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div] using isospin_nucleon_splitR q
+`D_N = −3q²`. Over any commutative ring with `2` invertible (`1/2` as `⅟2`, `q⁻¹` as `Ring.inverse q`). -/
+theorem isospin_nucleon_split (q : K) [Invertible (2 : K)] :
+    splitN q 0 (q - Ring.inverse q) (⅟2) (-⅟2) = -3 * q ^ 2 :=
+  isospin_nucleon_splitR q
 
-theorem isospin_xi_split (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    splitXi q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 = -(q ^ 6 + 2) / q ^ 2 := by
-  letI := invertibleOfNonzero h2
-  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div, div_eq_mul_inv, one_mul, neg_one_mul] using
-    isospin_xi_splitR q hq.isUnit
+theorem isospin_xi_split (q : K) (hq : IsUnit q) [Invertible (2 : K)] :
+    splitXi q 0 (q - Ring.inverse q) 0 (q - Ring.inverse q) (⅟2) (-⅟2) 0 =
+      -(q ^ 6 + 2) * Ring.inverse (q ^ 2) :=
+  isospin_xi_splitR q hq
 
-theorem isospin_sigma_split (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    splitSigma q 0 (q - q⁻¹) 0 (q - q⁻¹) (1 / 2) (-1 / 2) 0 =
-      -(q ^ 6 + 3 * q ^ 4 + 2) / q ^ 2 := by
-  letI := invertibleOfNonzero h2
-  simpa only [Ring.inverse_eq_inv', invOf_eq_inv, one_div, neg_div, div_eq_mul_inv, one_mul, neg_one_mul] using
-    isospin_sigma_splitR q hq.isUnit
+theorem isospin_sigma_split (q : K) (hq : IsUnit q) [Invertible (2 : K)] :
+    splitSigma q 0 (q - Ring.inverse q) 0 (q - Ring.inverse q) (⅟2) (-⅟2) 0 =
+      -(q ^ 6 + 3 * q ^ 4 + 2) * Ring.inverse (q ^ 2) :=
+  isospin_sigma_splitR q hq
 
 end Bridge
 

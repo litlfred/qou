@@ -3,12 +3,12 @@
   "description": "Sharpens Clause B (the 1/2 = two Hecke channels) of the per-loop conjecture: (F1) channel count 2 is structural (quadratic Hecke relation, idempotents e+/e- exact); (F2) the 1/2 is NOT an equal channel weight (partial fractions (q^2/(q^2-1), -1/(q^2-1)), equal only at q^2=-1; (5.31,-4.31) at q0) \u2014 excluded; (F3) the 1-loop coefficient is -[2]_q x exactly, so the 1/2 is the classical-limit normalization 2x = alpha*a0. Clause B reduces to that single correspondence statement. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-perloop-conjecture-statement.md",
   "tier": "symbolic-exact (sympy; quotient-ring identities + partial fractions + series)",
-  "computedAt": "2026-12-22T21:11:38.862491+00:00",
-  "commitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
+  "computedAt": "2027-01-01T15:14:34.573796+00:00",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_clauseB_channel_sharpening_probe.py",
-  "scriptHash": "2e47e7dbc4e3",
+  "scriptHash": "163a89d9663b",
   "assertions": [
     {
       "name": "channel_count_2_structural_idempotents",
@@ -39,7 +39,7 @@
     "narrows": "Clause B from 'the 1/2 is the Hecke channel split' to the precise open piece: 'the q->1 one-loop total equals the universal heat-kernel unit a0*alpha' \u2014 channel count derived, weights reading excluded",
     "scope_guard": "no fit; nothing wired; derives neither clause; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

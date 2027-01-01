@@ -227,7 +227,10 @@ def main() -> int:
                "Bring-symmetric angles + 3 universal depth-4 refs "
                "= 47 elements (fixed a priori).",
     )
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure Goncharov D_4 / tetralog PSLQ search against experimental CODATA alpha/(4*pi); reads no value of q0.",
+    })
     return 0
 
 

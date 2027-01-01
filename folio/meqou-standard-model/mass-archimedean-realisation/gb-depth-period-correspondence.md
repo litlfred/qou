@@ -19,7 +19,7 @@ $$
          \;\subseteq\; \mathcal{P}_n,\;}
 $$
 
-*and the inclusion is sharp at every depth — for each $n \geq 1$
+*and the inclusion is sharp at every depth: for each $n \geq 1$
 there exists a grouplike $g \in G^{(n)} \setminus G^{(n-1)}$ whose
 $\tau_{\mathrm{arch}}$-image generates a non-trivial class in
 $\mathcal{P}_n / \mathcal{P}_{n-1}$.*
@@ -58,9 +58,8 @@ products.
 
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
-into algebra. The categorical analog already in this paper —
-[Uniqueness of the categorical Laplace transform](#meqou-foundations:prop:categorical-laplace-unique),
-[`q-resolvent`](#meqou-foundations:def:q-resolvent) — does exactly this for $\mathcal{H}_q$.
+into algebra. The categorical analog already in this paper ([Uniqueness of the categorical Laplace transform](#meqou-foundations:prop:categorical-laplace-unique),
+[`q-resolvent`](#meqou-foundations:def:q-resolvent)) does exactly this for $\mathcal{H}_q$.
 What it does *not* yet pin down is **which algebraic relations on
 $\mathcal{H}_q$ survive $\tau_{\mathrm{arch}}$ and which do not**. The
 present conjecture supplies the structural answer:
@@ -71,7 +70,7 @@ present conjecture supplies the structural answer:
   $H_n(q)$* (provable over $\mathbb{Z}[q^{\pm 1}]$).
 - A relation that crosses depth or invokes a transcendental
   identity among periods (e.g. the Bloch–Wigner 5-term relation,
-  hyperbolic gluing equations) is an **archimedean accident** — it
+  hyperbolic gluing equations) is an **archimedean accident**: it
   holds only in $\mathbb{R}$, not over $\mathcal{H}_q$ generically.
 
 **Surreal envelope**
@@ -86,7 +85,7 @@ $$
 $$
 
 Surreal infinitesimals $1/\omega^k$ sit at depth $k$ as *literal*
-infinitesimal scaling factors — there is no recourse to distributions
+infinitesimal scaling factors; there is no recourse to distributions
 or limits. The "delta at depth $n$" of graded Mikusiński is the
 surreal element $1/\omega^n$, and $\mathrm{std}$ collapses each layer
 to its archimedean image.
@@ -123,10 +122,10 @@ period theory:
   $Z(H_n(q))$ directly by the partition maximum hook length
   $\max_{\square \in \lambda} h(\square)$ gives a filtration on central
   idempotents that is separate both from the word-level curvature rank,
-  which [gives every standard basis word rank $\infty$](#prop:curvature-rank-no-gb-stratification)
+  which [gives every standard basis word rank $\infty$](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank)
   and so indexes no filtration of $H_n(q)$, and from the iterated-integral depth $G^{(n)}$ used
-  here. Their precise relationship — e.g. whether amphichiral
-  self-conjugate cells correspond to *even* iterated-integral depths —
+  here. Their precise relationship (for instance, whether amphichiral
+  self-conjugate cells correspond to *even* iterated-integral depths)
   remains open.
 - *Graded Titchmarsh.* At which iterated-integral depth does the
   $*_q$-product on $\mathcal{H}_q$ first acquire zero divisors?

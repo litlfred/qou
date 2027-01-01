@@ -1,8 +1,8 @@
 The [transfer matrix](#def:transfer-matrix-operator)
 $T_{K_1, K_2}(q)$ acts on the Gröbner--Shirshov-reduced Hecke chain,
 generates a non-commutative operator algebra under composition, and
-catalogues every particle interaction together with its $\Delta$
-operator and composition rules.
+catalogues single-generator $2 \times 2$ crossing factors alongside
+multi-generator left-multiplication operators.
 
 **Action on the Gröbner--Shirshov ideal**
 
@@ -55,28 +55,21 @@ $$
 (matrix multiplication). This is **non-commutative**: the
 order of crossings matters.
 
-**The Gröbner--Shirshov ideal is the kernel:**
+**Single-generator quadratic quotient:**
 
 $$
-  I_i =  \ker\!\left(
-    \prod_{j} T_j(q) - M_i(q)
-  \right)
+  I_i = \bigl(\sigma_i^2 - (q - q^{-1})\sigma_i - 1\bigr) = \ker(\pi_i),
 $$
 
-The ideal $I_i$ at generator $\sigma_i$ absorbs the terms
-eliminated by the Hecke relation ($T^2 = (q - q^{-1})T + 1$).
-The transfer matrix product $M_i(q)$ is the **quotient**, the
-element surviving after modding out $I_i$.
+where $\pi_i \colon \mathbb{Z}[q, q^{-1}][\sigma_i] \to \mathrm{span}_{\mathbb{Z}[q, q^{-1}]}\{\sigma_i, 1\}$ reduces an unreduced polynomial product $\prod_j (c_j\sigma_i + d_j)$ modulo the quadratic Hecke relation, and $M_i(q) = \prod_j T_j(q)$ computes the coordinates of that reduced coset representative in the basis $(\sigma_i, 1)$.
 
 **Interaction catalogue**
 
-Every particle interaction corresponds to a transfer matrix.
-The **interaction type** is determined by the knot types of
-the two strands at the crossing:
+Pairwise two-strand crossings at a single generator $\sigma_i$ are represented by $2 \times 2$ transfer matrices determined by the strand pair and crossing orientation, whereas multi-generator mediators such as the photon act by left multiplication on $H_3(q)$:
 
 **Nuclear interactions (quark-level, Level 1)**
 
-Each quark is an unknot strand of $\mathcal{B}_3$ ([up quark](#def:up-quark)); the strands are distinguished by crossing orientation, not knot type.
+Each quark is an unknot strand of $\mathcal{B}_3$ ([up quark](#def:up-quark)), with flavours distinguished by crossing orientation.
 
 | Interaction | $K_1$ | $K_2$ | $T(q)$ | Physical |
 |-------------|-------|-------|--------|----------|
@@ -95,7 +88,7 @@ The photon is not a knot, so it has no row in this table: it is an element of $H
 
 **The photon acts by left multiplication on $H_3(q)$**
 
-The [photon](#def:photon) is $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}V$ with vertex $V = \sigma_0\sigma_1^{-1}$. It is a linear combination of four braid words on two generators, not a crossing of two knots. The $2 \times 2$ matrices $T_{K_1, K_2}$ above act on one generator at a time, so they cannot carry the vertex $V$, which interleaves $\sigma_0$ and $\sigma_1$ ([factorization caveat](#thm:markov-trace-factorization)). The photon's transfer matrix is left multiplication $L_\gamma$ on all of $H_3(q)$. Over a field with $[2]_q[3]_q \neq 0$, $H_3(q)$ splits into the trivial block, the sign block and the two-dimensional block $V_{(2,1)}$, and $L_\gamma$ acts on them by
+The [photon](#def:photon) is $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}V$ with vertex $V = \sigma_0\sigma_1^{-1}$. It is a linear combination of four braid words spanning two generators rather than a single-generator two-strand crossing. The $2 \times 2$ matrices $T_{K_1, K_2}$ above act on one generator at a time, so they cannot carry the vertex $V$, which interleaves $\sigma_0$ and $\sigma_1$ ([factorization caveat](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)). The photon's transfer matrix is left multiplication $L_\gamma$ on all of $H_3(q)$. Over a field with $[2]_q[3]_q \neq 0$, $H_3(q)$ splits into the trivial block, the sign block and the two-dimensional block $V_{(2,1)}$, and $L_\gamma$ acts on them by
 
 $$
   1 + q(\varphi_0 + \varphi_1) + \varphi_{01},
@@ -142,8 +135,7 @@ For beta decay, $\Delta_\beta$ is **universal**
 ([beta decay matrix](#prop:beta-decay-transfer-matrix)):
 the same matrix for every nucleus.
 
-For photon absorption, the operator is not a difference but
-an **extension**: the photon $\gamma(\varphi)$ multiplies the word
+For photon absorption, the operator acts as a multiplicative **extension** rather than a two-matrix difference: the photon $\gamma(\varphi)$ multiplies the word
 on the left. It is not a single $2 \times 2$ factor, because its
 vertex $V = \sigma_0\sigma_1^{-1}$ involves two generators.
 
@@ -153,7 +145,7 @@ vertex $V = \sigma_0\sigma_1^{-1}$ involves two generators.
 the same generator):
 
 $$
-  \Delta_{\mathrm{total}} = \Delta_2 \cdot T_{\mathrm{between}} \cdot \Delta_1 + \Delta_1 + \Delta_2
+  \Delta_{\mathrm{total}} = (T_2 + \Delta_2)\,T_{\mathrm{between}}\, (T_1 + \Delta_1) - T_2\,T_{\mathrm{between}}\,T_1 = \Delta_2\,T_{\mathrm{between}}\,\Delta_1 + \Delta_2\,T_{\mathrm{between}}\,T_1 + T_2\,T_{\mathrm{between}}\,\Delta_1
 $$
 
 **Parallel interactions** (interactions at different generators):

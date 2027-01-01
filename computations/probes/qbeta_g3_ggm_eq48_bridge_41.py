@@ -263,7 +263,10 @@ def main() -> int:
     wb.add_assertion("conjecture10_shape_integer",
                      computed=1.0 if v_shape else 0.0, expected=1.0, tolerance=0.5,
                      source="X = (W_-1(0)^T)^-1 M is an integer matrix")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 4_1 GGM eq. (48) bridge at canonical proton anchor qou_substrate.constants.q_at(50)",
+    })
     return 0 if ok else 1
 
 

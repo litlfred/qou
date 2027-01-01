@@ -13,4 +13,4 @@ $$
   H_{\mathrm{Bring}}(t) \;=\; \frac{(1 - t)(1 - t^2)(1 - t^3)}{(1 - t)^5} \;=\; \frac{1 + 2t + 2t^2 + t^3}{(1 - t)^2} \;=\; \frac{H_{H_3}(t)}{(1 - t)^2},
 $$
 
-pairing the three-strand Hecke Poincaré polynomial $H_{H_3}(t)$ in the numerator with the two-letter quadratic Koszul Euler factor $(1 - t)^2$ in the denominator ($h^0(\mathcal{O}_{\Sigma_4}(k)) = 6k - 3$ for all $k \ge 2$, degree $6$, arithmetic genus $4$ — the unique minimal-positive-genus curve in the symmetric complete-intersection family $\{e_1 = \dots = e_m = 0\} \subset \mathbb{P}^{m+1}$).
+pairing the three-strand Hecke Poincaré polynomial $H_{H_3}(t)$ in the numerator with the two-letter quadratic Koszul Euler factor $(1 - t)^2$ in the denominator ($h^0(\mathcal{O}_{\Sigma_4}(k)) = 6k - 3$ for all $k \ge 2$, degree $6$, arithmetic genus $4$, the unique minimal-positive-genus curve in the symmetric complete-intersection family $\{e_1 = \dots = e_m = 0\} \subset \mathbb{P}^{m+1}$).

@@ -24,7 +24,7 @@ export default remark({
   uses: [
     "conj:canonical-closure-torus-chain",
     "prop:canonical-closure-nucleon-chain",
-    "thm:markov-trace-factorization",
+    "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
     "rem:ks-multiplicativity-via-markov",
     "meqou-foundations:prop:connected-sum-multiplicativity",
   ],

@@ -15,7 +15,7 @@
   "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-knot-particle-dictionary",
-    "papers/meqou-standard-model/blocks/thm-closed-braid-alexander"
+    "papers/meqou-foundations/blocks/thm-closed-labelled-braid-alexander"
   ],
   "tags": [
     "generation",

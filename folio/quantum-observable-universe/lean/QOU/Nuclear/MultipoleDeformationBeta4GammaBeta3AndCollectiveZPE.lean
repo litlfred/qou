@@ -12,6 +12,14 @@ import Mathlib.Tactic.Positivity
 # Pure Stage-T2 Multi-Multipole Nuclear Deformation (`β_2, β_4, β_3, γ`)
 and Collective Rotational–Vibrational Zero-Point Energy Identities
 
+**Status (owner card 2027-01-01, "Do both").** Not derived from QOU; comparison only.
+The probe this file backs builds its shell table with a Strutinsky smoothing of order 4 and
+width 6/5 ħω₀, which QOU does not derive. Under the owner ruling of 2026-12-15 ("No standard
+fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless
+QOU itself drives it") no derivation may cite this module, its probe, its witness or its
+audit page. The theorems below are true algebra; any "zero fit" reading of the numbers they
+are attached to is withdrawn.
+
 Pure Stage-`T2` `[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]` / `ℕ` formalization
 (zero `ℝ`/`ℂ`/`ℚ` imports, zero division-ring typeclasses, zero `Matrix`,
 zero `Classical` imports, zero `noncomputable`, standard kernel foundations only) backing

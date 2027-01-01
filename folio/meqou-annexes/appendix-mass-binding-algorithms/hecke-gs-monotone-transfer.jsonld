@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form",
-    "papers/meqou-standard-model/blocks/prop-wedderburn-trace-identity",
+    "papers/meqou-foundations/blocks/prop-hecke-wedderburn-trace-normalisation",
     "papers/meqou-standard-model/blocks/prop-block-multiplicativity-v-free"
   ],
   "cites": [

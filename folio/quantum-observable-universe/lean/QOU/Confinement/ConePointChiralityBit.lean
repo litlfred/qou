@@ -181,43 +181,33 @@ end Cone
 
 /-! ### Field forms (each specialises the ring statement above) -/
 
-section FieldForms
+section RingCorollaries
 
 open QOU.Tetraplectic
 
 variable {R : Type*} [CommRing R]
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [Nontrivial A] {q : K} {s : A}
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A] [Nontrivial A] {q : K} {s : A}
 
-private theorem isUnit_add_inv (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
-  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
+local notation "ri" => Ring.inverse
 
-private theorem isUnit_sub_inv (hq : q ≠ 0) (hq1 : q ^ 2 ≠ 1) : IsUnit (q - Ring.inverse q) := by
-  rw [Ring.inverse_eq_inv']
-  refine Ne.isUnit fun hc => hq1 ?_
-  have : q = q⁻¹ := sub_eq_zero.mp hc
-  calc q ^ 2 = q * q := sq q
-    _ = q * q⁻¹ := by rw [← this]
-    _ = 1 := mul_inv_cancel₀ hq
+/-- The two one-sided flips differ when `q`, `q + q⁻¹`, and `q - q⁻¹` are units. -/
+theorem oneSidedL_ne_oneSidedR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q s)
+    (hh : IsUnit (q - ri q)) : oneSidedL q s ≠ oneSidedR q s :=
+  oneSidedL_ne_oneSidedRR hq hq2 hs hh
 
-/-- The two one-sided flips differ unless `q² = 1`. -/
-theorem oneSidedL_ne_oneSidedR (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q s)
-    (hq1 : q ^ 2 ≠ 1) : oneSidedL q s ≠ oneSidedR q s :=
-  oneSidedL_ne_oneSidedRR hq.isUnit (isUnit_add_inv hq2) hs (isUnit_sub_inv hq hq1)
-
-theorem vertex_inj (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hq1 : q ^ 2 ≠ 1) {s : A}
+theorem vertex_inj (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hh : IsUnit (q - ri q)) {s : A}
     (hs : IsLetter q s) {b b' : Bool} (h : vertex q b s = vertex q b' s) : b = b' :=
-  vertex_injR hq.isUnit (isUnit_add_inv hq2) (isUnit_sub_inv hq hq1) hs h
+  vertex_injR hq hq2 hh hs h
 
 /-- **An equivariant type assignment is constant along gauge orbits.** `act` is any action
 of `G` on points, and `ρ g` any `K`-algebra endomorphism (the trivial one included). -/
 theorem type_invariant {G X : Type*} (act : G → X → X) (ρ : G → (A →ₐ[K] A))
-    (ℓ : X → A) (τ : X → Bool) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hq1 : q ^ 2 ≠ 1)
+    (ℓ : X → A) (τ : X → Bool) (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hh : IsUnit (q - ri q))
     (hℓ : ∀ x, IsLetter q (ℓ x)) (g : G) (x : X)
     (hcov : ℓ (act g x) = ρ g (ℓ x))
     (heq : vertex q (τ (act g x)) (ℓ (act g x)) = ρ g (vertex q (τ x) (ℓ x))) :
     τ (act g x) = τ x :=
-  type_invariantR act ρ ℓ τ hq.isUnit (isUnit_add_inv hq2) (isUnit_sub_inv hq hq1) hℓ g x
-    hcov heq
+  type_invariantR act ρ ℓ τ hq hq2 hh hℓ g x hcov heq
 
 /-- **The cone point cannot pick the L/R bit equivariantly.** For any letter field `ℓ` on
 the cone and any assignment `τ` that is equivariant under the unit-quaternion gauge (acting
@@ -225,15 +215,14 @@ on `u` by conjugation and on the algebra by any `K`-algebra maps `ρ g`), the ve
 at `u = i` equals the type at its antipode `−i`, which `chiralGammaU_neg` identifies as the
 photon swap `Γ ↦ −Γ`. -/
 theorem cone_point_cannot_pick_bit (ρ : BringCone R → (A →ₐ[K] A)) (ℓ : BringCone R → A)
-    (τ : BringCone R → Bool) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hq1 : q ^ 2 ≠ 1)
+    (τ : BringCone R → Bool) (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hh : IsUnit (q - ri q))
     (hℓ : ∀ x, IsLetter q (ℓ x))
     (hcov : ∀ g x, Quaternion.normSq g = 1 → ℓ (conjBy g x) = ρ g (ℓ x))
     (heq : ∀ g x, Quaternion.normSq g = 1 →
       vertex q (τ (conjBy g x)) (ℓ (conjBy g x)) = ρ g (vertex q (τ x) (ℓ x))) :
     τ (-unitI) = τ unitI :=
-  cone_point_cannot_pick_bitR ρ ℓ τ hq.isUnit (isUnit_add_inv hq2) (isUnit_sub_inv hq hq1) hℓ
-    hcov heq
+  cone_point_cannot_pick_bitR ρ ℓ τ hq hq2 hh hℓ hcov heq
 
-end FieldForms
+end RingCorollaries
 
 end QOU.QuarkState.ConePointBit

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-staircase-partition",
     "papers/meqou-standard-model/blocks/prop-markov-weight-vanishing-order",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights"
   ],
   "tags": [
     "staircase-partition",

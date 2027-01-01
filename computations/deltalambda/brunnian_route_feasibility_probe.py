@@ -122,7 +122,10 @@ def main() -> int:
         "admixture is the canonical color-weighted averaged crossing and cannot be removed "
         "without abandoning that convention."
     )
-    w8.save()
+    w8.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Evaluates atom_braid_word_3A at the default proton-pinned substrate q0.",
+    })
     return 0 if route_closed else 0  # both outcomes are valid findings
 
 

@@ -676,6 +676,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: domain-weight-vsepr-angles.md:14 still claims 'This reproduces the angles for CH_4, NH_3, H_2O, C_2H_4, CO_2 within 0.6^\\circ', whereas its own cited witness computations/molecular-angle-master-table.witness.json records C2H4 predicted_deg = 117.2322 vs observed 116.6 (miss_deg = +0.6322 deg > 0.6 deg; witness assertion is < 1.0 deg; also .md:7-12 prints redundant '\\text{deg}^\\circ')."
+      },
+      {
+        "field_hash": {
+          "md": "3e986f2cf172",
+          "ts": "56e07d87c777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r1",
+          "version": "v1"
+        },
+        "reviewed_tree": "535de6fd841cff34e3e16c7200ab485210113fc2",
+        "evidence": "Remediated domain-weight-vsepr-angles.md:7-14: updated 0.6 deg -> 0.7 deg (max absolute residual +0.63 deg on C2H4, within 1.0 deg per computations/molecular-angle-master-table.witness.json) and removed redundant \\text{deg}^\\circ in table rows."
       }
     ],
     "trap-nonspeakable": [

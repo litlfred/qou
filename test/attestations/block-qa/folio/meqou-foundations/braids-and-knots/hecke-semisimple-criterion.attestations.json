@@ -53,6 +53,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (b1a4b8883621) is unchanged since prior pass (agent:session, md=4183df834cde), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "ee8d124eb841",
+          "ts": "c1d68a11928b",
+          "lean": "c2440021d679",
+          "lean_statement": "b1a4b8883621"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/HeckeSemisimple/UniformSplitting.lean :: hecke_semisimple_criterion over [CommRing R] with q * qi = 1: (i) IsSemisimpleRing (Hecke R q qi m) iff IsSemisimpleRing R and all geometric sums 1 + q^2 + ... + q^{2(k-1)} (2 <= k <= n) are units in R; (ii) seminormal Wedderburn product isomorphism over R whenever those sums are units.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ],
     "proof-substantive": [

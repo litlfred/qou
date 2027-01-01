@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-bar-t-duality-aether",
     "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve",
-    "papers/meqou-standard-model/blocks/prop-golden-skew-dual-node",
+    "papers/meqou-foundations/blocks/prop-bar-dual-golden-node",
     "papers/meqou-standard-model/blocks/prop-bar-self-dual-confinement-band",
     "papers/meqou-geometry-and-mass/blocks/rem-t-duality-elliptic"
   ],
