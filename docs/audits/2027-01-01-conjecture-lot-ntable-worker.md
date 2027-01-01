@@ -54,7 +54,8 @@ The block says itself that "resonant" is not defined and that its two
 structural claims are heuristics. What is left is a definition,
 k_res = ⌊n/2⌋ + wrap, and three evaluated cases.
 
-One defect in the Lean, found by reading (not compiled): the class
+One defect in the Lean, now proved in the block's own file
+(`AveragingResonanceRule.wrap_nine`, `kRes_nine_ne_four`; compiled standalone): the class
 `AveragingResonanceRule` indexes the wrap indicator by n alone and requires
 `kRes 9 = 5`. The text says the proton and tritium both have n = 9 with wrap
 1 and 0. Every instance of the class therefore has wrap 9 = 1, and the
@@ -113,15 +114,30 @@ Clause 3 has two halves.
 *Convergence.* As written the space K_q and the maps ι_n are free, so a
 one-point space satisfies it. With the natural choice it is a corollary of a
 result the paper already proves. Take K the non-increasing sequences in
-[0,1] with the product topology and ι_n(λ) = (λ_i / n). For 0 < q < 1,
-`thm:q-plancherel-row-law` gives, for every N,
+[0,1] with the product topology and ι_n(λ) = (λ_i / n). For real q with
+0 < q < 1, `thm:q-plancherel-row-law` gives, for every N,
 E Σ_{i ≤ N} (λ_i/n − (1−q)q^{i−1})² ≤ 4q / ((1−q²) n).
-The right side does not depend on N and tends to 0, so every coordinate
-converges in probability to a constant, and the pushforwards converge weakly
-to the point mass at α(q) = ((1−q)q^{i−1})_i. For q > 1 the same holds for
-the columns with q⁻¹. This argument was written here and has not been
-reviewed by a second reader, and weak convergence is not formalised in Lean;
-the inequality it rests on is (`mean_sq_rows_le`).
+The right side does not depend on N, so letting N → ∞ gives
+E ‖ι_n(λ) − α(q)‖² ≤ 4q / ((1−q²) n) in the ℓ² norm, with
+α(q) = ((1−q)q^{i−1})_i. Hence ι_n(λ) → α(q) in mean square in ℓ², every
+coordinate converges in probability, and the pushforwards converge weakly to
+the point mass at α(q) (K is closed in [0,1]^ℕ, so compact and metrizable).
+The rate is the ℓ² bound; the product topology carries none.
+
+For q > 1 the statement is about the column map ι′_n(λ) = (λ′_j / n): its
+pushforwards converge to the point mass at α(1/q). Under the row map the
+limit for q > 1 is the point mass at 0. A corollary must therefore name the
+map for each range of q, or use Thoma coordinates: (α(q); 0) for q < 1 and
+(0; α(1/q)) for q > 1. The case q = 1 is excluded (the bound is infinite
+there); it is clause 1.
+
+Review: an independent agent rederived the bound, checked it by exact
+rational computation for q = 0.1, 0.5, 0.9 and n ≤ 24, and passed the
+argument; the three corrections it asked for (the column map for q > 1, the
+ℓ² form of the rate, the excluded q = 1) are in the text above. Weak
+convergence is not formalised in Lean; the inequality it rests on is
+(`mean_sq_rows_le`). That a one-point space satisfies the clause as written
+is proved in `QOU/Foundations/OnePointLimitSpace.lean`.
 
 *Identification.* "μ_∞ is identified with a measure on π_GNS(H_∞(q))" is not
 a defined statement. The defined statement nearest to it is that α(q) is the

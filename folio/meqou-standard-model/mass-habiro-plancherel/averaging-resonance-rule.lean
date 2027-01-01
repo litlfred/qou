@@ -114,4 +114,18 @@ instance : AveragingResonanceRule where
     unfold QOU.BraidKnot.AveragingResonanceRule.kRes
     decide
 
+/-- **The class cannot hold the tritium recipe.** Every instance has
+    `wrap 9 = 1`, because the class indexes the wrap indicator by `n` alone and
+    fixes `kRes 9 = 5`. The tritium recipe has the same `n = 9` with no wrap and
+    rung `4`, so no instance represents it. The two-argument `kRes` above does:
+    `kRes 9 1 = 5` and `kRes 9 0 = 4`. -/
+theorem AveragingResonanceRule.wrap_nine (I : AveragingResonanceRule) : I.wrap 9 = 1 := by
+  have h := I.rung_selection 9
+  rw [I.proton_recipe] at h
+  omega
+
+theorem AveragingResonanceRule.kRes_nine_ne_four (I : AveragingResonanceRule) :
+    I.kRes 9 ≠ 4 := by
+  rw [I.proton_recipe]; decide
+
 end QOU.BraidKnot.AveragingResonanceRule
