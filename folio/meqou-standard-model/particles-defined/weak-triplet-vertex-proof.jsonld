@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof that the weak triplet has one vertex with a strand",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex",
-    "papers/meqou-foundations/blocks/prop-adjoint-triplet-two-strand-vertex"
+    "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex"
   ],
   "text": "weak-triplet-vertex-proof.md",
   "provenance": "authored"
