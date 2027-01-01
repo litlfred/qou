@@ -154,6 +154,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:claude-opus-5-6 at None (md 0ba35f76cab8) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "e722bed9c253",
+          "ts": "4eeb99aee5e4",
+          "lean": "882d60d7891a",
+          "lean_statement": "1ef4e7311d7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/StandardModel/HeckeRelationsFromBraiding.lean :: hecke_relations_from_braiding over [CommRing k]: quadratic extension QuadExt delta with bar involution q <-> q^{-1} = delta - q and induced H_3(k_q, q) relations in End(V^{tensor 3}).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

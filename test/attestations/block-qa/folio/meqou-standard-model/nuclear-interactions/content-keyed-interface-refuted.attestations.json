@@ -270,6 +270,23 @@
         },
         "reviewed_tree": "8b318cbac4f8d228d46d6ffd9855a3c9fb9a2c72",
         "evidence": "Statement now over an ordered commutative ring with sign premise B(3S1) > 0 >= B(1S0), exactly the Lean hypotheses in InterfaceScalar.lean; measured values moved to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "86821f780153",
+          "ts": "b9fe8bef64fe",
+          "lean": "a56bb90d36dd",
+          "lean_statement": "7afd50a5f42e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/Nuclear/InterfaceScalar.lean :: content_keyed_interface_refuted over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]: equal species content on pn_triplet and pn_singlet refutes any content-only scalar B separating 0 < B(pn_triplet) from B(pn_singlet) <= 0.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

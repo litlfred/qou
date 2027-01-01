@@ -183,7 +183,7 @@ def _main() -> None:
     product_ok = sp.simplify(inv_alpha_s * inv_alpha_w - inv_alpha_em) == 0
 
     # archimedean reference values at q_0 (no comparison to experiment)
-    q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q0 = mp.mpf(Q0)
     f = sp.lambdify(q, (inv_alpha_s, inv_alpha_w, inv_alpha_em), "mpmath")
     v_s, v_w, v_em = f(q0)
 

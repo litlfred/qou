@@ -133,8 +133,7 @@ $\sigma_w$ representing $\varrho$.  This has two consequences:*
   ([knot-factor Frobenius pairing](#conj:knot-factor-frobenius-pairing))
   are separate structural terms beyond $\tau(C_{\dim_q})$.*
 
-*The unified mass formula
-([unified knot mass](#conj:knot-mass-formula-unified)) therefore has
+*The terms of the [six-term mass expression](#def:six-term-mass-expression) therefore fall into
 three tiers:*
 
 1. *Vortex-specific: descended $|\mathrm{tr}_M(\sigma_w)|$ and :refterm[brane]{#meqou-annexes:brane}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T12:15:30.690314+00:00",
-  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T23:57:13.145964+00:00",
+  "commitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "assertions": [
     {
       "name": "dim_h3_equals_sum_of_squared_block_dims",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 243,
+  "durationMs": 18,
   "computation": "three-parameters-wedderburn-probe",
   "scriptFile": "three_parameters_wedderburn_probe.py",
-  "scriptHash": "09f58790fecb",
-  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
+  "scriptHash": "86d933b53efa",
+  "scriptCommitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,12 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

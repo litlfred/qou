@@ -135,14 +135,14 @@ theorem smul_one_diag (c : ℂ) :
     Matches `tr σ₀ = 0`.
 
     The `½` needs `2` invertible, so per §7c this is stated over a generic
-    characteristic-zero field `[Field R] [CharZero R]` (the natural setting
-    for `σ(ρ) ∈ 𝔰𝔲(2)`); `_orbit` specialises it to `ℂ`. -/
-theorem fai_projector_sigma_trace {R : Type*} [Field R] [CharZero R]
+    commutative ring with `2` invertible (`[CommRing R] [Invertible (2 : R)]`);
+    `_orbit` specialises it to `ℂ`. -/
+theorem fai_projector_sigma_trace {R : Type*} [CommRing R] [Invertible (2 : R)]
     (ρ : Matrix (Fin 2) (Fin 2) R) (htr : ρ.trace = 1) :
-    (ρ - (2 : R)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) R)).trace = 0 := by
+    (ρ - (⅟2 : R) • (1 : Matrix (Fin 2) (Fin 2) R)).trace = 0 := by
   rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_one, htr]
   simp only [Fintype.card_fin, Nat.cast_ofNat, smul_eq_mul]
-  norm_num
+  linear_combination -invOf_mul_self (2 : R)
 
 /-- **Orbit invariant — determinant of the traceless component.**  For a
     rank-1 projector `ρ` on `ℂ²`, `det σ(ρ) = −¼`, matching `det σ₀ = −¼`.
@@ -154,11 +154,11 @@ theorem fai_projector_sigma_trace {R : Type*} [Field R] [CharZero R]
     `σ`-image of `ℙ(V)` is a *single* `U(2)`-adjoint orbit — the
     conjugacy step below.
 
-    Stated over a generic characteristic-zero field per §7c (the `½`, `¼`
-    need `2` invertible); `_orbit` specialises it to `ℂ`. -/
-theorem fai_projector_sigma_det {R : Type*} [Field R] [CharZero R]
+    Stated over a generic commutative ring with `2` invertible per §7c;
+    `_orbit` specialises it to `ℂ`. -/
+theorem fai_projector_sigma_det {R : Type*} [CommRing R] [Invertible (2 : R)]
     (ρ : Matrix (Fin 2) (Fin 2) R) (hidem : ρ * ρ = ρ) (htr : ρ.trace = 1) :
-    (ρ - (2 : R)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) R)).det = -(4 : R)⁻¹ := by
+    (ρ - (⅟2 : R) • (1 : Matrix (Fin 2) (Fin 2) R)).det = -(⅟2 : R) ^ 2 := by
   have hdet0 : ρ.det = 0 := fai_projector_det_eq_zero ρ hidem htr
   have htr' : ρ 0 0 + ρ 1 1 = 1 := by
     simpa [Matrix.trace, Matrix.diag, Fin.sum_univ_two] using htr
@@ -166,9 +166,9 @@ theorem fai_projector_sigma_det {R : Type*} [Field R] [CharZero R]
     rw [Matrix.det_fin_two] at hdet0; exact hdet0
   rw [Matrix.det_fin_two]
   simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply,
-    smul_eq_mul]
-  norm_num
-  linear_combination hdet' - (2 : R)⁻¹ * htr'
+    smul_eq_mul, ↓reduceIte, mul_one, mul_zero, sub_zero,
+    show (0 : Fin 2) ≠ 1 by decide, show (1 : Fin 2) ≠ 0 by decide]
+  linear_combination hdet' - (⅟2 : R) * htr' + (⅟2 : R) * mul_invOf_self (2 : R)
 
 /-- **Lemma** ([`lem:fai-projector-coadjoint-orbit`], coadjoint-orbit
     half) — **proved sorry-free**.
@@ -200,10 +200,13 @@ theorem fai_projector_coadjoint_orbit_orbit
       ρ - (2 : ℂ)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ)
         = u * sigmaBasePoint * star u := by
   -- The two coadjoint-orbit invariants (proved above).
-  have htr0 : (ρ - (2 : ℂ)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).trace = 0 :=
-    fai_projector_sigma_trace ρ htr
-  have hdet : (ρ - (2 : ℂ)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = -(4 : ℂ)⁻¹ :=
-    fai_projector_sigma_det ρ hidem htr
+  let _ : Invertible (2 : ℂ) := invertibleOfNonzero two_ne_zero
+  have htr0 : (ρ - (2 : ℂ)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).trace = 0 := by
+    simpa only [invOf_eq_inv] using fai_projector_sigma_trace ρ htr
+  have hdet : (ρ - (2 : ℂ)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = -(4 : ℂ)⁻¹ := by
+    have h := fai_projector_sigma_det ρ hidem htr
+    simp only [invOf_eq_inv] at h
+    rw [h]; norm_num
   -- Spectral decomposition of the Hermitian `ρ`.
   have hH : ρ.IsHermitian := hherm
   have hspec := hH.spectral_theorem
@@ -302,7 +305,10 @@ theorem fai_projector_involution_and_orbit :
   have e2 : (2 : ℂ) • sigmaBasePoint = Matrix.diagonal ![1, -1] := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [sigmaBasePoint]
   refine ⟨?_, u, hu, ?_⟩
-  · rw [e, Matrix.trace_smul, fai_projector_sigma_trace ρ htr, smul_zero]
+  · let _ : Invertible (2 : ℂ) := invertibleOfNonzero two_ne_zero
+    have htr0 := fai_projector_sigma_trace ρ htr
+    simp only [invOf_eq_inv] at htr0
+    rw [e, Matrix.trace_smul, htr0, smul_zero]
   · rw [e, h, ← e2, Matrix.mul_smul, Matrix.smul_mul]
 
 end QOU.Core

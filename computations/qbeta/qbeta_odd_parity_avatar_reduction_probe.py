@@ -91,6 +91,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 from collections.abc import Callable
+from decimal import Decimal
 
 # Path bootstrap: the single sys.path.insert above (line 89) exists ONLY to
 # put the computations cluster root on the path so `_path_bridge` can be
@@ -104,10 +105,15 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 from q_parameter import q_at, q_muon_at  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import q0_comparison  # noqa: E402
 
 from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
 
-TOL_PPM = 1.0  # 1 ppm both-anchor closure threshold
+TOL_PPM = mpf("1.0")  # 1 ppm both-anchor closure threshold
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 
 def taylor_c2_c3(F: Callable[[mpf], mpf], step: mpf = mpf("1e-7")) -> tuple[mpf, mpf]:
@@ -199,8 +205,8 @@ def main() -> int:
         return cos(SQRT2 * u) * (1 + _g * u ** 3)
 
     c2_ext, c3_ext = taylor_c2_c3(F)
-    print(f"    with g = {float(g_probe):.6f}:  c_2 = {float(c2_ext):.8f} (target -1),  "
-          f"c_3 = {float(c3_ext):.8f} (= g)")
+    print(f"    with g = {_d(g_probe):.6f}:  c_2 = {_d(c2_ext):.8f} (target -1),  "
+          f"c_3 = {_d(c3_ext):.8f} (= g)")
     reduction_ok = (fabs(c2_ext + 1) < mpf("1e-6") and
                     fabs(c3_ext - g_probe) < mpf("1e-6"))
     print(f"    reduction c_2=-1 (indep of g) AND c_3=g: "
@@ -222,7 +228,7 @@ def main() -> int:
         mm = fabs(vm - c3_m) / fabs(c3_m) * mpf("1e6")
         closure = bool(pm < TOL_PPM and mm < TOL_PPM)
         print(f"  {name:<26}{('yes' if bar_odd else 'no'):>9}"
-              f"{float(vp):>14.6f}{float(pm):>13.1f}{float(mm):>13.1f}"
+              f"{_d(vp):>14.6f}{_d(pm):>13.1f}{_d(mm):>13.1f}"
               f"{'  CLOSURE' if closure else ''}")
         rows.append({
             "candidate": name, "bar_odd": bar_odd,
@@ -309,7 +315,11 @@ def main() -> int:
         computed=1 if fabs(c3_p - c3_m) > mpf("1e-3") else 0,
         expected=1,
     )
-    wb.save()
+    wb.save(q0_comparison(
+        muon=mp.nstr(qm, 50, strip_zeros=False),
+        proton=mp.nstr(qp, 50, strip_zeros=False),
+        reason="compares bar-antisymmetric g(q) candidates against c_3 target at BOTH proton and muon anchors",
+    ))
     print()
     print("  Witness: qbeta-odd-parity-avatar-reduction-probe.witness.json")
     return 0

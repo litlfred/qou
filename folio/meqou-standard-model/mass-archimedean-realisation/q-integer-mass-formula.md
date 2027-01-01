@@ -1,4 +1,4 @@
-*The phenomenological Bethe-Weizsäcker liquid-drop coefficients emerge strictly as products of quantum integers $[n]_q$ evaluated at $q_0$.*
+*In this conjectural ansatz, the Bethe--Weizsäcker liquid-drop coefficients are parametrised by quantum integers $[n]_q$ and $h = q - q^{-1}$ evaluated at $q_0$.*
 
 *The five standard coefficients, plus two Hecke-derived extensions, take the form:*
 - *Volume: $2[2]_q[7]_q \cdot m_e \approx 15.67$ MeV.*
@@ -7,4 +7,4 @@
 - *Asymmetry: $3[2]_q[7]_q \cdot m_e \approx 23.51$ MeV.*
 - *Pairing: $[3]_q[7]_q \cdot m_e \approx 11.86$ MeV.*
 
-The parameters formerly fit to data are algebraic $q$-rationals. The volume, surface, and Coulomb terms derive from the per-nucleon Wedderburn channel product. The pairing term reflects the Chebyshev sign alternation of iterated Hecke generators, not Pauli exclusion. Binding energies are predicted without empirical inputs.
+In this parametrisation, the five liquid-drop coefficients are written as algebraic $q$-rationals scaled by $m_e$, with the volume, surface, and Coulomb terms linked to Wedderburn channel weights and the pairing term to Chebyshev sign alternation. Once $q_0$ and $m_e$ are fixed by calibration, these formulas introduce no per-term fitted parameters, though deriving the five coefficient expressions from Hecke representation theory remains open.

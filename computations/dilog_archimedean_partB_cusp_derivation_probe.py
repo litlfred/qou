@@ -89,10 +89,10 @@ def main() -> int:
     print("=" * 78)
 
     # ---- D1: classical dilog inversion constant = −ζ(2) ----
-    zs = [mp.mpf("2.0"), mp.mpf("-0.5"), mp.mpc(1.3, 0.4), mp.mpf("5.0"), mp.mpc(-2, 1)]
+    zs = [mp.mpf("2.0"), mp.mpf("-0.5"), mp.mpc("1.3", "0.4"), mp.mpf("5.0"), mp.mpc(-2, 1)]
     worst = max(abs(inversion_residual(z) + ZETA2) for z in zs)
     print(f"\n[D1] classical: Li₂(z)+Li₂(1/z)+½log²(−z) = −ζ(2)={mp.nstr(-ZETA2,12)} "
-          f"(all z∉(0,1)):  max|Δ| = {float(worst):.1e}")
+          f"(all z∉(0,1)):  max|Δ| = {mp.nstr(worst, 2)}")
     wb.add_assertion("dilog_inversion_constant_is_minus_zeta2", computed=mp.nstr(worst, 30),
                      expected="0", tolerance="1e-30",
                      source="Li₂(z)+Li₂(1/z)+½log²(−z) = −π²/6 (dilog inversion formula) "
@@ -106,7 +106,7 @@ def main() -> int:
     for b in ("0.3", "0.1", "0.03", "0.01", "0.003"):
         v = faddeev_inversion_semiclassical(b)
         d = abs(v + ZETA2)
-        print(f"     b={b:>6}: 2πib²·iπ(b²+b⁻²)/12 = {mp.nstr(v,12)}   |Δ vs −ζ(2)| = {float(d):.1e}")
+        print(f"     b={b:>6}: 2πib²·iπ(b²+b⁻²)/12 = {mp.nstr(v,12)}   |Δ vs −ζ(2)| = {mp.nstr(d, 2)}")
         if prev is not None and d >= prev:
             conv = False
         prev = d
@@ -126,7 +126,7 @@ def main() -> int:
     Vol41 = 2 * mp.im(mp.polylog(2, z0))
     eb = max(abs(mp.re(G)), abs(mp.im(G) - Vol41))
     print(f"\n[D3] the SAME ζ(2): 2·R(e^{{iπ/3}}) − π²/6 = i·Vol(4₁)  "
-          f"(|Δ|={float(eb):.1e}, Vol={mp.nstr(Vol41,10)}) — the algebraic↔geometric "
+          f"(|Δ|={mp.nstr(eb, 2)}, Vol={mp.nstr(Vol41,10)}) — the algebraic↔geometric "
           f"pairing constant.")
     wb.add_assertion("same_zeta2_is_extended_bloch_pairing", computed=mp.nstr(eb, 30),
                      expected="0", tolerance="1e-30",
@@ -170,7 +170,10 @@ def main() -> int:
     wb.add_data("open_residue", "sign-assembled Lean formalization (modular-completion) "
                 "+ x→1⁻ edge; block stays kind:conjecture")
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure dilogarithm / Faddeev Phi_b inversion identity at b->0, independent of substrate q0",
+    })
     print(f"\n witness → {out.name}")
     return 0
 

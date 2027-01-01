@@ -11,10 +11,10 @@ $$
 8\Delta\, \partial\eta \equiv g_2 N_2\, \omega + 2 N_1\, \eta.
 $$
 
-So, over $R[\Delta^{-1}, \tfrac12]$, the connection in the basis $(\omega, \eta)$ is
+So, over $R[\Delta^{-1}, \tfrac12]$, the connection on the generating pair $(\omega, \eta)$ is
 
 $$
 \nabla = \frac{1}{4\Delta} \begin{pmatrix} -N_1 & -6N_2 \\ \tfrac12 g_2 N_2 & N_1 \end{pmatrix},
 $$
 
-and its trace is zero. The statement is proved in a form with no denominators: the connection matrix is scaled by $8\Delta$, and the trace of the resulting endomorphism of $R^2$ vanishes.
+and its trace is zero. The statement is proved in a form with no denominators: the connection operator is scaled by $8\Delta$, and the trace of the resulting endomorphism of $R^2$ vanishes.
