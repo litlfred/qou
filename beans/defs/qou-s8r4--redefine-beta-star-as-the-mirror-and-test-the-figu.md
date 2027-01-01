@@ -2,7 +2,7 @@
 # qou-s8r4
 $schema: bean/1.0.0
 title: 'Redefine β* in def:frobenius-self-pairing-chirality as the mirror and test a(4_1) = 1 − h²'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -36,3 +36,8 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
 
 _2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: algebraic route and horn split" (b9cj drain, knot/volume/q-series lane; Carl 2027-01-01 "drain open conjectures milestons"). Settling under the owner relabelling rule of 2027-01-01 (#22398).
+
+## 2027-01-01T21:00:00Z — settle verdict (thread "5₂ Kashaev: algebraic route and horn split", b9cj knot/q-series lane; main 0745b2f493e)
+**Refuted: with β* the mirror, a(4₁) = 1 − h² holds for no natural trace parameter.** Computed in H₃ with T² = hT + 1 (h = q − q⁻¹), Ocneanu trace τ(1) = 1, τ(xT₂y) = zτ(xy), β = (σ₁σ₂⁻¹)², β* = (σ₁⁻¹σ₂)² (letters inverted, order kept). Result (exact, sympy; script /tmp/fl/s8r4.py, copy in /mnt/project-files/volume-conjecture-drain-2027-01-01/):
+  a_mirror(4₁) = ((q⁴−q²+1)z + q³ − q)·(−q⁶ + q⁵z + q⁴ − q³z − q² + qz + 1)/q⁵.
+Setting it equal to 1 − h² = 4 − [3]_q gives a quadratic in z with discriminant (q⁶−2q⁴+2q²+1)(q⁶+2q⁴−2q²+1), a product of two distinct irreducible factors. So it is not a square in ℚ(q^{1/n}) for any n, and no trace parameter z in any such field gives 1 − h². Rescaling the Hecke normalisation only rescales z, so the conclusion holds for every normalisation. **Consequence:** the mirror redefinition does not rescue the old figure-eight value. `conj:chirality-from-frobenius-self-pairing` is already gone from main, and nothing cites the value. One point remains for Carl (definition change needs his tap): `def:frobenius-self-pairing-chirality` with the antipode gives a_K ≡ 1 on braid words, so the definition is vacuous as written. Recommend either a remark saying so, or a new definition (e.g. the mirror version above) with no claimed value.
