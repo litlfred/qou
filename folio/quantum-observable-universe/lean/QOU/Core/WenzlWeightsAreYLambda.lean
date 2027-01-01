@@ -157,7 +157,13 @@ theorem nonneg (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1)
     (hpos3 : ∀ μ : YoungDiagram, 3 ≤ μ.colLen 0 → 0 ≤ ocneanuWeight q (zD q) μ)
     (μ : YoungDiagram) : 0 ≤ ocneanuWeight q (zD q) μ := by
   by_cases h2 : μ.rowLen 2 = 0
-  · exact (ocneanuWeight_conventionD_pos_of_two_rows q hq hq1 μ h2).le
+  · have hpos := ocneanuWeight_conventionD_pos_of_two_rows q hq hq1 μ h2
+      (by positivity : (q ^ 2 + 1 : ℝ) ≠ 0).isUnit
+      (fun c hc => (sub_ne_zero.mpr (by
+        rcases lt_or_gt_of_ne hq1 with hlt1 | hgt1
+        · exact ne_of_lt (pow_lt_one₀ hq.le hlt1 (by have := hookLength_pos hc; omega))
+        · exact ne_of_gt (one_lt_pow₀ hgt1 (by have := hookLength_pos hc; omega)))).isUnit)
+    simpa only [zD, Ring.inverse_eq_inv', ← div_eq_mul_inv] using hpos.le
   · refine hpos3 μ ?_
     have : 0 < μ.rowLen 2 := Nat.pos_of_ne_zero h2
     have := (rowLen_pos_iff μ 2).mp this
@@ -268,7 +274,11 @@ theorem ocneanuWeight_twoRow_eq_yw (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (m k :
     intro i hi hc
     rw [← pow_mul] at hc
     exact hq1 ((pow_eq_one_iff_of_nonneg hq.le (by omega)).mp hc)
-  rw [QOU.SchurWeyl.ocneanuWeight_conventionD_eq_schurPrincipal q hq0 hq21, QOU.SchurWeyl.schurPrincipal_twoRow (q ^ 2) hgen h,
+  have hbr := QOU.SchurWeyl.ocneanuWeight_conventionD_eq_schurPrincipal q hq0.isUnit hq21.isUnit
+    (QOU.SchurWeyl.twoRow m k h)
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
+  rw [hbr, QOU.SchurWeyl.schurPrincipal_twoRow (q ^ 2)
+    (fun i hi => (sub_ne_zero.mpr (hgen i hi).symm).isUnit) h,
     QOU.SchurWeyl.card_twoRow h]
   obtain ⟨d, rfl⟩ : ∃ d, m = k + d := ⟨m - k, by omega⟩
   have hd' : k + d - k = d := by omega

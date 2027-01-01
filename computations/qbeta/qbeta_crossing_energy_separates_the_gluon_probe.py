@@ -249,7 +249,7 @@ def main() -> int:
         rows[name] = {"k": len(g), "feasible": feas, "E_cross": e, "Q_beta": q}
         print(f"   {name:<26s} {len(g):<4d} {'Y' if feas else 'n':<10s} "
               f"{mp.nstr(e, 14):<17s} {mp.nstr(q, 10):<14s} "
-              f"{float((q - qb) / qb * 100):+.3f} %")
+              f"{mp.nstr((q - qb) / qb * 100, 5)} %")
 
     feasible = {n: r for n, r in rows.items() if r["feasible"]}
     by_count = sorted(feasible, key=lambda n: feasible[n]["k"])

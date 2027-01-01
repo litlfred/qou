@@ -191,7 +191,7 @@ def ve (a : Fin (n + 1)) : Fin (n + 1) → A := Pi.single a 1
 def vf (b : Fin (n + 1)) : Module.Dual A (Fin (n + 1) → A) := LinearMap.proj b
 
 /-- `κ_i(b)`: the scalar by which `K_i` acts on `e_b`. -/
-def kap (q : Aˣ) (i : Fin n) (b : Fin (n + 1)) : Aˣ := q ^ vwt b i
+def vecKap (q : Aˣ) (i : Fin n) (b : Fin (n + 1)) : Aˣ := q ^ vwt b i
 
 lemma vf_apply (b : Fin (n + 1)) (φ : Fin (n + 1) → A) : vf b φ = φ b := rfl
 
@@ -214,7 +214,7 @@ lemma vwtP_ve (μ : Fin n → ℤ) (a : Fin (n + 1)) :
     · rfl
 
 lemma vec_Kz (q : Aˣ) (i : Fin n) (z : ℤ) (φ : Fin (n + 1) → A) (a : Fin (n + 1)) :
-    (vec n q).Kz i z φ a = ((kap q i a ^ z : Aˣ) : A) * φ a := by
+    (vec n q).Kz i z φ a = ((vecKap q i a ^ z : Aˣ) : A) * φ a := by
   have h : ∀ μ ∈ (vec (A := A) n q).S,
       ((((q ^ 1) ^ (z * μ i) : Aˣ) : A) • (vec n q).P μ) φ a
         = if vwt a = μ then (((q ^ 1) ^ (z * μ i) : Aˣ) : A) * φ a else 0 := fun μ _ => by
@@ -223,10 +223,10 @@ lemma vec_Kz (q : Aˣ) (i : Fin n) (z : ℤ) (φ : Fin (n + 1) → A) (a : Fin (
     rw [vwtP_apply]; split_ifs <;> simp
   rw [Kz, LinearMap.sum_apply, Finset.sum_apply, Finset.sum_congr rfl h, Finset.sum_ite_eq,
     if_pos (show vwt a ∈ (vec (A := A) n q).S from Finset.mem_image_of_mem _ (Finset.mem_univ a)),
-    pow_one, kap, ← zpow_mul, mul_comm z]
+    pow_one, vecKap, ← zpow_mul, mul_comm z]
 
 lemma vecDual_Kz_vf (q : Aˣ) (i : Fin n) (z : ℤ) (b : Fin (n + 1)) :
-    (vecDual n q).Kz i z (vf b) = ((kap q i b ^ (-z) : Aˣ) : A) • vf b := by
+    (vecDual n q).Kz i z (vf b) = ((vecKap q i b ^ (-z) : Aˣ) : A) • vf b := by
   refine LinearMap.ext fun φ => ?_
   rw [vecDual, dual_Kz, vf_apply, vec_Kz]; rfl
 
@@ -237,7 +237,7 @@ lemma vecDual_E_vf (q : Aˣ) (i : Fin n) (b : Fin (n + 1)) :
   change -(shift A i.castSucc i.succ _ b) = _
   rw [shift_apply]
   split_ifs with h
-  · rw [vec_Kz, LinearMap.smul_apply, vf_apply, kap, vwt]; simp
+  · rw [vec_Kz, LinearMap.smul_apply, vf_apply, vecKap, vwt]; simp
   · simp
 
 lemma vecDual_F_vf (q : Aˣ) (i : Fin n) (b : Fin (n + 1)) :
@@ -248,13 +248,13 @@ lemma vecDual_F_vf (q : Aˣ) (i : Fin n) (b : Fin (n + 1)) :
   change -(_ * shift A i.succ i.castSucc φ b) = _
   rw [shift_apply]
   split_ifs with h
-  · subst h; rw [LinearMap.smul_apply, vf_apply, kap, vwt]; simp
+  · subst h; rw [LinearMap.smul_apply, vf_apply, vecKap, vwt]; simp
   · simp
 
 /-- `E_i (e_a ⊗ f_b)`. -/
 theorem tensor_E_basis (q : Aˣ) (i : Fin n) (a b : Fin (n + 1)) :
     (vecVecDual n q).E i (ve a ⊗ₜ vf b)
-      = (if a = i.succ then (((kap q i b)⁻¹ : Aˣ) : A) • ve i.castSucc ⊗ₜ[A] vf b else 0)
+      = (if a = i.succ then (((vecKap q i b)⁻¹ : Aˣ) : A) • ve i.castSucc ⊗ₜ[A] vf b else 0)
         - (if b = i.castSucc then (q : A) • ve a ⊗ₜ[A] vf i.succ else 0) := by
   rw [vecVecDual, tensor_E, vecDual_Kz_vf, vecDual_E_vf]
   change shift A i.castSucc i.succ (ve a) ⊗ₜ _ + _ = _
@@ -265,9 +265,9 @@ theorem tensor_E_basis (q : Aˣ) (i : Fin n) (a b : Fin (n + 1)) :
 theorem tensor_F_basis (q : Aˣ) (i : Fin n) (a b : Fin (n + 1)) :
     (vecVecDual n q).F i (ve a ⊗ₜ vf b)
       = (if a = i.castSucc then ve i.succ ⊗ₜ[A] vf b else 0)
-        - (if b = i.succ then ((((kap q i a)⁻¹ * q⁻¹ : Aˣ) : A)) • ve a ⊗ₜ[A] vf i.castSucc
+        - (if b = i.succ then ((((vecKap q i a)⁻¹ * q⁻¹ : Aˣ) : A)) • ve a ⊗ₜ[A] vf i.castSucc
             else 0) := by
-  have hK : (vec n q).Kz i (-1) (ve a) = (((kap q i a)⁻¹ : Aˣ) : A) • (ve a : Fin (n + 1) → A) := by
+  have hK : (vec n q).Kz i (-1) (ve a) = (((vecKap q i a)⁻¹ : Aˣ) : A) • (ve a : Fin (n + 1) → A) := by
     funext c
     rw [vec_Kz, zpow_neg_one, Pi.smul_apply, smul_eq_mul, ve, Pi.single_apply]
     by_cases h : c = a

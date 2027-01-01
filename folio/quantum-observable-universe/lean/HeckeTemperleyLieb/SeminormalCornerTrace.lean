@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.SeminormalBlockEquality
 import HeckeTemperleyLieb.SYTBranchingRule
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.SchurWeyl.SeminormalCornerTrace — the block trace as a sum over corners
 
@@ -98,32 +101,10 @@ theorem trace_heckeIncl_mul_lastGen_corner_of_isUnit {q : K} (qi : K) (hqi : q *
   refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun S _ => ?_
   have hcomp := compress_seminormalRepOf_heckeIncl qi hqi hq2 m hN c.1 c.2
     (card_eraseCorner_of_card c.1 c.2 hN) y
-  have hentry := congrArg (fun M => M S S) hcomp
-  simp only at hentry
+  have hentry := congrFun (congrFun hcomp S) S
   rw [show (branchEquiv (μ := μ) hμ ⟨c, S⟩) = insertMax c.1 c.2 S from rfl]
   rw [axialDist_insertMax_top hN c.1 c.2 S, ← hentry]
   rfl
-
-
-/-! ### Over a field: the statements at `qi = q⁻¹` -/
-
-section Field
-
-variable {K : Type*} [Field K]
-
-/-- Field form of `trace_heckeIncl_mul_lastGen_corner_of_isUnit` (at `qi = q⁻¹`). -/
-theorem trace_heckeIncl_mul_lastGen_corner {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    {m : ℕ} (hN : μ.cells.card = m + 2) (y : Hecke K q q⁻¹ m) :
-    ((seminormalRep q hq0 hq2 (m + 1) hN (heckeIncl K q q⁻¹ m y))
-        * genMat q (m + 1) (by omega) (by omega)).trace
-      = ∑ c : {c : ℕ × ℕ // IsCornerCell μ c},
-          ∑ S : StandardYoungTableau (eraseCorner μ c.1 c.2),
-            (seminormalRep q hq0 hq2 m (card_eraseCorner_of_card c.1 c.2 hN) y) S S
-              * seminormalParam q (axialDistance (cellOf S (m + 1)) c.1) :=
-  trace_heckeIncl_mul_lastGen_corner_of_isUnit q⁻¹ (mul_inv_cancel₀ hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) hN y
-
-end Field
 
 end SeminormalRep
 end QOU.SchurWeyl

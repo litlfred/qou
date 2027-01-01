@@ -4,7 +4,7 @@
   "quotations": [
     {
       "id": "q:cantor-1867",
-      "block": "folio/quantum-observable-universe/authors-note/authors-note-authoring.md",
+      "block": "folio/meqou-foundations/authors-note/authors-note-authoring.md",
       "lang": "la",
       "original": "In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
       "sha256": "ebf489b50e072664bfd307aed305b17f2ab13aa8189171f6099bb5d91d3377d9",
@@ -20,7 +20,7 @@
     },
     {
       "id": "q:pascal-1657",
-      "block": "folio/quantum-observable-universe/authors-note/authors-note-verification.md",
+      "block": "folio/meqou-foundations/authors-note/authors-note-verification.md",
       "lang": "fr",
       "original": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte.",
       "sha256": "765ad326fa6736891f58d9b3a869ddfadea792378ca04148f0e445cfbc8a44b8",

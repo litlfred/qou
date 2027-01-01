@@ -10,6 +10,9 @@ import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecificLimits.Normed
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The polylogarithm `Li_s(z) = ∑_{n ≥ 1} zⁿ / nˢ` — analytic core
 

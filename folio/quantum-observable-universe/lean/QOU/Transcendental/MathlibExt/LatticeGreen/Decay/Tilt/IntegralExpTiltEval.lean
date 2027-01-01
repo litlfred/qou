@@ -22,7 +22,7 @@ variable {ι : Type*} [Fintype ι]
 /-- **The tilt does not change the Fourier coefficients of `exp p`.** -/
 theorem integral_exp_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     (p : AddMonoidAlgebra ℂ (ι → ℤ)) :
-    HasSum (fun n : ℕ => (2 * π : ℂ) ^ Fintype.card ι * ((n.factorial : ℂ)⁻¹ • p ^ n) x)
+    HasSum (fun n : ℕ => (2 * π : ℂ) ^ Fintype.card ι * ((n.factorial : ℂ)⁻¹ • p ^ n).coeff x)
       (∫ θ in zone ι, Complex.exp (tiltEval l θ p) *
         Complex.exp (-((dot x l : ℝ) + (dot x θ : ℝ) * Complex.I))) := by
   obtain ⟨C, hC⟩ := isCompact_zone.exists_bound_of_continuousOn
@@ -48,6 +48,6 @@ theorem integral_exp_tiltEval [DecidableEq ι] (l : ι → ℝ) (x : ι → ℤ)
     refine HasSum.mul_right _ ?_
     simp only [map_smul, map_pow]
     simpa only [smul_eq_mul, div_eq_inv_mul, Complex.exp_eq_exp_ℂ] using
-      NormedSpace.expSeries_div_hasSum_exp ℂ (tiltEval l θ p)
+      NormedSpace.expSeries_div_hasSum_exp (tiltEval l θ p)
 
 end LatticeWalk.Decay

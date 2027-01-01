@@ -361,7 +361,7 @@ its pages, built by <code>pdoc</code> at publish; a package without pages is lis
 (<code>tool-defs/crates.json</code>). Every crate links to its API pages, built by
 <code>cargo doc</code> at publish, libraries and binaries alike, including the bindings the workspace builds for their own targets. {documented} of {len(crates)} crates have pages;
 a crate without pages is listed with the reason.</p>
-<p>Search across every documented crate from any crate's page.</p>
+<p>Search across every documented crate from any crate's page. Local build &amp; verification instructions: <a href="../../how-to-build/">How to build &amp; verify</a>.</p>
 <div class="fa-hub-table"><table>
 <thead><tr><th>Crate</th><th>Version</th><th>Description</th><th>Default features</th><th>Pages</th><th>Source</th></tr></thead>
 <tbody>

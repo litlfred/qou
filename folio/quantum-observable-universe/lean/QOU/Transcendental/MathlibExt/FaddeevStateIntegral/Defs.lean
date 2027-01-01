@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.FaddeevIntegral.NormNomeLtOne
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.NormDualNomeLtOne
 import QOU.Transcendental.MathlibExt.QEulerSeries.PochInfNeZero
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometricModular.EulerCubeInversion
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-!

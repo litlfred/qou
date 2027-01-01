@@ -94,7 +94,7 @@ lemma x_le_last (j : Fin (K + 1)) : B.x j ≤ B.x (Fin.last K) :=
   B.x_strictMono.monotone (Fin.le_last j)
 
 lemma x_lt_succ (j : Fin K) : B.x j.castSucc < B.x j.succ :=
-  B.x_strictMono (Fin.castSucc_lt_succ j)
+  B.x_strictMono (Fin.castSucc_lt_succ (i := j))
 
 lemma xlerp_mem (j : Fin K) {u : ℝ} (hu : u ∈ Ico (0 : ℝ) 1) :
     B.x j.castSucc ≤ B.xlerp j u ∧ B.xlerp j u < B.x j.succ := by

@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alexander-briggs1927",
+  "type": "article-journal",
+  "title": "On Types of Knotted Curves",
+  "author": [
+    {
+      "family": "Alexander",
+      "given": "James W."
+    },
+    {
+      "family": "Briggs",
+      "given": "Garland B."
+    }
+  ],
+  "container-title": "Annals of Mathematics (2)",
+  "volume": "28",
+  "page": "562-586",
+  "issued": {
+    "date-parts": [
+      [
+        1927
+      ]
+    ]
+  },
+  "URL": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/alexbriggs.pdf",
+  "note": "Volume 28 is dated 1926-1927. Title page and pages checked 2026-12-29 on the scan at the URL.",
+  "issue": "1/4",
+  "publisher": "Annals of Mathematics",
+  "DOI": "10.2307/1968399"
+}

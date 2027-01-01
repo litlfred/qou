@@ -41,6 +41,7 @@
     ]
   },
   "DOI": "10.1007/s40306-014-0092-x",
-  "URL": "https://arxiv.org/abs/1409.1198",
-  "note": "The trace (zeroth Hochschild homology) of a linear category as a decategorification functor, compared with the Grothendieck group; the Chern character K_0(C) -> HH_0(C) and when it is an isomorphism. Cited by rem:trace-ledger and by the 2026-09-15 analysis (the K_0 -> HH_0 -> k factorisation of dim_q). Ingested 2026-09-15 (owner upload 9d0366047). The arXiv version is v1 (2014); journal year 2014, volume 39."
+  "URL": "https://doi.org/10.1007/s40306-014-0092-x",
+  "note": "The trace (zeroth Hochschild homology) of a linear category as a decategorification functor, compared with the Grothendieck group; the Chern character K_0(C) -> HH_0(C) and when it is an isomorphism. Cited by rem:trace-ledger and by the 2026-09-15 analysis (the K_0 -> HH_0 -> k factorisation of dim_q). Ingested 2026-09-15 (owner upload 9d0366047). The arXiv version is v1 (2014); journal year 2014, volume 39.",
+  "issue": "4"
 }

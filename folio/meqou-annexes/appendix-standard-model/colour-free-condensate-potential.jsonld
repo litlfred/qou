@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-colour-free-condensate-potential",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:colour-free-condensate-potential",
+  "kind": "remark",
+  "title": "A potential with a local minimum at the colour-free projector",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-colour-free-projector"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/prop-colour-free-projector",
+  "tags": [
+    "left-right",
+    "higgs",
+    "colour",
+    "computation"
+  ],
+  "text": "colour-free-condensate-potential.md",
+  "provenance": "authored"
+}

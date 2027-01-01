@@ -2,6 +2,8 @@
 import MathlibExt.PermSubdivision
 import MathlibExt.OrbitChains
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Subdividing a labelled cycle
 
@@ -26,7 +28,7 @@ open Finsupp Equiv MathlibExt.ConeSubdivisionChains MathlibExt.LinearSimplices M
   MathlibExt.PermSubdivision MathlibExt.OrbitChains
 
 /-- Labelled simplices: all maps `Δⁿ → X`. -/
-def lab (X : Type) : AffineSimplicial.{0} where
+abbrev lab (X : Type) : AffineSimplicial.{0} where
   S n := Δ n → X
   act w σ := fun t => σ (lin w t)
   act_vert σ := funext fun t => congrArg σ (lin_vert _ t)

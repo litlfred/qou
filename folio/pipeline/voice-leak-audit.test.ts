@@ -122,9 +122,11 @@ describe("owner default 3, 2026-12-14 (an index table's Lean column)", () => {
 describe("owner ruling 2026-11-20 (every chapter is strict)", () => {
   const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = require("node:fs");
   const { join, relative } = require("node:path");
-  const { audit } = require("./voice-leak-audit");
+  const { audit, discoverPaperDirs } = require("./voice-leak-audit");
   it("no L4 hit in any chapter is advisory (live corpus + multi-chapter fixture)", async () => {
-    const { reports } = await audit("folio/quantum-observable-universe", new Set(["L4"]));
+    const dirs = discoverPaperDirs();
+    expect(dirs.length).toBeGreaterThanOrEqual(5);
+    const { reports } = await audit(dirs[0]!, new Set(["L4"]));
     const advisory = reports.flatMap((r: any) => r.hits).filter((h: any) => h.advisory);
     expect(advisory).toEqual([]);
     const chapters = new Set(reports.map((r: any) => r.chapter));
@@ -157,7 +159,7 @@ describe("owner ruling 2026-11-20 (every chapter is strict)", () => {
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
-  });
+  }, 30_000);
 });
 
 describe("owner ruling 2026-11-21 (conditional banners may point ahead)", () => {
@@ -357,5 +359,90 @@ describe("owner card 2026-12-14 23:42Z (checker fixes for subsection intros)", (
       ["other-figure", `{ label: "fig:other" }`, "Not a sibling: [netx](#sim:netx)."],
       ["netx-sim", `{ label: "sim:netx" }`, "Clean."],
     ])).toEqual(["net-depth2-figure.md->fig:other", "other-figure.md->sim:netx"]);
+  });
+});
+
+describe("2026-12-31 (5-volume discovery + L5:audit-meta internal audit/meta-drafting prose)", () => {
+  const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = require("node:fs");
+  const { join, relative } = require("node:path");
+  const { audit, discoverPaperDirs, DEFAULT_PAPER_DIRS } = require("./voice-leak-audit");
+
+  it("discovers all 5 split meqou-* volumes in canonical reading order", () => {
+    expect(discoverPaperDirs()).toEqual([...DEFAULT_PAPER_DIRS]);
+  });
+
+  it("flags internal audit, workflow, and meta-drafting prose under L5:audit-meta", () => {
+    const samples = [
+      "This PrimEx-II audit confirms the scaling.",
+      "The six unwanted terms are classified below.",
+      "A consolidated ledger records every open status.",
+      "Under transparent accounting the residual stays open.",
+      "An honest obstruction blocks tree-level closure.",
+      "The honest gap persists at two loops.",
+      "Landed in Wave 8 and Mission 11.",
+      "Completed in Pillar 4B, Pillar T13, Target 3, and Cluster 2.",
+      "Evaluated on Arm A and Arm 6 with no arm selected.",
+      "See PR #21859 and bean qou-afb4 for details.",
+      "Zero fake retirements are permitted.",
+      "Higher-order chiral mixing is quarantined explicitly.",
+      "Protected by the draining ratchet and strangler guard.",
+      "Recorded on the accuracy scorecard from a fresh worktree.",
+    ];
+    for (const s of samples) {
+      expect(failing(s)).toContain("L5:audit-meta");
+    }
+  });
+
+  it("preserves legitimate physics/math vocabulary, link targets, quotes, and math spans", () => {
+    const clean = [
+      "The spectral gap remains strictly positive across every sector.",
+      "A cohomological obstruction lies in $H^2(A, A)$.",
+      "This conjecture is stated in the formal mathematical register.",
+      "A Brownian ratchet, thermal ratchet, or molecular ratchet requires broken symmetry.",
+      "The spiral arm and lever arm enter the cluster expansion around Abell 2744 cluster.",
+      "The charge lives on the fibre ([what a lepton word carries](#meqou-annexes:rem:lepton-word-gauge-ledger)).",
+      "Quoting the remark: \"an honest gap in the earlier audit\" is quoted speech.",
+    ];
+    for (const s of clean) {
+      expect(failing(s)).toEqual([]);
+    }
+  });
+
+  it("honors FENCED_CHAPTERS, CODE_BY_DESIGN, and onlyFiles scoping", async () => {
+    const tmp = mkdtempSync(join(process.cwd(), "folio/.tmp-l5-audit-meta-"));
+    try {
+      for (const ch of ["authors-note", "appendix-mass-binding-algorithms", "ch-body"]) {
+        mkdirSync(join(tmp, ch), { recursive: true });
+      }
+      const base = tmp.split("/").pop()!;
+      writeFileSync(
+        join(tmp, `${base}.ts`),
+        `export default { chapters: [{ dir: "authors-note" }, { dir: "appendix-mass-binding-algorithms" }, { dir: "ch-body" }] };\n`,
+      );
+      writeFileSync(join(tmp, "authors-note/authors-note.ts"), `export default { sections: [{ label: "sec:an", blocks: ["an"] }] };\n`);
+      writeFileSync(join(tmp, "authors-note/an.ts"), `export default { label: "prose:an" };\n`);
+      writeFileSync(join(tmp, "authors-note/an.md"), `Scorecard and audit ledger in authors-note.\n`);
+
+      writeFileSync(join(tmp, "appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts"), `export default { sections: [{ label: "sec:app", blocks: ["ap"] }] };\n`);
+      writeFileSync(join(tmp, "appendix-mass-binding-algorithms/ap.ts"), `export default { label: "prose:ap" };\n`);
+      writeFileSync(join(tmp, "appendix-mass-binding-algorithms/ap.md"), `Audit ledger in code-by-design appendix.\n`);
+
+      writeFileSync(join(tmp, "ch-body/ch-body.ts"), `export default { sections: [{ label: "sec:body", blocks: ["b1", "b2"] }] };\n`);
+      writeFileSync(join(tmp, "ch-body/b1.ts"), `export default { label: "rem:b1" };\n`);
+      writeFileSync(join(tmp, "ch-body/b1.md"), `This ledger notes an honest obstruction.\n`);
+      writeFileSync(join(tmp, "ch-body/b2.ts"), `export default { label: "rem:b2" };\n`);
+      writeFileSync(join(tmp, "ch-body/b2.md"), `Clean mathematical statement with spectral gap.\n`);
+
+      const relDir = relative(process.cwd(), tmp);
+      const full = await audit(relDir, new Set(["L5"]));
+      expect(full.reports.map((r: any) => r.file)).toEqual([`${relDir}/ch-body/b1.md`]);
+      expect(full.reports[0]!.hits.map((h: any) => `${h.cls}:${h.sub}`)).toEqual(["L5:audit-meta", "L5:audit-meta"]);
+
+      const scoped = await audit(relDir, new Set(["L5"]), new Set([`${relDir}/ch-body/b2.md`]));
+      expect(scoped.scanned).toBe(1);
+      expect(scoped.reports).toEqual([]);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });

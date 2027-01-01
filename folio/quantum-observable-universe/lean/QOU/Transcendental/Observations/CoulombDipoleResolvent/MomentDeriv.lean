@@ -25,7 +25,7 @@ theorem moment_hasDerivAt {ν β κ t : ℝ} (ht : |t| < 1) (hβ : β < ν) (j :
     (F := fun r s => wt ν β t s * lam κ t s ^ j * exp (-(lam κ t s * r)))
     (F' := fun r s => -(wt ν β t s * lam κ t s ^ (j + 1) * exp (-(lam κ t s * r))))
     (bound := fun s => |wt ν β t s| * (Λ ^ (j + 1) * exp (Λ * (|r| + 1))))
-    (ε := 1) one_pos
+    (s := Metric.ball r 1) (Metric.ball_mem_nhds r one_pos)
     (Filter.Eventually.of_forall fun x => (moment_integrable ht hβ j x).def'.aestronglyMeasurable)
     (moment_integrable ht hβ j r)
     (moment_integrable ht hβ (j + 1) r).neg.def'.aestronglyMeasurable

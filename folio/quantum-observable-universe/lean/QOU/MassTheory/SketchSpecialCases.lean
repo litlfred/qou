@@ -35,7 +35,7 @@ theorem qInt_four (q : Rˣ) :
     QStep.qIntSym (q : R) (↑q⁻¹ : R) 4 = (q : R) ^ 3 + q + ((q⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R) ^ 3 := by
   rw [QStep.qIntSym_eq_sum_zpow]
   simp [sum_range_succ]
-  simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
+  all_goals simp only [zpow_ofNat, ← inv_pow, Units.val_pow_eq_pow_val]
 
 /-! ### `prf:hook-weight-derivation-sketch`
 
@@ -117,7 +117,7 @@ theorem hecke_inv_ne_self {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Fai
   linear_combination (q : R) * this + hq
 
 
-/-! ### `prf:topological-mass-dilogarithm-sketch` (second equality)
+/-! ### `rem:dilogarithm-heisenberg-q-version` (the ordinary-outer, q-inner identity)
 
 As formal power series over a `ℚ`-algebra (ring-first: the coefficients need `1/n`,
 nothing more; a field of characteristic zero is one), with `q` a unit,
@@ -127,8 +127,8 @@ nothing more; a field of characteristic zero is one), with `q` a unit,
 is `⁻¹` over a field. The formal integral is characterised by
 derivative plus zero constant term (`PowerSeries.derivative.ext`), so the
 identity is: `X · (ln_q(1+t)/t) = ln_q(1+t)`, and `-Li₂^q(-z)` has derivative
-`ln_q(1+t)/t` and constant term `0`. The first equality of the sketch (the
-multiplicative integral) is not touched here. -/
+`ln_q(1+t)/t` and constant term `0`. The multiplicative-integral reading is an
+analogy and is not touched here. -/
 
 section Dilog
 
@@ -163,13 +163,13 @@ theorem isUnit_natCast_succ (n : ℕ) : IsUnit ((n : R) + 1) := by
   have h : IsUnit ((n : ℚ) + 1) := IsUnit.mk0 _ (by positivity)
   simpa using h.map (algebraMap ℚ R)
 
-theorem derivative_negLi2qNeg (q : Rˣ) : d⁄dX R (negLi2qNeg q) = lnqOverT q := by
+theorem derivative_negLi2qNeg (q : Rˣ) : d⁄dX (negLi2qNeg q) = lnqOverT q := by
   ext n
   rw [coeff_derivative]
   simp only [negLi2qNeg, lnqOverT, coeff_mk, Nat.succ_ne_zero, if_false]
   push_cast
   rw [Ring.mul_inverse_rev, mul_assoc, mul_assoc,
-    Ring.inverse_mul_cancel _ (isUnit_natCast_succ n), mul_one]
+    Ring.inverse_mul_cancel ((n : R) + 1) (isUnit_natCast_succ n), mul_one]
   ring
 
 omit [Algebra ℚ R] in
@@ -185,15 +185,20 @@ theorem noZeroSMulDivisors_nat : NoZeroSMulDivisors ℕ R := by
     rw [nsmul_eq_mul] at h
     push_cast at h
     have := congrArg (Ring.inverse ((n : R) + 1) * ·) h
-    simpa only [← mul_assoc, Ring.inverse_mul_cancel _ (isUnit_natCast_succ n), one_mul,
+    simpa only [← mul_assoc, Ring.inverse_mul_cancel ((n : R) + 1) (isUnit_natCast_succ n), one_mul,
       mul_zero] using this
 
 /-- Uniqueness of the formal antiderivative: any series with zero constant term
 whose derivative is `ln_q(1+t)/t` equals `-Li₂^q(-z)`. -/
 theorem eq_negLi2qNeg_of_derivative (q : Rˣ) (F : R⟦X⟧)
-    (hD : d⁄dX R F = lnqOverT q) (h0 : constantCoeff F = 0) :
+    (hD : d⁄dX F = lnqOverT q) (h0 : constantCoeff F = 0) :
     F = negLi2qNeg q :=
-  haveI := noZeroSMulDivisors_nat (R := R)
+  haveI : HasUniqueDiv R := ⟨fun n hn a b h => by
+    have hu : IsUnit (n : R) := by
+      have : IsUnit (n : ℚ) := IsUnit.mk0 _ (by exact_mod_cast hn)
+      simpa using this.map (algebraMap ℚ R)
+    simp only [nsmul_eq_mul] at h
+    exact hu.mul_left_cancel h⟩
   derivative.ext (by rw [hD, derivative_negLi2qNeg]) (by rw [h0, constantCoeff_negLi2qNeg])
 
 end Dilog

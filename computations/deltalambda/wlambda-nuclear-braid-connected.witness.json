@@ -2,17 +2,17 @@
   "schema": "witness/v1",
   "computation": "wlambda-nuclear-braid-connected",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "wlambda_nuclear_braid_connected_probe.py",
-  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
-  "scriptHash": "b53e9680af02",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
+  "scriptHash": "571974430482",
   "description": "Connected part of the W_lambda-weighted nuclear-braid standard-rep transfer-matrix product for 2H/3He/3H/4He/6Li/12C: localizes the extensive binding channel to the non-abelian (2,1) rep (C_std=0 at A=2, grows with bonds for A>=3). Mechanism probe; NOT a binding closure; no fit.",
-  "generated": "2026-12-23T02:36:39.034425+00:00",
+  "generated": "2027-01-01T03:16:04.748747+00:00",
   "assertions": [
     {
       "name": "A2_single_bond_connected_zero",
       "passed": true,
-      "detail": "2H C_std=0.00e+00 (one bond: nothing to connect)"
+      "detail": "2H C_std=0.00e+1 (one bond: nothing to connect)"
     },
     {
       "name": "connected_channel_nonempty_A3plus",
@@ -107,8 +107,8 @@
     "structural": "1-dim reps factorize (disconnected); (2,1) is the non-abelian transfer-matrix product (connected)",
     "scope": "mechanism localization; NOT a closure; no scale/wiring/fit"
   },
-  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
-  "computedAt": "2026-12-23T02:36:39.057483+00:00",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
+  "computedAt": "2027-01-01T03:16:04.773173+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181799",

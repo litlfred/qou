@@ -21,7 +21,7 @@ theorem IsModel.homeo [CompactSpace X] [T2Space X] (h : IsModel E) : Nonempty (b
   obtain ⟨S⟩ := h.exists_symmetries
   obtain ⟨s, hs, hsT, hstd⟩ := h.exists_standard S
   have hsc : Continuous fun t : Tri => s t := continuousOn_iff_continuous_restrict.1 hs
-  haveI : CompactSpace Tri := isCompact_iff_compactSpace.1 (isCompact_stdSimplex (Fin 3))
+  haveI : CompactSpace Tri := isCompact_iff_compactSpace.1 (isCompact_stdSimplex ℝ (Fin 3))
   let f : Fin 240 × Tri → bring.Surf := fun p => ⟨chamberPoint p.1 p.2, chamberPoint_mem p.1 p.2.2⟩
   let g : Fin 240 × Tri → X := fun p => S.curvePoint s p.1 p.2
   have hf : Continuous f := by
@@ -35,7 +35,7 @@ theorem IsModel.homeo [CompactSpace X] [T2Space X] (h : IsModel E) : Nonempty (b
     refine ((h.continuous_symmetries S).1 (pm i)).comp ?_
     cases hi : sg i
     · simpa [hi] using hsc
-    · simpa [hi] using (h.continuous_symmetries S).2.comp hsc
+    · simpa [hi, Function.comp_def] using (h.continuous_symmetries S).2.comp hsc
   refine homeo_of_fibres hf hg (fun x => ?_) (fun x => ?_) fun p q => ?_
   · obtain ⟨i, t, ht, he⟩ := exists_chamberPoint x
     exact ⟨(i, ⟨t, ht⟩), Subtype.ext he⟩

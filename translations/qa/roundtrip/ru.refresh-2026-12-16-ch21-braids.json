@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-16 (Ch 21 Gödel–Lawvere–Turing–Hochschild spine & Ch 6 repatriated Hasse–Weil blocks): 13 headline theorems, propositions, definitions, conjectures, and remarks across ar, es, fr, ru, zh. Machine translations by agents, back-translated blind by Sibling W7 (TOOLS_USED: send_message only, 0 repo files read) seeing only target-language text, adjudicated against English (3 terminology drifts fixed and re-verified blind in pass 2: ru G01 counting vs countable rings, ru G05 target-bit vs target-qubit, zh G07 Jones–Wenzl level r vs order r). Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/information-theory/graded-observational-completeness.md",
+   "block": "folio/meqou-standard-model/information-theory/graded-observational-completeness.md",
    "line": 1,
    "segment": "G01",
    "locale": "ru",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/incompleteness-implies-horizon.md",
+   "block": "folio/meqou-standard-model/information-theory/incompleteness-implies-horizon.md",
    "line": 4,
    "segment": "G02",
    "locale": "ru",
@@ -49,7 +49,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/computational-spacetime-observer.md",
+   "block": "folio/meqou-standard-model/information-theory/computational-spacetime-observer.md",
    "line": 1,
    "segment": "G03",
    "locale": "ru",
@@ -71,7 +71,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.md",
+   "block": "folio/meqou-standard-model/information-theory/reeb-operations-per-planck.md",
    "line": 1,
    "segment": "G04",
    "locale": "ru",
@@ -93,7 +93,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/substrate-computation.md",
+   "block": "folio/meqou-standard-model/information-theory/substrate-computation.md",
    "line": 1,
    "segment": "G05",
    "locale": "ru",
@@ -115,7 +115,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/reeb-turing-completeness-classical.md",
+   "block": "folio/meqou-standard-model/information-theory/reeb-turing-completeness-classical.md",
    "line": 1,
    "segment": "G06",
    "locale": "ru",
@@ -137,7 +137,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/flw-jones-wenzl-density.md",
+   "block": "folio/meqou-standard-model/information-theory/flw-jones-wenzl-density.md",
    "line": 1,
    "segment": "G07",
    "locale": "ru",
@@ -159,7 +159,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/quantum-computational-universality.md",
+   "block": "folio/meqou-standard-model/information-theory/quantum-computational-universality.md",
    "line": 1,
    "segment": "G08",
    "locale": "ru",
@@ -181,7 +181,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.md",
+   "block": "folio/meqou-standard-model/information-theory/cocenter-trace-and-outer-derivation-wall.md",
    "line": 1,
    "segment": "G09",
    "locale": "ru",
@@ -203,7 +203,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.md",
+   "block": "folio/meqou-standard-model/information-theory/skein-transseries-grade-and-counting-decision-barrier.md",
    "line": 1,
    "segment": "G10",
    "locale": "ru",
@@ -225,7 +225,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.md",
+   "block": "folio/meqou-standard-model/information-theory/landauer-kms-duality-and-tier1-refutation.md",
    "line": 1,
    "segment": "G11",
    "locale": "ru",
@@ -247,7 +247,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md",
+   "block": "folio/meqou-foundations/braids-and-knots/local-q-zeta-function.md",
    "line": 1,
    "segment": "H01",
    "locale": "ru",
@@ -269,7 +269,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md",
+   "block": "folio/meqou-foundations/braids-and-knots/hasse-weil-bound.md",
    "line": 1,
    "segment": "H02",
    "locale": "ru",

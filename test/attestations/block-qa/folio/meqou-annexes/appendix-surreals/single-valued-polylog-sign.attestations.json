@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/single-valued-polylog-sign",
+    "path": "folio/meqou-annexes/appendix-surreals/single-valued-polylog-sign"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d1469fc3c584",
+          "ts": "3a8effc4883a",
+          "lean": "58a6cbbff43b",
+          "lean_statement": "f1625ae6fbdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "8f5f672fc93aad9f326a4356922ea713c66db0f7",
+        "notes": "Independent review at 831e95dc855: statement and proof agree with Polylog.polylog_sign clause by clause, no false step; dependent texts pass. The definition of D_m was checked numerically, not against the text of Zagier 1990"
+      }
+    ]
+  }
+}

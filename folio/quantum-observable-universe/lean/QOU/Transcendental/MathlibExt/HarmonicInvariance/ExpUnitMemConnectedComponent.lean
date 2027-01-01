@@ -20,14 +20,15 @@ omit [StarRing A] [StarModule ℝ A] [ContinuousStar A] in
 /-- The one-parameter groups are in the connected component of `1`. -/
 theorem expUnit_mem_connectedComponent (x : A) (t : ℝ) :
     expUnit x t ∈ connectedComponent (1 : Aˣ) := by
-  have h₀ (x : A) : Continuous fun t : ℝ => NormedSpace.exp ℝ (t • x) :=
+  let +nondep : NormedAlgebra ℚ A := .restrictScalars ℚ ℝ A
+  have h₀ (x : A) : Continuous fun t : ℝ => NormedSpace.exp (t • x) :=
     NormedSpace.exp_continuous.comp (continuous_id.smul continuous_const)
   have h : Continuous fun t : ℝ => expUnit x t := Units.continuous_iff.2 ⟨h₀ x, by
     refine (h₀ (-x)).congr fun t => ?_
     rw [smul_neg]
     rfl⟩
   have h₁ : expUnit x 0 = 1 := Units.ext (by
-    change NormedSpace.exp ℝ ((0 : ℝ) • x) = 1
+    change NormedSpace.exp ((0 : ℝ) • x) = 1
     rw [zero_smul, NormedSpace.exp_zero])
   exact (isPreconnected_range h).subset_connectedComponent ⟨0, h₁⟩ ⟨t, rfl⟩
 

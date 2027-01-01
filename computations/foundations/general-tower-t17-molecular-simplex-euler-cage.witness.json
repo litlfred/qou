@@ -1,0 +1,311 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T00:07:57.628811+00:00",
+  "commitSha": "7b8ab3dc8bf7cb6c59c4282590888ca756a56756",
+  "assertions": [
+    {
+      "name": "sympy_exact_general_tower_t17_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of simplex hybridization, Bent-rule Coulson shift, and Euler fullerene 12-pentagon lock"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "6.7810286221261254812e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 42 derived quantities (135-dps Arb vs 130-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "6.2665580215356603105e-134",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max certified FLINT Arb ball radius across all 42 derived quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 435,
+  "computation": "general-tower-t17-molecular-simplex-euler-cage",
+  "scriptFile": "general_tower_t17_molecular_simplex_euler_cage_probe.py",
+  "scriptHash": "1123c2947480",
+  "scriptCommitSha": "7b8ab3dc8bf7cb6c59c4282590888ca756a56756",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 60,
+    "guard_digits": 70,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/foundations/general_tower_t17_molecular_simplex_euler_cage_probe.py"
+    ],
+    "reproduce": "python3 -u computations/foundations/general_tower_t17_molecular_simplex_euler_cage_probe.py"
+  },
+  "data": {
+    "policy_and_governance": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "q0_anchor": "proton",
+      "lean_companion": "QOU.Foundations.GeneralTowerMolecularSimplexHybridizationAndEulerCageBridge",
+      "pillar": "General Tower Pillar T17"
+    },
+    "sympy_stage_t2_certifications": {
+      "total_defects": 0,
+      "pillar1_simplex_coulson_defects": 0,
+      "pillar2_euler_fullerene_defects": 0,
+      "d_simplex_boundary_euler_characteristics": {
+        "d_2": "0",
+        "d_3": "2",
+        "d_4": "0",
+        "d_5": "2",
+        "d_6": "0",
+        "d_7": "2",
+        "d_8": "0"
+      }
+    },
+    "pillar1_universal_d_simplex_hybridization_d1_to_d6": {
+      "universal_law": "d * cos(theta_d) = -1, s_char = 1/(d+1), p_char = d/(d+1)",
+      "simplex_ladder_d1_to_d6": [
+        {
+          "spatial_dim_d": "1",
+          "hybridization": "sp^1",
+          "coordination_d_plus_1": "2",
+          "cos_theta_d_85dps": "-1.0",
+          "theta_d_deg_85dps": "180.0",
+          "s_character_85dps": "0.5",
+          "p_character_85dps": "0.5",
+          "regular_convex_polytopes_Schlafli": "1 (line segment)",
+          "chemical_realization": "sp linear (2 bonds: CO2, C2H2)"
+        },
+        {
+          "spatial_dim_d": "2",
+          "hybridization": "sp^2",
+          "coordination_d_plus_1": "3",
+          "cos_theta_d_85dps": "-0.5",
+          "theta_d_deg_85dps": "120.0",
+          "s_character_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "p_character_85dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "regular_convex_polytopes_Schlafli": "infinity (all regular n-gons; NO closed 3D cages)",
+          "chemical_realization": "sp^2 trigonal planar (3 bonds: BF3, graphene)"
+        },
+        {
+          "spatial_dim_d": "3",
+          "hybridization": "sp^3",
+          "coordination_d_plus_1": "4",
+          "cos_theta_d_85dps": "-0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "theta_d_deg_85dps": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "s_character_85dps": "0.25",
+          "p_character_85dps": "0.75",
+          "regular_convex_polytopes_Schlafli": "5 (Platonic solids: tetrahedron, cube, octahedron, dodecahedron, icosahedron)",
+          "chemical_realization": "sp^3 tetrahedral (4 bonds: CH4, diamond, QOU A_3*)"
+        },
+        {
+          "spatial_dim_d": "4",
+          "hybridization": "sp^4",
+          "coordination_d_plus_1": "5",
+          "cos_theta_d_85dps": "-0.25",
+          "theta_d_deg_85dps": "104.4775121859299238787710347991271660051315976245566164760501180088512935807274515675",
+          "s_character_85dps": "0.2",
+          "p_character_85dps": "0.8",
+          "regular_convex_polytopes_Schlafli": "6 (5-cell, 8-cell, 16-cell, 24-cell, 120-cell, 600-cell)",
+          "chemical_realization": "sp^4 5-cell simplex (5 bonds, 4D)"
+        },
+        {
+          "spatial_dim_d": "5",
+          "hybridization": "sp^5",
+          "coordination_d_plus_1": "6",
+          "cos_theta_d_85dps": "-0.2",
+          "theta_d_deg_85dps": "101.5369590328154876901373715105126884414432392275238723177133780052717352829767770896",
+          "s_character_85dps": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "p_character_85dps": "0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "regular_convex_polytopes_Schlafli": "3 (simplex, hypercube, cross-polytope ONLY — Schlafli)",
+          "chemical_realization": "sp^5 6-vertex simplex (6 bonds, 5D)"
+        },
+        {
+          "spatial_dim_d": "6",
+          "hybridization": "sp^6",
+          "coordination_d_plus_1": "7",
+          "cos_theta_d_85dps": "-0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "theta_d_deg_85dps": "99.59406822686046144443852784069909086503876391229563830625846664408074863074167101563",
+          "s_character_85dps": "0.1428571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "p_character_85dps": "0.8571428571428571428571428571428571428571428571428571428571428571428571428571428571429",
+          "regular_convex_polytopes_Schlafli": "3 (simplex, hypercube, cross-polytope ONLY — Schlafli)",
+          "chemical_realization": "sp^6 7-vertex simplex (7 bonds, 6D)"
+        }
+      ]
+    },
+    "pillar2_euler_polytopes_and_fullerene_12_pentagon_lock": {
+      "fullerene_theorem": "f_5 = 12 unconditionally; V = 2*f_6 + 20, E = 3*f_6 + 30, F = f_6 + 12",
+      "general_trivalent_deficit": "3*f_3 + 2*f_4 + f_5 - f_7 = 12",
+      "fullerene_census": [
+        {
+          "cage": "C20_dodecahedron",
+          "V": "20",
+          "E": "30",
+          "F": "12",
+          "f5_pentagons_locked": "12",
+          "f6_hexagons": "0",
+          "pentagon_face_fraction_15dps": "1.0"
+        },
+        {
+          "cage": "C60_buckminsterfullerene",
+          "V": "60",
+          "E": "90",
+          "F": "32",
+          "f5_pentagons_locked": "12",
+          "f6_hexagons": "20",
+          "pentagon_face_fraction_15dps": "0.375"
+        },
+        {
+          "cage": "C70_fullerene",
+          "V": "70",
+          "E": "105",
+          "F": "37",
+          "f5_pentagons_locked": "12",
+          "f6_hexagons": "25",
+          "pentagon_face_fraction_15dps": "0.324324324324324"
+        },
+        {
+          "cage": "C80_fullerene",
+          "V": "80",
+          "E": "120",
+          "F": "42",
+          "f5_pentagons_locked": "12",
+          "f6_hexagons": "30",
+          "pentagon_face_fraction_15dps": "0.285714285714286"
+        },
+        {
+          "cage": "C240_icosahedral",
+          "V": "240",
+          "E": "360",
+          "F": "122",
+          "f5_pentagons_locked": "12",
+          "f6_hexagons": "110",
+          "pentagon_face_fraction_15dps": "0.0983606557377049"
+        }
+      ],
+      "d_simplex_euler_characteristics": {
+        "d_2": "0",
+        "d_3": "2",
+        "d_4": "0",
+        "d_5": "2",
+        "d_6": "0",
+        "d_7": "2",
+        "d_8": "0"
+      }
+    },
+    "pillar3_d3_coulson_bent_lone_pair_compression": {
+      "hydride_coulson_decomposition": [
+        {
+          "molecule": "CH4",
+          "n_lone_pairs": "0",
+          "theta_QOU_21835_deg_85dps": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "cos_theta_15dps": "-0.333333333333333",
+          "bonding_s_character_15dps": "0.25",
+          "bonding_hybridization_sp_index_15dps": "3.0",
+          "lone_pair_s_character_15dps": "0.25"
+        },
+        {
+          "molecule": "NH3",
+          "n_lone_pairs": "1",
+          "theta_QOU_21835_deg_85dps": "106.6533008294653204931510466840090865994140866945560991890797781183174778179810176813",
+          "cos_theta_15dps": "-0.286579747159894",
+          "bonding_s_character_15dps": "0.222745420789123",
+          "bonding_hybridization_sp_index_15dps": "3.48943011469007",
+          "lone_pair_s_character_15dps": "0.331763737632632"
+        },
+        {
+          "molecule": "H2O",
+          "n_lone_pairs": "2",
+          "theta_QOU_21835_deg_85dps": "104.4369525697260852125256035172600296883260359167535273263604503642901269972143085074",
+          "cos_theta_15dps": "-0.249314517306714",
+          "bonding_s_character_15dps": "0.199561050362393",
+          "bonding_hybridization_sp_index_15dps": "4.01099787851412",
+          "lone_pair_s_character_15dps": "0.300438949637607"
+        }
+      ]
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python-flint (flint.arb)",
+        "mpmath"
+      ],
+      "flint_dps": 135,
+      "flint_bits": 460,
+      "mpmath_work_dps": 130,
+      "output_dps": 85,
+      "certified_quantity_count": 42,
+      "max_rel_diff_15dps": "6.78102862212613e-131",
+      "max_rel_diff_quantity": "H2O_cos_theta",
+      "max_arb_rad_15dps": "6.26655802153566e-134",
+      "max_arb_rad_quantity": "d2_theta_deg",
+      "zero_raw_json_floats": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: Published experimental molecular bond angles (CH4, NH3, H2O, BF3, CO2) and C60 fullerene geometry enter strictly as post-derivation comparison targets; zero measured literals enter any algebraic proof, derivation, or pass/fail gate.",
+      "sources": {
+        "Pauling_1931": "L. Pauling, J. Am. Chem. Soc. 53 (1931) 1367-1400",
+        "Coulson_1952": "C. A. Coulson, Valence (Oxford University Press, 1952)",
+        "Gillespie_Nyholm_1957": "R. J. Gillespie and R. S. Nyholm, Q. Rev. Chem. Soc. 11 (1957) 339-380",
+        "Bent_1961": "H. A. Bent, Chem. Rev. 61 (1961) 275-311",
+        "Schlafli_1852": "L. Schlafli, Theorie der vielfachen Kontinuitat (1852; printed 1901)",
+        "Coxeter_1973": "H. S. M. Coxeter, Regular Polytopes (3rd ed., Dover, 1973)",
+        "Kroto_1985": "H. W. Kroto, J. R. Heath, S. C. O'Brien, R. F. Curl, R. E. Smalley, Nature 318 (1985) 162-163",
+        "NIST_CCCBDB_2022": "NIST Computational Chemistry Comparison and Benchmark Database (experimental geometries)"
+      },
+      "experimental_bond_angles_deg": {
+        "CO2_sp_linear": "180.0",
+        "BF3_sp2_trigonal": "120.0",
+        "CH4_sp3_tetrahedral": "109.4712",
+        "NH3_1LP_pyramidal": "106.67",
+        "H2O_2LP_bent": "104.478"
+      },
+      "diagnostic_row2_hydride_cross_check": [
+        {
+          "molecule": "CH4",
+          "QOU_pred_deg_15dps": "109.471220634491",
+          "exp_deg": "109.4712",
+          "err_deg_15dps": "2.06344906913692e-5",
+          "rel_err_pct_15dps": "1.88492413450928e-5"
+        },
+        {
+          "molecule": "NH3",
+          "QOU_pred_deg_15dps": "106.653300829465",
+          "exp_deg": "106.67",
+          "err_deg_15dps": "-0.0166991705346795",
+          "rel_err_pct_15dps": "-0.0156549831580383"
+        },
+        {
+          "molecule": "H2O",
+          "QOU_pred_deg_15dps": "104.436952569726",
+          "exp_deg": "104.478",
+          "err_deg_15dps": "-0.0410474302739148",
+          "rel_err_pct_15dps": "-0.0392881087634859"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "Proton-anchored fundamental scale q_0 (zero fitted parameters, selected = none); universal d-simplex angles and #21835 Row-2 hydride Coulson decompositions certified identically."
+}

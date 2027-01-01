@@ -1,0 +1,1 @@
+The first few values of the [Chebyshev crossing coefficients](#meqou-standard-model:def:chebyshev-torus-coefficients) at $q \approx 1.110$ are listed in [Table 1](#tbl:torus-knot-shell-binding-table1-data).

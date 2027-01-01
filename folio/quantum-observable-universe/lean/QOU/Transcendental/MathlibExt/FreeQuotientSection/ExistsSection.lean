@@ -16,7 +16,7 @@ open Set Filter Topology
 /-- **A free finite quotient over a simply connected base has a section.** -/
 theorem exists_section {G : Type*} {E B : Type*} [Group G] [Finite G] [TopologicalSpace E] [T2Space E]
     [MulAction G E] [ContinuousConstSMul G E] [TopologicalSpace B] [SimplyConnectedSpace B]
-    [LocPathConnectedSpace B] (T : E → B) (hT : IsQuotientMap T)
+    [LocallyPathConnectedSpace B] (T : E → B) (hT : IsQuotientMap T)
     (hfib : ∀ a b, T a = T b ↔ ∃ g : G, g • b = a) (hfree : ∀ (g : G) (e : E), g • e = e → g = 1) :
     ∃ s : C(B, E), ∀ b, T (s b) = b := by
   let r := MulAction.orbitRel G E

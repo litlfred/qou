@@ -24,8 +24,7 @@ noncomputable def complexHomAt (w : β) : R →+* ℂ := φ (Sum.inr w)
 /-- The imaginary part at a complex place. -/
 noncomputable def imAt (w : β) : Dual ℝ (∀ v : α ⊕ β, PlaceField v) :=
   { toFun := fun z => Complex.im (z (Sum.inr w)), map_add' := fun _ _ => rfl, map_smul' := fun r z => by
-      change Complex.im (r • (z (Sum.inr w) : ℂ)) = _
-      rw [Complex.smul_im]; rfl }
+      exact Complex.smul_im r (z (Sum.inr w) : ℂ) }
 
 /-- The component at a complex place. -/
 noncomputable def compAt (w : β) : RealPoints (fun v : α ⊕ β => PlaceField v) (Fin 2) →⋆ₐ[ℝ] Plane :=

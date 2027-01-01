@@ -57,7 +57,7 @@ theorem norm_expSum_le {ι : Type*} [Fintype ι] {c w : ι → ℂ} {X W : ℝ} 
   rw [iteratedDeriv_expSum, hS] at key
   refine key.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ (by positivity)) ?_)
   · calc ∏ b ∈ S.erase l₀, ‖(l₀ : ℂ) - b‖ ^ r ≤ ∏ _b ∈ S.erase (l₀ : ℂ), (m : ℝ) ^ r :=
-          prod_le_prod (fun _ _ => by positivity) fun b hb => pow_le_pow_left₀ (norm_nonneg _) (hdist b (mem_of_mem_erase hb)) r
+          prod_le_prod₀ (fun _ _ => by positivity) fun b hb => pow_le_pow_left₀ (norm_nonneg _) (hdist b (mem_of_mem_erase hb)) r
       _ = (m : ℝ) ^ (r * #(S.erase (l₀ : ℂ))) := by rw [prod_const, pow_mul]
       _ ≤ _ := pow_le_pow_right₀ hm (Nat.mul_le_mul_left r ((card_erase_le).trans hS.le))
   · positivity

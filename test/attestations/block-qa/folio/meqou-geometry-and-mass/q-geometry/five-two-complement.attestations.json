@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/five-two-complement",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/five-two-complement"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f39b419c6ae6",
+          "ts": "5f274ba88c95",
+          "lean": "ce9e7b34b72a",
+          "lean_statement": "f37485488777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a59145a9d42920146d9b71a1e86aecd771cee3d0",
+        "evidence": "Read the Lean statement fiveTwo_complement and its cone against the page; compiled with lean-direct, standard axioms; the pairings of the four and three tetrahedra checked by a program and by hand"
+      },
+      {
+        "field_hash": {
+          "md": "e9ae129ec480",
+          "ts": "5f274ba88c95",
+          "lean": "ce9e7b34b72a",
+          "lean_statement": "f37485488777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "340e537dd714f8fa41425afe6f50633ea6ec34c2",
+        "evidence": "Edits after the second reading: an unused sentence removed; a link added. Statements and Lean unchanged and reread."
+      }
+    ]
+  }
+}

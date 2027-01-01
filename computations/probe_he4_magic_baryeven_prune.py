@@ -104,10 +104,10 @@ def main() -> None:
             excluded.append(label)
         elif even:
             verdict = "admissible (bar-even) — NOT promoted"
-            survivors.append((label, float(err)))
+            survivors.append((label, err))
         else:
             verdict = "bar-odd (not a candidate)"
-        print(f"{label:<26}{float(v):>10.4f}{float(err)*100:>8.2f}%"
+        print(f"{label:<26}{mp.nstr(v, 5):>10}{mp.nstr(err * 100, 4):>8}%"
               f"{str(even):>11}  {verdict}")
     print()
     print("-" * 74)
@@ -120,7 +120,7 @@ def main() -> None:
     closest_lab, closest_err = min(survivors, key=lambda s: abs(s[1]))
     print(f"  • Admissible survivors lie in the bar-even (= [2]_q-functional)")
     print(f"    family; the closest illustrative one is "
-          f"'{closest_lab.strip()}' ({abs(closest_err)*100:.2f}%) — DELIBERATELY NOT")
+          f"'{closest_lab.strip()}' ({mp.nstr(abs(closest_err) * 100, 4)}%) — DELIBERATELY NOT")
     print("    promoted (a sub-1% AME-selected near-match is fitting, not a")
     print("    derivation; Δ_λ gate). Closure stays the open Demazure /")
     print("    operator-valued LR-branching problem (a567 nominated mechanism).")

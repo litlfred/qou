@@ -206,7 +206,13 @@ def main():
         "one place and that the violating word is never rewritten. Whether "
         "the relaxed statement goes through is a Lean question, not a "
         "measurement, and it has not been attempted.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov tail bystander "
+            "collision check over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  | blk1 hpark  src  | blk2 hpark  src  emitted-last")
     for r in rows:

@@ -3,12 +3,12 @@
   "description": "Scope-(a) forcedness measurement of the \u03b1_EM per-loop-measure denominator: solve D from the fixed-point cubic against CODATA, test whether 8=dim H\u00b9(Bring) is uniquely data-selected. NOT a derivation of 1/(8\u03c0).",
   "audit_only": true,
   "tier": "numerical (forcedness measurement)",
-  "computedAt": "2026-12-22T12:42:36.448731+00:00",
-  "commitSha": "947ce67caa0580ebeeeddad61bd151e8c51a6829",
+  "computedAt": "2027-01-01T03:55:27.535441+00:00",
+  "commitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "alpha_em_perloop_integer_forcedness_probe.py",
-  "scriptHash": "5e559007fd80",
+  "scriptHash": "ccb83dac624b",
   "assertions": [
     {
       "name": "neighbours_excluded_gt3sigma",
@@ -57,6 +57,6 @@
     "proton": "1.109978582751380807591669095610768879874499121873579"
   },
   "q0AnchorReason": "per-loop-measure integer forcedness measured at both pins on purpose; the proton (default) leg carries the verdict",
-  "scriptCommitSha": "e7c023e129114e999008d56ac08bccaad36d55a4",
+  "scriptCommitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "durationMs": 0
 }

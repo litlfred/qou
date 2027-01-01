@@ -1,0 +1,4 @@
+Take the notation of the [aether transcription theorem](#thm:ontological-transcription-counting-ring). Coarse counting rings identify processes that finer counting rings separate.
+
+- *Modular finite-bit counting:* For $\mathcal{A} = \mathcal{U} = \mathbb{Z}$ under multiplication, every bit depth $k \geq 0$, and every $x \in \mathbb{Z}$, the counts $x$ and $x + 2^k$ satisfy $x \sim_{\mathbb{Z}/2^k\mathbb{Z}} x + 2^k$, whereas $x \not\sim_{\mathbb{Z}/2^{k+1}\mathbb{Z}} x + 2^k$ and $x \not\sim_{\mathbb{Z}} x + 2^k$.
+- *Truncated jet counting:* Over any commutative ring $R_0$, in the truncated polynomial ring $J_N(R_0) = R_0[\varepsilon]/(\varepsilon^{N+1})$ for $N \geq 0$, every polynomial $p \in R_0[\varepsilon]$ and every non-zero coefficient $c \in R_0 \setminus \{0\}$ satisfy $p \sim_{J_N(R_0)} p + c\varepsilon^{N+1}$ and $p \not\sim_{J_{N+1}(R_0)} p + c\varepsilon^{N+1}$.

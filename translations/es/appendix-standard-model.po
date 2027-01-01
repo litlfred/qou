@@ -1,60 +1,70 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.971Z\n"
 "Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
-msgctxt "title"
-msgid "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger"
-msgstr "Interfaz con el Modelo Estándar, anomalías de gauge y registro de los 26 parámetros"
-
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
-msgctxt "title"
-msgid "Scope and categorical gauge symmetry"
-msgstr "Alcance y simetría de gauge categórica"
-
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
-msgctxt "title"
-msgid "Hecke realization and hypercharge invariant"
-msgstr "Realización de Hecke e invariante de hipercarga"
-
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:52
 msgctxt "title"
 msgid "Archimedean truncation, Fermi sign channel, and five-strand Bring count"
 msgstr "Truncamiento arquimediano, canal de signo de Fermi y recuento de Bring de cinco hebras"
 
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
-msgctxt "title"
-msgid "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing"
-msgstr "Pegado de Witt de hipercarga, cocientes elípticos de Bring y focalización de quarks pesados de Pendleton--Ross"
-
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:116
 msgctxt "title"
 msgid "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates"
 msgstr "Alineamiento quiralidad--hipercarga, mezcla PMNS de balancín de tipo I en Bring-$A_4$ y compuertas orbitales $A_5$"
 
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
-msgctxt "title"
-msgid "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing"
-msgstr "Los 26 parámetros del Modelo Estándar: masas fermiónicas y mezcla CKM de Cayley antisimétrica"
-
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:179
 msgctxt "title"
 msgid "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running"
 msgstr "Acoplamientos de gauge electrodébiles, umbrales quirales izquierda--derecha y evolución a un lazo"
 
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:28
+msgctxt "title"
+msgid "Hecke realization and hypercharge invariant"
+msgstr "Realización de Hecke e invariante de hipercarga"
+
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:91
+msgctxt "title"
+msgid "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing"
+msgstr "Pegado de Witt de hipercarga, cocientes elípticos de Bring y focalización de quarks pesados de Pendleton--Ross"
+
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:291
+msgctxt "title"
+msgid "Results surface, gating objects, and open problems"
+msgstr "Superficie de resultados, objetos de control y problemas abiertos"
+
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:17
+msgctxt "title"
+msgid "Scope and categorical gauge symmetry"
+msgstr "Alcance y simetría de gauge categórica"
+
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:13
+msgctxt "title"
+msgid "Standard Model Interface, Gauge Anomalies, and 26-Parameter Register"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:238
 msgctxt "title"
 msgid "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock"
 msgstr "Factorización de Cayley antisimétrica de CP fuerte, neutrinos del operador de Weinberg y bloqueo de Higgs de Plancherel"
 
-#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:153
 msgctxt "title"
-msgid "Results surface, gating objects, and open problems"
-msgstr "Superficie de resultados, objetos de control y problemas abiertos"
+msgid "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing"
+msgstr "Los 26 parámetros del Modelo Estándar: masas fermiónicas y mezcla CKM de Cayley antisimétrica"
+
+#: folio/meqou-annexes/appendix-standard-model/appendix-standard-model.ts:269
+msgctxt "title"
+msgid "The complete list of terms"
+msgstr ""
+
+#~ msgctxt "title"
+#~ msgid "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger"
+#~ msgstr "Interfaz con el Modelo Estándar, anomalías de gauge y registro de los 26 parámetros"
 
 #~ msgctxt "title"
 #~ msgid "Standard Model Parameter and Categorical Gauge Ledger"

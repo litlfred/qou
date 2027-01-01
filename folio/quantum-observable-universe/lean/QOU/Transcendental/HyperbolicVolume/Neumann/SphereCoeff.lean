@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 import QOU.Transcendental.HyperbolicVolume.Neumann.DotTangent
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -42,7 +43,7 @@ theorem hasFDerivAt_sphereCoeff {ψ : ℝ → ℝ} {X : (Fin 3 → ℝ) → Fin 
   have e := e0.congr_of_eventuallyEq (f₁ := sphereCoeff ψ X k l) (Eventually.of_forall fun q => rfl)
   refine ⟨e.differentiableAt, ?_⟩
   rw [e.fderiv]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.flip_apply,
+  simp only [_root_.add_apply, _root_.sub_apply, _root_.smul_apply, ContinuousLinearMap.flip_apply,
     smul_eq_mul, tri, tail, vec_zero, vec_one, vec_two, ddX, Pi.mul_apply, Pi.sub_apply, Pi.add_apply]
   simp only [dX]
   ring

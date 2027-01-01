@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-chebyshev-torus-coefficients-values",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chebyshev-torus-coefficients-values",
+  "kind": "remark",
+  "title": "Values of the Chebyshev crossing coefficients at the aether deformation parameter",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-chebyshev-torus-coefficients"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-chebyshev-torus-coefficients",
+  "tags": [
+    "torus-knot",
+    "chebyshev"
+  ],
+  "text": "chebyshev-torus-coefficients-values.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-isospin-singlet-binds-more-two-nucleon-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:isospin-singlet-binds-more-two-nucleon-reading",
+  "kind": "remark",
+  "title": "Two-nucleon channel selection under isospin-singlet ordering",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-isospin-singlet-binds-more",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-isospin-singlet-binds-more",
+  "tags": [
+    "isospin",
+    "two-nucleon",
+    "comparison-with-measurement"
+  ],
+  "text": "isospin-singlet-binds-more-two-nucleon-reading.md",
+  "provenance": "authored"
+}

@@ -854,7 +854,8 @@ def main() -> int:
     fl = sp.lambdify(zs, f, "mpmath")
     import random
     random.seed(20260906)
-    starts = [[w, w, w]] + [[mp.mpc(random.uniform(-1, 2), random.uniform(0.1, 1.5))
+    starts = [[w, w, w]] + [[mp.mpc(mp.mpf(-1) + mp.mpf(3) * random.random(),
+                                    mp.mpf("0.1") + mp.mpf("1.4") * random.random())
                              for _ in range(3)] for _ in range(300)]
     shapes3, complete3 = None, False
     cl3_corners = [[(i, t3[i].etype(p, q)) for (i, p, q) in cl] for cl in cl3]
@@ -876,7 +877,7 @@ def main() -> int:
     assert shapes3 is not None, "no complete structure found for R²L from the trial starts"
     # exact identification of the numeric solution in a quadratic field, then EXACT verification
     exact3 = [sp.nsimplify(sp.Float(str(mp.re(z)), 40)) + sp.I * sp.nsimplify(sp.Float(str(mp.im(z)), 40),
-              [sp.sqrt(7)], tolerance=1e-30) for z in shapes3]
+              [sp.sqrt(7)], tolerance=sp.Rational(1, 10**30)) for z in shapes3]
     exact_ok = all(sp.simplify(rect_expr(r, exact3) - 1) == 0 for r in er3)
     print(f"  R²L shapes, exact: {exact3}  exact edge check: {exact_ok}")
     check("RRL_shapes_exact_in_Q_sqrt_minus7", exact_ok,

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-figure-eight-borel-all-singularities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-borel-all-singularities",
+  "kind": "proof",
+  "title": "Proof that the Borel transform of the $4_1$ state integral is a sum of translates of one function",
+  "uses": [
+    "papers/meqou-annexes/blocks/thm-figure-eight-borel-all-singularities",
+    "papers/meqou-annexes/blocks/thm-figure-eight-borel-singularity"
+  ],
+  "tags": [
+    "figure-eight",
+    "state-integral",
+    "resurgence",
+    "stokes-constant",
+    "laplace-integral",
+    "q-series"
+  ],
+  "text": "figure-eight-borel-all-singularities-proof.md",
+  "provenance": "authored"
+}

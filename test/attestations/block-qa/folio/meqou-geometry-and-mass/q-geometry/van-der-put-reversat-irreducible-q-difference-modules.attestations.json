@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/van-der-put-reversat-irreducible-q-difference-modules",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/van-der-put-reversat-irreducible-q-difference-modules"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80042e32b330",
+          "ts": "862b3ad9eb3c",
+          "lean": "1c21b9d5225b",
+          "lean_statement": "4312607a0271"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "0f0788ed6257",
+          "ts": "862b3ad9eb3c",
+          "lean": "26caf3e7eec9",
+          "lean_statement": "4312607a0271"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

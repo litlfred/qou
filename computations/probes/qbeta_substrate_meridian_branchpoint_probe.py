@@ -168,12 +168,15 @@ def main() -> int:
         print(f"     nearest real det J = 0 (branch point): m* = {mp.nstr(b52[0], 10)}"
               f"   |q₀ − m*| = {mp.nstr(d52, 6)}")
 
-    nearest = min(float(d41), float(d41_unit), float(d52) if b52 else 1e9)
+    from decimal import Decimal
+    _dec = lambda x: Decimal(mp.nstr(x, 18))
+    nearest_mp = min(d41, d41_unit, d52 if b52 else mp.mpf("1e9"))
+    nearest = _dec(nearest_mp)
     print(f"\n  NEAREST branch point to q₀ (any): {nearest:.4e}")
-    print(f"  anchor gap (proton↔muon q₀):     {float(anchor_gap):.4e}")
-    ratio = nearest / float(anchor_gap)
+    print(f"  anchor gap (proton↔muon q₀):     {_dec(anchor_gap):.4e}")
+    ratio = _dec(nearest_mp / anchor_gap)
     print(f"  ratio (distance / anchor gap):    {ratio:.4e}")
-    anomalous = nearest < 1e-4          # "anomalously close" threshold
+    anomalous = nearest_mp < mp.mpf("1e-4")          # "anomalously close" threshold
     print(f"  ⇒ substrate meridian is {'ANOMALOUSLY CLOSE to a branch point (!)' if anomalous else 'GENERIC — far from every branch point'}")
     print(f"    {'the amplification could be geometric' if anomalous else 'the 2e6 amplification is NOT a geometric near-singularity'}")
 
@@ -206,12 +209,12 @@ def main() -> int:
     wb.add_data("nearest_branchpoint_distance", f"{nearest:.6e}")
     wb.add_data("branchpoints", {
         "4_1_real": mp.nstr(b41[0], 12) if b41 else None,
-        "4_1_real_dist": f"{float(d41):.6e}" if b41 else None,
-        "4_1_unitcircle_dist": f"{float(d41_unit):.6e}",
+        "4_1_real_dist": f"{_dec(d41):.6e}" if b41 else None,
+        "4_1_unitcircle_dist": f"{_dec(d41_unit):.6e}",
         "5_2_real": mp.nstr(b52[0], 12) if b52 else None,
-        "5_2_real_dist": f"{float(d52):.6e}" if b52 else None,
+        "5_2_real_dist": f"{_dec(d52):.6e}" if b52 else None,
         "detJ_5_2_at_q0": mp.nstr(abs(dj_at_q0), 10)})
-    wb.add_data("anchor_gap", f"{float(anchor_gap):.3e}")
+    wb.add_data("anchor_gap", f"{_dec(anchor_gap):.3e}")
     wb.add_data("distance_over_anchor_gap", f"{ratio:.4e}")
     wb.add_data("verdict",
                 (f"SUBSTRATE MERIDIAN IS GENERIC — far from every branch point. "

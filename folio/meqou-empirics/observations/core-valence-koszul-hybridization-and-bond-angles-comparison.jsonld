@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-core-valence-koszul-hybridization-and-bond-angles-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:core-valence-koszul-hybridization-and-bond-angles-comparison",
+  "kind": "remark",
+  "title": "Twelve-hydride Rows 2--5 bond-angle atlas, inner d-shell Schur exclusion control, and tetrahedral water cooperativity at 85 dps",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles",
+    "papers/meqou-standard-model/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap",
+    "papers/meqou-standard-model/blocks/def-h2o-molecular-braid",
+    "papers/meqou-standard-model/blocks/thm-row2-coulson-bent-and-bcs-alpha-preformation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles",
+  "cites": [
+    "references/codata2022",
+    "references/bent1961",
+    "references/kutzelnigg1984",
+    "references/pauling1931",
+    "references/pauling1932",
+    "references/clementi-raimondi1963"
+  ],
+  "tags": [
+    "koszul-duality",
+    "hybridization",
+    "kutzelnigg",
+    "bents-rule",
+    "bond-angle",
+    "hydrogen-bond-cooperativity",
+    "water-latent-heat",
+    "empirical-comparison"
+  ],
+  "text": "core-valence-koszul-hybridization-and-bond-angles-comparison.md",
+  "provenance": "authored"
+}

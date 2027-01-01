@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "frenkel2007",
-  "type": "article-journal",
+  "type": "chapter",
   "title": "Lectures on the Langlands Program and Conformal Field Theory",
   "author": [
     {
@@ -19,5 +19,7 @@
   },
   "page": "387-533",
   "DOI": "10.1007/978-3-540-30308-4_11",
-  "URL": "https://arxiv.org/abs/hep-th/0512172"
+  "URL": "https://arxiv.org/abs/hep-th/0512172",
+  "publisher": "Springer",
+  "ISBN": "978-3-540-30307-7"
 }

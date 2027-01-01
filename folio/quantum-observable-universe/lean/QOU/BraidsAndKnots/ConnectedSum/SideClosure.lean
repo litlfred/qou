@@ -192,7 +192,7 @@ lemma edgeSystem_rot (hK : 0 < K) (hB : B.Distinct) {H : ℝ} (hH0 : 0 < H)
     (by norm_num) ?_ ?_ (fun q => rfl) (fun q => rfl)
   · intro q q' j hj j' hj' u hu u' hu' h
     have e := rotV_flat (m := B.x (Fin.last K)) (t := t) (a := lvl q) hH0 hj u
-    simp only at h
+    (try simp only at h)
     rw [h, rotV_flat hH0 hj' u'] at e
     obtain ⟨h1, h2, h3⟩ := closureRect_injective hm (ha q') (ha q) hj' hj hu' hu e
     exact ⟨(lvl_injective h1).symm, h2.symm, h3.symm⟩

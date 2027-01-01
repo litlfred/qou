@@ -238,4 +238,34 @@ theorem mtower_markov_moves {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [S
   exact ⟨c1, c2, c3, c4, c5, c6, fun hq' => two_slot_cumulant q q⁻¹ (mul_inv_cancel₀ hq')
       (isUnit_sq_add_one q) (isUnit_pow_four_add q), fun _ _ => ursell_regrouping⟩
 
+open QOU.SchurWeyl QOU.SchurWeyl.Hecke QOU.SchurWeyl.MTowerF2 QOU.SchurWeyl.MTowerF6
+  QOU.Observations.ElectronRingMassReading QOU.BraidKnot in
+/-- **Statement of `prop:mtower-markov-moves`.** The Markov moves `x ↦ x s` and `x ↦ x (s − h)`
+leave the slot ratios `R_k`, `k < n`, unchanged and append `ratioPos q = [4] q⁻³` and
+`ratioNeg q = [4] q³`; `R₊ = massE q`, `R₊R₋ = [4]²`, `R₊/[4]` and `R₋/[4]` are mutually inverse,
+and every inversion-symmetric `g` takes the same value on them. -/
+theorem mtower_markov_moves_slot_ratios {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A]
+    [StarModule ℝ A]
+    {n : ℕ} (T : MarkovTower A (n + 1)) (htower : ∀ k ≤ n, ∀ y, T.E k (T.E n y) = T.E k y)
+    (q : ℝ) (hq : 0 < q) (s : A) (hstar : star s = s) (hsq : s * s = 1 + (q - q⁻¹) • s)
+    (hmark : ∀ a ∈ T.S n, T.E n (a * s) = (q ^ 3 / (q ^ 2 + 1)) • a)
+    {x : A} (hx : x ∈ T.S n) (hNx : T.N x ≠ 0) :
+    (∀ k < n, T.ratio k (x * s) = T.ratio k x ∧
+      T.ratio k (x * (s - (q - q⁻¹) • 1)) = T.ratio k x) ∧
+    T.ratio n (x * s) = ratioPos q ∧
+    T.ratio n (x * (s - (q - q⁻¹) • 1)) = ratioNeg q ∧
+    ratioPos q = qInt4 q * Ring.inverse (q ^ 3) ∧ ratioNeg q = qInt4 q * q ^ 3 ∧
+    ratioPos q = massE q ∧ ratioPos q * ratioNeg q = qInt4 q ^ 2 ∧
+    ratioPos q * Ring.inverse (qInt4 q) = Ring.inverse (ratioNeg q * Ring.inverse (qInt4 q)) ∧
+    (∀ g : ℝ → ℝ, (∀ t, g t = g (Ring.inverse t)) →
+      g (ratioPos q * Ring.inverse (qInt4 q)) = g (ratioNeg q * Ring.inverse (qInt4 q))) := by
+  have hz : q ^ 3 / (q ^ 2 + 1) ≠ 0 := by positivity
+  obtain ⟨hzb, hpos, hneg⟩ := convD_appended q hq
+  have hzb0 : q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) ≠ 0 := by rw [hzb]; positivity
+  obtain ⟨_, hP1, hP2⟩ := move T htower s _ _ hstar hsq hmark hx
+  obtain ⟨_, hN1, hN2⟩ := move_neg T htower s _ _ hstar hsq hmark hx
+  refine ⟨fun k hk => ⟨hP1 hz k hk, hN1 hzb0 k hk⟩, by rw [hP2 hz hNx, hpos],
+    by rw [hN2 hzb0 hNx, hneg], ?_⟩
+  exact convD_closed_forms q hq
+
 end QOU.MassTheory.Backing.MtowerMarkovMoves

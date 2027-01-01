@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Speculative $q$-deformed Rédei triple symbol from continued-fraction links",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-stern-brocot-lawvere-cuts"
+    "papers/meqou-annexes/blocks/prop-stern-brocot-lawvere-cuts"
   ],
   "cites": [
     "references/kim2020-arith-cs1",

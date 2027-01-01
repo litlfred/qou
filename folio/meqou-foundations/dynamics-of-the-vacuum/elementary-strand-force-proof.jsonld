@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-elementary-strand-force",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:elementary-strand-force",
+  "kind": "proof",
+  "title": "Proof: Elementary strands act on themselves",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-elementary-strand-force",
+    "papers/meqou-foundations/blocks/def-elementary-strand",
+    "papers/meqou-foundations/blocks/prop-phase-or-force"
+  ],
+  "leanRef": "qou:MathlibExt.StrandsSplit.elementary_strand",
+  "leanVerified": true,
+  "text": "elementary-strand-force-proof.md",
+  "provenance": "authored"
+}

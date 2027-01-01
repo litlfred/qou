@@ -145,15 +145,17 @@ def main():
 
     # Load symbolic y_λ for n=3
     import json
-    witness_path = HERE / "y-lambda-wenzl-bridge-symbolic-witness.json"
+    # The y_lambda witness stays in computations/; this script moved to phase5/.
+    # A missing file must stop the run: skipping every partition gave tr_M = 0
+    # and a red lean_form_match that was a path bug, not a finding (bean qou-ad4t).
+    witness_path = HERE.parent / "y-lambda-wenzl-bridge-symbolic-witness.json"
     y_sym_map = {}
-    if witness_path.exists():
-        doc = json.load(open(witness_path))
-        tables = doc.get("tables_by_n", doc.get("data", {}).get("tables_by_n", {}))
-        n3 = tables.get("3", {})
-        for w in n3.get("weights", []):
-            part = tuple(w["partition"])
-            y_sym_map[part] = sp.sympify(w["y_lambda_symbolic"], locals={"q": q})
+    doc = json.load(open(witness_path))
+    tables = doc.get("tables_by_n", doc.get("data", {}).get("tables_by_n", {}))
+    n3 = tables.get("3", {})
+    for w in n3.get("weights", []):
+        part = tuple(w["partition"])
+        y_sym_map[part] = sp.sympify(w["y_lambda_symbolic"], locals={"q": q})
 
     # Compute per-partition
     shapes = [(3,), (2, 1), (1, 1, 1)]
@@ -181,9 +183,9 @@ def main():
             print(f"    h-expansion:")
             for k in range(7):
                 ck = cancel(ser.coeff(h_sym, k))
-                ck_float = float(ck.evalf()) if ck != 0 else 0.0
+                ck_str = str(sp.N(ck, 9)) if ck != 0 else "0.0"
                 marker = " ◄" if k == 2 else ""
-                print(f"      h^{k}: {ck} ≈ {ck_float:.8e}{marker}")
+                print(f"      h^{k}: {ck} ≈ {ck_str}{marker}")
 
             results[shape] = {
                 "chi": chi,
@@ -235,11 +237,11 @@ def main():
         # so it is a rarely-executed path rather than a live wrong number in
         # every run. Import it properly and let an ImportError be loud.
         from q_parameter import Q_50_DIGIT_STR as _Q0_STR
-        q0 = mp.mpf(_Q0_STR)
-        tr_num = float(total_tr.subs(q, float(q0)).evalf())
-        lean_num = float(lean_expanded.subs(q, float(q0)).evalf())
-        print(f"  Numerical at q₀: tr_M = {tr_num:.15e}, lean = {lean_num:.15e}")
-        print(f"  Difference: {abs(tr_num - lean_num):.3e}")
+        q0_sp = sp.Float(_Q0_STR, 50)
+        tr_num = sp.N(total_tr.subs(q, q0_sp), 16)
+        lean_num = sp.N(lean_expanded.subs(q, q0_sp), 16)
+        print(f"  Numerical at q₀: tr_M = {tr_num}, lean = {lean_num}")
+        print(f"  Difference: {sp.N(abs(tr_num - lean_num), 4)}")
 
     # Per-partition h² summary
     print(f"\n  Per-partition h² coefficients:")
@@ -293,7 +295,10 @@ def main():
         tolerance=0,
         source="Sum of per-partition contributions must equal Lean-proved form"
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "symbolic H_3 proton Borromean Markov trace decomposition referencing canonical proton pin q_parameter.Q_50_DIGIT_STR",
+    })
     print(f"\n  Witness: {out}")
 
 

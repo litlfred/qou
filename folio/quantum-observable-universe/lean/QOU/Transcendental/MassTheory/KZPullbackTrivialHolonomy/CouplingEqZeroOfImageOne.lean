@@ -26,7 +26,7 @@ theorem coupling_eq_zero_of_image_one (T : MarkovTrace R A) (φ : A →+* KZMat3
     have : (1 : KZMat3) = (qOf t - (qOf t)⁻¹) • (1 : KZMat3) + 1 := hq
     have h0 := congrArg (fun x => x - (1 : KZMat3)) this
     simpa using h0.symm
-  rcases smul_eq_zero.mp hz with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero hz with h | h
   · exact t_eq_zero_of_qOf_sub_inv h
   · exact absurd h one_ne_zero
 end QOU.Mass.KZPullbackTrivial

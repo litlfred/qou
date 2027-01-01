@@ -24,7 +24,7 @@ variable {F K : SSet.{u}} {n m l : ℕ}
 /-- The centre of the simplex. -/
 noncomputable def bary (m : ℕ) : simplex.{u} m := centre m m (vertices m)
 
-theorem bary_apply (i : Fin (m + 1)) : (bary.{u} m).down.1 i = ((m : NNReal) + 1)⁻¹ := by
-  rw [bary, centre, comb_vertices]
+theorem bary_apply (i : Fin (m + 1)) : (bary.{u} m).down.1 i = ((m : ℝ) + 1)⁻¹ := by
+  rw [bary, centre, comb_vertices, ofCoords_apply]
 
 end SSet

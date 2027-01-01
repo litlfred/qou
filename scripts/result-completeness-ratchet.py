@@ -60,12 +60,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLIO = ROOT / "folio"
+sys.path.insert(0, str(ROOT / "scripts/lib"))
+import mathlib_contrib_src as CONTRIB  # noqa: E402
 BASE = ROOT / "docs/audits/result-completeness-baseline.json"
 
 PROVABLE = ("theorem", "lemma", "proposition", "corollary")
 KIND_RE = re.compile(r"export\s+default\s+(theorem|lemma|proposition|corollary|conjecture|proof)\s*\(")
 LABEL_RE = re.compile(r"\blabel:\s*[\"'`]([^\"'`]+)[\"'`]")
-LEAN_REF_RE = re.compile(r"\blean:\s*\{\s*ref:\s*[\"'`]([^\"'`]+)[\"'`]")
+LEAN_REF_RE = re.compile(
+    r"""\blean:\s*\{[^}]*?\bref:\s*["'`]((?<=")[^"\r\n]+(?=")|(?<=')[^'\r\n]+(?=')|(?<=`)[^`\r\n]+(?=`))["'`]""",
+    re.S,
+)
 PROOFS_RE = re.compile(r"\bproofs:\s*\[([^\]]*)\]", re.S)
 CITES_RE = re.compile(r"\bcites:\s*\[\s*[\"'`][^\"'`]+[\"'`]")
 PROVED_IN_RE = re.compile(r"\bprovedIn:\s*(?:\{[^}]*\b(?:cite|key):\s*[\"'`][^\"'`]+[\"'`]|[\"'`][^\"'`]+[\"'`])", re.S)
@@ -140,7 +145,23 @@ class LeanIndex:
             for n in NAMESPACE_RE.findall(t):
                 ns.update(n.split("."))
             ns.update(f.with_suffix("").relative_to(FOLIO).parts)
-            for d in DECL_RE.findall(t):
+            for raw_d in DECL_RE.findall(t):
+                d = raw_d.rstrip(".")  # `theorem foo.{u}` stops at `{`, leaving trailing `.`
+                if not d:
+                    continue
+                parts = d.split(".")
+                self.by_last.setdefault(parts[-1], []).append((ns | set(parts[:-1]), d))
+        # Modules moved to MathlibContrib (epic qou-tcvs) leave only an import shim here.
+        for mod, f in CONTRIB.modules(ROOT).items():
+            self.modules.add(mod)
+            t = f.read_text(errors="ignore")
+            ns = set(mod.split("."))
+            for n in NAMESPACE_RE.findall(t):
+                ns.update(n.split("."))
+            for raw_d in DECL_RE.findall(t):
+                d = raw_d.rstrip(".")
+                if not d:
+                    continue
                 parts = d.split(".")
                 self.by_last.setdefault(parts[-1], []).append((ns | set(parts[:-1]), d))
 
@@ -312,6 +333,29 @@ def selftest() -> int:
     assert bkey("agreement", FOLIO / "p/other/x.ts", "prop:x") == bkey("agreement", FOLIO / "p/ch/x.ts", "prop:x")
     assert INLINE_PROOF.search("text\n\n**Proof.** Since ...")
     assert DECL_RE.findall("@[simp] theorem foo.bar : True := trivial\nnoncomputable def baz := 1") == ["foo.bar", "baz"]
+    poly_raw = DECL_RE.findall("theorem foo_package.{u, v} : True := trivial")
+    assert [d.rstrip(".") for d in poly_raw] == ["foo_package"]
+    m_primed = LEAN_REF_RE.search('lean: { ref: "qou:QOU.AppendixSurreals.VacuumEpsilon\'", validation: "stub" }')
+    assert m_primed and m_primed.group(1) == "qou:QOU.AppendixSurreals.VacuumEpsilon'"
+    m_multi = LEAN_REF_RE.search('lean: {\n  validation: "leanok",\n  ref: "qou:QOU.Aether.unique\'",\n}')
+    assert m_multi and m_multi.group(1) == "qou:QOU.Aether.unique'"
+    m_single = LEAN_REF_RE.search("lean: { ref: 'qou:QOU.Foo.bar', validation: 'leanok' }")
+    assert m_single and m_single.group(1) == "qou:QOU.Foo.bar"
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        tp = Path(td) / "Pkg.lean"
+        tp.write_text("namespace QOU.Nuclear\ntheorem belt_package.{u} : True := trivial\ntheorem unique' : True := trivial\nend QOU.Nuclear\n")
+        li2 = LeanIndex.__new__(LeanIndex)
+        li2.by_last = {}
+        li2.modules = set()
+        ns = {"QOU", "Nuclear"}
+        for raw_d in DECL_RE.findall(tp.read_text()):
+            d = raw_d.rstrip(".")
+            if d:
+                ps = d.split(".")
+                li2.by_last.setdefault(ps[-1], []).append((ns | set(ps[:-1]), d))
+        assert li2.resolves("qou:QOU.Nuclear.belt_package")
+        assert li2.resolves("qou:QOU.Nuclear.unique'")
     li = LeanIndex.__new__(LeanIndex)
     li.by_last = {"unique": [({"QOU", "CategoricalAction"}, "unique")]}
     li.modules = {"QOU.Confinement.TLIsXXZChain"}

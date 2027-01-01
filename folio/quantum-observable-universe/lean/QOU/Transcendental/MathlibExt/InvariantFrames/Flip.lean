@@ -1,21 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+import MathlibContrib.Analysis.InvariantFrames.Flip
 
 /-!
-# Exchanging the arguments of a smooth family of bilinear maps
+# `QOU.Transcendental.MathlibExt.InvariantFrames.Flip` (import shim)
 
-The overview is in `QOU.Transcendental.MathlibExt.InvariantFrames`.
-
-Archimedean step: T3 `MathlibExt.InvariantFrames.contDiffAt_flip`
+This module moved to `MathlibContrib.Analysis.InvariantFrames.Flip` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.InvariantFrames.Flip` lines keep working.
 -/
-
-namespace MathlibExt.InvariantFrames
-
-/-- **Exchanging the arguments of a smooth family of bilinear maps.** -/
-theorem contDiffAt_flip {X E F G : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] {n : WithTop ℕ∞} {f : X → E →L[ℝ] F →L[ℝ] G} {x : X}
-    (hf : ContDiffAt ℝ n f x) : ContDiffAt ℝ n (fun y => (f y).flip) x := by
-  have h : ContDiff ℝ n (ContinuousLinearMap.flipₗᵢ ℝ E F G) := LinearIsometryEquiv.contDiff _
-  exact h.contDiffAt.comp x hf
-
-end MathlibExt.InvariantFrames

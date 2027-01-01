@@ -79,7 +79,7 @@ theorem segment_log {F : ℂ → ℂ} {ρ s₀ : ℝ} (h0 : 0 < s₀) (h1 : s₀
           have hs' := hsub (mem s hs)
           have d : DifferentiableOn ℂ (dslope F (-(s : ℂ))) (Metric.ball 0 ρ) :=
             (differentiableOn_dslope (hb.mem_nhds hs')).2 hF
-          exact AnalyticAt.comp' (g := dslope F (-(s : ℂ))) (f := fun p : ℂ × ℂ => p.1)
+          exact AnalyticAt.comp (g := dslope F (-(s : ℂ))) (f := fun p : ℂ × ℂ => p.1)
             (d.analyticAt (hb.mem_nhds (Metric.ball_subset_ball h1.le hp))) analyticAt_fst
         · simp only [G, indicator_of_notMem hs]; exact analyticAt_const)
       (by
@@ -89,7 +89,7 @@ theorem segment_log {F : ℂ → ℂ} {ρ s₀ : ℝ} (h0 : 0 < s₀) (h1 : s₀
           exact lip _ (mem s hs) _ (Metric.ball_subset_closedBall hp)
         · simp only [G, indicator_of_notMem hs, norm_zero, le_refl])
       ((integrable_indicator_iff measurableSet_Ioc).2 (integrableOn_const (by simp)))
-    have k1 := (AnalyticAt.comp' (g := fun p : ℂ × ℂ => ∫ s, G p s) (f := fun δ => (δ, (0 : ℂ))) key
+    have k1 := (AnalyticAt.comp (g := fun p : ℂ × ℂ => ∫ s, G p s) (f := fun δ => (δ, (0 : ℂ))) key
       (analyticAt_id.prod analyticAt_const)).differentiableAt
     have k2 := (hF δ (Metric.ball_subset_ball h1.le hδ)).differentiableAt
       (hb.mem_nhds (Metric.ball_subset_ball h1.le hδ))

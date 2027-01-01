@@ -1,0 +1,480 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T15:35:02.295549+00:00",
+  "commitSha": "cffa7e54aaa666ef1592590675d86d1cd3d2a932",
+  "assertions": [
+    {
+      "name": "all_sympy_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 17 algebraic lattice-isotropy, moment-hierarchy, dispersion, and dissipation identities in A4StarFluidIsotropyAndEnsembleNSViscosityBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_minus_108",
+      "computed": "3.11472613105e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-108",
+      "source": "Cross-engine agreement between 120-dps python-flint arb and 115-dps mpmath across all certified quantities"
+    },
+    {
+      "name": "flint_arb_relative_ball_radius_below_1e_minus_110",
+      "computed": "1.13486014140e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Rigorous interval enclosure radius in 120-dps python-flint arb"
+    },
+    {
+      "name": "a4star_voronoi_3S1_plus_S2_exact_4th_rank_isotropy_and_cs2_one_sixth",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.a4star_S1_S2_anisotropy_defects_and_exact_voronoi_4th_rank_isotropy & a4star_d4q31_exact_0th_1st_2nd_moment_hierarchy"
+    },
+    {
+      "name": "a4star_3d_spatial_slice_inherits_exact_4th_rank_isotropy_12FCC_16BCC_2rest",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.a4star_3d_spatial_slice_inherits_exact_4th_rank_isotropy"
+    },
+    {
+      "name": "d3q19_d3q15_fchc_d4_isotropic_vs_cubic_z3_corrupts_euler_flux",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.d3q19_d3q15_and_fchc_d4_exact_4th_rank_isotropy & cubic_z3_euler_flux_anisotropy_corruption"
+    },
+    {
+      "name": "o4_discrete_laplacian_rotational_isotropy_and_td_octupole_cancellation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Cross-sector sibling bridges: 1/alpha A_4* O(k^4) dispersion isotropy & nuclear T_d U (-T_d) = BCC octupole cancellation"
+    },
+    {
+      "name": "a4star_and_d3q19_exact_boltzmann_weight_temperatures",
+      "computed": "6.34485459329e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact isotropic Boltzmann temperatures beta_A4* = (5/2) ln 3 and beta_D3Q19 = ln 2"
+    },
+    {
+      "name": "conformal_radiation_bulk_viscosity_exact_zero_vs_massive_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.conformal_bulk_viscosity_vanishes_vs_massive_strictly_positive"
+    },
+    {
+      "name": "internal_nu_q_collapses_to_zero_at_q_eq_1_while_strictly_in_0_half_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.internal_q_viscosity_euler_collapse_at_q_eq_1"
+    },
+    {
+      "name": "lbl_h4_photon_viscosity_diverges_strictly_monotonically_as_q_to_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.lbl_h4_photon_viscosity_diverges_as_q_to_1 (#21806 +h^4 LbL)"
+    },
+    {
+      "name": "interacting_qou_ensemble_converges_to_strictly_positive_classical_ns_viscosity_at_q_eq_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.interacting_qou_ensemble_finite_positive_classical_ns_viscosity"
+    },
+    {
+      "name": "chapman_enskog_discrete_step_positivity_boundary_at_tau_eq_half_dt",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarFluidIsotropyAndEnsembleNSViscosityBridge.chapman_enskog_viscosity_positivity_and_continuum_step"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 399,
+  "computation": "a4star-fluid-isotropy-and-ensemble-ns-viscosity-bridge",
+  "scriptFile": "a4star_fluid_isotropy_and_ensemble_ns_viscosity_bridge_probe.py",
+  "scriptHash": "8578dd23d28e",
+  "scriptCommitSha": "cffa7e54aaa666ef1592590675d86d1cd3d2a932",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/a4star_fluid_isotropy_and_ensemble_ns_viscosity_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/a4star_fluid_isotropy_and_ensemble_ns_viscosity_bridge_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge: (1) exact 2nd- and 4th-rank velocity-shell isotropy of 4D A_4* Voronoi 3*S_1 + S_2 (30 vectors, C_2=12, C_4=2, c_s^2=1/6), its 3D spatial projection (12 FCC + 16 BCC + 2 rest), 3D D3Q19 (2*Z^3+FCC, c_s^2=1/3), 3D D3Q15, and 4D FCHC D_4 vs cubic Z^3 anisotropy defect (+2) and T_d octupole skewness (24*x*y*z); (2) exact standing-wave kernel ker C_q and cleared 0th/1st/2nd equilibrium moment hierarchies for D3Q19 (x72) and A_4* D4Q31 (x144) vs Z^3 Euler-flux corruption (-2); (3) conformal massless traceless fluid (c_s^2=1/3 <-> zeta=0) vs massive bulk viscosity (zeta>0); (4) Chapman-Enskog three-regime q -> 1^+ viscosity separation resolving regularity-breakdown.md's nu_q -> 0 Euler collapse via strictly positive interacting-ensemble viscosity nu_ens(1) > 0 (while leaving classical 3D NS global regularity OPEN, fake_retirements=0); and (5) cross-sector sibling bridges to 1/alpha A_4* dispersion, Cosmology/BBN, and Nuclear FCC/T_d hydrodynamics.",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "working_precision_dps": 115,
+    "flint_arb_precision_dps": 120,
+    "output_precision_dps": 85,
+    "float64_used": false
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.A4StarFluidIsotropyAndEnsembleNSViscosityBridge",
+    "sympy_stage_t2_certification": {
+      "defects": {
+        "a4star_S1_q2_defect": 0,
+        "a4star_S2_q2_defect": 0,
+        "a4star_voronoi_q2_defect": 0,
+        "a4star_S1_q4_defect": 0,
+        "a4star_S2_q4_defect": 0,
+        "a4star_voronoi_q4_isotropy_defect": 0,
+        "a4star_general_weight_defect_formula": 0,
+        "a4star_3d_slice_q2_defect": 0,
+        "a4star_3d_slice_q4_defect": 0,
+        "a4star_3d_projection_counts_defect": 0,
+        "cubic_z3_moments_defect": 0,
+        "fcc_moments_defect": 0,
+        "bcc_moments_defect": 0,
+        "td_moments_and_octupole_defect": 0,
+        "d3q19_isotropy_defect": 0,
+        "d3q15_isotropy_defect": 0,
+        "fchc_d4_isotropy_defect": 0,
+        "d3q19_moment_hierarchy_defect": 0,
+        "a4star_d4q31_moment_hierarchy_defect": 0,
+        "cubic_z3_euler_corruption_defect": 0,
+        "traceless_shear_dissipation_defect": 0,
+        "o4_dispersion_rotational_isotropy_defect": 0
+      },
+      "total_symbolic_defects": 0,
+      "lattice_4th_rank_isotropy_census": [
+        {
+          "stencil": "3D_cubic_Z3",
+          "dim": 3,
+          "num_nonzero_vectors": 6,
+          "total_states": 7,
+          "C2_cleared": 2,
+          "C4_iso_cleared": 0,
+          "anisotropy_defect_Delta4": 2,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": false,
+          "cs2_exact": "undefined_anisotropic"
+        },
+        {
+          "stencil": "3D_FCC_D3_single_speed",
+          "dim": 3,
+          "num_nonzero_vectors": 12,
+          "total_states": 13,
+          "C2_cleared": 8,
+          "C4_iso_cleared": 4,
+          "anisotropy_defect_Delta4": -4,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": false,
+          "cs2_exact": "undefined_anisotropic"
+        },
+        {
+          "stencil": "3D_BCC_single_speed",
+          "dim": 3,
+          "num_nonzero_vectors": 8,
+          "total_states": 9,
+          "C2_cleared": 8,
+          "C4_iso_cleared": 8,
+          "anisotropy_defect_Delta4": -16,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": false,
+          "cs2_exact": "undefined_anisotropic"
+        },
+        {
+          "stencil": "3D_Td_tetrahedral_single_speed",
+          "dim": 3,
+          "num_nonzero_vectors": 4,
+          "total_states": 5,
+          "C2_cleared": 4,
+          "C4_iso_cleared": 4,
+          "anisotropy_defect_Delta4": -8,
+          "third_rank_octupole_skew": "24*x*y*z",
+          "is_4th_rank_isotropic": false,
+          "cs2_exact": "undefined_anisotropic_and_skew"
+        },
+        {
+          "stencil": "3D_D3Q19_2Z3_plus_FCC",
+          "dim": 3,
+          "num_nonzero_vectors": 18,
+          "total_states": 19,
+          "C2_cleared": 12,
+          "C4_iso_cleared": 4,
+          "anisotropy_defect_Delta4": 0,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": true,
+          "cs2_exact": "1/3"
+        },
+        {
+          "stencil": "3D_D3Q15_8Z3_plus_BCC",
+          "dim": 3,
+          "num_nonzero_vectors": 14,
+          "total_states": 15,
+          "C2_cleared": 24,
+          "C4_iso_cleared": 8,
+          "anisotropy_defect_Delta4": 0,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": true,
+          "cs2_exact": "1/3"
+        },
+        {
+          "stencil": "4D_FCHC_D4_FHP1986",
+          "dim": 4,
+          "num_nonzero_vectors": 24,
+          "total_states": 25,
+          "C2_cleared": 12,
+          "C4_iso_cleared": 4,
+          "anisotropy_defect_Delta4": 0,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": true,
+          "cs2_exact": "1/3"
+        },
+        {
+          "stencil": "4D_A4star_S1_shortest_shell",
+          "dim": 4,
+          "num_nonzero_vectors": 10,
+          "total_states": 11,
+          "C2_cleared": 2,
+          "C4_iso_cleared": 0,
+          "anisotropy_defect_Delta4": 2,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": false,
+          "cs2_exact": "undefined_anisotropic"
+        },
+        {
+          "stencil": "4D_A4star_S2_second_shell",
+          "dim": 4,
+          "num_nonzero_vectors": 20,
+          "total_states": 21,
+          "C2_cleared": 6,
+          "C4_iso_cleared": 2,
+          "anisotropy_defect_Delta4": -6,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": false,
+          "cs2_exact": "undefined_anisotropic"
+        },
+        {
+          "stencil": "4D_A4star_D4Q31_Voronoi_3S1_plus_S2",
+          "dim": 4,
+          "num_nonzero_vectors": 30,
+          "total_states": 31,
+          "C2_cleared": 12,
+          "C4_iso_cleared": 2,
+          "anisotropy_defect_Delta4": 0,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": true,
+          "cs2_exact": "1/6"
+        },
+        {
+          "stencil": "3D_slice_of_A4star_D4Q31_12FCC_16BCC_2rest",
+          "dim": 3,
+          "num_nonzero_vectors": 28,
+          "total_states": 31,
+          "C2_cleared": 12,
+          "C4_iso_cleared": 2,
+          "anisotropy_defect_Delta4": 0,
+          "third_rank_octupole_skew": "0",
+          "is_4th_rank_isotropic": true,
+          "cs2_exact": "1/6"
+        }
+      ]
+    },
+    "proton_pinned_q0_fluid_constants_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_equals_q0_minus_q0_inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "h0_pow4": "0.001910232664288297950336574606959902391378498655620128613477838163354403615516707594638",
+      "inv_h0_pow4_lbl_enhancement": "523.4964403525020286418266267878920234319759562915634641725750669538892502142375908506",
+      "nu_q0_internal_regularity_breakdown": "0.04954085802212925391958855875945303199262918669472290965444090713858846767188344061479",
+      "beta_A4star_voronoi_5_2_ln3": "2.746530721670274228488113092306314261618726394556873629336735834093735733046522417184",
+      "T_A4star_voronoi": "0.3640956906507349574456960662944428002450544229020846978905208253181124332775174986589",
+      "beta_D3Q19_ln2": "0.6931471805599453094172321214581765680755001343602552541206800094933936219696947156059",
+      "T_D3Q19": "1.442695040888963407359924681001892137426645954152985934135449406931109219181185079886",
+      "cs2_3D_conformal_D3Q19": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "cs2_4D_A4star_D4Q31": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+    },
+    "three_regime_q_to_1_viscosity_table": [
+      {
+        "point": "q0_proton_pin",
+        "q": "1.10997858275138080759166909561",
+        "h_equals_q_minus_q_inv": "0.20906029879563931543084621312967494",
+        "regime0_internal_nu_q_euler_collapse": "0.04954085802212925391958855875945303199262918669472290965444090713858846767188344061479",
+        "regime1a_tree_photon_vlasov": "infinity_collisionless_Vlasov",
+        "regime1b_lbl_h4_photon_tau_over_tau0": "523.4964403525020286418266267878920234319759562915634641725750669538892502142375908506",
+        "regime1b_lbl_h4_photon_nu_over_tau0_3D": "174.4988134508340095472755422626306744773253187638544880575250223179630834047458636169",
+        "regime2_interacting_ensemble_nu_over_nu_class": "0.9581240312884848575743773139394539115762829599545801363576731209096406814133692439728"
+      },
+      {
+        "point": "q_1p01",
+        "q": "1.01000000000000000000000000000",
+        "h_equals_q_minus_q_inv": "0.019900990099009900990099009900990099",
+        "regime0_internal_nu_q_euler_collapse": "0.004950495049504950495049504950495049504950495049504950495049504950495049504950495049505",
+        "regime1a_tree_photon_vlasov": "infinity_collisionless_Vlasov",
+        "regime1b_lbl_h4_photon_tau_over_tau0": "6375309.386718363254540406504640487785478412385305886003274831750759549846591538548362",
+        "regime1b_lbl_h4_photon_nu_over_tau0_3D": "2125103.128906121084846802168213495928492804128435295334424943916919849948863846182787",
+        "regime2_interacting_ensemble_nu_over_nu_class": "0.9996041073861140437850900752462501347740906966156850280284542928939593289790208663658"
+      },
+      {
+        "point": "q_1p001",
+        "q": "1.00100000000000000000000000000",
+        "h_equals_q_minus_q_inv": "0.0019990009990009990009990009990009990",
+        "regime0_internal_nu_q_euler_collapse": "0.0004995004995004995004995004995004995004995004995004995004995004995004995004995004995005",
+        "regime1a_tree_photon_vlasov": "infinity_collisionless_Vlasov",
+        "regime1b_lbl_h4_photon_tau_over_tau0": "62625031218.76171874609765356591735852061444110092174617200704719989014583272074338165",
+        "regime1b_lbl_h4_photon_nu_over_tau0_3D": "20875010406.25390624869921785530578617353814703364058205733568239996338194424024779388",
+        "regime2_interacting_ensemble_nu_over_nu_class": "0.9999960040109739851119436385717770890108531063892662425202925770593054916749105321916"
+      },
+      {
+        "point": "q_1p0001",
+        "q": "1.00010000000000000000000000000",
+        "h_equals_q_minus_q_inv": "0.00019999000099990000999900009999000100",
+        "regime0_internal_nu_q_euler_collapse": "4.999500049995000499950004999500049995000499950004999500049995000499950004999500049995e-5",
+        "regime1a_tree_photon_vlasov": "infinity_collisionless_Vlasov",
+        "regime1b_lbl_h4_photon_tau_over_tau0": "625125003124687.5117187499609414059814599603271606455991821472152711114801412438979172",
+        "regime1b_lbl_h4_photon_nu_over_tau0_3D": "208375001041562.5039062499869804686604866534423868818663940490717570371600470812993057",
+        "regime2_interacting_ensemble_nu_over_nu_class": "0.9999999600040010997399850111994396380571077970890001086291330326023005147383141379677"
+      },
+      {
+        "point": "q_1p000001",
+        "q": "1.00000100000000000000000000000",
+        "h_equals_q_minus_q_inv": "1.9999990000009999990000009999990000e-6",
+        "regime0_internal_nu_q_euler_collapse": "4.999995000004999995000004999995000004999995000004999995000004999995000004999995000005e-7",
+        "regime1a_tree_photon_vlasov": "infinity_collisionless_Vlasov",
+        "regime1b_lbl_h4_photon_tau_over_tau0": "62500125000031249968750.01171874999999609375390624731445458984313964855957041931134033",
+        "regime1b_lbl_h4_photon_nu_over_tau0_3D": "20833375000010416656250.00390624999999869791796874910481819661437988285319013977044678",
+        "regime2_interacting_ensemble_nu_over_nu_class": "0.9999999999960000040000109999739999850001119999439996380005710007799970890000000108640"
+      },
+      {
+        "point": "q_exact_1",
+        "q": "1.00000000000000000000000000000",
+        "h_equals_q_minus_q_inv": "0",
+        "regime0_internal_nu_q_euler_collapse": "0",
+        "regime1a_tree_photon_vlasov": "infinity_collisionless_Vlasov",
+        "regime1b_lbl_h4_photon_tau_over_tau0": "diverges_O_h_minus_4_infinity",
+        "regime1b_lbl_h4_photon_nu_over_tau0_3D": "diverges_O_h_minus_4_infinity",
+        "regime2_interacting_ensemble_nu_over_nu_class": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "conformal_vs_massive_bulk_viscosity_profiles": [
+      {
+        "fluid_regime": "conformal_radiation_photon_3D",
+        "cs2_exact": "1/3",
+        "trace_Tmu_mu_over_eps": "0",
+        "bulk_viscosity_factor_zeta_over_tau_eps": "0"
+      },
+      {
+        "fluid_regime": "mildly_relativistic_quarter",
+        "cs2_exact": "1/4",
+        "trace_Tmu_mu_over_eps": "0.25000000000000000000000000000000000",
+        "bulk_viscosity_factor_zeta_over_tau_eps": "0.006944444444444444444444444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+        "fluid_regime": "a4star_d4q31_sound_speed_sixth",
+        "cs2_exact": "1/6",
+        "trace_Tmu_mu_over_eps": "0.50000000000000000000000000000000000",
+        "bulk_viscosity_factor_zeta_over_tau_eps": "0.02777777777777777777777777777777777777777777777777777777777777777777777777777777777778"
+      },
+      {
+        "fluid_regime": "warm_massive_tenth",
+        "cs2_exact": "1/10",
+        "trace_Tmu_mu_over_eps": "0.70000000000000000000000000000000000",
+        "bulk_viscosity_factor_zeta_over_tau_eps": "0.05444444444444444444444444444444444444444444444444444444444444444444444444444444444444"
+      },
+      {
+        "fluid_regime": "cold_pressureless_dust_zero",
+        "cs2_exact": "0",
+        "trace_Tmu_mu_over_eps": "1.0000000000000000000000000000000000",
+        "bulk_viscosity_factor_zeta_over_tau_eps": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      }
+    ],
+    "chapman_enskog_discrete_step_checks": [
+      {
+        "tau_over_dt_label": "stability_boundary_half",
+        "tau_over_dt": "1/2",
+        "nu_D3Q19_over_dt": "0",
+        "nu_A4star_D4Q31_over_dt": "0"
+      },
+      {
+        "tau_over_dt_label": "unit_relaxation_one",
+        "tau_over_dt": "1",
+        "nu_D3Q19_over_dt": "0.1666666666666666666666666666666666666667",
+        "nu_A4star_D4Q31_over_dt": "0.08333333333333333333333333333333333333333"
+      },
+      {
+        "tau_over_dt_label": "three_halves",
+        "tau_over_dt": "3/2",
+        "nu_D3Q19_over_dt": "0.3333333333333333333333333333333333333333",
+        "nu_A4star_D4Q31_over_dt": "0.1666666666666666666666666666666666666667"
+      },
+      {
+        "tau_over_dt_label": "two_steps",
+        "tau_over_dt": "2",
+        "nu_D3Q19_over_dt": "0.5000000000000000000000000000000000000000",
+        "nu_A4star_D4Q31_over_dt": "0.2500000000000000000000000000000000000000"
+      }
+    ],
+    "cross_sector_sibling_bridges": {
+      "worker2_alpha_A4star_lattice_dispersion": {
+        "theorem": "a4star_and_d3q19_discrete_laplacian_o4_rotational_isotropy",
+        "mechanism": "Unique positive-weight A_4* Voronoi combination 3*S_1 + S_2 (30 vectors) annihilates the O(k^4) cubic/simplex rotational-symmetry-breaking artifact (Delta_4 = 0) in the A_4* Wilson-Dirac / lattice-Laplacian dispersion relation."
+      },
+      "worker11_cosmology_BBN_conformal_radiation_vs_massive_fluid": {
+        "theorem": "conformal_traceless_stress_energy_iff_sound_speed_inv_d & conformal_bulk_viscosity_vanishes_vs_massive_strictly_positive",
+        "mechanism": "Massless radiation-era photons satisfy T^mu_mu = 0 <-> c_s^2 = 1/3 <-> bulk viscosity zeta = 0 identically, whereas massive particles (c_s^2 < 1/3) develop strictly positive bulk viscosity zeta = tau_coll (1 - 3 c_s^2)^2 eps / 9 > 0 and finite shear viscosity nu_ens = c_s^2 (tau_coll - dt/2) > 0 across reheating and BBN."
+      },
+      "workers1_and_9_nuclear_FCC_Td_hydrodynamics": {
+        "theorem": "a4star_3d_spatial_slice_inherits_exact_4th_rank_isotropy & nuclear_td_octupole_cancels_under_centrosymmetric_pairing",
+        "mechanism": "Restricting A_4*'s isotropic 3*S_1 + S_2 shell to u_4 = 0 projects onto 12 FCC + 16 BCC + 2 rest vectors in 3D with exact 4th-rank isotropy inherited identically, while D3Q19 (2*Z^3 + 1*FCC) yields exact c_s^2 = 1/3 and centrosymmetric pairing T_d U (-T_d) = BCC cancels single-tetrahedron 3rd-rank octupole skewness 24 x y z = 0 for parity-even giant-dipole standing-wave modes."
+      }
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 46,
+      "max_rel_diff_flint_vs_mpmath": "3.11472613105e-110",
+      "max_flint_arb_rel_radius": "1.13486014140e-116"
+    },
+    "comparison_boundary_literature": {
+      "FHP_1986": "Frisch, Hasslacher, Pomeau, Phys. Rev. Lett. 56, 1505 (1986): 4D FCHC (D_4, 24 vectors) isotropic 4th-rank lattice gas",
+      "Chapman_Cowling_1970": "Chapman & Cowling, The Mathematical Theory of Non-Uniform Gases (3rd ed., 1970): Chapman-Enskog shear viscosity nu = c_s^2 tau_coll",
+      "Madelung_1927": "Madelung, Z. Phys. 40, 322 (1927): quantum hydrodynamic continuity + Euler equations (zero shear viscosity for a pure single-particle wavefunction)",
+      "Cardona_2021": "Cardona, Miranda, Peralta-Salas, Presas, PNAS 118, e2026818118 (2021): universality of stationary Euler flows on 3-manifolds",
+      "Clay_NS_Regularity_Status": "OPEN: deriving fixed-viscosity classical Navier-Stokes from an interacting QOU ensemble resolves regularity-breakdown.md's nu_q -> 0 Euler collapse, NOT the open Clay Millennium global 3D NS smoothness problem (fake_retirements = 0)."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate.constants), which is the proton pin"
+}

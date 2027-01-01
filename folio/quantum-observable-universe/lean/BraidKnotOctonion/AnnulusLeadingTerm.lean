@@ -16,7 +16,7 @@ set_option autoImplicit false
 (`plane_value`). For large `m` one permutation dominates in the determinant for a pair of partitions, so the
 determinant is a power of `s` times a power series with constant term `±1` (`index_leading`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

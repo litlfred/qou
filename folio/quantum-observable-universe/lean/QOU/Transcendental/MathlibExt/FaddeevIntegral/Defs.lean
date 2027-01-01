@@ -16,7 +16,7 @@ import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import QOU.Transcendental.MathlibExt.QPochhammerTheta
-import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
+import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 import Mathlib.Analysis.Meromorphic.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv

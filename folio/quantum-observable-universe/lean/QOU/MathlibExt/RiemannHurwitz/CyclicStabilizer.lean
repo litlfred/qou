@@ -105,7 +105,7 @@ theorem isCyclic_of_fixes : IsCyclic H := by
     rw [mul_comm]
     exact Near.mul_left h (hχ0 σ) (near_comp h hk hv (hH σ.1 σ.2) (hχ τ))
   let f : H →* k := { toFun := χ, map_one' := h1, map_mul' := hmul }
-  refine isCyclic_of_subgroup_isDomain f ((injective_iff_map_eq_one f).2 fun σ hσ => ?_)
+  refine isCyclic_of_injective_ringHom f ((injective_iff_map_eq_one f).2 fun σ hσ => ?_)
   have hσ' : ∀ i : ℕ, χ (σ ^ i) = 1 := fun i => by
     have := map_pow f σ i
     rw [hσ, one_pow] at this

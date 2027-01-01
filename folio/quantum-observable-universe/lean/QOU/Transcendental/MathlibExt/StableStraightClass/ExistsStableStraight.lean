@@ -17,6 +17,8 @@ open HermitianSquares StandardForm GeneralLinear DiscreteLinearGroup KTheory Mod
 variable {R : Type} [CommRing R] {ι : Type} [Fintype ι] {𝕜 : ι → Type} [∀ i, RCLike (𝕜 i)]
   (φ : ∀ i, R →+* 𝕜 i)
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- The classes of all levels come from one class on the stable group. -/
 theorem exists_stableStraight {p : ℕ} (hp : 2 ≤ p) (l : Dual ℝ (∀ i, 𝕜 i)) :
     ∃ Φ : groupHomology (Rep.trivial ℚ (stableGL R) ℚ) p →ₗ[ℚ] ℝ,

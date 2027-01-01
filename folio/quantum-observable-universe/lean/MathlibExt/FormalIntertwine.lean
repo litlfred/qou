@@ -81,7 +81,7 @@ theorem formal_intertwine {k K : Type*} [CommRing k] [CommRing K] [Algebra k⟦X
     have h1 := (intertwine_iff G' (A n) (B n)).1 (h G' (fun i => (intertwine_iff G' _ _).2 fun a b => by simpa only [hG'] using hG i a b) n) a b
     simpa only [hG'] using h1
   · have h1 := (intertwine_iff g _ _).1 (hg i) a b
-    simpa only [ent_mapEnd] using h1
+    simpa only [ent_mapEnd, RingHom.comp_apply] using h1
 
 theorem trace_ent {A : Type*} [CommRing A] (T : Module.End A (ι → A)) : LinearMap.trace A (ι → A) T = ∑ a, ent T a a := by
   rw [LinearMap.trace_eq_matrix_trace A (Pi.basisFun A ι)]

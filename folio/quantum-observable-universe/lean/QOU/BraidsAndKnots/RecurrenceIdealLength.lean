@@ -116,8 +116,12 @@ theorem coeffAt_mul_extreme (q g : QuantumTorus A) {x c : ℤ}
     coeffAt (q * g) (x + c) = coeffAt q x * Multiplicative.ofAdd x • coeffAt g c := by
   have h1 : coeffAt (q * g) (x + c) = ∑ y ∈ q.support, q.coeff y * y • coeffAt g
       (x + c - Multiplicative.toAdd y) := by
-    conv_lhs => rw [← sum_single q, sum_mul, coeffAt, coeff_sum]
-    rw [sum_def']
+    have hs : q = ∑ y ∈ q.support, single y (q.coeff y) := (sum_single q.coeff).symm
+    let φ : QuantumTorus A →+ A :=
+      AddMonoidHom.mk' (fun f => coeffAt f (x + c)) fun f f' =>
+        DFunLike.congr_fun (coeff_add f f') _
+    conv_lhs => rw [hs, Finset.sum_mul]
+    refine (map_sum φ _ _).trans ?_
     refine Finset.sum_congr rfl fun y _ => ?_
     exact coeffAt_monomial_mul (Multiplicative.toAdd y) (q.coeff y) g (x + c)
   rw [h1, Finset.sum_eq_single (Multiplicative.ofAdd x)]
@@ -141,7 +145,7 @@ theorem isUnit_of_length_division [IsDomain A] {g : QuantumTorus A} {c d : ℤ} 
       (if n = 0 then 1 else 0) + if n = d - c then 1 else 0 := by
     intro n
     have : ∀ f f' : QuantumTorus A, coeffAt (f + f') n = coeffAt f n + coeffAt f' n :=
-      fun f f' => coeff_add f f' _
+      fun f f' => DFunLike.congr_fun (coeff_add f f') _
     rw [this, coeffAt_monomial, coeffAt_monomial]
   have hr : ∀ a b : ℤ, d - c ≤ b - a → coeffAt r a = 0 ∨ coeffAt r b = 0 := by
     intro a b hab
@@ -159,7 +163,7 @@ theorem isUnit_of_length_division [IsDomain A] {g : QuantumTorus A} {c d : ℤ} 
     simp [show ¬ (0 = d - c) by omega, show ¬ (d - c = 0) by omega] at this
   obtain ⟨x, y, hxy, hx, hy, hq', -⟩ := exists_bounds hq
   have hadd : ∀ n, coeffAt (monomial 0 1 + monomial (d - c) 1 : QuantumTorus A) n =
-      coeffAt (q * g) n + coeffAt r n := fun n => by rw [h1]; exact coeff_add _ _ _
+      coeffAt (q * g) n + coeffAt r n := fun n => by rw [h1]; exact DFunLike.congr_fun (coeff_add _ _) _
   have unit : ∀ {z e : ℤ}, coeffAt q z ≠ 0 → coeffAt g e ≠ 0 →
       (∀ m, coeffAt q m ≠ 0 → coeffAt g (z + e - m) ≠ 0 → m = z) → coeffAt r (z + e) = 0 →
       IsUnit (coeffAt g e) := by

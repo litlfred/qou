@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Integrable`.
 
 Archimedean step: T3 `continuous_dhy`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
 -/
 
 set_option autoImplicit false
@@ -23,6 +23,6 @@ lemma continuous_dhy {U : H3 → T3} (hU : Continuous U) : Continuous fun x => d
   have u0 : Continuous fun x => U x 0 := (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 3)).continuous.comp hU
   have u1 : Continuous fun x => U x 1 := (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 3)).continuous.comp hU
   have u2 : Continuous fun x => U x 2 := (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 3)).continuous.comp hU
-  exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by fin_cases i <;> simp <;> fun_prop)
+  exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by fin_cases i <;> simp <;> first | exact u0.sub (h1.mul u2) | exact u1.sub (h2.mul u2) | exact (h4.mul (((h1.mul u0).add (h2.mul u1)).add u2)).sub (h3.mul u2))
 
 end QOU.FluidDynamics.H3

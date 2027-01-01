@@ -28,8 +28,8 @@ scripts/saddle-exactness-exclusions.json WITH that reason. The script never gues
 
 Scopes:
   lean     every tracked folio/**.lean file                        (strict gate)
-  paper    folio/quantum-observable-universe/**.{ts,md,tex}, not    (warn)
-           lean/: a line naming a saddle with ≈ or a decimal literal
+  paper    folio/{quantum-observable-universe,meqou-*}/**.{ts,md,tex},
+           not lean/: a line naming a saddle with ≈ or a decimal   (warn)
   compute  computations/**.py, docs/audits/scripts/**.py: a file    (warn)
            naming a saddle that calls a numeric root finder / argmax
 
@@ -57,6 +57,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts/lib"))
+from paper_roots import paper_roots as _paper_roots  # noqa: E402
 BASELINE = ROOT / "scripts" / "saddle-exactness-baseline.json"
 EXCLUSIONS = ROOT / "scripts" / "saddle-exactness-exclusions.json"
 SCOPES = ("lean", "paper", "compute")
@@ -185,9 +187,10 @@ def files_for(scope: str) -> list[str]:
     if scope == "lean":
         return [p for p in tracked("*.lean") if p.startswith("folio/")]
     if scope == "paper":
+        prefixes = tuple(f"{p.relative_to(ROOT).as_posix()}/" for p in _paper_roots(ROOT))
         out = []
         for pat in ("*.ts", "*.md", "*.tex"):
-            out += [p for p in tracked(pat) if p.startswith("folio/quantum-observable-universe/")
+            out += [p for p in tracked(pat) if p.startswith(prefixes)
                     and "/lean/" not in p]
         return out
     return [p for p in tracked("*.py")

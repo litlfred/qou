@@ -17,7 +17,8 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 
-import json, time, math
+from decimal import Decimal
+import json, time
 from pathlib import Path
 from mpmath import mp, mpf, fabs
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
@@ -41,6 +42,17 @@ B_AME = {
 }
 AME_SIG = {'D': 8, 'T': 8, '3He': 9, '4He': 9}
 
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
 def n_stat(lam):
     return sum(i * lam[i] for i in range(len(lam)))
 
@@ -54,12 +66,15 @@ def conjugate(lam):
 def sgn_conjugate_parabolic(lam):
     """(-1)^{n(λ)} = sgn(w_0^{S_{λ'}}) via Macdonald I.1.5."""
     conj = conjugate(lam)
-    return math.prod((-1)**(p*(p-1)//2) for p in conj)
+    prod = 1
+    for p in conj:
+        prod *= (-1) ** (p * (p - 1) // 2)
+    return prod
 
 def dim_sn(lam):
     """f^λ = dim(V_λ) via hook-length formula."""
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -130,10 +145,10 @@ for name, chi_file, y_dict, Z, N in atoms:
     }
 
     print(f"\n── {name} (A={A}, Z={Z}, N={N}) ──")
-    print(f"  Σ y·χ·sgn·f = {float(total):>12.6f}")
-    print(f"  B_pred = m_e × |Σ| = {float(B_pred_mp):>10.4f} MeV")
-    print(f"  B_AME              = {float(B_ame):>10.4f} MeV")
-    print(f"  err = {float(err_mp):>+10.4f} MeV ({float(err_pct_mp):>+7.2f}%)")
+    print(f"  Σ y·χ·sgn·f = {_d(total):>12.6f}")
+    print(f"  B_pred = m_e × |Σ| = {_d(B_pred_mp):>10.4f} MeV")
+    print(f"  B_AME              = {_d(B_ame):>10.4f} MeV")
+    print(f"  err = {_d(err_mp):>+10.4f} MeV ({_d(err_pct_mp):>+7.2f}%)")
 
 print("\n" + "=" * 72)
 print("SUMMARY TABLE")
@@ -141,7 +156,7 @@ print(f"{'Atom':>4s} {'B_pred':>10s} {'B_AME':>10s} {'err':>10s} {'err%':>8s}")
 print("-" * 45)
 for name in ['D', 'T', '3He', '4He']:
     r = results[name]
-    print(f"{name:>4s} {float(mpf(r['B_pred_MeV'])):>10.4f} {float(mpf(r['B_AME_MeV'])):>10.4f} {float(mpf(r['err_MeV'])):>+10.4f} {float(mpf(r['err_pct'])):>+7.2f}%")
+    print(f"{name:>4s} {_d(mpf(r['B_pred_MeV'])):>10.4f} {_d(mpf(r['B_AME_MeV'])):>10.4f} {_d(mpf(r['err_MeV'])):>+10.4f} {_d(mpf(r['err_pct'])):>+7.2f}%")
 
 # Witness
 witness = {

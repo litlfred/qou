@@ -84,6 +84,12 @@ def prisms (k : Type*) [CommRing k] (ε : F → ℤ) (p q : F → Fin 3 → Y) :
 /-- The chain of cones. -/
 def cones (k : Type*) [CommRing k] (ε : F → ℤ) (v : F → S) (q : F → Fin 3 → Y) : SC (coneOver S A) k 2 := ∑ x, ε x • single (v x, str (q x)) 1
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency false in
 /-- **The flags of a triangulation give a relative cycle.** -/
 theorem flag_cycle (h : Flags Γ ε v p q) (hs : ∀ (γ : Γ) {n : ℕ} (w : Fin (n + 1) → Y), str (fun j => γ • w j) = γ • str w)
     (hf : ∀ {n : ℕ} (w : Fin (n + 2) → Y) i, A.act (fv n i) (str w) = str (w ∘ i.succAbove)) :

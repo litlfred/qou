@@ -152,10 +152,20 @@ end Sign
 
 section SignBlindness
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- The fractional Tjon deviation of a ladder `(M₂, M₃, M₄)`. -/
-def fracTjon (M₂ M₃ M₄ : K) : K := (M₄ - (4 * M₃ - 6 * M₂)) / M₄
+private theorem ringInverse_neg (a : K) : Ring.inverse (-a) = -Ring.inverse a := by
+  by_cases ha : IsUnit a
+  · obtain ⟨u, rfl⟩ := ha
+    have hneg : -(u : K) = ((-u : Kˣ) : K) := rfl
+    rw [hneg, Ring.inverse_unit, Ring.inverse_unit]
+    simp
+  · have hna : ¬ IsUnit (-a) := fun h => ha (by simpa using h.neg)
+    rw [Ring.inverse_non_unit _ ha, Ring.inverse_non_unit _ hna, neg_zero]
+
+/-- The fractional Tjon deviation of a ladder `(M₂, M₃, M₄)`, over any commutative ring
+using `Ring.inverse`. -/
+noncomputable def fracTjon (M₂ M₃ M₄ : K) : K := (M₄ - (4 * M₃ - 6 * M₂)) * Ring.inverse M₄
 
 /-- **The fractional Tjon deviation is BLIND to a global sign flip.** Negating the
 whole ladder negates the numerator and the denominator alike, so the score is
@@ -166,18 +176,19 @@ used to argue that the operator "matches nature's sign", and separately that the
 match was "fake because the operator's ladder is globally negative". **Both
 arguments are vacuous**: a quantity invariant under the flip can neither confirm
 nor refute the sign convention. Only the *ladder growth* discriminates, and that
-is likewise sign-blind, which is why it survived when the sign claims did not. -/
+is likewise sign-blind, which is why it survived when the sign claims do not. -/
 theorem fracTjon_neg (M₂ M₃ M₄ : K) :
     fracTjon (-M₂) (-M₃) (-M₄) = fracTjon M₂ M₃ M₄ := by
   unfold fracTjon
   have h : (-M₄) - (4 * (-M₃) - 6 * (-M₂)) = -(M₄ - (4 * M₃ - 6 * M₂)) := by ring
-  rw [h, neg_div_neg_eq]
+  rw [h, ringInverse_neg, neg_mul_neg]
 
 /-- The normalised ladder is sign-blind for the same reason, which is why the
 flatness finding survives the convention correction while the sign claims do
 not. -/
 theorem ladder_ratio_neg (M₂ M_A : K) :
-    (-M_A) / (-M₂) = M_A / M₂ := neg_div_neg_eq M_A M₂
+    (-M_A) * Ring.inverse (-M₂) = M_A * Ring.inverse M₂ := by
+  rw [ringInverse_neg, neg_mul_neg]
 
 end SignBlindness
 

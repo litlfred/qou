@@ -1,4 +1,5 @@
 {
+  "scriptFile": "triality_hypercharge_y2_probe.py",
   "probe": "triality_hypercharge_y2_probe",
   "bean": "qou-99qc",
   "id": "ε-Y2",

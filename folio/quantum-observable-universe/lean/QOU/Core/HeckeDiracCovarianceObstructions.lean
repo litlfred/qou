@@ -161,7 +161,7 @@ variable {K : Type*} [CommRing K]
 /-- `c_q = q⁻¹ / ℏ_q` with `ℏ_q = 1 - q⁻¹` is `1 / (q - 1)`, for every unit `q`. -/
 theorem lightconeSpeed_eq_qinv_div_hbar {q qinv : K} (hq : q * qinv = 1) :
     qinv * Ring.inverse (1 - qinv) = Ring.inverse (q - 1) := by
-  have hu : IsUnit qinv := isUnit_of_mul_eq_one qinv q (by rw [mul_comm, hq])
+  have hu : IsUnit qinv := IsUnit.of_mul_eq_one (a := qinv) q (by rw [mul_comm, hq])
   rw [show 1 - qinv = (q - 1) * qinv by linear_combination -hq, Ring.mul_inverse_rev,
     ← mul_assoc, Ring.mul_inverse_cancel _ hu, one_mul]
 

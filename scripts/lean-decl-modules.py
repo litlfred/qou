@@ -116,6 +116,7 @@ def resolve(target: str, prefix: list[str], known: dict[str, str]) -> str | None
 
 
 def main() -> int:
+    include_contrib = "--include-contrib" in sys.argv[1:]
     out: dict[str, str] = {}
     modules: set[str] = set()
     pending: list[tuple[str, list[str], str]] = []
@@ -136,6 +137,13 @@ def main() -> int:
             modules.add(parts[1])
             for d in decls(ROOT / parts[2], pending):
                 out.setdefault(d, parts[1])
+    if include_contrib:
+        sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+        import mathlib_contrib_src  # noqa: PLC0415
+        for mod, path in sorted(mathlib_contrib_src.modules(ROOT).items()):
+            modules.add(mod)
+            for d in decls(path, pending):
+                out.setdefault(d, mod)
     aliases = {}
     for full, prefix, target in pending:
         if (t := resolve(target, prefix, out)) is not None and t != full:
