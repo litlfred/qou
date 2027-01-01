@@ -71,7 +71,7 @@ and median-resummation statements for Habiro elements that come from radial limi
 of partial theta series through a strange identity \cite[Thm. 1.2]{crew2023}, and
 deduce the conjecture for the torus-knot families $T(2,2u+1)$ and $T(3,2^k)$
 \cite[Cor. 1.5 and §3]{crew2023}; it holds
-[for every torus knot](#meqou-standard-model:thm:torus-knot-kashaev-resurgence). The hyperbolic knot $4_1$ is not in that class,
+[for every torus knot](#meqou-geometry-and-mass:thm:torus-knot-costin-garoufalidis-resurgence). The hyperbolic knot $4_1$ is not in that class,
 and the source supplies no strange identity for its tail, so the proved resurgence
 does not transfer to item 2: the action $A_0 = \pi^2/5$ above is an
 optimal-truncation statement about the real-$q$ series and is not a consequence of

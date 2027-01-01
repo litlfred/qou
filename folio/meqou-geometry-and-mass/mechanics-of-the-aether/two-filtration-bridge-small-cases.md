@@ -22,11 +22,11 @@ conditional on two named hypotheses and does not give the depth values.
 
 **Self-conjugate $\lambda = (2, 2)$, $n = 4$ (figure-8 row)**
 
-The figure-8 knot $4_1$ is amphichiral, and $\mathrm{CS}(4_1) = 0 \pmod{\pi^2 \mathbb{Z}}$ [by its ideal triangulation](#meqou-annexes:prop:figure-eight-chern-simons-zero). Its volume is non-trivial: $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \in \mathcal{P}_2 / \mathcal{P}_1$. Pairing of $e_{(2, 2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ via Markov trace produces $\mathrm{Vol}(4_1) \neq 0$. This agrees with the predicted value $d_{\mathrm{II}}((2, 2)) = 2$.
+The figure-8 knot $4_1$ is amphichiral, and $\mathrm{CS}(4_1) = 0 \pmod{\pi^2 \mathbb{Z}}$ [by its ideal triangulation](#prop:figure-eight-cs-vanishing). Its volume is non-trivial: $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \in \mathcal{P}_2 / \mathcal{P}_1$. Pairing of $e_{(2, 2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ via Markov trace produces $\mathrm{Vol}(4_1) \neq 0$. This agrees with the predicted value $d_{\mathrm{II}}((2, 2)) = 2$.
 
 **Chiral pair $(3) + (1, 1, 1)$, $n = 3$ (trefoil row)**
 
-Trefoil $T(2, 3) = 3_1$ is chiral. Its volume is 0 and $\mathrm{CS}(3_1) = -\pi^2/6$. That value has depth 2, not 3: it is a rational multiple of $\pi^2 = -(i\pi)^2$, a product of two depth-1 periods. The same holds for hyperbolic knots, where the complexified volume $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#meqou-annexes:thm:complex-volume-finite-volume). The trefoil therefore gives no evidence for the predicted value $d_{\mathrm{II}} = 3$ on a chiral pair.
+Trefoil $T(2, 3) = 3_1$ is chiral. Its volume is 0 and $\mathrm{CS}(3_1) = -\pi^2/6$. That value has depth 2, not 3: it is a rational multiple of $\pi^2 = -(i\pi)^2$, a product of two depth-1 periods. The same holds for hyperbolic knots, where the complexified volume $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:finite-volume-rogers-complex-volume). The trefoil therefore gives no evidence for the predicted value $d_{\mathrm{II}} = 3$ on a chiral pair.
 
 **Self-conjugate $\lambda = (2, 1)$, $n = 3$**
 

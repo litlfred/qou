@@ -28,6 +28,8 @@ export default chapter({
         "rationalized-dual-slack-certificate",
         "collision-height-sdp-certificate",
         "lp-sdp-bootstrap-prior-art",
+        "permutohedral-anstar-covering-kissing-and-voronoi-comparison",
+        "euler-heisenberg-vacuum-birefringence-and-schwinger-comparison",
       ],
     }),
   ],

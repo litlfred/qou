@@ -171,6 +171,38 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT check against QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand: uniqueness of non-zero orthogonal central idempotents {e_+, e_-} on rank-2 End_C(A otimes A), rank-1 corners, spectral decomposition c_{A,A} = q^{1/2} e_+ - q^{-1/2} e_-, and trace completeness [3]_q + 1 = [2]_q^2.",
         "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
+      },
+      {
+        "field_hash": {
+          "md": "e4c6f940089f",
+          "ts": "4d52b3b246d4",
+          "lean": "85ab04775efc",
+          "lean_statement": "26387f86ce84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "31c4980c3e39",
+          "ts": "4d52b3b246d4",
+          "lean": "85ab04775efc",
+          "lean_statement": "26387f86ce84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restore-standard-words-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "74c7e947def70e8ed0851424ef874adc4a80e115",
+        "notes": "Text is the previously passed wording ('a free R-module with basis {id, c}') with main's repointed singlet-remark link. Read against QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand: span and indep say exactly that {1, c} is a basis; hecke is the quadratic relation; idempotents, uniqueness of the pair, corners, eigenvalues and trace additivity match items 1 to 4."
       }
     ],
     "proof-statement-integrity": [
