@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/rem-mass-comparison-table",
     "papers/meqou-standard-model/blocks/rem-hecke-charge-mass-duality",
-    "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
     "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
   ],
   "interprets": "papers/meqou-empirics/blocks/rem-mass-comparison-table",

@@ -4521,8 +4521,10 @@ import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
+import QOU.Electromagnetism.PhotonLinkPhase
 import QOU.Electromagnetism.PhotonLocalPhase
 import QOU.Electromagnetism.StarPlaquetteField
+import QOU.Electromagnetism.StrandVacuumResponse
 import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
@@ -6438,6 +6440,7 @@ import QOU.StandardModel.CEvNSAndSolarMSWResonanceBridge
 import QOU.StandardModel.CKMRowUnitarityWTwoAndDSemileptonicBridge
 import QOU.StandardModel.CSGramKappaAlgebraic
 import QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment
+import QOU.StandardModel.CarrierSurfaceZeroMode
 import QOU.StandardModel.CabibboTwoSectorTexture
 import QOU.StandardModel.CarrierFibreSurfaceMassRatio
 import QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge
