@@ -352,6 +352,40 @@
         },
         "reviewed_tree": "6e9390e6879f4f4089a1a8820c86eb5209bcab10",
         "evidence": "Read the Lean theorem named by lean.ref against the statement and the narrative proof. One theorem states every numbered item of the block with the same hypotheses, over a commutative ring where the page says so; the narrative proof follows the same steps. Compiled with exit 0, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "4d81568f40d2",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against q-heat-equation-unique.lean :: q_heat_equation_unique_every_item over [CommRing R] [AddCommGroup V] [Module R V]: (1) unique divided-power solution (and unique ordinary power-series solution when all n! in R^x); (2) projection compatibility pi_j o Delta_q = Delta_q o pi_j and componentwise restriction across invariant direct-sum decompositions.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "40ac823e8343",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against QOU.QHeatEquation.q_heat_equation_unique_every_item: uniqueness of divided-power formal solution u_n = (-Delta_q)^n u_0 over CommRing R and componentwise projection stability.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -508,6 +542,40 @@
         "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.QHeatEquation.q_heat_equation_unique_every_item (q-heat-equation-unique.lean:150-170) proves every clause of items 1 and 2 over [CommRing R] [AddCommGroup V] [Module R V]: unique divided-power solution u_n = (-Delta)^n u_0, unique ordinary power-series solution when all n! are units, projection commutation decompose_comm for DirectSum.Decomposition W, and componentwise solution (-Delta|_{W j})^n (pi_j u_0). Zero sorry, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "4d81568f40d2",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold check of q-heat-equation-unique.md against q_heat_equation_unique_every_item: hypotheses and conclusions match 1-to-1 with zero hidden assumptions.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "40ac823e8343",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold statement integrity check: coordinate-free CommRing R module statement and parenthetical Peter-Weyl function-algebra illustration introduce no hidden hypotheses.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1004,6 +1072,40 @@
           "agent_model": "claude-opus-5-6",
           "agent_date": "2026-12-23"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4d81568f40d2",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold check of q-heat-equation-unique.md against q-heat-equation-unique.lean: zero divergence between narrative items 1-2 and Lean conjuncts.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "40ac823e8343",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold Lean-narrative equivalence check: exact alignment with QOU.QHeatEquation.q_heat_equation_unique_every_item over arbitrary CommRing R.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "da-citation-misuse": [
@@ -1765,6 +1867,40 @@
           "agent_model": "claude-opus-5-5",
           "agent_date": "2026-12-15"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4d81568f40d2",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold check of q-heat-equation-unique.lean: constructive inductive uniqueness proof over [CommRing R] and DirectSum.Decomposition projection equivariance, 0 sorry.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "40ac823e8343",
+          "ts": "f8853de5c0ef",
+          "lean": "b355b9766179",
+          "lean_statement": "e11d41c8dde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold substantive proof check: induction on divided-power degree establishing uniqueness and invariant-summand commutation.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ]
   }

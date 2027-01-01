@@ -202,18 +202,19 @@
       },
       {
         "field_hash": {
-          "md": "cd7c375e55c9",
-          "ts": "6e51880972e7",
-          "lean": "c6a56601076a"
+          "md": "89bbee95efb8",
+          "ts": "8b4a9844fb2d",
+          "lean": "c6a56601076a",
+          "lean_statement": "51d33442a0de"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
+          "id": "agent:vol2-pullup-t3-move",
           "version": "v1"
         },
-        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
-        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.Archimedean.gauge_coupling_uniqueness. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

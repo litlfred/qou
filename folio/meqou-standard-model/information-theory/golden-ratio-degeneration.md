@@ -1,6 +1,6 @@
 The Descartes elliptic curve $\mathcal{E}_q$ ([Descartes elliptic curve](#meqou-geometry-and-mass:prop:descartes-elliptic-curve)) has a distinguished fibre at a value of $q$ determined by the golden ratio: there its second Weierstrass coefficient vanishes and its $j$-invariant reaches $1728$.
 
-With $s = \sqrt{q}$, the second Weierstrass coefficient factors as:
+With unit $s$ satisfying $s^2 = q$, the second Weierstrass coefficient factors as:
 
 $$
   s^3 \cdot r(q)
@@ -29,7 +29,7 @@ At $q = q_{\mathrm{gold}}$, the constant term $r(q)$ vanishes, and since $s^2 = 
 
 **Origin of the golden ratio.**
 
-The polynomial $s^2 + s - 1$ is the minimal polynomial of $1/\varphi$ over $\mathbb{Q}$. Its appearance in the Weierstrass coefficient is mathematically rigid. The Bring's surface is defined by $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{CP}^4$. The $S_5$ symmetry of this quintic acts on the Lagrange resolvents through fifth roots of unity $\zeta = e^{2\pi i/5}$. The golden ratio satisfies $\varphi = -2\cos(4\pi/5) = 2\cos(\pi/5)$, which links it to the $\zeta$-action on the :refterm[color tube coordinates]{#meqou-geometry-and-mass:color-tube-coordinates}. The golden point $q = 1/\varphi^2$ occurs exactly when the :refterm[aether]{#meqou-annexes:aether} deformation resonates with the $S_5$ symmetry of Bring's surface.
+The polynomial $s^2 + s - 1$ is the minimal polynomial of $1/\varphi$ over $\mathbb{Q}$. Its appearance in the Weierstrass coefficient is mathematically rigid. The Bring's surface is defined by $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{CP}^4$. This is a curve of degree $6$. In its symmetry group $S_5$, the rotation of the five coordinates acts on the Lagrange resolvents through fifth roots of unity $\zeta = e^{2\pi i/5}$. The golden ratio satisfies $\varphi = -2\cos(4\pi/5) = 2\cos(\pi/5)$, which links it to the $\zeta$-action on the :refterm[color tube coordinates]{#meqou-geometry-and-mass:color-tube-coordinates}. **Reading.** The golden point $q = 1/\varphi^2$ is pictured as a resonance of the :refterm[aether]{#meqou-annexes:aether} deformation with the $S_5$ symmetry of Bring's surface.
 
 **Physical significance.**
 
@@ -57,6 +57,6 @@ The appearance of $\varphi$ in the Descartes universe connects to its role in re
 
 * **Penrose tilings**: $\varphi$ governs the quasicrystalline order of Penrose tilings. These are projections of the $A_4$ root lattice, which shares the $S_5$ symmetry underlying Bring's surface.
 * **Fibonacci phyllotaxis**: The golden angle $2\pi/\varphi^2 \approx 137.5^\circ$ optimises packing on surfaces, reflecting the same algebraic constraint $(s^2 + s - 1 = 0)$ that governs the golden point of the chiral fibre.
-* **$E_8$ and the icosahedron**: The golden ratio arises in the McKay correspondence for the icosahedral group (order $60$), which is $A_5 \cong S_5/\mathbb{Z}_2$ (the quotient of the symmetry group of Bring's surface by its centre).
+* **$E_8$ and the icosahedron**: The golden ratio arises in the McKay correspondence for the icosahedral group (order $60$), which is isomorphic to $A_5$, the subgroup of even permutations, of index $2$, in the symmetry group $S_5$ of Bring's surface.
 
-The golden ratio is not an input to the QOU framework. It emerges from the $S_5$ symmetry of the quintic and the requirement $\chi_{\mathrm{eu}}(M_0) = -6$.
+The golden ratio is not an input to the QOU framework. It emerges from the $S_5$ symmetry of Bring's surface and the requirement $\chi_{\mathrm{eu}}(M_0) = -6$.

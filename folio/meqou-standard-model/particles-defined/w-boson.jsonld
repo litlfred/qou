@@ -15,6 +15,7 @@
   "title": "W boson",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin",
     "papers/meqou-standard-model/blocks/def-antiparticle",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],

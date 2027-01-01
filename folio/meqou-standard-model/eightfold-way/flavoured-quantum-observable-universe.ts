@@ -17,7 +17,7 @@ export default definition({
   label: "def:flavoured-quantum-observable-universe",
   title: "Flavoured quantum observable universe",
   defines: ["flavoured-quantum-observable-universe", "colour-fundamental", "colour-vacuum-ring"],
-  uses: ["meqou-foundations:def:quantum-observable-universe", "meqou-foundations:def:fundamental-object", "meqou-foundations:prop:fundamental-strand-degree", "prop:schur-weyl-eightfold", "meqou-foundations:conj:fibre-polynomial-growth"],
+  uses: ["meqou-foundations:def:quantum-observable-universe", "meqou-foundations:def:fundamental-object", "meqou-foundations:prop:fundamental-strand-degree", "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels", "meqou-foundations:conj:fibre-polynomial-growth"],
   cites: ["zhang1998", "greenberg1964", "dubois-violette2007-multilinear", "stephenson-zhang1997", "artin-tate-vandenbergh1991", "gurevich-saponov2012-braided-algebras", "phung-ho-hai2003-homological-determinant", "majid-markl1996-glueing", "gurevich1991"],
   lean: {
     ref: "qou:QOU.TwoStrandUniverse",

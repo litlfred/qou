@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-general-tower-riemann-weyl-lovelock-exhaustion",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:general-tower-riemann-weyl-lovelock-exhaustion",
+  "kind": "theorem",
+  "title": "Riemann--Weyl--Ricci component counts and Lovelock dimension-selection inequalities",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-general-tower-riemann-weyl-lovelock-exhaustion"
+  ],
+  "cites": [
+    "references/weyl1923",
+    "references/witten1988gravity"
+  ],
+  "tags": [
+    "curvature",
+    "weyl-tensor",
+    "lovelock",
+    "dimension-selection",
+    "general-tower"
+  ],
+  "leanRef": "qou:QOU.Geometry.GeneralTowerRiemannWeylLovelock.general_tower_riemann_weyl_lovelock_package",
+  "text": "general-tower-riemann-weyl-lovelock-exhaustion.md",
+  "leanSource": "general-tower-riemann-weyl-lovelock-exhaustion.lean",
+  "provenance": "authored"
+}

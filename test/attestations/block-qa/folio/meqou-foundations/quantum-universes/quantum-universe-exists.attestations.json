@@ -205,6 +205,23 @@
         "reviewed_at": "2026-12-31T11:56:00Z",
         "reviewed_tree": "72fa8d51d15cb3eec84a1eaefd1d36c3b914452c",
         "evidence": "Verified after Draft 3 QU 2-hop glossary linking, Option B Scope note, and Milnor one-voice polish: all mathematical statements of quantum-universe-exists.md (G-graded R-modules for abelian G with symmetric flip, T = id, aether A = R[G] in degree 1, universal frame δ_X(x) = e_g ⊗ x, invariant integral ∫ e_1 = 1, forgetful model functor τ, non-zero augmentation ideal and A ≇ 1 for R ≠ 0 and G ≠ 1) match QOU.QuantumUniverse.exists_strand_universe (CompactQuantumMetrics/GradedModulesQuantumUniverse.lean:514-525, 0 hypothesis drift, .ts and .lean unchanged)."
+      },
+      {
+        "field_hash": {
+          "md": "1bf3ac6b354a",
+          "ts": "e3528e916499",
+          "lean": "00446c55df39",
+          "lean_statement": "a186f38acb00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "voice-branch-jargon": [

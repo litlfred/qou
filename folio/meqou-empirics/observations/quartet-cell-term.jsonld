@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-quartet-cell-term",
+  "@id": "papers/meqou-empirics/blocks/def-quartet-cell-term",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:quartet-cell-term",
-  "kind": "conjecture",
-  "title": "Each complete quartet carries half its bond energy as a cell term",
+  "label": "def:quartet-cell-term",
+  "kind": "definition",
+  "title": "The quartet cell term: half the bond energy of a complete quartet",
   "uses": [
     "papers/meqou-empirics/blocks/prop-quartet-weight-not-port-share"
   ],

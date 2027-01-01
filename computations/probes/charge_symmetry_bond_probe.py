@@ -30,7 +30,14 @@ does NOT by itself rewire B_sym (owner-gated, bean 754x steps 2–5). No fit, pa
 from __future__ import annotations
 
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(k):
+        r = r * (n - i) // (i + 1)
+    return r
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

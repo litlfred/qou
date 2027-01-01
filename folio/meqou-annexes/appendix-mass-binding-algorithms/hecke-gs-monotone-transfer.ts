@@ -14,7 +14,7 @@ export default algorithm({
   uses: [
     "meqou-foundations:def:hecke-normal-form",
     "meqou-geometry-and-mass:prop:markov-trace-axiomatic-closed-form",
-    "meqou-standard-model:prop:wedderburn-trace-identity",
+    "meqou-foundations:prop:hecke-wedderburn-trace-normalisation",
     "meqou-standard-model:prop:block-multiplicativity-v-free",
   ],
   cites: [

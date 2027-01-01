@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-q-difference-coefficient-recursions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-difference-coefficient-recursions",
+  "kind": "proof",
+  "title": "Proof: which recursion a $q$-difference equation gives for the coefficients of its solution",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-difference-coefficient-recursions"
+  ],
+  "leanRef": "qou:QOU.QBeta.QDifferenceLadder.ladder_recursions",
+  "leanVerified": true,
+  "text": "q-difference-coefficient-recursions-proof.md",
+  "provenance": "authored"
+}

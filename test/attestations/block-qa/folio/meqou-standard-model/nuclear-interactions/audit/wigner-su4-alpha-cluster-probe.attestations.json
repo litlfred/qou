@@ -203,6 +203,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: audit/wigner-su4-alpha-cluster-probe.md:44 still asserts 'precisely dictates the binding gap' and 'This formally supersedes the empirical A * 8G approximation' inside Open R&D item 1 ('Verify magic A * 8G constant formula numerically')."
+      },
+      {
+        "field_hash": {
+          "md": "3e237642a6e1",
+          "ts": "f3531f846ae8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Replaced 'precisely dictates the binding gap' and 'formally supersedes' inside Open R&D item 1 with neutral hypothesis-testing language."
       }
     ],
     "trap-nonspeakable": [

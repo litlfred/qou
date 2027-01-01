@@ -15,7 +15,7 @@ export default remark({
     "archimedean",
   ],
   uses: [
-    "def:standard-part-functor",
+    "meqou-foundations:def:surreal-standard-part-functor",
     "def:ecalle-borel-resummation",
     "prop:kashaev-standard-part",
   ],

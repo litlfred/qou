@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence",
     "papers/meqou-foundations/blocks/def-brings-coordinate-ring",
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume"
   ],
   "cites": [
     "references/thurston1978",

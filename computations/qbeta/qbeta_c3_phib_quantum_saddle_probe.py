@@ -35,9 +35,14 @@ Run: python3 -u computations/qbeta/qbeta_c3_phib_quantum_saddle_probe.py \\
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -67,7 +72,7 @@ class PhiPhi:
         self.kmax = kmax or int((mp.mp.dps + 10) * mp.log(10)
                                 / (-mp.log(mp.fabs(self.q)))) + 40
         # strip safety margin for Im φ (pole lattice at ±(π + Im-part…))
-        self.im_max = float(mp.pi) * 0.9
+        self.im_max = mp.pi * mp.mpf("0.9")
 
     def _L_strip(self, phi):
         """log Φ inside the strip: Σ log(1+q^{2k+1}e^{φ}) − Σ log(1+qt^{2k+1}e^{φ/b²})."""
@@ -180,7 +185,7 @@ def main() -> int:
         fd = (Pt.L(pt + hh) - Pt.L(pt - hh)) / (2 * hh)
         e_v1 = max(e_v1, mp.fabs(Pt.g(pt) - fd)
                    / max(mp.fabs(fd), mp.mpf("1e-30")))
-    print(f"\n[V1] g vs numeric dL/dφ at ±φ: rel {float(e_v1):.1e}")
+    print(f"\n[V1] g vs numeric dL/dφ at ±φ: rel {_d(e_v1):.1e}")
     wb.add_assertion("v1_g_matches_dL", computed=mp.nstr(e_v1, 50), expected="0", tolerance="1e-12",
                      source="term-wise product derivative == numeric dL/dphi")
 
@@ -191,7 +196,7 @@ def main() -> int:
     rhs2 = Pt.L(phit) - (mp.log1p(w2) if mp.fabs(w2) < 1
                          else mp.log(w2) + mp.log1p(1 / w2))
     e_v2 = mp.fabs(lhs2 - rhs2) / max(mp.fabs(rhs2), mp.mpf(1))
-    print(f"[V2] dual quasi-period relation (one step): rel {float(e_v2):.1e}")
+    print(f"[V2] dual quasi-period relation (one step): rel {_d(e_v2):.1e}")
     wb.add_assertion("v2_reduction_consistent", computed=mp.nstr(e_v2, 50), expected="0",
                      tolerance="1e-12",
                      source="L(phi+2pi i) == L(phi) - log(1+e^((phi+i pi)/b^2))")
@@ -236,7 +241,10 @@ def main() -> int:
         "— a sharpened form of the argument-identification open problem, "
         "not a numerics gap. G2 scaling prognosis: the u=0 candidate is "
         "~2-4x under the feasibility floor. No fit; nothing wired."))
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "validates Phi_b product-form derivative and dual quasi-period reduction at test parameter bt=0.20*exp(i*pi/4); stage gate halts before any substrate q0 evaluation",
+    })
     print("\n[BLOCKED] saddle stage: branch prescription outside the strip "
           "(see witness); G2 scaling prognosis: u=0 candidate ~2-4x under floor.")
     print("witness -> computations/qbeta/qbeta-c3-phib-quantum-saddle.witness.json")

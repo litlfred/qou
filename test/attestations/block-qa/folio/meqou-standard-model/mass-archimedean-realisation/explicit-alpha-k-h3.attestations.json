@@ -59,18 +59,19 @@
       },
       {
         "field_hash": {
-          "md": "7686e1b427dc",
-          "ts": "56c8f28b95bc",
-          "lean": "aef246a95f9b"
+          "md": "9a2feb16bbd8",
+          "ts": "3be33aafab1b",
+          "lean": "aef246a95f9b",
+          "lean_statement": "10504527798a"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-9-cold-qa",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
           "version": "v1"
         },
-        "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
-        "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3. Vol 2 Standard Model specialisation citing Vol 1 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1,8 +1,8 @@
 {
   "engine": "sympy-symbolic",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-25T23:31:39.094701+00:00",
-  "commitSha": "5df4a3762d110d61783238d0d7f6a8ae4db842a7",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:56:10.639282+00:00",
+  "commitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "assertions": [
     {
       "name": "atom_element_and_atlas_knot_do_not_share_a_markov_trace",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 34,
+  "durationMs": 17,
   "computation": "atom-vs-atlas-markov-trace",
   "scriptFile": "atom_vs_atlas_markov_trace_probe.py",
-  "scriptHash": "08aa58be82e0",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "54864bb58e2c",
+  "scriptCommitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -57,24 +58,24 @@
     "differences": [
       {
         "pair": "proton element vs Borromean braid",
-        "difference": "(q**22 + q**20 + 2*q**18 + 4*q**17 + 2*q**16 - 12*q**15 + 3*q**14 + 8*q**13 + 2*q**12 - 16*q**11 + q**10 + 8*q**9 - q**8 - 12*q**7 + 4*q**5 - q**4 - q**2 - 1)/(4*q**9*(q**2 + 1)**2)",
+        "difference": "(q**22 - 3*q**20 + 8*q**18 + 4*q**17 - 11*q**16 - 12*q**15 + 17*q**14 + 8*q**13 - 17*q**12 - 16*q**11 + 20*q**10 + 8*q**9 - 15*q**8 - 12*q**7 + 13*q**6 + 4*q**5 - 7*q**4 + 3*q**2 - 1)/(4*q**9*(q**2 + 1)**2)",
         "is_zero": false
       },
       {
         "pair": "neutron element vs Borromean braid",
-        "difference": "(q**22 + q**20 + q**18 + 4*q**17 + q**16 - 12*q**15 + 2*q**14 + 8*q**13 + 3*q**12 - 16*q**11 + q**10 + 8*q**9 + q**8 - 12*q**7 + 4*q**5 - q**4 - q**2 - 1)/(4*q**9*(q**2 + 1)**2)",
+        "difference": "(q**22 - q**20 + 4*q**17 - 12*q**15 + 8*q**13 + 3*q**12 - 16*q**11 + q**10 + 8*q**9 + 3*q**8 - 12*q**7 + q**6 + 4*q**5 + q**2 - 1)/(4*q**9*(q**2 + 1)**2)",
         "is_zero": false
       },
       {
         "pair": "proton element vs neutron element",
-        "difference": "(q - 1)*(q + 1)*(q**4 + 1)*(q**4 + 2*q**2 + 2)/(4*q*(q**2 + 1)**2)",
+        "difference": "-(q - 1)*(q + 1)*(q**4 + 1)*(2*q**12 - 6*q**10 + 3*q**8 - 6*q**6 + 5*q**4 - 5*q**2 + 2)/(4*q**7*(q**2 + 1)**2)",
         "is_zero": false
       }
     ],
     "traces": {
       "borromean_braid": "-(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/(q**4*(q**2 + 1)**2)",
-      "proton_element": "(q**22 + q**20 + 2*q**18 + 2*q**16 + 3*q**14 + 2*q**12 + q**10 - q**8 - q**4 - q**2 - 1)/(4*q**9*(q**4 + 2*q**2 + 1))",
-      "neutron_element": "(q**18 - q**16 + 2*q**14 - 2*q**12 + 4*q**10 - 3*q**8 + 3*q**6 - 2*q**4 + q**2 - 1)/(4*q**9)"
+      "proton_element": "(q**22 - 3*q**20 + 8*q**18 - 11*q**16 + 17*q**14 - 17*q**12 + 20*q**10 - 15*q**8 + 13*q**6 - 7*q**4 + 3*q**2 - 1)/(4*q**9*(q**4 + 2*q**2 + 1))",
+      "neutron_element": "(q**18 - 3*q**16 + 5*q**14 - 7*q**12 + 9*q**10 - 8*q**8 + 8*q**6 - 5*q**4 + 3*q**2 - 1)/(4*q**9)"
     },
     "method_guards": {
       "same_algebra": "A=1 gives 3A=3 strands and (s1 s2^-1)^3 is a 3-braid; both in H_3, so no stabilisation or normalisation mismatch",
@@ -85,5 +86,7 @@
       "not_a_defect_in_the_framework": "the division of labour is sound and was checked separately -- Vol from the atlas KNOT, rho = tr_M from the atom ELEMENT, nothing reading a topological quantity off the element. This CONFIRMS that split is real rather than redundant.",
       "shared_knot_for_p_and_n_is_deliberate": "both atlas to the same Borromean link on purpose: Vol is shared and the p-n difference comes from rho, which assertion 2 confirms differs."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure symbolic Laurent polynomial identity in formal q comparing atomic and atlas Markov traces; independent of q0."
 }

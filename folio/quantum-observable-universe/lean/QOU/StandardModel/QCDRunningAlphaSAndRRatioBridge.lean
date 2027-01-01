@@ -6,38 +6,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# Wave 26: Zero-Fit 4-Loop QCD Running Coupling `α_s(Q)` (`m_τ → 2 TeV`), Heavy-Flavor Threshold Matching & `e⁺e⁻ → hadrons` `R(s)` Ratio
+# Algebraic Identities for Entered Perturbative QCD `β`-Coefficients, CKS Matching Factors, and Parton `R(s)` Sums
 
-Pure Stage-T2 (`[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`) algebraic
-formalization of perturbative QCD renormalization-group structure (`N_c = 3`), Chetyrkin–
-Kniehl–Steinhauser (CKS) heavy-quark threshold decoupling, and the `e⁺e⁻ → hadrons` `R(s)` ratio:
-
-1. **QCD `β`-Function Coefficients (`β₀..β₂`) & Asymptotic Freedom / Banks–Zaks Window (§1):**
-   - Exact asymptotic freedom boundary over `ℤ`: `12 β₀ = 33 - 2 n_f > 0 ↔ n_f ≤ 16`.
-   - Exact 2-loop sign boundary & Banks–Zaks conformal window: `24 β₁ = 153 - 19 n_f > 0 ↔ n_f ≤ 8`,
-     giving `β₀ > 0 ∧ β₁ < 0 ↔ 9 ≤ n_f ≤ 16`.
-   - Exact cleared 3-loop `β₂` (`3456 β₂ = 77139 - 15099 n_f + 325 n_f²`) at `n_f ∈ {3, 4, 5, 6}`,
-     showing `β₂ > 0` for `n_f ≤ 5` and `β₂ < 0` at `n_f = 6`.
-   - Strict running monotonicity `a_hi < a_lo` for `0 < β₀, L, a_lo, a_hi`.
-
-2. **Chetyrkin–Kniehl–Steinhauser (CKS) Heavy-Quark Threshold Matching (§2):**
-   - Exact `O(a⁴)` invertibility of downward/upward MS-bar matching:
-     `(1 + c₂ a² + c₃ a³)(1 - c₂ a² - c₃ a³) = 1 - a⁴ (c₂ + c₃ a)²`.
-   - Exact 2-loop MS-bar-to-pole decoupling shift cleared by `72`: `11/72 - 4/9 = -7/24`
-     (`11 - 32 = -21`).
-
-3. **`e⁺e⁻ → hadrons` `R(s)` Ratio, Color Factor `N_c = 3` & Analytic Continuation (§3):**
-   - Exact parton-model thresholds (`3 R₀(3) = 6`, `3 R₀(4) = 10`, `3 R₀(5) = 11`), flavor step
-     jumps (`ΔR_c = 4/3`, `ΔR_b = 1/3`, `ΔR_c = 4 ΔR_b`), and exact `n_f = 3` singlet charge-sum
-     cancellation `2 + (-1) + (-1) = 0`.
-   - Strict `N_c` monotonicity & `R(3) = 3 R(1)` color-factor discrimination.
-   - Exact Minkowskian analytic-continuation shift `432 r₃ = 432 d₃ - π² (33 - 2 n_f)² < 432 d₃`.
-
-4. **Concrete `ℤ` Non-Vacuity Witnesses & Wave 26 Capstone (§4).**
-
-Companion certified 85-dps `python-flint` + `mpmath` probe & witness:
-  `computations/standard_model/qcd_running_alpha_s_and_r_ratio_bridge_probe.py`
-  `computations/standard_model/qcd-running-alpha-s-and-r-ratio-bridge.witness.json`
+Pure algebraic (`[CommRing R]` / `[LinearOrder R] [IsStrictOrderedRing R]`) identities for the
+three-colour perturbative QCD `β`-function polynomials (`B₀, B₁, B₂`), assumed 1-loop running
+relation `a_lo - a_hi = b0 * L * a_lo * a_hi`, Chetyrkin–Kniehl–Steinhauser (CKS) matching
+factors, and entered quark-charge `R(s)` sums. None of the perturbative `β`-coefficients,
+running laws, or charge assignments are derived here; they are entered as definitions/hypotheses
+from the perturbative QCD literature (`gross-wilczek1973`, `politzer1973`,
+`chetyrkin-kniehl-steinhauser1997`, `broadhurst-kataev-tarasov1993`).
 -/
 
 namespace QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
@@ -208,5 +185,55 @@ theorem wave26_qcd_running_and_r_ratio_package {R : Type*}
   have hCol := r_ratio_color_factor_nc3_discrimination 1 3 Q_sum K_qcd hQ hK
   have hAn := r_ratio_minkowskian_adler_continuation_shift d3 piSq nf hpi hB0
   exact ⟨hRun, hCKS.1, hCol.2, hAn.1⟩
+
+/-- Bundled algebraic package for `thm:qcd-running-alpha-s-cks-and-r-ratio`: combines the sign
+boundaries and values of the entered `β`-polynomials `B₀, B₁, B₂`, conditional monotonicity under
+the assumed one-loop running hypothesis `hrg`, the CKS matching-factor product and shift, parton
+charge sums, colour-factor monotonicity, and the Minkowskian continuation inequality (omitting
+tautological restatements of definitions). -/
+theorem qcd_running_alpha_s_cks_and_r_ratio_package {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (nfZ n1 n2 : ℤ)
+    (b0 L a_lo a_hi c2 c3 d3 piSq nf N1 N2 Q_sum K_qcd : R)
+    (hb0 : 0 < b0) (hL : 0 < L) (hlo : 0 < a_lo) (hhi : 0 < a_hi)
+    (hrg : a_lo - a_hi = b0 * L * a_lo * a_hi)
+    (hQ : 0 < Q_sum) (hK : 0 < K_qcd)
+    (hpi : 0 < piSq) (hB0 : 33 - 2 * nf ≠ 0) :
+    ((0 < 33 - 2 * nfZ ↔ nfZ ≤ 16) ∧
+      (33 - 2 * (3 : ℤ) = 27 ∧ 33 - 2 * (4 : ℤ) = 25 ∧
+       33 - 2 * (5 : ℤ) = 23 ∧ 33 - 2 * (6 : ℤ) = 21) ∧
+      (n1 < n2 → 33 - 2 * n2 < 33 - 2 * n1)) ∧
+    ((0 < 153 - 19 * nfZ ↔ nfZ ≤ 8) ∧
+      ((0 < 33 - 2 * nfZ ∧ 153 - 19 * nfZ < 0) ↔ (9 ≤ nfZ ∧ nfZ ≤ 16)) ∧
+      (153 - 19 * (3 : ℤ) = 96 ∧ 153 - 19 * (4 : ℤ) = 77 ∧
+       153 - 19 * (5 : ℤ) = 58 ∧ 153 - 19 * (6 : ℤ) = 39)) ∧
+    ((77139 - 15099 * (3 : R) + 325 * (3 : R) ^ 2 = 34767) ∧
+      (77139 - 15099 * (4 : R) + 325 * (4 : R) ^ 2 = 21943) ∧
+      (77139 - 15099 * (5 : R) + 325 * (5 : R) ^ 2 = 9769) ∧
+      (77139 - 15099 * (6 : R) + 325 * (6 : R) ^ 2 = -1755)) ∧
+    a_hi < a_lo ∧
+    ((1 + c2 * a_hi ^ 2 + c3 * a_hi ^ 3) * (1 - c2 * a_hi ^ 2 - c3 * a_hi ^ 3) =
+        1 - a_hi ^ 4 * (c2 + c3 * a_hi) ^ 2 ∧
+      (72 : R) < 72 + 11 * a_hi ^ 2 ∧
+      (11 : R) - 32 = -21) ∧
+    (((2 : R) ^ 2 + (-1 : R) ^ 2 + (-1 : R) ^ 2 = 6) ∧
+      ((2 : R) ^ 2 + (-1 : R) ^ 2 + (-1 : R) ^ 2 + (2 : R) ^ 2 = 10) ∧
+      ((2 : R) ^ 2 + (-1 : R) ^ 2 + (-1 : R) ^ 2 + (2 : R) ^ 2 + (-1 : R) ^ 2 = 11) ∧
+      ((10 : R) - 6 = 4 * (11 - 10)) ∧
+      ((2 : R) + (-1 : R) + (-1 : R) = 0)) ∧
+    (N1 < N2 → N1 * Q_sum * K_qcd < N2 * Q_sum * K_qcd) ∧
+    (432 * d3 - piSq * (33 - 2 * nf) ^ 2 < 432 * d3) := by
+  have h0 := qcd_beta0_asymptotic_freedom_iff nfZ n1 n2
+  have h1 := qcd_beta1_banks_zaks_window_iff nfZ
+  have h2 := qcd_beta2_cleared_exact_values (R := R)
+  have hRun := qcd_asymptotic_freedom_running_monotonicity b0 L a_lo a_hi hb0 hL hlo hhi hrg
+  have hCKS := cks_threshold_matching_invertibility_o_a4 c2 c3 a_hi hhi
+  have hShift := cks_msbar_to_pole_c2_shift_exact (R := R)
+  have hPart := r_ratio_parton_thresholds_and_step_jumps (R := R)
+  have hCol := r_ratio_color_factor_nc3_discrimination N1 N2 Q_sum K_qcd hQ hK
+  have hAn := r_ratio_minkowskian_adler_continuation_shift d3 piSq nf hpi hB0
+  exact ⟨h0, h1, h2, hRun, ⟨hCKS.1, hCKS.2, hShift.1⟩,
+    ⟨hPart.1, hPart.2.1, hPart.2.2.1, by norm_num, hPart.2.2.2.2.2.2⟩,
+    hCol.1, hAn.1⟩
 
 end QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge

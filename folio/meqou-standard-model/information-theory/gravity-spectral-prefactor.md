@@ -11,7 +11,7 @@ $$
   \alpha = (1 + q^2)(1 + q^2 + q^4)(1 + q^2 + q^4 + q^6) > 24 .
 $$
 *For $n \geq 5$ there is none.*
-2. *(Sum of the deep strata.) Let $\mathfrak{m}^{\geq 4} = \sum_{k \geq 4} \Phi_k$ be the deep part of the [curvature-rank mass](#prop:unified-curvature-rank-mass-formula) with coefficients $1$. Then the tail prefactor is $1$.*
+2. *(Sum of the deep strata.) Let $\mathfrak{m}^{\geq 4} = \sum_{k \geq 4} \Phi_k$ be the deep part of the [curvature-rank mass](#meqou-foundations:prop:orthogonal-idempotent-stratified-functional) with coefficients $1$. Then the tail prefactor is $1$.*
 3. *(Not the Borromean volume.) In both cases the prefactor is different from $8G = \mathrm{Vol}(\mathcal{B}_3)$, the volume of the Borromean rings complement.*
 
 So the [Borromean energy scale](#def:binding-scale-catalan) $m_e \cdot 8G$ is not the prefactor of the deep tail. It remains what its definition says, a choice of the unit of binding energy. No relation to Newton's constant is claimed.

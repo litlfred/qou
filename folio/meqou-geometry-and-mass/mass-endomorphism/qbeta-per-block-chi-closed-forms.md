@@ -17,14 +17,14 @@ $$
   \;=\; -\frac{(q^2 - 1)(q^2 + 1)^2}{4q^5}.
 $$
 
-**Only $\chi_{(2,1)}$ distinguishes the canonical word from the grouped word, and it is the only two-dimensional block.** In $V_{(3)}$ and $V_{(1,1,1)}$ the generators act by scalars, so they commute and the two words have the same character there: literally the same rational function. In $V_{(2,1)}$ the generators do not commute, and the character moves. The forms above are those of the canonical borromean word $(\sigma_0\sigma_1^{-1})^3$; the grouped word — all $\sigma_0$ crossings, then all $\sigma_1$ — gives $(q^2-1)(-q^4-1)/(4q^3)$ instead, and the two are related by
+**Only $\chi_{(2,1)}$ distinguishes the canonical word from the grouped word, and it is the only two-dimensional block.** In $V_{(3)}$ and $V_{(1,1,1)}$ the generators act by scalars, so they commute and the two words have the same character there: literally the same rational function. In $V_{(2,1)}$ the generators do not commute, and the character moves. The forms above are those of the canonical borromean word $(\sigma_0\sigma_1^{-1})^3$; the grouped-word expression $\chi_{(2,1)}^{\mathrm{grp}}(q) := (q^2-1)(-q^4-1)/(4q^3)$ (all $\sigma_0$ crossings followed by all $\sigma_1$ crossings), and the two are related by
 
 $$
   q^{6}\,\chi_{(2,1)}^{\mathrm{bor}}(q)
   \;=\; -P(q)\,\chi_{(2,1)}^{\mathrm{grp}}(q).
 $$
 
-Since $P(1) = -1$, the two frames **agree at the classical point**, so everything resting on the vanishing below is the same for both words. $P$ is palindromic, $q^{12}P(1/q) = P(q)$ — a consistency check that appeals to no numerical anchor.
+Since $P(1) = -1$, the two frames **agree at the classical point**, so everything resting on the vanishing below is the same for both words. $P$ is palindromic, $q^{12}P(1/q) = P(q)$, a consistency check that appeals to no numerical anchor.
 
 Each block vanishes at the classical point $q = 1$. The antipode pairing relates the sign and trivial representations for all $q > 0$:
 

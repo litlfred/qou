@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-bundle-five-unique",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-bundle-five-unique",
+  "kind": "proposition",
+  "title": "Unique $(3, 2)$ split of a five-strand bundle with one complex-type and one non-abelian block",
+  "tags": [
+    "split-bundle",
+    "exterior-algebra",
+    "combinatorics",
+    "key-result"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourCount.colour_strand_count_every_item",
+  "text": "split-bundle-five-unique.md",
+  "provenance": "authored"
+}

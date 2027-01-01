@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "rem:bsd-bring-h1-and-kummer-torsion-wall",
     "ident:bsd-fibre-rank-identification",
-    "meqou-annexes:def:categorical-mordell-weil",
+    "meqou-foundations:def:categorical-invariant-hom-group",
   ],
   cites: ["tate1974"],
   tags: [
