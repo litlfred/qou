@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:29:46Z",
- "generatedBy": "preview-index.yml run 53195159124",
+ "generatedAt": "2027-01-01T20:32:48Z",
+ "generatedBy": "preview-index.yml run 53195428318",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -94,6 +94,60 @@
   }
  },
  "prs": [
+  {
+   "number": 22610,
+   "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
+   "stage": "draft",
+   "labels": [],
+   "head": "6d1e72dabfafb71af59e4697e8f30643e7a448de",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T20:31:20Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22609,
+   "title": "Nuclear backfill: three results on the nucleon sectors, one sign fix",
+   "stage": "ready",
+   "labels": [],
+   "head": "9e41f799f4ca5f00c1d5cab631c3d1be07a4393c",
+   "branch": "claude/nuclear-kg-backfill-2-2027-01-01",
+   "updatedAt": "2027-01-01T20:31:19Z",
+   "createdAt": "2027-01-01T20:31:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
+   }
+  },
+  {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "87469042802ecbe8fa5932706dd3bd0cbf592caf",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T20:30:49Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22608,
+   "title": "owner-rulings: row for the 'Yes, all twelve' tap (SM annex and eightfold way)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0358c653a4af4d1222279f18e486d1d8b2effb16",
+   "branch": "claude/ruling-sm-annex-twelve-2027-01-01",
+   "updatedAt": "2027-01-01T20:29:45Z",
+   "createdAt": "2027-01-01T20:29:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22560,
    "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
@@ -340,21 +394,6 @@
    }
   },
   {
-   "number": 22599,
-   "title": "Lean: the strand's symmetric series, the dilogarithm and the terms of Kashaev's figure-eight sum",
-   "stage": "ready",
-   "labels": [],
-   "head": "0fc1e43d396528775a44601f18ada9d8f40e9011",
-   "branch": "claude/strand-series-kashaev-2027-01-01",
-   "updatedAt": "2027-01-01T20:19:28Z",
-   "createdAt": "2027-01-01T20:19:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3iWk18BMUfPhZZdKq3ymN4"
-   }
-  },
-  {
    "number": 22490,
    "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
    "stage": "ready",
@@ -452,21 +491,6 @@
    "createdAt": "2027-01-01T17:15:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "99ce0d17421f14355101aa2e60dd797ca62f7cfc",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T20:00:04Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
   },
   {
    "number": 22561,
@@ -1979,24 +2003,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21521,
-   "title": "tnz6 b11: the Ohtsuki cubic's complex roots, by algebra on \u2102",
-   "stage": "ready",
-   "labels": [],
-   "head": "e05c7ab0642caac56652340363bac77ce4d03820",
-   "branch": "claude/strangle-tnz6-b11",
-   "updatedAt": "2026-12-29T11:03:55Z",
-   "createdAt": "2026-12-29T09:44:10Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
