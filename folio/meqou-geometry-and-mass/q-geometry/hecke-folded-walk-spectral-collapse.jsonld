@@ -15,11 +15,8 @@
   "title": "Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy",
   "uses": [
     "papers/meqou-foundations/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
-    "papers/meqou-geometry-and-mass/blocks/prop-h3-markov-wenzl-weights",
     "papers/meqou-foundations/blocks/lem-feynman-eigenbasis-decomposition",
-    "papers/meqou-foundations/blocks/def-feynman-trace-collapse",
-    "papers/meqou-geometry-and-mass/blocks/lem-feynman-markov-identification",
-    "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace"
+    "papers/meqou-foundations/blocks/def-feynman-trace-collapse"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-hecke-folded-walk-spectral-collapse"
