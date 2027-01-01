@@ -79,6 +79,13 @@ jobs:
         with:
           bun-version: 1.4.4 # the platform's version
 
+      # The generator imports the block schema, which needs the platform
+      # layers (folio-assistant-sci and friends) and their node modules.
+      # Run 53194961300 failed without them: "Cannot find module
+      # '../../folio-assistant-sci/schemas/mathpaper-vocabulary'".
+      - name: Mount the pinned platform layers
+        run: bash .github/mount-from-lock.sh && bun install
+
       - name: Regenerate the notation indices and commit them to main
         run: |
           set -euo pipefail
