@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T01:31:45Z",
- "generatedBy": "preview-index.yml run 53069478123",
+ "generatedAt": "2027-01-01T02:34:12Z",
+ "generatedBy": "preview-index.yml run 53076435840",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,178 @@
   }
  },
  "prs": [
+  {
+   "number": 22367,
+   "title": "folio: align 25 monograph statement blocks to proved QU / braided-category / CommRing Lean hypotheses (qou-qdwi Wave 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "eff43dabd4d8aed888295a985bc79120631e2fbd",
+   "branch": "claude/qdwi-hypothesis-alignment-w1-2027-01-01",
+   "updatedAt": "2027-01-01T02:31:07Z",
+   "createdAt": "2027-01-01T02:31:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22366,
+   "title": "Promote 11 Vol 2 Markov, graded-trace, fake-degree, q-difference, and quantum-group theorems to Vol 0 (Tranche V2-2)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "857201d8b4b1fcaee1c3d9f0fce81c52dc9d300f",
+   "branch": "claude/vol2-pullup-general-math-tranche2-2027-01-01",
+   "updatedAt": "2027-01-01T02:26:05Z",
+   "createdAt": "2027-01-01T02:26:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22365,
+   "title": "precision(wave38): zero-drift float64 + q0Anchor drain across 20 witness pairs (-420 hits)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d547274d7b285701598da1d9e9f610cf0485322d",
+   "branch": "claude/stabilize-witness-q0-wave38-2027-01-01",
+   "updatedAt": "2027-01-01T02:24:33Z",
+   "createdAt": "2027-01-01T02:24:30Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22363,
+   "title": "Promote 10 Vol 2 Hecke, Plancherel, Springer, and Alexander theorems to Vol 0 (Tranche V2-1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "51eead96a3f1f83441000902f2c287b98118c115",
+   "branch": "claude/vol2-pullup-general-math-tranche1-2027-01-01",
+   "updatedAt": "2027-01-01T02:13:10Z",
+   "createdAt": "2027-01-01T02:13:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22362,
+   "title": "stabilize(witnesses): Wave 37 \u2014 drain 311 float64-guard hits + 7 q0Anchor stamps (521 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dbb30ecb2f649577116a04bcc7329d2f1c63368f",
+   "branch": "claude/stabilize-witness-q0-wave37-2027-01-01",
+   "updatedAt": "2027-01-01T02:08:31Z",
+   "createdAt": "2027-01-01T02:08:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22361,
+   "title": "folio: drain final 19 clean non-Lean monograph .md prose/statement blocks (Wave 4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ee885c64f950f4f633eaa3eba8a14fa523531005",
+   "branch": "claude/strangle-vacuum-aether-prose-w4-2027-01-01",
+   "updatedAt": "2027-01-01T02:08:28Z",
+   "createdAt": "2027-01-01T02:07:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22360,
+   "title": "Promote final 8 Annex E/F ground-ring, polylog, and conic-duality theorems to Vol 0 (qou-axp1 Tranche A14)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1439d17f942fb14a07e1a9c8836848c3d079fdc5",
+   "branch": "claude/axp1-tranche-a14-formalisation-sdp-final-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T01:57:48Z",
+   "createdAt": "2027-01-01T01:57:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22359,
+   "title": "stabilize(witnesses): Wave 36 \u2014 drain 237 float64-guard hits + 20 q0Anchor stamps (501 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "54fd3b9261fd4dc3c893f51021ac7cc8db44ec44",
+   "branch": "claude/stabilize-witness-q0-wave36-2027-01-01",
+   "updatedAt": "2027-01-01T01:56:31Z",
+   "createdAt": "2027-01-01T01:56:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22357,
+   "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5fabcd0bc4fec3c35df0ef1b42d667b13acdf114",
+   "branch": "claude/axp1-tranche-a13-surreals-final-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T01:50:05Z",
+   "createdAt": "2027-01-01T01:50:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22356,
+   "title": "folio: tighten 25 monograph .md blocks to proved [CommRing R] and minimal-axiom Lean theorems (Wave 3)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "683ff1a132245269d78c6e99f7b03b89f6892cb4",
+   "branch": "claude/strangle-vacuum-aether-prose-w3-2027-01-01",
+   "updatedAt": "2027-01-01T01:46:15Z",
+   "createdAt": "2027-01-01T01:46:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22355,
+   "title": "Promote Chern-Simons complex volume and Borel regulator theorems to Vol 1 (qou-axp1 Tranche A12)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "16834d5056da6b5eb7ad15de201a51711e23f80d",
+   "branch": "claude/axp1-tranche-a12-chern-simons-borel-vol1-2027-01-01",
+   "updatedAt": "2027-01-01T01:34:30Z",
+   "createdAt": "2027-01-01T01:34:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22354,
    "title": "stabilize(witnesses): Wave 35 zero-drift float64-guard + q0Anchor drain (20 witnesses, -118 -> 0 hits)",
