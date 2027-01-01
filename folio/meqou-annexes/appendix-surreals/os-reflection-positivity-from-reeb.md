@@ -1,4 +1,4 @@
-On the :refterm[thermal circle]{#meqou-foundations:reeb-thermal-circle} the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ is [reflection positive](#prop:thermal-reflection-positivity-haar). That circle carries Euclidean time only, and it is not the loop of the Hopf fibre. The conjecture is that it is the time direction of a Euclidean field theory with space.
+On the :refterm[thermal circle]{#meqou-foundations:reeb-thermal-circle} the Haar state of $\mathcal{O}_q(\mathrm{SU}(2))$ is [reflection positive](#meqou-geometry-and-mass:prop:haar-state-thermal-reflection-positivity). That circle carries Euclidean time only, and it is not the loop of the Hopf fibre. The conjecture is that it is the time direction of a Euclidean field theory with space.
 
 **Conjecture.** *Let $q > 1$ be real, let $\beta = 2\ln q$, and let $L^2(h)$ be the completion of $\mathcal{O}_q(\mathrm{SU}(2))$ for $\langle x, y\rangle = h(x^* y)$. There are Schwinger functions $S_n$ on $(\mathbb{R}/\beta\mathbb{Z}) \times \mathbb{R}^3$, $n \ge 0$, and a linear map $J$ with dense image from finite sequences of test functions with support in the half circle $0 < \tau < \beta/2$ to $L^2(h)$, such that*
 

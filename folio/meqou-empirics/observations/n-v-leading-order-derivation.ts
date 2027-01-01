@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 // Demoted from `proposition` to `conjecture` per AGENTS.md §3b
 // (conjectural propagation): the leading-order closed form
 // `N_v = |S_5| · q_0^{90}` depends on two open assumptions, the
-// prefactor 120 and `conj:n-v-tower-depth-ninety`,
+// prefactor 120 and `def:n-v-tower-depth-ninety`,
 // hence the conditional result is itself conjectural.  The prose
 // already acknowledges "Conditional theorem"; the block kind now
 // matches.  See `docs/audits/conjecture-cones.md` (`conj:mass-
@@ -14,7 +14,7 @@ export default conjecture({
   cites: ["codata2022"],
   uses: [
     "meqou-standard-model:prop:trace-fixing-symmetric-group-action",
-    "conj:n-v-tower-depth-ninety",
+    "def:n-v-tower-depth-ninety",
     "ex:hadron-half-life-verification",
   ],
   defines: [],

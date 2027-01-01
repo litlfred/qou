@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-braid-three-faithful",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-braid-three-faithful",
+  "kind": "proof",
+  "title": "Proof that the Hecke representation of B₃ over ℤ[q, q⁻¹] is faithful",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful"
+  ],
+  "cites": [
+    "references/kassel2008",
+    "references/birman1974"
+  ],
+  "text": "hecke-braid-three-faithful-proof.md",
+  "provenance": "authored"
+}

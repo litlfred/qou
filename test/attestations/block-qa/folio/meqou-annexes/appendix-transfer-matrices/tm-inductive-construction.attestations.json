@@ -475,6 +475,22 @@
         "reviewed_sha": "3e49f58e1fa5d5c2efdf9a964179fd4213f0194e",
         "evidence": "full-block read (agent:q04): no constructions of this category present"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "76fef47cabed",
+          "ts": "82f16667d328"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "323ab6e92951442258166f6402dc319086c18244",
+        "evidence": "Verified moved Vol 0 statements/proofs (renamedFrom, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22406)."
+      }
     ]
   }
 }

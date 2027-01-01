@@ -12,7 +12,7 @@ export default conjecture({
     "meqou-foundations:prop:quantum-weyl-colour-swap-is-lusztig",
     "meqou-foundations:def:gauge-action-groupoid",
     "meqou-foundations:thm:su2-emergence",
-    "meqou-standard-model:def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
     "meqou-standard-model:conj:g-action-on-aether",
     "meqou-standard-model:ident:electroweak-higgs-torus-link-triplet",
   ],

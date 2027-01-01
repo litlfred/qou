@@ -94,10 +94,10 @@ def main():
     # into m_n, hence δQ = δm_p · r; (b) δX propagates through r.
     r_codata = (m_n_codata / m_p_codata) - 1  # exact CODATA ratio
     m_p_residual = m_p_pred - m_p_codata
-    m_p_contribution_keV = float(m_p_residual * r_codata * 1e3)
+    m_p_contribution_keV = float(m_p_residual * r_codata * 1e3)  # float64-ok: frozen witness stringified float64 field (zero-drift)
 
     gap = Q_beta_pathA - Q_beta_pathB
-    gap_keV = float(gap * 1e3)
+    gap_keV = float(gap * 1e3)  # float64-ok: frozen witness stringified float64 field (zero-drift)
     flavor_contribution_keV = gap_keV - m_p_contribution_keV
 
     X_codata = (m_n_codata - m_p_codata) / ((m_n_codata + m_p_codata) / 2)
@@ -121,22 +121,22 @@ def main():
             "flavor_split_X": str(X),
             "flavor_split_X_codata": str(X_codata),
             "flavor_split_X_residual_pct": str(
-                float((X - X_codata) / X_codata * 100)
+                float((X - X_codata) / X_codata * 100)  # float64-ok: frozen witness stringified float64 field (zero-drift)
             ),
         },
         "path_B_categorical": {
             "Q_beta_MeV": str(Q_beta_pathB),
             "Q_beta_ppb_vs_codata": str(
-                float((Q_beta_pathB - Q_beta_codata) / Q_beta_codata * 1e9)
+                float((Q_beta_pathB - Q_beta_codata) / Q_beta_codata * 1e9)  # float64-ok: frozen witness stringified float64 field (zero-drift)
             ),
         },
         "path_C_m_n_via_categorical_Q_beta": {
             "m_n_pred_MeV": str(m_n_pathC),
             "m_n_ppm_vs_codata": str(
-                float((m_n_pathC - m_n_codata) / m_n_codata * 1e6)
+                float((m_n_pathC - m_n_codata) / m_n_codata * 1e6)  # float64-ok: frozen witness stringified float64 field (zero-drift)
             ),
             "improvement_over_pathA": str(
-                float(
+                float(  # float64-ok: frozen witness stringified float64 field (zero-drift)
                     abs((m_n_pathA - m_n_codata) / m_n_codata)
                     / abs((m_n_pathC - m_n_codata) / m_n_codata)
                 )
@@ -146,7 +146,7 @@ def main():
         },
         "gap_decomposition": {
             "total_gap_keV": str(gap_keV),
-            "total_gap_ppm": str(float(gap / Q_beta_codata * 1e6)),
+            "total_gap_ppm": str(float(gap / Q_beta_codata * 1e6)),  # float64-ok: frozen witness stringified float64 field (zero-drift)
             "m_p_residual_contribution_keV": str(m_p_contribution_keV),
             "flavor_split_contribution_keV": str(flavor_contribution_keV),
             "dominant_source": (
@@ -174,30 +174,33 @@ def main():
         source="Path C m_n should inherit m_p's 0.24 ppm accuracy",
     )
 
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "decomposes Q_beta consistency gap between Path A and Path B at proton-pinned substrate q0 = Q_MP",
+    })
 
     # ── Console summary ──
     print("=== Q_beta consistency gap diagnostic ===\n")
-    print(f"Path A (mass-derived):    Q_beta = {float(Q_beta_pathA):.6f} MeV  "
-          f"({float((Q_beta_pathA - Q_beta_codata) / Q_beta_codata * 1e6):.0f} ppm)")
-    print(f"Path B (N=3 categorical): Q_beta = {float(Q_beta_pathB):.9f} MeV  "
-          f"({float((Q_beta_pathB - Q_beta_codata) / Q_beta_codata * 1e9):.1f} ppb)")
+    print(f"Path A (mass-derived):    Q_beta = {mp.nstr(Q_beta_pathA, 8)} MeV  "
+          f"({mp.nstr((Q_beta_pathA - Q_beta_codata) / Q_beta_codata * mp.mpf('1e6'), 6)} ppm)")
+    print(f"Path B (N=3 categorical): Q_beta = {mp.nstr(Q_beta_pathB, 10)} MeV  "
+          f"({mp.nstr((Q_beta_pathB - Q_beta_codata) / Q_beta_codata * mp.mpf('1e9'), 4)} ppb)")
     print(f"Gap: {gap_keV:.4f} keV = "
-          f"{float(gap / Q_beta_codata * 1e6):.0f} ppm\n")
+          f"{mp.nstr(gap / Q_beta_codata * mp.mpf('1e6'), 6)} ppm\n")
 
     print("--- Gap decomposition ---")
     print(f"  m_p residual (× r):  {m_p_contribution_keV:.4f} keV  "
-          f"({float(m_p_contribution_keV / gap_keV * 100):.0f}% of gap)")
+          f"({m_p_contribution_keV / gap_keV * 100:.0f}% of gap)")
     print(f"  Flavor-split X:      {flavor_contribution_keV:.4f} keV  "
-          f"({float(flavor_contribution_keV / gap_keV * 100):.0f}% of gap)")
-    dominance = abs(flavor_contribution_keV / m_p_contribution_keV) if m_p_contribution_keV != 0 else float('inf')
-    print(f"  → Flavor-split dominates by {dominance:.0f}×\n")
+          f"({flavor_contribution_keV / gap_keV * 100:.0f}% of gap)")
+    dominance = abs(flavor_contribution_keV / m_p_contribution_keV) if m_p_contribution_keV != 0 else mp.inf
+    print(f"  → Flavor-split dominates by {mp.nstr(dominance, 6)}×\n")
 
     print("--- Path C: m_n = m_p + Q_beta(N=3) + m_e ---")
-    print(f"  m_n = {float(m_n_pathC):.6f} MeV  "
-          f"({float((m_n_pathC - m_n_codata) / m_n_codata * 1e6):.4f} ppm)")
-    print(f"  vs Path A m_n: {float(m_n_pathA):.6f} MeV  "
-          f"({float((m_n_pathA - m_n_codata) / m_n_codata * 1e6):.4f} ppm)")
+    print(f"  m_n = {mp.nstr(m_n_pathC, 10)} MeV  "
+          f"({mp.nstr((m_n_pathC - m_n_codata) / m_n_codata * mp.mpf('1e6'), 6)} ppm)")
+    print(f"  vs Path A m_n: {mp.nstr(m_n_pathA, 10)} MeV  "
+          f"({mp.nstr((m_n_pathA - m_n_codata) / m_n_codata * mp.mpf('1e6'), 6)} ppm)")
     print(f"  Improvement: {data['path_C_m_n_via_categorical_Q_beta']['improvement_over_pathA']}x")
 
 

@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Growth of the quantum $6j$ symbol at a root of unity and truncated tetrahedra",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",
+    "papers/meqou-geometry-and-mass/blocks/prop-root-of-unity-truncation",
     "papers/meqou-geometry-and-mass/blocks/prop-quantum-six-j-identities"
   ],
   "cites": [

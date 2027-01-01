@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 115/95/85-dps proton-pinned zero-fit python-flint Arb + mpmath certification (0 numerical quadrature calls) of unified nuclear symmetry energy (J, L, K_sym, K_0, P_PNM), two-neutron separation energies S_2n and magic shell-gap second differences Delta_2n at N = 50 (78Ni, 80Zn, 90Zr), N = 82 (130Cd, 132Sn, 140Ce), and N = 126 (195Tm, 208Pb) vs AME2020, and GW170817 Saha (n,gamma)<->(gamma,n) r-process waiting-point pile-up locking the three solar abundance peaks A = 80, 130, 195.
 """
+STATUS (owner card 2027-01-01 16:29:01Z, "Do both"; follows the card of 15:48:48Z,
+"Keep, label as not derived"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither. Under the owner ruling of
+  2026-12-15 ("No standard fix (a Strutinsky order or plateau width, a textbook pairing
+  G) enters a derivation unless QOU itself drives it") no derivation may cite this
+  probe, its witness, its audit page or its Lean bridge, and any "zero fit" wording
+  below does not hold for numbers that pass through that table.
+
+
 symmetry_energy_and_rprocess_waiting_points_probe.py — Certified 115-dps python-flint Arb /
 95-dps mpmath / 85-dps output, zero-float64, zero-quadrature evaluator backing Stage-T2 Lean
 module `QOU/Nuclear/SymmetryEnergyAndRProcessWaitingPointBridge.lean`.
@@ -491,7 +502,9 @@ def main() -> int:
     c_so_native_a = native_so_info["C_SO_native"]
     with mp.workdps(WORK_DPS):
         c_so_native_mp = mp.mpf(_fmt_arb(c_so_native_a, WORK_DPS))
+        # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
         db_sph_native_mp, _ = _build_hermite4_strutinsky_95dps(c_so_native_mp, d_thomas_mp, six_m / five_m, max_m=136)
+        # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
         db_sph_rmf_mp, _ = _build_hermite4_strutinsky_95dps(c_so_rmf_mp, d_thomas_mp, six_m / five_m, max_m=136)
 
     tabs_native, e0_native, _ = _build_pn3_deformed_tables_flint(c_so_native_mp, d_thomas_mp, max_occ=136)

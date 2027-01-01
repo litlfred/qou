@@ -15,7 +15,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
     "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
-    "papers/meqou-standard-model/blocks/prop-transfer-matrix-identities",
+    "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
     "papers/meqou-foundations/blocks/prop-kron-reduction"
   ],
   "tags": [

@@ -5,7 +5,7 @@ export default definition({
   defines: ["vacuum-volume-scale"],
   title: "Vacuum volume scale of a hyperbolic knot",
   tags: ["hyperbolic-volume", "quantum-planck", "archimedean"],
-  uses: ["meqou-foundations:def:quantum-planck-constant", "prop:cone-sum-figure-eight-volume", "meqou-foundations:def:aether-parameter", "meqou-foundations:prop:q-integers-over-vacuum-ring"],
+  uses: ["meqou-foundations:def:quantum-planck-constant", "prop:cone-sum-figure-eight-volume", "meqou-foundations:def:aether-parameter", "meqou-foundations:prop:q-integers-over-vacuum-ring", "meqou-geometry-and-mass:prop:complex-volume-levi-sign-placement"],
   lean: { ref: "qou:QCalculus.VolumeScale.vacuumVolumeScale" },
   authorNotes: [
     {
