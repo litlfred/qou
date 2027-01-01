@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:52:31Z",
- "generatedBy": "preview-index.yml run 53147637098",
+ "generatedAt": "2027-01-01T13:55:30Z",
+ "generatedBy": "preview-index.yml run 53147720592",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,87 @@
  },
  "prs": [
   {
+   "number": 22473,
+   "title": "Im Li\u2083(\u03b6\u2085) = 4\u03c0\u00b3/125 (Lean) and corrected depth row",
+   "stage": "draft",
+   "labels": [],
+   "head": "2f35aca0c2c68bc4d2441f3f224fcc3b79c3cb30",
+   "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
+   "updatedAt": "2027-01-01T13:54:47Z",
+   "createdAt": "2027-01-01T13:54:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22472,
+   "title": "owner-rulings: three rows for the owner card of 2027-01-01 13:30Z",
+   "stage": "draft",
+   "labels": [],
+   "head": "380589a0bc7191642faa3cf4eed186a2a331d988",
+   "branch": "claude/owner-rulings-card-2027-01-01-1330",
+   "updatedAt": "2027-01-01T13:53:32Z",
+   "createdAt": "2027-01-01T13:53:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22451,
+   "title": "Three conjecture blocks restated as remarks marked as readings (one-rule card, second application)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7fe9ffa719d18e7a5adcf60a6ac1afccc1cd8f71",
+   "branch": "claude/conjecture-lot-two-2027-01-01",
+   "updatedAt": "2027-01-01T13:52:51Z",
+   "createdAt": "2027-01-01T13:27:14Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "draft",
+   "labels": [],
+   "head": "4c51b40f01a12fe522035cff11d0d255dc280502",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T13:52:48Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22464,
+   "title": "Lean: quotient-atom term count, filling converse, unit-factor braiding, three-nucleon counterexample",
+   "stage": "draft",
+   "labels": [],
+   "head": "e3278ec10efdd36199892adcc2d1e7d68814b0eb",
+   "branch": "claude/conj-shells-words-lean-2027-01-01",
+   "updatedAt": "2027-01-01T13:52:47Z",
+   "createdAt": "2027-01-01T13:41:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22468,
+   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5c63862e728e42cdc4de1b0f02657d0cf3ad0dde",
+   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
+   "updatedAt": "2027-01-01T13:52:20Z",
+   "createdAt": "2027-01-01T13:44:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
    "number": 22458,
    "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
    "stage": "draft",
@@ -154,21 +235,6 @@
    }
   },
   {
-   "number": 22468,
-   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5aa5b5c71e6ca9dae448efc4ddf102fdcd62e28d",
-   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
-   "updatedAt": "2027-01-01T13:48:45Z",
-   "createdAt": "2027-01-01T13:44:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
    "number": 22457,
    "title": "Draft: conjecture lot (6j lane), Lean only: degenerate dilog-pentagon carrier; Markov trace at q = 1 with 2z = 1",
    "stage": "draft",
@@ -196,21 +262,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "draft",
-   "labels": [],
-   "head": "4c51b40f01a12fe522035cff11d0d255dc280502",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T13:45:37Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -295,18 +346,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
-  },
-  {
-   "number": 22464,
-   "title": "Lean: quotient-atom term count, filling converse, unit-factor braiding, three-nucleon counterexample",
-   "stage": "draft",
-   "labels": [],
-   "head": "e3278ec10efdd36199892adcc2d1e7d68814b0eb",
-   "branch": "claude/conj-shells-words-lean-2027-01-01",
-   "updatedAt": "2027-01-01T13:41:49Z",
-   "createdAt": "2027-01-01T13:41:49Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22393,
@@ -469,18 +508,6 @@
    "branch": "claude/backlog-r-card-restatements-2027-01-01",
    "updatedAt": "2027-01-01T13:30:54Z",
    "createdAt": "2027-01-01T03:59:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22451,
-   "title": "Three conjecture blocks restated as remarks marked as readings (one-rule card, second application)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7fe9ffa719d18e7a5adcf60a6ac1afccc1cd8f71",
-   "branch": "claude/conjecture-lot-two-2027-01-01",
-   "updatedAt": "2027-01-01T13:27:14Z",
-   "createdAt": "2027-01-01T13:27:14Z",
    "author": "litlfred",
    "thread": {}
   },
