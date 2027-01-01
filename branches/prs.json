@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T14:15:36Z",
- "generatedBy": "preview-index.yml run 53149955517",
+ "generatedAt": "2027-01-01T14:19:28Z",
+ "generatedBy": "preview-index.yml run 53150547912",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,36 @@
  },
  "prs": [
   {
+   "number": 20394,
+   "title": "N18: slot clause is a log readout of the joint factor; additivity over levels follows (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "47f07e6a6ce5dd8fef4a541a3d0570e9393ef3f2",
+   "branch": "claude/n18-log-readout-scalar-flip",
+   "updatedAt": "2027-01-01T14:17:35Z",
+   "createdAt": "2026-12-27T03:15:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "draft",
+   "labels": [],
+   "head": "8e9f17da365978d35d25df913888b7f3fcceb6a9",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T14:16:54Z",
+   "createdAt": "2027-01-01T13:41:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
    "number": 22334,
    "title": "Strangulation pull-up (qou-axp1 Tranche A5a): promote 6 Annex C skew-Cayley, tetrahedral-drift, pressure, ellipse, trace-action, and full-twist cores into Volume 0",
    "stage": "merge",
@@ -118,10 +148,13 @@
    ],
    "head": "e13b1f5ad0c36596db1436e7699d7ec4d92eb3ea",
    "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
-   "updatedAt": "2027-01-01T14:15:06Z",
+   "updatedAt": "2027-01-01T14:16:03Z",
    "createdAt": "2027-01-01T00:02:15Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
   },
   {
    "number": 22458,
@@ -168,21 +201,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "draft",
-   "labels": [],
-   "head": "e9ae4b9ffd6dcf4a27b0c6aeddb166dce32cc59a",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T14:12:00Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -244,18 +262,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
-  },
-  {
-   "number": 22476,
-   "title": "Bring's surface code page: the {5,4} map gives a [[60, 8]] code, eight logical bits (owner-approved text)",
-   "stage": "ready",
-   "labels": [],
-   "head": "dd3aa5838b57fb99366a46c5d4a6e0fb6da3eebe",
-   "branch": "claude/bring-code-page-2027-01-01",
-   "updatedAt": "2027-01-01T14:06:03Z",
-   "createdAt": "2027-01-01T14:06:03Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21656,
@@ -2195,21 +2201,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 20394,
-   "title": "N18: slot clause is a log readout of the joint factor; additivity over levels follows (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "06ea95ab21db7e99443dfde6d0c219e6bbd8fd4e",
-   "branch": "claude/n18-log-readout-scalar-flip",
-   "updatedAt": "2026-12-29T10:09:32Z",
-   "createdAt": "2026-12-27T03:15:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
