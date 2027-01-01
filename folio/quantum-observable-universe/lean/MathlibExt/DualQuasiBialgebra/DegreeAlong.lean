@@ -82,6 +82,13 @@ theorem degree_along {K : Type x} [Ring K] [Bialgebra R K] (i : K →ₐc[R] H) 
   rw [map_map_apply]
   exact congrArg (fun g => TensorProduct.map .id g (Z.coaction.ρ v)) (LinearMap.ext h)
 
+/-- The degree along a composition. -/
+theorem DegreeAlong.comp {A' : Type*} [Ring A'] [Bialgebra R A'] (hX : DegreeAlong p a X) (m : A →ₐc[R] A') :
+    DegreeAlong (m.comp p) (m a) X := fun v => by
+  have h := congrArg (TensorProduct.map .id (m : A →ₗ[R] A')) (hX v)
+  rw [map_map_apply] at h
+  exact h
+
 /-- The degree of a line. -/
 theorem degree_line {g : H} (hg : IsGroupLikeElem R g) (h : p g = a) : DegreeAlong p a (lineOf hg) := fun v =>
   congrArg (v ⊗ₜ[R] ·) h
