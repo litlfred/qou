@@ -3561,7 +3561,6 @@ import QOU.Confinement.AtomicityLieChain
 import QOU.Confinement.AtomicityLieRank
 import QOU.Confinement.AtomicityRankOneOrderSeparation
 import QOU.Confinement.AtomicityRankOneToSingleObject
-import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.LieRankEquiv
@@ -3589,7 +3588,6 @@ import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
 import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.ChainTransfer
-import QOU.Confinement.ChannelSeparation
 import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
