@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:43:53.051404+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-01T23:13:54.970616+00:00",
+  "commitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
   "durationMs": 0,
   "computation": "proton-m_e-derivation",
   "scriptFile": "derive_m_p_hecke_path_a.py",
-  "scriptHash": "e1869253c4ba",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "ac65b0bd0066",
+  "scriptCommitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,5 +41,8 @@
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },
-  "owner_directive_2026_05_10": "do workplans 2 phase 2; make sure no fitting; all should be derived"
+  "owner_directive_2026_05_10": "do workplans 2 phase 2; make sure no fitting; all should be derived",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "derives m_p_Hecke from proton-pinned 6-term and T2/T3 mpfr witnesses",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
