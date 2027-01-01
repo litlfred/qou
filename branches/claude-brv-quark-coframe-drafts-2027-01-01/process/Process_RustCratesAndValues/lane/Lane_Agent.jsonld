@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/lane/Lane_Agent.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/brv-quark-coframe-drafts-2027-01-01",
+    "sha": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
+    "pr": "claude/brv-quark-coframe-drafts-2027-01-01",
+    "run": "53145532469"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/lane/Lane_Agent",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Compute / Rust authoring agent",
+      "partOf": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
