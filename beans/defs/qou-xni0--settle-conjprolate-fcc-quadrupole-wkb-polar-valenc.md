@@ -2,7 +2,7 @@
 # qou-xni0
 $schema: bean/1.0.0
 title: 'Settle conj:prolate-fcc-quadrupole-wkb: Polar-valence $\Lambda_{\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\"oman prolate spheroidal WKB $\alpha$-tunneling'
-status: todo
+status: in-progress
 type: task
 tags:
     - conjecture
@@ -19,3 +19,6 @@ Tracking bean for the conjecture block conj:prolate-fcc-quadrupole-wkb in the nu
 ## 2026-12-22 drain lane D3: re-measured on main 7411057e3ee
 
 The conjecture block is live on main, still `conjecture`, with no `provedIn` or `refutedBy`, and no merged PR settles it. Its statement is a modelling identification, not a statement the algebra alone decides, so it stays open; no claim taken.
+
+## 2027-01-01 18:15Z claimed (thread "Drain the open-conjectures milestones")
+Sorting this conjecture under the owner's 2027-01-01 rule (choice or programme -> definition; reading -> remark; proved fact plus reading -> proposition plus remark; real open question stays). Content change goes to the owner on a card before any PR.
