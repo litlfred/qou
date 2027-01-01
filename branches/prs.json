@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:41:26Z",
- "generatedBy": "preview-index.yml run 53083517664",
+ "generatedAt": "2027-01-01T03:44:36Z",
+ "generatedBy": "preview-index.yml run 53083641530",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,49 @@
  },
  "prs": [
   {
+   "number": 22397,
+   "title": "precision(wave42): drain 84 float64 hits & stamp 4 q0Anchor across 20 zero-drift witnesses (621 cumulative)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "74f2df19cc65f9bc9d565c270f6c698ac308e6e1",
+   "branch": "claude/stabilize-witness-q0-wave42-2027-01-01",
+   "updatedAt": "2027-01-01T03:43:59Z",
+   "createdAt": "2027-01-01T03:43:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22396,
+   "title": "Vol 2 -> Vol 1 pull-up (Tranche V2-7): Stratum traces, Markov weights, polyjets, and cyclotomic period bridges",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d906ff6cd72a5e663631a7b512a918e72adafd0d",
+   "branch": "claude/vol2-pullup-general-math-tranche7-2027-01-01",
+   "updatedAt": "2027-01-01T03:43:09Z",
+   "createdAt": "2027-01-01T03:43:06Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22394,
+   "title": "Conjecture lot (N-table worker): bar-parity identity-readout lemma and verdict note",
+   "stage": "draft",
+   "labels": [],
+   "head": "99eb4f56db7c0e929b8d361fdef49f6fb9a4f243",
+   "branch": "claude/conjecture-lot-ntable-2027-01-01",
+   "updatedAt": "2027-01-01T03:42:30Z",
+   "createdAt": "2027-01-01T03:40:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22317,
    "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
    "stage": "merge",
@@ -148,18 +191,6 @@
    "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
    "updatedAt": "2027-01-01T03:40:22Z",
    "createdAt": "2027-01-01T03:37:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22394,
-   "title": "Conjecture lot (N-table worker): bar-parity identity-readout lemma and verdict note",
-   "stage": "draft",
-   "labels": [],
-   "head": "b91bf682da651831d51c2f07da9058198ce8452a",
-   "branch": "claude/conjecture-lot-ntable-2027-01-01",
-   "updatedAt": "2027-01-01T03:40:09Z",
-   "createdAt": "2027-01-01T03:40:09Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -235,18 +266,6 @@
    "branch": "claude/hypothesis-class-survey-2027-01-01",
    "updatedAt": "2027-01-01T03:38:37Z",
    "createdAt": "2027-01-01T03:02:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22375,
-   "title": "Lean: a closed time-reversible flow carries no viscous term (qou-0nqs step 1)",
-   "stage": "ready",
-   "labels": [],
-   "head": "afc22c3cb481409400c5b1047ceb8acc69a37ce2",
-   "branch": "claude/nu-q-reversible-viscosity-nogo-2026-12-31",
-   "updatedAt": "2027-01-01T03:38:37Z",
-   "createdAt": "2027-01-01T03:00:35Z",
    "author": "litlfred",
    "thread": {}
   },
