@@ -46,3 +46,9 @@ No P in this lot. Working the R items cheapest first; no wording, kind or retire
 ## 2027-01-01 04:10Z — lot claimed by the accuracy-audit session (session_01EucfRoPjLK5N2ghvXT4GRo), on the swarm manager's assignment
 
 Lot (appendix-surreals): conj:b1-hyperbolic-rows-theorem, conj:bigbang-heatdeath, conj:casimir-epsilon-vacuum, conj:casimir-first-q-correction, conj:classical-limit-stpart, conj:surreal-limit-transfer, conj:vacuum-epsilon, conj:os-reflection-positivity-from-reeb. Triage first (verdict P/R/D/S/B/X with evidence, sent to the swarm manager); no kind, wording or retirement change without the owner's card. Then a read-only survey of the Lean carriers of all conjecture blocks under folio/meqou-*.
+
+## 2027-01-01 ~04:10Z: mass-tower lot, draft #22390 (head 2f6de58541)
+- per-braid-mass-tower: refuted in Lean (PerBraidMassTowerNotMass). Card: retire.
+- archimedean-remainder: not well posed (objects undefined since the ladder retirement). Card: retire or restate.
+- borromean-bloch: not well posed (r₂^{(2)} undefined). Exact: V(q²)/4 = 1 + h²/4 − (3/4)h⁴ − h⁶/4. The corpus fit gives a₄ = −0.7500009817. Card: replace.
+- Next: the Cl₂ identity (depth-2 witness) and the 2-bridge test for the four nucleon links.
