@@ -25,7 +25,7 @@
     "brane-boundary",
     "descent"
   ],
-  "leanRef": "qou:QOU.Torsion.BraneBoundaryTangent.brane_boundary_properties",
+  "leanRef": "qou:MathlibExt.TangentAlgebraBoundary.brane_boundary_properties",
   "text": "brane-boundary-structure.md",
   "leanSource": "brane-boundary-structure.lean",
   "provenance": "authored"

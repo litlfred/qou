@@ -10,7 +10,7 @@ prefix-closed support `S` in the generators `σ₀, …, σ_{A−2}` containing 
 empty word and every generator, the words of `S` surviving `I₈ + I₉` are
 exactly the `A` words `1, σ₀, …, σ_{A−2}`. It uses no valley-of-stability
 hypothesis. That the Gröbner–Shirshov normal form of a nucleus in the valley
-has such a support, and that its coefficients are the Markov-traced volumes,
+has such a support, with two small exceptions,
 is the separate conjecture `conj:optimal-normal-form-valley-coefficients`,
 not proved here.
 

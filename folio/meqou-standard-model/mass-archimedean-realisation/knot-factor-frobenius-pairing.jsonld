@@ -14,7 +14,6 @@
   "kind": "conjecture",
   "title": "Knot factor as Frobenius self-pairing ratio",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-nuclear-word-classification",
     "papers/meqou-foundations/blocks/rem-fibre-functor-rigidity",
     "papers/meqou-standard-model/blocks/ident-confinement-frobenius-reciprocity",
     "papers/meqou-foundations/blocks/def-q-casimir",
