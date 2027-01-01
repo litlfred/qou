@@ -63,9 +63,8 @@ A row can be built on another row: an inherited value, a pin, or a product of tw
 |---|---|---|---|
 | :defterm[muon mass]{#row-m-mu} | `m_mu` | Selected | :refterm[proton-to-electron mass ratio]{#row-m-p} (the proton calibration fixes the base point q0) |
 | :defterm[proton-to-electron mass ratio]{#row-m-p} | `m_p` | Calibration | no other row |
-| :defterm[muon mass with an assumed eta correction (unproved)]{#row-m-mu-eta-screened} | `m_mu_eta_screened` | Selected | :refterm[proton-to-electron mass ratio]{#row-m-p} (proton calibration fixes q0 with exact integer c = 12); :refterm[electron mass]{#row-m-e} (electron mass sets the overall MeV scale) |
-| :defterm[electron mass]{#row-m-e} | `m_e` | Calibration | no other row |
 | :defterm[tau-to-electron mass ratio]{#row-m-tau-over-m-e} | `m_tau_over_m_e` | Selected | :refterm[electron mass]{#row-m-e} (welded to the electron mass); :refterm[muon mass]{#row-m-mu} (welded to the model muon mass) |
+| :defterm[electron mass]{#row-m-e} | `m_e` | Calibration | no other row |
 | :defterm[charged-kaon mass]{#row-m-k} | `m_k` | Selected | :refterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} (kaon mass is the kaon-to-pion ratio times the pion mass); :refterm[charged-pion mass]{#row-m-pi} (the pion mass is the multiplier) |
 | :defterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} | `mk_over_mpi` | Selected | no other row |
 | :defterm[charged-pion mass]{#row-m-pi} | `m_pi` | Calibration | no other row |

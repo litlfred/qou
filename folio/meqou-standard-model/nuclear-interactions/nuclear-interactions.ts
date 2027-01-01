@@ -589,6 +589,22 @@ export default chapter({
     }),
 
     section({
+      title: "Words of Photon Vertices and the Spin of One Strand",
+      label: "sec:words-of-photon-vertices",
+      blocks: [
+        "intro-words-of-photon-vertices",
+        "lepton-pair-word-reduces-to-four-crossings",
+        "lepton-pair-word-reduces-to-four-crossings-proof",
+        "block-determinants-see-only-the-writhe",
+        "block-determinants-see-only-the-writhe-proof",
+        "junction-words-order-the-isospin-channels",
+        "junction-words-order-the-isospin-channels-proof",
+        "strand-spin-on-the-mixed-block",
+        "strand-spin-on-the-mixed-block-proof",
+      ],
+    }),
+
+    section({
       title: "Coulomb Energy, Mirror Nuclei, and the Tensor Force",
       label: "sec:coulomb-isospin-tensor",
       blocks: [
