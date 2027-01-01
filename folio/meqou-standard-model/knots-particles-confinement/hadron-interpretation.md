@@ -1,4 +1,4 @@
-Arbitrary knot composites are not stable. Only composites whose $R$-matrix braiding yields net binding qualify as hadrons. The :refterm[Coulomb charge]{#coulomb-charge} $Q(\mathfrak{H})$ measures the electromagnetic character of this composite.
+Arbitrary knot composites are not stable. Only composites whose $R$-matrix braiding yields net binding qualify as hadrons. The :refterm[Coulomb charge]{#meqou-foundations:writhe-character} $Q(\mathfrak{H})$ measures the electromagnetic character of this composite.
 
 The integer $n$ counts the constituent knots and defines the *valence*. A valence of $3$ yields a **baryon**. The mass word of a charged **:refterm[meson]{#categorical-meson}** closes to a hadron of valence $2$.
 

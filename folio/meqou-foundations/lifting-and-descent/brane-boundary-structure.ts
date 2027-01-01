@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:brane-boundary",
   lean: { ref: "qou:MathlibExt.TangentAlgebraBoundary.brane_boundary_properties",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Structure of the defining boundary",
   tags: ["brane-boundary", "descent"],
