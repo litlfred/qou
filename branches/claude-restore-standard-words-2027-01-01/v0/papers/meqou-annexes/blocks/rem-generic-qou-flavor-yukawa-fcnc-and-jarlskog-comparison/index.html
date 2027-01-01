@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison",
+  "kind": "remark",
+  "title": "Generic $(N_g, N_H)$ flavor-parameter grid, PDG 2024 Jarlskog suppression scale, and multi-Higgs FCNC lower bounds at 85 dps",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+    "papers/meqou-annexes/blocks/rem-weinberg-dim5-rg-and-chiral-ckm-alpha-comparison",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-generic-qou-flavor-yukawa-fcnc-and-jarlskog",
+  "cites": [
+    "references/kobayashi-maskawa1973",
+    "references/jarlskog1985",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "flavor-physics",
+    "yukawa-couplings",
+    "fcnc",
+    "jarlskog-invariant",
+    "empirical-comparison"
+  ],
+  "text": "generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/rem-generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison">en/meqou-annexes/#rem:generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.144</span> <strong>Generic <code class="language-math math-inline">(N_g, N_H)</code> flavor-parameter grid, PDG 2024 Jarlskog suppression scale, and multi-Higgs FCNC lower bounds at 85 dps.</strong> Evaluating the entered counting formulas and identities of <a href="../../../../../en/meqou-standard-model/index.html#thm:generic-qou-flavor-yukawa-fcnc-and-jarlskog">Theorem</a> across <code class="language-math math-inline">N_g \in \{1, \dots, 5\}</code> and <code class="language-math math-inline">N_H \in \{1, 2, 3\}</code> via exact SymPy and dual <code class="language-math math-inline">130</code>-dps FLINT/<code>arb</code> versus <code class="language-math math-inline">120</code>-dps <code>mpmath</code> arithmetic (reported to <code class="language-math math-inline">85</code> decimal places, maximum dual-engine discrepancy <code class="language-math math-inline">2.85 \times 10^{-116}</code>, no candidate selection, <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:categorical-proton">proton</a>-pinned <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> <span class="cite" data-keys="kobayashi-maskawa1973 jarlskog1985 codata2022 pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kobayashi-maskawa1973/">Kobayashi and Maskawa 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jarlskog1985/">Jarlskog 1985</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>) summarizes the parameter counts at <code class="language-math math-inline">(N_g, N_H) = (3, 1)</code> and the empirical FCNC bounds for extra Higgs doublets:</p>
+<ol>
+<li><em>Flavor-parameter counts across <code class="language-math math-inline">(N_g, N_H)</code> and single-phase count at <code class="language-math math-inline">N_g = 3</code>.</em> Evaluating Item 1 and Item 2 tabulates the transition from zero Dirac CP phases at <code class="language-math math-inline">N_g \in \{1, 2\}</code> to a single Dirac CP phase at <code class="language-math math-inline">N_g = 3</code> and the <code class="language-math math-inline">+4 N_g^2</code> <a class="refterm" href="../../../../../en/meqou-annexes/#term-quark">quark</a> (<code class="language-math math-inline">+8 N_g^2</code> total Dirac) count increase per additional Higgs doublet:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="right">Generations <code class="language-math math-inline">N_g</code></th>
+<th align="left"><code class="language-math math-inline">N_H = 1</code> angles / Dirac CP / Majorana</th>
+<th align="left"><code class="language-math math-inline">N_H = 1</code> quark / Dirac / Majorana</th>
+<th align="left"><code class="language-math math-inline">N_H = 2</code> quark / total Dirac</th>
+<th align="left"><code class="language-math math-inline">N_H = 3</code> quark / total Dirac</th>
+<th align="right">Extra Dirac per doublet (<code class="language-math math-inline">+8 N_g^2</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><code class="language-math math-inline">1</code></td>
+<td align="left"><code class="language-math math-inline">0 / 0 / 0</code></td>
+<td align="left"><code class="language-math math-inline">2 / 4 / 4</code></td>
+<td align="left"><code class="language-math math-inline">6 / 12</code></td>
+<td align="left"><code class="language-math math-inline">10 / 20</code></td>
+<td align="right"><code class="language-math math-inline">+8</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">2</code></td>
+<td align="left"><code class="language-math math-inline">1 / 0 / 1</code></td>
+<td align="left"><code class="language-math math-inline">5 / 10 / 11</code></td>
+<td align="left"><code class="language-math math-inline">21 / 42</code></td>
+<td align="left"><code class="language-math math-inline">37 / 74</code></td>
+<td align="right"><code class="language-math math-inline">+32</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">3</code> (SM)</td>
+<td align="left"><code class="language-math math-inline">3 / 1 / 2</code></td>
+<td align="left"><code class="language-math math-inline">10 / 20 / 22</code></td>
+<td align="left"><code class="language-math math-inline">46 / 92</code></td>
+<td align="left"><code class="language-math math-inline">82 / 164</code></td>
+<td align="right"><code class="language-math math-inline">+72</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">4</code></td>
+<td align="left"><code class="language-math math-inline">6 / 3 / 3</code></td>
+<td align="left"><code class="language-math math-inline">17 / 34 / 37</code></td>
+<td align="left"><code class="language-math math-inline">81 / 162</code></td>
+<td align="left"><code class="language-math math-inline">145 / 290</code></td>
+<td align="right"><code class="language-math math-inline">+128</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">5</code></td>
+<td align="left"><code class="language-math math-inline">10 / 6 / 4</code></td>
+<td align="left"><code class="language-math math-inline">26 / 52 / 56</code></td>
+<td align="left"><code class="language-math math-inline">126 / 252</code></td>
+<td align="left"><code class="language-math math-inline">226 / 452</code></td>
+<td align="right"><code class="language-math math-inline">+200</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li>
+<p><em>PDG 2024 Jarlskog suppression scale and multi-Higgs FCNC bounds.</em> At PDG 2024 quark masses and CKM mixing <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>, the Jarlskog CP invariant evaluates to <code class="language-math math-inline">J_{\mathrm{CP}} \approx 3.11699 \times 10^{-5}</code>, giving the commutator <a class="refterm" href="../../../../../en/meqou-annexes/#term-determinant">determinant</a> <code class="language-math math-inline">\det(-i[H_u, H_d]) \approx 2.39066 \times 10^{5}\;\mathrm{GeV}^{12}</code> and dimensionless electroweak suppression <code class="language-math math-inline">\det(-i[H_u, H_d]) / v_{\mathrm{EW}}^{12} \approx 4.81554 \times 10^{-24}</code> (<code class="language-math math-inline">\approx 3.42716 \times 10^{-22}</code> normalized to <code class="language-math math-inline">m_t^{12}</code>, and <code class="language-math math-inline">\approx 2.39066 \times 10^{-19}</code> at <code class="language-math math-inline">T_{\mathrm{EW}} = 100\;\mathrm{GeV}</code>). Meanwhile, while <code class="language-math math-inline">N_H = 1</code> enforces zero tree-level neutral-Higgs FCNCs by Item 2, an unprotected generic <code class="language-math math-inline">N_H = 2</code> model with <code class="language-math math-inline">\mathcal{O}(1)</code> off-diagonal commutator entries faces a <code class="language-math math-inline">K^0\text{--}\bar{K}^0</code> CP-violating scalar mass bound <code class="language-math math-inline">M_H \gtrsim 1.60 \times 10^{4}\;\mathrm{TeV}</code> (<code class="language-math math-inline">\approx 6.50 \times 10^4\,v_{\mathrm{EW}}</code>); even under Cheng--Sher geometric Yukawa suppression (<code class="language-math math-inline">Y_{ds} \approx 1.204 \times 10^{-4}</code>, <code class="language-math math-inline">Y_{uc} \approx 3.012 \times 10^{-4}</code>, <code class="language-math math-inline">Y_{bs} \approx 3.592 \times 10^{-3}</code>), <code class="language-math math-inline">K^0</code>, <code class="language-math math-inline">D^0</code>, and <code class="language-math math-inline">B_s</code> mixing still require <code class="language-math math-inline">M_H \gtrsim 1.93\;\mathrm{TeV}</code>, <code class="language-math math-inline">0.663\;\mathrm{TeV}</code>, and <code class="language-math math-inline">0.503\;\mathrm{TeV}</code>, respectively.</p>
+</li>
+<li>
+<p><em>Downstream open flavor rows (<code>F3</code>, <code>F9</code>, <code>F10</code>).</em> Although the entered counting formulas give <code class="language-math math-inline">20</code> Dirac / <code class="language-math math-inline">22</code> Majorana parameters at <code class="language-math math-inline">(N_g, N_H) = (3, 1)</code> (versus <code class="language-math math-inline">92</code> / <code class="language-math math-inline">94</code> at <code class="language-math math-inline">N_H = 2</code>) with a single Dirac CP phase and zero tree-level FCNCs, the algebraic identities do not derive individual quark/<a class="refterm" href="../../../../../en/meqou-annexes/#term-lepton">lepton</a> Yukawa <a class="refterm" href="../../../../../en/meqou-annexes/#term-eigenvalue">eigenvalues</a> or CKM/PMNS angles; downstream flavor rows <code>F3</code>, <code>F9</code>, and <code>F10</code> remain open and tracked alongside <a href="../../../../../en/meqou-annexes/#rem:weinberg-dim5-rg-and-chiral-ckm-alpha-comparison">the Weinberg-operator and CKM comparison</a>.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Generic $(N_g, N_H)$ flavor-parameter grid, PDG 2024 Jarlskog suppression scale, and multi-Higgs FCNC lower bounds at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-generic-qou-flavor-yukawa-fcnc-and-jarlskog</li><li>papers/meqou-annexes/blocks/rem-weinberg-dim5-rg-and-chiral-ckm-alpha-comparison</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/thm-generic-qou-flavor-yukawa-fcnc-and-jarlskog</dd>
+<dt>cites</dt><dd><ul><li>references/kobayashi-maskawa1973</li><li>references/jarlskog1985</li><li>references/codata2022</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>flavor-physics</li><li>yukawa-couplings</li><li>fcnc</li><li>jarlskog-invariant</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:torus-knot-costin-garoufalidis-resurgence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-torus-knot-costin-garoufalidis-resurgence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-knot-costin-garoufalidis-resurgence",
+  "kind": "proof",
+  "title": "Proof of the conjecture of Costin and Garoufalidis for torus knots",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-costin-garoufalidis-resurgence",
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero"
+  ],
+  "cites": [
+    "references/crew2023"
+  ],
+  "leanRef": "qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots",
+  "leanVerified": true,
+  "text": "torus-knot-costin-garoufalidis-resurgence-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-torus-knot-costin-garoufalidis-resurgence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:torus-knot-costin-garoufalidis-resurgence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-torus-knot-costin-garoufalidis-resurgence</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:torus-knot-costin-garoufalidis-resurgence">en/meqou-geometry-and-mass/#prf:torus-knot-costin-garoufalidis-resurgence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the conjecture of Costin and Garoufalidis for torus knots.</strong> A series <code class="language-math math-inline">\sum_n n\,\chi(n)\, e^{-n^2/(4st\,x)}</code>, summed over <code class="language-math math-inline">n > 0</code> only, is a partial theta series. The proof shows that <code class="language-math math-inline">S(x)</code> is such a series. All statements about <code class="language-math math-inline">F</code> then become statements about one convergent series.</p>
+<p><em>The series <code class="language-math math-inline">F</code> belongs to a partial theta series.</em> Let <code class="language-math math-inline">\chi</code> be the even function on the integers with period <code class="language-math math-inline">M = 2st</code> that is <code class="language-math math-inline">-\tfrac12</code> at <code class="language-math math-inline">n \equiv \pm(st - s - t)</code>, <code class="language-math math-inline">\tfrac12</code> at <code class="language-math math-inline">n \equiv \pm(st + s - t)</code>, and <code class="language-math math-inline">0</code> elsewhere, and put</p>
+<pre><code class="language-math math-display">  S(x) = \sum_{n \ge 1} n\,\chi(n)\, e^{-n^2/(4st\,x)}, \qquad \operatorname{Re} x > 0 .</code></pre>
+<p>As <code class="language-math math-inline">x \to \infty</code> this function has an asymptotic expansion in powers of <code class="language-math math-inline">1/x</code>, whose coefficients are the sums <code class="language-math math-inline">\sum_{m &#x3C; M} \chi(m) B_{2k+2}(m/M)</code> up to elementary factors. We claim that the expansion is <code class="language-math math-inline">F</code>. By Morton's formula the Taylor coefficients of <code class="language-math math-inline">J_N</code> at <code class="language-math math-inline">q = 1</code> are polynomials in <code class="language-math math-inline">N</code>, and their values at <code class="language-math math-inline">N = 0</code>, after multiplication by <code class="language-math math-inline">e^{-c/x}</code>, are the sums just named. So it is enough that the Taylor coefficients of <code class="language-math math-inline">\Phi</code> at <code class="language-math math-inline">q = 1</code> are the values at <code class="language-math math-inline">N = 0</code>. Take <code class="language-math math-inline">N = p^k</code> with <code class="language-math math-inline">p</code> prime. The difference <code class="language-math math-inline">\Phi - J_N</code> is divisible by the cyclotomic polynomial <code class="language-math math-inline">\Phi_{p^k}(q)</code> modulo <code class="language-math math-inline">(q;q)_N</code>, and modulo <code class="language-math math-inline">p</code> this polynomial is a power of <code class="language-math math-inline">q - 1</code> whose exponent grows with <code class="language-math math-inline">k</code>. So a fixed Taylor coefficient of <code class="language-math math-inline">\Phi</code> is congruent modulo <code class="language-math math-inline">p</code> to that of <code class="language-math math-inline">J_{p^k}</code>. The latter is congruent modulo <code class="language-math math-inline">p</code> to the value at <code class="language-math math-inline">N = 0</code>, because an integer-valued polynomial of degree below <code class="language-math math-inline">p^k</code> takes congruent values at <code class="language-math math-inline">0</code> and <code class="language-math math-inline">p^k</code>. Two integers that are congruent modulo every prime are equal.</p>
+<p><em>Item 1.</em> Put <code class="language-math math-inline">\hat\chi(l) = \sum_{m=0}^{M-1} \chi(m) \cos(2\pi m l/M)</code>. The Fourier series of the Bernoulli polynomials turns the coefficients of <code class="language-math math-inline">F</code> into sums over <code class="language-math math-inline">l</code> of <code class="language-math math-inline">\hat\chi(l)/l^{2k+2}</code>, and the Borel transform becomes the convergent sum</p>
+<pre><code class="language-math math-display">  G(p) \;=\; -\frac{3M}{4\pi^2} \sum_{l \ge 1} \frac{\hat\chi(l)}{l^2\,p_l} \Bigl(1 - \frac{p}{p_l}\Bigr)^{-5/2},
+  \qquad p_l = \frac{\pi^2 l^2}{st} .</code></pre>
+<p>The addition formulas give <code class="language-math math-inline">\hat\chi(l) = 2(-1)^l \sin(\pi l/s)\sin(\pi l/t)</code>, which is zero exactly when <code class="language-math math-inline">s</code> or <code class="language-math math-inline">t</code> divides <code class="language-math math-inline">l</code>. In a disc only finitely many <code class="language-math math-inline">p_l</code> occur. Along a path that avoids the <code class="language-math math-inline">p_l</code> with <code class="language-math math-inline">\hat\chi(l) \ne 0</code> each of the finitely many singular terms continues, since it is a power of a linear function, and the rest of the sum is analytic in the disc.</p>
+<p><em>The median resummation is <code class="language-math math-inline">S</code>.</em> The Borel sum of <code class="language-math math-inline">F</code> along a ray slightly above or below the positive axis is the constant term of <code class="language-math math-inline">F</code> plus the integral of <code class="language-math math-inline">e^{-xp}G(p)</code> along the ray. Put <code class="language-math math-inline">w = i/(8\pi st\,x)</code>, a point of the upper half-plane. Integrating term by term and applying the transformation formula of the theta function <code class="language-math math-inline">\theta_\chi(\tau) = \sum_{n} \chi(n) e^{2\pi i n^2 \tau}</code>, one finds that this Borel sum is a constant times the integral of <code class="language-math math-inline">\theta_\chi(\tau)\,\tau^{-3/2}(1 - w/\tau)^{-3/2}\,d\tau</code> along a ray from <code class="language-math math-inline">0</code> to infinity. The ray passes <code class="language-math math-inline">w</code> on one side for one Borel sum and on the other side for the other. Between <code class="language-math math-inline">0</code> and <code class="language-math math-inline">w</code> the power <code class="language-math math-inline">(1 - w/\tau)^{-3/2}</code> has opposite values on the two sides, and beyond <code class="language-math math-inline">w</code> it has the same value. So in the mean only the part beyond <code class="language-math math-inline">w</code> remains (at <code class="language-math math-inline">w</code> itself the integral is taken as the limit of the two rays, because the exponent is below <code class="language-math math-inline">-1</code>), and for a single term <code class="language-math math-inline">e^{2\pi i n^2\tau}</code> this gives a constant times <code class="language-math math-inline">n\,e^{2\pi i n^2 w}</code>; the factor <code class="language-math math-inline">n</code> comes from the exponent <code class="language-math math-inline">-\tfrac32</code>. Summing over <code class="language-math math-inline">n</code> shows that the mean of the two Borel sums is <code class="language-math math-inline">S(x)</code>. The series <code class="language-math math-inline">S</code> converges locally uniformly for <code class="language-math math-inline">\operatorname{Re} x > 0</code>, so it is analytic there.</p>
+<p><em>The limits at rational points.</em> In the variable <code class="language-math math-inline">w = i/(8\pi st\,x)</code> the series is <code class="language-math math-inline">S(x) = \sum_{n \ge 1} n\,\chi(n)\, e^{2\pi i n^2 w}</code>, and the points of <code class="language-math math-inline">\frac{1}{2\pi i}\mathbb{Q}</code> other than <code class="language-math math-inline">0</code> correspond to rational <code class="language-math math-inline">w \ne 0</code>. Near a rational point <code class="language-math math-inline">r</code> write <code class="language-math math-inline">w = r + u</code>. The function <code class="language-math math-inline">n \mapsto \chi(n) e^{2\pi i n^2 r}</code> is again even and periodic. Its mean value is zero: there is an integer <code class="language-math math-inline">e</code> with <code class="language-math math-inline">e^2 \equiv 1</code> modulo the period that is <code class="language-math math-inline">-1</code> on the part of the period belonging to <code class="language-math math-inline">s</code> and <code class="language-math math-inline">1</code> on the parts belonging to <code class="language-math math-inline">t</code> and prime to <code class="language-math math-inline">st</code> (the period includes the denominator of <code class="language-math math-inline">r</code>); multiplication by <code class="language-math math-inline">e</code> preserves <code class="language-math math-inline">n^2</code> and exchanges the two pairs of residue classes on which <code class="language-math math-inline">\chi</code> has opposite signs. For an even periodic function with mean zero the series <code class="language-math math-inline">\sum n\,g(n)\,e^{2\pi i n^2 u}</code> has a limit as <code class="language-math math-inline">u \to 0</code> in every sector, by the transformation formula. At <code class="language-math math-inline">x = 0</code> the exponentials tend to zero, and so does <code class="language-math math-inline">S</code>, inside every cone.</p>
+<p><em>Item 3.</em> At <code class="language-math math-inline">x = -1/(2\pi i \alpha)</code> one has <code class="language-math math-inline">e^{-1/x} = e^{2\pi i\alpha}</code>, a root of unity <code class="language-math math-inline">\zeta</code> of some order <code class="language-math math-inline">N</code>. Dividing Morton's formula by <code class="language-math math-inline">q^N - 1</code> and letting <code class="language-math math-inline">q \to \zeta</code> gives <code class="language-math math-inline">e^{2\pi i\alpha c} J_N(\zeta)</code> as a finite sum over <code class="language-math math-inline">n &#x3C; MN</code> in which each <code class="language-math math-inline">n</code> is weighted linearly. The limit of <code class="language-math math-inline">S</code> at this point is the same sum, because it is the boundary value of a series with periodic coefficients of mean zero. Since <code class="language-math math-inline">J_N(\zeta) = \Phi(\zeta)</code>, item 3 follows.</p>
+<p><em>The natural boundary.</em> Suppose that <code class="language-math math-inline">S</code> continues analytically across some point of the imaginary axis. Then it does so on an interval, which contains a rational <code class="language-math math-inline">w = r</code>. Replacing <code class="language-math math-inline">\chi(n)</code> by <code class="language-math math-inline">\chi(n) e^{2\pi i n^2 r}</code> moves this point to <code class="language-math math-inline">u = 0</code>. There the series has an asymptotic expansion whose <code class="language-math math-inline">k</code>-th coefficient is, up to elementary factors, <code class="language-math math-inline">\Gamma</code> of an argument that grows with <code class="language-math math-inline">k</code> times a sum over the dual frequencies, in which the first nonzero frequency dominates for large <code class="language-math math-inline">k</code>. So the coefficients grow like factorials, and the expansion has radius of convergence zero. The Taylor series of an analytic function has a positive radius, which is a contradiction <span class="cite" data-keys="crew2023">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/crew2023/">Crew et al. 2025</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:torus-knot-costin-garoufalidis-resurgence</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the conjecture of Costin and Garoufalidis for torus knots</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-torus-knot-costin-garoufalidis-resurgence</li><li>papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion</li><li>papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero</li></ul></dd>
+<dt>cites</dt><dd>references/crew2023</dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>torus-knot-costin-garoufalidis-resurgence-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

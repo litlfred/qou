@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:torus-knot-kashaev-volume-zero</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-torus-knot-kashaev-volume-zero",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-knot-kashaev-volume-zero",
+  "kind": "proof",
+  "title": "Proof of the expansion and growth of the Kashaev invariants of a torus knot",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
+  ],
+  "cites": [
+    "references/murakami-murakami2001"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.torus_knot_kashaev",
+  "leanVerified": true,
+  "text": "torus-knot-kashaev-volume-zero-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-torus-knot-kashaev-volume-zero/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:torus-knot-kashaev-volume-zero</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-torus-knot-kashaev-volume-zero</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:torus-knot-kashaev-volume-zero">en/meqou-geometry-and-mass/#prf:torus-knot-kashaev-volume-zero</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>of the expansion and growth of the Kashaev invariants of a torus knot.</strong> At <code class="language-math math-inline">q = e^{2\pi i/N}</code> both sides of Morton's formula vanish, so the value <code class="language-math math-inline">K_N</code> is hidden behind a quotient <code class="language-math math-inline">0/0</code>. It becomes visible as the boundary value of a partial theta series: a theta series whose terms carry a weight <code class="language-math math-inline">n</code> but are summed only over <code class="language-math math-inline">n > 0</code>, which breaks its modularity. The transformation <code class="language-math math-inline">\tau \mapsto -1/\tau</code> still holds for such a series up to an error given by an integral. The transformed series contributes the finite sum <code class="language-math math-inline">F_N</code>, and the integral contributes <code class="language-math math-inline">R_N</code>.</p>
+<p><em>Item 1.</em> This is the theorem of Murakami and Murakami <span class="cite" data-keys="murakami-murakami2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/murakami-murakami2001/">Murakami and Murakami 2001</a>]</span>: at <code class="language-math math-inline">q = e^{2\pi i/N}</code> Kashaev's enhanced Yang--Baxter operator is a twist of the one that defines <code class="language-math math-inline">J_N</code>, and the twist does not change the scalar by which the partly closed braid acts.</p>
+<p><em>A series with the value <code class="language-math math-inline">K_N</code> at its boundary.</em> Let <code class="language-math math-inline">\chi</code> be the even function on the integers with period <code class="language-math math-inline">2st</code> that is <code class="language-math math-inline">-\tfrac12</code> at <code class="language-math math-inline">n \equiv \pm(st - s - t)</code>, <code class="language-math math-inline">\tfrac12</code> at <code class="language-math math-inline">n \equiv \pm(st + s - t)</code>, and <code class="language-math math-inline">0</code> elsewhere, and put</p>
+<pre><code class="language-math math-display">  \Theta_\chi(\tau) = \sum_{n \ge 1} n\,\chi(n)\, e^{2\pi i n^2 \tau}, \qquad \operatorname{Im} \tau > 0 .</code></pre>
+<p>The exponents in Morton's formula are squares of the integers <code class="language-math math-inline">n</code> in these residue classes, divided by <code class="language-math math-inline">4st</code> and shifted by <code class="language-math math-inline">c</code>. Dividing the formula by <code class="language-math math-inline">q^N - 1</code> gives a sum over <code class="language-math math-inline">n &#x3C; 2stN</code> in which each <code class="language-math math-inline">n</code> is weighted linearly. This is also what the boundary value of <code class="language-math math-inline">\Theta_\chi</code> at a rational point is, because <code class="language-math math-inline">n \mapsto \chi(n) e^{2\pi i n^2/(4stN)}</code> is periodic with mean zero. The result is</p>
+<pre><code class="language-math math-display">  \lim_{\tau \to 1/(4stN)} \Theta_\chi(\tau) = e^{2\pi i c/N}\, K_N ,</code></pre>
+<p>the limit being taken along the vertical line. The same computation at <code class="language-math math-inline">0</code>, with dimension <code class="language-math math-inline">1</code>, gives <code class="language-math math-inline">\lim_{\tau \to 0} \Theta_\chi(\tau) = J_1 = 1</code>.</p>
+<p><em>The transformation.</em> The theta series <code class="language-math math-inline">\sum_n \chi(n) e^{2\pi i n^2\tau}</code> is modular of weight <code class="language-math math-inline">\tfrac12</code>. Write <code class="language-math math-inline">\theta(z)</code> for it. Then <code class="language-math math-inline">\Theta_\chi(\tau)</code> is a constant times the sum of the integrals of <code class="language-math math-inline">\theta(z)(\tau - z)^{-3/2}</code> along two rays from <code class="language-math math-inline">0</code>, one on each side of <code class="language-math math-inline">\tau</code>. Let <code class="language-math math-inline">\tau</code> tend to a rational <code class="language-math math-inline">r \neq 0</code> and turn both rays into the vertical one. One of them has to cross <code class="language-math math-inline">r</code> on the way, and the modular transformation of <code class="language-math math-inline">\theta</code> evaluates the difference. With <code class="language-math math-inline">M = 2st</code> this gives, for every rational <code class="language-math math-inline">r \ne 0</code> at which <code class="language-math math-inline">\Theta_\chi</code> has a boundary value,</p>
+<pre><code class="language-math math-display">  \Theta_\chi(r) \;=\; A(r) \;-\; \frac{1}{2\sqrt2\, M^2}\Bigl(\frac{1}{ir}\Bigr)^{3/2}\, \Theta_{\hat\chi}\Bigl(\frac{-1}{4M^2 r}\Bigr),
+  \qquad \hat\chi(k) = \sum_{m=0}^{M-1} \chi(m) \cos\frac{2\pi m k}{M} .</code></pre>
+<p>Both theta values are boundary values, and <code class="language-math math-inline">A(r)</code> is a constant times the integral of <code class="language-math math-inline">\theta(z)(r - z)^{-3/2}</code> along the vertical ray from <code class="language-math math-inline">0</code>. The ray does not move with <code class="language-math math-inline">r</code>, so <code class="language-math math-inline">A</code> is continuous at <code class="language-math math-inline">r = 0</code> from the right, with value <code class="language-math math-inline">\lim_{\tau \to 0} \Theta_\chi(\tau) = 1</code>. Now take <code class="language-math math-inline">r = 1/(4stN)</code>, so that <code class="language-math math-inline">-1/(4M^2r) = -N/(4st)</code>, and put <code class="language-math math-inline">R_N = A(1/(4stN))</code>. Then <code class="language-math math-inline">R_N \to 1</code>.</p>
+<p><em>The dual value is a finite sum.</em> The addition formulas give <code class="language-math math-inline">\hat\chi(k) = 2(-1)^k \sin(\pi k/s)\sin(\pi k/t)</code>. The function <code class="language-math math-inline">G(k) = \hat\chi(k)\, e^{-2\pi i N k^2/(4st)}</code> is even with period <code class="language-math math-inline">2st</code> and <code class="language-math math-inline">G(0) = 0</code>. Its mean is zero, since otherwise <code class="language-math math-inline">\Theta_{\hat\chi}</code> would not have a finite limit at <code class="language-math math-inline">-N/(4st)</code>. For such a function the sum <code class="language-math math-inline">\sum k\,G(k)\,e^{-2\pi k^2 y}</code> tends, as <code class="language-math math-inline">y \to 0</code>, to the zeta value</p>
+<pre><code class="language-math math-display">  -\frac{M}{2} \sum_{k=0}^{M-1} G(k)\, B_2\!\Bigl(\frac kM\Bigr) \;=\; -2st\, F_N .</code></pre>
+<p>Collecting the powers of <code class="language-math math-inline">N</code> and <code class="language-math math-inline">st</code> and the phase <code class="language-math math-inline">(-i)^{3/2} = e^{-3\pi i/4}</code> gives item 2.</p>
+<p><em>Items 3 and 4.</em> Replacing <code class="language-math math-inline">N</code> by <code class="language-math math-inline">N + 4st</code> does not change <code class="language-math math-inline">e^{-\pi i N k^2/(2st)}</code>, so <code class="language-math math-inline">F_N</code> takes finitely many values. It is therefore bounded, and item 2 gives the upper bound in item 3. For the lower bound there are two cases. If <code class="language-math math-inline">F_N = 0</code>, then <code class="language-math math-inline">|K_N| = |R_N|</code>, which is near <code class="language-math math-inline">1</code>. If <code class="language-math math-inline">F_N \neq 0</code>, then <code class="language-math math-inline">|F_N|</code> is at least the smallest nonzero value, and the second term of item 2 grows like <code class="language-math math-inline">N^{3/2}</code> while <code class="language-math math-inline">R_N</code> stays bounded. In both cases <code class="language-math math-inline">|K_N| \ge \tfrac12</code> for large <code class="language-math math-inline">N</code>. Taking logarithms, <code class="language-math math-inline">\log\tfrac12 \le \log|K_N| \le \log A + \tfrac32 \log N</code>, and dividing by <code class="language-math math-inline">N</code> gives item 4.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:torus-knot-kashaev-volume-zero</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the expansion and growth of the Kashaev invariants of a torus knot</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero</li><li>papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones</li></ul></dd>
+<dt>cites</dt><dd>references/murakami-murakami2001</dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.torus_knot_kashaev</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>torus-knot-kashaev-volume-zero-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

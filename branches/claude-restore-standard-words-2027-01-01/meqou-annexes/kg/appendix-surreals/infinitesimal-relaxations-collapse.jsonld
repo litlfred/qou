@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-infinitesimal-relaxations-collapse",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:infinitesimal-relaxations-collapse",
+  "kind": "proposition",
+  "title": "Axioms relaxed by an infinitesimal are the strict axioms",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor"
+  ],
+  "tags": [
+    "surreal-numbers",
+    "infinitesimal",
+    "frobenius-algebra",
+    "observability",
+    "nimbers"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse",
+  "text": "infinitesimal-relaxations-collapse.md",
+  "leanSource": "infinitesimal-relaxations-collapse.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:depth-two-regulator-nonvanishing</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-depth-two-regulator-nonvanishing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:depth-two-regulator-nonvanishing",
+  "kind": "proposition",
+  "title": "Nonvanishing of the depth-two $q \\to 1$ regulator on $K_3^{\\mathrm{ind}}(F)$ at a non-real shape parameter",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-number-order-borel-rank"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-depth-two-regulator-nonvanishing"
+  ],
+  "cites": [
+    "references/bloch2000",
+    "references/suslin1991"
+  ],
+  "tags": [
+    "soft-sharpness",
+    "borel-theorem",
+    "polylog-non-vanishing",
+    "bloch-wigner"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero",
+  "text": "depth-two-regulator-nonvanishing.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prop-depth-two-regulator-nonvanishing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:depth-two-regulator-nonvanishing</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prop-depth-two-regulator-nonvanishing</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prop:depth-two-regulator-nonvanishing">en/meqou-geometry-and-mass/#prop:depth-two-regulator-nonvanishing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Nonvanishing of the depth-two <code class="language-math math-inline">q \to 1</code> regulator on <code class="language-math math-inline">K_3^{\mathrm{ind}}(F)</code> at a non-real shape parameter.</strong> <em>Let <code class="language-math math-inline">K</code> be a number field (the fraction field of a number order <code class="language-math math-inline">R</code>), let <code class="language-math math-inline">\sigma \colon K \to \mathbb{C}</code> be an embedding, and let <code class="language-math math-inline">z \in K</code> satisfy <code class="language-math math-inline">\operatorname{Im}\sigma(z) \neq 0</code>. Put <code class="language-math math-inline">\mathrm{Li}_2^q(x) = \sum_{n \ge 1} x^n / (n\,[n]_q)</code> and let <code class="language-math math-inline">D</code> be the Bloch--Wigner dilogarithm <span class="cite" data-keys="bloch2000 suslin1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bloch2000/">Bloch 2000</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/suslin1991/">Suslin 1991</a>]</span>. Then:</em></p>
+<ol>
+<li><em>For every <code class="language-math math-inline">n \ge 2</code>, the indecomposable part of <code class="language-math math-inline">K_{2n-1}(K) \otimes \mathbb{Q}</code> has finite dimension at least <code class="language-math math-inline">1</code>.</em></li>
+<li><em>If <code class="language-math math-inline">|\sigma(z)| \le 1</code>, then <code class="language-math math-inline">\lim_{q \to 1}\bigl(\operatorname{Im}\mathrm{Li}_2^q(\sigma(z)) + \log|\sigma(z)|\,\arg(1 - \sigma(z))\bigr) = D(\sigma(z))</code>.</em></li>
+<li><em>If <code class="language-math math-inline">|\sigma(z)| \ge 1</code>, then <code class="language-math math-inline">\lim_{q \to 1}\bigl(\operatorname{Im}\mathrm{Li}_2^q(\sigma(z)^{-1}) + \log|\sigma(z)^{-1}|\,\arg(1 - \sigma(z)^{-1})\bigr) = -D(\sigma(z))</code>.</em></li>
+<li><em><code class="language-math math-inline">D(\sigma(z)) \neq 0</code>.</em></li>
+</ol>
+<p>For real <code class="language-math math-inline">\sigma(z)</code> the function <code class="language-math math-inline">D</code> vanishes, so item 4 fails there.</p>
+<blockquote>
+<p><strong>Scope.</strong> This does not prove the soft-sharpness half of the depth correspondence, which asks for more even at <code class="language-math math-inline">n = 2</code>: that the period obtained in the limit is not a period of depth at most <code class="language-math math-inline">n - 1</code>. That is a transcendence statement of the type of the period conjecture, and a non-zero real number does not give it.</p>
+</blockquote>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/depth-two-regulator-nonvanishing.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/depth-two-regulator-nonvanishing.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:depth-two-regulator-nonvanishing</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Nonvanishing of the depth-two $q \to 1$ regulator on $K_3^{\mathrm{ind}}(F)$ at a non-real shape parameter</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-number-order-borel-rank</dd>
+<dt>proofs</dt><dd>papers/meqou-geometry-and-mass/blocks/prf-depth-two-regulator-nonvanishing</dd>
+<dt>cites</dt><dd><ul><li>references/bloch2000</li><li>references/suslin1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>soft-sharpness</li><li>borel-theorem</li><li>polylog-non-vanishing</li><li>bloch-wigner</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero</dd>
+<dt>text</dt><dd>depth-two-regulator-nonvanishing.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

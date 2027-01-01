@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:generic-fundamental-strand-incidence-and-cayley</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-generic-fundamental-strand-incidence-and-cayley",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:generic-fundamental-strand-incidence-and-cayley",
+  "kind": "proposition",
+  "title": "Generic rank-$k$ fundamental-strand incidence flag, generalized Cayley sphere and hyperboloid, and rank-$2$ collapse",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-exceptional-divisor"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-generic-fundamental-strand-incidence-and-cayley"
+  ],
+  "tags": [
+    "exceptional-divisor",
+    "fundamental-strand",
+    "incidence-flag",
+    "cayley-sphere",
+    "killing-conic",
+    "segre-embedding"
+  ],
+  "leanRef": "qou:QOU.Core.GenericQOUFundamentalStrandsAndCovers.generic_fundamental_strand_incidence_and_cayley_package",
+  "text": "generic-fundamental-strand-incidence-and-cayley.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-foundations/blocks/prop-generic-fundamental-strand-incidence-and-cayley/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:generic-fundamental-strand-incidence-and-cayley</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-foundations/blocks/prop-generic-fundamental-strand-incidence-and-cayley</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-foundations/#prop:generic-fundamental-strand-incidence-and-cayley">en/meqou-foundations/#prop:generic-fundamental-strand-incidence-and-cayley</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition 5.105</span> <strong>Generic rank-<code class="language-math math-inline">k</code> fundamental-strand incidence flag, generalized Cayley sphere and hyperboloid, and rank-<code class="language-math math-inline">2</code> collapse.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring.</p>
+<p><em>Then the following algebraic identities hold across the hierarchy from a generic finite-rank fundamental strand <code class="language-math math-inline">Y = R^\iota</code> to rank <code class="language-math math-inline">2</code>, together with integer-arithmetic degree and jet-class identities at <code class="language-math math-inline">g = 4</code>:</em></p>
+<ol>
+<li><strong>Generic rank-<code class="language-math math-inline">k</code> fundamental strand (<code class="language-math math-inline">Y = R^\iota</code>, finite <code class="language-math math-inline">\iota</code>).</strong> For <code class="language-math math-inline">v, \alpha \colon \iota \to R</code>, define the dual pairing <code class="language-math math-inline">\langle \alpha, v \rangle = \sum_{i \in \iota} \alpha_i v_i</code> and the rank-<code class="language-math math-inline">1</code> endomorphism <code class="language-math math-inline">T_{v,\alpha}(w) = \langle \alpha, w \rangle\, v</code> with coordinate kernel <code class="language-math math-inline">(T_{v,\alpha})_{ij} = v_i \alpha_j</code>. Then <code class="language-math math-inline">\operatorname{tr}(T_{v,\alpha}) = \langle \alpha, v \rangle</code>, <code class="language-math math-inline">T_{v,\alpha} \circ T_{v,\alpha} = \langle \alpha, v \rangle\, T_{v,\alpha}</code>, and every <code class="language-math math-inline">2 \times 2</code> minor of <code class="language-math math-inline">T_{v,\alpha}</code> vanishes; in particular, on the incidence flag locus <code class="language-math math-inline">\langle \alpha, v \rangle = 0</code> every <code class="language-math math-inline">T_{v,\alpha}</code> is traceless and square-zero nilpotent (<code class="language-math math-inline">T_{v,\alpha}^2 = 0</code>). For arbitrary finite <code class="language-math math-inline">\iota, \kappa</code>, the multiplicative Segre tensor <code class="language-math math-inline">(x \otimes y)_{ij} = x_i y_j</code> has all <code class="language-math math-inline">2 \times 2</code> minors zero and is equivariant under bilinear coordinate-kernel actions <code class="language-math math-inline">(f, g)</code>, while an additive split <code class="language-math math-inline">\iota_1 \sqcup \iota_2</code> decomposes both <code class="language-math math-inline">\langle \alpha, v \rangle</code> and the quadratic norm <code class="language-math math-inline">s = \sum_i z_i^2</code> additively. On any affine chart <code class="language-math math-inline">z \colon \iota \to R</code>, the cleared generalized Cayley sphere and hyperboloid identities hold:
+<pre><code class="language-math math-display">  (1 - s)^2 + \sum_{i \in \iota} (2 z_i)^2 = (1 + s)^2,
+  \qquad
+  (1 + s)^2 - \sum_{i \in \iota} (2 z_i)^2 = (1 - s)^2,</code></pre>
+normalizing to unit norm whenever <code class="language-math math-inline">1 + s \in R^\times</code> (sphere <code class="language-math math-inline">S^{k-1}</code>) or <code class="language-math math-inline">1 - s \in R^\times</code> (hyperboloid <code class="language-math math-inline">H^{k-1}</code>).</li>
+<li><strong>Rank-<code class="language-math math-inline">2</code> collapse (<code class="language-math math-inline">k = 2</code>, <code class="language-math math-inline">V = R^2</code>).</strong> The canonical symplectic form <code class="language-math math-inline">\omega(u, v) = u_1 v_2 - u_2 v_1</code> satisfies automatic self-incidence <code class="language-math math-inline">\omega(v, v) = 0</code>. Composing the rank-<code class="language-math math-inline">2</code> diagonal Segre endomorphism with <code class="language-math math-inline">J = \bigl(\begin{smallmatrix} 0 &#x26; 1 \\ -1 &#x26; 0 \end{smallmatrix}\bigr)</code> maps <code class="language-math math-inline">(u, v)</code> identically onto the traceless element <code class="language-math math-inline">\bigl(\begin{smallmatrix} -uv &#x26; u^2 \\ -v^2 &#x26; uv \end{smallmatrix}\bigr)</code> on the Killing null conic <code class="language-math math-inline">\det = -(h^2 + ef) = 0</code> of the <a href="../../../../../en/meqou-foundations/#def:exceptional-divisor">exceptional divisor</a>. Under the left/right action <code class="language-math math-inline">(A, B) \cdot M = A M B^{\mathsf{T}}</code> on <code class="language-math math-inline">2 \times 2</code> endomorphisms, <code class="language-math math-inline">\det(A M B^{\mathsf{T}}) = \det(A)\det(M)\det(B)</code>, <code class="language-math math-inline">(-I, -I)</code> acts trivially, and right multiplication by <code class="language-math math-inline">J</code> intertwines <code class="language-math math-inline">(A M B^{\mathsf{T}}) J = A (M J)\,\mathrm{adj}(B)</code>. Specializing <code class="language-math math-inline">\iota = \mathrm{Unit}</code> reduces <code class="language-math math-inline">S^{k-1}</code> and <code class="language-math math-inline">H^{k-1}</code> to the circle (<code class="language-math math-inline">1 + z^2 \in R^\times</code>, compact chart) and hyperbola (<code class="language-math math-inline">1 - z^2 \in R^\times</code>, split chart with <code class="language-math math-inline">(1+z)+(1-z)=2</code> and <code class="language-math math-inline">(1-z)(1+z) = 1 - z^2</code>), each with multiplicative projective composition norms.</li>
+<li><strong>Integer-arithmetic degree and jet-class identities at <code class="language-math math-inline">g = 4</code>.</strong> In <code class="language-math math-inline">\mathbb{Z}</code> and <code class="language-math math-inline">\mathbb{N}</code>: for base Euler number <code class="language-math math-inline">e_{\mathrm{Hopf}} = -1</code> and <code class="language-math math-inline">g = 4</code> (<code class="language-math math-inline">\chi = 2 - 2g = -6</code>), the degree-<code class="language-math math-inline">3</code> and degree-<code class="language-math math-inline">6</code> pullback products equal <code class="language-math math-inline">3(-1) = -3</code> and <code class="language-math math-inline">6(-1) = -6 = 2(-3) = \chi</code>; the number of unordered <code class="language-math math-inline">(2,3)</code> coordinate splits of five coordinates is <code class="language-math math-inline">\binom{5}{2} = 10</code>; and the polynomial <code class="language-math math-inline">n(d + (n-1)(g-1))</code> at <code class="language-math math-inline">g = 4</code> vanishes uniquely among integers <code class="language-math math-inline">n > 0</code> at <code class="language-math math-inline">n = 2</code> for <code class="language-math math-inline">d = -3</code> and at <code class="language-math math-inline">n = 3</code> for <code class="language-math math-inline">d = -6</code>. (Geometrically on Bring's curve, which has two distinct <code class="language-math math-inline">g^1_3</code> pencils satisfying <code class="language-math math-inline">g^1_3 + (g^1_3)' = K_{\mathcal{B}}</code> rather than <code class="language-math math-inline">2 g^1_3 = K_{\mathcal{B}}</code>, the integer <code class="language-math math-inline">e = -3</code> is minus the degree of a <code class="language-math math-inline">g^1_3</code> line bundle, not <code class="language-math math-inline">K_{\mathcal{B}}^{-1/2}</code>.)</li>
+</ol>
+<div class="fa-tex"><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\[
+\begin{tikzcd}[column sep=2.2em, row sep=2.5em]
+  \substack{\text{Generic rank-}k\text{ strand } Y = R^k\\
+    \mathbb{P}(Y) \cong \mathbb{P}^{k-1}_R,\; S^{k-1}\text{ / }H^{k-1}}
+    \ar[r, &quot;{\langle\alpha,v\rangle = 0}&quot;]
+    \ar[d, &quot;{k = 2}&quot;']
+  &amp; \substack{\text{Incidence flag }\mathbb{F}(1,k-1;Y)\\
+    T_{v,\alpha}^2 = 0,\; 2\times 2\text{ minors} = 0}
+    \ar[d, &quot;{\omega(v,v) = 0}&quot;]
+  &amp; \substack{\text{Strand decompositions}\\
+    Y\otimes Y'\text{ (Segre)} \;\mid\; Y_p \oplus Y_r\text{ (split)}}
+    \ar[d, &quot;{(2,2)\text{-Segre} \;\mid\; (2,3)\text{-split}}&quot;]
+  \\
+  \substack{\text{Rank-}2\text{ strand } V = R^2\\
+    \mathbb{P}(V) = \mathbb{P}^1_R,\; 1 \pm z^2 \in R^\times}
+    \ar[r, hook, &quot;{(\cdot)J}&quot;]
+  &amp; \substack{\text{Killing null conic } h^2 + ef = 0\\
+    \subset \mathbb{P}(\mathrm{Ad}(V))}
+  &amp; \substack{\text{Integer arithmetic at }g = 4\\
+    d = -3\;(n=2) \;\mid\; d = -6\;(n=3)}
+\end{tikzcd}
+\]</pre></details></div></div>
+<p>The Lean reference <code>generic_fundamental_strand_incidence_and_cayley_package</code> proves all polynomial and finite-sum identities of items 1 and 2 over an arbitrary commutative ring <code class="language-math math-inline">R</code> together with the <code class="language-math math-inline">\mathbb{Z}</code> and <code class="language-math math-inline">\mathbb{N}</code> arithmetic identities of item 3 (the localized unit-norm corollaries in items 1–2 are proved in <code>cayley_sphere_gen_unit</code>, <code>cayley_hyperboloid_gen_unit</code>, <code>cayley_circle_unit</code>, and <code>cayley_hyperbola_unit</code> in the same module); no Archimedean or spacetime identification is adopted here.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley.md">https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/generic-fundamental-strand-incidence-and-cayley.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:generic-fundamental-strand-incidence-and-cayley</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Generic rank-$k$ fundamental-strand incidence flag, generalized Cayley sphere and hyperboloid, and rank-$2$ collapse</dd>
+<dt>uses</dt><dd>papers/meqou-foundations/blocks/def-exceptional-divisor</dd>
+<dt>proofs</dt><dd>papers/meqou-foundations/blocks/prf-generic-fundamental-strand-incidence-and-cayley</dd>
+<dt>tags</dt><dd><ul><li>exceptional-divisor</li><li>fundamental-strand</li><li>incidence-flag</li><li>cayley-sphere</li><li>killing-conic</li><li>segre-embedding</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.GenericQOUFundamentalStrandsAndCovers.generic_fundamental_strand_incidence_and_cayley_package</dd>
+<dt>text</dt><dd>generic-fundamental-strand-incidence-and-cayley.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

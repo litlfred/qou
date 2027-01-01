@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-permutohedral-anstar-covering-kissing-and-voronoi-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison",
+  "kind": "remark",
+  "title": "90-dps lattice-geometry audit and $n = 1 \\dots 8$ covering-versus-packing comparison for permutohedral $A_n^*$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi",
+    "papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi",
+  "cites": [
+    "references/conway-sloane1991",
+    "references/conway-sloane1997",
+    "references/conway-torquato2006-tetrahedra"
+  ],
+  "tags": [
+    "permutohedron",
+    "voronoi",
+    "sphere-covering",
+    "witness",
+    "comparison",
+    "appendix"
+  ],
+  "text": "permutohedral-anstar-covering-kissing-and-voronoi-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/rem-permutohedral-anstar-covering-kissing-and-voronoi-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-permutohedral-anstar-covering-kissing-and-voronoi-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison">en/meqou-annexes/#rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark B.2</span> <strong>90-dps lattice-geometry audit and <code class="language-math math-inline">n = 1 \dots 8</code> covering-versus-packing comparison for permutohedral <code class="language-math math-inline">A_n^*</code>.</strong> The witness <code>computations/standard_model/general-tower-permutohedral-anstar-covering-kissing-voronoi.witness.json</code> (<code>q0Anchor = "independent"</code>, <code>selected = "none"</code>, <code>fitted_parameters = 0</code>, <code>fake_retirements = 0</code>) certifies <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:permutohedral-anstar-covering-kissing-and-voronoi">Theorem</a> across dimensions <code class="language-math math-inline">n = 1, \dots, 8</code> via dual <code class="language-math math-inline">135</code>-digit <code>python-flint</code> ball arithmetic and <code>mpmath</code> (<code class="language-math math-inline">90</code>-digit output precision, maximum inter-engine relative difference <code class="language-math math-inline">3.13 \times 10^{-147}</code>) under the external-certificate protocol of <a href="../../../../../en/meqou-annexes/#alg:rationalized-dual-slack-certificate">Algorithm</a> <span class="cite" data-keys="conway-sloane1991 conway-sloane1997 conway-torquato2006-tetrahedra">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway-sloane1991/">Conway and Sloane 1991</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway-sloane1997/">Conway and Sloane 1997</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/conway-torquato2006-tetrahedra/">Conway and Torquato 2006</a>]</span>.</p>
+<p>At dimension <code class="language-math math-inline">n = 4</code>, <code class="language-math math-inline">A_4^*</code> has primal <a class="refterm" href="../../../../../en/meqou-annexes/#term-determinant">determinant</a> <code class="language-math math-inline">5</code>, kissing number <code class="language-math math-inline">10</code> (versus <code class="language-math math-inline">20</code> for primal <code class="language-math math-inline">A_4</code> and <code class="language-math math-inline">24</code> for <code class="language-math math-inline">D_4</code>), <code class="language-math math-inline">30</code> Voronoi facets, exact squared radii <code class="language-math math-inline">R_{\mathrm{cov}}^2 = 2/5</code> and <code class="language-math math-inline">R_{\mathrm{pack}}^2 = 1/5</code> (<code class="language-math math-inline">R_{\mathrm{cov}}^2 / R_{\mathrm{pack}}^2 = 2</code>), covering thickness <code class="language-math math-inline">\theta(A_4^*) = 2\pi^2 / (5\sqrt{5}) = 1.7655285081493524\dots</code>, packing density <code class="language-math math-inline">\Delta(A_4^*) = 0.4413821270373381\dots</code>, and normalized quantizer second moment <code class="language-math math-inline">G(A_4^*) = 0.0775587567860073\dots</code> (with exact facet-pyramid average squared radius <code class="language-math math-inline">389/1875</code>, strictly below the cubic benchmark <code class="language-math math-inline">1/12 = 0.08333\dots</code> and near the Zador ball lower bound <code class="language-math math-inline">0.0750263597\dots</code>). Comparing four-dimensional covering thicknesses gives <code class="language-math math-inline">\theta(D_4) / \theta(A_4^*) = 5\sqrt{5}/8 = 1.3975424859373686\dots</code> and <code class="language-math math-inline">\theta(\mathbb{Z}^4) / \theta(A_4^*) = 2.7950849718747371\dots</code>. Across <code class="language-math math-inline">n = 1, \dots, 8</code>, the covering thickness grows monotonically from <code class="language-math math-inline">1.0</code> (<code class="language-math math-inline">n = 1</code>) through <code class="language-math math-inline">3.6658478000004681\dots</code> (<code class="language-math math-inline">n = 8</code>), remaining below <code class="language-math math-inline">\theta(E_8) = \pi^4/24 = 4.0587121264167682\dots</code> by a factor of <code class="language-math math-inline">1.10716875</code> and below <code class="language-math math-inline">\theta(\mathbb{Z}^8) = 64.93939402\dots</code> by a factor of <code class="language-math math-inline">17.7147</code>.</p>
+<p><em>Scope boundary and open covering-versus-packing tradeoff.</em> While <code class="language-math math-inline">A_n^*</code> is the provably optimal sphere-covering lattice in dimensions <code class="language-math math-inline">n = 1, \dots, 5</code> and strictly improves on the optimal packing lattices <code class="language-math math-inline">D_3, D_4, D_5, E_6, E_7, E_8</code> in covering thickness across <code class="language-math math-inline">n = 3, \dots, 8</code>, the converse holds for sphere packing: <code class="language-math math-inline">D_4</code> beats <code class="language-math math-inline">A_4^*</code> in packing density by <code class="language-math math-inline">1.3975\times</code> (<code class="language-math math-inline">\Delta(D_4) = 0.61685\dots</code>) and <code class="language-math math-inline">E_8</code> beats <code class="language-math math-inline">A_8^*</code> in packing density by <code class="language-math math-inline">8.54296875\times</code> (<code class="language-math math-inline">\Delta(E_8) = \pi^4/384 = 0.2536695\dots</code> versus <code class="language-math math-inline">\Delta(A_8^*) = 0.0296934\dots</code>, kissing number <code class="language-math math-inline">240</code> versus <code class="language-math math-inline">18</code>). Moreover, for <code class="language-math math-inline">n \ge 6</code> non-<code class="language-math math-inline">A_n^*</code> lattices achieve strictly lower covering thickness than <code class="language-math math-inline">A_n^*</code> (for example <code class="language-math math-inline">L_6^c</code> at <code class="language-math math-inline">\theta \approx 2.465 &#x3C; 2.5511 = \theta(A_6^*)</code>), so covering optimality of <code class="language-math math-inline">A_n^*</code> holds only up to <code class="language-math math-inline">n = 5</code> and does not single out <code class="language-math math-inline">n = 4</code> without additional topological or dynamical selection rules.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-mass-binding-algorithms/permutohedral-anstar-covering-kissing-and-voronoi-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-mass-binding-algorithms/permutohedral-anstar-covering-kissing-and-voronoi-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:permutohedral-anstar-covering-kissing-and-voronoi-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>90-dps lattice-geometry audit and $n = 1 \dots 8$ covering-versus-packing comparison for permutohedral $A_n^*$</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi</li><li>papers/meqou-annexes/blocks/alg-rationalized-dual-slack-certificate</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-permutohedral-anstar-covering-kissing-and-voronoi</dd>
+<dt>cites</dt><dd><ul><li>references/conway-sloane1991</li><li>references/conway-sloane1997</li><li>references/conway-torquato2006-tetrahedra</li></ul></dd>
+<dt>tags</dt><dd><ul><li>permutohedron</li><li>voronoi</li><li>sphere-covering</li><li>witness</li><li>comparison</li><li>appendix</li></ul></dd>
+<dt>text</dt><dd>permutohedral-anstar-covering-kissing-and-voronoi-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

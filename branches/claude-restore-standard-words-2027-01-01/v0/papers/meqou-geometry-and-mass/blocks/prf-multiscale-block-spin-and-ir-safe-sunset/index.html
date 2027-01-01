@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:multiscale-block-spin-and-ir-safe-sunset</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-multiscale-block-spin-and-ir-safe-sunset",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:multiscale-block-spin-and-ir-safe-sunset",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-multiscale-block-spin-and-ir-safe-sunset"
+  ],
+  "text": "multiscale-block-spin-and-ir-safe-sunset-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-geometry-and-mass/blocks/prf-multiscale-block-spin-and-ir-safe-sunset/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:multiscale-block-spin-and-ir-safe-sunset</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-geometry-and-mass/blocks/prf-multiscale-block-spin-and-ir-safe-sunset</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-geometry-and-mass/#prf:multiscale-block-spin-and-ir-safe-sunset">en/meqou-geometry-and-mass/#prf:multiscale-block-spin-and-ir-safe-sunset</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> Every estimate in the four families reduces to exact <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-polynomial">polynomial</a> factorizations over a strictly ordered <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-commutative-ring">commutative ring</a> <code class="language-math math-inline">R</code> and noncommutative ring rewrites over <code class="language-math math-inline">A</code>, keeping all denominators cleared. Sum-of-squares identities establish the momentum-shift and cubic sunset bounds, positive multiplication lifts the contraction ceiling and sharpens dyadic-shell trace weights, and factoring out the UV inverse <code class="language-math math-inline">U_{\mathrm{inv}}</code> and Schur-complement inverse <code class="language-math math-inline">S_{\mathrm{inv}}</code> closes all eight block equations in <code class="language-math math-inline">A</code>.</p>
+<p>For Item 1, expanding <code class="language-math math-inline">2 v_p v_r + (v_p - v_r)^2 = v_p^2 + v_r^2</code> in <code class="language-math math-inline">R</code> gives <code class="language-math math-inline">w(v_p^2 + v_r^2) - 2(w(v_p v_r)) = w(v_p - v_r)^2</code>. Since <code class="language-math math-inline">(v_p - v_r)^2 \ge 0</code> in a strictly ordered ring, multiplying by <code class="language-math math-inline">w \ge 0</code> yields <code class="language-math math-inline">2(w(v_p v_r)) \le w(v_p^2 + v_r^2)</code>, and when <code class="language-math math-inline">w > 0</code> and <code class="language-math math-inline">v_p \ne v_r</code> one has <code class="language-math math-inline">v_p - v_r \ne 0</code>, hence <code class="language-math math-inline">(v_p - v_r)^2 > 0</code> and <code class="language-math math-inline">w(v_p - v_r)^2 > 0</code>, giving the strict inequality. Next, expanding <code class="language-math math-inline">(a + b + c)((a - b)^2 + (b - c)^2 + (c - a)^2)</code> yields <code class="language-math math-inline">2(a^3 + b^3 + c^3 - 3abc)</code>; because <code class="language-math math-inline">a, b, c \ge 0</code> and each square is nonnegative, the right-hand side is nonnegative and therefore <code class="language-math math-inline">3(abc) \le a^3 + b^3 + c^3</code>. For the peak-pileup bound, <code class="language-math math-inline">0 &#x3C; M &#x3C; a</code> gives <code class="language-math math-inline">a > 0</code>; multiplying <code class="language-math math-inline">b \le M</code> by <code class="language-math math-inline">0 \le c \le M</code> yields <code class="language-math math-inline">bc \le M^2</code> and hence <code class="language-math math-inline">abc \le a M^2</code>, while <code class="language-math math-inline">a^3 - a M^2 = a(a - M)(a + M) > 0</code> gives <code class="language-math math-inline">a M^2 &#x3C; a^3</code> and by transitivity <code class="language-math math-inline">abc &#x3C; a^3</code>.</p>
+<p>For Item 2, from <code class="language-math math-inline">0 \le B_1 &#x3C; d_{\mathrm{inv}} G_{\mathrm{link}}</code> one has <code class="language-math math-inline">d_{\mathrm{inv}} G_{\mathrm{link}} > 0</code>, so <code class="language-math math-inline">(d_{\mathrm{inv}} G_{\mathrm{link}})^2 - B_1^2 = (d_{\mathrm{inv}} G_{\mathrm{link}} - B_1)(d_{\mathrm{inv}} G_{\mathrm{link}} + B_1) > 0</code>. Since <code class="language-math math-inline">d_{\mathrm{inv}} > 0</code> implies <code class="language-math math-inline">d_{\mathrm{inv}}^4 = (d_{\mathrm{inv}}^2)^2 > 0</code>, multiplying through gives <code class="language-math math-inline">d_{\mathrm{inv}}^4 B_1^2 &#x3C; d_{\mathrm{inv}}^4 (d_{\mathrm{inv}} G_{\mathrm{link}})^2 = d_{\mathrm{inv}}^6 G_{\mathrm{link}}^2</code>. For the multiplicative ceiling lift, multiplying <code class="language-math math-inline">L C_{\mathrm{sun}} \le C_{\mathrm{naive}}</code> on the right by <code class="language-math math-inline">t_{\mathrm{naive}} > 0</code> and substituting <code class="language-math math-inline">C_{\mathrm{naive}} t_{\mathrm{naive}} = c_1 = C_{\mathrm{sun}} t_{\mathrm{sun}}</code> yields <code class="language-math math-inline">C_{\mathrm{sun}}(L t_{\mathrm{naive}}) \le C_{\mathrm{sun}} t_{\mathrm{sun}}</code>; cancelling <code class="language-math math-inline">C_{\mathrm{sun}} > 0</code> gives <code class="language-math math-inline">L t_{\mathrm{naive}} \le t_{\mathrm{sun}}</code>, and <code class="language-math math-inline">1 &#x3C; L</code> with <code class="language-math math-inline">t_{\mathrm{naive}} > 0</code> implies <code class="language-math math-inline">t_{\mathrm{naive}} &#x3C; L t_{\mathrm{naive}} \le t_{\mathrm{sun}}</code>.</p>
+<p>For Item 3, induction on the list <code class="language-math math-inline">gs</code> verifies <code class="language-math math-inline">0 \le \mathrm{listSum}(gs)</code>: the empty list sums to <code class="language-math math-inline">0</code>, and for <code class="language-math math-inline">g :: \mathrm{rest}</code> both <code class="language-math math-inline">0 \le g</code> and <code class="language-math math-inline">0 \le \mathrm{listSum}(\mathrm{rest})</code> sum to a nonnegative element. Substituting <code class="language-math math-inline">G_{\mathrm{tot}} = g_j + G_{\mathrm{rem}}</code> gives <code class="language-math math-inline">5 t G_{\mathrm{tot}} - 5 t g_j = 5 t G_{\mathrm{rem}} \ge 0</code> since <code class="language-math math-inline">t, G_{\mathrm{rem}} \ge 0</code>; meanwhile <code class="language-math math-inline">\sigma_j \Delta_0 \le \sigma_0 \Delta_0 &#x3C; \sigma_0 \Delta_j</code> follows from <code class="language-math math-inline">\sigma_j \le \sigma_0</code> (multiplied by <code class="language-math math-inline">\Delta_0 > 0</code>) and <code class="language-math math-inline">\Delta_0 &#x3C; \Delta_j</code> (multiplied by <code class="language-math math-inline">\sigma_0 > 0</code>). Finally, substituting <code class="language-math math-inline">V = N_{\mathrm{IR}} + N_{\mathrm{UV}}</code> gives <code class="language-math math-inline">4 V E_{\max} - (4 N_{\mathrm{IR}} E_{\max} + 4 N_{\mathrm{UV}} E_{\mathrm{UV}}) = 4 N_{\mathrm{UV}}(E_{\max} - E_{\mathrm{UV}})</code>, which is strictly positive because <code class="language-math math-inline">N_{\mathrm{UV}} > 0</code> and <code class="language-math math-inline">E_{\mathrm{UV}} &#x3C; E_{\max}</code>.</p>
+<p>For Item 4, each of the eight block products in the associative <a class="refterm" href="../../../../../en/meqou-geometry-and-mass/#term-ring">ring</a> <code class="language-math math-inline">A</code> rearranges by distributivity and associativity so that one of the four hypotheses <code class="language-math math-inline">D_{UU} U_{\mathrm{inv}} = 1</code>, <code class="language-math math-inline">U_{\mathrm{inv}} D_{UU} = 1</code>, <code class="language-math math-inline">(D_{II} - D_{IU} U_{\mathrm{inv}} D_{UI}) S_{\mathrm{inv}} = 1</code>, or <code class="language-math math-inline">S_{\mathrm{inv}}(D_{II} - D_{IU} U_{\mathrm{inv}} D_{UI}) = 1</code> cancels the remaining terms: for instance, <code class="language-math math-inline">D_{II}\mathrm{inv}_{IU} + D_{IU}\mathrm{inv}_{UU} = D_{IU} U_{\mathrm{inv}} - \bigl((D_{II} - D_{IU} U_{\mathrm{inv}} D_{UI}) S_{\mathrm{inv}}\bigr) D_{IU} U_{\mathrm{inv}} = 0</code>, <code class="language-math math-inline">D_{UI}\mathrm{inv}_{IU} + D_{UU}\mathrm{inv}_{UU} = D_{UU} U_{\mathrm{inv}} + \bigl((D_{UU} U_{\mathrm{inv}}) D_{UI} - D_{UI}\bigr) S_{\mathrm{inv}} D_{IU} U_{\mathrm{inv}} = 1</code>, and symmetrically on the left using <code class="language-math math-inline">U_{\mathrm{inv}} D_{UU} = 1</code> and <code class="language-math math-inline">S_{\mathrm{inv}}(D_{II} - D_{IU} U_{\mathrm{inv}} D_{UI}) = 1</code>. In <code class="language-math math-inline">R</code>, the quadratic off-diagonal perturbation follows from <code class="language-math math-inline">y_{IU}^2 &#x3C; u_{\mathrm{gap}}(1 - y_{II})</code> (giving <code class="language-math math-inline">0 &#x3C; u_{\mathrm{gap}}(1 - y_{II}) - y_{IU}^2</code>) and <code class="language-math math-inline">y_{IU} - y_{IU}^2 = y_{IU}(1 - y_{IU}) > 0</code> for <code class="language-math math-inline">0 &#x3C; y_{IU} &#x3C; 1</code>. Lastly, multiplying <code class="language-math math-inline">C_{\mathrm{eff}} t_{\mathrm{target}} &#x3C; c_1</code> by <code class="language-math math-inline">t_{\mathrm{target}} > 0</code> yields <code class="language-math math-inline">R_2 \le C_{\mathrm{eff}} t_{\mathrm{target}}^2 &#x3C; c_1 t_{\mathrm{target}}</code>, so <code class="language-math math-inline">X_\nu = X_0 - c_1 t_{\mathrm{target}} + R_2 &#x3C; X_0</code>; subtracting <code class="language-math math-inline">V_{\mathrm{var}} \ge 0</code> gives <code class="language-math math-inline">P = X_\nu - V_{\mathrm{var}} &#x3C; X_0</code>; multiplying by <code class="language-math math-inline">\alpha > 0</code> and adding <code class="language-math math-inline">B</code> gives <code class="language-math math-inline">B + \alpha P &#x3C; B + \alpha X_0</code>; and <code class="language-math math-inline">0 &#x3C; t_{\mathrm{old}} &#x3C; t_{\mathrm{plat}} &#x3C; t_{\mathrm{target}}</code> yields <code class="language-math math-inline">0 &#x3C; t_{\mathrm{plat}}</code>, <code class="language-math math-inline">0 &#x3C; t_{\mathrm{plat}} - t_{\mathrm{old}}</code>, and <code class="language-math math-inline">0 &#x3C; t_{\mathrm{target}} - t_{\mathrm{plat}}</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/multiscale-block-spin-and-ir-safe-sunset-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/multiscale-block-spin-and-ir-safe-sunset-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:multiscale-block-spin-and-ir-safe-sunset</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-multiscale-block-spin-and-ir-safe-sunset</dd>
+<dt>text</dt><dd>multiscale-block-spin-and-ir-safe-sunset-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

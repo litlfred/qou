@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:generic-qou-supertrace-diophantine-and-veltman</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-generic-qou-supertrace-diophantine-and-veltman",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:generic-qou-supertrace-diophantine-and-veltman",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman"
+  ],
+  "text": "generic-qou-supertrace-diophantine-and-veltman-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-standard-model/blocks/prf-generic-qou-supertrace-diophantine-and-veltman/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:generic-qou-supertrace-diophantine-and-veltman</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-standard-model/blocks/prf-generic-qou-supertrace-diophantine-and-veltman</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-standard-model/#prf:generic-qou-supertrace-diophantine-and-veltman">en/meqou-standard-model/#prf:generic-qou-supertrace-diophantine-and-veltman</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> The entire vacuum-energy supertrace classification reduces to a single quadratic Diophantine form <code class="language-math math-inline">r_D(r_D - 2 n_f^{\mathrm{dark}})</code> over a strictly ordered <a class="refterm" href="../../../../../en/meqou-standard-model/#term-commutative-ring">commutative ring</a> <code class="language-math math-inline">R</code> and <code class="language-math math-inline">\mathbb{Z}</code>: modulo <code class="language-math math-inline">4</code> this quadratic form can never equal <code class="language-math math-inline">2</code>, immediately ruling out every graviton-inclusive solution, while factoring <code class="language-math math-inline">35 = 7 \cdot 5 = 35 \cdot 1</code> exhausts all graviton-free integer solutions. Clearing factors of <code class="language-math math-inline">4</code> converts the generic-<code class="language-math math-inline">r_V</code> Veltman sum rule into an exact <a class="refterm" href="../../../../../en/meqou-standard-model/#term-polynomial">polynomial</a> identity.</p>
+<p>For Item 1, expanding <code class="language-math math-inline">2(r_V^2 - 1) + 2 + 9 + (4 N_H - 3) = 2 r_V^2 + 4 N_H + 6</code> and <code class="language-math math-inline">2 N_g(4 r_V + 4) - 2 N_g(4 r_V + 3) = 2 N_g</code> verifies both closed forms in <code class="language-math math-inline">R</code>. Evaluating the definitions at <code class="language-math math-inline">(r_V, N_g, N_H, r_D, n_f^{\mathrm{dark}}) = (3, 3, 1, 1, 0)</code> in <code class="language-math math-inline">\mathbb{Z}</code> gives <code class="language-math math-inline">\mathrm{visibleBosonDof}(3, 1) = 28</code>, <code class="language-math math-inline">\mathrm{visibleFermionDofNoNuR}(3, 3) = 90</code>, <code class="language-math math-inline">\mathrm{visibleFermionDofWithNuR}(3, 3) = 96</code>, and <code class="language-math math-inline">\mathrm{totalSupertrace1} = 28 + n_{\mathrm{grav}} - (90 + 6 n_{\nu_R}) \in \{-68, -62, -66, -60\}</code>.</p>
+<p>For Item 2, substituting <code class="language-math math-inline">(r_V, N_g, N_H) = (3, 3, 1)</code> and <code class="language-math math-inline">n_{\nu_R} = 1</code> in <code class="language-math math-inline">R</code> gives <code class="language-math math-inline">(28 + 2(r_D^2 - 1) + n_{\mathrm{grav}}) - (96 + 4 r_D n_f^{\mathrm{dark}}) = 2(r_D(r_D - 2 n_f^{\mathrm{dark}}) - 35) + n_{\mathrm{grav}}</code>, which evaluates to <code class="language-math math-inline">2(r_D(r_D - 2 n_f^{\mathrm{dark}}) - 35)</code> for <code class="language-math math-inline">n_{\mathrm{grav}} = 0</code> and <code class="language-math math-inline">2(r_D(r_D - 2 n_f^{\mathrm{dark}}) - 34)</code> for <code class="language-math math-inline">n_{\mathrm{grav}} = 2</code>. At <code class="language-math math-inline">(r_D, n_f^{\mathrm{dark}}) = (7, 1)</code>, <code class="language-math math-inline">\mathrm{darkBosonDof}(7) = 96 = \mathrm{visibleFermionDofWithNuR}(3, 3)</code> and <code class="language-math math-inline">\mathrm{darkFermionDof}(7, 1) = 28 = \mathrm{visibleBosonDof}(3, 1)</code>, giving total supertraces <code class="language-math math-inline">0</code> (<code class="language-math math-inline">n_{\mathrm{grav}} = 0</code>) and <code class="language-math math-inline">2</code> (<code class="language-math math-inline">n_{\mathrm{grav}} = 2</code>). For <code class="language-math math-inline">n_{\mathrm{grav}} = 2</code> over <code class="language-math math-inline">\mathbb{Z}</code>, vanishing requires <code class="language-math math-inline">r_D^2 - 2 r_D n_f^{\mathrm{dark}} = 34 \equiv 2 \pmod{4}</code>; however, if <code class="language-math math-inline">r_D = 2k</code> is even then <code class="language-math math-inline">r_D^2 - 2 r_D n_f^{\mathrm{dark}} = 4(k^2 - k n_f^{\mathrm{dark}}) \equiv 0 \pmod{4}</code>, and if <code class="language-math math-inline">r_D = 2k + 1</code> is odd then <code class="language-math math-inline">r_D^2 - 2 r_D n_f^{\mathrm{dark}} = 2(2k^2 + 2k - 2k n_f^{\mathrm{dark}} - n_f^{\mathrm{dark}}) + 1</code> is odd, yielding a contradiction in every case. For <code class="language-math math-inline">n_{\mathrm{grav}} = 0</code> with <code class="language-math math-inline">r_D \ge 2</code> and <code class="language-math math-inline">n_f^{\mathrm{dark}} \ge 0</code>, vanishing is equivalent to <code class="language-math math-inline">r_D(r_D - 2 n_f^{\mathrm{dark}}) = 35</code>, which forces <code class="language-math math-inline">r_D \ge 6</code> (since <code class="language-math math-inline">r_D - 2 n_f^{\mathrm{dark}} \le r_D</code>) and therefore <code class="language-math math-inline">1 \le r_D - 2 n_f^{\mathrm{dark}} \le 5</code>; checking the five divisors <code class="language-math math-inline">1, 2, 3, 4, 5</code> selects exclusively <code class="language-math math-inline">(r_D, r_D - 2 n_f^{\mathrm{dark}}) = (35, 1)</code> (giving <code class="language-math math-inline">n_f^{\mathrm{dark}} = 17</code>) and <code class="language-math math-inline">(7, 5)</code> (giving <code class="language-math math-inline">n_f^{\mathrm{dark}} = 1</code>). Substituting <code class="language-math math-inline">r_D \in \{3, 5, 9\}</code> with <code class="language-math math-inline">n_f^{\mathrm{dark}} \ge 0</code> into <code class="language-math math-inline">2(r_D(r_D - 2 n_f^{\mathrm{dark}}) - 35)</code> yields <code class="language-math math-inline">2(9 - 6 n_f^{\mathrm{dark}} - 35) &#x3C; 0</code>, <code class="language-math math-inline">2(25 - 10 n_f^{\mathrm{dark}} - 35) &#x3C; 0</code>, and <code class="language-math math-inline">2(81 - 18 n_f^{\mathrm{dark}} - 35) = 92 - 36 n_f^{\mathrm{dark}} \ne 0</code> (since <code class="language-math math-inline">92</code> is not divisible by <code class="language-math math-inline">36</code>).</p>
+<p>For Item 3, rewriting <code class="language-math math-inline">4(3 m_H^2 + 6 m_W^2 + 3 m_Z^2 - 4 r_V m_t^2) = 12 m_H^2 + 6(4 m_W^2) + 3(4 m_Z^2) - 8 r_V(2 m_t^2)</code> and substituting <code class="language-math math-inline">m_H^2 = 2\lambda v^2</code>, <code class="language-math math-inline">4 m_W^2 = g_2^2 v^2</code>, <code class="language-math math-inline">4 m_Z^2 = (g_2^2 + g_1^2) v^2</code>, and <code class="language-math math-inline">2 m_t^2 = y_t^2 v^2</code> yields <code class="language-math math-inline">(24\lambda + 9 g_2^2 + 3 g_1^2 - 8 r_V y_t^2) v^2</code>. Rearranging <code class="language-math math-inline">3 m_H^2 + 6 m_W^2 + 3 m_Z^2 - 4 r_V m_t^2</code> directly proves the negativity condition and the equivalence for vanishing; for <code class="language-math math-inline">r_V &#x3C; r_V'</code> and <code class="language-math math-inline">0 &#x3C; m_t^2</code>, subtracting gives <code class="language-math math-inline">\mathrm{veltmanMassSum}(r_V) - \mathrm{veltmanMassSum}(r_V') = 4(r_V' - r_V) m_t^2 > 0</code>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-theory/generic-qou-supertrace-diophantine-and-veltman-proof.md">https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-theory/generic-qou-supertrace-diophantine-and-veltman-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:generic-qou-supertrace-diophantine-and-veltman</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman</dd>
+<dt>text</dt><dd>generic-qou-supertrace-diophantine-and-veltman-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

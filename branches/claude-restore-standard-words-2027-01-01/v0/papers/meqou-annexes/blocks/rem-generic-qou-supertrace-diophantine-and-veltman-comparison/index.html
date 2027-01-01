@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:generic-qou-supertrace-diophantine-and-veltman-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-generic-qou-supertrace-diophantine-and-veltman-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generic-qou-supertrace-diophantine-and-veltman-comparison",
+  "kind": "remark",
+  "title": "80-configuration $\\mathrm{Str}(1)$ Diophantine census, $\\mathrm{SU}(7)_{\\mathrm{dark}}$ swap duality, and two-loop Veltman RG audit at 85 dps",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman",
+    "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman",
+  "cites": [
+    "references/veltman1977",
+    "references/coleman-weinberg1973",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "supertrace",
+    "diophantine",
+    "veltman",
+    "vacuum-energy",
+    "empirical-comparison"
+  ],
+  "text": "generic-qou-supertrace-diophantine-and-veltman-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-annexes/blocks/rem-generic-qou-supertrace-diophantine-and-veltman-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:generic-qou-supertrace-diophantine-and-veltman-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-annexes/blocks/rem-generic-qou-supertrace-diophantine-and-veltman-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-annexes/#rem:generic-qou-supertrace-diophantine-and-veltman-comparison">en/meqou-annexes/#rem:generic-qou-supertrace-diophantine-and-veltman-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.3</span> <strong>80-configuration <code class="language-math math-inline">\mathrm{Str}(1)</code> Diophantine census, <code class="language-math math-inline">\mathrm{SU}(7)_{\mathrm{dark}}</code> swap duality, and two-loop Veltman RG audit at 85 dps.</strong> Evaluating the entered supertrace counting definitions and Veltman identities of <a href="../../../../../en/meqou-standard-model/index.html#thm:generic-qou-supertrace-diophantine-and-veltman">Theorem</a> across an <code class="language-math math-inline">80</code>-configuration dark-rank grid and two-loop electroweak renormalization-group flow via exact SymPy and dual <code class="language-math math-inline">135</code>-dps FLINT/<code>arb</code> versus <code class="language-math math-inline">130</code>-dps <code>mpmath</code> arithmetic (reported to <code class="language-math math-inline">85</code> decimal places, maximum dual-engine discrepancy <code class="language-math math-inline">4.21 \times 10^{-128}</code>, no candidate selection, <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:categorical-proton">proton</a>-pinned <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> <span class="cite" data-keys="veltman1977 coleman-weinberg1973 codata2022 pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/veltman1977/">Veltman 1977</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/coleman-weinberg1973/">Coleman and Weinberg 1973</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>) summarizes the one-loop supertrace cancellations and their limits:</p>
+<ol>
+<li><em>Global Diophantine supertrace census across <code class="language-math math-inline">(r_D, n_f^{\mathrm{dark}}, n_{\nu_R}, n_{\mathrm{grav}})</code>.</em> For the visible <a class="refterm" href="../../../../../en/meqou-annexes/#term-meqou-standard-model:standard-model">Standard Model</a> alone (<code class="language-math math-inline">28</code> bosonic versus <code class="language-math math-inline">90</code> or <code class="language-math math-inline">96</code> fermionic on-shell states), <code class="language-math math-inline">\mathrm{Str}(1)</code> is strictly negative in every convention (<code class="language-math math-inline">-68, -62, -66, -60</code>). Adding a dark <code class="language-math math-inline">\mathrm{SU}(r_D)</code> gauge <a class="refterm" href="../../../../../en/meqou-annexes/#term-group">group</a> with <code class="language-math math-inline">n_f^{\mathrm{dark}}</code> fundamental Dirac <a class="refterm" href="../../../../../en/meqou-annexes/#term-fermion">fermions</a> across <code class="language-math math-inline">2 \le r_D \le 50</code> yields exact zeros only at the isolated Diophantine pairs:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Convention <code class="language-math math-inline">(n_{\nu_R}, n_{\mathrm{grav}})</code></th>
+<th align="right">Visible <code class="language-math math-inline">\mathrm{Str}(1)</code></th>
+<th align="left">Exact zeros in <code class="language-math math-inline">2 \le r_D \le 50</code></th>
+<th align="left">Status of <code class="language-math math-inline">\mathrm{SU}(7)_{\mathrm{dark}}</code> (<code class="language-math math-inline">n_f^{\mathrm{dark}} = 1</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="language-math math-inline">(1, 0)</code> (with <code class="language-math math-inline">\nu_R</code>, no <a class="refterm" href="../../../../../en/meqou-annexes/#term-graviton">graviton</a>)</td>
+<td align="right"><code class="language-math math-inline">-68</code></td>
+<td align="left"><code class="language-math math-inline">(r_D, n_f^{\mathrm{dark}}) \in \{(7, 1),\, (35, 17)\}</code></td>
+<td align="left">Exact <code class="language-math math-inline">\mathrm{Str}(1) = 0</code> (<code class="language-math math-inline">96 \leftrightarrow 96</code>, <code class="language-math math-inline">28 \leftrightarrow 28</code> swap; only solution for <code class="language-math math-inline">r_D &#x3C; 35</code>)</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">(1, 2)</code> (with <code class="language-math math-inline">\nu_R</code> and graviton)</td>
+<td align="right"><code class="language-math math-inline">-66</code></td>
+<td align="left">None in all of <code class="language-math math-inline">\mathbb{Z} \times \mathbb{Z}</code> (parity mod <code class="language-math math-inline">4</code>)</td>
+<td align="left"><code class="language-math math-inline">\mathrm{Str}(1) = +2</code> (<code class="language-math math-inline">126</code> bosonic vs.\ <code class="language-math math-inline">124</code> fermionic)</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">(0, 0)</code> (no <code class="language-math math-inline">\nu_R</code>, no graviton)</td>
+<td align="right"><code class="language-math math-inline">-62</code></td>
+<td align="left"><code class="language-math math-inline">(8, 2),\, (16, 7)</code></td>
+<td align="left"><code class="language-math math-inline">\mathrm{Str}(1) = +6</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">(0, 2)</code> (no <code class="language-math math-inline">\nu_R</code>, with graviton)</td>
+<td align="right"><code class="language-math math-inline">-60</code></td>
+<td align="left"><code class="language-math math-inline">(31, 15)</code></td>
+<td align="left"><code class="language-math math-inline">\mathrm{Str}(1) = +8</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li><em>Electroweak and two-loop RG Veltman quadratic-divergence profile.</em> Comparing QOU-native electroweak inputs against PDG 2024 (<code class="language-math math-inline">M_H = 125.20\;\mathrm{GeV}</code>, <code class="language-math math-inline">M_W = 80.3692\;\mathrm{GeV}</code>, <code class="language-math math-inline">M_Z = 91.1876\;\mathrm{GeV}</code>, <code class="language-math math-inline">m_t = 172.57\;\mathrm{GeV}</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>) shows strict top-dominance negativity throughout the entire sub-Planckian regime:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Observable</th>
+<th align="right">QOU native</th>
+<th align="right">PDG 2024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="language-math math-inline">\Delta_{\mathrm{Veltman}}(r_V = 3)</code> at <code class="language-math math-inline">m_t</code> (<code class="language-math math-inline">\mathrm{GeV}^2</code>)</td>
+<td align="right"><code class="language-math math-inline">-246{,}496.24</code></td>
+<td align="right"><code class="language-math math-inline">-246{,}638.95</code></td>
+</tr>
+<tr>
+<td align="left">Critical tree Higgs mass <code class="language-math math-inline">M_H^{\mathrm{crit}}</code> (<code class="language-math math-inline">\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">312.792</code></td>
+<td align="right"><code class="language-math math-inline">312.871</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">f_V(m_t)</code></td>
+<td align="right"><code class="language-math math-inline">-3.43223</code></td>
+<td align="right"><code class="language-math math-inline">-3.43614</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">f_V(M_{\mathrm{GUT}} = 2 \times 10^{16}\;\mathrm{GeV})</code></td>
+<td align="right"><code class="language-math math-inline">-0.34183</code></td>
+<td align="right"><code class="language-math math-inline">-0.34792</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">f_V(\bar{M}_{\mathrm{Pl}} = 2.435 \times 10^{18}\;\mathrm{GeV})</code></td>
+<td align="right"><code class="language-math math-inline">-0.22451</code></td>
+<td align="right"><code class="language-math math-inline">-0.23037</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">f_V(M_{\mathrm{Pl}} = 1.221 \times 10^{19}\;\mathrm{GeV})</code></td>
+<td align="right"><code class="language-math math-inline">-0.18787</code></td>
+<td align="right"><code class="language-math math-inline">-0.19364</code></td>
+</tr>
+<tr>
+<td align="left">Two-loop zero-crossing scale <code class="language-math math-inline">\mu_V</code> (<code class="language-math math-inline">\mathrm{GeV}</code>)</td>
+<td align="right"><code class="language-math math-inline">8.953 \times 10^{22}</code> (<code class="language-math math-inline">3.68 \times 10^4\,\bar{M}_{\mathrm{Pl}}</code>)</td>
+<td align="right"><code class="language-math math-inline">1.159 \times 10^{23}</code> (<code class="language-math math-inline">4.76 \times 10^4\,\bar{M}_{\mathrm{Pl}}</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Increasing color rank intensifies electroweak negativity monotonically (<code class="language-math math-inline">\Delta_{\mathrm{Veltman}} \approx -4.85 \times 10^5\;\mathrm{GeV}^2</code> at <code class="language-math math-inline">r_V = 5</code> and <code class="language-math math-inline">-7.23 \times 10^5\;\mathrm{GeV}^2</code> at <code class="language-math math-inline">r_V = 7</code>).</p>
+<ol start="3">
+<li><em>Open higher-order obligations (<code class="language-math math-inline">a_0</code> and <code class="language-math math-inline">a_2</code>).</em> Single-scale one-loop cancellations <code class="language-math math-inline">\mathrm{Str}(1) = 0</code> or <code class="language-math math-inline">\mathrm{Str}(M^2) = 0</code> leave the quartic <code class="language-math math-inline">\mathrm{Str}(M^4)</code> and higher-loop <code class="language-math math-inline">\delta_{2L}</code> terms untouched; neither the all-orders cosmological constant (<code class="language-math math-inline">a_0</code>) nor the quadratic Higgs mass hierarchy (<code class="language-math math-inline">a_2</code>) is retired.</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/generic-qou-supertrace-diophantine-and-veltman-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/generic-qou-supertrace-diophantine-and-veltman-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:generic-qou-supertrace-diophantine-and-veltman-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>80-configuration $\mathrm{Str}(1)$ Diophantine census, $\mathrm{SU}(7)_{\mathrm{dark}}$ swap duality, and two-loop Veltman RG audit at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman</li><li>papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-standard-model/blocks/thm-generic-qou-supertrace-diophantine-and-veltman</dd>
+<dt>cites</dt><dd><ul><li>references/veltman1977</li><li>references/coleman-weinberg1973</li><li>references/codata2022</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>supertrace</li><li>diophantine</li><li>veltman</li><li>vacuum-energy</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>generic-qou-supertrace-diophantine-and-veltman-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

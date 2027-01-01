@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:generalized-bring-tower-and-n5-uniqueness-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-generalized-bring-tower-and-n5-uniqueness-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:generalized-bring-tower-and-n5-uniqueness-comparison",
+  "kind": "remark",
+  "title": "Generalized $S_N$ Bring tower $B_3$--$B_{10}$ Hurwitz symmetry-density profile, hyperbolic areas, and fixed-$N = 5$ fiber channel census at 85 dps",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-generalized-bring-tower-and-n5-uniqueness",
+    "papers/meqou-geometry-and-mass/blocks/thm-descartes",
+    "papers/meqou-foundations/blocks/def-brings-surface",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-generalized-bring-tower-and-n5-uniqueness",
+  "cites": [
+    "references/bring1786",
+    "references/klein1884ikosaeder",
+    "references/hurwitz1892",
+    "references/edge1978",
+    "references/codata2022"
+  ],
+  "tags": [
+    "brings-surface",
+    "hurwitz-bound",
+    "curve-tower",
+    "benchmarks",
+    "empirical-comparison"
+  ],
+  "text": "generalized-bring-tower-and-n5-uniqueness-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\emptystrand":"\\varnothing","\\unknot":"{\\bigcirc}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(!d)return;d.textContent='\u2014 build details unavailable';var h=m[1].match(/^(.*\/)([^/]+\/)[^/]+\/$/);[[h[1]+h[2],'All previews'],[h[1],'Main site']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.style.cssText='color:#fff;text-decoration:underline';d.appendChild(document.createTextNode(' \u00b7 '));d.appendChild(a);});};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/meqou-empirics/blocks/rem-generalized-bring-tower-and-n5-uniqueness-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:generalized-bring-tower-and-n5-uniqueness-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/meqou-empirics/blocks/rem-generalized-bring-tower-and-n5-uniqueness-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/meqou-empirics/#rem:generalized-bring-tower-and-n5-uniqueness-comparison">en/meqou-empirics/#rem:generalized-bring-tower-and-n5-uniqueness-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark 2.186</span> <strong>Generalized <code class="language-math math-inline">S_N</code> Bring tower <code class="language-math math-inline">B_3</code>--<code class="language-math math-inline">B_{10}</code> Hurwitz symmetry-density profile, hyperbolic areas, and fixed-<code class="language-math math-inline">N = 5</code> fiber channel census at 85 dps.</strong> Evaluating <a href="../../../../../en/meqou-geometry-and-mass/index.html#thm:generalized-bring-tower-and-n5-uniqueness">the generalized <code class="language-math math-inline">S_N</code> Bring power-sum curve tower theorem</a> across <code class="language-math math-inline">N = 3, \dots, 10</code> via exact SymPy algebra and dual <code class="language-math math-inline">130</code>-dps FLINT/<code>arb</code> versus <code class="language-math math-inline">120</code>-dps <code>mpmath</code> arithmetic (reported to <code class="language-math math-inline">85</code> decimal places, maximum dual-engine discrepancy <code class="language-math math-inline">2.23 \times 10^{-116}</code>, <code>selected = "none"</code>, <code>fitted_parameters = 0</code>, <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-standard-model:categorical-proton">proton</a>-pinned <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:aether-parameter">aether deformation parameter</a> <code class="language-math math-inline">q_0 \approx 1.10997858275</code> <span class="cite" data-keys="bring1786 klein1884ikosaeder hurwitz1892 edge1978 codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bring1786/">Bring 1786</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klein1884ikosaeder/">Klein 1884</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hurwitz1892/">Hurwitz 1892</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/edge1978/">Edge 1978</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">Mohr et al. 2025</a>]</span>) quantifies the extremal position of <a class="refterm" href="../../../../../en/meqou-empirics/#term-meqou-foundations:brings-surface">Bring's surface</a> (<code class="language-math math-inline">B_5</code>, <code class="language-math math-inline">g = 4</code>) in the infinite <code class="language-math math-inline">S_N</code> tower:</p>
+<ol>
+<li><em>Global maximum <code class="language-math math-inline">S_N</code> Hurwitz symmetry density at <code class="language-math math-inline">N = 5</code> and super-factorial genus explosion.</em> For every <code class="language-math math-inline">N \ge 5</code>, the hyperbolic area <code class="language-math math-inline">4\pi(g(B_N) - 1)</code>, the <code class="language-math math-inline">S_N</code> Hurwitz symmetry density <code class="language-math math-inline">N! / \bigl(84(g(B_N) - 1)\bigr)</code>, and the orbifold fundamental-domain area <code class="language-math math-inline">4\pi(g(B_N) - 1) / N!</code> evaluate to:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">Curve <code class="language-math math-inline">B_N</code></th>
+<th align="right">Degree <code class="language-math math-inline">(N - 2)!</code></th>
+<th align="right">Genus <code class="language-math math-inline">g(B_N)</code></th>
+<th align="right"><code class="language-math math-inline">H_1</code> rank <code class="language-math math-inline">2g</code></th>
+<th align="right">Moduli <code class="language-math math-inline">3g - 3</code></th>
+<th align="right"><code class="language-math math-inline">\vert S_N\vert  / \bigl(84(g - 1)\bigr)</code></th>
+<th align="right">Hyperbolic area <code class="language-math math-inline">4\pi(g - 1)</code></th>
+<th align="right">Orbifold area <code class="language-math math-inline">4\pi(g - 1) / N!</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="language-math math-inline">B_3</code></td>
+<td align="right"><code class="language-math math-inline">1</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right">—</td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">B_4</code></td>
+<td align="right"><code class="language-math math-inline">2</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right">—</td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">B_5</code> (Bring)</td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">4</code></td>
+<td align="right"><code class="language-math math-inline">8</code></td>
+<td align="right"><code class="language-math math-inline">9</code></td>
+<td align="right"><code class="language-math math-inline">10 / 21 \approx 47.6190\%</code></td>
+<td align="right"><code class="language-math math-inline">12\pi \approx 37.6991118431</code></td>
+<td align="right"><code class="language-math math-inline">\pi / 10 \approx 0.314159265359</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">B_6</code></td>
+<td align="right"><code class="language-math math-inline">24</code></td>
+<td align="right"><code class="language-math math-inline">49</code></td>
+<td align="right"><code class="language-math math-inline">98</code></td>
+<td align="right"><code class="language-math math-inline">144</code></td>
+<td align="right"><code class="language-math math-inline">5 / 28 \approx 17.8571\%</code></td>
+<td align="right"><code class="language-math math-inline">192\pi \approx 603.185789489</code></td>
+<td align="right"><code class="language-math math-inline">4\pi / 15 \approx 0.837758040957</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">B_7</code></td>
+<td align="right"><code class="language-math math-inline">120</code></td>
+<td align="right"><code class="language-math math-inline">481</code></td>
+<td align="right"><code class="language-math math-inline">962</code></td>
+<td align="right"><code class="language-math math-inline">1{,}440</code></td>
+<td align="right"><code class="language-math math-inline">1 / 8 = 12.5000\%</code></td>
+<td align="right"><code class="language-math math-inline">1920\pi \approx 6031.85789489</code></td>
+<td align="right"><code class="language-math math-inline">8\pi / 21 \approx 1.19679720137</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">B_8</code></td>
+<td align="right"><code class="language-math math-inline">720</code></td>
+<td align="right"><code class="language-math math-inline">4{,}681</code></td>
+<td align="right"><code class="language-math math-inline">9{,}362</code></td>
+<td align="right"><code class="language-math math-inline">14{,}040</code></td>
+<td align="right"><code class="language-math math-inline">4 / 39 \approx 10.2564\%</code></td>
+<td align="right"><code class="language-math math-inline">18720\pi \approx 58810.6144752</code></td>
+<td align="right"><code class="language-math math-inline">13\pi / 28 \approx 1.45859658917</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">B_9</code></td>
+<td align="right"><code class="language-math math-inline">5{,}040</code></td>
+<td align="right"><code class="language-math math-inline">47{,}881</code></td>
+<td align="right"><code class="language-math math-inline">95{,}762</code></td>
+<td align="right"><code class="language-math math-inline">143{,}640</code></td>
+<td align="right"><code class="language-math math-inline">12 / 133 \approx 9.0226\%</code></td>
+<td align="right"><code class="language-math math-inline">191520\pi \approx 601677.825016</code></td>
+<td align="right"><code class="language-math math-inline">19\pi / 36 \approx 1.65806278939</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">B_{10}</code></td>
+<td align="right"><code class="language-math math-inline">40{,}320</code></td>
+<td align="right"><code class="language-math math-inline">524{,}161</code></td>
+<td align="right"><code class="language-math math-inline">1{,}048{,}322</code></td>
+<td align="right"><code class="language-math math-inline">1{,}572{,}480</code></td>
+<td align="right"><code class="language-math math-inline">15 / 182 \approx 8.2418\%</code></td>
+<td align="right"><code class="language-math math-inline">2096640\pi \approx 6586788.82122</code></td>
+<td align="right"><code class="language-math math-inline">26\pi / 45 \approx 1.81514242207</code></td>
+</tr>
+</tbody>
+</table>
+<p>Thus <code class="language-math math-inline">B_5</code> attains both the minimal positive adjunction-formula value (<code class="language-math math-inline">g = 4</code>, skipping <code class="language-math math-inline">g = 1, 2, 3</code> completely) and the global maximum <code class="language-math math-inline">S_N</code> Hurwitz symmetry density <code class="language-math math-inline">10 / 21 \approx 47.619\%</code> (with orbifold fundamental-domain area exactly <code class="language-math math-inline">\pi / 10</code>, matching the <code class="language-math math-inline">(2, 4, 5)</code> Schwarz triangulation), after which the density decays monotonically toward <code class="language-math math-inline">1 / 21 \approx 4.762\%</code> as <code class="language-math math-inline">N \to \infty</code> while the genus jumps by a factor of <code class="language-math math-inline">12.25\times</code> already at <code class="language-math math-inline">N = 6</code>.</p>
+<ol start="2">
+<li>
+<p><em>Contrast against one-base-coordinate hyperelliptic branched covers.</em> By Item 5 of the theorem, breaking <code class="language-math math-inline">S_N</code> permutation symmetry to a double cover of <code class="language-math math-inline">\mathbb{P}^1</code> with <code class="language-math math-inline">2g + 2</code> branch points populates every intermediate genus <code class="language-math math-inline">g = 0, 1, 2, 3, 4, 5, \dots</code> smoothly (including the elliptic torus at <code class="language-math math-inline">g = 1</code> and the Bolza surface at <code class="language-math math-inline">g = 2</code> with <code class="language-math math-inline">|\mathrm{Aut}| = 48</code>; by contrast, the Klein quartic at <code class="language-math math-inline">g = 3</code> with <code class="language-math math-inline">|\mathrm{Aut}| = 168</code> is non-hyperelliptic), whereas enforcing <code class="language-math math-inline">S_N</code> power-sum symmetry eliminates <code class="language-math math-inline">g \in \{1, 2, 3\}</code> and all <code class="language-math math-inline">g \in \{5, \dots, 48\}</code> identically.</p>
+</li>
+<li>
+<p><em>Open physical and architectural selection boundary.</em> All algebraic-geometry identities above carry zero Standard Model assumptions (<code>selected = "none"</code>, <code>fitted_parameters = 0</code>, <code>fake_retirements = 0</code>). Deciding whether extended non-Standard-Model QOU channel budgets realize Regime A (replacing the base surface by <code class="language-math math-inline">B_N</code> with <code class="language-math math-inline">2g \ge 98</code> for <code class="language-math math-inline">N \ge 6</code>) or Regime B (retaining the fixed minimal-hyperbolic <code class="language-math math-inline">N = 5</code> spacetime base with <code class="language-math math-inline">(g, 2g, \dim \mathcal{M}_g) = (4, 8, 9)</code> and appending linear internal fiber channels <code class="language-math math-inline">r_D + N_H + N_g</code>) remains an open physical model-selection premise quarantined in <code>GenericQOUCurveTowerPremise</code> (zero global instances).</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/generalized-bring-tower-and-n5-uniqueness-comparison.md">https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/generalized-bring-tower-and-n5-uniqueness-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:generalized-bring-tower-and-n5-uniqueness-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Generalized $S_N$ Bring tower $B_3$--$B_{10}$ Hurwitz symmetry-density profile, hyperbolic areas, and fixed-$N = 5$ fiber channel census at 85 dps</dd>
+<dt>uses</dt><dd><ul><li>papers/meqou-geometry-and-mass/blocks/thm-generalized-bring-tower-and-n5-uniqueness</li><li>papers/meqou-geometry-and-mass/blocks/thm-descartes</li><li>papers/meqou-foundations/blocks/def-brings-surface</li><li>papers/meqou-foundations/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/meqou-geometry-and-mass/blocks/thm-generalized-bring-tower-and-n5-uniqueness</dd>
+<dt>cites</dt><dd><ul><li>references/bring1786</li><li>references/klein1884ikosaeder</li><li>references/hurwitz1892</li><li>references/edge1978</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>hurwitz-bound</li><li>curve-tower</li><li>benchmarks</li><li>empirical-comparison</li></ul></dd>
+<dt>text</dt><dd>generalized-bring-tower-and-n5-uniqueness-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
