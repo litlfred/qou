@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-tjon-universality-external",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tjon-universality-external",
+  "kind": "remark",
+  "title": "The external three-body/four-body correlation, and why it does not license the simplex baseline",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic",
+    "papers/meqou-standard-model/blocks/rem-delta-lambda-value-vs-magnitude"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-partition-a-function-euler-characteristic",
+  "cites": [
+    "references/platter2005tjon",
+    "references/hammer2007fourbody",
+    "references/jurgenson2009srg",
+    "references/ame2020"
+  ],
+  "tags": [
+    "delta-lambda",
+    "magnitude-open",
+    "external-literature",
+    "epistemic-status"
+  ],
+  "leanRef": "qou:QOU.MassTheory.TjonSimplexForm.universal_ratio_forces_mu4",
+  "text": "tjon-universality-external.md",
+  "provenance": "authored"
+}

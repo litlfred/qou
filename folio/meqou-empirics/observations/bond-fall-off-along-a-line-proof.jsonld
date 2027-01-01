@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-bond-fall-off-along-a-line",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bond-fall-off-along-a-line",
+  "kind": "proof",
+  "title": "Proof of when the amplitude of a bond multiplies with distance",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-bond-fall-off-along-a-line"
+  ],
+  "text": "bond-fall-off-along-a-line-proof.md",
+  "provenance": "authored"
+}

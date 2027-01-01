@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "feng-rowell-ming2022-braided-su-n-k",
-  "type": "article",
+  "type": "article-journal",
   "title": "Reconstructing braided subcategories of $SU(N)_k$",
   "author": [
     {
@@ -9,23 +9,26 @@
       "given": "Zhaobidan"
     },
     {
-      "family": "Rowell",
-      "given": "Eric C."
-    },
-    {
       "family": "Ming",
       "given": "Shuang"
+    },
+    {
+      "family": "Rowell",
+      "given": "Eric C."
     }
   ],
-  "container-title": "arXiv",
+  "container-title": "Journal of Algebra",
   "issued": {
     "date-parts": [
       [
-        2022
+        2023
       ]
     ]
   },
   "number": "arXiv:2202.00121",
   "URL": "https://arxiv.org/abs/2202.00121",
-  "note": "ACCESS: arXiv open page; arXiv licence non-exclusive distribution 1.0 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/2202.00121 (curl) and the arXiv API: title, authors, year, arXiv number (author order Feng, Rowell, Ming as on arXiv); no journal reference or DOI shown there. UNVERIFIED: journal venue, volume, pages and DOI. Depth: abstract only (v2). Verdict: extends Kazhdan-Wenzl (fusion categories with SU(N)_k fusion rules, classified up to twist) to braided fusion categories, with similar results for some subcategories of SU(N)_k. Candidate source for which braidings on a Kazhdan-Wenzl-twisted SU(3)_k exist, i.e. whether the colour framing phase and Z/3 cocycle are forced. Not used by QOU; nothing wired."
+  "note": "Published in J. Algebra 635 (2023), 436-458, DOI 10.1016/j.jalgebra.2023.08.005 (published author order Feng, Ming, Rowell); arXiv:2202.00121. ACCESS: light ingest (owner 2026-12-04), abstract read from arXiv; extends Kazhdan-Wenzl classification of fusion categories with SU(N)_k fusion rules to braided fusion categories and braided subcategories of SU(N)_k.",
+  "volume": "635",
+  "page": "436-458",
+  "DOI": "10.1016/j.jalgebra.2023.08.005"
 }

@@ -25,7 +25,7 @@
     }
   ],
   "collection-title": "Annals of Mathematics Studies",
-  "collection-number": 38,
+  "collection-number": "38",
   "publisher": "Princeton University Press",
   "page": "53-97",
   "issued": {
@@ -34,5 +34,6 @@
         1956
       ]
     ]
-  }
+  },
+  "DOI": "10.1515/9781400881987-005"
 }

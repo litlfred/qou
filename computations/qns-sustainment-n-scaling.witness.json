@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:04:44.817853+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T01:27:51.984938+00:00",
+  "commitSha": "186ef27c13c893d5284d28d3dbf6c7cc64451a29",
   "assertions": [
     {
       "name": "Survival is uniform in N (no growth of S_q with truncation; the infinite-dimensional escape does NOT open at the shell-model level)",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2219,
+  "durationMs": 1175,
   "computation": "qns-sustainment-n-scaling",
   "scriptFile": "qns_sustainment_n_scaling.py",
-  "scriptHash": "17985fda12ef",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "f109a7019601",
+  "scriptCommitSha": "186ef27c13c893d5284d28d3dbf6c7cc64451a29",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -34,15 +34,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -65,5 +65,7 @@
     "S_spread": 11.834565820414166,
     "tier": "exploratory",
     "eps": 0.01
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exploratory unforced DN q-shell model evaluated at toy q=1+eps (eps=1e-2), independent of substrate q0"
 }

@@ -1,0 +1,5240 @@
+{
+ "schema": "chart-in-definition/v1",
+ "owner": "2026-12-28 coordinate-free definitions and statements (qou-jv66)",
+ "note": "drain-only; never raise. Lower with --shrink. New pages start at 0.",
+ "totals": {
+  "definitions": {
+   "pages": 104,
+   "hits": 260,
+   "basis": 45,
+   "matrix": 73,
+   "normal-form": 40,
+   "order": 21,
+   "chart": 81
+  },
+  "statements": {
+   "pages": 719,
+   "hits": 2184,
+   "basis": 505,
+   "matrix": 1066,
+   "normal-form": 199,
+   "order": 82,
+   "chart": 332
+  },
+  "proofs": {
+   "pages": 693,
+   "hits": 3069,
+   "basis": 792,
+   "matrix": 1526,
+   "normal-form": 166,
+   "order": 74,
+   "chart": 511
+  }
+ },
+ "files": {
+  "def:Q-value-transition": {
+   "chart": 3,
+   "normal-form": 1
+  },
+  "def:algebraic-filter-classification": {
+   "basis": 2
+  },
+  "def:annular-particle-label": {
+   "basis": 1,
+   "chart": 2
+  },
+  "def:atom-word": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "def:atomic-braid": {
+   "order": 2
+  },
+  "def:atomic-mass-gb-nf": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "def:beta-decay-skein": {
+   "normal-form": 1
+  },
+  "def:big-bang-state": {
+   "chart": 1
+  },
+  "def:borromean-quark": {
+   "chart": 2
+  },
+  "def:braid-twist-flip": {
+   "matrix": 2
+  },
+  "def:breit-wheeler-pair-production": {
+   "basis": 1
+  },
+  "def:briggs-klein-chart": {
+   "chart": 4
+  },
+  "def:bring-wall-lattice": {
+   "chart": 1
+  },
+  "def:brings-coordinate-ring": {
+   "chart": 3
+  },
+  "def:brings-surface": {
+   "chart": 1
+  },
+  "def:bundle-initial-conditions": {
+   "chart": 1
+  },
+  "def:canonical-braid-interface-composition": {
+   "order": 4
+  },
+  "def:categorical-bra-ket": {
+   "matrix": 1
+  },
+  "def:categorical-hamiltonian": {
+   "chart": 6
+  },
+  "def:categorical-meson": {
+   "normal-form": 1
+  },
+  "def:categorical-mordell-weil": {
+   "chart": 1
+  },
+  "def:categorical-transfer-matrix": {
+   "matrix": 2
+  },
+  "def:chebyshev-torus-coefficients": {
+   "matrix": 2
+  },
+  "def:cmb-boundary-datum": {
+   "chart": 1
+  },
+  "def:color-sector-coords": {
+   "chart": 1
+  },
+  "def:color-tube-coordinates": {
+   "chart": 3
+  },
+  "def:color-tube-fibers": {
+   "chart": 3
+  },
+  "def:colour-tube-casimir-monodromy": {
+   "matrix": 1
+  },
+  "def:confined-particle": {
+   "matrix": 2,
+   "normal-form": 3,
+   "order": 1
+  },
+  "def:confinement-ilp": {
+   "basis": 1
+  },
+  "def:confinement-level": {
+   "normal-form": 2
+  },
+  "def:contact-affine-chart": {
+   "chart": 5
+  },
+  "def:coulomb-charge": {
+   "chart": 1
+  },
+  "def:cs-gram-determinant-ratio": {
+   "basis": 3,
+   "matrix": 10
+  },
+  "def:curvature-rank": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "def:demand-profile": {
+   "normal-form": 1
+  },
+  "def:depth-one-transseries": {
+   "order": 3
+  },
+  "def:dequantised-action": {
+   "basis": 3
+  },
+  "def:derived-mass-formula-light-isotopes": {
+   "matrix": 1
+  },
+  "def:dominant-blocks": {
+   "basis": 1
+  },
+  "def:electrical-network": {
+   "chart": 1,
+   "matrix": 4
+  },
+  "def:electron-knot": {
+   "basis": 1
+  },
+  "def:exterior-states": {
+   "matrix": 3
+  },
+  "def:feynman-trace-collapse": {
+   "matrix": 1
+  },
+  "def:filtered-dynamical-slice": {
+   "chart": 1
+  },
+  "def:flavoured-quantum-observable-universe": {
+   "basis": 1,
+   "matrix": 7
+  },
+  "def:four-strand-octet-operators": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "def:frobenius-dual-h3": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "def:frobenius-pairing": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "def:gibbs-weight": {
+   "basis": 1
+  },
+  "def:gluon": {
+   "basis": 1
+  },
+  "def:gs-quotient-ideals-I8-I9": {
+   "normal-form": 4
+  },
+  "def:hadron-half-life": {
+   "matrix": 1
+  },
+  "def:hecke-normal-form": {
+   "basis": 2,
+   "normal-form": 3,
+   "order": 2
+  },
+  "def:hyperbolic-coordinate-o": {
+   "chart": 7
+  },
+  "def:hyperelliptic-quintic": {
+   "chart": 1
+  },
+  "def:information-theoretic-time": {
+   "order": 4
+  },
+  "def:iterated-confinement-layer": {
+   "matrix": 1
+  },
+  "def:jet-horizon": {
+   "chart": 1
+  },
+  "def:jet-stratified-reduction": {
+   "basis": 7,
+   "normal-form": 8
+  },
+  "def:knot-operator-energy": {
+   "order": 1
+  },
+  "def:kz-connection-sl2": {
+   "basis": 1
+  },
+  "def:lepton-number-categorical": {
+   "normal-form": 2
+  },
+  "def:local-cohomology-group": {
+   "chart": 1
+  },
+  "def:local-shadow-ordering": {
+   "order": 2
+  },
+  "def:lp-duality-hypothesis-class": {
+   "matrix": 1
+  },
+  "def:lp-stable": {
+   "matrix": 1
+  },
+  "def:markov-axiom-recursive-ascent": {
+   "normal-form": 1
+  },
+  "def:mass-identity": {
+   "matrix": 1
+  },
+  "def:mass-tower-colour-fidelity": {
+   "chart": 10,
+   "matrix": 1
+  },
+  "def:mass-tower-su-q2-valued": {
+   "basis": 1
+  },
+  "def:maximal-ideal-defect": {
+   "chart": 1
+  },
+  "def:molecular-braid": {
+   "normal-form": 1
+  },
+  "def:molecular-hopf-chain": {
+   "matrix": 2
+  },
+  "def:neutrino-knot": {
+   "matrix": 1
+  },
+  "def:neutron-proton-mass-splitting": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "def:nucleon-elements-gamma-gamma-base": {
+   "matrix": 1
+  },
+  "def:observation": {
+   "basis": 1
+  },
+  "def:octonion-algebra": {
+   "basis": 2
+  },
+  "def:photon": {
+   "basis": 1,
+   "normal-form": 2
+  },
+  "def:photon-pair-transfer": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "def:q-dimension-layer": {
+   "chart": 1
+  },
+  "def:q-energy": {
+   "chart": 3
+  },
+  "def:q-momentum": {
+   "normal-form": 1
+  },
+  "def:qns-unit-layers": {
+   "chart": 2
+  },
+  "def:quantum-gauge-group": {
+   "chart": 2
+  },
+  "def:quaternionic-spectral-resolvents": {
+   "basis": 2
+  },
+  "def:reeb-thermal-circle": {
+   "matrix": 1
+  },
+  "def:schwinger-measure-unit": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "def:sector-labelled-mass": {
+   "matrix": 1
+  },
+  "def:skein-binding-lagrangian": {
+   "chart": 2
+  },
+  "def:slot-cost": {
+   "chart": 2
+  },
+  "def:special-singular-frame-field": {
+   "chart": 2
+  },
+  "def:stable-atom": {
+   "basis": 1,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "def:standard-model": {
+   "matrix": 2
+  },
+  "def:standard-part-functor": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "def:strand-degree": {
+   "matrix": 6
+  },
+  "def:su2-basis": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "def:tau-decay-q-value": {
+   "normal-form": 1
+  },
+  "def:transfer-matrix-operator": {
+   "matrix": 3
+  },
+  "def:typed-garside-element": {
+   "normal-form": 1,
+   "order": 2
+  },
+  "def:universal-frame": {
+   "chart": 1
+  },
+  "def:unstable-atom": {
+   "chart": 2,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "def:virtual-subword": {
+   "normal-form": 2
+  },
+  "conj:annular-blob-coulomb-and-sylvester-decay": {
+   "chart": 1,
+   "matrix": 13
+  },
+  "conj:beta-transfer-matrix-per-quark-scale": {
+   "matrix": 2
+  },
+  "conj:binding-qbeta-complex-volume": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "conj:bohr-model-closure": {
+   "chart": 2
+  },
+  "conj:bohr-radius-categorical": {
+   "basis": 1,
+   "matrix": 6
+  },
+  "conj:bridge-a-factorizable-action": {
+   "normal-form": 4
+  },
+  "conj:bring-figure-eight-depth-2-witness": {
+   "chart": 1
+  },
+  "conj:c1-ggm-bar-parity-faces": {
+   "matrix": 1
+  },
+  "conj:calibration-cohomology-alignment": {
+   "chart": 1
+  },
+  "conj:canonical-closure-torus-chain": {
+   "matrix": 2
+  },
+  "conj:canonical-knot-id-sdp": {
+   "normal-form": 2
+  },
+  "conj:categorical-reeb-exists": {
+   "chart": 1
+  },
+  "conj:ckm-hodge-dual-coupling": {
+   "basis": 2,
+   "matrix": 4
+  },
+  "conj:ckm-three-plus-one-lines": {
+   "order": 1
+  },
+  "conj:color-superconductivity-borromean": {
+   "chart": 1
+  },
+  "conj:common-scale-skew-cayley-ckm-texture": {
+   "basis": 3,
+   "matrix": 3
+  },
+  "conj:confinement-nf-structure-forcing": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "conj:confinement-phase-boundaries": {
+   "matrix": 2
+  },
+  "conj:cyclotomic-boundary-at-keystone": {
+   "order": 1
+  },
+  "conj:cyclotomic-depth3-dimension-synthesis": {
+   "chart": 1
+  },
+  "conj:cyclotomic-dimension-synthesis-all-depths": {
+   "chart": 1
+  },
+  "conj:dilog-pentagon-is-associator": {
+   "matrix": 1
+  },
+  "conj:e-hartree-categorical-derivation": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "conj:fcc-discrete-poisson-coulomb": {
+   "chart": 1
+  },
+  "conj:fcc-gamow-teller-halflife-selection": {
+   "matrix": 1
+  },
+  "conj:fibre-polynomial-growth": {
+   "matrix": 3
+  },
+  "conj:four-term-pair-nucleon": {
+   "normal-form": 1
+  },
+  "conj:framing-spin-orbit-and-yukawa-mirror-coulomb": {
+   "order": 1
+  },
+  "conj:gauge-hecke-realization": {
+   "matrix": 1
+  },
+  "conj:gb-depth-period-correspondence": {
+   "basis": 1
+  },
+  "conj:gibbs-vertex-state": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "conj:gmo-size-witten-veneziano-premise": {
+   "basis": 1
+  },
+  "conj:gs-spectral-decomposition-existence": {
+   "normal-form": 1
+  },
+  "conj:h2s-angle-s3-braid-holonomy": {
+   "matrix": 1
+  },
+  "conj:hecke-anyonic-aether": {
+   "matrix": 2,
+   "normal-form": 2
+  },
+  "conj:higgs-t28": {
+   "chart": 1
+  },
+  "conj:inter-nucleon-channel-color-tube": {
+   "chart": 2,
+   "matrix": 2,
+   "order": 1
+  },
+  "conj:joint-tower-sdp-confinement": {
+   "order": 2
+  },
+  "conj:kirchhoff-tellegen-port-reduction-hypothesis": {
+   "matrix": 3
+  },
+  "conj:klein-bring-icosahedral-bridge": {
+   "chart": 2,
+   "normal-form": 1
+  },
+  "conj:layer-spacing-law": {
+   "order": 1
+  },
+  "conj:magic-numbers-from-q": {
+   "matrix": 1
+  },
+  "conj:muon-lepton-relation": {
+   "chart": 1
+  },
+  "conj:optimal-normal-form-valley-coefficients": {
+   "matrix": 2,
+   "normal-form": 3
+  },
+  "conj:orbital-fourier-decomposition": {
+   "basis": 1
+  },
+  "conj:os-reflection-positivity-from-reeb": {
+   "chart": 1
+  },
+  "conj:p-bandwidth-bound": {
+   "matrix": 7
+  },
+  "conj:per-generation-z5-charge": {
+   "basis": 1,
+   "matrix": 6
+  },
+  "conj:phi-q-wkb-greens-function": {
+   "matrix": 2
+  },
+  "conj:physics-sm-completeness-against-qou": {
+   "basis": 1,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "conj:proton-borromean-assembly": {
+   "matrix": 1
+  },
+  "conj:q-beta-c-k-recursion-from-habiro-q-difference": {
+   "basis": 1
+  },
+  "conj:q-beta-transfer-eigenphase": {
+   "matrix": 1
+  },
+  "conj:q-ns-wellposedness": {
+   "chart": 1
+  },
+  "conj:qbeta-per-block-chi-closed-forms": {
+   "order": 2
+  },
+  "conj:qbeta-toroidal-harmonics-basis": {
+   "basis": 1,
+   "chart": 1
+  },
+  "conj:qou-infra-discharges-goncharov-zeta5": {
+   "normal-form": 3
+  },
+  "conj:rho-k-pair-gen-canonical-form": {
+   "matrix": 2
+  },
+  "conj:root-of-unity-mtc-truncation": {
+   "matrix": 1
+  },
+  "conj:root-of-unity-truncation": {
+   "matrix": 1
+  },
+  "conj:seifert-gram-jacobian": {
+   "matrix": 1
+  },
+  "conj:shell-closure-nf-term-count": {
+   "normal-form": 3
+  },
+  "conj:stokes-dt-bps-bridge": {
+   "matrix": 10
+  },
+  "conj:strong-charge-symmetric": {
+   "chart": 2
+  },
+  "conj:tau-M-asymptotic-rep-theory": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "conj:terms-2-6-higher-operations": {
+   "basis": 1
+  },
+  "conj:tetraplectic-askey-localisation": {
+   "chart": 1
+  },
+  "conj:tetraplectic-sw-localisation-bridge": {
+   "matrix": 1
+  },
+  "conj:topological-mass-dilogarithm": {
+   "chart": 3
+  },
+  "conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis": {
+   "matrix": 1
+  },
+  "conj:vertex-is-exceptional-divisor": {
+   "matrix": 3
+  },
+  "conj:weak-axial-cabibbo-cayley": {
+   "matrix": 1
+  },
+  "conj:weinberg-angle-categorical": {
+   "basis": 1
+  },
+  "conj:whipple-rotation-intertwining": {
+   "chart": 1
+  },
+  "conj:wigner-su4-from-spin-isospin": {
+   "matrix": 1
+  },
+  "cor:descartes-braid-structure": {
+   "chart": 1
+  },
+  "cor:habiro-expansion-atomic": {
+   "matrix": 1
+  },
+  "cor:spectral-decomposition-qvalue": {
+   "matrix": 4,
+   "normal-form": 1
+  },
+  "ident:bring-a4-seesaw-pmns-weinberg-lock": {
+   "matrix": 4
+  },
+  "ident:confinement-frobenius-reciprocity": {
+   "basis": 2,
+   "matrix": 2,
+   "normal-form": 1
+  },
+  "ident:electroweak-higgs-torus-link-triplet": {
+   "basis": 1,
+   "order": 4
+  },
+  "ident:electroweak-unitarity-triangle-and-weinberg-rg": {
+   "matrix": 1
+  },
+  "ident:strong-cp-nearest-neighbor-su3-coupling": {
+   "matrix": 8
+  },
+  "lem:bring-face-laplacian-spectrum": {
+   "matrix": 2
+  },
+  "lem:colour-ratio-mobius-matrix": {
+   "matrix": 5
+  },
+  "lem:fai-projector-coadjoint-orbit": {
+   "matrix": 1
+  },
+  "lem:feynman-eigenbasis-decomposition": {
+   "basis": 2
+  },
+  "lem:frobenius-comultiplication-nakayama": {
+   "basis": 2
+  },
+  "lem:higman-norm-map": {
+   "basis": 2
+  },
+  "lem:matrix-block-higman-norm": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "lem:oq-su2-twisted-derivation-relations": {
+   "chart": 1
+  },
+  "lem:qou-exists-axiom-1": {
+   "matrix": 2
+  },
+  "lem:qou-exists-axiom-2": {
+   "basis": 2,
+   "matrix": 2
+  },
+  "lem:qou-exists-axiom-4": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "lem:su2-emergence-dagger-unitarity": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "lem:su2-emergence-volume-determinant": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "lem:unbranched-genus-one-voltage-abelian-holonomy": {
+   "basis": 2
+  },
+  "lem:unit-tangent-euler-number": {
+   "chart": 1
+  },
+  "prop:a2-from-three-strands": {
+   "basis": 1,
+   "chart": 4,
+   "matrix": 3
+  },
+  "prop:active-pair-emission-test": {
+   "matrix": 1
+  },
+  "prop:aether-classical-limit-canonical-ring": {
+   "basis": 4,
+   "chart": 3,
+   "matrix": 6
+  },
+  "prop:aether-parameter-formal-group": {
+   "chart": 5
+  },
+  "prop:aether-radial-coordinate": {
+   "chart": 5
+  },
+  "prop:aether-shunt-forced": {
+   "basis": 1
+  },
+  "prop:alpha-basis-knot-delta-q": {
+   "basis": 1
+  },
+  "prop:alpha-cluster-dumbbell-and-halo-geometry": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prop:alpha-q-value-isospin-blind": {
+   "chart": 1
+  },
+  "prop:atom-braid-word-commutative": {
+   "basis": 6
+  },
+  "prop:bar-fixed-normal-forms": {
+   "basis": 3,
+   "normal-form": 1
+  },
+  "prop:basic-module-crystal-base": {
+   "basis": 1,
+   "chart": 2
+  },
+  "prop:baxterised-hecke-ybe": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "prop:beta-decay-transfer-matrix": {
+   "matrix": 15
+  },
+  "prop:beta-eq-ln-q-dictionary": {
+   "basis": 1
+  },
+  "prop:binding-genfun-qdifference": {
+   "matrix": 1
+  },
+  "prop:bipyramid-pachner-stiffening": {
+   "chart": 1
+  },
+  "prop:borromean-decuplet": {
+   "chart": 1
+  },
+  "prop:borromean-diquark-quadrupole-split": {
+   "basis": 2,
+   "normal-form": 4
+  },
+  "prop:borromean-h4-categorical-derivation": {
+   "matrix": 2
+  },
+  "prop:borromean-photon-factorisations": {
+   "basis": 1,
+   "chart": 1
+  },
+  "prop:borromean-point-reflection-fcc": {
+   "chart": 2
+  },
+  "prop:borromean-two-photon-factorisation": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "prop:bounded-width-trace-cost": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prop:braid-chirality-blind-to-hypercharge-sign": {
+   "chart": 1,
+   "matrix": 11
+  },
+  "prop:braid-prime-tests-are-frobenius-tests": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:braid-stiffness-damping": {
+   "matrix": 1
+  },
+  "prop:braiding-eigenvalue-extraction": {
+   "basis": 1
+  },
+  "prop:braiding-induced-ordering": {
+   "order": 2
+  },
+  "prop:branching-identity-isospin-weights": {
+   "basis": 1
+  },
+  "prop:brane-tower-q-laplacian-decay": {
+   "basis": 1
+  },
+  "prop:bring-canonical-ring-serre-duality": {
+   "chart": 1
+  },
+  "prop:bring-cone-2i-action": {
+   "basis": 1,
+   "chart": 5,
+   "matrix": 12
+  },
+  "prop:bring-h1-cup-form": {
+   "chart": 1,
+   "matrix": 6
+  },
+  "prop:bring-h1-mod-two": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:bring-h1-theta-model": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:bring-holomorphic-differentials": {
+   "chart": 3
+  },
+  "prop:bring-quotient-genus": {
+   "chart": 1
+  },
+  "prop:bring-selberg-zeta-formal": {
+   "matrix": 1
+  },
+  "prop:bring-spanning-tree-counts": {
+   "matrix": 1
+  },
+  "prop:bring-tritangent-planes": {
+   "chart": 4
+  },
+  "prop:bring-vertex-graph-ramanujan": {
+   "matrix": 4
+  },
+  "prop:bring-weierstrass-point-orbits": {
+   "chart": 6
+  },
+  "prop:brings-smoothness-resolution": {
+   "chart": 1
+  },
+  "prop:brunnian-binding-channel": {
+   "matrix": 1
+  },
+  "prop:btest-weinberg-unification-scale-free": {
+   "matrix": 2
+  },
+  "prop:c1-theta-zero-locus-and-pole-divisor": {
+   "basis": 1,
+   "matrix": 7
+  },
+  "prop:cabibbo-flavor-breaking-and-exchange-moment": {
+   "matrix": 1,
+   "normal-form": 3
+  },
+  "prop:calibration-lengths": {
+   "chart": 1
+  },
+  "prop:cartier-divided-power-bialgebra": {
+   "basis": 1,
+   "chart": 1
+  },
+  "prop:categorical-action-exists": {
+   "basis": 2
+  },
+  "prop:categorical-chart-transition-semidirect": {
+   "chart": 8
+  },
+  "prop:categorical-coordinate-ring": {
+   "chart": 3
+  },
+  "prop:categorical-neutron-exists": {
+   "basis": 2,
+   "chart": 1,
+   "normal-form": 1
+  },
+  "prop:categorical-neutron-unique": {
+   "basis": 1,
+   "chart": 1,
+   "normal-form": 6
+  },
+  "prop:categorical-proton-exists": {
+   "basis": 1,
+   "chart": 1,
+   "normal-form": 1
+  },
+  "prop:categorical-proton-unique": {
+   "basis": 1,
+   "chart": 1,
+   "normal-form": 6
+  },
+  "prop:cellular-depth-filtration": {
+   "basis": 1
+  },
+  "prop:cellular-dirac-bridge": {
+   "matrix": 4
+  },
+  "prop:ch4-lp-dual-binding": {
+   "order": 1
+  },
+  "prop:chen-signature-divided-powers": {
+   "chart": 1
+  },
+  "prop:chi-sym-alt-closed-form": {
+   "matrix": 1
+  },
+  "prop:chiral-holonomy-charge-symmetry": {
+   "basis": 1
+  },
+  "prop:ckm-fibre-is-h1-multiplicity-plane": {
+   "basis": 12,
+   "chart": 4,
+   "matrix": 1
+  },
+  "prop:ckm-web-port-cap-and-mode-sum": {
+   "matrix": 4,
+   "order": 1
+  },
+  "prop:cl3-zeta5-pslq-independence": {
+   "basis": 4
+  },
+  "prop:closed-layer-edge-classes": {
+   "chart": 2
+  },
+  "prop:closure-unseen-subword": {
+   "matrix": 1
+  },
+  "prop:closure-winding-weight": {
+   "matrix": 1
+  },
+  "prop:coend-ribbon-functional": {
+   "matrix": 2
+  },
+  "prop:coherent-pair-overlap": {
+   "basis": 1
+  },
+  "prop:cohomological-embedding": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:color-elliptic": {
+   "chart": 3
+  },
+  "prop:color-pair-s5-factorization": {
+   "chart": 5
+  },
+  "prop:color-su3-from-g2": {
+   "matrix": 1
+  },
+  "prop:colour-factor-nucleon-blind": {
+   "matrix": 3
+  },
+  "prop:colour-free-projector": {
+   "matrix": 1
+  },
+  "prop:colour-ladder-massive-kenyon-chain": {
+   "matrix": 2
+  },
+  "prop:colour-tube-monodromy-braided": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 7
+  },
+  "prop:colour-tube-monodromy-quantum-weyl": {
+   "basis": 1,
+   "matrix": 5,
+   "order": 1
+  },
+  "prop:coloured-jones-q-holonomic": {
+   "basis": 1
+  },
+  "prop:complexified-cartan-modular-double-hitchin": {
+   "basis": 2,
+   "matrix": 2
+  },
+  "prop:complexified-octonion-ladder-operators": {
+   "basis": 1
+  },
+  "prop:confinement-level-exists": {
+   "normal-form": 1
+  },
+  "prop:confinement-local-constancy": {
+   "normal-form": 2
+  },
+  "prop:confinement-lp": {
+   "basis": 4,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "prop:confinement-nf-partial-proof": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "prop:confinement-phase-stratification": {
+   "matrix": 1
+  },
+  "prop:confinement-sdp": {
+   "chart": 1,
+   "matrix": 5
+  },
+  "prop:confinement-topological": {
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "prop:connected-sum-multiplicativity": {
+   "matrix": 1
+  },
+  "prop:content-keyed-interface-refuted": {
+   "order": 1
+  },
+  "prop:content-scaling-correspondence": {
+   "basis": 1
+  },
+  "prop:covariant-laplacian-multiplicity": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 1
+  },
+  "prop:coxeter-geometric-representation": {
+   "matrix": 1
+  },
+  "prop:coxeter-geometric-representation-real": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prop:coxeter-parabolic-transversal": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "prop:crossed-module-euler-characteristic": {
+   "matrix": 1
+  },
+  "prop:crossed-module-inertia-central": {
+   "order": 1
+  },
+  "prop:crystal-r-matrix-sub-lemma": {
+   "basis": 3
+  },
+  "prop:crystal-reduction-readings": {
+   "normal-form": 4
+  },
+  "prop:curvature-rank-no-gb-stratification": {
+   "basis": 1
+  },
+  "prop:cusp-shape-bar-parity": {
+   "basis": 1
+  },
+  "prop:delta-pre-archimedean": {
+   "order": 1
+  },
+  "prop:delta-quartet-isospin-ladder": {
+   "basis": 2
+  },
+  "prop:demand-stability": {
+   "basis": 2,
+   "matrix": 1,
+   "normal-form": 3
+  },
+  "prop:demazure-character-formula": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 1
+  },
+  "prop:derivation-transport-triad-conservation": {
+   "chart": 1
+  },
+  "prop:descartes-knot-eigenbasis-general-q": {
+   "matrix": 1
+  },
+  "prop:descartes-rho3-faithful": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prop:descended-integrand-density": {
+   "basis": 1
+  },
+  "prop:deuteron-fusion-frame": {
+   "matrix": 2
+  },
+  "prop:diagonal-insertion-trace-expansion": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 2
+  },
+  "prop:diagram-fold-fixed-subgroup": {
+   "matrix": 1
+  },
+  "prop:distribution-algebra": {
+   "chart": 1
+  },
+  "prop:dolbeault-reading-square": {
+   "chart": 1
+  },
+  "prop:drinfeld-kohno-theorem": {
+   "basis": 1,
+   "matrix": 8
+  },
+  "prop:electrical-braid-relation": {
+   "matrix": 4
+  },
+  "prop:electrical-collision-rewrite-bridge": {
+   "matrix": 1
+  },
+  "prop:electrical-network-constructive-strata": {
+   "chart": 1,
+   "matrix": 3
+  },
+  "prop:electron-higgs-conjugation": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 5
+  },
+  "prop:elementary-strand-force": {
+   "matrix": 1
+  },
+  "prop:em-coupling-projection": {
+   "basis": 1,
+   "chart": 1
+  },
+  "prop:embedding-independence": {
+   "chart": 2,
+   "matrix": 1
+  },
+  "prop:even-strand-generation": {
+   "matrix": 4
+  },
+  "prop:exact-two-loop-qcd-upward-compression": {
+   "chart": 1
+  },
+  "prop:exchange-from-trace-action": {
+   "matrix": 1
+  },
+  "prop:exchange-statistics-at-one": {
+   "basis": 1
+  },
+  "prop:explicit-alpha-k-h4": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:explicit-central-idempotent": {
+   "basis": 1
+  },
+  "prop:exterior-square-borromean": {
+   "chart": 1
+  },
+  "prop:exterior-states-of-a-sum": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 6
+  },
+  "prop:faddeev-kashaev-pentagon-quantum-plane": {
+   "order": 1
+  },
+  "prop:fcc-gamow-teller-selection": {
+   "matrix": 2
+  },
+  "prop:fcc-missing-bond-quadrupole-stiffness": {
+   "matrix": 1
+  },
+  "prop:fcc-octahedral-holes": {
+   "chart": 1
+  },
+  "prop:fcc-up-tetrahedra-count": {
+   "chart": 1
+  },
+  "prop:fiber-adjoint-involution": {
+   "matrix": 1
+  },
+  "prop:fiber-adjoint-orbit-observability": {
+   "matrix": 1
+  },
+  "prop:fibre-functor-atlas": {
+   "chart": 5
+  },
+  "prop:fibre-functor-gerbe": {
+   "chart": 3
+  },
+  "prop:fibre-functors-from-forms": {
+   "basis": 1
+  },
+  "prop:field-sum-quantum-pressure": {
+   "matrix": 2
+  },
+  "prop:figure-eight-branching-rule": {
+   "matrix": 1
+  },
+  "prop:figure-eight-constant-from-index": {
+   "matrix": 4
+  },
+  "prop:figure-eight-ideal-triangulation": {
+   "chart": 1
+  },
+  "prop:figure-eight-index-stokes-entry": {
+   "matrix": 2
+  },
+  "prop:figure-eight-one-loop-asymptotics": {
+   "matrix": 1
+  },
+  "prop:figure-eight-stokes-leading": {
+   "matrix": 16
+  },
+  "prop:figure-eight-volume-below-five-two": {
+   "chart": 1
+  },
+  "prop:first-step-causal-glide-and-spiroid-opening": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prop:five-two-four-ideal-tetrahedra": {
+   "matrix": 2
+  },
+  "prop:five-two-volume-constant": {
+   "chart": 1
+  },
+  "prop:fivetwo-constants-from-index": {
+   "matrix": 5
+  },
+  "prop:fivetwo-dt-spectrum-split": {
+   "matrix": 5
+  },
+  "prop:fivetwo-level-seven-ladder": {
+   "matrix": 2
+  },
+  "prop:fivetwo-series-recursion": {
+   "matrix": 1
+  },
+  "prop:fivetwo-stokes-unimodular": {
+   "basis": 1,
+   "matrix": 12
+  },
+  "prop:flip-amplitude-and-part": {
+   "matrix": 1
+  },
+  "prop:flw-jones-wenzl-density": {
+   "basis": 4,
+   "chart": 1,
+   "matrix": 3
+  },
+  "prop:formal-group-law-comultiplication": {
+   "chart": 2,
+   "matrix": 3
+  },
+  "prop:four-row-plancherel-hankel": {
+   "matrix": 2
+  },
+  "prop:four-states-on-every-close-packing": {
+   "chart": 2
+  },
+  "prop:framing-spin-orbit-belt-scale": {
+   "order": 1
+  },
+  "prop:frobenius-dual-twisted-bimodule": {
+   "basis": 1
+  },
+  "prop:frobenius-form-variation": {
+   "chart": 1
+  },
+  "prop:frobenius-gram-matrix": {
+   "basis": 3,
+   "matrix": 10,
+   "normal-form": 1
+  },
+  "prop:frobenius-positivity-separation": {
+   "basis": 2,
+   "chart": 1,
+   "matrix": 7,
+   "normal-form": 1
+  },
+  "prop:frobenius-s-classification": {
+   "matrix": 1
+  },
+  "prop:full-pole-structure-mass-trace": {
+   "basis": 2
+  },
+  "prop:fundamental-object-simple-observable-quotient": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:fundamental-strand-degree": {
+   "basis": 1
+  },
+  "prop:gamma-gamma-endpoint-selection": {
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "prop:gamma-gamma-generates-particles": {
+   "basis": 5,
+   "normal-form": 1
+  },
+  "prop:gamma-gamma-two-nucleon-tower-vertex": {
+   "normal-form": 1
+  },
+  "prop:garoufalidis-wheeler-modularity-on-generators": {
+   "matrix": 1
+  },
+  "prop:gb-residue-spectral-sum": {
+   "normal-form": 2
+  },
+  "prop:gb-spectral-sequence": {
+   "basis": 5,
+   "matrix": 2
+  },
+  "prop:generation-twist-trace": {
+   "matrix": 2
+  },
+  "prop:generator-volume-decomposition": {
+   "matrix": 4,
+   "order": 1
+  },
+  "prop:genus-filtration-ideal": {
+   "matrix": 1
+  },
+  "prop:germ-commutator-q-curvature": {
+   "matrix": 1
+  },
+  "prop:ggm-figure-eight-wronskian-all-indices": {
+   "basis": 1,
+   "matrix": 14
+  },
+  "prop:gluing-criterion": {
+   "chart": 4
+  },
+  "prop:gm-automorphisms": {
+   "chart": 1
+  },
+  "prop:gm-formal-group-law": {
+   "chart": 4
+  },
+  "prop:gm-primitive-distribution": {
+   "chart": 1
+  },
+  "prop:graded-trace-block-sum": {
+   "normal-form": 1
+  },
+  "prop:graded-trace-residue-split": {
+   "basis": 1
+  },
+  "prop:graded-trace-residue-vanishing": {
+   "normal-form": 1
+  },
+  "prop:gram-degeneracy-blocks-connes": {
+   "matrix": 1
+  },
+  "prop:gram-distance-euclidean": {
+   "matrix": 4
+  },
+  "prop:gram-inverse-active-pairing-under-stationarity": {
+   "matrix": 1
+  },
+  "prop:gram-matrix-h3-symbolic": {
+   "basis": 1,
+   "matrix": 5,
+   "normal-form": 1
+  },
+  "prop:ground-state-ordering": {
+   "matrix": 5,
+   "order": 4
+  },
+  "prop:gs-composition-diamond": {
+   "basis": 4,
+   "normal-form": 5
+  },
+  "prop:gs-confluence": {
+   "basis": 2,
+   "normal-form": 4
+  },
+  "prop:gs-diamond-lemma": {
+   "basis": 4,
+   "normal-form": 14
+  },
+  "prop:gs-normal-form-basis": {
+   "basis": 4,
+   "normal-form": 10
+  },
+  "prop:h2-lp-dual-binding": {
+   "order": 5
+  },
+  "prop:h3-frobenius-casimir-markov-trace": {
+   "basis": 3
+  },
+  "prop:habiro-residue-sum-equivalence": {
+   "matrix": 1
+  },
+  "prop:habiro-tail-archimedean-action": {
+   "matrix": 1
+  },
+  "prop:hadron-unique": {
+   "normal-form": 3
+  },
+  "prop:hashimoto-trace-walk-count": {
+   "matrix": 3
+  },
+  "prop:he4-two-row-dominance": {
+   "order": 1
+  },
+  "prop:heavy-quark-pendleton-ross-georgi-jarlskog": {
+   "chart": 1,
+   "matrix": 3
+  },
+  "prop:hecke-action-bring-cone": {
+   "chart": 1
+  },
+  "prop:hecke-algebra-at-two-counts-flags": {
+   "matrix": 2
+  },
+  "prop:hecke-algebra-of-flags": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prop:hecke-branching-trace-decomposition": {
+   "basis": 8,
+   "matrix": 1
+  },
+  "prop:hecke-burau-cusp-elliptic-monodromy": {
+   "matrix": 1
+  },
+  "prop:hecke-crossing-stochastic-tick": {
+   "matrix": 3
+  },
+  "prop:hecke-generator-poly-reduction": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:hecke-groebner-shirshov-basis": {
+   "basis": 4,
+   "normal-form": 1,
+   "order": 1
+  },
+  "prop:hecke-markov-transition": {
+   "matrix": 1
+  },
+  "prop:hecke-mass-trace": {
+   "basis": 1
+  },
+  "prop:hecke-relations-from-braiding": {
+   "basis": 1
+  },
+  "prop:hecke-separable-quantum-integers": {
+   "basis": 1
+  },
+  "prop:hecke-simple-modules-restricted": {
+   "basis": 1,
+   "order": 1
+  },
+  "prop:hecke-standard-basis": {
+   "basis": 3
+  },
+  "prop:hecke-weight-trace-charge-symmetric": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prop:heisenberg-commutator": {
+   "chart": 1
+  },
+  "prop:higgs-frobenius-nakayama": {
+   "matrix": 1
+  },
+  "prop:higgs-pair-on-strand-sets": {
+   "chart": 1
+  },
+  "prop:hoefsmit-V21-cos-symmetrization": {
+   "matrix": 3
+  },
+  "prop:hoefsmit-binding-amplitude": {
+   "matrix": 1
+  },
+  "prop:hoefsmit-seminormal-form": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:hook-block-of-three-strands": {
+   "basis": 2,
+   "matrix": 6,
+   "normal-form": 1
+  },
+  "prop:hopf-trace-formula": {
+   "basis": 1
+  },
+  "prop:horizon-conformal-invariance": {
+   "chart": 1
+  },
+  "prop:ideal-gluing-presentation": {
+   "matrix": 3
+  },
+  "prop:ihara-bass-formula": {
+   "matrix": 9
+  },
+  "prop:ihara-euler-product": {
+   "matrix": 5
+  },
+  "prop:ihara-newton-identities": {
+   "matrix": 4
+  },
+  "prop:inductive-gb-reduction": {
+   "basis": 6,
+   "normal-form": 4
+  },
+  "prop:infinitesimal-relaxations-collapse": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prop:inner-gamma-w-radiative-box-beta-shift": {
+   "matrix": 1,
+   "order": 1
+  },
+  "prop:integer-stability": {
+   "order": 1
+  },
+  "prop:isospin-singlet-binds-more": {
+   "order": 3
+  },
+  "prop:jet-prolongation": {
+   "chart": 2
+  },
+  "prop:jimbo-braiding-commutes-with-coproducts": {
+   "basis": 1
+  },
+  "prop:joint-galois-braid-figure-8-verified": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prop:jones-markov-weights-unique": {
+   "matrix": 4
+  },
+  "prop:jucys-murphy-sum-is-casimir": {
+   "basis": 2
+  },
+  "prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb": {
+   "chart": 1
+  },
+  "prop:kenyon-angle-divided-powers": {
+   "matrix": 1
+  },
+  "prop:kesten-amenability": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prop:kesten-fusion-gap": {
+   "chart": 1
+  },
+  "prop:kirchhoff-tellegen-ckm-light-binding": {
+   "matrix": 11
+  },
+  "prop:kirillov-ostrik-ade-bring": {
+   "matrix": 2
+  },
+  "prop:knot-eigenbasis-complete": {
+   "basis": 3
+  },
+  "prop:knot-holonomy-self-dual-routes": {
+   "matrix": 2
+  },
+  "prop:knot-operator-energy-exists": {
+   "order": 1
+  },
+  "prop:knot-operator-lp-selection": {
+   "basis": 2,
+   "matrix": 2,
+   "normal-form": 5
+  },
+  "prop:knot-operator-selection": {
+   "basis": 1,
+   "matrix": 2,
+   "normal-form": 1
+  },
+  "prop:knot-operator-transition": {
+   "basis": 1,
+   "normal-form": 4
+  },
+  "prop:knot-particle-correspondence": {
+   "matrix": 1
+  },
+  "prop:koide-fibre-generation-weight": {
+   "matrix": 3
+  },
+  "prop:kron-groebner-elimination": {
+   "basis": 1,
+   "order": 1
+  },
+  "prop:kron-reduction": {
+   "matrix": 3
+  },
+  "prop:l6a4-angle-structure-symmetric-point": {
+   "chart": 2
+  },
+  "prop:lagrange-resolvent-transform": {
+   "chart": 1
+  },
+  "prop:lambda-sigma-diquark-commutant-and-borromean-ratio": {
+   "basis": 3,
+   "matrix": 3
+  },
+  "prop:lattice-green-function-decay": {
+   "chart": 2,
+   "matrix": 1
+  },
+  "prop:left-right-one-coupling": {
+   "basis": 1,
+   "chart": 6
+  },
+  "prop:lepton-continuant-recurrence": {
+   "normal-form": 3
+  },
+  "prop:lepton-ladder-burau-alexander": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prop:lepton-ladder-confinement-chirality": {
+   "matrix": 1
+  },
+  "prop:lepton-ladder-relation": {
+   "basis": 1
+  },
+  "prop:level-3a-two-row-isobaric-parabola": {
+   "chart": 1
+  },
+  "prop:level-sufficiency": {
+   "normal-form": 1
+  },
+  "prop:light-nuclei-v3-bond-deficit": {
+   "basis": 1
+  },
+  "prop:live-blocks-audible": {
+   "matrix": 1
+  },
+  "prop:log-count-of-isospin-states": {
+   "basis": 1
+  },
+  "prop:lp-dual-stability": {
+   "basis": 2,
+   "matrix": 2,
+   "normal-form": 1
+  },
+  "prop:lp-duality-hypothesis-iff-bounded": {
+   "matrix": 1
+  },
+  "prop:lusztig-canonical-basis-q-eq-1": {
+   "basis": 10
+  },
+  "prop:m004-angle-structure-symmetric-optimum": {
+   "chart": 6
+  },
+  "prop:markov-gram-star-positive": {
+   "basis": 4,
+   "matrix": 4,
+   "normal-form": 2
+  },
+  "prop:markov-loop-product-inverse-square": {
+   "chart": 1
+  },
+  "prop:markov-pair-z2": {
+   "chart": 1
+  },
+  "prop:markov-property-forces-strand-weight": {
+   "matrix": 1
+  },
+  "prop:markov-trace-gram-determinant": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "prop:markov-trace-ratio-exact": {
+   "matrix": 1
+  },
+  "prop:markov-trace-recursive-reducer": {
+   "basis": 4
+  },
+  "prop:mass-ansatz-content-dichotomy": {
+   "matrix": 2
+  },
+  "prop:mass-element-nf": {
+   "basis": 4,
+   "normal-form": 2
+  },
+  "prop:mass-not-holonomy-plus-dilogarithm": {
+   "chart": 2
+  },
+  "prop:mass-not-multiple-of-q-minus-one": {
+   "basis": 1
+  },
+  "prop:matrix-coefficient-coproducts": {
+   "matrix": 7
+  },
+  "prop:max-plus-composition": {
+   "matrix": 1
+  },
+  "prop:meridian-holonomy-boost": {
+   "matrix": 1
+  },
+  "prop:meson-octet-decomposition": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:meson-pair-state": {
+   "basis": 1
+  },
+  "prop:mi-sw-abelianisation": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prop:mixed-cable-recoupling-defect": {
+   "basis": 5,
+   "matrix": 1
+  },
+  "prop:mixing-phase-three-generations": {
+   "basis": 1,
+   "matrix": 6
+  },
+  "prop:mtower-nucleon-colour-recurrence-and-jtp": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:mtower-verma-bar-and-framing-selection": {
+   "matrix": 1
+  },
+  "prop:murphy-basis": {
+   "basis": 5
+  },
+  "prop:murphy-octet-q-deformed-gmo": {
+   "matrix": 1
+  },
+  "prop:neutron-proton-isospin-two-row-em-bridge": {
+   "basis": 1,
+   "normal-form": 3
+  },
+  "prop:neutron-qvalue-symbolic": {
+   "normal-form": 1
+  },
+  "prop:nilpotent-jordan-form-over-a-ring": {
+   "basis": 2
+  },
+  "prop:nine-strand-conditional-discharge": {
+   "matrix": 6
+  },
+  "prop:no-positive-basis-for-bond-letter": {
+   "basis": 4,
+   "matrix": 2
+  },
+  "prop:nonet-annular-singlet-and-borromean-discharge": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:nuclear-chamber-graver-enumeration": {
+   "basis": 9,
+   "chart": 1
+  },
+  "prop:nuclear-chamber-groebner-basis": {
+   "basis": 4,
+   "matrix": 1,
+   "normal-form": 4
+  },
+  "prop:nuclear-groebner-reduction": {
+   "basis": 3,
+   "normal-form": 8,
+   "order": 1
+  },
+  "prop:nucleon-block-spectral-coordinates": {
+   "chart": 3,
+   "matrix": 4
+  },
+  "prop:nucleon-ordering-factorization": {
+   "matrix": 6,
+   "normal-form": 1,
+   "order": 4
+  },
+  "prop:nucleon-word-sector-trace": {
+   "matrix": 1
+  },
+  "prop:observable-mtc-verlinde": {
+   "matrix": 1
+  },
+  "prop:octahedral-quartic-pencil": {
+   "chart": 2
+  },
+  "prop:ohm-local-yang-baxter": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:one-more-strand-symmetry": {
+   "chart": 1
+  },
+  "prop:one-variable-alexander-torus-links": {
+   "matrix": 2
+  },
+  "prop:operator-selection-lp": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "prop:oq-su2-coend": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prop:oq-su2-cosemisimple-averaging": {
+   "matrix": 4
+  },
+  "prop:oq-su2-haar-functional": {
+   "basis": 2
+  },
+  "prop:oq-su2-haar-positive": {
+   "matrix": 1
+  },
+  "prop:oq-su2-hopf-bijective-antipode": {
+   "basis": 1
+  },
+  "prop:oq-su2-pbw-basis": {
+   "basis": 2,
+   "chart": 3
+  },
+  "prop:oq-su2-q-laplacian-eigenbasis": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prop:ordering-jet-compatibility": {
+   "basis": 4,
+   "order": 5
+  },
+  "prop:otsuka-monopole-tensor-iron-peak": {
+   "matrix": 3
+  },
+  "prop:p-shell-term-ratio": {
+   "matrix": 2
+  },
+  "prop:pair-activation": {
+   "basis": 1
+  },
+  "prop:palatini-trace-reversal": {
+   "matrix": 3
+  },
+  "prop:partition-shadow-prices": {
+   "basis": 1
+  },
+  "prop:pawlowski-leitner-basis": {
+   "basis": 4
+  },
+  "prop:pawlowski-leitner-inner-product": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:photon-augmentation-jet": {
+   "basis": 1
+  },
+  "prop:photon-cartan-split": {
+   "basis": 6,
+   "matrix": 9
+  },
+  "prop:photon-filtration-depth-bounds": {
+   "basis": 3
+  },
+  "prop:photon-gauge-blind-readout": {
+   "basis": 1
+  },
+  "prop:photon-lie-closure": {
+   "basis": 1
+  },
+  "prop:photon-lie-closure-trace-kernel": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 1
+  },
+  "prop:photon-pair-cubic": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:photon-polarization": {
+   "matrix": 1
+  },
+  "prop:photon-stopping-depth": {
+   "basis": 2
+  },
+  "prop:photon-stopping-depth-upper-bound": {
+   "normal-form": 3
+  },
+  "prop:photon-vertex-cube-commutator": {
+   "chart": 1
+  },
+  "prop:photon-vertex-sl2": {
+   "matrix": 9
+  },
+  "prop:photons-cannot-hear-tl-kernel": {
+   "basis": 1,
+   "chart": 4,
+   "matrix": 1
+  },
+  "prop:pion-half-figure-eight": {
+   "matrix": 1
+  },
+  "prop:planar-bounds-sharp": {
+   "basis": 1
+  },
+  "prop:plancherel-weight-boundedness": {
+   "basis": 1
+  },
+  "prop:podles-spinor-curvature-trace": {
+   "matrix": 1
+  },
+  "prop:positive-definite-dagger": {
+   "chart": 1
+  },
+  "prop:pre-archimedean-five-two-bloch-class": {
+   "matrix": 2
+  },
+  "prop:primitive-braid-rep-conductor-seven": {
+   "matrix": 1
+  },
+  "prop:q-beta-cos-resummation": {
+   "matrix": 2
+  },
+  "prop:q-beta-eigenphase-hecke-obstruction": {
+   "basis": 1,
+   "chart": 4,
+   "normal-form": 1
+  },
+  "prop:q-beta-over-e0-classical-vanishing": {
+   "normal-form": 1
+  },
+  "prop:q-game-of-life": {
+   "matrix": 3,
+   "order": 4
+  },
+  "prop:q-gaussian-obstruction-at-q0": {
+   "matrix": 1
+  },
+  "prop:q-hecke-seminormal-character-closure": {
+   "matrix": 2
+  },
+  "prop:q-integers-over-vacuum-ring": {
+   "matrix": 1
+  },
+  "prop:q-jacobiator": {
+   "chart": 3
+  },
+  "prop:q-tetrahedron-algebra-leonard-hinge-bridge": {
+   "basis": 2,
+   "matrix": 2
+  },
+  "prop:q-zero-complex-extension": {
+   "order": 1
+  },
+  "prop:qbeta-counit-closed-form": {
+   "basis": 2,
+   "chart": 7,
+   "normal-form": 1
+  },
+  "prop:qbeta-delta-tau-surrogate-taylor-coefficients": {
+   "order": 2
+  },
+  "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27": {
+   "matrix": 4
+  },
+  "prop:qou-is-ccc": {
+   "chart": 1
+  },
+  "prop:qtetrahedron-hinge-fold-stokes": {
+   "matrix": 1
+  },
+  "prop:quantum-gauge-group-maximal-torus": {
+   "chart": 2,
+   "matrix": 1
+  },
+  "prop:quantum-modules-no-symmetry": {
+   "matrix": 1
+  },
+  "prop:quantum-peter-weyl": {
+   "basis": 3,
+   "chart": 1,
+   "matrix": 3
+  },
+  "prop:quantum-peter-weyl-casimir": {
+   "matrix": 2
+  },
+  "prop:quantum-plane-invariant-form": {
+   "basis": 1
+  },
+  "prop:quantum-pressure-boundary-pairing": {
+   "matrix": 1
+  },
+  "prop:quantum-schur-weyl-duality": {
+   "matrix": 1
+  },
+  "prop:quantum-six-j-q-racah": {
+   "matrix": 1
+  },
+  "prop:quantum-torus-q-difference-kernel": {
+   "matrix": 1
+  },
+  "prop:quantum-universe-exists": {
+   "basis": 1
+  },
+  "prop:quantum-volume-form": {
+   "matrix": 5
+  },
+  "prop:quantum-weight-multiplicities": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 2
+  },
+  "prop:quantum-weyl-colour-swap": {
+   "basis": 2,
+   "chart": 2
+  },
+  "prop:quark-top-row-from-weight-symmetry": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 4
+  },
+  "prop:quark-word-mass-determinant": {
+   "matrix": 12,
+   "order": 2
+  },
+  "prop:quaternion-conjugation-orientation": {
+   "chart": 1,
+   "matrix": 3
+  },
+  "prop:r-matrix-braiding-structure": {
+   "matrix": 1
+  },
+  "prop:raising-a-box-raises-the-content-sum": {
+   "order": 1
+  },
+  "prop:rank-two-fibre-jimbo-braiding": {
+   "basis": 3,
+   "matrix": 5
+  },
+  "prop:rank3-companion-cayley-hamilton": {
+   "matrix": 2
+  },
+  "prop:reeb-beltrami-regular-flow": {
+   "matrix": 1
+  },
+  "prop:reeb-operations-per-planck": {
+   "matrix": 1
+  },
+  "prop:reeb-pn-magnitude-criticality": {
+   "matrix": 8
+  },
+  "prop:reeb-turing-completeness-classical": {
+   "chart": 2
+  },
+  "prop:reeb-u1-chart-swap": {
+   "chart": 4,
+   "matrix": 1
+  },
+  "prop:relational-quantum-pressure-gradient": {
+   "matrix": 3
+  },
+  "prop:restricted-partitions-crystal": {
+   "matrix": 1
+  },
+  "prop:reverse-crystal-bar-image": {
+   "basis": 11
+  },
+  "prop:rj-canonical-inner-product": {
+   "basis": 1
+  },
+  "prop:rydberg-content-ladder": {
+   "basis": 1
+  },
+  "prop:rydberg-qdim-ladder-not-rydberg": {
+   "matrix": 1
+  },
+  "prop:s3-symmetric-generation-operators": {
+   "chart": 2,
+   "matrix": 3
+  },
+  "prop:sdp-weak-duality": {
+   "matrix": 3
+  },
+  "prop:sector-independence": {
+   "matrix": 2
+  },
+  "prop:self-dual-loop-sign": {
+   "basis": 1
+  },
+  "prop:separated-support-count": {
+   "basis": 5,
+   "normal-form": 1
+  },
+  "prop:shadow-price-continuity": {
+   "order": 1
+  },
+  "prop:shape-field-is-invariant-trace-field": {
+   "matrix": 3
+  },
+  "prop:shell-closure-normal-form": {
+   "basis": 2,
+   "normal-form": 2
+  },
+  "prop:shell-filling-rule": {
+   "matrix": 1
+  },
+  "prop:shell-structure-eigenvalues": {
+   "matrix": 9
+  },
+  "prop:singlet-criterion": {
+   "matrix": 1
+  },
+  "prop:singlet-sum-over-orderings": {
+   "order": 2
+  },
+  "prop:six-canonical-knot-operators": {
+   "chart": 1
+  },
+  "prop:skein-generation": {
+   "basis": 1
+  },
+  "prop:skein-polynomial-sign": {
+   "matrix": 1
+  },
+  "prop:skein-polynomial-transfer-matrix": {
+   "matrix": 3
+  },
+  "prop:skein-transseries-grade-and-counting-decision-barrier": {
+   "normal-form": 1
+  },
+  "prop:skew-cayley-ckm-cleared-unitarity": {
+   "matrix": 3
+  },
+  "prop:skew-poisson-integration": {
+   "basis": 1,
+   "chart": 1,
+   "order": 1
+  },
+  "prop:sl-n-color-framing": {
+   "basis": 2
+  },
+  "prop:sl2-period-conserved-quantity": {
+   "matrix": 3
+  },
+  "prop:sl2-prolongation-recurrence": {
+   "matrix": 5
+  },
+  "prop:sm-anomalies": {
+   "matrix": 1
+  },
+  "prop:sm-charge": {
+   "matrix": 1
+  },
+  "prop:sm-colour-product-crossing-not-hecke": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:sm-colour-schur-weyl-commutant": {
+   "basis": 2
+  },
+  "prop:sm-colour-three-strand-action": {
+   "basis": 1
+  },
+  "prop:sm-isospin-from-colour": {
+   "basis": 5
+  },
+  "prop:sm-isospin-from-strands": {
+   "basis": 1
+  },
+  "prop:sorting-color-energy": {
+   "matrix": 2
+  },
+  "prop:spectrahedral-phase-collapse": {
+   "basis": 1,
+   "matrix": 5,
+   "normal-form": 1
+  },
+  "prop:spectral-chart-correspondence": {
+   "basis": 2,
+   "chart": 5
+  },
+  "prop:spectral-normal-form": {
+   "matrix": 2
+  },
+  "prop:spectral-sequence-h3-explicit": {
+   "basis": 4,
+   "matrix": 1
+  },
+  "prop:spin-not-from-so3-frame": {
+   "matrix": 2
+  },
+  "prop:splay-integration-any-ring": {
+   "basis": 4,
+   "chart": 1
+  },
+  "prop:stable-atom-decidable": {
+   "basis": 4,
+   "chart": 2,
+   "matrix": 2,
+   "normal-form": 3
+  },
+  "prop:standard-part-of-universe": {
+   "basis": 1
+  },
+  "prop:stern-brocot-lawvere-cuts": {
+   "matrix": 4
+  },
+  "prop:stochastic-carrier-obstructions": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 6
+  },
+  "prop:stokes-area-on-bring": {
+   "matrix": 3
+  },
+  "prop:straight-contacts-force-fcc": {
+   "chart": 1
+  },
+  "prop:strand-charges-are-holomorphic-differentials": {
+   "basis": 1,
+   "chart": 4,
+   "matrix": 1
+  },
+  "prop:strand-count-from-bring": {
+   "chart": 3
+  },
+  "prop:strand-degree-properties": {
+   "matrix": 5
+  },
+  "prop:strand-dimension-duality": {
+   "matrix": 1
+  },
+  "prop:strand-pair-endomorphisms": {
+   "matrix": 1
+  },
+  "prop:strand-pair-submodules": {
+   "basis": 5
+  },
+  "prop:su2-clebsch-gordan": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prop:suq2-kirchhoff-gyrator-right-hand-rule": {
+   "matrix": 4
+  },
+  "prop:surreal-power-series": {
+   "normal-form": 1
+  },
+  "prop:sw-classical-jet-exactness": {
+   "chart": 1
+  },
+  "prop:sw-period-residue-sum": {
+   "chart": 1
+  },
+  "prop:symplectic-equals-special-linear-rank-two": {
+   "matrix": 7
+  },
+  "prop:t-beta-markov-frobenius-collapse-general": {
+   "chart": 1
+  },
+  "prop:tangent-torsor-lift": {
+   "chart": 1
+  },
+  "prop:tangent-torsor-lifting": {
+   "chart": 1
+  },
+  "prop:tannaka-krein-equivalence": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prop:tannaka-krein-reconstruction": {
+   "chart": 1,
+   "matrix": 4
+  },
+  "prop:tau-assignment-tower-square": {
+   "basis": 2,
+   "matrix": 1,
+   "normal-form": 2
+  },
+  "prop:tau-leptonic-universality": {
+   "matrix": 3
+  },
+  "prop:temperley-lieb-comodule-maps": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:temperley-lieb-sum-open-xxz-chain": {
+   "basis": 1
+  },
+  "prop:tensor-operator-triangle-selection": {
+   "matrix": 1
+  },
+  "prop:terminal-resolution": {
+   "matrix": 1
+  },
+  "prop:tetrahedral-drift-sweedler-mean-and-euler-operator": {
+   "matrix": 1
+  },
+  "prop:tetrahedron-edge-q-weyl-bridge": {
+   "matrix": 2
+  },
+  "prop:three-halves-structural-factor": {
+   "order": 1
+  },
+  "prop:three-strand-color-winding-rigidity": {
+   "matrix": 4
+  },
+  "prop:tilting-modules-tensor-powers": {
+   "basis": 2,
+   "chart": 1
+  },
+  "prop:tl-loop-weight-cocycle": {
+   "basis": 1
+  },
+  "prop:tm-gs-normal-form": {
+   "basis": 1,
+   "matrix": 2,
+   "normal-form": 3
+  },
+  "prop:tm1-mixing-laws": {
+   "matrix": 3
+  },
+  "prop:toffoli-hadamard-universality": {
+   "basis": 5,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:toffoli-lp-stability": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 3,
+   "normal-form": 2,
+   "order": 4
+  },
+  "prop:toffoli-transfer-matrix": {
+   "order": 1
+  },
+  "prop:topological-mass": {
+   "basis": 6
+  },
+  "prop:topological-mass-formula-algebraic": {
+   "normal-form": 2
+  },
+  "prop:toroidal-harmonics-delta-lambda": {
+   "chart": 1
+  },
+  "prop:torus-knot-seifert-alexander": {
+   "matrix": 3
+  },
+  "prop:trace-flavour-no-go": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prop:trace-normal-form": {
+   "normal-form": 1
+  },
+  "prop:transcription-fibre-rank-two": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:transcription-naturality-tannakian-comparison": {
+   "matrix": 5
+  },
+  "prop:transfer-commutes-q-laplacian": {
+   "matrix": 1
+  },
+  "prop:transfer-element-identities": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "prop:transfer-matrix-difference-equation": {
+   "matrix": 2
+  },
+  "prop:transfer-matrix-identities": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prop:transfer-matrix-level-independence": {
+   "matrix": 1
+  },
+  "prop:transient-trace-not-dilogarithm": {
+   "chart": 4
+  },
+  "prop:transseries-sign-rule": {
+   "order": 1
+  },
+  "prop:twist-symmetric-power": {
+   "matrix": 1
+  },
+  "prop:twisted-centre-symmetric-traces": {
+   "basis": 1
+  },
+  "prop:twisted-dolbeault-square": {
+   "chart": 1,
+   "matrix": 5
+  },
+  "prop:twisted-induction-coinduction": {
+   "basis": 1
+  },
+  "prop:two-block-full-twist-mirror": {
+   "basis": 2
+  },
+  "prop:two-bridge-one-loop-torsion": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "prop:two-port-transfer-channel-calculus": {
+   "matrix": 1
+  },
+  "prop:two-row-content-spin-casimir": {
+   "basis": 1
+  },
+  "prop:two-vortex-channel-algebra": {
+   "matrix": 1
+  },
+  "prop:type-b-higgs-pole-split": {
+   "basis": 4,
+   "chart": 2,
+   "normal-form": 4
+  },
+  "prop:unipotent-stokes-commutant-dichotomy": {
+   "matrix": 2
+  },
+  "prop:unit-modulus-eigenvalue": {
+   "matrix": 1
+  },
+  "prop:uq-sl2-bialgebra": {
+   "matrix": 4
+  },
+  "prop:uq-sl2-noetherian": {
+   "normal-form": 1
+  },
+  "prop:uq-sl2-normal-form": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "prop:vacuum-loop-extension": {
+   "basis": 2
+  },
+  "prop:van-der-put-reversat-irreducible-q-difference-modules": {
+   "basis": 2
+  },
+  "prop:vertex-operator-tower-graph": {
+   "matrix": 1
+  },
+  "prop:viscosity-half-not-forced": {
+   "chart": 2
+  },
+  "prop:vortex-filament-q-laplacian": {
+   "chart": 1
+  },
+  "prop:weak-charge-lengths": {
+   "chart": 1
+  },
+  "prop:weak-kms-passivity-and-neutron-lifetime": {
+   "matrix": 1
+  },
+  "prop:weak-mixing-bidoublet": {
+   "basis": 1
+  },
+  "prop:weak-triplet-vertex": {
+   "basis": 1
+  },
+  "prop:weierstrass-gauss-manin-connection": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prop:weight-block-ladder-q-laplacian": {
+   "basis": 1
+  },
+  "prop:wenzl-bridge-jimbo-model": {
+   "matrix": 1
+  },
+  "prop:weyl-module-dimension": {
+   "basis": 1
+  },
+  "prop:wigner-spin-isospin-singlet": {
+   "basis": 2
+  },
+  "prop:winding-form": {
+   "matrix": 1
+  },
+  "prop:writhe-normalised-markov-invariance": {
+   "matrix": 1
+  },
+  "prop:x5-bring-weight-identification": {
+   "chart": 3
+  },
+  "prop:yang-mills-twisted": {
+   "matrix": 1
+  },
+  "prop:zeeman-lande-spin-half": {
+   "matrix": 2
+  },
+  "thm:adiabatic-boundary-observational-uncertainty": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "thm:aether-as-observer-colimit": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "thm:aether-coend-growth-and-tl-trace": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "thm:anick-koszul-homological-and-cubic-braid-unification": {
+   "normal-form": 1
+  },
+  "thm:aomega-fourone-dt-count": {
+   "matrix": 3
+  },
+  "thm:borel-regulator-bloch-wigner": {
+   "matrix": 1
+  },
+  "thm:borromean-character-fibre": {
+   "matrix": 2
+  },
+  "thm:borromean-pure-braid-uniqueness-and-neutron-orientation": {
+   "matrix": 1
+  },
+  "thm:borromean-word-minimal": {
+   "matrix": 2
+  },
+  "thm:braid-closure-quantum-trace": {
+   "basis": 1
+  },
+  "thm:bring-s5-isotropy-and-lattice-greens-pole": {
+   "chart": 2
+  },
+  "thm:centre-cocentre-descent": {
+   "matrix": 2
+  },
+  "thm:channel-ranks": {
+   "basis": 1
+  },
+  "thm:chiral-quark-b3-slots-and-jarlskog-cp": {
+   "chart": 1,
+   "matrix": 11
+  },
+  "thm:closed-braid-alexander": {
+   "matrix": 8
+  },
+  "thm:coloured-jones-borromean-rings": {
+   "matrix": 3
+  },
+  "thm:coloured-jones-twist-knots": {
+   "basis": 1
+  },
+  "thm:comodule-universe": {
+   "matrix": 1
+  },
+  "thm:complex-skew-cayley-full-ckm-jarlskog": {
+   "matrix": 5
+  },
+  "thm:composite-beta-shape-and-benchmark-upgrade": {
+   "matrix": 2
+  },
+  "thm:cottingham-charge-sq-and-jucys-murphy-hyperfine": {
+   "basis": 1,
+   "order": 1
+  },
+  "thm:crossing-from-loop-value": {
+   "basis": 1
+  },
+  "thm:cusped-ideal-simplicial-norm": {
+   "basis": 1
+  },
+  "thm:denominator-free-commring-formulations": {
+   "basis": 1
+  },
+  "thm:descartes": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "thm:descartes-hopf-algebras": {
+   "basis": 3,
+   "matrix": 4
+  },
+  "thm:droplet-isobaric-and-davies-nix-slope-laws": {
+   "chart": 1
+  },
+  "thm:electroweak-unitarity-triangle-and-weinberg-rg": {
+   "matrix": 3
+  },
+  "thm:em-spectral-completeness": {
+   "basis": 1
+  },
+  "thm:equivariant-hodge-moduli-three-parameters": {
+   "chart": 1,
+   "matrix": 3
+  },
+  "thm:explicit-central-idempotent-cross-checks": {
+   "matrix": 1
+  },
+  "thm:fai-projector-coadjoint-orbit-full": {
+   "matrix": 3
+  },
+  "thm:feynman-history-vs-spectral-collapse": {
+   "basis": 2,
+   "chart": 1,
+   "matrix": 1
+  },
+  "thm:figure-eight-borel-all-singularities": {
+   "matrix": 2
+  },
+  "thm:figure-eight-borel-singularity": {
+   "matrix": 2
+  },
+  "thm:fivetwo-borel-singularities": {
+   "matrix": 2
+  },
+  "thm:fivetwo-stokes-connection": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "thm:folded-walk-jet-cutoff-and-interval-pruner": {
+   "basis": 1
+  },
+  "thm:formal-borel-divided-power-basis": {
+   "basis": 3,
+   "chart": 1
+  },
+  "thm:fundamental-object-simple": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "thm:fusion-from-simple-fundamental-object": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "thm:garsia-procesi-springer": {
+   "basis": 2
+  },
+  "thm:gauge-conformal-invariance": {
+   "matrix": 2
+  },
+  "thm:gluing-certification-mechanical-reach": {
+   "matrix": 1
+  },
+  "thm:gqou-multiindex-transfer-and-quantum-pressure-unification": {
+   "matrix": 4
+  },
+  "thm:groebner-shirshov-energy": {
+   "basis": 2,
+   "normal-form": 5
+  },
+  "thm:higgs-plancherel-and-spectral-quartic": {
+   "chart": 1
+  },
+  "thm:hoefsmit-ew-cell-content": {
+   "basis": 2
+  },
+  "thm:homogeneous-lawvere-eudoxus-surreal-cuts": {
+   "matrix": 1,
+   "order": 2
+  },
+  "thm:kauffman-crossing": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "thm:kauffman-fusion": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "thm:knot-cyclotomic-expansion": {
+   "matrix": 1
+  },
+  "thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge": {
+   "basis": 2
+  },
+  "thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order": {
+   "order": 2
+  },
+  "thm:lp-duality-ordered-ring": {
+   "matrix": 2
+  },
+  "thm:maps-between-strands-basis": {
+   "basis": 4,
+   "chart": 1
+  },
+  "thm:markov-trace-factorization": {
+   "matrix": 6
+  },
+  "thm:mass-of-a-closed-braid": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "thm:maximal-torus-kms-csco-and-sl3-modular": {
+   "matrix": 5
+  },
+  "thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales": {
+   "order": 1
+  },
+  "thm:muon-n5-connector-and-frechet": {
+   "normal-form": 3
+  },
+  "thm:nearest-neighbor-complex-cayley-su3": {
+   "matrix": 20
+  },
+  "thm:nonabelian-koszul-and-generic-strand-pullback": {
+   "chart": 1
+  },
+  "thm:operator-multipole-and-port-completeness": {
+   "basis": 1,
+   "chart": 3,
+   "matrix": 1
+  },
+  "thm:optimal-normal-form-valley": {
+   "normal-form": 4
+  },
+  "thm:organic-gb-confinement-toolbox": {
+   "basis": 2,
+   "order": 1
+  },
+  "thm:photon-twisted-koszul-and-generic-bsm-pullback": {
+   "order": 1
+  },
+  "thm:post-landing-sm-class-discharges": {
+   "chart": 1,
+   "normal-form": 3
+  },
+  "thm:pre-transcription-functor-boundary-spine": {
+   "chart": 1
+  },
+  "thm:qem-cartan-line-projection": {
+   "matrix": 1
+  },
+  "thm:qou-operator-exhaustion-vs-physics-sm": {
+   "matrix": 2
+  },
+  "thm:quantum-gap-collapse": {
+   "chart": 1
+  },
+  "thm:quantum-quotient-fusion": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "thm:reeb-hodge-continuum-maxwell-limit": {
+   "matrix": 1
+  },
+  "thm:rigid-dualizing-oq-su2": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "thm:shaped-tetrahedra-qsc-and-nonabelian-stokes": {
+   "chart": 2
+  },
+  "thm:spacetime-aw3-unimodular-td-pachner": {
+   "chart": 1,
+   "matrix": 4
+  },
+  "thm:spectral-duality-and-cleared-clark-saddles": {
+   "chart": 5
+  },
+  "thm:state-integral-residue-holomorphic-blocks": {
+   "matrix": 2
+  },
+  "thm:strands-are-planar": {
+   "basis": 1
+  },
+  "thm:su2-emergence": {
+   "basis": 1,
+   "chart": 3,
+   "matrix": 10
+  },
+  "thm:suslin-bloch-group": {
+   "matrix": 1
+  },
+  "thm:tetrahedron-plaquette-hinge-spectral-bridge": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "thm:toric-diophantine-stoichiometry": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "thm:torus-knot-kashaev-invariants": {
+   "matrix": 1
+  },
+  "thm:triton-axial-mec-and-zerofit-h2o-lvap": {
+   "matrix": 2
+  },
+  "thm:two-component-seifert-orbital-and-spin-stats": {
+   "matrix": 4
+  },
+  "thm:type-b-muon-equipartition-discharge": {
+   "basis": 1,
+   "matrix": 3,
+   "normal-form": 3
+  },
+  "thm:unified-2548-nuclide-topological-atlas-weld": {
+   "chart": 1
+  },
+  "thm:vacuum-ring-sqrt-q": {
+   "basis": 1
+  },
+  "thm:van-den-bergh-duality-oq-su2": {
+   "chart": 1
+  },
+  "thm:volume-form-root-of-q": {
+   "basis": 1
+  },
+  "thm:volume-form-stationary": {
+   "basis": 1
+  },
+  "thm:wedderburn-mass-formula": {
+   "matrix": 4
+  },
+  "thm:woronowicz-3d-kostant-quillen-bismut-spinor": {
+   "chart": 2
+  },
+  "prf:a2-from-three-strands": {
+   "basis": 2,
+   "chart": 2,
+   "matrix": 7
+  },
+  "prf:active-pair-emission-test": {
+   "matrix": 3
+  },
+  "prf:adiabatic-boundary-observational-uncertainty": {
+   "matrix": 1
+  },
+  "prf:aether-filtration": {
+   "basis": 3,
+   "matrix": 6
+  },
+  "prf:aether-parameter-exists": {
+   "matrix": 1
+  },
+  "prf:aether-parameter-unique": {
+   "chart": 1
+  },
+  "prf:aether-radial-coordinate": {
+   "chart": 11
+  },
+  "prf:alexander-theorem": {
+   "matrix": 5
+  },
+  "prf:algebraic-gns-embedding": {
+   "basis": 2
+  },
+  "prf:alpha-cluster-activation-gate": {
+   "chart": 1
+  },
+  "prf:alpha-cluster-dumbbell-and-halo-geometry": {
+   "chart": 1
+  },
+  "prf:alpha-em-shift-multiplicative-chain": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:alpha-k-derivation-procedure": {
+   "chart": 1,
+   "matrix": 5
+  },
+  "prf:alpha-shift-torus-knot": {
+   "basis": 1
+  },
+  "prf:alternating-word-degree": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:annular-blob-coulomb-and-sylvester-decay": {
+   "matrix": 16
+  },
+  "prf:annulus-index-classification": {
+   "matrix": 2
+  },
+  "prf:aomega-fourone-dt-count": {
+   "matrix": 6
+  },
+  "prf:arnold-sphere-asymptotic-linking": {
+   "chart": 5
+  },
+  "prf:assembly-projector-exists": {
+   "basis": 1
+  },
+  "prf:atom-word-additive-readout": {
+   "basis": 2,
+   "chart": 1
+  },
+  "prf:atomic-lp-stability": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prf:b1-figure-8-row-theorem": {
+   "matrix": 1
+  },
+  "prf:balanced-dualizing-rigid": {
+   "basis": 1
+  },
+  "prf:balanced-writhe-neutral-state-low-strands": {
+   "matrix": 1
+  },
+  "prf:bar-involution-cosymmetry-folding": {
+   "chart": 1
+  },
+  "prf:bar-t-duality-aether": {
+   "chart": 1
+  },
+  "prf:baryon-octet-decomposition": {
+   "basis": 4,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:baryon-product-from-alt": {
+   "chart": 1
+  },
+  "prf:basic-module-crystal-base": {
+   "basis": 2,
+   "chart": 3,
+   "matrix": 1
+  },
+  "prf:beta-decay-transfer-matrix": {
+   "matrix": 4
+  },
+  "prf:binding-period-involution-statistic": {
+   "chart": 2,
+   "matrix": 8
+  },
+  "prf:bipyramid-pachner-stiffening": {
+   "chart": 1
+  },
+  "prf:bond-network-trace-lower-bound": {
+   "matrix": 1
+  },
+  "prf:bond-order-le-three": {
+   "basis": 2
+  },
+  "prf:bond-sum-trace-isospin": {
+   "basis": 2
+  },
+  "prf:bonded-tree-trace": {
+   "normal-form": 1
+  },
+  "prf:borel-rank-theorem": {
+   "chart": 2,
+   "matrix": 16
+  },
+  "prf:borel-regulator-bloch-wigner": {
+   "chart": 2,
+   "matrix": 12
+  },
+  "prf:borromean-complement": {
+   "chart": 3,
+   "matrix": 5
+  },
+  "prf:borromean-decuplet": {
+   "basis": 1,
+   "chart": 1
+  },
+  "prf:borromean-diquark-quadrupole-split": {
+   "basis": 2,
+   "chart": 7,
+   "normal-form": 1
+  },
+  "prf:borromean-h4-categorical-derivation": {
+   "basis": 1,
+   "matrix": 7
+  },
+  "prf:borromean-markov-trace-closed-form": {
+   "basis": 1,
+   "normal-form": 3
+  },
+  "prf:borromean-octahedral-tiling": {
+   "matrix": 2
+  },
+  "prf:borromean-point-reflection-fcc": {
+   "chart": 5
+  },
+  "prf:borromean-pure-braid-uniqueness-and-neutron-orientation": {
+   "matrix": 1
+  },
+  "prf:bounded-width-trace-cost": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "prf:box-braid-irreducibility": {
+   "basis": 4
+  },
+  "prf:braid-closure-quantum-trace": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:braid-stiffness-damping": {
+   "matrix": 1
+  },
+  "prf:braiding-eigenvalue-extraction": {
+   "basis": 3,
+   "chart": 1
+  },
+  "prf:braiding-induced-ordering": {
+   "order": 4
+  },
+  "prf:braiding-naturality-simplicity-and-euler-divided-powers": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "prf:brane-tower-q-laplacian-decay": {
+   "basis": 1,
+   "chart": 2
+  },
+  "prf:bring-canonical-ring-serre-duality": {
+   "basis": 5,
+   "chart": 18,
+   "matrix": 1
+  },
+  "prf:bring-cone-reeb-quaternionic-twist": {
+   "order": 1
+  },
+  "prf:bring-curve-triangulation": {
+   "chart": 4
+  },
+  "prf:bring-discrete-sunset": {
+   "matrix": 3,
+   "order": 1
+  },
+  "prf:bring-enstrophy-gap": {
+   "matrix": 2
+  },
+  "prf:bring-face-laplacian-spectrum": {
+   "matrix": 3
+  },
+  "prf:bring-h1-cup-form": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:bring-h1-mod-two": {
+   "matrix": 1
+  },
+  "prf:bring-h1-theta-model": {
+   "chart": 2,
+   "matrix": 2
+  },
+  "prf:bring-harmonic-types": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:bring-holomorphic-differentials": {
+   "chart": 6,
+   "order": 4
+  },
+  "prf:bring-lattice-ranks": {
+   "matrix": 1
+  },
+  "prf:bring-length-spectrum-traces": {
+   "basis": 1,
+   "chart": 4
+  },
+  "prf:bring-quotient-genus": {
+   "chart": 5
+  },
+  "prf:bring-reflection-parity": {
+   "matrix": 1
+  },
+  "prf:bring-spanning-tree-counts": {
+   "matrix": 19
+  },
+  "prf:bring-spectral-sunset-selection": {
+   "basis": 2
+  },
+  "prf:bring-tritangent-planes": {
+   "chart": 5
+  },
+  "prf:bring-vertex-graph-ramanujan": {
+   "matrix": 2
+  },
+  "prf:brings-smoothness-resolution": {
+   "chart": 5,
+   "matrix": 3
+  },
+  "prf:btest-weinberg-unification-scale-free": {
+   "matrix": 2
+  },
+  "prf:c-equals-bar-iff-all-1dim": {
+   "basis": 2,
+   "matrix": 6
+  },
+  "prf:cabibbo-flavor-breaking-and-exchange-moment": {
+   "basis": 2,
+   "chart": 4
+  },
+  "prf:calibration-cohomology-alignment-sketch": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:calibration-lengths": {
+   "chart": 1
+  },
+  "prf:canonical-closure-nucleon-chain": {
+   "chart": 1
+  },
+  "prf:canonical-closure-torus-chain": {
+   "matrix": 1
+  },
+  "prf:cartier-divided-power-bialgebra": {
+   "basis": 1
+  },
+  "prf:casimir-quadratic-one-more-strand": {
+   "basis": 1
+  },
+  "prf:categorical-action-exists": {
+   "basis": 4,
+   "matrix": 1
+  },
+  "prf:categorical-coordinate-ring": {
+   "chart": 5
+  },
+  "prf:categorical-instanton-exists": {
+   "basis": 1
+  },
+  "prf:categorical-linking-operation": {
+   "basis": 2
+  },
+  "prf:categorical-mass-markov": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:categorical-neutron-exists": {
+   "basis": 2,
+   "chart": 4,
+   "matrix": 3,
+   "normal-form": 3
+  },
+  "prf:categorical-neutron-unique": {
+   "basis": 1,
+   "chart": 1,
+   "normal-form": 8
+  },
+  "prf:categorical-proton-exists": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 3,
+   "normal-form": 4
+  },
+  "prf:categorical-proton-unique": {
+   "basis": 2,
+   "chart": 1,
+   "normal-form": 9
+  },
+  "prf:cauchy-decomposition": {
+   "basis": 2,
+   "matrix": 4
+  },
+  "prf:ccg-crossed-module-structure": {
+   "matrix": 1
+  },
+  "prf:cell-depth-truncation": {
+   "matrix": 2
+  },
+  "prf:cellular-depth-filtration": {
+   "basis": 3
+  },
+  "prf:cellular-dirac-bridge": {
+   "matrix": 7
+  },
+  "prf:cemetery-group-emergence": {
+   "basis": 4
+  },
+  "prf:centre-cocentre-descent": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:ch4-lp-dual-binding": {
+   "order": 3
+  },
+  "prf:channel-ranks": {
+   "basis": 8,
+   "chart": 2,
+   "matrix": 1
+  },
+  "prf:chen-signature-divided-powers": {
+   "basis": 1
+  },
+  "prf:chern-simons-exact-constant": {
+   "matrix": 3
+  },
+  "prf:chern-simons-exists": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 4
+  },
+  "prf:chi-sym-alt-closed-form": {
+   "matrix": 1
+  },
+  "prf:chiral-holonomy-charge-symmetry": {
+   "basis": 2
+  },
+  "prf:chiral-quark-b3-slots-and-jarlskog-cp": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 12
+  },
+  "prf:chirality-self-pairing-values": {
+   "basis": 3
+  },
+  "prf:chirality-writhe-ribbon-derivation": {
+   "basis": 1
+  },
+  "prf:ckm-web-port-cap-and-mode-sum": {
+   "matrix": 5
+  },
+  "prf:closed-braid-alexander": {
+   "basis": 2,
+   "matrix": 16
+  },
+  "prf:closed-layer-edge-classes": {
+   "chart": 2
+  },
+  "prf:co-lp-dual-binding": {
+   "matrix": 1,
+   "order": 1
+  },
+  "prf:cocenter-trace-and-outer-derivation-wall": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 3
+  },
+  "prf:coend-ribbon-functional": {
+   "basis": 4,
+   "matrix": 4
+  },
+  "prf:cohomological-embedding": {
+   "matrix": 3
+  },
+  "prf:color-elliptic": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prf:color-pair-s5-factorization": {
+   "chart": 4
+  },
+  "prf:color-su3-from-g2": {
+   "matrix": 1
+  },
+  "prf:colour-factor-nucleon-blind": {
+   "matrix": 2
+  },
+  "prf:colour-ladder-massive-kenyon-chain": {
+   "matrix": 1
+  },
+  "prf:colour-singlet-flavour-generator": {
+   "matrix": 1
+  },
+  "prf:colour-singlet-invariants": {
+   "chart": 13
+  },
+  "prf:comodule-universe": {
+   "basis": 2,
+   "matrix": 4
+  },
+  "prf:complex-skew-cayley-full-ckm-jarlskog": {
+   "matrix": 10
+  },
+  "prf:complex-volume-finite-volume": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:complex-volume-rogers": {
+   "basis": 2,
+   "chart": 2,
+   "matrix": 2
+  },
+  "prf:complexified-cartan-modular-double-hitchin": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:complexified-octonion-ladder-operators": {
+   "basis": 2,
+   "chart": 1
+  },
+  "prf:confined-knot-binding": {
+   "matrix": 1
+  },
+  "prf:confinement-categorical": {
+   "matrix": 3
+  },
+  "prf:confinement-level-all-braids": {
+   "matrix": 1
+  },
+  "prf:confinement-lp": {
+   "basis": 2,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "prf:confinement-phase-boundaries-semialgebraic": {
+   "basis": 3,
+   "matrix": 2
+  },
+  "prf:confinement-sdp": {
+   "basis": 3,
+   "matrix": 4
+  },
+  "prf:confinement-topological": {
+   "matrix": 6
+  },
+  "prf:confinement-universality": {
+   "normal-form": 1
+  },
+  "prf:content-genfun-palindromic": {
+   "chart": 1
+  },
+  "prf:content-keyed-interface-refuted": {
+   "order": 1
+  },
+  "prf:content-scaling-correspondence": {
+   "basis": 2,
+   "matrix": 6
+  },
+  "prf:corrected-markov-trace": {
+   "basis": 1
+  },
+  "prf:cosimplicial-crossed-groupoid": {
+   "chart": 3
+  },
+  "prf:cottingham-charge-sq-and-jucys-murphy-hyperfine": {
+   "basis": 1,
+   "chart": 1
+  },
+  "prf:covariant-laplacian-multiplicity": {
+   "matrix": 1
+  },
+  "prf:coxeter-geometric-representation": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prf:coxeter-parabolic-transversal": {
+   "basis": 1
+  },
+  "prf:coxeter-strong-exchange": {
+   "chart": 1
+  },
+  "prf:cpt-d6-d7-d8-closure": {
+   "normal-form": 1
+  },
+  "prf:crossing-application-chains": {
+   "order": 1
+  },
+  "prf:crossing-from-loop-value": {
+   "basis": 14,
+   "matrix": 4
+  },
+  "prf:crystal-photon-collision-invariant": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:crystal-r-matrix-sub-lemma": {
+   "matrix": 1
+  },
+  "prf:crystal-reduction-readings": {
+   "normal-form": 4
+  },
+  "prf:curvature-rank-no-gb-stratification": {
+   "basis": 1
+  },
+  "prf:cyclotomic-expansion-criterion": {
+   "chart": 1
+  },
+  "prf:degree-one-braid-trivial-volume": {
+   "chart": 1
+  },
+  "prf:delta-max-uniform-bound": {
+   "basis": 2
+  },
+  "prf:demand-stability": {
+   "basis": 1,
+   "normal-form": 3
+  },
+  "prf:demazure-character-formula": {
+   "basis": 1,
+   "chart": 5,
+   "matrix": 7,
+   "order": 1
+  },
+  "prf:demazure-fiber-markov-trace": {
+   "matrix": 2
+  },
+  "prf:denominator-free-commring-formulations": {
+   "basis": 1
+  },
+  "prf:descartes": {
+   "basis": 1,
+   "chart": 3,
+   "matrix": 4
+  },
+  "prf:descartes-braid-structure": {
+   "chart": 2,
+   "matrix": 1
+  },
+  "prf:descartes-hopf-algebras": {
+   "basis": 3,
+   "chart": 1,
+   "matrix": 12
+  },
+  "prf:descartes-knot-eigenbasis": {
+   "basis": 2,
+   "matrix": 10
+  },
+  "prf:descartes-knot-eigenbasis-general-q": {
+   "basis": 4,
+   "matrix": 1
+  },
+  "prf:descartes-rho3-faithful": {
+   "matrix": 2
+  },
+  "prf:descended-integrand-density": {
+   "basis": 1
+  },
+  "prf:descent": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:deuteron-binding-dressing-proton-net": {
+   "basis": 1
+  },
+  "prf:deuteron-fusion-frame": {
+   "matrix": 6
+  },
+  "prf:diagonal-insertion-trace-expansion": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:diagram-fold-fixed-subgroup": {
+   "matrix": 2
+  },
+  "prf:discrete-energy-circulation": {
+   "matrix": 1
+  },
+  "prf:dt-spectrum-bar-eigenspace": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:dual-rigid-bimodule": {
+   "basis": 1
+  },
+  "prf:eigenvalue-product-expansion": {
+   "basis": 1
+  },
+  "prf:einstein-equation-frame-variation": {
+   "matrix": 1
+  },
+  "prf:electrical-braid-relation": {
+   "matrix": 2
+  },
+  "prf:electrical-collision-rewrite-bridge": {
+   "matrix": 1
+  },
+  "prf:electrical-network-constructive-strata": {
+   "matrix": 6
+  },
+  "prf:electroweak-unitarity-triangle-and-weinberg-rg": {
+   "matrix": 1
+  },
+  "prf:em-spectral-completeness": {
+   "basis": 3,
+   "chart": 6
+  },
+  "prf:embedding-independence": {
+   "chart": 3
+  },
+  "prf:emergence-to-quantum-flat": {
+   "matrix": 3
+  },
+  "prf:ew-trace-ladder-order": {
+   "order": 1
+  },
+  "prf:exceptional-algebras-level-k": {
+   "matrix": 1
+  },
+  "prf:exchange-from-trace-action": {
+   "matrix": 1
+  },
+  "prf:exchange-statistics-at-one": {
+   "basis": 1
+  },
+  "prf:explicit-alpha-k-h4": {
+   "basis": 2,
+   "matrix": 3
+  },
+  "prf:explicit-central-idempotent": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:explicit-central-idempotent-cross-checks": {
+   "basis": 3,
+   "matrix": 3
+  },
+  "prf:exterior-square-borromean": {
+   "chart": 1
+  },
+  "prf:facet-stellar-area-split": {
+   "chart": 2
+  },
+  "prf:fai-projector-coadjoint-orbit": {
+   "matrix": 11
+  },
+  "prf:fai-projector-coadjoint-orbit-full": {
+   "basis": 4,
+   "matrix": 3
+  },
+  "prf:fano-symmetries-lift-to-octonions": {
+   "basis": 8,
+   "matrix": 6
+  },
+  "prf:fcc-bragg-reflection": {
+   "chart": 1
+  },
+  "prf:fcc-gamow-teller-selection": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:fcc-missing-bond-quadrupole-stiffness": {
+   "matrix": 7
+  },
+  "prf:fcc-octahedral-holes": {
+   "chart": 1
+  },
+  "prf:fcc-site-sum-ball-limit": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:fcc-tetrahedron-two-proton-sites": {
+   "chart": 2
+  },
+  "prf:feynman-eigenbasis-decomposition": {
+   "basis": 3,
+   "matrix": 2
+  },
+  "prf:feynman-history-vs-spectral-collapse": {
+   "basis": 3,
+   "chart": 1,
+   "matrix": 2
+  },
+  "prf:fiber-adjoint-involution": {
+   "matrix": 3
+  },
+  "prf:fiber-adjoint-orbit-observability": {
+   "matrix": 1
+  },
+  "prf:fibre-functor-atlas": {
+   "chart": 6
+  },
+  "prf:fibre-functor-cube-no-singlet": {
+   "matrix": 1
+  },
+  "prf:fibre-functor-gerbe": {
+   "chart": 2
+  },
+  "prf:fibre-functors-from-forms": {
+   "basis": 1
+  },
+  "prf:figure-eight-borel-all-singularities": {
+   "matrix": 1
+  },
+  "prf:figure-eight-branching-rule": {
+   "basis": 2,
+   "matrix": 5
+  },
+  "prf:figure-eight-chern-simons-zero": {
+   "basis": 1
+  },
+  "prf:figure-eight-complement": {
+   "chart": 1,
+   "matrix": 5
+  },
+  "prf:figure-eight-one-loop-asymptotics": {
+   "matrix": 3
+  },
+  "prf:figure-eight-reeb-rotation": {
+   "basis": 1,
+   "matrix": 15
+  },
+  "prf:figure-eight-stokes-leading": {
+   "matrix": 28
+  },
+  "prf:finite-volume-relative-simplicial-volume": {
+   "matrix": 8
+  },
+  "prf:first-step-causal-glide-and-spiroid-opening": {
+   "matrix": 1
+  },
+  "prf:five-two-complement": {
+   "matrix": 1
+  },
+  "prf:five-two-four-ideal-tetrahedra": {
+   "matrix": 6
+  },
+  "prf:fivetwo-borel-singularities": {
+   "matrix": 3
+  },
+  "prf:fivetwo-cubic-field": {
+   "basis": 5,
+   "matrix": 5
+  },
+  "prf:fivetwo-dt-spectrum-split": {
+   "matrix": 4
+  },
+  "prf:fivetwo-level-seven-ladder": {
+   "matrix": 7
+  },
+  "prf:fivetwo-stokes-connection": {
+   "basis": 2,
+   "matrix": 4
+  },
+  "prf:fivetwo-stokes-unimodular": {
+   "basis": 4,
+   "matrix": 21
+  },
+  "prf:flip-amplitude-and-part": {
+   "matrix": 1
+  },
+  "prf:formal-group-law-comultiplication": {
+   "matrix": 1
+  },
+  "prf:four-row-plancherel-hankel": {
+   "matrix": 6
+  },
+  "prf:four-states-on-every-close-packing": {
+   "chart": 1
+  },
+  "prf:frobenius-codim-universal": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:frobenius-comultiplication-nakayama": {
+   "basis": 4
+  },
+  "prf:frobenius-dual-twisted-bimodule": {
+   "basis": 2
+  },
+  "prf:frobenius-form-variation": {
+   "chart": 1
+  },
+  "prf:frobenius-gram-matrix": {
+   "basis": 9,
+   "matrix": 11,
+   "normal-form": 2
+  },
+  "prf:frobenius-lepton-meson-bridge": {
+   "basis": 5,
+   "matrix": 3
+  },
+  "prf:frobenius-positivity-filter": {
+   "chart": 2
+  },
+  "prf:frobenius-positivity-separation": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prf:frobenius-s-classification": {
+   "matrix": 6
+  },
+  "prf:frobenius-self-duality-forces-lp-dual-extraction": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "prf:full-pole-structure-mass-trace": {
+   "basis": 3
+  },
+  "prf:full-twist-block-support": {
+   "basis": 1
+  },
+  "prf:fundamental-object-simple": {
+   "basis": 1
+  },
+  "prf:fundamental-object-simple-observable-quotient": {
+   "matrix": 1
+  },
+  "prf:fundamental-strand-degree": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:fusion-from-simple-fundamental-object": {
+   "matrix": 4
+  },
+  "prf:fusion-rule-semisimple": {
+   "basis": 2
+  },
+  "prf:gamma-gamma-endpoint-selection": {
+   "basis": 1,
+   "matrix": 9,
+   "normal-form": 1
+  },
+  "prf:gamma-gamma-two-nucleon-tower-vertex": {
+   "basis": 2,
+   "normal-form": 1
+  },
+  "prf:garoufalidis-wheeler-modularity-on-generators": {
+   "matrix": 1
+  },
+  "prf:garsia-procesi-springer": {
+   "basis": 2
+  },
+  "prf:garside-amphichirality-and-strong-cp-vanishing": {
+   "basis": 4,
+   "chart": 2
+  },
+  "prf:gauge-conformal-invariance": {
+   "matrix": 3
+  },
+  "prf:gauge-hecke-braid-three-faithful": {
+   "basis": 1,
+   "matrix": 4,
+   "normal-form": 1
+  },
+  "prf:generation-twist-trace": {
+   "matrix": 2
+  },
+  "prf:generator-volume-decomposition": {
+   "matrix": 1,
+   "normal-form": 2,
+   "order": 1
+  },
+  "prf:generic-qou-completeness": {
+   "basis": 1
+  },
+  "prf:genus-four-large-actions": {
+   "chart": 1
+  },
+  "prf:genus-from-hecke-completeness": {
+   "matrix": 1
+  },
+  "prf:genus-ideal-characterisation": {
+   "basis": 1
+  },
+  "prf:genus-maximal-descent": {
+   "chart": 1
+  },
+  "prf:germ-commutator-q-curvature": {
+   "matrix": 2
+  },
+  "prf:ggm-figure-eight-wronskian-all-indices": {
+   "matrix": 8
+  },
+  "prf:global-gluing": {
+   "chart": 1
+  },
+  "prf:gluing-certification-mechanical-reach": {
+   "matrix": 1
+  },
+  "prf:gluing-criterion": {
+   "basis": 2,
+   "chart": 3,
+   "matrix": 1
+  },
+  "prf:gluon-candidate-trace-order": {
+   "normal-form": 1
+  },
+  "prf:golden-quartet-galois": {
+   "chart": 1
+  },
+  "prf:gqou-multiindex-transfer-and-quantum-pressure-unification": {
+   "matrix": 2
+  },
+  "prf:graded-observational-completeness-and-inner-outer-ca": {
+   "chart": 2
+  },
+  "prf:gram-distance-euclidean": {
+   "matrix": 1
+  },
+  "prf:gram-inverse-active-pairing-under-stationarity": {
+   "matrix": 1
+  },
+  "prf:gram-matrix-h3-symbolic": {
+   "basis": 3,
+   "matrix": 10,
+   "normal-form": 2
+  },
+  "prf:groebner-shirshov-energy": {
+   "basis": 2,
+   "normal-form": 7,
+   "order": 2
+  },
+  "prf:gromov-thurston-volume": {
+   "chart": 2,
+   "matrix": 12
+  },
+  "prf:ground-state-ordering": {
+   "chart": 1,
+   "matrix": 4
+  },
+  "prf:gs-composition-diamond": {
+   "basis": 1,
+   "normal-form": 12
+  },
+  "prf:gs-confinement-character-and-koszul-determinant-unification": {
+   "order": 1
+  },
+  "prf:h2-lp-dual-binding": {
+   "order": 6
+  },
+  "prf:h3-character-sum-of-sigma-power": {
+   "basis": 1
+  },
+  "prf:h3-frobenius-casimir-markov-trace": {
+   "basis": 1,
+   "chart": 4
+  },
+  "prf:h3-markov-wenzl-weights": {
+   "basis": 1,
+   "normal-form": 1
+  },
+  "prf:haar-modular-automorphism-pivotal": {
+   "matrix": 1
+  },
+  "prf:habiro-expansion-atomic": {
+   "basis": 1
+  },
+  "prf:habiro-precision-ladder-equivalence": {
+   "basis": 8
+  },
+  "prf:habiro-residue-sum-equivalence": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:hadron-exists": {
+   "matrix": 1
+  },
+  "prf:hadron-unique": {
+   "normal-form": 5
+  },
+  "prf:hasse-weil-bound": {
+   "matrix": 1
+  },
+  "prf:heavy-quark-pendleton-ross-georgi-jarlskog": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:hecke-1d-irrep-closed-form-character": {
+   "matrix": 2
+  },
+  "prf:hecke-algebra-of-flags": {
+   "basis": 3
+  },
+  "prf:hecke-baer-star-generic": {
+   "matrix": 1
+  },
+  "prf:hecke-branching-trace-decomposition": {
+   "basis": 8,
+   "matrix": 11
+  },
+  "prf:hecke-burau-cusp-elliptic-monodromy": {
+   "matrix": 2
+  },
+  "prf:hecke-crossing-stochastic-tick": {
+   "matrix": 4
+  },
+  "prf:hecke-groebner-shirshov-basis": {
+   "basis": 5,
+   "normal-form": 5
+  },
+  "prf:hecke-level-one-klr": {
+   "chart": 3,
+   "matrix": 5
+  },
+  "prf:hecke-markov-transition": {
+   "matrix": 2
+  },
+  "prf:hecke-mass-trace": {
+   "basis": 1
+  },
+  "prf:hecke-semisimple-criterion": {
+   "basis": 4
+  },
+  "prf:hecke-separable-quantum-integers": {
+   "basis": 7,
+   "matrix": 12
+  },
+  "prf:hecke-simple-modules-restricted": {
+   "basis": 3,
+   "order": 3
+  },
+  "prf:hecke-standard-basis": {
+   "basis": 4
+  },
+  "prf:hecke-weight-trace-charge-symmetric": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prf:helicity-asymptotic-linking": {
+   "matrix": 1
+  },
+  "prf:higgs-frobenius-nakayama": {
+   "matrix": 2
+  },
+  "prf:higgs-plancherel-and-spectral-quartic": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:higman-norm-map": {
+   "basis": 1
+  },
+  "prf:hoefsmit-V21-cos-symmetrization": {
+   "matrix": 5
+  },
+  "prf:hoefsmit-binding-amplitude": {
+   "basis": 1,
+   "matrix": 7
+  },
+  "prf:hoefsmit-ew-cell-content": {
+   "chart": 1
+  },
+  "prf:hoefsmit-seminormal-form": {
+   "basis": 3,
+   "chart": 4,
+   "matrix": 7
+  },
+  "prf:homogeneous-lawvere-eudoxus-surreal-cuts": {
+   "order": 1
+  },
+  "prf:hook-block-of-three-strands": {
+   "basis": 3,
+   "chart": 1,
+   "matrix": 11,
+   "normal-form": 1
+  },
+  "prf:hyperbolic-knot-shape-fields": {
+   "matrix": 2
+  },
+  "prf:hyperelliptic-z5-classification": {
+   "chart": 4,
+   "matrix": 1
+  },
+  "prf:ideal-gluing-presentation": {
+   "chart": 1
+  },
+  "prf:ideal-tetrahedron-volume": {
+   "chart": 2
+  },
+  "prf:ihara-bass-formula": {
+   "basis": 1,
+   "matrix": 17
+  },
+  "prf:ihara-euler-product": {
+   "matrix": 3
+  },
+  "prf:ihara-newton-identities": {
+   "chart": 1,
+   "matrix": 16
+  },
+  "prf:inductive-gb-reduction": {
+   "basis": 9,
+   "normal-form": 7
+  },
+  "prf:inner-gamma-w-radiative-box-beta-shift": {
+   "matrix": 1
+  },
+  "prf:interface-band-between-isospin-weights": {
+   "order": 1
+  },
+  "prf:interface-knot-markov-z": {
+   "basis": 1
+  },
+  "prf:isospin-singlet-binds-more": {
+   "order": 1
+  },
+  "prf:isotope-word-equivalence": {
+   "normal-form": 2
+  },
+  "prf:jet-filtered-knot-factor": {
+   "matrix": 1
+  },
+  "prf:jet-no-bialgebra-primitive": {
+   "chart": 1
+  },
+  "prf:jet-prolongation": {
+   "chart": 2
+  },
+  "prf:jet-prolongation-C": {
+   "matrix": 1
+  },
+  "prf:jimbo-braiding-commutes-with-coproducts": {
+   "basis": 2
+  },
+  "prf:joint-galois-braid-cells": {
+   "matrix": 8
+  },
+  "prf:joint-galois-braid-figure-8-verified": {
+   "matrix": 3
+  },
+  "prf:jones-markov-trace": {
+   "basis": 9,
+   "matrix": 5,
+   "normal-form": 4
+  },
+  "prf:jones-markov-weights-unique": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prf:jucys-murphy-central-elements-qou": {
+   "basis": 4
+  },
+  "prf:jucys-murphy-four-row-wigner-cusp": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prf:jucys-murphy-sum-is-casimir": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prf:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb": {
+   "chart": 1
+  },
+  "prf:kauffman-crossing": {
+   "basis": 3,
+   "matrix": 3
+  },
+  "prf:kauffman-fusion": {
+   "basis": 7,
+   "matrix": 3
+  },
+  "prf:kenyon-angle-divided-powers": {
+   "matrix": 1
+  },
+  "prf:kesten-amenability": {
+   "basis": 3,
+   "matrix": 6
+  },
+  "prf:kirchhoff-tellegen-ckm-light-binding": {
+   "matrix": 12
+  },
+  "prf:kirillov-ostrik-ade-bring": {
+   "matrix": 1
+  },
+  "prf:knot-cyclotomic-expansion": {
+   "basis": 2,
+   "matrix": 2
+  },
+  "prf:knot-eigenbasis-complete": {
+   "basis": 5,
+   "chart": 6,
+   "matrix": 7
+  },
+  "prf:knot-eigenbasis-spanning": {
+   "basis": 2,
+   "chart": 1
+  },
+  "prf:knot-factor-spectral-form": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:knot-holonomy-self-dual-routes": {
+   "basis": 7,
+   "chart": 1,
+   "matrix": 5
+  },
+  "prf:knot-indexed-convolution-grid-hoefsmit": {
+   "basis": 3,
+   "matrix": 2
+  },
+  "prf:knot-operator-lp-selection": {
+   "basis": 2,
+   "matrix": 6,
+   "normal-form": 1
+  },
+  "prf:knot-operator-selection": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 5,
+   "normal-form": 1
+  },
+  "prf:knot-operator-transition": {
+   "basis": 2,
+   "normal-form": 1
+  },
+  "prf:kron-reduction": {
+   "matrix": 1
+  },
+  "prf:l6a4-angle-structure-symmetric-point": {
+   "chart": 2
+  },
+  "prf:lagrange-resolvent-transform": {
+   "chart": 2,
+   "order": 1
+  },
+  "prf:lambda-sigma-diquark-commutant-and-borromean-ratio": {
+   "matrix": 1
+  },
+  "prf:lattice-green-function-decay": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prf:letters-of-degree-three": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "prf:level-3a-two-row-isobaric-parabola": {
+   "chart": 1
+  },
+  "prf:level-sufficiency": {
+   "normal-form": 4
+  },
+  "prf:li11-depth-reduction": {
+   "basis": 1
+  },
+  "prf:lie-series-and-shuffles": {
+   "order": 1
+  },
+  "prf:light-nuclei-v3-bond-deficit": {
+   "basis": 3
+  },
+  "prf:little-q-legendre-norm-recurrence": {
+   "basis": 1
+  },
+  "prf:lowering-inverse-opposite-weights": {
+   "basis": 1
+  },
+  "prf:lowering-operator-pivotal-weight": {
+   "matrix": 1
+  },
+  "prf:lp-dual-stability": {
+   "matrix": 2
+  },
+  "prf:lp-duality-hypothesis-iff-bounded": {
+   "chart": 2
+  },
+  "prf:lp-duality-ordered-ring": {
+   "chart": 3,
+   "matrix": 2
+  },
+  "prf:lr-coefficient-hecke": {
+   "matrix": 9
+  },
+  "prf:lr-tensor-character-bridge": {
+   "basis": 2,
+   "matrix": 8
+  },
+  "prf:lusztig-canonical-basis-q-eq-1": {
+   "basis": 5,
+   "matrix": 1
+  },
+  "prf:m004-angle-structure-symmetric-optimum": {
+   "chart": 7
+  },
+  "prf:maps-between-strands-basis": {
+   "basis": 18,
+   "chart": 2,
+   "matrix": 14
+  },
+  "prf:markov-gram-star-positive": {
+   "matrix": 3
+  },
+  "prf:markov-loop-product-inverse-square": {
+   "chart": 3
+  },
+  "prf:markov-property-forces-strand-weight": {
+   "matrix": 1
+  },
+  "prf:markov-quotient-frobenius-self-duality": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:markov-theorem": {
+   "chart": 1
+  },
+  "prf:markov-trace-axiomatic-closed-form": {
+   "basis": 7,
+   "matrix": 1
+  },
+  "prf:markov-trace-frobenius-selection": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:markov-trace-gram-determinant": {
+   "basis": 2,
+   "chart": 1,
+   "matrix": 6
+  },
+  "prf:markov-trace-hecke-functional": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:markov-trace-ratio-exact": {
+   "matrix": 1
+  },
+  "prf:markov-trace-recursive-reducer": {
+   "basis": 2
+  },
+  "prf:markov-trace-ring-level": {
+   "basis": 2,
+   "matrix": 4
+  },
+  "prf:markov-trace-weak-counit": {
+   "matrix": 4
+  },
+  "prf:masbaum-twist-coefficients": {
+   "basis": 2
+  },
+  "prf:mass-ansatz-content-dichotomy": {
+   "matrix": 1
+  },
+  "prf:mass-categorical-descent": {
+   "matrix": 1
+  },
+  "prf:mass-element-nf": {
+   "basis": 8,
+   "normal-form": 3
+  },
+  "prf:mass-identity-kz-every-coupling": {
+   "matrix": 2
+  },
+  "prf:mass-identity-unique": {
+   "basis": 3
+  },
+  "prf:mass-of-a-closed-braid": {
+   "basis": 4,
+   "matrix": 2
+  },
+  "prf:matrix-block-higman-norm": {
+   "matrix": 1
+  },
+  "prf:maximal-torus-kms-csco-and-sl3-modular": {
+   "matrix": 5
+  },
+  "prf:meridian-holonomy-boost": {
+   "chart": 2
+  },
+  "prf:meson-octet-decomposition": {
+   "basis": 4,
+   "chart": 8,
+   "matrix": 1
+  },
+  "prf:mi-sw-abelianisation-cartan": {
+   "matrix": 12
+  },
+  "prf:mirror-self-pairing": {
+   "matrix": 2
+  },
+  "prf:mixed-cable-recoupling-defect": {
+   "basis": 4,
+   "matrix": 1
+  },
+  "prf:mixing-phase-three-generations": {
+   "matrix": 4
+  },
+  "prf:modular-branching-rule": {
+   "basis": 4,
+   "order": 2
+  },
+  "prf:molecular-bond-binding-from-trefoil-insertion": {
+   "matrix": 1
+  },
+  "prf:mtower-nucleon-colour-recurrence-and-jtp": {
+   "basis": 1,
+   "matrix": 1,
+   "normal-form": 3
+  },
+  "prf:murphy-basis": {
+   "basis": 1,
+   "matrix": 2,
+   "order": 2
+  },
+  "prf:murphy-octet-middle-orders": {
+   "matrix": 1
+  },
+  "prf:murphy-octet-q-deformed-gmo": {
+   "matrix": 1
+  },
+  "prf:nearest-neighbor-complex-cayley-su3": {
+   "matrix": 16
+  },
+  "prf:neutron-proton-isospin-two-row-em-bridge": {
+   "basis": 2,
+   "chart": 3,
+   "normal-form": 3
+  },
+  "prf:neutron-qvalue-symbolic": {
+   "basis": 1,
+   "chart": 1,
+   "normal-form": 1
+  },
+  "prf:nilpotent-jordan-form-over-a-ring": {
+   "basis": 1
+  },
+  "prf:nine-strand-conditional-discharge": {
+   "matrix": 14
+  },
+  "prf:no-positive-basis-for-bond-letter": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prf:non-self-intersection": {
+   "matrix": 1
+  },
+  "prf:nonabelian-koszul-and-generic-strand-pullback": {
+   "order": 1
+  },
+  "prf:noncommutative-jet": {
+   "chart": 1
+  },
+  "prf:nonet-annular-singlet-and-borromean-discharge": {
+   "basis": 1
+  },
+  "prf:nuclear-chamber-graver-enumeration": {
+   "basis": 15,
+   "chart": 7
+  },
+  "prf:nuclear-chamber-groebner-basis": {
+   "basis": 3,
+   "normal-form": 3
+  },
+  "prf:nuclear-groebner-reduction": {
+   "basis": 3,
+   "normal-form": 5,
+   "order": 3
+  },
+  "prf:nuclear-spin-parity": {
+   "matrix": 1
+  },
+  "prf:nucleon-block-spectral-coordinates": {
+   "basis": 2,
+   "chart": 2,
+   "matrix": 9
+  },
+  "prf:nucleon-ordering-factorization": {
+   "matrix": 8,
+   "order": 6
+  },
+  "prf:nucleon-q-tensor-element": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:nucleon-word-sector-trace": {
+   "matrix": 4
+  },
+  "prf:objects-with-duals": {
+   "basis": 4,
+   "matrix": 1
+  },
+  "prf:observable-mtc-modular": {
+   "matrix": 3
+  },
+  "prf:octahedral-quartic-pencil": {
+   "chart": 6,
+   "matrix": 2
+  },
+  "prf:odd-dirac-square-laplacian": {
+   "matrix": 1
+  },
+  "prf:odd-torus-character-bend-strip": {
+   "order": 1
+  },
+  "prf:ohm-local-yang-baxter": {
+   "matrix": 1
+  },
+  "prf:one-loop-prefactor-provenance": {
+   "matrix": 1
+  },
+  "prf:one-variable-alexander-torus-links": {
+   "matrix": 5
+  },
+  "prf:operator-selection-lp": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:optimal-normal-form-valley": {
+   "normal-form": 1
+  },
+  "prf:oq-su2-coend": {
+   "matrix": 8
+  },
+  "prf:oq-su2-cosemisimple-averaging": {
+   "chart": 2,
+   "matrix": 2
+  },
+  "prf:oq-su2-haar-bi-invariance": {
+   "basis": 2
+  },
+  "prf:oq-su2-haar-functional": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "prf:oq-su2-haar-positive": {
+   "matrix": 1
+  },
+  "prf:oq-su2-hopf-bijective-antipode": {
+   "matrix": 3
+  },
+  "prf:oq-su2-little-q-jacobi-basis": {
+   "matrix": 1
+  },
+  "prf:oq-su2-pbw-basis": {
+   "basis": 6,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:oq-su2-points-jump-at-one": {
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:oq-su2-q-laplacian-eigenbasis": {
+   "basis": 4,
+   "matrix": 3
+  },
+  "prf:oq-su2-star-bialgebra": {
+   "matrix": 1
+  },
+  "prf:oq-su2-twisted-derivation-relations": {
+   "matrix": 1
+  },
+  "prf:oq-su2-universal-frame": {
+   "basis": 1
+  },
+  "prf:ordering-jet-compatibility": {
+   "basis": 1,
+   "order": 6
+  },
+  "prf:organic-gb-confinement-toolbox": {
+   "basis": 1,
+   "chart": 2,
+   "normal-form": 1
+  },
+  "prf:p-from-braid-mirror": {
+   "normal-form": 1
+  },
+  "prf:p-shell-term-ratio": {
+   "matrix": 2
+  },
+  "prf:pair-skein-mass-formula": {
+   "basis": 1
+  },
+  "prf:palindromic-companion-slope-realizations": {
+   "matrix": 1
+  },
+  "prf:pawlowski-leitner-inner-product": {
+   "basis": 2,
+   "matrix": 4
+  },
+  "prf:per-nucleon-shift-additive-linearity": {
+   "order": 1
+  },
+  "prf:photon-cartan-split": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prf:photon-electron-minimal-pair": {
+   "matrix": 3
+  },
+  "prf:photon-pair-cubic": {
+   "matrix": 3
+  },
+  "prf:photon-polarization": {
+   "matrix": 3
+  },
+  "prf:photon-stopping-depth": {
+   "basis": 1
+  },
+  "prf:photon-vertex-least-action": {
+   "matrix": 15
+  },
+  "prf:piece-a-hook-content-identity": {
+   "chart": 1
+  },
+  "prf:piece-a-specht-character-trace": {
+   "basis": 2
+  },
+  "prf:pieri-photon-shift": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:pion-half-figure-eight": {
+   "basis": 1,
+   "matrix": 12
+  },
+  "prf:planar-bounds-sharp": {
+   "chart": 1
+  },
+  "prf:plancherel-weight-boundedness": {
+   "basis": 1
+  },
+  "prf:podles-spinor-curvature-trace": {
+   "chart": 3,
+   "matrix": 1
+  },
+  "prf:positive-braid-genus": {
+   "matrix": 4,
+   "normal-form": 1
+  },
+  "prf:positive-trace-real-parameter": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prf:positive-word-degree": {
+   "basis": 1
+  },
+  "prf:post-landing-sm-class-discharges": {
+   "chart": 1
+  },
+  "prf:pre-transcription-functor-boundary-spine": {
+   "matrix": 1
+  },
+  "prf:primitive-braid-rep-conductor-seven": {
+   "basis": 3,
+   "chart": 1,
+   "matrix": 6
+  },
+  "prf:principal-bundle-smooth-section": {
+   "chart": 3
+  },
+  "prf:proton-muon-stokes-ahat-and-factor-two": {
+   "chart": 1
+  },
+  "prf:psd-trace-orthogonality": {
+   "basis": 2
+  },
+  "prf:q-beta-cos-resummation": {
+   "matrix": 3
+  },
+  "prf:q-beta-eigenphase-hecke-obstruction": {
+   "chart": 3,
+   "normal-form": 1
+  },
+  "prf:q-casimir-centre": {
+   "normal-form": 3
+  },
+  "prf:q-cell-fcc-deficit-closed-form": {
+   "basis": 1,
+   "chart": 1
+  },
+  "prf:q-game-of-life": {
+   "basis": 1,
+   "matrix": 1,
+   "order": 1
+  },
+  "prf:q-gaussian-obstruction-at-q0": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prf:q-gaussian-solves-q-heat": {
+   "chart": 2
+  },
+  "prf:q-heat-kernel-peter-weyl": {
+   "basis": 2,
+   "matrix": 2
+  },
+  "prf:q-hecke-seminormal-character-closure": {
+   "matrix": 5
+  },
+  "prf:q-jacobiator": {
+   "chart": 2
+  },
+  "prf:q-laplacian-diagonal-by-degree": {
+   "basis": 1
+  },
+  "prf:q-laplacian-spectral-tower": {
+   "basis": 1
+  },
+  "prf:q-tetrahedron-algebra-leonard-hinge-bridge": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:qbeta-counit-closed-form": {
+   "basis": 4,
+   "chart": 6,
+   "normal-form": 5
+  },
+  "prf:qbeta-delta-tau-surrogate-taylor-coefficients": {
+   "order": 1
+  },
+  "prf:qbeta-z-recursion-to-ck-recursion-bridge": {
+   "basis": 2
+  },
+  "prf:qem-cartan-line-projection": {
+   "basis": 1
+  },
+  "prf:qou-exists-axiom-1": {
+   "basis": 5,
+   "matrix": 3
+  },
+  "prf:qou-exists-axiom-2": {
+   "chart": 2,
+   "matrix": 4
+  },
+  "prf:qou-exists-axiom-4": {
+   "matrix": 10
+  },
+  "prf:qou-full-tower-uv-and-curved-incompleteness-of-sm27": {
+   "matrix": 2
+  },
+  "prf:qou-is-ccc": {
+   "chart": 1
+  },
+  "prf:qou-operator-exhaustion-vs-physics-sm": {
+   "matrix": 1
+  },
+  "prf:qtetrahedron-hinge-fold-stokes": {
+   "matrix": 3
+  },
+  "prf:quantum-gap-collapse": {
+   "matrix": 2
+  },
+  "prf:quantum-gauge-group-maximal-torus": {
+   "matrix": 2
+  },
+  "prf:quantum-peter-weyl-casimir": {
+   "basis": 5,
+   "chart": 2
+  },
+  "prf:quantum-peter-weyl-sketch": {
+   "basis": 5,
+   "chart": 1,
+   "matrix": 5
+  },
+  "prf:quantum-plane-invariant-form": {
+   "basis": 2
+  },
+  "prf:quantum-quotient-fusion": {
+   "matrix": 5
+  },
+  "prf:quantum-schur-weyl-duality": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "prf:quantum-skew-howe-duality": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 3
+  },
+  "prf:quantum-volume-form": {
+   "basis": 2,
+   "matrix": 7
+  },
+  "prf:quantum-weyl-colour-swap": {
+   "basis": 1,
+   "chart": 9
+  },
+  "prf:quantum-weyl-colour-swap-is-lusztig": {
+   "basis": 3,
+   "chart": 2,
+   "matrix": 3
+  },
+  "prf:quartet-singlet-closure": {
+   "chart": 1
+  },
+  "prf:r-matrix-braiding-structure": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:radial-star-self-consistent-qalpha-and-prolate-wkb": {
+   "chart": 1
+  },
+  "prf:ramified-disc-fusion": {
+   "basis": 2,
+   "chart": 4,
+   "matrix": 2
+  },
+  "prf:rank3-companion-cayley-hamilton": {
+   "chart": 1,
+   "matrix": 4
+  },
+  "prf:reeb-beltrami-regular-flow": {
+   "matrix": 3
+  },
+  "prf:reeb-hodge-continuum-maxwell-limit": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prf:reeb-pn-magnitude-criticality": {
+   "basis": 2,
+   "matrix": 15
+  },
+  "prf:reeb-turing-completeness-classical": {
+   "basis": 1,
+   "chart": 9
+  },
+  "prf:reeb-u1-chart-swap": {
+   "basis": 5,
+   "chart": 4
+  },
+  "prf:rees-dualizing-complex": {
+   "basis": 5
+  },
+  "prf:rees-rigid-dual": {
+   "basis": 3,
+   "chart": 1
+  },
+  "prf:relational-quantum-pressure-gradient": {
+   "matrix": 3
+  },
+  "prf:removable-curls-force-a-disc": {
+   "basis": 1
+  },
+  "prf:riemann-hurwitz": {
+   "chart": 8
+  },
+  "prf:riemann-surface-euler-characteristic": {
+   "chart": 2
+  },
+  "prf:rigid-dualizing-oq-su2": {
+   "basis": 2,
+   "matrix": 2
+  },
+  "prf:rj-canonical-inner-product": {
+   "basis": 3,
+   "matrix": 6
+  },
+  "prf:s3-symmetric-generation-operators": {
+   "chart": 3,
+   "matrix": 3
+  },
+  "prf:schur-weyl-mass-decomposition": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:sdp-weak-duality": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:self-dual-higgs-real-volume": {
+   "matrix": 1
+  },
+  "prf:self-dual-loop-sign": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:separable-algebras-level-k": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:separate-volume-forms-nucleon-charges": {
+   "basis": 1
+  },
+  "prf:separated-support-count": {
+   "basis": 4
+  },
+  "prf:shadow-price-continuity": {
+   "order": 3
+  },
+  "prf:shape-field-is-invariant-trace-field": {
+   "basis": 4,
+   "chart": 4,
+   "matrix": 3
+  },
+  "prf:shaped-tetrahedra-qsc-and-nonabelian-stokes": {
+   "chart": 2
+  },
+  "prf:shell-closure-normal-form": {
+   "basis": 11,
+   "normal-form": 13,
+   "order": 1
+  },
+  "prf:shell-schur-weyl-self-duality": {
+   "basis": 1
+  },
+  "prf:shell-structure-eigenvalues": {
+   "matrix": 4
+  },
+  "prf:singlet-criterion": {
+   "basis": 2,
+   "matrix": 9
+  },
+  "prf:singlet-sum-over-orderings": {
+   "basis": 4
+  },
+  "prf:six-canonical-knot-operators": {
+   "chart": 1
+  },
+  "prf:skein-polynomial-transfer-matrix": {
+   "matrix": 6
+  },
+  "prf:skew-cayley-ckm-cleared-unitarity": {
+   "matrix": 8
+  },
+  "prf:skew-poisson-integration": {
+   "basis": 7,
+   "chart": 1
+  },
+  "prf:sl-n-color-framing": {
+   "basis": 5
+  },
+  "prf:sl2-period-conserved-quantity": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:sl2-prolongation-recurrence": {
+   "matrix": 6
+  },
+  "prf:sm-bond-from-colour": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:sm-constituents-complete": {
+   "matrix": 1
+  },
+  "prf:sm-isospin-from-colour": {
+   "basis": 2,
+   "matrix": 2
+  },
+  "prf:spacetime-aw3-unimodular-td-pachner": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:spectrahedral-phase-collapse": {
+   "basis": 2,
+   "matrix": 7,
+   "normal-form": 1
+  },
+  "prf:spectral-decomposition-qvalue": {
+   "matrix": 5,
+   "normal-form": 1
+  },
+  "prf:spectral-loop-current-scale-bridge": {
+   "matrix": 1
+  },
+  "prf:spectral-sequence-collapse": {
+   "matrix": 1
+  },
+  "prf:spectral-sequence-h3-explicit": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:spin-isospin-edge-channel-split": {
+   "basis": 4
+  },
+  "prf:spin-labels": {
+   "basis": 2,
+   "matrix": 4
+  },
+  "prf:spin-not-from-so3-frame": {
+   "matrix": 2
+  },
+  "prf:splay-integration-any-ring": {
+   "basis": 2
+  },
+  "prf:springer-from-point-counts": {
+   "basis": 1
+  },
+  "prf:stable-atom-decidable": {
+   "basis": 1,
+   "chart": 3,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "prf:state-integral-residue-holomorphic-blocks": {
+   "matrix": 3
+  },
+  "prf:stern-brocot-lawvere-cuts": {
+   "matrix": 1
+  },
+  "prf:stochastic-carrier-obstructions": {
+   "matrix": 2
+  },
+  "prf:stokes-area-on-bring": {
+   "matrix": 1
+  },
+  "prf:straight-contacts-force-fcc": {
+   "chart": 5
+  },
+  "prf:strand-pair-submodules": {
+   "basis": 2
+  },
+  "prf:strands-are-planar": {
+   "basis": 3,
+   "chart": 3,
+   "matrix": 1
+  },
+  "prf:su2-bundle-sphere-trivial": {
+   "chart": 1,
+   "matrix": 2
+  },
+  "prf:su2-emergence": {
+   "matrix": 5
+  },
+  "prf:su2-emergence-dagger-unitarity": {
+   "basis": 4,
+   "matrix": 7
+  },
+  "prf:su2-emergence-volume-determinant": {
+   "basis": 1,
+   "matrix": 9
+  },
+  "prf:suq2-kirchhoff-gyrator-right-hand-rule": {
+   "chart": 1,
+   "matrix": 3
+  },
+  "prf:suslin-bloch-group": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:sw-classical-jet-exactness": {
+   "chart": 2
+  },
+  "prf:sw-period-residue-sum": {
+   "chart": 1
+  },
+  "prf:sweedler-frobenius-nakayama": {
+   "basis": 1
+  },
+  "prf:symbolic-character-table": {
+   "basis": 2
+  },
+  "prf:symbolic-character-table-pairs": {
+   "basis": 1,
+   "matrix": 2
+  },
+  "prf:symplectic-equals-special-linear-rank-two": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prf:t-beta-markov-frobenius-collapse-convention-d": {
+   "matrix": 1
+  },
+  "prf:t-from-trace-cyclicity": {
+   "normal-form": 2
+  },
+  "prf:tangent-tower-evaluation": {
+   "chart": 1
+  },
+  "prf:tannaka-krein-equivalence": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "prf:tannaka-krein-reconstruction": {
+   "matrix": 12
+  },
+  "prf:tau-assignment-tower-square": {
+   "basis": 2,
+   "chart": 11,
+   "matrix": 1,
+   "normal-form": 2
+  },
+  "prf:tau-leptonic-universality": {
+   "matrix": 4
+  },
+  "prf:temperley-lieb-comodule-maps": {
+   "matrix": 2
+  },
+  "prf:temperley-lieb-sum-open-xxz-chain": {
+   "basis": 1
+  },
+  "prf:terminal-resolution": {
+   "matrix": 6
+  },
+  "prf:tetrahedral-drift-sweedler-mean-and-euler-operator": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:tetrahedral-hbond-directions": {
+   "chart": 5
+  },
+  "prf:tetrahedral-simplicial-network-saturation": {
+   "chart": 1
+  },
+  "prf:tetrahedron-edge-q-weyl-bridge": {
+   "matrix": 1
+  },
+  "prf:tetrahedron-plaquette-hinge-spectral-bridge": {
+   "matrix": 1
+  },
+  "prf:thermal-reflection-positivity-haar": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 2
+  },
+  "prf:three-parameters-wedderburn": {
+   "matrix": 3
+  },
+  "prf:three-strand-color-winding-rigidity": {
+   "matrix": 5
+  },
+  "prf:thurston-volume-additivity": {
+   "chart": 1
+  },
+  "prf:tilting-modules-tensor-powers": {
+   "basis": 1,
+   "chart": 11
+  },
+  "prf:tl-braiding-quadratic": {
+   "basis": 1,
+   "chart": 1,
+   "matrix": 1
+  },
+  "prf:tm-gs-normal-form": {
+   "matrix": 1,
+   "normal-form": 3
+  },
+  "prf:tm1-mixing-laws": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:toffoli-lp-stability": {
+   "basis": 1,
+   "chart": 3,
+   "matrix": 9,
+   "normal-form": 3,
+   "order": 4
+  },
+  "prf:toffoli-transfer-matrix": {
+   "matrix": 1
+  },
+  "prf:topological-mass-dilogarithm-sketch": {
+   "chart": 3
+  },
+  "prf:topological-mass-formula-algebraic": {
+   "basis": 1
+  },
+  "prf:topological-mass-splitting": {
+   "basis": 3
+  },
+  "prf:toric-diophantine-stoichiometry": {
+   "basis": 2,
+   "chart": 4,
+   "matrix": 6
+  },
+  "prf:torus-knot-coloured-jones": {
+   "basis": 1
+  },
+  "prf:torus-knot-seifert-alexander": {
+   "matrix": 5
+  },
+  "prf:torus-links-not-hyperbolic": {
+   "chart": 1,
+   "normal-form": 1
+  },
+  "prf:trace-fixing-symmetric-group-action": {
+   "basis": 5
+  },
+  "prf:trace-normal-form": {
+   "normal-form": 4
+  },
+  "prf:transcription-fibre-rank-two": {
+   "basis": 9,
+   "chart": 2,
+   "matrix": 8
+  },
+  "prf:transcription-naturality-tannakian-comparison": {
+   "basis": 1,
+   "matrix": 7
+  },
+  "prf:transfer-commutes-q-laplacian": {
+   "matrix": 3
+  },
+  "prf:transfer-matrix-identities": {
+   "matrix": 3
+  },
+  "prf:transseries-instanton-beyond-all-orders": {
+   "basis": 1,
+   "chart": 1,
+   "order": 3
+  },
+  "prf:transseries-sign-rule": {
+   "order": 1
+  },
+  "prf:triad-coupling-spectral-sign-law": {
+   "matrix": 2
+  },
+  "prf:triangle-surface-one-dimensional-representations": {
+   "chart": 1
+  },
+  "prf:triton-axial-mec-and-zerofit-h2o-lvap": {
+   "basis": 1,
+   "matrix": 1
+  },
+  "prf:truncated-category-every-root": {
+   "basis": 2,
+   "chart": 1
+  },
+  "prf:twisted-centre-symmetric-traces": {
+   "basis": 1
+  },
+  "prf:twisted-cocycle-lift": {
+   "chart": 1
+  },
+  "prf:twisted-dolbeault-square": {
+   "matrix": 4
+  },
+  "prf:twisted-induction-coinduction": {
+   "basis": 4
+  },
+  "prf:two-block-full-twist-mirror": {
+   "basis": 1
+  },
+  "prf:two-bridge-one-loop-torsion": {
+   "basis": 1,
+   "chart": 2,
+   "matrix": 15,
+   "normal-form": 1
+  },
+  "prf:two-component-seifert-orbital-and-spin-stats": {
+   "matrix": 3
+  },
+  "prf:two-fibre-functors": {
+   "basis": 3,
+   "matrix": 1
+  },
+  "prf:two-port-transfer-channel-calculus": {
+   "matrix": 1
+  },
+  "prf:type-b-fold-not-parity": {
+   "basis": 1,
+   "chart": 2,
+   "normal-form": 1
+  },
+  "prf:type-b-higgs-pole-split": {
+   "basis": 5,
+   "chart": 2,
+   "matrix": 2
+  },
+  "prf:type-b-muon-equipartition-discharge": {
+   "basis": 1,
+   "matrix": 1,
+   "normal-form": 1
+  },
+  "prf:u1-equivariant-reduction": {
+   "chart": 2
+  },
+  "prf:unified-curvature-rank-mass-formula": {
+   "basis": 1
+  },
+  "prf:unipotent-stokes-commutant-dichotomy": {
+   "matrix": 4
+  },
+  "prf:unit-modulus-eigenvalue": {
+   "matrix": 1
+  },
+  "prf:unit-tangent-euler-number": {
+   "chart": 4
+  },
+  "prf:universal-braid-branching": {
+   "basis": 1,
+   "matrix": 3
+  },
+  "prf:universe-with-given-loop-value": {
+   "basis": 6,
+   "matrix": 4
+  },
+  "prf:uq-sl2-noetherian": {
+   "basis": 1,
+   "order": 1
+  },
+  "prf:uqsl3-colour-ribbon-twist": {
+   "basis": 6,
+   "matrix": 3
+  },
+  "prf:uqsu4-casimir-from-full-twist": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:vacuum-loop-extension": {
+   "basis": 2,
+   "chart": 2,
+   "order": 1
+  },
+  "prf:van-den-bergh-duality-oq-su2": {
+   "chart": 1
+  },
+  "prf:van-der-put-reversat-irreducible-q-difference-modules": {
+   "basis": 2,
+   "chart": 7
+  },
+  "prf:variational-equations": {
+   "basis": 1
+  },
+  "prf:vertex-operator-kron-tower": {
+   "basis": 1
+  },
+  "prf:vertex-operator-path-action": {
+   "basis": 1
+  },
+  "prf:vertex-operator-tower-graph": {
+   "matrix": 2
+  },
+  "prf:vertex-sum-is-weighted-character-sum": {
+   "basis": 1
+  },
+  "prf:volume-form-degree-bound": {
+   "basis": 4
+  },
+  "prf:volume-form-root-of-q": {
+   "basis": 2,
+   "chart": 1
+  },
+  "prf:vortex-lines-move-with-the-fluid": {
+   "chart": 6
+  },
+  "prf:wave-step-photon-directions": {
+   "basis": 1
+  },
+  "prf:weak-charge-lengths": {
+   "chart": 1
+  },
+  "prf:weak-mixing-bidoublet": {
+   "matrix": 1
+  },
+  "prf:wedderburn-as-noncomm-fourier": {
+   "matrix": 6
+  },
+  "prf:wedderburn-mass-formula": {
+   "basis": 1,
+   "matrix": 13
+  },
+  "prf:wedderburn-trace-identity": {
+   "basis": 1,
+   "matrix": 5
+  },
+  "prf:weight-model": {
+   "basis": 6,
+   "matrix": 1
+  },
+  "prf:weighted-repulsion-global-minimum": {
+   "chart": 2,
+   "matrix": 1
+  },
+  "prf:wenzl-qmn-synergy": {
+   "basis": 1,
+   "matrix": 4
+  },
+  "prf:weyl-module-dimension": {
+   "chart": 2,
+   "matrix": 9
+  },
+  "prf:whitehead-lemmas": {
+   "basis": 3,
+   "chart": 1
+  },
+  "prf:wigner-2-coefficient": {
+   "basis": 1
+  },
+  "prf:wigner-coefficient-from-channel-split": {
+   "basis": 1
+  },
+  "prf:wigner-spin-isospin-singlet": {
+   "basis": 3
+  },
+  "prf:winding-eigenforms": {
+   "basis": 2,
+   "matrix": 1
+  },
+  "prf:winding-form": {
+   "matrix": 1
+  },
+  "prf:winding-lattice-norm-form": {
+   "chart": 2
+  },
+  "prf:woronowicz-3d-kostant-quillen-bismut-spinor": {
+   "matrix": 1
+  },
+  "prf:x5-bring-weight-identification": {
+   "basis": 2,
+   "chart": 2
+  },
+  "prf:y-lambda-closed-form-wenzl-bridge": {
+   "basis": 1,
+   "matrix": 2
+  }
+ }
+}

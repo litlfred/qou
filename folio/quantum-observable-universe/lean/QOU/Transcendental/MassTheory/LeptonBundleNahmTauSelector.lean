@@ -29,8 +29,10 @@ sextic in the cut `[16245948/10⁷, 16245949/10⁷]`, and a root `s` of the quar
 in the upper half-plane iff `s = a/2 + i·√(b(a) − a²/4)`. In particular exactly one root does. -/
 theorem tau_complete_structure :
     ∃ a : ℝ, (16245948 / 10 ^ 7 : ℝ) ≤ a ∧ a ≤ 16245949 / 10 ^ 7 ∧ tauSextic a = 0 ∧
-      ∀ s : ℂ, (tauQuartic s = 0 ∧ 0 < s.im ∧ 0 < (tauA s).im ∧ 0 < (tauB s).im ∧
-        0 < (tauC s).im) ↔ s = ⟨a / 2, Real.sqrt (tauQ1Disc a)⟩ := by
+      ∀ s : ℂ, (tauQuartic s = 0 ∧ 0 < s.im ∧
+        0 < (tauA (Units.mk0 (2 : ℂ) two_ne_zero) s).im ∧
+        0 < (tauB (Units.mk0 (2 : ℂ) two_ne_zero) s).im ∧
+        0 < (tauC (Units.mk0 (2 : ℂ) two_ne_zero) s).im) ↔ s = ⟨a / 2, Real.sqrt (tauQ1Disc a)⟩ := by
   have hle : (16245948 / 10 ^ 7 : ℝ) ≤ 16245949 / 10 ^ 7 := by norm_num
   have hc : ContinuousOn (fun a : ℝ => tauSextic a)
       (Set.Icc (16245948 / 10 ^ 7 : ℝ) (16245949 / 10 ^ 7)) := by

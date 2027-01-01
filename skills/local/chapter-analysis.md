@@ -26,7 +26,7 @@ qou rule, this file wins. Read `content/` in the sci skill as `folio/`.
 | the chapter's `.tex` file | none: the `.ts` + `.md` + `.lean` blocks under `folio/quantum-observable-universe/<chapter>/` are the source, and LaTeX is only rendered from them |
 | `lean/<Paper>/<Chapter>.lean` | `folio/quantum-observable-universe/lean/QOU/` |
 | `lean/<Paper>/Glossary.lean` | `folio/quantum-observable-universe/lean/QOU/Core/Glossary.lean` |
-| `glossary.json`, edited by hand (Chunk 7 and the last checklist item) | `folio/quantum-observable-universe/glossary.json`, which is **built** from the blocks' `defines: [...]`: add the term to the block that introduces it and rebuild with [`glossary-build`](glossary-build.md) |
+| `glossary.json`, edited by hand (Chunk 7 and the last checklist item) | `folio/meqou-foundations/glossary.json`, which is **built** from the blocks' `defines: [...]`: add the term to the block that introduces it and rebuild with [`glossary-build`](glossary-build.md) |
 | `lake build` | the targeted build of [`lean-build-hygiene`](lean-build-hygiene.md) |
 
 ## qou's rules for Chunks 3 to 6

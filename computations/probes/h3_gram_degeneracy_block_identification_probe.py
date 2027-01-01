@@ -182,7 +182,13 @@ def main() -> int:
     out = WitnessBuilder.wrap_legacy(
         "h3-gram-degeneracy-block-identification", payload,
         script_path=__file__, engine="python+sympy(exact over Q(q))",
-    ).save()
+    ).save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic SymPy identification of H_3 Gram degeneracy blocks "
+            "over Q(q); never evaluates numerical q0"
+        ),
+    })
 
     print("=== H_3 Gram: which block degenerates where? ===")
     print(f"  transcription matches Lean closed form: {transcription_ok}")

@@ -4,156 +4,220 @@
 #
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.963Z\n"
 "Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:62
 msgctxt "title"
-msgid "Physical Observations"
-msgstr "物理观测"
+msgid "Aether Deformation Parameter from Lepton Masses"
+msgstr ""
 
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "The Aether Consistency Window"
-msgstr "以太一致性窗口"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Particle Identification Conjectures"
-msgstr "粒子识别猜想"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Double-slit experiment"
-msgstr "双缝实验"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Aether Parameter from Lepton Masses"
-msgstr "由轻子质量确定以太参数"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Mass predictions: methodology and validation"
-msgstr "质量预言：方法与验证"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
-msgstr "有条件假说：Pauli 折叠梯与 FCC 库仑几何"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
-msgstr "有条件假说：电弱不动点与九股 BBN 鞍点"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
-msgstr "有条件假说：端口预算、弱 $\\beta$-泛函与轻子关系"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
-msgstr "有条件假说：核子同位旋劈裂、氘核键与辐射位移"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Mass predictions vs Feynman amplitudes"
-msgstr "质量预言与费曼振幅"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Mass predictions: per-particle derivations"
-msgstr "质量预言：逐粒子推导"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Terminal resolution"
-msgstr "终结消解"
-
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:299
 msgctxt "title"
 msgid "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium"
 msgstr "作为 $\\operatorname{Im}\\mathfrak{V}$ 的 β 衰变：$Q$ 值、半衰期与氚"
 
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Half-life regimes and the $N_V$ tower"
-msgstr "半衰期区间与 $N_V$ 塔"
-
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:332
 msgctxt "title"
 msgid "Beta decay: magic-shell structure and complex-volume consequences"
 msgstr "β 衰变：幻数壳层结构与复体积推论"
 
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Magic numbers and the $k=12$ barrier"
-msgstr "幻数与 $k=12$ 壁垒"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Large-Scale Observations"
-msgstr "大尺度观测"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Nuclear Stability"
-msgstr "核稳定性"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
-msgstr "奇异滴交叉能量与 Hopf 双夸克解禁闭"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Colour-flavour-locked equation of state and neutron-star signatures"
-msgstr "色–味锁定物态方程与中子星特征信号"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Precision Tests"
-msgstr "精度检验"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Proton Radius, Gravity Tests and the $W$-Boson Mass"
-msgstr "质子半径、引力检验与 $W$ 玻色子质量"
-
-#: folio/quantum-observable-universe/observations/observations.ts
-msgctxt "title"
-msgid "Crystal Resonance Experiments"
-msgstr "晶体共振实验"
-
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:499
 msgctxt "title"
 msgid "Breit--Wheeler Pair Creation"
 msgstr "布赖特–惠勒对产生"
 
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:592
+msgctxt "title"
+msgid "Comparisons: Bring's Surface"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:747
+msgctxt "title"
+msgid "Comparisons: Fluid Dynamics of the Brane"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:618
+msgctxt "title"
+msgid "Comparisons: Knots, Particles, and Confinement"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:647
+msgctxt "title"
+msgid "Comparisons: Mass Analysis"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:736
+msgctxt "title"
+msgid "Comparisons: Mechanics of the Aether"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:710
+msgctxt "title"
+msgid "Comparisons: Molecular Construction from Nucleon Braids"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:668
+msgctxt "title"
+msgid "Comparisons: Nuclear Interactions and Binding"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:722
+msgctxt "title"
+msgid "Comparisons: Organic Chemistry from Hopf Chains"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:581
+msgctxt "title"
+msgid "Comparisons: Quantum Networks and Entanglement"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:631
+msgctxt "title"
+msgid "Comparisons: The Eightfold Way and Flavor Structure"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:603
+msgctxt "title"
+msgid "Comparisons: The Mass Endomorphism"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:509
 msgctxt "title"
 msgid "Complexity and Interpretation"
 msgstr "复杂性与诠释"
 
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:168
 msgctxt "title"
-msgid "Markov-trace GNS subfactor and centred Hecke variance"
-msgstr "Markov 迹 GNS 子因子与中心化 Hecke 方差"
+msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
+msgstr "有条件假说：电弱不动点与九股 BBN 鞍点"
 
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:222
+msgctxt "title"
+msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
+msgstr "有条件假说：核子同位旋劈裂、氘核键与辐射位移"
+
+#: folio/meqou-empirics/observations/observations.ts:122
+msgctxt "title"
+msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
+msgstr "有条件假说：Pauli 折叠梯与 FCC 库仑几何"
+
+#: folio/meqou-empirics/observations/observations.ts:191
+msgctxt "title"
+msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
+msgstr "有条件假说：端口预算、弱 $\\beta$-泛函与轻子关系"
+
+#: folio/meqou-empirics/observations/observations.ts:479
+msgctxt "title"
+msgid "Crystal Resonance Experiments"
+msgstr "晶体共振实验"
+
+#: folio/meqou-empirics/observations/observations.ts:46
+msgctxt "title"
+msgid "Double-slit experiment"
+msgstr "双缝实验"
+
+#: folio/meqou-empirics/observations/observations.ts:316
+msgctxt "title"
+msgid "Half-life regimes and the $N_V$ tower"
+msgstr "半衰期区间与 $N_V$ 塔"
+
+#: folio/meqou-empirics/observations/observations.ts:564
+msgctxt "title"
+msgid "Interactive Simulations"
+msgstr "交互式模拟"
+
+#: folio/meqou-empirics/observations/observations.ts:370
+msgctxt "title"
+msgid "Large-Scale Observations"
+msgstr "大尺度观测"
+
+#: folio/meqou-empirics/observations/observations.ts:548
 msgctxt "title"
 msgid "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures"
 msgstr "宏观高斯抹平、膜塔衰减与超越性特征"
 
-#: folio/quantum-observable-universe/observations/observations.ts
+#: folio/meqou-empirics/observations/observations.ts:346
 msgctxt "title"
-msgid "Interactive Simulations"
-msgstr "交互式模拟"
+msgid "Magic numbers and the $k=12$ barrier"
+msgstr "幻数与 $k=12$ 壁垒"
+
+#: folio/meqou-empirics/observations/observations.ts:530
+msgctxt "title"
+msgid "Markov-trace GNS subfactor and centred Hecke variance"
+msgstr "Markov 迹 GNS 子因子与中心化 Hecke 方差"
+
+#: folio/meqou-empirics/observations/observations.ts:247
+msgctxt "title"
+msgid "Mass predictions vs Feynman amplitudes"
+msgstr "质量预言与费曼振幅"
+
+#: folio/meqou-empirics/observations/observations.ts:95
+msgctxt "title"
+msgid "Mass predictions: methodology and validation"
+msgstr "质量预言：方法与验证"
+
+#: folio/meqou-empirics/observations/observations.ts:268
+msgctxt "title"
+msgid "Mass predictions: per-particle derivations"
+msgstr "质量预言：逐粒子推导"
+
+#: folio/meqou-empirics/observations/observations.ts:385
+msgctxt "title"
+msgid "Nuclear Stability"
+msgstr "核稳定性"
+
+#: folio/meqou-empirics/observations/observations.ts:38
+msgctxt "title"
+msgid "Particle Identification Conjectures"
+msgstr "粒子识别猜想"
+
+#: folio/meqou-empirics/observations/observations.ts:4
+msgctxt "title"
+msgid "Physical Observations"
+msgstr "物理观测"
+
+#: folio/meqou-empirics/observations/observations.ts:436
+msgctxt "title"
+msgid "Precision Tests"
+msgstr "精度检验"
+
+#: folio/meqou-empirics/observations/observations.ts:456
+msgctxt "title"
+msgid "Proton Radius, Gravity Tests and the $W$-Boson Mass"
+msgstr "质子半径、引力检验与 $W$ 玻色子质量"
+
+#: folio/meqou-empirics/observations/observations.ts:410
+msgctxt "title"
+msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
+msgstr "奇异滴交叉能量与 Hopf 双夸克解禁闭"
+
+#: folio/meqou-empirics/observations/observations.ts:422
+msgctxt "title"
+msgid "Strangelets in neutron-star mergers"
+msgstr ""
+
+#: folio/meqou-empirics/observations/observations.ts:282
+msgctxt "title"
+msgid "Terminal resolution"
+msgstr "终结消解"
+
+#: folio/meqou-empirics/observations/observations.ts:17
+msgctxt "title"
+msgid "The Aether Consistency Window"
+msgstr "以太一致性窗口"
+
+#~ msgctxt "title"
+#~ msgid "Aether Parameter from Lepton Masses"
+#~ msgstr "由轻子质量确定以太参数"
+
+#~ msgctxt "title"
+#~ msgid "Colour-flavour-locked equation of state and neutron-star signatures"
+#~ msgstr "色–味锁定物态方程与中子星特征信号"
 
 #~ msgctxt "title"
 #~ msgid "Strangelet Stability and Deconfinement"

@@ -123,7 +123,7 @@ def main() -> None:
 
 def _main() -> None:
     w = WitnessBuilder("alpha-k-four-strand-singlet-selection", engine="python")
-    q = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q = mp.mpf(Q0)
     delta = q + 1 / q  # [2]_q, the q-dimension of A
 
     ladder = {n: trivial_multiplicity(n) for n in range(1, 9)}

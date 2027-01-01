@@ -25,6 +25,9 @@ q0Anchor = "proton"). All experimental benchmarks reside strictly inside
 comparison_boundary_experimental with citations.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -60,7 +63,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL = {
     "G_F_PDG2024_GeV_m2": {"value": "1.1663788e-5", "unc": "0.0000006e-5", "ref": "PDG 2024 (Phys. Rev. D 110, 030001)"},
     "tau_mu_PDG2024_us": {"value": "2.1969811", "unc": "0.0000022", "ref": "MuLan / PDG 2024"},
     "MW_exp_exCDF_GeV": {"value": "80.3692", "unc": "0.0133", "ref": "PDG 2024 (ex-CDF II)"},
-    "MZ_exp_LEP_GeV": {"value": "91.1876", "unc": "0.0021", "ref": "LEP / PDG 2024"},
+    "MZ_exp_LEP_GeV": {"value": _NI.str("M_Z_GEV_PDG2024"), "unc": _NI.uncertainty("M_Z_GEV_PDG2024"), "ref": "LEP / PDG 2024"},
     "m_H_PDG2024_GeV": {"value": "125.20", "unc": "0.11", "ref": "ATLAS+CMS / PDG 2024"},
     "Gamma_t_PDG2024_GeV": {"value": "1.42", "unc": "0.17", "ref": "PDG 2024 (1.42 +0.19 -0.15 GeV)"},
     "F0_ATLAS_CMS_Run2": {"value": "0.693", "unc": "0.014", "ref": "ATLAS+CMS Run-2 combination (JHEP 08 (2020) 051)"},

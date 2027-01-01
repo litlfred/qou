@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-mtower-verma-bar-and-framing-selection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mtower-verma-bar-and-framing-selection",
+  "kind": "proposition",
+  "title": "Selection of the Verma weight and of the framing by bar invariance and Markov stabilisation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-mtower-verma-bar-and-framing-selection"
+  ],
+  "tags": [
+    "mass-tower",
+    "verma-module",
+    "bar-involution",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.MTowerF10.RadialTraceLog.mtower_verma_bar_framing_statement",
+  "text": "mtower-verma-bar-and-framing-selection.md",
+  "provenance": "authored"
+}

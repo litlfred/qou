@@ -177,7 +177,7 @@ def main() -> int:
                 + ("H_sparse SUPPORTED." if sparse_supported else
                    "H_sparse common-dominant REFUTED/partial — see verdict.")),
     )
-    print(f"\nWitness: {w.save()}")
+    print(f"\nWitness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'Reads proton-pinned chi-tritium/helium-3 H_9 character witnesses at q0.'})}")
     return 0
 
 

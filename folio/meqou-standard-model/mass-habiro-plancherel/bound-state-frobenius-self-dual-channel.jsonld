@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-bound-state-frobenius-self-dual-channel",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bound-state-frobenius-self-dual-channel",
+  "kind": "remark",
+  "title": "Bound-state Wedderburn channels $(3,1) \\leftrightarrow (2,1,1)$ are Frobenius-self-dual transpose pair",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-delta-q-decoration"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-force-carrier-channels-generic-q",
+  "tags": [
+    "frobenius-self-dual",
+    "transpose-partition",
+    "hopf-antipode",
+    "wedderburn-channel",
+    "parity-symmetry",
+    "h2-molecule",
+    "bound-state"
+  ],
+  "text": "bound-state-frobenius-self-dual-channel.md",
+  "provenance": "authored"
+}

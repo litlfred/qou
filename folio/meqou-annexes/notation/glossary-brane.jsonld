@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-glossary-brane",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-brane",
+  "kind": "remark",
+  "title": "Brane",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-recursive-brane-tower",
+    "papers/meqou-foundations/blocks/def-brane-boundary",
+    "papers/meqou-foundations/blocks/def-reeb-bundle",
+    "papers/meqou-annexes/blocks/rem-glossary-aether"
+  ],
+  "tags": [
+    "glossary",
+    "brane",
+    "terminology"
+  ],
+  "defines": [
+    "brane"
+  ],
+  "text": "glossary-brane.md",
+  "provenance": "authored"
+}

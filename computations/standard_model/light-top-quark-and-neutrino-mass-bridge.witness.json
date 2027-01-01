@@ -1,0 +1,718 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T13:23:49.830958+00:00",
+  "commitSha": "a6e4940d134f2bcdfe8e3cd2a1726a902d95da15",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact polynomial verification across all 13 Stage-T2 Lean identities"
+    },
+    {
+      "name": "m_d_2GeV_unimodular_cup_gst_pull_sigma",
+      "computed": "0.191174021638",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "GJ_norm_qdim3 + SO(10) 45 c_Q=1/sqrt(2) + unimodular-cup tan^2 theta_d -> m_d = 4.7134 MeV (+0.19 sigma PDG)"
+    },
+    {
+      "name": "m_u_and_md_minus_mu_Tier1_Reeb_max_pull_sigma",
+      "computed": "0.525912952873",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Tier-1 Reeb reciprocal ratio 1/(2 q_0) -> m_u = 2.123 MeV (-0.53 sigma) & m_d - m_u = 2.590 MeV (+0.50 sigma)"
+    },
+    {
+      "name": "neutrino_F3_classical4_geometric_seesaw_r_nu_pull_IC24",
+      "computed": "0.184643027149",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Tier-1 exact geometric seesaw r_nu = 16 h_0^4 / (1 + 16 h_0^4) = 0.029657 (-0.18 sigma IC24, +0.12 sigma IC19)"
+    },
+    {
+      "name": "neutrino_F3_markov_q3inv2_r_nu_pull_IC19",
+      "computed": "0.0130512245147",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "Tier-1 F3_markov + m_1/m_2 = 1/[3]_q^2 -> r_nu = 0.029568 (+0.01 sigma IC19, -0.30 sigma IC24)"
+    },
+    {
+      "name": "neutrino_0nubb_no_cancellation_min_meV",
+      "computed": "0.390226391318",
+      "expected": "0.5",
+      "passed": true,
+      "tolerance": "0.2",
+      "source": "All 10 zero-fit NO arm x zero-C_5 PMNS octant pairs satisfy m_bb_min >= 0.39 meV > 0 (no cancellation)"
+    },
+    {
+      "name": "flint_384bit_vs_mpmath_max_abs_discrepancy",
+      "computed": "4.121501083e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent 384-bit python-flint (arb/acb) vs 100-dps mpmath cross-certification across Pillars 1 & 2"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 181,
+  "computation": "light-top-quark-and-neutrino-mass-bridge",
+  "scriptFile": "light_top_quark_and_neutrino_mass_bridge_probe.py",
+  "scriptHash": "3c7651680fb1",
+  "scriptCommitSha": "a6e4940d134f2bcdfe8e3cd2a1726a902d95da15",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 60,
+    "guard_digits": 40,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/light_top_quark_and_neutrino_mass_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/light_top_quark_and_neutrino_mass_bridge_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit certified witness (explicit Tier-1 vs Tier-2 separation) for (1) all-six-quark unified mass ledger (m_u, m_d, m_s, m_c, m_b, m_t) via SO(10) 45 self-dual mixing (c_Q = 1/sqrt(2)) + unimodular-cup GST (m_d = 4.713 MeV, +0.19 sigma; Tier-1 1/(2q_0) m_u = 2.123 MeV -0.53 sigma, m_d - m_u = 2.590 MeV +0.50 sigma; Tier-2 ChPT m_d - m_u = 2.461 MeV -0.79 sigma), Dirac-cavity scalar-axial-tensor sum rule 2 Q_S + 1 = 3 Q_A, & 2L/3L/4L top pole mass; and (2) 3-flavor neutrino splitting ratio r_nu = dm21^2 / dm31^2 (F3_classical4 geometric seesaw r_nu = 16 h_0^4/(1+16 h_0^4) = 0.029657, -0.18 sigma IC24 / +0.12 sigma IC19; F3_markov_q3inv2 0.029568, +0.01 sigma IC19) + 0nu-beta-beta Normal-Ordering no-cancellation bounds on #21764 zero-C_5 PMNS.",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "flint_prec_bits": 384,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "uses_N40": false,
+      "q0_anchor": "proton",
+      "work_dps": 100,
+      "out_dps": 85,
+      "flint_prec_bits": 384,
+      "zero_quadrature": true,
+      "zero_float64": true,
+      "explicit_tier1_vs_tier2_separation": true
+    },
+    "symbolic_stage_t2_audit": {
+      "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/LightTopQuarkAndNeutrinoMassBridge.lean",
+      "locally_compiled_lean_v4_35_0": true,
+      "theorems_verified_exact_zero": 13,
+      "total_symbolic_defects": 0,
+      "defects": {
+        "unimodular_cup_tan_minus_sin_exact": 0,
+        "so10_doublet_mixing_linear_md_minus_mu": 0,
+        "so10_doublet_mixing_charm_lock_scaling": 0,
+        "kaplan_manohar_cleared4_factorization": 0,
+        "light_quark_isospin_splitting_diff": 0,
+        "light_quark_isospin_splitting_sum": 0,
+        "reeb_reciprocal_ratio_splitting": 0,
+        "dirac_cavity_scalar_axial_sum_rule": 0,
+        "dirac_cavity_tensor_axial_sum_rule": 0,
+        "dirac_cavity_scalar_tensor_average": 0,
+        "neutrino_splitting_ratio_exact": 0,
+        "geometric_seesaw_splitting_cancellation": 0,
+        "f3_bracket_geometric_mean_exact": 0
+      }
+    },
+    "pillar1_quarks_md_minus_mu_and_top": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "uses_N40": false,
+      "unimodular_cup_gst_invariants_85dps": {
+        "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+        "a_d_bare": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+        "a_d_unimodular": "0.1095315084868327961363978769187489884953337320618459636409191442147994721403644716167",
+        "tan2_theta_d_unimodular": "0.04916111627049029678863721439772045350528246537155101651302670531471237021275216073274",
+        "sin2_theta_d_unimodular": "0.04685754695641597244022218757868894840489583318657569607756843249774217481045609125527",
+        "tan2_theta_d_bare": "0.04418376669859406388960347932912828536605858537741114118932025639612888127281707926260",
+        "c_Q_SO10_45_self_dual": "0.7071067811865475244008443621048490392848359376884740365883398689953662392310535194252",
+        "qcd_2L_alpha_s_2GeV_nf4": "0.301268778915",
+        "qcd_2L_mc_2GeV_over_mc_mc": "0.867682831396"
+      },
+      "six_quark_families_BD1_k14": {
+        "GJ_norm_qdim3": {
+          "upstream_RG_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+          "mixing_and_GST_tier": "Tier-1 exact closed-form QOU algebra",
+          "before_cQ_mixing": {
+            "m_b_msbar_GeV": "5.87434135703",
+            "m_s_2GeV_MeV": "135.589455884",
+            "m_d_incomplete_2GeV_MeV": "6.05196521059"
+          },
+          "after_SO10_45_cQ_and_unimodular_cup_GST": {
+            "m_b_msbar_GeV_85dps": "4.153786608562441615930607761665221513756390389740342243507189208668358301590985596765",
+            "m_b_rel_err_pct": "-0.698383730279",
+            "m_s_2GeV_MeV_85dps": "95.87622371268147593420807476130863080476148802844202253572694449926011010824842141365",
+            "m_s_rel_err_pct": "2.54141573549",
+            "m_c_msbar_GeV_85dps_21727_invariant": "1.290017260368369118193816000000000000000000000000000000000000000000000000000000000000",
+            "m_c_rel_err_pct": "1.3367840038",
+            "m_c_2GeV_MeV_2L_QCD": "1119.32582903",
+            "m_d_2GeV_tan2_unim_MeV_85dps": "4.713382181514672916469800906379975404114050276415546257466430402471651825214386384347",
+            "m_d_tan2_unim_rel_err_pct": "0.28472726627",
+            "m_d_tan2_unim_pull_sigma": "0.191174021638",
+            "m_d_2GeV_sin2_unim_MeV_85dps": "4.492524654620814777995591308290092108685918402311940650297167923183618890907645079600",
+            "m_d_sin2_unim_pull_sigma": "-2.96393350542",
+            "m_d_2GeV_tan2_bare_MeV_85dps": "4.236172700463330319042600068018620560022105030365083012497585766779366558945105797360"
+          },
+          "first_gen_mu_and_md_minus_mu_arms": [
+            {
+              "arm_id": "Tier1_Reeb_reciprocal_1_over_2q0",
+              "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+              "description": "Pure Tier-1 QOU Reeb reciprocal ratio m_u / m_d = 1 / (2 q_0) = kappa_Reeb applied to m_d(tan^2 unim).",
+              "mu_over_md_85dps": "0.4504591419778707460804114412405469680073708133052770903455590928614115323281165593852",
+              "mu_over_md_pull_sigma": "-0.420372464681",
+              "m_u_2GeV_MeV_85dps": "2.123186093298884191248821737836373243611936662957629435329659284490325359561800173246",
+              "m_u_rel_err_pct": "-1.70434753246",
+              "m_u_pull_sigma": "-0.525912952873",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.590196088215788725220979168543602160502113613457916822136771117981326465652586211101",
+              "m_d_minus_m_u_rel_err_pct": "1.9762239455",
+              "m_d_minus_m_u_pull_sigma": "0.501960882158",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.59019608822",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "0.242055476606",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.841145780396",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.78854219604",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.04609502261",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "0.260950226141"
+            },
+            {
+              "arm_id": "Tier1_quantum_doublet_1_over_q2",
+              "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+              "description": "Pure Tier-1 QOU quantum-doublet reciprocal m_u / m_d = 1 / [2]_{q_0} applied to m_d(tan^2 unim).",
+              "mu_over_md_85dps": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+              "mu_over_md_pull_sigma": "0.415902600088",
+              "m_u_2GeV_MeV_85dps": "2.343920396689918823079836766867449169958113613829930551835606849032328851682772069758",
+              "m_u_rel_err_pct": "8.51483318009",
+              "m_u_pull_sigma": "2.62743423843",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.369461784824754093389964139512526234155936662585615705630823553439322973531614314588",
+              "m_d_minus_m_u_rel_err_pct": "-6.71410295966",
+              "m_d_minus_m_u_pull_sigma": "-1.70538215175",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.36946178482",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "-0.519097293708",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.919505232772",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.00494767228",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.14354713498",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "1.23547134978"
+            },
+            {
+              "arm_id": "Tier1_skein_quartic_h0_4_times_mc_2GeV",
+              "epistemic_tier": "Tier-1 exact closed-form QOU algebra (h_0^4) x Tier-2 imported continuum model (conditional input requiring its own derivation workitem) (2L QCD m_c(m_c)->m_c(2 GeV))",
+              "description": "Pure QOU skein-quartic ratio m_u(2 GeV) = h_0^4 * m_c(2 GeV) (independent of m_d).",
+              "mu_over_md_85dps": "0.4536387414060323594302666251333923345533618532416809300796178040186151635502658509154",
+              "mu_over_md_pull_sigma": "-0.363593903464",
+              "m_u_2GeV_MeV_85dps": "2.138172760587935382911138529282698880793891476482079645166250932251484619356502978790",
+              "m_u_rel_err_pct": "-1.01052034315",
+              "m_u_pull_sigma": "-0.311817705887",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.575209420926737533558662377097276523320158799933466612300179470220167205857883405557",
+              "m_d_minus_m_u_rel_err_pct": "1.38619767428",
+              "m_d_minus_m_u_pull_sigma": "0.352094209267",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.57520942093",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "0.19037731354",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.846040905371",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.73959094629",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.05218286849",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "0.321828684915"
+            },
+            {
+              "arm_id": "Tier2_ChPT_WeinbergDashen_eps_q2",
+              "epistemic_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+              "description": "Chiral Weinberg-Dashen-Kaplan-Manohar with QOU EM dressing eps_EM = [2]_{q_0} (#21565) applied to m_d(tan^2 unim).",
+              "mu_over_md_85dps": "0.4779225927960757093702984800532167043656320754906216508010238848034104100299261175278",
+              "mu_over_md_pull_sigma": "0.0700462999299",
+              "m_u_2GeV_MeV_85dps": "2.252631833028316029954064932507659860447554486350929589623996174405388251418919518534",
+              "m_u_rel_err_pct": "4.28851078835",
+              "m_u_pull_sigma": "1.3233119004",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.460750348486356886515735973872315543666495790064616667842434228066263573795466865813",
+              "m_d_minus_m_u_rel_err_pct": "-3.12006502022",
+              "m_d_minus_m_u_pull_sigma": "-0.792496515136",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.46075034849",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "-0.20430914315",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.885393559465",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.34606440535",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.1011239873",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "0.811239873007"
+            },
+            {
+              "arm_id": "Tier2_ChPT_WeinbergDashen_eps_q3_half",
+              "epistemic_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+              "description": "Chiral Weinberg-Dashen-Kaplan-Manohar with QOU Type-B EM dressing eps_EM = [3]_{q_0}/2 (#21565).",
+              "mu_over_md_85dps": "0.5158431454396626781331687134519222102187484759704033446548746774649947555787684171767",
+              "mu_over_md_pull_sigma": "0.747199025708",
+              "m_u_2GeV_MeV_85dps": "2.431365890171787973868002628939603526084702095800652631888826614947017835111842098829",
+              "m_u_rel_err_pct": "12.5632356561",
+              "m_u_pull_sigma": "3.87665557388",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.282016291342884942601798277440371878029348180614893625577603787524633990102544285518",
+              "m_d_minus_m_u_rel_err_pct": "-10.1568389235",
+              "m_d_minus_m_u_pull_sigma": "-2.57983708657",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.28201629134",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "-0.820633478128",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.954740120947",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-0.652598790529",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.18736717426",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "1.67367174264"
+            }
+          ]
+        },
+        "GJ_classical_3": {
+          "upstream_RG_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+          "mixing_and_GST_tier": "Tier-1 exact closed-form QOU algebra",
+          "before_cQ_mixing": {
+            "m_b_msbar_GeV": "5.87042654513",
+            "m_s_2GeV_MeV": "137.363734208",
+            "m_d_incomplete_2GeV_MeV": "5.95774070284"
+          },
+          "after_SO10_45_cQ_and_unimodular_cup_GST": {
+            "m_b_msbar_GeV_85dps": "4.151018418519784329850148415130830565197168872656111957218078236095576087940309018706",
+            "m_b_rel_err_pct": "-0.764560876888",
+            "m_s_2GeV_MeV_85dps": "97.13082794744742100520555851094702902041343739937667633766510020111375669773606669263",
+            "m_s_rel_err_pct": "3.88323844647",
+            "m_c_msbar_GeV_85dps_21727_invariant": "1.316331899877535469186112000000000000000000000000000000000000000000000000000000000000",
+            "m_c_rel_err_pct": "3.40391986469",
+            "m_c_2GeV_MeV_2L_QCD": "1142.15858994",
+            "m_d_2GeV_tan2_unim_MeV_85dps": "4.775059926173451046768858002555312679632036330127220597022171761566659062332715897258",
+            "m_d_tan2_unim_rel_err_pct": "1.59701970582",
+            "m_d_tan2_unim_pull_sigma": "1.07228465962",
+            "m_d_2GeV_sin2_unim_MeV_85dps": "4.551312331463078377614621337323844643964177191975065876466445840638147662754316055943",
+            "m_d_sin2_unim_pull_sigma": "-2.12410955053",
+            "m_d_2GeV_tan2_bare_MeV_85dps": "4.291605841271296971766653990213244993317426762031372847611219912699093525262811313563"
+          },
+          "first_gen_mu_and_md_minus_mu_arms": [
+            {
+              "arm_id": "Tier1_Reeb_reciprocal_1_over_2q0",
+              "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+              "description": "Pure Tier-1 QOU Reeb reciprocal ratio m_u / m_d = 1 / (2 q_0) = kappa_Reeb applied to m_d(tan^2 unim).",
+              "mu_over_md_85dps": "0.4504591419778707460804114412405469680073708133052770903455590928614115323281165593852",
+              "mu_over_md_pull_sigma": "-0.420372464681",
+              "m_u_2GeV_MeV_85dps": "2.150969397237007588118957552553973021088454630188802660323021092056549822643913564940",
+              "m_u_rel_err_pct": "-0.41808346125",
+              "m_u_pull_sigma": "-0.1290086109",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.624090528936443458649900450001339658543581699938417936699150669510109239688802332318",
+              "m_d_minus_m_u_rel_err_pct": "3.31065074553",
+              "m_d_minus_m_u_pull_sigma": "0.840905289364",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.62409052894",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "0.358932858402",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.830281000588",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.89718999412",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.0325829866",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "0.125829865996"
+            },
+            {
+              "arm_id": "Tier1_quantum_doublet_1_over_q2",
+              "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+              "description": "Pure Tier-1 QOU quantum-doublet reciprocal m_u / m_d = 1 / [2]_{q_0} applied to m_d(tan^2 unim).",
+              "mu_over_md_85dps": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+              "mu_over_md_pull_sigma": "0.415902600088",
+              "m_u_2GeV_MeV_85dps": "2.374592155982963265733170059374136128629999927485048352375004901690146409990701839812",
+              "m_u_rel_err_pct": "9.93482203625",
+              "m_u_pull_sigma": "3.06560222833",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.400467770190487781035687943181176551002036402642172244647166859876512652342014057445",
+              "m_d_minus_m_u_rel_err_pct": "-5.49339487439",
+              "m_d_minus_m_u_pull_sigma": "-1.3953222981",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.40046777019",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "-0.412180102791",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.907628311888",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.12371688112",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.12877634481",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "1.08776344813"
+            },
+            {
+              "arm_id": "Tier1_skein_quartic_h0_4_times_mc_2GeV",
+              "epistemic_tier": "Tier-1 exact closed-form QOU algebra (h_0^4) x Tier-2 imported continuum model (conditional input requiring its own derivation workitem) (2L QCD m_c(m_c)->m_c(2 GeV))",
+              "description": "Pure QOU skein-quartic ratio m_u(2 GeV) = h_0^4 * m_c(2 GeV) (independent of m_d).",
+              "mu_over_md_85dps": "0.4569133539764582572857760329909496079318589688528400019911431444650095690277695216485",
+              "mu_over_md_pull_sigma": "-0.305118678992",
+              "m_u_2GeV_MeV_85dps": "2.181788646306490671306993097727080597054314099845292849794428965425140077590856737215",
+              "m_u_rel_err_pct": "1.0087336253",
+              "m_u_pull_sigma": "0.311266375807",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.593271279866960375461864904828232082577722230281927747227742796141518984741859160043",
+              "m_d_minus_m_u_rel_err_pct": "2.09729448295",
+              "m_d_minus_m_u_pull_sigma": "0.53271279867",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.59327127987",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "0.252659585748",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.840148320353",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.79851679647",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.0448545266",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "0.248545266024"
+            },
+            {
+              "arm_id": "Tier2_ChPT_WeinbergDashen_eps_q2",
+              "epistemic_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+              "description": "Chiral Weinberg-Dashen-Kaplan-Manohar with QOU EM dressing eps_EM = [2]_{q_0} (#21565) applied to m_d(tan^2 unim).",
+              "mu_over_md_85dps": "0.4779225927960757093702984800532167043656320754906216508010238848034104100299261175278",
+              "mu_over_md_pull_sigma": "0.0700462999299",
+              "m_u_2GeV_MeV_85dps": "2.282109020673453583871100973319542544117019260382682511830949725428447681187128253897",
+              "m_u_rel_err_pct": "5.65319540155",
+              "m_u_pull_sigma": "1.74441458105",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.492950905499997462897757029235770135515017069744538085191222036138211381145587643361",
+              "m_d_minus_m_u_rel_err_pct": "-1.85232655512",
+              "m_d_minus_m_u_pull_sigma": "-0.470490945",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.4929509055",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "-0.0932727396552",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.873957246889",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-1.46042753111",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.08690116179",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "0.669011617915"
+            },
+            {
+              "arm_id": "Tier2_ChPT_WeinbergDashen_eps_q3_half",
+              "epistemic_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+              "description": "Chiral Weinberg-Dashen-Kaplan-Manohar with QOU Type-B EM dressing eps_EM = [3]_{q_0}/2 (#21565).",
+              "mu_over_md_85dps": "0.5158431454396626781331687134519222102187484759704033446548746774649947555787684171767",
+              "mu_over_md_pull_sigma": "0.747199025708",
+              "m_u_2GeV_MeV_85dps": "2.463181931980196438856580166845199011954958229721887364177899964057060714238322451123",
+              "m_u_rel_err_pct": "14.0362005546",
+              "m_u_pull_sigma": "4.33117045686",
+              "m_d_minus_m_u_2GeV_MeV_85dps": "2.311877994193254607912277835710113667677078100405333232844271797509598348094393446135",
+              "m_d_minus_m_u_rel_err_pct": "-8.98118133097",
+              "m_d_minus_m_u_pull_sigma": "-2.28122005807",
+              "dm_np_qcd_at_valence_gS1_MeV": "2.31187799419",
+              "dm_np_qcd_gS1_pull_vs_BMW2015_sigma": "-0.717662088989",
+              "gS_required_with_Worker4_EM_minus_0p8854": "0.942408083589",
+              "gS_required_W4_pull_vs_FLAG2024_sigma": "-0.775919164107",
+              "gS_required_with_PathwayA1_EM_minus_1p4163": "1.17203037629",
+              "gS_required_PA1_pull_vs_FLAG2024_sigma": "1.52030376293"
+            }
+          ]
+        }
+      },
+      "dirac_cavity_scalar_axial_tensor_charges": {
+        "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+        "cavity_scale_tier_note": "The spinor sum rules 2 Q_S + 1 = 3 Q_A, 2 Q_T = 1 + Q_A, Q_S + Q_T = 2 Q_A and ordering Q_S < Q_A < Q_T < 1 are exact Tier-1 algebra; matching Q_S(mu_bag) to MS-bar g_S^{u-d}(2 GeV) = 1.02(10) requires Tier-2 continuum QCD anomalous-dimension evolution.",
+        "g_A_cov_borromean_85dps": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+        "Q_A_85dps": "0.7593724675653269888193176907367515111318524527759651086767183591204503026867041719620",
+        "Q_S_bare_cavity_85dps": "0.6390587013479904832289765361051272666977786791639476630150775386806754540300562579430",
+        "Q_T_bare_cavity_85dps": "0.8796862337826634944096588453683757555659262263879825543383591795602251513433520859810",
+        "g_T_SU6_bare_cavity_85dps": "1.172914978376884659212878460491167674087901635183976739117812239413633535124469447975",
+        "g_T_bare_pull_vs_FLAG2024_sigma": "5.40926406991"
+      },
+      "top_quark_2L_3L_4L_pQCD": {
+        "epistemic_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+        "alpha_s_mt_nf6_QOU_85dps": "0.1083696108097595457876001259877313221772556929530539925284870995998168699034660654119",
+        "gbgs_c2_nf5_exact_85dps": "8.236561701073600491796124156847221850312127701477506722871377689290486926828100190325",
+        "conversion_factors_pure_QCD": {
+          "f_1L": "1.04599349131",
+          "f_2L_GBGS": "1.05579428479",
+          "f_3L_Marquard": "1.05881684463",
+          "f_4L_Marquard": "1.06003621205"
+        },
+        "arms": [
+          {
+            "arm_id": "Pendleton_Ross_yt_MR_eq_gU",
+            "m_t_msbar_GeV_85dps": "163.4125378487447929693946459557196613551845170598020559117061131919108025587454776233",
+            "m_t_msbar_pull_vs_PDG_sigma": "0.506965471525",
+            "m_t_pole_2L_GBGS_GeV": "172.530023524",
+            "m_t_pole_2L_rel_err_pct": "-0.0231653680555",
+            "m_t_pole_2L_pull_sigma": "-0.137849916046",
+            "m_t_pole_3L_Marquard_GeV": "173.023947698",
+            "m_t_pole_3L_pull_sigma": "1.56533689121",
+            "m_t_pole_4L_Marquard_GeV": "173.223207622",
+            "m_t_pole_4L_rel_err_pct": "0.378517484056",
+            "m_t_pole_4L_pull_sigma": "2.25244007667"
+          },
+          {
+            "arm_id": "BD1_k14_GJ_classical_3",
+            "m_t_msbar_GeV_85dps": "160.8229016693510111600090778458261366263335578930188900549214081014100755467506655868",
+            "m_t_msbar_pull_vs_PDG_sigma": "-0.931721294805",
+            "m_t_pole_2L_GBGS_GeV": "169.795900446",
+            "m_t_pole_2L_rel_err_pct": "-1.60752132674",
+            "m_t_pole_2L_pull_sigma": "-9.56586052949",
+            "m_t_pole_3L_Marquard_GeV": "170.28199729",
+            "m_t_pole_3L_pull_sigma": "-7.88966451642",
+            "m_t_pole_4L_Marquard_GeV": "170.478099496",
+            "m_t_pole_4L_rel_err_pct": "-1.21220403544",
+            "m_t_pole_4L_pull_sigma": "-7.21345001362"
+          },
+          {
+            "arm_id": "BD1_k15_GJ_classical_3",
+            "m_t_msbar_GeV_85dps": "163.7267597229565739135160063217160406565017420018577298859067476892342082324735500754",
+            "m_t_msbar_pull_vs_PDG_sigma": "0.68153317942",
+            "m_t_pole_2L_GBGS_GeV": "172.861777183",
+            "m_t_pole_2L_rel_err_pct": "0.169077582023",
+            "m_t_pole_2L_pull_sigma": "1.00612821826",
+            "m_t_pole_3L_Marquard_GeV": "173.356651112",
+            "m_t_pole_3L_pull_sigma": "2.71259004075",
+            "m_t_pole_4L_Marquard_GeV": "173.556294188",
+            "m_t_pole_4L_rel_err_pct": "0.571532820025",
+            "m_t_pole_4L_pull_sigma": "3.40101443971"
+          }
+        ]
+      }
+    },
+    "pillar2_neutrino_splitting_and_0nubb": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "uses_N40": false,
+      "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+      "m3_anchor_origin": "Pure QOU LR k=14 ribbon-q0 scale q_0 m_tau^2 / M_R^{(14)} = 50.5324 meV (#19204 / #21565)",
+      "pmns_zero_C5_electron_row_85dps": {
+        "Hodge_Cup_A_upper": {
+          "abs_Ue1_sq": "0.6850602824512650610212974100288853075672337921027886595983010377071150749147200956854",
+          "abs_Ue2_sq": "0.2925565137525128325295785769111418855952081552438885107595426265420697137834712298801",
+          "abs_Ue3_sq": "0.02238320379622210644912401305997280683755805265332282964215633575081521130180867443449"
+        },
+        "Hodge_Cup_G_lower": {
+          "abs_Ue1_sq": "0.6840991581097828158644346471390303186831871101772605274290057136467715697098676066030",
+          "abs_Ue2_sq": "0.2939595987517870233258712050826303968697788755275101961925561162580103601123605743810",
+          "abs_Ue3_sq": "0.02194124313843016080969414777833928444703401429522927637843817009521807017777181901600"
+        }
+      },
+      "all_10_arm_octant_pairs_forbid_m_bb_cancellation": true,
+      "all_5_arms_pass_DESI_72meV": true,
+      "arms": [
+        {
+          "arm_id": "F3_markov_m1_zero",
+          "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+          "description": "Markov-normalized F3 ratio r = 16 h_0^2 / [2]^2 with strict hierarchical m_1 = 0.",
+          "r_eq_m2_over_m3_85dps": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "rho_eq_m1_over_m2_85dps": "0.0",
+          "r_nu_dm21_over_dm31_85dps": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+          "r_nu_pull_IC24_sigma": "0.127000055409",
+          "r_nu_pull_IC19_sigma": "0.435750055409",
+          "r_nu_rel_err_IC24_pct": "0.340882551005",
+          "r_nu_rel_err_IC19_pct": "1.17937629179",
+          "spectrum_at_QOU_LR_k14_m3_meV": {
+            "m1_meV_85dps": "0.0",
+            "m2_meV_85dps": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+            "m3_meV_85dps": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+            "sum_mnu_meV_85dps": "59.27119583732539768093897748271173482456768717334248801351956177968054345736742290326",
+            "passes_DESI_72meV": true
+          },
+          "pmns_zero_C5_observables": {
+            "Hodge_Cup_A_upper": {
+              "m_beta_meV_85dps": "8.916145963829654864253363914222244861890509573648245810371498462417011121694836665760",
+              "m_bb_min_meV_85dps": "1.425524650985876501839538868646411025757521414985817618393900080557226912087010905298",
+              "m_bb_max_meV_85dps": "3.687677242601696932561359705498914327970720440587483838924392075589575991295712089033",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.08087476023"
+            },
+            "Hodge_Cup_G_lower": {
+              "m_beta_meV_85dps": "8.858682346108768810478620960710560991896348062951964849557743753828061998903009518456",
+              "m_bb_min_meV_85dps": "1.460119287641004405169172998035378897122167715862962197042469041282371804865729662200",
+              "m_bb_max_meV_85dps": "3.677605241874689738183656639595014573464078399927411962912797256662945315581536713163",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.13436790607"
+            }
+          }
+        },
+        {
+          "arm_id": "F3_markov_m1_over_m2_q3inv2",
+          "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+          "description": "Markov-normalized F3 r = 16 h_0^2 / [2]^2 with up/down squared lightest step m_1 / m_2 = 1 / [3]_{q_0}^2.",
+          "r_eq_m2_over_m3_85dps": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "rho_eq_m1_over_m2_85dps": "0.1079430138328715971882767607554280873903337000762238509383673630627075818641507950868",
+          "r_nu_dm21_over_dm31_85dps": "0.02956844097961174558611253424765981591446477535960404667950701910645145401804063086970",
+          "r_nu_pull_IC24_sigma": "-0.295698775485",
+          "r_nu_pull_IC19_sigma": "0.0130512245147",
+          "r_nu_rel_err_IC24_pct": "-0.793689046765",
+          "r_nu_rel_err_IC19_pct": "0.0353237012374",
+          "spectrum_at_QOU_LR_k14_m3_meV": {
+            "m1_meV_85dps": "0.9432953921454910641749892285829366170620568350739884826598375632804823934372887512486",
+            "m2_meV_85dps": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+            "m3_meV_85dps": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+            "sum_mnu_meV_85dps": "60.21449122947088874511396671129467144162974400841647649617939934296102585080471165451",
+            "passes_DESI_72meV": true
+          },
+          "pmns_zero_C5_observables": {
+            "Hodge_Cup_A_upper": {
+              "m_beta_meV_85dps": "8.950264226985253586701988335149524935767198459626807070633423398212041677784990781322",
+              "m_bb_min_meV_85dps": "0.7793104432077095556896969556716598972000929342314210924081911151797943371248779885867",
+              "m_bb_max_meV_85dps": "4.333891450379863878711201618473665456528148921341880364910101040967008566257845005744",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.08087476023"
+            },
+            "Hodge_Cup_G_lower": {
+              "m_beta_meV_85dps": "8.892972988792907986768777828958775846341985448884239270985675666282677310891697426939",
+              "m_bb_min_meV_85dps": "0.8148117040254365303288607840630856544300022204923481160212937854031010773359687398665",
+              "m_bb_max_meV_85dps": "4.322912825490257613023968853567307816156243895298026043933972512542216043111297635496",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.13436790607"
+            }
+          }
+        },
+        {
+          "arm_id": "F3_markov_m1_over_m2_ad",
+          "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+          "description": "Markov-normalized F3 r = 16 h_0^2 / [2]^2 with bare Cabibbo step m_1 / m_2 = a_d = h_0 / [2]_{q_0}.",
+          "r_eq_m2_over_m3_85dps": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "rho_eq_m1_over_m2_85dps": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+          "r_nu_dm21_over_dm31_85dps": "0.02959292169990807553671085558643407185600421249275087837048019010716362798058962713888",
+          "r_nu_pull_IC24_sigma": "-0.265097875115",
+          "r_nu_pull_IC19_sigma": "0.0436521248851",
+          "r_nu_rel_err_IC24_pct": "-0.711552759913",
+          "r_nu_rel_err_IC19_pct": "0.118146356005",
+          "spectrum_at_QOU_LR_k14_m3_meV": {
+            "m1_meV_85dps": "0.9085209423059839123126707323111815892117878981367560844873974584522445909206109800197",
+            "m2_meV_85dps": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+            "m3_meV_85dps": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+            "sum_mnu_meV_85dps": "60.17971677963138159325164821502291641377947507147924409800695923813278804828803388328",
+            "passes_DESI_72meV": true
+          },
+          "pmns_zero_C5_observables": {
+            "Hodge_Cup_A_upper": {
+              "m_beta_meV_85dps": "8.947799431332770131966137249728235642025539841276336394827790615121386762777387036423",
+              "m_bb_min_meV_85dps": "0.8031330376368496741143209307132506537258573995920636280866552222599375990660987735365",
+              "m_bb_max_meV_85dps": "4.310068855950723760286577643432074700002384455981237829231636933886865304316624220794",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.08087476023"
+            },
+            "Hodge_Cup_G_lower": {
+              "m_beta_meV_85dps": "8.890495790582705885350507526130862913892838979244833583613460567541101613722385544998",
+              "m_bb_min_meV_85dps": "0.8386008758843742450763686319109654994292158883792646194143269963955264457051612928768",
+              "m_bb_max_meV_85dps": "4.299123653631319898276461005719427971157030227411109540540939301549790674742105082486",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.13436790607"
+            }
+          }
+        },
+        {
+          "arm_id": "F3_markov_geometric_seesaw_ladder",
+          "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+          "description": "Exact geometric seesaw ladder m_1 : m_2 : m_3 = r^2 : r : 1 with r = 16 h_0^2 / [2]^2 (r_nu = r^2 / (1 + r^2)).",
+          "r_eq_m2_over_m3_85dps": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "rho_eq_m1_over_m2_85dps": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "r_nu_dm21_over_dm31_85dps": "0.02903816719209284644809751146654651121454253560372824797543415922824671095063361517266",
+          "r_nu_pull_IC24_sigma": "-0.958541009884",
+          "r_nu_pull_IC19_sigma": "-0.649791009884",
+          "r_nu_rel_err_IC24_pct": "-2.57283277271",
+          "r_nu_rel_err_IC19_pct": "-1.75868735336",
+          "spectrum_at_QOU_LR_k14_m3_meV": {
+            "m1_meV_85dps": "1.511251325159068122574183571247687473479454558164131995414534628183715712104647202724",
+            "m2_meV_85dps": "8.738827633680836158966417482711734824567687173342488013519561779680543457367422903259",
+            "m3_meV_85dps": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+            "sum_mnu_meV_85dps": "60.78244716248446580351316105395942229804714173150662000893409640786425916947207010598",
+            "passes_DESI_72meV": true
+          },
+          "pmns_zero_C5_observables": {
+            "Hodge_Cup_A_upper": {
+              "m_beta_meV_85dps": "9.003457930993761824101278704176966489115726643940726549106570052948121313122259605362",
+              "m_bb_min_meV_85dps": "0.3902263913175566774652346552424997786605312508581321611055975538281358839496191065535",
+              "m_bb_max_meV_85dps": "4.722975502270016756935663918902825575067710604715169296212694602318667019433103887777",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.08087476023"
+            },
+            "Hodge_Cup_G_lower": {
+              "m_beta_meV_85dps": "8.946432455616654329567687245759992270192328930650252641492806741714040145041745153138",
+              "m_bb_min_meV_85dps": "0.4262735284073922604967123971321729435557801552679800679841481276141742445374114505885",
+              "m_bb_max_meV_85dps": "4.711451001108301882856117240498220527030465960522394091971118170331142875909854924774",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.13436790607"
+            }
+          }
+        },
+        {
+          "arm_id": "F3_classical4_geometric_seesaw_ladder",
+          "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+          "description": "Exact geometric seesaw ladder m_1 : m_2 : m_3 = r^2 : r : 1 with r = 4 h_0^2 (r_nu = 16 h_0^4 / (1 + 16 h_0^4)).",
+          "r_eq_m2_over_m3_85dps": "0.1748248341300879576080773427095532390728558428540244361438031874211611214757516094558",
+          "rho_eq_m1_over_m2_85dps": "0.1748248341300879576080773427095532390728558428540244361438031874211611214757516094558",
+          "r_nu_dm21_over_dm31_85dps": "0.02965728557828064012738635687672947384707307080380255496174353911332814764264508550053",
+          "r_nu_pull_IC24_sigma": "-0.184643027149",
+          "r_nu_pull_IC19_sigma": "0.124106972851",
+          "r_nu_rel_err_IC24_pct": "-0.495602824088",
+          "r_nu_rel_err_IC19_pct": "0.335900867043",
+          "spectrum_at_QOU_LR_k14_m3_meV": {
+            "m1_meV_85dps": "1.544457285543123575103893750496450338291998362788483511110400390414380701303236470579",
+            "m2_meV_85dps": "8.834312889402691235793109295202166160414657391272348877654547773589258987025939973192",
+            "m3_meV_85dps": "50.53236820364456152197256000000000000000000000000000000000000000000000000000000000000",
+            "sum_mnu_meV_85dps": "60.91113837859037633286956304569861649870665575406083238876494816400363968832917644377",
+            "passes_DESI_72meV": true
+          },
+          "pmns_zero_C5_observables": {
+            "Hodge_Cup_A_upper": {
+              "m_beta_meV_85dps": "9.034526494966555938699244246471497340456346642060273788716074520724593243759482511475",
+              "m_bb_min_meV_85dps": "0.3954131402465432305284405942866256692747992973811985248119778064612679297786579954755",
+              "m_bb_max_meV_85dps": "4.773658420398536402704114731829616376651263934531276127273644856018719928119768333110",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.12165195056"
+            },
+            "Hodge_Cup_G_lower": {
+              "m_beta_meV_85dps": "8.977824055726024676328707511062964893153995466505116877022734157905962049018711533905",
+              "m_bb_min_meV_85dps": "0.4316261663231414193302607026460086880726703375451091413305486244483302470104400252438",
+              "m_bb_max_meV_85dps": "4.762235978109969312760321895912899867072025360338952941339015929630647899050541682594",
+              "no_cancellation_theorem_satisfied": true,
+              "m1_cancellation_threshold_meV": "2.1753982262"
+            }
+          }
+        }
+      ]
+    },
+    "flint_384bit_vs_mpmath_crosscheck": {
+      "flint_prec_bits": 384,
+      "tolerance": "1e-84",
+      "max_abs_discrepancy": "4.1215e-85",
+      "per_observable_discrepancy": {
+        "tan2_d_unim": "3.32838e-97",
+        "md_gjn": "4.1215e-85",
+        "mu_reeb_gjn": "1.85657e-85",
+        "md_minus_mu_reeb_gjn": "2.26493e-85",
+        "dirac_Q_S": "7.14367e-102",
+        "dirac_Q_T": "0.0",
+        "gbgs_c2_nf5": "7.4013e-96",
+        "r_nu_class4_geom": "2.86717e-97",
+        "m_bb_min_class4_A": "4.37365e-96",
+        "m_bb_max_class4_A": "6.07881e-96",
+        "r_nu_markov_q3inv2": "4.81038e-97",
+        "m_bb_min_markov_G": "1.81884e-96",
+        "m_bb_max_markov_G": "4.39064e-95"
+      }
+    },
+    "headline_summary": {
+      "six_quarks_GJ_norm_qdim3_plus_SO10_45_unim_cup": "m_b=4.1537 GeV (-0.69%), m_s=95.876 MeV (2.541%), m_c=1.2900 GeV (1.336%), m_d=4.7133 MeV (0.191 sigma)",
+      "first_gen_mu_and_md_minus_mu": "Tier-1 1/(2q0): m_u=2.1231 MeV (-0.52s), m_d-m_u=2.5901 MeV (0.501s) | Tier-2 ChPT eps=[2]q: m_u=2.2526 MeV (1.323s), m_d-m_u=2.4607 MeV (-0.79s)",
+      "neutrino_r_nu_and_0nubb": "F3_class4_geom: r_nu=0.029657 (IC24:-0.18s, IC19:0.124s), Sum=60.91 meV | F3_markov_q3inv2: r_nu=0.029568 (IC19:0.013s) | ALL 10 arm x octant pairs forbid m_bb=0 (m_bb_min >= 0.39 meV)"
+    },
+    "comparison_boundary_experimental": {
+      "pdg24_mu_2GeV_MeV": "2.16",
+      "pdg24_mu_2GeV_unc_MeV": "0.07",
+      "pdg24_md_2GeV_MeV": "4.70",
+      "pdg24_md_2GeV_unc_MeV": "0.07",
+      "pdg24_mu_over_md": "0.474",
+      "pdg24_mu_over_md_unc": "0.056",
+      "pdg24_md_minus_mu_2GeV_MeV": "2.54",
+      "pdg24_md_minus_mu_2GeV_unc_MeV": "0.10",
+      "pdg24_ms_2GeV_MeV": "93.5",
+      "pdg24_ms_2GeV_unc_MeV": "0.8",
+      "pdg24_mc_msbar_GeV": "1.2730",
+      "pdg24_mc_msbar_unc_GeV": "0.0046",
+      "pdg24_mb_msbar_GeV": "4.183",
+      "pdg24_mb_msbar_unc_GeV": "0.007",
+      "pdg24_mt_msbar_GeV": "162.5",
+      "pdg24_mt_msbar_unc_GeV": "1.8",
+      "pdg24_mt_pole_GeV": "172.57",
+      "pdg24_mt_pole_unc_GeV": "0.29",
+      "pdg24_dm_np_MeV": "1.29333251",
+      "bmw2015_dm_np_qcd_MeV": "2.52",
+      "bmw2015_dm_np_qcd_unc_MeV": "0.29",
+      "flag2024_gS_u_minus_d_2GeV": "1.02",
+      "flag2024_gS_u_minus_d_unc": "0.10",
+      "flag2024_gT_u_minus_d_2GeV": "0.989",
+      "flag2024_gT_u_minus_d_unc": "0.034",
+      "worker4_dm_np_EM_MeV": "-0.8854",
+      "nufit60_ic24_r_nu": "0.029805",
+      "nufit60_ic19_r_nu": "0.029558",
+      "nufit60_r_nu_unc": "0.00080",
+      "nufit60_m_atm_meV": "50.09",
+      "nufit60_m_atm_unc_meV": "0.28",
+      "desi2024_sum_mnu_95cl_meV": "72"
+    },
+    "elapsed_ms": 341
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

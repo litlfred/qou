@@ -58,9 +58,9 @@ def main() -> int:
         ratio = (wa / ((wb_lo + wb_hi) / 2)) if wa is not None else None
         out[name] = {"w_bulk_MeV": [fmt(wb_lo), fmt(wb_hi)], "w_alpha_MeV": fmt(wa) if wa is not None else "absent",
                      "alpha_over_bulk": fmt(ratio) if ratio is not None else "absent"}
-        print(f"{name:<18}{float(wb_lo):>10.3f} – {float(wb_hi):<9.3f}"
-              f"{(f'{float(wa):.3f}' if wa is not None else 'absent'):>16}"
-              f"{(f'{float(ratio):.2f}' if ratio is not None else '—'):>12}")
+        print(f"{name:<18}{mp.nstr(wb_lo, 6):>10} – {mp.nstr(wb_hi, 6):<9}"
+              f"{(mp.nstr(wa, 6) if wa is not None else 'absent'):>16}"
+              f"{(mp.nstr(ratio, 4) if ratio is not None else '—'):>12}")
     ratios = {k: (mp.mpf(v["alpha_over_bulk"]) if v["alpha_over_bulk"] != "absent" else None) for k, v in out.items()}
     absent = [k for k, r in ratios.items() if r is None]
     wb.add_assertion("P1: hinge, octahedron and second neighbour are absent from the alpha particle",

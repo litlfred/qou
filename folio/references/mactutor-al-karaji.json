@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mactutor-al-karaji",
+  "type": "webpage",
+  "title": "Abu Bekr ibn Muhammad ibn al-Husayn Al-Karaji",
+  "author": [
+    {
+      "family": "O'Connor",
+      "given": "J. J."
+    },
+    {
+      "family": "Robertson",
+      "given": "E. F."
+    }
+  ],
+  "container-title": "MacTutor History of Mathematics Archive",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "URL": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Karaji/",
+  "note": "Read 2026-12-29: the triangle is described by al-Samawal, who attributes it to al-Karaji."
+}

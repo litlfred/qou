@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/demazure-character-formula",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/demazure-character-formula"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "adf79597fdfc",
+          "ts": "45a8953aa22b",
+          "lean": "d2843aa66980",
+          "lean_statement": "b77b5395c3f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c41f05ec73f2a9e0c2cea6d1ef9790325bb769e3",
+        "evidence": "Items 1 to 3 are the three parts of demazure_character: bijective restriction to std w ks, weight components and free weight parts of rank the coefficient of demPerm (and of demChar for a partition), and the linear-form criterion over an infinite domain. Proof steps match the modules Cell, Independent, Exchange, Straighten, Count, Spanning, Integral, Character. The last sentence of item 3 (field case) is the usual restatement of the linear-form criterion."
+      },
+      {
+        "field_hash": {
+          "md": "adf79597fdfc",
+          "ts": "9692a97ad7a5",
+          "lean": "ff93f5f235ec",
+          "lean_statement": "699512c3c7c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      }
+    ]
+  }
+}

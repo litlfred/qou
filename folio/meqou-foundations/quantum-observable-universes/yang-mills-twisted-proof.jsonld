@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-yang-mills-twisted",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:yang-mills-twisted",
+  "kind": "proof",
+  "title": "Proof of the twisted Yang–Mills equation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-yang-mills-twisted"
+  ],
+  "text": "yang-mills-twisted-proof.md",
+  "provenance": "authored"
+}

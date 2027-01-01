@@ -123,6 +123,29 @@ theorem coneSeries_loop (φ : R⟦X⟧ →+* K) {q d : K} (hp : φ X = Ring.inve
   rw [← h]
   linear_combination q * hc
 
+/-- **Bundled `prop:lepton-mass-rule-loop-form`:** packages all four numbered items of the
+proposition over arbitrary commutative rings:
+(1) `q ħ_q² = d - 2` (`q_mul_hbarQ_sq_of_loop`);
+(2) `IsUnit ħ_q ↔ IsUnit (d - 2)` (`isUnit_hbarQ_iff_loop`);
+(3) `ħ_q² μ = m_e ι(2[ζ]) ↔ (d - 2) μ = q m_e ι(2[ζ])` (`relation_iff_loop`);
+(4) `(d - 2) φ(coneSeries) = q` for every ring homomorphism `φ : R⟦X⟧ →+* K` with `φ X = q⁻¹`
+(`coneSeries_loop`). -/
+theorem lepton_mass_rule_loop_form
+    {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
+    {E : Type*} [CommRing E] [Algebra K E]
+    {q d mE : K} (hq : IsUnit q) (hloop : q ^ 2 - d * q + 1 = 0)
+    (ι : PreBloch F →+ E) (ζ : F) (μ : E) :
+    q * hbarQ q ^ 2 = d - 2 ∧
+      (IsUnit (hbarQ q) ↔ IsUnit (d - 2)) ∧
+      (algebraMap K E (hbarQ q ^ 2) * μ = algebraMap K E mE * ι (fig8Class ζ) ↔
+        algebraMap K E (d - 2) * μ = algebraMap K E (q * mE) * ι (fig8Class ζ)) ∧
+      (∀ (φ : R⟦X⟧ →+* K), φ X = Ring.inverse q →
+        (d - 2) * φ (coneSeries R) = q) :=
+  ⟨q_mul_hbarQ_sq_of_loop hq hloop,
+   isUnit_hbarQ_iff_loop hq hloop,
+   relation_iff_loop hq hloop ι ζ μ,
+   fun φ hp => coneSeries_loop φ hp hq hloop⟩
+
 end Cone
 
 section Vacuum

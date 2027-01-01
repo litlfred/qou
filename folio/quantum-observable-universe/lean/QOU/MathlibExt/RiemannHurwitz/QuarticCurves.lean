@@ -23,7 +23,7 @@ with signs, and `S₄` permutes the squares `fᵢ²`. Then `(Σ fᵢ²)²` and `
 differentials. These form a line, so the two are proportional. This is the equation of the quartic
 for `x = f₀ / f₂` and `y = f₁ / f₂`.
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2 (the source cites Laing–Singerman for
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2 (the source cites Laing–Singerman for
    this step).
 -/
 

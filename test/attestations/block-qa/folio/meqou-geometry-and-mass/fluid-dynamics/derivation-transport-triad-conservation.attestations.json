@@ -1,0 +1,79 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/derivation-transport-triad-conservation",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/derivation-transport-triad-conservation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fbdb510aee74",
+          "ts": "306d22fd2451",
+          "lean": "dab00a3bbeb0",
+          "lean_statement": "50c486405314"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_triad_core` (`FusionTriad`, `TriadCoeff`, `galerkin_energy_conservation`), `q_ns_triad_derivation` (commutative case, `ofTransportSkew`), `q_ns_triad_noncomm` (`transport_skew_nc`, `modalDnc_skew`, `advectionTriadNc`, `transfer_eq_advection_nc`, `parsevalNc`, `innerDer_div_free_of_kms`)."
+      },
+      {
+        "field_hash": {
+          "md": "4cd1c647adbd",
+          "ts": "306d22fd2451",
+          "lean": "ae5ed02bd022",
+          "lean_statement": "962a836d2812"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.ModalTriad.transfer_eq_advection_nc) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "4cd1c647adbd",
+          "ts": "9f3bb252ac98",
+          "lean": "55f5a9cd2cae",
+          "lean_statement": "08c8867d7156"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f0ea52165ed206a9b5d554eb1f52ff63f8fb52c",
+        "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "808b048a772f",
+          "ts": "9f3bb252ac98",
+          "lean": "55f5a9cd2cae",
+          "lean_statement": "08c8867d7156"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/FluidDynamics/q_ns_triad_noncomm.lean :: derivation_transport_triad_conservation: Leibniz + divergence-free derivations satisfy phi(u * X_p u) + phi(X_p u * u) = 0 and pairwise skew-symmetric Galerkin mode-coefficient transfer.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
+      }
+    ]
+  }
+}

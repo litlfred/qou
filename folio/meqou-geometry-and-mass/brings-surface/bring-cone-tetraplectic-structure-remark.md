@@ -1,0 +1,11 @@
+:refterm[Bring's surface]{#meqou-foundations:brings-surface} $\mathcal{B}$ is the genus-$4$ curve cut out by the vanishing of the first three power sums, with maximal automorphism group $S_5$; its affine cone $M = C(\mathcal{B})$ inherits these discrete symmetries ([tetraplectic structure on the Bring cone](#def:bring-cone-tetraplectic-structure)).
+
+Here $m = 1$: every $4$-form on a $4$-manifold is closed, so $d\Omega = 0$ is automatic and the tetraplectic requirement reduces to a nowhere-vanishing volume form. Averaging an arbitrary initial volume form $\omega_0$ over the $S_5 \times \mathbb{Z}_2$ action produces an $S_5$-invariant tetraplectic volume form $\Omega$.
+
+Because $\Omega$ is $S_5$-invariant, $\mathcal{H} = L^2(M, \Omega)$ carries a unitary $S_5$
+action and so decomposes into orthogonal isotypic components indexed by the
+integer partitions of $5$. This is the entry point to the rest of the chapter:
+the continuous geometry of the cone is resolved into the same Young-diagram
+data that indexes the Wedderburn blocks elsewhere in the framework.
+
+**Generic-genus symplectic Weyl scaling, Koszul screening sign, and rank-invariant self-dual threshold.** Three further top-down generic-QOU pullbacks generalize Bring's genus-$4$ invariants to arbitrary genus $g$ and rank $r_V$: first, strict Koszul loop screening $0 < (1 - p)^2 < 1$ on $0 < p < 1$ locks the negative fixed-point screening sign $s = -1$ via the exact triple equivalence $N_v < T \iff s = -1 \iff 1 < T\alpha$, while the arbitrary-genus even-rung invariant $r_W N_v^{\mathrm{tree}}(g, r_W; q) = q \prod_{j=1}^g [2j]_q$ recovers the exact symplectic Weyl-group order $|W(C_g)| = 2^g g!$ ($48, 384, 3{,}840, 46{,}080$) at $q = 1$; second, pulling back the quartic ratio $\lambda(q; r_V) = [r_V]_q^2 / (8 r_V^2)$ proves complete rank-independence of the classical self-dual BPS threshold $\lambda_0 = 1/8$ at $q = 1$ with strict monotone rank lift $1/8 < \lambda(3) < \lambda(5) < \lambda(7)$ for $q > 1$; and third, the modular rung ladder $k(g) = 2(2g - 1)$ advances by $+4$ rungs per genus (separating adjacent genera by $> 256\times$, and $344.9\times$ at $q_0$), proving that at most one genus $g \ge 1$ can enter any corridor satisfying $M_{\max} < 256 M_{\min}$.

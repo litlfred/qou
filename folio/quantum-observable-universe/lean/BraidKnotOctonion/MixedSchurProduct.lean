@@ -20,7 +20,7 @@ the determinant for `lam`, `mu` to the Schur function of the partition with the 
 (`phi_pairDet`). For large `N` it is injective on the combinations of a finite set of determinants, and in
 its target the coefficients are sums of Littlewood–Richardson coefficients.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.5
 -/
 

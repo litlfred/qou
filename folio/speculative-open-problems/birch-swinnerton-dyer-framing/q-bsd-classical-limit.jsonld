@@ -16,10 +16,10 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
     "papers/speculative-open-problems/blocks/rem-q-bsd-rank-zero",
-    "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
-    "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion",
-    "papers/quantum-observable-universe/blocks/conj-ns-kummer-specialisation",
-    "papers/quantum-observable-universe/blocks/thm-qu-to-qou"
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
+    "papers/meqou-geometry-and-mass/blocks/rem-aether-gm-torsion",
+    "papers/meqou-geometry-and-mass/blocks/conj-ns-kummer-specialisation",
+    "papers/meqou-foundations/blocks/thm-qu-to-qou"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
   "cites": [

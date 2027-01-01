@@ -28,6 +28,6 @@ $$
   \beta(3) \;=\; L(\chi_4, 3) \;=\; \mathrm{Im}\,\mathrm{Li}_3(i) \;=\; \frac{\pi^3}{32},
 $$
 
-where $\chi_4$ is the non-trivial Dirichlet character mod 4 ($\chi_4(1) = 1, \chi_4(3) = -1$) and $\beta$ is the Dirichlet beta function. This value is classical (Euler) and is not an instance of the displayed formula, since $K = 4$ is not prime and $\chi_4$ is odd at odd $n = 3$; it follows from [General Jonquière Tate-rationality](#quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality) at $(n, K) = (3, 4)$.
+where $\chi_4$ is the non-trivial Dirichlet character mod 4 ($\chi_4(1) = 1, \chi_4(3) = -1$) and $\beta$ is the Dirichlet beta function. This value is classical (Euler) and is not an instance of the displayed formula, since $K = 4$ is not prime and $\chi_4$ is odd at odd $n = 3$; it follows from [General Jonquière Tate-rationality](#meqou-geometry-and-mass:prop:jonquiere-cyclotomic-bernoulli-rationality) at $(n, K) = (3, 4)$.
 
 The numerical verification, the $N=5$ instance, the analytic-number-theory bridge, the Catalan-constant instance, and cross-references are recorded in the [details note](#rem:cyclotomic-l-value-decomposition-details).

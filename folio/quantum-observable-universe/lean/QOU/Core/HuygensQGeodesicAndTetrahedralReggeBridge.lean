@@ -448,19 +448,78 @@ theorem five_tet_regge_gap_and_six_tet_buckling_rat :
       chebU 5 (1 / 3 : ℚ) = 230 / 243 ∧ 0 < chebU 5 (1 / 3 : ℚ) := by
   norm_num [chebT, chebU]
 
-/-- Polymorphic strict-ordered-field form of the 5-tetrahedron Regge gap and 6-tetrahedron
-Chebyshev sign flip across $(1, 0)$ over any `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`. -/
+/-- Polymorphic strict-ordered-commutative-ring form of the 5-tetrahedron Regge gap and
+6-tetrahedron Chebyshev sign flip across $(1, 0)$ over any
+`[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]` in which `2` and `3` are units. -/
 theorem five_tet_regge_gap_ordered_field {K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
-    (0 : K) < 1 / 3 ∧ (1 / 3 : K) < 1 / 2 ∧
-      chebT 3 (1 / 3 : K) = -23 / 27 ∧
-      chebT 5 (1 / 3 : K) = 241 / 243 ∧
-      1 - chebT 5 (1 / 3 : K) = 2 / 243 ∧
-      0 < 1 - chebT 5 (1 / 3 : K) ∧
-      chebT 6 (1 / 3 : K) = 329 / 729 ∧
-      chebU 4 (1 / 3 : K) = -11 / 81 ∧ chebU 4 (1 / 3 : K) < 0 ∧
-      chebU 5 (1 / 3 : K) = 230 / 243 ∧ 0 < chebU 5 (1 / 3 : K) := by
-  norm_num [chebT, chebU]
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) :
+    (0 : K) < Ring.inverse 3 ∧ Ring.inverse (3 : K) < Ring.inverse 2 ∧
+      chebT 3 (Ring.inverse 3 : K) = -23 * Ring.inverse 27 ∧
+      chebT 5 (Ring.inverse 3 : K) = 241 * Ring.inverse 243 ∧
+      1 - chebT 5 (Ring.inverse 3 : K) = 2 * Ring.inverse 243 ∧
+      0 < 1 - chebT 5 (Ring.inverse 3 : K) ∧
+      chebT 6 (Ring.inverse 3 : K) = 329 * Ring.inverse 729 ∧
+      chebU 4 (Ring.inverse 3 : K) = -11 * Ring.inverse 81 ∧
+      chebU 4 (Ring.inverse 3 : K) < 0 ∧
+      chebU 5 (Ring.inverse 3 : K) = 230 * Ring.inverse 243 ∧
+      0 < chebU 5 (Ring.inverse 3 : K) := by
+  have e2 : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  have e3 : (3 : K) * Ring.inverse 3 = 1 := Ring.mul_inverse_cancel _ h3
+  have hi2 : (0 : K) < Ring.inverse 2 :=
+    (pos_iff_pos_of_mul_pos (by rw [e2]; exact one_pos)).mp (by norm_num)
+  have hi3 : (0 : K) < Ring.inverse 3 :=
+    (pos_iff_pos_of_mul_pos (by rw [e3]; exact one_pos)).mp (by norm_num)
+  have hlt : Ring.inverse (3 : K) < Ring.inverse 2 := by
+    have hmul : (0 : K) < 6 * (Ring.inverse 2 - Ring.inverse 3) := by
+      have : (6 : K) * (Ring.inverse 2 - Ring.inverse 3) = 1 := by linear_combination 3 * e2 - 2 * e3
+      rw [this]; exact one_pos
+    have : (0 : K) < Ring.inverse 2 - Ring.inverse 3 :=
+      (pos_iff_pos_of_mul_pos hmul).mp (by norm_num)
+    linarith
+  have h27 : Ring.inverse (27 : K) = Ring.inverse (3 : K) ^ 3 := by
+    rw [show (27 : K) = 3 ^ 3 by norm_num, Ring.inverse_pow]
+  have h81 : Ring.inverse (81 : K) = Ring.inverse (3 : K) ^ 4 := by
+    rw [show (81 : K) = 3 ^ 4 by norm_num, Ring.inverse_pow]
+  have h243 : Ring.inverse (243 : K) = Ring.inverse (3 : K) ^ 5 := by
+    rw [show (243 : K) = 3 ^ 5 by norm_num, Ring.inverse_pow]
+  have h729 : Ring.inverse (729 : K) = Ring.inverse (3 : K) ^ 6 := by
+    rw [show (729 : K) = 3 ^ 6 by norm_num, Ring.inverse_pow]
+  have hT3 : chebT 3 (Ring.inverse 3 : K) = -23 * Ring.inverse 27 := by
+    rw [h27]; simp only [chebT]
+    linear_combination (3 * Ring.inverse (3 : K) + 9 * Ring.inverse (3 : K) ^ 2) * e3
+  have hT5 : chebT 5 (Ring.inverse 3 : K) = 241 * Ring.inverse 243 := by
+    rw [h243]; simp only [chebT]
+    linear_combination
+      (-5 * Ring.inverse (3 : K) - 15 * Ring.inverse (3 : K) ^ 2
+        - 25 * Ring.inverse (3 : K) ^ 3 - 75 * Ring.inverse (3 : K) ^ 4) * e3
+  have h1mT5 : 1 - chebT 5 (Ring.inverse 3 : K) = 2 * Ring.inverse 243 := by
+    rw [hT5, h243]
+    linear_combination
+      (1 + 3 * Ring.inverse (3 : K) + 9 * Ring.inverse (3 : K) ^ 2
+        + 27 * Ring.inverse (3 : K) ^ 3 + 81 * Ring.inverse (3 : K) ^ 4) * (-e3)
+  have hT6 : chebT 6 (Ring.inverse 3 : K) = 329 * Ring.inverse 729 := by
+    rw [h729]; simp only [chebT]
+    linear_combination
+      (1 + 3 * Ring.inverse (3 : K) - 9 * Ring.inverse (3 : K) ^ 2
+        - 27 * Ring.inverse (3 : K) ^ 3 - 33 * Ring.inverse (3 : K) ^ 4
+        - 99 * Ring.inverse (3 : K) ^ 5) * e3
+  have hU4 : chebU 4 (Ring.inverse 3 : K) = -11 * Ring.inverse 81 := by
+    rw [h81]; simp only [chebU]
+    linear_combination
+      (1 + 3 * Ring.inverse (3 : K) - 3 * Ring.inverse (3 : K) ^ 2
+        - 9 * Ring.inverse (3 : K) ^ 3) * (-e3)
+  have hU5 : chebU 5 (Ring.inverse 3 : K) = 230 * Ring.inverse 243 := by
+    rw [h243]; simp only [chebU]
+    linear_combination
+      (-6 * Ring.inverse (3 : K) - 18 * Ring.inverse (3 : K) ^ 2
+        - 22 * Ring.inverse (3 : K) ^ 3 - 66 * Ring.inverse (3 : K) ^ 4) * e3
+  refine ⟨hi3, hlt, hT3, hT5, h1mT5, ?_, hT6, hU4, ?_, hU5, ?_⟩
+  · rw [h1mT5, h243]; positivity
+  · rw [hU4, h81]
+    have : (0 : K) < Ring.inverse 3 ^ 4 := by positivity
+    linarith
+  · rw [hU5, h243]; positivity
 
 end TetrahedralChebyshevRegge
 

@@ -32,6 +32,7 @@
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/math/0511710",
-  "note": "arXiv:math/0511710. 2-connections on 2-bundles: parallel transport of strings/surfaces via 2-groups. Literature route for the categorical gauge-action groupoid of app:standard-model (gauge structure one categorical level up). Uploaded library/arxiv-math-0511710v2/0511710v2.pdf (SM-uploads batch); queued for full read under bean qou-y139."
+  "URL": "https://doi.org/10.1090/conm/431/08264",
+  "note": "arXiv:math/0511710. 2-connections on 2-bundles: parallel transport of strings/surfaces via 2-groups. Literature route for the categorical gauge-action groupoid of app:standard-model (gauge structure one categorical level up). Uploaded library/arxiv-math-0511710v2/0511710v2.pdf (SM-uploads batch); queued for full read under bean qou-y139.",
+  "DOI": "10.1090/conm/431/08264"
 }

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-priced-least-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:priced-least-action",
+  "kind": "proposition",
+  "title": "With a price for each crossing, least action compares crossings first",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-dequantised-action",
+    "papers/meqou-foundations/blocks/prop-braiding-dirac-twist-defect"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-priced-least-action"
+  ],
+  "tags": [
+    "least-action",
+    "integer-program",
+    "selection-rule"
+  ],
+  "leanRef": "qou:QOU.LeastAction.PricedOrder.priced_least_action",
+  "text": "priced-least-action.md",
+  "provenance": "authored"
+}

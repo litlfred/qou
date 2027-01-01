@@ -3,12 +3,12 @@
   "description": "Re-scope: c_3 does not converge to -Vol(4_1). -Vol(4_1)=-2.02988 is anchor-blind, misses both anchors, and is ~7x worse at the muon (CAL-2) anchor than the keystone near-match; c_3=-2=J_Hopf(1) is the canonical shadow, not a hallucination. Vol(4_1) geometry kept; identification/tier corrected.",
   "auditOnly": "docs/audits/2026-07-11-gemini-session-c3-overclaim-continuum-and-lean-audit.md",
   "tier": "measurement-exact (high-precision anchor comparison; measures existing claims)",
-  "computedAt": "2026-12-23T02:32:53.626325+00:00",
-  "commitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
+  "computedAt": "2027-01-01T02:37:59.576833+00:00",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_c3_continuum_vol41_anchor_blind_probe.py",
-  "scriptHash": "51dffdbfd2ca",
+  "scriptHash": "4762fd658d79",
   "assertions": [
     {
       "name": "vol41_geometry_real",
@@ -48,12 +48,12 @@
     "verdict": "RE-SCOPE (scope-(a)): c_3 does NOT converge to -Vol(4_1). -Vol(4_1) = -2.0298832 is anchor-blind and misses BOTH anchors (muon +18.639%, proton +15.304%) while the actual c_3 SWINGS 2.89%. At the muon (CAL-2) anchor it is 1x WORSE than the keystone's own -Vol(4_1)+u-(10/3)u^2 near-match (+18.155%). The claim 'the continuum limit is EXACTLY -Vol(4_1) ... rigorously banishing all finite algebraic truncations' is unsupported (it makes the muon fit worse, still anchor-blind, still fails cross-anchor). And c_3 = -2 = J_Hopf(1) is the CANONICAL q=1 shadow (KC10 / KC20 C_Hopf(2)=-2), NOT a 'hallucination'. KEPT (real): the hyperbolic geometry Vol(4_1)=2*Cl_2(pi/3), the Lobachevsky saddle at pi/3. Only the c_3 IDENTIFICATION + the 'rigorous/exact' tier are corrected. Same class as the keystone re-scope (#3501/#3503). No c_k wired; production unchanged."
   },
   "context": {
-    "corrects": "folio/quantum-observable-universe/mass-theory/q-beta-c3-continuum-geometry.md (+.lean docstring)",
+    "corrects": "folio/meqou-standard-model/mass-theory/q-beta-c3-continuum-geometry.md (+.lean docstring)",
     "sibling_rescope": "docs/audits/2026-07-11-qbeta-c3-keystone-rescope-anchor-blind.md (#3501); #3503",
     "canonical_shadow": "registry KC10 (c_3->-2=J_Hopf(1)); KC20 (C_Hopf(2)=-2)",
     "kept": "Vol(4_1)=2*Cl_2(pi/3) hyperbolic geometry + Lobachevsky saddle at pi/3 (real)"
   },
-  "scriptCommitSha": "41ba12b1cb97c481a2ea9ea276c8bcea8bd56589",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

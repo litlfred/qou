@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "feynman1949",
+  "type": "article-journal",
+  "title": "Space-Time Approach to Quantum Electrodynamics",
+  "author": [
+    {
+      "family": "Feynman",
+      "given": "R. P."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "76",
+  "issue": "6",
+  "page": "769-789",
+  "issued": {
+    "date-parts": [
+      [
+        1949
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.76.769",
+  "URL": "https://doi.org/10.1103/PhysRev.76.769",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

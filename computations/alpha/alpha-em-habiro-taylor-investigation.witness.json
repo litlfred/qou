@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T12:42:11.059347+00:00",
-  "commitSha": "53ccfcfaa8e6fbb3d836eb271d18c5b1f67d6ee2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:37:47.967319+00:00",
+  "commitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "assertions": [
     {
       "name": "habiro_taylor_coefficients_match_recursion",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 585,
+  "durationMs": 139,
   "computation": "alpha-em-habiro-taylor-investigation",
   "scriptFile": "alpha_em_habiro_taylor_investigation.py",
-  "scriptHash": "d7bccd5b99aa",
-  "scriptCommitSha": "85be6bb661e7c7598b38b22b46118aaf9a07ea5b",
+  "scriptHash": "26d23ef8c454",
+  "scriptCommitSha": "dd96189c4cf284e33f05b8b8e349a7083eec992e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

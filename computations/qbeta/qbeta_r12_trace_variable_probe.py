@@ -47,7 +47,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sympy as sp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 from qbeta_ck_sseries_exact_rational import q, load_net_symbolic  # noqa: E402
 
 y = sp.Symbol("y")
@@ -158,7 +161,13 @@ def main() -> int:
         unit="bool (0 = no rational root ⇒ irreducible cubic over Q)",
         source="rational root test on C(y).")
     w.set_audit_only("docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md")
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact algebraic rational-root and trace-variable test on C(y) "
+            "at the zeta_4 cyclotomic fibre; never evaluates physical q0"
+        ),
+    })
     print(f"\nWitness: {out}")
     return 0
 

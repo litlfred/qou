@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/conj-c-from-color-flavor-swap",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:c-from-color-flavor-swap",
+  "kind": "conjecture",
+  "title": "Charge conjugation $C$ as the color-sheet flavor-swap $u \\leftrightarrow \\bar u$, $d \\leftrightarrow \\bar d$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
+    "papers/meqou-standard-model/blocks/conj-inter-nucleon-channel-color-tube",
+    "papers/meqou-foundations/blocks/def-bar-involution"
+  ],
+  "cites": [
+    "references/kashiwara1991",
+    "references/khovanovlauda2009",
+    "references/wigner1937"
+  ],
+  "tags": [
+    "charge-conjugation",
+    "color-tube",
+    "duality-d6",
+    "cpt-decomposition",
+    "axiom-class",
+    "open-problem",
+    "conditional-on-class"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.CFromColorFlavorSwap",
+  "text": "c-from-color-flavor-swap.md",
+  "provenance": "authored"
+}

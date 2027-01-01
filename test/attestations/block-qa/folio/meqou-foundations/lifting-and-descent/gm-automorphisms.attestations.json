@@ -1,0 +1,75 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/gm-automorphisms",
+    "path": "folio/meqou-foundations/lifting-and-descent/gm-automorphisms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a7817be1056f",
+          "ts": "957b6da31c65"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.560622Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "GmAutomorphisms.lean over a domain: isGroupLike_iff (group-like nonzero iff T k), algHom_T_eq_of_isGroupLike (endomorphism is q -> q^k), eq_one_or_neg_one_of_surjective (k = +-1), isGroupLike_T. Proof argument (diagonal support, idempotent coefficients in a domain; image spanned by q^{kn}) is the Lean's. Minor: existence of the maps q -> q^k and that q -> q^-1 is an automorphism are asserted, not in Lean (standard; Mathlib LaurentPolynomial.invert). Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "5f59384341ca",
+          "ts": "830dbde8741e",
+          "lean": "f9e3db234fa8",
+          "lean_statement": "927f9207b367"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2fb436367170827557ad063fa5e411c4030107a1",
+        "evidence": "The Lean theorem named by lean.ref (bean qou-swcp) states every item of the page, conjunct by conjunct; compiled with the standard axioms. The narrative proof establishes the same items."
+      },
+      {
+        "field_hash": {
+          "md": "5f59384341ca",
+          "ts": "830dbde8741e",
+          "lean": "de3ed524c667",
+          "lean_statement": "0bc96c1687c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a03580fdfbc9e8b7b9c10140fedb0258b20b1d69",
+        "evidence": "lean.ref names one theorem that states every item of the page, now with the exceptional map of part 4 named; standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "1a502e0e151c",
+          "ts": "830dbde8741e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against MathlibExt.LaurentGroupLike.gm_endomorphisms: over connected commutative ring R (idempotents {0, 1}), bialgebra endomorphisms of the multiplicative group scheme Spec R[q, q^{-1}] (Hopf algebra R[q, q^{-1}], Delta q = q tensor q) are q |-> q^n (n in Z), invertible iff n = +-1.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
+      }
+    ]
+  }
+}

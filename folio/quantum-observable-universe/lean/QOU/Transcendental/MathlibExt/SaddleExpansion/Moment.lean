@@ -1,26 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import MathlibContrib.Analysis.SaddleExpansion.Moment
 
 /-!
-# The Gaussian moments
+# `QOU.Transcendental.MathlibExt.SaddleExpansion.Moment` (import shim)
 
-Bean qou-vlow. The constants `∫ x^j exp (-x²) dx` of the saddle point expansion.
-
-Archimedean step: T3 integrable_pow_mul_exp
+This module moved to `MathlibContrib.Analysis.SaddleExpansion.Moment` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.SaddleExpansion.Moment` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace GaussianSaddle
-
-open Filter Topology MeasureTheory Set Complex
-
-/-- The Gaussian moment `∫ x^j exp (-x²) dx`. -/
-noncomputable def moment (j : ℕ) : ℝ := ∫ x : ℝ, x ^ j * Real.exp (-x ^ 2)
-
-/-- `x^j exp (-x²)` is integrable. -/
-theorem integrable_pow_mul_exp (j : ℕ) : Integrable fun x : ℝ => x ^ j * Real.exp (-x ^ 2) := by
-  have := integrable_rpow_mul_exp_neg_mul_sq (b := 1) one_pos (s := j)
-    (by have := (Nat.cast_nonneg j : (0 : ℝ) ≤ j); linarith)
-  simpa using this
-
-end GaussianSaddle

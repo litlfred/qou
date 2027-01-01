@@ -257,7 +257,13 @@ _out = (WitnessBuilder.wrap_legacy(
     engine="python-exact",
     start_time=_T0,
     )
-    .save())
+    .save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact finite-group enumeration of GL(3,F_2) = PSL(2,7) conjugacy "
+            "classes and irrep dimensions; never evaluates q0"
+        ),
+    }))
 print(f"\nWitness written to {_out}")
 print(f"All passed: {_witness['allPassed']} "
       f"({len(_witness['assertions'])} assertions)")

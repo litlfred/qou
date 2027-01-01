@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/lem-jucys-murphy-c2-specht-regular-trace",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:jucys-murphy-c2-specht-regular-trace",
+  "kind": "lemma",
+  "title": "Trace of the quadratic Jucys--Murphy central element $C_2 = \\sum_i L_i^2$ on Specht modules and the regular representation",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-jucys-murphy-central-spectrum"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-jucys-murphy-c2-specht-regular-trace"
+  ],
+  "cites": [
+    "references/macdonald1995",
+    "references/jucys1974",
+    "references/murphy1992",
+    "references/sagan2001",
+    "references/serre1977"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "central-element",
+    "specht-module",
+    "regular-representation",
+    "cell-content"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular",
+  "text": "jucys-murphy-c2-specht-regular-trace.md",
+  "provenance": "authored"
+}

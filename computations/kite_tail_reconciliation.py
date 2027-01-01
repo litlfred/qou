@@ -123,7 +123,13 @@ def main() -> int:
 
     w.add_data("results", results)
     w.add_data("convention", "D: z = q^3/(q^2+1); p-n letter bring_color_weighted")
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact symbolic sympy factorisation of convention-D Markov trace "
+            "denominator in formal u=q^(1/2); no substrate q0 read"
+        ),
+    })
     return 0
 
 
