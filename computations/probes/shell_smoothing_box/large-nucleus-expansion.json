@@ -1,0 +1,121 @@
+{
+ "windows_fm": [
+  [
+   30,
+   100
+  ],
+  [
+   30,
+   85
+  ],
+  [
+   40,
+   100
+  ],
+  [
+   45,
+   90
+  ]
+ ],
+ "rows": [
+  {
+   "Z": 82,
+   "N": 126,
+   "expansion_MeV_by_window": [
+    10.81,
+    11.14,
+    10.56,
+    10.59
+   ],
+   "strutinsky_4_1.2_MeV": 9.359646
+  },
+  {
+   "Z": 82,
+   "N": 110,
+   "expansion_MeV_by_window": [
+    -2.17,
+    -1.74,
+    -2.48,
+    -2.3
+   ],
+   "strutinsky_4_1.2_MeV": -3.75379
+  },
+  {
+   "Z": 50,
+   "N": 82,
+   "expansion_MeV_by_window": [
+    7.82,
+    8.16,
+    7.61,
+    7.58
+   ],
+   "strutinsky_4_1.2_MeV": 5.778277
+  },
+  {
+   "Z": 50,
+   "N": 70,
+   "expansion_MeV_by_window": [
+    2.46,
+    2.86,
+    2.19,
+    2.34
+   ],
+   "strutinsky_4_1.2_MeV": -0.236846
+  },
+  {
+   "Z": 40,
+   "N": 50,
+   "expansion_MeV_by_window": [
+    5.96,
+    6.39,
+    5.66,
+    5.89
+   ],
+   "strutinsky_4_1.2_MeV": 1.60174
+  },
+  {
+   "Z": 28,
+   "N": 34,
+   "expansion_MeV_by_window": [
+    -0.96,
+    -0.5,
+    -1.26,
+    -1.1
+   ],
+   "strutinsky_4_1.2_MeV": -7.838115
+  },
+  {
+   "Z": 20,
+   "N": 28,
+   "expansion_MeV_by_window": [
+    7.14,
+    7.55,
+    6.89,
+    6.84
+   ],
+   "strutinsky_4_1.2_MeV": -1.037083
+  },
+  {
+   "Z": 20,
+   "N": 20,
+   "expansion_MeV_by_window": [
+    14.51,
+    15.01,
+    14.19,
+    14.29
+   ],
+   "strutinsky_4_1.2_MeV": 3.991423
+  },
+  {
+   "Z": 14,
+   "N": 14,
+   "expansion_MeV_by_window": [
+    2.99,
+    3.48,
+    2.69,
+    2.67
+   ],
+   "strutinsky_4_1.2_MeV": -9.923779
+  }
+ ]
+}
