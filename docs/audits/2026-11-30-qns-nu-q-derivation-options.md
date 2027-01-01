@@ -407,6 +407,20 @@ It depends on the sign, and in neither case may the paper keep both terms.
 | D | ℏ_q/(2m) | M, time asymmetry | M | med | later |
 | B′ | 1/(2qd) physical layer | dimension d | S | — | inside B |
 
+## 3d. The curvature term on the state bundle (2027-01-01; owner card "a b c", step 3)
+
+**Normalisation.** `categorical-reeb-derivation-su2` identifies SU(2) with the **unit** three-sphere in ℂ². Its left-invariant orthonormal frame has [eᵢ, eⱼ] = 2 εᵢⱼₖ eₖ, so Ric = 2g. (Ric = ½g belongs to radius 2, where [eᵢ, eⱼ] = εᵢⱼₖ eₖ; that was a slip in an earlier message, corrected by swarm manager #2.) Δ_q in `def:q-navier-stokes` is d_qδ_q + δ_q d_q with the owner sign, that is, the vector Laplacian grad div − curl curl, which is minus the Hodge Laplacian.
+
+**Exact check** (pre-registered; `computations/probes/qns_curvature_term/`). It uses generic component functions in a left-invariant frame on ℝ⁴, with general structure constant c.
+- **v1 FAIL.** Its quaternionic fields had the opposite orientation, [Xᵢ, Xⱼ] = −2εᵢⱼₖXₖ. The frame self-check C0 failed, and C1–C3 failed as a consequence.
+- **v2 PASS C0–C4.** It changes only the frame sign, with the predictions unchanged.
+- C1 (Weitzenböck): Δ_q v = Δ_rough v − Ric(v), with Ric = (c²/2) g.
+- C2: ∇·(∇v + ∇vᵀ − ⅔(div v) g) = Δ_rough v + Ric(v) + ⅓ grad div v = Δ_q v + 2 Ric(v) + ⅓ grad div v.
+- C3, unit sphere and div v = 0: ρ⁻¹∇·σ_q at constant ρ equals **ν_q(Δ_q v + 2Ric(v)) = ν_q Δ_q v + 4ν_q v** against the Hodge (owner-sign) Laplacian, and ν_q Δ_rough v + 2ν_q v against the rough Laplacian.
+- C4: if "SU(2) covariant derivative" is read as the flat left-trivialised connection, the extra term has first order: a torsion term c·εᵢⱼₖ eₖvᵢ, not a curvature term. Then the sentence "differs by curvature terms" would misname it.
+
+**Open for the owner (no page text without a card).** The remark's sentence is correct for the Levi-Civita reading, and the difference is exactly 2ν_q Ric(v) = 4ν_q v. Possible follow-ups, each needing a card: name the term; state which connection ∇_A is; or leave the sentence as it is.
+
 ## 4. Side observations (no edits made; owner-gated)
 
 1. **Sign of the viscous term.** `def:q-navier-stokes` writes `+½(1−q⁻¹)Δ_q v`
