@@ -123,7 +123,8 @@ theorem isSemisimpleRing_of_regTraceGram_det_mem_nonZeroDivisors
     follows — no further Hecke input.  The `n = 2` value is already
     computed concretely in `QOU.Hecke.H2CompanionRep`. -/
 theorem isSemisimpleRing_of_regTraceGram_det_ne_zero
-    {K A : Type*} [Field K] [Ring A] [Algebra K A] {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A)
+    {K A : Type*} [CommRing K] [IsDomain K] [IsArtinianRing K] [Ring A] [Algebra K A]
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A)
     (h : (BilinForm.toMatrix b (regTraceBilin K A)).det ≠ 0) :
     IsSemisimpleRing A :=
   isSemisimpleRing_of_regTraceGram_det_mem_nonZeroDivisors b (mem_nonZeroDivisors_of_ne_zero h)

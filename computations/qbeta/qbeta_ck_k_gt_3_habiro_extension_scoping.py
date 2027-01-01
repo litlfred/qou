@@ -190,9 +190,9 @@ def main() -> int:
     print()
     print(f"  Ladder precision at q_0:")
     print(f"    eps(Q_N2 with c_2 = -1 STRUCTURAL)        = "
-          f"{float(eps_N2):+9.3f} ppm")
+          f"{mp.nstr(eps_N2, 8)} ppm")
     print(f"    eps(Q_N3 with c_3 empirical, exact at u³) = "
-          f"{float(eps_N3):+12.6f} ppm (extraction residual)")
+          f"{mp.nstr(eps_N3, 8)} ppm (extraction residual)")
     print()
     print(f"  c_3 values:")
     print(f"    c_3 empirical (this probe, exact at u³) = "
@@ -200,7 +200,7 @@ def main() -> int:
     print(f"    c_3 closure formula (main, NEAR-MATCH)  = "
           f"{mp.nstr(c_3_closure, 15)}")
     print(f"    delta = {mp.nstr(c_3_closure - c_3_empirical, 8)}")
-    print(f"            ({float(mp.fabs(c_3_closure - c_3_empirical)/c_3_empirical*1e6):.2f} ppm)")
+    print(f"            ({mp.nstr(mp.fabs(c_3_closure - c_3_empirical) / c_3_empirical * mp.mpf('1e6'), 8)} ppm)")
     print()
     print(f"  Empirical c_4 (from N=3 → CODATA residual, u⁴ coefficient):")
     print(f"    c_4_emp = {mp.nstr(c_4_empirical, 15)}")
@@ -259,12 +259,12 @@ def main() -> int:
         dist_from_one = mp.fabs(correction - 1)
         print(f"  {name[:45]:<45} {mp.nstr(base_val, 10):>14}  "
               f"correction = {mp.nstr(correction, 10):<14}  "
-              f"|c-1| = {float(dist_from_one):.4f}")
+              f"|c-1| = {mp.nstr(dist_from_one, 6)}")
         results.append({
             "base_name": name,
             "base_value_at_q0": mp.nstr(base_val, 20),
             "correction_factor": mp.nstr(correction, 20),
-            "dist_from_one": float(dist_from_one),
+            "dist_from_one": float(dist_from_one),  # float64-ok: frozen witness JSON float dist_from_one (zero-drift)
         })
 
     print()
@@ -310,7 +310,7 @@ def main() -> int:
         print(f"  Test: does correction match the c_3 Habiro form?")
         print(f"    c_3-style: (1 + ℏ_q·[3]_q/25 + ℏ_q³/[2]_q) = "
               f"{mp.nstr(c3_style, 12)}")
-        print(f"    relative gap: {float(match_c3_style * 1e6):.1f} ppm")
+        print(f"    relative gap: {mp.nstr(match_c3_style * mp.mpf('1e6'), 6)} ppm")
         if match_c3_style < mp.mpf("1e-3"):
             print(f"    ✓ Habiro template MAY extend to c_4 (same correction shape)")
         else:
@@ -326,7 +326,7 @@ def main() -> int:
     print()
     print(f"  c_2 = -1                 STRUCTURAL ✓ (PR #1786)")
     print(f"  c_3 = -(q²+q⁻²)·(1+...)  NEAR-MATCH closed via [3]_q/25 (main)")
-    print(f"  c_4 = {float(c_4_empirical):.4e}  vanishes at consistent precision")
+    print(f"  c_4 = {mp.nstr(c_4_empirical, 5)}  vanishes at consistent precision")
     print()
     print(f"  ★ MAJOR FINDING — c_4 'extraction' in qbeta_1ppq_achieved.py")
     print(f"    is a normalization artifact, NOT a genuine ladder coefficient.")
@@ -534,6 +534,7 @@ def main() -> int:
             * mp.mpf("1e6"), 10),
         "docstring_claims_ppm": "2.65",
     })
+    from decimal import Decimal
     builder.add_caveat(
         f"This module's docstring says the c_3 closure lands 2.65 ppm "
         f"from target and 'closes the 10 ppm gate'. Measured here, the "
@@ -542,7 +543,7 @@ def main() -> int:
         f"differ by "
         f"{mp.nstr(mp.fabs(c_3_closure - c_3_empirical) / mp.fabs(c_3_empirical) * mp.mpf('1e6'), 6)} "
         f"ppm — they are not the same c_3. The empirical one absorbs "
-        f"the entire {float(eps_N2):+.1f} ppm N=2 residual at u³, so it "
+        f"the entire {Decimal(mp.nstr(eps_N2, 30)):+.1f} ppm N=2 residual at u³, so it "
         f"is ~981, of the same order as the -974 recorded in "
         f"q-beta-operator-valued-N3.witness.json, while the closure "
         f"formula is O(1). No assertion above compares them, because "

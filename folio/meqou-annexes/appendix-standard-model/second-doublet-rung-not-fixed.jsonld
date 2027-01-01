@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "No structural route fixes the decoupling rung of the second doublet",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+    "papers/meqou-empirics/blocks/def-second-doublet-threshold",
     "papers/meqou-standard-model/blocks/def-bring-resolvent"
   ],
-  "interprets": "papers/meqou-empirics/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+  "interprets": "papers/meqou-empirics/blocks/def-second-doublet-threshold",
   "tags": [
     "appendix",
     "standard-model",

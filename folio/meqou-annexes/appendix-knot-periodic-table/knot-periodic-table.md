@@ -83,7 +83,7 @@ Chebyshev recurrence
 $\hat{V}(n+1, q) = (q - q^{-1}) \hat{V}(n, q) + \hat{V}(n-1, q)$,
 giving the geometric ladder $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}$, which is not the Rydberg ladder $1/n^2$.  Sub-shell
 structure ($s, p, d, f$ with capacities $2, 6, 10, 14$) is formulated on the single-component $T_{2,3}$ normal-bundle model; on the primary two-component $T(2,2)$ closure of the stabilised electron braids $e_n \in B_{n+2}$
-([shell--writhe correspondence](#meqou-empirics:conj:hydrogen-shell-writhe)), the corresponding two-component orbital multiplicity and $1/n^2$ energy derivations remain open.
+([shell--writhe correspondence](#meqou-empirics:prop:hydrogen-shell-writhe)), the orbital multiplicity $n^2$ follows from [the two-component Seifert surfaces](#meqou-standard-model:thm:two-component-seifert-orbital-and-spin-stats), and the $1/n^2$ energies are not derived.
 
 **:refterm[Beta decay]{#meqou-standard-model:beta-decay-skein} universality.**
 
