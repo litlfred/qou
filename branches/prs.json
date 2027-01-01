@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:47:32Z",
- "generatedBy": "preview-index.yml run 53218340268",
+ "generatedAt": "2027-01-01T23:50:43Z",
+ "generatedBy": "preview-index.yml run 53218700099",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -70,6 +70,80 @@
  },
  "prs": [
   {
+   "number": 22468,
+   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d384e626e8e44ff3eaee5125f6b4c5d31b65d7f2",
+   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
+   "updatedAt": "2027-01-01T23:49:40Z",
+   "createdAt": "2027-01-01T13:44:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22704,
+   "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5adf0bbb15fe840fa53faa127b4d0da31366162e",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T23:49:36Z",
+   "createdAt": "2027-01-01T23:49:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22701,
+   "title": "The Standard Model axioms allow a Majorana neutrino mass",
+   "stage": "ready",
+   "labels": [],
+   "head": "c8ac1ac005b6a7aded22b8913670b1c0a9e5ceb0",
+   "branch": "claude/majorana-from-axioms-2027-01-01",
+   "updatedAt": "2027-01-01T23:49:34Z",
+   "createdAt": "2027-01-01T23:42:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
+   }
+  },
+  {
+   "number": 22698,
+   "title": "N12 names the Higgs object: restriction of scalars (owner tap; replaces #19567)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "e73e8dad3fb829f287912c5b2b2705f07c684146",
+   "branch": "claude/n12-higgs-object-clause-2027-01-01",
+   "updatedAt": "2027-01-01T23:49:23Z",
+   "createdAt": "2027-01-01T23:35:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 22582,
+   "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "331e1df628141ebc2e1d888ea89c6a1c3e9d42fc",
+   "branch": "claude/charge-line-stokes-figure-2027-01-01",
+   "updatedAt": "2027-01-01T23:49:09Z",
+   "createdAt": "2027-01-01T19:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
    "number": 22703,
    "title": "Lean: the organic bond scales are a free choice (scaling lemma)",
    "stage": "ready",
@@ -80,23 +154,6 @@
    "createdAt": "2027-01-01T23:46:40Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22590,
-   "title": "Label choices fixed by the Standard Model axioms as \"SM axioms\"",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "87b6edba432ddc4431185fe978bd4fa19f0a1207",
-   "branch": "claude/sm-axioms-label-2027-01-01",
-   "updatedAt": "2027-01-01T23:46:18Z",
-   "createdAt": "2027-01-01T20:11:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8AQvvFaTWi7uZa6tHXy1Cv"
-   }
   },
   {
    "number": 22696,
@@ -114,53 +171,6 @@
    }
   },
   {
-   "number": 22701,
-   "title": "The Standard Model axioms allow a Majorana neutrino mass",
-   "stage": "draft",
-   "labels": [],
-   "head": "40d5abd4cde671e16ee00845cefd221fb74c2db6",
-   "branch": "claude/majorana-from-axioms-2027-01-01",
-   "updatedAt": "2027-01-01T23:45:43Z",
-   "createdAt": "2027-01-01T23:42:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
-   }
-  },
-  {
-   "number": 22702,
-   "title": "Merge Train 18f: salvage #22451 (3 reading remarks), #22374 (TV figure-8 probe), and #20084 (3 remaining prose files)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7d5b81bb9d22710c2641f4283b8a7dd89c082a9f",
-   "branch": "claude/stale-cleanup-train-18f-2027-01-01",
-   "updatedAt": "2027-01-01T23:45:32Z",
-   "createdAt": "2027-01-01T23:45:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22468,
-   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
-   "stage": "draft",
-   "labels": [],
-   "head": "617323c103387367086b9623038bda5b5fc3bf0c",
-   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
-   "updatedAt": "2027-01-01T23:43:09Z",
-   "createdAt": "2027-01-01T13:44:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
    "number": 22652,
    "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
    "stage": "draft",
@@ -171,23 +181,6 @@
    "createdAt": "2027-01-01T22:03:23Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22698,
-   "title": "N12 names the Higgs object: restriction of scalars (owner tap; replaces #19567)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "a3e6bb0e359de6c452977157e6fc8871c4eb1b38",
-   "branch": "claude/n12-higgs-object-clause-2027-01-01",
-   "updatedAt": "2027-01-01T23:35:13Z",
-   "createdAt": "2027-01-01T23:35:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
   },
   {
    "number": 22560,
@@ -242,27 +235,6 @@
    "createdAt": "2026-12-25T18:25:26Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20084,
-   "title": "Half-power: the last 3 new uses with a named root (owner card 2026-12-26)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9259c70105c5176c363786df9930088f2bb90687",
-   "branch": "claude/half-power-last-three-2026-12-26",
-   "updatedAt": "2027-01-01T23:26:02Z",
-   "createdAt": "2026-12-26T16:58:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
@@ -417,21 +389,6 @@
    }
   },
   {
-   "number": 22582,
-   "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "4021c6784dff173c3d6717860db3a1910c9a6480",
-   "branch": "claude/charge-line-stokes-figure-2027-01-01",
-   "updatedAt": "2027-01-01T20:10:51Z",
-   "createdAt": "2027-01-01T19:49:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
    "number": 22516,
    "title": "Im Li\u2083(\u03b6\u2085) rows in the figure-eight witness and K-theory Rosetta tables (owner card)",
    "stage": "draft",
@@ -468,24 +425,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   }
-  },
-  {
-   "number": 19862,
-   "title": "beans: claim qou-v3oz",
-   "stage": "ready",
-   "labels": [],
-   "head": "f633e156a0dd6965c87286f385284f4bdc02e44d",
-   "branch": "claude/claim-qou-v3oz-20261226",
-   "updatedAt": "2027-01-01T19:06:44Z",
-   "createdAt": "2026-12-26T12:32:33Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
@@ -589,24 +528,6 @@
    "createdAt": "2027-01-01T13:53:32Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22451,
-   "title": "Three conjecture blocks restated as remarks marked as readings (one-rule card, second application)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7fe9ffa719d18e7a5adcf60a6ac1afccc1cd8f71",
-   "branch": "claude/conjecture-lot-two-2027-01-01",
-   "updatedAt": "2027-01-01T13:52:51Z",
-   "createdAt": "2027-01-01T13:27:14Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22390,
@@ -754,29 +675,6 @@
    "thread": {}
   },
   {
-   "number": 22374,
-   "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3df2fa69d63c0fc90dd9df8dbf07858e224d94c1",
-   "branch": "claude/xg15-tv-figure-eight-convergence",
-   "updatedAt": "2027-01-01T13:31:32Z",
-   "createdAt": "2027-01-01T02:59:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22403,
    "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
    "stage": "draft",
@@ -848,48 +746,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21602,
-   "title": "Bean qou-f2dd: tables merged, one check left",
-   "stage": "ready",
-   "labels": [],
-   "head": "98ea402999f6146f86f6cb5b8d41090a334c02fc",
-   "branch": "claude/bean-recast-handover-2026-12-29",
-   "updatedAt": "2027-01-01T00:12:02Z",
-   "createdAt": "2026-12-29T20:19:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPet9v896x9YmtucErs"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21585,
-   "title": "beans: qou-nurv, tick the merged neutrino page fixes",
-   "stage": "ready",
-   "labels": [],
-   "head": "c1e7d3812c2b03b3aa9bb3227f63e5e8c7de3666",
-   "branch": "claude/bean-nurv-fixes-merged-2026-12-29",
-   "updatedAt": "2027-01-01T00:12:02Z",
-   "createdAt": "2026-12-29T18:54:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
