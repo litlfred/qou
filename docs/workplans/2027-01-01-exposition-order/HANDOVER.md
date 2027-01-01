@@ -10,9 +10,9 @@ Paused on the word of swarm manager #2. The remaining moves wait until the strea
 | #22632 | nine results of Volume 0 move, new section on the Hecke algebra | merged |
 | #22602 | two results to Braids and Knots | merged |
 | #22626 | 16 citations corrected, Volume 2 | merged |
-| #22649 | observation chapter to Volume 0, contains #21687 | draft, head `2c818d8b91`, main merged; eleven fresh reviews entered; **only `joint-galois-braid-cells` is left**: its Lean module does not build on main, because `zpow_injective_of_not_root_of_unity` was removed and is still used |
-| #22654 | two small lemmas | draft, head `726b346760`, all checks clean, both reviews entered; waits for the word on one corrected proof sentence |
-| #22662 | five chemistry results move | draft, head `7541ac2876`; waits for the owner's look at the changed introduction sentences |
+| #22649 | observation chapter to Volume 0, contains #21687 | draft, head `2c818d8b91`, main merged; eleven fresh reviews entered; **only `joint-galois-braid-cells` is left**: its Lean module does not build on main (repair: #22667), because `zpow_injective_of_not_root_of_unity` was removed and is still used |
+| #22654 | two small lemmas | merged |
+| #22662 | five chemistry results move | draft, head `7541ac2876`; the owner: wait for the cuts |
 | #22560 | these documents | draft |
 
 ## On hold
