@@ -16,8 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/thm-hyperbolic-volume-topological-invariant",
     "papers/meqou-standard-model/blocks/thm-borromean-complement",
-    "papers/meqou-standard-model/blocks/thm-coloured-jones-borromean-rings",
-    "papers/meqou-standard-model/blocks/thm-volume-conjecture-figure-eight-borromean"
+    "papers/meqou-geometry-and-mass/blocks/thm-borromean-n-dim-jones",
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-borromean-volume-conjecture"
   ],
   "foreshadows": [
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture"

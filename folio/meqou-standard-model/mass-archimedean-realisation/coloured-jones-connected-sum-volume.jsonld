@@ -15,8 +15,8 @@
   "title": "Coloured Jones polynomials and the volume conjecture for connected sums",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
-    "papers/meqou-standard-model/blocks/thm-volume-conjecture-figure-eight-borromean",
-    "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-invariants",
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-borromean-volume-conjecture",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-kashaev-volume-zero",
     "papers/meqou-standard-model/blocks/thm-volume-conjecture-five-two",
     "papers/meqou-standard-model/blocks/thm-coloured-jones-five-two-braid",
     "papers/meqou-standard-model/blocks/prop-connected-sum-multiplicativity",
