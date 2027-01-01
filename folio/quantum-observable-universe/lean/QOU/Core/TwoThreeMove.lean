@@ -62,10 +62,6 @@ def upFun (η : R) (s : Fin 2) (f : Fin 4 → R) : Fin 4 → R :=
     ![η * min (f 0) (min (f 2) (f 3)) + (f 0 - min (f 0) (min (f 2) (f 3))), f 1 + η * min (f 0) (min (f 2) (f 3)),
       f 2 - min (f 0) (min (f 2) (f 3)), f 3 - min (f 0) (min (f 2) (f 3))]] s
 
-/-- Four numbers that are not negative and have the sum `1`. If one is `1`, the others are `0`. -/
-theorem eq_zero_of_eq_one {a b c d : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (h : a + b + c + d = 1) (h1 : a = 1) : b = 0 ∧ c = 0 ∧ d = 0 :=
-  ⟨by linarith, by linarith, by linarith⟩
-
 /-- From a tetrahedron around the axis to the tetrahedron of the end `s`. -/
 def down (h3 : 3 * θ = 2) (s : Fin 2) (p : Point (Fin 4) R 2) : Point (Fin 4) R 2 :=
   have hθ : 0 < θ := by nlinarith
