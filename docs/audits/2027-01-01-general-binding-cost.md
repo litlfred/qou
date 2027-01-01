@@ -252,7 +252,9 @@ No present number changes. Every coloured strand in them has degree two.
 
 Since chosen ingredients enter, a number computed with this formula at degree three or more is a selected estimate, not a derived one.
 
-## 7. Proposed page text (text only; no page is changed)
+## 7. Page text
+
+The first two texts are on the pages since 1 January 2027, on the owner's typed words *"Add it to the pages:"*. On the page the degree is written $r$, because $k$ is the colour there. The two rows for the table of named choices are not added: whether they are numbered and counted is not decided.
 
 **In `def:mass-tower-colour-fidelity`,** one paragraph after the definition:
 

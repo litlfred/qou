@@ -16,6 +16,8 @@ $$
 
 *where $P_k$ is the colour-$k$ Jones–Wenzl projector. On a composite link, whose canonical decomposition (split components, then prime pieces) has pieces given by braid words $W_1, \dots, W_p$, the binding cost is the sum over the pieces, $\mathcal M = \sum_{i=1}^{p} \mathcal M(W_i)$.*
 
+**This is the degree-two case of a formula for strands of any degree.** For a [strand](#meqou-foundations:def:fundamental-object) $Y$ of degree $r$, a colour is a list $l = (l_1, \dots, l_{r-1})$ of natural numbers, one for each bound state $\Lambda^i Y$. The strand $V$ has degree two and one such number, written $k$ above. The weight of a colour is its quantum dimension divided by the dimensions of the bound states it contains, $w_l = \dim_q V_l / \prod_i (\dim_q \Lambda^i Y)^{l_i}$, and the weights have a finite sum for $q > 1$. Summing over these colours is a choice. Another choice is that a strand on which the word acts by a scalar, such as quark colour in the singlet, leaves the cost unchanged. The slot function $f$ is fixed here for degree two only; from degree three on it is open.
+
 This form is provisionally adopted for production. It remains under research, and its four ingredients have different status.
 
 1. **The slot functional $f$ is derived.** It is the symmetric Jackson integral of $\ln(1+t)/t$ and the $K$-normalised trace-log on the Verma module $M(-\rho)$ ([radial trace-log](#prop:mtower-radial-trace-log)), given premise $P_f$, bar covariance of the slot functional. Premise $P_f$ follows from slot-level additivity, and the log-determinant form of the radial factor from that together with totality of the slot on the base ring, both adopted principles ([Verma origin](#prop:mtower-verma-origin)).
