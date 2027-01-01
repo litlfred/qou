@@ -15,7 +15,7 @@ export default proposition({
   label: "prop:borromean-decuplet",
   title: "The baryon decuplet as symmetric Borromean channel",
   uses: [
-    "prop:schur-weyl-eightfold",
+    "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
     "def:borromean-baryon",
   ],
   cites: ["greenberg1964", "han-nambu1965"],
