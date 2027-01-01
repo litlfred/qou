@@ -741,7 +741,9 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
-    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "rem:nine-strand-hopf-quantum",
+    # q_beta_nine_strand also rests on def:nine-strand-saddle-factorises (a choice since 2027-01-01, owner card
+    # "Yes, the eight, one PR each"); PR 22468 moves the row to Selected.
+    "q_beta_nine_strand": ["rem:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named def:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
     "v_weak": ["ident:electroweak-vev-fixed-point"],
@@ -962,7 +964,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
 _COULOMB_LATTICE_CHOICES_2027_01_01: dict[str, list[str]] = {
     "dd_mirror_split_fcc": ["def:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["def:uniform-sphere-fcc-charge"],
-    "mirror_coulomb": ["def:site-packed-charge"],
+    "mirror_coulomb": ["def:site-packed-charge", "def:coulomb-cell-fibre-steps"],
     "mirror_coulomb_site_sum": ["def:site-packed-charge"],
     "binding_one_density": ["def:site-packed-charge"],
     "binding_one_density_octahedral": ["def:site-packed-charge"],

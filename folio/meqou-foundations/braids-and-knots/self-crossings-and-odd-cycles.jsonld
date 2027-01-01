@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-self-crossings-and-odd-cycles",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:self-crossings-and-odd-cycles",
+  "kind": "proposition",
+  "title": "Components without net self-crossing have an odd number of strands",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-braid-closure-geometry"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-self-crossings-and-odd-cycles"
+  ],
+  "tags": [
+    "braid-closure",
+    "writhe",
+    "permutation",
+    "parity"
+  ],
+  "leanRef": "qou:QOU.MassTheory.NeutralWordOddCycles.odd_of_mem_cycleType",
+  "text": "self-crossings-and-odd-cycles.md",
+  "provenance": "authored"
+}
