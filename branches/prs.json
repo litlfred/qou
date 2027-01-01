@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:47:52Z",
- "generatedBy": "preview-index.yml run 53204122528",
+ "generatedAt": "2027-01-01T21:51:04Z",
+ "generatedBy": "preview-index.yml run 53204614533",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -85,20 +85,92 @@
  },
  "prs": [
   {
+   "number": 22623,
+   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "969d81f9fc215089de33d9bd79c65bd974d19d9b",
+   "branch": "claude/schur-weyl-every-ring-2027-01-01",
+   "updatedAt": "2027-01-01T21:50:39Z",
+   "createdAt": "2027-01-01T20:53:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22645,
+   "title": "Charge forms: Nahm's equation over any commutative ring, and its Rogers value",
+   "stage": "ready",
+   "labels": [],
+   "head": "0d2bc3fadd42c3a67700a3bf8b1d782f3ede32f5",
+   "branch": "claude/charge-form-rogers-2027-01-01",
+   "updatedAt": "2027-01-01T21:50:05Z",
+   "createdAt": "2027-01-01T21:50:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
+   }
+  },
+  {
    "number": 22643,
    "title": "The figure-eight quadratic is the quadratic of the aether ring, read at a power of q",
-   "stage": "draft",
+   "stage": "ready",
    "labels": [
     "preview"
    ],
    "head": "5aa179f3b34fbef1d5fe6bf15e0b19498a5826ba",
    "branch": "claude/stationary-ring-2027-01-01",
-   "updatedAt": "2027-01-01T21:47:16Z",
+   "updatedAt": "2027-01-01T21:50:03Z",
    "createdAt": "2027-01-01T21:47:13Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8bCRuShh6aEQjunEUE7ggR"
+   }
+  },
+  {
+   "number": 22636,
+   "title": "The shared centre of strands and charges: \u2124/6 for degrees 2 and 3",
+   "stage": "ready",
+   "labels": [],
+   "head": "967820d97f29ced4d9200db66865e6a0ed5c931f",
+   "branch": "claude/shared-centre-2027-01-01",
+   "updatedAt": "2027-01-01T21:48:58Z",
+   "createdAt": "2027-01-01T21:20:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22644,
+   "title": "The Standard Model: every object with a dual is built from V, W and L",
+   "stage": "draft",
+   "labels": [],
+   "head": "4ccef49487978ab118dc43d4ccd136d39d140df7",
+   "branch": "claude/standard-model-every-dualisable-object-2027-01-01",
+   "updatedAt": "2027-01-01T21:48:10Z",
+   "createdAt": "2027-01-01T21:48:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: audit, Lean, and page corrections",
+   "stage": "draft",
+   "labels": [],
+   "head": "b4a832439f33daba5c03c10523926b9231584eb2",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T21:47:47Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
    }
   },
   {
@@ -114,38 +186,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
-  },
-  {
-   "number": 22641,
-   "title": "chore(lean): stale Lean rescue train 3 (#19749, #19840, #19841, #19871, #19883)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cd3a9f52adb89bceaeabc760a161937b5b7922b4",
-   "branch": "claude/stale-lean-rescue-train-3-2027-01-01",
-   "updatedAt": "2027-01-01T21:46:56Z",
-   "createdAt": "2027-01-01T21:46:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
-   "stage": "draft",
-   "labels": [],
-   "head": "b4a832439f33daba5c03c10523926b9231584eb2",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T21:45:57Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
    }
   },
   {
@@ -211,21 +251,6 @@
    "thread": {}
   },
   {
-   "number": 22636,
-   "title": "The shared centre of strands and charges: \u2124/6 for degrees 2 and 3",
-   "stage": "draft",
-   "labels": [],
-   "head": "967820d97f29ced4d9200db66865e6a0ed5c931f",
-   "branch": "claude/shared-centre-2027-01-01",
-   "updatedAt": "2027-01-01T21:43:38Z",
-   "createdAt": "2027-01-01T21:20:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22606,
    "title": "Settle twelve Standard Model and eightfold-way conjectures",
    "stage": "ready",
@@ -253,21 +278,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
-   "number": 22623,
-   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "adc854ae96efb5c192880d2b1c02640df15b4760",
-   "branch": "claude/schur-weyl-every-ring-2027-01-01",
-   "updatedAt": "2027-01-01T21:40:00Z",
-   "createdAt": "2027-01-01T20:53:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
   },
   {
@@ -3036,27 +3046,6 @@
    }
   },
   {
-   "number": 19883,
-   "title": "g_A: the Markov premise is the bare closure of the struck strand (Lean + audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "36eb04f29ba0d575ab47165f13488c42c4d58694",
-   "branch": "claude/ga-markov-premise-2026-12-26",
-   "updatedAt": "2026-12-26T16:36:44Z",
-   "createdAt": "2026-12-26T12:39:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20017,
    "title": "computations: bare JSON file writes go through atomic_write_json (owner card)",
    "stage": "ready",
@@ -3085,27 +3074,6 @@
    "createdAt": "2026-12-26T14:36:53Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19871,
-   "title": "Generations: colour weights cannot reach H\u00b9 equivariantly (orientation premise is free)",
-   "stage": "ready",
-   "labels": [],
-   "head": "94e5a87ce92a0dc14393c6c3b40ed1b9e8f12e70",
-   "branch": "claude/colour-s3-character-premise-2026-12-26",
-   "updatedAt": "2026-12-26T12:54:28Z",
-   "createdAt": "2026-12-26T12:37:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
@@ -3156,42 +3124,6 @@
    }
   },
   {
-   "number": 19841,
-   "title": "EightfoldWay: the spin-multiplicity-three block does not derive W or conductor 7 (preregistered no-go)",
-   "stage": "ready",
-   "labels": [],
-   "head": "bbd9ff75a70895e37fdf3e15575ccfb54b0ffdca",
-   "branch": "claude/spin-mult-three-no-go-2026-12-26",
-   "updatedAt": "2026-12-26T12:21:03Z",
-   "createdAt": "2026-12-26T12:21:03Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19840,
-   "title": "StandardModel: \u03ba is not fixed at Bring's C5-fixed cusps, and no fixed modular multiplet pair defines it",
-   "stage": "ready",
-   "labels": [],
-   "head": "6e6b2e657a0bb44c8cf04e5006c3dfd5c68fd6c5",
-   "branch": "claude/kappa-c5-cusps-2026-12-26",
-   "updatedAt": "2026-12-26T12:20:49Z",
-   "createdAt": "2026-12-26T12:20:49Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 19820,
    "title": "Lean: how much mass a relation of degree d removes from a dressed state",
    "stage": "ready",
@@ -3200,27 +3132,6 @@
    "branch": "claude/mu-p-muon-relation-degree-lean",
    "updatedAt": "2026-12-26T12:06:42Z",
    "createdAt": "2026-12-26T12:06:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19749,
-   "title": "Lean: lower bound on the proton-word correction to the 6",
-   "stage": "ready",
-   "labels": [],
-   "head": "2bfb35df779006e9efb300f485b6b806500df29f",
-   "branch": "claude/mu-p-proton-word-shift-lean",
-   "updatedAt": "2026-12-26T10:58:42Z",
-   "createdAt": "2026-12-26T10:54:31Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
