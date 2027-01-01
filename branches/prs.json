@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:46:28Z",
- "generatedBy": "preview-index.yml run 53146832965",
+ "generatedAt": "2027-01-01T13:49:41Z",
+ "generatedBy": "preview-index.yml run 53147253987",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,16 +110,16 @@
  },
  "prs": [
   {
-   "number": 22379,
-   "title": "Strangle base-ring exceptions Wave 2: 16 mechanical + 1 bonus modules to [CommRing]",
+   "number": 22471,
+   "title": "refactor(lean): strangle base-ring exceptions Wave 11 (Z->N, 16 core modules -> CommRing)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "94b54d69b36b9b8fde6b5589bfd777b50f4ae560",
-   "branch": "claude/strangle-base-ring-exceptions-w2-2027-01-01",
-   "updatedAt": "2027-01-01T13:46:06Z",
-   "createdAt": "2027-01-01T03:07:31Z",
+   "head": "9e718e14bcb596d19993a39afb21d2cea30b5ef0",
+   "branch": "claude/strangle-base-ring-exceptions-w11-2027-01-01",
+   "updatedAt": "2027-01-01T13:49:01Z",
+   "createdAt": "2027-01-01T13:48:59Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -127,32 +127,83 @@
    }
   },
   {
-   "number": 22411,
-   "title": "qou-x78p Wave 1: repair 121 broken relative links, cross-paper refs, and unqualified/dangling :refterm anchors",
+   "number": 22356,
+   "title": "folio: tighten 25 monograph .md blocks to proved [CommRing R] and minimal-axiom Lean theorems (Wave 3)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "3c4a0bc29e240f61488d493a36244139383c71b3",
-   "branch": "claude/x78p-dangling-refs-cleanup-w1-2027-01-01",
-   "updatedAt": "2027-01-01T13:46:01Z",
-   "createdAt": "2027-01-01T04:26:20Z",
+   "head": "38b97eb6ded2f664e08ee582fb62d859740dd5fb",
+   "branch": "claude/strangle-vacuum-aether-prose-w3-2027-01-01",
+   "updatedAt": "2027-01-01T13:48:50Z",
+   "createdAt": "2027-01-01T01:46:13Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
   },
   {
-   "number": 22278,
-   "title": "Translations: Vol 0 Introduction \u2014 refresh introduction.pot and translate 100% across 5 UN locales (817/817)",
+   "number": 22468,
+   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
+   "stage": "draft",
+   "labels": [],
+   "head": "5aa5b5c71e6ca9dae448efc4ddf102fdcd62e28d",
+   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
+   "updatedAt": "2027-01-01T13:48:45Z",
+   "createdAt": "2027-01-01T13:44:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22470,
+   "title": "qou-x2v3 Wave 12: restate 25 disjoint A..M statement blocks in coordinate-free form (Batch 5)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "6d8111e06f797e6af8bb0779d57164f8b16d9818",
-   "branch": "claude/refresh-vol0-intro-translations-2026-12-31",
-   "updatedAt": "2027-01-01T13:45:43Z",
-   "createdAt": "2026-12-31T22:39:57Z",
+   "head": "4ef8f118297c513be15056e0fcd8f334ed7669ae",
+   "branch": "claude/x2v3-chart-in-definition-statements-w12-2027-01-01",
+   "updatedAt": "2027-01-01T13:48:17Z",
+   "createdAt": "2027-01-01T13:48:15Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
+   }
+  },
+  {
+   "number": 22457,
+   "title": "Draft: conjecture lot (6j lane), Lean only: degenerate dilog-pentagon carrier; Markov trace at q = 1 with 2z = 1",
+   "stage": "draft",
+   "labels": [],
+   "head": "4c3bdea8c21d15fdbcaf9b34d3c8c367d34b68d0",
+   "branch": "claude/conjecture-lot-6j-lean",
+   "updatedAt": "2027-01-01T13:47:29Z",
+   "createdAt": "2027-01-01T13:37:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22400,
+   "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6133e3f0a1eb2dea58735ff948f17ed530ecc019",
+   "branch": "claude/xg15-tv-divergence-proof",
+   "updatedAt": "2027-01-01T13:46:14Z",
+   "createdAt": "2027-01-01T03:57:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
   },
   {
    "number": 22465,
@@ -225,18 +276,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
    }
-  },
-  {
-   "number": 22468,
-   "title": "Seven choice blocks become definitions; thirteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
-   "stage": "draft",
-   "labels": [],
-   "head": "41d20c2dd159e9ac116fa2e902132ebe424a0e43",
-   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
-   "updatedAt": "2027-01-01T13:44:26Z",
-   "createdAt": "2027-01-01T13:44:26Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22467,
@@ -372,21 +411,6 @@
    }
   },
   {
-   "number": 22457,
-   "title": "Draft: conjecture lot (6j lane), Lean only: degenerate dilog-pentagon carrier; Markov trace at q = 1 with 2z = 1",
-   "stage": "draft",
-   "labels": [],
-   "head": "4c3bdea8c21d15fdbcaf9b34d3c8c367d34b68d0",
-   "branch": "claude/conjecture-lot-6j-lean",
-   "updatedAt": "2027-01-01T13:37:02Z",
-   "createdAt": "2027-01-01T13:37:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
    "number": 22456,
    "title": "Hain 1994 locator for prop:dilogarithm-heisenberg-simplex-integral",
    "stage": "draft",
@@ -440,21 +464,6 @@
    "createdAt": "2027-01-01T13:31:50Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22400,
-   "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6133e3f0a1eb2dea58735ff948f17ed530ecc019",
-   "branch": "claude/xg15-tv-divergence-proof",
-   "updatedAt": "2027-01-01T13:31:33Z",
-   "createdAt": "2027-01-01T03:57:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22374,
@@ -546,91 +555,6 @@
    "thread": {}
   },
   {
-   "number": 22445,
-   "title": "refactor(lean): strangle base-ring exceptions wave 10 (18 A->M core modules to CommRing)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d8241d9828a2e0f8f4eb83690629d09a39eab131",
-   "branch": "claude/strangle-base-ring-exceptions-w10-2027-01-01",
-   "updatedAt": "2027-01-01T12:55:20Z",
-   "createdAt": "2027-01-01T12:55:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22437,
-   "title": "refactor(lean): base-ring exception strangle wave 8 (17 core modules -> [CommRing R], -20 markers)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3d6444a154f254b5a04b66c3f08dd0729ee852ae",
-   "branch": "claude/strangle-base-ring-exceptions-w8-2027-01-01",
-   "updatedAt": "2027-01-01T12:20:35Z",
-   "createdAt": "2027-01-01T12:20:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22436,
-   "title": "Strangle base-ring exceptions Wave 9 (A->M): 15 core modules to [CommRing] (19 -> 0 markers)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "befac28eef9070e3a33f475f87cc35ebb04575ea",
-   "branch": "claude/strangle-base-ring-exceptions-w9-2027-01-01",
-   "updatedAt": "2027-01-01T06:10:29Z",
-   "createdAt": "2027-01-01T06:10:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22426,
-   "title": "Strangle base-ring exceptions Wave 4: 15 core modules to [CommRing] (47 -> 0 markers)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "86c6d449396d38cf3f8b153967743af9bf20383d",
-   "branch": "claude/strangle-base-ring-exceptions-w4-2027-01-01",
-   "updatedAt": "2027-01-01T05:35:12Z",
-   "createdAt": "2027-01-01T05:35:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22425,
-   "title": "refactor(lean): strangle base-ring exceptions wave 7 (18 core modules -> 0 markers)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "de8471bcd0b526a1c5e483786f66e7dafddb391f",
-   "branch": "claude/strangle-base-ring-exceptions-w7-2027-01-01",
-   "updatedAt": "2027-01-01T05:34:55Z",
-   "createdAt": "2027-01-01T05:34:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22419,
    "title": "chore(computations): Wave 46 \u2014 stamp 20 q0Anchor-missing witnesses (701 cumulative zero-drift)",
    "stage": "merge",
@@ -641,23 +565,6 @@
    "branch": "claude/stabilize-witness-q0-wave46-2027-01-01",
    "updatedAt": "2027-01-01T05:02:18Z",
    "createdAt": "2027-01-01T05:02:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22413,
-   "title": "refactor(lean): base-ring strangle Wave 6 \u2014 generalize 16 core modules to [CommRing]",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "06beacb1aeb6b78cecf935742d96aaa15f1c89f9",
-   "branch": "claude/strangle-base-ring-exceptions-w6-2027-01-01",
-   "updatedAt": "2027-01-01T04:37:47Z",
-   "createdAt": "2027-01-01T04:37:45Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -694,23 +601,6 @@
    "createdAt": "2027-01-01T04:12:16Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22405,
-   "title": "Base-Ring Strangle Wave 5: Refactor 19 core Lean modules to CommRing (-23 markers)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2a410fa390312971e48783202a7a6822c1577cf8",
-   "branch": "claude/strangle-base-ring-exceptions-w5-2027-01-01",
-   "updatedAt": "2027-01-01T04:01:58Z",
-   "createdAt": "2027-01-01T04:01:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22402,
@@ -838,23 +728,6 @@
    "createdAt": "2027-01-01T01:50:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22356,
-   "title": "folio: tighten 25 monograph .md blocks to proved [CommRing R] and minimal-axiom Lean theorems (Wave 3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "683ff1a132245269d78c6e99f7b03b89f6892cb4",
-   "branch": "claude/strangle-vacuum-aether-prose-w3-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T01:46:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
   },
   {
    "number": 22355,
@@ -1151,23 +1024,6 @@
    "createdAt": "2027-01-01T03:43:06Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22387,
-   "title": "refactor(lean): strangle base-ring exceptions Wave 3 (16 EXC + 2 BASE -> 0 markers, -23 markers)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "58545a4b649cb3140287f2fe4d747a30d1aa63e3",
-   "branch": "claude/strangle-base-ring-exceptions-w3-2027-01-01",
-   "updatedAt": "2027-01-01T03:29:34Z",
-   "createdAt": "2027-01-01T03:29:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22386,
