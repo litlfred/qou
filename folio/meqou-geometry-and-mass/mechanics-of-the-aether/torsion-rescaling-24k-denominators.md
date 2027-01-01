@@ -21,3 +21,5 @@
      (B_0, \dots, B_9) = (1, 1, 1, 5, 5, 7, 35, 5, 5, 275),
    $$
    *with the second-cumulant equivalence $A_2/B_2 = 697 \iff 697 - 11^2 = 24^2 \iff z_2 = 1/2$.*
+
+**Scope.** The asymptotic loop coefficients of $4_1$ and their integer rescaling are due to Zagier \cite{zagier2010}, Dimofte and Garoufalidis \cite{dimofte-garoufalidis-2013}, Garoufalidis \cite{garoufalidis2018}, and Garoufalidis and Zagier \cite{garoufalidis-zagier2023}. What is established here is the exact arithmetic verification in $\mathbb{Q}[\sqrt{3}]$ and $\mathbb{Q}$ through $k = 9$. These arithmetic identities hold at finite truncation order $1 \le k \le 9$; proving $\gcd(\mathrm{den}(24^k z_k), 6) = 1$ or $(2m)!\,z_{2m} \in \mathbb{Z}$ uniformly for all $k \ge 1$ is an all-orders $p$-adic integrality question beyond finite cumulant evaluation.

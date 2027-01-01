@@ -13,6 +13,9 @@
   "label": "prop:depth-n-polylog-regulator-limit",
   "kind": "proposition",
   "title": "Archimedean $q \\to 1$ limit of weight-$n$ $q$-polylogarithms and radial-smoothness uniqueness of $D_n$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-depth-n-polylog-regulator-limit"
+  ],
   "cites": [
     "references/zagier1990",
     "references/hain1994"

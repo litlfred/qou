@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of thm:all-orders-saddle-knot-cuts against QOU.Core.AllOrdersSaddleAndGenericKnotCuts.all_orders_saddle_and_knot_cut_separation: items 1-3 match the three-tier Q hierarchy & jet uniqueness, Q[sqrt 3] Galois parity & 288 omega_1^2 = 121 omega_2, and strict slope-gap five-knot cut separation."
+      },
+      {
+        "field_hash": {
+          "md": "13d3df84c0b9",
+          "ts": "37fd7b41ae64",
+          "lean": "bf339129f635",
+          "lean_statement": "cb2856feb1cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (mechanics-of-the-aether) with renamedFrom, full scope/caveat and 'What is not claimed' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (8 leanok, 3 not_checked), 1 live sibling .lean file moved via git mv, and 83 superseded Annex D files retired to cat/cat-harness/fsh-guts (3e6836b535f)."
       }
     ]
   }

@@ -712,6 +712,22 @@
         "reviewed_sha": "3e49f58e1fa5d5c2efdf9a964179fd4213f0194e",
         "evidence": "Prose parses aloud; no noun-chain stalls"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ab02e10b7695",
+          "ts": "b8082e40211c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352)."
+      }
     ]
   }
 }

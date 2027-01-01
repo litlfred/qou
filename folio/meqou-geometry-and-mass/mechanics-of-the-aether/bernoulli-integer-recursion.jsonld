@@ -13,6 +13,9 @@
   "label": "prop:bernoulli-integer-recursion",
   "kind": "proposition",
   "title": "Division-free integer recursion for the Bernoulli numbers $2^n(2^n - 1) B'_n$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bernoulli-integer-recursion"
+  ],
   "cites": [
     "references/arakawa-ibukiyama-kaneko2014",
     "references/lovelace1843"

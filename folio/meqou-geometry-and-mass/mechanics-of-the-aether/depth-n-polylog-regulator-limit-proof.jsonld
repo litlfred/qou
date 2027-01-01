@@ -20,6 +20,7 @@
     "references/zagier1990",
     "references/hain1994"
   ],
+  "leanVerified": true,
   "text": "depth-n-polylog-regulator-limit-proof.md",
   "provenance": "authored"
 }

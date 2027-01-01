@@ -17,6 +17,9 @@
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-b1-figure-eight-row"
+  ],
   "tags": [
     "figure-8-knot",
     "temperley-lieb",

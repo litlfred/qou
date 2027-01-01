@@ -11,3 +11,5 @@ $$
      f_c(z) \;=\; \sum_{\substack{0 \le i < n \\ i \text{ even}}} b_i\,(\log|z|)^i\,D_{n-i}(z).
    $$
 4. **Goncharov's trilogarithm.** *For $n = 3$, the function $\operatorname{Re}\bigl(\mathrm{Li}_3(z) - \log|z|\,\mathrm{Li}_2(z) + \tfrac13(\log|z|)^2\mathrm{Li}_1(z)\bigr)$ \cite[(8)]{hain1994} (extended by $z \mapsto 1/z$) equals $D_3(z) - \tfrac16(\log|z|)^2 D_1(z)$.*
+
+**Scope.** For $n = 2$, smoothness across the unit circle singles out the Bloch--Wigner function $D_2 = D$; for $n \ge 3$, smoothness of order $n$ does not single out one function (compare \cite[§3]{hain1994}), and the choice changes $D_n$ only by products. Which combinations of the values $D_n(\sigma(z))$ are regulators of classes in $K_{2n-1}$ of a number field is Zagier's conjecture and is not part of this statement.

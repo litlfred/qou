@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-nonarchimedean-spectral-normal-form"
   ],
+  "leanVerified": true,
   "text": "nonarchimedean-spectral-normal-form-proof.md",
   "provenance": "authored"
 }

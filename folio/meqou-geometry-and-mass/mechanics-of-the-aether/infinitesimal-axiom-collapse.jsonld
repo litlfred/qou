@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-infinitesimal-axiom-collapse"
+  ],
   "tags": [
     "surreal-numbers",
     "infinitesimal",
@@ -24,5 +27,6 @@
   ],
   "leanRef": "qou:QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse",
   "text": "infinitesimal-axiom-collapse.md",
+  "leanSource": "infinitesimal-axiom-collapse.lean",
   "provenance": "authored"
 }

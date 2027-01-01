@@ -17,6 +17,9 @@
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
     "papers/meqou-foundations/blocks/thm-quantum-gap-collapse"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-surreal-asymptotic-rate-calculus"
+  ],
   "tags": [
     "surreal",
     "error-bounds",

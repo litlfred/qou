@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts"
   ],
+  "leanVerified": true,
   "text": "all-orders-saddle-knot-cuts-proof.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-torsion-rescaling-24k-denominators"
   ],
+  "leanVerified": true,
   "text": "torsion-rescaling-24k-denominators-proof.md",
   "provenance": "authored"
 }

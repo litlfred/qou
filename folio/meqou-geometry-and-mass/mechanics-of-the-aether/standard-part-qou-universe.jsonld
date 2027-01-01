@@ -18,6 +18,9 @@
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-geometry-and-mass/blocks/prop-infinitesimal-axiom-collapse"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-standard-part-qou-universe"
+  ],
   "cites": [
     "references/robinson1966"
   ],

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-b1-figure-eight-row"
   ],
+  "leanVerified": true,
   "text": "b1-figure-eight-row-proof.md",
   "provenance": "authored"
 }

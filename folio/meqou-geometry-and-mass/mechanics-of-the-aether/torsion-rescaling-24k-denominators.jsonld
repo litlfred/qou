@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-all-orders-saddle-knot-cuts"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-torsion-rescaling-24k-denominators"
+  ],
   "cites": [
     "references/garoufalidis2018",
     "references/garoufalidis-zagier2023",

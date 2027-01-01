@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-birthday-axioms-underdetermination"
   ],
+  "leanVerified": true,
   "text": "birthday-axioms-underdetermination-proof.md",
   "provenance": "authored"
 }

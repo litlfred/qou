@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-diophantine-birthday-growth"
   ],
+  "leanVerified": true,
   "text": "diophantine-birthday-growth-proof.md",
   "provenance": "authored"
 }

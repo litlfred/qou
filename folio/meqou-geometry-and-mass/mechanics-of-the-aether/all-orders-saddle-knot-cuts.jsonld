@@ -13,6 +13,9 @@
   "label": "thm:all-orders-saddle-knot-cuts",
   "kind": "theorem",
   "title": "Three-tier rational saddle growth, amphichiral Galois parity of $4_1$ cumulants, and five-knot cut separation",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-all-orders-saddle-knot-cuts"
+  ],
   "cites": [
     "references/zagier2010",
     "references/garoufalidis2018",

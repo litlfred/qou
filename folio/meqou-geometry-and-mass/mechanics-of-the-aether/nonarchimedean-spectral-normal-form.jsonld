@@ -13,6 +13,9 @@
   "label": "prop:nonarchimedean-spectral-normal-form",
   "kind": "proposition",
   "title": "Archimedean-class exponents of polynomial roots and eigenvalues over an ordered field with infinitesimals",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-nonarchimedean-spectral-normal-form"
+  ],
   "cites": [
     "references/gonshor1986",
     "references/conway1976"

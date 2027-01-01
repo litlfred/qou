@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus"
   ],
+  "leanVerified": true,
   "text": "surreal-asymptotic-rate-calculus-proof.md",
   "provenance": "authored"
 }
