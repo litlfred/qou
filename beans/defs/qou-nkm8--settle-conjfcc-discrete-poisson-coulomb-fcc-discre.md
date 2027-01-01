@@ -2,13 +2,13 @@
 # qou-nkm8
 $schema: bean/1.0.0
 title: 'Settle conj:fcc-discrete-poisson-coulomb: FCC discrete Poisson Coulomb for the helium-3 to tritium split'
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:37:18Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T17:05:00Z
 parent: qou-dtg2
 targets:
     - 'conj:fcc-discrete-poisson-coulomb'
@@ -28,3 +28,5 @@ Claimed 2026-12-22 by thread "Prove Bragg spacing for crystals" (milestone drain
 
 Still an active Conditional row on main: the scorecard reads it (scripts/generate-accuracy-scorecard.py, rows coulomb_3h_3he_fcc_poisson and the Q_beta(3H) comparison; computations/scorecard_epistemic_status.py line 366, Lean class FccDiscretePoissonCoulombClass). The conjectural content is the length identification (grid step = lambda-bar_pi) and the single-rigid-pair reading; the lattice facts (Poisson equation, Watson G(0)) are cited classical results. Proving it would need a derived nuclear length, which the corpus does not have (conj:bohr-radius-categorical is the atomic analogue, also open).
 Released to todo: no proof route from the QOU axioms is available now, and no change of statement is proposed, so there is nothing to put on an owner card.
+
+Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (epic qou-dtg2: af5p, ii93, jzsq, nkm8, x5zq). Plan: prove or refute, then sort under the one-rule ruling of 2027-01-01; no page change without the owner's card.

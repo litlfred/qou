@@ -2,13 +2,13 @@
 # qou-x5zq
 $schema: bean/1.0.0
 title: 'Settle conj:uniform-sphere-fcc-charge: Uniform-sphere charge on the FCC cell volume'
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:46:25Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T17:05:00Z
 parent: qou-dtg2
 targets:
     - 'conj:uniform-sphere-fcc-charge'
@@ -35,3 +35,5 @@ Branch claude/project-thread-z2s5g1, audit docs/audits/2026-12-23-nuclear-charge
 UniformSphereVersusSites.lean: class UniformSphereFccCharge is empty over characteristic-0 domains (its law is asked at A = 0), so he3 was vacuous; asking A >= 1 repairs it, and then the energy must be a parameter. For Z >= 2, A <= 10 the sphere energy exceeds that of any placement on packed sites (potential at most 1/r); the bound 10 is sharp. Owner decision needed on the repair.
 
 2026-12-23: these results are in PR https://github.com/litlfred/qou/pull/18432 (issue #18431).
+
+Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (epic qou-dtg2: af5p, ii93, jzsq, nkm8, x5zq). Plan: prove or refute, then sort under the one-rule ruling of 2027-01-01; no page change without the owner's card.
