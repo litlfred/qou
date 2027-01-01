@@ -137,7 +137,7 @@ rational arithmetic. Fixed now, before the rewritten probe runs:
 
 ## Result of the exact run (2027-01-01, `tv_figure_eight_probe_run3.out.txt`; amendment 2)
 
-Exact rational arithmetic throughout (python-flint `fmpq`); run time under a minute.
+Exact rational arithmetic throughout (python-flint `fmpq`); run time 67 s, most of it the exact diagonal terms at q = r.
 
 - I1 ok, I0 ok.
 - C1 by the registered rule, now tested exactly as e_m² < p^m: still FAILS, one failure (q = 3/2, m = 10,
