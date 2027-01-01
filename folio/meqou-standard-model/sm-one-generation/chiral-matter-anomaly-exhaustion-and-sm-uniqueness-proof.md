@@ -1,4 +1,4 @@
-All eight parts follow directly over the strictly ordered :refterm[commutative ring]{#commutative-ring} $R$, $\mathbb{N}$, and $\mathbb{Z}$, using $r_V > 0$ from $1 < r_V$.
+All seven parts follow directly over the strictly ordered :refterm[commutative ring]{#commutative-ring} $R$, $\mathbb{N}$, and $\mathbb{Z}$, using $r_V > 0$ from $1 < r_V$.
 
 1. *Five-field anomaly factorization and three-branch exhaustion.* Immediately $A_{\mathrm{col}}^{(3)} = 2 - 1 - 1 = 0$. Expanding $A_{Y^3}^{(5)}(r_V, y_Q, y_u, -2 y_Q - y_u, -r_V y_Q, 2 r_V y_Q)$ over $R$ yields the :refterm[polynomial]{#polynomial} identity
    $$
@@ -17,6 +17,4 @@ All eight parts follow directly over the strictly ordered :refterm[commutative r
 
 6. *Gluon-fusion enhancement.* Direct evaluation of $(1 + 2 k)^2$ at $k = 0, 1, 2$ yields $1, 9, 25$. For $k_{\mathrm{gen}} \ge 1$, the bound $1 + 2 k_{\mathrm{gen}} \ge 3$ implies $(1 + 2 k_{\mathrm{gen}})^2 - 9 = (1 + 2 k_{\mathrm{gen}} - 3)(1 + 2 k_{\mathrm{gen}} + 3) \ge 0$.
 
-7. *Bring genus-$4$ budget.* Direct natural arithmetic gives $2 \cdot 4 - 2 = 6$, $1 + 2 + 3 = 6$, $1 + 2 + 3 + 4 = 10$, and $6 < 10$.
-
-8. *Constructive integer witnesses.* Direct evaluation over $\mathbb{Z}$ verifies $A_{Y^3}^{(5)} = 0$ and the fifth-power sums $C_5(3) = 4320$, $C_5(5) = 60000$, and $C_5(7) = 329280$.
+7. *Constructive integer witnesses.* Direct evaluation over $\mathbb{Z}$ verifies $A_{Y^3}^{(5)} = 0$ and the fifth-power sums $C_5(3) = 4320$, $C_5(5) = 60000$, and $C_5(7) = 329280$.

@@ -4,57 +4,13 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
-# General-Tower Pillar T11: Riemann–Weyl–Ricci Curvature Decomposition and Lovelock Gravity Exhaustion
+# Riemann–Weyl–Ricci Curvature Component Counts and Lovelock Dimension-Selection Inequalities
 
-Pure Stage-`T2` (`[CommRing R]`, `[LinearOrder R] [IsStrictOrderedRing R]`, and `ℕ`)
-exhaustion of Riemannian curvature component decompositions, Weyl conformal propagation,
-graviton polarization counts, Einstein-tensor trace invertibility, and Lovelock
-second-order gravity invariants across EVERY spatial dimension `d ≥ 1` (`D = d + 1 ≥ 2`) —
-introducing ZERO `3+1D` or General Relativity assumptions up front.
-
-## Main Results
-1. **§1 Exact Riemann–Weyl–Ricci Component Decomposition (`∀ D ≥ 2`):**
-   - Exact cleared identities over `[CommRing R]` and `ℕ`:
-     - Riemann: `12 * nRiem D = D^2 * (D^2 - 1)` (`1, 6, 20, 50, 105, 196, 336, 540, 825` for `D = 2..10`),
-     - Symmetric Ricci: `2 * nRic D = D * (D + 1)` (`3, 6, 10, 15, 21, 28, 36, 45, 55`),
-     - Weyl conformal tensor (`D ≥ 3`): `12 * nWeyl D = D * (D + 1) * (D + 2) * (D - 3)`
-       (`0` at `D = 3`, `10` at `D = 4`, `35, 84, 168, 300, 495, 770` at `D = 5..10`),
-     - Exact additive partition `nRiem D = nRic D + nWeyl D` for ALL `D ≥ 3`!
-   - Exact graviton polarization count `nGrav d = (d + 1) * (d - 2) / 2` (`0, 0, 2, 5, 9, 14,
-     20, 27, 35` for `d = 1..9`) linked to Weyl by `6 * nWeyl (d + 1) = (d + 2) * (d + 3) * nGrav d`.
-   - **Weyl & Graviton Propagation Threshold:** `0 < nWeyl (d + 1) ↔ 3 ≤ d` and
-     `0 < nGrav d ↔ 3 ≤ d` (`d = 1, 2` have ZERO free vacuum gravitational waves!).
-   - **Einstein Tensor Trace (`g^{μν} G_{μν} = (1 - D/2) R`):** `2 * trG = (2 - D) * R`,
-     vanishing identically at `D = 2` (`d = 1`, topological Gauss–Bonnet `G_{μν} ≡ 0`) and
-     strictly invertible for all `D ≥ 3`.
-2. **§2 Exact Lovelock Second-Order Gravity Exhaustion (`∀ D ≥ 2`):**
-   - Dynamical Euler–Lovelock curvature invariants beyond `Λ`: `nLovelockDyn D = (D - 1) / 2`
-     (`0` at `D = 2`, `1` at `D = 3, 4`, `2` at `D = 5, 6`, `3` at `D = 7, 8`, `4` at `D = 9, 10`).
-   - **Unwanted higher-than-Einstein Lovelock terms** (Gauss–Bonnet `E_4`, cubic `E_6`,
-     quartic `E_8`, ...): `nLovelockExtra D = (D - 3) / 2` (`0` at `D = 2, 3, 4`, `1` at
-     `D = 5, 6`, `2` at `D = 7, 8`, `3` at `D = 9, 10`), with `nLovelockDyn D = 1 + nLovelockExtra D`
-     for all `D ≥ 3` and topological Gauss–Bonnet lock `2 * 2 = 4` at `D = 4`.
-3. **§3 Crown-Jewel Lovelock–Weyl Global Uniqueness Theorem (`∀ d ≥ 1`):**
-   - `(0 < nWeyl (d + 1) ∧ nLovelockExtra (d + 1) = 0) ↔ d = 3` (AND equivalently
-     `(0 < nGrav d ∧ nLovelockExtra (d + 1) = 0) ↔ d = 3`) across ALL `d ≥ 1`!
-   - `d = 3` (`D = 4`) is the UNIQUE spatial dimension where gravity simultaneously propagates
-     Weyl gravitational waves AND is uniquely fixed to Einstein–Hilbert + `Λ` with ZERO
-     unwanted higher-curvature Lovelock couplings!
-4. **§4 Zero-Global-Typeclass Tier-2 Continuum Quarantine & Master Capstone (`fake_retirements = 0`).**
-
-## Literature
-- B. Riemann, *Über die Hypothesen, welche der Geometrie zu Grunde liegen*, Abh. Königl.
-  Ges. Wiss. Göttingen **13**, 133–152 (1868; Habilitationsvortrag 1854).
-- H. Weyl, *Reine Infinitesimalgeometrie*, Math. Z. **2**, 384–411 (1918).
-- C. Lanczos, *A Remarkable Property of the Riemann–Christoffel Tensor in Four Dimensions*,
-  Ann. of Math. **39**, 842–850 (1938).
-- D. Lovelock, *The Einstein Tensor and Its Generalizations*, J. Math. Phys. **12**,
-  498–501 (1971); *The Four-Dimensionality of Space and the Einstein Tensor*, J. Math. Phys.
-  **13**, 874–876 (1972).
-- S. Deser, R. Jackiw, and G. 't Hooft, *Three-Dimensional Einstein Gravity: Dynamics of Flat
-  Space*, Ann. Phys. **152**, 220–235 (1984).
-- T. Padmanabhan and D. Kothawala, *Lanczos–Lovelock models of gravity*, Phys. Rep. **531**,
-  115–171 (2013), arXiv:1302.2151.
+Pure algebraic and natural-number (`[CommRing R]`, `[LinearOrder R] [IsStrictOrderedRing R]`, and
+`ℕ`) component counts for Riemannian curvature decompositions, transverse-traceless rank-2 helicity
+counts, Einstein-tensor trace invertibility, and Lovelock Euler-invariant counts across spatial
+dimensions `d ≥ 1` (`D = d + 1 ≥ 2`). The two selection criteria (`0 < nWeyl (d + 1)` and
+`nLovelockExtra (d + 1) = 0`) are chosen inputs; together they are satisfied if and only if `d = 3`.
 -/
 
 namespace QOU.Geometry.GeneralTowerRiemannWeylLovelock
@@ -375,19 +331,10 @@ theorem general_tower_riemann_weyl_lovelock_capstone
     by unfold nGrav; decide,
     by unfold nLovelockExtra; decide⟩
 
-/-- **Bundled Monograph Package (General-Tower Riemann–Weyl–Ricci & Lovelock Exhaustion):**
-Single Stage-`T2` (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and `ℕ`) theorem
-packaging every algebraic and combinatorial law of this module:
-1. Cleared polynomial Riemann = Ricci + Weyl identity, Weyl factorization, `D = 2`
-   Einstein-trace vanishing, `D = 3` Weyl vanishing, and strict Einstein-trace
-   invertibility for every `D > 2` with `R_scal ≠ 0`;
-2. Exact `ℕ` cleared equations and additive partition `nRiem D = nRic D + nWeyl D` (`D ≥ 3`);
-3. Exact Weyl-to-transverse-traceless-helicity lock (`d ≥ 2`);
-4. Exact Weyl and transverse-traceless-helicity propagation thresholds (`d ≥ 3`);
-5. Exact Lovelock second-order partition, zero-extra threshold (`d ≤ 3`), and topological
-   Gauss–Bonnet lock (`2 * 2 = 4`);
-6. Crown-jewel global `∀ d ≥ 1` Lovelock–Weyl uniqueness selecting `d = 3` (`D = 4`);
-7. Complete `d = 1..9` (`D = 2..10`) component and Lovelock census plus `D = 4` values. -/
+/-- **Bundled Monograph Package (Riemann–Weyl–Ricci Component Counts & Lovelock Inequalities):**
+Packages the algebraic and natural-number component counts and the equivalence that the two
+chosen selection criteria (`0 < nWeyl (d + 1)` and `nLovelockExtra (d + 1) = 0`) hold
+simultaneously for `d ≥ 1` iff `d = 3`. -/
 theorem general_tower_riemann_weyl_lovelock_package
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (D_ring R_scal : R) (hD_gt : (2 : R) < D_ring) (hR_ne : R_scal ≠ 0)

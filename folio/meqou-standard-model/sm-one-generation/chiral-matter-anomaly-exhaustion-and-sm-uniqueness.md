@@ -12,7 +12,7 @@ $$
 $$
   C_n(r_V) = 2 r_V \cdot 1^n + r_V(-(r_V + 1))^n + r_V(r_V - 1)^n + 2(-r_V)^n + (2 r_V)^n,
 $$
-*and coherent sequential heavy-quark gluon-fusion enhancement $\mu_{\mathrm{ggH}}(k) = (1 + 2 k)^2$. Then all eight exhaustion laws hold over $R$, $\mathbb{N}$, and $\mathbb{Z}$:*
+*and coherent sequential heavy-quark gluon-fusion enhancement $\mu_{\mathrm{ggH}}(k) = (1 + 2 k)^2$. Then the following seven algebraic identities hold over $R$, $\mathbb{N}$, and $\mathbb{Z}$:*
 
 1. *Five-field chiral anomaly factorization and complete three-branch exhaustion.* The cubic colour trace vanishes identically ($A_{\mathrm{col}}^{(3)} = 0$), substituting the linear locks yields the exact factorization
    $$
@@ -36,8 +36,6 @@ $$
 
 6. *Sequential heavy-quark gluon-fusion enhancement.* The coherent cross-section factor satisfies $\mu_{\mathrm{ggH}}(0) = 1$, $\mu_{\mathrm{ggH}}(1) = 9$, $\mu_{\mathrm{ggH}}(2) = 25$, and $\mu_{\mathrm{ggH}}(k_{\mathrm{gen}}) \ge 9$ for $k_{\mathrm{gen}} \ge 1$.
 
-7. *Bring genus-$4$ three-generation Euler-characteristic budget.* For Bring's genus-$4$ curve \cite{bring1786}, the exact natural-number identities $2 \cdot 4 - 2 = 6$, $1 + 2 + 3 = 6$, $1 + 2 + 3 + 4 = 10$, and $6 < 10$ hold.
+7. *Constructive integer non-vacuity at $r_V = 3, 5, 7$.* Over $\mathbb{Z}$, the cleared assignments $(1, -4, 2, -3, 6)$ at $r_V = 3$, $(1, -6, 4, -5, 10)$ at $r_V = 5$, and $(1, -8, 6, -7, 14)$ at $r_V = 7$ satisfy $A_{Y^3}^{(5)} = 0$ with $C_5(3) = 4320$, $C_5(5) = 60000$, and $C_5(7) = 329280$.
 
-8. *Constructive integer non-vacuity at $r_V = 3, 5, 7$.* Over $\mathbb{Z}$, the cleared assignments $(1, -4, 2, -3, 6)$ at $r_V = 3$, $(1, -6, 4, -5, 10)$ at $r_V = 5$, and $(1, -8, 6, -7, 14)$ at $r_V = 7$ satisfy $A_{Y^3}^{(5)} = 0$ with $C_5(3) = 4320$, $C_5(5) = 60000$, and $C_5(7) = 329280$.
-
-*Reading.* Together with [the constituent completeness proposition](#prop:sm-constituents-complete) and [the specialization corollary](#cor:sm-completeness-from-generic-qou), this theorem turns the generic-$r_V$ anomaly system into an explicit algebraic exhaustibility proof before specializing to $r_V = 3$: hypercharges, baryon charge quantization, odd colour rank, right-handed neutrino neutrality, and $\mathrm{U}(1)_{B-L}$ uniqueness all follow from commutative algebra with zero continuous parameters. Empirical collider exclusions of $N_g \ge 4$ are quarantined in the comparison remark below.
+*Reading.* Together with [the constituent completeness proposition](#prop:sm-constituents-complete) and [the specialization corollary](#cor:sm-completeness-from-generic-qou), this theorem solves the generic-$r_V$ five- and six-field anomaly polynomial equations over a strictly ordered commutative ring $R$ before specializing to $r_V = 3$: hypercharge branches, odd-$r_V$ baryon charge quantization, Witten doublet parity, sterile right-handed neutrino neutrality under Dirac Yukawa invariance, and the Higgs-neutral $\mathrm{U}(1)_{(B-L)_{r_V}}$ extension all follow algebraically from the chosen five- and six-field representation content and anomaly equations. Combinatorial generation readings and empirical collider exclusions of $N_g \ge 4$ lie outside the theorem and are tracked in the comparison remark below.

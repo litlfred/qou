@@ -12,7 +12,7 @@
   ],
   "label": "thm:general-tower-riemann-weyl-lovelock-exhaustion",
   "kind": "theorem",
-  "title": "General-tower Riemann--Weyl--Ricci curvature decomposition and Lovelock uniqueness of spatial dimension $d = 3$",
+  "title": "Riemann--Weyl--Ricci component counts and Lovelock dimension-selection inequalities",
   "uses": [
     "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe"

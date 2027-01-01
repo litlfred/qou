@@ -20,6 +20,6 @@ Each of the seven claims follows directly over the strictly ordered :refterm[com
 
 5. *Lovelock invariant split and zero-extra threshold.* By Euclidean division by $2$ with truncated natural subtraction, for $d \ge 2$ the identity $\lfloor d / 2 \rfloor = 1 + \lfloor (d - 2)_+ / 2 \rfloor$ yields $N_{\mathrm{Lov}}^{\mathrm{dyn}}(d + 1) = 1 + N_{\mathrm{Lov}}^{\mathrm{extra}}(d + 1)$. Likewise, for $d \ge 1$ the equality $\lfloor (d - 2)_+ / 2 \rfloor = 0$ holds if and only if $(d - 2)_+ < 2$, i.e. $d \le 3$ (with $(1 - 2)_+ = 0$ at $d = 1$), and $2 \cdot 2 = 4$ holds by arithmetic.
 
-6. *Global Lovelock–Weyl uniqueness.* Combining item 4 ($0 < N_{\mathrm{Weyl}}(d + 1) \iff 3 \le d$ and $0 < n_{\mathrm{TT}}(d) \iff 3 \le d$) with item 5 ($N_{\mathrm{Lov}}^{\mathrm{extra}}(d + 1) = 0 \iff d \le 3$) yields both equivalences with $3 \le d \wedge d \le 3$, i.e. $d = 3$.
+6. *Joint satisfaction of the two selection criteria.* Combining item 4 ($0 < N_{\mathrm{Weyl}}(d + 1) \iff 3 \le d$ and $0 < n_{\mathrm{TT}}(d) \iff 3 \le d$) with item 5 ($N_{\mathrm{Lov}}^{\mathrm{extra}}(d + 1) = 0 \iff d \le 3$) yields both equivalences with $3 \le d \wedge d \le 3$, i.e. $d = 3$.
 
 7. *Finite census ($d = 1 \dots 9$).* Evaluating the closed-form natural quotients with truncated subtraction for $D = 2, \dots, 10$ ($d = 1, \dots, 9$) confirms every entry of the census tuple together with $N_{\mathrm{Ric}}(4) = 4 \cdot 5 / 2 = 10$.

@@ -12,7 +12,7 @@
   ],
   "label": "thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
   "kind": "theorem",
-  "title": "Generic-$r_V$ chiral matter anomaly exhaustion, sterile right-handed neutrino neutrality, unique $\\mathrm{U}(1)_{(B-L)_{r_V}}$, 4D selection, and three-generation bounds",
+  "title": "Generic-$r_V$ chiral anomaly cancellation branches, sterile $\\nu^c$ neutrality, $\\mathrm{U}(1)_{(B-L)_{r_V}}$ extension, and 4D power-sum obstruction",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
     "papers/meqou-standard-model/blocks/cor-sm-completeness-from-generic-qou",
@@ -24,8 +24,7 @@
   "cites": [
     "references/geng-marshak1989",
     "references/minahan-ramond-warner1990",
-    "references/witten1982",
-    "references/bring1786"
+    "references/witten1982"
   ],
   "tags": [
     "anomaly-exhaustion",

@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
   title:
-    "Generic-$r_V$ chiral matter anomaly exhaustion, sterile right-handed neutrino neutrality, unique $\\mathrm{U}(1)_{(B-L)_{r_V}}$, 4D selection, and three-generation bounds",
+    "Generic-$r_V$ chiral anomaly cancellation branches, sterile $\\nu^c$ neutrality, $\\mathrm{U}(1)_{(B-L)_{r_V}}$ extension, and 4D power-sum obstruction",
   lean: {
     ref: "qou:QOU.StandardModel.ChiralMatterAnomalyExhaustion.chiral_matter_anomaly_exhaustion_package",
     validation: "leanok",
@@ -17,7 +17,6 @@ export default theorem({
     "geng-marshak1989",
     "minahan-ramond-warner1990",
     "witten1982",
-    "bring1786",
   ],
   proofs: ["prf:chiral-matter-anomaly-exhaustion-and-sm-uniqueness"],
   tags: [

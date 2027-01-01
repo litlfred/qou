@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:general-tower-riemann-weyl-lovelock-exhaustion",
   title:
-    "General-tower Riemann--Weyl--Ricci curvature decomposition and Lovelock uniqueness of spatial dimension $d = 3$",
+    "Riemann--Weyl--Ricci component counts and Lovelock dimension-selection inequalities",
   lean: {
     ref: "qou:QOU.Geometry.GeneralTowerRiemannWeylLovelock.general_tower_riemann_weyl_lovelock_package",
     validation: "leanok",
